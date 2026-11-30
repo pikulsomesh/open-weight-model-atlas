@@ -1,6 +1,6 @@
 {
- "taxonomy_version": "0.2.0",
- "compute_tiers_version": "0.2.0",
+ "taxonomy_version": "0.2.1",
+ "compute_tiers_version": "0.2.1",
  "areas": [
   {
    "id": "text",
@@ -279,9 +279,9 @@
     {
      "id": "vision.classification_detection",
      "name": "Image classification and object detection",
-     "scope": "v1.1",
+     "scope": "v1",
      "definition": "Assigning labels to images or localizing objects with boxes.",
-     "notes": "v1.1 (decision 2026-11-30); outside the v1 scope. Classification and detection may need to be split.",
+     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.",
      "benchmark_gap": false,
      "proxy_of": null,
      "metrics": [
@@ -302,9 +302,9 @@
     {
      "id": "vision.segmentation",
      "name": "Segmentation",
-     "scope": "v1.1",
+     "scope": "v1",
      "definition": "Pixel-level masks (semantic, instance, promptable).",
-     "notes": "Promptable segmenters are not comparable on ADE20K; partial gap.",
+     "notes": "Moved to v1 (owner decision 2026-11-30). Promptable segmenters are not comparable on ADE20K; partial gap, so most records are listed with self-reported or no scores.",
      "benchmark_gap": true,
      "proxy_of": null,
      "metrics": [
@@ -662,18 +662,29 @@
    "cpu_cores": 4,
    "ram_gb": 16,
    "accelerator": null,
-   "os": "Ubuntu (runner image)"
+   "os": "Ubuntu 24.04 (runner image; label ubuntu-24.04)"
+  },
+  {
+   "id": "gh_ubuntu_arm64_4c",
+   "name": "GitHub-hosted standard arm64 Linux runner (public repo)",
+   "tier": "cpu_4c_16g",
+   "kind": "ci_runner",
+   "cpu": "arm64, 4 vCPU (model logged by lscpu)",
+   "cpu_cores": 4,
+   "ram_gb": 16,
+   "accelerator": null,
+   "os": "Ubuntu 24.04 (runner image; label ubuntu-24.04-arm)"
   },
   {
    "id": "gh_macos_arm64",
    "name": "GitHub-hosted arm64 macOS runner (public repo)",
    "tier": null,
    "kind": "ci_runner",
-   "cpu": "Apple Silicon (chip and core count to confirm)",
-   "cpu_cores": null,
-   "ram_gb": null,
-   "accelerator": "Apple GPU (shared memory)",
-   "os": "macOS (runner image)"
+   "cpu": "Apple M1, 3 vCPU (virtual machine)",
+   "cpu_cores": 3,
+   "ram_gb": 7,
+   "accelerator": "Apple GPU (shared memory; availability inside the VM is recorded per run)",
+   "os": "macOS 15 (runner image; label macos-15)"
   },
   {
    "id": "maintainer_mac_mini_m2_16g",

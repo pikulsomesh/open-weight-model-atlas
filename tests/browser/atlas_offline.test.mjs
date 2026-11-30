@@ -4,6 +4,7 @@ import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { existsSync } from "node:fs";
 const { chromium } = createRequire(import.meta.url)("playwright");
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
@@ -16,6 +17,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
+  // UI checks run on the fictitious sample so they do not depend on the snapshot.
+  await page.route(/\/data\/atlas(\.json|\/index\.json)$/, (r) => r.fulfill({ status: 404, body: "" }));
   await page.goto(`http://localhost:${port}/`);
   await page.waitForSelector("#matrix thead th");
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
@@ -49,5 +52,17 @@ try {
   await page.setViewportSize({ width: 375, height: 800 });
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   if (sw > 375) fail("horizontal page scroll at phone width: " + sw);
+  // Smoke test on the real snapshot when one is committed.
+  if (existsSync(path.join(root, "site/data/atlas.json"))) {
+    const real = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    const errs = [];
+    real.on("pageerror", (e) => errs.push(e.message));
+    await real.goto(`http://localhost:${port}/`);
+    await real.waitForSelector("#matrix tbody tr th", { timeout: 60000 });
+    if (await real.isVisible("#sample-banner")) fail("real snapshot present but sample banner shown");
+    const n = await real.$$eval("#matrix tbody tr", (r) => r.length);
+    console.log("real snapshot:", await real.textContent("#snapshot"), "rows shown:", n);
+    if (errs.length) fail("page errors on real data: " + errs.join(" | "));
+  }
   console.log(process.exitCode ? "atlas offline test FAILED" : "atlas offline test passed");
 } finally { await browser.close(); srv.kill(); }
