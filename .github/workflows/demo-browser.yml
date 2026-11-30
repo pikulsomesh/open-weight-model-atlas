@@ -7,9 +7,6 @@ name: demo-browser
 on:
   pull_request:
     paths: ["site/**", "tests/browser/**", ".github/workflows/demo-browser.yml"]
-  push:
-    branches: ["claude/**"]
-    paths: ["site/**", "tests/browser/**", ".github/workflows/demo-browser.yml"]
   workflow_dispatch:
     inputs:
       models:
