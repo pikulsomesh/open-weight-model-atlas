@@ -63,10 +63,10 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
 FIXTURE = re.compile(r"^(trl-internal-testing|hf-internal-testing|hf-tiny-model-private|katuni4ka|optimum-internal-testing|peft-internal-testing|yujiepan)/|tiny-random|tiny-.*forcausallm", re.I)
 REPACKAGERS = {"unsloth", "bartowski", "lmstudio-community", "thebloke", "mlx-community", "mradermacher",
                "ggml-org", "second-state", "quantfactory", "qdrant", "xenova", "onnx-community",
-               "systran", "mobiuslabsgmbh", "redhatai", "neuralmagic", "nm-testing", "cortexso"}
+               "systran", "comfy-org", "mobiuslabsgmbh", "redhatai", "neuralmagic", "nm-testing", "cortexso"}
 REPACK_NAME = re.compile(r"gguf|mlx|awq|gptq|exl2|onnx|int4|int8|4bit|8bit|bnb|fp8|nvfp4|ct2|coreml|openvino", re.I)
 LIC_FILE = re.compile(r"(licen[cs]e|use[_-]?policy|usage[_-]?policy|notice|acceptable[_-]use|terms|copying)(?!.*\.(py|json|ya?ml|safetensors|bin)$)", re.I)
-EXPAND = ["downloads", "likes", "cardData", "gated", "pipeline_tag", "tags", "createdAt", "author"]
+EXPAND = ["downloads", "likes", "cardData", "gated", "pipeline_tag", "tags", "createdAt", "author", "safetensors"]
 
 
 def slug(s: str) -> str:
@@ -117,6 +117,23 @@ class Hub:
         return None, -1
 
 
+SIZE_IN_NAME = re.compile(r"(?<![a-z0-9.])(\d+(?:\.\d+)?)([bm])(?![a-z0-9])", re.I)
+
+
+def params_of(m: dict) -> float | None:
+    """Total parameters: safetensors metadata (PUBLISHED), else the size token in the repo
+    name (e.g. 1.5B, 82M), else None."""
+    st = m.get("safetensors") or {}
+    if isinstance(st, dict) and st.get("total"):
+        return float(st["total"])
+    name = (m.get("id") or m.get("modelId") or "").split("/")[-1]
+    hit = SIZE_IN_NAME.findall(name.replace("_", "-"))
+    if hit:
+        v, unit = hit[-1]
+        return float(v) * (1e9 if unit.lower() == "b" else 1e6)
+    return None
+
+
 def as_list(x) -> list:
     if x is None:
         return []
@@ -151,6 +168,8 @@ def main() -> int:
     ap.add_argument("--per-tag", type=int, default=400, help="models listed per pipeline tag")
     ap.add_argument("--per-area", type=int, default=15, help="guaranteed families per area")
     ap.add_argument("--top", type=int, default=150, help="families selected overall")
+    ap.add_argument("--edge-max-params", type=float, default=4e9,
+                    help="only select families with at least one member at or below this size (0 = off)")
     ap.add_argument("--repos-per-family", type=int, default=4)
     args = ap.parse_args()
 
@@ -175,7 +194,7 @@ def main() -> int:
                 "downloads": m.get("downloads") or 0, "likes": m.get("likes") or 0,
                 "gated": m.get("gated") or False, "created_at": m.get("createdAt"),
                 "license_tag": cd.get("license"), "license_name": cd.get("license_name"),
-                "license_link": cd.get("license_link"),
+                "license_link": cd.get("license_link"), "params": params_of(m),
                 "base_model": [b for b in as_list(cd.get("base_model")) if isinstance(b, str)],
                 "tags": [t for t in (m.get("tags") or []) if t.startswith(("license:", "base_model:")) or t in ("gguf", "mlx", "onnx")],
             }
@@ -196,7 +215,7 @@ def main() -> int:
             "downloads": data.get("downloads") or 0, "likes": data.get("likes") or 0,
             "gated": data.get("gated") or False, "created_at": data.get("createdAt"),
             "license_tag": cd.get("license"), "license_name": cd.get("license_name"),
-            "license_link": cd.get("license_link"),
+            "license_link": cd.get("license_link"), "params": params_of(data),
             "base_model": [b for b in as_list(cd.get("base_model")) if isinstance(b, str)],
             "tags": [t for t in (data.get("tags") or []) if t.startswith(("license:", "base_model:")) or t in ("gguf", "mlx", "onnx")],
         }
@@ -219,6 +238,10 @@ def main() -> int:
     def is_repackage(mid: str, m: dict) -> bool:
         rel, parent = relation(m)
         if rel == "quantized":
+            par = models.get(parent or "")
+            if par is not None and m["downloads"] > 2 * par["downloads"] \
+                    and not REPACK_NAME.search(mid.split("/", 1)[1]):
+                return False  # e.g. all-MiniLM-L6-v2 tagged as a quantization of its base
             return True
         if mid.split("/")[0].lower() in REPACKAGERS:
             return True
@@ -251,7 +274,7 @@ def main() -> int:
                                                  "root_license_tags": defaultdict(int),
                                                  "derivative_license_tags": defaultdict(int),
                                                  "pipeline_tags": defaultdict(int), "top_derivatives": [],
-                                                 "kinds": set()})
+                                                 "kinds": set(), "params": []})
     for mid, m in models.items():
         fam, kind = family_for(mid)
         f = fams[fam]
@@ -267,10 +290,15 @@ def main() -> int:
         else:
             f["kinds"].add(kind)
             f["root_repos"][mid] = m["downloads"]
+            if m.get("params"):
+                f["params"].append(m["params"])
             f["root_license_tags"][lt] += 1
 
     def eligible(f: dict) -> bool:
-        return bool(f["root_repos"]) and "original" in f["kinds"]
+        ok = bool(f["root_repos"]) and "original" in f["kinds"]
+        if args.edge_max_params:
+            ok = ok and bool(f["params"]) and min(f["params"]) <= args.edge_max_params
+        return ok
 
     ranked = sorted(fams.items(), key=lambda kv: -kv[1]["downloads"])
     for name, f in ranked:
@@ -338,6 +366,9 @@ def main() -> int:
             "rank": rank, "family": name, "selected_because": reason[name],
             "primary_area": f["primary_area"], "downloads_30d_total": f["downloads"],
             "kinds": sorted(f["kinds"]),
+            "min_params": min(f["params"]) if f["params"] else None,
+            "max_params": max(f["params"]) if f["params"] else None,
+            "edge_member": bool(f["params"]) and min(f["params"]) <= 4e9,
             "areas": dict(f["areas"]), "pipeline_tags": dict(f["pipeline_tags"]),
             "root_repos": [m for m, _ in sorted(f["root_repos"].items(), key=lambda kv: -kv[1])][:15],
             "root_license_tags": dict(f["root_license_tags"]),
@@ -354,8 +385,8 @@ def main() -> int:
     (OUT / "texts" / "index.json").write_text(json.dumps(text_index, indent=1, ensure_ascii=False) + "\n")
     # Full family ranking (names + downloads only) so later audits can extend the list.
     (OUT / "family_ranking.csv").write_text(
-        "rank,family,primary_area,downloads_30d_total,root_repos,derivatives_listed,kinds\n" +
-        "\n".join(f"{i},{n},{f['primary_area']},{f['downloads']},{len(f['root_repos'])},{f['derivatives']},{'|'.join(sorted(f['kinds']))}"
+        "rank,family,primary_area,downloads_30d_total,root_repos,derivatives_listed,kinds,min_params\n" +
+        "\n".join(f"{i},{n},{f['primary_area']},{f['downloads']},{len(f['root_repos'])},{f['derivatives']},{'|'.join(sorted(f['kinds']))},{min(f['params']) if f['params'] else ''}"
                   for i, (n, f) in enumerate(ranked[:1500], 1)) + "\n")
     meta = {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "models_listed": len(models), "families_total": len(fams), "families_chosen": len(chosen),
