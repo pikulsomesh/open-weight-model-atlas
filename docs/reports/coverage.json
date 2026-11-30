@@ -1,34 +1,34 @@
 {
- "generated_at": "2026-11-30T22:48:41Z",
- "records": 5464,
+ "generated_at": "2026-11-30T23:13:44Z",
+ "records": 5461,
  "cells": 21350,
- "edge_models": 2344,
- "reference_models": 618,
+ "edge_models": 1590,
+ "reference_models": 615,
  "models_by_area": {
   "text": 512,
-  "vision": 858,
-  "retrieval": 548,
-  "speech": 335,
+  "vision": 482,
+  "retrieval": 289,
+  "speech": 216,
   "image_generation": 91
  },
  "reference_models_by_area": {
-  "text": 286,
   "vision": 135,
   "image_generation": 89,
+  "text": 283,
   "retrieval": 43,
   "speech": 65
  },
  "license_tiers": {
-  "A": 1652,
-  "D": 113,
-  "E": 537,
-  "C": 31,
-  "B": 11
+  "A": 1075,
+  "D": 73,
+  "E": 407,
+  "C": 25,
+  "B": 10
  },
  "size_bands": {
-  "1-2b": 294,
-  "lt1b": 1660,
-  "2-4b": 390
+  "1-2b": 231,
+  "lt1b": 1068,
+  "2-4b": 291
  },
  "params_estimated": 277,
  "quant_methods": {
@@ -105,7 +105,7 @@
  },
  "targets": {
   "edge_models": [
-   2344,
+   1590,
    300
   ],
   "text_models": [
@@ -113,15 +113,15 @@
    90
   ],
   "retrieval_models": [
-   548,
+   289,
    50
   ],
   "speech_models": [
-   335,
+   216,
    40
   ],
   "vision_models": [
-   858,
+   482,
    80
   ],
   "image_generation_models": [
