@@ -10,7 +10,10 @@ git -C "$SRC" checkout -q --detach "$REF" 2>/dev/null || git -C "$SRC" checkout 
 git -C "$SRC" submodule update -q --init --recursive
 cmake -S "$SRC" -B "$PREFIX" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON >/dev/null
 JOBS=$( (nproc || sysctl -n hw.logicalcpu) 2>/dev/null )
-cmake --build "$PREFIX" -j "$JOBS" >/dev/null
+# Build only the CLI (the server example needs a JS toolchain). Target name changed over time.
+LOG=$PREFIX/build.log
+cmake --build "$PREFIX" --target sd-cli -j "$JOBS" >"$LOG" 2>&1 || \
+  cmake --build "$PREFIX" --target sd -j "$JOBS" >>"$LOG" 2>&1 || { grep -E "error|Error" "$LOG" | tail -40 >&2; exit 1; }
 BIN=$(ls "$PREFIX"/bin/sd-cli "$PREFIX"/bin/sd 2>/dev/null | head -1)
 echo "built stable-diffusion.cpp $(git -C "$SRC" rev-parse --short HEAD)"
 echo "$BIN"
