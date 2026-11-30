@@ -12,11 +12,14 @@ for what in "$@"; do
       # Newest release that ships a plain CPU build for Linux x86-64 (asset naming and
       # release layout have changed over time, so search instead of hard-coding).
       asset=""
+      tags=$(gh release list --repo ggml-org/llama.cpp --limit 30 --exclude-drafts --json tagName -q '.[].tagName')
+      echo "candidate llama.cpp releases: $(echo $tags | head -c 300)"
+      for tag in $tags; do : ; done
       for tag in $(gh release list --repo ggml-org/llama.cpp --limit 30 --exclude-drafts --json tagName -q '.[].tagName'); do
         gh release view "$tag" --repo ggml-org/llama.cpp --json assets -q '.assets[].name' > assets.txt || continue
         asset=$(grep -Ei '(ubuntu|linux)' assets.txt | grep -Ei '(x64|x86_64|amd64)' \
                 | grep -Eiv '(vulkan|cuda|rocm|hip|sycl|openvino|musa|kompute|arm|aarch64|cudart|\.sha|\.sig)' \
-                | grep -Ei '\.(zip|tar\.gz|tgz)$' | head -1)
+                | grep -Ei '\.(zip|tar\.gz|tgz)$' | head -1 || true)
         [ -n "$asset" ] && break
       done
       [ -n "$asset" ] || { echo "no Linux x64 CPU asset in the last 30 releases"; exit 1; }
