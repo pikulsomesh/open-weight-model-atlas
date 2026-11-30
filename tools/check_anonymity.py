@@ -12,7 +12,7 @@ from pathlib import Path
 PATTERNS = [
     r"pikulsomesh",
     r"\bsomesh\b",
-    r"github\.com/(?!$)",          # any repo/user link
+    r"pikulsomesh\.github\.io",     # the named Pages URL
     r"(?<![/\w])[\w.+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}\b",  # e-mail addresses
     r"googletagmanager|google-analytics|plausible\.io",  # tracking
 ]

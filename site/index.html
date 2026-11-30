@@ -11,18 +11,27 @@
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html" aria-current="page">Atlas</a> <a href="demo/">Try it live</a></nav>
+    <nav><a href="index.html" aria-current="page">Atlas</a> <a href="about.html">Why this exists</a> <a href="demo/">Try it live</a></nav>
   </header>
   <main>
     <div id="sample-banner" class="banner" hidden>
       Sample data: the models and numbers below are fictitious placeholders until the first real snapshot is published.
     </div>
     <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
-    <h1>Which open-weight model fits your task, hardware and license?</h1>
+    <h1>Which small open-weight model fits your device, task and license?</h1>
     <p class="lede">
-      Pick a task. Each row is a class of hardware, each column a model. A cell shows the best quantization that fits,
-      its score as a percentage of the best open model for the task, and its speed. Every number carries its evidence level.
+      An atlas of open-weight models for edge and local hardware. Models up to 4B parameters are the focus, with
+      larger models shown as reference ceilings. Pick a task: each row is a class of hardware, each column a model,
+      and a cell shows the best quantization that fits, its score as a percentage of the best open model for the task,
+      and its speed. Every number carries its evidence level.
     </p>
+    <aside class="why">
+      <strong>Why not an existing leaderboard?</strong> Leaderboards such as Artificial Analysis, LMArena, MTEB and the
+      Open ASR Leaderboard rank quality, mostly on datacenter hardware or hosted APIs. Hardware-fit tools such as whichllm
+      and llmfit cover text models only, without license tiers or quantization loss. The atlas puts license tiers,
+      local hardware fit and quantization loss side by side across modalities.
+      <a href="about.html">How it compares</a>.
+    </aside>
 
     <section class="controls" aria-label="Filters">
       <div id="areas" class="tabs" role="tablist"></div>
@@ -30,6 +39,7 @@
         <label>Task <select id="sub-area"></select></label>
         <fieldset class="lic"><legend>License tiers</legend><span id="lic-boxes"></span></fieldset>
         <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
+        <label title="Models over 4B parameters are shown as reference ceilings"><input type="checkbox" id="show-large"> Show larger reference models</label>
         <label class="grow">Find <input type="search" id="search" placeholder="model name"></label>
       </div>
     </section>
@@ -39,6 +49,7 @@
     <section class="matrix-wrap">
       <table id="matrix"></table>
     </section>
+    <p class="muted small" id="large-note"></p>
     <p class="muted small" id="legend"></p>
 
     <section id="detail" class="detail" hidden aria-live="polite"></section>

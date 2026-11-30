@@ -39,3 +39,29 @@ td.s2 { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .detail .close { position: absolute; top: 8px; right: 8px; }
 .detail pre { white-space: pre-wrap; word-break: break-all; background: var(--bg); padding: 6px 8px; border-radius: 6px; font-size: 0.85em; }
 .use-allowed { color: var(--measured); } .use-conditional { color: var(--estimated); } .use-prohibited { color: var(--bad); } .use-unclear { color: var(--muted); }
+.why { border-left: 3px solid var(--accent); background: var(--panel); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; max-width: 900px; }
+#matrix thead th.large { background: color-mix(in srgb, var(--panel) 70%, var(--line)); }
+#matrix thead th.large::after { content: "reference"; display: block; font-size: 0.7em; font-weight: 600; color: var(--muted); }
+.prose { max-width: 960px; }
+.prose li { margin: 4px 0; }
+table.compare { font-size: 0.86em; min-width: 760px; }
+table.compare th[scope], table.compare tbody th { font-weight: 600; color: var(--fg); }
+table.compare tr.ours { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+/* Coverage chart. Categorical slots from the validated default palette (light and dark steps). */
+:root { --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#ee7fac; --series-6:#008a17; --series-7:#6a4ce2; --series-8:#ec4647; }
+@media (prefers-color-scheme: dark) { :root { --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#e24d8b; --series-6:#0aac23; --series-7:#9887ef; --series-8:#eb6263; } }
+.viz-wrap { position: relative; }
+.viz-root svg { display: block; max-width: 100%; height: auto; }
+.viz-root .grid { stroke: var(--line); stroke-width: 1; }
+.viz-root .baseline { stroke: var(--muted); stroke-width: 1; }
+.viz-root .tick, .viz-root .axis { fill: var(--muted); font-size: 11px; }
+.viz-root .axis { font-size: 12px; }
+.viz-root .edge { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.viz-root .hist { fill-opacity: 0.18; stroke-width: 2; stroke-linejoin: round; }
+.viz-root .hit { fill: transparent; }
+.viz-root .hit.on { fill: color-mix(in srgb, var(--fg) 6%, transparent); }
+.viz-tip { position: absolute; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; pointer-events: none; min-width: 140px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
+.viz-tip i, .viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.viz-legend button { font-size: 0.85em; padding: 2px 8px; }
+.viz-legend button[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why this atlas exists · Open-Weight Model Atlas</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Atlas</a> <a href="about.html" aria-current="page">Why this exists</a> <a href="demo/">Try it live</a></nav>
+  </header>
+  <main class="prose">
+    <!-- AUTHOR-REWRITE: this page's opening two paragraphs are a draft; rework in your own words. -->
+    <h1>Why this atlas exists</h1>
+    <p class="lede">
+      If you want to run a model on a laptop, a phone-class board or a single small GPU, the question is narrow:
+      which open-weight model, at which quantization, fits my memory, runs fast enough, does the task well, and
+      may I use it commercially? Existing leaderboards answer one or two parts of that, usually for text and usually
+      on datacenter hardware or hosted APIs.
+    </p>
+    <p>
+      The atlas answers all four parts together for small models, across text, speech, vision, image generation,
+      embeddings and rerankers. Models up to 4B parameters are the focus and get measured speed. Larger models appear
+      as reference ceilings, so you can see how close a small model gets to the best open model for the same task.
+    </p>
+
+    <h2>What it adds</h2>
+    <ul>
+      <li><strong>Hardware rows, not one GPU.</strong> Each task gets a matrix of compute tiers (4-core CPU with 16 GB, Apple Silicon, 8–24 GB GPUs) against models. A cell shows the best quantization that fits that memory.</li>
+      <li><strong>Quality kept after quantization.</strong> Scores per quantization level, down to 2-bit and ternary, instead of only the full-precision number.</li>
+      <li><strong>License tiers a deployer can act on.</strong> Five tiers (A permissive to E unclear) from the license text, with the clause quoted and debatable cases classified strictly. Guidance, not legal advice.</li>
+      <li><strong>Scores relative to the best open model per task.</strong> "64%" means 64% of the current best open-weight model on that task's metrics, so numbers are comparable within a task.</li>
+      <li><strong>Evidence level on every number.</strong> MEASURED (run by this project on GitHub-hosted runners or by a community submitter), PUBLISHED (paper, model card, leaderboard), or ESTIMATED (computed by us). They are never mixed silently.</li>
+      <li><strong>Refreshed monthly and versioned</strong>, with the data under CC BY 4.0 and the code under MIT.</li>
+    </ul>
+
+    <h2>How it differs from existing tools</h2>
+    <!-- AUTHOR-VERIFY: every cell comes from docs/project-knowledge/11_related_work_notes.md (coverage matrix, read 2026-11-30). Re-check the linked pages before publishing. -->
+    <p class="small muted">✓ covered · ◐ partly · ✗ not covered · ? could not verify from the public pages we read (November 2026).</p>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Tool</th><th>Modalities</th><th>License use tiers</th><th>Local hardware</th><th>Quantization loss</th><th>Comparable scores</th><th>Kept up to date</th></tr></thead>
+        <tbody>
+          <tr><th><a href="https://artificialanalysis.ai/methodology">Artificial Analysis</a></th><td>✓ text, speech, image, video, music</td><td>◐ open-weight flag and an openness index, not use tiers</td><td>✗ speed measured on hosted APIs</td><td>◐ listed as a known limitation</td><td>◐ composite index</td><td>✓</td></tr>
+          <tr><th><a href="https://github.com/Andyyyy64/whichllm">whichllm</a></th><td>◐ text (+ vision profile)</td><td>✗ not stated</td><td>✓ memory and bandwidth estimate, calibrated</td><td>◐ picks a quant that fits; loss not stated</td><td>✓ normalized external scores</td><td>✓ daily</td></tr>
+          <tr><th><a href="https://github.com/AlexsJones/llmfit">llmfit</a></th><td>◐ text</td><td>✗ not stated</td><td>✓ hardware detection, community benchmarks</td><td>◐ format selection; loss not stated</td><td>? quality source not stated</td><td>◐ per release</td></tr>
+          <tr><th><a href="https://lmarena.ai/leaderboard">LMArena</a></th><td>◐ text (others not checked)</td><td>◐ open weights listed, no tiers</td><td>✗</td><td>✗</td><td>◐ relative ratings</td><td>✓</td></tr>
+          <tr><th><a href="https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard">Open LLM Leaderboard</a></th><td>◐ text</td><td>?</td><td>✗</td><td>?</td><td>?</td><td>✗ archived</td></tr>
+          <tr><th><a href="https://huggingface.co/spaces/mteb/leaderboard">MTEB / MMTEB</a></th><td>◐ embeddings</td><td>✗</td><td>✗</td><td>✗</td><td>◐ task averages</td><td>✓</td></tr>
+          <tr><th><a href="https://github.com/huggingface/open_asr_leaderboard">Open ASR Leaderboard</a></th><td>◐ speech</td><td>✗ open and closed mixed</td><td>◐ speed on one GPU</td><td>✗</td><td>✗ raw average WER</td><td>✓</td></tr>
+          <tr><th><a href="https://huggingface.co/spaces/Intel/low_bit_open_llm_leaderboard">Intel low-bit leaderboard</a></th><td>◐ text</td><td>✗</td><td>✗</td><td>✓ int4 methods</td><td>✗ raw average</td><td>?</td></tr>
+          <tr class="ours"><th>This atlas</th><td>✓ text, speech, vision, image generation, embeddings, rerankers</td><td>✓ tiers A–E, clause quoted</td><td>✓ edge to workstation tiers; measured on GitHub runners</td><td>✓ per level, incl. 2-bit and ternary</td><td>✓ vs best open model per task</td><td>✓ monthly, versioned</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>
+      Each of these tools does its own job well, and the atlas uses several of them as score sources. What none of
+      them does is combine license tiers, local hardware fit and quantization loss across modalities, which is the
+      question someone deploying a small model has to answer.
+    </p>
+
+    <h2>Coverage by size and modality</h2>
+    <section id="coverage" class="viz-root"></section>
+
+    <h2>Who it is for</h2>
+    <!-- AUTHOR-STORY: a first-hand example of why you needed this (for example choosing models for your own 16 GB Mac) would make this section stronger. -->
+    <ul>
+      <li>Developers shipping on-device or offline features who need a model that fits a memory budget.</li>
+      <li>Teams that need a commercial-friendly license and want to see the trade-off against the best model.</li>
+      <li>Researchers studying how small and quantized models compare with large ones, task by task.</li>
+    </ul>
+
+    <h2>Limits</h2>
+    <ul>
+      <li>Normalized scores depend on which model is the reference and which metrics a task uses; both are published with each snapshot.</li>
+      <li>License tiers are our reading of the license text, classified strictly where it is ambiguous. They are not legal advice.</li>
+      <li>Published benchmark scores can be contaminated or use differing settings; the settings are recorded where known.</li>
+      <li>Measured speed comes from GitHub-hosted runners and a reference Mac; other hardware is estimated and labelled so.</li>
+    </ul>
+  </main>
+  <footer id="footer">
+    License tiers are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="coverage.js"></script>
+  <script>
+    if (window.ATLAS_CONFIG && window.ATLAS_CONFIG.repoUrl) {
+      const a = document.createElement("a"); a.href = window.ATLAS_CONFIG.repoUrl; a.textContent = "Source code";
+      document.getElementById("footer").append(" ", a, ".");
+    }
+  </script>
+</body>
+</html>

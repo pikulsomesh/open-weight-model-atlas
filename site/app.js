@@ -19,8 +19,9 @@
     D: "D: research or non-commercial only",
     E: "E: unclear, not yet audited",
   };
+  const EDGE_MAX = 4e9; // edge / small-model bound (signed off 2026-11-30)
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, q: "", demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -45,11 +46,13 @@
     st.sub = p.get("task") && subs.includes(p.get("task")) ? p.get("task") : st.sub || subs[0];
     if (p.get("lic")) st.lic = new Set(p.get("lic").split(""));
     st.fitsOnly = p.get("fits") === "1";
+    st.showLarge = p.get("large") === "1";
   }
   function writeHash() {
     const p = new URLSearchParams({ task: st.sub });
     if (st.lic.size < 5) p.set("lic", [...st.lic].sort().join(""));
     if (st.fitsOnly) p.set("fits", "1");
+    if (st.showLarge) p.set("large", "1");
     history.replaceState(null, "", "#" + p.toString());
   }
 
@@ -79,6 +82,7 @@
     $("sub-area").onchange = (e) => { st.sub = e.target.value; render(); };
     $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
+    $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("search").oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); render(); };
     $("matrix").onclick = (e) => { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); };
     $("matrix").onkeydown = (e) => { if (e.key === "Enter") { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); } };
@@ -93,6 +97,7 @@
     $("sub-area").value = st.sub;
     $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
     $("fits-only").checked = st.fitsOnly;
+    $("show-large").checked = st.showLarge;
   }
 
   // ---------- matrix ----------
@@ -115,14 +120,17 @@
     let models = [...new Set(cells.map((c) => c.model_id))].map(modelInfo)
       .filter((m) => st.lic.has(m.lic || "E"))
       .filter((m) => !st.q || m.id.toLowerCase().includes(st.q));
+    const nLarge = models.filter((m) => m.params > EDGE_MAX).length;
+    if (!st.showLarge) models = models.filter((m) => !(m.params > EDGE_MAX));
     if (st.fitsOnly) models = models.filter((m) => cells.some((c) => c.model_id === m.id && c.feasibility !== "no"));
     const best = (mid) => Math.max(-1, ...cells.filter((c) => c.model_id === mid && c.norm_score != null).map((c) => c.norm_score));
     models.sort((a, b) => best(b.id) - best(a.id));
     st._cells = cells;
 
+    $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger model${nLarge === 1 ? "" : "s"} (over 4B parameters) hidden; tick "Show larger reference models" to compare.` : "";
     if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; return; }
     const tiers = st.meta.tiers;
-    const head = `<thead><tr><th class="corner">Hardware \\ model</th>${models.map((m) => `<th scope="col">
+    const head = `<thead><tr><th class="corner">Hardware \\ model</th>${models.map((m) => `<th scope="col" class="${m.params > EDGE_MAX ? "large" : ""}">
         <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
         <div class="small muted">${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
         · <span class="lic lic-${esc(m.lic)}" title="${esc((LIC_HELP[m.lic] || "") + (m.rec.license_treatment_note ? " " + m.rec.license_treatment_note : ""))}">${esc(m.lic || "?")}${m.rec.license_treatment_note ? "*" : ""}</span>${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>

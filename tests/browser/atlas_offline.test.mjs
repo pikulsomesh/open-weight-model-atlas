@@ -24,9 +24,12 @@ try {
   const cols = await page.$$eval("#matrix thead th", (t) => t.length - 1);
   if (cols < 2) fail("expected models as columns, got " + cols);
   // License filter removes tier D/E models.
+  await page.check("#show-large");
+  const colsAll = await page.$$eval("#matrix thead th", (t) => t.length - 1);
+  if (!(colsAll > cols)) fail("show-large should add reference columns");
   await page.uncheck('#lic-boxes input[value="D"]');
   const cols2 = await page.$$eval("#matrix thead th", (t) => t.length - 1);
-  if (!(cols2 < cols)) fail("license filter did not remove a column");
+  if (!(cols2 < colsAll)) fail("license filter did not remove a column");
   if (!page.url().includes("lic=")) fail("filters should be kept in the URL");
   // Cell detail.
   await page.click("#matrix td[data-cell]");
