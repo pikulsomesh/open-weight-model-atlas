@@ -286,7 +286,7 @@ def main() -> int:
             if qm_v == "gguf" and qt in ("TQ1_0", "TQ2_0"):
                 qm_v = "ternary"
             vfmt = v["format"]
-            vslug = slug(f"{v['quant_method']}-{qt}")
+            vslug = slug(f"{qm_v}-{qt}")
             vm = memory(vgb)
             vl = l.copy()
             vlic = v.get("variant_license")
