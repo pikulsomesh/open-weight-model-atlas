@@ -95,10 +95,14 @@ class LlamaServer:
         cmd = [find_server(), "-m", str(self.model_path), "-c", str(self.ctx), "-t", str(self.threads),
                "--host", "127.0.0.1", "--port", str(self.port), "--jinja", "-np", "1", *self.extra]
         t0 = time.perf_counter()
-        self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True)
+        # Server logs go to a file: an unread stderr pipe fills after ~64 KB of per-request
+        # logging and then blocks the server (seen as hangs after ~100 requests).
+        self.log_path = Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"llama-server-{self.port}.log"
+        self._log = open(self.log_path, "w")
+        self.proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=self._log, text=True)
         while time.perf_counter() - t0 < timeout:
             if self.proc.poll() is not None:
-                raise RuntimeError(f"llama-server exited: {self.proc.stderr.read()[-2000:]}")
+                raise RuntimeError(f"llama-server exited: {self.log_path.read_text()[-2000:]}")
             try:
                 if requests.get(self.url + "/health", timeout=1).status_code == 200:
                     self.load_s = time.perf_counter() - t0
@@ -150,6 +154,9 @@ class LlamaServer:
             except subprocess.TimeoutExpired:
                 self.proc.kill()
         self.proc = None
+        if getattr(self, "_log", None):
+            self._log.close()
+            self._log = None
 
     def __enter__(self):
         self.start()

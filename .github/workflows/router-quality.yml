@@ -28,8 +28,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - {model: qwen25_1p5b_instruct, task: humaneval}
+        model: [qwen25_1p5b_instruct, qwen25_coder_1p5b, qwen25_math_1p5b, qwen25_7b_instruct]
+        task: [gsm8k, humaneval]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
