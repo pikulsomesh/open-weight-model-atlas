@@ -10,7 +10,6 @@ from pathlib import Path
 
 import yaml
 
-ROUTER = ("julia", "hierarchical")
 
 
 def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
@@ -58,34 +57,44 @@ def main():
 
     # ---- routing
     routing = json.loads((R / "routing.json").read_text()) if (R / "routing.json").exists() else None
+    configs = []
     if routing:
+        meta = routing.get("meta", {})
         md += ["## Routing accuracy", "", f"Machine: {routing['machine'].get('cpu')} ({routing['machine'].get('cpu_count')} vCPU)", "",
-               "| Router | Mode | Set | n | Accuracy (95% CI) | Median ms/decision |", "|---|---|---|---|---|---|"]
+               "*blind*: router sees only the prompt and picks one of 15 sub-areas. *area_known*: modality is given "
+               "(as a front end knows from attachments) and the router picks the sub-area inside it.", "",
+               "| Router | Mode | Setting | Hand-written (n=63) | GSM8K | HumanEval | Median ms/decision |", "|---|---|---|---|---|---|---|"]
         summary["routing"] = {}
         groups = {}
         for d in routing["decisions"]:
-            groups.setdefault((d["backend"], d["mode"], d["task"]), []).append(d)
-        for (b, m, t), ds in sorted(groups.items()):
-            k, n = sum(d["correct"] for d in ds), len(ds)
-            lo, hi = wilson(k, n)
-            md.append(f"| {b} | {m} | {t} | {n} | {k/n:.3f} ({lo:.3f}–{hi:.3f}) | {f(med(d['latency_ms'] for d in ds), 1)} |")
-            summary["routing"][f"{b}/{m}/{t}"] = {"n": n, "acc": k / n, "ci": [lo, hi]}
-        if routing.get("julia"):
-            jm = routing["julia"]
-            md += ["", f"Julia-1 in-process load: {f(jm['load_s'])} s."]
-            if jm.get("format_probe"):
-                md += ["", "Julia-1 prompt-format probe on the hand-written set (the best row is used above; "
-                       "the GSM8K/HumanEval rows were not used to pick it):", "",
-                       "| Option wording | Instruction | Mode | Accuracy |", "|---|---|---|---|"]
-                md += [f"| {p['style']} | {p['instruction']} | {p['mode']} | {p['acc']:.3f} |" for p in jm["format_probe"]]
-                summary["julia_format"] = jm.get("chosen_format")
-        # confusion for the main router on the hand-written set
-        conf = {}
-        for d in routing["decisions"]:
-            if (d["backend"], d["mode"]) == ROUTER and d["task"] == "prompts" and not d["correct"]:
-                conf.setdefault(f"{d['label']} → {d['sub_area']}", []).append(d["id"])
-        if conf:
-            md += ["", "Misroutes on the hand-written set (Julia-1, hierarchical):", ""]
+            groups.setdefault((d["backend"], d["mode"], d["setting"]), []).append(d)
+        for key, ds in sorted(groups.items()):
+            cells = []
+            for t in ("prompts", "gsm8k", "humaneval"):
+                sub = [d for d in ds if d["task"] == t]
+                k, n = sum(d["correct"] for d in sub), len(sub)
+                lo, hi = wilson(k, n)
+                cells.append(f"{k/n:.2f} ({lo:.2f}–{hi:.2f})" if n else "n/a")
+                summary["routing"]["/".join(key) + "/" + t] = {"n": n, "acc": k / n if n else None, "ci": [lo, hi]}
+            md.append(f"| {' | '.join(key)} | {' | '.join(cells)} | {f(med(d['latency_ms'] for d in ds), 1)} |")
+            configs.append(key)
+        loads = {k: v for k, v in meta.items() if k.endswith("load_s")}
+        if loads:
+            md += ["", "Router load times (s): " + ", ".join(f"{k.removesuffix('_load_s')} {v:.2f}" for k, v in loads.items()) + "."]
+        if meta.get("format_probe"):
+            md += ["", "Julia-1 prompt-format probe on the hand-written set, blind (best row is used for all Julia-1 rows; "
+                   "GSM8K/HumanEval were not used to pick it):", "",
+                   "| Option wording | Instruction | Mode | Accuracy |", "|---|---|---|---|"]
+            md += [f"| {p['style']} | {p['instruction']} | {p['mode']} | {p['acc']:.3f} |" for p in meta["format_probe"]]
+            summary["julia_format"] = meta.get("chosen_format")
+        jul = [k for k in configs if k[0] == "julia" and k[2] == "blind"]
+        if jul:
+            best = max(jul, key=lambda k: sum(d["correct"] for d in groups[k] if d["task"] == "prompts"))
+            conf = {}
+            for d in groups[best]:
+                if d["task"] == "prompts" and not d["correct"]:
+                    conf.setdefault(f"{d['label']} → {d['sub_area']}", []).append(d["id"])
+            md += ["", f"Misroutes on the hand-written set ({'/'.join(best)}):", ""]
             md += [f"- {k}: {', '.join(v)}" for k, v in sorted(conf.items())]
         md.append("")
 
@@ -108,9 +117,6 @@ def main():
         tasks = sorted({t for _, t in qual})
         correct = {(m, t): {i["id"]: int(i["correct"]) for i in j["items"]} for (m, t), j in qual.items()}
         ids = {t: sorted(set.intersection(*[set(correct[(m, tt)]) for (m, tt) in correct if tt == t])) for t in tasks}
-        dec = {}
-        if routing:
-            dec = {d["id"]: d["sub_area"] for d in routing["decisions"] if (d["backend"], d["mode"]) == ROUTER}
         label_of = {"gsm8k": "text.reasoning", "humaneval": "text.coding"}
 
         def system(pick):
@@ -127,8 +133,10 @@ def main():
             "generalist 1.5B (same size)": system(lambda t, i: cat["baselines"]["generalist_small"]),
             "generalist 7B (always loaded)": system(lambda t, i: cat["baselines"]["generalist_large"]),
         }
-        if dec:
-            systems["Julia-1-routed specialists (1.5B each)"] = system(lambda t, i: first(dec.get(i, "")))
+        for key in configs:
+            dec = {d["id"]: d["sub_area"] for d in routing["decisions"]
+                   if (d["backend"], d["mode"], d["setting"]) == key}
+            systems[f"{'/'.join(key)}-routed specialists"] = system(lambda t, i, dec=dec: first(dec.get(i, "")))
         n = len(next(iter(systems.values())))
         md += ["## System comparison on the mixed set (GSM8K + HumanEval items pooled)", "",
                f"n = {n} items. Routed systems use the first model in the sub-area's chain; a prompt routed to a sub-area "

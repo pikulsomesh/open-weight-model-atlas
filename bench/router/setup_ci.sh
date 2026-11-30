@@ -37,6 +37,7 @@ for what in "$@"; do
       python -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
       python -c "from huggingface_hub import snapshot_download; snapshot_download('SupersonicLabs/Julia-1', local_dir='$RUNNER_TEMP/Julia-1')"
       python -m pip install --quiet -e "$RUNNER_TEMP/Julia-1"
+      python -m pip install --quiet sentence-transformers
       echo "JULIA_MODEL_DIR=$RUNNER_TEMP/Julia-1" >> "$GITHUB_ENV"
       python -c "import torch, transformers; print('torch', torch.__version__, 'transformers', transformers.__version__)" | tee -a "$GITHUB_STEP_SUMMARY"
       ;;

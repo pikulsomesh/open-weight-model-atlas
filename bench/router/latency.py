@@ -122,7 +122,7 @@ def main():
             runs.append(one_shot(paths[k], cat["context_tokens"], cold=True))
             runs.append(one_shot(paths[k], cat["context_tokens"], cold=False))
         res["models"][k] = {"gguf": paths[k].name, "file_gb": sum(p.stat().st_size for p in paths[k].parent.glob(
-            paths[k].name.split("-00001-of-")[0] + "*.gguf")) / 1e9, "runs": runs}
+            paths[k].name.removesuffix(".gguf").split("-00001-of-")[0] + "*.gguf")) / 1e9, "runs": runs}
         print(k, "cold load median", statistics.median(r["load_s"] for r in runs if r["cold"]), flush=True)
 
     if not args.no_julia:

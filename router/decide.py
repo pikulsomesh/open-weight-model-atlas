@@ -83,16 +83,85 @@ class KeywordRouter:
     def __init__(self, tree: dict[str, Area]):
         self.tree = tree
 
-    def decide(self, prompt: str, mode: str = "flat") -> Decision:
+    def decide(self, prompt: str, mode: str = "flat", area: str | None = None) -> Decision:
         t0 = time.perf_counter()
-        sub = "text.chat"
+        allowed = set(self.tree[area].sub_areas) if area else None
+        sub = next(iter(allowed)) if allowed and "text.chat" not in allowed else "text.chat"
         for sid, pat in self.RULES:
+            if allowed and sid not in allowed:
+                continue
             if re.search(pat, prompt, re.I):
                 sub = sid
                 break
         area = sub.split(".")[0]
         area = {"imagegen": "image_generation"}.get(area, area)
         return Decision(area, sub, 1.0, None, self.name, mode, (time.perf_counter() - t0) * 1e3, {})
+
+
+class EmbedRouter:
+    """Zero-shot nearest-description router with a small sentence-embedding model
+    (the pattern used by semantic-router style libraries). Baseline for Julia-1."""
+    name = "embed"
+
+    def __init__(self, tree: dict[str, Area], model: str = "sentence-transformers/all-MiniLM-L6-v2"):
+        from sentence_transformers import SentenceTransformer
+
+        self.tree = tree
+        t0 = time.perf_counter()
+        self.model = SentenceTransformer(model, device="cpu")
+        self.load_s = time.perf_counter() - t0
+        self.ids = [s.id for a in tree.values() for s in a.sub_areas.values()]
+        self.mat = self.model.encode([REQUEST_TEXT.get(i, i) for i in self.ids], normalize_embeddings=True)
+
+    def decide(self, prompt: str, mode: str = "flat", area: str | None = None) -> Decision:
+        t0 = time.perf_counter()
+        v = self.model.encode([prompt[:MAX_STATE_CHARS]], normalize_embeddings=True)[0]
+        sims = self.mat @ v
+        if area:
+            sims = sims.copy()
+            for j, sid in enumerate(self.ids):
+                if sid not in self.tree[area].sub_areas:
+                    sims[j] = -1e9
+        i = int(sims.argmax())
+        sub = self.ids[i]
+        area = next(a.id for a in self.tree.values() if sub in a.sub_areas)
+        return Decision(area, sub, float(sims[i]), None, self.name, mode, (time.perf_counter() - t0) * 1e3,
+                        {"task": dict(zip(self.ids, map(float, sims)))})
+
+
+class LlmRouter:
+    """A small generative LLM as router: llama.cpp with a grammar that only allows one label.
+    Kept resident (it is the always-on component), so only the decision cost is per request."""
+    name = "llm"
+
+    def __init__(self, tree: dict[str, Area], model_path, threads: int | None = None):
+        from .serve import LlamaServer
+
+        self.tree = tree
+        self.ids = [s.id for a in tree.values() for s in a.sub_areas.values()]
+        self.srv = LlamaServer(model_path, ctx=4096, threads=threads)
+        self.load_s = self.srv.start()
+
+    def decide(self, prompt: str, mode: str = "flat", area: str | None = None) -> Decision:
+        import requests
+
+        t0 = time.perf_counter()
+        ids = [i for i in self.ids if not area or i in self.tree[area].sub_areas]
+        menu = "\n".join(f"{i}: {REQUEST_TEXT.get(i, i)}" for i in ids)
+        grammar = "root ::= " + " | ".join(f'"{i}"' for i in ids)
+        msg = (f"Classify the user request into exactly one category.\n\nCategories:\n{menu}\n\n"
+               f"User request:\n\"\"\"\n{prompt[:MAX_STATE_CHARS]}\n\"\"\"\n\nCategory:")
+        r = requests.post(self.srv.url + "/v1/chat/completions", timeout=120, json={
+            "messages": [{"role": "user", "content": msg}], "max_tokens": 16, "temperature": 0,
+            "grammar": grammar}).json()
+        sub = r["choices"][0]["message"]["content"].strip()
+        if sub not in ids:
+            sub = ids[0]
+        a = next(x.id for x in self.tree.values() if sub in x.sub_areas)
+        return Decision(a, sub, 1.0, None, self.name, mode, (time.perf_counter() - t0) * 1e3, {})
+
+    def close(self):
+        self.srv.stop()
 
 
 class JuliaRouter:
@@ -119,11 +188,28 @@ class JuliaRouter:
     def _ask(self, prompt: str, questions: dict) -> dict:
         return self.engine.predict(state=prompt[:MAX_STATE_CHARS], questions=questions)["answers"]
 
-    def decide(self, prompt: str, mode: str = "hierarchical") -> Decision:
+    def decide(self, prompt: str, mode: str = "hierarchical", area: str | None = None) -> Decision:
+        """area: modality already known from the request (e.g. no attachment -> text). When given,
+        only the sub-area question is asked, inside that area."""
         t0 = time.perf_counter()
         difficulty_q = {"type": "score", "instructions": "How difficult is this request to answer well?",
                         "criteria": DIFFICULTY_RUBRIC}
-        if mode == "flat":
+        if mode == "noul":
+            # One yes/no question per sub-area, scored independently; take the most likely "yes".
+            subs = [s for a in self.tree.values() for s in a.sub_areas.values() if not area or a.id == area]
+            qs = {s.id: {"type": "noul", "instructions": f"Is this request asking for: {self._sub_text(s)}?"} for s in subs}
+            qs["difficulty"] = difficulty_q
+            ans = self._ask(prompt, qs)
+            def p_yes(a):
+                p = a.get("probability", a.get("probabilities"))
+                if isinstance(p, dict):
+                    p = p.get("true", p.get(True, max(p.values())))
+                return float(p)
+            yes = {s.id: p_yes(ans[s.id]) for s in subs}
+            sub = max(yes, key=yes.get)
+            area = next(a.id for a in self.tree.values() if sub in a.sub_areas)
+            probs, conf = {"task": yes}, yes[sub]
+        elif mode == "flat" and not area:
             crit = {s.id: self._sub_text(s) for a in self.tree.values() for s in a.sub_areas.values()}
             ans = self._ask(prompt, {
                 "task": {"type": "choice", "instructions": self.instruction,
@@ -134,9 +220,12 @@ class JuliaRouter:
             probs = {"task": ans["task"]["probabilities"]}
             conf = ans["task"].get("max_probability", max(probs["task"].values()))
         else:
-            a_ans = self._ask(prompt, {"area": {
-                "type": "choice", "instructions": self.instruction,
-                "criteria": {a.id: self._area_text(a) for a in self.tree.values()}}})["area"]
+            if area:
+                a_ans = {"choice": area, "probabilities": {area: 1.0}}
+            else:
+                a_ans = self._ask(prompt, {"area": {
+                    "type": "choice", "instructions": self.instruction,
+                    "criteria": {a.id: self._area_text(a) for a in self.tree.values()}}})["area"]
             area = a_ans["choice"]
             subs = self.tree[area].sub_areas
             questions = {"difficulty": difficulty_q}
