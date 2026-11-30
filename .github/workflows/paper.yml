@@ -9,8 +9,6 @@ on:
   push:
     branches: ["claude/**"]
     paths: ["paper/**", ".github/workflows/paper.yml"]
-  pull_request:
-    paths: ["paper/**", ".github/workflows/paper.yml"]
   workflow_dispatch:
     inputs:
       atlas:
