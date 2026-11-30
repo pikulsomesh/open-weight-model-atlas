@@ -1,66 +1,94 @@
 # 04 · Compute tiers
 
-**Status:** DRAFT v0.1.0 (2026-11-30), not frozen. Machine-readable twin: [`config/compute_tiers.yaml`](../../config/compute_tiers.yaml).
+**Status:** v0.2.0, signed off by the owner 2026-11-30. The definitions are frozen, and later changes go through the changelog below. Hardware numbers marked UNVERIFIED or TO_MEASURE still need a source or a run. Machine-readable twin: [`config/compute_tiers.yaml`](../../config/compute_tiers.yaml).
 
-## Purpose
+## The matrix these tiers feed
 
-A compute tier is a named hardware class a reader can recognise ("I have a 16 GB MacBook"). For each record × tier the atlas shows (a) whether it fits in memory and (b) speed, MEASURED where we or the community ran it and ESTIMATED otherwise.
+For every sub-area the atlas shows a **compute × model matrix**:
+
+- **Rows = compute tiers**, each with its full spec (CPU cores, RAM, GPU and VRAM, unified or not, memory bandwidth) and the **reference machine** its MEASURED numbers came from.
+- **Columns = models.**
+- **Each cell** answers: *can this model run on this hardware, which variant should I use, how good is it there, how fast is it, and how do I run it?* It shows feasibility (fits / tight / no), the chosen variant's quantization (bf16, 8-bit, 4-bit, … down to binary or ternary), its normalized score against both the overall and the commercial (A+B) frontier, speed with evidence level, and a run recipe.
+
+Cells are chosen **per tier**, because the best option changes with the hardware. A full-precision model on an 80 GB GPU can beat the same model's 2-bit quant on a 16 GB laptop, and the matrix should show both.
+
+### Cell rule
+
+For model *M*, sub-area *S* and tier *T*:
+
+1. Candidates are *M*'s variants with `compute_fit[T]` = `fits` or `tight`.
+2. Pick the one with the highest `norm_score[S]`. Break ties by stronger evidence level, then higher speed on *T*, then more bits.
+3. If no variant fits, the cell is `no` (shown hatched). If fit can't be determined, it is `unknown`.
+4. Every other feasible variant is listed in `alternatives`, so a reader can pick a faster or smaller option.
+5. `run` comes from `run_recipes` (tier class × format) in the YAML.
 
 ## Status labels for numbers
 
-Hardware numbers in this draft are **not yet verified**. Each carries one of:
-
-- **UNVERIFIED**: vendor figure, source page cited, not yet re-read against it. Must be confirmed with an access date before freeze.
+- **UNVERIFIED**: vendor figure, source page cited, not yet re-read against it. It must be confirmed, with an access date, before v1.
 - **DERIVED**: arithmetic from stated inputs (formula shown).
-- **ASSUMPTION**: our modelling choice; needs sign-off and is reported in the paper.
+- **ASSUMPTION**: our modelling choice; reported in the paper.
 - **TO_MEASURE**: measured in Phase 5; null until then.
 
-## Tiers
+## Tiers (matrix rows)
 
-| Tier id | Tier | Memory | Representative hardware | Peak bandwidth (GB/s) | Status | Measured in v1? |
-|---|---|---|---|---|---|---|
-| `cpu_4c_16g` | 4-core CPU | 16 GB RAM | GitHub-hosted standard Linux runner (public repos) | — (to measure) | TO_MEASURE | Yes (GitHub-hosted runner) |
-| `cpu_16c_32g` | 8–16-core CPU | 32 GB RAM | Desktop, dual-channel DDR5-5600 | 89.6 | DERIVED (2 × 8 B × 5600 MT/s) | No |
-| `apple_16g` | Apple Silicon | 16 GB unified | M4 (base) | 120 | UNVERIFIED | Small data point (arm64 macOS runner, specs to verify) |
-| `apple_32g` | Apple Silicon | 32 GB unified | M4 Pro | 273 | UNVERIFIED ([Apple newsroom](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | No |
-| `apple_64g` | Apple Silicon | 64 GB unified | M4 Max (64 GB configuration) | 546 | UNVERIFIED ([Apple newsroom](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | No |
-| `gpu_8g` | Consumer GPU | 8 GB VRAM | RTX 4060 | 272 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/)) | No |
-| `gpu_16g` | Consumer GPU | 16 GB VRAM | RTX 4060 Ti 16GB | 288 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/)) | No |
-| `gpu_24g` | Consumer GPU | 24 GB VRAM | RTX 4090 | 1008 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)) | No |
-| `dc_80g` | Datacenter GPU | 80 GB HBM | H100 SXM 80GB | 3350 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/data-center/h100/)) | No |
-| `node_8x80g` | 8-GPU node | 8 × 80 GB | 8 × H100 SXM, NVLink | 26,800 aggregate | DERIVED (8 × per-GPU) | No |
+| Tier id | CPU cores | RAM | GPU / VRAM | Unified | Representative hardware | Peak bandwidth (GB/s) | Status | Reference machine (MEASURED) |
+|---|---|---|---|---|---|---|---|---|
+| `cpu_4c_16g` | 4 | 16 GB | — | no | GitHub-hosted Linux runner | — | TO_MEASURE | `gh_ubuntu_x64_4c` |
+| `cpu_16c_32g` | 8–16 | 32 GB | — | no | Desktop, dual-channel DDR5-5600 | 89.6 | DERIVED (2 × 8 B × 5600 MT/s) | community |
+| `apple_16g` | 8 | 16 GB | Apple M2 GPU | yes | **Mac mini, Apple M2, 16 GB** | 100 | UNVERIFIED | `maintainer_mac_mini_m2_16g` |
+| `apple_32g` | — | 32 GB | Apple GPU | yes | M4 Pro | 273 | UNVERIFIED ([Apple](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | community |
+| `apple_64g` | — | 64 GB | Apple GPU | yes | M4 Max (64 GB configuration) | 546 | UNVERIFIED ([Apple](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | community |
+| `gpu_8g` | — | — | RTX 4060, 8 GB | no | RTX 4060 | 272 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/)) | community |
+| `gpu_16g` | — | — | RTX 4060 Ti, 16 GB | no | RTX 4060 Ti 16GB | 288 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/)) | community |
+| `gpu_24g` | — | — | RTX 4090, 24 GB | no | RTX 4090 | 1008 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)) | community |
+| `dc_80g` | — | — | H100 SXM, 80 GB | no | H100 SXM 80GB | 3350 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/data-center/h100/)) | community |
+| `node_8x80g` | — | — | 8 × H100 SXM, 640 GB | no | 8 × H100 SXM, NVLink | 26,800 aggregate | DERIVED (8 × per-GPU) | community |
 
-Runner spec claim ("4 vCPU, 16 GB RAM, ~14 GB SSD for public repos") is UNVERIFIED; source to check: [GitHub-hosted runners reference](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). The bench job also logs `lscpu` and free disk on every run.
+The `apple_16g` row uses the maintainer's M2 Mac mini, so that tier can carry MEASURED numbers from a real machine. A newer base M4 has more bandwidth (120 GB/s, UNVERIFIED), which makes M2 a conservative row. At 4-bit, 7B-class models are expected to fit in 16 GB, and the matrix will show this for each model.
 
-**Why the CPU-tier bandwidth is not filled in:** cloud VMs don't publish memory channel count or DIMM speed, and a laptop-style figure (dual-channel DDR4-3200 = 51.2 GB/s, DERIVED) may be far off. We measure it with a STREAM-style triad in the bench job rather than assume.
+## Reference machines
+
+| Machine id | What | CPU | RAM | Accelerator | Spec status |
+|---|---|---|---|---|---|
+| `gh_ubuntu_x64_4c` | GitHub-hosted standard Linux runner (public repo) | x86-64, 4 vCPU (model logged per run) | 16 GB | — | UNVERIFIED ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
+| `gh_macos_arm64` | GitHub-hosted arm64 macOS runner | Apple Silicon (to confirm) | to confirm | Apple GPU | UNVERIFIED |
+| `maintainer_mac_mini_m2_16g` | Maintainer's Mac mini | Apple M2, 8-core (4P + 4E) | 16 GB unified | M2 10-core GPU | UNVERIFIED (confirm with `system_profiler`) |
+
+Every MEASURED speed entry names its `machine_id` and logs the actual CPU model, core count, OS and backend version. Community submissions add their own machines.
+
+**Why the CPU-tier bandwidth is not filled in:** cloud VMs don't publish memory channel count or DIMM speed. The bench job measures it with a STREAM-style triad instead. A laptop-style figure (dual-channel DDR4-3200 = 51.2 GB/s, DERIVED) is kept for comparison only.
 
 ## Memory fit
 
-- `usable_mem_gb` = memory available to the model. CPU: RAM minus an OS/runtime reserve. Apple: macOS limits how much unified memory the GPU can wire by default (the exact default is UNVERIFIED and must be sourced). GPU: VRAM minus driver/context overhead. **All reserves are ASSUMPTIONS still to be set** (open question 1).
+- `usable_mem_gb` = memory available to the model. CPU: RAM minus an OS/runtime reserve. Apple: macOS limits how much unified memory the GPU can wire by default (the exact default is UNVERIFIED and must be sourced). GPU: VRAM minus driver/context overhead. The reserves are set as ASSUMPTIONS in Phase 3 and calibrated on the reference machines.
 - Fit verdict (ASSUMPTION): **fits** if `min_mem_gb ≤ 0.9 × usable_mem_gb`; **tight** if `≤ usable_mem_gb`; **no** otherwise. No CPU/GPU offloading in v1.
 - `min_mem_gb` is defined at 4k context for text (see `02_schema.md`); long-context use needs more.
 
+## How to run (run recipes)
+
+`run_recipes` in the YAML map (tier class × format) to a backend and a command template, e.g. GGUF on CPU → llama.cpp; MLX on Apple → mlx-lm; GGUF on Apple → llama.cpp (Metal); safetensors on datacenter GPUs → vLLM. Ternary/binary variants run through llama.cpp's ternary types or bitnet.cpp where the model supports it (support per model UNVERIFIED). Templates are illustrative; exact flags and pinned versions come with the Phase 5 protocol.
+
 ## Speed estimation (ESTIMATED rows)
 
-For batch-1 LLM decoding, which is memory-bandwidth-bound:
+For batch-1 LLM decoding, which is limited by memory bandwidth:
 
 ```
 gen_tok_s ≈ bandwidth_gbps × efficiency[backend] / (params_active × bits_per_weight / 8 / 1e9)
 ```
 
-- `efficiency[backend]` is **null until calibrated** against MEASURED runs (Phase 5) or cited published measurements; `estimate_speed.py` emits no estimate while it is null. No fudge factor is guessed.
-- Prompt processing (`pp_tok_s`) is compute-bound and is not estimated from bandwidth; it is MEASURED or PUBLISHED only.
-- For the 8-GPU node, add a tensor-parallel scaling factor (TO_MEASURE / literature).
-- ASR, TTS and image generation use PUBLISHED RTF / per-step timings or MEASURED runs; no bandwidth model.
-- The paper reports estimated-vs-measured error on the 4-core tier (calibration plot).
+- `efficiency[backend]` stays **null until calibrated** against MEASURED runs on the reference machines (Phase 5) or cited published measurements. `estimate_speed.py` emits no estimate while it is null. No fudge factor is guessed.
+- Prompt processing (`pp_tok_s`) is limited by compute, not bandwidth, so it is not estimated from bandwidth. It is MEASURED or PUBLISHED only.
+- For the 8-GPU node, a tensor-parallel scaling factor is added (TO_MEASURE / literature).
+- ASR, TTS and image generation use PUBLISHED RTF or per-step timings, or MEASURED runs. There is no bandwidth model for them.
+- The paper reports estimated-vs-measured error on the 4-core and M2 tiers.
 
-## Open questions for sign-off
+## Still open (numbers, not definitions)
 
-1. **OS/driver reserves** for `usable_mem_gb` per class (and a source for the macOS GPU wired-memory default).
-2. **Representative chip choice.** Bandwidth varies a lot inside one memory size: older Apple base chips are lower than M4; 16 GB consumer GPUs range from ~288 to well above (e.g. newer cards). Options: newest common part (as drafted), most common part (needs a source such as the Steam Hardware Survey), or show a min–max band.
-3. **AMD / Intel GPUs and Strix-Halo-class unified-memory PCs** are not represented. Add a tier or leave for community data?
-4. **Is a 4-bit 70B on `gpu_24g` "no"?** Yes under the no-offload rule. Offloading would change the story for many readers; v1.1?
+1. OS/driver memory reserves per class, and a source for the macOS GPU wired-memory default.
+2. Representative chips for the community tiers. As drafted they are the newest common part; a min–max band could be shown instead.
+3. AMD/Intel GPUs and unified-memory PCs are left to community data in v1.
 
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft. All vendor figures UNVERIFIED.
+- 2026-11-30 · v0.2.0 · Owner sign-off. Tiers are now the rows of a per-sub-area compute × model matrix, with a cell rule (best feasible variant per tier). Added per-tier specs (cores, RAM, VRAM, unified memory), reference machines (incl. the maintainer's M2 Mac mini, which now represents `apple_16g`), and run recipes. Binary/ternary variants supported.

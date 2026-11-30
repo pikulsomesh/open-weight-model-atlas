@@ -1,4 +1,8 @@
-# Compute tiers. DRAFT v0.1.0, not frozen. See docs/project-knowledge/04_compute_tiers.md.
+# Compute tiers. v0.2.0, signed off 2026-11-30 (definitions frozen; numbers marked
+# UNVERIFIED/TO_MEASURE still need sources or runs). See docs/project-knowledge/04_compute_tiers.md.
+#
+# These tiers are the ROWS of the atlas matrix (one matrix per sub-area: rows =
+# compute tiers, columns = models, cell = best feasible variant on that tier).
 #
 # Every number carries a status:
 #   UNVERIFIED  = vendor figure recalled from the cited spec page, not yet re-read
@@ -11,8 +15,8 @@
 # estimate_speed.py multiplies it by a per-backend efficiency factor (null until
 # calibrated against MEASURED runs, Phase 5) and divides by bytes read per token.
 
-version: 0.1.0
-status: draft
+version: 0.2.0
+status: signed_off
 
 fit_rule:
   # ASSUMPTION: fits if min_mem_gb <= fits_fraction * usable_mem_gb;
@@ -29,11 +33,73 @@ backend_efficiency:
   llama_cpp_cuda: {value: null, status: TO_MEASURE}
   vllm_cuda: {value: null, status: TO_MEASURE}
 
+# Concrete machines that MEASURED rows come from. speed entries reference these by
+# machine_id so the site can show exactly what a number was measured on.
+reference_machines:
+  - id: gh_ubuntu_x64_4c
+    name: GitHub-hosted standard Linux runner (public repo)
+    tier: cpu_4c_16g
+    kind: ci_runner
+    cpu: "x86-64, 4 vCPU (model varies per run; logged by lscpu)"
+    cpu_cores: 4
+    ram_gb: 16
+    accelerator: null
+    os: Ubuntu (runner image)
+    spec_status: UNVERIFIED
+    spec_source: "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  - id: gh_macos_arm64
+    name: GitHub-hosted arm64 macOS runner (public repo)
+    tier: null  # small Apple Silicon data point; specs below the apple_16g tier, to confirm
+    kind: ci_runner
+    cpu: Apple Silicon (chip and core count to confirm)
+    cpu_cores: null
+    ram_gb: null
+    accelerator: Apple GPU (shared memory)
+    os: macOS (runner image)
+    spec_status: UNVERIFIED
+    spec_source: "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
+  - id: maintainer_mac_mini_m2_16g
+    name: Maintainer's Mac mini (Apple M2, 16 GB)
+    tier: apple_16g
+    kind: maintainer
+    cpu: "Apple M2, 8-core CPU (4 performance + 4 efficiency)"
+    cpu_cores: 8
+    ram_gb: 16
+    accelerator: "Apple M2 10-core GPU, unified memory"
+    os: macOS
+    spec_status: UNVERIFIED
+    spec_source: "Apple Mac mini (2023) tech specs page (URL to add); confirm with system_profiler on the machine"
+    notes: Runs the bench harness by hand; results tagged MEASURED, measured_by project.
+
+# How to run a variant on a tier class. Commands are illustrative templates; exact
+# flags and pinned versions are fixed in the Phase 5 protocol.
+run_recipes:
+  - {tier_class: cpu, format: gguf, backend: llama.cpp (CPU), command: "llama-cli -m <file.gguf> -t <cores> -c 4096"}
+  - {tier_class: cpu, format: gguf, quant_method: ternary, backend: "llama.cpp ternary types or bitnet.cpp (support per model UNVERIFIED)", command: null}
+  - {tier_class: apple, format: mlx, backend: mlx-lm, command: "mlx_lm.generate --model <repo> --prompt <text>"}
+  - {tier_class: apple, format: gguf, backend: llama.cpp (Metal), command: "llama-cli -m <file.gguf> -ngl 99 -c 4096"}
+  - {tier_class: gpu, format: gguf, backend: llama.cpp (CUDA), command: "llama-cli -m <file.gguf> -ngl 99 -c 4096"}
+  - {tier_class: gpu, format: safetensors, backend: vLLM, command: "vllm serve <repo>"}
+  - {tier_class: gpu_node, format: safetensors, backend: vLLM (tensor parallel), command: "vllm serve <repo> --tensor-parallel-size 8"}
+  # Speech and image generation recipes (whisper.cpp, faster-whisper, diffusers) are added with the Phase 5 protocol.
+
+# Cell rule: which variant fills matrix cell (model, tier). See 04_compute_tiers.md.
+cell_selection:
+  feasible_fit: [fits, tight]
+  order: [norm_score_desc, evidence_level_desc, speed_desc, quant_bits_desc]
+  status: signed_off
+
 tiers:
   - id: cpu_4c_16g
     name: 4-core CPU, 16 GB RAM
     class: cpu
     v1_measured: true
+    cpu_cores: 4
+    ram_gb: 16
+    accelerator: null
+    vram_gb: null
+    unified_memory: false
+    reference_machines: [gh_ubuntu_x64_4c]
     memory_gb: 16
     usable_mem_gb: {value: null, status: ASSUMPTION, note: "RAM minus OS/runtime reserve; reserve size to decide (open question)."}
     representative: GitHub-hosted standard Linux runner for public repos
@@ -51,6 +117,12 @@ tiers:
     name: 8-16-core CPU, 32 GB RAM
     class: cpu
     v1_measured: false
+    cpu_cores: {min: 8, max: 16}
+    ram_gb: 32
+    accelerator: null
+    vram_gb: null
+    unified_memory: false
+    reference_machines: []
     memory_gb: 32
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: Desktop with dual-channel DDR5-5600
@@ -60,15 +132,27 @@ tiers:
     name: Apple Silicon, 16 GB unified memory
     class: apple
     v1_measured: true
+    cpu_cores: 8
+    ram_gb: 16
+    accelerator: Apple integrated GPU
+    vram_gb: null
+    unified_memory: true
+    reference_machines: [maintainer_mac_mini_m2_16g]
     memory_gb: 16
     usable_mem_gb: {value: null, status: ASSUMPTION, note: "macOS caps GPU-wired memory below total RAM by default; the cap is UNVERIFIED and must be sourced."}
-    representative: Apple M4 (base)
-    bandwidth_gbps: {value: 120, status: UNVERIFIED, source: "Apple M4 product/newsroom page (URL to add)", note: "Earlier base chips are lower; bandwidth depends on chip, not RAM size."}
+    representative: Apple M2 Mac mini, 16 GB (maintainer-owned, so MEASURED rows are possible)
+    bandwidth_gbps: {value: 100, status: UNVERIFIED, source: "Apple M2 announcement / Mac mini (2023) tech specs (URL to add)", note: "Bandwidth depends on chip, not RAM size. A newer base M4 is higher (120 GB/s, UNVERIFIED), so M2 is a conservative row."}
 
   - id: apple_32g
     name: Apple Silicon, 32 GB unified memory
     class: apple
     v1_measured: false
+    cpu_cores: null
+    ram_gb: 32
+    accelerator: Apple integrated GPU
+    vram_gb: null
+    unified_memory: true
+    reference_machines: []
     memory_gb: 32
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: Apple M4 Pro
@@ -78,6 +162,12 @@ tiers:
     name: Apple Silicon, 64 GB unified memory
     class: apple
     v1_measured: false
+    cpu_cores: null
+    ram_gb: 64
+    accelerator: Apple integrated GPU
+    vram_gb: null
+    unified_memory: true
+    reference_machines: []
     memory_gb: 64
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: Apple M4 Max (configuration offering 64 GB)
@@ -87,6 +177,12 @@ tiers:
     name: Consumer GPU, 8 GB VRAM
     class: gpu
     v1_measured: false
+    cpu_cores: null
+    ram_gb: null
+    accelerator: NVIDIA GeForce RTX 4060
+    vram_gb: 8
+    unified_memory: false
+    reference_machines: []
     memory_gb: 8
     usable_mem_gb: {value: null, status: ASSUMPTION, note: "VRAM minus driver/context overhead."}
     representative: NVIDIA GeForce RTX 4060
@@ -96,6 +192,12 @@ tiers:
     name: Consumer GPU, 16 GB VRAM
     class: gpu
     v1_measured: false
+    cpu_cores: null
+    ram_gb: null
+    accelerator: NVIDIA GeForce RTX 4060 Ti 16GB
+    vram_gb: 16
+    unified_memory: false
+    reference_machines: []
     memory_gb: 16
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: NVIDIA GeForce RTX 4060 Ti 16GB
@@ -105,6 +207,12 @@ tiers:
     name: Consumer GPU, 24 GB VRAM
     class: gpu
     v1_measured: false
+    cpu_cores: null
+    ram_gb: null
+    accelerator: NVIDIA GeForce RTX 4090
+    vram_gb: 24
+    unified_memory: false
+    reference_machines: []
     memory_gb: 24
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: NVIDIA GeForce RTX 4090
@@ -114,6 +222,12 @@ tiers:
     name: Datacenter GPU, 80 GB
     class: gpu
     v1_measured: false
+    cpu_cores: null
+    ram_gb: null
+    accelerator: NVIDIA H100 SXM 80GB
+    vram_gb: 80
+    unified_memory: false
+    reference_machines: []
     memory_gb: 80
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: NVIDIA H100 SXM 80GB
@@ -123,6 +237,12 @@ tiers:
     name: 8-GPU node (8 x 80 GB)
     class: gpu_node
     v1_measured: false
+    cpu_cores: null
+    ram_gb: null
+    accelerator: 8 x NVIDIA H100 SXM 80GB, NVLink
+    vram_gb: 640
+    unified_memory: false
+    reference_machines: []
     memory_gb: 640
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: 8 x NVIDIA H100 SXM 80GB with NVLink

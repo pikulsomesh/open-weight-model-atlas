@@ -1,6 +1,6 @@
 # 01 · Taxonomy of task areas
 
-**Status:** DRAFT v0.1.0 (2026-11-30), not frozen. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
+**Status:** v0.2.0, signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
 
 ## Purpose
 
@@ -31,9 +31,9 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | **Chat and instruction following**<br>`text.chat` | v1 | General-purpose assistant dialogue and instruction following in natural language. *Include:* Instruction-tuned or chat-tuned text-generation models. Base (non-instruct) checkpoints are separate records and are not scored here. | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | [LMArena text leaderboard](https://lmarena.ai/leaderboard)<br>[Open LLM Leaderboard v2 (archived](https://huggingface.co/datasets/open-llm-leaderboard/contents) | no |
 | **Reasoning (math and science)**<br>`text.reasoning` | v1 | Multi-step quantitative and scientific problem solving. *Include:* Text-generation models with published results on at least one primary metric. | `text-generation` | GPQA Diamond accuracy (↑)<br>AIME (most recent year available) accuracy (↑) | Model cards / technical reports (PUBLISHED)<br>[Artificial Analysis Data API](https://artificialanalysis.ai/documentation)<br>[Epoch AI benchmarking data](https://epoch.ai/data) | no |
 | **Coding**<br>`text.coding` | v1 | Code generation and repository-level software engineering. *Include:* Text-generation models (general or code-specialized) with results on a primary metric. | `text-generation` | LiveCodeBench pass@1 (↑)<br>SWE-bench Verified resolved rate (↑) | [LiveCodeBench leaderboard](https://livecodebench.github.io/leaderboard.html)<br>[SWE-bench leaderboard](https://www.swebench.com/) | no |
-| **Summarization**<br>`text.summarization` | v1 | Condensing a source document into a faithful, shorter text. *Include:* Text-generation or text2text-generation/summarization models. | `text-generation`, `summarization`, `text2text-generation` | none | none | **YES** |
+| **Summarization**<br>`text.summarization` | v1 | Condensing a source document into a faithful, shorter text. *Include:* Text-generation or text2text-generation/summarization models. | `text-generation`, `summarization`, `text2text-generation` | proxy of `text.chat` | none | **YES** |
 | **Long context**<br>`text.long_context` | v1 | Retrieval and reasoning over inputs of 32k tokens or more. *Include:* Text-generation models with an advertised context window of at least 32k tokens and a published long-context result. | `text-generation` | RULER average accuracy at 128k (↑)<br>LongBench v2 accuracy (↑) | [RULER](https://github.com/NVIDIA/RULER)<br>[LongBench v2](https://longbench2.github.io/) | no |
-| **Small / edge text models**<br>`text.small_edge` | v1 | A size-bounded view of text.chat for on-device use. *Include:* text.chat records with params_total <= 4e9 (threshold is a proposal, see open questions). | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | same as text.chat | no |
+| **Small / edge text models**<br>`text.small_edge` | v1 | A size-bounded view of text.chat for on-device use. *Include:* text.chat records with params_total <= 4e9 (signed off 2026-11-30). | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | same as text.chat | no |
 
 ### Speech (`speech`, scope v1)
 
@@ -89,11 +89,12 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | **Music generation**<br>`audio.music_gen` | v1.1 | Generating music or general audio from text. *Include:* Models tagged text-to-audio that generate music. | `text-to-audio` | Frechet Audio Distance on a fixed set (↓) | none | **YES** |
 | **Audio understanding**<br>`audio.understanding` | v1.1 | Answering questions about or classifying non-speech and mixed audio. *Include:* Models tagged audio-text-to-text or audio-classification. | `audio-text-to-text`, `audio-classification` | MMAU accuracy (↑) | [MMAU](https://sakshi113.github.io/mmau_homepage/) | no |
 
+
 ## Sub-areas flagged as benchmark gaps
 
 | Sub-area | Problem | Proposal for v1 |
 |---|---|---|
-| `text.summarization` | No maintained, contamination-limited open leaderboard for LLM summarization identified (UNVERIFIED). | Keep as a filter; inherit `text.chat` score with a "proxy" badge. |
+| `text.summarization` | No maintained, contamination-limited open leaderboard for LLM summarization identified (UNVERIFIED). | **Decided:** in v1 as a filter inheriting the `text.chat` score with a "proxy" badge. |
 | `speech.tts` | Arena coverage of open models is thin; reuse terms unknown. | Arena score where present; consider our own MEASURED intelligibility-WER + MOS-predictor run. |
 | `speech.s2s` | No credible maintained benchmark identified. | List models, unscored. |
 | `speech.voice_cloning` | Only self-reported numbers under differing protocols. | Show PUBLISHED numbers with protocol noted; no normalized score unless protocols match. |
@@ -102,15 +103,16 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | `multimodal.generalist` (v1.1) | No single benchmark. | No own score; scored in each component sub-area. |
 | `audio.music_gen` (v1.1) | No maintained leaderboard; FAD self-reported with different embeddings. | Revisit in v1.1. |
 
-## Open questions for sign-off
+## Decisions (owner sign-off, 2026-11-30)
 
-1. **Small/edge threshold.** `params_total <= 4e9` is a placeholder. Alternatives: by active params, or by "fits the 4-core/16 GB tier at Q4".
-2. **Rerankers in v1?** The scope line names "embeddings"; rerankers are included as v1 here, conditional on MTEB coverage.
-3. **Summarization as proxy** (above) vs dropping it from v1.
-4. **Chat metric pair.** Arena score + IFEval is a proposal. Arena covers few small models; IFEval is saturating. Alternative: Artificial Analysis intelligence index (terms permitting).
-5. **ASR language scope.** English-only for v1 keeps the Open ASR Leaderboard as the single source; multilingual would need a second source.
-6. **Vision classification/detection/segmentation** marked v1.1 because "VLM" is the v1 vision scope. Confirm.
+1. **Small/edge threshold:** `params_total <= 4e9`. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) separately shows which larger models, e.g. 7B at 4-bit, still fit.
+2. **Rerankers:** in v1.
+3. **Summarization:** in v1 as a proxy of `text.chat` with a visible badge.
+4. **Chat metrics:** arena score + IFEval.
+5. **Classic vision** (classification, detection, segmentation): v1.1.
+6. **ASR:** English-only in v1 (single source: Open ASR Leaderboard).
 
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft.
+- 2026-11-30 · v0.2.0 · Owner sign-off: small/edge ≤4B, rerankers v1, summarization proxy (`proxy_of` added to YAML), classic vision v1.1.

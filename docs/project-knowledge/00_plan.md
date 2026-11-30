@@ -1,6 +1,7 @@
-<!-- Copy of the build plan (2026-11-30). Personal identifiers (owner name, degree,
-employer) are redacted because this repository is public; the unredacted original
-lives in the private project files. Otherwise verbatim. -->
+<!-- Copy of the build plan (2026-11-30). Personal identifiers are redacted because this
+repository is public; the unredacted original
+lives in the private project files. Otherwise verbatim except for removed
+personal-affiliation items. -->
 
 # Open-Weight Model Atlas — Build Plan with Claude Projects
 
@@ -537,7 +538,6 @@ Phases overlap on purpose: start the license audit as soon as the inventory exis
 | License misclassification | Quote the clause, human review, tier E for ambiguity, `last_checked` dates |
 | Scope creep across modalities | v1 = text, speech, image generation, VLM, embeddings; video and music as v1.1 |
 | Time crunch before the NeurIPS deadline | If not ready, post arXiv + go straight to TMLR (rolling) |
-| Employer policy | Check the employer's outside-activities / IP policy before going public; personal hardware and time only |
 
 ---
 
@@ -548,7 +548,6 @@ Phases overlap on purpose: start the license audit as soon as the inventory exis
 - [ ] Run Phase 1 prompts 1–5; save outputs as knowledge files; re-upload
 - [ ] Create the accounts and keys in §11.1 (OpenAlex, Hugging Face, GitHub required; Semantic Scholar, Artificial Analysis recommended) and start the OpenReview profile from §11.2
 - [ ] Write `config/lit_queries.yaml` and `config/seed_papers.yaml`
-- [ ] Check employer outside-activities policy
 
 ---
 
