@@ -1,6 +1,6 @@
 # 01 · Taxonomy of task areas
 
-**Status:** v0.2.0, signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
+**Status:** v0.3.0 (edge scope, owner decision 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
 
 ## Purpose
 
@@ -8,6 +8,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 
 ## Scope
 
+- **Edge atlas (v0.3.0).** The benchmarked set is open-weight models with `params_total <= 4e9` (`edge.max_params` in the YAML) in every v1 sub-area, in three size bands: tiny (< 1B), small (1–2B), edge (2–4B). These records have `role: edge`. Larger models are kept only as **reference ceilings** (`role: reference`): published scores, no quantized variants, no speed, no matrix cells. They still enter the overall reference, so an edge model's score reads as a percentage of the best open-weight model of any size. Each sub-area also has an `edge` reference (best edge model). When a repo publishes no parameter count, it is ESTIMATED from the weight files (2 bytes per parameter), which errs toward `reference`.
 - **v1** (first release): text, speech, image generation, vision-language models (VQA, visual reasoning, OCR/document), embeddings and rerankers.
 - **v1.1** (defined now so the schema is stable, populated later): video, music/audio, multimodal generalists. (Classic vision moved to v1 on 2026-11-30.)
 
@@ -16,13 +17,13 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 1. **Primary metrics are quality only.** Speed figures that leaderboards publish (e.g. ASR RTFx) go in the record's `speed` block, never in quality.
 2. **Instruct vs base vs quantized repackage are different records.** Base checkpoints are not scored in chat-style sub-areas.
 3. **One sub-area, one reference.** A model's score in a sub-area is relative to the best open-weight model in that same sub-area (see `05_normalization.md`). Scores are not comparable across sub-areas.
-4. **Derived views** (`text.small_edge`) reuse another sub-area's metrics with a narrower inclusion rule and their own reference model.
+4. **Retired sub-areas** keep their id and row (scope `retired`) so old snapshots resolve, but are not built. `text.small_edge` was retired in v0.3.0: the whole atlas is now size-bounded.
 5. **Benchmark gaps are shown, not papered over.** A sub-area with `benchmark_gap: true` is listed on the site with an "unscored" or "proxy" badge.
 6. **Sources are UNVERIFIED** in this draft. Each benchmark URL, metric definition and reuse licence is confirmed in `config/sources.yaml` during Phase 3. HF pipeline tag names are checked against `https://huggingface.co/api/tasks` at the same time.
 
 ## Sub-areas
 
-25 sub-areas in 9 areas: 15 in v1, 10 in v1.1. ↑ = higher is better, ↓ = lower is better.
+25 sub-areas in 8 areas: 18 in v1, 6 in v1.1, 1 retired. `pipeline/validate.py` checks these counts and every row's scope against `config/taxonomy.yaml`. ↑ = higher is better, ↓ = lower is better.
 
 ### Text (`text`, scope v1)
 
@@ -33,7 +34,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | **Coding**<br>`text.coding` | v1 | Code generation and repository-level software engineering. *Include:* Text-generation models (general or code-specialized) with results on a primary metric. | `text-generation` | LiveCodeBench pass@1 (↑)<br>SWE-bench Verified resolved rate (↑) | [LiveCodeBench leaderboard](https://livecodebench.github.io/leaderboard.html)<br>[SWE-bench leaderboard](https://www.swebench.com/) | no |
 | **Summarization**<br>`text.summarization` | v1 | Condensing a source document into a faithful, shorter text. *Include:* Text-generation or text2text-generation/summarization models. | `text-generation`, `summarization`, `text2text-generation` | proxy of `text.chat` | none | **YES** |
 | **Long context**<br>`text.long_context` | v1 | Retrieval and reasoning over inputs of 32k tokens or more. *Include:* Text-generation models with an advertised context window of at least 32k tokens and a published long-context result. | `text-generation` | RULER average accuracy at 128k (↑)<br>LongBench v2 accuracy (↑) | [RULER](https://github.com/NVIDIA/RULER)<br>[LongBench v2](https://longbench2.github.io/) | no |
-| **Small / edge text models**<br>`text.small_edge` | v1 | A size-bounded view of text.chat for on-device use. *Include:* text.chat records with params_total <= 4e9 (signed off 2026-11-30). | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | same as text.chat | no |
+| **Small / edge text models**<br>`text.small_edge` | retired | Retired in v0.3.0 (every text record is now edge; use the `edge` reference). Was: a size-bounded view of text.chat, params_total <= 4e9. | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | same as text.chat | no |
 
 ### Speech (`speech`, scope v1)
 
@@ -105,7 +106,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 
 ## Decisions (owner sign-off, 2026-11-30)
 
-1. **Small/edge threshold:** `params_total <= 4e9`. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) separately shows which larger models, e.g. 7B at 4-bit, still fit.
+1. **Small/edge threshold:** `params_total <= 4e9`. Since v0.3.0 this bound defines the whole atlas, not one view. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) separately shows which larger models, e.g. 7B at 4-bit, still fit.
 2. **Rerankers:** in v1.
 3. **Summarization:** in v1 as a proxy of `text.chat` with a visible badge.
 4. **Chat metrics:** arena score + IFEval.
@@ -117,3 +118,4 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off: small/edge ≤4B, rerankers v1, summarization proxy (`proxy_of` added to YAML), classic vision v1.1.
 - 2026-11-30 · v0.2.1 · Owner decision: the ICML snapshot covers all modalities, so classic vision (`vision.classification_detection`, `vision.segmentation`) moves to v1. ImageNet top-1 is normalized from timm's uniform results file.
+- 2026-11-30 · v0.3.0 · Owner decision: edge atlas. Benchmarked set = models ≤ 4B params (`edge` block: max_params, size bands lt1b / 1-2b / 2-4b); larger models become reference ceilings (published scores only). `text.small_edge` retired (scope `retired`). New `edge` reference frontier. Fixed the stale header count (was "15 in v1, 10 in v1.1" in 9 areas; correct: 18 v1, 6 v1.1, 1 retired, 8 areas) and added a validate check so doc and YAML cannot drift.

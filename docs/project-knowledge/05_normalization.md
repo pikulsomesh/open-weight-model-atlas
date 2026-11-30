@@ -1,6 +1,6 @@
 # 05 · Normalization
 
-**Status:** v0.2.0, signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Implemented by `pipeline/normalize.py` (method id `ratio_v1`). Numbers in examples below are arithmetic illustrations, not model results.
+**Status:** v0.2.0 (+ v0.3.0 edge reference, 2026-11-30), signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Implemented by `pipeline/normalize.py` (method id `ratio_v1`). Numbers in examples below are arithmetic illustrations, not model results.
 
 ## Goal
 
@@ -28,7 +28,7 @@ For each sub-area × metric, at build time:
 
 1. **Candidates:** records in the sub-area with `quant_method: none` (original precision) and a score whose `evidence_level` is `PUBLISHED` or `MEASURED`. ESTIMATED values can never be a reference.
 2. **Comparable settings:** the score's `settings` must match the canonical setting for that metric in `config/sources.yaml` (e.g. same SWE-bench scaffold class, same AIME year). Non-matching scores are kept as raw values but excluded from normalization.
-3. **Two frontiers.** The **overall** reference is chosen among all license tiers ("best open-weight" means best among open weights). The **commercial** reference is chosen only among tiers A and B. Both are stored in `references[]` (`frontier: overall | commercial`).
+3. **Two frontiers.** The **overall** reference is chosen among all license tiers ("best open-weight" means best among open weights). The **commercial** reference is chosen only among tiers A and B. Both are stored in `references[]` (`frontier: overall | commercial`). Since v0.3.0 (edge scope) a third, the **edge** reference, is the best model with `role: edge` (≤ 4B parameters); it is stored for display and ranking only and does not change `norm_score`. The overall reference still includes the larger reference-ceiling models, so `norm_score.value` of an edge model reads as "% of the best open-weight model of any size".
 4. **Reference = the candidate with the best value.**
 5. **Ties:** scores are identical whichever is named; the named reference is the earliest `release_date`, then lexicographic `model_id`.
 6. **Reference changes** (new model takes the top spot) shift every score in the sub-area. The build records `previous_model_id` in `references[]`, and the monthly refresh PR lists every reference change for human review before merge.
@@ -104,3 +104,4 @@ For each sub-area, recompute scores under each alternative and report: Kendall �
 
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off: commercial (A+B) frontier is its own column (`value_commercial`, `frontier` on references); coverage threshold 0.5 confirmed; low-bit and matrix-cell notes added.
+- 2026-11-30 · v0.3.0 · Edge scope: `edge` frontier added to `references[]` (best `role: edge` model); scores still normalized against the overall reference, which keeps larger models as ceilings.

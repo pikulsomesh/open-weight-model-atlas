@@ -26,21 +26,21 @@ hf_inventory:
     min_downloads: 1000         # last-30-day downloads (Hub "downloads" field)
     min_likes: 10
   per_tag:
-    text-generation: {max_keep: 450, min_likes: 25}
-    image-text-to-text: {max_keep: 150, min_likes: 15}
-    text-to-image: {max_keep: 80, min_likes: 20}
+    text-generation: {max_keep: 200, min_likes: 25}   # edge scope: mostly reference ceilings; edge models come from tiny_text/small_text
+    image-text-to-text: {max_keep: 80, min_likes: 15}
+    text-to-image: {max_keep: 140, min_likes: 15}
     image-to-image: {max_keep: 40, min_likes: 20}
     feature-extraction: {max_keep: 120, min_likes: 15}
     sentence-similarity: {max_keep: 120, min_likes: 15}
     text-ranking: {max_keep: 60, min_likes: 5, min_downloads: 500}
     text-classification: {allowlist_only: true}
-    image-classification: {max_keep: 80, min_likes: 5}
-    object-detection: {max_keep: 50, min_likes: 10}
+    image-classification: {max_keep: 120, min_likes: 5}
+    object-detection: {max_keep: 80, min_likes: 5}
     zero-shot-object-detection: {max_keep: 20, min_likes: 10}
-    image-segmentation: {max_keep: 40, min_likes: 10}
+    image-segmentation: {max_keep: 60, min_likes: 5}
     mask-generation: {max_keep: 20, min_likes: 10}   # noisy; rerankers come from the allowlist
-    automatic-speech-recognition: {max_keep: 80, min_likes: 15}
-    text-to-speech: {max_keep: 60, min_likes: 15}
+    automatic-speech-recognition: {max_keep: 120, min_likes: 10}
+    text-to-speech: {max_keep: 90, min_likes: 10}
     audio-to-audio: {max_keep: 30, min_likes: 10}
     any-to-any: {max_keep: 40, min_likes: 15}
     summarization: {max_keep: 30, min_likes: 20}
@@ -82,16 +82,32 @@ hf_inventory:
   # crowded out: sub-1B text models (Hub num_parameters filter) and trending models.
   extra_listings:
     - {name: tiny_text, pipeline_tag: text-generation, params: {num_parameters: "min:0,max:1B", sort: downloads},
-       max_list: 1000, max_keep: 150, min_downloads: 200, min_likes: 5}
+       max_list: 1000, max_keep: 250, min_downloads: 200, min_likes: 5}
     - {name: small_text, pipeline_tag: text-generation, params: {num_parameters: "min:1B,max:4B", sort: downloads},
-       max_list: 1000, max_keep: 150, min_downloads: 500, min_likes: 10}
+       max_list: 1000, max_keep: 250, min_downloads: 500, min_likes: 10}
+    - {name: small_vlm, pipeline_tag: image-text-to-text, params: {num_parameters: "min:0,max:4B", sort: downloads},
+       max_list: 1000, max_keep: 120, min_downloads: 200, min_likes: 5}
     - {name: trending_text, pipeline_tag: text-generation, params: {sort: trendingScore},
        max_list: 300, max_keep: 60, min_downloads: 100, min_likes: 10}
     - {name: trending_embeddings, pipeline_tag: feature-extraction, params: {sort: trendingScore},
        max_list: 200, max_keep: 30, min_downloads: 100, min_likes: 5}
   variants:
     pipeline_tags: [text-generation, image-text-to-text]
-    max_models: 220              # originals (by downloads) whose quantized children are listed
+    max_models: 400              # edge originals (by downloads) whose quantized children are listed
+    # GGUF publisher preference (full quant ladders); then most downloaded
+    gguf_preferred_authors: [bartowski, unsloth, ggml-org, lmstudio-community, mradermacher]
+    # Pinned to the repos in bench/models.yaml and retention/models.yaml so speed, retention
+    # and atlas rows join one-to-one on (model_id, variant_repo_id, quant_type).
+    gguf_repo_overrides:
+      Qwen/Qwen3-0.6B: unsloth/Qwen3-0.6B-GGUF
+      google/gemma-3-1b-it: bartowski/google_gemma-3-1b-it-GGUF
+      meta-llama/Llama-3.2-1B-Instruct: bartowski/Llama-3.2-1B-Instruct-GGUF
+      Qwen/Qwen3-1.7B: unsloth/Qwen3-1.7B-GGUF
+      HuggingFaceTB/SmolLM2-1.7B-Instruct: bartowski/SmolLM2-1.7B-Instruct-GGUF
+      meta-llama/Llama-3.2-3B-Instruct: bartowski/Llama-3.2-3B-Instruct-GGUF
+      microsoft/Phi-4-mini-instruct: bartowski/microsoft_Phi-4-mini-instruct-GGUF
+      Qwen/Qwen3-4B: unsloth/Qwen3-4B-GGUF
+      google/gemma-3-4b-it: bartowski/google_gemma-3-4b-it-GGUF
     max_repos_per_method: 6
     # GGUF labels kept (one per bit width, plus binary/ternary-range types).
     gguf_types: [IQ1_S, IQ1_M, TQ1_0, TQ2_0, IQ2_XXS, IQ2_M, Q2_K, Q3_K_M, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]
@@ -106,7 +122,7 @@ sources:
     adapter: lmarena
     refresh: weekly (dataset has `latest` and `full` splits per arena)
     feeds:
-      - {config: text, metric: lmarena_text, sub_areas: [text.chat, text.small_edge]}
+      - {config: text, metric: lmarena_text, sub_areas: [text.chat]}
       - {config: text_to_image, metric: t2i_arena, sub_areas: [imagegen.t2i]}
       - {config: image_edit, metric: edit_arena, sub_areas: [imagegen.editing]}
     canonical_settings:
@@ -128,7 +144,7 @@ sources:
     adapter: open_llm_leaderboard
     refresh: frozen (archived; historical scores only)
     feeds:
-      - {column: "IFEval Raw", metric: ifeval, sub_areas: [text.chat, text.small_edge]}
+      - {column: "IFEval Raw", metric: ifeval, sub_areas: [text.chat]}
     canonical_settings:
       ifeval: "Open LLM Leaderboard v2 harness (lm-eval-harness), IFEval raw accuracy, 0-shot"
     notes: >

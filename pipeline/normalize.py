@@ -130,7 +130,7 @@ def main() -> int:
         if r["area"] == "text" and not r["is_base_checkpoint"]:
             for metric in r["raw_scores"]:
                 for sid in metric_owner[metric]:
-                    if tax[sid]["area"] == "text" and sid not in (r["sub_area"], "text.small_edge") \
+                    if tax[sid]["area"] == "text" and sid != r["sub_area"] \
                             and tax[sid]["scope"] == "v1" and sid not in r["secondary_sub_areas"]:
                         r["secondary_sub_areas"].append(sid)
 
@@ -162,8 +162,12 @@ def main() -> int:
                 if not sc or not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
                     continue
                 cands.append((r, sc["value"]))
-            for frontier in ("overall", "commercial"):
-                pool = [c for c in cands if frontier == "overall" or c[0]["license_tier"] in ("A", "B")]
+            for frontier in ("overall", "commercial", "edge"):
+                # overall = open SOTA of any size (reference ceilings included); edge = best model
+                # inside the edge bound, so the site can rank edge models against each other too.
+                pool = [c for c in cands if frontier == "overall"
+                        or (frontier == "commercial" and c[0]["license_tier"] in ("A", "B"))
+                        or (frontier == "edge" and c[0].get("role") == "edge")]
                 if not pool:
                     continue
                 sign = 1 if m["higher_is_better"] else -1

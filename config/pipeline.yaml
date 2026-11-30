@@ -26,7 +26,10 @@ fit_fallback:
     minus a reserve (CPU, discrete GPU) or times a share (Apple unified memory: the
     default GPU working-set cap on macOS is below total RAM; share UNVERIFIED).
   by_class:
-    cpu: {reserve_gb: 4.0}
+    cpu: {reserve_gb: 4.0}            # 8 GB laptop -> 4 GB usable
+    sbc: {reserve_gb: 1.0}            # headless Raspberry Pi OS
+    mobile: {share: 0.5}              # one foreground app; UNVERIFIED, OS/vendor dependent
+    jetson: {reserve_gb: 1.5}         # JetPack desktop off
     apple: {share: 0.67}
     gpu: {reserve_gb: 0.75}
     gpu_node: {reserve_gb: 16.0}
@@ -34,16 +37,39 @@ fit_fallback:
 # Which weight formats can run on which tier class (v1; offload ignored).
 format_support:
   cpu: [safetensors, gguf, onnx, pytorch_bin]
+  sbc: [safetensors, gguf, onnx, pytorch_bin]
+  mobile: [gguf, onnx]              # safetensors need a conversion step (ExecuTorch, MLC, ONNX) first
+  jetson: [safetensors, gguf, onnx, pytorch_bin]
   apple: [safetensors, gguf, mlx, pytorch_bin]
   gpu: [safetensors, gguf, pytorch_bin, onnx]
   gpu_node: [safetensors, pytorch_bin]
 # quant methods that need a CUDA GPU kernel
 gpu_only_quant: [awq, gptq, exl2, fp8, bnb]
+cuda_classes: [gpu, gpu_node, jetson]
 
 matching:
   auto_accept: 0.85     # >= : used without review
   review_min: 0.40      # [review_min, auto_accept) -> curated/match_review.csv
 
-coverage_targets:       # plan's Phase 3 "done when"
-  text_models: 200
-  per_other_area_models: 20
+coverage_targets:       # edge scope (taxonomy v0.3.0): counts of role=edge original-weight models
+  edge_models: 300
+  edge_models_per_area:
+    text: 90
+    retrieval: 50
+    speech: 40
+    vision: 80
+    image_generation: 20
+# Benchmark catalog (bench/catalog.json) for the speed harness: top edge models by HF
+# downloads per sub-area. Caps agreed with the speed thread 2026-11-30.
+catalog:
+  include_base_checkpoints: false
+  per_sub_area:
+    text.chat: 90
+    retrieval.embeddings: 40
+    retrieval.reranking: 15
+    speech.asr: 25
+    speech.tts: 15
+    vision.vqa: 25
+    vision.classification_detection: 40
+    vision.segmentation: 20
+    imagegen.t2i: 10
