@@ -25,7 +25,7 @@ from collections import defaultdict
 
 import pandas as pd
 
-from pipeline.common import CURATED, RAW, SITE_DATA, load_config, log, sub_areas, today, write_json
+from pipeline.common import CURATED, RAW, SITE_DATA, load_config, log, none_nan, sub_areas, today, write_json
 
 METHOD = "ratio_v1"
 EV_ORDER = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
@@ -94,7 +94,7 @@ def main() -> int:
             canon[(s["id"], k)] = v
     recs = json.loads((RAW / "records_base.json").read_text())
     bpath = RAW / "benchmarks_matched.parquet"
-    bdf = pd.read_parquet(bpath) if bpath.exists() else pd.DataFrame()
+    bdf = none_nan(pd.read_parquet(bpath)) if bpath.exists() else pd.DataFrame()
     retention = load_retention()
 
     # ---- attach raw scores to original records (variants only if a row names them)

@@ -17,7 +17,7 @@ import re
 
 import pandas as pd
 
-from pipeline.common import CURATED, RAW, load_config, load_yaml, log, slug, sub_areas, write_json
+from pipeline.common import CURATED, RAW, load_config, load_yaml, log, none_nan, slug, sub_areas, write_json
 
 PRIMARY_BY_TAG = {
     "text-generation": "text.chat", "text2text-generation": "text.chat",
@@ -135,9 +135,9 @@ def main() -> int:
     overrides = {o["model_id"]: o for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []}
     lic = Licenser()
 
-    mdf = pd.read_parquet(RAW / "models.parquet")
+    mdf = none_nan(pd.read_parquet(RAW / "models.parquet"))
     vpath = RAW / "variants.parquet"
-    vdf = pd.read_parquet(vpath) if vpath.exists() else pd.DataFrame()
+    vdf = none_nan(pd.read_parquet(vpath)) if vpath.exists() else pd.DataFrame()
     records, dropped = [], {}
 
     def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str) -> dict:

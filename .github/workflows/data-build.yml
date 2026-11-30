@@ -35,8 +35,8 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-      - name: Cache HTTP responses (per day)
-        uses: actions/cache@v4
+      - name: Restore HTTP response cache
+        uses: actions/cache/restore@v4
         with:
           path: cache/http
           key: http-${{ github.run_id }}
@@ -45,6 +45,12 @@ jobs:
       - run: python -m pytest -q tests
       - name: Ingest (HF Hub + leaderboards)
         run: make ingest
+      - name: Save HTTP response cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache/http
+          key: http-${{ github.run_id }}
       - name: Build atlas.json
         run: make build
       - name: Export license batches
@@ -52,13 +58,16 @@ jobs:
       - name: Validate
         run: python -m pipeline.validate
       - name: Coverage summary
-        run: cat docs/reports/coverage.md >> "$GITHUB_STEP_SUMMARY"
+        if: always()
+        run: test -f docs/reports/coverage.md && cat docs/reports/coverage.md >> "$GITHUB_STEP_SUMMARY"
       - name: Upload raw data (not committed)
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: raw-${{ github.run_id }}
           path: raw/
           retention-days: 14
+          if-no-files-found: ignore
       - name: Commit outputs
         run: |
           git config user.name "github-actions[bot]"

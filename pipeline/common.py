@@ -178,6 +178,11 @@ def slug(s: str) -> str:
     return re.sub(r"[^a-z0-9._-]+", "-", s.lower()).strip("-")
 
 
+def none_nan(df):
+    """Return a copy where NaN/NA cells are None (pandas >= 3 keeps NaN in object columns)."""
+    return df.astype(object).where(df.notna(), None)
+
+
 def write_json(path: Path, obj: Any) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=False) + "\n")
