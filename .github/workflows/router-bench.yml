@@ -1,0 +1,101 @@
+# Router pilot (docs/router_design.md): routing accuracy, specialists-vs-generalist
+# quality, and load/swap latency on GitHub-hosted runners. Not part of the atlas build.
+name: router-bench
+
+on:
+  workflow_dispatch:
+    inputs:
+      n_gsm8k:
+        description: GSM8K test items (first N)
+        default: "200"
+      n_humaneval:
+        description: HumanEval items (0 = all 164)
+        default: "0"
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "router/**"
+      - "bench/router/**"
+      - ".github/workflows/router-bench.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: router-bench-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  N_GSM8K: ${{ inputs.n_gsm8k || '10' }}
+  LAT_REPEATS: "1"
+  SESSION_REPEATS: "1"
+  N_HUMANEVAL: ${{ inputs.n_humaneval || '10' }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  GH_TOKEN: ${{ github.token }}
+  JULIA_CPU_THREADS: "4"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bench/router/setup_ci.sh julia
+      - run: |
+          NH=$([ "$N_HUMANEVAL" = "0" ] && echo "" || echo "--n-humaneval $N_HUMANEVAL")
+          python -m bench.router.route_eval --n-gsm8k "$N_GSM8K" $NH --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: router-routing, path: results/}
+
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [qwen25_1p5b_instruct, qwen25_coder_1p5b, qwen25_math_1p5b, qwen25_7b_instruct]
+        task: [gsm8k, humaneval]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bench/router/setup_ci.sh llama
+      - run: |
+          N=$([ "${{ matrix.task }}" = "gsm8k" ] && echo "$N_GSM8K" || echo "$N_HUMANEVAL")
+          NA=$([ "$N" = "0" ] && echo "" || echo "--n $N")
+          python -m bench.router.quality --model ${{ matrix.model }} --task ${{ matrix.task }} $NA --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "router-quality-${{ matrix.model }}-${{ matrix.task }}", path: results/}
+
+  latency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bench/router/setup_ci.sh llama julia
+      - run: python -m bench.router.latency --repeats "$LAT_REPEATS" --session-repeats "$SESSION_REPEATS" --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: router-latency, path: results/}
+
+  aggregate:
+    needs: [route, quality, latency]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --quiet pyyaml
+      - uses: actions/download-artifact@v4
+        with: {pattern: "router-*", path: results, merge-multiple: true}
+      - run: python -m bench.router.aggregate --results results && cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: router-report, path: results/}

@@ -1,0 +1,135 @@
+"""Router decisions: which sub-area a prompt belongs to, and how hard it is.
+
+Backends:
+  julia    SupersonicLabs/Julia-1 (144M encoder, Apache-2.0): typed decisions
+           (state + question + 2-20 options -> probabilities). Not a generative model.
+  keyword  regex baseline, no model. Used when Julia-1 is not installed and as the
+           baseline the router model has to beat.
+
+Modes:
+  hierarchical  call 1 picks the area, call 2 picks the sub-area inside it (+ difficulty).
+  flat          one call over every routable sub-area (works while there are <= 20).
+"""
+from __future__ import annotations
+
+import os
+import re
+import time
+from dataclasses import dataclass
+
+from .tree import Area
+
+MAX_STATE_CHARS = 4000   # Julia-1 historical benchmarks used 1,024 tokens; keep inputs short.
+DIFFICULTY_RUBRIC = [
+    "Trivial: small talk, a lookup, or a one-step answer",
+    "Moderate: a few reasoning steps or a short piece of work",
+    "Hard: many steps, careful reasoning, or expert knowledge",
+]
+
+
+@dataclass
+class Decision:
+    area: str
+    sub_area: str
+    confidence: float
+    difficulty: int | None
+    backend: str
+    mode: str
+    latency_ms: float
+    probabilities: dict
+
+
+class KeywordRouter:
+    name = "keyword"
+    RULES = [
+        ("text.coding", r"\b(def |class |function|python|javascript|code|bug|compile|regex|sql|api)\b|```"),
+        ("text.reasoning", r"\b(solve|prove|how many|how much|calculate|equation|probability|percent|\d+\s*%|\d+\s*[-+*/x]\s*\d+)"),
+        ("text.summarization", r"\b(summar|tl;?dr|condense|key points|shorten)"),
+        ("speech.asr", r"\b(transcribe|transcript|audio file|recording)\b"),
+        ("speech.tts", r"\b(read (this|it) aloud|text to speech|tts|voice over)\b"),
+        ("imagegen.t2i", r"\b(draw|generate an? (image|picture|logo|illustration)|render a)\b"),
+        ("vision.vqa", r"\b(in this (image|photo|picture)|what is in the (image|photo))\b"),
+        ("retrieval.embeddings", r"\b(embed|vector|semantic search|similarity)\b"),
+    ]
+
+    def __init__(self, tree: dict[str, Area]):
+        self.tree = tree
+
+    def decide(self, prompt: str, mode: str = "flat") -> Decision:
+        t0 = time.perf_counter()
+        sub = "text.chat"
+        for sid, pat in self.RULES:
+            if re.search(pat, prompt, re.I):
+                sub = sid
+                break
+        area = sub.split(".")[0]
+        area = {"imagegen": "image_generation"}.get(area, area)
+        return Decision(area, sub, 1.0, None, self.name, mode, (time.perf_counter() - t0) * 1e3, {})
+
+
+class JuliaRouter:
+    name = "julia"
+
+    def __init__(self, tree: dict[str, Area], model_dir: str | None = None, threads: int | None = None):
+        if threads:
+            os.environ.setdefault("JULIA_CPU_THREADS", str(threads))
+        from julia import load_model  # installed from the SupersonicLabs/Julia-1 repo
+
+        self.tree = tree
+        t0 = time.perf_counter()
+        self.engine = load_model(model_dir or os.environ.get("JULIA_MODEL_DIR", "Julia-1"),
+                                 device="cpu", strict_encoding=True, max_length=8192, head_length=512)
+        self.load_s = time.perf_counter() - t0
+
+    def _ask(self, prompt: str, questions: dict) -> dict:
+        return self.engine.predict(state=prompt[:MAX_STATE_CHARS], questions=questions)["answers"]
+
+    def decide(self, prompt: str, mode: str = "hierarchical") -> Decision:
+        t0 = time.perf_counter()
+        difficulty_q = {"type": "score", "instructions": "How difficult is this request to answer well?",
+                        "criteria": DIFFICULTY_RUBRIC}
+        if mode == "flat":
+            crit = {s.id: f"{s.name}. {s.definition}" for a in self.tree.values() for s in a.sub_areas.values()}
+            ans = self._ask(prompt, {
+                "task": {"type": "choice", "instructions": "Which kind of model should handle this request?",
+                         "criteria": crit},
+                "difficulty": difficulty_q})
+            sub = ans["task"]["choice"]
+            area = next(a.id for a in self.tree.values() if sub in a.sub_areas)
+            probs = {"task": ans["task"]["probabilities"]}
+            conf = ans["task"].get("max_probability", max(probs["task"].values()))
+        else:
+            a_ans = self._ask(prompt, {"area": {
+                "type": "choice", "instructions": "Which kind of input or output does this request need?",
+                "criteria": {a.id: a.description() for a in self.tree.values()}}})["area"]
+            area = a_ans["choice"]
+            subs = self.tree[area].sub_areas
+            questions = {"difficulty": difficulty_q}
+            if len(subs) > 1:
+                questions["task"] = {"type": "choice", "instructions": "Which task is this request?",
+                                     "criteria": {s.id: f"{s.name}. {s.definition}" for s in subs.values()}}
+            ans = self._ask(prompt, questions)
+            if "task" in ans:
+                sub, p_sub = ans["task"]["choice"], ans["task"]["probabilities"]
+            else:
+                sub, p_sub = next(iter(subs)), {next(iter(subs)): 1.0}
+            probs = {"area": a_ans["probabilities"], "task": p_sub}
+            conf = max(a_ans["probabilities"].values()) * max(p_sub.values())
+        d = ans["difficulty"]
+        difficulty = next((d[k] for k in ("score", "index", "choice") if isinstance(d.get(k), int)), None)
+        if difficulty is None and d.get("probabilities"):
+            p = d["probabilities"]
+            vals = list(p.values()) if isinstance(p, dict) else list(p)
+            difficulty = max(range(len(vals)), key=vals.__getitem__)
+        return Decision(area, sub, float(conf), int(difficulty) if difficulty is not None else None,
+                        self.name, mode, (time.perf_counter() - t0) * 1e3, probs)
+
+
+def make_router(tree: dict[str, Area], backend: str = "auto"):
+    if backend in ("auto", "julia"):
+        try:
+            return JuliaRouter(tree)
+        except ImportError:
+            if backend == "julia":
+                raise
+    return KeywordRouter(tree)

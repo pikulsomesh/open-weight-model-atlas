@@ -1,0 +1,179 @@
+"""Combine routing, quality and latency results into report.md + summary.json."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import random
+import statistics
+from pathlib import Path
+
+import yaml
+
+ROUTER = ("julia", "hierarchical")
+
+
+def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
+    if n == 0:
+        return (float("nan"), float("nan"))
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return (c - h, c + h)
+
+
+def paired_boot(a: list[int], b: list[int], iters: int = 10000, seed: int = 0) -> tuple[float, float, float]:
+    rng = random.Random(seed)
+    n = len(a)
+    diffs = []
+    for _ in range(iters):
+        idx = [rng.randrange(n) for _ in range(n)]
+        diffs.append(sum(a[i] - b[i] for i in idx) / n)
+    diffs.sort()
+    return (sum(x - y for x, y in zip(a, b)) / n, diffs[int(0.025 * iters)], diffs[int(0.975 * iters)])
+
+
+def med(xs):
+    xs = [x for x in xs if x is not None]
+    return statistics.median(xs) if xs else None
+
+
+def q(xs, p):
+    xs = sorted(x for x in xs if x is not None)
+    return xs[min(len(xs) - 1, int(p * len(xs)))] if xs else None
+
+
+def f(x, d=2):
+    return "n/a" if x is None else f"{x:.{d}f}"
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--results", type=Path, default=Path("bench/router/results"))
+    args = ap.parse_args()
+    R = args.results
+    cat = yaml.safe_load((Path(__file__).resolve().parents[2] / "router" / "catalog.yaml").read_text())
+    md, summary = ["# Router pilot results", ""], {}
+
+    # ---- routing
+    routing = json.loads((R / "routing.json").read_text()) if (R / "routing.json").exists() else None
+    if routing:
+        md += ["## Routing accuracy", "", f"Machine: {routing['machine'].get('cpu')} ({routing['machine'].get('cpu_count')} vCPU)", "",
+               "| Router | Mode | Set | n | Accuracy (95% CI) | Median ms/decision |", "|---|---|---|---|---|---|"]
+        summary["routing"] = {}
+        groups = {}
+        for d in routing["decisions"]:
+            groups.setdefault((d["backend"], d["mode"], d["task"]), []).append(d)
+        for (b, m, t), ds in sorted(groups.items()):
+            k, n = sum(d["correct"] for d in ds), len(ds)
+            lo, hi = wilson(k, n)
+            md.append(f"| {b} | {m} | {t} | {n} | {k/n:.3f} ({lo:.3f}–{hi:.3f}) | {f(med(d['latency_ms'] for d in ds), 1)} |")
+            summary["routing"][f"{b}/{m}/{t}"] = {"n": n, "acc": k / n, "ci": [lo, hi]}
+        if routing.get("julia"):
+            md += ["", f"Julia-1 in-process load: {f(routing['julia']['load_s'])} s."]
+        # confusion for the main router on the hand-written set
+        conf = {}
+        for d in routing["decisions"]:
+            if (d["backend"], d["mode"]) == ROUTER and d["task"] == "prompts" and not d["correct"]:
+                conf.setdefault(f"{d['label']} → {d['sub_area']}", []).append(d["id"])
+        if conf:
+            md += ["", "Misroutes on the hand-written set (Julia-1, hierarchical):", ""]
+            md += [f"- {k}: {', '.join(v)}" for k, v in sorted(conf.items())]
+        md.append("")
+
+    # ---- quality
+    qual = {}
+    for p in sorted(R.glob("quality_*.json")):
+        j = json.loads(p.read_text())
+        qual[(j["model"], j["task"])] = j
+    if qual:
+        md += ["## Task quality per model", "", "| Model | Task | n | Accuracy (95% CI) | Resident GB | Wall min |", "|---|---|---|---|---|---|"]
+        summary["quality"] = {}
+        for (m, t), j in sorted(qual.items()):
+            k = sum(i["correct"] for i in j["items"])
+            lo, hi = wilson(k, j["n"])
+            md.append(f"| {m} | {t} | {j['n']} | {j['accuracy']:.3f} ({lo:.3f}–{hi:.3f}) | {f(j.get('rss_gb'))} | {j['wall_s']/60:.0f} |")
+            summary["quality"][f"{m}/{t}"] = {"n": j["n"], "acc": j["accuracy"], "ci": [lo, hi], "rss_gb": j.get("rss_gb")}
+        md.append("")
+
+        # ---- system comparison: routed specialists vs one model for everything
+        tasks = sorted({t for _, t in qual})
+        correct = {(m, t): {i["id"]: int(i["correct"]) for i in j["items"]} for (m, t), j in qual.items()}
+        ids = {t: sorted(set.intersection(*[set(correct[(m, tt)]) for (m, tt) in correct if tt == t])) for t in tasks}
+        dec = {}
+        if routing:
+            dec = {d["id"]: d["sub_area"] for d in routing["decisions"] if (d["backend"], d["mode"]) == ROUTER}
+        label_of = {"gsm8k": "text.reasoning", "humaneval": "text.coding"}
+
+        def system(pick):
+            out = []
+            for t in tasks:
+                for i in ids[t]:
+                    m = pick(t, i)
+                    out.append(correct.get((m, t), {}).get(i, 0) if m else 0)
+            return out
+
+        first = lambda sub: (cat["routes"].get(sub) or [None])[0]
+        systems = {
+            "oracle-routed specialists (1.5B each)": system(lambda t, i: first(label_of[t])),
+            "generalist 1.5B (same size)": system(lambda t, i: cat["baselines"]["generalist_small"]),
+            "generalist 7B (always loaded)": system(lambda t, i: cat["baselines"]["generalist_large"]),
+        }
+        if dec:
+            systems["Julia-1-routed specialists (1.5B each)"] = system(lambda t, i: first(dec.get(i, "")))
+        n = len(next(iter(systems.values())))
+        md += ["## System comparison on the mixed set (GSM8K + HumanEval items pooled)", "",
+               f"n = {n} items. Routed systems use the first model in the sub-area's chain; a prompt routed to a sub-area "
+               "with no text model counts as wrong.", "",
+               "| System | Accuracy (95% CI) | Δ vs 7B generalist (95% paired bootstrap CI) |", "|---|---|---|"]
+        big = systems["generalist 7B (always loaded)"]
+        summary["systems"] = {}
+        for name, s in systems.items():
+            lo, hi = wilson(sum(s), len(s))
+            dlt = paired_boot(s, big) if s is not big else (0.0, 0.0, 0.0)
+            md.append(f"| {name} | {sum(s)/len(s):.3f} ({lo:.3f}–{hi:.3f}) | {dlt[0]:+.3f} ({dlt[1]:+.3f} to {dlt[2]:+.3f}) |")
+            summary["systems"][name] = {"acc": sum(s) / len(s), "ci": [lo, hi], "delta_vs_7b": dlt}
+        md.append("")
+
+    # ---- latency
+    lat = json.loads((R / "latency.json").read_text()) if (R / "latency.json").exists() else None
+    if lat:
+        md += ["## Load and swap latency", "", f"Machine: {lat['machine'].get('cpu')} ({lat['machine'].get('cpu_count')} vCPU, "
+               f"{lat['machine'].get('ram_gb')} GB)", "",
+               "| Model | GGUF GB | Cold load s (median) | Warm load s | TTFT s (warm) | Decode tok/s | Resident GB |",
+               "|---|---|---|---|---|---|---|"]
+        summary["latency_models"] = {}
+        for k, v in lat["models"].items():
+            c = [r for r in v["runs"] if r["cold"]]
+            w = [r for r in v["runs"] if not r["cold"]]
+            row = {"file_gb": v["file_gb"], "cold_load_s": med(r["load_s"] for r in c), "warm_load_s": med(r["load_s"] for r in w),
+                   "ttft_s": med(r["ttft_s"] for r in w), "decode_tok_s": med(r["decode_tok_s"] for r in w),
+                   "rss_gb": med(r["rss_gb"] for r in w), "cache_dropped": all(r["cache_dropped"] for r in c)}
+            summary["latency_models"][k] = row
+            md.append(f"| {k} | {f(row['file_gb'])} | {f(row['cold_load_s'])} | {f(row['warm_load_s'])} | {f(row['ttft_s'])} | "
+                      f"{f(row['decode_tok_s'], 1)} | {f(row['rss_gb'])} |")
+        if lat.get("julia"):
+            md += ["", f"Julia-1 load in a fresh process: cold {f(med(lat['julia']['cold_load_s']))} s, "
+                   f"warm {f(med(lat['julia']['warm_load_s']))} s (median of 3)."]
+        md += ["", "Mixed 12-request session (interleaved chat / reasoning / coding / summarization, 256 max new tokens):", "",
+               "| Strategy | First token from submit, median s (p90) | Full answer, median s (p90) | Max model GB resident |", "|---|---|---|---|"]
+        summary["session"] = {}
+        for strat in ["big_resident", "ondemand_warm", "ondemand_cold", "lru1"]:
+            rs = [r for r in lat["session"] if r["strategy"] == strat]
+            if not rs:
+                continue
+            row = {"first_token_med": med(r["first_token_from_submit_s"] for r in rs), "first_token_p90": q([r["first_token_from_submit_s"] for r in rs], .9),
+                   "total_med": med(r["total_s"] for r in rs), "total_p90": q([r["total_s"] for r in rs], .9),
+                   "max_rss_gb": max((r["model_rss_gb"] or 0) for r in rs)}
+            summary["session"][strat] = row
+            md.append(f"| {strat} | {f(row['first_token_med'])} ({f(row['first_token_p90'])}) | {f(row['total_med'])} ({f(row['total_p90'])}) | {f(row['max_rss_gb'])} |")
+        md.append("")
+
+    (R / "report.md").write_text("\n".join(md))
+    (R / "summary.json").write_text(json.dumps(summary, indent=2, default=str))
+    print("\n".join(md))
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,59 @@
+# Router pilot catalog (v0, 2026-11-30). NOT part of the frozen Phase 1 definitions.
+#
+# Until site/data/atlas.json holds real records, the router reads its candidate
+# models from this file. Once the pipeline produces atlas.json, router/tree.py
+# builds the same structure from atlas records (sub_area, norm_score, min_mem_gb,
+# license_tier, variant_repo_id/variant_file) and this file only adds what the atlas
+# does not store: how to run a model (GGUF repo + quant pattern) and a chat-template note.
+#
+# Ordering inside a sub-area = fallback chain (best first). For the pilot the order is
+# a hypothesis to be tested by bench/router/quality.py, not a published ranking.
+# est_mem_gb is ESTIMATED: GGUF size x 1.1 + 0.3 GB KV cache at 4k context.
+# Licenses are as stated on the model cards (UNVERIFIED until the Phase 4 audit).
+
+version: 0.1.0
+context_tokens: 4096
+reserve_gb: 1.0          # ASSUMPTION: memory kept free for the OS, router and server.
+
+models:
+  qwen25_1p5b_instruct:
+    name: Qwen2.5-1.5B-Instruct (generalist, small)
+    role: generalist
+    params_b: 1.5
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-1.5B-Instruct-GGUF, bartowski/Qwen2.5-1.5B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 1.4
+  qwen25_coder_1p5b:
+    name: Qwen2.5-Coder-1.5B-Instruct (code specialist)
+    role: specialist
+    params_b: 1.5
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF, bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 1.4
+  qwen25_math_1p5b:
+    name: Qwen2.5-Math-1.5B-Instruct (math specialist)
+    role: specialist
+    params_b: 1.5
+    license_id: apache-2.0
+    gguf: {repos: [bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF, QuantFactory/Qwen2.5-Math-1.5B-Instruct-GGUF, lmstudio-community/Qwen2.5-Math-1.5B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 1.4
+  qwen25_7b_instruct:
+    name: Qwen2.5-7B-Instruct (generalist, large baseline)
+    role: generalist
+    params_b: 7.6
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-7B-Instruct-GGUF, bartowski/Qwen2.5-7B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 5.5
+
+# Sub-area -> fallback chain. Sub-areas with no runnable model in the pilot are
+# still in the tree (the router can name them) but resolve to "unsupported".
+routes:
+  text.reasoning: [qwen25_math_1p5b, qwen25_1p5b_instruct]
+  text.coding: [qwen25_coder_1p5b, qwen25_1p5b_instruct]
+  text.chat: [qwen25_1p5b_instruct]
+  text.summarization: [qwen25_1p5b_instruct]
+
+# Pilot baselines: "one model for everything".
+baselines:
+  generalist_small: qwen25_1p5b_instruct
+  generalist_large: qwen25_7b_instruct

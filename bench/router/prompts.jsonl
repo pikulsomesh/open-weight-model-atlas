@@ -1,0 +1,63 @@
+{"id": "chat-01", "label": "text.chat", "prompt": "Hey! Can you suggest a fun name for my new golden retriever puppy?"}
+{"id": "chat-02", "label": "text.chat", "prompt": "Write a polite email to my landlord asking if I can paint the living room."}
+{"id": "chat-03", "label": "text.chat", "prompt": "What are some good habits for getting better sleep?"}
+{"id": "chat-04", "label": "text.chat", "prompt": "Translate 'Where is the train station?' into Spanish and French."}
+{"id": "chat-05", "label": "text.chat", "prompt": "Give me three ideas for a birthday party for a ten-year-old who loves space."}
+{"id": "chat-06", "label": "text.chat", "prompt": "Rewrite this sentence to sound more professional: we kinda messed up the order, sorry about that."}
+{"id": "chat-07", "label": "text.chat", "prompt": "What's the difference between a crocodile and an alligator?"}
+{"id": "chat-08", "label": "text.chat", "prompt": "Write a short poem about autumn rain."}
+{"id": "chat-09", "label": "text.chat", "prompt": "I have a job interview tomorrow for a marketing role. What questions should I prepare for?"}
+{"id": "chat-10", "label": "text.chat", "prompt": "Recommend a few classic science fiction novels for someone new to the genre."}
+{"id": "sum-01", "label": "text.summarization", "prompt": "Summarize the following article in three bullet points: The city council voted on Tuesday to expand the bike lane network by 40 kilometres over the next two years. Supporters argued the move would reduce traffic and emissions, while some business owners worried about losing parking spaces. The plan will be funded by a mix of state grants and local taxes, and construction is set to begin in the spring."}
+{"id": "sum-02", "label": "text.summarization", "prompt": "TL;DR this for me: Our quarterly results show revenue up 12% year over year, driven mainly by the subscription business. Hardware sales declined 5% due to supply constraints. Operating costs rose because of new hires in engineering. We expect next quarter to be flat as we invest in the product launch."}
+{"id": "sum-03", "label": "text.summarization", "prompt": "Condense these meeting notes into a short paragraph: Alice will finish the design mockups by Friday. Bob raised concerns about the API latency and will run load tests. The launch date stays at March 3. Carol asked for a budget review next week. Everyone agreed to move the standup to 9:30."}
+{"id": "sum-04", "label": "text.summarization", "prompt": "Give me the key points of this paragraph in one sentence: Photosynthesis is the process by which green plants and some other organisms use sunlight to synthesize foods from carbon dioxide and water. It generally involves the green pigment chlorophyll and produces oxygen as a by-product."}
+{"id": "sum-05", "label": "text.summarization", "prompt": "Please write an abstract-length summary of this text: Researchers tracked 2,000 adults for ten years and found that those who walked at least 7,000 steps a day had a 50 to 70 percent lower risk of death compared with those who walked fewer steps. Walking intensity did not appear to change the result once total steps were accounted for."}
+{"id": "sum-06", "label": "text.summarization", "prompt": "Shorten this customer review to one line: I ordered the blue jacket in medium. It arrived two days late and the sleeves were a bit long, but the material feels great and it is very warm. Customer service was helpful when I asked about returns. Overall I am keeping it."}
+{"id": "sum-07", "label": "text.summarization", "prompt": "Summarize the plot of this chapter: The detective arrives at the manor, interviews the butler and the gardener, discovers a torn letter in the fireplace, and realizes the victim had changed his will the night before he died."}
+{"id": "sum-08", "label": "text.summarization", "prompt": "What are the main takeaways from this email thread? Mark: the server migration is delayed to next Monday. Priya: then we need to tell the client today. Mark: agreed, I'll draft the note. Priya: please also mention the new maintenance window."}
+{"id": "rsn-01", "label": "text.reasoning", "prompt": "A ball is thrown straight up at 20 m/s. Ignoring air resistance, how long until it returns to the thrower's hand? Take g = 9.8 m/s^2."}
+{"id": "rsn-02", "label": "text.reasoning", "prompt": "If 3x + 7 = 2x - 5, what is x?"}
+{"id": "rsn-03", "label": "text.reasoning", "prompt": "What is the probability of rolling two dice and getting a sum of 8?"}
+{"id": "rsn-04", "label": "text.reasoning", "prompt": "Prove that the square root of 2 is irrational."}
+{"id": "rsn-05", "label": "text.reasoning", "prompt": "A shop marks up an item by 25% and then offers a 20% discount. What is the net change in price?"}
+{"id": "rsn-06", "label": "text.reasoning", "prompt": "How many moles of oxygen gas are needed to completely burn 2 moles of methane?"}
+{"id": "rsn-07", "label": "text.reasoning", "prompt": "Find the derivative of f(x) = x^3 * ln(x)."}
+{"id": "rsn-08", "label": "text.reasoning", "prompt": "Train A leaves at 3 pm going 60 mph, train B leaves the same station at 4 pm going 80 mph in the same direction. When does B catch up?"}
+{"id": "code-01", "label": "text.coding", "prompt": "Write a Python function that checks whether a string is a palindrome, ignoring punctuation and case."}
+{"id": "code-02", "label": "text.coding", "prompt": "Why does this JavaScript print undefined? function f() { return\n { a: 1 }; } console.log(f());"}
+{"id": "code-03", "label": "text.coding", "prompt": "Write a SQL query that returns the top 5 customers by total order value from tables customers and orders."}
+{"id": "code-04", "label": "text.coding", "prompt": "Convert this Python loop into a list comprehension: result = []\nfor x in data:\n    if x > 0:\n        result.append(x * 2)"}
+{"id": "code-05", "label": "text.coding", "prompt": "Explain the difference between a process and a thread, and show a small example using Python's threading module."}
+{"id": "code-06", "label": "text.coding", "prompt": "My Rust program fails with 'borrowed value does not live long enough'. What does that mean and how do I fix it?"}
+{"id": "code-07", "label": "text.coding", "prompt": "Write a bash script that renames all .jpeg files in a folder to .jpg."}
+{"id": "code-08", "label": "text.coding", "prompt": "Implement binary search in Go and include a unit test."}
+{"id": "asr-01", "label": "speech.asr", "prompt": "Transcribe the attached meeting recording into text."}
+{"id": "asr-02", "label": "speech.asr", "prompt": "Here is a voice memo (audio file). Please write down what I said."}
+{"id": "asr-03", "label": "speech.asr", "prompt": "Generate subtitles for this podcast episode audio."}
+{"id": "asr-04", "label": "speech.asr", "prompt": "Convert this phone call recording to a written transcript with timestamps."}
+{"id": "tts-01", "label": "speech.tts", "prompt": "Read this paragraph aloud as an audio file in a calm female voice."}
+{"id": "tts-02", "label": "speech.tts", "prompt": "Turn my blog post into narrated speech I can upload as a podcast."}
+{"id": "tts-03", "label": "speech.tts", "prompt": "Create a spoken voice-over of this product description."}
+{"id": "s2s-01", "label": "speech.s2s", "prompt": "I want to talk to you by voice and hear you answer back out loud, like a phone call."}
+{"id": "s2s-02", "label": "speech.s2s", "prompt": "Listen to this spoken English clip and say it back in spoken Japanese."}
+{"id": "vc-01", "label": "speech.voice_cloning", "prompt": "Here is a 10-second clip of my voice. Make it say 'happy birthday, mom' in my voice."}
+{"id": "vc-02", "label": "speech.voice_cloning", "prompt": "Use this sample recording of the narrator to read the next chapter in the same voice."}
+{"id": "vqa-01", "label": "vision.vqa", "prompt": "What breed is the dog in this photo?"}
+{"id": "vqa-02", "label": "vision.vqa", "prompt": "Look at the attached picture and tell me how many people are wearing hats."}
+{"id": "vqa-03", "label": "vision.vqa", "prompt": "Describe what is happening in this image."}
+{"id": "ocr-01", "label": "vision.ocr_document", "prompt": "Extract the total amount and date from this scanned receipt."}
+{"id": "ocr-02", "label": "vision.ocr_document", "prompt": "Read the table in this PDF page screenshot and give it to me as CSV."}
+{"id": "ocr-03", "label": "vision.ocr_document", "prompt": "What does the handwritten note in this photo say?"}
+{"id": "vr-01", "label": "vision.reasoning", "prompt": "Solve the geometry problem shown in this diagram: find the angle marked x."}
+{"id": "vr-02", "label": "vision.reasoning", "prompt": "Based on the bar chart in the image, which year had the largest growth?"}
+{"id": "t2i-01", "label": "imagegen.t2i", "prompt": "Generate an image of a red fox sitting in a snowy forest at sunrise."}
+{"id": "t2i-02", "label": "imagegen.t2i", "prompt": "Draw a minimalist logo for a coffee shop called Bean There."}
+{"id": "t2i-03", "label": "imagegen.t2i", "prompt": "Create a watercolor illustration of a lighthouse on a cliff."}
+{"id": "edit-01", "label": "imagegen.editing", "prompt": "Remove the person in the background of this photo."}
+{"id": "edit-02", "label": "imagegen.editing", "prompt": "Change the sky in my picture to a sunset and make the colors warmer."}
+{"id": "emb-01", "label": "retrieval.embeddings", "prompt": "Convert these 10,000 support tickets into vectors so I can do semantic search over them."}
+{"id": "emb-02", "label": "retrieval.embeddings", "prompt": "Cluster these product descriptions by similarity."}
+{"id": "emb-03", "label": "retrieval.embeddings", "prompt": "Find the sentences in my notes that are most similar in meaning to 'quarterly budget review'."}
+{"id": "rr-01", "label": "retrieval.reranking", "prompt": "Here are 50 search results for 'best hiking boots'. Reorder them by relevance to the query."}
+{"id": "rr-02", "label": "retrieval.reranking", "prompt": "Score how relevant each of these passages is to the question 'what causes inflation?' and sort them."}
