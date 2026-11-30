@@ -8,16 +8,19 @@ for what in "$@"; do
   case "$what" in
     llama)
       # Latest llama.cpp CPU build for Ubuntu x64; the tag is logged so results can be tied to it.
-      tag=$(gh release view --repo ggml-org/llama.cpp --json tagName -q .tagName)
-      echo "llama.cpp release: $tag" | tee -a "$GITHUB_STEP_SUMMARY"
       mkdir -p "$RUNNER_TEMP/llama" && cd "$RUNNER_TEMP/llama"
-      gh release view "$tag" --repo ggml-org/llama.cpp --json assets -q '.assets[].name' > assets.txt
-      echo "release assets:"; cat assets.txt
-      # Plain CPU build for Linux x86-64 (asset naming has changed across releases).
-      asset=$(grep -Ei '(ubuntu|linux)' assets.txt | grep -Ei '(x64|x86_64|amd64)' \
-              | grep -Eiv '(vulkan|cuda|rocm|hip|sycl|openvino|musa|kompute|arm|aarch64|cudart|\.sha|\.sig)' \
-              | grep -Ei '\.(zip|tar\.gz|tgz)$' | head -1)
-      [ -n "$asset" ] || { echo "no Linux x64 CPU asset found"; exit 1; }
+      # Newest release that ships a plain CPU build for Linux x86-64 (asset naming and
+      # release layout have changed over time, so search instead of hard-coding).
+      asset=""
+      for tag in $(gh release list --repo ggml-org/llama.cpp --limit 30 --exclude-drafts --json tagName -q '.[].tagName'); do
+        gh release view "$tag" --repo ggml-org/llama.cpp --json assets -q '.assets[].name' > assets.txt || continue
+        asset=$(grep -Ei '(ubuntu|linux)' assets.txt | grep -Ei '(x64|x86_64|amd64)' \
+                | grep -Eiv '(vulkan|cuda|rocm|hip|sycl|openvino|musa|kompute|arm|aarch64|cudart|\.sha|\.sig)' \
+                | grep -Ei '\.(zip|tar\.gz|tgz)$' | head -1)
+        [ -n "$asset" ] && break
+      done
+      [ -n "$asset" ] || { echo "no Linux x64 CPU asset in the last 30 releases"; exit 1; }
+      echo "llama.cpp release: $tag" | tee -a "$GITHUB_STEP_SUMMARY"
       echo "using asset: $asset" | tee -a "$GITHUB_STEP_SUMMARY"
       gh release download "$tag" --repo ggml-org/llama.cpp --pattern "$asset"
       case "$asset" in *.zip) unzip -q "$asset" ;; *) tar xzf "$asset" ;; esac

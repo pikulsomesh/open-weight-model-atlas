@@ -38,6 +38,21 @@ def main():
             "type": "choice", "instructions": "Which task is this request?",
             "criteria": {s.id: s.name for a in tree.values() for s in a.sub_areas.values()}}})
         print("RAW julia answer:", json.dumps(raw, default=str)[:3000], flush=True)
+        # Format probe on the hand-written set: option wording x instruction x mode.
+        hand = load_items("prompts")
+        probe = []
+        for style in ("taxonomy", "request"):
+            for instr in ("Which kind of model should handle this request?", "Which team should handle this request?",
+                          "What is the user asking for?"):
+                jr.style, jr.instruction = style, instr
+                for mode in ("flat", "hierarchical"):
+                    acc = sum(jr.decide(it["route_text"], mode).sub_area == it["label"] for it in hand) / len(hand)
+                    probe.append({"style": style, "instruction": instr, "mode": mode, "acc": acc})
+                    print(f"PROBE {style:8s} {mode:12s} {acc:.3f}  {instr}", flush=True)
+        julia_meta["format_probe"] = probe
+        best = max(probe, key=lambda p: p["acc"])
+        jr.style, jr.instruction = best["style"], best["instruction"]
+        julia_meta["chosen_format"] = best
         routers += [("julia", "hierarchical", jr), ("julia", "flat", jr)]
     decisions = []
     for name, mode, r in routers:

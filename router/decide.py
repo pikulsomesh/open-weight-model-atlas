@@ -20,6 +20,34 @@ from dataclasses import dataclass
 from .tree import Area
 
 MAX_STATE_CHARS = 4000   # Julia-1 historical benchmarks used 1,024 tokens; keep inputs short.
+# Request-centric option texts (what a user asking for this would want). The taxonomy
+# definitions describe models, not requests; Julia-1 scores a request against the option
+# text, so wording matters (its card: "Keep the options clear and distinct").
+REQUEST_TEXT = {
+    "text.chat": "Conversation, advice, explanations, writing, rewriting or translating text",
+    "text.reasoning": "A math, physics, chemistry or logic problem that needs step-by-step calculation",
+    "text.coding": "Writing, explaining, converting or debugging program code, scripts or SQL",
+    "text.summarization": "Summarizing or condensing a given text into its key points",
+    "speech.asr": "Turning an audio recording into written text (transcription, subtitles)",
+    "speech.tts": "Producing spoken audio that reads a given text aloud",
+    "speech.s2s": "A live spoken conversation or speech-to-speech translation",
+    "speech.voice_cloning": "Speaking new words in the voice from a provided sample recording",
+    "vision.vqa": "Answering a question about what is shown in a photo or image",
+    "vision.reasoning": "Solving a problem shown in a diagram, chart or figure image",
+    "vision.ocr_document": "Reading text, tables or numbers from a scanned document, receipt or screenshot",
+    "imagegen.t2i": "Creating a new picture, drawing, logo or illustration from a description",
+    "imagegen.editing": "Editing or retouching an existing photo or image",
+    "retrieval.embeddings": "Turning many texts into vectors for semantic search, clustering or similarity",
+    "retrieval.reranking": "Ordering a list of search results or passages by relevance to a query",
+}
+AREA_TEXT = {
+    "text": "Only text in and text out: chat, writing, math, code or summaries",
+    "speech": "Spoken audio: transcribing recordings, reading text aloud, voice conversation",
+    "vision": "Understanding a provided image, photo, chart or scanned document",
+    "image_generation": "Creating or editing pictures",
+    "retrieval": "Search infrastructure: embedding many texts or reranking search results",
+}
+
 DIFFICULTY_RUBRIC = [
     "Trivial: small talk, a lookup, or a one-step answer",
     "Moderate: a few reasoning steps or a short piece of work",
@@ -70,16 +98,23 @@ class KeywordRouter:
 class JuliaRouter:
     name = "julia"
 
-    def __init__(self, tree: dict[str, Area], model_dir: str | None = None, threads: int | None = None):
+    def __init__(self, tree: dict[str, Area], model_dir: str | None = None, threads: int | None = None,
+                 style: str = "request", instruction: str = "Which team should handle this request?"):
         if threads:
             os.environ.setdefault("JULIA_CPU_THREADS", str(threads))
         from julia import load_model  # installed from the SupersonicLabs/Julia-1 repo
 
-        self.tree = tree
+        self.tree, self.style, self.instruction = tree, style, instruction
         t0 = time.perf_counter()
         self.engine = load_model(model_dir or os.environ.get("JULIA_MODEL_DIR", "Julia-1"),
                                  device="cpu", strict_encoding=True, max_length=8192, head_length=512)
         self.load_s = time.perf_counter() - t0
+
+    def _sub_text(self, s) -> str:
+        return REQUEST_TEXT.get(s.id, s.name) if self.style == "request" else f"{s.name}. {s.definition}"
+
+    def _area_text(self, a) -> str:
+        return AREA_TEXT.get(a.id, a.description()) if self.style == "request" else a.description()
 
     def _ask(self, prompt: str, questions: dict) -> dict:
         return self.engine.predict(state=prompt[:MAX_STATE_CHARS], questions=questions)["answers"]
@@ -89,9 +124,9 @@ class JuliaRouter:
         difficulty_q = {"type": "score", "instructions": "How difficult is this request to answer well?",
                         "criteria": DIFFICULTY_RUBRIC}
         if mode == "flat":
-            crit = {s.id: f"{s.name}. {s.definition}" for a in self.tree.values() for s in a.sub_areas.values()}
+            crit = {s.id: self._sub_text(s) for a in self.tree.values() for s in a.sub_areas.values()}
             ans = self._ask(prompt, {
-                "task": {"type": "choice", "instructions": "Which kind of model should handle this request?",
+                "task": {"type": "choice", "instructions": self.instruction,
                          "criteria": crit},
                 "difficulty": difficulty_q})
             sub = ans["task"]["choice"]
@@ -100,14 +135,14 @@ class JuliaRouter:
             conf = ans["task"].get("max_probability", max(probs["task"].values()))
         else:
             a_ans = self._ask(prompt, {"area": {
-                "type": "choice", "instructions": "Which kind of input or output does this request need?",
-                "criteria": {a.id: a.description() for a in self.tree.values()}}})["area"]
+                "type": "choice", "instructions": self.instruction,
+                "criteria": {a.id: self._area_text(a) for a in self.tree.values()}}})["area"]
             area = a_ans["choice"]
             subs = self.tree[area].sub_areas
             questions = {"difficulty": difficulty_q}
             if len(subs) > 1:
-                questions["task"] = {"type": "choice", "instructions": "Which task is this request?",
-                                     "criteria": {s.id: f"{s.name}. {s.definition}" for s in subs.values()}}
+                questions["task"] = {"type": "choice", "instructions": self.instruction,
+                                     "criteria": {s.id: self._sub_text(s) for s in subs.values()}}
             ans = self._ask(prompt, questions)
             if "task" in ans:
                 sub, p_sub = ans["task"]["choice"], ans["task"]["probabilities"]

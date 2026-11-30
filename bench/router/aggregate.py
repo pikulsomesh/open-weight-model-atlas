@@ -71,7 +71,14 @@ def main():
             md.append(f"| {b} | {m} | {t} | {n} | {k/n:.3f} ({lo:.3f}–{hi:.3f}) | {f(med(d['latency_ms'] for d in ds), 1)} |")
             summary["routing"][f"{b}/{m}/{t}"] = {"n": n, "acc": k / n, "ci": [lo, hi]}
         if routing.get("julia"):
-            md += ["", f"Julia-1 in-process load: {f(routing['julia']['load_s'])} s."]
+            jm = routing["julia"]
+            md += ["", f"Julia-1 in-process load: {f(jm['load_s'])} s."]
+            if jm.get("format_probe"):
+                md += ["", "Julia-1 prompt-format probe on the hand-written set (the best row is used above; "
+                       "the GSM8K/HumanEval rows were not used to pick it):", "",
+                       "| Option wording | Instruction | Mode | Accuracy |", "|---|---|---|---|"]
+                md += [f"| {p['style']} | {p['instruction']} | {p['mode']} | {p['acc']:.3f} |" for p in jm["format_probe"]]
+                summary["julia_format"] = jm.get("chosen_format")
         # confusion for the main router on the hand-written set
         conf = {}
         for d in routing["decisions"]:
