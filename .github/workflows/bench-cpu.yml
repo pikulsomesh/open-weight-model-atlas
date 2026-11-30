@@ -13,7 +13,7 @@ on:
     inputs:
       models: {description: 'Model ids from bench/models.yaml, comma-separated, or "all"', default: all}
       runners: {description: 'linux-x64,linux-arm64,macos-arm64 or "all"', default: all}
-      tasks: {description: 'Any of llm,ternary,asr,tts', default: 'llm,ternary,asr,tts'}
+      tasks: {description: 'Any of llm,embed,ternary,asr,tts', default: 'llm,embed,ternary,asr,tts'}
       llama_ref: {description: 'llama.cpp git ref (default: current master, pinned to its commit for the run)', default: master}
   schedule:
     - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
@@ -23,10 +23,6 @@ on:
 
 permissions:
   contents: read
-
-concurrency:
-  group: bench-${{ github.ref }}
-  cancel-in-progress: false
 
 env:
   HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -56,7 +52,7 @@ jobs:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
-            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'llm,ternary,asr,tts' }}" \
+            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'llm,embed,ternary,asr,tts' }}" \
             --commit-message "$COMMIT_MSG"
       - id: refs
         run: |
@@ -73,7 +69,6 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      max-parallel: 12
       matrix: ${{ fromJSON(needs.plan.outputs.llm) }}
     steps:
       - uses: actions/checkout@v4

@@ -41,17 +41,21 @@ llm:
   - {id: qwen3-8b,          model_id: Qwen/Qwen3-8B,                     repo: unsloth/Qwen3-8B-GGUF,                       params_b: 8.2, ladder: large, depths: [0]}
   - {id: llama-3.1-8b-it,   model_id: meta-llama/Llama-3.1-8B-Instruct,  repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,   params_b: 8.0, ladder: large, depths: [0]}
 
-# Natively ternary (1.58-bit) model. Measured two ways, both best-effort:
-#  - llama.cpp TQ2_0 / TQ1_0, quantized in the job from the BF16 master weights;
-#  - bitnet.cpp (Microsoft's reference runtime) with the official i2_s GGUF.
+# Natively ternary (1.58-bit) models, best-effort:
+#  - bitnet.cpp (Microsoft's reference runtime) with the official BitNet b1.58 2B4T i2_s GGUF;
+#  - llama.cpp TQ2_0 / TQ1_0, quantized in the job from BF16/FP16 master weights. llama.cpp's
+#    converter does not map the 2B4T architecture (ffn_sub_norm tensors; run 46508818975),
+#    so this path uses the 1bitLLM BitNet b1.58 reproduction (0.7B; the 3B is ~13 GB in FP32
+#    and does not fit the 14 GB runner disk next to its converted copy).
 ternary:
   - id: bitnet-b1.58-2b-4t
     model_id: microsoft/bitnet-b1.58-2B-4T
-    bf16_repo: microsoft/bitnet-b1.58-2B-4T-bf16
     i2s_repo: microsoft/bitnet-b1.58-2B-4T-gguf
     i2s_file: ggml-model-i2_s.gguf
     params_b: 2.4
-    quants: [TQ2_0, TQ1_0]
+    quants: [I2_S]
+tq_models:
+  - {id: bitnet-b1.58-large, model_id: 1bitLLM/bitnet_b1_58-large, repo: 1bitLLM/bitnet_b1_58-large, params_b: 0.73, quants: [TQ2_0, TQ1_0]}
 
 asr:
   whisper_cpp:   # repo ggerganov/whisper.cpp on the HF Hub
@@ -73,3 +77,12 @@ tts:
   kokoro:  # kokoro-onnx runtime; weights from its GitHub release (exported from hexgrad/Kokoro-82M)
     - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, file: kokoro-v1.0.onnx, quant: FP32}
     - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, file: kokoro-v1.0.int8.onnx, quant: INT8}
+
+# Text-embedding models: llama-bench in embedding mode (-embd 1), pp512 only (tokens
+# embedded per second at batch 1 x 512 tokens). Same job type as llm.
+embed:
+  - {id: bge-small-en-v1.5,        model_id: BAAI/bge-small-en-v1.5,          repo: CompendiumLabs/bge-small-en-v1.5-gguf, params_b: 0.03, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: nomic-embed-text-v1.5,    model_id: nomic-ai/nomic-embed-text-v1.5,  repo: nomic-ai/nomic-embed-text-v1.5-GGUF,   params_b: 0.14, quants: [F16, Q8_0, Q6_K, Q4_K_M, Q2_K]}
+  - {id: bge-m3,                   model_id: BAAI/bge-m3,                     repo: gpustack/bge-m3-GGUF,                  params_b: 0.57, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: qwen3-embedding-0.6b,     model_id: Qwen/Qwen3-Embedding-0.6B,       repo: Qwen/Qwen3-Embedding-0.6B-GGUF,        params_b: 0.6,  quants: [F16, Q8_0]}
+  - {id: qwen3-embedding-4b,       model_id: Qwen/Qwen3-Embedding-4B,         repo: Qwen/Qwen3-Embedding-4B-GGUF,          params_b: 4.0,  quants: [F16, Q8_0, Q5_K_M, Q4_K_M]}

@@ -25,9 +25,9 @@ from lib.common import (BENCH_DIR, CsvSink, add_common_args, base_row, hf_downlo
 
 def load_model(model_id: str) -> tuple[dict, dict]:
     cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))
-    for m in cfg["llm"] + cfg.get("ternary", []):
+    for m in cfg["llm"] + cfg.get("ternary", []) + cfg.get("tq_models", []) + [{**e, "task": "embed", "depths": [0]} for e in cfg.get("embed", [])]:
         if m["id"] == model_id:
-            m.setdefault("repo", m.get("bf16_repo", ""))
+            m.setdefault("repo", m.get("i2s_repo", ""))
             m = {**cfg["defaults"], **m}
             m["quants"] = m.get("quants") or cfg["ladders"][m["ladder"]]
             m["depths"] = m.get("depths", cfg["defaults"]["depths"])
@@ -90,8 +90,10 @@ def main() -> int:
     bw = None if args.no_bandwidth else measure_bandwidth(threads)
     print("mem_bw_gbps", bw, flush=True)
     sink = CsvSink(args.out)
+    embed = m.get("task") == "embed"
+    first = ["-p", "512", "-n", "0", "-embd", "1"] if embed else ["-p", "512", "-n", "128"]
     base = base_row(args, info, bw) | {
-        "task": "llm", "backend": args.backend, "n_gpu_layers": args.ngl,
+        "task": m.get("task", "llm"), "backend": args.backend, "n_gpu_layers": args.ngl,
         "model_id": m["model_id"], "variant_repo": m["repo"], "params_b": m["params_b"],
     }
 
@@ -100,7 +102,7 @@ def main() -> int:
         base["variant_repo"] = args.variant_repo or base["variant_repo"]
         row = base | {"quant": quants[0], "variant_file": g.name, "file_size_bytes": g.stat().st_size}
         try:
-            results = llama_bench(args.llama_bench, g, threads, args.ngl, args.repeats, ["-p", "512", "-n", "128"])
+            results = llama_bench(args.llama_bench, g, threads, args.ngl, args.repeats, first)
             for d in [d for d in depths if d]:
                 results += llama_bench(args.llama_bench, g, threads, args.ngl, args.repeats,
                                        ["-p", "0", "-n", "128", "-d", str(d)])
@@ -123,8 +125,7 @@ def main() -> int:
             continue
         try:
             path = hf_download(m["repo"], fname)
-            results = llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats,
-                                  ["-p", "512", "-n", "128"])
+            results = llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats, first)
             for d in [d for d in depths if d]:
                 results += llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats,
                                        ["-p", "0", "-n", "128", "-d", str(d)])

@@ -50,8 +50,9 @@ The `apple_16g` row uses the maintainer's M2 Mac mini, so that tier can carry ME
 
 | Machine id | What | CPU | RAM | Accelerator | Spec status |
 |---|---|---|---|---|---|
-| `gh_ubuntu_x64_4c` | GitHub-hosted standard Linux runner (public repo) | x86-64, 4 vCPU (model logged per run) | 16 GB | — | UNVERIFIED ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
-| `gh_macos_arm64` | GitHub-hosted arm64 macOS runner | Apple Silicon (to confirm) | to confirm | Apple GPU | UNVERIFIED |
+| `gh_ubuntu_x64_4c` | GitHub-hosted standard Linux runner, `ubuntu-24.04` (public repo) | x86-64, 4 vCPU (model logged per run) | 16 GB | — | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
+| `gh_ubuntu_arm64_4c` | GitHub-hosted arm64 Linux runner, `ubuntu-24.04-arm` (public repo) | arm64, 4 vCPU (model logged per run) | 16 GB | — | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
+| `gh_macos_arm64` | GitHub-hosted arm64 macOS runner, `macos-15` | Apple M1, 3 vCPU (VM) | 7 GB | Apple GPU (availability in the VM recorded per run) | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
 | `maintainer_mac_mini_m2_16g` | Maintainer's Mac mini | Apple M2, 8-core (4P + 4E) | 16 GB unified | M2 10-core GPU | UNVERIFIED (confirm with `system_profiler`) |
 
 Every MEASURED speed entry names its `machine_id` and logs the actual CPU model, core count, OS and backend version. Community submissions add their own machines.
@@ -91,4 +92,5 @@ gen_tok_s ≈ bandwidth_gbps × efficiency[backend] / (params_active × bits_per
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft. All vendor figures UNVERIFIED.
+- 2026-11-30 · v0.2.1 · Phase 5: GitHub runner specs verified against GitHub docs (accessed 2026-11-30); added reference machine `gh_ubuntu_arm64_4c` as a second `cpu_4c_16g` data point; speech/embedding run recipes added. Benchmark flags live in `06_speed_protocol.md`.
 - 2026-11-30 · v0.2.0 · Owner sign-off. Tiers are now the rows of a per-sub-area compute × model matrix, with a cell rule (best feasible variant per tier). Added per-tier specs (cores, RAM, VRAM, unified memory), reference machines (incl. the maintainer's M2 Mac mini, which now represents `apple_16g`), and run recipes. Binary/ternary variants supported.
