@@ -288,6 +288,24 @@ sources:
     matching: link   # the file links many models to their HF repo
     verified_on: null
 
+  - id: atlas_measured
+    name: Atlas quality evaluations on GitHub-hosted runners (MEASURED)
+    url: https://github.com/pikulsomesh/open-weight-model-atlas/tree/main/data/measured/quality
+    path: data/measured/quality
+    access: repo
+    adapter: atlas_measured
+    matching: hf_id
+    refresh: with each evaluation run
+    feeds: []          # metric ids come from the rows; they must be primary metrics in taxonomy.yaml
+    canonical_settings: {}   # set per metric when the protocol is frozen (normalize uses canonical rows only)
+    notes: >
+      Long-format CSVs written by the evaluation workflows (one row per model x metric):
+      source_model and match_hint = HF repo id, settings = exact protocol string,
+      url = Actions run URL, extra = JSON (n, ci95, machine_id, record_id, runtime precision).
+    terms: "Produced by this project; MIT (code) / repository data license."
+    terms_status: VERIFIED
+    redistributable: true
+
   - id: timm_imagenet
     name: timm ImageNet-1k validation results
     url: https://github.com/huggingface/pytorch-image-models/tree/main/results
