@@ -60,7 +60,12 @@ TAG_AREA = {
 SIZE_STOP = re.compile(r"^(\d+(\.\d+)?[bmk]|a\d+(\.\d+)?b|\d+x\d+(\.\d+)?b)$", re.I)
 VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview", "thinking",
                  "reasoning", "fp8", "bf16", "gguf", "awq", "gptq", "mlx", "pt", "v0", "latest"}
-LIC_FILE = re.compile(r"^(LICEN[CS]E|USE_POLICY|NOTICE|ACCEPTABLE[_-]USE|TERMS|COPYING)", re.I)
+FIXTURE = re.compile(r"^(trl-internal-testing|hf-internal-testing|hf-tiny-model-private|katuni4ka|optimum-internal-testing|peft-internal-testing|yujiepan)/|tiny-random|tiny-.*forcausallm", re.I)
+REPACKAGERS = {"unsloth", "bartowski", "lmstudio-community", "thebloke", "mlx-community", "mradermacher",
+               "ggml-org", "second-state", "quantfactory", "qdrant", "xenova", "onnx-community",
+               "systran", "mobiuslabsgmbh", "redhatai", "neuralmagic", "nm-testing", "cortexso"}
+REPACK_NAME = re.compile(r"gguf|mlx|awq|gptq|exl2|onnx|int4|int8|4bit|8bit|bnb|fp8|nvfp4|ct2|coreml|openvino", re.I)
+LIC_FILE = re.compile(r"(licen[cs]e|use[_-]?policy|usage[_-]?policy|notice|acceptable[_-]use|terms|copying)(?!.*\.(py|json|ya?ml|safetensors|bin)$)", re.I)
 EXPAND = ["downloads", "likes", "cardData", "gated", "pipeline_tag", "tags", "createdAt", "author"]
 
 
@@ -144,9 +149,9 @@ def readme_license_mentions(md: str, limit: int = 12) -> list[str]:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-tag", type=int, default=400, help="models listed per pipeline tag")
-    ap.add_argument("--per-area", type=int, default=12, help="guaranteed families per area")
+    ap.add_argument("--per-area", type=int, default=15, help="guaranteed families per area")
     ap.add_argument("--top", type=int, default=150, help="families selected overall")
-    ap.add_argument("--repos-per-family", type=int, default=3)
+    ap.add_argument("--repos-per-family", type=int, default=4)
     args = ap.parse_args()
 
     hub = Hub(os.environ.get("HF_TOKEN") or None)
@@ -172,7 +177,7 @@ def main() -> int:
                 "license_tag": cd.get("license"), "license_name": cd.get("license_name"),
                 "license_link": cd.get("license_link"),
                 "base_model": [b for b in as_list(cd.get("base_model")) if isinstance(b, str)],
-                "tags": [t for t in (m.get("tags") or []) if t.startswith("license:") or t in ("gguf", "mlx")],
+                "tags": [t for t in (m.get("tags") or []) if t.startswith(("license:", "base_model:")) or t in ("gguf", "mlx", "onnx")],
             }
 
     includes = (yaml.safe_load(INCLUDES.read_text()) or {}).get("include", []) if INCLUDES.exists() else []
@@ -193,47 +198,79 @@ def main() -> int:
             "license_tag": cd.get("license"), "license_name": cd.get("license_name"),
             "license_link": cd.get("license_link"),
             "base_model": [b for b in as_list(cd.get("base_model")) if isinstance(b, str)],
-            "tags": [t for t in (data.get("tags") or []) if t.startswith("license:")],
+            "tags": [t for t in (data.get("tags") or []) if t.startswith(("license:", "base_model:")) or t in ("gguf", "mlx", "onnx")],
         }
 
-    # 2. roots and families
-    def root_of(mid: str) -> str:
-        seen = {mid}
-        cur = mid
-        for _ in range(5):
-            bases = models.get(cur, {}).get("base_model") or []
-            if not bases:
-                return cur
-            nxt = bases[0]
-            if nxt in seen:
-                return cur
-            seen.add(nxt)
-            cur = nxt
-        return cur
+    # 2. families. Every repo is its own family (family_of(model_id)), EXCEPT repackages
+    # (quantized / format conversions), whose downloads count towards the parent's family.
+    # Community fine-tunes of text/VLM models by another org stay their own family but are
+    # not eligible for selection (they inherit the parent license; listed for reference).
+    for fx in [m for m in models if FIXTURE.search(m)]:
+        del models[fx]
+
+    def relation(m: dict) -> tuple[str | None, str | None]:
+        for t in m["tags"]:
+            if t.startswith("base_model:") and t.count(":") >= 2:
+                _, rel, parent = t.split(":", 2)
+                if rel in ("quantized", "finetune", "adapter", "merge"):
+                    return rel, parent
+        return (None, m["base_model"][0]) if m["base_model"] else (None, None)
+
+    def is_repackage(mid: str, m: dict) -> bool:
+        rel, parent = relation(m)
+        if rel == "quantized":
+            return True
+        if mid.split("/")[0].lower() in REPACKAGERS:
+            return True
+        return bool(parent) and bool(REPACK_NAME.search(mid.split("/", 1)[1]))
+
+    def family_for(mid: str) -> tuple[str, str]:
+        """(family slug, kind) where kind is original | repackage | community_finetune."""
+        m = models.get(mid)
+        if m is None:
+            return family_of(mid), "original"
+        if is_repackage(mid, m):
+            cur, seen = mid, {mid}
+            for _ in range(5):
+                _, parent = relation(models.get(cur, {"tags": [], "base_model": []}))
+                if not parent or parent in seen:
+                    break
+                seen.add(parent)
+                cur = parent
+                if cur not in models or not is_repackage(cur, models[cur]):
+                    break
+            return family_of(cur), "repackage"
+        rel, parent = relation(m)
+        if parent and parent.split("/")[0].lower() != mid.split("/")[0].lower() \
+                and m["area"] in ("text", "vision_language") and rel in ("finetune", "adapter", "merge", None):
+            return family_of(mid), "community_finetune"
+        return family_of(mid), "original"
 
     fams: dict[str, dict] = defaultdict(lambda: {"downloads": 0, "root_repos": {}, "derivatives": 0,
                                                  "derivative_downloads": 0, "areas": defaultdict(int),
                                                  "root_license_tags": defaultdict(int),
                                                  "derivative_license_tags": defaultdict(int),
-                                                 "pipeline_tags": defaultdict(int), "top_derivatives": []})
+                                                 "pipeline_tags": defaultdict(int), "top_derivatives": [],
+                                                 "kinds": set()})
     for mid, m in models.items():
-        root = root_of(mid)
-        fam = family_of(root)
+        fam, kind = family_for(mid)
         f = fams[fam]
         f["downloads"] += m["downloads"]
         f["areas"][m["area"]] += m["downloads"]
         f["pipeline_tags"][m["pipeline_tag"]] += 1
         lt = str(m["license_tag"]) if m["license_tag"] is not None else "(none)"
-        # A repo is an "original" of the family if it is itself a root (no base_model in
-        # the listing) or it is published by the root's author (official instruct variant).
-        if root == mid or mid.split("/")[0].lower() == root.split("/")[0].lower():
-            f["root_repos"][mid] = m["downloads"]
-            f["root_license_tags"][lt] += 1
-        else:
+        if kind == "repackage":
             f["derivatives"] += 1
             f["derivative_downloads"] += m["downloads"]
             f["derivative_license_tags"][lt] += 1
             f["top_derivatives"].append((m["downloads"], mid, lt))
+        else:
+            f["kinds"].add(kind)
+            f["root_repos"][mid] = m["downloads"]
+            f["root_license_tags"][lt] += 1
+
+    def eligible(f: dict) -> bool:
+        return bool(f["root_repos"]) and "original" in f["kinds"]
 
     ranked = sorted(fams.items(), key=lambda kv: -kv[1]["downloads"])
     for name, f in ranked:
@@ -244,18 +281,18 @@ def main() -> int:
     by_area: dict[str, int] = defaultdict(int)
     for name, f in ranked:
         a = f["primary_area"]
-        if by_area[a] < args.per_area and f["root_repos"]:
+        if by_area[a] < args.per_area and eligible(f):
             chosen.append(name)
             reason[name] = f"top {args.per_area} in area {a}"
             by_area[a] += 1
     for name, f in ranked:
         if len(chosen) >= args.top:
             break
-        if name not in reason and f["root_repos"]:
+        if name not in reason and eligible(f):
             chosen.append(name)
             reason[name] = "top overall"
     for inc in includes:
-        fam = family_of(root_of(inc["model_id"]))
+        fam = family_for(inc["model_id"])[0]
         if fam not in reason and fam in fams:
             chosen.append(fam)
             reason[fam] = f"explicit include: {inc.get('why', '')}"
@@ -275,8 +312,8 @@ def main() -> int:
                                                    "license_link", "pipeline_tag", "base_model", "created_at")},
                    "files": []}
             siblings = [s.get("rfilename", "") for s in (info or {}).get("siblings", [])]
-            rec["license_files_in_root"] = [p for p in siblings if "/" not in p and LIC_FILE.match(p)]
-            for p in rec["license_files_in_root"][:4]:
+            rec["license_files_in_root"] = [p for p in siblings if "/" not in p and LIC_FILE.search(p)]
+            for p in rec["license_files_in_root"][:6]:
                 body, c = hub.get(f"{HF}/{mid}/resolve/main/{p}", raw=True)
                 entry = {"path": p, "status": c, "url": f"{HF}/{mid}/blob/main/{p}"}
                 if body is not None:
@@ -300,6 +337,7 @@ def main() -> int:
         fam_out.append({
             "rank": rank, "family": name, "selected_because": reason[name],
             "primary_area": f["primary_area"], "downloads_30d_total": f["downloads"],
+            "kinds": sorted(f["kinds"]),
             "areas": dict(f["areas"]), "pipeline_tags": dict(f["pipeline_tags"]),
             "root_repos": [m for m, _ in sorted(f["root_repos"].items(), key=lambda kv: -kv[1])][:15],
             "root_license_tags": dict(f["root_license_tags"]),
@@ -316,8 +354,8 @@ def main() -> int:
     (OUT / "texts" / "index.json").write_text(json.dumps(text_index, indent=1, ensure_ascii=False) + "\n")
     # Full family ranking (names + downloads only) so later audits can extend the list.
     (OUT / "family_ranking.csv").write_text(
-        "rank,family,primary_area,downloads_30d_total,root_repos,derivatives_listed\n" +
-        "\n".join(f"{i},{n},{f['primary_area']},{f['downloads']},{len(f['root_repos'])},{f['derivatives']}"
+        "rank,family,primary_area,downloads_30d_total,root_repos,derivatives_listed,kinds\n" +
+        "\n".join(f"{i},{n},{f['primary_area']},{f['downloads']},{len(f['root_repos'])},{f['derivatives']},{'|'.join(sorted(f['kinds']))}"
                   for i, (n, f) in enumerate(ranked[:1500], 1)) + "\n")
     meta = {"run_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "models_listed": len(models), "families_total": len(fams), "families_chosen": len(chosen),
