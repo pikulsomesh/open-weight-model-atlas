@@ -33,8 +33,15 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Python deps
-        run: pip install matplotlib numpy pyyaml
+      - name: Python deps and figure fonts
+        # Helvetica/Arial are not on Ubuntu runners; Liberation Sans (Arial-metric, TrueType)
+        # is the documented fallback in paper/style.py.
+        run: |
+          pip install matplotlib numpy pyyaml seaborn
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-liberation
+          rm -rf ~/.cache/matplotlib
+          python -c "import sys; sys.path.insert(0, 'paper'); import style; print('figure font:', style.apply())"
 
       - name: Generate figures, tables and numbers
         run: |

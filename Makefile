@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: help install ingest lit build validate site test clean
+.PHONY: help install ingest lit build validate site test clean figures paper
 
 help:
 	@echo "install   install the package and dev deps"
@@ -9,6 +9,8 @@ help:
 	@echo "build     classify, estimate, normalize, merge -> site/data/atlas.json"
 	@echo "validate  check config files, fixtures and atlas.json against the schema"
 	@echo "site      serve site/ locally on http://localhost:8000"
+	@echo "figures   regenerate every paper/site figure, table and number (paper/figures.py)"
+	@echo "paper     figures + review sheet + LaTeX build of paper/main.pdf"
 
 install:
 	$(PY) -m pip install -e ".[dev]"
@@ -34,6 +36,13 @@ site:
 	cd site && $(PY) -m http.server 8000
 
 test: validate
+
+figures:
+	$(PY) paper/figures.py
+
+paper: figures
+	$(PY) paper/review_sheet.py
+	cd paper && latexmk -pdf -interaction=nonstopmode main.tex
 
 clean:
 	rm -rf raw cache

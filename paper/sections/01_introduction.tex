@@ -29,7 +29,7 @@ MTEB & embed. & -- & -- & -- & -- & \checkmark \\
 Open ASR Leaderboard & ASR & -- & -- & -- & 1 GPU & \checkmark \\
 Intel low-bit LB & text & -- & -- & \checkmark & -- & ? \\
 \midrule
-\textbf{This work} & \textbf{5 areas} & \textbf{A--E} & \textbf{3 tiers} & \textbf{meas.} & \textbf{meas.} & \textbf{monthly} \\
+\textbf{This work} & \textbf{5 areas} & \textbf{A--E} & \textbf{\AV{tiers.count} tiers} & \textbf{meas.} & \textbf{meas.} & \textbf{monthly} \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -42,7 +42,7 @@ Low-bit quantization that is harmless for a large chat model can break a small o
 % AUTHOR-DECIDE: four contributions (current) or three (fold "measured speed" into the dataset item). Three reads stronger if speed results are thin by Jan 8.
 \paragraph{Contributions.}
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
-\item \textbf{An edge-model dataset across modalities} (\S\ref{sec:design}). It covers all \AV{subareas.v1} v1 sub-areas of a 25-sub-area taxonomy (\AV{subareas.scored} scored; \AV{subareas.gap} listed unscored for lack of a benchmark). Each record is one model $\times$ one quantization variant, with a normalized score, a license tier with the governing clause quoted, quality retained, memory fit on ten compute tiers, speed, and an evidence level for every number: \lev{measured}, \lev{published} or \lev{estimated}.
+\item \textbf{An edge-model dataset across modalities} (\S\ref{sec:design}). It covers all \AV{subareas.v1} v1 sub-areas of a 25-sub-area taxonomy (\AV{subareas.scored} scored; \AV{subareas.gap} listed unscored for lack of a benchmark). Each record is one model $\times$ one quantization variant, with a normalized score, a license tier with the governing clause quoted, quality retained, memory fit on \AV{tiers.count} compute tiers, speed, and an evidence level for every number: \lev{measured}, \lev{published} or \lev{estimated}.
 \item \textbf{A frontier-relative score} (\S\ref{sec:norm}). Each score is relative to the best open-weight model of \emph{any} size in the same sub-area. It is computed against all licenses and against commercially usable (A/B) licenses only, and six sensitivity analyses test the method choices (\S\ref{sec:validity}).
 \item \textbf{Measurements on public infrastructure} (\S\ref{sec:retention}--\ref{sec:speed}). Quality retention per quantization level and decode speed with repeats are measured on GitHub-hosted runners in all five areas, and a bandwidth model is calibrated on the runs.
 \item \textbf{Findings} (\S\ref{sec:findings}). We report how close the best $\leq$4B and $\leq$1B models come to the open frontier in each sub-area, what a commercial license costs, how quality falls with bits in each modality, and whether a router over small focused models matches one larger generalist.

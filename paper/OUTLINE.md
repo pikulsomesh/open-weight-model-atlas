@@ -2,7 +2,7 @@
 
 *Draft 2026-11-30. Target: ICML 2027 main track, contribution type "Datasets, Evaluations and Benchmarks". Abstract Jan 14, paper Jan 22, 2027 (AoE). Go/no-go Jan 8. The owner requires the submission to cover the **full v1 modality set** (text, speech, vision-language, image generation, retrieval), not only text and embeddings.*
 
-**Scope note.** Classic vision (classification, detection, segmentation) moves to v1 in taxonomy v0.2.1 (data-pipeline PR #4), because the owner wants the ICML snapshot to cover all modalities. The paper reads every count from `config/taxonomy.yaml`, so it follows whichever version is on main; on main today (v0.2.0) that is 17 v1 sub-areas.
+**Scope note.** Classic vision (classification, detection, segmentation) moves to v1 in taxonomy v0.2.1 (data-pipeline PR #4), because the owner wants the ICML snapshot to cover all modalities. The paper reads every count from `config/taxonomy.yaml`, so it follows whichever version is on main; on main today (v0.2.0) that is 17 v1 sub-areas; taxonomy v0.3.0 (data-pipeline PR #12) makes it 18 (classic vision in, `text.small_edge` retired because the whole atlas is edge).
 
 **Count note.** `config/taxonomy.yaml` (authoritative) has 17 v1 sub-areas and 8 v1.1 sub-areas; `01_taxonomy.md` says "15 in v1, 10 in v1.1". The paper uses the YAML count via `\AV{subareas.v1}`. The prose doc should be corrected in its changelog.
 
@@ -45,7 +45,7 @@ Owners: speed thread (harness, quality passes per modality), data-pipeline threa
 
 | # | Claim in the paper | Evidence needed | Produced by | Status |
 |---|---|---|---|---|
-| C1 | The atlas covers all 17 v1 sub-areas (12 scored, 5 unscored or proxy) with N models / M variants | `snapshots/atlas-2027-01.json` (v0.9) | data pipeline PR #4 | pipeline in review; no snapshot yet |
+| C1 | The atlas covers all 18 v1 sub-areas (taxonomy v0.3.0) with N models / M variants | `snapshots/atlas-2027-01.json` (v0.9) | data pipeline PR #4 | pipeline in review; no snapshot yet |
 | F1 | Share of the open frontier reachable per compute tier (median, min, count ≥ 90) | `cells[]` with feasibility + norm scores for all 15 sub-areas | pipeline (`build.py` cells) | coded (`reach_matrix`) |
 | F2 | Cost of a commercial license per sub-area; tier mix per area | `references[]` with both frontiers; `license_tier` for top families | pipeline + license audit thread | coded (`frontier_gap`, `license_mix`) |
 | F3 | Quality retention vs bits, compared across 5 areas and by size | MEASURED retention in every area, not just text. Needs a retention measurement set per area (see below) | **gap**: no thread owns non-text retention runs yet | coded (`retention`); data missing |
@@ -71,7 +71,7 @@ The speed harness (PRs #6/#7) already downloads most of these files, so adding a
 
 ## Jan 8 go/no-go checklist (owner's bar)
 
-- [ ] v0.9 snapshot built by the pipeline for **all 17 v1 sub-areas (12 scored, 5 unscored or proxy)**
+- [ ] v0.9 snapshot built by the pipeline for **all 18 v1 sub-areas (taxonomy v0.3.0)**
 - [ ] License tiers for the top families in every area (curated audit merged)
 - [ ] MEASURED quantization retention in all 5 areas (table above)
 - [ ] MEASURED speed on ≥ 2 GitHub-hosted runner tiers with repeats and CIs, plus the M2 reference machine

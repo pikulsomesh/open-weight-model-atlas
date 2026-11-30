@@ -16,7 +16,8 @@ CI (`.github/workflows/paper.yml`) runs on pushes to `claude/**` that touch `pap
 Locally (needs TeX Live; without `icml2027.sty` in `paper/` the preamble falls back to a plain two-column preview):
 
 ```bash
-pip install matplotlib numpy pyyaml
+pip install matplotlib numpy pyyaml seaborn
+make figures                                 # same as python paper/figures.py
 python paper/figures.py                      # newest snapshots/atlas-*.json, else site/data/atlas.json, else fixture
 python paper/review_sheet.py                 # refresh AUTHOR_REVIEW.md
 cd paper && latexmk -pdf main.tex

@@ -107,7 +107,13 @@ def main():
         "generalist 1.5B (same size)": {"acc": 0.45, "ci": [0.40, 0.50], "delta_vs_7b": [-0.15, -0.2, -0.1]},
         "generalist 7B (always loaded)": {"acc": 0.60, "ci": [0.55, 0.65], "delta_vs_7b": [0, 0, 0]},
         "embedding-routed specialists": {"acc": 0.55, "ci": [0.50, 0.60], "delta_vs_7b": [-0.05, -0.1, 0.0]}},
-        "session": {"big_resident": {"first_token_med": 1.9, "max_rss_gb": 8.4},
+        "routing": {"julia/flat/blind/prompts": {"n": 63, "acc": 0.44, "ci": [0.32, 0.56]},
+                    "embedding/knn/blind/prompts": {"n": 63, "acc": 0.62, "ci": [0.50, 0.73]},
+                    "keyword/rule/blind/prompts": {"n": 63, "acc": 0.55, "ci": [0.43, 0.67]},
+                    "qwen0.5b/grammar/blind/prompts": {"n": 63, "acc": 0.68, "ci": [0.56, 0.78]}},
+        "session": {"ondemand_warm": {"first_token_med": 0.6, "max_rss_gb": 2.1},
+                    "lru1": {"first_token_med": 1.1, "max_rss_gb": 2.1},
+                    "big_resident": {"first_token_med": 1.9, "max_rss_gb": 8.4},
                     "ondemand_cold": {"first_token_med": 2.4, "max_rss_gb": 2.1}}}
     (out / "router_summary.json").write_text(json.dumps(router, indent=1))
     with open(out / "calibration.csv", "w", newline="") as f:

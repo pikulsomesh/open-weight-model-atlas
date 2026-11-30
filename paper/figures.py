@@ -15,7 +15,8 @@ Inputs
                   measured, measured_sd, n_runs, estimated   (see paper/README.md).
 
 Outputs (paper/generated/)
-  fig_*.pdf           figures included by main.tex
+  fig_main_*.pdf      the three multi-panel main-paper figures (edge, quant, router)
+  fig_*.pdf           appendix figures
   tab_*.tex           tables included by main.tex
   numbers.tex         \\AtlasSet{key}{value} lines; main.tex prints them with \\AV{key}
   provenance.json     input paths, SHA-256, atlas_version, generated_at
@@ -23,6 +24,9 @@ Outputs (paper/generated/)
 When the input is the schema fixture (or any atlas whose atlas_version is
 "fixture"), every figure carries a FIXTURE watermark and every number is wrapped in
 \\PH{...}, so placeholder output can never be mistaken for a result.
+
+All figures use paper/style.py (seaborn, one palette, Helvetica/Arial, 9 pt ticks,
+11 pt labels, print-size design); see docs/figure_guide.md.
 
 Evidence levels are kept apart as the schema requires: the retention figure plots
 only MEASURED and PUBLISHED retention (ESTIMATED retention comes from
@@ -36,6 +40,7 @@ import csv
 import hashlib
 import json
 import math
+import re
 import statistics
 import sys
 from collections import Counter, defaultdict
@@ -47,21 +52,12 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "generated"
 
-# Fixed categorical order for areas (never cycled). Values: the reference palette of
-# the project's dataviz guide, light mode. Areas past slot 3 also get a marker shape
-# so identity never rests on colour alone.
+# Area order is fixed (never cycled); colours, fonts and sizes live in paper/style.py.
 AREA_ORDER = ["text", "speech", "vision", "image_generation", "retrieval",
               "video", "audio", "multimodal"]
-AREA_LABEL = {"text": "Text", "speech": "Speech", "vision": "Vision-language",
+AREA_LABEL = {"text": "Text", "speech": "Speech", "vision": "Vision",
               "image_generation": "Image generation", "retrieval": "Retrieval",
               "video": "Video", "audio": "Audio", "multimodal": "Multimodal"}
-AREA_COLOR = dict(zip(AREA_ORDER, ["#257de0", "#f47230", "#00b894", "#f2a600",
-                                   "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]))
-AREA_MARKER = dict(zip(AREA_ORDER, ["o", "s", "^", "D", "v", "P", "X", "*"]))
-# Ordinal license tiers: one hue, dark (most permissive) to light, E in grey.
-TIER_COLOR = {"A": "#0f4a96", "B": "#2370cd", "C": "#519ced", "D": "#9dc8f7", "E": "#bdbdbd"}
-SEQ_CMAP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
-INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
 LEVEL_RANK = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
 FEASIBLE = {"fits", "tight"}
 
@@ -154,40 +150,10 @@ def size_bucket(p):
     if not p:
         return "unknown"
     b = p / 1e9
-    return "<1B" if b < 1 else "1-4B" if b <= 4 else "4-15B" if b <= 15 else ">15B"
+    # taxonomy v0.3.0 edge bands; >4B only appears through published scores
+    return "<1B" if b < 1 else "1-2B" if b <= 2 else "2-4B" if b <= 4 else ">4B"
 
 
-def setup_mpl():
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    plt.rcParams.update({
-        "font.family": "serif", "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
-        "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
-        "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
-        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
-        "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
-        "lines.linewidth": 1.5, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
-    })
-    return plt
-
-
-def watermark(fig, on, text="FIXTURE DATA - NOT RESULTS"):
-    if on:
-        fig.text(0.5, 0.5, text, ha="center", va="center", fontsize=14, color="#ec4647",
-                 alpha=0.25, rotation=20, weight="bold")
-
-
-def pending(plt, path, title, why, w=3.25, h=1.6):
-    fig, ax = plt.subplots(figsize=(w, h))
-    ax.axis("off")
-    ax.text(0.5, 0.62, title, ha="center", va="center", fontsize=8, color=INK, weight="bold")
-    ax.text(0.5, 0.32, "RESULT PENDING\n" + why, ha="center", va="center", fontsize=6.5, color="#ec4647")
-    fig.savefig(path)
-    plt.close(fig)
-
-
-# --------------------------------------------------------------------------- analyses
 
 def coverage_table(atlas, subs, nums, out):
     recs = atlas["records"]
@@ -239,15 +205,47 @@ def coverage_table(atlas, subs, nums, out):
     (out / "tab_coverage.tex").write_text("\n".join(tex) + "\n")
 
 
-def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="all"):
+
+# --------------------------------------------------------------------------- style glue
+
+def setup_style():
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import style
+    style.apply()
+    import matplotlib.pyplot as plt
+    return plt, style
+
+
+def empty_panel(ax, title, why):
+    ax.set_axis_off()
+    ax.text(0.5, 0.58, title, ha="center", va="center", fontsize=9, transform=ax.transAxes, wrap=True)
+    ax.text(0.5, 0.38, "RESULT PENDING\n" + why, ha="center", va="center", fontsize=8, color="#d55e00",
+            transform=ax.transAxes, wrap=True)
+
+
+def bootstrap_ci(xs, stat=statistics.median, iters=2000, seed=0):
+    import random
+    rnd = random.Random(seed)
+    if len(xs) < 2:
+        return (None, None)
+    bs = sorted(stat([rnd.choice(xs) for _ in xs]) for _ in range(iters))
+    return bs[int(0.025 * iters)], bs[int(0.975 * iters) - 1]
+
+
+EDGE_MAX_PARAMS = 4e9      # signed-off small/edge threshold (01_taxonomy.md, decision 1)
+EDGE_TIERS = ("cpu_4c_16g", "apple_16g", "gpu_8g")
+SIZE_BUCKETS = ["<1B", "1-2B", "2-4B", ">4B"]
+
+
+# --------------------------------------------------------------------------- analyses (data + numbers)
+
+def reach_data(atlas, subs, tier_ids, nums, mode="all"):
     """Best normalized score reachable per (sub-area, tier).
 
     mode="all": from cells[] (the matrix the site shows; quantized scores may be ESTIMATED).
-    mode="mp":  recomputed from records, keeping only variants whose score in that sub-area is
-                MEASURED or PUBLISHED, so no retention prior enters the number.
+    mode="mp":  from records, keeping only variants whose score is MEASURED or PUBLISHED.
     """
-    cells = atlas.get("cells", [])
-    recs = atlas["records"]
+    cells, recs = atlas.get("cells", []), atlas["records"]
     tier_of = {r["id"]: r["license_tier"] for r in recs}
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
     grids = {}
@@ -279,60 +277,21 @@ def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="all")
                 g[(s["id"], t)] = max(vals) if vals else None
         grids[frontier] = g
     pre = "reach" if mode == "all" else "reachmp"
-
-    # numbers: per area median over sub-areas, at the reference machine tiers
     for frontier, g in grids.items():
         for t in ("cpu_4c_16g", "apple_16g", "gpu_24g", "dc_80g"):
             vals = [g[(s["id"], t)] for s in v1 if g.get((s["id"], t)) is not None]
             if vals:
                 nums.set(f"{pre}.{frontier}.{t}.median", statistics.median(vals))
                 nums.set(f"{pre}.{frontier}.{t}.min", min(vals))
-            n90 = sum(1 for v in vals if v >= 90)
-            nums.set(f"{pre}.{frontier}.{t}.n90", n90)
+            nums.set(f"{pre}.{frontier}.{t}.n90", sum(1 for v in vals if v >= 90))
             nums.set(f"{pre}.{frontier}.{t}.nscored", len(vals))
         for s in v1:
-            v = g.get((s["id"], "apple_16g"))
-            nums.set(f"{pre}.{frontier}.apple_16g.{s['id'].replace('.', '')}", v)
-
-    import numpy as np
-    from matplotlib.colors import ListedColormap, BoundaryNorm
-    cmap = ListedColormap(SEQ_CMAP)
-    norm = BoundaryNorm([0, 30, 50, 70, 80, 90, 95, 100.01], cmap.N)
-    fig, axes = plt.subplots(1, 2, figsize=(6.75, 0.22 * len(v1) + 1.0), sharey=True)
-    for ax, (frontier, g) in zip(axes, grids.items()):
-        M = np.array([[np.nan if g[(s["id"], t)] is None else g[(s["id"], t)] for t in tier_ids] for s in v1])
-        ax.imshow(np.ma.masked_invalid(M), cmap=cmap, norm=norm, aspect="auto")
-        for i in range(M.shape[0]):
-            for j in range(M.shape[1]):
-                v = M[i, j]
-                if np.isnan(v):
-                    ax.add_patch(plt.Rectangle((j - .5, i - .5), 1, 1, fill=False, hatch="////",
-                                               edgecolor=GRID, linewidth=0))
-                else:
-                    ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=5.5,
-                            color="white" if v >= 80 else INK)
-        ax.set_xticks(range(len(tier_ids)), tier_ids, rotation=55, ha="right", rotation_mode="anchor")
-        ax.set_yticks(range(len(v1)), [s["id"] for s in v1])
-        ax.grid(False)
-        ax.set_title("vs. best open model (any license)" if frontier == "overall"
-                     else "A/B-licensed models vs. best A/B model")
-    fig.text(0.5, -0.02, "Cell = best normalized score (0-100) among models with a variant that fits the tier. "
-             "Hatched = no feasible scored variant.", ha="center", fontsize=6, color=INK2)
-    watermark(fig, placeholder)
-    fig.savefig(out / ("fig_reach.pdf" if mode == "all" else "fig_reach_measured.pdf"))
-    plt.close(fig)
+            nums.set(f"{pre}.{frontier}.apple_16g.{s['id'].replace('.', '')}", g.get((s["id"], "apple_16g")))
+    return v1, grids
 
 
-EDGE_MAX_PARAMS = 4e9      # signed-off small/edge threshold (01_taxonomy.md, decision 1)
-EDGE_TIERS = ("cpu_4c_16g", "apple_16g", "gpu_8g")
-
-
-def edge_frontier(atlas, subs, nums, plt, out, placeholder):
-    """Best edge-sized model per sub-area vs the full open frontier (headline figure).
-
-    Uses only MEASURED/PUBLISHED scores of variants that fit at least one edge tier.
-    Size classes: <=1B, <=4B; plus <=4B restricted to license tiers A/B.
-    """
+def edge_data(atlas, subs, nums):
+    """Best <=1B / <=4B / <=4B A/B model per scored sub-area, as % of the open frontier."""
     recs = atlas["records"]
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of") and not s.get("benchmark_gap")
           and s["id"] != "text.small_edge"]
@@ -348,9 +307,7 @@ def edge_frontier(atlas, subs, nums, plt, out, placeholder):
         vals = []
         for r in recs:
             p = r.get("params_total")
-            if not p or p > cap:
-                continue
-            if ab and r.get("license_tier") not in ("A", "B"):
+            if not p or p > cap or (ab and r.get("license_tier") not in ("A", "B")):
                 continue
             if not any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS):
                 continue
@@ -361,7 +318,7 @@ def edge_frontier(atlas, subs, nums, plt, out, placeholder):
 
     rows = [(s, best(s["id"], 1e9), best(s["id"], EDGE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS, ab=True))
             for s in v1]
-    for s, b1, b4, b4ab in rows:
+    for s, b1, b4, _ in rows:
         k = s["id"].replace(".", "")
         nums.set(f"edge.best4b.{k}", b4)
         nums.set(f"edge.best1b.{k}", b1)
@@ -372,175 +329,25 @@ def edge_frontier(atlas, subs, nums, plt, out, placeholder):
             nums.set(f"edge.{name}.min", min(vals))
             nums.set(f"edge.{name}.n90", sum(1 for v in vals if v >= 90))
             nums.set(f"edge.{name}.n", len(vals))
-    if not any(r[2] is not None for r in rows):
-        pending(plt, out / "fig_edge.pdf", "Best edge-sized model vs. the open frontier",
-                "needs MEASURED/PUBLISHED scores for models <= 4B")
-        return
     rows.sort(key=lambda r: (AREA_ORDER.index(r[0]["area"]), r[0]["id"]))
-    fig, ax = plt.subplots(figsize=(3.25, 0.2 * len(rows) + 0.75))
-    for i, (s, b1, b4, b4ab) in enumerate(rows):
-        xs = [v for v in (b1, b4, b4ab) if v is not None]
-        if xs:
-            ax.plot([min(xs), 100], [i, i], color=GRID, linewidth=1, zorder=1)
-        if b1 is not None:
-            ax.plot(b1, i, "o", ms=4, mfc="white", mec="#257de0", mew=1, zorder=3)
-        if b4 is not None:
-            ax.plot(b4, i, "o", ms=5, color="#257de0", mec="white", mew=0.5, zorder=4)
-        if b4ab is not None:
-            ax.plot(b4ab, i, "D", ms=3.5, color="#f47230", mec="white", mew=0.5, zorder=5)
-    ax.axvline(100, color=INK2, linewidth=0.6)
-    ax.set_yticks(range(len(rows)), [r[0]["id"] for r in rows])
-    ax.invert_yaxis()
-    ax.set_xlim(0, 104)
-    ax.set_xlabel("% of best open model of any size (100 = frontier)")
-    h = [plt.Line2D([], [], marker="o", ls="", mfc="white", mec="#257de0", label="best $\\leq$1B"),
-         plt.Line2D([], [], marker="o", ls="", color="#257de0", label="best $\\leq$4B"),
-         plt.Line2D([], [], marker="D", ls="", color="#f47230", label="best $\\leq$4B, A/B license")]
-    ax.legend(handles=h, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.4, -0.12 - 0.2 / max(len(rows), 1)),
-              handletextpad=0.2, columnspacing=0.8)
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_edge.pdf")
-    plt.close(fig)
+    return rows
 
 
-def size_histogram(atlas, nums, plt, out, placeholder):
-    """Overlaid per-area histograms of model size (distinct original models).
-
-    x = parameters (log bins), y = number of models. The <=4B measured set sits left of
-    the dashed line; models above it enter only as published-score frontier references.
-    """
-    import numpy as np
+def size_data(atlas, nums):
     seen = {}
     for r in atlas["records"]:
         if r.get("params_total"):
             seen.setdefault(r["model_id"], (r["area"], r["params_total"]))
-    if not seen:
-        pending(plt, out / "fig_sizes.pdf", "Models per area by size", "needs params_total in records")
-        return
-    bins = np.logspace(7, 12, 26)  # 10M .. 1T, 5 bins per decade
-    fig, ax = plt.subplots(figsize=(3.25, 2.5))
-    ax.axvspan(EDGE_MAX_PARAMS, bins[-1], color="#f2f2f2", zorder=0, linewidth=0)
     for area in AREA_ORDER:
         xs = [p for a, p in seen.values() if a == area]
-        if not xs:
-            continue
-        n_edge = sum(1 for p in xs if p <= EDGE_MAX_PARAMS)
-        nums.set(f"sizes.{area}.edge", n_edge)
-        nums.set(f"sizes.{area}.ref", len(xs) - n_edge)
-        ax.hist(xs, bins=bins, histtype="stepfilled", alpha=0.18, color=AREA_COLOR[area], zorder=2)
-        ax.hist(xs, bins=bins, histtype="step", linewidth=1.3, color=AREA_COLOR[area], zorder=3,
-                label=f"{AREA_LABEL[area]} ({n_edge} / {len(xs) - n_edge})")
-    ax.axvline(EDGE_MAX_PARAMS, color=INK2, linewidth=0.8, linestyle=(0, (3, 2)), zorder=4)
-    ax.text(EDGE_MAX_PARAMS * 1.3, ax.get_ylim()[1] * 0.97, "frontier references\n(published scores only)",
-            va="top", fontsize=5.5, color=INK2)
-    ax.text(EDGE_MAX_PARAMS / 1.3, ax.get_ylim()[1] * 0.97, "measured\nedge set", va="top", ha="right",
-            fontsize=5.5, color=INK2)
-    ax.set_xscale("log")
-    ax.set_xticks([1e7, 1e8, 1e9, 4e9, 1e11, 1e12], ["10M", "100M", "1B", "4B", "100B", "1T"])
-    ax.set_xlabel("parameters (total)")
-    ax.set_ylabel("models")
-    ax.legend(frameon=False, title="area (models measured / larger references)", title_fontsize=6, ncol=2,
-              loc="upper center", bbox_to_anchor=(0.5, -0.22), columnspacing=1.0, handlelength=1.5)
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_sizes.pdf")
-    plt.close(fig)
+        if xs:
+            n_edge = sum(1 for p in xs if p <= EDGE_MAX_PARAMS)
+            nums.set(f"sizes.{area}.edge", n_edge)
+            nums.set(f"sizes.{area}.ref", len(xs) - n_edge)
+    return seen
 
 
-def retention(atlas, nums, plt, out, placeholder):
-    pts = []
-    for r in atlas["records"]:
-        q = r.get("quality_retained_pct")
-        if not q or q.get("value") is None or q.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
-            continue
-        b = bits_of(r)
-        if b:
-            pts.append((r["area"], b, q["value"], size_bucket(r.get("params_total")), q["evidence_level"]))
-    nums.set("retention.npoints", len(pts))
-    if not pts:
-        pending(plt, out / "fig_retention.pdf", "Quality retained vs. bits per weight",
-                "needs MEASURED/PUBLISHED quality_retained_pct in the snapshot", w=3.25)
-        return
-    fig, ax = plt.subplots(figsize=(3.25, 2.2))
-    for area in AREA_ORDER:
-        sel = [p for p in pts if p[0] == area]
-        if not sel:
-            continue
-        jit = [p[1] * (1 + 0.025 * (AREA_ORDER.index(area) - 2)) for p in sel]  # dodge areas
-        ax.scatter(jit, [p[2] for p in sel], s=9, alpha=0.8, marker=AREA_MARKER[area],
-                   color=AREA_COLOR[area], edgecolor="white", linewidth=0.5, label=AREA_LABEL[area], zorder=3)
-        # median per rounded bit level
-        byb = defaultdict(list)
-        for p in sel:
-            byb[round(p[1])].append(p[2])
-        xs = sorted(byb)
-        ax.plot(xs, [statistics.median(byb[x]) for x in xs], color=AREA_COLOR[area], linewidth=1, zorder=2)
-        at4 = [p[2] for p in sel if 3.5 <= p[1] <= 5]
-        if at4:
-            nums.set(f"retention.{area}.4bit.median", statistics.median(at4), "{:.1f}")
-        at2 = [p[2] for p in sel if p[1] <= 2.7]
-        if at2:
-            nums.set(f"retention.{area}.2bit.median", statistics.median(at2), "{:.1f}")
-        knee = next((x for x in sorted(byb, reverse=True) if statistics.median(byb[x]) < 95), None)
-        nums.set(f"retention.{area}.knee", knee, "{:.0f}")
-    for bucket in ("<1B", "1-4B", "4-15B", ">15B"):
-        sel = [p[2] for p in pts if p[3] == bucket and 3.5 <= p[1] <= 5]
-        if sel:
-            nums.set(f"retention.size.{bucket.replace('<', 'lt').replace('>', 'gt').replace('-', 'to')}.4bit",
-                     statistics.median(sel), "{:.1f}")
-    ax.axhline(95, color=INK2, linewidth=0.6, linestyle=(0, (3, 2)))
-    ax.set_xlabel("effective bits per weight")
-    ax.set_ylabel("quality retained (% of original)")
-    ax.set_xscale("log", base=2)
-    ax.set_xticks([1.58, 2, 3, 4, 5, 6, 8, 16], ["1.58", "2", "3", "4", "5", "6", "8", "16"])
-    ax.legend(frameon=False, loc="lower right")
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_retention.pdf")
-    plt.close(fig)
-
-
-def frontier_gap(atlas, subs, nums, plt, out, placeholder):
-    """Score of the best A/B model relative to the best model of any license, per metric."""
-    refs = atlas.get("references", [])
-    meta = {(s["id"], m["id"]): m for s in subs for m in (s.get("primary_metrics") or [])}
-    gaps = []
-    for (sid, mid), m in meta.items():
-        ov = [r for r in refs if r["sub_area"] == sid and r["metric"] == mid and r.get("frontier", "overall") == "overall"]
-        co = [r for r in refs if r["sub_area"] == sid and r["metric"] == mid and r.get("frontier") == "commercial"]
-        if not ov:
-            continue
-        if not co:
-            gaps.append((sid, mid, 0.0, "none"))  # no A/B model at all
-            continue
-        s = per_metric_score(co[0]["value"], ov[0]["value"], m.get("kind"), m.get("higher_is_better", True))
-        gaps.append((sid, mid, s, "same" if co[0]["model_id"] == ov[0]["model_id"] else "diff"))
-    nums.set("gap.nmetrics", len(gaps))
-    if not gaps:
-        pending(plt, out / "fig_gap.pdf", "Commercial (A/B) frontier vs. overall frontier",
-                "needs references[] with frontier=overall and commercial")
-        return
-    same = sum(1 for g in gaps if g[3] == "same")
-    nums.set("gap.nsame", same)
-    real = [g[2] for g in gaps if g[3] == "diff"]
-    if real:
-        nums.set("gap.median", 100 - statistics.median(real), "{:.1f}")
-        nums.set("gap.max", 100 - min(real), "{:.1f}")
-    gaps.sort(key=lambda g: (AREA_ORDER.index(next(s["area"] for s in subs if s["id"] == g[0])), g[0]))
-    fig, ax = plt.subplots(figsize=(3.25, 0.16 * len(gaps) + 0.6))
-    for i, (sid, mid, s, kind) in enumerate(gaps):
-        area = next(x["area"] for x in subs if x["id"] == sid)
-        ax.barh(i, s, color=AREA_COLOR[area], height=0.7)
-        ax.text(min(s, 100) + 1, i, "same model" if kind == "same" else ("no A/B model" if kind == "none" else f"{s:.0f}"),
-                va="center", fontsize=5.5, color=INK2)
-    ax.set_yticks(range(len(gaps)), [f"{g[0]} / {g[1]}" for g in gaps])
-    ax.invert_yaxis()
-    ax.set_xlim(0, 115)
-    ax.set_xlabel("best A/B-licensed model, % of best open model")
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_gap.pdf")
-    plt.close(fig)
-
-
-def license_mix(atlas, nums, plt, out, placeholder):
+def license_data(atlas, nums):
     seen = {}
     for r in originals(atlas["records"]):
         seen.setdefault(r["model_id"], r)
@@ -554,40 +361,74 @@ def license_mix(atlas, nums, plt, out, placeholder):
     for t in "ABCDE":
         nums.set(f"license.all.{t}.pct", 100 * allc[t] / n if n else None)
     nums.set("license.all.n", n, "{:,}")
-    stars = sum(1 for r in seen.values() if r.get("license_treatment_note"))
-    nums.set("license.strict.n", stars)
-    curated = sum(1 for r in seen.values() if r.get("license_decision") == "curated")
-    nums.set("license.curated.n", curated)
-    areas = [a for a in AREA_ORDER if by.get(a)]
-    if not areas:
-        pending(plt, out / "fig_license.pdf", "License tiers per area", "needs records")
-        return
-    fig, ax = plt.subplots(figsize=(3.25, 0.25 * len(areas) + 0.7))
-    for i, a in enumerate(areas):
-        tot = sum(by[a].values())
-        left = 0
-        for t in "ABCDE":
-            w = 100 * by[a][t] / tot
-            if w:
-                ax.barh(i, w - 0.4, left=left, color=TIER_COLOR[t], height=0.65, edgecolor="white", linewidth=0)
-                if w >= 8:
-                    ax.text(left + w / 2, i, t, ha="center", va="center", fontsize=6,
-                            color="white" if t in "AB" else INK)
-            left += w
-        ax.text(101, i, f"n={tot}", va="center", fontsize=5.5, color=INK2)
-    ax.set_yticks(range(len(areas)), [AREA_LABEL[a] for a in areas])
-    ax.invert_yaxis()
-    ax.set_xlim(0, 112)
-    ax.set_xlabel("% of models (original weights)")
-    handles = [plt.Rectangle((0, 0), 1, 1, color=TIER_COLOR[t]) for t in "ABCDE"]
-    ax.legend(handles, ["A permissive", "B conditions", "C copyleft", "D non-comm.", "E unclear"],
-              ncol=5, frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.28), handlelength=1, columnspacing=0.8)
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_license.pdf")
-    plt.close(fig)
+    nums.set("license.strict.n", sum(1 for r in seen.values() if r.get("license_treatment_note")))
+    nums.set("license.curated.n", sum(1 for r in seen.values() if r.get("license_decision") == "curated"))
+    return by
 
 
-def speed_calibration(path, nums, plt, out, placeholder):
+def retention_data(atlas, nums):
+    pts = []
+    for r in atlas["records"]:
+        q = r.get("quality_retained_pct")
+        if not q or q.get("value") is None or q.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+            continue
+        b = bits_of(r)
+        if b:
+            pts.append({"area": r["area"], "bits": b, "ret": q["value"], "size": size_bucket(r.get("params_total")),
+                        "level": q["evidence_level"]})
+    nums.set("retention.npoints", len(pts))
+    for area in AREA_ORDER:
+        sel = [p for p in pts if p["area"] == area]
+        if not sel:
+            continue
+        at4 = [p["ret"] for p in sel if 3.5 <= p["bits"] <= 5]
+        at2 = [p["ret"] for p in sel if p["bits"] <= 2.7]
+        if at4:
+            nums.set(f"retention.{area}.4bit.median", statistics.median(at4), "{:.1f}")
+            lo, hi = bootstrap_ci(at4)
+            if lo is not None:
+                nums.set(f"retention.{area}.4bit.ci", f"[{lo:.1f}, {hi:.1f}]")
+        if at2:
+            nums.set(f"retention.{area}.2bit.median", statistics.median(at2), "{:.1f}")
+        byb = defaultdict(list)
+        for p in sel:
+            byb[round(p["bits"])].append(p["ret"])
+        knee = next((x for x in sorted(byb, reverse=True) if statistics.median(byb[x]) < 95), None)
+        nums.set(f"retention.{area}.knee", knee, "{:.0f}")
+    for bucket in SIZE_BUCKETS:
+        sel = [p["ret"] for p in pts if p["size"] == bucket and 3.5 <= p["bits"] <= 5]
+        if sel:
+            key = bucket.replace("<", "lt").replace(">", "gt").replace("-", "to")
+            nums.set(f"retention.size.{key}.4bit", statistics.median(sel), "{:.1f}")
+    return pts
+
+
+def gap_data(atlas, subs, nums):
+    refs = atlas.get("references", [])
+    meta = {(s["id"], m["id"]): m for s in subs for m in (s.get("primary_metrics") or [])}
+    gaps = []
+    for (sid, mid), m in meta.items():
+        ov = [r for r in refs if r["sub_area"] == sid and r["metric"] == mid and r.get("frontier", "overall") == "overall"]
+        co = [r for r in refs if r["sub_area"] == sid and r["metric"] == mid and r.get("frontier") == "commercial"]
+        if not ov:
+            continue
+        if not co:
+            gaps.append((sid, mid, 0.0, "none"))
+            continue
+        s = per_metric_score(co[0]["value"], ov[0]["value"], m.get("kind"), m.get("higher_is_better", True))
+        gaps.append((sid, mid, s, "same" if co[0]["model_id"] == ov[0]["model_id"] else "diff"))
+    nums.set("gap.nmetrics", len(gaps))
+    nums.set("gap.nsame", sum(1 for g in gaps if g[3] == "same"))
+    real = [g[2] for g in gaps if g[3] == "diff"]
+    if real:
+        nums.set("gap.median", 100 - statistics.median(real), "{:.1f}")
+        nums.set("gap.max", 100 - min(real), "{:.1f}")
+    area_of = {s["id"]: s["area"] for s in subs}
+    gaps.sort(key=lambda g: (AREA_ORDER.index(area_of[g[0]]), g[0]))
+    return gaps, area_of
+
+
+def speed_data(path, nums):
     rows = []
     if path and Path(path).exists():
         with open(path) as f:
@@ -598,67 +439,410 @@ def speed_calibration(path, nums, plt, out, placeholder):
                 except (ValueError, KeyError):
                     continue
     nums.set("speed.npairs", len(rows))
-    if not rows:
-        pending(plt, out / "fig_speed.pdf", "Estimated vs. measured decode speed",
-                "needs bench calibration CSV (--calibration)")
-        return
     by_tier = defaultdict(list)
     for r in rows:
         by_tier[r["compute_tier"]].append(abs(r["estimated"] - r["measured"]) / r["measured"] * 100)
     for t, e in by_tier.items():
         nums.set(f"speed.mape.{t}", statistics.mean(e), "{:.0f}")
-    nums.set("speed.mape.all", statistics.mean([e for v in by_tier.values() for e in v]), "{:.0f}")
-    fig, ax = plt.subplots(figsize=(3.25, 2.3))
-    palette = ["#257de0", "#f47230", "#00b894"]
-    for i, t in enumerate(sorted(by_tier)[:3]):
-        sel = [r for r in rows if r["compute_tier"] == t]
-        ax.errorbar([r["measured"] for r in sel], [r["estimated"] for r in sel],
-                    xerr=[r["measured_sd"] for r in sel], fmt=["o", "s", "^"][i], ms=4, color=palette[i],
-                    mec="white", mew=0.5, elinewidth=0.6, capsize=0, label=t)
-    lo = min(min(r["measured"], r["estimated"]) for r in rows) * 0.7
-    hi = max(max(r["measured"], r["estimated"]) for r in rows) * 1.4
-    ax.plot([lo, hi], [lo, hi], color=INK2, linewidth=0.7, linestyle=(0, (3, 2)))
-    ax.set_xscale("log"); ax.set_yscale("log")
-    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
-    ax.set_xlabel("measured tokens/s (mean, error bar = 1 s.d.)")
-    ax.set_ylabel("estimated tokens/s")
-    ax.legend(frameon=False)
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_speed.pdf")
-    plt.close(fig)
+    if by_tier:
+        nums.set("speed.mape.all", statistics.mean([e for v in by_tier.values() for e in v]), "{:.0f}")
+    return rows
 
 
-def router_result(path, nums, plt, out, placeholder):
-    S = json.loads(Path(path).read_text()) if path and Path(path).exists() else None
-    systems = (S or {}).get("systems") or {}
-    if not systems:
-        pending(plt, out / "fig_router.pdf", "Routed small specialists vs. one generalist",
-                "needs bench/router/results/summary.json (--router)")
-        return
-    names = list(systems)
-    for i, n in enumerate(names):
-        k = "".join(ch for ch in (systems[n].get("id") or n).lower() if ch.isalnum())[:24]
-        nums.set(f"router.{k}.acc", 100 * systems[n]["acc"], "{:.1f}")
-        d = systems[n].get("delta_vs_7b")
+def router_data(path, nums):
+    S = json.loads(Path(path).read_text()) if path and Path(path).exists() else {}
+    systems = S.get("systems") or {}
+    for n, v in systems.items():
+        k = "".join(ch for ch in (v.get("id") or n).lower() if ch.isalnum())[:24]
+        nums.set(f"router.{k}.acc", 100 * v["acc"], "{:.1f}")
+        d = v.get("delta_vs_7b")
         if d:
             nums.set(f"router.{k}.delta", 100 * d[0], "{:+.1f}")
             nums.set(f"router.{k}.deltaci", f"[{100*d[1]:+.1f}, {100*d[2]:+.1f}]")
-    for strat, row in ((S or {}).get("session") or {}).items():
+    for strat, row in (S.get("session") or {}).items():
         k = "".join(ch for ch in strat if ch.isalnum())
         nums.set(f"router.session.{k}.ttft", row.get("first_token_med"), "{:.2f}")
         nums.set(f"router.session.{k}.maxgb", row.get("max_rss_gb"), "{:.1f}")
-    fig, ax = plt.subplots(figsize=(3.25, 0.22 * len(names) + 0.6))
+    return S
+
+
+# --------------------------------------------------------------------------- drawing (one panel each)
+
+def draw_sizes(ax, st, seen):
+    import numpy as np
+    if not seen:
+        return empty_panel(ax, "Models per area by size", "needs params_total")
+    bins = np.logspace(7, 12, 26)
+    ax.axvspan(EDGE_MAX_PARAMS, bins[-1], color="#f3f3f3", zorder=0, linewidth=0)
+    for area in AREA_ORDER:
+        xs = [p for a, p in seen.values() if a == area]
+        if not xs:
+            continue
+        ax.hist(xs, bins=bins, histtype="stepfilled", alpha=0.20, color=st.AREA_COLOR[area], zorder=2)
+        ax.hist(xs, bins=bins, histtype="step", linewidth=1.4, color=st.AREA_COLOR[area], zorder=3,
+                label=st.AREA_LABEL[area])
+    st.cutoff(ax, EDGE_MAX_PARAMS, "4B")
+    ax.set_xscale("log")
+    ax.set_xticks([1e7, 1e9, 1e11], ["10M", "1B", "100B"])
+    ax.set_xlabel("Parameters (log scale)")
+    ax.set_ylabel("Models")
+    ax.text(0.99, 0.99, "references", transform=ax.transAxes, ha="right", va="top", fontsize=8, color=st.GREY)
+    ax.text(0.02, 0.99, "edge set", transform=ax.transAxes, ha="left", va="top", fontsize=8, color=st.GREY)
+
+
+def draw_edge(ax, st, rows):
+    if not any(r[2] is not None for r in rows):
+        return empty_panel(ax, "Best edge model vs. frontier", "needs scores for models <= 4B")
+    cb = st.palette()
+    for i, (s, b1, b4, b4ab) in enumerate(rows):
+        xs = [v for v in (b1, b4, b4ab) if v is not None]
+        if xs:
+            ax.plot([min(xs), 100], [i, i], color="#e4e4e4", linewidth=1.2, zorder=1)
+        if b1 is not None:
+            ax.plot(b1, i, "o", ms=5, mfc="white", mec=cb[0], mew=1.2, zorder=3)
+        if b4 is not None:
+            ax.plot(b4, i, "o", ms=5.5, color=cb[0], zorder=4)
+        if b4ab is not None:
+            ax.plot(b4ab, i, "D", ms=4, color=cb[1], zorder=5)
+    ax.axvline(100, color=st.GREY, linewidth=0.9)
+    ax.set_yticks(range(len(rows)), [short_sub(r[0]["id"]) for r in rows])
+    # area brackets: colour strip at the left edge so area identity is not text-colour alone
+    for i, r in enumerate(rows):
+        ax.add_patch(__import__("matplotlib").patches.Rectangle(
+            (-0.035, i - 0.45), 0.02, 0.9, transform=ax.get_yaxis_transform(), clip_on=False,
+            color=st.AREA_COLOR[r[0]["area"]]))
+    ax.invert_yaxis()
+    ax.set_xlim(0, 103)
+    ax.set_xlabel("% of best open model")
+    import matplotlib.lines as ml
+    ax.legend(handles=[ml.Line2D([], [], marker="o", ls="", mfc="white", mec=cb[0], mew=1.2, label=r"$\leq$1B"),
+                       ml.Line2D([], [], marker="o", ls="", color=cb[0], label=r"$\leq$4B"),
+                       ml.Line2D([], [], marker="D", ls="", color=cb[1], label=r"$\leq$4B, A/B")],
+              loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, handletextpad=0.1, columnspacing=0.8)
+
+
+def draw_license(ax, st, by):
+    areas = [a for a in AREA_ORDER if by.get(a)]
+    if not areas:
+        return empty_panel(ax, "License tiers per area", "needs records")
+    for i, a in enumerate(areas):
+        tot = sum(by[a].values())
+        left = 0
+        for t in st.TIER_ORDER:
+            w = 100 * by[a][t] / tot
+            if w:
+                ax.barh(i, w, left=left, color=st.TIER_COLOR[t], height=0.7, edgecolor="white", linewidth=0.8)
+            left += w
+    ax.set_yticks(range(len(areas)), [st.AREA_LABEL[a] for a in areas])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("% of models")
+    # tier letters written into the first bar (direct labels instead of a legend that collides with (e))
+    tot, left = sum(by[areas[0]].values()), 0
+    for t in st.TIER_ORDER:
+        w = 100 * by[areas[0]][t] / tot
+        if w >= 7:
+            ax.text(left + w / 2, -0.62, t, ha="center", va="bottom", fontsize=st.TICK, color=st.INK)
+        left += w
+    ax.set_ylim(len(areas) - 0.5, -1.05)
+
+
+def draw_retention(ax, st, pts):
+    if not pts:
+        return empty_panel(ax, "Quality retained vs. bits", "needs MEASURED/PUBLISHED retention")
+    for k, area in enumerate(AREA_ORDER):
+        sel = [p for p in pts if p["area"] == area]
+        if not sel:
+            continue
+        c = st.AREA_COLOR[area]
+        for lvl, filled in (("MEASURED", True), ("PUBLISHED", False)):
+            ss = [p for p in sel if p["level"] == lvl]
+            if ss:
+                ax.scatter([p["bits"] * (1 + 0.025 * (k - 2)) for p in ss], [p["ret"] for p in ss], s=10,
+                           marker=st.AREA_MARKER[area], facecolors=c if filled else "none", edgecolors=c,
+                           linewidths=0.7, alpha=0.55, zorder=2)
+        byb = defaultdict(list)
+        for p in sel:
+            byb[round(p["bits"])].append(p["ret"])
+        xs = sorted(byb)
+        ax.plot(xs, [statistics.median(byb[x]) for x in xs], color=c, linewidth=1.6, zorder=3,
+                label=st.AREA_LABEL[area])
+    st.cutoff(ax, 95, axis="y")
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([2, 3, 4, 6, 8, 16], ["2", "3", "4", "6", "8", "16"])
+    ax.minorticks_off()
+    ax.set_xlabel("Bits per weight (log scale)")
+    ax.set_ylabel("Quality retained (%)")
+
+
+def draw_retention_size(ax, st, pts):
+    sel = [p for p in pts if 3.5 <= p["bits"] <= 5]
+    if not sel:
+        return empty_panel(ax, "4-bit retention by size", "needs MEASURED/PUBLISHED retention")
+    areas = [a for a in AREA_ORDER if any(p["area"] == a for p in sel)]
+    w = 0.8 / max(len(areas), 1)
+    for k, area in enumerate(areas):
+        for j, b in enumerate(SIZE_BUCKETS):
+            xs = [p["ret"] for p in sel if p["area"] == area and p["size"] == b]
+            if not xs:
+                continue
+            m = statistics.median(xs)
+            lo, hi = bootstrap_ci(xs)
+            x = j - 0.4 + w * (k + 0.5)
+            if lo is not None:
+                ax.plot([x, x], [lo, hi], color=st.AREA_COLOR[area], linewidth=1.2, zorder=2)
+            ax.plot(x, m, st.AREA_MARKER[area], ms=4.5, color=st.AREA_COLOR[area], zorder=3)
+    ax.set_xticks(range(len(SIZE_BUCKETS)), SIZE_BUCKETS)
+    ax.set_xlabel("Model size")
+    ax.set_ylabel("Retained at ~4 bits (%)")
+
+
+def draw_speed(ax, st, rows):
+    if not rows:
+        return empty_panel(ax, "Estimated vs. measured speed", "needs calibration CSV")
+    cb = st.palette()
+    tiers_ = sorted({r["compute_tier"] for r in rows})[:3]
+    for i, t in enumerate(tiers_):
+        sel = [r for r in rows if r["compute_tier"] == t]
+        ax.errorbar([r["measured"] for r in sel], [r["estimated"] for r in sel], xerr=[r["measured_sd"] for r in sel],
+                    fmt=["o", "s", "^"][i], ms=4, color=cb[[0, 1, 2][i]], elinewidth=0.8, capsize=0,
+                    label=t.replace("_", " "))
+    lo = min(min(r["measured"], r["estimated"]) for r in rows) * 0.7
+    hi = max(max(r["measured"], r["estimated"]) for r in rows) * 1.4
+    ax.plot([lo, hi], [lo, hi], color=st.GREY, linewidth=0.9, linestyle=(0, (4, 2)))
+    ax.set_xscale("log")
+    ax.set_yscale("log")
+    ax.set_xlim(lo, hi)
+    ax.set_ylim(lo, hi)
+    ax.set_xlabel("Measured decode (tok/s, log)")
+    ax.set_ylabel("Estimated (tok/s, log)")
+    ax.legend(loc="upper left", handletextpad=0.2)
+
+
+def short_system(n):
+    m = n.lower()
+    if m.startswith("oracle"):
+        return "Oracle router"
+    if m.startswith("generalist"):
+        return "Generalist " + n.split()[1]
+    if "-routed" in m:
+        return n.split("/")[0].split("-routed")[0] + " router"
+    return n[:22]
+
+
+def draw_router_acc(ax, st, S):
+    systems = S.get("systems") or {}
+    if not systems:
+        return empty_panel(ax, "Routed specialists vs. generalist", "needs router summary.json")
+    cb = st.palette()
+    names = list(systems)
     for i, n in enumerate(names):
         acc, (lo, hi) = 100 * systems[n]["acc"], systems[n]["ci"]
-        big = "7B" in n and "generalist" in n
-        ax.plot([100 * lo, 100 * hi], [i, i], color=INK2, linewidth=1)
-        ax.plot(acc, i, "o", ms=5, color="#f47230" if big else "#257de0", mec="white", mew=0.5)
-    ax.set_yticks(range(len(names)), names)
+        big = "generalist" in n and ("7B" in n or "omni" in n.lower())
+        ax.plot([100 * lo, 100 * hi], [i, i], color=cb[1] if big else cb[0], linewidth=1.4)
+        ax.plot(acc, i, "o", ms=5.5, color=cb[1] if big else cb[0])
+    ax.set_yticks(range(len(names)), [short_system(n) for n in names])
     ax.invert_yaxis()
-    ax.set_xlabel("accuracy on pooled GSM8K + HumanEval items (%, 95% Wilson CI)")
-    watermark(fig, placeholder)
-    fig.savefig(out / "fig_router.pdf")
-    plt.close(fig)
+    ax.set_xlabel("Accuracy (%)")
+
+
+def draw_router_routing(ax, st, S):
+    rt = S.get("routing") or {}
+    rows = [(k.rsplit("/", 1)[0], v) for k, v in rt.items() if k.endswith("/prompts") and v.get("acc") is not None]
+    if not rows:
+        return empty_panel(ax, "Routing accuracy", "needs routing results in summary.json")
+    cb = st.palette()
+    rows.sort(key=lambda r: -r[1]["acc"])
+    for i, (k, v) in enumerate(rows):
+        lo, hi = v["ci"]
+        ax.plot([100 * lo, 100 * hi], [i, i], color=cb[2], linewidth=1.4)
+        ax.plot(100 * v["acc"], i, "s", ms=5, color=cb[2])
+    ax.set_yticks(range(len(rows)), [k.split("/")[0] + (" (area known)" if "area_known" in k else "") for k, _ in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Routing accuracy (%)")
+
+
+def draw_router_latency(ax, st, S):
+    sess = S.get("session") or {}
+    pts = [(k, v.get("first_token_med"), v.get("max_rss_gb")) for k, v in sess.items()
+           if v.get("first_token_med") is not None and v.get("max_rss_gb") is not None]
+    if not pts:
+        return empty_panel(ax, "Latency vs. memory", "needs session results in summary.json")
+    cb = st.palette()
+    for i, (k, t, g) in enumerate(pts):
+        ax.plot(g, t, "o", ms=6, color=cb[1] if "big" in k else cb[0])
+        ax.annotate(k.replace("_", " "), (g, t), xytext=(4, 3), textcoords="offset points", fontsize=8)
+    ax.set_xlabel("Peak resident memory (GB)")
+    ax.set_ylabel("First token (s)")
+    ax.set_xlim(0, max(p[2] for p in pts) * 1.6)
+    ax.set_ylim(bottom=0)
+
+
+def draw_reach(ax, st, v1, g, tier_ids, title):
+    import numpy as np
+    import seaborn as sns
+    M = np.array([[np.nan if g[(s["id"], t)] is None else g[(s["id"], t)] for t in tier_ids] for s in v1])
+    sns.heatmap(M, ax=ax, cmap="Blues", vmin=0, vmax=100, annot=True, fmt=".0f", annot_kws={"fontsize": 7},
+                cbar=False, linewidths=0.5, linecolor="white", mask=np.isnan(M),
+                xticklabels=[t.replace("_", " ") for t in tier_ids], yticklabels=[s["id"] for s in v1])
+    ax.set_facecolor("#f3f3f3")
+    ax.set_title(title)
+    ax.tick_params(axis="x", rotation=55)
+
+
+def draw_gap(ax, st, gaps, area_of):
+    if not gaps:
+        return empty_panel(ax, "Commercial vs. overall frontier", "needs references[]")
+    for i, (sid, mid, s, kind) in enumerate(gaps):
+        ax.barh(i, s, color=st.AREA_COLOR[area_of[sid]], height=0.7)
+        ax.text(min(s, 100) + 1, i, "same model" if kind == "same" else ("no A/B" if kind == "none" else f"{s:.0f}"),
+                va="center", fontsize=7, color=st.GREY)
+    ax.set_yticks(range(len(gaps)), [f"{g[0]} / {g[1]}" for g in gaps])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 118)
+    ax.set_xlabel("Best A/B model, % of best open model")
+
+
+SUB_SHORT = {"ocr_document": "OCR/doc.", "long_context": "long ctx.", "image_classification": "classif.",
+             "object_detection": "detection", "summarization": "summ.", "instruction_following": "instr."}
+
+
+def short_sub(sid):
+    """text.long_context -> 'long ctx.' so tick labels stay inside their panel."""
+    tail = sid.split(".", 1)[-1]
+    return SUB_SHORT.get(tail, tail.replace("_", " "))
+
+
+TIER_KIND = {"cpu": "CPU", "apple": "Mac", "gpu": "GPU", "dc": "DC", "node": "8x", "rpi5": "Pi 5",
+             "phone": "Phone", "jetson": "Jetson", "laptop": "Laptop"}
+
+
+def short_tier(t):
+    """cpu_4c_16g -> 'CPU 16G': device kind plus memory, short enough for 9 pt vertical ticks."""
+    parts = t.split("_")
+    mem = next((p for p in reversed(parts) if re.fullmatch(r"\d+g", p)), "")
+    return f"{TIER_KIND.get(parts[0], parts[0])} {mem.upper()}".strip()
+
+
+def draw_reach_tiers(ax, st, v1, grids, tier_ids):
+    """Median (IQR band) over sub-areas of the best reachable score per tier, overall vs A/B."""
+    cb = st.palette()
+    any_ = False
+    for frontier, color, ls in (("overall", cb[0], "-"), ("commercial", cb[1], "-")):
+        g = grids[frontier]
+        med, lo, hi, xs = [], [], [], []
+        for k, t in enumerate(tier_ids):
+            vals = sorted(g[(s["id"], t)] for s in v1 if g.get((s["id"], t)) is not None)
+            if not vals:
+                continue
+            xs.append(k)
+            med.append(statistics.median(vals))
+            lo.append(vals[len(vals) // 4])
+            hi.append(vals[(3 * len(vals)) // 4])
+        if xs:
+            any_ = True
+            ax.fill_between(xs, lo, hi, color=color, alpha=0.15, linewidth=0)
+            ax.plot(xs, med, ls, color=color, marker="o", ms=3.5,
+                    label="any license" if frontier == "overall" else "A/B only")
+    if not any_:
+        return empty_panel(ax, "Best reachable per tier", "needs scored variants with fit")
+    ax.set_xticks(range(len(tier_ids)), [short_tier(t) for t in tier_ids], rotation=90)
+    ax.set_ylim(0, 103)
+    ax.set_ylabel("Best reachable (%)")
+    ax.set_xlabel("Compute tier (memory)")
+    ax.legend(loc="lower right", handlelength=1.2)
+
+
+def draw_gap_by_area(ax, st, gaps, area_of):
+    """Per area: best A/B model as % of the best open model, one dot per sub-area metric."""
+    if not gaps:
+        return empty_panel(ax, "Commercial frontier", "needs references[]")
+    areas = [a for a in AREA_ORDER if any(area_of[g[0]] == a for g in gaps)]
+    for i, a in enumerate(areas):
+        vals = [g[2] for g in gaps if area_of[g[0]] == a]
+        jit = [i + 0.12 * ((k % 5) - 2) / 2 for k in range(len(vals))]
+        ax.scatter(vals, jit, s=14, color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], zorder=3, alpha=0.85)
+        ax.plot([statistics.median(vals)] * 2, [i - 0.3, i + 0.3], color=st.INK, linewidth=1.2, zorder=4)
+    ax.set_yticks(range(len(areas)), [st.AREA_LABEL[a] for a in areas])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 103)
+    ax.set_xlabel("Best A/B model (%)")
+
+
+# --------------------------------------------------------------------------- composite figures
+
+def area_legend(fig, st, areas):
+    import matplotlib.lines as ml
+    h = [ml.Line2D([], [], color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], lw=1.6, ms=5, label=st.AREA_LABEL[a])
+         for a in areas]
+    fig.legend(handles=h, loc="outside upper center", ncol=len(h), handletextpad=0.4, columnspacing=1.2)
+
+
+def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, cal_path):
+    plt, st = setup_style()
+    seen = size_data(atlas, nums)
+    rows = edge_data(atlas, subs, nums)
+    by = license_data(atlas, nums)
+    pts = retention_data(atlas, nums)
+    gaps, area_of = gap_data(atlas, subs, nums)
+    spd = speed_data(cal_path, nums)
+    S = router_data(router_path, nums)
+    v1, grids = reach_data(atlas, subs, tier_ids, nums)
+    _, grids_mp = reach_data(atlas, subs, tier_ids, nums, mode="mp")
+    areas = [a for a in AREA_ORDER if any(x[0] == a for x in seen.values())] or AREA_ORDER[:5]
+
+    def save(fig, name, site=False):
+        st.watermark(fig, placeholder)
+        fig.savefig(out / f"{name}.pdf")
+        if site:  # same figure for the website
+            fig.savefig(out / f"{name}.svg")
+            fig.savefig(out / f"{name}.png", dpi=300)
+        plt.close(fig)
+
+    # Figure 1 (2 large + 3 small): coverage, how close the edge gets, per tier, under which licenses
+    fig = plt.figure(figsize=(st.FULL, 4.6), layout="constrained")
+    ax = fig.subplot_mosaic([["A", "B", "D"], ["C", "B", "E"]],
+                            gridspec_kw={"width_ratios": [1.0, 1.15, 0.9], "height_ratios": [1, 1]})
+    draw_sizes(ax["A"], st, seen)
+    draw_edge(ax["B"], st, rows)
+    draw_reach_tiers(ax["C"], st, v1, grids_mp, tier_ids)
+    draw_license(ax["D"], st, by)
+    draw_gap_by_area(ax["E"], st, gaps, area_of)
+    area_legend(fig, st, areas)
+    st.panel_labels([ax[k] for k in "ABCDE"])
+    save(fig, "fig_main_edge", site=True)
+
+    # Figure 2 (1x3): quantization and speed
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")
+    draw_retention(axes[0], st, pts)
+    draw_retention_size(axes[1], st, pts)
+    draw_speed(axes[2], st, spd)
+    area_legend(fig, st, [a for a in areas if any(p["area"] == a for p in pts)] or areas)
+    st.panel_labels(axes)
+    save(fig, "fig_main_quant", site=True)
+
+    # Figure 3 (1x3): routed specialists vs one generalist
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.3), layout="constrained",
+                             gridspec_kw={"width_ratios": [1.15, 1.0, 0.9]})
+    draw_router_acc(axes[0], st, S)
+    draw_router_routing(axes[1], st, S)
+    draw_router_latency(axes[2], st, S)
+    st.panel_labels(axes)
+    save(fig, "fig_main_router", site=True)
+
+    # Appendix: full compute-tier matrix (all evidence; MEASURED/PUBLISHED only), frontier gap per metric
+    for g_all, name in ((grids, "fig_reach.pdf"), (grids_mp, "fig_reach_measured.pdf")):
+        fig, axes = plt.subplots(1, 2, figsize=(st.FULL, 0.24 * len(v1) + 1.3), sharey=True, layout="constrained")
+        draw_reach(axes[0], st, v1, g_all["overall"], tier_ids, "vs. best open model")
+        draw_reach(axes[1], st, v1, g_all["commercial"], tier_ids, "A/B models vs. best A/B model")
+        axes[1].set_ylabel("")
+        st.panel_labels(axes)
+        save(fig, name.removesuffix(".pdf"))
+    fig, ax = plt.subplots(figsize=(st.FULL * 0.62, 0.2 * max(len(gaps), 3) + 0.7), layout="constrained")
+    draw_gap(ax, st, gaps, area_of)
+    save(fig, "fig_gap")
+    return st.FONT_USED
 
 
 def config_tables(subs, out):
@@ -844,29 +1028,22 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
-    plt = setup_mpl()
     subs, tier_ids = taxonomy(), tiers()
     nums = Numbers(placeholder)
     nums.set("atlas.version", str(atlas.get("atlas_version")))
     nums.set("atlas.date", str(atlas.get("generated_at", ""))[:10])
+    nums.set("tiers.count", len(tier_ids))
 
     config_tables(subs, out)
     coverage_table(atlas, subs, nums, out)
-    reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder)
-    reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="mp")
-    edge_frontier(atlas, subs, nums, plt, out, placeholder)
-    size_histogram(atlas, nums, plt, out, placeholder)
-    retention(atlas, nums, plt, out, placeholder)
-    frontier_gap(atlas, subs, nums, plt, out, placeholder)
-    license_mix(atlas, nums, plt, out, placeholder)
-    speed_calibration(a.calibration, nums, plt, out, placeholder)
-    router_result(a.router, nums, plt, out, placeholder)
+    font = build_figures(atlas, subs, tier_ids, nums, out, placeholder, a.router, a.calibration)
     prev = json.loads(Path(a.previous).read_text()) if a.previous else None
     sensitivity(atlas, subs, nums, out, prev)
     nums.write(out / "numbers.tex")
 
     prov = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "placeholder": placeholder,
+            "font": font,
             "inputs": {"atlas": {"path": str(atlas_path), "sha256": sha256(atlas_path),
                                  "atlas_version": atlas.get("atlas_version"),
                                  "schema_version": atlas.get("schema_version")},
