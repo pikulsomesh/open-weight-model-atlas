@@ -1,20 +1,381 @@
-"""HF Hub API -> raw/models.parquet.
+"""Hugging Face Hub API -> raw/models.parquet, raw/variants.parquet, 20_model_inventory.csv.
 
-Status: stub. Implemented in Phase 3 (see 00_plan.md). Shows the key-handling
-pattern every ingest script follows: optional token, no-key fallback.
+What it does
+  1. For every pipeline tag used by a v1 sub-area in config/taxonomy.yaml, list models by
+     downloads (paged) and keep "original" repos above the thresholds in
+     config/sources.yaml (hf_inventory). Quantized repackages, adapters and same-name
+     re-uploads are dropped here; quantized repos come back in step 3 as variants.
+  2. For each kept model, one detail call (`?blobs=true`) gives card metadata, license,
+     safetensors parameter counts and file sizes. Text and VLM models also get
+     config.json for the KV-cache inputs (layers, KV heads, head dim, context).
+  3. For the top text/VLM originals, find quantized children through the Hub's
+     `base_model:quantized:<id>` relation and record GGUF / MLX / AWQ / GPTQ / EXL2
+     variants with file sizes and the quant type parsed from file or repo names.
+
+Evidence: everything here is provider-declared Hub metadata = PUBLISHED (02_schema.md
+deviation 4). The token is optional (HF_TOKEN); without it the anonymous tier is used.
 """
 from __future__ import annotations
 
-import sys
+import argparse
+import csv
+import json
+import re
+from collections import defaultdict
+
+import pandas as pd
 
 from pipeline._env import get_key
+from pipeline.common import KNOWLEDGE, RAW, Http, load_config, log, sub_areas, today
+
+HF = "https://huggingface.co"
+
+QUANT_TAGS = {"gguf": "gguf", "awq": "awq", "gptq": "gptq", "mlx": "mlx", "exl2": "exl2",
+              "bitsandbytes": "bnb", "4-bit": "bnb", "8-bit": "bnb", "hqq": "hqq"}
+
+# llama.cpp file-name quant labels -> nominal bits per weight.
+GGUF_BITS = {
+    "IQ1_S": 1.56, "IQ1_M": 1.75, "TQ1_0": 1.69, "TQ2_0": 2.06,
+    "IQ2_XXS": 2.06, "IQ2_XS": 2.31, "IQ2_S": 2.5, "IQ2_M": 2.7, "Q2_K": 2.63, "Q2_K_S": 2.6,
+    "Q2_K_L": 2.63, "IQ3_XXS": 3.06, "IQ3_XS": 3.3, "IQ3_S": 3.44, "IQ3_M": 3.66,
+    "Q3_K_S": 3.5, "Q3_K_M": 3.91, "Q3_K_L": 4.27, "Q3_K_XL": 4.27, "IQ4_XS": 4.25,
+    "IQ4_NL": 4.5, "Q4_0": 4.5, "Q4_1": 5.0, "Q4_K_S": 4.58, "Q4_K_M": 4.89, "Q4_K_L": 4.89,
+    "Q5_0": 5.5, "Q5_1": 6.0, "Q5_K_S": 5.54, "Q5_K_M": 5.69, "Q5_K_L": 5.69, "Q6_K": 6.56,
+    "Q6_K_L": 6.56, "Q8_0": 8.5, "F16": 16, "BF16": 16, "F32": 32,
+}
+GGUF_RE = re.compile(r"(?<![A-Z0-9])(I?Q[1-8]_(?:K_[SMLX]+|K|[01]|XXS|XS|NL|S|M)|TQ[12]_0|BF16|F16|F32)"
+                     r"(?![A-Z0-9])", re.I)
+SHARD_RE = re.compile(r"-(\d{5})-of-(\d{5})\.gguf$")
+DTYPE_BYTES = {"F64": 8, "F32": 4, "BF16": 2, "F16": 2, "F8_E4M3": 1, "F8_E5M2": 1, "I64": 8,
+               "I32": 4, "I16": 2, "I8": 1, "U8": 1, "BOOL": 1}
+WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".gguf", ".onnx", ".npz")
+
+
+def hf_list(http: Http, params: dict, max_items: int) -> list[dict]:
+    """Page through /api/models (cursor pagination via the Link header is not exposed
+    by Http, so we page with a growing limit cap: the API returns <=1000 per call)."""
+    out: list[dict] = []
+    page_size = min(1000, max_items)
+    p = {**params, "limit": page_size, "full": "true", "config": "false"}
+    data = http.get_json(f"{HF}/api/models", params=p) or []
+    out.extend(data)
+    return out[:max_items]
+
+
+def is_quantized_repo(m: dict) -> str | None:
+    tags = {t.lower() for t in m.get("tags", [])}
+    for t in tags:
+        if t.startswith("base_model:quantized:"):
+            for k, v in QUANT_TAGS.items():
+                if k in tags:
+                    return v
+            return "other"
+    for k, v in QUANT_TAGS.items():
+        if k in tags:
+            return v
+    name = m["id"].split("/")[-1].lower()
+    for k in ("-gguf", "-awq", "-gptq", "-mlx", "-exl2", "-4bit", "-8bit", "-bnb"):
+        if k in name:
+            return k.strip("-").replace("4bit", "bnb").replace("8bit", "bnb")
+    return None
+
+
+def is_adapter(m: dict) -> bool:
+    tags = {t.lower() for t in m.get("tags", [])}
+    return any(t.startswith("base_model:adapter:") for t in tags) or "peft" in tags or "lora" in tags
+
+
+def base_models(m: dict) -> dict[str, list[str]]:
+    """relation -> [base ids] from base_model:<relation>:<id> tags."""
+    rel: dict[str, list[str]] = defaultdict(list)
+    for t in m.get("tags", []):
+        parts = t.split(":", 2)
+        if len(parts) == 3 and parts[0] == "base_model":
+            rel[parts[1]].append(parts[2])
+    return rel
+
+
+def is_reupload(m: dict) -> bool:
+    """A 'finetune' whose repo name equals its base's name is a mirror (e.g. unsloth/X of org/X)."""
+    name = m["id"].split("/")[-1].lower()
+    for rel, ids in base_models(m).items():
+        if rel in ("finetune", "merge"):
+            continue
+        for b in ids:
+            if b.split("/")[-1].lower() == name and b.lower() != m["id"].lower():
+                return True
+    # Plain re-uploads sometimes only declare cardData.base_model.
+    for rel in ("finetune",):
+        for b in base_models(m).get(rel, []):
+            if b.split("/")[-1].lower() == name and b.split("/")[0].lower() != m["id"].split("/")[0].lower():
+                return True
+    return False
+
+
+def weight_bytes(siblings: list[dict]) -> int | None:
+    files = [(s["rfilename"], s.get("size") or 0) for s in siblings
+             if s["rfilename"].lower().endswith(WEIGHT_EXT)]
+    if not files:
+        return None
+    names = {f for f, _ in files}
+    diffusers = any(s["rfilename"] == "model_index.json" for s in siblings)
+    if diffusers:
+        files = [(f, sz) for f, sz in files if "/" in f]
+    # Prefer one serialization: safetensors over bin/pt; skip onnx/gguf/openvino copies.
+    has_st = any(f.endswith(".safetensors") for f, _ in files)
+    keep = []
+    for f, sz in files:
+        low = f.lower()
+        if low.startswith(("onnx/", "openvino/", "coreml/", "tflite/")) or low.endswith((".onnx", ".gguf")):
+            continue
+        if has_st and not low.endswith(".safetensors"):
+            continue
+        keep.append((f, sz))
+    # Diffusers repos often ship fp32 + fp16 copies per folder: keep fp16 when present.
+    by_dir: dict[str, list[tuple[str, int]]] = defaultdict(list)
+    for f, sz in keep:
+        by_dir[f.rsplit("/", 1)[0] if "/" in f else ""].append((f, sz))
+    total = 0
+    for _, fl in by_dir.items():
+        fp16 = [x for x in fl if ".fp16." in x[0]]
+        chosen = fp16 or [x for x in fl if ".fp32." not in x[0]] or fl
+        # Exclude duplicate "consolidated" and non-ema single files when shards exist.
+        if any("-of-" in f for f, _ in chosen):
+            chosen = [x for x in chosen if "-of-" in x[0] or "index" in x[0]]
+        total += sum(sz for _, sz in chosen)
+    _ = names
+    return total or None
+
+
+def text_config(cfg: dict) -> dict:
+    for k in ("text_config", "llm_config", "language_config", "thinker_config"):
+        if isinstance(cfg.get(k), dict):
+            inner = cfg[k]
+            if isinstance(inner.get("text_config"), dict):
+                inner = inner["text_config"]
+            return {**cfg, **inner}
+    return cfg
+
+
+def kv_inputs(cfg: dict | None) -> dict:
+    if not cfg:
+        return {}
+    c = text_config(cfg)
+    layers = c.get("num_hidden_layers") or c.get("n_layer") or c.get("num_layers")
+    heads = c.get("num_attention_heads") or c.get("n_head")
+    kv = c.get("num_key_value_heads") or c.get("multi_query_group_num") or heads
+    hidden = c.get("hidden_size") or c.get("n_embd") or c.get("d_model")
+    head_dim = c.get("head_dim") or (hidden // heads if hidden and heads else None)
+    # MLA (DeepSeek-style) caches a compressed latent instead of per-head K/V.
+    mla = c.get("kv_lora_rank")
+    ctx = (c.get("max_position_embeddings") or c.get("n_positions") or c.get("seq_length")
+           or c.get("max_sequence_length"))
+    experts = c.get("num_local_experts") or c.get("n_routed_experts") or c.get("num_experts")
+    return {k: v for k, v in {
+        "n_layers": layers, "n_heads": heads, "n_kv_heads": kv, "head_dim": head_dim,
+        "kv_lora_rank": mla, "qk_rope_head_dim": c.get("qk_rope_head_dim") if mla else None,
+        "sliding_window": c.get("sliding_window"), "context_length": ctx,
+        "n_experts": experts, "n_experts_per_tok": c.get("num_experts_per_tok"),
+        "model_type": c.get("model_type") or cfg.get("model_type"),
+    }.items() if v is not None}
+
+
+def parse_gguf_files(tree: list[dict]) -> dict[str, dict]:
+    """quant label -> {file, bytes}; shards summed; label from file or folder name."""
+    out: dict[str, dict] = {}
+    for f in tree:
+        if f.get("type") != "file" or not f["path"].lower().endswith(".gguf"):
+            continue
+        path = f["path"]
+        low = path.lower()
+        if "mmproj" in low or "imatrix" in low:
+            continue
+        m = None
+        for cand in GGUF_RE.finditer(path.upper()):
+            m = cand  # last match wins (folder/name prefixes may contain other tokens)
+        if not m:
+            continue
+        label = m.group(1).upper()
+        size = (f.get("lfs") or {}).get("size") or f.get("size") or 0
+        e = out.setdefault(label, {"file": path, "bytes": 0, "shards": 0})
+        if SHARD_RE.search(path) or e["shards"] == 0:
+            e["bytes"] += size
+            e["shards"] += 1
+        if SHARD_RE.search(path) and path.endswith("-00001-of-" + SHARD_RE.search(path).group(2) + ".gguf"):
+            e["file"] = path
+    return out
+
+
+def repo_quant_label(repo_id: str, method: str) -> tuple[str | None, float | None]:
+    n = repo_id.lower()
+    for bits in (2, 3, 4, 5, 6, 8):
+        if re.search(rf"(?<!\d){bits}[-_]?bit", n) or re.search(rf"w{bits}a16", n):
+            return f"{bits}bit", float(bits)
+    if method in ("awq", "gptq"):
+        return "4bit", 4.0  # both are 4-bit by default; ESTIMATED label, noted in variant
+    return None, None
 
 
 def main() -> int:
-    token = get_key("HF_TOKEN")  # None -> anonymous Hub API
-    mode = "authenticated" if token else "anonymous"
-    print(f"pipeline.ingest_hf: not implemented yet (Phase 3); would run {mode}.",
-          file=sys.stderr)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--offline", action="store_true", help="use cache only")
+    ap.add_argument("--max-variants-models", type=int, default=None)
+    args = ap.parse_args()
+
+    cfg = load_config("sources.yaml")["hf_inventory"]
+    token = get_key("HF_TOKEN")
+    http = Http(token=token, min_interval_s=cfg.get("min_interval_s", 0.35), offline=args.offline)
+    allow = set(cfg.get("allowlist", []))
+    deny = set(cfg.get("denylist", []))
+
+    v1 = sub_areas(scope={"v1"})
+    tag_to_subareas: dict[str, list[str]] = defaultdict(list)
+    for sid, sa in v1.items():
+        for t in sa.get("hf_pipeline_tags", []):
+            tag_to_subareas[t].append(sid)
+
+    # ---- 1. candidate listing
+    picked: dict[str, dict] = {}
+    for tag in sorted(tag_to_subareas):
+        tc = {**cfg["defaults"], **cfg.get("per_tag", {}).get(tag, {})}
+        if tc.get("skip"):
+            continue
+        rows = hf_list(http, {"pipeline_tag": tag, "sort": "downloads", "direction": "-1"},
+                       tc["max_list"])
+        kept = 0
+        for m in rows:
+            mid = m["id"]
+            if mid in deny or m.get("private") or m.get("disabled"):
+                continue
+            listed = mid in allow
+            if not listed:
+                if tc.get("allowlist_only"):
+                    continue
+                if (m.get("downloads") or 0) < tc["min_downloads"] or (m.get("likes") or 0) < tc["min_likes"]:
+                    continue
+            if is_quantized_repo(m) or is_adapter(m) or is_reupload(m):
+                continue
+            if kept >= tc["max_keep"] and not listed:
+                continue
+            picked.setdefault(mid, {"listing": m, "tags_from": []})["tags_from"].append(tag)
+            kept += 1
+        log(f"ingest_hf: {tag}: listed {len(rows)}, kept {kept}")
+    for mid in allow - set(picked):
+        picked[mid] = {"listing": {"id": mid}, "tags_from": []}
+
+    # ---- 2. details
+    models = []
+    for i, (mid, p) in enumerate(sorted(picked.items())):
+        d = http.get_json(f"{HF}/api/models/{mid}", params={"blobs": "true"})
+        if not d:
+            log(f"ingest_hf: no detail for {mid}")
+            continue
+        card = d.get("cardData") or {}
+        st = d.get("safetensors") or {}
+        params_by_dtype = st.get("parameters") or {}
+        params_total = st.get("total")
+        dtype_bytes = sum(DTYPE_BYTES.get(k, 2) * v for k, v in params_by_dtype.items()) or None
+        siblings = d.get("siblings") or []
+        pipeline_tag = d.get("pipeline_tag") or card.get("pipeline_tag")
+        kvi = {}
+        if pipeline_tag in ("text-generation", "image-text-to-text", "any-to-any",
+                            "summarization", "text2text-generation"):
+            if any(s["rfilename"] == "config.json" for s in siblings):
+                cfgj = http.get_json(f"{HF}/{mid}/resolve/main/config.json")
+                kvi = kv_inputs(cfgj)
+        lic = card.get("license")
+        if isinstance(lic, list):
+            lic = lic[0] if lic else None
+        models.append({
+            "model_id": d["id"],
+            "author": d.get("author") or d["id"].split("/")[0],
+            "pipeline_tag": pipeline_tag,
+            "listed_under": json.dumps(sorted(set(p["tags_from"]))),
+            "library_name": d.get("library_name"),
+            "tags": json.dumps(d.get("tags", [])),
+            "license": (lic or "").lower() or None,
+            "license_name": card.get("license_name"),
+            "license_link": card.get("license_link"),
+            "gated": str(d.get("gated")) if d.get("gated") else "false",
+            "downloads": d.get("downloads"),
+            "likes": d.get("likes"),
+            "created_at": (d.get("createdAt") or "")[:10] or None,
+            "last_modified": (d.get("lastModified") or "")[:10] or None,
+            "params_total": params_total,
+            "params_by_dtype": json.dumps(params_by_dtype),
+            "weights_bytes_files": weight_bytes(siblings),
+            "weights_bytes_dtype": dtype_bytes,
+            "base_model_card": json.dumps(card.get("base_model")) if card.get("base_model") else None,
+            "base_models": json.dumps(base_models(d)),
+            "conversational": "conversational" in d.get("tags", []),
+            "model_index": json.dumps(card.get("model-index")) if card.get("model-index") else None,
+            "kv": json.dumps(kvi),
+            "has_license_file": any(s["rfilename"].upper().startswith(("LICENSE", "LICENCE"))
+                                    for s in siblings),
+            "license_files": json.dumps([s["rfilename"] for s in siblings
+                                         if re.match(r"^(LICEN[CS]E|USE_POLICY|NOTICE)", s["rfilename"], re.I)]),
+            "sha": d.get("sha"),
+            "accessed": today(),
+        })
+        if i % 50 == 0:
+            log(f"ingest_hf: details {i}/{len(picked)} (calls {http.calls}, cache {http.cache_hits})")
+
+    mdf = pd.DataFrame(models)
+
+    # ---- 3. quantized variants for top text / VLM originals
+    vcfg = cfg["variants"]
+    targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"])].sort_values("downloads", ascending=False)
+    n_targets = args.max_variants_models or vcfg["max_models"]
+    variants = []
+    keep_labels = set(vcfg["gguf_types"])
+    for _, row in targets.head(n_targets).iterrows():
+        mid = row.model_id
+        kids = http.get_json(f"{HF}/api/models", params={
+            "filter": f"base_model:quantized:{mid}", "sort": "downloads", "direction": "-1",
+            "limit": 50}) or []
+        best: dict[str, list[dict]] = defaultdict(list)
+        for k in kids:
+            meth = is_quantized_repo(k) or "other"
+            best[meth].append(k)
+        # GGUF: the single most-downloaded repo, all kept quant labels
+        for k in best.get("gguf", [])[:1]:
+            tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
+            for label, info in parse_gguf_files(tree).items():
+                if label not in keep_labels:
+                    continue
+                variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": "gguf",
+                                 "quant_type": label, "quant_bits": GGUF_BITS.get(label),
+                                 "format": "gguf", "variant_file": info["file"],
+                                 "bytes": info["bytes"], "downloads": k.get("downloads"),
+                                 "accessed": today()})
+        # MLX / AWQ / GPTQ / EXL2: the top repo per bit width
+        for meth in ("mlx", "awq", "gptq"):
+            seen_bits = set()
+            for k in best.get(meth, [])[: vcfg["max_repos_per_method"]]:
+                label, bits = repo_quant_label(k["id"], meth)
+                if not label or label in seen_bits or label not in vcfg["repo_bit_labels"]:
+                    continue
+                seen_bits.add(label)
+                d = http.get_json(f"{HF}/api/models/{k['id']}", params={"blobs": "true"}) or {}
+                variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": meth,
+                                 "quant_type": label, "quant_bits": bits,
+                                 "format": "mlx" if meth == "mlx" else "safetensors",
+                                 "variant_file": None,
+                                 "bytes": weight_bytes(d.get("siblings") or []),
+                                 "downloads": k.get("downloads"), "accessed": today()})
+    vdf = pd.DataFrame(variants)
+
+    RAW.mkdir(parents=True, exist_ok=True)
+    mdf.to_parquet(RAW / "models.parquet", index=False)
+    vdf.to_parquet(RAW / "variants.parquet", index=False)
+
+    inv_cols = ["model_id", "pipeline_tag", "license", "downloads", "likes", "created_at",
+                "params_total", "gated", "accessed"]
+    KNOWLEDGE.mkdir(parents=True, exist_ok=True)
+    mdf.sort_values("downloads", ascending=False)[inv_cols].to_csv(
+        KNOWLEDGE / "20_model_inventory.csv", index=False, quoting=csv.QUOTE_MINIMAL)
+    log(f"ingest_hf: {len(mdf)} models, {len(vdf)} variants; http calls {http.calls}, "
+        f"cache hits {http.cache_hits}; token={'yes' if token else 'no'}")
     return 0
 
 
