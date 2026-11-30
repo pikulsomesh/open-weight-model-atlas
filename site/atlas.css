@@ -1,5 +1,5 @@
 .lede { max-width: 780px; color: var(--muted); }
-.banner { background: color-mix(in srgb, var(--estimated) 15%, var(--bg)); border: 1px solid var(--estimated); border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
+.banner { background: var(--red-tint); color: var(--gray-900); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
 .controls { margin: 12px 0; }
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
 .tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
@@ -11,7 +11,7 @@ fieldset.lic legend { float: left; margin-right: 6px; padding: 0; }
 .info h2 { font-size: 1.15em; margin: 16px 0 4px; }
 .info p { margin: 4px 0; max-width: 900px; }
 .badge { font-size: 0.7em; border-radius: 4px; padding: 1px 6px; border: 1px solid; vertical-align: middle; font-weight: 600; }
-.badge.warn { color: var(--estimated); }
+.badge.warn { color: var(--accent-text); }
 .matrix-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
 #matrix { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
 #matrix th, #matrix td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
@@ -21,24 +21,26 @@ fieldset.lic legend { float: left; margin-right: 6px; padding: 0; }
 #matrix td { text-align: center; min-width: 96px; cursor: pointer; font-size: 0.88em; }
 #matrix td:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 #matrix td.no, #matrix td.na { color: var(--muted); cursor: default; }
-#matrix td.fit-tight { outline: 1px dashed var(--estimated); outline-offset: -4px; }
+#matrix td.fit-tight { outline: 1px dashed var(--fg); outline-offset: -4px; }
 #matrix td .q { font-size: 0.85em; color: var(--muted); }
 #matrix td .score { font-size: 1.15em; font-weight: 650; }
 #matrix td .sp { font-size: 0.85em; white-space: nowrap; }
-td.s5 { background: color-mix(in srgb, var(--accent) 34%, transparent); }
-td.s4 { background: color-mix(in srgb, var(--accent) 24%, transparent); }
-td.s3 { background: color-mix(in srgb, var(--accent) 15%, transparent); }
-td.s2 { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.fit-tight-key { outline: 1px dashed var(--estimated); padding: 0 3px; }
-.lic { font-weight: 700; padding: 0 4px; border-radius: 3px; }
-.lic-A { color: var(--measured); } .lic-B { color: var(--published); } .lic-C { color: var(--estimated); } .lic-D, .lic-E { color: var(--bad); }
+#matrix td.s1 { background: var(--score-1); } #matrix td.s2 { background: var(--score-2); } #matrix td.s3 { background: var(--score-3); }
+#matrix td.s4 { background: var(--score-4); } #matrix td.s5 { background: var(--score-5); }
+#matrix td[class*=" s"] { color: var(--score-ink); }
+#matrix td[class*=" s"] .q, #matrix td[class*=" s"] .ev { color: var(--score-ink); border-color: var(--score-ink); opacity: 0.85; }
+.fit-tight-key { outline: 1px dashed var(--fg); padding: 0 3px; }
+.lic { font-weight: 700; padding: 0 5px; border-radius: 3px; border: 1px solid; color: var(--fg); font-size: 0.92em; }
+.lic-A { background: var(--lic-a-bg); border-color: var(--lic-a-bd); } .lic-B { background: var(--lic-b-bg); border-color: var(--lic-b-bd); }
+.lic-C { background: var(--lic-c-bg); border-color: var(--lic-c-bd); } .lic-D { background: var(--lic-d-bg); border-color: var(--lic-d-bd); }
+.lic-E { background: var(--lic-e-bg); border-color: var(--lic-e-bd); border-style: dashed; }
 .detail { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 16px; }
 .detail h2 { font-size: 1.1em; margin: 0 28px 4px 0; word-break: break-word; }
 .detail h3 { font-size: 0.95em; margin: 8px 0 4px; }
 .detail .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 20px; }
 .detail .close { position: absolute; top: 8px; right: 8px; }
 .detail pre { white-space: pre-wrap; word-break: break-all; background: var(--bg); padding: 6px 8px; border-radius: 6px; font-size: 0.85em; }
-.use-allowed { color: var(--measured); } .use-conditional { color: var(--estimated); } .use-prohibited { color: var(--bad); } .use-unclear { color: var(--muted); }
+.use-allowed::before { content: "✓ "; } .use-conditional::before { content: "◐ "; } .use-prohibited { color: var(--bad); } .use-prohibited::before { content: "✗ "; } .use-unclear { color: var(--muted); } .use-unclear::before { content: "? "; }
 .why { border-left: 3px solid var(--accent); background: var(--panel); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; max-width: 900px; }
 #matrix thead th.large { background: color-mix(in srgb, var(--panel) 70%, var(--line)); }
 #matrix thead th.large::after { content: "reference"; display: block; font-size: 0.7em; font-weight: 600; color: var(--muted); }
@@ -46,12 +48,11 @@ td.s2 { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .prose li { margin: 4px 0; }
 table.compare { font-size: 0.86em; min-width: 760px; }
 table.compare th[scope], table.compare tbody th { font-weight: 600; color: var(--fg); }
-table.compare tr.ours { background: color-mix(in srgb, var(--accent) 10%, transparent); }
-/* Coverage chart. Categorical slots from the validated default palette (light and dark steps). */
-:root { --series-1:#257de0; --series-2:#f47230; --series-3:#00b894; --series-4:#f2a600; --series-5:#ee7fac; --series-6:#008a17; --series-7:#6a4ce2; --series-8:#ec4647; }
-@media (prefers-color-scheme: dark) { :root { --series-1:#338ced; --series-2:#e76624; --series-3:#00a888; --series-4:#d28e05; --series-5:#e24d8b; --series-6:#0aac23; --series-7:#9887ef; --series-8:#eb6263; } }
+table.compare tr.ours { background: var(--score-2); }
+/* Coverage chart. Categorical slots come from --series-* in styles.css. */
 .viz-wrap { position: relative; }
-.viz-root svg { display: block; max-width: 100%; height: auto; }
+.viz-wrap svg { display: block; max-width: 100%; height: auto; }
+.viz-legend svg { flex: none; }
 .viz-root .grid { stroke: var(--line); stroke-width: 1; }
 .viz-root .baseline { stroke: var(--muted); stroke-width: 1; }
 .viz-root .tick, .viz-root .axis { fill: var(--muted); font-size: 11px; }
@@ -63,5 +64,5 @@ table.compare tr.ours { background: color-mix(in srgb, var(--accent) 10%, transp
 .viz-tip { position: absolute; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; pointer-events: none; min-width: 140px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
 .viz-tip i, .viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
 .viz-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
-.viz-legend button { font-size: 0.85em; padding: 2px 8px; }
+.viz-legend button { font-size: 0.85em; padding: 2px 8px; display: inline-flex; align-items: center; gap: 6px; }
 .viz-legend button[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }

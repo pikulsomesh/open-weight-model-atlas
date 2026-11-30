@@ -28,5 +28,6 @@ dt { color: var(--muted); } dd { margin: 0; }
 .bar { display: grid; grid-template-columns: 180px 1fr 60px; align-items: center; gap: 8px; margin: 4px 0; }
 .bar div { height: 10px; background: var(--accent); border-radius: 3px; }
 .bar em { font-style: normal; font-size: 0.85em; color: var(--muted); }
-table.sims td { background: color-mix(in srgb, var(--accent) calc(var(--v) * 60%), transparent); text-align: center; }
+table.sims td { background: color-mix(in srgb, var(--score-5) calc(var(--v) * 100%), var(--bg)); text-align: center; }
 table.sims th { font-weight: 500; max-width: 260px; }
+.row label { max-width: 100%; } #route-mode { max-width: calc(100vw - 100px); }
