@@ -1,0 +1,19 @@
+# Which leaderboards/benchmarks feed which sub-area. Filled in Phase 3
+# (plan section 3, "P3 · Data sources"). Each entry must record reuse terms;
+# sources that forbid redistribution are linked, not mirrored.
+version: 0.0.0
+status: stub
+sources: []
+# Entry shape:
+# - id: open_asr_leaderboard
+#   name: Open ASR Leaderboard
+#   url: https://github.com/huggingface/open_asr_leaderboard
+#   sub_areas: [speech.asr]
+#   metrics: [open_asr_wer]
+#   access: github | hf_dataset | api | static_page
+#   refresh: monthly
+#   terms: "<license / terms of reuse, quoted>"
+#   redistributable: true | false
+#   covers_open_weight: true
+#   canonical_settings: "<settings a score must match to be normalized>"
+#   verified_on: YYYY-MM-DD

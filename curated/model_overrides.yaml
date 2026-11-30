@@ -1,0 +1,8 @@
+# Manual fixes to ingested metadata: area, sub_area, family, base_model.
+# Each override needs a reason and a source URL.
+version: 0.0.0
+overrides: []
+# - model_id: org/model
+#   set: {sub_area: text.coding, family: example}
+#   reason: "..."
+#   source: https://...

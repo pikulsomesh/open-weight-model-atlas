@@ -1,3 +1,38 @@
 # Open-Weight Model Atlas
 
-A cross-modality, license- and quantization-aware atlas of open-weight AI models. Work in progress.
+A living, cross-modality matrix of open-weight AI models: which model to use for a given **task**, **hardware** and **license** need. Every model gets a normalized score against the best open-weight model in its sub-area, quality retained at each quantization level, and measured or estimated speed per compute tier.
+
+**Status:** Phase 1 (definitions) in draft. Nothing here is frozen yet.
+
+## Layout
+
+| Path | What |
+|---|---|
+| `docs/project-knowledge/` | Source-of-truth definitions: plan, taxonomy, schema, license tiers, compute tiers, normalization |
+| `config/` | Machine-readable twins of those definitions (`taxonomy.yaml`, `atlas.schema.json`, `license_rules.yaml`, `compute_tiers.yaml`, `sources.yaml`) |
+| `curated/` | Hand-checked data: license audit, model overrides, quantization retention |
+| `pipeline/` | Ingest → classify → estimate → normalize → build → validate |
+| `bench/` | Speed benchmark harness (GitHub-hosted runners + community submissions) |
+| `site/` | Static GitHub Pages site, reads `site/data/atlas.json` only |
+| `snapshots/` | Monthly tagged `atlas-YYYY-MM.json` |
+| `paper/` | Resource paper; figures generated from snapshots |
+
+## Quick start
+
+```bash
+python3 -m pip install -e ".[dev]"   # Python 3.11+
+cp .env.example .env                 # optional keys; scripts fall back to no-key tiers
+make validate                        # check configs + schema fixture
+```
+
+Make targets: `ingest`, `build`, `validate`, `site`.
+
+API keys are read from environment variables only (see `.env.example`). Never commit `.env`.
+
+## Evidence levels
+
+Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISHED** (paper, model card, leaderboard) or **ESTIMATED** (computed by us). They are never mixed silently.
+
+## Licenses
+
+Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`). License tiers shown in the atlas are guidance, **not legal advice**.

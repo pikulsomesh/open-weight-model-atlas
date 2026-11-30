@@ -1,0 +1,14 @@
+# Human-reviewed license decisions (Phase 4). Always override config/license_rules.yaml.
+# NOT LEGAL ADVICE. One entry per family; see docs/project-knowledge/03_license_tiers.md.
+version: 0.0.0
+families: []
+# - family: example-family
+#   license_name: Example Community License
+#   license_url: https://...
+#   tier: B
+#   conditions:
+#     - {type: mau_cap, clause: "<verbatim, <= 2 sentences>"}
+#   use_cases: {internal_tool: allowed, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: prohibited}
+#   confidence: high | medium | low
+#   reviewed_by: owner
+#   last_checked: YYYY-MM-DD

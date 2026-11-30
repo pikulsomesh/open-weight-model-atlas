@@ -1,0 +1,389 @@
+# Open-Weight Model Atlas: task taxonomy (machine-readable twin of
+# docs/project-knowledge/01_taxonomy.md). DRAFT, not frozen.
+#
+# Conventions
+#   scope:             v1 = in the first release; v1.1 = defined now, populated later.
+#   hf_pipeline_tags:  Hugging Face Hub pipeline_tag values that feed this sub-area.
+#                      Tag names are UNVERIFIED until checked against
+#                      https://huggingface.co/api/tasks in Phase 3.
+#   primary_metrics:   1-2 quality metrics. higher_is_better drives normalization
+#                      direction; chance_floor (if set) is the score of random guessing,
+#                      used by the floor-adjusted variant in 05_normalization.md.
+#   weight:            aggregation weight inside the sub-area (default equal).
+#   sources[].status:  UNVERIFIED until the source's URL, metric definition and reuse
+#                      terms are confirmed in config/sources.yaml (Phase 3).
+#   benchmark_gap:     true when no credible, maintained, open benchmark covers
+#                      open-weight models for this sub-area.
+
+version: 0.1.0
+status: draft
+
+areas:
+  - id: text
+    name: Text
+    scope: v1
+    sub_areas:
+      - id: text.chat
+        name: Chat and instruction following
+        scope: v1
+        definition: General-purpose assistant dialogue and instruction following in natural language.
+        inclusion_rule: Instruction-tuned or chat-tuned text-generation models. Base (non-instruct) checkpoints are separate records and are not scored here.
+        hf_pipeline_tags: [text-generation]
+        primary_metrics:
+          - {id: lmarena_text, name: LMArena text arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
+          - {id: ifeval, name: IFEval accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+        sources:
+          - {name: LMArena text leaderboard, url: "https://lmarena.ai/leaderboard", status: UNVERIFIED}
+          - {name: Open LLM Leaderboard v2 (archived, IFEval), url: "https://huggingface.co/datasets/open-llm-leaderboard/contents", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Arena covers only models that were submitted to it; IFEval fills coverage for smaller models.
+
+      - id: text.reasoning
+        name: Reasoning (math and science)
+        scope: v1
+        definition: Multi-step quantitative and scientific problem solving.
+        inclusion_rule: Text-generation models with published results on at least one primary metric.
+        hf_pipeline_tags: [text-generation]
+        primary_metrics:
+          - {id: gpqa_diamond, name: GPQA Diamond accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 0.5}
+          - {id: aime, name: AIME (most recent year available) accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+        sources:
+          - {name: Model cards / technical reports (PUBLISHED), url: null, status: UNVERIFIED}
+          - {name: Artificial Analysis Data API, url: "https://artificialanalysis.ai/documentation", status: UNVERIFIED}
+          - {name: Epoch AI benchmarking data, url: "https://epoch.ai/data", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Self-reported numbers differ in settings (sampling, number of attempts). Prefer third-party runs; record settings in the source entry.
+
+      - id: text.coding
+        name: Coding
+        scope: v1
+        definition: Code generation and repository-level software engineering.
+        inclusion_rule: Text-generation models (general or code-specialized) with results on a primary metric.
+        hf_pipeline_tags: [text-generation]
+        primary_metrics:
+          - {id: livecodebench, name: LiveCodeBench pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+          - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+        sources:
+          - {name: LiveCodeBench leaderboard, url: "https://livecodebench.github.io/leaderboard.html", status: UNVERIFIED}
+          - {name: SWE-bench leaderboard, url: "https://www.swebench.com/", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.
+
+      - id: text.summarization
+        name: Summarization
+        scope: v1
+        definition: Condensing a source document into a faithful, shorter text.
+        inclusion_rule: Text-generation or text2text-generation/summarization models.
+        hf_pipeline_tags: [text-generation, summarization, text2text-generation]
+        primary_metrics: []
+        sources: []
+        benchmark_gap: true
+        notes: No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Proposal - show this sub-area as a filter that inherits text.chat scores with a visible "proxy" badge, and say so in the paper. See open questions.
+
+      - id: text.long_context
+        name: Long context
+        scope: v1
+        definition: Retrieval and reasoning over inputs of 32k tokens or more.
+        inclusion_rule: Text-generation models with an advertised context window of at least 32k tokens and a published long-context result.
+        hf_pipeline_tags: [text-generation]
+        primary_metrics:
+          - {id: ruler_128k, name: RULER average accuracy at 128k, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+          - {id: longbench_v2, name: LongBench v2 accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 0.5}
+        sources:
+          - {name: RULER, url: "https://github.com/NVIDIA/RULER", status: UNVERIFIED}
+          - {name: LongBench v2, url: "https://longbench2.github.io/", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: min_mem_gb is defined at 4k context; long-context use needs far more KV-cache memory. The site must show this caveat.
+
+      - id: text.small_edge
+        name: Small / edge text models
+        scope: v1
+        definition: A size-bounded view of text.chat for on-device use.
+        inclusion_rule: text.chat records with params_total <= 4e9 (threshold is a proposal, see open questions).
+        hf_pipeline_tags: [text-generation]
+        primary_metrics:
+          - {id: lmarena_text, name: LMArena text arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
+          - {id: ifeval, name: IFEval accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+        sources:
+          - {name: same as text.chat, url: null, status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Derived view. The reference model is the best model within the size bound, so scores here are not comparable with text.chat scores.
+
+  - id: speech
+    name: Speech
+    scope: v1
+    sub_areas:
+      - id: speech.asr
+        name: Automatic speech recognition
+        scope: v1
+        definition: Transcribing spoken audio to text.
+        inclusion_rule: Models tagged automatic-speech-recognition, including multitask speech models evaluated on ASR. v1 scores English only.
+        hf_pipeline_tags: [automatic-speech-recognition]
+        primary_metrics:
+          - {id: open_asr_wer, name: Open ASR Leaderboard mean WER, kind: error_rate, higher_is_better: false, weight: 1.0}
+        sources:
+          - {name: Open ASR Leaderboard, url: "https://github.com/huggingface/open_asr_leaderboard", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: The same leaderboard reports RTFx; that is a speed figure and goes in speed{}, not in quality.
+
+      - id: speech.tts
+        name: Text-to-speech
+        scope: v1
+        definition: Generating natural speech from text in a fixed or preset voice.
+        inclusion_rule: Models tagged text-to-speech.
+        hf_pipeline_tags: [text-to-speech]
+        primary_metrics:
+          - {id: tts_arena, name: TTS Arena score, kind: arena_elo, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: TTS Arena (Hugging Face Space; link out, do not mirror), url: "https://huggingface.co/spaces/TTS-AGI/TTS-Arena", status: UNVERIFIED}
+        benchmark_gap: true
+        notes: Partial gap - arena coverage of open models is thin and its reuse terms are unknown. Candidate objective fallback (intelligibility WER via a fixed ASR model + a MOS predictor) would be MEASURED by us; decide in Phase 3.
+
+      - id: speech.s2s
+        name: Speech-to-speech (spoken dialogue)
+        scope: v1
+        definition: End-to-end models that take speech in and return speech out (spoken assistants, speech translation).
+        inclusion_rule: Models whose model card documents speech input and speech output in one model.
+        hf_pipeline_tags: [audio-to-audio, any-to-any]
+        primary_metrics: []
+        sources: []
+        benchmark_gap: true
+        notes: No credible maintained open benchmark identified (UNVERIFIED). Listed, unscored in v1.
+
+      - id: speech.voice_cloning
+        name: Voice cloning (zero-shot TTS)
+        scope: v1
+        definition: Speaking arbitrary text in the voice of a short reference recording.
+        inclusion_rule: TTS models that document zero-shot speaker adaptation from reference audio.
+        hf_pipeline_tags: [text-to-speech]
+        primary_metrics:
+          - {id: speaker_sim, name: Speaker similarity (cosine of speaker embeddings), kind: similarity, higher_is_better: true, weight: 0.5}
+          - {id: clone_wer, name: Intelligibility WER of cloned speech, kind: error_rate, higher_is_better: false, weight: 0.5}
+        sources:
+          - {name: Seed-TTS-eval protocol (published numbers in papers), url: "https://github.com/BytedanceSpeech/seed-tts-eval", status: UNVERIFIED}
+        benchmark_gap: true
+        notes: No maintained leaderboard; numbers are self-reported under differing protocols. Dual-use - see ethics section of the paper.
+
+  - id: vision
+    name: Vision understanding
+    scope: v1
+    sub_areas:
+      - id: vision.vqa
+        name: Vision-language models (general VQA)
+        scope: v1
+        definition: Answering open or multiple-choice questions about images.
+        inclusion_rule: Models taking image + text input and producing text.
+        hf_pipeline_tags: [image-text-to-text, visual-question-answering]
+        primary_metrics:
+          - {id: mmmu_val, name: MMMU (val) accuracy, kind: accuracy, higher_is_better: true, weight: 0.5}
+          - {id: openvlm_avg, name: OpenVLM Leaderboard average, kind: composite, higher_is_better: true, weight: 0.5}
+        sources:
+          - {name: MMMU, url: "https://mmmu-benchmark.github.io/", status: UNVERIFIED}
+          - {name: OpenCompass OpenVLM Leaderboard, url: "https://huggingface.co/spaces/opencompass/open_vlm_leaderboard", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: MMMU mixes multiple-choice and open questions, so no single chance floor applies.
+
+      - id: vision.reasoning
+        name: Visual reasoning
+        scope: v1
+        definition: Mathematical and diagrammatic reasoning over images.
+        inclusion_rule: Same models as vision.vqa with a published result.
+        hf_pipeline_tags: [image-text-to-text]
+        primary_metrics:
+          - {id: mathvista, name: MathVista (testmini) accuracy, kind: accuracy, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: MathVista, url: "https://mathvista.github.io/", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: null
+
+      - id: vision.ocr_document
+        name: OCR and document understanding
+        scope: v1
+        definition: Reading text in images and answering questions about documents, charts and forms.
+        inclusion_rule: VLMs and dedicated OCR/document models with a published result.
+        hf_pipeline_tags: [image-text-to-text, image-to-text, document-question-answering]
+        primary_metrics:
+          - {id: ocrbench, name: OCRBench score, kind: composite, higher_is_better: true, weight: 0.5}
+          - {id: docvqa_anls, name: DocVQA (test) ANLS, kind: similarity, higher_is_better: true, weight: 0.5}
+        sources:
+          - {name: OCRBench, url: "https://github.com/Yuliang-Liu/MultimodalOCR", status: UNVERIFIED}
+          - {name: DocVQA, url: "https://www.docvqa.org/", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Pure OCR engines (no QA) are not covered by DocVQA; decide whether they need a separate metric.
+
+      - id: vision.classification_detection
+        name: Image classification and object detection
+        scope: v1.1
+        definition: Assigning labels to images or localizing objects with boxes.
+        inclusion_rule: Models tagged image-classification, object-detection or zero-shot-object-detection.
+        hf_pipeline_tags: [image-classification, object-detection, zero-shot-object-detection]
+        primary_metrics:
+          - {id: imagenet_top1, name: ImageNet-1k top-1 accuracy, kind: accuracy, higher_is_better: true, weight: 0.5}
+          - {id: coco_box_map, name: COCO box mAP, kind: map, higher_is_better: true, weight: 0.5}
+        sources:
+          - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Outside the stated v1 scope (text, speech, image gen, VLM, embeddings). Classification and detection may need to be split.
+
+      - id: vision.segmentation
+        name: Segmentation
+        scope: v1.1
+        definition: Pixel-level masks (semantic, instance, promptable).
+        inclusion_rule: Models tagged image-segmentation or mask-generation.
+        hf_pipeline_tags: [image-segmentation, mask-generation]
+        primary_metrics:
+          - {id: ade20k_miou, name: ADE20K mIoU, kind: iou, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
+        benchmark_gap: true
+        notes: Promptable segmenters are not comparable on ADE20K; partial gap.
+
+  - id: image_generation
+    name: Image generation
+    scope: v1
+    sub_areas:
+      - id: imagegen.t2i
+        name: Text-to-image
+        scope: v1
+        definition: Generating an image from a text prompt.
+        inclusion_rule: Models tagged text-to-image.
+        hf_pipeline_tags: [text-to-image]
+        primary_metrics:
+          - {id: t2i_arena, name: Text-to-image arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
+          - {id: geneval, name: GenEval overall, kind: accuracy, higher_is_better: true, weight: 0.5}
+        sources:
+          - {name: Artificial Analysis text-to-image arena (link out), url: "https://artificialanalysis.ai/text-to-image", status: UNVERIFIED}
+          - {name: LMArena text-to-image, url: "https://lmarena.ai/leaderboard", status: UNVERIFIED}
+          - {name: GenEval, url: "https://github.com/djghosh13/geneval", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Pick one arena as primary in Phase 3 based on open-model coverage and reuse terms.
+
+      - id: imagegen.editing
+        name: Image editing
+        scope: v1
+        definition: Modifying an input image according to a text instruction.
+        inclusion_rule: Models tagged image-to-image that document instruction-based editing.
+        hf_pipeline_tags: [image-to-image]
+        primary_metrics:
+          - {id: edit_arena, name: Image-edit arena score, kind: arena_elo, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: LMArena image edit (link out), url: "https://lmarena.ai/leaderboard", status: UNVERIFIED}
+        benchmark_gap: true
+        notes: Partial gap - few open editing models are on arenas; objective editing benchmarks are young. Decide in Phase 3.
+
+  - id: video
+    name: Video
+    scope: v1.1
+    sub_areas:
+      - id: video.t2v
+        name: Text-to-video
+        scope: v1.1
+        definition: Generating a video clip from a text prompt.
+        inclusion_rule: Models tagged text-to-video.
+        hf_pipeline_tags: [text-to-video]
+        primary_metrics:
+          - {id: vbench_total, name: VBench total score, kind: composite, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: VBench, url: "https://github.com/Vchitect/VBench", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Too heavy for GitHub-hosted runners; speed stays ESTIMATED or PUBLISHED.
+
+      - id: video.i2v
+        name: Image-to-video
+        scope: v1.1
+        definition: Animating an input image into a video clip.
+        inclusion_rule: Models tagged image-to-video.
+        hf_pipeline_tags: [image-to-video]
+        primary_metrics:
+          - {id: vbench_i2v, name: VBench-I2V total score, kind: composite, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: VBench, url: "https://github.com/Vchitect/VBench", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: null
+
+      - id: video.understanding
+        name: Video understanding
+        scope: v1.1
+        definition: Answering questions about video content.
+        inclusion_rule: Models taking video (+ text) input and producing text.
+        hf_pipeline_tags: [video-text-to-text]
+        primary_metrics:
+          - {id: videomme, name: Video-MME accuracy (without subtitles), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
+        sources:
+          - {name: Video-MME, url: "https://video-mme.github.io/", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: null
+
+  - id: multimodal
+    name: Multimodal generalists
+    scope: v1.1
+    sub_areas:
+      - id: multimodal.generalist
+        name: Any-to-any generalists
+        scope: v1.1
+        definition: Single models covering several input and output modalities.
+        inclusion_rule: Models tagged any-to-any, or whose card documents at least two non-text output or input modalities.
+        hf_pipeline_tags: [any-to-any]
+        primary_metrics: []
+        sources: []
+        benchmark_gap: true
+        notes: Proposal - no score of its own. A generalist gets one record per sub-area it is evaluated in (via secondary_sub_areas), plus a "generalist" tag.
+
+  - id: retrieval
+    name: Retrieval
+    scope: v1
+    sub_areas:
+      - id: retrieval.embeddings
+        name: Text embeddings
+        scope: v1
+        definition: Encoding text into vectors for search, clustering and similarity.
+        inclusion_rule: Models tagged feature-extraction or sentence-similarity that produce sentence-level embeddings.
+        hf_pipeline_tags: [feature-extraction, sentence-similarity]
+        primary_metrics:
+          - {id: mteb_mean, name: MTEB mean task score (fixed benchmark version), kind: composite, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: MTEB results repository, url: "https://github.com/embeddings-benchmark/results", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: Pin one MTEB benchmark version (English vs multilingual) in sources.yaml; scores across versions are not comparable.
+
+      - id: retrieval.reranking
+        name: Rerankers
+        scope: v1
+        definition: Scoring query-document pairs to reorder retrieval candidates.
+        inclusion_rule: Cross-encoder or LLM-based rerankers with a published reranking result.
+        hf_pipeline_tags: [text-ranking, text-classification]
+        primary_metrics:
+          - {id: rerank_ndcg10, name: nDCG@10 on a fixed reranking suite, kind: ranking, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: MTEB reranking tasks, url: "https://github.com/embeddings-benchmark/results", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: In v1 only if MTEB coverage of open rerankers is adequate; otherwise move to v1.1. text-classification is noisy and needs an allowlist.
+
+  - id: audio
+    name: Audio (non-speech)
+    scope: v1.1
+    sub_areas:
+      - id: audio.music_gen
+        name: Music generation
+        scope: v1.1
+        definition: Generating music or general audio from text.
+        inclusion_rule: Models tagged text-to-audio that generate music.
+        hf_pipeline_tags: [text-to-audio]
+        primary_metrics:
+          - {id: fad, name: Frechet Audio Distance on a fixed set, kind: distance, higher_is_better: false, weight: 1.0}
+        sources: []
+        benchmark_gap: true
+        notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.
+
+      - id: audio.understanding
+        name: Audio understanding
+        scope: v1.1
+        definition: Answering questions about or classifying non-speech and mixed audio.
+        inclusion_rule: Models tagged audio-text-to-text or audio-classification.
+        hf_pipeline_tags: [audio-text-to-text, audio-classification]
+        primary_metrics:
+          - {id: mmau, name: MMAU accuracy, kind: accuracy, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: MMAU, url: "https://sakshi113.github.io/mmau_homepage/", status: UNVERIFIED}
+        benchmark_gap: false
+        notes: null

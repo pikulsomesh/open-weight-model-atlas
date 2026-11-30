@@ -1,0 +1,22 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Pipeline outputs (regenerated; atlas.json is committed by the refresh PR)
+raw/
+cache/
+*.parquet
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
