@@ -24,11 +24,13 @@ const state = {
 // ---------- worker plumbing ----------
 let worker;
 let seq = 0;
+let workerReady;
 function startWorker() {
+  let ready; workerReady = new Promise((r) => (ready = r));
   worker = new Worker(`worker.js?cdn=${encodeURIComponent(state.runtime.cdn)}`, { type: "module" });
   worker.onmessage = (e) => {
     const m = e.data;
-    if (m.type === "ready") { state.libVersion = m.version; renderDevice(); return; }
+    if (m.type === "ready") { state.libVersion = m.version; ready(); renderDevice(); return; }
     if (m.type === "progress") return onProgress(m);
     const id = m.runId ?? m.key;
     const p = state.pending.get(id);
@@ -38,6 +40,21 @@ function startWorker() {
     m.type === "error" ? p.reject(new Error(m.message)) : p.resolve(m);
   };
 }
+// A fresh worker gets a fresh WebAssembly heap. Disposing models frees their
+// sessions but the wasm32 heap never shrinks, so after several large models it
+// can abort; restarting the worker is the reliable way to give memory back.
+async function restartWorker() {
+  worker.terminate();
+  for (const p of state.pending.values()) p.reject(new Error("worker restarted"));
+  state.pending.clear();
+  state.loaded.clear();
+  state.exampleEmb = null;
+  startWorker();
+  await workerReady;
+  renderLoaded(); renderCatalog(); renderDevice();
+}
+const isAbort = (e) => /Aborted|out of memory|memory access out of bounds|RangeError/i.test(String(e?.message || e));
+
 function call(msg, onToken) {
   return new Promise((resolve, reject) => {
     state.pending.set(msg.runId ?? msg.key, { resolve, reject, onToken });
@@ -181,6 +198,7 @@ async function unload(id) {
   await call({ type: "unload", key: id });
   state.loaded.delete(id);
   state.exampleEmb = id === "Xenova/all-MiniLM-L6-v2" ? null : state.exampleEmb;
+  if (!state.loaded.size) await restartWorker(); // nothing loaded: hand the whole heap back
   renderLoaded(); renderCatalog(); renderDevice();
 }
 
@@ -229,7 +247,8 @@ async function decide(text) {
 }
 
 // ---------- running ----------
-async function runRequest() {
+async function runRequest(retried = false) {
+  if (retried instanceof Event) retried = false;
   const text = $("prompt").value.trim();
   if (!text && !state.audio && !state.image) return;
   $("run").disabled = true; $("stop").disabled = false;
@@ -266,6 +285,11 @@ async function runRequest() {
     };
     renderShare();
   } catch (err) {
+    if (isAbort(err) && !retried) {
+      // The WebAssembly heap ran out: start a fresh worker and try once more.
+      await restartWorker();
+      return await runRequest(true);
+    }
     $("output").innerHTML = `<p class="error">Something went wrong: ${esc(err.message)}</p>`;
     $("progress").hidden = true;
   } finally {
