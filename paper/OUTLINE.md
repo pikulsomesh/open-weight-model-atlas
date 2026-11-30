@@ -2,7 +2,7 @@
 
 *Draft 2026-11-30. Target: ICML 2027 main track, contribution type "Datasets, Evaluations and Benchmarks". Abstract Jan 14, paper Jan 22, 2027 (AoE). Go/no-go Jan 8. The owner requires the submission to cover the **full v1 modality set** (text, speech, vision-language, image generation, retrieval), not only text and embeddings.*
 
-**Scope note.** The frozen taxonomy (`docs/project-knowledge/01_taxonomy.md`, decision 5) puts classic vision (classification, detection, segmentation) in v1.1, while project memory lists it under v1. The paper follows the frozen taxonomy: 17 v1 sub-areas in 5 areas (the YAML has 17; the prose doc says 15, see note below). If classic vision should be in the ICML version, the taxonomy needs a changelog entry first. (Owner call.)
+**Scope note.** Classic vision (classification, detection, segmentation) moves to v1 in taxonomy v0.2.1 (data-pipeline PR #4), because the owner wants the ICML snapshot to cover all modalities. The paper reads every count from `config/taxonomy.yaml`, so it follows whichever version is on main; on main today (v0.2.0) that is 17 v1 sub-areas.
 
 **Count note.** `config/taxonomy.yaml` (authoritative) has 17 v1 sub-areas and 8 v1.1 sub-areas; `01_taxonomy.md` says "15 in v1, 10 in v1.1". The paper uses the YAML count via `\AV{subareas.v1}`. The prose doc should be corrected in its changelog.
 
