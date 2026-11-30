@@ -22,11 +22,12 @@
   \usepackage{icml2027}%
   \newcommand{\atlasbst}{icml2027}%
 }{%
+  \usepackage{times}%
   \usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}%
   \usepackage{natbib}%
   \newcommand{\atlasbst}{plainnat}%
   \newcommand{\icmltitlerunning}[1]{}%
-  \newcommand{\icmltitle}[1]{\twocolumn[\begin{center}\Large\bfseries #1\end{center}\vspace{1em}]}%
+  \newcommand{\icmltitle}[1]{\twocolumn[\begin{center}\Large\bfseries ##1\end{center}\vspace{1em}]}%
   \newenvironment{icmlauthorlist}{}{}%
   \newcommand{\icmlauthor}[2]{}%
   \newcommand{\icmlaffiliation}[2]{}%
@@ -43,7 +44,7 @@
 %% \PENDING{...}: a sentence whose direction depends on results not yet in.
 \newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
 \newcommand{\AtlasSet}[2]{\expandafter\def\csname atlasv@#1\endcsname{#2}}
-\newcommand{\AV}[1]{\ifcsname atlasv@#1\endcsname\csname atlasv@#1\endcsname\else\PH{#1}\fi}
+\newcommand{\AV}[1]{\ifcsname atlasv@#1\endcsname\csname atlasv@#1\endcsname\else\PH{\texttt{\detokenize{#1}}}\fi}
 \newcommand{\PENDING}[1]{\textcolor{red!70!black}{\emph{[PENDING: #1]}}}
 \newcommand{\TODO}[1]{\textcolor{orange!80!black}{\textbf{[TODO: #1]}}}
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
