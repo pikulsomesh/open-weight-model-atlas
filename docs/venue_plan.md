@@ -39,7 +39,7 @@ Frame the paper as an **evaluation and dataset resource**. Make **NeurIPS 2027 E
 - **Pull Phases 3–5 forward for the text and embedding slices only, to early January.** That covers the HF pipeline, the license audit and measured speed. Do this only if Somesh wants the ICML attempt. The rest of the multimodal work keeps the mid-March target.
 - **Snapshots must be frozen and citable.** Reviewers judge the version submitted. NeurIPS warns that later changes which "invalidate the original reviews" can get a paper removed. Tag `v0.9` (ICML) and `v1.0` (NeurIPS) on Hugging Face, each with a Croissant file, and keep the live site separate.
 - **Add Croissant and RAI metadata generation to the Phase 3 pipeline.** It is mandatory at NeurIPS E&D.
-- **Plan for anonymity.** The paper links only the anonymous HF dataset and code mirror, never `pikulsomesh/...` or the live GitHub Pages site. A public site is allowed in the same way a preprint is, but it is not to be referenced or promoted as a submission.
+- **Plan for anonymity.** The paper links only the anonymous HF dataset and code mirror, never `pikulsomesh/...` or the live GitHub Pages site. A public site is allowed in the same way a preprint is, but it is not to be referenced or promoted as a submission. Full plan and checklist: [anonymity.md](anonymity.md).
 - **Phase 7 needs room for a findings section.** It should not stop at describing the artifact (see §5).
 - **Measured speed needs repeat runs with confidence intervals.** Validate estimated speed against measured speed, including the Mac mini M2 reference point. Shared GitHub runners are noisy.
 
