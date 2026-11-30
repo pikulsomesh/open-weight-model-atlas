@@ -27,7 +27,7 @@ jobs:
       - run: pip install --quiet pyyaml
       - id: runs
         run: |
-          for wf in router-bench router-route router-crossmodal; do
+          for wf in router-bench router-quality router-route router-crossmodal; do
             RID=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=1" -q '.workflow_runs[0].id // empty')
             echo "$wf run merged: ${RID:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
             echo "${wf//-/_}=$RID" >> "$GITHUB_OUTPUT"
@@ -35,6 +35,9 @@ jobs:
       - if: steps.runs.outputs.router_bench != ''
         uses: actions/download-artifact@v4
         with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_bench }}", github-token: "${{ github.token }}"}
+      - if: steps.runs.outputs.router_quality != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-quality-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_quality }}", github-token: "${{ github.token }}"}
       - if: steps.runs.outputs.router_route != ''
         uses: actions/download-artifact@v4
         with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_route }}", github-token: "${{ github.token }}"}

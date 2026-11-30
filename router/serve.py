@@ -115,18 +115,18 @@ class LlamaServer:
         except Exception:
             return None
 
-    def chat(self, messages: list[dict], max_tokens: int = 512, stream: bool = True, **kw) -> dict:
+    def chat(self, messages: list[dict], max_tokens: int = 512, stream: bool = True, timeout: float = 3600, **kw) -> dict:
         """Greedy chat completion. Returns text, ttft_s, total_s, n_tokens, server timings."""
         body = {"messages": messages, "max_tokens": max_tokens, "temperature": 0, "stream": stream,
                 "cache_prompt": False, **kw}
         t0 = time.perf_counter()
         if not stream:
-            r = requests.post(self.url + "/v1/chat/completions", json=body, timeout=3600).json()
+            r = requests.post(self.url + "/v1/chat/completions", json=body, timeout=timeout).json()
             return {"text": r["choices"][0]["message"]["content"], "ttft_s": None,
                     "total_s": time.perf_counter() - t0, "n_tokens": r.get("usage", {}).get("completion_tokens"),
                     "timings": r.get("timings")}
         ttft, parts, timings, n = None, [], None, 0
-        with requests.post(self.url + "/v1/chat/completions", json=body, stream=True, timeout=3600) as r:
+        with requests.post(self.url + "/v1/chat/completions", json=body, stream=True, timeout=timeout) as r:
             for line in r.iter_lines():
                 if not line or not line.startswith(b"data: ") or line == b"data: [DONE]":
                     continue

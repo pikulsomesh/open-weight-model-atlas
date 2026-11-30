@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import os
+import signal
 import platform
 import re
 import subprocess
@@ -64,11 +66,18 @@ def score_humaneval(item: dict, text: str, timeout: float = 15.0) -> bool:
     if f"def {item['entry_point']}" not in code:
         code = item["src_prompt"] + code   # model returned only the body
     program = f"{imports}\n{code}\n\n{item['test']}\ncheck({item['entry_point']})\n"
+    # Own process group, so anything the generated code spawns is killed with it.
+    p = subprocess.Popen([sys.executable, "-I", "-c", program], stdout=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL, start_new_session=True)
     try:
-        r = subprocess.run([sys.executable, "-I", "-c", program], capture_output=True, timeout=timeout)
-        return r.returncode == 0
+        return p.wait(timeout=timeout) == 0
     except subprocess.TimeoutExpired:
         return False
+    finally:
+        try:
+            os.killpg(p.pid, signal.SIGKILL)
+        except (ProcessLookupError, PermissionError):
+            pass
 
 
 def score(item: dict, text: str) -> bool:

@@ -16,7 +16,6 @@ on:
     # Only the text-arm measurement scripts trigger a full (~4 h) rerun; edits to the
     # shared router code, the aggregator or the cross-modal arm do not.
     paths:
-      - "bench/router/quality.py"
       - "bench/router/latency.py"
       - "bench/router/prompts.jsonl"
 
