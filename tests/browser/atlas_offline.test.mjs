@@ -19,18 +19,19 @@ try {
   await page.goto(`http://localhost:${port}/`);
   await page.waitForSelector("#matrix thead th");
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
-  const rows = await page.$$eval("#matrix tbody tr", (r) => r.length);
+  // Columns = compute tiers, rows = models.
   const nTiers = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).tiers.length);
-  if (rows !== nTiers) fail(`expected ${nTiers} compute-tier rows, got ${rows}`);
   const cols = await page.$$eval("#matrix thead th", (t) => t.length - 1);
-  if (cols < 2) fail("expected models as columns, got " + cols);
-  // License filter removes tier D/E models.
+  if (cols !== nTiers) fail(`expected ${nTiers} compute-tier columns, got ${cols}`);
+  const nRows = () => page.$$eval("#matrix tbody tr", (r) => r.length);
+  const rows = await nRows();
+  if (rows < 2) fail("expected models as rows, got " + rows);
   await page.check("#show-large");
-  const colsAll = await page.$$eval("#matrix thead th", (t) => t.length - 1);
-  if (!(colsAll > cols)) fail("show-large should add reference columns");
+  const rowsAll = await nRows();
+  if (!(rowsAll > rows)) fail("show-large should add reference rows");
   await page.uncheck('#lic-boxes input[value="D"]');
-  const cols2 = await page.$$eval("#matrix thead th", (t) => t.length - 1);
-  if (!(cols2 < colsAll)) fail("license filter did not remove a column");
+  const rows2 = await nRows();
+  if (!(rows2 < rowsAll)) fail("license filter did not remove a row");
   if (!page.url().includes("lic=")) fail("filters should be kept in the URL");
   // Cell detail.
   await page.click("#matrix td[data-cell]");

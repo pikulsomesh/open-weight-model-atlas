@@ -21,14 +21,17 @@
   };
   const EDGE_MAX = 4e9; // edge / small-model bound (signed off 2026-11-30)
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
   async function init() {
     st.meta = await getJson("data/meta.json");
-    try { st.atlas = await getJson("data/atlas.json"); }
-    catch { st.atlas = await getJson("data/sample_atlas.json"); st.sample = true; }
+    try { st.index = await getJson("data/atlas/index.json"); st.atlas = { ...st.index, records: [], cells: [] }; }
+    catch {
+      try { st.atlas = await getJson("data/atlas.json"); }
+      catch { st.atlas = await getJson("data/sample_atlas.json"); st.sample = true; }
+    }
     try { (await getJson("data/demo_models.json")).models.forEach((m) => m.atlas_model_id && st.demoIds.add(m.atlas_model_id)); } catch { /* optional */ }
     $("sample-banner").hidden = !st.sample;
     $("snapshot").textContent = `Snapshot ${st.atlas.atlas_version}, built ${String(st.atlas.generated_at).slice(0, 10)}.`;
@@ -58,11 +61,17 @@
 
   // ---------- helpers ----------
   const subMeta = (id) => { for (const a of st.meta.areas) for (const s of a.sub_areas) if (s.id === id) return { ...s, area: a }; return { id, name: id, area: { id: id.split(".")[0], name: id.split(".")[0] } }; };
-  function withData() { return [...new Set(st.atlas.cells.map((c) => c.sub_area))]; }
-  const recById = () => (st._rec ||= Object.fromEntries(st.atlas.records.map((r) => [r.id, r])));
+  function withData() {
+    if (st.index) return Object.keys(st.index.sub_areas).filter((k) => st.index.sub_areas[k].cells > 0);
+    return [...new Set(st.atlas.cells.map((c) => c.sub_area))];
+  }
+  const recById = () => {
+    if (st._recSrc !== st.atlas.records) { st._recSrc = st.atlas.records; st._rec = Object.fromEntries(st.atlas.records.map((r) => [r.id, r])); }
+    return st._rec;
+  };
   function modelInfo(mid) {
-    const recs = st.atlas.records.filter((r) => r.model_id === mid);
-    const r = recs.find((x) => x.quant_method === "none") || recs[0] || {};
+    const recs = st._recsByModel?.get(mid) || st.atlas.records.filter((r) => r.model_id === mid);
+    const r = recs.find((x) => x.quant_method === "none") || recs.find((x) => x.quant_method !== "torch_dynamic") || recs[0] || {};
     const large = r.role ? r.role === "reference" : r.params_total > EDGE_MAX;
     return { id: mid, rec: r, params: r.params_total, active: r.params_active, lic: r.license_tier, licId: r.license_id, gated: r.gated_access, large };
   }
@@ -78,13 +87,14 @@
     $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC_HELP[t])}"><input type="checkbox" value="${t}"> ${t}</label>`).join("");
     $("areas").onclick = (e) => {
       const b = e.target.closest("[data-area]"); if (!b) return;
-      st.sub = subs.find((s) => s.startsWith(b.dataset.area + ".")); syncControls(); render();
+      st.sub = subs.find((s) => s.startsWith(b.dataset.area + ".")); st.limit = 40; syncControls(); render();
     };
-    $("sub-area").onchange = (e) => { st.sub = e.target.value; render(); };
-    $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); render(); };
+    $("sub-area").onchange = (e) => { st.sub = e.target.value; st.limit = 40; render(); };
+    $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
-    $("search").oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); render(); };
+    $("more").onclick = () => { st.limit += 40; draw(); };
+    $("search").oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); st.limit = 40; render(); };
     $("matrix").onclick = (e) => { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); };
     $("matrix").onkeydown = (e) => { if (e.key === "Enter") { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); } };
     syncControls();
@@ -102,7 +112,24 @@
   }
 
   // ---------- matrix ----------
-  function render() {
+  // Split data (data/atlas/index.json + one file per task, built by tools/split_atlas.py)
+  // loads a task on demand; a single atlas.json or the sample loads everything at once.
+  let seqR = 0;
+  async function render() {
+    const my = ++seqR;
+    if (st.index) {
+      const f = st.index.sub_areas[st.sub]?.file;
+      if (!st.cache[st.sub]) {
+        $("matrix").innerHTML = '<tr><td class="muted">Loading…</td></tr>';
+        st.cache[st.sub] = await getJson("data/atlas/" + f);
+      }
+      if (my !== seqR) return;
+      st.atlas = { ...st.index, records: st.cache[st.sub].records, cells: st.cache[st.sub].cells };
+    }
+    draw();
+  }
+
+  function draw() {
     writeHash();
     $("detail").hidden = true;
     const sm = subMeta(st.sub);
@@ -120,6 +147,10 @@
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
     const cells = st.atlas.cells.filter((c) => c.sub_area === st.sub);
+    const cellAt = new Map(cells.map((c, i) => [c.model_id + "|" + c.compute_tier, i]));
+    const recsByModel = new Map();
+    for (const r of st.atlas.records) { if (!recsByModel.has(r.model_id)) recsByModel.set(r.model_id, []); recsByModel.get(r.model_id).push(r); }
+    st._recsByModel = recsByModel;
     // Schema 0.3.0: reference (>4B) models have records but no cells.
     const refIds = st.atlas.records.filter((r) => r.sub_area === st.sub && r.role === "reference").map((r) => r.model_id);
     let models = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo)
@@ -128,27 +159,40 @@
     const nLarge = models.filter((m) => m.large).length;
     if (!st.showLarge) models = models.filter((m) => !m.large);
     if (st.fitsOnly) models = models.filter((m) => cells.some((c) => c.model_id === m.id && c.feasibility !== "no"));
-    const recBest = (mid) => Math.max(-1, ...st.atlas.records.filter((r) => r.model_id === mid && r.norm_score?.[st.sub]?.value != null).map((r) => r.norm_score[st.sub].value));
-    const best = (mid) => Math.max(recBest(mid), ...cells.filter((c) => c.model_id === mid && c.norm_score != null).map((c) => c.norm_score));
-    models.sort((a, b) => best(b.id) - best(a.id));
+    const bestOf = new Map();
+    const best = (mid) => {
+      if (bestOf.has(mid)) return bestOf.get(mid);
+      let v = -1;
+      for (const r of recsByModel.get(mid) || []) { const x = r.norm_score?.[st.sub]?.value; if (x != null && x > v) v = x; }
+      for (const c of cells) if (c.model_id === mid && c.norm_score != null && c.norm_score > v) v = c.norm_score;
+      bestOf.set(mid, v); return v;
+    };
+    models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
     st._cells = cells;
 
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger model${nLarge === 1 ? "" : "s"} (over 4B parameters) hidden; tick "Show larger reference models" to compare.` : "";
-    if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; return; }
-    const tiers = st.meta.tiers;
-    const head = `<thead><tr><th class="corner">Hardware \\ model</th>${models.map((m) => `<th scope="col" class="${m.large ? "large" : ""}">
+    if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; $("more").hidden = true; return; }
+    // Rows = models (best score first), columns = compute tiers. Long lists are paged.
+    // Tiers from meta.json, in its order, limited to tiers that have cells; unknown tier ids are appended.
+    const used = new Set(cells.map((c) => c.compute_tier));
+    const tiers = st.meta.tiers.filter((t) => used.has(t.id));
+    for (const id of used) if (!tiers.some((t) => t.id === id)) tiers.push({ id, name: id });
+    const shown = models.slice(0, st.limit);
+    const head = `<thead><tr><th class="corner">${models.length} model${models.length === 1 ? "" : "s"}</th>${tiers.map((t) => `<th scope="col" title="${esc(t.representative || "")}">${esc(t.name)}</th>`).join("")}</tr></thead>`;
+    const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
         <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
-        <div class="small muted">${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
+        <div class="small muted">${esc(m.id.split("/")[0])} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
         · <span class="lic lic-${esc(m.lic)}" title="${esc((LIC_HELP[m.lic] || "") + (m.rec.license_treatment_note ? " " + m.rec.license_treatment_note : ""))}">${esc(m.lic || "?")}${m.rec.license_treatment_note ? "*" : ""}</span>${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
-        ${m.large && best(m.id) >= 0 ? `<div class="small">${Math.round(best(m.id))}% score</div>` : ""}
-        ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>`).join("")}</tr></thead>`;
-    const body = tiers.map((t) => `<tr><th scope="row" title="${esc(t.representative || "")}">${esc(t.name)}</th>${models.map((m) => {
-      const i = cells.findIndex((c) => c.model_id === m.id && c.compute_tier === t.id);
-      if (i < 0 && m.large) return '<td class="na" title="Reference model: kept as a score ceiling, not benchmarked on edge hardware">·</td>';
+        ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
+        ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>${tiers.map((t) => {
+      const i = cellAt.get(m.id + "|" + t.id);
+      if (i === undefined && m.large) return '<td class="na" title="Reference model: kept as a score ceiling, not benchmarked on edge hardware">·</td>';
       return cellHtml(cells[i], i);
     }).join("")}</tr>`).join("");
     $("matrix").innerHTML = head + "<tbody>" + body + "</tbody>";
-    $("legend").innerHTML = `Cell: best quantization that fits · score as % of the best open model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
+    $("more").hidden = models.length <= st.limit;
+    $("more").textContent = `Show more (${models.length - shown.length} left)`;
+    $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best open model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
   }
 
   function cellHtml(c, i) {

@@ -18,10 +18,14 @@
   async function init() {
     const meta = await getJson("data/meta.json");
     let atlas, sample = false;
-    try { atlas = await getJson("data/atlas.json"); } catch { atlas = await getJson("data/sample_atlas.json"); sample = true; }
-    // One count per model (not per quantized variant).
-    const models = new Map();
-    for (const r of atlas.records) if (r.params_total && !models.has(r.model_id)) models.set(r.model_id, r);
+    const models = new Map(); // one entry per model, not per quantized variant
+    try {
+      const idx = await getJson("data/atlas/index.json");
+      for (const [model_id, area, params_total, role] of idx.models) if (params_total) models.set(model_id, { model_id, area, params_total, role });
+    } catch {
+      try { atlas = await getJson("data/atlas.json"); } catch { atlas = await getJson("data/sample_atlas.json"); sample = true; }
+      for (const r of atlas.records) if (r.params_total && !models.has(r.model_id)) models.set(r.model_id, r);
+    }
     const areaOrder = meta.areas.map((a) => a.id);
     const areaName = Object.fromEntries(meta.areas.map((a) => [a.id, a.name]));
     const present = areaOrder.filter((a) => [...models.values()].some((r) => r.area === a));
@@ -50,7 +54,7 @@
   function render(series) {
     const svg = root.querySelector(".viz-wrap svg");
     const tip = root.querySelector(".viz-tip");
-    const W = Math.max(300, root.clientWidth), H = 280, m = { l: 36, r: 18, t: 22, b: 36 };
+    const W = Math.max(300, root.clientWidth), H = 280, m = { l: 46, r: 18, t: 22, b: 36 };
     svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.setAttribute("width", W); svg.setAttribute("height", H);
     const nb = EDGES.length - 1;
     const x = (i) => m.l + (i / nb) * (W - m.l - m.r);
