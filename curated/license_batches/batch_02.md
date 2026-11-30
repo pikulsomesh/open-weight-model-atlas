@@ -91,6 +91,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This repository and the model weights are licensed under the [MIT License](LICENSE).
 ```
 
+## Family `google/vit`
+
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (12,192,113 downloads)
+- Other repos: google/vit-base-patch16-384
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `google/gemma-4`
 
 - Representative repo: https://huggingface.co/google/gemma-4-31B-it (4,919,819 downloads)
@@ -106,17 +117,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 - Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,896,412 downloads)
 - Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `qwen/qwen3-embedding`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B (5,907,241 downloads)
-- Other repos: Qwen/Qwen3-Embedding-8B, Qwen/Qwen3-Embedding-4B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: none

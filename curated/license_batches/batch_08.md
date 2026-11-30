@@ -2,6 +2,28 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `ornith-ai/ornith-1.0`
+
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,224,152 downloads)
+- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://huggingface.co/deepreinforce-ai/Ornith-1.0-35B/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/gemma-4-e2b`
+
+- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,389,324 downloads)
+- Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized, google/gemma-4-E2B-it-assistant
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://ai.google.dev/gemma/docs/gemma_4_license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `comfy-org/flux-2-klein`
 
 - Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (1,683,072 downloads)
@@ -277,33 +299,5 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 END OF TERMS AND CONDITIONS
 
-```
-
-## Family `systran/faster-whisper-tiny`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,148,161 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `baai/bge-small-zh-v1.5`
-
-- Representative repo: https://huggingface.co/BAAI/bge-small-zh-v1.5 (2,050,706 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
 

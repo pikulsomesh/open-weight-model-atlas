@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `google/gemma-4-e4b`
+
+- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,865,063 downloads)
+- Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-assistant, google/gemma-4-E4B-it-qat-q4_0-unquantized
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://ai.google.dev/gemma/docs/gemma_4_license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openai/whisper-large-v3-turbo`
 
 - Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,236,159 downloads)
@@ -71,7 +82,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `meta-llama/llama-3.2`
 
 - Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,359,045 downloads)
-- Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct
+- Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -212,17 +223,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 - Representative repo: https://huggingface.co/EleutherAI/pythia-160m (1,704,177 downloads)
 - Other repos: EleutherAI/pythia-70m-deduped, EleutherAI/pythia-14m, EleutherAI/pythia-410m, EleutherAI/pythia-1.4b, EleutherAI/pythia-2.8b, EleutherAI/pythia-1b, EleutherAI/pythia-410m-deduped, EleutherAI/pythia-1.4b-deduped, EleutherAI/pythia-1b-deduped, EleutherAI/pythia-14m-deduped, EleutherAI/pythia-2.8b-deduped
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openai/whisper-large-v3`
-
-- Representative repo: https://huggingface.co/openai/whisper-large-v3 (3,000,271 downloads)
-- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: none
