@@ -7,8 +7,8 @@
 - Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (4,057,791 downloads)
 - Other repos: Qwen/Qwen2.5-VL-3B-Instruct
 - HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
+- Current atlas tier (pre-audit): A, D
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -19,7 +19,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
@@ -30,7 +30,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -41,7 +41,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -51,8 +51,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/facebook/opt-125m (5,039,051 downloads)
 - Other repos: facebook/opt-350m
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Current atlas tier (pre-audit): D
+- Card license_link: https://huggingface.co/facebook/opt-125m/blob/main/LICENSE.md
 - Gated: no
 
 ### `LICENSE.md` (verbatim)
@@ -133,7 +133,7 @@ This License Agreement (as may be amended in accordance with this License Agreem
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
@@ -144,7 +144,7 @@ This License Agreement (as may be amended in accordance with this License Agreem
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -155,7 +155,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
@@ -166,7 +166,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE
@@ -177,7 +177,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: Qwen/Qwen3.6-27B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE

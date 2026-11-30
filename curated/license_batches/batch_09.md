@@ -7,8 +7,8 @@
 - Representative repo: https://huggingface.co/google/gemma-3-4b-it (1,088,177 downloads)
 - Other repos: google/gemma-3-12b-it, google/gemma-3-27b-it, google/gemma-3-1b-it, google/gemma-3-270m, google/gemma-3-1b-pt, google/gemma-3-270m-it
 - HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Current atlas tier (pre-audit): B
+- Card license_link: https://ai.google.dev/gemma/terms
 - Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -19,7 +19,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -36,7 +36,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -47,7 +47,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -58,7 +58,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: https://huggingface.co/nvidia/BigVGAN/blob/main/LICENSE
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x/blob/main/LICENSE
@@ -69,7 +69,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1/blob/main/LICENSE
@@ -97,7 +97,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -119,7 +119,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE

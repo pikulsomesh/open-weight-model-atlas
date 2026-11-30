@@ -7,8 +7,8 @@
 - Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (895,574 downloads)
 - Other repos: Qwen/Qwen2-VL-7B-Instruct, Qwen/Qwen2-VL-72B-Instruct
 - HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 ### `LICENSE` (verbatim)
@@ -225,7 +225,7 @@ Source: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/main/LICENSE
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -236,7 +236,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -247,7 +247,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -365,8 +365,8 @@ Commercial and broader use licenses may be available from Licensor at the follow
 - Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image (1,143,718 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Current atlas tier (pre-audit): B
+- Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)

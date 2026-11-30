@@ -8,7 +8,7 @@
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -25,7 +25,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -36,7 +36,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -58,7 +58,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -137,8 +137,8 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 - Representative repo: https://huggingface.co/facebook/sam3 (1,651,746 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Current atlas tier (pre-audit): C
+- Card license_link: https://huggingface.co/facebook/sam3/blob/main/LICENSE
 - Gated: yes
 
 ### `LICENSE` (verbatim)
@@ -214,7 +214,7 @@ b. If you institute litigation or other proceedings against Meta or any entity (
 - Other repos: intfloat/e5-base
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -225,7 +225,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -236,7 +236,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-1B-Base
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

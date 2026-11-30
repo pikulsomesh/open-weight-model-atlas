@@ -24,17 +24,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `google/embeddinggemma`
-
-- Representative repo: https://huggingface.co/google/embeddinggemma-300m (880,849 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `deepseek-ai/deepseek-v3`
 
 - Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (866,047 downloads)
@@ -311,78 +300,6 @@ This model adopts the original [CreativeML Open RAIL++-M License](https://huggin
 Please refer to the [original SDXL license](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for the complete and authoritative terms and conditions.
 ```
 
-## Family `nvidia/nvidia-nemotron-3-nano`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 (472,786 downloads)
-- Other repos: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
-
-### Reasoning Benchmark Evaluations
-
-We evaluated our model on the following benchmarks:
-
-| Task | NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 | Qwen3-30B-A3B-Thinking-2507 | GPT-OSS-20B |
-| ----- | :---- | :---- | :---- |
-| **General Knowledge** |  |  |  |
-| MMLU-Pro | 78.3 | **80.9** | 75.0 |
-| **Reasoning** |  |  |  |
-| AIME25 (no tools) | 89.1 | 85.0 | **91.7** |
-| AIME25 (with tools) | **99.2** | \- | 98.7 |
-| GPQA (no tools) | 73.0 | **73.4** | 71.5 |
-| GPQA (with tools) | **75.0** | \- | 74.2 |
-| LiveCodeBench (v6 2025-08–2025-05) | **68.3** | 66.0 | 61.0 |
-| SciCode (subtask) | 33.3 | 33.0 | **34.0** |
-| HLE (no tools) | 10.6 | 9.8 | **10.9** |
-| HLE (with tools) | 15.5 | \- | **17.3** |
-| MiniF2F pass@1 | **50.0** | 5.7 | 12.1 |
-| MiniF2F pass@32 | **79.9** | 16.8 | 43.0 |
-| **Agentic** |  |  |  |
-| Terminal Bench (hard subset) | 8.5 | 5.0 | 6.0 |
-| SWE-Bench (OpenHands) | **38.8** | 22.0 | 34.0 |
-| TauBench V2 (Airline) | 48.0 | **58.0** | 38.0 |
-| TauBench V2 (Retail) | 56.9 | **58.8** | 38.0 |
-| TauBench V2 (Telecom) | 42.2 | 26.3 | **49.7** |
-| TauBench V2 (Average) | **49.0** | 47.7 | 48.7 |
-| BFCL v4 | **53.8** | 46.4\* | \- |
-| **Chat & Instruction Following** |  |  |  |
-| IFBench (prompt) | **71.5** | 51.0 | 65.0 |
-| Scale AI Multi Challenge | 38.5 | **44.8** | 33.8 |
-| Arena-Hard-V2 (Hard Prompt) | **72.1** | 49.6\* | 71.2\* |
-| Arena-Hard-V2 (Creative Writing) |  63.2 | **66.0\*** | 25.9& |
-| Arena-Hard-V2 (Average) | **67.7** | 57.8 | 48.6 |
-| **Long Context** |  |  |  |
-| AA-LCR | 35.9 | **59.0** | 34.0 |
-| RULER-100@256k | **92.9** | 89.4 | \- |
-| RULER-100@512k | **91.3** | 84.0 | \- |
-| RULER-100@1M | **86.3** | 77.5 | \- |
-| **Multilingual** |  |  |  |
-| MMLU-ProX (avg over langs) | 59.5 | **77.6\*** | 69.1\* |
-| WMT24++ (en-\>xx) | **86.2** | 85.6 | 83.2 |
-
-All evaluation results were collected via [Nemo Evaluator SDK](https://github.com/NVIDIA-NeMo/Evaluator) and [Nemo Skills](https://github.com/NVIDIA-NeMo/Skills). The open source container on Nemo Skills packaged via NVIDIA’s Nemo Evaluator SDK used for evaluations can be found [here](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/eval-factory/containers/nemo_skills?version=25.11). In addition to Nemo Skills, the evaluations also used dedicated packaged containers for Tau-2 Bench, ArenaHard v2, AA_LCR. A reproducibility tutorial along with all configs can be found in [Nemo Evaluator SDK examples](https://github.com/NVIDIA-NeMo/Evaluator/tree/main/packages/nemo-evaluator-launcher/examples/nemotron/nano-v3-reproducibility.md). The configs are also available in this HF repo [here](./nemo-evaluator-launcher-configs/local_nvidia_nemotron_3_nano_30b_a3b.yaml). \* denotes the accuracy numbers are measured by us.
-
-
-### Deployment Geography: Global
-
-### Use Case
-
-NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 is a general purpose reasoning and chat model intended to be used in English and coding languages. Other non-English languages (English, Spanish, French, German, Japanese, Italian) are also supported. This model is intended to be used by developers designing AI Agent systems, chatbots, RAG systems, and other AI-powered applications. This model is also suitable for typical instruction-following tasks.
-
-### Release Date
-
-December 15, 2025 via [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
-```
-
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
 - Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,530 downloads)
@@ -528,4 +445,33 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/blob/main/USE_POLICY.md
+
+## Family `nanonets/nanonets-ocr2`
+
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (691,676 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `llava-hf/llava-1.5`
+
+- Representative repo: https://huggingface.co/llava-hf/llava-1.5-7b-hf (684,160 downloads)
+- Other repos: none
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+```
 
