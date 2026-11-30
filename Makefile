@@ -16,8 +16,9 @@ install:
 	$(PY) -m pip install -e ".[dev]"
 
 ingest:
-	$(PY) -m pipeline.ingest_hf
-	$(PY) -m pipeline.ingest_benchmarks
+	$(PY) -m pipeline.ingest_benchmarks --skip hf_model_index
+	$(PY) -m pipeline.ingest_hf --extras-from-benchmarks
+	$(PY) -m pipeline.ingest_benchmarks --only hf_model_index --append
 
 lit:
 	$(PY) -m pipeline.ingest_openalex --out-dir data/lit

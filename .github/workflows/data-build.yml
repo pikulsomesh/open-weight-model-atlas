@@ -75,7 +75,7 @@ jobs:
           if [ "${GITHUB_REF_NAME}" = "main" ]; then
             git checkout -b "data-refresh/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
           fi
-          git add site/data/atlas.json docs/project-knowledge/20_model_inventory.csv \
+          git add site/data/atlas.json curated/license_batches docs/project-knowledge/20_model_inventory.csv \
                   curated/match_review.csv curated/license_batches docs/reports
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "data: pipeline build $(date -u +%Y-%m-%d) (run ${GITHUB_RUN_ID})"

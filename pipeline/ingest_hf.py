@@ -223,10 +223,34 @@ def repo_quant_label(repo_id: str, method: str) -> tuple[str | None, float | Non
     return None, None
 
 
+def benchmark_extras(cfg: dict) -> list[str]:
+    """HF ids that leaderboards keyed by repo id (or linking the repo) evaluated, so scored
+    models are not lost to download thresholds. Per-source caps live in sources.yaml."""
+    bdf = pd.read_parquet(RAW / "benchmarks.parquet")
+    out: list[str] = []
+    for src, cap in cfg.items():
+        g = bdf[bdf["source"] == src]
+        if src == "open_llm_leaderboard_v2":
+            g = g[g["extra"].fillna("{}").map(lambda e: json.loads(e).get("official", False))]
+        if src == "timm_imagenet":
+            g = g.sort_values("value", ascending=False)
+        ids = []
+        for h in g["match_hint"].dropna().astype(str):
+            m = re.search(r"huggingface\.co/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)", h)
+            h = m.group(1) if m else h
+            if re.fullmatch(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+", h):
+                ids.append(h)
+        out.extend(list(dict.fromkeys(ids))[:cap])
+    log(f"ingest_hf: {len(set(out))} extra ids from leaderboards")
+    return list(dict.fromkeys(out))
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="use cache only")
     ap.add_argument("--max-variants-models", type=int, default=None)
+    ap.add_argument("--extras-from-benchmarks", action="store_true",
+                    help="also add models that id-keyed leaderboards evaluated (raw/benchmarks.parquet)")
     args = ap.parse_args()
 
     cfg = load_config("sources.yaml")["hf_inventory"]
@@ -260,6 +284,7 @@ def main() -> int:
         listings.append((ex["name"], ex["pipeline_tag"],
                          {"pipeline_tag": ex["pipeline_tag"], **ex["params"]}, tc))
     bases_of_quants: list[str] = []
+    filtered_log: list[dict] = []
     for label, tag, params, tc in listings:
         rows = hf_list(http, {**params, "direction": "-1"}, tc["max_list"])
         kept = 0
@@ -276,7 +301,12 @@ def main() -> int:
                     continue
                 if (m.get("downloads") or 0) < tc["min_downloads"] or (m.get("likes") or 0) < tc["min_likes"]:
                     continue
-            if is_quantized_repo(m) or is_adapter(m) or is_reupload(m):
+            why = ("quantized" if is_quantized_repo(m) else "adapter" if is_adapter(m)
+                   else "reupload" if is_reupload(m) else None)
+            if why:
+                if len(filtered_log) < 4000 and (m.get("downloads") or 0) >= 10000:
+                    filtered_log.append({"listing": label, "model_id": mid, "downloads": m.get("downloads"),
+                                         "likes": m.get("likes"), "reason": why})
                 continue
             if kept >= tc["max_keep"] and not listed:
                 continue
@@ -285,6 +315,10 @@ def main() -> int:
         log(f"ingest_hf: {label}: listed {len(rows)}, kept {kept}")
     for mid in allow - set(picked):
         picked[mid] = {"listing": {"id": mid}, "tags_from": ["allowlist"]}
+    if args.extras_from_benchmarks and (RAW / "benchmarks.parquet").exists():
+        for mid in benchmark_extras(cfg.get("benchmark_extras", {})):
+            if mid not in picked and not excluded(mid):
+                picked[mid] = {"listing": {"id": mid}, "tags_from": ["evaluated_by_leaderboard"]}
     for mid in dict.fromkeys(bases_of_quants):
         if mid not in picked and not excluded(mid):
             picked[mid] = {"listing": {"id": mid}, "tags_from": ["base_of_trending_quant"]}
@@ -402,6 +436,11 @@ def main() -> int:
     KNOWLEDGE.mkdir(parents=True, exist_ok=True)
     mdf.sort_values("downloads", ascending=False)[inv_cols].to_csv(
         KNOWLEDGE / "20_model_inventory.csv", index=False, quoting=csv.QUOTE_MINIMAL)
+    rep = KNOWLEDGE.parent / "reports"
+    rep.mkdir(parents=True, exist_ok=True)
+    (pd.DataFrame(filtered_log, columns=["listing", "model_id", "downloads", "likes", "reason"])
+     .drop_duplicates("model_id").sort_values("downloads", ascending=False).head(300)
+     .to_csv(rep / "ingest_filtered_top.csv", index=False))
     log(f"ingest_hf: {len(mdf)} models, {len(vdf)} variants; http calls {http.calls}, "
         f"cache hits {http.cache_hits}; token={'yes' if token else 'no'}")
     return 0

@@ -66,6 +66,15 @@ hf_inventory:
     - SupersonicLabs/Julia-2-Flash
     - SupersonicLabs/Julia-2-Nano
   denylist: []
+  # Models evaluated by id-keyed leaderboards are added even below the download
+  # thresholds (cap per source), so the reference/frontier model is in the inventory.
+  benchmark_extras:
+    mteb_results: 200
+    open_llm_leaderboard_v2: 150   # rows flagged "Official Providers" only
+    openvlm: 120
+    livecodebench: 40
+    timm_imagenet: 40              # top-40 by top-1
+
   # Authors/patterns of CI test fixtures that are popular by downloads but not real models.
   exclude_authors: [trl-internal-testing, hf-internal-testing, hf-tiny-model-private, optimum-internal-testing]
   exclude_name_patterns: ["tiny-random", "dummy", "-test$", "random-"]

@@ -96,7 +96,8 @@ def adapter_open_llm_leaderboard(http: Http, src: dict) -> list[dict]:
                 as_of=str(r.get("Submission Date") or "")[:10] or None,
                 url=f"https://huggingface.co/datasets/open-llm-leaderboard/{r['fullname'].replace('/', '__')}-details",
                 license_hint=r.get("Hub License"),
-                extra={"type": r.get("Type"), "params_b": r.get("#Params (B)")}))
+                extra={"type": r.get("Type"), "params_b": r.get("#Params (B)"),
+                       "official": bool(r.get("Official Providers"))}))
     log(f"benchmarks: open_llm_leaderboard: {len(out)} rows")
     return out
 
@@ -337,6 +338,8 @@ ADAPTERS = {
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", nargs="*", help="adapter ids to run")
+    ap.add_argument("--skip", nargs="*", default=[], help="adapter ids to skip")
+    ap.add_argument("--append", action="store_true", help="merge into an existing raw/benchmarks.parquet")
     ap.add_argument("--offline", action="store_true")
     args = ap.parse_args()
     http = Http(token=get_key("HF_TOKEN"), offline=args.offline)
@@ -344,7 +347,7 @@ def main() -> int:
     status = defaultdict(int)
     for src in load_config("sources.yaml")["sources"]:
         a = src.get("adapter")
-        if args.only and src["id"] not in args.only:
+        if (args.only and src["id"] not in args.only) or src["id"] in args.skip:
             continue
         fn = ADAPTERS.get(a)
         if not fn:
@@ -358,7 +361,13 @@ def main() -> int:
         status[src["id"]] = len(got)
         rows.extend(got)
     RAW.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows, columns=COLS).to_parquet(RAW / "benchmarks.parquet", index=False)
+    df = pd.DataFrame(rows, columns=COLS)
+    p = RAW / "benchmarks.parquet"
+    if args.append and p.exists():
+        old = pd.read_parquet(p)
+        ran = set(status)
+        df = pd.concat([old[~old["source"].isin(ran)], df], ignore_index=True)
+    df.to_parquet(p, index=False)
     log(f"benchmarks: wrote {len(rows)} rows: {dict(status)}")
     return 0
 
