@@ -13,6 +13,8 @@ on:
       - config/lit_queries.yaml
       - config/seed_papers.yaml
       - pipeline/ingest_openalex.py
+      - pipeline/triage_lit.py
+      - curated/lit_triage.csv
       - .github/workflows/lit-sweep.yml
 
 concurrency:
@@ -32,24 +34,28 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install pyyaml requests pytest
-      - run: python -m pytest -q tests/test_ingest_openalex.py
+      - run: python -m pytest -q tests/test_ingest_openalex.py tests/test_triage_lit.py
       - name: Run sweep
         env:
           OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
           OPENALEX_MAILTO: ${{ secrets.OPENALEX_MAILTO }}
           S2_API_KEY: ${{ secrets.S2_API_KEY }}
         run: python -m pipeline.ingest_openalex --out-dir data/lit
+      - name: Re-apply triage (manual labels win; heuristic for the rest)
+        run: python -m pipeline.triage_lit
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: lit-sweep
-          path: data/lit/
+          path: |
+            data/lit/
+            docs/project-knowledge/10_related_work.csv
       - name: Commit results to the feature branch
         if: github.ref != 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lit/
+          git add data/lit/ docs/project-knowledge/10_related_work.csv
           git diff --cached --quiet && exit 0
           git commit -m "lit-sweep: refresh data/lit from run ${{ github.run_id }}"
           git push origin HEAD:${{ github.ref_name }}
