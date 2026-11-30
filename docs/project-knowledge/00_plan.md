@@ -6,7 +6,7 @@ lives in the private project files. Otherwise verbatim. -->
 
 **Owner:** [redacted] (Independent Researcher)
 **Plan date:** 2026-11-30
-**Target:** Atlas v1 live and arXiv preprint by ~mid-March 2027 → NeurIPS 2027 Datasets & Benchmarks track (deadline TBC, usually late spring) → TMLR as fallback.
+**Target:** Atlas v1 live and arXiv preprint by ~mid-March 2027 → NeurIPS 2027 Evaluations & Datasets track (renamed from Datasets & Benchmarks in 2026; deadline expected early–mid May) → TMLR as fallback. Optional gated ICML 2027 attempt (paper deadline Jan 22, 2027). See `docs/venue_plan.md`.
 **Budget:** $0 beyond the Claude Max subscription.
 
 ---
