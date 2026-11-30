@@ -59,6 +59,15 @@ Gated download (accept terms or share contact details) & no tier change; flagged
 \label{app:prereg}
 The analyses in \S\ref{sec:findings}--\ref{sec:validity} were fixed in the repository before the snapshot was frozen. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \TODO{Link the commit hash of the pre-registration once the snapshot is frozen.}
 
+\section{Full compute-tier matrix}
+\label{app:reach}
+\begin{figure*}[h]
+\centering
+\genfig[0.92\textwidth]{fig_reach}
+\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), against the overall open frontier (left) and, for A/B-licensed models only, against the commercial frontier (right). Hatched: no scored variant fits. Scores mix \lev{published} originals and quantized variants whose scores are \lev{estimated} unless measured. The numbers in the text use the \lev{measured}/\lev{published}-only version (Figure~\ref{fig:reach-measured}).}
+\label{fig:reach}
+\end{figure*}
+
 \section{Sensitivity analyses}
 \label{app:sensitivity}
 {\small

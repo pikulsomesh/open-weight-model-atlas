@@ -323,6 +323,129 @@ def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="all")
     plt.close(fig)
 
 
+EDGE_MAX_PARAMS = 4e9      # signed-off small/edge threshold (01_taxonomy.md, decision 1)
+EDGE_TIERS = ("cpu_4c_16g", "apple_16g", "gpu_8g")
+
+
+def edge_frontier(atlas, subs, nums, plt, out, placeholder):
+    """Best edge-sized model per sub-area vs the full open frontier (headline figure).
+
+    Uses only MEASURED/PUBLISHED scores of variants that fit at least one edge tier.
+    Size classes: <=1B, <=4B; plus <=4B restricted to license tiers A/B.
+    """
+    recs = atlas["records"]
+    v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of") and not s.get("benchmark_gap")
+          and s["id"] != "text.small_edge"]
+    edge_models = {r["model_id"] for r in recs if r.get("params_total") and r["params_total"] <= EDGE_MAX_PARAMS}
+    nums.set("edge.models", len(edge_models), "{:,}")
+    nums.set("edge.models.sub1b", len({r["model_id"] for r in recs
+                                       if r.get("params_total") and r["params_total"] <= 1e9}), "{:,}")
+    measured = {r["model_id"] for r in recs if r["model_id"] in edge_models and any(
+        (e or {}).get("evidence_level") == "MEASURED" for e in (r.get("speed") or {}).values())}
+    nums.set("edge.models.measured", len(measured), "{:,}")
+
+    def best(sid, cap, ab=False):
+        vals = []
+        for r in recs:
+            p = r.get("params_total")
+            if not p or p > cap:
+                continue
+            if ab and r.get("license_tier") not in ("A", "B"):
+                continue
+            if not any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS):
+                continue
+            ns = (r.get("norm_score") or {}).get(sid) or {}
+            if ns.get("evidence_level") in ("MEASURED", "PUBLISHED") and ns.get("value") is not None:
+                vals.append(ns["value"])
+        return max(vals) if vals else None
+
+    rows = [(s, best(s["id"], 1e9), best(s["id"], EDGE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS, ab=True))
+            for s in v1]
+    for s, b1, b4, b4ab in rows:
+        k = s["id"].replace(".", "")
+        nums.set(f"edge.best4b.{k}", b4)
+        nums.set(f"edge.best1b.{k}", b1)
+    for idx, name in ((1, "best1b"), (2, "best4b"), (3, "best4bab")):
+        vals = [r[idx] for r in rows if r[idx] is not None]
+        if vals:
+            nums.set(f"edge.{name}.median", statistics.median(vals))
+            nums.set(f"edge.{name}.min", min(vals))
+            nums.set(f"edge.{name}.n90", sum(1 for v in vals if v >= 90))
+            nums.set(f"edge.{name}.n", len(vals))
+    if not any(r[2] is not None for r in rows):
+        pending(plt, out / "fig_edge.pdf", "Best edge-sized model vs. the open frontier",
+                "needs MEASURED/PUBLISHED scores for models <= 4B")
+        return
+    rows.sort(key=lambda r: (AREA_ORDER.index(r[0]["area"]), r[0]["id"]))
+    fig, ax = plt.subplots(figsize=(3.25, 0.2 * len(rows) + 0.75))
+    for i, (s, b1, b4, b4ab) in enumerate(rows):
+        xs = [v for v in (b1, b4, b4ab) if v is not None]
+        if xs:
+            ax.plot([min(xs), 100], [i, i], color=GRID, linewidth=1, zorder=1)
+        if b1 is not None:
+            ax.plot(b1, i, "o", ms=4, mfc="white", mec="#257de0", mew=1, zorder=3)
+        if b4 is not None:
+            ax.plot(b4, i, "o", ms=5, color="#257de0", mec="white", mew=0.5, zorder=4)
+        if b4ab is not None:
+            ax.plot(b4ab, i, "D", ms=3.5, color="#f47230", mec="white", mew=0.5, zorder=5)
+    ax.axvline(100, color=INK2, linewidth=0.6)
+    ax.set_yticks(range(len(rows)), [r[0]["id"] for r in rows])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 104)
+    ax.set_xlabel("% of best open model of any size (100 = frontier)")
+    h = [plt.Line2D([], [], marker="o", ls="", mfc="white", mec="#257de0", label="best $\\leq$1B"),
+         plt.Line2D([], [], marker="o", ls="", color="#257de0", label="best $\\leq$4B"),
+         plt.Line2D([], [], marker="D", ls="", color="#f47230", label="best $\\leq$4B, A/B license")]
+    ax.legend(handles=h, frameon=False, ncol=3, loc="upper center", bbox_to_anchor=(0.4, -0.12 - 0.2 / max(len(rows), 1)),
+              handletextpad=0.2, columnspacing=0.8)
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_edge.pdf")
+    plt.close(fig)
+
+
+def size_histogram(atlas, nums, plt, out, placeholder):
+    """Overlaid per-area histograms of model size (distinct original models).
+
+    x = parameters (log bins), y = number of models. The <=4B measured set sits left of
+    the dashed line; models above it enter only as published-score frontier references.
+    """
+    import numpy as np
+    seen = {}
+    for r in atlas["records"]:
+        if r.get("params_total"):
+            seen.setdefault(r["model_id"], (r["area"], r["params_total"]))
+    if not seen:
+        pending(plt, out / "fig_sizes.pdf", "Models per area by size", "needs params_total in records")
+        return
+    bins = np.logspace(7, 12, 26)  # 10M .. 1T, 5 bins per decade
+    fig, ax = plt.subplots(figsize=(3.25, 2.5))
+    ax.axvspan(EDGE_MAX_PARAMS, bins[-1], color="#f2f2f2", zorder=0, linewidth=0)
+    for area in AREA_ORDER:
+        xs = [p for a, p in seen.values() if a == area]
+        if not xs:
+            continue
+        n_edge = sum(1 for p in xs if p <= EDGE_MAX_PARAMS)
+        nums.set(f"sizes.{area}.edge", n_edge)
+        nums.set(f"sizes.{area}.ref", len(xs) - n_edge)
+        ax.hist(xs, bins=bins, histtype="stepfilled", alpha=0.18, color=AREA_COLOR[area], zorder=2)
+        ax.hist(xs, bins=bins, histtype="step", linewidth=1.3, color=AREA_COLOR[area], zorder=3,
+                label=f"{AREA_LABEL[area]} ({n_edge} / {len(xs) - n_edge})")
+    ax.axvline(EDGE_MAX_PARAMS, color=INK2, linewidth=0.8, linestyle=(0, (3, 2)), zorder=4)
+    ax.text(EDGE_MAX_PARAMS * 1.3, ax.get_ylim()[1] * 0.97, "frontier references\n(published scores only)",
+            va="top", fontsize=5.5, color=INK2)
+    ax.text(EDGE_MAX_PARAMS / 1.3, ax.get_ylim()[1] * 0.97, "measured\nedge set", va="top", ha="right",
+            fontsize=5.5, color=INK2)
+    ax.set_xscale("log")
+    ax.set_xticks([1e7, 1e8, 1e9, 4e9, 1e11, 1e12], ["10M", "100M", "1B", "4B", "100B", "1T"])
+    ax.set_xlabel("parameters (total)")
+    ax.set_ylabel("models")
+    ax.legend(frameon=False, title="area (models measured / larger references)", title_fontsize=6, ncol=2,
+              loc="upper center", bbox_to_anchor=(0.5, -0.22), columnspacing=1.0, handlelength=1.5)
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_sizes.pdf")
+    plt.close(fig)
+
+
 def retention(atlas, nums, plt, out, placeholder):
     pts = []
     for r in atlas["records"]:
@@ -731,6 +854,8 @@ def main(argv=None):
     coverage_table(atlas, subs, nums, out)
     reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder)
     reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="mp")
+    edge_frontier(atlas, subs, nums, plt, out, placeholder)
+    size_histogram(atlas, nums, plt, out, placeholder)
     retention(atlas, nums, plt, out, placeholder)
     frontier_gap(atlas, subs, nums, plt, out, placeholder)
     license_mix(atlas, nums, plt, out, placeholder)

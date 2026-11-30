@@ -38,7 +38,7 @@
   "@type": "sc:Dataset",
   "conformsTo": "http://mlcommons.org/croissant/1.0",
   "name": "open-weight-model-atlas",
-  "description": "DRAFT (2026-11-30), not yet validated with mlcroissant. A versioned, monthly-refreshed atlas of open-weight AI models across text, speech, vision-language, image generation and retrieval. One record = one model x one quantization variant, with a normalized score per sub-area (vs the best open-weight model, overall and among commercially usable licenses), a license tier A-E derived from quoted clauses, quality retained per quantization level, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or ESTIMATED. Also includes the compute-tier x model matrix (cells) and the reference model per sub-area and metric.",
+  "description": "DRAFT (2026-11-30), not yet validated with mlcroissant. A versioned, monthly-refreshed atlas of edge-sized (<= 4B parameters) open-weight AI models, measured against a frontier set by larger models' published scores, across text, speech, vision-language, image generation and retrieval. One record = one model x one quantization variant, with a normalized score per sub-area (vs the best open-weight model, overall and among commercially usable licenses), a license tier A-E derived from quoted clauses, quality retained per quantization level, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or ESTIMATED. Also includes the compute-tier x model matrix (cells) and the reference model per sub-area and metric.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "url": "https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9",
   "version": "0.9.0",

@@ -4,7 +4,9 @@
 % AUTHOR-DECIDE: the resource's name. Option A: keep "the Atlas" (neutral, safe for anonymity). Option B: a short proper name used on the site, the paper and the dataset card. A proper name is easier to cite, but pick one that is not tied to you, so anonymity holds.
 \subsection{Scope and taxonomy}
 \label{sec:taxonomy}
-\Atlas covers \emph{open-weight} models, meaning models whose weights can be downloaded, whatever their license. Following \citet{liesenfeld2024open}, we do not call them open source. A taxonomy of 25 sub-areas in 9 areas fixes, for each sub-area, what belongs in it, which Hugging Face pipeline tags feed it, and one or two primary quality metrics (Appendix~\ref{app:taxonomy}). Version~1 populates the \AV{subareas.v1} sub-areas listed in Table~\ref{tab:coverage}. Video, music and any-to-any generalists are defined so the schema is stable, and they are populated in v1.1. Three rules constrain the taxonomy. (i) Primary metrics measure quality only; speed numbers that leaderboards publish go in the speed block. (ii) Scores are compared only within a sub-area, never across sub-areas. (iii) Sub-areas without a credible maintained benchmark (summarization, TTS, voice cloning, spoken dialogue, image editing) are shown with an ``unscored'' or ``proxy'' badge instead of being filled with a weak metric. Small/edge text models ($\leq$4B parameters) form a derived view with their own reference model, because ``best open model'' means something different when a phone is the target.
+\Atlas covers \emph{open-weight} models, meaning models whose weights can be downloaded, whatever their license. Following \citet{liesenfeld2024open}, we do not call them open source. The \textbf{measured set} is every open-weight model with at most 4B total parameters that falls in a v1 sub-area and either appears in one of the sub-area's benchmark sources or ranks among its most-downloaded models (Figure~\ref{fig:sizes}). We chose 4B because it is the largest size whose 4-bit weights, KV cache and runtime fit with headroom in the 8\,GB of a phone-class device or a base laptop, and because it includes the strongest small text models that 16\,GB users run. Larger models form the \textbf{reference set}. They enter only through published scores and define the frontier in each sub-area, so a small model's score always answers ``how close to the best open model of any size?''
+% AUTHOR-STORY: why edge and why 4B, in your words (e.g. what you run on your own 16 GB machine, and why a 70B leaderboard does not help you).
+% AUTHOR-VERIFY: the 8 GB headroom claim needs the memory model from config/pipeline.yaml (4-bit 4B weights ~2.3 GB + KV + overhead); replace with the generated min_mem_gb range once the snapshot exists. A taxonomy of 25 sub-areas in 9 areas fixes, for each sub-area, what belongs in it, which Hugging Face pipeline tags feed it, and one or two primary quality metrics (Appendix~\ref{app:taxonomy}). Version~1 populates the \AV{subareas.v1} sub-areas listed in Table~\ref{tab:coverage}. Video, music and any-to-any generalists are defined so the schema is stable, and they are populated in v1.1. Three rules constrain the taxonomy. (i) Primary metrics measure quality only; speed numbers that leaderboards publish go in the speed block. (ii) Scores are compared only within a sub-area, never across sub-areas. (iii) Sub-areas without a credible maintained benchmark (summarization, TTS, voice cloning, spoken dialogue, image editing) are shown with an ``unscored'' or ``proxy'' badge instead of being filled with a weak metric. Small/edge text models ($\leq$4B parameters) form a derived view with their own reference model, because ``best open model'' means something different when a phone is the target.
 
 \begin{table*}[t]
 \centering
@@ -13,6 +15,13 @@
 \scriptsize
 \gentab{tab_coverage}
 \end{table*}
+
+\begin{figure}[t]
+\centering
+\genfig{fig_sizes}
+\caption{Distinct models per area by total parameters (log bins, 5 per decade). Left of the dashed line: the measured edge set ($\leq$4B). Right: frontier references, used only through their published scores.}
+\label{fig:sizes}
+\end{figure}
 
 \subsection{Records, evidence levels and the compute matrix}
 \label{sec:schema}

@@ -6,6 +6,23 @@
 
 **Count note.** `config/taxonomy.yaml` (authoritative) has 17 v1 sub-areas and 8 v1.1 sub-areas; `01_taxonomy.md` says "15 in v1, 10 in v1.1". The paper uses the YAML count via `\AV{subareas.v1}`. The prose doc should be corrected in its changelog.
 
+## Edge reframing (owner decision, 2026-11-30)
+
+The paper is an atlas of **open-weight models for edge hardware**: every model with **≤ 4B total parameters** in a v1 sub-area is measured (target ~300 models across all areas, including the sub-1B class); larger models enter only through published scores and define the frontier. Headline: how close the best ≤4B (and ≤1B) model comes to the open frontier per sub-area (`fig_edge`), plus the small-specialists-vs-generalist test. A model-size histogram per area (`fig_sizes`) shows coverage. The gap versus Artificial Analysis, whichllm, llmfit, LMArena, Open LLM Leaderboard, MTEB, Open ASR and the Intel low-bit leaderboard is answered on page 1 (Table `tab:gap`).
+
+### Compute plan for ~300 measured models on GitHub-hosted runners
+
+| Item | Plan |
+|---|---|
+| Unit of work | one job = one model: download → quant ladder (original + Q8_0, Q4_K_M, Q2_K-class, plus IQ1/ternary where they exist) → speed (3 repeats) → small fixed quality set per variant → delete files |
+| Time per job | target ≤ 60 min for ≤4B (quality sets sized so that holds: ~200 items text/VQA/OCR, 200 utterances ASR, 2–3 small MTEB tasks, 100 prompts image) |
+| Parallelism | GitHub allows 20 concurrent jobs per account on the free plan, shared by **all** workflows, so other threads' runs compete. 300 jobs ÷ 20 ≈ 15 waves ≈ 15 h wall clock if the queue is otherwise empty |
+| Scheduling | a planner job emits a matrix of ≤ 256 entries per workflow run (GitHub's matrix limit), so two runs by area: text + vision, then speech + image + retrieval; `max-parallel: 18` leaves 2 slots for other CI; run overnight |
+| Limits | 6 h per job, 14 GB disk, 16 GB RAM: all ≤4B models fit at 16-bit except a few 4B VLM/image pipelines, which start at 8-bit |
+| Output | MEASURED rows to `bench/results/` with machine spec and backend commit; failures kept as rows |
+
+Owners: speed thread (harness, quality passes per modality), data-pipeline thread (model list ≤4B per sub-area from the hub + benchmark sources).
+
 ## Working title
 
 *How Much of the Open-Weight Frontier Fits on Your Hardware? A License- and Quantization-Aware Atlas Across Modalities* (two options in `main.tex`, marked AUTHOR-DECIDE).

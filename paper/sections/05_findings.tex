@@ -4,16 +4,16 @@
 
 All numbers in this section are generated from snapshot \AV{atlas.version} by \texttt{paper/figures.py}. Each finding states the question and the analysis, both fixed before the snapshot was frozen (Appendix~\ref{app:prereg}), then the result.
 
-\subsection{How much of the open frontier fits on each tier?}
+\subsection{How close do edge-sized models come to the frontier?}
 \label{sec:f-reach}
-For each sub-area and tier, we take the best normalized score among models with a variant that fits. Counting only variants whose score is \lev{measured} or \lev{published}, the median scored sub-area on the 16\,GB unified-memory tier reaches \AV{reachmp.overall.apple_16g.median}\% of the open frontier (minimum \AV{reachmp.overall.apple_16g.min}\%; \AV{reachmp.overall.apple_16g.n90} of \AV{reachmp.overall.apple_16g.nscored} sub-areas reach at least 90\%). On the 4-core CPU tier the median is \AV{reachmp.overall.cpu_4c_16g.median}\%, and on a 24\,GB GPU it is \AV{reachmp.overall.gpu_24g.median}\%. Figure~\ref{fig:reach} shows the full matrix the site displays, which also uses \lev{estimated} retention for quantized variants without their own score. There the 16\,GB median is \AV{reach.overall.apple_16g.median}\%, so the retention prior shifts the headline by the difference. \PENDING{Interpretation: which areas are already ``solved'' on a laptop (we expect embeddings, rerankers and ASR, whose best models are small) and which still need datacenter memory (we expect reasoning, coding and long-context text, where the frontier is set by large mixture-of-experts models).}
+For each scored sub-area we take the best model of at most 4B parameters, and of at most 1B, that fits at least one edge tier (4-core CPU with 16\,GB, 16\,GB unified memory, or an 8\,GB GPU), counting only \lev{measured} or \lev{published} scores (Figure~\ref{fig:edge}). The best $\leq$4B model reaches a median of \AV{edge.best4b.median}\% of the open frontier (minimum \AV{edge.best4b.min}\%), and \AV{edge.best4b.n90} of \AV{edge.best4b.n} sub-areas reach at least 90\%. Below 1B the median is \AV{edge.best1b.median}\%. Restricted to A/B licenses, the $\leq$4B median is \AV{edge.best4bab.median}\%. \PENDING{Interpretation: which sub-areas are already served on the edge (we expect embeddings, rerankers and ASR, whose best open models are small) and which are not (we expect reasoning, coding and long-context text, where the frontier is set by large mixture-of-experts models).} Appendix Figure~\ref{fig:reach} gives the full compute-tier matrix, from a 4-core CPU to an 8-GPU node. On the 16\,GB tier, the best model of any size that fits reaches a median of \AV{reachmp.overall.apple_16g.median}\%, which shows how much a 4-bit 7--8B model adds over the $\leq$4B set.
 
-\begin{figure*}[t]
+\begin{figure}[t]
 \centering
-\genfig[0.92\textwidth]{fig_reach}
-\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), against the overall open frontier (left) and, for A/B-licensed models only, against the commercial frontier (right). Hatched: no scored variant fits. Scores mix \lev{published} originals and quantized variants whose scores are \lev{estimated} unless measured. The numbers in the text use the \lev{measured}/\lev{published}-only version (Figure~\ref{fig:reach-measured}).}
-\label{fig:reach}
-\end{figure*}
+\genfig{fig_edge}
+\caption{Best edge-sized model per scored sub-area as a percentage of the best open model of any size (Eq.~\ref{eq:norm}). Only \lev{measured}/\lev{published} scores of variants that fit an edge tier.}
+\label{fig:edge}
+\end{figure}
 
 \subsection{What does a commercial license cost?}
 \label{sec:f-license}
