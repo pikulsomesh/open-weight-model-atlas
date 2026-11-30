@@ -69,7 +69,16 @@ def main() -> int:
         print(f"{name}: {r.status_code} {len(r.content)} bytes")
         if r.status_code != 200:
             continue
-        text = to_text(r.text)
+        if r.content[:5] == b"%PDF-":
+            try:
+                import io
+                from pypdf import PdfReader
+                text = "\n".join(pg.extract_text() or "" for pg in PdfReader(io.BytesIO(r.content)).pages)
+            except Exception as e:  # noqa: BLE001
+                print(f"{name}: pdf extract failed {e!r}")
+                continue
+        else:
+            text = to_text(r.text)
         (OUT / f"web_{name}.txt").write_text(f"Source: {url}\n\n{text}")
         ok += 1
     print(f"saved {ok}/{len(urls)}")

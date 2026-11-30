@@ -11,3 +11,8 @@ urls:
   openai_gpt_oss_usage_policy: https://huggingface.co/openai/gpt-oss-20b/resolve/main/USAGE_POLICY
   bigscience_openrail_m: https://www.licenses.ai/blog/2022/8/26/bigscience-open-rail-m-license
   sdxl_openrail_pp: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/LICENSE.md
+  nvidia_nemotron_open_model_license: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+  ai_coustics_model_license: https://ai-coustics.com/legal/model-license
+  krea_2_community_license: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+  cohere_labs_cc_by_nc_license: https://cohere.com/cohere-labs-cc-by-nc-license
+  openmdw_1.1: https://openmdw.ai/license/1-1/
