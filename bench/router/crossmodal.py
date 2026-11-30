@@ -1,4 +1,4 @@
-"""Cross-modal arm: specialists vs an any-to-any generalist on audio and document inputs.
+"""Cross-modal arm: specialists vs an any-to-any generalist on audio and document inputs (v2).
 
   python -m bench.router.crossmodal --model qwen3_asr_0p6b --task asr --n 200
   python -m bench.router.crossmodal --model qwen25_omni_7b --task docvqa --n 200
