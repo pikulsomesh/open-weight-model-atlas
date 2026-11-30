@@ -12,6 +12,7 @@ on:
     branches: ["claude/**"]
     paths:
       - "router/decide.py"
+      - "router/serve.py"
       - "bench/router/route_eval.py"
       - "bench/router/prompts.jsonl"
       - ".github/workflows/router-route.yml"
