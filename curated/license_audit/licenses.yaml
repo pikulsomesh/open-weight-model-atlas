@@ -593,3 +593,126 @@ licenses:
     saas: Possibly for Qualifying Users generating Outputs in production; read Section 2.a and 2.e.
     finetune_redistribute: Non-commercial only.
   confidence: medium
+
+# ---------------------------------------------------------------- Google Gemma terms
+- id: LicenseRef-gemma
+  name: Gemma Terms of Use
+  url: https://ai.google.dev/gemma/terms
+  text_file: web_gemma_terms.txt
+  tier: B
+  conditions:
+    - type: aup
+      clause: "You must not use any of the Gemma Services: for the restricted uses set forth in the Gemma Prohibited Use Policy at gemma.ai/resources/prohibited_use_policy (\"Prohibited Use Policy\"), which is hereby incorporated by reference into this Agreement; or"
+    - type: aup
+      clause: "You must include the use restrictions referenced in Section 3.2 as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Gemma or Model Derivatives and you must provide notice to subsequent users you Distribute to that Gemma or Model Derivatives are subject to the use restrictions in Section 3.2."
+    - type: attribution
+      clause: "All Distributions (other than through a Hosted Service) must be accompanied by a \"Notice \" text file that contains the following notice: \"Gemma is provided under and subject to the Gemma Terms of Use found at gemma.ai/resources/terms\"."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    internal_tool: Allowed, subject to the Prohibited Use Policy. Google reserves the right to restrict usage it believes violates the terms.
+    on_device: Ship the terms and the Notice file; bind end users to the use restrictions.
+    finetune_redistribute: Model Derivatives (including models trained on synthetic Gemma outputs to perform similarly) carry the same use restrictions.
+  confidence: high
+
+# ---------------------------------------------------------------- NVIDIA
+- id: LicenseRef-nvidia-open-model
+  name: NVIDIA Open Model License Agreement
+  url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+  text_file: web_nvidia_open_model_license.txt
+  tier: B
+  conditions:
+    - type: aup
+      clause: "AI Ethics. Use of the Models under the Agreement must be consistent with NVIDIA’s Trustworthy AI terms found at https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/."
+    - type: attribution
+      clause: "If you distribute the Model, You must give any other recipients of the Model a copy of this Agreement and include the following attribution notice within a “Notice” text file with such copies: “Licensed by NVIDIA Corporation under the NVIDIA Open Model License”;"
+  treatment_note: "* Commercial use is explicitly allowed; the atlas classifies it as tier B because use must follow NVIDIA's Trustworthy AI terms (an acceptable-use condition)."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  confidence: high
+
+- id: LicenseRef-nvidia-nemotron-open-model
+  name: NVIDIA Nemotron Open Model License
+  url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+  text_file: web_nvidia_nemotron_open_model_license.txt
+  tier: A
+  conditions:
+    - type: attribution
+      clause: "If the Work includes a \"NOTICE\" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the following attribution notice within a “Notice” text file with such copies and the following statement: “Licensed by NVIDIA Corporation under the NVIDIA Nemotron Model License.”"
+  use_cases: {internal_tool: allowed, saas: allowed, on_device: allowed, finetune_redistribute: allowed, api_resale: allowed}
+  use_case_notes:
+    finetune_redistribute: Apache-style terms; keep notices and the NVIDIA Notice statement.
+  confidence: medium
+
+# ---------------------------------------------------------------- Others
+- id: LicenseRef-krea-2-community
+  name: Krea 2 Community License
+  url: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+  text_file: web_krea_2_community_license.txt
+  tier: B
+  conditions:
+    - type: mau_cap
+      clause: "Commercial Use under this Agreement of the Krea Model, Derivatives, or Outputs is permitted only if you (including all affiliated entities under common ownership or control) have total company-wide annual revenue of less than one million United States dollars ($1,000,000 USD), calculated on a trailing twelve-month basis and including all revenue from all sources. If you meet or exceed this threshold, you must obtain a separate enterprise license from Krea prior to any Commercial Use."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    internal_tool: Commercial use only below US$1M company-wide annual revenue; above that an enterprise license is needed.
+  confidence: medium
+
+- id: LicenseRef-cohere-labs-cc-by-nc
+  name: Cohere Labs CC-BY-NC 4.0 License with Acceptable Use Addendum
+  url: https://cohere.com/cohere-labs-cc-by-nc-license
+  text_file: web_cohere_labs_cc_by_nc_license.txt
+  tier: D
+  conditions:
+    - type: non_commercial
+      clause: "produce, reproduce, and Share Adapted Material for NonCommercial purposes only."
+    - type: aup
+      clause: "In addition to the terms and conditions set out above, the license granted pursuant to Section 2.a is subject to your compliance with Cohere Labs acceptable use policy available at https://docs.cohere.com/docs/cohere-labs-acceptable-use-policy, which is hereby incorporated by reference into this Public License."
+  use_cases: {internal_tool: prohibited, saas: prohibited, on_device: prohibited, finetune_redistribute: conditional, api_resale: prohibited}
+  confidence: high
+
+- id: cc-by-sa-3.0
+  spdx: CC-BY-SA-3.0
+  name: Creative Commons Attribution-ShareAlike 3.0 Unported
+  url: https://github.com/microsoft/UniSpeech/blob/main/LICENSE
+  text_file: microsoft_unispeech_LICENSE.txt
+  tier: C
+  conditions:
+    - type: copyleft_scope
+      clause: "You may Distribute or Publicly Perform an Adaptation only under the terms of: (i) this License; (ii) a later version of this License with the same License Elements as this License; (iii) a Creative Commons jurisdiction license (either this or a later license version) that contains the same License Elements as this License (e.g., Attribution-ShareAlike 3.0 US)); (iv) a Creative Commons Compatible License."
+  use_cases: {internal_tool: allowed, saas: allowed, on_device: conditional, finetune_redistribute: conditional, api_resale: allowed}
+  confidence: medium
+
+- id: LicenseRef-ai-coustics-model
+  name: ai-coustics Model License
+  url: https://ai-coustics.com/legal/model-license
+  text_file: web_ai_coustics_model_license.txt
+  tier: E
+  conditions: []
+  open_question: >-
+    The weights may only be executed through the ai-coustics SDK under a separate Agreement
+    ("execute the Model Artifacts through the SDK or other software we have authorized"), and the
+    license forbids using them to train or distill other models. Is this an open-weight release at
+    all, or should it be excluded from the atlas?
+  use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: prohibited, api_resale: unclear}
+  confidence: low
+
+- id: LicenseRef-unlicensed-card
+  name: No license stated on the model card or in the repository
+  url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  conditions: []
+  open_question: >-
+    The Hub repo has no license tag, no license file and no license statement in the card. Ask the
+    publisher, or find an authoritative upstream source for the weights' license.
+  use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
+  confidence: low
+
+- id: LicenseRef-qwen-license-pending
+  name: Qwen License Agreement (72B releases; text not yet fetched)
+  url: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE
+  tier: E
+  conditions: []
+  open_question: >-
+    The Qwen2.5 72B checkpoints are tagged "other" (Qwen License Agreement). The text was not in this
+    fetch run; expected tier B (MAU threshold, as in the earlier Tongyi Qianwen license). Fetch and quote.
+  use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
+  confidence: low
