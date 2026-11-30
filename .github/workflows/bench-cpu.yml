@@ -13,7 +13,7 @@ on:
     inputs:
       models: {description: 'Model ids from bench/models.yaml, comma-separated, or "all"', default: all}
       runners: {description: 'linux-x64,linux-arm64,macos-arm64 or "all"', default: all}
-      tasks: {description: 'Any of llm,embed,ternary,asr,tts', default: 'llm,embed,ternary,asr,tts'}
+      tasks: {description: 'Any of llm,embed,rerank,ternary,asr,tts,vision,vlm,image', default: 'llm,embed,rerank,ternary,asr,tts,vision,vlm,image'}
       llama_ref: {description: 'llama.cpp git ref (default: current master, pinned to its commit for the run)', default: master}
   schedule:
     - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
@@ -42,6 +42,8 @@ jobs:
       has_ternary: ${{ steps.m.outputs.has_ternary }}
       has_asr: ${{ steps.m.outputs.has_asr }}
       has_tts: ${{ steps.m.outputs.has_tts }}
+      modal: ${{ steps.m.outputs.modal }}
+      has_modal: ${{ steps.m.outputs.has_modal }}
       llama_sha: ${{ steps.refs.outputs.llama_sha }}
       whisper_sha: ${{ steps.refs.outputs.whisper_sha }}
     steps:
@@ -52,7 +54,7 @@ jobs:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
-            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'llm,embed,ternary,asr,tts' }}" \
+            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'llm,embed,rerank,ternary,asr,tts,vision,vlm,image' }}" \
             --commit-message "$COMMIT_MSG"
       - id: refs
         run: |
@@ -84,6 +86,8 @@ jobs:
           bash bench/run_llm.sh --model "${{ matrix.model }}" --machine-id "${{ matrix.machine_id }}" \
             --measured-by project --max-file-gb "$MAXGB" --out "out/llm_${{ matrix.model }}_${{ matrix.runner }}.csv"
       - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'bench-llm-${{ matrix.model }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
 
@@ -107,6 +111,8 @@ jobs:
         run: |
           bash bench/run_ternary.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
             --out "out/ternary_${{ matrix.runner }}.csv"
+      - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
       - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'bench-ternary-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
@@ -132,6 +138,8 @@ jobs:
           bash bench/run_asr.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
             --out "out/asr_${{ matrix.runner }}.csv"
       - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'bench-asr-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
 
@@ -154,11 +162,46 @@ jobs:
           bash bench/run_tts.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
             --no-bandwidth --out "out/tts_${{ matrix.runner }}.csv"
       - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
         uses: actions/upload-artifact@v4
         with: {name: 'bench-tts-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
 
+  modal:
+    needs: plan
+    if: needs.plan.outputs.has_modal == 'true'
+    name: ${{ matrix.task }} ${{ matrix.model }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.modal) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+          SKIP_METAL: ${{ matrix.runner == 'macos-arm64' && '0' || '1' }}
+        run: |
+          OUT="out/${{ matrix.task }}_${{ matrix.model }}_${{ matrix.runner }}.csv"
+          COMMON=(--machine-id "${{ matrix.machine_id }}" --measured-by project --out "$OUT")
+          MAC=0; [ "${{ matrix.runner }}" = macos-arm64 ] && MAC=1
+          case "${{ matrix.task }}" in
+            vision) bash bench/run_vision.sh "${COMMON[@]}" ;;
+            vlm)    bash bench/run_vlm.sh --model "${{ matrix.model }}" --max-file-gb $([ $MAC = 1 ] && echo 4.5 || echo 0) "${COMMON[@]}" ;;
+            image)  bash bench/run_image.sh --model "${{ matrix.model }}" --max-pixels $([ $MAC = 1 ] && echo 262144 || echo 0) "${COMMON[@]}" ;;
+          esac
+      - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-${{ matrix.task }}-${{ matrix.model }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
   collect:
-    needs: [plan, llm, ternary, asr, tts]
+    needs: [plan, llm, ternary, asr, tts, modal]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:

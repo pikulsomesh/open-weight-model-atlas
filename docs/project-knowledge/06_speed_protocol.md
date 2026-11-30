@@ -63,11 +63,33 @@ The maintainer's Mac mini (Apple M2, 16 GB; machine id `maintainer_mac_mini_m2_1
 - `RTF = synthesis seconds / seconds of audio produced`, model loading excluded, default speaker, speed 1.0, CPU only. One warm-up, 3 timed runs.
 - Models: Piper `en_US-lessac-medium`, Piper `en_US-ryan-high`, Kokoro-82M via `kokoro-onnx` (FP32 and INT8 exports).
 
-### 3.4 Not measured on runners
+### 3.4 Rerankers
 
-- **Text-to-image** (seconds per 1024² image at fixed steps): SDXL-class models are impractically slow on 4 vCPUs, so image speed is PUBLISHED or community-MEASURED only (`bench/run_image.sh` stays a stub).
+Cross-encoders through llama-bench in embedding mode: `pp512` = one 512-token query+document pair per batch (tokens/s; pairs/s = tokens/s ÷ 512). Models: `rerank:` in `bench/models.yaml`.
+
+### 3.5 Vision-language models (llama.cpp `llama-mtmd-cli`)
+
+- One fixed 896×672 PNG made by `bench/tools/make_test_image.py` (deterministic shapes and text), prompt "Describe this image in detail.", 128 generated tokens with EOS ignored, temperature 0, context 4096.
+- From llama.cpp's own timings: `image_encode_896x672` (s, vision encoder), `prompt_with_image` (tok/s, text + image tokens), `tg128` (tok/s) and `end_to_end_896x672_tg128` (s = encode + prompt + generation; model load excluded).
+- One warm-up run, then 3 timed runs, each a fresh process. CPU everywhere, Metal as well on macOS.
+
+### 3.6 Classic vision (ONNX Runtime)
+
+- Batch 1, random input at the model's native size (224, 512 or 800 px; speed does not depend on pixel content), intra-op threads = all logical cores.
+- 10 warm-up inferences, then 3 blocks of 20 timed inferences, one images/s sample per block. FP32 and dynamic-INT8 exports of each model (`vision:` in `bench/models.yaml`): classification (ResNet-50, MobileNetV2, ViT-B/16), detection (DETR-R50, YOLOS-tiny), segmentation (SegFormer-B0).
+
+### 3.7 Text-to-image (stable-diffusion.cpp)
+
+- Fixed prompt, seed 42, `euler_a`; cfg 1.0 for turbo models, 7.0 for SD 1.5. Metric: seconds per image from the CLI's own generation timer (model load excluded).
+- Weight types `f16`, `q8_0`, `q4_0` (converted at load time) form the quant ladder.
+- SD-Turbo at 512² (1 and 4 steps), SDXL-Turbo at 512² and 1024² (1 step, Linux only: the 7 GB macOS VM is skipped above 512²), SD 1.5 at 512² (20 steps).
+- **Not measured on runners:** FLUX/SD3-class models and 20–50-step SDXL base at 1024². They need more memory and hours per image on 4 vCPUs; they stay PUBLISHED or community-MEASURED.
+
+### 3.8 Not measured on runners
+
 - **Video generation:** out of scope for v1 (too heavy); future work.
-- **GPU tiers:** no GPU runners are free for public repos; GPU rows come from community CSVs or stay ESTIMATED.
+- **GPU tiers:** no GPU runners are free for public repos, so GPU rows come from community CSVs or stay ESTIMATED.
+- **Summarization** uses the text-LLM speed rows (same models), so it has no separate benchmark.
 
 ## 4. Memory bandwidth (for calibration)
 
@@ -98,3 +120,4 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft with harness, workflow and verified runner specs.
+- 2026-11-30 · v0.2.0 · Full v1 modality set: rerankers, VLMs, classic vision, text-to-image added.

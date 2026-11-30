@@ -86,3 +86,41 @@ embed:
   - {id: bge-m3,                   model_id: BAAI/bge-m3,                     repo: gpustack/bge-m3-GGUF,                  params_b: 0.57, quants: [F16, Q8_0, Q4_K_M]}
   - {id: qwen3-embedding-0.6b,     model_id: Qwen/Qwen3-Embedding-0.6B,       repo: Qwen/Qwen3-Embedding-0.6B-GGUF,        params_b: 0.6,  quants: [F16, Q8_0]}
   - {id: qwen3-embedding-4b,       model_id: Qwen/Qwen3-Embedding-4B,         repo: Qwen/Qwen3-Embedding-4B-GGUF,          params_b: 4.0,  quants: [F16, Q8_0, Q5_K_M, Q4_K_M]}
+
+# Rerankers (cross-encoders): llama-bench embedding mode, pp512 = one 512-token
+# query+document pair per batch. `repo` may list fallbacks, tried in order.
+rerank:
+  - {id: bge-reranker-v2-m3,  model_id: BAAI/bge-reranker-v2-m3,   repo: [gpustack/bge-reranker-v2-m3-GGUF], params_b: 0.57, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: qwen3-reranker-0.6b, model_id: Qwen/Qwen3-Reranker-0.6B,  repo: [ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF, Mungert/Qwen3-Reranker-0.6B-GGUF], params_b: 0.6, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: jina-reranker-v1-tiny-en, model_id: jinaai/jina-reranker-v1-tiny-en, repo: [gpustack/jina-reranker-v1-tiny-en-GGUF], params_b: 0.03, quants: [F16, Q8_0]}
+
+# Vision-language models: llama.cpp llama-mtmd-cli, one fixed 896x672 image
+# (bench/tools/make_test_image.py), 128 generated tokens (EOS ignored).
+vlm:
+  - {id: smolvlm-256m-it,    model_id: HuggingFaceTB/SmolVLM-256M-Instruct,  repo: ggml-org/SmolVLM-256M-Instruct-GGUF,  params_b: 0.26, quants: [F16, Q8_0]}
+  - {id: smolvlm2-2.2b-it,   model_id: HuggingFaceTB/SmolVLM2-2.2B-Instruct, repo: ggml-org/SmolVLM2-2.2B-Instruct-GGUF, params_b: 2.2,  quants: [Q8_0, Q4_K_M]}
+  - {id: qwen2.5-vl-3b-it,   model_id: Qwen/Qwen2.5-VL-3B-Instruct,          repo: ggml-org/Qwen2.5-VL-3B-Instruct-GGUF,  params_b: 3.8,  quants: [Q8_0, Q4_K_M]}
+  - {id: gemma-3-4b-it-vlm,  model_id: google/gemma-3-4b-it,                 repo: ggml-org/gemma-3-4b-it-GGUF,           params_b: 4.3,  quants: [Q8_0, Q4_K_M]}
+  - {id: qwen2.5-vl-7b-it,   model_id: Qwen/Qwen2.5-VL-7B-Instruct,          repo: ggml-org/Qwen2.5-VL-7B-Instruct-GGUF,  params_b: 8.3,  quants: [Q4_K_M], runners: [linux-x64, linux-arm64]}
+
+# Classic vision: ONNX Runtime CPU, batch 1, random input of the stated size
+# (speed does not depend on pixel content). FP32 and dynamic-INT8 exports.
+vision:
+  - {id: resnet-50,        task: image-classification, model_id: microsoft/resnet-50,               repo: Xenova/resnet-50,                         size: 224}
+  - {id: mobilenet-v2,     task: image-classification, model_id: google/mobilenet_v2_1.0_224,       repo: Xenova/mobilenet_v2_1.0_224,              size: 224}
+  - {id: vit-base-16-224,  task: image-classification, model_id: google/vit-base-patch16-224,       repo: Xenova/vit-base-patch16-224,              size: 224}
+  - {id: detr-resnet-50,   task: object-detection,     model_id: facebook/detr-resnet-50,           repo: Xenova/detr-resnet-50,                    size: 800}
+  - {id: yolos-tiny,       task: object-detection,     model_id: hustvl/yolos-tiny,                 repo: Xenova/yolos-tiny,                        size: 512}
+  - {id: segformer-b0-ade, task: semantic-segmentation, model_id: nvidia/segformer-b0-finetuned-ade-512-512, repo: Xenova/segformer-b0-finetuned-ade-512-512, size: 512}
+vision_files: {FP32: onnx/model.onnx, INT8: onnx/model_quantized.onnx}
+
+# Text-to-image: stable-diffusion.cpp, fixed prompt and seed, weights converted at
+# load time to each --type. 1024x1024 only where RAM and time allow (Linux, SDXL-Turbo).
+# FLUX/SD3-class and 20-50-step SDXL base are too slow for 4 vCPUs: PUBLISHED/community only.
+image:
+  - {id: sd-turbo,    model_id: stabilityai/sd-turbo,    repo: stabilityai/sd-turbo,    file: sd_turbo.safetensors, types: [f16, q8_0, q4_0],
+     settings: [{w: 512, h: 512, steps: 1}, {w: 512, h: 512, steps: 4}]}
+  - {id: sdxl-turbo,  model_id: stabilityai/sdxl-turbo,  repo: stabilityai/sdxl-turbo,  file: sd_xl_turbo_1.0_fp16.safetensors, types: [f16, q8_0, q4_0],
+     settings: [{w: 512, h: 512, steps: 1}, {w: 1024, h: 1024, steps: 1}], runners: [linux-x64, linux-arm64]}
+  - {id: sd-1.5,      model_id: stable-diffusion-v1-5/stable-diffusion-v1-5, repo: stable-diffusion-v1-5/stable-diffusion-v1-5, file: v1-5-pruned-emaonly.safetensors, types: [f16, q8_0],
+     settings: [{w: 512, h: 512, steps: 20}]}

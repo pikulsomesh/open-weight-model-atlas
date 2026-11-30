@@ -25,7 +25,7 @@ from lib.common import (BENCH_DIR, CsvSink, add_common_args, base_row, hf_downlo
 
 def load_model(model_id: str) -> tuple[dict, dict]:
     cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))
-    for m in cfg["llm"] + cfg.get("ternary", []) + cfg.get("tq_models", []) + [{**e, "task": "embed", "depths": [0]} for e in cfg.get("embed", [])]:
+    for m in cfg["llm"] + cfg.get("ternary", []) + cfg.get("tq_models", []) + [{**e, "task": t, "depths": [0]} for t in ("embed", "rerank") for e in cfg.get(t, [])]:
         if m["id"] == model_id:
             m.setdefault("repo", m.get("i2s_repo", ""))
             m = {**cfg["defaults"], **m}
@@ -90,16 +90,16 @@ def main() -> int:
     bw = None if args.no_bandwidth else measure_bandwidth(threads)
     print("mem_bw_gbps", bw, flush=True)
     sink = CsvSink(args.out)
-    embed = m.get("task") == "embed"
+    embed = m.get("task") in ("embed", "rerank")
     first = ["-p", "512", "-n", "0", "-embd", "1"] if embed else ["-p", "512", "-n", "128"]
     base = base_row(args, info, bw) | {
         "task": m.get("task", "llm"), "backend": args.backend, "n_gpu_layers": args.ngl,
-        "model_id": m["model_id"], "variant_repo": m["repo"], "params_b": m["params_b"],
+        "model_id": m["model_id"], "params_b": m["params_b"],
     }
 
     if args.gguf:
         g = Path(args.gguf)
-        base["variant_repo"] = args.variant_repo or base["variant_repo"]
+        base["variant_repo"] = args.variant_repo or str(m["repo"])
         row = base | {"quant": quants[0], "variant_file": g.name, "file_size_bytes": g.stat().st_size}
         try:
             results = llama_bench(args.llama_bench, g, threads, args.ngl, args.repeats, first)
@@ -113,18 +113,23 @@ def main() -> int:
             sink.write(row | {"test": "all", "status": "failed", "notes": str(e)[:300].replace("\n", " ")})
         return 0
 
+    repos = m["repo"] if isinstance(m["repo"], list) else [m["repo"]]
     for q in quants:
-        fname, size = resolve_hf_file(m["repo"], q)
-        row = base | {"quant": q, "variant_file": fname or "", "file_size_bytes": size or ""}
+        fname = size = repo = None
+        for repo in repos:
+            fname, size = resolve_hf_file(repo, q)
+            if fname:
+                break
+        row = base | {"quant": q, "variant_repo": repo, "variant_file": fname or "", "file_size_bytes": size or ""}
         if not fname:
-            print(f"skip {q}: not in {m['repo']}")
+            print(f"skip {q}: not in {repos}")
             continue
         if args.max_file_gb and size and size / 1e9 > args.max_file_gb:
             sink.write(row | {"test": "all", "status": "skipped",
                               "notes": f"file {size/1e9:.1f} GB > {args.max_file_gb} GB limit on this machine"})
             continue
         try:
-            path = hf_download(m["repo"], fname)
+            path = hf_download(repo, fname)
             results = llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats, first)
             for d in [d for d in depths if d]:
                 results += llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats,

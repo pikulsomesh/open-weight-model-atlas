@@ -144,7 +144,7 @@ class CsvSink:
     def write(self, row: dict) -> None:
         self.w.writerow({k: row.get(k, "") for k in CSV_COLUMNS})
         self.f.flush()
-        print("ROW", json.dumps({k: row.get(k, "") for k in ("model_id", "quant", "backend", "test", "value_mean", "value_std", "status")}))
+        print("ROW", json.dumps({k: row.get(k, "") for k in ("model_id", "quant", "backend", "test", "value_mean", "value_std", "status", "notes")}))
 
 
 def resolve_hf_file(repo: str, pattern: str, repo_type: str = "model") -> tuple[str | None, int | None]:

@@ -2,7 +2,7 @@
 or `key=value` lines appended to $GITHUB_OUTPUT).
 
 Filters: --models (comma ids or "all"), --runners (comma runner keys or "all"),
---tasks (comma of llm,embed,ternary,asr,tts). A commit message containing e.g.
+--tasks (comma of llm,embed,rerank,ternary,asr,tts,vision,vlm,image). A commit message containing e.g.
 "[bench models=qwen3-0.6b runners=linux-x64 tasks=llm]" can set the same filters on push.
 """
 from __future__ import annotations
@@ -27,13 +27,13 @@ def main() -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--models", default="all")
     p.add_argument("--runners", default="all")
-    p.add_argument("--tasks", default="llm,embed,ternary,asr,tts")
+    p.add_argument("--tasks", default="llm,embed,rerank,ternary,asr,tts,vision,vlm,image")
     p.add_argument("--commit-message", default="")
     a = p.parse_args()
     f = parse_commit_filters(a.commit_message)
     models = f.get("models", a.models or "all")
     runners_sel = f.get("runners", a.runners or "all")
-    tasks = set(f.get("tasks", a.tasks or "llm,embed,ternary,asr,tts").split(","))
+    tasks = set(f.get("tasks", a.tasks or "llm,embed,rerank,ternary,asr,tts,vision,vlm,image").split(","))
 
     cfg = yaml.safe_load(open(HERE / "models.yaml"))
     runners = cfg["runners"]
@@ -47,13 +47,19 @@ def main() -> int:
     llm = [job(r, model=m["id"])
            for m in cfg["llm"] if "llm" in tasks and want_model(m["id"])
            for r in m.get("runners", cfg["defaults"]["runners"]) if want_runner(r)]
-    llm += [job(r, model=m["id"]) for m in cfg.get("embed", []) if "embed" in tasks and want_model(m["id"])
-            for r in cfg["defaults"]["runners"] if want_runner(r)]
+    for t in ("embed", "rerank"):
+        llm += [job(r, model=m["id"]) for m in cfg.get(t, []) if t in tasks and want_model(m["id"])
+                for r in cfg["defaults"]["runners"] if want_runner(r)]
+    # vision (one job per runner), vlm and image (one job per model x runner) share one job type
+    modal = [job(r, task="vision", model="all") for r in runners if "vision" in tasks and want_runner(r)]
+    for t in ("vlm", "image"):
+        modal += [job(r, task=t, model=m["id"]) for m in cfg.get(t, []) if t in tasks and want_model(m["id"])
+                  for r in m.get("runners", cfg["defaults"]["runners"]) if want_runner(r)]
     ternary = [job(r, model=t["id"]) for t in cfg.get("ternary", [])
                if "ternary" in tasks and want_model(t["id"])
                for r in ("linux-x64", "linux-arm64") if want_runner(r)]
     speech = lambda task: [job(r) for r in runners if task in tasks and want_runner(r)]  # noqa: E731
-    out = {"llm": llm, "ternary": ternary, "asr": speech("asr"), "tts": speech("tts")}
+    out = {"llm": llm, "ternary": ternary, "asr": speech("asr"), "tts": speech("tts"), "modal": modal}
     lines = [f"{k}={json.dumps({'include': v})}" for k, v in out.items()]
     lines += [f"has_{k}={'true' if v else 'false'}" for k, v in out.items()]
     if os.environ.get("GITHUB_OUTPUT"):
