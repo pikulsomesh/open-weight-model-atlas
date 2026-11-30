@@ -1,0 +1,25 @@
+{
+  "run_utc": "2026-11-30T20:52:52+00:00",
+  "from_year": 2023,
+  "queries_run": 51,
+  "seeds": 27,
+  "seeds_resolved": 27,
+  "raw_records": 7999,
+  "unique_records": 4800,
+  "s2_enriched": 981,
+  "http_calls": {
+    "openalex": 202,
+    "arxiv": 51,
+    "s2": 3
+  },
+  "http_errors": {
+    "openalex": 0,
+    "arxiv": 0,
+    "s2": 0
+  },
+  "key_tiers": {
+    "openalex_api_key": true,
+    "openalex_mailto": true,
+    "s2_api_key": false
+  }
+}
