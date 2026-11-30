@@ -1,0 +1,22 @@
+# Canonical license / policy pages fetched by tools/license_urls.py in GitHub Actions
+# (the dev sandbox cannot reach these hosts). Saved as data/license_texts/web_<name>.txt.
+urls:
+  gemma_terms: https://ai.google.dev/gemma/terms
+  gemma_prohibited_use_policy: https://ai.google.dev/gemma/prohibited_use_policy
+  stability_community_license: https://stability.ai/community-license-agreement
+  nvidia_open_model_license: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+  mistral_mnpl_0.1: https://mistral.ai/licenses/MNPL-0.1.md
+  cohere_c4ai_aup: https://docs.cohere.com/docs/c4ai-acceptable-use-policy
+  falcon_tii_license: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+  openai_gpt_oss_usage_policy: https://huggingface.co/openai/gpt-oss-20b/resolve/main/USAGE_POLICY
+  bigscience_openrail_m: https://www.licenses.ai/blog/2022/8/26/bigscience-open-rail-m-license
+  sdxl_openrail_pp: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/resolve/main/LICENSE.md
+  nvidia_nemotron_open_model_license: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+  ai_coustics_model_license: https://ai-coustics.com/legal/model-license
+  krea_2_community_license: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+  cohere_labs_cc_by_nc_license: https://cohere.com/cohere-labs-cc-by-nc-license
+  openmdw_1.1: https://openmdw.ai/license/1-1/
+  faipl_1.0_sd: https://freedevproject.org/faipl-1.0-sd/
+  tencent_hunyuan_community: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/resolve/main/LICENSE.txt
+  bigscience_bloom_rail_1.0: https://huggingface.co/spaces/bigscience/license/raw/main/license.md
+  qwen2.5_72b_license: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/LICENSE

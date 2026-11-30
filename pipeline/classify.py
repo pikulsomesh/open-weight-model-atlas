@@ -1,14 +1,339 @@
-"""Assign area/sub-area, license tier (license_rules.yaml, then curated/license_audit.yaml, curated wins) and compute fit.
+"""Build record skeletons: area/sub-area, family, license tier, memory and compute fit.
 
-Status: stub. Implemented in Phase 3 of the plan (docs/project-knowledge/00_plan.md).
+Inputs : raw/models.parquet, raw/variants.parquet, config/{taxonomy,license_rules,
+         compute_tiers,pipeline}.yaml, curated/{license_audit,model_overrides}.yaml
+Output : raw/records_base.json (one dict per model x variant, not yet scored)
+
+License precedence (03_license_tiers.md): curated/license_audit.yaml (by family, always
+wins) > config/license_rules.yaml > defaults (tier E). Strict policy edge cases add a
+license_treatment_note (shown as an asterisk on the site).
+Memory (02_schema.md) is ESTIMATED; fit uses compute_tiers.yaml usable_mem_gb when set,
+else the ASSUMPTION fallback in config/pipeline.yaml.
 """
 from __future__ import annotations
 
-import sys
+import fnmatch
+import json
+import re
+
+import pandas as pd
+
+from pipeline.common import CURATED, RAW, load_config, load_yaml, log, none_nan, slug, sub_areas, write_json
+
+PRIMARY_BY_TAG = {
+    "text-generation": "text.chat", "text2text-generation": "text.chat",
+    "summarization": "text.summarization",
+    "image-text-to-text": "vision.vqa", "visual-question-answering": "vision.vqa",
+    "image-to-text": "vision.ocr_document", "document-question-answering": "vision.ocr_document",
+    "automatic-speech-recognition": "speech.asr", "text-to-speech": "speech.tts",
+    "audio-to-audio": "speech.s2s", "any-to-any": "speech.s2s",
+    "text-to-image": "imagegen.t2i", "image-to-image": "imagegen.editing",
+    "feature-extraction": "retrieval.embeddings", "sentence-similarity": "retrieval.embeddings",
+    "text-ranking": "retrieval.reranking", "text-classification": "retrieval.reranking",
+    "image-classification": "vision.classification_detection",
+    "object-detection": "vision.classification_detection",
+    "zero-shot-object-detection": "vision.classification_detection",
+    "image-segmentation": "vision.segmentation", "mask-generation": "vision.segmentation",
+}
+SPEED_UNIT = {"text": "gen_tok_s", "vision": "gen_tok_s", "speech": "rtfx",
+              "image_generation": "s_per_image", "retrieval": None, "multimodal": None,
+              "video": "s_per_video", "audio": None}
+KV_TAGS = {"text-generation", "text2text-generation", "summarization", "image-text-to-text",
+           "visual-question-answering", "any-to-any"}
+TEXT_EMBED_HINTS = ("sentence-transformers", "text-embeddings-inference", "mteb", "embed",
+                    "bge", "e5", "gte", "minilm", "mpnet", "nomic", "jina", "arctic")
+SIZE_STOP = re.compile(r"^(\d+(\.\d+)?[bmk]|a\d+(\.\d+)?b|\d+x\d+(\.\d+)?b)$", re.I)
+VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview", "thinking",
+                 "reasoning", "fp8", "bf16", "gguf", "awq", "gptq", "mlx", "pt", "v0", "latest"}
+
+
+def family_of(model_id: str) -> str:
+    """Family slug: author + name up to the first size/variant token, e.g.
+    meta-llama/Llama-3.1-8B-Instruct -> meta-llama/llama-3.1; Qwen/Qwen2.5-7B -> qwen/qwen2.5."""
+    author, name = model_id.split("/", 1)
+    parts = re.split(r"[-_]", name)
+    keep = []
+    for p in parts:
+        if keep and (SIZE_STOP.match(p) or p.lower() in VARIANT_WORDS):
+            break
+        keep.append(p)
+    return f"{slug(author)}/{slug('-'.join(keep) or name)}"
+
+
+def is_native_low_bit(mid: str, tags: list[str]) -> tuple[str | None, float | None]:
+    t = " ".join(tags).lower() + " " + mid.lower()
+    if "bitnet" in t or "1.58" in t or "b1.58" in t or "ternary" in t:
+        return "ternary", 1.58
+    if re.search(r"\bbinary\b|1-bit|1bit", t):
+        return "binary", 1.0
+    return None, None
+
+
+class Licenser:
+    def __init__(self) -> None:
+        lr = load_config("license_rules.yaml")
+        self.defaults = lr["defaults"]
+        self.use_cases = lr["tier_use_case_defaults"]
+        self.rules = {r["id"].lower(): r for r in lr["rules"]}
+        self.edge = lr.get("edge_cases", {})
+        audit = load_yaml(CURATED / "license_audit.yaml") or {}
+        self.curated = {f["family"]: f for f in audit.get("families") or []}
+        # Optional per-entry repo patterns (fnmatch, case-insensitive), e.g. "meta-llama/llama-3.1-*",
+        # so third-party fine-tunes/re-uploads can be tied to an audited family explicitly.
+        self.patterns = [(p.lower(), f) for f in audit.get("families") or []
+                         for p in (f.get("repo_id_patterns") or [])]
+
+    def lookup(self, family: str, model_id: str | None) -> dict | None:
+        """repo_id_patterns first (longest matching pattern wins), so a size-specific entry such
+        as "Qwen/Qwen2.5-3B*" beats the family-level entry; then the exact family key."""
+        if model_id:
+            mid = model_id.lower()
+            hits = [(len(pat), pat, f) for pat, f in self.patterns if fnmatch.fnmatch(mid, pat)]
+            if hits:
+                return max(hits, key=lambda h: (h[0], h[1]))[2]
+        return self.curated.get(family)
+
+    def classify(self, family: str, tag: str | None, model_id: str | None = None) -> dict:
+        c = self.lookup(family, model_id)
+        if c:
+            conds = [x["type"] if isinstance(x, dict) else x for x in c.get("conditions", [])]
+            return {"license_id": c.get("license_id") or tag or f"LicenseRef-{slug(c['license_name'])}",
+                    "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
+                    "license_use_cases": c.get("use_cases") or self.use_cases[c["tier"]],
+                    "license_decision": "curated",
+                    "license_treatment_note": c.get("treatment_note") or (
+                        f"* Open question: {c['open_question']}" if c.get("open_question") else None),
+                    "license_url": c.get("license_url")}
+        rule = self.rules.get((tag or "").lower()) if tag else None
+        if rule:
+            tier = rule["tier"]
+            note = rule.get("treatment_note")
+            if tier == "E" and rule.get("expected_tier"):
+                note = (f"* Held at E until the curated audit quotes the clauses "
+                        f"(expected {rule['expected_tier']}).")
+            return {"license_id": rule.get("spdx") or tag, "license_tier": tier,
+                    "license_conditions": sorted(set(rule.get("conditions", []))),
+                    "license_use_cases": self.use_cases[tier], "license_decision": "rule",
+                    "license_treatment_note": note, "license_url": None}
+        d = self.defaults["missing" if not tag else "unknown"]
+        return {"license_id": tag or "LicenseRef-unknown", "license_tier": d["tier"],
+                "license_conditions": d.get("conditions", []),
+                "license_use_cases": self.use_cases[d["tier"]], "license_decision": "default_e",
+                "license_treatment_note": None, "license_url": None}
+
+
+def usable_mem(tier: dict, fb: dict) -> float | None:
+    v = (tier.get("usable_mem_gb") or {}).get("value")
+    if v is not None:
+        return float(v)
+    c = fb["by_class"].get(tier["class"], {})
+    if "share" in c:
+        return tier["memory_gb"] * c["share"]
+    return tier["memory_gb"] - c.get("reserve_gb", 0)
+
+
+def kv_gb(kv: dict, ctx: int, bpe: int) -> float | None:
+    L = kv.get("n_layers")
+    if not L:
+        return None
+    if kv.get("kv_lora_rank"):
+        per_tok = L * (kv["kv_lora_rank"] + (kv.get("qk_rope_head_dim") or 0)) * bpe
+    else:
+        h, d = kv.get("n_kv_heads"), kv.get("head_dim")
+        if not h or not d:
+            return None
+        per_tok = 2 * L * h * d * bpe
+    return per_tok * ctx / 1e9
 
 
 def main() -> int:
-    print("pipeline.classify: not implemented yet (Phase 3).", file=sys.stderr)
+    tax = sub_areas()
+    v1 = {k for k, v in tax.items() if v["scope"] == "v1"}
+    pipe = load_config("pipeline.yaml")
+    mem = pipe["memory_model"]
+    ct = load_config("compute_tiers.yaml")
+    tiers = ct["tiers"]
+    fit_frac = ct["fit_rule"]["fits_fraction"]
+    fmt_ok = pipe["format_support"]
+    gpu_only = set(pipe["gpu_only_quant"])
+    overrides = {o["model_id"]: o for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []}
+    lic = Licenser()
+
+    mdf = none_nan(pd.read_parquet(RAW / "models.parquet"))
+    vpath = RAW / "variants.parquet"
+    vdf = none_nan(pd.read_parquet(vpath)) if vpath.exists() else pd.DataFrame()
+    records, dropped = [], {}
+
+    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str) -> dict:
+        out = {}
+        for t in tiers:
+            cls = t["class"]
+            if fmt not in fmt_ok.get(cls, []) or (qm in gpu_only and cls not in ("gpu", "gpu_node")) \
+                    or (fmt == "mlx" and cls != "apple"):
+                out[t["id"]] = "no"
+                continue
+            if mem_gb is None:
+                out[t["id"]] = "unknown"
+                continue
+            u = usable_mem(t, pipe["fit_fallback"])
+            out[t["id"]] = "fits" if mem_gb <= fit_frac * u else ("tight" if mem_gb <= u else "no")
+        return out
+
+    for _, m in mdf.iterrows():
+        mid = m["model_id"]
+        tags = json.loads(m["tags"] or "[]")
+        tag = m["pipeline_tag"]
+        sa = PRIMARY_BY_TAG.get(tag)
+        ov = overrides.get(mid, {}).get("set", {})
+        sa = ov.get("sub_area", sa)
+        if not sa or sa not in v1:
+            dropped[mid] = f"pipeline_tag {tag} not in a v1 sub-area"
+            continue
+        if sa == "retrieval.embeddings" and "sub_area" not in ov:
+            hay = (" ".join(tags) + " " + mid + " " + str(m["library_name"])).lower()
+            if not any(h in hay for h in TEXT_EMBED_HINTS):
+                dropped[mid] = "feature-extraction model without text-embedding signals"
+                continue
+        area = tax[sa]["area"]
+        fam = ov.get("family") or family_of(mid)
+        bm = json.loads(m["base_models"] or "{}")
+        base = ov.get("base_model") or next((ids[0] for rel in ("finetune", "merge", "adapter")
+                                             for ids in [bm.get(rel, [])] if ids), None)
+        kv = json.loads(m["kv"] or "{}")
+        chat_capable = bool(m["conversational"]) or bool(re.search(r"(instruct|chat|-it\b|-it-)", mid, re.I))
+        is_base_ckpt = area == "text" and not chat_capable
+        params = float(m["params_total"]) if pd.notna(m["params_total"]) else None
+        act = None
+        mm = re.search(r"-A(\d+(?:\.\d+)?)B\b", mid)
+        if mm:
+            act = float(mm.group(1)) * 1e9
+        elif params and not kv.get("n_experts"):
+            act = params
+        low_bit, low_bits = is_native_low_bit(mid, tags)
+        secondary = []
+        if area == "text" and not is_base_ckpt:
+            if sa != "text.summarization":
+                secondary.append("text.summarization")
+            if params and params <= 4e9:
+                secondary.append("text.small_edge")
+        if sa == "vision.vqa":
+            secondary += ["vision.reasoning", "vision.ocr_document"]
+        secondary = [s for s in secondary if s in v1 and s != sa]
+        l = lic.classify(fam, m["license"], mid)
+        gated = str(m["gated"]).lower() not in ("false", "none", "")
+
+        base_rec = {
+            "model_id": mid, "family": fam, "base_model": base, "area": area, "sub_area": sa,
+            "secondary_sub_areas": secondary, "release_date": m["created_at"],
+            "params_total": params, "params_active": act,
+            "context_length": int(kv["context_length"]) if kv.get("context_length") else None,
+            **{k: v for k, v in l.items() if k != "license_url"},
+            "license_url": l["license_url"] or m["license_link"],
+            "gated_access": gated,
+            "speed_unit": None if sa in ("vision.classification_detection", "vision.segmentation") else SPEED_UNIT.get(area),
+            "is_base_checkpoint": is_base_ckpt, "downloads": int(m["downloads"] or 0),
+            "likes": int(m["likes"] or 0), "hf_license_tag": m["license"], "kv": kv,
+            "accessed": m["accessed"], "listed_under": json.loads(m["listed_under"] or "[]"),
+        }
+
+        def memory(weights_gb: float | None) -> float | None:
+            if weights_gb is None:
+                return None
+            oh = mem["overhead_gb"].get(area, 0.5)
+            if tag in KV_TAGS:
+                k = kv_gb(kv, mem["kv_context_tokens"], mem["kv_bytes_per_elem"])
+                if k is None:
+                    return None
+                return round(weights_gb + k + oh, 2)
+            return round(weights_gb + oh, 2)
+
+        # original weights
+        wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
+        wgb = float(wbytes) / 1e9 if pd.notna(wbytes) and wbytes else None
+        st = json.loads(m["params_by_dtype"] or "{}")
+        dom = max(st, key=st.get) if st else None
+        bits = {"F32": 32, "F16": 16, "BF16": 16, "F8_E4M3": 8, "F8_E5M2": 8, "I8": 8, "U8": 8}.get(dom, 16)
+        qm, qtype, fmt = "none", (dom or "").lower() or None, "safetensors"
+        if dom and dom.startswith("F8"):
+            qm = "fp8"
+        if low_bit:
+            qm, bits, qtype = low_bit, low_bits, f"{low_bit} (native)"
+        if not st:
+            fmt = "pytorch_bin" if wgb else "safetensors"
+        orig_slug = slug(qtype.replace(" (native)", "") if qtype else "original").replace("(", "").replace(")", "")
+        mgb = memory(wgb)
+        records.append({**base_rec,
+                        "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
+                        "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
+                        "quant_bits": bits, "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes else None,
+                        "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
+                        "compute_fit": fit_for(area, mgb, fmt, qm),
+                        "evidence": {k: v for k, v in {
+                            "params_total": "PUBLISHED" if params else None,
+                            "params_active": ("ESTIMATED" if mm else "PUBLISHED") if act else None,
+                            "disk_gb": "PUBLISHED" if wgb else None,
+                            "min_mem_gb": "ESTIMATED" if mgb else None,
+                            "context_length": "PUBLISHED" if kv.get("context_length") else None,
+                            "release_date": "PUBLISHED" if m["created_at"] else None,
+                            "license_tier": "PUBLISHED"}.items() if v},
+                        "is_variant": False, "variant_license": None,
+                        "notes": "Base (pretrained) checkpoint: listed, not scored for chat." if is_base_ckpt else None})
+
+        if vdf.empty:
+            continue
+        for _, v in vdf[vdf["model_id"] == mid].iterrows():
+            vb = float(v["bytes"]) if pd.notna(v["bytes"]) and v["bytes"] else None
+            vgb = vb / 1e9 if vb else None
+            qm_v = v["quant_method"]
+            qt = v["quant_type"]
+            if qm_v == "gguf" and qt in ("TQ1_0", "TQ2_0"):
+                qm_v = "ternary"
+            vfmt = v["format"]
+            vslug = slug(f"{qm_v}-{qt}")
+            vm = memory(vgb)
+            vl = l.copy()
+            vlic = v.get("variant_license")
+            if vlic and m["license"] and vlic != m["license"] and l["license_decision"] != "curated":
+                note = lic.edge.get("community_repackage_license_mismatch", {}).get("treatment_note")
+                vl = {**vl, "license_tier": "E", "license_use_cases": lic.use_cases["E"],
+                      "license_treatment_note": note, "license_decision": "rule"}
+            qb = float(v["quant_bits"]) if pd.notna(v["quant_bits"]) else None
+            if not qb:
+                continue
+            records.append({**base_rec, **{k: val for k, val in vl.items() if k != "license_url"},
+                            "id": f"{mid}::{vslug}", "variant_repo_id": v["variant_repo_id"],
+                            "variant_file": v["variant_file"] if pd.notna(v["variant_file"]) else None,
+                            "quant_method": qm_v, "native_low_bit": False, "quant_type": qt,
+                            "quant_bits": qb,
+                            "bits_per_weight": round(vb * 8 / params, 2) if params and vb else None,
+                            "format": vfmt, "disk_gb": round(vgb, 3) if vgb else None, "min_mem_gb": vm,
+                            "compute_fit": fit_for(area, vm, vfmt, qm_v),
+                            "evidence": {k: val for k, val in {
+                                "params_total": "PUBLISHED" if params else None,
+                                "params_active": ("ESTIMATED" if mm else "PUBLISHED") if act else None,
+                                "disk_gb": "PUBLISHED" if vgb else None,
+                                "min_mem_gb": "ESTIMATED" if vm else None,
+                                "context_length": "PUBLISHED" if kv.get("context_length") else None,
+                                "release_date": "PUBLISHED" if m["created_at"] else None,
+                                "license_tier": "PUBLISHED"}.items() if val},
+                            "is_variant": True, "variant_license": vlic, "variant_accessed": v["accessed"],
+                            "notes": None})
+
+    # de-duplicate ids (two repos can yield the same quant label; keep the first = most downloaded)
+    seen, uniq = set(), []
+    for r in records:
+        if r["id"] in seen:
+            continue
+        seen.add(r["id"])
+        uniq.append(r)
+    write_json(RAW / "records_base.json", uniq)
+    write_json(RAW / "dropped_models.json", dropped)
+    by_area: dict[str, int] = {}
+    for r in uniq:
+        if not r["is_variant"]:
+            by_area[r["area"]] = by_area.get(r["area"], 0) + 1
+    log(f"classify: {len(uniq)} records ({sum(by_area.values())} models: {by_area}); "
+        f"dropped {len(dropped)} models")
     return 0
 
 

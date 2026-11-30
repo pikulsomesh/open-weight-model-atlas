@@ -1,0 +1,3 @@
+Source: https://huggingface.co/k2-fsa/OmniVoice (README.md, license statement)
+
+Our code is released under the Apache 2.0 License. The pre-trained model is licensed under the CC-BY-NC due to constraints from its training data (e.g., Emilia).

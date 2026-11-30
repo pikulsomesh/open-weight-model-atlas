@@ -705,7 +705,7 @@ def draw_gap(ax, st, gaps, area_of):
     ax.set_xlabel("Best A/B model, % of best open model")
 
 
-SUB_SHORT = {"ocr_document": "OCR/doc.", "long_context": "long ctx.", "image_classification": "classif.",
+SUB_SHORT = {"ocr_document": "OCR/doc.", "classification_detection": "classif./det.", "long_context": "long ctx.", "image_classification": "classif.",
              "object_detection": "detection", "summarization": "summ.", "instruction_following": "instr."}
 
 

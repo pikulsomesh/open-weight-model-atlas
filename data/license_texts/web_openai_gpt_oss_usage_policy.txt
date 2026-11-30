@@ -1,0 +1,3 @@
+Source: https://huggingface.co/openai/gpt-oss-20b/resolve/main/USAGE_POLICY
+
+We aim for our tools to be used safely, responsibly, and democratically, while maximizing your control over how you use them. By using OpenAI gpt-oss-20b, you agree to comply with all applicable law.
