@@ -13,10 +13,13 @@ on:
         default: "0"
   push:
     branches: ["claude/**"]
+    # Only the text-arm measurement scripts trigger a full (~4 h) rerun; edits to the
+    # shared router code, the aggregator or the cross-modal arm do not.
     paths:
-      - "router/**"
-      - "bench/router/**"
-      - ".github/workflows/router-bench.yml"
+      - "bench/router/quality.py"
+      - "bench/router/route_eval.py"
+      - "bench/router/latency.py"
+      - "bench/router/prompts.jsonl"
 
 permissions:
   contents: read
@@ -96,6 +99,8 @@ jobs:
       - run: pip install --quiet pyyaml
       - uses: actions/download-artifact@v4
         with: {pattern: "router-*", path: results, merge-multiple: true}
-      - run: python -m bench.router.aggregate --results results && cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+      - run: |
+          python -m bench.router.aggregate --results results && cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "=== SUMMARY_JSON_BEGIN"; cat results/summary.json; echo "=== SUMMARY_JSON_END"
       - uses: actions/upload-artifact@v4
         with: {name: router-report, path: results/}

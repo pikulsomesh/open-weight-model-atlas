@@ -5,6 +5,7 @@ import argparse
 import json
 import math
 import random
+import re
 import statistics
 from pathlib import Path
 
@@ -133,6 +134,9 @@ def main():
             "generalist 1.5B (same size)": system(lambda t, i: cat["baselines"]["generalist_small"]),
             "generalist 7B (always loaded)": system(lambda t, i: cat["baselines"]["generalist_large"]),
         }
+        omni = cat["baselines"].get("generalist_omni")
+        if omni and all((omni, t) in correct for t in tasks):
+            systems["any-to-any generalist Omni-7B (always loaded)"] = system(lambda t, i: omni)
         for key in configs:
             dec = {d["id"]: d["sub_area"] for d in routing["decisions"]
                    if (d["backend"], d["mode"], d["setting"]) == key}
@@ -148,7 +152,8 @@ def main():
             lo, hi = wilson(sum(s), len(s))
             dlt = paired_boot(s, big) if s is not big else (0.0, 0.0, 0.0)
             md.append(f"| {name} | {sum(s)/len(s):.3f} ({lo:.3f}–{hi:.3f}) | {dlt[0]:+.3f} ({dlt[1]:+.3f} to {dlt[2]:+.3f}) |")
-            summary["systems"][name] = {"acc": sum(s) / len(s), "ci": [lo, hi], "delta_vs_7b": dlt}
+            sid = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
+            summary["systems"][name] = {"id": sid, "acc": sum(s) / len(s), "ci": [lo, hi], "delta_vs_7b": dlt, "n": len(s)}
         md.append("")
 
     # ---- latency
@@ -183,6 +188,48 @@ def main():
                    "max_rss_gb": max((r["model_rss_gb"] or 0) for r in rs)}
             summary["session"][strat] = row
             md.append(f"| {strat} | {f(row['first_token_med'])} ({f(row['first_token_p90'])}) | {f(row['total_med'])} ({f(row['total_p90'])}) | {f(row['max_rss_gb'])} |")
+        md.append("")
+
+    # ---- cross-modal arm
+    cm = {}
+    for p in sorted(R.glob("crossmodal_*.json")):
+        j = json.loads(p.read_text())
+        cm.setdefault(j["task"], {})[j["model"]] = j
+    if cm:
+        md += ["## Cross-modal arm: specialists vs any-to-any generalist", "",
+               "ASR = LibriSpeech test-clean, corpus WER (lower is better). DocVQA = validation, ANLS (higher is better). "
+               "95% CIs by bootstrap over items (2,000 resamples).", "",
+               "| Task | Model | Role | n | Metric (95% CI) | Δ vs generalist (95% paired CI) | Resident GB | Errors |",
+               "|---|---|---|---|---|---|---|---|"]
+        summary["crossmodal"] = {}
+        omni = cat["baselines"].get("generalist_omni")
+        rng = random.Random(0)
+        for task, models in sorted(cm.items()):
+            def stat(j, idx):
+                its = j["items"]
+                if j["metric"] == "wer":
+                    return sum(its[i]["edits"] for i in idx) / max(sum(its[i]["ref_words"] for i in idx), 1)
+                return sum(its[i]["score"] for i in idx) / len(idx)
+            g = models.get(omni)
+            for mname, j in sorted(models.items()):
+                n = len(j["items"])
+                boots, dboots = [], []
+                common = g is not None and len(g["items"]) == n and [a["id"] for a in g["items"]] == [a["id"] for a in j["items"]]
+                for _ in range(2000):
+                    idx = [rng.randrange(n) for _ in range(n)]
+                    boots.append(stat(j, idx))
+                    if common and mname != omni:
+                        dboots.append(stat(j, idx) - stat(g, idx))
+                boots.sort(); dboots.sort()
+                ci = (boots[int(.025 * len(boots))], boots[int(.975 * len(boots))])
+                d = None
+                if dboots:
+                    d = (j["value"] - g["value"], dboots[int(.025 * len(dboots))], dboots[int(.975 * len(dboots))])
+                role = cat["models"][mname].get("role", "")
+                md.append(f"| {task} | {mname} | {role} | {n} | {j['metric']} {j['value']:.3f} ({ci[0]:.3f}–{ci[1]:.3f}) | "
+                          f"{'n/a' if d is None else f'{d[0]:+.3f} ({d[1]:+.3f} to {d[2]:+.3f})'} | {f(j.get('rss_gb'))} | {j.get('errors', 0)} |")
+                summary["crossmodal"][f"{mname}/{task}"] = {"metric": j["metric"], "value": j["value"], "ci": ci, "n": n,
+                                                             "delta_vs_generalist": d, "rss_gb": j.get("rss_gb"), "role": role}
         md.append("")
 
     (R / "report.md").write_text("\n".join(md))

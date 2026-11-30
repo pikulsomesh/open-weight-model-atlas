@@ -20,26 +20,48 @@ import requests
 MODELS_DIR = Path(os.environ.get("ROUTER_MODELS_DIR", Path.home() / ".cache" / "atlas-router" / "models"))
 
 
-def resolve_gguf(gguf: dict, token: str | None = None) -> Path:
-    """Download the GGUF for a catalog entry (first repo that has a matching quant)."""
-    from huggingface_hub import HfApi, hf_hub_download
-
-    api = HfApi(token=token)
-    pat = re.compile(re.escape(gguf["quant"]), re.I)
+def _pick(api, repos, quants, want_mmproj: bool):
+    quants = [quants] if isinstance(quants, str) else list(quants)
     errors = []
-    for repo in gguf["repos"]:
+    for repo in repos:
         try:
-            files = sorted(f for f in api.list_repo_files(repo) if f.endswith(".gguf") and pat.search(f))
+            files = [f for f in api.list_repo_files(repo) if f.endswith(".gguf")]
         except Exception as e:  # repo missing or gated
             errors.append(f"{repo}: {e.__class__.__name__}")
             continue
-        if not files:
-            errors.append(f"{repo}: no {gguf['quant']} file")
+        if want_mmproj:
+            mm = sorted((f for f in files if "mmproj" in f.lower()),
+                        key=lambda f: (0 if re.search("f16", f, re.I) else 1 if re.search("q8", f, re.I) else 2, f))
+            if mm:
+                return repo, mm[:1]
+            errors.append(f"{repo}: no mmproj")
             continue
-        # Split GGUFs (-00001-of-0000N) must all be downloaded; llama.cpp loads part 1.
-        paths = [Path(hf_hub_download(repo, f, local_dir=MODELS_DIR / repo, token=token)) for f in files]
-        return paths[0]
+        for q in quants:
+            pat = re.compile(re.escape(q), re.I)
+            hit = sorted(f for f in files if pat.search(f) and "mmproj" not in f.lower())
+            if hit:
+                return repo, hit
+        errors.append(f"{repo}: none of {quants}")
     raise FileNotFoundError("; ".join(errors))
+
+
+def resolve_gguf(gguf: dict, token: str | None = None, mmproj: bool = False) -> Path:
+    """Download the GGUF (or its multimodal projector) for a catalog entry.
+
+    gguf: {repos: [...], quant: "q4_k_m" | [preferred, fallback...], mmproj: bool}
+    The first repo with a matching file wins. Split GGUFs (-00001-of-0000N) are all
+    downloaded; llama.cpp loads part 1.
+    """
+    from huggingface_hub import HfApi, hf_hub_download
+
+    repo, files = _pick(HfApi(token=token), gguf["repos"], gguf["quant"], mmproj)
+    paths = [Path(hf_hub_download(repo, f, local_dir=MODELS_DIR / repo, token=token)) for f in files]
+    return paths[0]
+
+
+def server_args(gguf: dict, token: str | None = None) -> list[str]:
+    """Extra llama-server args for a catalog entry (the projector for multimodal models)."""
+    return ["--mmproj", str(resolve_gguf(gguf, token, mmproj=True))] if gguf.get("mmproj") else []
 
 
 def find_server() -> str:

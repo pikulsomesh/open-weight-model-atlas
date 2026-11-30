@@ -47,6 +47,36 @@ models:
     gguf: {repos: [Qwen/Qwen2.5-7B-Instruct-GGUF, bartowski/Qwen2.5-7B-Instruct-GGUF], quant: q4_k_m}
     est_mem_gb: 8.4
 
+  # ---- cross-modal arm (llama.cpp multimodal, ggml-org pre-quantized GGUFs; mmproj = projector)
+  qwen25_omni_7b:
+    name: Qwen2.5-Omni-7B (any-to-any generalist; audio + image + text in)
+    role: generalist
+    params_b: 7.0
+    license_id: apache-2.0
+    gguf: {repos: [ggml-org/Qwen2.5-Omni-7B-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    est_mem_gb: 9.5
+  qwen3_asr_0p6b:
+    name: Qwen3-ASR-0.6B (speech recognition specialist)
+    role: specialist
+    params_b: 0.6
+    license_id: apache-2.0
+    gguf: {repos: [ggml-org/Qwen3-ASR-0.6B-GGUF], quant: [q4_k_m, q8_0, f16], mmproj: true}
+    est_mem_gb: 1.5
+  smolvlm2_2p2b:
+    name: SmolVLM2-2.2B-Instruct (small vision-language specialist)
+    role: specialist
+    params_b: 2.2
+    license_id: apache-2.0
+    gguf: {repos: [ggml-org/SmolVLM2-2.2B-Instruct-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    est_mem_gb: 3.0
+  internvl3_2b:
+    name: InternVL3-2B-Instruct (small vision-language specialist)
+    role: specialist
+    params_b: 2.1
+    license_id: UNVERIFIED
+    gguf: {repos: [ggml-org/InternVL3-2B-Instruct-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    est_mem_gb: 3.0
+
 # Small generative model used only as a router baseline (kept resident, grammar-constrained).
 routers:
   qwen25_0p5b_instruct:
@@ -62,8 +92,12 @@ routes:
   text.coding: [qwen25_coder_1p5b, qwen25_1p5b_instruct]
   text.chat: [qwen25_1p5b_instruct]
   text.summarization: [qwen25_1p5b_instruct]
+  speech.asr: [qwen3_asr_0p6b, qwen25_omni_7b]
+  vision.ocr_document: [internvl3_2b, smolvlm2_2p2b, qwen25_omni_7b]
+  vision.vqa: [internvl3_2b, smolvlm2_2p2b, qwen25_omni_7b]
 
 # Pilot baselines: "one model for everything".
 baselines:
   generalist_small: qwen25_1p5b_instruct
   generalist_large: qwen25_7b_instruct
+  generalist_omni: qwen25_omni_7b

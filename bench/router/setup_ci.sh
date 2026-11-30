@@ -3,7 +3,7 @@
 # Installs into the GitHub-hosted runner; logs versions for the results.
 set -euo pipefail
 python -m pip install --quiet --upgrade pip
-python -m pip install --quiet "huggingface_hub>=0.24" pyyaml psutil requests "datasets>=3"
+python -m pip install --quiet "huggingface_hub>=0.24" pyyaml psutil requests "datasets>=3" soundfile numpy
 for what in "$@"; do
   case "$what" in
     llama)
