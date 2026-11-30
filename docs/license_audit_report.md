@@ -47,7 +47,8 @@ Confidence: 58 high (license file read and quoted), 111 medium (decided from the
 | openai/clip-vit, openai/clip-vit-large-patch14 | No license on the Hub repos. The GitHub repo is MIT, but it does not say that this covers the weights. Expected A. |
 | sentence-transformers/multi-qa-mpnet, jhgan/ko-sroberta-multitask | No license tag, file or card statement. |
 | ai-coustics/quail-voice-focus | Runs only through the vendor SDK under a separate agreement. Is it open-weight at all? |
-| qwen/qwen2.5@72b, qwen/qwen2.5-vl@72b | Qwen License text not fetched yet. Expected B. |
+| bigscience/bloomz | BLOOM RAIL 1.0 text not fetched. Expected B\* (use-based restrictions). |
+| sentence-transformers/multi-qa-minilm-l6-cos-v1 | No license tag, file or card statement. Expected A. |
 
 ## Edge-case treatments (asterisk notes)
 
@@ -65,10 +66,10 @@ After the owner chose to focus the measured atlas on models of 4B parameters or 
 | Vision (VLM + classic) | 41 | 2 | 1 | 0 | 1 |
 | Retrieval | 45 | 1 | 0 | 3 | 3 |
 | Speech | 17 | 4 | 0 | 2 | 0 |
-| Image generation | 2 | 10 | 0 | 0 | 2 |
-| **All (155)** | **121** | **20** | **1** | **6** | **7** |
+| Image generation | 2 | 11 | 1 | 0 | 0 |
+| **All (155)** | **121** | **21** | **2** | **6** | **5** |
 
-Image generation stays the outlier at the edge too. Small image models are mostly SD 1.x and SDXL derivatives under OpenRAIL-M or RAIL++-M (B\*), or under the Stability Community License (B, US$1M revenue cap). New open questions: NoobAI-XL (FAIPL-1.0-SD), HunyuanDiT (Tencent Hunyuan Community License) and BLOOMZ (BLOOM RAIL 1.0). Their texts are queued in `tools/license_urls.yaml` for the next fetch. SDXL-Turbo's Hub tag (`sai-nc-community`) disagrees with its LICENSE.md, which is the Community License; the atlas follows the text.
+Image generation stays the outlier at the edge too. Small image models are mostly SD 1.x and SDXL derivatives under OpenRAIL-M or RAIL++-M (B\*), or under the Stability Community License (B, US$1M revenue cap). A third fetch resolved NoobAI-XL (Fair AI Public License 1.0-SD, copyleft with a network clause, C\*), HunyuanDiT (Tencent Hunyuan Community License: 100M MAU cap, output-use restriction, AUP; this version has no territory exclusion, B) and the Qwen2.5-72B license (100M MAU cap and "Built with Qwen", B). BLOOMZ (BLOOM RAIL 1.0) stays E because its text could not be fetched. SDXL-Turbo's Hub tag (`sai-nc-community`) disagrees with its LICENSE.md, which is the Community License; the atlas follows the text.
 
 ## Limitations
 

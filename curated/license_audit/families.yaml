@@ -2645,7 +2645,7 @@ families:
   edge_member: null
 - family: qwen/qwen2.5@72b
   area: text
-  license: LicenseRef-qwen-license-pending
+  license: LicenseRef-qwen
   repo_id_patterns:
   - Qwen/Qwen2.5-72B*
   repos_checked:
@@ -2711,7 +2711,7 @@ families:
   edge_member: null
 - family: qwen/qwen2.5-vl@72b
   area: vision
-  license: LicenseRef-qwen-license-pending
+  license: LicenseRef-qwen
   repo_id_patterns:
   - Qwen/Qwen2.5-VL-72B*
   repos_checked: []
@@ -2719,6 +2719,8 @@ families:
   gated_access: false
   last_checked: '2026-11-30'
   edge_member: null
+  confidence: medium
+  notes: Text verified for Qwen2.5-72B-Instruct; the VL 72B is assumed to use the same Qwen License Agreement. Re-check.
 - family: black-forest-labs/flux.2-klein@4b
   area: image_generation
   license: apache-2.0
@@ -2844,7 +2846,7 @@ families:
   edge_member: true
 - family: laxhar/noobai-xl-1.1
   area: image_generation
-  license: LicenseRef-text-pending
+  license: LicenseRef-faipl-1.0-sd
   repos_checked:
   - Laxhar/noobai-XL-1.1
   hf_license_tags:
@@ -2852,12 +2854,12 @@ families:
   downloads_30d: 600170
   selected_because: top 15 in area image_generation
   gated_access: false
-  source_url: https://huggingface.co/Laxhar/noobai-XL-1.1
+  source_url: https://freedevproject.org/faipl-1.0-sd/
   last_checked: '2026-11-30'
-  notes: 'Fair AI Public License 1.0-SD (inherited from Illustrious-XL) plus extra usage restrictions in the card. Text: https://freedevproject.org/faipl-1.0-sd/
-    (queued for the next fetch). Expected tier C or B (FAIPL requires derivatives to stay under FAIPL).'
+  notes: Fair AI Public License 1.0-SD inherited from Illustrious-XL, plus extra usage restrictions in the card.
   min_params_b: 2.567
   edge_member: true
+  confidence: medium
 - family: stabilityai/sdxl-turbo
   area: image_generation
   license: LicenseRef-stability-community
@@ -2954,7 +2956,7 @@ families:
   edge_member: true
 - family: tencent-hunyuan/hunyuandit-v1.1-diffusers-distilled
   area: image_generation
-  license: LicenseRef-text-pending
+  license: LicenseRef-tencent-hunyuan-community
   repos_checked:
   - Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled
   hf_license_tags:
@@ -2962,10 +2964,9 @@ families:
   downloads_30d: 198367
   selected_because: top 15 in area image_generation
   gated_access: false
-  source_url: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled
+  source_url: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt
   last_checked: '2026-11-30'
-  notes: Tencent Hunyuan Community License (https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt), queued
-    for the next fetch. Expected tier B with a territory exclusion; to be confirmed by quoting the text.
+  notes: License text from the parent repo Tencent-Hunyuan/HunyuanDiT (LICENSE.txt), as linked in the card.
   min_params_b: 1.517
   edge_member: true
 - family: sg161222/realistic-vision-v5.1-novae
