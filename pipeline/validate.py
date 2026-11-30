@@ -61,10 +61,16 @@ def check_taxonomy(r: Report) -> set[str]:
             for m in metrics:
                 if "higher_is_better" not in m:
                     r.err(f"taxonomy: {sid}/{m.get('id')} missing higher_is_better")
+            if sa.get("proxy_of") and metrics:
+                r.err(f"taxonomy: {sid} is a proxy but also defines metrics")
             if metrics:
                 total = sum(m.get("weight", 1.0) for m in metrics)
                 if abs(total - 1.0) > 1e-6:
                     r.err(f"taxonomy: {sid} metric weights sum to {total}, expected 1")
+    for area in tax["areas"]:
+        for sa in area["sub_areas"]:
+            if sa.get("proxy_of") and sa["proxy_of"] not in ids:
+                r.err(f"taxonomy: {sa['id']} proxy_of unknown sub-area {sa['proxy_of']}")
     return ids
 
 
@@ -84,8 +90,9 @@ def check_license_rules(r: Report) -> None:
             r.err(f"license_rules: no use-case defaults for tier {tier}")
 
 
-def check_compute_tiers(r: Report, schema: dict) -> None:
+def check_compute_tiers(r: Report, schema: dict) -> set[str]:
     ct = load_yaml("compute_tiers.yaml")
+    machines = {m["id"] for m in ct.get("reference_machines", [])}
     ids = [t["id"] for t in ct["tiers"]]
     schema_ids = schema["$defs"]["compute_tier_id"]["enum"]
     if sorted(ids) != sorted(schema_ids):
@@ -97,9 +104,17 @@ def check_compute_tiers(r: Report, schema: dict) -> None:
         if bw.get("status") == "UNVERIFIED":
             msg = f"compute_tiers: {t['id']} bandwidth is UNVERIFIED"
             r.err(msg) if STRICT_UNVERIFIED else r.warn(msg)
+        for m in t.get("reference_machines", []):
+            if m not in machines:
+                r.err(f"compute_tiers: {t['id']} lists unknown reference machine {m}")
+    for m in ct.get("reference_machines", []):
+        if m.get("tier") is not None and m["tier"] not in ids:
+            r.err(f"compute_tiers: machine {m['id']} has unknown tier {m['tier']}")
+    return machines
 
 
-def check_atlas(r: Report, path: Path, validator: Draft202012Validator, sub_areas: set[str]) -> None:
+def check_atlas(r: Report, path: Path, validator: Draft202012Validator, sub_areas: set[str],
+                machines: set[str]) -> None:
     data = json.loads(path.read_text())
     label = path.relative_to(ROOT)
     for e in validator.iter_errors(data):
@@ -127,9 +142,34 @@ def check_atlas(r: Report, path: Path, validator: Draft202012Validator, sub_area
         for ref in refs:
             if ref not in source_ids:
                 r.err(f"{label}: {rid} references missing source {ref}")
-        for tier in rec["speed"]:
+        for tier, sp in rec["speed"].items():
             if rec["compute_fit"].get(tier) == "no":
                 r.err(f"{label}: {rid} has speed for tier {tier} where it does not fit")
+            if sp.get("machine_id") and sp["machine_id"] not in machines:
+                r.err(f"{label}: {rid} speed on {tier} names unknown machine {sp['machine_id']}")
+    by_id = {rec["id"]: rec for rec in data["records"]}
+    seen_cells: set[tuple] = set()
+    for c in data["cells"]:
+        key = (c["sub_area"], c["model_id"], c["compute_tier"])
+        if key in seen_cells:
+            r.err(f"{label}: duplicate cell {key}")
+        seen_cells.add(key)
+        best = c["best_variant_id"]
+        if c["feasibility"] in ("no", "unknown"):
+            if best is not None:
+                r.err(f"{label}: cell {key} is {c['feasibility']} but names a variant")
+            continue
+        if best not in by_id:
+            r.err(f"{label}: cell {key} names missing record {best}")
+            continue
+        rec = by_id[best]
+        if rec["model_id"] != c["model_id"]:
+            r.err(f"{label}: cell {key} variant {best} belongs to another model")
+        if rec["compute_fit"].get(c["compute_tier"]) not in ("fits", "tight"):
+            r.err(f"{label}: cell {key} variant {best} does not fit the tier")
+    for ref in data["references"]:
+        if ref["sub_area"] not in sub_areas:
+            r.err(f"{label}: reference for unknown sub-area {ref['sub_area']}")
 
 
 def main() -> int:
@@ -140,10 +180,10 @@ def main() -> int:
 
     sub_areas = check_taxonomy(r)
     check_license_rules(r)
-    check_compute_tiers(r, schema)
-    check_atlas(r, FIXTURE, validator, sub_areas)
+    machines = check_compute_tiers(r, schema)
+    check_atlas(r, FIXTURE, validator, sub_areas, machines)
     if ATLAS.exists():
-        check_atlas(r, ATLAS, validator, sub_areas)
+        check_atlas(r, ATLAS, validator, sub_areas, machines)
     else:
         r.warn("site/data/atlas.json not built yet; validated fixture only")
 

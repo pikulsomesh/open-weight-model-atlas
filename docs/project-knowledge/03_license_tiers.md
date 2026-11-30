@@ -1,6 +1,6 @@
 # 03 · License tiers
 
-**Status:** DRAFT v0.1.0 (2026-11-30), not frozen. Machine-readable twin: [`config/license_rules.yaml`](../../config/license_rules.yaml).
+**Status:** v0.2.0, signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Machine-readable twin: [`config/license_rules.yaml`](../../config/license_rules.yaml).
 
 > **Not legal advice.** Tiers are a navigation aid for readers. They summarize our reading of a license's text and always link to the clause that drives the decision. Deployers must read the license themselves and consult counsel for their situation.
 
@@ -8,8 +8,8 @@
 
 | Tier | Name | One-line test | Typical licenses (examples, to be confirmed in the Phase 4 audit) |
 |---|---|---|---|
-| **A** | Permissive commercial | Commercial use, modification and redistribution allowed; only obligations are notice/attribution retention and (for Apache-2.0) patent/NOTICE terms. | MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0, CC-BY-4.0 |
-| **B** | Commercial with conditions | Commercial use allowed, but with at least one extra condition: user/MAU cap, naming or "built with" requirements, an acceptable-use policy, model-as-a-service restrictions, regional exclusions, or restrictions on using outputs to train other models. | OpenRAIL-M family (use-based restrictions); bespoke community licenses of major model families (e.g. Llama, Gemma) — UNVERIFIED until audited |
+| **A** | Permissive commercial | Commercial use, modification and redistribution allowed; only obligations are notice/attribution retention and (for Apache-2.0) patent/NOTICE terms. | MIT, Apache-2.0, BSD-2-Clause, BSD-3-Clause, CC0-1.0 |
+| **B** | Commercial with conditions | Commercial use allowed, but with at least one extra condition: user/MAU cap, naming or "built with" requirements, an acceptable-use policy, model-as-a-service restrictions, regional exclusions, or restrictions on using outputs to train other models. | CC-BY-4.0\* (strict policy); OpenRAIL-M family (use-based restrictions); bespoke community licenses of major model families (e.g. Llama, Gemma) — UNVERIFIED until audited |
 | **C** | Copyleft | Commercial use allowed, but derivatives (weights, and possibly software or services that incorporate them) must be released under the same license. | GPL-3.0, AGPL-3.0, CC-BY-SA-4.0 |
 | **D** | Research / non-commercial | Commercial use prohibited, or use limited to research/evaluation. | CC-BY-NC-4.0, CC-BY-NC-SA-4.0, bespoke research licenses |
 | **E** | Unclear / needs review | License missing, contradictory, ambiguous, or bespoke and not yet audited. | HF tag `other` or `unknown`; card says one license and repo files another |
@@ -22,11 +22,23 @@ Apply in order. The first rule that fires sets the tier. The clause that fires i
 2. **Non-commercial?** Does any clause prohibit commercial use or limit use to research/evaluation/personal use? If **yes** → **D** (also add condition `non_commercial`). D outranks C: a non-commercial share-alike license is D.
 3. **Copyleft?** Must derivatives of the weights (fine-tunes, merges, quantizations) be released under the same terms, or must source/weights be offered to network users? If **yes** → **C** (condition `copyleft_scope`, with the scope quoted: weights only, weights + code, network use).
 4. **Extra conditions?** Does any of these apply: MAU or revenue cap (`mau_cap`); naming/branding/"built with" requirement beyond notice retention (`naming_restriction`); acceptable-use or use-based restrictions (`aup`); hosting/MaaS restriction (`maas_restriction`); territory exclusion (`region_exclusion`); restrictions on using outputs, e.g. to train other models (`output_use_restriction`)? If **yes** → **B**.
-5. **Permissive.** Otherwise → **A**. Plain notice/attribution retention (MIT, Apache-2.0, CC-BY) stays A and is recorded as condition `attribution` for information only.
+5. **Permissive.** Otherwise → **A**. Plain notice/attribution retention (MIT, Apache-2.0) stays A and is recorded as condition `attribution` for information only.
 
 **Ambiguity rule:** if any step cannot be answered from the text with confidence, stop and assign **E**, recording the open question. E is a work queue, not a verdict.
 
-**Inheritance rule:** a quantized repackage or fine-tune inherits the most restrictive license in its lineage unless its own license text says otherwise and that is permissible under the parent license. If the repackager's tag disagrees with the parent's license, the record is E until audited.
+**Inheritance rule:** a quantized repackage or fine-tune inherits the most restrictive license in its lineage unless its own license text says otherwise and that is permissible under the parent license. If the repackager's tag disagrees with the parent's license, the record is E until audited (strict policy, below).
+
+## Strict policy for edge cases (marked \* on the site)
+
+Owner decision, 2026-11-30: where a case is debatable, the atlas takes the **more conservative tier** and says so. Every such record carries a `license_treatment_note`, and the site shows an asterisk next to the tier: "\* how the atlas treats this". This is a statement of our method, not a legal reading.
+
+| Edge case | Atlas treatment |
+|---|---|
+| CC-BY-4.0 on weights | **B\*** — Creative Commons licenses were not written for model weights or software, so the atlas classifies them conservatively. |
+| OpenRAIL-style use restrictions | **B\*** (`aup`) — restrictions travel to downstream users, but commercial use is allowed. |
+| Output-use restrictions (e.g. no training other models on outputs) | at least **B\*** (`output_use_restriction`). |
+| Community quant whose license tag differs from the original | **E\*** until reviewed; no automatic inheritance. |
+| Gated download (accept terms / share contact info) | No tier change; flagged with `gated_access: true`. |
 
 ## Questions a deployer must answer, per tier
 
@@ -62,14 +74,7 @@ Verdicts per use case: `allowed`, `conditional` (allowed if the listed condition
 
 Notes: C defaults are `conditional` because obligations attach on distribution (and for AGPL-style text, on network use). D `internal_tool` is shown as prohibited on the site because commercial internal use is the common case; the drawer explains the research exception.
 
-## Open questions for sign-off
-
-1. **CC-BY-4.0 in A.** Attribution-only, but CC licenses were not written for software/weights. Keep in A?
-2. **OpenRAIL-M in B.** Use-based restrictions are AUP-like and pass downstream; treating as B (not C) is a judgment call.
-3. **Gated access.** Some repos require accepting terms or sharing contact info to download. Not a license condition per se; add a separate `gated` flag?
-4. **Output-use restrictions** (no training competitors on outputs) push otherwise-permissive licenses to B. Confirm.
-5. **Inheritance** for community quants with a wrong license tag: E until audited (strict) vs inherit parent tier automatically (convenient).
-
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft.
+- 2026-11-30 · v0.2.0 · Owner sign-off: strict policy with asterisk notes; CC-BY-4.0 moved A → B\*; `gated_access` flag added.

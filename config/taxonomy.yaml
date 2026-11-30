@@ -1,5 +1,6 @@
 # Open-Weight Model Atlas: task taxonomy (machine-readable twin of
-# docs/project-knowledge/01_taxonomy.md). DRAFT, not frozen.
+# docs/project-knowledge/01_taxonomy.md). Signed off 2026-11-30 (v0.2.0); changes go
+# through the changelog in 01_taxonomy.md.
 #
 # Conventions
 #   scope:             v1 = in the first release; v1.1 = defined now, populated later.
@@ -15,8 +16,8 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.1.0
-status: draft
+version: 0.2.0
+status: signed_off
 
 areas:
   - id: text
@@ -78,7 +79,8 @@ areas:
         primary_metrics: []
         sources: []
         benchmark_gap: true
-        notes: No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Proposal - show this sub-area as a filter that inherits text.chat scores with a visible "proxy" badge, and say so in the paper. See open questions.
+        proxy_of: text.chat
+        notes: No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Decision 2026-11-30 - in v1 as a filter that inherits text.chat scores with a visible "proxy" badge; the paper says so.
 
       - id: text.long_context
         name: Long context
@@ -99,7 +101,7 @@ areas:
         name: Small / edge text models
         scope: v1
         definition: A size-bounded view of text.chat for on-device use.
-        inclusion_rule: text.chat records with params_total <= 4e9 (threshold is a proposal, see open questions).
+        inclusion_rule: text.chat records with params_total <= 4e9 (signed off 2026-11-30).
         hf_pipeline_tags: [text-generation]
         primary_metrics:
           - {id: lmarena_text, name: LMArena text arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
@@ -223,7 +225,7 @@ areas:
         sources:
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: false
-        notes: Outside the stated v1 scope (text, speech, image gen, VLM, embeddings). Classification and detection may need to be split.
+        notes: v1.1 (decision 2026-11-30); outside the v1 scope. Classification and detection may need to be split.
 
       - id: vision.segmentation
         name: Segmentation
@@ -357,7 +359,7 @@ areas:
         sources:
           - {name: MTEB reranking tasks, url: "https://github.com/embeddings-benchmark/results", status: UNVERIFIED}
         benchmark_gap: false
-        notes: In v1 only if MTEB coverage of open rerankers is adequate; otherwise move to v1.1. text-classification is noisy and needs an allowlist.
+        notes: In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers.
 
   - id: audio
     name: Audio (non-speech)
