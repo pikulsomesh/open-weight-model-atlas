@@ -9,7 +9,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 ## Scope
 
 - **v1** (first release): text, speech, image generation, vision-language models (VQA, visual reasoning, OCR/document), embeddings and rerankers.
-- **v1.1** (defined now so the schema is stable, populated later): video, music/audio, classical vision (classification, detection, segmentation), multimodal generalists.
+- **v1.1** (defined now so the schema is stable, populated later): video, music/audio, multimodal generalists. (Classic vision moved to v1 on 2026-11-30.)
 
 ## Rules
 
@@ -51,8 +51,8 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | **Vision-language models (general VQA)**<br>`vision.vqa` | v1 | Answering open or multiple-choice questions about images. *Include:* Models taking image + text input and producing text. | `image-text-to-text`, `visual-question-answering` | MMMU (val) accuracy (↑)<br>OpenVLM Leaderboard average (↑) | [MMMU](https://mmmu-benchmark.github.io/)<br>[OpenCompass OpenVLM Leaderboard](https://huggingface.co/spaces/opencompass/open_vlm_leaderboard) | no |
 | **Visual reasoning**<br>`vision.reasoning` | v1 | Mathematical and diagrammatic reasoning over images. *Include:* Same models as vision.vqa with a published result. | `image-text-to-text` | MathVista (testmini) accuracy (↑) | [MathVista](https://mathvista.github.io/) | no |
 | **OCR and document understanding**<br>`vision.ocr_document` | v1 | Reading text in images and answering questions about documents, charts and forms. *Include:* VLMs and dedicated OCR/document models with a published result. | `image-text-to-text`, `image-to-text`, `document-question-answering` | OCRBench score (↑)<br>DocVQA (test) ANLS (↑) | [OCRBench](https://github.com/Yuliang-Liu/MultimodalOCR)<br>[DocVQA](https://www.docvqa.org/) | no |
-| **Image classification and object detection**<br>`vision.classification_detection` | v1.1 | Assigning labels to images or localizing objects with boxes. *Include:* Models tagged image-classification, object-detection or zero-shot-object-detection. | `image-classification`, `object-detection`, `zero-shot-object-detection` | ImageNet-1k top-1 accuracy (↑)<br>COCO box mAP (↑) | Model cards / papers (PUBLISHED) | no |
-| **Segmentation**<br>`vision.segmentation` | v1.1 | Pixel-level masks (semantic, instance, promptable). *Include:* Models tagged image-segmentation or mask-generation. | `image-segmentation`, `mask-generation` | ADE20K mIoU (↑) | Model cards / papers (PUBLISHED) | **YES** |
+| **Image classification and object detection**<br>`vision.classification_detection` | v1 | Assigning labels to images or localizing objects with boxes. *Include:* Models tagged image-classification, object-detection or zero-shot-object-detection. | `image-classification`, `object-detection`, `zero-shot-object-detection` | ImageNet-1k top-1 accuracy (↑)<br>COCO box mAP (↑) | Model cards / papers (PUBLISHED) | no |
+| **Segmentation**<br>`vision.segmentation` | v1 | Pixel-level masks (semantic, instance, promptable). *Include:* Models tagged image-segmentation or mask-generation. | `image-segmentation`, `mask-generation` | ADE20K mIoU (↑) | Model cards / papers (PUBLISHED) | **YES** |
 
 ### Image generation (`image_generation`, scope v1)
 
@@ -99,7 +99,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | `speech.s2s` | No credible maintained benchmark identified. | List models, unscored. |
 | `speech.voice_cloning` | Only self-reported numbers under differing protocols. | Show PUBLISHED numbers with protocol noted; no normalized score unless protocols match. |
 | `imagegen.editing` | Few open models on arenas; objective benchmarks are young. | Arena score where present; revisit in Phase 3. |
-| `vision.segmentation` (v1.1) | Promptable segmenters not comparable on ADE20K. | Revisit in v1.1. |
+| `vision.segmentation` (v1) | Promptable segmenters not comparable on ADE20K. | Revisit in v1.1. |
 | `multimodal.generalist` (v1.1) | No single benchmark. | No own score; scored in each component sub-area. |
 | `audio.music_gen` (v1.1) | No maintained leaderboard; FAD self-reported with different embeddings. | Revisit in v1.1. |
 
@@ -109,10 +109,11 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 2. **Rerankers:** in v1.
 3. **Summarization:** in v1 as a proxy of `text.chat` with a visible badge.
 4. **Chat metrics:** arena score + IFEval.
-5. **Classic vision** (classification, detection, segmentation): v1.1.
+5. **Classic vision** (classification, detection, segmentation): v1 (changed from v1.1 on 2026-11-30, see changelog).
 6. **ASR:** English-only in v1 (single source: Open ASR Leaderboard).
 
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off: small/edge ≤4B, rerankers v1, summarization proxy (`proxy_of` added to YAML), classic vision v1.1.
+- 2026-11-30 · v0.2.1 · Owner decision: the ICML snapshot covers all modalities, so classic vision (`vision.classification_detection`, `vision.segmentation`) moves to v1. ImageNet top-1 is normalized from timm's uniform results file.

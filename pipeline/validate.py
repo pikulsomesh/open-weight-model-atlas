@@ -172,7 +172,26 @@ def check_atlas(r: Report, path: Path, validator: Draft202012Validator, sub_area
             r.err(f"{label}: reference for unknown sub-area {ref['sub_area']}")
 
 
+def check_coverage(r: Report, path: Path, strict: bool) -> None:
+    """Plan's Phase 3 'done when': >= 200 text models, >= 20 per other v1 area."""
+    data = json.loads(path.read_text())
+    tgt = yaml.safe_load((CONFIG / "pipeline.yaml").read_text())["coverage_targets"]
+    tax = load_yaml("taxonomy.yaml")
+    v1_areas = {a["id"] for a in tax["areas"] if a["scope"] == "v1"}
+    counts: dict[str, int] = {}
+    for rec in data["records"]:
+        if rec["variant_repo_id"] == rec["model_id"]:
+            counts[rec["area"]] = counts.get(rec["area"], 0) + 1
+    for area in sorted(v1_areas):
+        need = tgt["text_models"] if area == "text" else tgt["per_other_area_models"]
+        have = counts.get(area, 0)
+        if have < need:
+            msg = f"coverage: {area} has {have} models, target {need}"
+            r.err(msg) if strict else r.warn(msg)
+
+
 def main() -> int:
+    strict_cov = "--strict-coverage" in sys.argv
     r = Report()
     schema = json.loads(SCHEMA_PATH.read_text())
     Draft202012Validator.check_schema(schema)
@@ -184,6 +203,7 @@ def main() -> int:
     check_atlas(r, FIXTURE, validator, sub_areas, machines)
     if ATLAS.exists():
         check_atlas(r, ATLAS, validator, sub_areas, machines)
+        check_coverage(r, ATLAS, strict_cov)
     else:
         r.warn("site/data/atlas.json not built yet; validated fixture only")
 

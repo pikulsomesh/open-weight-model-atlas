@@ -1,0 +1,49 @@
+# Pipeline modelling knobs (Phase 3). Every number here is an ASSUMPTION that feeds
+# ESTIMATED fields only (min_mem_gb, compute_fit). They need owner sign-off and are
+# reported in the paper's methodology. Values in config/compute_tiers.yaml win whenever
+# they are set there (e.g. a tier's usable_mem_gb.value).
+
+version: 0.1.0
+status: draft
+
+memory_model:
+  # min_mem_gb = weights_gb + kv_cache_gb(4096 tokens) + overhead_gb   (text, VLM)
+  kv_context_tokens: 4096
+  kv_bytes_per_elem: 2            # fp16 KV cache (llama.cpp / vLLM default)
+  overhead_gb:
+    text: 0.5                      # runtime buffers, compute graph
+    vision: 0.8                    # + vision encoder activations
+    speech: 0.3                    # 30 s chunk
+    image_generation: 1.5          # 1024x1024 latents + VAE decode activations
+    retrieval: 0.3                 # 512-token batch-1 activations
+  # When config.json is missing or has no layer/head counts, KV is unknown and
+  # min_mem_gb is null -> compute_fit "unknown". We do not guess.
+
+fit_fallback:
+  status: ASSUMPTION
+  note: >
+    Used only while compute_tiers.yaml has usable_mem_gb.value: null. usable = memory_gb
+    minus a reserve (CPU, discrete GPU) or times a share (Apple unified memory: the
+    default GPU working-set cap on macOS is below total RAM; share UNVERIFIED).
+  by_class:
+    cpu: {reserve_gb: 4.0}
+    apple: {share: 0.67}
+    gpu: {reserve_gb: 0.75}
+    gpu_node: {reserve_gb: 16.0}
+
+# Which weight formats can run on which tier class (v1; offload ignored).
+format_support:
+  cpu: [safetensors, gguf, onnx, pytorch_bin]
+  apple: [safetensors, gguf, mlx, pytorch_bin]
+  gpu: [safetensors, gguf, pytorch_bin, onnx]
+  gpu_node: [safetensors, pytorch_bin]
+# quant methods that need a CUDA GPU kernel
+gpu_only_quant: [awq, gptq, exl2, fp8, bnb]
+
+matching:
+  auto_accept: 0.85     # >= : used without review
+  review_min: 0.40      # [review_min, auto_accept) -> curated/match_review.csv
+
+coverage_targets:       # plan's Phase 3 "done when"
+  text_models: 200
+  per_other_area_models: 20

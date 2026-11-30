@@ -1,0 +1,197 @@
+# Speed benchmarks on GitHub-hosted runners only (public repo: never self-hosted).
+# Protocol: docs/project-knowledge/06_speed_protocol.md
+#
+# Triggers: manual (workflow_dispatch), monthly schedule, and pushes to claude/** branches
+# whose head commit message contains "[bench ...]" (used to test harness changes before
+# merge; forks cannot push here, and there is deliberately no pull_request trigger).
+# Results: one CSV per job -> merged CSV artifact. Manual and scheduled runs on main
+# also open a PR adding bench/results/<date>_run<id>.csv for review.
+name: bench-cpu
+
+on:
+  workflow_dispatch:
+    inputs:
+      models: {description: 'Model ids from bench/models.yaml, comma-separated, or "all"', default: all}
+      runners: {description: 'linux-x64,linux-arm64,macos-arm64 or "all"', default: all}
+      tasks: {description: 'Any of llm,embed,ternary,asr,tts', default: 'llm,embed,ternary,asr,tts'}
+      llama_ref: {description: 'llama.cpp git ref (default: current master, pinned to its commit for the run)', default: master}
+  schedule:
+    - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
+  push:
+    branches: ['claude/**']
+    paths: ['bench/**', '.github/workflows/bench-cpu.yml']
+
+permissions:
+  contents: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
+    runs-on: ubuntu-24.04
+    outputs:
+      llm: ${{ steps.m.outputs.llm }}
+      ternary: ${{ steps.m.outputs.ternary }}
+      asr: ${{ steps.m.outputs.asr }}
+      tts: ${{ steps.m.outputs.tts }}
+      has_llm: ${{ steps.m.outputs.has_llm }}
+      has_ternary: ${{ steps.m.outputs.has_ternary }}
+      has_asr: ${{ steps.m.outputs.has_asr }}
+      has_tts: ${{ steps.m.outputs.has_tts }}
+      llama_sha: ${{ steps.refs.outputs.llama_sha }}
+      whisper_sha: ${{ steps.refs.outputs.whisper_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyyaml
+      - id: m
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
+            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'llm,embed,ternary,asr,tts' }}" \
+            --commit-message "$COMMIT_MSG"
+      - id: refs
+        run: |
+          # Pin one backend commit for every job in this run.
+          echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp "${{ inputs.llama_ref || 'master' }}" | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+          echo "whisper_sha=$(git ls-remote https://github.com/ggml-org/whisper.cpp master | cut -f1)" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT" | grep sha
+
+  llm:
+    needs: plan
+    if: needs.plan.outputs.has_llm == 'true'
+    name: llm ${{ matrix.model }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.llm) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+          SKIP_METAL: ${{ matrix.runner == 'macos-arm64' && '0' || '1' }}
+        run: |
+          MAXGB=0; [ "${{ matrix.runner }}" = macos-arm64 ] && MAXGB=4.5
+          bash bench/run_llm.sh --model "${{ matrix.model }}" --machine-id "${{ matrix.machine_id }}" \
+            --measured-by project --max-file-gb "$MAXGB" --out "out/llm_${{ matrix.model }}_${{ matrix.runner }}.csv"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-llm-${{ matrix.model }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
+  ternary:
+    needs: plan
+    if: needs.plan.outputs.has_ternary == 'true'
+    name: ternary ${{ matrix.model }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.ternary) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.11'}   # bitnet.cpp's requirements pin older wheels
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+        run: |
+          bash bench/run_ternary.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
+            --out "out/ternary_${{ matrix.runner }}.csv"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-ternary-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
+  asr:
+    needs: plan
+    if: needs.plan.outputs.has_asr == 'true'
+    name: asr (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.asr) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          WHISPER_REF: ${{ needs.plan.outputs.whisper_sha }}
+        run: |
+          bash bench/run_asr.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
+            --out "out/asr_${{ matrix.runner }}.csv"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-asr-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
+  tts:
+    needs: plan
+    if: needs.plan.outputs.has_tts == 'true'
+    name: tts (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.tts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        run: |
+          bash bench/run_tts.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
+            --no-bandwidth --out "out/tts_${{ matrix.runner }}.csv"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-tts-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
+  collect:
+    needs: [plan, llm, ternary, asr, tts]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'bench-*', path: parts/}
+      - name: Merge
+        id: merge
+        run: |
+          pip install -q pyyaml
+          F="bench/results/$(date -u +%F)_run${{ github.run_id }}.csv"
+          python3 bench/merge_results.py parts "$F" summary.md
+          cat summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo "file=$F" >> "$GITHUB_OUTPUT"
+          # Plain-text copy in the log, so results survive even if artifacts expire.
+          echo "=== ATLAS_CSV_BEGIN ==="; cat "$F"; echo "=== ATLAS_CSV_END ==="
+      - uses: actions/upload-artifact@v4
+        with: {name: 'results-merged', path: '${{ steps.merge.outputs.file }}'}
+      - name: Open results PR
+        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          B="bench/results-run${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$B"
+          git add "${{ steps.merge.outputs.file }}"
+          git commit -m "Add speed results from bench-cpu run ${{ github.run_id }}"
+          git push origin "$B"
+          gh pr create --base main --head "$B" --title "Speed results: run ${{ github.run_id }}" \
+            --body-file summary.md \
+          || echo "::warning::Could not open the PR (enable 'Allow GitHub Actions to create and approve pull requests' in Settings > Actions). Branch $B is pushed."
