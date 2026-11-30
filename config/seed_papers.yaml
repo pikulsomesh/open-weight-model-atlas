@@ -1,0 +1,46 @@
+# Seed papers for the one-hop citation expansion in pipeline/ingest_openalex.py.
+# For each seed the script resolves the record on OpenAlex (by DOI, else arXiv
+# DOI 10.48550/arXiv.<id>, else title search), then pulls works that cite it
+# (citers) and works it cites (references), both filtered to from_year.
+#
+# `title` is what we expect; the script writes the title OpenAlex actually
+# returned to raw/seed_resolution.csv so a wrong id is caught, not trusted.
+# status: UNVERIFIED until a run resolves it; the resolution file is the record.
+version: 0.1.0
+expand:
+  citers_per_seed: 60        # top-N citing works by cited_by_count
+  references: true           # also pull the seed's own reference list
+seeds:
+  # --- quantization methods and evaluations
+  - {arxiv: "2210.17323", title: "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"}
+  - {arxiv: "2306.00978", title: "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"}
+  - {arxiv: "2208.07339", title: "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"}
+  - {arxiv: "2211.10438", title: "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models"}
+  - {arxiv: "2305.14314", title: "QLoRA: Efficient Finetuning of Quantized LLMs"}
+  - {arxiv: "2401.06118", title: "Extreme Compression of Large Language Models via Additive Quantization"}
+  - {arxiv: "2402.04396", title: "QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks"}
+  - {arxiv: "2310.11453", title: "BitNet: Scaling 1-bit Transformers for Large Language Models"}
+  - {arxiv: "2402.17764", title: "The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits"}
+  - {arxiv: "2404.14047", title: "How Good Are Low-bit Quantized LLaMA3 Models? An Empirical Study"}
+  - {arxiv: "2402.18158", title: "Evaluating Quantized Large Language Models"}
+  - {arxiv: "2402.16775", title: "A Comprehensive Evaluation of Quantization Strategies for Large Language Models"}
+  # --- leaderboards and benchmark methodology
+  - {arxiv: "2211.09110", title: "Holistic Evaluation of Language Models"}
+  - {arxiv: "2403.04132", title: "Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference"}
+  - {arxiv: "2406.19314", title: "LiveBench: A Challenging, Contamination-Free LLM Benchmark"}
+  - {arxiv: "2311.07911", title: "Instruction-Following Evaluation for Large Language Models"}
+  - {arxiv: "2510.06961", title: "Open ASR Leaderboard"}
+  # --- embeddings, other modalities
+  - {arxiv: "2210.07316", title: "MTEB: Massive Text Embedding Benchmark"}
+  - {arxiv: "2502.13595", title: "MMTEB: Massive Multilingual Text Embedding Benchmark"}
+  - {arxiv: "2310.11513", title: "GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment"}
+  # --- licensing, openness, documentation
+  - {arxiv: "1810.03993", title: "Model Cards for Model Reporting"}
+  - {arxiv: "1803.09010", title: "Datasheets for Datasets"}
+  - {arxiv: "2011.03116", title: "Behavioral Use Licensing for Responsible AI"}
+  - {arxiv: "2403.13784", title: "The Model Openness Framework"}
+  # --- closest GGUF / on-device studies (added after the first sweep; 2505.15030 was missed)
+  - {arxiv: "2601.14277", title: "Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct"}
+  - {arxiv: "2505.15030", title: "A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources"}
+  # --- inference performance
+  - {arxiv: "1911.02549", title: "MLPerf Inference Benchmark"}
