@@ -16,7 +16,7 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.2.0
+version: 0.2.1
 status: signed_off
 
 areas:
@@ -215,7 +215,7 @@ areas:
 
       - id: vision.classification_detection
         name: Image classification and object detection
-        scope: v1.1
+        scope: v1
         definition: Assigning labels to images or localizing objects with boxes.
         inclusion_rule: Models tagged image-classification, object-detection or zero-shot-object-detection.
         hf_pipeline_tags: [image-classification, object-detection, zero-shot-object-detection]
@@ -223,13 +223,14 @@ areas:
           - {id: imagenet_top1, name: ImageNet-1k top-1 accuracy, kind: accuracy, higher_is_better: true, weight: 0.5}
           - {id: coco_box_map, name: COCO box mAP, kind: map, higher_is_better: true, weight: 0.5}
         sources:
+          - {name: timm ImageNet results (results-imagenet.csv), url: "https://github.com/huggingface/pytorch-image-models/tree/main/results", status: VERIFIED}
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: false
-        notes: v1.1 (decision 2026-11-30); outside the v1 scope. Classification and detection may need to be split.
+        notes: Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.
 
       - id: vision.segmentation
         name: Segmentation
-        scope: v1.1
+        scope: v1
         definition: Pixel-level masks (semantic, instance, promptable).
         inclusion_rule: Models tagged image-segmentation or mask-generation.
         hf_pipeline_tags: [image-segmentation, mask-generation]
@@ -238,7 +239,7 @@ areas:
         sources:
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: true
-        notes: Promptable segmenters are not comparable on ADE20K; partial gap.
+        notes: Moved to v1 (owner decision 2026-11-30). Promptable segmenters are not comparable on ADE20K; partial gap, so most records are listed with self-reported or no scores.
 
   - id: image_generation
     name: Image generation
