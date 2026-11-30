@@ -137,12 +137,14 @@
     const overall = ref.find((r) => r.frontier === "overall");
     const commercial = ref.find((r) => r.frontier === "commercial");
     const edgeRef = ref.find((r) => r.frontier === "edge");
+    st.refScope = overall?.reference_scope || "open_sota";
     $("sub-info").innerHTML = `<h2>${esc(sm.name)} <span class="muted small">${esc(sm.area.name)}</span>
         ${sm.proxy_of ? `<span class="badge warn" title="Scores inherited from ${esc(sm.proxy_of)}">proxy scores</span>` : ""}
         ${sm.benchmark_gap ? '<span class="badge warn" title="No maintained open benchmark covers this task well">benchmark gap</span>' : ""}</h2>
       <p>${esc(sm.definition || "")}</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
-      ${overall ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best with a commercial-friendly license (tier A or B): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
+      ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
+      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best with a commercial-friendly license (tier A or B): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
       ${edgeRef ? `<p class="small">Best model at or under 4B parameters: <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
@@ -192,7 +194,7 @@
     $("matrix").innerHTML = head + "<tbody>" + body + "</tbody>";
     $("more").hidden = models.length <= st.limit;
     $("more").textContent = `Show more (${models.length - shown.length} left)`;
-    $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best open model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
+    $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
   }
 
   function cellHtml(c, i) {
@@ -225,7 +227,7 @@
         <div><h3>Fit</h3><p>${esc(c.quant_label)} · ${esc(c.feasibility)} · disk ${esc(r.disk_gb)} GB · needs about ${esc(r.min_mem_gb)} GB memory ${ev(r.evidence?.min_mem_gb)}</p>
           ${c.alternatives?.length ? `<p class="small">Other variants that fit: ${c.alternatives.map((a) => `<code>${esc(a.split("::")[1])}</code>`).join(", ")}</p>` : ""}
           ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.run.command)}</pre>` : ""}` : ""}</div>
-        <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best open model` : "No score"} ${ev(ns?.evidence_level)}
+        <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : "No score"} ${ev(ns?.evidence_level)}
           ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}</p>
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercial-friendly model.</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}
