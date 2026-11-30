@@ -23,4 +23,6 @@ Model Cards for Model Reporting,1810.03993,,id:https://doi.org/10.48550/arXiv.18
 Datasheets for Datasets,1803.09010,,id:https://doi.org/10.48550/arXiv.1803.09010,W2795038878,Datasheets for datasets,1.00,60,0
 Behavioral Use Licensing for Responsible AI,2011.03116,,id:https://doi.org/10.48550/arXiv.2011.03116,W3101447603,Behavioral Use Licensing for Responsible AI,1.00,60,0
 The Model Openness Framework,2403.13784,,id:https://doi.org/10.48550/arXiv.2403.13784,W4393063870,"The Model Openness Framework: Promoting Completeness and Openness for Reproducibility, Transparency, and Usability in Artificial Intelligence",0.34,60,29
+Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct,2601.14277,,id:https://doi.org/10.48550/arXiv.2601.14277,W7125417717,Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct,1.00,22,18
+"A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources",2505.15030,,id:https://doi.org/10.48550/arXiv.2505.15030,W4416445255,"A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources",1.00,10,13
 MLPerf Inference Benchmark,1911.02549,,id:https://doi.org/10.48550/arXiv.1911.02549,W3043571714,MLPerf Inference Benchmark,1.00,60,0
