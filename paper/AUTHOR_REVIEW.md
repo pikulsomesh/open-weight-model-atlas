@@ -10,14 +10,14 @@ Work top to bottom. When a marker is done, delete it from the `.tex` file and re
 |---|---|---|
 | `AUTHOR-REWRITE` | 6 | Rewrite in your own words. These carry the paper's voice. |
 | `AUTHOR-DECIDE` | 6 | A framing choice with two options. Pick one, delete the comment. |
-| `AUTHOR-VERIFY` | 6 | Check against the named source before submission. |
+| `AUTHOR-VERIFY` | 9 | Check against the named source before submission. |
 | `AUTHOR-STORY` | 3 | Add your first-hand reasoning: why you did it this way. |
 | `PENDING` | 12 | Result not in yet; fill in once the snapshot is frozen. |
-| `TODO` | 15 | Missing content. |
+| `TODO` | 16 | Missing content. |
 
 ## AUTHOR-REWRITE
 
-- [ ] `paper/main.tex:58`: title, running title and keywords. Read them aloud; they should sound like you.
+- [ ] `paper/main.tex:59`: title, running title and keywords. Read them aloud; they should sound like you.
 - [ ] `paper/sections/00_abstract.tex:1`: rewrite the whole abstract in your own words once the v0.9 numbers are in. Keep the order: problem, artifact, what each record holds, findings with numbers, release.
 - [ ] `paper/sections/01_introduction.tex:4`: the opening paragraph sets the voice of the paper. Replace it with your own framing.
 - [ ] `paper/sections/01_introduction.tex:12`: the contribution list is what reviewers quote back. Make each item one claim you would defend in a rebuttal.
@@ -26,12 +26,12 @@ Work top to bottom. When a marker is done, delete it from the `.tex` file and re
 
 ## AUTHOR-DECIDE
 
-- [ ] `paper/main.tex:59`: title framing. Option A (current): a question the reader has ("How much ... fits on your hardware?"), then what the resource is. Option B: name-first and literal, e.g. "An Atlas of Open-Weight Models: Quality, License and Quantization per Compute Tier". A is more memorable and states the main finding's question; B is safer for a reviewer scanning for "what is the artifact".
+- [ ] `paper/main.tex:60`: title framing. Option A (current): a question the reader has ("How much ... fits on your hardware?"), then what the resource is. Option B: name-first and literal, e.g. "An Atlas of Open-Weight Models: Quality, License and Quantization per Compute Tier". A is more memorable and states the main finding's question; B is safer for a reviewer scanning for "what is the artifact".
 - [ ] `paper/sections/00_abstract.tex:2`: which finding leads. Option A: lead with reach-per-tier (a number every reader can use: "% of the open frontier on a 16 GB machine"). Option B: lead with the routed-specialists result (your core hypothesis). B is the more interesting claim but only text tasks are tested so far; pick B only if the cross-modal router run lands.
 - [ ] `paper/sections/01_introduction.tex:13`: four contributions (current) or three (fold "measured speed" into the dataset item). Three reads stronger if speed results are thin by Jan 8.
 - [ ] `paper/sections/03_design.tex:4`: the resource's name. Option A: keep "the Atlas" (neutral, safe for anonymity). Option B: a short proper name used on the site, the paper and the dataset card. A proper name is easier to cite, but pick one that is not tied to you, so anonymity holds.
 - [ ] `paper/sections/05_findings.tex:2`: which finding is the headline that ICML main-track reviewers will judge the paper on. Option A: cross-modal quantization retention (F3), which nobody has compared on one protocol. Option B: routed specialists vs one generalist (F5), which is your core hypothesis but needs the cross-modal run to carry a main-track paper. Order the subsections so the headline comes first.
-- [ ] `paper/sections/05_findings.tex:61`: keep the router study in the main text (needs the cross-modal extension by Jan 8) or move it to an appendix "use case" and keep the main text on the dataset.
+- [ ] `paper/sections/05_findings.tex:56`: keep the router study in the main text (needs the cross-modal extension by Jan 8) or move it to an appendix "use case" and keep the main text on the dataset.
 
 ## AUTHOR-VERIFY
 
@@ -40,38 +40,42 @@ Work top to bottom. When a marker is done, delete it from the `.tex` file and re
 - [ ] `paper/sections/02_related.tex:2`: several cited works were read at abstract depth only (see read_depth in docs/project-knowledge/11_related_work_notes.md: li2024quantllm, mekala2025longctx, lee2025tradeoffs, chiang2024arena, singh2025illusion, enevoldsen2025mmteb, yang2026energy, qiu2026gguf, patodiya2026broken, bafail2026asr, ...). Before submission, open each and confirm the sentence that cites it. Author lists in refs.bib hold only the first author.
 - [ ] `paper/sections/04_methods.tex:8`: the matching thresholds (0.85/0.40) come from config/pipeline.yaml in the data-pipeline PR; confirm they did not change before freeze.
 - [ ] `paper/sections/04_methods.tex:26`: runner specs and the M2 machine spec are quoted from docs/project-knowledge/06_speed_protocol.md (GitHub docs read 2026-11-30); confirm the Mac mini spec with system_profiler.
+- [ ] `paper/sections/04_methods.tex:37`: matches pipeline/estimate_speed.py calibrate on PR #7 (denominator = GGUF file bytes; BW = in-job STREAM triad). Re-check if that PR changes.
+- [ ] `paper/sections/05_findings.tex:58`: confirm no author is affiliated with the Julia-1 publisher; if one is, using it as the router breaks anonymity, so cite neutrally or swap the router. All runs use the same runner, quantization and decoding settings (Appendix~\ref{app:router}). With oracle routing (upper bound), the specialists reach \AV{router.oracleroutedspecialists1.acc}\% (difference vs.\ the 7.6B generalist \AV{router.oracleroutedspecialists1.delta} points, 95\% paired-bootstrap CI \AV{router.oracleroutedspecialists1.deltaci}). The same-size generalist reaches \AV{router.generalist15bsamesize.acc}\% and the 7.6B generalist \AV{router.generalist7balwaysloaded.acc}\%. In a mixed 12-request session, on-demand loading reaches the first token in \AV{router.session.ondemandcold.ttft}\,s (cold) with at most \AV{router.session.ondemandcold.maxgb}\,GB resident, against \AV{router.session.bigresident.ttft}\,s and \AV{router.session.bigresident.maxgb}\,GB for the resident generalist (Figure~\ref{fig:router}). \PENDING{Conclusion, stated with its scope: two text tasks with clear specialists; how much routing errors erode the oracle result; and the planned cross-modal extension (ASR, OCR/documents, embeddings vs.\ one any-to-any generalist of similar total size), which must be in the submitted version if this subsection stays in the main text.}
 - [ ] `paper/sections/90_statements.tex:5`: wording checked against the ICML 2027 Call for Papers ("Use of Generative AI by Authors & Disclosure Policy", read 2026-11-30) and the arXiv moderation policy on generative AI tools (read 2026-11-30). Re-read https://icml.cc/Conferences/2027/UseOfGenerativeAIByAuthors before submission; it was not read yet.
+- [ ] `paper/sections/90_statements.tex:13`: this sentence is only true once every AUTHOR-REWRITE marker is done. Do not submit before then.
 
 ## AUTHOR-STORY
 
 - [ ] `paper/sections/01_introduction.tex:5`: one or two sentences on why you built this, from first-hand experience (e.g. trying to pick models for a 16 GB Mac mini and finding that no leaderboard answered task + hardware + license together). Concrete beats general here.
 - [ ] `paper/sections/03_design.tex:28`: one sentence on why you chose the strict policy (e.g. a deployer is hurt more by a false "allowed" than by a false "check this"). Reviewers ask about this choice.
-- [ ] `paper/sections/05_findings.tex:60`: this is your idea (the "Swiss-army knife" of small models on disk, loaded on demand). Two sentences in your words on why you believe focused small models beat one big generalist will make this subsection read as a hypothesis you hold, not a feature list.
+- [ ] `paper/sections/05_findings.tex:55`: this is your idea (the "Swiss-army knife" of small models on disk, loaded on demand). Two sentences in your words on why you believe focused small models beat one big generalist will make this subsection read as a hypothesis you hold, not a feature list.
 
 ## PENDING
 
-- [ ] `paper/sections/00_abstract.tex:6`: headline numbers once the v0.9 snapshot is frozen
+- [ ] `paper/sections/00_abstract.tex:6`: One sentence on the strongest finding, F3 or F5.
 - [ ] `paper/sections/05_findings.tex:9`: Interpretation: which areas are already ``solved'' on a laptop (we expect embeddings, rerankers and ASR, whose best models are small) and which still need datacenter memory (we expect reasoning, coding and long-context text, where the frontier is set by large mixture-of-experts models).
 - [ ] `paper/sections/05_findings.tex:20`: Which areas the gap concentrates in. We expect it to be largest where the best open models carry non-commercial or bespoke licenses (image generation, TTS and voice cloning) and near zero in embeddings.
-- [ ] `paper/sections/05_findings.tex:31`: Whether non-text modalities degrade faster than text at the same bits. Prior work suggests small models lose most \citep{song2025ondevice,singh2026saying}, but no prior study compares modalities on one protocol, and this is the claim reviewers should weigh most.
-- [ ] `paper/sections/05_findings.tex:49`: Compare with the 11.6--36\% reported for active-parameter roofline models \citep{qiu2026gguf}; state which tiers keep \lev{estimated} speeds and with what error band.
-- [ ] `paper/sections/05_findings.tex:62`: Conclusion, stated with its scope: two text tasks with clear specialists; how much routing errors erode the oracle result; and the planned cross-modal extension (ASR, OCR/documents, embeddings vs.\ one any-to-any generalist of similar total size), which must be in the submitted version if this subsection stays in the main text.
-- [ ] `paper/sections/06_validity.tex:4`: Summary sentence, e.g.\ ``rankings are stable ($\tau \geq$ X) under all alternatives except S4 in sub-areas with one dominant benchmark''.
+- [ ] `paper/sections/05_findings.tex:31`: Whether non-text modalities degrade faster than text at the same bits. Prior work suggests small models lose most \citep{song2025ondevice,singh2026saying}, and we found no prior study that compares modalities on one protocol.
+- [ ] `paper/sections/05_findings.tex:44`: Compare with the 11.6--36\% reported for active-parameter roofline models \citep{qiu2026gguf}; state which tiers keep \lev{estimated} speeds and with what error band.
+- [ ] `paper/sections/06_validity.tex:4`: Confirm this reading on the real snapshot. S7 needs two monthly snapshots.
 - [ ] `paper/sections/06_validity.tex:6`: Per-sub-area Spearman $\rho$ with bootstrap CIs.
 - [ ] `paper/sections/06_validity.tex:8`: $\kappa$ and the main sources of disagreement.
 - [ ] `paper/sections/06_validity.tex:10`: Values from the first two monthly runs.
+- [ ] `paper/sections/07_limitations.tex:3`: one or two
 - [ ] `paper/sections/07_limitations.tex:3`: two text tasks / plus cross-modal tasks
-- [ ] `paper/sections/07_limitations.tex:8`: Close on the headline finding.
+- [ ] `paper/sections/07_limitations.tex:8`: One finding and the number behind it.
 
 ## TODO
 
-- [ ] `paper/sections/02_related.tex:13`: Related work on LLM routing and cascades (e.g.\ routers that pick between a small and a large model per query) is not yet in the reviewed literature set. Add it through the literature sweep before submission, and position \S\ref{sec:router} against it.
+- [ ] `paper/sections/02_related.tex:13`: Related work on LLM routing and cascades (e.g.\ RouteLLM, FrugalGPT, Hybrid LLM; to be verified) is not yet in the reviewed literature set. Add it through the literature sweep before submission, and position \S\ref{sec:router} against it.
 - [ ] `paper/sections/04_methods.tex:6`: 0.85
 - [ ] `paper/sections/04_methods.tex:6`: 0.40
 - [ ] `paper/sections/04_methods.tex:6`: Report the matching precision on a hand-checked sample of N matches per area.
 - [ ] `paper/sections/04_methods.tex:24`: Describe the retention measurement set per area: tasks, item counts, harness, seeds.
-- [ ] `paper/sections/04_methods.tex:40`: Double-code a random sample of K families and report Cohen's $\kappa$ (planned; \S\ref{sec:validity}).
-- [ ] `paper/sections/06_validity.tex:4`: Add sensitivity computation to figures.py once normalize.py exposes per-metric components for all records.
+- [ ] `paper/sections/04_methods.tex:38`: Validate Eq.~\ref{eq:speed} on published consumer-GPU measurements \citep{javat2026silicon} before extending estimates to GPU tiers.
+- [ ] `paper/sections/04_methods.tex:42`: Double-code a random sample of K families and report Cohen's $\kappa$ (planned; \S\ref{sec:validity}).
+- [ ] `paper/sections/05_findings.tex:31`: Add the outputs-changed rate once per-item outputs are stored.
 - [ ] `paper/sections/06_validity.tex:6`: Choose the sample (e.g.\ 20 text and 10 embedding models).
 - [ ] `paper/sections/A_appendix.tex:15`: One-page field table condensed from the schema documentation: identity and lineage; parameters; quantization (method, type, nominal and effective bits, native low-bit flag); format, disk and minimum memory (definitions per area: text and VLM at 4,096 tokens of KV cache; speech per 30\,s chunk; image generation with all pipeline components resident at 1024$^2$; retrieval at 512 tokens); license (identifier, tier, conditions, per-use-case verdicts, decision source, treatment note, gated access); raw and normalized scores; retention; speed; fit; sources with access date and redistribution flag.
 - [ ] `paper/sections/A_appendix.tex:26`: Insert calibrated values.
@@ -79,10 +83,10 @@ Work top to bottom. When a marker is done, delete it from the `.tex` file and re
 - [ ] `paper/sections/A_appendix.tex:52`: Condense the speed protocol document: runner specs as read inside the job; pinned backend commits; quant ladders per model (BF16 to IQ1\_S as available); ternary paths (bitnet.cpp with the official 2B ternary model; llama.cpp TQ1\_0/TQ2\_0 on a 0.7B reproduction); embedding, ASR (600\,s clip, RTFx), TTS (RTF) and image (s/image) protocols; repeat and warm-up rules; how failed or skipped rows are kept as data.
 - [ ] `paper/sections/A_appendix.tex:56`: Catalog (models, licenses, GGUF files, measured resident memory); routing prompt format and how it was chosen (on the hand-written set only, never on the evaluation items); routers compared (oracle, 144M reasoning model, embedding classifier, keyword rule, 0.5B LLM with a constrained grammar); routing accuracy per router with Wilson intervals; evaluation items (200 GSM8K, 164 HumanEval), decoding settings, scoring; paired bootstrap procedure (10{,}000 resamples); latency protocol (cold load with page cache dropped, warm load, time to first token, decode speed, resident memory; 12-request mixed session under four strategies).
 - [ ] `paper/sections/A_appendix.tex:60`: Link the commit hash of the pre-registration once the snapshot is frozen.
-- [ ] `paper/sections/A_appendix.tex:112`: Inline the datasheet answers (motivation, composition, collection, preprocessing, uses, distribution, maintenance) from \texttt{paper/metadata/datasheet.md} for the camera-ready.
+- [ ] `paper/sections/A_appendix.tex:115`: Inline the datasheet answers (motivation, composition, collection, preprocessing, uses, distribution, maintenance) from \texttt{paper/metadata/datasheet.md} for the camera-ready.
 
 ## Generated numbers used in the text
 
-46 distinct `\AV{...}` keys. Each is written by `paper/figures.py` into `paper/generated/numbers.tex`. A key shown in red brackets in the PDF has no value yet.
+52 distinct `\AV{...}` keys. Each is written by `paper/figures.py` into `paper/generated/numbers.tex`. A key shown in red brackets in the PDF has no value yet.
 
-``, `areas.v1`, `atlas.date`, `atlas.version`, `gap.max`, `gap.median`, `gap.nmetrics`, `gap.nsame`, `key`, `license.all.A.pct`, `license.all.B.pct`, `license.all.D.pct`, `license.all.E.pct`, `license.curated.n`, `license.strict.n`, `models.total`, `reach.overall.apple_16g.median`, `reach.overall.apple_16g.min`, `reach.overall.apple_16g.n90`, `reach.overall.cpu_4c_16g.median`, `reach.overall.gpu_24g.median`, `retention.image_generation.4bit.median`, `retention.npoints`, `retention.retrieval.4bit.median`, `retention.size.1to4B.4bit`, `retention.size.4to15B.4bit`, `retention.size.lt1B.4bit`, `retention.speech.4bit.median`, `retention.text.2bit.median`, `retention.text.4bit.median`, `retention.vision.4bit.median`, `router.generalist15bsamesize.acc`, `router.generalist7balwaysloaded.acc`, `router.oracleroutedspecialists1.acc`, `router.oracleroutedspecialists1.delta`, `router.oracleroutedspecialists1.deltaci`, `router.session.bigresident.maxgb`, `router.session.bigresident.ttft`, `router.session.ondemandcold.maxgb`, `router.session.ondemandcold.ttft`, `speed.mape.all`, `speed.mape.apple_16g`, `speed.mape.cpu_4c_16g`, `speed.npairs`, `subareas.v1`, `variants.total`
+``, `atlas.date`, `atlas.version`, `gap.max`, `gap.median`, `gap.nmetrics`, `gap.nsame`, `key`, `license.all.A.pct`, `license.all.B.pct`, `license.all.D.pct`, `license.all.E.pct`, `license.curated.n`, `license.strict.n`, `models.total`, `reach.overall.apple_16g.median`, `reachmp.overall.apple_16g.median`, `reachmp.overall.apple_16g.min`, `reachmp.overall.apple_16g.n90`, `reachmp.overall.apple_16g.nscored`, `reachmp.overall.cpu_4c_16g.median`, `reachmp.overall.gpu_24g.median`, `retention.image_generation.4bit.median`, `retention.npoints`, `retention.retrieval.4bit.median`, `retention.size.1to4B.4bit`, `retention.size.4to15B.4bit`, `retention.size.lt1B.4bit`, `retention.speech.4bit.median`, `retention.text.2bit.median`, `retention.text.4bit.median`, `retention.vision.4bit.median`, `router.generalist15bsamesize.acc`, `router.generalist7balwaysloaded.acc`, `router.oracleroutedspecialists1.acc`, `router.oracleroutedspecialists1.delta`, `router.oracleroutedspecialists1.deltaci`, `router.session.bigresident.maxgb`, `router.session.bigresident.ttft`, `router.session.ondemandcold.maxgb`, `router.session.ondemandcold.ttft`, `sens.S4.taumedian`, `sens.all.taumedian`, `sens.all.taumin`, `speed.mape.all`, `speed.mape.apple_16g`, `speed.mape.cpu_4c_16g`, `speed.npairs`, `subareas.gap`, `subareas.scored`, `subareas.v1`, `variants.total`

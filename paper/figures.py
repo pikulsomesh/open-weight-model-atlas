@@ -218,6 +218,8 @@ def coverage_table(atlas, subs, nums, out):
     nums.set("models.total", len(tot_models), "{:,}")
     nums.set("variants.total", tot_variants, "{:,}")
     nums.set("subareas.v1", sum(1 for s in subs if s["scope"] == "v1"))
+    nums.set("subareas.scored", sum(1 for s in subs if s["scope"] == "v1" and not s.get("benchmark_gap")))
+    nums.set("subareas.gap", sum(1 for s in subs if s["scope"] == "v1" and s.get("benchmark_gap")))
     nums.set("areas.v1", len({s["area"] for s in subs if s["scope"] == "v1"}))
 
     def esc(x):
@@ -237,10 +239,16 @@ def coverage_table(atlas, subs, nums, out):
     (out / "tab_coverage.tex").write_text("\n".join(tex) + "\n")
 
 
-def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder):
-    """Best normalized score reachable per (sub-area, tier) from cells[]."""
+def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="all"):
+    """Best normalized score reachable per (sub-area, tier).
+
+    mode="all": from cells[] (the matrix the site shows; quantized scores may be ESTIMATED).
+    mode="mp":  recomputed from records, keeping only variants whose score in that sub-area is
+                MEASURED or PUBLISHED, so no retention prior enters the number.
+    """
     cells = atlas.get("cells", [])
-    tier_of = {r["id"]: r["license_tier"] for r in atlas["records"]}
+    recs = atlas["records"]
+    tier_of = {r["id"]: r["license_tier"] for r in recs}
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
     grids = {}
     for frontier in ("overall", "commercial"):
@@ -248,29 +256,43 @@ def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder):
         for s in v1:
             for t in tier_ids:
                 vals = []
-                for c in cells:
-                    if c["sub_area"] != s["id"] or c["compute_tier"] != t or c["feasibility"] not in FEASIBLE:
-                        continue
-                    if frontier == "overall":
-                        vals.append(c.get("norm_score"))
-                    elif tier_of.get(c.get("best_variant_id")) in ("A", "B"):
-                        vals.append(c.get("norm_score_commercial"))
+                if mode == "all":
+                    for c in cells:
+                        if c["sub_area"] != s["id"] or c["compute_tier"] != t or c["feasibility"] not in FEASIBLE:
+                            continue
+                        if frontier == "overall":
+                            vals.append(c.get("norm_score"))
+                        elif tier_of.get(c.get("best_variant_id")) in ("A", "B"):
+                            vals.append(c.get("norm_score_commercial"))
+                else:
+                    for r in recs:
+                        ns = (r.get("norm_score") or {}).get(s["id"]) or {}
+                        if (r.get("compute_fit") or {}).get(t) not in FEASIBLE:
+                            continue
+                        if ns.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                            continue
+                        if frontier == "overall":
+                            vals.append(ns.get("value"))
+                        elif r.get("license_tier") in ("A", "B"):
+                            vals.append(ns.get("value_commercial"))
                 vals = [v for v in vals if v is not None]
                 g[(s["id"], t)] = max(vals) if vals else None
         grids[frontier] = g
+    pre = "reach" if mode == "all" else "reachmp"
 
     # numbers: per area median over sub-areas, at the reference machine tiers
     for frontier, g in grids.items():
         for t in ("cpu_4c_16g", "apple_16g", "gpu_24g", "dc_80g"):
             vals = [g[(s["id"], t)] for s in v1 if g.get((s["id"], t)) is not None]
             if vals:
-                nums.set(f"reach.{frontier}.{t}.median", statistics.median(vals))
-                nums.set(f"reach.{frontier}.{t}.min", min(vals))
+                nums.set(f"{pre}.{frontier}.{t}.median", statistics.median(vals))
+                nums.set(f"{pre}.{frontier}.{t}.min", min(vals))
             n90 = sum(1 for v in vals if v >= 90)
-            nums.set(f"reach.{frontier}.{t}.n90", n90)
+            nums.set(f"{pre}.{frontier}.{t}.n90", n90)
+            nums.set(f"{pre}.{frontier}.{t}.nscored", len(vals))
         for s in v1:
             v = g.get((s["id"], "apple_16g"))
-            nums.set(f"reach.{frontier}.apple_16g.{s['id'].replace('.', '')}", v)
+            nums.set(f"{pre}.{frontier}.apple_16g.{s['id'].replace('.', '')}", v)
 
     import numpy as np
     from matplotlib.colors import ListedColormap, BoundaryNorm
@@ -297,7 +319,7 @@ def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder):
     fig.text(0.5, -0.02, "Cell = best normalized score (0-100) among models with a variant that fits the tier. "
              "Hatched = no feasible scored variant.", ha="center", fontsize=6, color=INK2)
     watermark(fig, placeholder)
-    fig.savefig(out / "fig_reach.pdf")
+    fig.savefig(out / ("fig_reach.pdf" if mode == "all" else "fig_reach_measured.pdf"))
     plt.close(fig)
 
 
@@ -492,7 +514,7 @@ def router_result(path, nums, plt, out, placeholder):
         return
     names = list(systems)
     for i, n in enumerate(names):
-        k = "".join(ch for ch in n.lower() if ch.isalnum())[:24]
+        k = "".join(ch for ch in (systems[n].get("id") or n).lower() if ch.isalnum())[:24]
         nums.set(f"router.{k}.acc", 100 * systems[n]["acc"], "{:.1f}")
         d = systems[n].get("delta_vs_7b")
         if d:
@@ -552,6 +574,135 @@ def config_tables(subs, out):
         r"\midrule", *trows, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
+def kendall_tau(a, b):
+    """Kendall tau-b between two equal-length score lists."""
+    n, conc, disc, ta, tb = len(a), 0, 0, 0, 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            da, db = a[i] - a[j], b[i] - b[j]
+            if da == 0 and db == 0:
+                continue
+            if da == 0:
+                ta += 1
+            elif db == 0:
+                tb += 1
+            elif (da > 0) == (db > 0):
+                conc += 1
+            else:
+                disc += 1
+    den = math.sqrt((conc + disc + ta) * (conc + disc + tb))
+    return (conc - disc) / den if den else float("nan")
+
+
+def sub_scores(recs, sub, variant="default", prev_refs=None):
+    """Recompute normalized scores for one sub-area from raw_scores (05_normalization.md).
+
+    variant: default | S1 (ref = median of top-3) | S2 (floor-adjusted) | S3 (geometric)
+             | S4:<metric> (leave that metric out) | S5 (linear Elo rescale) | S7 (previous refs)
+    """
+    metrics = sub.get("primary_metrics") or []
+    if variant.startswith("S4:"):
+        metrics = [m for m in metrics if m["id"] != variant[3:]]
+    vals = {m["id"]: {} for m in metrics}
+    for r in recs:
+        for m in metrics:
+            e = (r.get("raw_scores") or {}).get(m["id"])
+            if e and e.get("value") is not None and e.get("evidence_level") in ("PUBLISHED", "MEASURED"):
+                vals[m["id"]][r["model_id"]] = e["value"]
+    comp = defaultdict(dict)
+    for m in metrics:
+        v = vals[m["id"]]
+        if not v:
+            continue
+        hib = m.get("higher_is_better", True)
+        ordered = sorted(v.values(), reverse=hib)
+        ref = ordered[0]
+        if variant == "S1":
+            ref = statistics.median(ordered[:3])
+        if variant == "S7" and prev_refs is not None and (sub["id"], m["id"]) in prev_refs:
+            ref = prev_refs[(sub["id"], m["id"])]
+        lo = min(v.values()) if hib else max(v.values())
+        for mid, x in v.items():
+            if variant == "S2" and m.get("chance_floor") is not None and hib and ref > m["chance_floor"]:
+                f = m["chance_floor"]
+                sc = 100 * max(0.0, x - f) / (ref - f)
+            elif variant == "S5" and m.get("kind") == "arena_elo":
+                sc = 100 * (x - lo) / (ref - lo) if ref != lo else 100.0
+            else:
+                sc = per_metric_score(x, ref, m.get("kind"), hib)
+            comp[mid][m["id"]] = max(0.0, min(100.0, sc))
+    w = {m["id"]: m.get("weight", 1.0) for m in metrics}
+    tot = sum(w.values()) or 1
+    out = {}
+    for mid, c in comp.items():
+        cw = sum(w[k] for k in c)
+        if cw / tot < 0.5:
+            continue
+        if variant == "S3":
+            out[mid] = math.exp(sum(w[k] * math.log(max(c[k], 1e-6)) for k in c) / cw)
+        else:
+            out[mid] = sum(w[k] * c[k] for k in c) / cw
+    return out
+
+
+def sensitivity(atlas, subs, nums, out, prev=None):
+    recs = originals(atlas["records"])
+    prev_refs = None
+    if prev:
+        prev_refs = {(r["sub_area"], r["metric"]): r["value"] for r in prev.get("references", [])
+                     if r.get("frontier", "overall") == "overall"}
+    rows, taus = [], defaultdict(list)
+    for s in subs:
+        if s["scope"] != "v1" or s.get("proxy_of") or not s.get("primary_metrics"):
+            continue
+        mine = [r for r in recs if r["sub_area"] == s["id"]]
+        base = sub_scores(mine, s)
+        if len(base) < 3:
+            continue
+        variants = ["S1", "S2", "S3", "S5"] + [f"S4:{m['id']}" for m in s["primary_metrics"]
+                                               if len(s["primary_metrics"]) > 1]
+        if prev_refs:
+            variants.append("S7")
+        top5 = set(sorted(base, key=base.get, reverse=True)[:5])
+        for v in variants:
+            alt = sub_scores(mine, s, v, prev_refs)
+            common = [k for k in base if k in alt]
+            if len(common) < 3:
+                continue
+            a, b = [base[k] for k in common], [alt[k] for k in common]
+            d = [abs(x - y) for x, y in zip(a, b)]
+            if max(d) < 1e-9 and v != "S1":
+                continue  # alternative does not apply to this sub-area (e.g. no chance floor, no arena metric)
+            tau = kendall_tau(a, b)
+            alt5 = set(sorted(alt, key=alt.get, reverse=True)[:5])
+            label = v if not v.startswith("S4:") else "S4 (-" + v[3:] + ")"
+            rows.append((s["id"], label, len(common), tau, statistics.median(d), max(d), len(top5 & alt5)))
+            taus[v.split(":")[0]].append(tau)
+    for v, t in taus.items():
+        t = [x for x in t if not math.isnan(x)]
+        if t:
+            nums.set(f"sens.{v}.taumin", min(t), "{:.2f}")
+            nums.set(f"sens.{v}.taumedian", statistics.median(t), "{:.2f}")
+    allt = [x for t in taus.values() for x in t if not math.isnan(x)]
+    if allt:
+        nums.set("sens.all.taumin", min(allt), "{:.2f}")
+        nums.set("sens.all.taumedian", statistics.median(allt), "{:.2f}")
+
+    def esc(x):
+        return str(x).replace("_", r"\_")
+    body = [f"\\texttt{{{esc(r[0])}}} & {esc(r[1])} & {r[2]} & {r[3]:.2f} & {r[4]:.1f} & {r[5]:.1f} & {r[6]}/5 \\\\"
+            for r in rows] or [r"\multicolumn{7}{c}{\PH{needs raw\_scores for $\geq$3 models per sub-area}} \\"]
+    (out / "tab_sensitivity.tex").write_text("\n".join([
+        "% Generated by paper/figures.py. Do not edit.",
+        r"\begin{longtable}{@{}llrrrrr@{}}",
+        r"\caption{Sensitivity of normalized scores to method choices (\S\ref{sec:validity}). A row is listed only "
+        r"where the alternative changes at least one score. Generated by \texttt{paper/figures.py}.}"
+        r"\label{tab:sensitivity}\\",
+        r"\toprule",
+        r"Sub-area & Alternative & $n$ & Kendall $\tau$ & median $|\Delta|$ & max $|\Delta|$ & top-5 overlap \\",
+        r"\midrule\endhead", *body, r"\bottomrule", r"\end{longtable}"]) + "\n")
+
+
 # --------------------------------------------------------------------------- main
 
 def main(argv=None):
@@ -560,6 +711,7 @@ def main(argv=None):
     ap.add_argument("--fixture", action="store_true", help="use tests/fixtures/example_atlas.json")
     ap.add_argument("--router", default=str(ROOT / "bench/router/results/summary.json"))
     ap.add_argument("--calibration", default=str(ROOT / "bench/results/calibration.csv"))
+    ap.add_argument("--previous", help="previous snapshot, for sensitivity S7 (previous month's reference)")
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
 
@@ -578,11 +730,14 @@ def main(argv=None):
     config_tables(subs, out)
     coverage_table(atlas, subs, nums, out)
     reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder)
+    reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder, mode="mp")
     retention(atlas, nums, plt, out, placeholder)
     frontier_gap(atlas, subs, nums, plt, out, placeholder)
     license_mix(atlas, nums, plt, out, placeholder)
     speed_calibration(a.calibration, nums, plt, out, placeholder)
     router_result(a.router, nums, plt, out, placeholder)
+    prev = json.loads(Path(a.previous).read_text()) if a.previous else None
+    sensitivity(atlas, subs, nums, out, prev)
     nums.write(out / "numbers.tex")
 
     prov = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),

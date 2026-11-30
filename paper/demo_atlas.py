@@ -69,6 +69,11 @@ def main():
                         "license_decision": "rule", "license_treatment_note": None,
                         "norm_score": {s["id"]: {"value": score, "value_commercial": scorec,
                                                  "evidence_level": "PUBLISHED" if bits == 16 else "ESTIMATED"}},
+                        "raw_scores": {} if bits != 16 else {
+                            m["id"]: {"value": (1000 + 300 * q + rnd.gauss(0, 15)) if m["kind"] == "arena_elo"
+                                      else (q * rnd.uniform(0.9, 1.1) if m.get("higher_is_better", True)
+                                            else 0.3 * (1.05 - q)),
+                                      "evidence_level": "PUBLISHED"} for m in metrics},
                         "quality_retained_pct": None if bits == 16 else {
                             "value": ret, "evidence_level": rnd.choice(["MEASURED", "PUBLISHED", "ESTIMATED"])},
                         "compute_fit": fit})
