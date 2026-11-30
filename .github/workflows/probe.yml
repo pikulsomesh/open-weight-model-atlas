@@ -1,0 +1,17 @@
+name: probe-sources
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["tools/probe_urls.txt"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install requests pandas pyarrow
+      - run: python tools/probe_sources.py $(grep -v '^#' tools/probe_urls.txt)
