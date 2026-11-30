@@ -79,9 +79,10 @@ def main() -> int:
     p.add_argument("--max-file-gb", type=float, default=0, help="skip files larger than this")
     p.add_argument("--keep-files", action="store_true", help="do not delete GGUFs after measuring")
     p.add_argument("--depths", default="", help="override context depths, e.g. 0,4096")
+    p.add_argument("--quality", action="store_true", help="embed task: also measure nDCG@10 per quant")
     args = p.parse_args()
 
-    m, _ = load_model(args.model)
+    m, cfg = load_model(args.model)
     quants = [q for q in (args.quants.split(",") if args.quants else m["quants"]) if q]
     depths = [int(d) for d in args.depths.split(",")] if args.depths else m["depths"]
     threads = args.threads or os.cpu_count() or 1
@@ -137,6 +138,17 @@ def main() -> int:
             for r in rows_from_bench(results):
                 r.pop("params_from_gguf", None)
                 sink.write(row | r | {"status": "ok"})
+            qcfg = cfg.get("embed_quality", {})
+            if args.quality and m.get("task") == "embed" and m["params_b"] <= qcfg.get("max_params_b", 0):
+                from embed_quality import evaluate
+
+                exe = str(Path(args.llama_bench).with_name("llama-embedding"))
+                try:
+                    score, note = evaluate(exe, path, m["id"], qcfg, threads)
+                    sink.write(row | {"test": "ndcg10_scifact_subset", "metric": "ndcg10", "value_mean": round(score, 2),
+                                      "n_repeats": 1, "status": "ok", "notes": note + "; quality row, not speed"})
+                except Exception as e:  # noqa: BLE001
+                    sink.write(row | {"test": "ndcg10_scifact_subset", "status": "failed", "notes": str(e)[:300]})
         except Exception as e:  # noqa: BLE001 - record and continue with the next quant
             sink.write(row | {"test": "all", "status": "failed", "notes": str(e)[:300].replace("\n", " ")})
         finally:

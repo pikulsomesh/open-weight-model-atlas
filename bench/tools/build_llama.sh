@@ -16,5 +16,5 @@ if [ "$FLAVOR" = metal ]; then EXTRA+=(-DGGML_METAL=ON); else EXTRA+=(-DGGML_MET
 cmake -S "$SRC" -B "$PREFIX" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON \
   -DLLAMA_CURL=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_TESTS=OFF "${EXTRA[@]}" >/dev/null
 JOBS=$( (nproc || sysctl -n hw.logicalcpu) 2>/dev/null )
-cmake --build "$PREFIX" --target llama-bench llama-quantize llama-mtmd-cli -j "$JOBS" >/dev/null
+cmake --build "$PREFIX" --target llama-bench llama-quantize llama-mtmd-cli llama-embedding -j "$JOBS" >/dev/null
 echo "built llama.cpp $(git -C "$SRC" rev-parse --short HEAD) ($FLAVOR) -> $PREFIX/bin"

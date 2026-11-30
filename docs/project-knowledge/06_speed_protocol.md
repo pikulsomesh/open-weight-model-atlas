@@ -91,6 +91,15 @@ Cross-encoders through llama-bench in embedding mode: `pp512` = one 512-token qu
 - **GPU tiers:** no GPU runners are free for public repos, so GPU rows come from community CSVs or stay ESTIMATED.
 - **Summarization** uses the text-LLM speed rows (same models), so it has no separate benchmark.
 
+### 3.9 Quality rows measured alongside speed (quant retention)
+
+So that quality retained per quant is MEASURED for non-text modalities too, some jobs add one quality row per variant (`metric` names the score; these rows are never used as speed):
+
+- **ASR:** WER (%) on the first 200 LibriSpeech test-clean utterances (CC BY 4.0), same greedy settings, lowercase/no-punctuation normalisation, for every whisper.cpp quant file (F16, Q8_0, Q5_x) and faster-whisper compute type (FP32, INT8).
+- **Embeddings:** nDCG@10 on a SciFact subset (all test queries; relevant docs plus seeded random distractors to 1,000 docs; docs cut to 1,200 characters), via `llama-embedding` with the model's own pooling, for models ≤ 0.7B.
+- Text-LLM retention (perplexity/KLD and task accuracy per GGUF quant) is measured by the data pipeline (`curated/quant_retention.csv`) on the same repos and quant labels as `bench/models.yaml`.
+- Retention = variant score ÷ F16/BF16 score of the same model (for WER, the inverse ratio of error rates is reported as well).
+
 ## 4. Memory bandwidth (for calibration)
 
 Each LLM/ASR job compiles `bench/tools/stream_triad.c` (STREAM-style triad, pthreads, 3 × 320 MB arrays, best of 10, counted as 24 bytes per element) and records `mem_bw_gbps`. This fills the `cpu_4c_16g` bandwidth that cloud providers do not publish, and is the denominator for the efficiency fit.

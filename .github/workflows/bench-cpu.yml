@@ -84,7 +84,7 @@ jobs:
         run: |
           MAXGB=0; [ "${{ matrix.runner }}" = macos-arm64 ] && MAXGB=4.5
           bash bench/run_llm.sh --model "${{ matrix.model }}" --machine-id "${{ matrix.machine_id }}" \
-            --measured-by project --max-file-gb "$MAXGB" --out "out/llm_${{ matrix.model }}_${{ matrix.runner }}.csv"
+            --measured-by project --max-file-gb "$MAXGB" --quality --out "out/llm_${{ matrix.model }}_${{ matrix.runner }}.csv"
       - if: always()
         run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
       - if: always()
@@ -120,7 +120,7 @@ jobs:
   asr:
     needs: plan
     if: needs.plan.outputs.has_asr == 'true'
-    name: asr (${{ matrix.runner }})
+    name: asr ${{ matrix.backend }} ${{ matrix.group }} (${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 340
     strategy:
@@ -134,14 +134,15 @@ jobs:
       - name: Benchmark
         env:
           WHISPER_REF: ${{ needs.plan.outputs.whisper_sha }}
+          ASR_BACKENDS: ${{ matrix.backend }}
         run: |
           bash bench/run_asr.sh --machine-id "${{ matrix.machine_id }}" --measured-by project \
-            --out "out/asr_${{ matrix.runner }}.csv"
+            --models "${{ matrix.models }}" --out "out/asr_${{ matrix.backend }}_${{ matrix.group }}_${{ matrix.runner }}.csv"
       - if: always()
         run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
       - if: always()
         uses: actions/upload-artifact@v4
-        with: {name: 'bench-asr-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+        with: {name: 'bench-asr-${{ matrix.backend }}-${{ matrix.group }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
 
   tts:
     needs: plan

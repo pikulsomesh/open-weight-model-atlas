@@ -58,17 +58,31 @@ tq_models:
   - {id: bitnet-b1.58-large, model_id: 1bitLLM/bitnet_b1_58-large, repo: 1bitLLM/bitnet_b1_58-large, params_b: 0.73, quants: [TQ2_0, TQ1_0]}
 
 asr:
-  whisper_cpp:   # repo ggerganov/whisper.cpp on the HF Hub
-    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en.bin}
-    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en.bin}
-    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en.bin}
+  whisper_cpp:   # repo ggerganov/whisper.cpp on the HF Hub; each quant is a separate file
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en.bin, quant: F16}
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en-q8_0.bin, quant: Q8_0}
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en-q5_1.bin, quant: Q5_1}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en.bin, quant: F16}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en-q8_0.bin, quant: Q8_0}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en-q5_1.bin, quant: Q5_1}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en.bin, quant: F16}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en-q8_0.bin, quant: Q8_0}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en-q5_1.bin, quant: Q5_1}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo.bin, quant: F16}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo-q8_0.bin, quant: Q8_0}
     - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo-q5_0.bin, quant: Q5_0}
-  faster_whisper:  # CTranslate2, int8 on CPU
-    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  name: tiny.en}
-    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  name: base.en}
-    - {id: whisper-small.en, model_id: openai/whisper-small.en, name: small.en}
-    - {id: distil-large-v3,  model_id: distil-whisper/distil-large-v3, name: distil-large-v3}
-    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, name: large-v3-turbo}
+  faster_whisper:  # CTranslate2 on CPU; compute types form the quant ladder
+    compute_types: [int8, float32]
+    models:
+      - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  name: tiny.en}
+      - {id: whisper-base.en,  model_id: openai/whisper-base.en,  name: base.en}
+      - {id: whisper-small.en, model_id: openai/whisper-small.en, name: small.en}
+      - {id: distil-large-v3,  model_id: distil-whisper/distil-large-v3, name: distil-large-v3}
+      - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, name: large-v3-turbo}
+
+# ASR quality (WER) for every speed variant: first N utterances of LibriSpeech test-clean
+# (CC BY 4.0), greedy decoding, simple English normalisation (lowercase, no punctuation).
+asr_quality: {repo: openslr/librispeech_asr, revision: refs/convert/parquet, config: clean, split: test, n: 200}
 
 tts:
   piper:   # repo rhasspy/piper-voices on the HF Hub
@@ -124,3 +138,11 @@ image:
      settings: [{w: 512, h: 512, steps: 1}, {w: 1024, h: 1024, steps: 1}], runners: [linux-x64, linux-arm64]}
   - {id: sd-1.5,      model_id: stable-diffusion-v1-5/stable-diffusion-v1-5, repo: stable-diffusion-v1-5/stable-diffusion-v1-5, file: v1-5-pruned-emaonly.safetensors, types: [f16, q8_0],
      settings: [{w: 512, h: 512, steps: 20}]}
+
+# Embedding quality per quant (retention vs F16): SciFact test queries (MTEB copy),
+# corpus = all relevant docs + seeded random distractors up to corpus_size, docs cut
+# to 1,200 characters. nDCG@10 with llama-embedding (model's own pooling, L2-normalised).
+# Only models up to max_params_b, to stay inside the job time limit.
+embed_quality: {repo: mteb/scifact, corpus_size: 1000, max_chars: 1200, max_params_b: 0.7,
+                prefixes: {nomic-embed-text-v1.5: ["search_query: ", "search_document: "],
+                           qwen3-embedding-0.6b: ["Instruct: Given a scientific claim, retrieve documents that support or refute the claim\nQuery: ", ""]}}

@@ -59,7 +59,12 @@ def main() -> int:
                if "ternary" in tasks and want_model(t["id"])
                for r in ("linux-x64", "linux-arm64") if want_runner(r)]
     speech = lambda task: [job(r) for r in runners if task in tasks and want_runner(r)]  # noqa: E731
-    out = {"llm": llm, "ternary": ternary, "asr": speech("asr"), "tts": speech("tts"), "modal": modal}
+    # ASR is split per backend and model group so each job stays well under the time limit.
+    groups = {"small": "whisper-tiny.en,whisper-base.en,whisper-small.en",
+              "large": "whisper-large-v3-turbo,distil-large-v3"}
+    asr = [job(r, backend=b, group=g, models=ms) for r in runners if "asr" in tasks and want_runner(r)
+           for b in ("whisper_cpp", "faster_whisper") for g, ms in groups.items()]
+    out = {"llm": llm, "ternary": ternary, "asr": asr, "tts": speech("tts"), "modal": modal}
     lines = [f"{k}={json.dumps({'include': v})}" for k, v in out.items()]
     lines += [f"has_{k}={'true' if v else 'false'}" for k, v in out.items()]
     if os.environ.get("GITHUB_OUTPUT"):
