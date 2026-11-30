@@ -1,0 +1,261 @@
+"""TTS quality on 100 fixed LibriSpeech test-clean sentences (prepare.py tts):
+
+  tts_intel_wer  intelligibility: corpus WER of a fixed ASR judge (openai/whisper-large-v3-turbo,
+                 fp32, greedy, English) on the synthesized audio vs the input text.
+  tts_utmos      naturalness proxy: mean UTMOS22-strong predicted MOS (SpeechMOS v1.2.0), 16 kHz.
+
+One default voice per model (named in models.yaml); zero-shot cloning models get the same
+LibriSpeech reference clip. Failed or empty syntheses count as all-deletion (WER) and MOS 1.0.
+handler=human scores the original recordings: the human anchor, not an atlas row.
+"""
+from __future__ import annotations
+
+import argparse
+import os
+import time
+from pathlib import Path
+
+from quality.common import Result, bootstrap_ci, env_versions, load_manifest, mean_ci, torch_setup
+from quality.textnorm import corpus_wer, word_errors
+
+JUDGE = "openai/whisper-large-v3-turbo"
+UTMOS = ("tarepan/SpeechMOS:v1.2.0", "utmos22_strong")
+CANON_WER = "librispeech_tc_sentences;n={n};seed={seed};judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+CANON_MOS = "librispeech_tc_sentences;n={n};seed={seed};utmos22_strong;16k"
+
+
+def synthesizer(handler: str, model_id: str, opts: dict, ref: dict):
+    """Returns fn(text) -> (float32 numpy mono, sample_rate)."""
+    import numpy as np
+
+    torch = torch_setup()
+    if handler == "kokoro":
+        from kokoro import KPipeline
+
+        p = KPipeline(lang_code="a", repo_id=model_id)
+        voice = opts.get("voice", "af_heart")
+
+        def run(t):
+            chunks = [np.asarray(r.audio if hasattr(r, "audio") else r[2], dtype="float32") for r in p(t, voice=voice)]
+            return np.concatenate(chunks), 24000
+        return run
+    if handler == "speecht5":
+        import soundfile as sf
+        from speechbrain.inference.speaker import EncoderClassifier
+        from transformers import SpeechT5ForTextToSpeech, SpeechT5HifiGan, SpeechT5Processor
+
+        proc = SpeechT5Processor.from_pretrained(model_id)
+        m = SpeechT5ForTextToSpeech.from_pretrained(model_id).eval()
+        voc = SpeechT5HifiGan.from_pretrained("microsoft/speecht5_hifigan").eval()
+        enc = EncoderClassifier.from_hparams(source="speechbrain/spkrec-xvect-voxceleb", run_opts={"device": "cpu"})
+        wav, sr = sf.read(ref["path"], dtype="float32")
+        with torch.inference_mode():
+            emb = torch.nn.functional.normalize(enc.encode_batch(torch.tensor(wav)[None]), dim=2).squeeze(1)
+
+        def run(t):
+            ids = proc(text=t, return_tensors="pt")["input_ids"][:, :600]
+            with torch.inference_mode():
+                return m.generate_speech(ids, emb, vocoder=voc).numpy(), 16000
+        return run
+    if handler == "kitten":
+        from kittentts import KittenTTS
+
+        m = KittenTTS(model_id)
+        voice = opts.get("voice") or (getattr(m, "available_voices", None) or [None])[0]
+        return lambda t: (np.asarray(m.generate(t, voice=voice) if voice else m.generate(t), dtype="float32"), 24000)
+    if handler == "parler":
+        from parler_tts import ParlerTTSForConditionalGeneration
+        from transformers import AutoTokenizer
+
+        m = ParlerTTSForConditionalGeneration.from_pretrained(model_id).eval()
+        tok = AutoTokenizer.from_pretrained(model_id)
+        dtok = AutoTokenizer.from_pretrained(m.config.text_encoder._name_or_path)
+        desc = dtok(opts.get("description", "A female speaker delivers clear, moderately paced speech with very clear audio "
+                                            "and no background noise."), return_tensors="pt")
+
+        def run(t):
+            torch.manual_seed(0)
+            pr = tok(t, return_tensors="pt")
+            with torch.inference_mode():
+                g = m.generate(input_ids=desc.input_ids, attention_mask=desc.attention_mask,
+                               prompt_input_ids=pr.input_ids, prompt_attention_mask=pr.attention_mask)
+            return g.cpu().numpy().squeeze().astype("float32"), m.config.sampling_rate
+        return run
+    if handler == "f5tts":
+        from f5_tts.api import F5TTS
+
+        m = F5TTS(device="cpu")
+
+        def run(t):
+            wav, sr, _ = m.infer(ref_file=ref["path"], ref_text=ref["text"], gen_text=t, seed=0, show_info=lambda *x: None)
+            return np.asarray(wav, dtype="float32"), sr
+        return run
+    if handler == "xtts":
+        os.environ["COQUI_TOS_AGREED"] = "1"
+        from TTS.api import TTS
+
+        m = TTS("tts_models/multilingual/multi-dataset/xtts_v2").to("cpu")
+
+        def run(t):
+            torch.manual_seed(0)
+            return np.asarray(m.tts(text=t, speaker_wav=ref["path"], language="en"), dtype="float32"), 24000
+        return run
+    if handler == "qwen3_tts":
+        from qwen_tts import Qwen3TTSModel
+
+        m = Qwen3TTSModel.from_pretrained(model_id, device_map="cpu", dtype=torch.float32)
+        mode = opts.get("mode", "custom_voice")
+
+        def run(t):
+            torch.manual_seed(0)
+            if mode == "voice_clone":
+                w, sr = m.generate_voice_clone(text=t, language="English", ref_audio=ref["path"], ref_text=ref["text"])
+            elif mode == "voice_design":
+                w, sr = m.generate_voice_design(text=t, language="English",
+                                                instruct=opts.get("instruct", "A clear, neutral adult voice at a moderate pace."))
+            else:
+                w, sr = m.generate_custom_voice(text=t, language="English", speaker=opts.get("speaker", "Ryan"))
+            return np.asarray(w[0], dtype="float32"), sr
+        return run
+    if handler == "voxcpm":
+        from voxcpm import VoxCPM
+
+        m = VoxCPM.from_pretrained(model_id)
+        sr = getattr(getattr(m, "tts_model", None), "sample_rate", None) or opts.get("sr", 16000)
+
+        def run(t):
+            torch.manual_seed(0)
+            return np.asarray(m.generate(text=t, cfg_value=2.0, inference_timesteps=10), dtype="float32"), sr
+        return run
+    raise ValueError(f"unknown handler {handler}")
+
+
+def to16k(wav, sr):
+    import numpy as np
+
+    wav = np.asarray(wav, dtype="float32").reshape(-1)
+    if sr == 16000 or wav.size == 0:
+        return wav
+    import librosa
+
+    return librosa.resample(wav, orig_sr=sr, target_sr=16000).astype("float32")
+
+
+def main() -> int:
+    import numpy as np
+    import soundfile as sf
+
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--model-id", required=True)
+    ap.add_argument("--handler", required=True)
+    ap.add_argument("--data", default="qdata")
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--opts", default="{}", help="JSON handler options (voice, speaker, mode, ...)")
+    ap.add_argument("--record-ids", default="")
+    ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--keep-audio", default="", help="directory to save the 16 kHz syntheses")
+    a = ap.parse_args()
+    import json
+
+    d = Path(a.data) / "tts"
+    man = load_manifest(d)
+    items = man["items"][: a.limit or None]
+    ref = {"path": str(d / man["reference_voice"]["audio"]), "text": man["reference_voice"]["text"]}
+    res = Result(a.out, "tts", a.model_id)
+    res.data["env"] = env_versions(["torch", "transformers", "kokoro", "kittentts", "parler-tts", "f5-tts",
+                                    "coqui-tts", "qwen-tts", "voxcpm", "librosa"])
+    rid = a.record_ids or f"{a.model_id}::original"
+    torch = torch_setup()
+
+    # 1) synthesize
+    audio, fails, t0 = {}, 0, time.time()
+    try:
+        if a.handler == "human":
+            for it in items:
+                w, sr = sf.read(d / it["human_audio"], dtype="float32")
+                audio[it["id"]] = to16k(w, sr)
+        else:
+            fn = synthesizer(a.handler, a.model_id, json.loads(a.opts), ref)
+            load_s = time.time() - t0
+            res.data["load_s"] = round(load_s, 1)
+            for k, it in enumerate(items):
+                try:
+                    w, sr = fn(it["text"])
+                    audio[it["id"]] = to16k(w, sr)
+                except Exception as e:  # noqa: BLE001 - one bad sentence counts as a failure
+                    fails += 1
+                    audio[it["id"]] = np.zeros(0, dtype="float32")
+                    if fails <= 3:
+                        res.error(f"synth:{it['id']}", e)
+                if k % 10 == 0:
+                    print(f"synth {k}/{len(items)} ({time.time() - t0:.0f}s)", flush=True)
+            del fn
+    except Exception as e:  # noqa: BLE001
+        res.error(f"{a.model_id}:load", e)
+        return 1
+    synth_s = time.time() - t0
+    if fails == len(items):
+        res.error(f"{a.model_id}:synth", RuntimeError("every sentence failed"))
+        return 1
+    if a.keep_audio:
+        Path(a.keep_audio).mkdir(parents=True, exist_ok=True)
+        for k, w in audio.items():
+            sf.write(Path(a.keep_audio) / f"{k}.wav", w, 16000)
+    import gc
+
+    gc.collect()
+
+    # 2) judge ASR
+    from transformers import pipeline
+
+    asr = pipeline("automatic-speech-recognition", model=JUDGE, device="cpu", torch_dtype=torch.float32)
+    pairs, hyps = [], []
+    for it in items:
+        w = audio[it["id"]]
+        h = ""
+        if w.size > 1600:
+            with torch.inference_mode():
+                h = asr({"raw": w, "sampling_rate": 16000}, chunk_length_s=30,
+                        generate_kwargs={"language": "en", "task": "transcribe", "num_beams": 1})["text"]
+        hyps.append(h)
+        pairs.append(word_errors(it["text"], h))
+    del asr
+    gc.collect()
+
+    # 3) UTMOS
+    pred = torch.hub.load(UTMOS[0], UTMOS[1], trust_repo=True)
+    mos = []
+    for it in items:
+        w = audio[it["id"]]
+        if w.size < 1600:
+            mos.append(1.0)
+            continue
+        with torch.inference_mode():
+            mos.append(float(pred(torch.from_numpy(w)[None], 16000).item()))
+
+    spec = man["spec"]
+    lim = f";limit={a.limit}" if a.limit else ""
+    wer = corpus_wer(pairs)
+    wer_ci = bootstrap_ci(len(pairs), lambda idx: corpus_wer(pairs, idx))
+    m_mos, mos_ci = mean_ci(mos)
+    per_item = [{"id": it["id"], "errors": p[0], "words": p[1], "hyp": h, "utmos": round(s, 4),
+                 "dur_s": round(audio[it["id"]].size / 16000, 2)} for it, p, h, s in zip(items, pairs, hyps, mos)]
+    extra = {"handler": a.handler, "opts": json.loads(a.opts), "failed_sentences": fails,
+             "synth_wall_s": round(synth_s, 1), "audio_s": round(sum(x["dur_s"] for x in per_item), 1)}
+    if a.handler == "human":
+        res.anchor(name="human_recordings", metric="tts_intel_wer", value=wer, ci95=wer_ci, n=len(items))
+        res.anchor(name="human_recordings", metric="tts_utmos", value=m_mos, ci95=mos_ci, n=len(items))
+        res.data["items"]["_human"] = {"per_item": per_item}
+        res.flush()
+        return 0
+    res.add(model_id=a.model_id, metric="tts_intel_wer", value=wer, unit="fraction", higher_is_better=False,
+            settings=CANON_WER.format(**spec) + ";fp32" + lim, n=len(items), ci95=wer_ci, record_id=rid,
+            precision="fp32", extra=extra, items=per_item)
+    res.add(model_id=a.model_id, metric="tts_utmos", value=m_mos, unit="mos_1_5", higher_is_better=True,
+            settings=CANON_MOS.format(**spec) + ";fp32" + lim, n=len(items), ci95=mos_ci, record_id=rid,
+            precision="fp32", extra=extra)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
