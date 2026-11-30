@@ -27,7 +27,9 @@ def feeds(sess, size: int) -> dict:
     out = {}
     for i in sess.get_inputs():
         if "mask" in i.name:
-            out[i.name] = np.ones((1, size, size), dtype=np.int64)
+            fill = [1, size, size][: len(i.shape)]
+            shape = [d if isinstance(d, int) and d > 0 else f for d, f in zip(i.shape, fill)]
+            out[i.name] = np.ones(shape, dtype=np.int64)
             continue
         fill = [1, 3, size, size] if len(i.shape) == 4 else [1] * len(i.shape)
         shape = [d if isinstance(d, int) and d > 0 else f for d, f in zip(i.shape, fill)]

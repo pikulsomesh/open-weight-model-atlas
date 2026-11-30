@@ -13,6 +13,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 import yaml
@@ -36,22 +37,37 @@ def find_mmproj(repo: str) -> tuple[str | None, int | None]:
     return None, None
 
 
-def one_run(exe: str, model: Path, mmproj: Path, image: str, threads: int, ngl: int) -> dict:
+def _invoke(exe: str, model: Path, mmproj: Path, image: str, threads: int, ngl: int, n: int) -> tuple[str, float]:
     cmd = [exe, "-m", str(model), "--mmproj", str(mmproj), "--image", image, "-p", PROMPT,
-           "-n", "128", "--ignore-eos", "--temp", "0", "-t", str(threads), "-ngl", str(ngl), "-c", "4096"]
+           "-n", str(n), "--ignore-eos", "--temp", "0", "-t", str(threads), "-ngl", str(ngl), "-c", "4096"]
+    t0 = time.perf_counter()
     r = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
+    wall = time.perf_counter() - t0
     log = r.stdout + r.stderr
     if r.returncode != 0:
         raise RuntimeError(f"exit {r.returncode}: {log[-500:]}")
-    enc = sum(float(x) for x in re.findall(r"(?:encoded in|encoding done in)\s+([\d.]+)\s*ms", log)) / 1000
+    return log, wall
+
+
+def one_run(exe: str, model: Path, mmproj: Path, image: str, threads: int, ngl: int) -> dict:
+    """Prefer llama.cpp's own perf lines; recent builds of llama-mtmd-cli stopped printing them, so
+    fall back to a two-run difference: tg tok/s = 127 / (wall(n=128) - wall(n=1)), and report
+    end-to-end wall time including model load (labelled as such)."""
+    log, wall = _invoke(exe, model, mmproj, image, threads, ngl, 128)
+    enc_ms = re.findall(r"(?:encoded in|encoding done in)\s+([\d.]+)\s*ms", log)
+    enc = sum(float(x) for x in enc_ms) / 1000 if enc_ms else None
     pe = re.search(r"prompt eval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*tokens", log)
     ev = re.search(r"\beval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*runs", log)
-    if not (pe and ev):
-        print("---- llama-mtmd-cli output (tail) ----\n" + log[-4000:] + "\n----", flush=True)
-        raise RuntimeError("could not parse llama_perf timings (full tail printed in job log)")
-    pe_s, pe_n, ev_s, ev_n = float(pe.group(1)) / 1000, int(pe.group(2)), float(ev.group(1)) / 1000, int(ev.group(2))
-    return {"image_encode_s": enc, "prompt_tok_s": pe_n / pe_s, "tg_tok_s": ev_n / ev_s,
-            "latency_s": enc + pe_s + ev_s, "prompt_tokens": pe_n}
+    if pe and ev:
+        pe_s, pe_n, ev_s, ev_n = float(pe.group(1)) / 1000, int(pe.group(2)), float(ev.group(1)) / 1000, int(ev.group(2))
+        return {"image_encode_s": enc or 0.0, "prompt_tok_s": pe_n / pe_s, "tg_tok_s": ev_n / ev_s,
+                "latency_s": (enc or 0.0) + pe_s + ev_s, "prompt_tokens": pe_n, "method": "llama_perf"}
+    _, wall1 = _invoke(exe, model, mmproj, image, threads, ngl, 1)
+    if wall - wall1 <= 0:
+        print("---- llama-mtmd-cli output (tail) ----\n" + log[-3000:] + "\n----", flush=True)
+        raise RuntimeError("timing fallback failed (n=128 not slower than n=1)")
+    return {"image_encode_s": enc, "prompt_tok_s": None, "tg_tok_s": 127 / (wall - wall1),
+            "latency_s": wall, "prompt_tokens": None, "method": "wall_difference"}
 
 
 def main() -> int:
@@ -94,15 +110,20 @@ def main() -> int:
             model, mmproj = hf_download(m["repo"], fname), hf_download(m["repo"], mm_name)
             one_run(args.mtmd_cli, model, mmproj, args.image, threads, args.ngl)  # warm-up
             runs = [one_run(args.mtmd_cli, model, mmproj, args.image, threads, args.ngl) for _ in range(args.repeats)]
+            wallm = runs[0]["method"] == "wall_difference"
             for key, test, metric in [("image_encode_s", "image_encode_896x672", "s"),
                                       ("prompt_tok_s", "prompt_with_image", "tok_s"),
                                       ("tg_tok_s", "tg128", "tok_s"),
-                                      ("latency_s", "end_to_end_896x672_tg128", "s")]:
-                vals = [r[key] for r in runs]
+                                      ("latency_s", "end_to_end_wall_incl_load_896x672_tg128" if wallm
+                                       else "end_to_end_896x672_tg128", "s")]:
+                vals = [r[key] for r in runs if r[key] is not None]
+                if not vals:
+                    continue
                 mean, std = stats(vals)
                 sink.write(row | {"test": test, "metric": metric, "value_mean": round(mean, 3), "value_std": round(std, 3),
                                   "n_repeats": len(vals), "values_raw": ";".join(f"{v:.3f}" for v in vals),
-                                  "status": "ok", "notes": f"{runs[0]['prompt_tokens']} prompt tokens incl. image"})
+                                  "status": "ok", "notes": f"timing method {runs[0]['method']}; "
+                                                           f"{runs[0]['prompt_tokens'] or '?'} prompt tokens incl. image"})
         except Exception as e:  # noqa: BLE001
             sink.write(row | {"test": "all", "status": "failed", "notes": str(e)[:300].replace("\n", " ")})
         finally:
