@@ -31,3 +31,4 @@ button.primary { background: var(--accent); color: var(--accent-fg); border-colo
 .ev.measured { color: var(--measured); } .ev.published { color: var(--published); } .ev.estimated { color: var(--estimated); }
 .error { color: var(--bad); }
 .table-wrap { overflow-x: auto; max-width: 100%; }
+.ai-note { display: block; margin-top: 6px; }

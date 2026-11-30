@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Open-Weight Model Atlas</title>
+  <meta name="description" content="Which open-weight model to use for your task, hardware and license: compute tier by model matrices with quantization, speed and license tiers.">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
 </head>
 <body>
   <header class="top">
@@ -12,10 +14,42 @@
     <nav><a href="index.html" aria-current="page">Atlas</a> <a href="demo/">Try it live</a></nav>
   </header>
   <main>
-    <h1>Open-Weight Model Atlas</h1>
-    <p id="status">Under construction. The atlas UI is built in Phase 6.</p>
+    <div id="sample-banner" class="banner" hidden>
+      Sample data: the models and numbers below are fictitious placeholders until the first real snapshot is published.
+    </div>
+    <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
+    <h1>Which open-weight model fits your task, hardware and license?</h1>
+    <p class="lede">
+      Pick a task. Each row is a class of hardware, each column a model. A cell shows the best quantization that fits,
+      its score as a percentage of the best open model for the task, and its speed. Every number carries its evidence level.
+    </p>
+
+    <section class="controls" aria-label="Filters">
+      <div id="areas" class="tabs" role="tablist"></div>
+      <div class="row">
+        <label>Task <select id="sub-area"></select></label>
+        <fieldset class="lic"><legend>License tiers</legend><span id="lic-boxes"></span></fieldset>
+        <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
+        <label class="grow">Find <input type="search" id="search" placeholder="model name"></label>
+      </div>
+    </section>
+
+    <section id="sub-info" class="info"></section>
+
+    <section class="matrix-wrap">
+      <table id="matrix"></table>
+    </section>
+    <p class="muted small" id="legend"></p>
+
+    <section id="detail" class="detail" hidden aria-live="polite"></section>
   </main>
-  <footer>Data: CC BY 4.0 · License tiers are guidance, not legal advice.</footer>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    Scores are relative to the best open-weight model for each task, not absolute quality.
+    License tiers are guidance, not legal advice; read the license itself before you rely on it.
+    Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
   <script src="config.js"></script>
   <script src="app.js"></script>
 </body>

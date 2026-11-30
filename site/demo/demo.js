@@ -401,6 +401,9 @@ async function init() {
   $("copy-result").onclick = () => navigator.clipboard.writeText(JSON.stringify(state.lastMeasurement, null, 2));
   $("clear-cache").onclick = async () => { await caches.delete("transformers-cache"); renderDevice(); };
   if (CFG.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(CFG.repoUrl)}">Source code</a>.`);
+  const want = new URLSearchParams(location.hash.slice(1)).get("model");
+  const pre = want && state.catalog.find((m) => m.atlas_model_id === want || m.id === want);
+  if (pre) { $("route-mode").value = pre.id; $("prompt").value = EXAMPLES[pre.route]?.[0] || ""; }
   setInterval(renderDevice, 5000);
   window.__demo = state; // for automated browser tests
 }

@@ -1,6 +1,6 @@
 {
   "schema": "demo_models/0.1",
-  "note": "Models offered in the in-browser demo. Only models that run client-side (transformers.js, ONNX) and are below ~2B parameters. Parameter counts and licenses are PUBLISHED (model cards); sizes are fetched live from the Hugging Face API; speeds are MEASURED on the visitor's device.",
+  "note": "Models offered in the in-browser demo. Only models that run client-side (transformers.js, ONNX) and are below ~2B parameters. Parameter counts and licenses are PUBLISHED (model cards); sizes are fetched live from the Hugging Face API; speeds are MEASURED on the visitor's device. atlas_model_id is the original repo the browser (ONNX) build was converted from; it links demo models to atlas columns.",
   "runtime": {
     "library": "@huggingface/transformers",
     "version": "3.8.1",
@@ -18,86 +18,118 @@
   "models": [
     {
       "id": "onnx-community/Qwen2.5-0.5B-Instruct",
+      "atlas_model_id": "Qwen/Qwen2.5-0.5B-Instruct",
       "label": "Qwen2.5 0.5B Instruct",
       "route": "chat",
       "task": "text-generation",
       "params_b": 0.49,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q4f16", "wasm": "q4" },
+      "dtype": {
+        "webgpu": "q4f16",
+        "wasm": "q4"
+      },
       "rank": 1
     },
     {
       "id": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "atlas_model_id": "HuggingFaceTB/SmolLM2-360M-Instruct",
       "label": "SmolLM2 360M Instruct",
       "route": "chat",
       "task": "text-generation",
       "params_b": 0.36,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q4f16", "wasm": "q4" },
+      "dtype": {
+        "webgpu": "q4f16",
+        "wasm": "q4"
+      },
       "rank": 2
     },
     {
       "id": "onnx-community/Qwen3-0.6B-ONNX",
+      "atlas_model_id": "Qwen/Qwen3-0.6B",
       "label": "Qwen3 0.6B (thinking)",
       "route": "reasoning",
       "task": "text-generation",
       "params_b": 0.6,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q4f16", "wasm": "q4" },
+      "dtype": {
+        "webgpu": "q4f16",
+        "wasm": "q4"
+      },
       "max_new_tokens": 768,
       "rank": 1
     },
     {
       "id": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
+      "atlas_model_id": "Qwen/Qwen2.5-Coder-0.5B-Instruct",
       "label": "Qwen2.5 Coder 0.5B Instruct",
       "route": "code",
       "task": "text-generation",
       "params_b": 0.49,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q4f16", "wasm": "q4" },
+      "dtype": {
+        "webgpu": "q4f16",
+        "wasm": "q4"
+      },
       "rank": 1
     },
     {
       "id": "Xenova/distilbart-cnn-6-6",
+      "atlas_model_id": "sshleifer/distilbart-cnn-6-6",
       "label": "DistilBART CNN 6-6",
       "route": "summarize",
       "task": "summarization",
       "params_b": 0.23,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q8", "wasm": "q8" },
+      "dtype": {
+        "webgpu": "q8",
+        "wasm": "q8"
+      },
       "prefer_device": "wasm",
       "rank": 1
     },
     {
       "id": "Xenova/all-MiniLM-L6-v2",
+      "atlas_model_id": "sentence-transformers/all-MiniLM-L6-v2",
       "label": "all-MiniLM-L6-v2",
       "route": "similarity",
       "task": "feature-extraction",
       "params_b": 0.023,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q8", "wasm": "q8" },
+      "dtype": {
+        "webgpu": "q8",
+        "wasm": "q8"
+      },
       "prefer_device": "wasm",
       "rank": 1
     },
     {
       "id": "onnx-community/whisper-tiny.en",
+      "atlas_model_id": "openai/whisper-tiny.en",
       "label": "Whisper tiny (English)",
       "route": "transcribe",
       "task": "automatic-speech-recognition",
       "params_b": 0.039,
       "license": "MIT",
-      "dtype": { "webgpu": "q8", "wasm": "q8" },
+      "dtype": {
+        "webgpu": "q8",
+        "wasm": "q8"
+      },
       "prefer_device": "wasm",
       "rank": 1
     },
     {
       "id": "Xenova/vit-base-patch16-224",
+      "atlas_model_id": "google/vit-base-patch16-224",
       "label": "ViT base patch16 224",
       "route": "classify-image",
       "task": "image-classification",
       "params_b": 0.086,
       "license": "Apache-2.0",
-      "dtype": { "webgpu": "q8", "wasm": "q8" },
+      "dtype": {
+        "webgpu": "q8",
+        "wasm": "q8"
+      },
       "prefer_device": "wasm",
       "rank": 1
     }

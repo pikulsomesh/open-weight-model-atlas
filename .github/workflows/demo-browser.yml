@@ -36,12 +36,17 @@ jobs:
       - run: node tests/browser/demo_offline.test.mjs
         env:
           SHOT: demo_offline.png
+      - run: node tests/browser/atlas_offline.test.mjs
+        env:
+          SHOT: atlas_offline.png
       - run: python3 tools/check_anonymity.py site
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: demo-offline
-          path: demo_offline.png
+          path: |
+            demo_offline.png
+            atlas_offline.png
 
   live:
     runs-on: ubuntu-24.04
