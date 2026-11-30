@@ -14,8 +14,7 @@ for what in "$@"; do
       asset=""
       tags=$(gh release list --repo ggml-org/llama.cpp --limit 30 --exclude-drafts --json tagName -q '.[].tagName')
       echo "candidate llama.cpp releases: $(echo $tags | head -c 300)"
-      for tag in $tags; do : ; done
-      for tag in $(gh release list --repo ggml-org/llama.cpp --limit 30 --exclude-drafts --json tagName -q '.[].tagName'); do
+      for tag in $tags; do
         gh release view "$tag" --repo ggml-org/llama.cpp --json assets -q '.assets[].name' > assets.txt || continue
         asset=$(grep -Ei '(ubuntu|linux)' assets.txt | grep -Ei '(x64|x86_64|amd64)' \
                 | grep -Eiv '(vulkan|cuda|rocm|hip|sycl|openvino|musa|kompute|arm|aarch64|cudart|\.sha|\.sig)' \
