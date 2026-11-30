@@ -86,7 +86,11 @@ jobs:
           cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
             -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
             -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
-          cmake --build build -j $(nproc)   # all targets: the CPU variant libraries are separate modules
+          # llama-perplexity plus the dynamically loaded CPU variant modules (ggml-cpu-<isa>);
+          # building "all" also builds unrelated apps that may not link at a given commit.
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          echo "CPU variant targets: $CPU_TARGETS"
+          cmake --build build -j $(nproc) --target llama-perplexity $CPU_TARGETS
           mkdir -p llama-bin && cp -a build/bin/. llama-bin/
           ls llama-bin
       - uses: actions/upload-artifact@v4
