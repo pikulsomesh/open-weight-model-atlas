@@ -38,7 +38,3 @@ Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISH
 ## Licenses
 
 Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`). License tiers shown in the atlas are guidance, **not legal advice**. Where a license case is debatable the atlas takes the stricter reading and marks it with an asterisk.
-
-## Independence and affiliation
-
-This is an independent, personal project. It is developed on personal time and with personal resources, outside the author's employment. It is not affiliated with, sponsored by, endorsed by, or related to the work of Caterpillar Inc. (the author's employer) or any other organization, and it uses no employer data, systems or confidential information. Views and classifications here are the author's own.
