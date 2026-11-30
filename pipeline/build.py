@@ -65,6 +65,11 @@ def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
     return {"backend": best["backend"], "command": best.get("command")} if best else None
 
 
+def is_original(r: dict) -> bool:
+    """The original-weights record of a model (torch_dynamic variants share its repo id)."""
+    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
+
+
 def write_catalog(recs: list[dict], cfg: dict) -> None:
     """bench/catalog.json: edge models ranked by downloads within each sub-area, capped per
     sub-area, with every runnable variant the atlas knows (record ids join speed rows)."""
@@ -150,7 +155,7 @@ def main() -> int:
         by_model[r["model_id"]].append(r)
     cells = []
     for mid, variants in by_model.items():
-        orig = next((v for v in variants if v["variant_repo_id"] == mid), variants[0])
+        orig = next((v for v in variants if is_original(v)), variants[0])
         if orig.get("role") != "edge":
             continue   # reference ceilings: no matrix cells
         for sid in [orig["sub_area"]] + list(orig.get("secondary_sub_areas") or []):
@@ -202,7 +207,7 @@ def main() -> int:
 
     # ---- coverage report (edge scope: targets count role=edge models)
     targets = load_config("pipeline.yaml")["coverage_targets"]
-    origs = [r for r in out_records if r["variant_repo_id"] == r["model_id"]]
+    origs = [r for r in out_records if is_original(r)]
     edge = [r for r in origs if r["role"] == "edge"]
     models_by_area = Counter(r["area"] for r in edge)
     ref_by_area = Counter(r["area"] for r in origs if r["role"] != "edge")
