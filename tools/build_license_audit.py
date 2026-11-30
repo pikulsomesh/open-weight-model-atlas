@@ -155,6 +155,8 @@ def build(licenses: dict, families: list) -> dict:
             "hf_license_tags": f.get("hf_license_tags"),
             "downloads_30d": f.get("downloads_30d"),
             "selected_because": f.get("selected_because"),
+            "edge_member": f.get("edge_member"),
+            "min_params_b": f.get("min_params_b"),
             "confidence": f.get("confidence") or lic.get("confidence", "medium"),
             "reviewed_by": f.get("reviewed_by", "claude-draft (owner review pending)"),
             "last_checked": str(f["last_checked"]),

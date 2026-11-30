@@ -1,6 +1,6 @@
 # License audit report (Phase 4, draft v0.1.0)
 
-**Status:** first pass, made by Claude, not yet reviewed by the owner. Every tier needs the owner's sign-off before the site shows it as "curated".
+**Status:** v0.2.0 adds the edge re-rank (2026-11-30). First pass, made by Claude, not yet reviewed by the owner. Every tier needs the owner's sign-off before the site shows it as "curated".
 **Not legal advice.** Tiers summarize our reading of each license text and quote the clause behind each decision. Anyone deploying a model must read the license themselves and get legal advice for their situation.
 
 <!-- AUTHOR-VERIFY: all counts below come from curated/license_audit.yaml (generated 2026-11-30) and data/license_raw/run_meta.json. Re-run `python tools/build_license_audit.py` and recount after edits. -->
@@ -47,11 +47,29 @@ Confidence: 58 high (license file read and quoted), 111 medium (decided from the
 | openai/clip-vit, openai/clip-vit-large-patch14 | No license on the Hub repos. The GitHub repo is MIT, but it does not say that this covers the weights. Expected A. |
 | sentence-transformers/multi-qa-mpnet, jhgan/ko-sroberta-multitask | No license tag, file or card statement. |
 | ai-coustics/quail-voice-focus | Runs only through the vendor SDK under a separate agreement. Is it open-weight at all? |
-| qwen/qwen2.5@72b, qwen/qwen2.5-vl@72b | Qwen License text not fetched yet. Expected B. |
+| bigscience/bloomz | BLOOM RAIL 1.0 text not fetched. Expected B\* (use-based restrictions). |
+| sentence-transformers/multi-qa-minilm-l6-cos-v1 | No license tag, file or card statement. Expected A. |
 
 ## Edge-case treatments (asterisk notes)
 
 CC-BY-4.0 is treated as B\* (NVIDIA Parakeet, pyannote community-1). OpenRAIL-M and RAIL++-M are B\* (SD 1.5, SDXL). The SAM License is C\* because derivatives may only be shared under the same license. FLUX Kommunity is D\*: it is non-commercial except that organizations under US$5M revenue may generate Outputs commercially. GLM-5.3 and Kimi K2 are B\* even though their conditions only bind very large operators. The NVIDIA Open Model License is B\* because of the Trustworthy AI terms.
+
+## Edge focus (v0.2.0)
+
+After the owner chose to focus the measured atlas on models of 4B parameters or fewer, `tools/license_fetch.py` gained `--edge-max-params` (default 4e9). It records each repo's parameter count, from safetensors metadata (PUBLISHED) or else the size token in the repo name. Selection now ranks only families with at least one member at or below 4B. The second run (2026-11-30 22:51 UTC) added 47 families: mostly rerankers, small embedders, SD 1.x/SDXL-class image models, ASR and classic vision. Older entries outside this selection stay in the file with `edge_member: null`, at lower priority.
+
+<!-- AUTHOR-VERIFY: counts from curated/license_audit.yaml, entries with edge_member: true (155 families). -->
+
+| Area (edge families, ≤4B member) | A | B | C | D | E |
+|---|---|---|---|---|---|
+| Text | 16 | 3 | 0 | 1 | 1 |
+| Vision (VLM + classic) | 41 | 2 | 1 | 0 | 1 |
+| Retrieval | 45 | 1 | 0 | 3 | 3 |
+| Speech | 17 | 4 | 0 | 2 | 0 |
+| Image generation | 2 | 11 | 1 | 0 | 0 |
+| **All (155)** | **121** | **21** | **2** | **6** | **5** |
+
+Image generation stays the outlier at the edge too. Small image models are mostly SD 1.x and SDXL derivatives under OpenRAIL-M or RAIL++-M (B\*), or under the Stability Community License (B, US$1M revenue cap). A third fetch resolved NoobAI-XL (Fair AI Public License 1.0-SD, copyleft with a network clause, C\*), HunyuanDiT (Tencent Hunyuan Community License: 100M MAU cap, output-use restriction, AUP; this version has no territory exclusion, B) and the Qwen2.5-72B license (100M MAU cap and "Built with Qwen", B). BLOOMZ (BLOOM RAIL 1.0) stays E because its text could not be fetched. SDXL-Turbo's Hub tag (`sai-nc-community`) disagrees with its LICENSE.md, which is the Community License; the atlas follows the text.
 
 ## Limitations
 

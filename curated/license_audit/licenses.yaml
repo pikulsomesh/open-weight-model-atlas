@@ -706,13 +706,75 @@ licenses:
   use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
   confidence: low
 
-- id: LicenseRef-qwen-license-pending
-  name: Qwen License Agreement (72B releases; text not yet fetched)
-  url: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE
+- id: LicenseRef-ai-pubs-openrail-m-modified
+  name: AI Pubs Open RAIL-M License (Modified, Datalab, v0.1)
+  url: https://huggingface.co/datalab-to/surya-ocr-2/blob/main/LICENSE
+  text_file: ai_pubs_openrail_m_modified_surya.txt
+  tier: B
+  conditions:
+    - type: mau_cap
+      clause: "(a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than five million US Dollars ($5,000,000) in gross revenue in the prior year, except where Your Use is limited to personal use or research purposes;"
+    - type: mau_cap
+      clause: "(b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than five million US dollars ($5,000,000) in total equity or debt funding from any source, except where Your Use is limited to personal use or research purposes; or"
+    - type: aup
+      clause: "The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You cannot use the Model or the Derivatives of the Model in violation of such restrictions."
+  treatment_note: "* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding, and never for competitors of the licensor; use-based restrictions apply."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    saas: Not allowed for any organisation offering a product that competes with Datalab's.
+  confidence: high
+
+- id: LicenseRef-text-pending
+  name: Bespoke license, text not yet fetched
+  url: https://huggingface.co/docs/hub/repositories-licenses
   tier: E
   conditions: []
   open_question: >-
-    The Qwen2.5 72B checkpoints are tagged "other" (Qwen License Agreement). The text was not in this
-    fetch run; expected tier B (MAU threshold, as in the earlier Tongyi Qianwen license). Fetch and quote.
+    The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch the
+    text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
   use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
   confidence: low
+
+- id: LicenseRef-qwen
+  name: Qwen License Agreement (2024, Qwen2.5 72B)
+  url: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE
+  text_file: web_qwen2.5_72b_license.txt
+  tier: B
+  conditions:
+    - type: mau_cap
+      clause: "If you are commercially using the Materials, and your product or service has more than 100 million monthly active users, you shall request a license from us. You cannot exercise your rights under this Agreement without our express authorization."
+    - type: naming_restriction
+      clause: "If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved using Qwen” in the related product documentation."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  confidence: high
+
+- id: LicenseRef-tencent-hunyuan-community
+  name: Tencent Hunyuan Community License Agreement (HunyuanDiT)
+  url: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt
+  text_file: web_tencent_hunyuan_community.txt
+  tier: B
+  conditions:
+    - type: mau_cap
+      clause: "If, on the Tencent Hunyuan version release date, the monthly active users of all products or services made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise expressly grants You such rights."
+    - type: output_use_restriction
+      clause: "You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to improve any other large language model (other than Tencent Hunyuan or Model Derivatives thereof)."
+    - type: aup
+      clause: "Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works, which is hereby incorporated by reference into this Agreement."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    internal_tool: "This HunyuanDiT version has no territory exclusion; later Tencent Hunyuan licenses may differ, check per model."
+  confidence: high
+
+- id: LicenseRef-faipl-1.0-sd
+  name: Fair AI Public License 1.0-SD
+  url: https://freedevproject.org/faipl-1.0-sd/
+  text_file: web_faipl_1.0_sd.txt
+  tier: C
+  conditions:
+    - type: copyleft_scope
+      clause: "If you modify this software and allow users to interact with it through a computer network, you must ensure they have a reasonable way to receive the corresponding source code from you, whether that is via a download link or a prominent written offer."
+    - type: copyleft_scope
+      clause: "This software, all source code, and all modifications must be provided under this license or another license that allows everything this license allows."
+  treatment_note: "* Copyleft with a network clause (AGPL-like): modified models served over a network must be offered for download. Models derived from Stable Diffusion also keep the OpenRAIL use restrictions."
+  use_cases: {internal_tool: allowed, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  confidence: medium
