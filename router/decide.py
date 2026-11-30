@@ -150,8 +150,8 @@ class LlmRouter:
         menu = "\n".join(f"{i}: {REQUEST_TEXT.get(i, i)}" for i in ids)
         grammar = "root ::= " + " | ".join(f'"{i}"' for i in ids)
         msg = (f"Classify the user request into exactly one category.\n\nCategories:\n{menu}\n\n"
-               f"User request:\n\"\"\"\n{prompt[:MAX_STATE_CHARS]}\n\"\"\"\n\nCategory:")
-        r = requests.post(self.srv.url + "/v1/chat/completions", timeout=120, json={
+               f"User request:\n\"\"\"\n{prompt[:1500]}\n\"\"\"\n\nCategory:")
+        r = requests.post(self.srv.url + "/v1/chat/completions", timeout=600, json={
             "messages": [{"role": "user", "content": msg}], "max_tokens": 16, "temperature": 0,
             "grammar": grammar}).json()
         sub = r["choices"][0]["message"]["content"].strip()

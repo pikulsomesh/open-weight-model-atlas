@@ -16,7 +16,6 @@ on:
     branches: ["claude/**"]
     paths:
       - "bench/router/crossmodal.py"
-      - ".github/workflows/router-crossmodal.yml"
 
 permissions:
   contents: read

@@ -1,0 +1,51 @@
+# Router pilot report: merges the latest completed runs of router-bench, router-route and
+# router-crossmodal on this branch into one report.md + summary.json (printed to the log).
+name: router-report
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "bench/router/aggregate.py"
+      - ".github/workflows/router-report.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --quiet pyyaml
+      - id: runs
+        run: |
+          for wf in router-bench router-route router-crossmodal; do
+            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/$wf.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=1" -q '.workflow_runs[0].id // empty')
+            echo "$wf run merged: ${RID:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "${wf//-/_}=$RID" >> "$GITHUB_OUTPUT"
+          done
+      - if: steps.runs.outputs.router_bench != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_bench }}", github-token: "${{ github.token }}"}
+      - if: steps.runs.outputs.router_route != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_route }}", github-token: "${{ github.token }}"}
+      - if: steps.runs.outputs.router_crossmodal != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-xm-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_crossmodal }}", github-token: "${{ github.token }}"}
+      - run: |
+          rm -f results/report.md results/summary.json
+          ls results
+          python -m bench.router.aggregate --results results
+          cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "=== SUMMARY_JSON_BEGIN"; cat results/summary.json; echo "=== SUMMARY_JSON_END"
+      - uses: actions/upload-artifact@v4
+        with: {name: router-full-report, path: results/}

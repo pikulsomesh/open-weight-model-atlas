@@ -82,7 +82,12 @@ def main():
             lat, start = [], len(decisions)
             for it in items:
                 hint = area_of(tree, it["label"]) if setting == "area_known" else None
-                d = r.decide(it["route_text"], mode, area=hint)
+                try:
+                    d = r.decide(it["route_text"], mode, area=hint)
+                except Exception as e:  # count a router failure as a misroute, keep going
+                    print(f"  {name} failed on {it['id']}: {e!r}"[:300], flush=True)
+                    from router.decide import Decision
+                    d = Decision("", "error", 0.0, None, name, mode, float("nan"), {})
                 lat.append(d.latency_ms)
                 decisions.append({"id": it["id"], "task": it["task"], "label": it["label"], "backend": name,
                                   "mode": mode, "setting": setting, "sub_area": d.sub_area, "area": d.area,

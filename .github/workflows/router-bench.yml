@@ -17,7 +17,6 @@ on:
     # shared router code, the aggregator or the cross-modal arm do not.
     paths:
       - "bench/router/quality.py"
-      - "bench/router/route_eval.py"
       - "bench/router/latency.py"
       - "bench/router/prompts.jsonl"
 
@@ -39,21 +38,6 @@ env:
   PYTHONUNBUFFERED: "1"
 
 jobs:
-  route:
-    runs-on: ubuntu-latest
-    timeout-minutes: 180
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.11"}
-      - run: bench/router/setup_ci.sh llama julia
-      - run: |
-          NH=$([ "$N_HUMANEVAL" = "0" ] && echo "" || echo "--n-humaneval $N_HUMANEVAL")
-          python -m bench.router.route_eval --n-gsm8k "$N_GSM8K" $NH --out results
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with: {name: router-routing, path: results/}
-
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 350
@@ -89,7 +73,7 @@ jobs:
         with: {name: router-latency, path: results/}
 
   aggregate:
-    needs: [route, quality, latency]
+    needs: [quality, latency]
     if: always()
     runs-on: ubuntu-latest
     steps:
