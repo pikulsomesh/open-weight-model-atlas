@@ -1,20 +1,20 @@
 Source: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
 
-NVIDIA Nemotron Open Model License 
+NVIDIA Nemotron Open Model License
 
- Agreements 
+ Agreements
 
- Agreements 
+ Agreements
 
- Agreements 
+ Agreements
 
- Download PDF 
+ Download PDF
 
- NVIDIA Nemotron Open Model License 
+ NVIDIA Nemotron Open Model License
 
 Last Modified: December 15, 2025
 
- TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION 
+ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 NVIDIA Works released under this License are intended to be used permissively and enable the further development of AI technologies. Subject to the terms of this License, NVIDIA confirms that:
 
@@ -72,58 +72,58 @@ END OF TERMS AND CONDITIONS
 
 Company Information
 
- About Us 
+ About Us
 
- Company Overview 
+ Company Overview
 
- Investors 
+ Investors
 
- Venture Capital (NVentures) 
+ Venture Capital (NVentures)
 
- NVIDIA Foundation 
+ NVIDIA Foundation
 
- Research 
+ Research
 
- Corporate Sustainability 
+ Corporate Sustainability
 
- Technologies 
+ Technologies
 
- Careers 
+ Careers
 
 News and Events
 
- Newsroom 
+ Newsroom
 
- Company Blog 
+ Company Blog
 
- Technical Blog 
+ Technical Blog
 
- Webinars 
+ Webinars
 
- Stay Informed 
+ Stay Informed
 
- Events Calendar 
+ Events Calendar
 
- GTC AI Conference 
+ GTC AI Conference
 
- NVIDIA On-Demand 
+ NVIDIA On-Demand
 
 Popular Links
 
- Developers 
+ Developers
 
- Partners 
+ Partners
 
- Executive Insights 
+ Executive Insights
 
- Startups and VCs 
+ Startups and VCs
 
- Documentation 
+ Documentation
 
- Technical Training 
+ Technical Training
 
- Training for IT Professionals 
+ Training for IT Professionals
 
- Professional Services for Data Science 
+ Professional Services for Data Science
 
 Follow NVIDIA
