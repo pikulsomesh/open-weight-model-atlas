@@ -13,8 +13,14 @@ the median across rows; its error is reported by leave-one-out MAPE.
 Every output of `estimate()` is ESTIMATED evidence. With no calibration for a backend,
 no estimate is produced (no guessed fudge factor).
 
+`python -m pipeline.estimate_speed` (no subcommand, as `make build` runs it) calibrates
+and, if raw/records_base.json exists, writes raw/speed.json = {record_id: {tier_id: entry}}:
+MEASURED entries from bench CSVs (matched by model_id + quant slug), ESTIMATED entries for
+the remaining tiers where compute_fit is not "no".
+
 CLI:
     python -m pipeline.estimate_speed calibrate [results_glob ...]
+    python -m pipeline.estimate_speed speed-json
     python -m pipeline.estimate_speed estimate --size-gb 4.7 --tier cpu_4c_16g [--backend llama_cpp_cpu]
 """
 from __future__ import annotations
@@ -130,6 +136,91 @@ def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu") -> di
             "source": f"bandwidth {bw} GB/s x efficiency {eff} / {size_gb:.2f} GB"}
 
 
+# Preferred machine per tier when several measured it (headline value).
+PREFERRED_MACHINE = {"cpu_4c_16g": "gh_ubuntu_x64_4c", "apple_16g": "maintainer_mac_mini_m2_16g"}
+RECORDS = ROOT / "raw" / "records_base.json"
+SPEED_JSON = ROOT / "raw" / "speed.json"
+HEADLINE = {"llm": ("tg128", "gen_tok_s"), "embed": ("pp512", "pp_tok_s"), "rerank": ("pp512", "pp_tok_s"),
+            "vlm": ("tg128", "gen_tok_s"), "asr": ("rtfx_600s_en", "rtfx"), "image": (None, "s_per_image")}
+
+
+def quant_slug(row: dict) -> str:
+    q = row["quant"].lower()
+    if row["task"] in ("llm", "embed", "rerank", "vlm") and q in ("bf16", "f16") and row["task"] != "vlm":
+        return q
+    if q.startswith(("tq", "i2_s")):
+        return f"ternary-{q}"
+    return f"gguf-{q}"
+
+
+def measured_entries(rows: list[dict]) -> dict:
+    """{record_id: {tier_id: entry}} from MEASURED rows on machines that map to a tier."""
+    out: dict = defaultdict(dict)
+    for r in rows:
+        if r.get("status") != "ok" or not r.get("tier_id"):
+            continue
+        test, metric = HEADLINE.get(r["task"], (None, None))
+        if metric is None or (test and r["test"] != test):
+            continue
+        if r["task"] == "image" and r["test"] != "512x512_1step":
+            continue
+        rid = f"{r['model_id']}::{quant_slug(r)}"
+        tier = r["tier_id"]
+        prev = out[rid].get(tier)
+        pref = PREFERRED_MACHINE.get(tier)
+        if prev and (prev["machine_id"] == pref or (r["machine_id"] != pref and prev["backend"] != "llama_cpp_cpu")):
+            continue
+        out[rid][tier] = {
+            "value": float(r["value_mean"]), "metric": metric, "evidence_level": "MEASURED",
+            "measured_by": r["measured_by"], "machine_id": r["machine_id"], "backend": r["backend"],
+            "context_tokens": int(r["context_depth"] or 0),
+            "hardware": f"{r['cpu_model']}, {r['cores_logical']} threads, {r['ram_gb']} GB"
+                        + (f", {r['accelerator']}" if r.get("accelerator") not in ("", "none") else ""),
+            "std": float(r["value_std"] or 0), "n_repeats": int(r["n_repeats"] or 0),
+            "_source": {"kind": "bench", "title": f"bench-cpu run {r['run_id']} ({r['_file']})",
+                        "url": f"https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/{r['run_id']}"
+                               if r["run_id"].isdigit() else "", "accessed": r["date_utc"][:10]},
+        }
+    return out
+
+
+def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
+    if not RECORDS.exists():
+        print(f"estimate_speed: {RECORDS.relative_to(ROOT)} not found; skipping speed.json", file=sys.stderr)
+        return 0
+    records = json.loads(RECORDS.read_text())
+    measured = measured_entries(load_rows(globs))
+    cfg = yaml.safe_load(open(TIERS))
+    out, n_meas, n_est = {}, 0, 0
+    for rec in records:
+        rid = rec["id"]
+        entries = dict(measured.get(rid, {}))
+        n_meas += len(entries)
+        is_text_gen = rec.get("speed_unit") in (None, "gen_tok_s") and rec.get("format") == "gguf"
+        for t in cfg["tiers"]:
+            tid = t["id"]
+            if tid in entries or (rec.get("compute_fit") or {}).get(tid) == "no" or not is_text_gen:
+                continue
+            backend = {"cpu": "llama_cpp_cpu", "apple": "llama_cpp_metal"}.get(t["class"], "llama_cpp_cuda")
+            est = estimate(rec.get("disk_gb") or 0, tid, backend) if rec.get("disk_gb") else None
+            if est is None and backend != "llama_cpp_cpu":
+                est = estimate(rec.get("disk_gb") or 0, tid, "llama_cpp_cpu") if rec.get("disk_gb") else None
+                if est:
+                    est["source"] += " (CPU-calibrated efficiency borrowed; no data for this backend yet)"
+            if est:
+                est["machine_id"] = None
+                est["measured_by"] = None
+                est["hardware"] = t.get("representative")
+                entries[tid] = est
+                n_est += 1
+        if entries:
+            out[rid] = entries
+    SPEED_JSON.parent.mkdir(parents=True, exist_ok=True)
+    SPEED_JSON.write_text(json.dumps(out, indent=1) + "\n")
+    print(f"estimate_speed: wrote {SPEED_JSON.relative_to(ROOT)} ({n_meas} measured, {n_est} estimated entries)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd")
@@ -139,7 +230,10 @@ def main(argv: list[str] | None = None) -> int:
     e.add_argument("--size-gb", type=float, required=True)
     e.add_argument("--tier", required=True)
     e.add_argument("--backend", default="llama_cpp_cpu")
+    sub.add_parser("speed-json")
     a = p.parse_args(argv)
+    if a.cmd == "speed-json":
+        return write_speed_json()
     if a.cmd == "estimate":
         print(json.dumps(estimate(a.size_gb, a.tier, a.backend)))
         return 0
@@ -149,6 +243,8 @@ def main(argv: list[str] | None = None) -> int:
         print("estimate_speed: no MEASURED tg128 rows with bandwidth yet; nothing calibrated.", file=sys.stderr)
     else:
         print(json.dumps(out, indent=2))
+    if a.cmd is None:
+        write_speed_json()
     return 0
 
 
