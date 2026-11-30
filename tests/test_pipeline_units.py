@@ -81,3 +81,15 @@ def test_match_keys():
     assert key("Qwen3.8-27B") == key("Qwen/Qwen3.8-27B")
     assert key("Gemma 4 31B (High)") == key("gemma-4-31b")
     assert key(strip_chat("google/gemma-4-31b-it")) == key("Gemma 4 31B")
+
+
+def test_licenser_size_specific_pattern_beats_family(monkeypatch):
+    from pipeline import classify
+    lic = classify.Licenser.__new__(classify.Licenser)
+    fam = {"family": "qwen/qwen2.5", "tier": "A", "repo_id_patterns": ["Qwen/Qwen2.5-*"]}
+    small = {"family": "qwen/qwen2.5@3b", "tier": "D", "repo_id_patterns": ["Qwen/Qwen2.5-3B*"]}
+    lic.curated = {f["family"]: f for f in (fam, small)}
+    lic.patterns = [(p.lower(), f) for f in (fam, small) for p in f["repo_id_patterns"]]
+    assert lic.lookup("qwen/qwen2.5", "Qwen/Qwen2.5-3B-Instruct")["tier"] == "D"
+    assert lic.lookup("qwen/qwen2.5", "Qwen/Qwen2.5-7B-Instruct")["tier"] == "A"
+    assert lic.lookup("qwen/qwen2.5", None)["tier"] == "A"

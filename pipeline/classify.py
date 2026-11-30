@@ -84,14 +84,14 @@ class Licenser:
                          for p in (f.get("repo_id_patterns") or [])]
 
     def lookup(self, family: str, model_id: str | None) -> dict | None:
-        if family in self.curated:
-            return self.curated[family]
+        """repo_id_patterns first (longest matching pattern wins), so a size-specific entry such
+        as "Qwen/Qwen2.5-3B*" beats the family-level entry; then the exact family key."""
         if model_id:
             mid = model_id.lower()
-            for pat, f in self.patterns:
-                if fnmatch.fnmatch(mid, pat):
-                    return f
-        return None
+            hits = [(len(pat), pat, f) for pat, f in self.patterns if fnmatch.fnmatch(mid, pat)]
+            if hits:
+                return max(hits, key=lambda h: (h[0], h[1]))[2]
+        return self.curated.get(family)
 
     def classify(self, family: str, tag: str | None, model_id: str | None = None) -> dict:
         c = self.lookup(family, model_id)
@@ -99,8 +99,11 @@ class Licenser:
             conds = [x["type"] if isinstance(x, dict) else x for x in c.get("conditions", [])]
             return {"license_id": c.get("license_id") or tag or f"LicenseRef-{slug(c['license_name'])}",
                     "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
-                    "license_use_cases": c["use_cases"], "license_decision": "curated",
-                    "license_treatment_note": c.get("treatment_note"), "license_url": c.get("license_url")}
+                    "license_use_cases": c.get("use_cases") or self.use_cases[c["tier"]],
+                    "license_decision": "curated",
+                    "license_treatment_note": c.get("treatment_note") or (
+                        f"* Open question: {c['open_question']}" if c.get("open_question") else None),
+                    "license_url": c.get("license_url")}
         rule = self.rules.get((tag or "").lower()) if tag else None
         if rule:
             tier = rule["tier"]
