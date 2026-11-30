@@ -1,0 +1,119 @@
+{
+ "generated_at": "2026-11-30T21:40:40Z",
+ "records": 3000,
+ "cells": 23420,
+ "models_by_area": {
+  "text": 586,
+  "image_generation": 120,
+  "retrieval": 271,
+  "speech": 210,
+  "vision": 213
+ },
+ "license_tiers": {
+  "A": 939,
+  "E": 401,
+  "D": 43,
+  "C": 8,
+  "B": 9
+ },
+ "text_size_bands": {
+  "15-40B": 51,
+  "4-15B": 103,
+  "<1B (tiny)": 162,
+  "1-4B (small/edge)": 157,
+  ">40B": 72
+ },
+ "quant_methods": {
+  "none": 1364,
+  "ternary": 16,
+  "gguf": 1129,
+  "mlx": 285,
+  "gptq": 89,
+  "awq": 86,
+  "fp8": 31
+ },
+ "sub_areas": {
+  "imagegen.editing": {
+   "models": 40,
+   "scored": 0
+  },
+  "imagegen.t2i": {
+   "models": 80,
+   "scored": 0
+  },
+  "retrieval.embeddings": {
+   "models": 209,
+   "scored": 37
+  },
+  "retrieval.reranking": {
+   "models": 62,
+   "scored": 0
+  },
+  "speech.asr": {
+   "models": 80,
+   "scored": 0
+  },
+  "speech.s2s": {
+   "models": 70,
+   "scored": 0
+  },
+  "speech.tts": {
+   "models": 60,
+   "scored": 0
+  },
+  "text.chat": {
+   "models": 566,
+   "scored": 111
+  },
+  "text.coding": {
+   "models": 8,
+   "scored": 6
+  },
+  "text.reasoning": {
+   "models": 30,
+   "scored": 28
+  },
+  "text.small_edge": {
+   "models": 176,
+   "scored": 38
+  },
+  "text.summarization": {
+   "models": 410,
+   "scored": 111
+  },
+  "vision.ocr_document": {
+   "models": 213,
+   "scored": 24
+  },
+  "vision.reasoning": {
+   "models": 169,
+   "scored": 22
+  },
+  "vision.vqa": {
+   "models": 169,
+   "scored": 22
+  }
+ },
+ "targets": {
+  "text_models": [
+   586,
+   200
+  ],
+  "image_generation_models": [
+   120,
+   20
+  ],
+  "retrieval_models": [
+   271,
+   20
+  ],
+  "speech_models": [
+   210,
+   20
+  ],
+  "vision_models": [
+   213,
+   20
+  ]
+ }
+}
