@@ -68,11 +68,16 @@ def load_retention() -> list[dict]:
 
 
 def find_retention(rows: list[dict], rec: dict) -> dict | None:
-    """Most specific match on (quant_method, quant_type, size_bucket, area); blanks are wildcards."""
+    """Most specific match on (quant_method, quant_type, size_bucket, area); blanks are wildcards.
+    A row with model_id applies only to that model (same-model comparison, wins over bucket rows)."""
     best, best_spec = None, -1
     for r in rows:
         spec = 0
         ok = True
+        if r.get("model_id"):
+            if r["model_id"] != rec["model_id"]:
+                continue
+            spec += 10
         for col, val in (("quant_method", rec["quant_method"]), ("quant_type", rec.get("quant_type")),
                          ("size_bucket", size_bucket(rec["params_total"])), ("area", rec["area"])):
             if r.get(col):
