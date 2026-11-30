@@ -38,3 +38,7 @@ Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISH
 ## Licenses
 
 Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`). License tiers shown in the atlas are guidance, **not legal advice**. Where a license case is debatable the atlas takes the stricter reading and marks it with an asterisk.
+
+## How this was made
+
+Built with AI assistance (code, data pipeline, analysis and drafting). The author reviewed, verified and edited all of it and is responsible for the result.
