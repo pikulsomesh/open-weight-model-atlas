@@ -63,7 +63,8 @@
   function modelInfo(mid) {
     const recs = st.atlas.records.filter((r) => r.model_id === mid);
     const r = recs.find((x) => x.quant_method === "none") || recs[0] || {};
-    return { id: mid, rec: r, params: r.params_total, active: r.params_active, lic: r.license_tier, licId: r.license_id, gated: r.gated_access };
+    const large = r.role ? r.role === "reference" : r.params_total > EDGE_MAX;
+    return { id: mid, rec: r, params: r.params_total, active: r.params_active, lic: r.license_tier, licId: r.license_id, gated: r.gated_access, large };
   }
   const fmtParams = (n) => (!n ? "?" : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : Math.round(n / 1e6) + "M");
   const shortName = (mid) => mid.split("/").pop();
@@ -108,35 +109,42 @@
     const ref = st.atlas.references.filter((r) => r.sub_area === st.sub);
     const overall = ref.find((r) => r.frontier === "overall");
     const commercial = ref.find((r) => r.frontier === "commercial");
+    const edgeRef = ref.find((r) => r.frontier === "edge");
     $("sub-info").innerHTML = `<h2>${esc(sm.name)} <span class="muted small">${esc(sm.area.name)}</span>
         ${sm.proxy_of ? `<span class="badge warn" title="Scores inherited from ${esc(sm.proxy_of)}">proxy scores</span>` : ""}
         ${sm.benchmark_gap ? '<span class="badge warn" title="No maintained open benchmark covers this task well">benchmark gap</span>' : ""}</h2>
       <p>${esc(sm.definition || "")}</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best with a commercial-friendly license (tier A or B): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
+      ${edgeRef ? `<p class="small">Best model at or under 4B parameters: <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
     const cells = st.atlas.cells.filter((c) => c.sub_area === st.sub);
-    let models = [...new Set(cells.map((c) => c.model_id))].map(modelInfo)
+    // Schema 0.3.0: reference (>4B) models have records but no cells.
+    const refIds = st.atlas.records.filter((r) => r.sub_area === st.sub && r.role === "reference").map((r) => r.model_id);
+    let models = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo)
       .filter((m) => st.lic.has(m.lic || "E"))
       .filter((m) => !st.q || m.id.toLowerCase().includes(st.q));
-    const nLarge = models.filter((m) => m.params > EDGE_MAX).length;
-    if (!st.showLarge) models = models.filter((m) => !(m.params > EDGE_MAX));
+    const nLarge = models.filter((m) => m.large).length;
+    if (!st.showLarge) models = models.filter((m) => !m.large);
     if (st.fitsOnly) models = models.filter((m) => cells.some((c) => c.model_id === m.id && c.feasibility !== "no"));
-    const best = (mid) => Math.max(-1, ...cells.filter((c) => c.model_id === mid && c.norm_score != null).map((c) => c.norm_score));
+    const recBest = (mid) => Math.max(-1, ...st.atlas.records.filter((r) => r.model_id === mid && r.norm_score?.[st.sub]?.value != null).map((r) => r.norm_score[st.sub].value));
+    const best = (mid) => Math.max(recBest(mid), ...cells.filter((c) => c.model_id === mid && c.norm_score != null).map((c) => c.norm_score));
     models.sort((a, b) => best(b.id) - best(a.id));
     st._cells = cells;
 
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger model${nLarge === 1 ? "" : "s"} (over 4B parameters) hidden; tick "Show larger reference models" to compare.` : "";
     if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; return; }
     const tiers = st.meta.tiers;
-    const head = `<thead><tr><th class="corner">Hardware \\ model</th>${models.map((m) => `<th scope="col" class="${m.params > EDGE_MAX ? "large" : ""}">
+    const head = `<thead><tr><th class="corner">Hardware \\ model</th>${models.map((m) => `<th scope="col" class="${m.large ? "large" : ""}">
         <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
         <div class="small muted">${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
         · <span class="lic lic-${esc(m.lic)}" title="${esc((LIC_HELP[m.lic] || "") + (m.rec.license_treatment_note ? " " + m.rec.license_treatment_note : ""))}">${esc(m.lic || "?")}${m.rec.license_treatment_note ? "*" : ""}</span>${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
+        ${m.large && best(m.id) >= 0 ? `<div class="small">${Math.round(best(m.id))}% score</div>` : ""}
         ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>`).join("")}</tr></thead>`;
     const body = tiers.map((t) => `<tr><th scope="row" title="${esc(t.representative || "")}">${esc(t.name)}</th>${models.map((m) => {
       const i = cells.findIndex((c) => c.model_id === m.id && c.compute_tier === t.id);
+      if (i < 0 && m.large) return '<td class="na" title="Reference model: kept as a score ceiling, not benchmarked on edge hardware">·</td>';
       return cellHtml(cells[i], i);
     }).join("")}</tr>`).join("");
     $("matrix").innerHTML = head + "<tbody>" + body + "</tbody>";

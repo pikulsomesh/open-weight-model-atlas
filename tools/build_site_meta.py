@@ -27,8 +27,9 @@ def main() -> None:
                              "weight": m.get("weight")} for m in s.get("primary_metrics") or []],
             })
         areas.append({"id": a["id"], "name": a["name"], "scope": a.get("scope"), "sub_areas": subs})
-    keep = ["id", "name", "class", "cpu_cores", "ram_gb", "vram_gb", "unified_memory", "representative", "reference_machines"]
-    tiers = [{k: t.get(k) for k in keep} for t in ct["tiers"]]
+    keep = ["id", "name", "class", "status", "cpu_cores", "ram_gb", "vram_gb", "unified_memory", "representative", "reference_machines"]
+    # Retired tiers (schema 0.3.0 edge scope) have no cells and are not shown.
+    tiers = [{k: t.get(k) for k in keep} for t in ct["tiers"] if t.get("status") != "retired"]
     machines = [{k: m.get(k) for k in ["id", "name", "tier", "kind", "cpu", "cpu_cores", "ram_gb", "accelerator", "os"]}
                 for m in ct.get("reference_machines", [])]
     out = {"taxonomy_version": tax.get("version"), "compute_tiers_version": ct.get("version"),

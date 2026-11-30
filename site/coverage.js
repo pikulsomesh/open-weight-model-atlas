@@ -26,7 +26,7 @@
     const series = present.map((a, i) => ({ id: a, name: areaName[a], slot: i + 1, on: true,
       counts: EDGES.slice(0, -1).map((lo, b) => [...models.values()].filter((r) => r.area === a && r.params_total >= lo && (r.params_total < EDGES[b + 1] || (b === EDGES.length - 2 && r.params_total >= EDGES[b + 1]))).length) }));
     const total = models.size;
-    const edgeCount = [...models.values()].filter((r) => r.params_total <= EDGE).length;
+    const edgeCount = [...models.values()].filter((r) => (r.role ? r.role === "edge" : r.params_total <= EDGE)).length;
     root.innerHTML = `
       <p class="small">${total} models${sample ? " (fictitious sample data until the first snapshot)" : ""}, ${edgeCount} of them at or under 4B parameters.
         Each outline is one modality; overlaps show where modalities share a size range. Click a legend entry to hide or show it.</p>

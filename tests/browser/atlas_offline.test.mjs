@@ -20,7 +20,8 @@ try {
   await page.waitForSelector("#matrix thead th");
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
   const rows = await page.$$eval("#matrix tbody tr", (r) => r.length);
-  if (rows !== 10) fail("expected 10 compute-tier rows, got " + rows);
+  const nTiers = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).tiers.length);
+  if (rows !== nTiers) fail(`expected ${nTiers} compute-tier rows, got ${rows}`);
   const cols = await page.$$eval("#matrix thead th", (t) => t.length - 1);
   if (cols < 2) fail("expected models as columns, got " + cols);
   // License filter removes tier D/E models.
