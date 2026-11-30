@@ -147,6 +147,13 @@ def weight_bytes(siblings: list[dict]) -> int | None:
     return total or None
 
 
+def lic_tag(m: dict) -> str | None:
+    for t in m.get("tags", []):
+        if t.startswith("license:"):
+            return t.split(":", 1)[1].lower()
+    return None
+
+
 def text_config(cfg: dict) -> dict:
     for k in ("text_config", "llm_config", "language_config", "thinker_config"):
         if isinstance(cfg.get(k), dict):
@@ -234,19 +241,35 @@ def main() -> int:
         for t in sa.get("hf_pipeline_tags", []):
             tag_to_subareas[t].append(sid)
 
-    # ---- 1. candidate listing
+    ex_authors = {a.lower() for a in cfg.get("exclude_authors", [])}
+    ex_pats = [re.compile(p, re.I) for p in cfg.get("exclude_name_patterns", [])]
+
+    def excluded(mid: str) -> bool:
+        return (mid in deny or mid.split("/")[0].lower() in ex_authors
+                or any(p.search(mid.split("/")[-1]) for p in ex_pats))
+
+    # ---- 1. candidate listing: top-by-downloads per tag, then the extra listings
     picked: dict[str, dict] = {}
+    listings = []
     for tag in sorted(tag_to_subareas):
         tc = {**cfg["defaults"], **cfg.get("per_tag", {}).get(tag, {})}
-        if tc.get("skip"):
-            continue
-        rows = hf_list(http, {"pipeline_tag": tag, "sort": "downloads", "direction": "-1"},
-                       tc["max_list"])
+        if not tc.get("skip"):
+            listings.append((tag, tag, {"pipeline_tag": tag, "sort": "downloads"}, tc))
+    for ex in cfg.get("extra_listings", []):
+        tc = {**cfg["defaults"], **{k: v for k, v in ex.items() if k not in ("name", "params")}}
+        listings.append((ex["name"], ex["pipeline_tag"],
+                         {"pipeline_tag": ex["pipeline_tag"], **ex["params"]}, tc))
+    bases_of_quants: list[str] = []
+    for label, tag, params, tc in listings:
+        rows = hf_list(http, {**params, "direction": "-1"}, tc["max_list"])
         kept = 0
         for m in rows:
             mid = m["id"]
-            if mid in deny or m.get("private") or m.get("disabled"):
+            if excluded(mid) or m.get("private") or m.get("disabled"):
                 continue
+            if label.startswith("trending") and is_quantized_repo(m):
+                # a trending quant (e.g. a new ternary GGUF) points at an original worth listing
+                bases_of_quants.extend(base_models(m).get("quantized", []))
             listed = mid in allow
             if not listed:
                 if tc.get("allowlist_only"):
@@ -257,11 +280,14 @@ def main() -> int:
                 continue
             if kept >= tc["max_keep"] and not listed:
                 continue
-            picked.setdefault(mid, {"listing": m, "tags_from": []})["tags_from"].append(tag)
+            picked.setdefault(mid, {"listing": m, "tags_from": []})["tags_from"].append(label)
             kept += 1
-        log(f"ingest_hf: {tag}: listed {len(rows)}, kept {kept}")
+        log(f"ingest_hf: {label}: listed {len(rows)}, kept {kept}")
     for mid in allow - set(picked):
-        picked[mid] = {"listing": {"id": mid}, "tags_from": []}
+        picked[mid] = {"listing": {"id": mid}, "tags_from": ["allowlist"]}
+    for mid in dict.fromkeys(bases_of_quants):
+        if mid not in picked and not excluded(mid):
+            picked[mid] = {"listing": {"id": mid}, "tags_from": ["base_of_trending_quant"]}
 
     # ---- 2. details
     models = []
@@ -344,6 +370,7 @@ def main() -> int:
                 if label not in keep_labels:
                     continue
                 variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": "gguf",
+                                 "variant_license": lic_tag(k),
                                  "quant_type": label, "quant_bits": GGUF_BITS.get(label),
                                  "format": "gguf", "variant_file": info["file"],
                                  "bytes": info["bytes"], "downloads": k.get("downloads"),
@@ -358,6 +385,7 @@ def main() -> int:
                 seen_bits.add(label)
                 d = http.get_json(f"{HF}/api/models/{k['id']}", params={"blobs": "true"}) or {}
                 variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": meth,
+                                 "variant_license": lic_tag(k),
                                  "quant_type": label, "quant_bits": bits,
                                  "format": "mlx" if meth == "mlx" else "safetensors",
                                  "variant_file": None,

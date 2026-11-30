@@ -54,7 +54,27 @@ hf_inventory:
     - jinaai/jina-reranker-v2-base-multilingual
     - cross-encoder/ms-marco-MiniLM-L6-v2
     - microsoft/bitnet-b1.58-2B-4T
+    # Sub-1B "tiny" models (owner request 2026-11-30); also caught by extra_listings below.
+    - SupersonicLabs/Julia-1
+    - SupersonicLabs/Julia-1.5
+    - SupersonicLabs/Julia-2
+    - SupersonicLabs/Julia-2-Flash
+    - SupersonicLabs/Julia-2-Nano
   denylist: []
+  # Authors/patterns of CI test fixtures that are popular by downloads but not real models.
+  exclude_authors: [trl-internal-testing, hf-internal-testing, hf-tiny-model-private, optimum-internal-testing]
+  exclude_name_patterns: ["tiny-random", "dummy", "-test$", "random-"]
+  # Extra listings beyond "top by downloads per tag", so small and new models are not
+  # crowded out: sub-1B text models (Hub num_parameters filter) and trending models.
+  extra_listings:
+    - {name: tiny_text, pipeline_tag: text-generation, params: {num_parameters: "min:0,max:1B", sort: downloads},
+       max_list: 1000, max_keep: 150, min_downloads: 200, min_likes: 5}
+    - {name: small_text, pipeline_tag: text-generation, params: {num_parameters: "min:1B,max:4B", sort: downloads},
+       max_list: 1000, max_keep: 150, min_downloads: 500, min_likes: 10}
+    - {name: trending_text, pipeline_tag: text-generation, params: {sort: trendingScore},
+       max_list: 300, max_keep: 60, min_downloads: 100, min_likes: 10}
+    - {name: trending_embeddings, pipeline_tag: feature-extraction, params: {sort: trendingScore},
+       max_list: 200, max_keep: 30, min_downloads: 100, min_likes: 5}
   variants:
     pipeline_tags: [text-generation, image-text-to-text]
     max_models: 220              # originals (by downloads) whose quantized children are listed
