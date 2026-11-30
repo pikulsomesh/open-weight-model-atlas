@@ -1,8 +1,7 @@
 name: probe-sources
 on:
-  push:
-    branches: ["claude/**"]
-    paths: ["tools/probe_urls.txt"]
+  pull_request:
+    paths: ["tools/probe_urls.txt", "tools/probe_sources.py"]
   workflow_dispatch:
 permissions:
   contents: read
