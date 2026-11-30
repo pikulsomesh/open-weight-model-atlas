@@ -32,11 +32,14 @@ const MEDIA = {
 const results = [];
 const browser = await chromium.launch();
 try {
-  const page = await browser.newPage();
+  // Hugging Face rejects some requests from the default headless user agent (HTTP 405).
+  const ctx = await browser.newContext({ userAgent: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36" });
+  const page = await ctx.newPage();
   page.on("pageerror", (e) => console.log("pageerror:", e.message));
   page.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
   await page.goto(`http://localhost:${port}/demo/`);
   await page.waitForFunction(() => window.__demo?.libVersion, null, { timeout: 120000 });
+  console.log("crossOriginIsolated:", await page.evaluate(() => window.crossOriginIsolated));
   await page.waitForFunction(() => Object.keys(window.__demo.sizes).length === window.__demo.catalog.length, null, { timeout: 60000 });
   const catalog = await page.evaluate(() => window.__demo.catalog);
   const sizes = await page.evaluate(() => window.__demo.sizes);

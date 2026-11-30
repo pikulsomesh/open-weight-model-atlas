@@ -30,6 +30,7 @@ try {
   page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
   await page.goto(`http://localhost:${port}/demo/`);
   await page.waitForFunction(() => window.__demo?.libVersion === "mock");
+  if (!(await page.evaluate(() => window.crossOriginIsolated))) fail("coi-sw.js should make the demo cross-origin isolated (multi-threaded WASM)");
   await page.waitForFunction(() => Object.keys(window.__demo.sizes).length === window.__demo.catalog.length);
 
   const cases = [

@@ -65,7 +65,7 @@ async function detectDevice() {
 async function renderDevice() {
   const rows = [];
   rows.push(["Compute backend", state.hasWebGPU ? `WebGPU (${esc(state.gpuInfo)})${state.gpuShaderF16 ? "" : ", no fp16 shaders"}` : "WebAssembly (CPU). WebGPU not available in this browser.", "measured"]);
-  rows.push(["CPU threads", navigator.hardwareConcurrency ?? "unknown", "measured"]);
+  rows.push(["CPU threads", `${navigator.hardwareConcurrency ?? "unknown"}${window.crossOriginIsolated ? ", multi-threaded WebAssembly on" : ", WebAssembly limited to one thread (page not cross-origin isolated)"}`, "measured"]);
   rows.push(["Device memory", navigator.deviceMemory ? `about ${navigator.deviceMemory} GB (browsers round this coarsely on purpose)` : "not reported by this browser", "measured"]);
   if (navigator.storage?.estimate) {
     const est = await navigator.storage.estimate();
@@ -144,13 +144,16 @@ async function ensureLoaded(m) {
   let device = deviceFor(m);
   progress = { key: m.id, label: m.label, files: {} };
   let res;
+  const loadOnce = (dev) => call({ type: "load", key: m.id, model: m.id, task: m.task, device: dev, dtype: m.dtype[dev] });
+  // One retry for transient network errors before falling back to another backend.
+  const loadRetry = (dev) => loadOnce(dev).catch(async (e) => { if (!/\(\d{3}\)|fetch|network/i.test(e.message)) throw e; await new Promise((r) => setTimeout(r, 1500)); progress.files = {}; return loadOnce(dev); });
   try {
-    res = await call({ type: "load", key: m.id, model: m.id, task: m.task, device, dtype: m.dtype[device] });
+    res = await loadRetry(device);
   } catch (err) {
     if (device !== "webgpu") throw err;
     device = "wasm"; // WebGPU failed (driver, missing fp16, ...): retry on CPU
     progress.files = {};
-    res = await call({ type: "load", key: m.id, model: m.id, task: m.task, device, dtype: m.dtype.wasm });
+    res = await loadRetry(device);
     res.fallback = `WebGPU failed (${err.message}), using WebAssembly`;
   }
   $("progress").hidden = true;
@@ -258,7 +261,7 @@ async function runRequest() {
       runtime: `transformers.js ${state.libVersion}`, load_ms: Math.round(entry.loadMs),
       first_token_ms: res.firstTokenMs && Math.round(res.firstTokenMs), tok_per_s: res.tokPerSec && +res.tokPerSec.toFixed(2),
       new_tokens: res.nTokens, total_ms: Math.round(res.totalMs), cold_load: !wasLoaded,
-      device: { gpu: state.gpuInfo, threads: navigator.hardwareConcurrency, device_memory_gb: navigator.deviceMemory ?? null, ua: navigator.userAgentData?.platform || navigator.platform },
+      device: { gpu: state.gpuInfo, threads: navigator.hardwareConcurrency, wasm_threads: window.crossOriginIsolated, device_memory_gb: navigator.deviceMemory ?? null, ua: navigator.userAgentData?.platform || navigator.platform },
       date: new Date().toISOString().slice(0, 10),
     };
     renderShare();
