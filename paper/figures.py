@@ -1,0 +1,601 @@
+"""Generate every figure, table and in-text number of the paper from data files.
+
+Nothing in paper/generated/ is edited by hand. Rerun this script instead:
+
+    python paper/figures.py                       # newest snapshot, else site/data/atlas.json
+    python paper/figures.py --atlas snapshots/atlas-2027-01.json
+    python paper/figures.py --fixture             # schema fixture, for layout only
+
+Inputs
+  --atlas         atlas JSON (schema 0.2.x: references[], records[], cells[]).
+  --router        router experiment summary (bench/router/results/summary.json,
+                  written by bench/router/aggregate.py).
+  --calibration   CSV of estimated vs measured speed, one row per
+                  (record_id, compute_tier): record_id, compute_tier, machine_id,
+                  measured, measured_sd, n_runs, estimated   (see paper/README.md).
+
+Outputs (paper/generated/)
+  fig_*.pdf           figures included by main.tex
+  tab_*.tex           tables included by main.tex
+  numbers.tex         \\AtlasSet{key}{value} lines; main.tex prints them with \\AV{key}
+  provenance.json     input paths, SHA-256, atlas_version, generated_at
+
+When the input is the schema fixture (or any atlas whose atlas_version is
+"fixture"), every figure carries a FIXTURE watermark and every number is wrapped in
+\\PH{...}, so placeholder output can never be mistaken for a result.
+
+Evidence levels are kept apart as the schema requires: the retention figure plots
+only MEASURED and PUBLISHED retention (ESTIMATED retention comes from
+curated/quant_retention.csv and would be circular), and every figure states which
+levels it shows.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import math
+import statistics
+import sys
+from collections import Counter, defaultdict
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "paper" / "generated"
+
+# Fixed categorical order for areas (never cycled). Values: the reference palette of
+# the project's dataviz guide, light mode. Areas past slot 3 also get a marker shape
+# so identity never rests on colour alone.
+AREA_ORDER = ["text", "speech", "vision", "image_generation", "retrieval",
+              "video", "audio", "multimodal"]
+AREA_LABEL = {"text": "Text", "speech": "Speech", "vision": "Vision-language",
+              "image_generation": "Image generation", "retrieval": "Retrieval",
+              "video": "Video", "audio": "Audio", "multimodal": "Multimodal"}
+AREA_COLOR = dict(zip(AREA_ORDER, ["#257de0", "#f47230", "#00b894", "#f2a600",
+                                   "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]))
+AREA_MARKER = dict(zip(AREA_ORDER, ["o", "s", "^", "D", "v", "P", "X", "*"]))
+# Ordinal license tiers: one hue, dark (most permissive) to light, E in grey.
+TIER_COLOR = {"A": "#0f4a96", "B": "#2370cd", "C": "#519ced", "D": "#9dc8f7", "E": "#bdbdbd"}
+SEQ_CMAP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"]
+INK, INK2, GRID = "#191919", "#666666", "#e6e6e6"
+LEVEL_RANK = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
+FEASIBLE = {"fits", "tight"}
+
+
+# --------------------------------------------------------------------------- inputs
+
+def load_yaml(rel):
+    return yaml.safe_load((ROOT / rel).read_text())
+
+
+def taxonomy():
+    t = load_yaml("config/taxonomy.yaml")
+    subs = []
+    for a in t["areas"]:
+        for s in a["sub_areas"]:
+            subs.append({**s, "area": a["id"]})
+    return subs
+
+
+def tiers():
+    c = load_yaml("config/compute_tiers.yaml")
+    return [t["id"] for t in c["tiers"]]
+
+
+def find_atlas(arg, fixture):
+    if fixture:
+        return ROOT / "tests/fixtures/example_atlas.json"
+    if arg:
+        return Path(arg)
+    snaps = sorted((ROOT / "snapshots").glob("atlas-*.json"))
+    if snaps:
+        return snaps[-1]
+    live = ROOT / "site/data/atlas.json"
+    if live.exists():
+        return live
+    print("No snapshot or site/data/atlas.json found; using the schema fixture.", file=sys.stderr)
+    return ROOT / "tests/fixtures/example_atlas.json"
+
+
+def sha256(p):
+    return hashlib.sha256(Path(p).read_bytes()).hexdigest() if p and Path(p).exists() else None
+
+
+# --------------------------------------------------------------------------- numbers
+
+class Numbers:
+    """Collects key -> formatted value. Written as \\AtlasSet lines."""
+
+    def __init__(self, placeholder):
+        self.placeholder = placeholder
+        self.vals = {}
+
+    def set(self, key, value, fmt="{:.0f}"):
+        if value is None or (isinstance(value, float) and math.isnan(value)):
+            return
+        s = fmt.format(value) if not isinstance(value, str) else value
+        s = s.replace("%", r"\%").replace("_", r"\_")
+        self.vals[key] = r"\PH{" + s + "}" if self.placeholder else s
+
+    def write(self, path):
+        lines = ["% Generated by paper/figures.py. Do not edit."]
+        lines += [f"\\AtlasSet{{{k}}}{{{v}}}" for k, v in sorted(self.vals.items())]
+        path.write_text("\n".join(lines) + "\n")
+
+
+# --------------------------------------------------------------------------- helpers
+
+def per_metric_score(m, ref, kind, higher):
+    """05_normalization.md §1 (ratio_v1)."""
+    if m is None or ref is None:
+        return None
+    if kind == "arena_elo":
+        s = 200 / (1 + 10 ** ((ref - m) / 400))
+    elif higher:
+        s = 100 * m / ref if ref else None
+    else:
+        s = 100.0 if m == 0 else 100 * ref / m
+    return None if s is None else max(0.0, min(100.0, s))
+
+
+def originals(records):
+    return [r for r in records if r.get("quant_method") == "none"]
+
+
+def bits_of(r):
+    return r.get("bits_per_weight") or r.get("quant_bits")
+
+
+def size_bucket(p):
+    if not p:
+        return "unknown"
+    b = p / 1e9
+    return "<1B" if b < 1 else "1-4B" if b <= 4 else "4-15B" if b <= 15 else ">15B"
+
+
+def setup_mpl():
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    plt.rcParams.update({
+        "font.family": "serif", "font.size": 7.5, "axes.titlesize": 8, "axes.labelsize": 7.5,
+        "xtick.labelsize": 6.5, "ytick.labelsize": 6.5, "legend.fontsize": 6.5,
+        "axes.edgecolor": INK2, "axes.labelcolor": INK, "xtick.color": INK2, "ytick.color": INK2,
+        "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "axes.axisbelow": True,
+        "axes.spines.top": False, "axes.spines.right": False, "pdf.fonttype": 42,
+        "lines.linewidth": 1.5, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+    })
+    return plt
+
+
+def watermark(fig, on, text="FIXTURE DATA - NOT RESULTS"):
+    if on:
+        fig.text(0.5, 0.5, text, ha="center", va="center", fontsize=14, color="#ec4647",
+                 alpha=0.25, rotation=20, weight="bold")
+
+
+def pending(plt, path, title, why, w=3.25, h=1.6):
+    fig, ax = plt.subplots(figsize=(w, h))
+    ax.axis("off")
+    ax.text(0.5, 0.62, title, ha="center", va="center", fontsize=8, color=INK, weight="bold")
+    ax.text(0.5, 0.32, "RESULT PENDING\n" + why, ha="center", va="center", fontsize=6.5, color="#ec4647")
+    fig.savefig(path)
+    plt.close(fig)
+
+
+# --------------------------------------------------------------------------- analyses
+
+def coverage_table(atlas, subs, nums, out):
+    recs = atlas["records"]
+    refs = atlas.get("references", [])
+    rows = []
+    tot_models, tot_variants = set(), 0
+    for s in subs:
+        if s["scope"] != "v1":
+            continue
+        sid = s["id"]
+        mine = [r for r in recs if r["sub_area"] == sid or sid in (r.get("secondary_sub_areas") or [])]
+        models = {r["model_id"] for r in mine}
+        tot_models |= models
+        tot_variants += len(mine)
+        scored = {r["model_id"] for r in mine if (r.get("norm_score", {}).get(sid) or {}).get("value") is not None}
+        levels = Counter((r["norm_score"][sid] or {}).get("evidence_level") for r in mine
+                         if (r.get("norm_score", {}).get(sid) or {}).get("value") is not None)
+        ref = sorted({x["model_id"].split("/")[-1] for x in refs
+                      if x["sub_area"] == sid and x.get("frontier", "overall") == "overall"})
+        metrics = ", ".join(m["name"].split(" (")[0] for m in s.get("primary_metrics") or []) or "none"
+        badge = r"\textsuperscript{\dag}" if s.get("benchmark_gap") else ""
+        rows.append((AREA_LABEL[s["area"]], s["name"] + badge, metrics, len(models), len(mine), len(scored),
+                     "/".join(f"{levels.get(l, 0)}" for l in ("MEASURED", "PUBLISHED", "ESTIMATED")),
+                     ", ".join(ref) or "--"))
+        k = sid.replace(".", "")
+        nums.set(f"models.{k}", len(models))
+        nums.set(f"scored.{k}", len(scored))
+    nums.set("models.total", len(tot_models), "{:,}")
+    nums.set("variants.total", tot_variants, "{:,}")
+    nums.set("subareas.v1", sum(1 for s in subs if s["scope"] == "v1"))
+    nums.set("areas.v1", len({s["area"] for s in subs if s["scope"] == "v1"}))
+
+    def esc(x):
+        return str(x).replace("&", r"\&").replace("_", r"\_").replace("%", r"\%")
+
+    body = []
+    last = None
+    for r in rows:
+        area = r[0] if r[0] != last else ""
+        last = r[0]
+        body.append(" & ".join([esc(area), r[1].replace("&", r"\&"), esc(r[2]), *map(str, r[3:7]),
+                                r"\texttt{" + esc(r[7])[:28] + "}"]) + r" \\")
+    tex = [r"% Generated by paper/figures.py. Do not edit.",
+           r"\begin{tabular}{@{}llp{3.3cm}rrrlp{2.6cm}@{}}", r"\toprule",
+           r"Area & Sub-area & Primary metric(s) & Models & Variants & Scored & M/P/E & Overall reference \\",
+           r"\midrule", *body, r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_coverage.tex").write_text("\n".join(tex) + "\n")
+
+
+def reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder):
+    """Best normalized score reachable per (sub-area, tier) from cells[]."""
+    cells = atlas.get("cells", [])
+    tier_of = {r["id"]: r["license_tier"] for r in atlas["records"]}
+    v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
+    grids = {}
+    for frontier in ("overall", "commercial"):
+        g = {}
+        for s in v1:
+            for t in tier_ids:
+                vals = []
+                for c in cells:
+                    if c["sub_area"] != s["id"] or c["compute_tier"] != t or c["feasibility"] not in FEASIBLE:
+                        continue
+                    if frontier == "overall":
+                        vals.append(c.get("norm_score"))
+                    elif tier_of.get(c.get("best_variant_id")) in ("A", "B"):
+                        vals.append(c.get("norm_score_commercial"))
+                vals = [v for v in vals if v is not None]
+                g[(s["id"], t)] = max(vals) if vals else None
+        grids[frontier] = g
+
+    # numbers: per area median over sub-areas, at the reference machine tiers
+    for frontier, g in grids.items():
+        for t in ("cpu_4c_16g", "apple_16g", "gpu_24g", "dc_80g"):
+            vals = [g[(s["id"], t)] for s in v1 if g.get((s["id"], t)) is not None]
+            if vals:
+                nums.set(f"reach.{frontier}.{t}.median", statistics.median(vals))
+                nums.set(f"reach.{frontier}.{t}.min", min(vals))
+            n90 = sum(1 for v in vals if v >= 90)
+            nums.set(f"reach.{frontier}.{t}.n90", n90)
+        for s in v1:
+            v = g.get((s["id"], "apple_16g"))
+            nums.set(f"reach.{frontier}.apple_16g.{s['id'].replace('.', '')}", v)
+
+    import numpy as np
+    from matplotlib.colors import ListedColormap, BoundaryNorm
+    cmap = ListedColormap(SEQ_CMAP)
+    norm = BoundaryNorm([0, 30, 50, 70, 80, 90, 95, 100.01], cmap.N)
+    fig, axes = plt.subplots(1, 2, figsize=(6.75, 0.22 * len(v1) + 1.0), sharey=True)
+    for ax, (frontier, g) in zip(axes, grids.items()):
+        M = np.array([[np.nan if g[(s["id"], t)] is None else g[(s["id"], t)] for t in tier_ids] for s in v1])
+        ax.imshow(np.ma.masked_invalid(M), cmap=cmap, norm=norm, aspect="auto")
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                v = M[i, j]
+                if np.isnan(v):
+                    ax.add_patch(plt.Rectangle((j - .5, i - .5), 1, 1, fill=False, hatch="////",
+                                               edgecolor=GRID, linewidth=0))
+                else:
+                    ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=5.5,
+                            color="white" if v >= 80 else INK)
+        ax.set_xticks(range(len(tier_ids)), tier_ids, rotation=55, ha="right", rotation_mode="anchor")
+        ax.set_yticks(range(len(v1)), [s["id"] for s in v1])
+        ax.grid(False)
+        ax.set_title("vs. best open model (any license)" if frontier == "overall"
+                     else "A/B-licensed models vs. best A/B model")
+    fig.text(0.5, -0.02, "Cell = best normalized score (0-100) among models with a variant that fits the tier. "
+             "Hatched = no feasible scored variant.", ha="center", fontsize=6, color=INK2)
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_reach.pdf")
+    plt.close(fig)
+
+
+def retention(atlas, nums, plt, out, placeholder):
+    pts = []
+    for r in atlas["records"]:
+        q = r.get("quality_retained_pct")
+        if not q or q.get("value") is None or q.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+            continue
+        b = bits_of(r)
+        if b:
+            pts.append((r["area"], b, q["value"], size_bucket(r.get("params_total")), q["evidence_level"]))
+    nums.set("retention.npoints", len(pts))
+    if not pts:
+        pending(plt, out / "fig_retention.pdf", "Quality retained vs. bits per weight",
+                "needs MEASURED/PUBLISHED quality_retained_pct in the snapshot", w=3.25)
+        return
+    fig, ax = plt.subplots(figsize=(3.25, 2.2))
+    for area in AREA_ORDER:
+        sel = [p for p in pts if p[0] == area]
+        if not sel:
+            continue
+        jit = [p[1] * (1 + 0.025 * (AREA_ORDER.index(area) - 2)) for p in sel]  # dodge areas
+        ax.scatter(jit, [p[2] for p in sel], s=9, alpha=0.8, marker=AREA_MARKER[area],
+                   color=AREA_COLOR[area], edgecolor="white", linewidth=0.5, label=AREA_LABEL[area], zorder=3)
+        # median per rounded bit level
+        byb = defaultdict(list)
+        for p in sel:
+            byb[round(p[1])].append(p[2])
+        xs = sorted(byb)
+        ax.plot(xs, [statistics.median(byb[x]) for x in xs], color=AREA_COLOR[area], linewidth=1, zorder=2)
+        at4 = [p[2] for p in sel if 3.5 <= p[1] <= 5]
+        if at4:
+            nums.set(f"retention.{area}.4bit.median", statistics.median(at4), "{:.1f}")
+        at2 = [p[2] for p in sel if p[1] <= 2.7]
+        if at2:
+            nums.set(f"retention.{area}.2bit.median", statistics.median(at2), "{:.1f}")
+        knee = next((x for x in sorted(byb, reverse=True) if statistics.median(byb[x]) < 95), None)
+        nums.set(f"retention.{area}.knee", knee, "{:.0f}")
+    for bucket in ("<1B", "1-4B", "4-15B", ">15B"):
+        sel = [p[2] for p in pts if p[3] == bucket and 3.5 <= p[1] <= 5]
+        if sel:
+            nums.set(f"retention.size.{bucket.replace('<', 'lt').replace('>', 'gt').replace('-', 'to')}.4bit",
+                     statistics.median(sel), "{:.1f}")
+    ax.axhline(95, color=INK2, linewidth=0.6, linestyle=(0, (3, 2)))
+    ax.set_xlabel("effective bits per weight")
+    ax.set_ylabel("quality retained (% of original)")
+    ax.set_xscale("log", base=2)
+    ax.set_xticks([1.58, 2, 3, 4, 5, 6, 8, 16], ["1.58", "2", "3", "4", "5", "6", "8", "16"])
+    ax.legend(frameon=False, loc="lower right")
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_retention.pdf")
+    plt.close(fig)
+
+
+def frontier_gap(atlas, subs, nums, plt, out, placeholder):
+    """Score of the best A/B model relative to the best model of any license, per metric."""
+    refs = atlas.get("references", [])
+    meta = {(s["id"], m["id"]): m for s in subs for m in (s.get("primary_metrics") or [])}
+    gaps = []
+    for (sid, mid), m in meta.items():
+        ov = [r for r in refs if r["sub_area"] == sid and r["metric"] == mid and r.get("frontier", "overall") == "overall"]
+        co = [r for r in refs if r["sub_area"] == sid and r["metric"] == mid and r.get("frontier") == "commercial"]
+        if not ov:
+            continue
+        if not co:
+            gaps.append((sid, mid, 0.0, "none"))  # no A/B model at all
+            continue
+        s = per_metric_score(co[0]["value"], ov[0]["value"], m.get("kind"), m.get("higher_is_better", True))
+        gaps.append((sid, mid, s, "same" if co[0]["model_id"] == ov[0]["model_id"] else "diff"))
+    nums.set("gap.nmetrics", len(gaps))
+    if not gaps:
+        pending(plt, out / "fig_gap.pdf", "Commercial (A/B) frontier vs. overall frontier",
+                "needs references[] with frontier=overall and commercial")
+        return
+    same = sum(1 for g in gaps if g[3] == "same")
+    nums.set("gap.nsame", same)
+    real = [g[2] for g in gaps if g[3] == "diff"]
+    if real:
+        nums.set("gap.median", 100 - statistics.median(real), "{:.1f}")
+        nums.set("gap.max", 100 - min(real), "{:.1f}")
+    gaps.sort(key=lambda g: (AREA_ORDER.index(next(s["area"] for s in subs if s["id"] == g[0])), g[0]))
+    fig, ax = plt.subplots(figsize=(3.25, 0.16 * len(gaps) + 0.6))
+    for i, (sid, mid, s, kind) in enumerate(gaps):
+        area = next(x["area"] for x in subs if x["id"] == sid)
+        ax.barh(i, s, color=AREA_COLOR[area], height=0.7)
+        ax.text(min(s, 100) + 1, i, "same model" if kind == "same" else ("no A/B model" if kind == "none" else f"{s:.0f}"),
+                va="center", fontsize=5.5, color=INK2)
+    ax.set_yticks(range(len(gaps)), [f"{g[0]} / {g[1]}" for g in gaps])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 115)
+    ax.set_xlabel("best A/B-licensed model, % of best open model")
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_gap.pdf")
+    plt.close(fig)
+
+
+def license_mix(atlas, nums, plt, out, placeholder):
+    seen = {}
+    for r in originals(atlas["records"]):
+        seen.setdefault(r["model_id"], r)
+    by = defaultdict(Counter)
+    for r in seen.values():
+        by[r["area"]][r["license_tier"]] += 1
+    allc = Counter()
+    for c in by.values():
+        allc.update(c)
+    n = sum(allc.values())
+    for t in "ABCDE":
+        nums.set(f"license.all.{t}.pct", 100 * allc[t] / n if n else None)
+    nums.set("license.all.n", n, "{:,}")
+    stars = sum(1 for r in seen.values() if r.get("license_treatment_note"))
+    nums.set("license.strict.n", stars)
+    curated = sum(1 for r in seen.values() if r.get("license_decision") == "curated")
+    nums.set("license.curated.n", curated)
+    areas = [a for a in AREA_ORDER if by.get(a)]
+    if not areas:
+        pending(plt, out / "fig_license.pdf", "License tiers per area", "needs records")
+        return
+    fig, ax = plt.subplots(figsize=(3.25, 0.25 * len(areas) + 0.7))
+    for i, a in enumerate(areas):
+        tot = sum(by[a].values())
+        left = 0
+        for t in "ABCDE":
+            w = 100 * by[a][t] / tot
+            if w:
+                ax.barh(i, w - 0.4, left=left, color=TIER_COLOR[t], height=0.65, edgecolor="white", linewidth=0)
+                if w >= 8:
+                    ax.text(left + w / 2, i, t, ha="center", va="center", fontsize=6,
+                            color="white" if t in "AB" else INK)
+            left += w
+        ax.text(101, i, f"n={tot}", va="center", fontsize=5.5, color=INK2)
+    ax.set_yticks(range(len(areas)), [AREA_LABEL[a] for a in areas])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 112)
+    ax.set_xlabel("% of models (original weights)")
+    handles = [plt.Rectangle((0, 0), 1, 1, color=TIER_COLOR[t]) for t in "ABCDE"]
+    ax.legend(handles, ["A permissive", "B conditions", "C copyleft", "D non-comm.", "E unclear"],
+              ncol=5, frameon=False, loc="upper center", bbox_to_anchor=(0.45, -0.28), handlelength=1, columnspacing=0.8)
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_license.pdf")
+    plt.close(fig)
+
+
+def speed_calibration(path, nums, plt, out, placeholder):
+    rows = []
+    if path and Path(path).exists():
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                try:
+                    rows.append({**r, "measured": float(r["measured"]), "estimated": float(r["estimated"]),
+                                 "measured_sd": float(r.get("measured_sd") or 0)})
+                except (ValueError, KeyError):
+                    continue
+    nums.set("speed.npairs", len(rows))
+    if not rows:
+        pending(plt, out / "fig_speed.pdf", "Estimated vs. measured decode speed",
+                "needs bench calibration CSV (--calibration)")
+        return
+    by_tier = defaultdict(list)
+    for r in rows:
+        by_tier[r["compute_tier"]].append(abs(r["estimated"] - r["measured"]) / r["measured"] * 100)
+    for t, e in by_tier.items():
+        nums.set(f"speed.mape.{t}", statistics.mean(e), "{:.0f}")
+    nums.set("speed.mape.all", statistics.mean([e for v in by_tier.values() for e in v]), "{:.0f}")
+    fig, ax = plt.subplots(figsize=(3.25, 2.3))
+    palette = ["#257de0", "#f47230", "#00b894"]
+    for i, t in enumerate(sorted(by_tier)[:3]):
+        sel = [r for r in rows if r["compute_tier"] == t]
+        ax.errorbar([r["measured"] for r in sel], [r["estimated"] for r in sel],
+                    xerr=[r["measured_sd"] for r in sel], fmt=["o", "s", "^"][i], ms=4, color=palette[i],
+                    mec="white", mew=0.5, elinewidth=0.6, capsize=0, label=t)
+    lo = min(min(r["measured"], r["estimated"]) for r in rows) * 0.7
+    hi = max(max(r["measured"], r["estimated"]) for r in rows) * 1.4
+    ax.plot([lo, hi], [lo, hi], color=INK2, linewidth=0.7, linestyle=(0, (3, 2)))
+    ax.set_xscale("log"); ax.set_yscale("log")
+    ax.set_xlim(lo, hi); ax.set_ylim(lo, hi)
+    ax.set_xlabel("measured tokens/s (mean, error bar = 1 s.d.)")
+    ax.set_ylabel("estimated tokens/s")
+    ax.legend(frameon=False)
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_speed.pdf")
+    plt.close(fig)
+
+
+def router_result(path, nums, plt, out, placeholder):
+    S = json.loads(Path(path).read_text()) if path and Path(path).exists() else None
+    systems = (S or {}).get("systems") or {}
+    if not systems:
+        pending(plt, out / "fig_router.pdf", "Routed small specialists vs. one generalist",
+                "needs bench/router/results/summary.json (--router)")
+        return
+    names = list(systems)
+    for i, n in enumerate(names):
+        k = "".join(ch for ch in n.lower() if ch.isalnum())[:24]
+        nums.set(f"router.{k}.acc", 100 * systems[n]["acc"], "{:.1f}")
+        d = systems[n].get("delta_vs_7b")
+        if d:
+            nums.set(f"router.{k}.delta", 100 * d[0], "{:+.1f}")
+            nums.set(f"router.{k}.deltaci", f"[{100*d[1]:+.1f}, {100*d[2]:+.1f}]")
+    for strat, row in ((S or {}).get("session") or {}).items():
+        k = "".join(ch for ch in strat if ch.isalnum())
+        nums.set(f"router.session.{k}.ttft", row.get("first_token_med"), "{:.2f}")
+        nums.set(f"router.session.{k}.maxgb", row.get("max_rss_gb"), "{:.1f}")
+    fig, ax = plt.subplots(figsize=(3.25, 0.22 * len(names) + 0.6))
+    for i, n in enumerate(names):
+        acc, (lo, hi) = 100 * systems[n]["acc"], systems[n]["ci"]
+        big = "7B" in n and "generalist" in n
+        ax.plot([100 * lo, 100 * hi], [i, i], color=INK2, linewidth=1)
+        ax.plot(acc, i, "o", ms=5, color="#f47230" if big else "#257de0", mec="white", mew=0.5)
+    ax.set_yticks(range(len(names)), names)
+    ax.invert_yaxis()
+    ax.set_xlabel("accuracy on pooled GSM8K + HumanEval items (%, 95% Wilson CI)")
+    watermark(fig, placeholder)
+    fig.savefig(out / "fig_router.pdf")
+    plt.close(fig)
+
+
+def config_tables(subs, out):
+    """Appendix tables generated from the frozen config (not from the snapshot)."""
+    def esc(x):
+        return str(x).replace("&", r"\&").replace("_", r"\_").replace("%", r"\%")
+    rows = []
+    for s in subs:
+        mets = "; ".join(m["name"] + (r" ($\uparrow$)" if m.get("higher_is_better", True) else r" ($\downarrow$)")
+                         for m in (s.get("primary_metrics") or [])) or ("proxy of " + s["proxy_of"] if s.get("proxy_of") else "none")
+        tags = ", ".join(s.get("hf_pipeline_tags") or [])
+        rows.append(" & ".join([r"\texttt{" + esc(s["id"]) + "}", s["scope"], esc(s["name"]), esc(mets), esc(tags),
+                                "yes" if s.get("benchmark_gap") else ""]) + r" \\")
+    (out / "tab_taxonomy.tex").write_text("\n".join([
+        "% Generated by paper/figures.py from config/taxonomy.yaml. Do not edit.",
+        r"\begin{tabular}{@{}lllp{5.2cm}p{3.6cm}l@{}}", r"\toprule",
+        r"Sub-area & Scope & Name & Primary metric(s) & HF pipeline tags & Gap \\", r"\midrule",
+        *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+    c = load_yaml("config/compute_tiers.yaml")
+    trows = []
+    for t in c["tiers"]:
+        cores = t.get("cpu_cores")
+        cores = f"{cores['min']}--{cores['max']}" if isinstance(cores, dict) else (cores or "--")
+        bw = t.get("bandwidth_gbps") or {}
+        bwv = bw.get("value")
+        bws = (f"{bwv:,.1f}" if isinstance(bwv, (int, float)) else "--") + f" ({bw.get('status', '?')})"
+        mem = t.get("vram_gb") or t.get("ram_gb") or t.get("memory_gb") or "--"
+        trows.append(" & ".join([r"\texttt{" + esc(t["id"]) + "}", esc(cores), str(mem),
+                                 "yes" if t.get("unified_memory") else "no", esc(t.get("representative", "")),
+                                 esc(bws), esc(", ".join(t.get("reference_machines") or []) or "community")]) + r" \\")
+    (out / "tab_tiers.tex").write_text("\n".join([
+        "% Generated by paper/figures.py from config/compute_tiers.yaml. Do not edit.",
+        r"\begin{tabular}{@{}llllp{4.6cm}lp{3.2cm}@{}}", r"\toprule",
+        r"Tier & CPU cores & Memory (GB) & Unified & Representative hardware & Peak BW, GB/s (status) & Reference machine \\",
+        r"\midrule", *trows, r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
+# --------------------------------------------------------------------------- main
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--atlas")
+    ap.add_argument("--fixture", action="store_true", help="use tests/fixtures/example_atlas.json")
+    ap.add_argument("--router", default=str(ROOT / "bench/router/results/summary.json"))
+    ap.add_argument("--calibration", default=str(ROOT / "bench/results/calibration.csv"))
+    ap.add_argument("--out", default=str(OUT))
+    a = ap.parse_args(argv)
+
+    atlas_path = find_atlas(a.atlas, a.fixture)
+    atlas = json.loads(Path(atlas_path).read_text())
+    placeholder = str(atlas.get("atlas_version", "")).startswith("fixture") or "fixture" in Path(atlas_path).name
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+
+    plt = setup_mpl()
+    subs, tier_ids = taxonomy(), tiers()
+    nums = Numbers(placeholder)
+    nums.set("atlas.version", str(atlas.get("atlas_version")))
+    nums.set("atlas.date", str(atlas.get("generated_at", ""))[:10])
+
+    config_tables(subs, out)
+    coverage_table(atlas, subs, nums, out)
+    reach_matrix(atlas, subs, tier_ids, nums, plt, out, placeholder)
+    retention(atlas, nums, plt, out, placeholder)
+    frontier_gap(atlas, subs, nums, plt, out, placeholder)
+    license_mix(atlas, nums, plt, out, placeholder)
+    speed_calibration(a.calibration, nums, plt, out, placeholder)
+    router_result(a.router, nums, plt, out, placeholder)
+    nums.write(out / "numbers.tex")
+
+    prov = {"generated_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+            "placeholder": placeholder,
+            "inputs": {"atlas": {"path": str(atlas_path), "sha256": sha256(atlas_path),
+                                 "atlas_version": atlas.get("atlas_version"),
+                                 "schema_version": atlas.get("schema_version")},
+                       "router": {"path": a.router, "sha256": sha256(a.router)},
+                       "calibration": {"path": a.calibration, "sha256": sha256(a.calibration)}},
+            "outputs": sorted(p.name for p in out.iterdir())}
+    (out / "provenance.json").write_text(json.dumps(prov, indent=2) + "\n")
+    print(f"atlas={atlas_path} placeholder={placeholder} numbers={len(nums.vals)} -> {out}")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,53 @@
+# Paper: resource paper for ICML 2027 (Datasets, Evaluations and Benchmarks)
+
+Draft of the anonymized submission. Venue rules and dates: [`docs/venue_plan.md`](../docs/venue_plan.md). Writing rules: [`docs/writing_guide.md`](../docs/writing_guide.md). Section plan and evidence status: [`OUTLINE.md`](OUTLINE.md). Everything that needs the author: [`AUTHOR_REVIEW.md`](AUTHOR_REVIEW.md).
+
+## Rules
+
+1. **No hand-typed results.** Figures, tables and in-text numbers come from `figures.py` (`\AV{key}` in the text). Missing values print as red `[key]`.
+2. **Placeholders are loud.** If the input is the schema fixture or the synthetic demo atlas, every figure is watermarked `FIXTURE DATA - NOT RESULTS` and every number is red.
+3. **Anonymized.** No author names, no `pikulsomesh/...` URLs, no live-site link. Use `\anonurl` and `\anondata`.
+4. **ICML 2027 format.** 8-page body; references, appendix, Impact Statement and AI Disclosure Statement do not count. Style file: `https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip` (fetched by CI, not committed).
+
+## Build
+
+CI (`.github/workflows/paper.yml`) runs on pushes to `claude/**` that touch `paper/`, and on demand. It generates figures, fetches the ICML style, compiles, reports the page count in the run summary, and uploads `paper-pdf` as an artifact.
+
+Locally (needs TeX Live; without `icml2027.sty` in `paper/` the preamble falls back to a plain two-column preview):
+
+```bash
+pip install matplotlib numpy pyyaml
+python paper/figures.py                      # newest snapshots/atlas-*.json, else site/data/atlas.json, else fixture
+python paper/review_sheet.py                 # refresh AUTHOR_REVIEW.md
+cd paper && latexmk -pdf main.tex
+```
+
+Layout preview before real data exists:
+
+```bash
+python paper/demo_atlas.py --out /tmp/demo
+python paper/figures.py --atlas /tmp/demo/atlas.json --router /tmp/demo/router_summary.json --calibration /tmp/demo/calibration.csv
+```
+
+## Inputs `figures.py` reads
+
+| Input | Default path | Produced by |
+|---|---|---|
+| Atlas snapshot | newest `snapshots/atlas-*.json`, else `site/data/atlas.json` | data pipeline (`make build`) |
+| Router study summary | `bench/router/results/summary.json` | `bench/router/aggregate.py` (router PR) |
+| Speed calibration | `bench/results/calibration.csv` with columns `record_id, compute_tier, machine_id, measured, measured_sd, n_runs, estimated` | speed harness + `pipeline/estimate_speed.py` (to add) |
+| Taxonomy, compute tiers | `config/taxonomy.yaml`, `config/compute_tiers.yaml` | frozen Phase 1 config |
+
+Outputs go to `paper/generated/` (git-ignored) with `provenance.json` recording each input's path and SHA-256.
+
+## Files
+
+| Path | What |
+|---|---|
+| `main.tex`, `sections/*.tex`, `refs.bib` | Manuscript |
+| `figures.py`, `demo_atlas.py` | Figure/table/number generation; synthetic layout data |
+| `review_sheet.py` → `AUTHOR_REVIEW.md` | Author-review checklist built from the markers |
+| `metadata/croissant.json` | Croissant 1.0 record with RAI fields (draft, validate with `mlcroissant` at freeze) |
+| `metadata/datasheet.md` | Datasheet for the dataset |
+| `review/` | Fresh-eyes reviewer pass and rejection risks |
+| `related_work_draft.md` | Phase 2 prose source for Section 2 |

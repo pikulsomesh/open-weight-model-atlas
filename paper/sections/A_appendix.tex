@@ -1,0 +1,112 @@
+\section{Full taxonomy}
+\label{app:taxonomy}
+Table~\ref{tab:taxonomy} lists all 25 sub-areas. v1.1 sub-areas are defined so the schema stays stable, and they are populated after v1. The table is generated from the frozen configuration file. Benchmark sources are listed with their access dates and reuse terms in the released \texttt{sources.yaml}.
+
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Taxonomy (generated from \texttt{config/taxonomy.yaml}, v0.2.0). $\uparrow$ higher is better; $\downarrow$ lower is better.}
+\label{tab:taxonomy}
+\gentab{tab_taxonomy}
+\end{table}
+
+\section{Record schema}
+\label{app:schema}
+\TODO{One-page field table condensed from the schema documentation: identity and lineage; parameters; quantization (method, type, nominal and effective bits, native low-bit flag); format, disk and minimum memory (definitions per area: text and VLM at 4,096 tokens of KV cache; speech per 30\,s chunk; image generation with all pipeline components resident at 1024$^2$; retrieval at 512 tokens); license (identifier, tier, conditions, per-use-case verdicts, decision source, treatment note, gated access); raw and normalized scores; retention; speed; fit; sources with access date and redistribution flag.}
+
+\section{Compute tiers}
+\label{app:tiers}
+\begin{table}[h]
+\centering
+\scriptsize
+\caption{Compute tiers (generated from \texttt{config/compute_tiers.yaml}). Vendor bandwidth figures are UNVERIFIED until re-read against the cited spec page; DERIVED values are arithmetic from stated inputs; TO\_MEASURE values come from the STREAM-style triad in the benchmark job.}
+\label{tab:tiers}
+\gentab{tab_tiers}
+\end{table}
+Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable memory, \emph{tight} if at most 1.0$\times$, and \emph{no} otherwise. Usable memory subtracts an OS and runtime reserve (CPU, discrete GPU) or applies the default GPU working-set share for unified memory. Both are assumptions calibrated on the reference machines. \TODO{Insert calibrated values.}
+
+\section{License decision procedure and edge cases}
+\label{app:license}
+Apply in order. The first rule that fires sets the tier. (1) \emph{Identifiable?} Exactly one governing text, with the license file, card metadata and card prose in agreement; otherwise E. (2) \emph{Non-commercial?} Any clause prohibiting commercial use or limiting use to research gives D. D outranks C. (3) \emph{Copyleft?} Derivatives of the weights must be released under the same terms, or source must be offered to network users: C, with the scope quoted. (4) \emph{Extra conditions?} Any of: user or revenue cap; naming requirement beyond notice retention; acceptable-use restrictions; hosting or model-as-a-service restriction; territorial exclusion; restriction on using outputs: B. (5) Otherwise A. If any step cannot be answered with confidence from the text, the tier is E and the open question is recorded. A quantized repackage or fine-tune inherits the most restrictive license in its lineage unless its own text validly says otherwise.
+
+\begin{table}[h]
+\centering
+\small
+\caption{Edge cases resolved by the strict policy (marked $^*$ in \atlas).}
+\begin{tabular}{@{}p{6cm}p{8cm}@{}}
+\toprule
+Case & Treatment \\
+\midrule
+CC-BY-4.0 on weights & B$^*$: Creative Commons licenses were not written for weights or software. \\
+OpenRAIL-style use restrictions & B$^*$ (acceptable-use condition): restrictions travel downstream; commercial use allowed. \\
+Restrictions on using outputs (e.g.\ to train other models) & at least B$^*$. \\
+Community quantization whose license tag differs from the parent's & E$^*$ until reviewed; no automatic inheritance. \\
+Gated download (accept terms or share contact details) & no tier change; flagged. \\
+\bottomrule
+\end{tabular}
+\end{table}
+\TODO{Add 3--4 worked examples from the audit with the quoted clause, e.g.\ one family each in tiers B, D and E$^*$, once the Phase 4 audit is merged.}
+
+\section{Speed protocol}
+\label{app:speed}
+\TODO{Condense the speed protocol document: runner specs as read inside the job; pinned backend commits; quant ladders per model (BF16 to IQ1\_S as available); ternary paths (bitnet.cpp with the official 2B ternary model; llama.cpp TQ1\_0/TQ2\_0 on a 0.7B reproduction); embedding, ASR (600\,s clip, RTFx), TTS (RTF) and image (s/image) protocols; repeat and warm-up rules; how failed or skipped rows are kept as data.}
+
+\section{Router study details}
+\label{app:router}
+\TODO{Catalog (models, licenses, GGUF files, measured resident memory); routing prompt format and how it was chosen (on the hand-written set only, never on the evaluation items); routers compared (oracle, 144M reasoning model, embedding classifier, keyword rule, 0.5B LLM with a constrained grammar); routing accuracy per router with Wilson intervals; evaluation items (200 GSM8K, 164 HumanEval), decoding settings, scoring; paired bootstrap procedure (10{,}000 resamples); latency protocol (cold load with page cache dropped, warm load, time to first token, decode speed, resident memory; 12-request mixed session under four strategies).}
+
+\section{Pre-registered analyses}
+\label{app:prereg}
+The analyses in \S\ref{sec:findings}--\ref{sec:validity} were fixed in the repository before the snapshot was frozen. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \TODO{Link the commit hash of the pre-registration once the snapshot is frozen.}
+
+\section{Sensitivity analyses}
+\label{app:sensitivity}
+\begin{table}[h]
+\centering
+\caption{Sensitivity of rankings to normalization choices (S1--S7, \S\ref{sec:validity}).}
+\label{tab:sensitivity}
+\PH{tab\_sensitivity.tex: to be generated by figures.py}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\PH{fig\_reach\_measured.pdf: Figure~\ref{fig:reach} restricted to measured/published retention}
+\caption{Reachable frontier using only \lev{measured} or \lev{published} quantized scores.}
+\label{fig:reach-measured}
+\end{figure}
+
+\section{Closest prior work}
+\label{app:prior}
+\begin{table}[h]
+\centering
+\small
+\caption{Closest prior work against the six dimensions of \atlas. \checkmark\ covered, $\circ$ partial, -- not covered, ? not verifiable from what we read.}
+\label{tab:prior}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Work & Modalities & License & Local compute & Quant. & Norm.\ score & Refresh \\
+\midrule
+Commercial index \citep{aa2026methodology} & \checkmark & $\circ$ & -- & $\circ$ & $\circ$ & \checkmark \\
+whichllm \citep{whichllm} & $\circ$ text & -- & \checkmark & $\circ$ & \checkmark & \checkmark \\
+llmfit \citep{llmfit} & $\circ$ text & -- & \checkmark & $\circ$ & ? & $\circ$ \\
+Open ASR Leaderboard \citep{openasr} & $\circ$ speech & -- & $\circ$ & -- & -- & \checkmark \\
+Low-bit leaderboard \citep{intel2024lowbit} & $\circ$ text & -- & -- & \checkmark & -- & ? \\
+Chatbot Arena \citep{chiang2024arena} & $\circ$ text & $\circ$ & -- & -- & $\circ$ & \checkmark \\
+MMTEB \citep{enevoldsen2025mmteb} & $\circ$ embeddings & -- & -- & -- & $\circ$ & \checkmark \\
+VLMEvalKit \citep{duan2024vlmevalkit} & $\circ$ VLM & -- & -- & -- & ? & \checkmark \\
+HELM / VHELM \citep{liang2022helm,lee2024vhelm} & $\circ$ text, VLM & -- & ? & -- & ? & \checkmark \\
+\citet{kurt2026quant} & $\circ$ text & -- & $\circ$ & \checkmark & -- & -- \\
+\citet{song2025ondevice} & $\circ$ text & -- & $\circ$ & \checkmark & -- & -- \\
+\citet{lee2025tradeoffs} & $\circ$ text & -- & -- & \checkmark & -- & -- \\
+\citet{yang2026energy} & $\circ$ text & -- & \checkmark & $\circ$ & -- & -- \\
+\citet{bafail2026asr} & $\circ$ speech & \checkmark & $\circ$ & -- & \checkmark & -- \\
+Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\circ$ & -- & -- & $\circ$ & $\circ$ \\
+\midrule
+\textbf{\Atlas} & \checkmark\ 5 areas & \checkmark\ A--E & \checkmark\ 10 tiers & \checkmark\ to ternary & \checkmark & \checkmark\ monthly \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Datasheet and Croissant record}
+\label{app:datasheet}
+The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \TODO{Inline the datasheet answers (motivation, composition, collection, preprocessing, uses, distribution, maintenance) from \texttt{paper/metadata/datasheet.md} for the camera-ready.}

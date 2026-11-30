@@ -1,0 +1,98 @@
+%% Open-Weight Model Atlas: resource paper, ICML 2027 submission draft (anonymized).
+%% Build: see paper/README.md. CI (.github/workflows/paper.yml) fetches the official
+%% ICML 2027 style, runs paper/figures.py and compiles. Without the style file the
+%% preamble falls back to a plain two-column layout for local previews only.
+
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage{tabularx}
+
+%% ---- ICML style (fetched by CI into paper/), else preview fallback -------------
+\IfFileExists{icml2027.sty}{%
+  \usepackage{icml2027}%
+  \newcommand{\atlasbst}{icml2027}%
+}{%
+  \usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}%
+  \usepackage{natbib}%
+  \newcommand{\atlasbst}{plainnat}%
+  \newcommand{\icmltitlerunning}[1]{}%
+  \newcommand{\icmltitle}[1]{\twocolumn[\begin{center}\Large\bfseries #1\end{center}\vspace{1em}]}%
+  \newenvironment{icmlauthorlist}{}{}%
+  \newcommand{\icmlauthor}[2]{}%
+  \newcommand{\icmlaffiliation}[2]{}%
+  \newcommand{\icmlcorrespondingauthor}[2]{}%
+  \newcommand{\icmlkeywords}[1]{}%
+  \newcommand{\printAffiliationsAndNotice}[1]{}%
+  \newcommand{\icmlEqualContribution}{}%
+  \AtBeginDocument{\twocolumn}%
+}
+
+%% ---- generated numbers and placeholders -----------------------------------------
+%% \PH{x}: a value that is not a result yet (fixture data or still to be measured).
+%% \AV{key}: a number written by paper/figures.py into generated/numbers.tex.
+%% \PENDING{...}: a sentence whose direction depends on results not yet in.
+\newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\AtlasSet}[2]{\expandafter\def\csname atlasv@#1\endcsname{#2}}
+\newcommand{\AV}[1]{\ifcsname atlasv@#1\endcsname\csname atlasv@#1\endcsname\else\PH{#1}\fi}
+\newcommand{\PENDING}[1]{\textcolor{red!70!black}{\emph{[PENDING: #1]}}}
+\newcommand{\TODO}[1]{\textcolor{orange!80!black}{\textbf{[TODO: #1]}}}
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run paper/figures.py}}}}}
+\newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\PH{#1.tex missing: run paper/figures.py}}}
+
+\newcommand{\atlas}{the Atlas\xspace}
+\newcommand{\Atlas}{The Atlas\xspace}
+\newcommand{\anonurl}{\url{https://anonymous.4open.science/r/atlas-XXXX}}  % TODO: create anonymous mirror
+\newcommand{\anondata}{\url{https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9}}  % TODO: anonymous HF account
+\newcommand{\lev}[1]{\textsc{#1}}
+
+% AUTHOR-REWRITE: title, running title and keywords. Read them aloud; they should sound like you.
+% AUTHOR-DECIDE: title framing. Option A (current): a question the reader has ("How much ... fits on your hardware?"), then what the resource is.
+%   Option B: name-first and literal, e.g. "An Atlas of Open-Weight Models: Quality, License and Quantization per Compute Tier".
+%   A is more memorable and states the main finding's question; B is safer for a reviewer scanning for "what is the artifact".
+\icmltitlerunning{How Much of the Open-Weight Frontier Fits on Your Hardware?}
+
+\begin{document}
+
+\icmltitle{How Much of the Open-Weight Frontier Fits on Your Hardware?\\
+A License- and Quantization-Aware Atlas Across Modalities}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+\icmlkeywords{open-weight models, benchmark, quantization, licensing, edge inference, dataset}
+
+\vskip 0.3in
+\printAffiliationsAndNotice{}
+
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_design}
+\input{sections/04_methods}
+\input{sections/05_findings}
+\input{sections/06_validity}
+\input{sections/07_limitations}
+
+\input{sections/90_statements}
+
+\bibliography{refs}
+\bibliographystyle{\atlasbst}
+
+\newpage
+\appendix
+\onecolumn
+\input{sections/A_appendix}
+
+\end{document}

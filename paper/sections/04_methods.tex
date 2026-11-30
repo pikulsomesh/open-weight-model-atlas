@@ -1,0 +1,44 @@
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Data pipeline}
+\label{sec:pipeline}
+A scheduled CI workflow rebuilds \atlas every month in five steps: \emph{ingest} (Hugging Face Hub metadata and per-sub-area benchmark sources), \emph{match} (benchmark entries to hub repositories), \emph{classify} (sub-area, license rule, quantization lineage), \emph{estimate} (memory, fit, speed) and \emph{normalize}, followed by schema validation. Matching uses normalized names and lineage metadata. Matches with a score of at least \TODO{0.85} are accepted automatically, those between \TODO{0.40} and 0.85 go to a human review file, and the rest are dropped. Hand-curated files (license audit, overrides, match decisions) always win over automatic decisions and are versioned in the repository. Each snapshot is tagged, frozen with a SHA-256 checksum, deposited with a DOI, and described by a Croissant record with Responsible-AI fields (Appendix~\ref{app:datasheet}). \TODO{Report the matching precision on a hand-checked sample of N matches per area.}
+
+% AUTHOR-VERIFY: the matching thresholds (0.85/0.40) come from config/pipeline.yaml in the data-pipeline PR; confirm they did not change before freeze.
+\subsection{Normalization}
+\label{sec:norm}
+Each record receives a 0--100 score per sub-area that answers one question: \emph{how close is this model to the best open-weight model in this sub-area?} For metric $k$ with model value $m$ and reference value $m^\star$:
+\begin{equation}
+s_k = \begin{cases}
+100\, m/m^\star & \text{higher is better}\\
+100\, m^\star/m & \text{lower is better (WER)}\\
+200 / \big(1+10^{(R^\star - R)/400}\big) & \text{arena rating } R
+\end{cases}
+\label{eq:norm}
+\end{equation}
+clipped to $[0,100]$. The arena case is twice the expected win rate against the reference, because a ratio of Elo-scale ratings depends on an arbitrary offset. The reference $m^\star$ is the best value among original-precision records with \lev{published} or \lev{measured} scores obtained under the canonical setting for that metric. \lev{estimated} values are never references. Sub-areas with two metrics average the available components with fixed weights. A score is published only if the available metrics carry at least half of the weight, and missing metrics are never imputed. Every score is computed twice, against the \emph{overall} reference (any license tier) and against the \emph{commercial} reference (tiers A and B only), so a reader who can deploy only A/B-licensed models sees how close each model is to the best model they may actually use. Ratio-to-best was chosen over z-scores or ranks because it answers the user's question directly and does not move when weak models are added. Section~\ref{sec:validity} reports how the results change under seven alternatives.
+
+\subsection{Quantization retention}
+\label{sec:retention}
+For a quantized variant, quality retained is its score divided by the original's score on the same metric and setting. We take it, in order of preference, from (i) our own \lev{measured} runs, in which the original and its variants run through the same harness on the same items; (ii) a \lev{published} same-model comparison; or (iii) an \lev{estimated} prior from a curated table keyed by quantization method, bits, size bucket and area. Only (i) and (ii) enter the retention analysis in \S\ref{sec:f-retention}, since (iii) would be circular. Retention is stored per sub-area, because 4-bit loss on long-context tasks can be far larger than on short ones \citep{mekala2025longctx}, and per file, because two GGUF files of the same nominal type can differ \citep{patodiya2026broken}. Post-training 1.6--1.8-bit formats (IQ1\_S/M) are labelled by their bits and never called ternary or binary. Natively trained ternary models \citep{ma2025bitnet2b} are separate models with direct scores. \TODO{Describe the retention measurement set per area: tasks, item counts, harness, seeds.}
+
+% AUTHOR-VERIFY: runner specs and the M2 machine spec are quoted from docs/project-knowledge/06_speed_protocol.md (GitHub docs read 2026-11-30); confirm the Mac mini spec with system_profiler.
+\subsection{Speed: measured and estimated}
+\label{sec:speed}
+\textbf{Measured.} A pinned harness runs on GitHub-hosted runners (4 vCPU and 16\,GB, x64 and arm64; a 3-core arm64 macOS runner) and, by hand, on a consumer reference machine (Apple M2, 16\,GB). LLMs are timed with \texttt{llama-bench} (prompt processing of 512 tokens; generation of 128 tokens on an empty context and after 4,096 tokens), embeddings in embedding mode, ASR as RTFx on a fixed 600\,s clip, TTS as RTF, and image generation as seconds per image. Each job logs the CPU model, cores, flags, runner image and backend commit, measures memory bandwidth with a STREAM-style triad, runs one warm-up pass and three timed repeats, and reports mean and standard deviation. Monthly runs at a fixed time add a second source of variance, and the paper reports both. Backends are built from source on the runner, because shared runner pools mix CPU models.
+
+\textbf{Estimated.} Batch-1 decoding is memory-bandwidth bound, so
+\begin{equation}
+\widehat{\text{tok/s}} = \frac{\eta_b \cdot BW_T}{P_{\text{active}} \cdot \text{bpw}/8},
+\label{eq:speed}
+\end{equation}
+where $BW_T$ is the tier's peak bandwidth, $P_\text{active}$ is the number of active parameters (not total, following \citealp{qiu2026gguf}) and $\eta_b$ is a per-backend efficiency. $\eta_b$ is fitted only on \lev{measured} runs and left empty until calibrated, so no speed is estimated with a guessed constant. Prompt processing, ASR, TTS and image generation are compute bound and are never estimated from bandwidth.
+
+\subsection{License audit protocol}
+\label{sec:audit}
+An SPDX rule table assigns tiers to standard licenses. Bespoke licenses default to E until the families with the most downloads per area are audited by hand: the governing text is identified, the decision procedure is applied, and each condition is recorded with a quote of at most two sentences and a link to the clause. \TODO{Double-code a random sample of K families and report Cohen's $\kappa$ (planned; \S\ref{sec:validity}).}
+
+\subsection{Maintenance}
+\label{sec:maintenance}
+The refresh workflow opens a pull request each month. It lists every change of reference model, every tier change, and every new model whose score exceeds the previous reference by more than a set margin. Those changes are held for human review, because a single mismatched score would rescale a whole sub-area. Old snapshots are never edited, corrections go into the next snapshot, and each snapshot has its own DOI. Community speed results enter through a template that requires the machine specification, backend version and raw repeats. They are labelled \lev{measured} (community) and are never merged into project measurements.
