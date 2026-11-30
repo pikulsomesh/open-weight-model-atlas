@@ -479,7 +479,7 @@ def draw_sizes(ax, st, seen):
         if not xs:
             continue
         ax.hist(xs, bins=bins, histtype="stepfilled", alpha=0.20, color=st.AREA_COLOR[area], zorder=2)
-        ax.hist(xs, bins=bins, histtype="step", linewidth=1.4, color=st.AREA_COLOR[area], zorder=3,
+        ax.hist(xs, bins=bins, histtype="step", linewidth=1.4, color=st.AREA_COLOR[area], ls=st.AREA_LS[area], zorder=3,
                 label=st.AREA_LABEL[area])
     st.cutoff(ax, EDGE_MAX_PARAMS, "4B")
     ax.set_xscale("log")
@@ -531,7 +531,8 @@ def draw_license(ax, st, by):
         for t in st.TIER_ORDER:
             w = 100 * by[a][t] / tot
             if w:
-                ax.barh(i, w, left=left, color=st.TIER_COLOR[t], height=0.7, edgecolor="white", linewidth=0.8)
+                ax.barh(i, w, left=left, color=st.TIER_COLOR[t], height=0.7, edgecolor="white", linewidth=0.8,
+                        hatch=st.TIER_HATCH[t])
             left += w
     ax.set_yticks(range(len(areas)), [st.AREA_LABEL[a] for a in areas])
     ax.invert_yaxis()
@@ -565,7 +566,7 @@ def draw_retention(ax, st, pts):
         for p in sel:
             byb[round(p["bits"])].append(p["ret"])
         xs = sorted(byb)
-        ax.plot(xs, [statistics.median(byb[x]) for x in xs], color=c, linewidth=1.6, zorder=3,
+        ax.plot(xs, [statistics.median(byb[x]) for x in xs], color=c, ls=st.AREA_LS[area], linewidth=1.6, zorder=3,
                 label=st.AREA_LABEL[area])
     st.cutoff(ax, 95, axis="y")
     ax.set_xscale("log", base=2)
@@ -683,7 +684,7 @@ def draw_reach(ax, st, v1, g, tier_ids, title):
     import numpy as np
     import seaborn as sns
     M = np.array([[np.nan if g[(s["id"], t)] is None else g[(s["id"], t)] for t in tier_ids] for s in v1])
-    sns.heatmap(M, ax=ax, cmap="Blues", vmin=0, vmax=100, annot=True, fmt=".0f", annot_kws={"fontsize": 7},
+    sns.heatmap(M, ax=ax, cmap=st.seq_cmap(), vmin=0, vmax=100, annot=True, fmt=".0f", annot_kws={"fontsize": 7},
                 cbar=False, linewidths=0.5, linecolor="white", mask=np.isnan(M),
                 xticklabels=[t.replace("_", " ") for t in tier_ids], yticklabels=[s["id"] for s in v1])
     ax.set_facecolor("#f3f3f3")
@@ -729,7 +730,7 @@ def draw_reach_tiers(ax, st, v1, grids, tier_ids):
     """Median (IQR band) over sub-areas of the best reachable score per tier, overall vs A/B."""
     cb = st.palette()
     any_ = False
-    for frontier, color, ls in (("overall", cb[0], "-"), ("commercial", cb[1], "-")):
+    for frontier, color, ls in (("overall", cb[0], "-"), ("commercial", cb[1], "--")):
         g = grids[frontier]
         med, lo, hi, xs = [], [], [], []
         for k, t in enumerate(tier_ids):
@@ -774,7 +775,8 @@ def draw_gap_by_area(ax, st, gaps, area_of):
 
 def area_legend(fig, st, areas):
     import matplotlib.lines as ml
-    h = [ml.Line2D([], [], color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], lw=1.6, ms=5, label=st.AREA_LABEL[a])
+    h = [ml.Line2D([], [], color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], ls=st.AREA_LS[a], lw=1.4, ms=5,
+                   label=st.AREA_LABEL[a])
          for a in areas]
     fig.legend(handles=h, loc="outside upper center", ncol=len(h), handletextpad=0.4, columnspacing=1.2)
 
