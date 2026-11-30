@@ -6,6 +6,8 @@
 
 Frame the paper as an **evaluation and dataset resource**. Make **NeurIPS 2027 Evaluations & Datasets (E&D)** the primary target. This is the old Datasets & Benchmarks track, renamed in 2026. Its full-paper deadline will probably fall in early to mid May 2027. Add an **optional, gated attempt at ICML 2027** in the main track under the "Datasets, Evaluations and Benchmarks" contribution type. The ICML paper deadline is **Jan 22, 2027**, so that attempt needs a narrow, frozen v0 snapshot by about Jan 10. Decide go or no-go on **Jan 8, 2027**. Use a **non-archival ICLR 2027 or ICML 2027 workshop** for early feedback and visibility, because it does not conflict with either conference. **TMLR** is the fallback after a NeurIPS rejection. TMLR's J2C certification can still get the paper presented at ICLR, ICML or NeurIPS. **DMLR** is the alternative if double-blind review becomes impractical.
 
+**Decision (Somesh, 2026-11-30):** go ahead with the gated ICML attempt. Pull the text-LLM and embedding slices of Phases 3–5 forward to early January. Go/no-go on Jan 8, 2027.
+
 ## 2. Venue comparison
 
 | Venue | Deadline | Fit for a resource paper | Blinding / hosting | Preprints and dual submission |
