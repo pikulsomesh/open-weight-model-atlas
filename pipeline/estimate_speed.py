@@ -47,7 +47,7 @@ def load_rows(globs: list[str]) -> list[dict]:
     rows = []
     for g in globs:
         for f in sorted(glob.glob(str(ROOT / g))):
-            if Path(f).name.upper().startswith("TEMPLATE"):
+            if Path(f).name.upper().startswith(("TEMPLATE", "CALIBRATION")):
                 continue
             for r in csv.DictReader(open(f)):
                 r["_file"] = Path(f).name
@@ -65,7 +65,9 @@ def calibration_points(rows: list[dict]) -> list[dict]:
             tok_s, size, bw = float(r["value_mean"]), float(r["file_size_bytes"]), float(r["mem_bw_gbps"])
         except (KeyError, ValueError):
             continue
-        pts.append({"backend": r["backend"], "machine_id": r["machine_id"], "model_id": r["model_id"],
+        pts.append({"record_id": f"{r['model_id']}::{quant_slug(r)}", "tier_id": r.get("tier_id", ""),
+                    "tok_s_sd": r.get("value_std", ""), "n_runs": r.get("n_repeats", ""),
+                    "backend": r["backend"], "machine_id": r["machine_id"], "model_id": r["model_id"],
                     "quant": r["quant"], "size_gb": size / 1e9, "bw_gbps": bw, "tok_s": tok_s,
                     "eff": tok_s * size / (bw * 1e9)})
     return pts
@@ -76,26 +78,28 @@ def calibrate(globs: list[str]) -> dict:
     by_backend: dict[str, list[dict]] = defaultdict(list)
     for p in pts:
         by_backend[p["backend"]].append(p)
-    out = {"method": "median of tok_s*file_bytes/(triad_bw); leave-one-out MAPE", "backends": {}}
+    out = {"method": "median of tok_s*file_bytes/(triad_bw); leave-one-model-out MAPE", "backends": {}}
     loo_rows = []
     for be, ps in sorted(by_backend.items()):
         effs = [p["eff"] for p in ps]
         med = statistics.median(effs)
         errs = []
-        for i, p in enumerate(ps):
-            others = effs[:i] + effs[i + 1:]
+        for p in ps:  # leave-one-model-out: refit without any variant of this model
+            others = [x["eff"] for x in ps if x["model_id"] != p["model_id"]]
             if not others:
                 continue
-            pred = p["bw_gbps"] * 1e9 * statistics.median(others) / (p["size_gb"] * 1e9)
+            eta = statistics.median(others)
+            pred = p["bw_gbps"] * 1e9 * eta / (p["size_gb"] * 1e9)
             errs.append(abs(pred - p["tok_s"]) / p["tok_s"])
-            loo_rows.append({**p, "pred_tok_s_loo": round(pred, 3), "abs_pct_err": round(100 * errs[-1], 1)})
+            loo_rows.append({**p, "eta_lomo": round(eta, 4), "pred_tok_s_lomo": round(pred, 3),
+                             "abs_pct_err": round(100 * errs[-1], 1)})
         q = statistics.quantiles(effs, n=4) if len(effs) >= 4 else [min(effs), med, max(effs)]
         per_machine = defaultdict(list)
         for p in ps:
             per_machine[p["machine_id"]].append(p)
         out["backends"][be] = {
             "efficiency": round(med, 3), "iqr": [round(q[0], 3), round(q[-1], 3)], "n_points": len(ps),
-            "loo_mape_pct": round(100 * statistics.fmean(errs), 1) if errs else None,
+            "lomo_mape_pct": round(100 * statistics.fmean(errs), 1) if errs else None,
             "by_machine": {m: {"efficiency": round(statistics.median([x["eff"] for x in v]), 3),
                                "triad_bw_gbps": round(statistics.median([x["bw_gbps"] for x in v]), 1),
                                "n_points": len(v)} for m, v in sorted(per_machine.items())},
@@ -108,6 +112,15 @@ def calibrate(globs: list[str]) -> dict:
             w = csv.DictWriter(fh, fieldnames=list(loo_rows[0].keys()))
             w.writeheader()
             w.writerows(loo_rows)
+        # Paper figure input (paper/figures.py): one row per variant x tier x machine.
+        with open(ROOT / "bench" / "results" / "calibration.csv", "w", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(["record_id", "compute_tier", "machine_id", "backend", "measured", "measured_sd",
+                        "n_runs", "estimated", "bandwidth_gbps", "weights_gb", "eta"])
+            for r in loo_rows:
+                w.writerow([r["record_id"], r["tier_id"], r["machine_id"], r["backend"], round(r["tok_s"], 3),
+                            r["tok_s_sd"], r["n_runs"], r["pred_tok_s_lomo"], r["bw_gbps"],
+                            round(r["size_gb"], 3), r["eta_lomo"]])
     return out
 
 
