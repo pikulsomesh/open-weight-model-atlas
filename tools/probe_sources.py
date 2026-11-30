@@ -36,11 +36,17 @@ for url in URLS:
         for n in z.namelist()[:200]:
             print("  zip:", n)
         continue
-    if url.endswith(".parquet") and r.ok:
+    if (url.endswith(".parquet") or "/parquet/" in url) and r.ok:
         import pandas as pd
         df = pd.read_parquet(io.BytesIO(body))
         print(df.dtypes.to_string())
+        print("ROWS", len(df))
         print(df.head(3).T.to_string()[:4000])
+        for c in ("license", "organization", "category", "task_name"):
+            if c in df.columns:
+                print(c, df[c].value_counts().head(40).to_dict())
+        if "model_name" in df.columns:
+            print("MODELS", list(df["model_name"].drop_duplicates()[:300]))
         continue
     txt = body[:6000].decode("utf-8", "replace")
     try:
