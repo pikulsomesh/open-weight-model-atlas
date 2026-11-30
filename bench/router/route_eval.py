@@ -49,7 +49,7 @@ def main():
         print("RAW julia noul answer:", json.dumps(raw, default=str)[:1000], flush=True)
         # Format probe on the hand-written set (blind): option wording x instruction x mode.
         probe = []
-        for style in ("taxonomy", "request"):
+        for style in ("taxonomy", "request", "examples"):
             for instr in ("Which kind of model should handle this request?", "Which team should handle this request?",
                           "What is the user asking for?"):
                 jr.style, jr.instruction = style, instr

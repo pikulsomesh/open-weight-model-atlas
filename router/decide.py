@@ -40,6 +40,26 @@ REQUEST_TEXT = {
     "retrieval.embeddings": "Turning many texts into vectors for semantic search, clustering or similarity",
     "retrieval.reranking": "Ordering a list of search results or passages by relevance to a query",
 }
+# Same options with two short example requests each. Examples are written separately from
+# bench/router/prompts.jsonl (no overlap) so the hand-written set stays a fair test.
+EXAMPLES = {
+    "text.chat": ["what should I cook tonight", "write a thank-you note to my neighbour"],
+    "text.reasoning": ["a car travels 150 km in 2.5 hours, what is its average speed", "solve x^2 - 5x + 6 = 0"],
+    "text.coding": ["fix this TypeError in my Python script", "write a function that merges two sorted arrays"],
+    "text.summarization": ["summarize this report in five bullets", "give me a one-paragraph summary of the text below"],
+    "speech.asr": ["transcribe this interview audio", "turn this voice message into text"],
+    "speech.tts": ["read my essay out loud as an mp3", "make an audio version of this text"],
+    "speech.s2s": ["let's talk by voice", "interpret my spoken Spanish into spoken English"],
+    "speech.voice_cloning": ["make my recorded voice say this new line", "narrate this in the voice from the sample clip"],
+    "vision.vqa": ["what animal is in this picture", "how many cars are in the photo"],
+    "vision.reasoning": ["what is the area of the triangle in this figure", "which line in the plot grows fastest"],
+    "vision.ocr_document": ["pull the invoice number from this scan", "what does the sign in the photo say"],
+    "imagegen.t2i": ["make a picture of a castle on a hill", "design an icon of a rocket"],
+    "imagegen.editing": ["blur the background of my photo", "make this picture black and white"],
+    "retrieval.embeddings": ["index my documents for semantic search", "group these sentences by meaning"],
+    "retrieval.reranking": ["sort these retrieved passages by relevance", "rank the results for my query"],
+}
+
 AREA_TEXT = {
     "text": "Only text in and text out: chat, writing, math, code or summaries",
     "speech": "Spoken audio: transcribing recordings, reading text aloud, voice conversation",
@@ -180,10 +200,13 @@ class JuliaRouter:
         self.load_s = time.perf_counter() - t0
 
     def _sub_text(self, s) -> str:
-        return REQUEST_TEXT.get(s.id, s.name) if self.style == "request" else f"{s.name}. {s.definition}"
+        if self.style == "examples" and s.id in EXAMPLES:
+            ex = "; ".join(f'"{e}"' for e in EXAMPLES[s.id])
+            return f"{REQUEST_TEXT.get(s.id, s.name)}. For example: {ex}"
+        return REQUEST_TEXT.get(s.id, s.name) if self.style in ("request", "examples") else f"{s.name}. {s.definition}"
 
     def _area_text(self, a) -> str:
-        return AREA_TEXT.get(a.id, a.description()) if self.style == "request" else a.description()
+        return AREA_TEXT.get(a.id, a.description()) if self.style in ("request", "examples") else a.description()
 
     def _ask(self, prompt: str, questions: dict) -> dict:
         return self.engine.predict(state=prompt[:MAX_STATE_CHARS], questions=questions)["answers"]
