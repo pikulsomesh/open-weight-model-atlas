@@ -2,10 +2,21 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `openai/whisper-large-v3`
+
+- Representative repo: https://huggingface.co/openai/whisper-large-v3 (3,000,271 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen3-coder`
 
 - Representative repo: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct (1,931,432 downloads)
-- Other repos: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8, Qwen/Qwen3-Coder-480B-A35B-Instruct
+- Other repos: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE
@@ -106,24 +117,13 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 MIT
 ```
 
-## Family `ornith-ai/ornith-1.0`
+## Family `timm/tf-efficientnetv2-s.in21k-ft-in1k`
 
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,224,152 downloads)
-- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://huggingface.co/deepreinforce-ai/Ornith-1.0-35B/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/gemma-4-e2b`
-
-- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,389,324 downloads)
-- Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized, google/gemma-4-E2B-it-assistant
+- Representative repo: https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k (2,593,873 downloads)
+- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: https://ai.google.dev/gemma/docs/gemma_4_license
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

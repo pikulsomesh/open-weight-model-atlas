@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `qwen/qwen2.5-vl`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (4,057,791 downloads)
+- Other repos: Qwen/Qwen2.5-VL-3B-Instruct
+- HF license tags in family: (none), apache-2.0
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `zai-org/glm-5.3-flash`
 
 - Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (5,772,662 downloads)
@@ -38,7 +49,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `facebook/opt`
 
 - Representative repo: https://huggingface.co/facebook/opt-125m (5,039,051 downloads)
-- Other repos: facebook/opt-350m, facebook/opt-1.3b
+- Other repos: facebook/opt-350m
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -170,15 +181,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE
-
-## Family `thenlper/gte-small`
-
-- Representative repo: https://huggingface.co/thenlper/gte-small (4,975,304 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

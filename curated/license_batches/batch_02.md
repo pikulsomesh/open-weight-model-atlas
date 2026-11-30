@@ -5,7 +5,7 @@
 ## Family `qwen/qwen3.5`
 
 - Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (5,384,283 downloads)
-- Other repos: Qwen/Qwen3.5-2B, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-122B-A10B, Qwen/Qwen3.5-397B-A17B
+- Other repos: Qwen/Qwen3.5-2B, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-122B-A10B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE
@@ -91,10 +91,21 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This repository and the model weights are licensed under the [MIT License](LICENSE).
 ```
 
+## Family `google/vit`
+
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (12,192,113 downloads)
+- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `google/gemma-4`
 
 - Representative repo: https://huggingface.co/google/gemma-4-31B-it (4,919,819 downloads)
-- Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-26B-A4B, google/gemma-4-12B, google/gemma-4-31B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
+- Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-12B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-31B-it-qat-q4_0-unquantized-assistant, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://ai.google.dev/gemma/docs/gemma_4_license
@@ -106,17 +117,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 - Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,896,412 downloads)
 - Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `qwen/qwen3-embedding`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B (5,907,241 downloads)
-- Other repos: Qwen/Qwen3-Embedding-8B, Qwen/Qwen3-Embedding-4B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: none

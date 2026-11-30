@@ -2,93 +2,65 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `radixark/kimi-k3-dspark`
+## Family `liquidai/lfm2`
 
-- Representative repo: https://huggingface.co/RadixArk/Kimi-K3-DSpark (46,404 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/maira-2`
-
-- Representative repo: https://huggingface.co/microsoft/maira-2 (45,115 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/LiquidAI/LFM2-350M (18,341 downloads)
+- Other repos: LiquidAI/LFM2-1.2B, LiquidAI/LFM2-2.6B, LiquidAI/LFM2-700M, LiquidAI/LFM2-2.6B-Exp, LiquidAI/LFM2-350M-Extract, LiquidAI/LFM2-350M-PII-Extract-JP, LiquidAI/LFM2-1.2B-RAG, LiquidAI/LFM2-350M-Math, LiquidAI/LFM2-2.6B-Longevity
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/microsoft/maira-2/blob/main/LICENSE
-- Gated: yes
+- Card license_link: LICENSE
+- Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/microsoft/maira-2/blob/main/LICENSE
+Source: https://huggingface.co/LiquidAI/LFM2-350M/blob/main/LICENSE
 
 ```text
-MICROSOFT RESEARCH LICENSE TERMS
-IF YOU LIVE IN THE UNITED STATES, PLEASE READ THE “BINDING ARBITRATION AND CLASS ACTION WAIVER” SECTION BELOW. IT AFFECTS HOW DISPUTES ARE RESOLVED.
-These license terms are an agreement between you and Microsoft Corporation (or one of its affiliates). They apply to the source code, object code, machine learning models, or data (collectively “Materials”) that accompany this license. IF YOU COMPLY WITH THESE LICENSE TERMS, YOU HAVE THE RIGHTS BELOW. BY USING THE MATERIALS, YOU ACCEPT THESE TERMS.
-1) INSTALLATION AND USE RIGHTS TO THE MATERIALS.
-Subject to the terms of this agreement, you have the below rights, if applicable, to use the Materials solely for non-commercial, non-revenue generating, research purposes:
-a) Source Code. If source code is included, you may use and modify the source code, but you may not distribute the source code. 
-b) Object Code. If object code is included, you may use the object code, but you may not distribute the object code.
-c) Models.  If machine learning model(s) are included, you may use the model(s), but you may not distribute the models.
-d) Data. If data is included, you may use and modify the data, but your use and modification must be consistent with the consent under which the data was provided and/or gathered and you may not distribute the data or your modifications to the data.
-2) SCOPE OF LICENSE. The Materials are licensed, not sold. Microsoft reserves all other rights. Unless applicable law gives you more rights despite this limitation, you will not (and have no right to):
-a) work around any technical limitations in the Materials that only allow you to use it in certain ways;
-b) reverse engineer, decompile or disassemble the Materials;
-c) remove, minimize, block, or modify any notices of Microsoft or its suppliers in the Materials;
-d) use the Materials in any way that is against the law or to create or propagate malware; or
-e) share, publish, distribute or lend the Materials, provide the Materials as a stand-alone hosted solution for others to use, or transfer the Materials or this agreement to any third party.
-3) PERSONAL DATA.  If the data (set forth in Section 1(c) above) includes or is found to include any data that enables any ability to identify an individual (“Personal Data”), you will not use such Personal Data for any purpose other than was authorized and consented to by the data subject/research participant.  You will not use Personal Data to contact any person.  You will keep Personal Data in strict confidence.  You will not share any Personal Data that is collected or in your possession with any third party for any reason and as required under the original consent agreement.  Further, you will destroy the Personal Data and any backup or copies, immediately upon the completion of your research.  
-4) LICENSE TO MICROSOFT.  Notwithstanding the limitations in Section 1, you may distribute your modifications back to Microsoft, and if you do provide Microsoft with modifications of the Materials, you hereby grant Microsoft, without any restrictions or limitations, a non-exclusive, perpetual, irrevocable, royalty-free, assignable and sub-licensable license, to reproduce, publicly perform or display, install, use, modify, post, distribute, make and have made, sell and transfer such modifications and derivatives for any purpose.
-5) PUBLICATION.  You may publish (or present papers or articles) on your results from using the Materials provided that no material or substantial portion of the Materials is included in any such publication or presentation.
-6) FEEDBACK. Any feedback about the Materials provided by you to us is voluntarily given, and Microsoft shall be free to use the feedback as it sees fit without obligation or restriction of any kind, even if the feedback is designated by you as confidential.  Such feedback shall be considered a contribution and licensed to Microsoft under the terms of Section 4 above.
-7) COMPLIANCE WITH TRADE LAWS. You acknowledge that the Materials may be subject to applicable trade laws in one or more countries.  You will comply with all relevant laws and regulations applicable to the import or export of the Materials, including but not limited to, trade laws such as the U.S. Export Administration Regulations or other end-user, end use, and destination restrictions by the U.S. and other governments, as well as sanctions regulations administered by the U.S. Office of Foreign Assets Control. Microsoft may suspend or terminate the agreement immediately to the extent that Microsoft reasonably concludes that continued performance would violate trade laws or put it at risk of becoming subject to sanctions or penalties under trade laws. For additional information, see www.microsoft.com/exporting.
-8) SUPPORT SERVICES. Microsoft is not obligated under this agreement to provide any support services for the Materials. Any support provided is “as is”, “with all faults”, and without warranty of any kind.
-9) BINDING ARBITRATION AND CLASS ACTION WAIVER. This Section applies if you live in (or, if a business, your principal place of business is in) the United States.  If you and Microsoft have a dispute, you and Microsoft agree to try for 60 days to resolve it informally. If you and Microsoft can’t, you and Microsoft agree to binding individual arbitration before the American Arbitration Association under the Federal Arbitration Act (“FAA”), and not to sue in court in front of a judge or jury. Instead, a neutral arbitrator will decide. Class action lawsuits, class-wide arbitrations, private attorney-general actions, and any other proceeding where someone acts in a representative capacity are not allowed; nor is combining individual proceedings without the consent of all parties. The complete Arbitration Agreement contains more terms and is at aka.ms/arb-agreement-1. You and Microsoft agree to these terms.
-10) ENTIRE AGREEMENT. This agreement, and any other terms Microsoft may provide for supplements, updates, or third-party applications, is the entire agreement for the Materials.
-11) APPLICABLE LAW AND PLACE TO RESOLVE DISPUTES. If you acquired the Materials in the United States or Canada, the laws of the state or province where you live (or, if a business, where your principal place of business is located) govern the interpretation of this agreement, claims for its breach, and all other claims (including consumer protection, unfair competition, and tort claims), regardless of conflict of laws principles, except that the FAA governs everything related to arbitration. If you acquired the Materials in any other country, its laws apply, except that the FAA governs everything related to arbitration. If U.S. federal jurisdiction exists, you and Microsoft consent to exclusive jurisdiction and venue in the federal court in King County, Washington for all disputes heard in court (excluding arbitration). If not, you and Microsoft consent to exclusive jurisdiction and venue in the Superior Court of King County, Washington for all disputes heard in court (excluding arbitration).
-12) CONSUMER RIGHTS; REGIONAL VARIATIONS. This agreement describes certain legal rights. You may have other rights, including consumer rights, under the laws of your state, province, or country. Separate and apart from your relationship with Microsoft, you may also have rights with respect to the party from which you acquired the Materials. This agreement does not change those other rights if the laws of your state, province, or country do not permit it to do so. For example, if you acquired the Materials in one of the below regions, or mandatory country law applies, then the following provisions apply to you:
-a) Australia. You have statutory guarantees under the Australian Consumer Law and nothing in this agreement is intended to affect those rights.
-b) Canada. If you acquired this software in Canada, you may stop receiving updates by turning off the automatic update feature, disconnecting your device from the Internet (if and when you re-connect to the Internet, however, the Materials will resume checking for and installing updates), or uninstalling the Materials. The product documentation, if any, may also specify how to turn off updates for your specific device or software.
-c) Germany and Austria.
- i. Warranty. The properly licensed software will perform substantially as described in any Microsoft materials that accompany the Materials. However, Microsoft gives no contractual guarantee in relation to the licensed software.
- ii. Limitation of Liability. In case of intentional conduct, gross negligence, claims based on the Product Liability Act, as well as, in case of death or personal or physical injury, Microsoft is liable according to the statutory law.
-Subject to the foregoing clause (ii), Microsoft will only be liable for slight negligence if Microsoft is in breach of such material contractual obligations, the fulfillment of which facilitate the due performance of this agreement, the breach of which would endanger the purpose of this agreement and the compliance with which a party may constantly trust in (so-called "cardinal obligations"). In other cases of slight negligence, Microsoft will not be liable for slight negligence.
-13) DISCLAIMER OF WARRANTY. THE MATERIALS ARE LICENSED “AS IS.” YOU BEAR THE RISK OF USING THEM. MICROSOFT GIVES NO EXPRESS WARRANTIES, GUARANTEES, OR CONDITIONS. TO THE EXTENT PERMITTED UNDER APPLICABLE LAWS, MICROSOFT EXCLUDES ALL IMPLIED WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+LICENSE TEXT
 
-14) LIMITATION ON AND EXCLUSION OF DAMAGES. IF YOU HAVE ANY BASIS FOR RECOVERING DAMAGES DESPITE THE PRECEDING DISCLAIMER OF WARRANTY, YOU CAN RECOVER FROM MICROSOFT AND ITS SUPPLIERS ONLY DIRECT DAMAGES UP TO U.S. $5.00. YOU CANNOT RECOVER ANY OTHER DAMAGES, INCLUDING CONSEQUENTIAL, LOST PROFITS, SPECIAL, INDIRECT OR INCIDENTAL DAMAGES.
-This limitation applies to (a) anything related to the Materials, services, content (including code) on third party Internet sites, or third party applications; and (b) claims for breach of contract, warranty, guarantee, or condition; strict liability, negligence, or other tort; or any other claim; in each case to the extent permitted by applicable law.
-It also applies even if Microsoft knew or should have known about the possibility of the damages. The above limitation or exclusion may not apply to you because your state, province, or country may not allow the exclusion or limitation of incidental, consequential, or other damages.
+
+
+
+LFM Open License v1.0 
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+1. Definitions.
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by this document.
+"Licensor" shall mean Liquid AI, Inc.
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work.
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
+"Commercial Use" shall mean any use of the Work for direct or indirect commercial advantage or monetary compensation.
+"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized and operated exclusively for religious, charitable, scientific, testing for public safety, literary, or educational purposes, and which is exempt from federal income tax under Section 501(c)(3) of the United States Internal Revenue Code of 1986, as amended, or any equivalent non-profit or charitable organization in a foreign jurisdiction.
+"Non-Commercial or Research Purposes" shall mean purposes that do not involve any use of the Work or a Derivative Work for Commercial Use.
+"Threshold" shall mean annual revenue of 10 million United States dollars ($10,000,000) or more.
+2. Grant of Copyright License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+3. Grant of Patent License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+(a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+(b) You must cause any modified files to carry prominent notices stating that You changed the files; and
+(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+(d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+5. Commercial Use Limitation.
+(a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal Entity not exceeding the Threshold.
+(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that exceeds the Threshold is not licensed under this Agreement.
+(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use of the Work or a Derivative Work for Non-Commercial or Research Purposes.
+6. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+7. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except for the reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+8. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+9. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+10. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+11. Termination. This License will terminate automatically and immediately if You fail to comply with any of its terms and conditions. Upon termination, You must cease all use of the Work and any Derivative Works and delete all copies in Your possession.
+END OF TERMS AND CONDITIONS
 ```
 
-## Family `cyberdelia/cyberrealistic`
+## Family `diffusers/stable-diffusion-xl-1.0-inpainting-0.1`
 
-- Representative repo: https://huggingface.co/cyberdelia/CyberRealistic (44,864 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `csebuetnlp/mt5-multilingual-xlsum`
-
-- Representative repo: https://huggingface.co/csebuetnlp/mT5_multilingual_XLSum (43,628 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint`
-
-- Representative repo: https://huggingface.co/Manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint (43,550 downloads)
+- Representative repo: https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1 (62,429 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -97,419 +69,543 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `digiplay/majicmix-realistic-v7`
+## Family `state-spaces/mamba`
 
-- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v7 (43,260 downloads)
-- Other repos: none
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (49,909 downloads)
+- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-790m-hf
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mobilellm-r1`
+## Family `bigcode/starcoder2`
 
-- Representative repo: https://huggingface.co/facebook/MobileLLM-R1-360M (36,030 downloads)
-- Other repos: facebook/MobileLLM-R1-950M, facebook/MobileLLM-R1-360M-base
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/bigcode/starcoder2-3b (36,581 downloads)
+- Other repos: bigcode/starcoder2-7b, bigcode/starcoder2-15b
+- HF license tags in family: bigcode-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: yes
+- Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/facebook/MobileLLM-R1-360M/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-FAIR Noncommercial Research License
-v1 Last Updated: August 18, 2025
+The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
+```
 
-“Acceptable Use Policy” means the FAIR Acceptable Use Policy, applicable to Research Materials, that is incorporated into this Agreement.
+## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
 
-“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the Research Materials set forth herein.
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (60,826 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
 
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-“Documentation” means the specifications, manuals and documentation accompanying 
-Research Materials distributed by Meta.
+## Family `baai/bge-multilingual-gemma2`
 
+- Representative repo: https://huggingface.co/BAAI/bge-multilingual-gemma2 (60,527 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
 
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `silvermoong/silvermoonmix-anima-evolved`
 
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland).
+- Representative repo: https://huggingface.co/silvermoong/SilvermoonMix-Anima-Evolved (59,938 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
 
-“Noncommercial Research Uses” means noncommercial research use cases related to research, development, education, processing, or analysis and in each case, is not primarily intended for commercial advantage or monetary compensation to you or others.
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/silvermoong/SilvermoonMix-Anima-Evolved/blob/main/LICENSE.md
 
-“Research Materials” means, collectively, Documentation and the models, software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code, demonstration materials and other elements of the foregoing distributed by Meta and made available under this Agreement.
+```text
+CircleStone Labs Non-Commercial License v1.2
 
-By clicking “I Accept” below or by using or distributing any portion or element of the Research Materials, you agree to be bound by this Agreement.
+CircleStone Labs LLC (“we” or “our” or “Company”) is pleased to make the weights, parameters, and inference code for the CircleStone Models (as defined below) freely available for your non-commercial and non-production use as set forth in this CircleStone Labs Non-Commercial License (“License”).  “Models” includes all model elements, such as weights, algorithms, software, checkpoints, parameters, source code (inference code, evaluation code, and if applicable, fine-tuning code) and any other materials associated with the CircleStone AI models made available by Company under this License, including if any, the technical documentation, manuals, and instructions for the use and operation thereof (individually and collectively, the “CircleStone Models”). Note that we may also make available certain elements of what is included in the definition of “CircleStone Model” under a separate license, such as the inference code, and nothing in this License will be deemed to restrict or limit any other licenses granted by us in such elements.
 
+By downloading, accessing, using, Distributing (as defined below), or creating a Derivative (as defined below) of the CircleStone Model, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to access, use, Distribute or create a Derivative of the CircleStone Model and you must immediately cease using the CircleStone Model. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to us that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the CircleStone Model on behalf of your employer or other entity.
 
-1. License Rights and Redistribution.
+1. Definitions.
+- a. “Derivative”  means any (i) modified version of the CircleStone Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the CircleStone Model, including Low-rank Adaptations (“LoRAs”) and textual inversions based on a CircleStone Model, or (iii) any other derivative work thereof. For the avoidance of doubt, Outputs are not considered Derivatives under this License.
+- b. “Distribution” or “Distribute” or “Distributing” means providing or making available, by any means, a copy of the CircleStone Models and/or the Derivatives as the case may be, including by making the CircleStone Models and/or the Derivatives available to third-parties on a hosted basis.
+- c. “Non-Commercial Purpose” means any of the following uses, but only so far as you do not receive any direct or indirect payment arising from the use of the CircleStone Model, or Derivatives: (i) personal use for research, experimentation, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, or otherwise not directly or indirectly connected to any commercial activities, business operations, or employment responsibilities; (ii) internal use by commercial or for-profit entities for testing, evaluation, or non-commercial research and development in a non-production environment; and (iii) use by any charitable organization for charitable purposes, or for testing or evaluation. For clarity, use (a) for revenue-generating activity, (b) in direct interactions with or that has impact on third-party end users, or (c) to train, fine tune, or distill other models for commercial use, in each case, is not a Non-Commercial Purpose.
+- d. “Outputs” means any content generated by the operation of the CircleStone Models or Derivatives from an input (such as an image input) or prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of the CircleStone Models, such as any fine-tuned versions of the CircleStone Models, any LoRAs or textual inversions, the weights, or parameters.
+- e. “you” or “your” means the individual or entity entering into this License with Company.
 
+2. License Grant.
+- a. License. Subject to your compliance with this License, Company grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free, and limited license to access, use, create Derivatives of, and Distribute the CircleStone Models and Derivatives solely for your Non-Commercial Purposes. The foregoing license is personal to you, and you may not assign or sublicense this License or any other rights or obligations under this License without Company’s prior written consent; any such assignment or sublicense will be void and will automatically and immediately terminate this License.  Any restrictions set forth herein regarding the CircleStone Model also apply to any Derivative you create or that are created on your behalf.
+- b. Non-Commercial Use Only.  You may only access, use, Distribute, or create Derivatives of the CircleStone Model or Derivatives for Non-Commercial Purposes, unless otherwise expressly granted by this License.  If you want to use a CircleStone Model or a Derivative for any purpose that is not expressly authorized under this License, such as for a commercial activity, you must request a license from Company, which Company may grant to you in Company’s sole discretion and which additional use may be subject to a fee, royalty or other revenue share. Please refer to the details in the Model Card if you would like a commercial license.
+- c. Selling Derivatives. Persons operating in an individual capacity may sell Derivatives owned or created by them. This includes (i) requiring payment to download model weights, (ii) paid commissions for the creation of Derivatives, whether the resulting model is published publicly or delivered privately to the Commissioner, (iii) collecting donations or payments of any kind for the creation of a Derivative. This right to sell Derivatives extends solely to the model weights, and not to any larger product, tool, or feature which incorporates the Model.
+- d. Reserved Rights. The grant of rights expressly set forth in this License are the complete grant of rights to you in the CircleStone Model, and no other licenses are granted, whether by waiver, estoppel, implication, equity, or otherwise except as otherwise agreed in writing by Company. Company and its licensors reserve all rights not expressly granted by this License.
+- e. Outputs. We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs you generate and their subsequent uses in accordance with this License. You may use Outputs for any purpose (including for commercial purposes), except as expressly prohibited herein.
+- f. You are solely responsible for your use of all Outputs generated through the Models and/or any Derivatives, including for ensuring that such Outputs are used in a manner that is non-infringing and otherwise compliant with all applicable laws, rules and regulations.
 
-a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Research Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Research Materials.  
- 
-b. Redistribution and Use.  
- i. You will not use the Research Materials or any outputs or results of the Research Materials in connection with any commercial uses or for any uses other than Noncommercial Research Uses;
+3. Distribution. Subject to this License, you may Distribute copies of the CircleStone Model and/or Derivatives made by you, under the following conditions:
+- a. you must make available a copy of this License to third-party recipients of the CircleStone Models and/or Derivatives you Distribute, and specify that any rights to use the CircleStone Models and/or Derivatives shall be directly granted by Company to said third-party recipients pursuant to this License;
+- b. you must prominently display the following notice alongside the Distribution of the CircleStone Model or Derivative (such as via a “Notice” text file distributed as part of such CircleStone Model or Derivative) (the “Attribution Notice”):
 
+“The CircleStone Model is licensed by CircleStone Labs LLC under the CircleStone Non-Commercial License. Copyright CircleStone Labs LLC.
+IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.”
 
-ii. Distribution of Research Materials, and any derivative works thereof, are subject to the terms of this Agreement. If you distribute or make the Research Materials, or any derivative works thereof, available to a third party, you may only do so under the terms of this Agreement. You shall also provide a copy of this Agreement to such third party.
+- c. with respect to each licensee who purchases a commercial license to the Models, you agree that such licensee shall have the right to exercise such commercial license with respect to all Derivatives developed by you pursuant to the same terms and conditions agreed by the Company and such commercial licensee with respect to the Models; provided, that, you will not be entitled to receive any royalty fees, license fees or other remuneration in connection with the commercial licensee’s use of your Derivatives under such commercial license, and you hereby waive all right to receive any consideration in connection therewith;
+- d. in the case of Distribution of Derivatives made by you: (i) you must also include in the Attribution Notice a statement that you have modified the applicable CircleStone Model; (ii) any terms and conditions you impose on any third-party recipients relating to Derivatives made by or for you shall neither limit such third-party recipients’ use of the CircleStone Model or any Derivatives made by or for Company in accordance with this License nor conflict with any of its terms and conditions and must include disclaimer of warranties and limitation of liability provisions that are at least as protective of Company as those set forth herein; and (iii) you must not misrepresent or imply, through any means, that the Derivatives made by or for you and/or any modified version of the CircleStone Model you Distribute under your name and responsibility is an official product of the Company or has been endorsed, approved or validated by the Company, unless you are authorized by Company to do so in writing; and
 
+4. Restrictions.  You will not, and will not permit, assist or cause any third party to
+- a. use, modify, copy, reproduce, create Derivatives of, or Distribute the CircleStone Model (or any Derivative thereof, or any data produced by the CircleStone Model), in whole or in part, (i) for any commercial or production purposes (with the exception that Outputs may be used commercially as per 2(d)), (ii) in any manner that infringes, misappropriates, or otherwise violates (or is likely to infringe, misappropriate, or otherwise violate) any third party’s legal rights, including rights of publicity or “digital replica” rights, (iii) in any unlawful, fraudulent, defamatory, or abusive activity, (iv) to generate unlawful content, including child sexual abuse material, or non-consensual intimate images; or (v) in any manner that violates any applicable laws, rules, regulations, directives, or governmental requirements;
+- b. alter or remove copyright and other proprietary notices which appear on or in any portion of the CircleStone Model;
+- c. utilize any equipment, device, software, or other means to circumvent or remove any security or protection used by Company in connection with the CircleStone Model, or to circumvent or remove any usage restrictions, or to enable functionality disabled by CircleStone Model;
+- d. offer or impose any terms on the CircleStone Model that alter, restrict, or are inconsistent with the terms of this License; and
+- e. directly or indirectly Distribute, export, or otherwise transfer CircleStone Model (i) to any individual, entity, or country prohibited by any applicable U.S. and non-U.S. export control and trade sanctions laws (“Export Laws”); (ii) to anyone on U.S. or non-U.S. government restricted parties lists; (iii) for any purpose prohibited by Export Laws, including nuclear, chemical or biological weapons, or missile technology applications; or (iv) use or download CircleStone Model if you or they are (a) located in a comprehensively sanctioned jurisdiction, (b) currently listed on any U.S. or non-U.S. restricted parties list, or (c) for any purpose prohibited by Export Laws.
 
-iii.  If you submit for publication the results of research you perform on, using, or otherwise in connection with Research Materials, you must acknowledge the use of Research Materials in your publication.
+5. DISCLAIMERS.  THE CIRCLESTONE MODELS ARE PROVIDED “AS IS” AND “WITH ALL FAULTS” WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. COMPANY EXPRESSLY DISCLAIMS ALL REPRESENTATIONS AND WARRANTIES, EXPRESS OR IMPLIED, WHETHER BY STATUTE, CUSTOM, USAGE OR OTHERWISE AS TO ANY MATTERS RELATED TO THE CIRCLESTONE MODELS, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, SATISFACTORY QUALITY, OR NON-INFRINGEMENT. COMPANY MAKES NO WARRANTIES OR REPRESENTATIONS THAT THE CIRCLESTONE MODELS WILL BE ERROR FREE OR FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS, OR PRODUCE ANY PARTICULAR RESULTS.
 
+6. LIMITATION OF LIABILITY.  TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL COMPANY BE LIABLE TO YOU OR YOUR EMPLOYEES, AFFILIATES, USERS, OFFICERS OR DIRECTORS (A) UNDER ANY THEORY OF LIABILITY, WHETHER BASED IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, WARRANTY, OR OTHERWISE UNDER THIS LICENSE, OR (B) FOR ANY INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, PUNITIVE OR SPECIAL DAMAGES OR LOST PROFITS, EVEN IF COMPANY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THE CIRCLESTONE MODELS, THEIR CONSTITUENT COMPONENTS, AND ANY OUTPUT (COLLECTIVELY, “MODEL MATERIALS”) ARE NOT DESIGNED OR INTENDED FOR USE IN ANY APPLICATION OR SITUATION WHERE FAILURE OR FAULT OF THE MODEL MATERIALS COULD REASONABLY BE ANTICIPATED TO LEAD TO SERIOUS INJURY OF ANY PERSON, INCLUDING POTENTIAL DISCRIMINATION OR VIOLATION OF AN INDIVIDUAL’S PRIVACY RIGHTS, OR TO SEVERE PHYSICAL, PROPERTY, OR ENVIRONMENTAL DAMAGE (EACH, A “HIGH-RISK USE”). IF YOU ELECT TO USE ANY OF THE MODEL MATERIALS FOR A HIGH-RISK USE, YOU DO SO AT YOUR OWN RISK. YOU AGREE TO DESIGN AND IMPLEMENT APPROPRIATE DECISION-MAKING AND RISK-MITIGATION PROCEDURES AND POLICIES IN CONNECTION WITH A HIGH-RISK USE SUCH THAT EVEN IF THERE IS A FAILURE OR FAULT IN ANY OF THE MODEL MATERIALS, THE SAFETY OF PERSONS OR PROPERTY AFFECTED BY THE ACTIVITY STAYS AT A LEVEL THAT IS REASONABLE, APPROPRIATE, AND LAWFUL FOR THE FIELD OF THE HIGH-RISK USE.
 
-iv. Your use of the Research Materials must comply with applicable laws and regulations (including Trade Control Laws) and adhere to the FAIR Acceptable Use Policy, which is hereby incorporated by reference into this Agreement.
-2. User Support. Your Noncommercial Research Use of the Research Materials is done at your own discretion; Meta does not process any information nor provide any service in relation to such use.  Meta is under no obligation to provide any support services for the Research Materials. Any support provided is “as is”, “with all faults”, and without warranty of any kind.
+7. INDEMNIFICATION. You will indemnify, defend and hold harmless Company and our subsidiaries and affiliates, and each of our respective shareholders, directors, officers, employees, agents, successors, and assigns (collectively, the “Company Parties”) from and against any losses, liabilities, damages, fines, penalties, and expenses (including reasonable attorneys’ fees) incurred by any Company Party in connection with any claim, demand, allegation, lawsuit, proceeding, or investigation (collectively, “Claims”) arising out of or related to  (a) your access to or use of the CircleStone Models (including in connection with any Output, results or data generated from such access or use), including any High-Risk Use; (b) your violation of this License; or (c) your violation, misappropriation or infringement of any rights of another (including intellectual property or other proprietary rights and privacy rights). You will promptly notify the Company Parties of any such Claims, and cooperate with Company Parties in defending such Claims. You will also grant the Company Parties sole control of the defense or settlement, at Company’s sole option, of any Claims. This indemnity is in addition to, and not in lieu of, any other indemnities or remedies set forth in a written agreement between you and Company or the other Company Parties.
 
+8. Termination; Survival.
+- a. This License will automatically terminate upon any breach by you of the terms of this License.
+- b. If you initiate any legal action or proceedings against Company or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the CircleStone Models, any Derivative, or any part thereof, infringe upon intellectual property or other rights owned or licensable by you, then any licenses granted to you under this License will immediately terminate as of the date such legal action or claim is filed or initiated.
+- c. Upon termination of this License, you must cease all use, access or Distribution of the CircleStone Model and any Derivatives.  The following sections survive termination of this License: 2(c), 2(d), 4-11.
 
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE RESEARCH MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE RESEARCH MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE RESEARCH MATERIALS AND ANY OUTPUT AND RESULTS.
- 
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT OR INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
- 
-5. Intellectual Property.
+9. Third Party Materials. The CircleStone Models may contain third-party software or other components (including free and open source software) (all of the foregoing, “Third Party Materials”), which are subject to the license terms of the respective third-party licensors. Your dealings or correspondence with third parties and your use of or interaction with any Third Party Materials are solely between you and the third party. Company does not control or endorse, and makes no representations or warranties regarding, any Third Party Materials, and your access to and use of such Third Party Materials are at your own risk.
 
+10. Trademarks. You have not been granted any trademark license as part of this License and may not use any name, logo or trademark associated with Company without the prior written permission of Company, except to the extent necessary to make the reference required in the Attribution Notice as specified above or as is reasonably necessary in describing the CircleStone Model and its creators.
 
-a. Subject to Meta’s ownership of Research Materials and derivatives made by or for Meta, with respect to any derivative works and modifications of the Research Materials that are made by you, as between you and Meta, you are and will be the owner of such derivative works and modifications.
- 
-b. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Research Materials, outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third party arising out of or related to your use or distribution of the Research Materials.
- 
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Research Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Research Materials. Sections 3, 4 and 7 shall survive the termination of this Agreement. 
- 
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of California without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of any dispute arising out of this Agreement. 
+11. General. This License will be governed and construed under the laws of the State of Delaware without regard to conflicts of law provisions. If any provision or part of a provision of this License is unlawful, void or unenforceable, that provision or part of the provision is deemed severed from this License, and will not affect the validity and enforceability of any remaining provisions. The failure of Company to exercise or enforce any right or provision of this License will not operate as a waiver of such right or provision. This License does not confer any third-party beneficiary rights upon any other person or entity. This License, together with the documentation, contains the entire understanding between you and Company regarding the subject matter of this License, and supersedes all other written or oral agreements and understandings between you and Company regarding such subject matter.  Notwithstanding the foregoing, if you enter into a commercial license with the Company, then such commercial license will supersede this License in all respects.
+```
 
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/silvermoong/SilvermoonMix-Anima-Evolved/blob/main/NOTICE
 
-8. Modifications and Amendments. Meta may modify this Agreement from time to time; provided that they are similar in spirit to the current version of the Agreement, but may differ in detail to address new problems or concerns. All such changes will be effective immediately. Your continued use of the Research Materials after any modification to this Agreement constitutes your agreement to such modification. Except as provided in this Agreement, no modification or addition to any provision of this Agreement will be binding unless it is in writing and signed by an authorized representative of both you and Meta.
+```text
+The CircleStone Model is licensed by CircleStone Labs LLC under the CircleStone Non-Commercial License. Copyright CircleStone Labs LLC.
+IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.
 
+SilvermoonMix-Anima-Evolved is a modification of the Anima model by silvermoong. It is not an official CircleStone Labs product and does not imply their endorsement, approval, or validation.
 
-FAIR Acceptable Use Policy 
+Rights to use the Anima model and its derivatives are granted directly by CircleStone Labs under the accompanying CircleStone Labs Non-Commercial License v1.2 in LICENSE.md.
 
-The Fundamental AI Research (FAIR) team at Meta seeks to further understanding of new and existing research domains with the mission of advancing the state-of-the-art in artificial intelligence through open research for the benefit of all. 
-
-As part of this mission, Meta makes certain research materials available for noncommercial research use. Meta is committed to promoting the safe and responsible use of such research materials.  
-
-Prohibited Uses
-
-You agree you will not use, or allow others to use, Research Materials to:
-
- Violate the law or others’ rights, including to:
-Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:
-Violence or terrorism
-Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material
-Human trafficking, exploitation, and sexual violence
-The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.
-Sexual solicitation
-Any other criminal activity
-
-Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals
-
-Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services
-
-Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices
-
-Collect, process, disclose, generate, or infer health, demographic, or other sensitive personal or private information about individuals without rights and consents required by applicable laws
-
-Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any technology using FAIR research materials
-
-Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system
-
-2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of research artifacts related to the following:
-
-Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State
-
-Guns and illegal weapons (including weapon development)
-
-Illegal drugs and regulated/controlled substances
-
-Operation of critical infrastructure, transportation technologies, or heavy machinery
-
-Self-harm or harm to others, including suicide, cutting, and eating disorders
-
-Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual
-
-3. Intentionally deceive or mislead others, including use of FAIR Research Materials related to the following:
-
- Generating, promoting, or furthering fraud or the creation or promotion of disinformation
-
- Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content
-
-Generating, promoting, or further distributing spam
-
- Impersonating another individual without consent, authorization, or legal right
-
-Representing that outputs of FAIR research materials or outputs from technology using FAIR research materials are human-generated
-
-Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement
-
-4. Fail to appropriately disclose to end users any known dangers of your Research Materials.
-
-Please report any violation of this Policy or other problems that could lead to a violation of this Policy by submitting a report here [https://docs.google.com/forms/d/e/1FAIpQLSeb11cryAopJ7LNrC4nxEUXrHY26hfkXQMf_uH-oFgA3WlYZQ/viewform]. 
-
+Built on NVIDIA Cosmos.
+Anima is a derivative of nvidia/Cosmos-Predict2-2B-Text2Image and is subject to the NVIDIA Open Model License Agreement insofar as it applies to derivative models:
+https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-MobileLLM-R1 is FAIR NC licensed as of now
+Use is subject to the [CircleStone Labs Non-Commercial License v1.2](LICENSE.md), including its stated exceptions. Generated images may be used commercially under its terms. Rights to use the Anima model and its derivatives are granted directly by CircleStone Labs under that license.
+
+SilvermoonMix-Anima-Evolved is a modification of Anima by silvermoong. It is not an official CircleStone Labs product and does not imply their endorsement, approval, or validation.
+
+> The CircleStone Model is licensed by CircleStone Labs LLC under the CircleStone Non-Commercial License. Copyright CircleStone Labs LLC.
+> IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.
+
+Built on NVIDIA Cosmos. Anima is a derivative of [Cosmos-Predict2-2B-Text2Image](https://huggingface.co/nvidia/Cosmos-Predict2-2B-Text2Image); the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) applies insofar as it governs derivative models. See also [NOTICE](NOTICE).
 ```
 
-## Family `fancyfeast/llama-joycaption-beta-one`
+## Family `bosonai/higgs-tts-3`
 
-- Representative repo: https://huggingface.co/fancyfeast/llama-joycaption-beta-one-hf-llava (42,475 downloads)
+- Representative repo: https://huggingface.co/bosonai/higgs-tts-3-4b (59,596 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim, truncated)
+Source: https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE
 
-## Family `flax-sentence-embeddings/st-codesearch-distilroberta`
+```text
+BOSON HIGGS TTS 3 RESEARCH AND NON-COMMERCIAL LICENSE AGREEMENT
 
-- Representative repo: https://huggingface.co/flax-sentence-embeddings/st-codesearch-distilroberta-base (42,360 downloads)
+Last Updated: July 8, 2026
+
+I. INTRODUCTION
+
+This License Agreement (the "Agreement") is entered into by and between Licensee (as defined below) and Boson AI USA, Inc. ("Boson", "we", or "us"). This Agreement governs Your use, reproduction, distribution, and modification of the Higgs Materials.
+
+This Agreement is intended to allow Research and Non-Commercial use of the Higgs Materials free of charge. Any Commercial use of the Higgs Materials requires a separate written license from Boson. As a limited exception, Boson also grants digital creators a free, royalty-free license to create and publish creative content using the Higgs Materials, including monetized creative content, subject to an attribution requirement, as set forth in Section II-A (Creator Use Grant). For clarity, this Agreement is a research and non-commercial source-available model license and is not an open source license.
+
+The Higgs Materials may incorporate third-party components made available under their own open source licenses. Your obligations under those third-party licenses (including, where applicable, the retention of upstream copyright, patent, trademark, and attribution notices) are addressed in a separate "NOTICE" file accompanying the Higgs Materials and are in addition to Your obligations under this Agreement. This Agreement governs the Higgs Materials and any Derivative Work as a whole.
+
+By clicking "I Accept", or by accessing, using, or distributing any portion or element of the Higgs Materials or any Derivative Work, You agree that You have read, understood, and are bound by the terms of this Agreement. If You are acting on behalf of an entity, You represent that You are authorized to bind that entity, and "You" includes both you and that entity.
+
+II. RESEARCH AND NON-COMMERCIAL USE LICENSE
+
+Subject to the terms of this Agreement, Boson grants You a non-exclusive, worldwide, non-transferable, non-sublicensable, royalty-free, limited license (terminable as set forth in Section IV(h)) under Boson's intellectual property rights embodied in the Higgs Materials to use, reproduce, distribute, copy, create Derivative Works of, and make modifications to the Higgs Materials solely for a Research Purpose or a Non-Commercial Purpose.
+
+"Research Purpose" means academic or scientific advancement that is not primarily intended for commercial advantage or monetary compensation to You or others, including peer-reviewed publication, benchmarking, and reproducibility studies. For clarity, Research Purpose may include non-production benchmarking, evaluation, security testing, and red-teaming by commercial entities, in each case to the extent expressly permitted in Section III.
+
+"Non-Commercial Purpose" means any purpose other than a Research Purpose that is not primarily intended for commercial advantage or monetary compensation, such as personal use (i.e., hobbyist projects) or short-term evaluation and testing.
+
+II-A. CREATOR USE GRANT (FREE FOR DIGITAL CREATORS)
+
+In addition to the license in Section II, and notwithstanding Section III, Boson grants Digital Creators a non-exclusive, worldwide, non-transferable, non-sublicensable, royalty-free, limited license (terminable as set forth in Section IV(h)) under Boson's intellectual property rights embodied in the Higgs Materials to use the Higgs Materials to create, reproduce, publish, distribute, and monetize Creator Content, subject to the terms of this Agreement (including the Use Restrictions in Section IV(b) and the Acceptable Use Policy) and to the Creator Acknowledgment requirement in Section II-A(b).
+
+  a. What is covered. This grant covers using the Higgs Materials to generate audio for creative works — including podcasts, videos, audiobooks, social media posts, and similar creative content — and publishing and monetizing that content on channels You own or control, whether personal or commercial, including ad-supported, sponsored, subscription, or otherwise monetized creator channels.
+
+  b. Creator Acknowledgment (the one requirement). For any Creator Content You publish under this grant, You must acknowledge Boson AI's Higgs Audio in at least one of the following ways:
+
+     (i)  In the audio itself — for example, "This audio was created with Boson AI's Higgs Audio."; or
+
+     (ii) In the accompanying text, displayed prominently together with the content — such as the post body, video description, episode description, or show notes. The acknowledgment must be clearly visible to the audience and must not be hidden or buried at the bottom of the credits or annotations.
+
+     A suggested acknowledgment string is:
+
+        "This audio was created with Boson AI's Higgs Audio — https://www.boson.ai/higgs-audio"
+
+     For Creator Content published under this grant, providing this Creator Acknowledgment satisfies Your attribution obligations under Section IV(a) with respect to that Creator Content. The naming and no-endorsement limitations in Sections IV(a)(iv) and IV(d)(i) continue to apply.
+
+  c. What this grant does not cover. This grant covers creating and publishing Creator Content. It does not cover, and a separate written commercial license from Boson is required for, each of the following:
+
+     (i)   hosting, serving, or otherwise making the Higgs Materials available to others, whether via an API, SaaS offering, plug-in, hosted tool, or end-user application;
+
+     (ii)  redistributing, reselling, sublicensing, or otherwise distributing the Higgs Materials or any Derivative Work, or fine-tuning, distilling, or otherwise creating a Derivative Work for resale or distribution; and
+
+     (iii) embedding or integrating the Higgs Materials in a product, application, or service made available to third parties (including a text-to-speech, voice-generation, dubbing, or content-creation product or service).
+
+     For these uses, please contact Boson at https://boson.ai or contact@boson.ai for a commercial license.
+
+  d. Relationship to other terms. This grant is a limited exception to Section III and does not otherwise expand Your rights. All other terms of this Agreement apply to Your use of the Higgs Materials and Your Creator Content, including the Use Restrictions in Section IV(b) (for example, the prohibitions on non-consensual voice cloning and impersonation, deceptive or fraudulent use, and undisclosed synthetic content where disclosure is required), the representations and warranties in Section IV(c), and the disclaimers and limitations of liability in Sections IV(f) and IV(g). Nothing in this grant relieves You of any consent, disclosure, or labeling obligation under Section IV(b) or applicable law. If any Creator Content or related use falls outside the scope of this grant, it remains subject to Section III and may require a separate commercial license.
+
+III. COMMERCIAL USE
+
+Except as expressly permitted under Section II-A (Creator Use Grant), any use of the Higgs Materials, Derivative Works, or any output generated using the foregoing for a Commercial Purpose requires a separate written license agreement from Boson. No commercial rights are granted under this Agreement except as expressly set forth in Section II-A.
+
+"Commercial Purpose" means any purpose that is primarily intended for or directed toward commercial advantage or monetary compensation to You or others, including but not limited to: (i) production use, hosted use (including via an API, SaaS offering, plug-in, or end-user application), or any use made available to end users outside Your organization; (ii) any use in connection with a product or service for which You charge a fee, sell advertising, or otherwise generate revenue, whether directly or indirectly; (iii) Your or Your Affiliate's internal business or organizational operations beyond limited evaluation as permitted below; and (iv) any use described in Section IV(b)(i) (model training, fine-tuning, distillation, or improvement of non-Boson models), which is independently prohibited by that section absent a separate written agreement with Boson. Notwithstanding the foregoing, the creation, publication, and monetization of Creator Content by a Digital Creator is permitted without a separate commercial license to the extent expressly authorized by, and in compliance with, Section II-A.
+
+For clarity, limited internal evaluation, benchmarking, security testing, or red-teaming of the Higgs Materials by a for-profit entity is permitted as a Research Purpose or Non-Commercial Purpose, provided that such use is (a) not deployed in production, (b) not made available to end users or customers, (c) not used to generate revenue, and (d) not used to train, fine-tune, distill, or improve any non-Boson model. Your status as a for-profit entity (including the amount of funding You have raised or revenue You have generated) does not, by itself, make Your use a Commercial Purpose.
+
+For further clarity, the publication of research results, benchmark outputs, illustrative samples, or non-commercial demonstrations in academic papers, research reports, conference talks, blog posts, public model cards, or non-commercial repositories is not a Commercial Purpose solely because such materials are made publicly accessible, provided that such use (a) is not monetized, (b) is not used to provide a product or service, and (c) complies with the Acceptable Use Policy and the Use Restrictions in Section IV(b). Outputs generated solely for permitted evaluation, benchmarking, academic research, security testing, red-teaming, or non-commercial demonstration may be retained, displayed, and distributed as part of such permitted activity, provided they are not monetized, used in a product or service, or used to train, fine-tune, distill, or improve non-Boson models.
+
+To obtain a commercial license, contact Boson at:
+
+  Website: https://boson.ai
+  Email:   contact@boson.ai
+
+IV. GENERAL TERMS
+
+Your license under this Agreement is subject to the following terms.
+
+a. Distribution and Attribution.
+
+If You distribute or make available the Higgs Materials or any Derivative Work to a third party, or make available any permitted non-commercial application, demonstration, repository, or service that uses any portion of the foregoing, You shall:
+
+  (i)   provide a copy of this Agreement to that third party, together with any NOTICE file that accompanies the Higgs Materials;
+
+  (ii)  retain the following attribution notice within a "NOTICE" text file distributed as part of such copies:
+
+        "Boson Higgs TTS 3 is licensed under the Boson Higgs TTS 3 Research and Non-Commercial License, Copyright (c) Boson AI USA, Inc. All Rights Reserved.";
+
+  (iii) for public-facing applications or demonstrations, make a reasonable attribution such as:
+
+        "Built with Higgs TTS 3 licensed from Boson AI USA, Inc.";
+
+        For repositories, model cards, papers, reports, or technical documentation, attribution in the README, model card, NOTICE file, or equivalent documentation is sufficient; and
+
+  (iv)  if You create, modify, fine-tune, distill, or otherwise improve any AI model or software using the Higgs Materials and distribute or make it available, You shall state in the model card, documentation, repository description, and distribution page that the model or software is "Derived from Higgs TTS 3, licensed from Boson AI USA, Inc." You shall not use "Higgs TTS 3" (or any confusingly similar name, including without limitation "Higgs TTS 4", "Higgs Pro", or "Boson TTS") as the leading or primary element of Your model or software name, or otherwise in a manner that suggests official status, endorsement by, affiliation with, or successor status to Boson.
+
+For clarity, a Digital Creator publishing Creator Content under Section II-A satisfies its attribution obligations by providing the Creator Acknowledgment described in Section II-A(b), and is not required to reproduce the NOTICE file or Agreement alongside individual items of published Creator Content.
+
+If You create a Derivative Work, You may add Your own attribution notices to the "NOTICE" text file, provided You clearly indicate which attributions apply to the Higgs Materials and state that You changed the Higgs Materials and how You modified them.
+
+b. Use Restrictions.
+
+Your use of the Higgs Materials and any Derivative Work, including any output or results thereof, must comply with all applicable laws and regulations (including Trade Control Laws) and must adhere to the Acceptable Use Policy, which is incorporated by reference into this Agreement. Updates to the Acceptable Use Policy apply prospectively and will not retroactively terminate rights for prior compliant use, except where reasonably necessary to address legal compliance, security, fraud, abuse, or safety risks.
+
+You will not, and will not permit any third party to:
+
+  (i)    use the Higgs Materials, Derivative Works, or any output or results thereof to create, train, fine-tune, distill, or improve any foundational generative AI model, large language model, audio model, speech model, or other machine-learning model that is intended to generate, synthesize, clone, transform, or materially improve speech, audio, language, or multimodal generation capabilities (excluding Higgs TTS 3 itself and Derivative Works thereof for permitted purposes), unless expressly authorized in a separate written agreement with Boson. For clarity, this restriction does not prohibit the creation or use of non-generative classifiers, evaluators, safety filters, watermark or provenance detectors, or benchmark tools solely for permitted Research or Non-Commercial Purposes, provided that (a) they are not used, directly or indirectly, to train, fine-tune, distill, or improve any non-Boson generative model, and (b) they are not designed or intended to enable, accelerate, or contribute to the development of any audio, speech, language, or multimodal generation system by You or any third party;
+
+  (ii)   use the Higgs Materials or any output to generate audio that impersonates, clones, simulates, or imitates any real person (including their voice, name, likeness, or persona) without that person's explicit, verifiable consent, which may include written or legally valid electronic consent. You may not submit or use reference audio, speaker embeddings, voice prompts, or other materials for voice cloning or voice adaptation unless You have all necessary rights, licenses, and consents for such use. For public-facing, commercial, telephony, political, endorsement, or other high-risk uses, You must maintain records sufficient to demonstrate such consent and produce them on Boson's reasonable request;
+
+  (iii)  use the Higgs Materials or any output to create content intended to defraud, harass, stalk, threaten, defame, or deceive any person;
+
+  (iv)   use the Higgs Materials or any output to generate audio depicting any minor in any sexual, exploitative, or otherwise harmful context;
+
+  (v)    use the Higgs Materials or any output for (A) deceptive political persuasion, election-related deception, campaign impersonation, voter suppression, or synthetic robocalls; or (B) generating audio that falsely depicts, simulates, or attributes statements to any political candidate, elected official, government official, party representative, or other public figure, unless You have that person's explicit prior authorization and provide all legally required disclosures (including, where applicable, clear and conspicuous labeling that the content is synthetic). For the avoidance of doubt, subsection (B) is not intended to prohibit bona fide journalism, commentary, education, scholarship, parody, or satire that does not falsely present synthetic content as authentic;
+
+  (vi)   use the Higgs Materials, Derivative Works, or any output or results thereof to identify, verify, authenticate, track, surveil, or profile any person based on voice or other biometric characteristics, except with a lawful basis and the explicit consent required by applicable law;
+
+  (vii)  make public-facing synthetic audio, telephony, advertising, political, endorsement, or other high-risk content without clear and conspicuous disclosure that the content is AI-generated or synthetic where required by law or where a reasonable person would otherwise be misled;
+
+  (viii) remove, obscure, alter, or fail to reproduce any copyright, trademark, attribution, watermark, provenance signal, or other proprietary notice included in or output by the Higgs Materials;
+
+  (ix)   reverse engineer, decompile, or otherwise attempt to extract non-public components, training data, source data, trade secrets, or proprietary information from the Higgs Materials, except to the extent such restriction is prohibited by applicable law. For the avoidance of doubt, this restriction does not prohibit ordinary inspection, loading, conversion, quantization, fine-tuning, or other use of the model weights as made available by Boson under this Agreement; or
+
+  (x)    bring any legal action, claim, charge, or demand challenging Boson's ownership of, or rights in, the Higgs Materials.
+
+No Third-Party Rights Granted. This Agreement does not grant You any rights to use, reproduce, clone, simulate, imitate, or otherwise exploit any third-party voice, likeness, name, image, persona, performance, recording, copyrighted work, or other protected content. You are solely responsible for obtaining all rights, licenses, consents, and permissions required for any reference audio, speaker embedding, prompt, input, output, and any downstream use thereof. Nothing in the Higgs Materials or any output thereof shall be construed as a representation or warranty that any voice, likeness, recording, copyrighted work, or other content embedded in or generated by the Higgs Materials is cleared for Your intended use. This paragraph applies to Creator Content published under Section II-A to the same extent as to any other use.
+
+c. Representations and Warranties.
+
+You represent and warrant that: (i) You are of the age required by applicable law to enter into this Agreement and, if acting on behalf of an entity, are authorized to bind that entity; (ii) neither You nor any party that owns or controls You is listed on any U.S. or other applicable government list of prohibited or restricted parties, and You are not located in, organized under the laws of, or ordinarily resident in any country or territory subject to comprehensive U.S. trade sanctions; (iii) You will not knowingly make the Higgs Materials or any Derivative Work available to any party listed on any U.S. or other applicable government list of prohibited or restricted parties, and will use commercially reasonable measures to prevent such access by parties You know or reasonably should know to be so listed; (iv) You will not use the Higgs Materials in connection with the design, development, production, or use of nuclear, chemical, or biological weapons, or missile technology; and (v) all information You provide to Boson in connection with this Agreement is true, accurate, and complete.
+
+d. Intellectual Property.
+
+  (i)   Trademark License. No trademark licenses are granted under this Agreement. Neither Boson nor Licensee may use any name or mark owned by, or associated with, the other party or any of its Affiliates, except as required to comply with Section IV(a) or as expressly permitted for the Creator Acknowledgment in Section II-A(b). Boson hereby grants You a limited, non-exclusive, non-transferable license to use "Higgs TTS 3" and "Boson AI's Higgs Audio" (the "Mark") solely as a descriptive reference required to comply with the attribution and notice obligations in Sections IV(a)(ii)-(iv) and the Creator Acknowledgment in Section II-A(b), and not as the leading or primary name of any product, model, or service. All goodwill arising out of Your use of the Mark inures to the benefit of Boson.
+
+  (ii)  Ownership of Derivative Works. Subject to Boson's ownership of the Higgs Materials and any Derivative Works made by or for Boson, and subject to the restrictions in this Agreement, as between You and Boson, You are the owner of any Derivative Works You create.
+
+  (iii) Ownership of Outputs. As between You and Boson, You own the outputs generated from the Higgs Materials or Derivative Works to the extent permitted by applicable law, provided that Boson grants no rights in any output generated in violation of this Agreement. Boson makes no representation that any output is non-infringing or fit for any purpose, and You are solely responsible for Your use of any output.
+
+  (iv)  Disputes. If You or Your Affiliate institutes litigation or other proceedings against Boson or any of Boson's licensees, customers, or end users (including a cross-claim or counterclaim in a lawsuit) alleging that the Higgs Materials, Derivative Works, or any output or results thereof, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement shall terminate automatically as of the date such litigation or claim is filed or instituted. You will indemnify, defend, and hold harmless Boson and its Affiliates, officers, directors, employees, and agents from and against any claim, charge, demand, loss, or cause of action by any third party arising out of or related to Your use or distribution of the Higgs Materials or Derivative Works, Your outputs, or Your breach of this Agreement.
+
+  (v)   Feedback. From time to time, You may provide Boson with verbal or written suggestions, comments, ideas, or other feedback related to Boson's existing or prospective technology, products, or services (collectively, "Feedback"). You are not obligated to provide Feedback, but to the extent You do, You hereby grant Boson a perpetual, irrevocable, royalty-free, fully paid-up, sublicensable, transferable, non-exclusive, worldwide right and license to use, reproduce, distribute, modify, and otherwise exploit the Feedback in any manner without restriction. All Feedback is provided "AS IS" and You make no warranties regarding any Feedback.
+
+e. Audit and Reporting.
+
+This Section IV(e) applies only to Licensees that (i) distribute or make available the Higgs Materials or any Derivative Work to third parties, (ii) make the Higgs Materials or any Derivative Work available as part of a hosted demonstration, service, or product, or (iii) Boson reasonably believes are using the Higgs Materials for a Commercial Purpose without a commercial license. It does not apply to individual hobbyist or personal Non-Commercial use, or to a Digital Creator's creation and publication of Creator Content within the scope of Section II-A.
+
+For Licensees within the scope above, Boson reserves the right, no more than once per calendar year and upon reasonable prior written notice, to request a written report describing Your use of the Higgs Materials and Derivative Works, including the purposes of such use and the approximate number of users or end users (if any). You shall respond to any such request within thirty (30) days. If, following such request, Boson reasonably believes You are using the Higgs Materials for a Commercial Purpose without a commercial license, Boson may require You to either (i) cease such use, or (ii) enter into a commercial license on then-current terms.
+
+f. Disclaimer of Warranty.
+
+UNLESS REQUIRED BY APPLICABLE LAW, THE HIGGS MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITH ALL FAULTS, WITHOUT WARRANTIES OF ANY KIND, WHETHER EXPRESS, IMPLIED, STATUTORY, OR ARISING FROM COURSE OF DEALING OR USAGE OF TRADE. BOSON DISCLAIMS ALL WARRANTIES, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, AND ANY WARRANTY THAT THE HIGGS MATERIALS WILL BE UNINTERRUPTED OR ERROR-FREE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS AND LAWFULNESS OF USING OR REDISTRIBUTING THE HIGGS MATERIALS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH SUCH USE.
+
+g. Limitation of Liability.
+
+IN NO EVENT WILL BOSON OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF OR RELATING TO THIS AGREEMENT OR THE HIGGS MATERIALS, FOR ANY LOST PROFITS, LOST REVENUE, LOSS OF DATA, COST OF SUBSTITUTE GOODS, OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY, OR PUNITIVE DAMAGES, EVEN IF BOSON OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. IN ANY EVENT, BOSON'S AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT SHALL NOT EXCEED ONE HUNDRED U.S. DOLLARS (US$100).
+
+h. Term and Termination.
+
+The term of this Agreement commences upon Your acceptance of this Agreement or first access to the Higgs Material
+```
+
+### Model card: License section (verbatim)
+
+```text
+Boson Higgs TTS 3 Research and Non-Commercial License — see [LICENSE](./LICENSE). Includes a **Creator Use Grant** (free monetized creator use with attribution; see [Creator Use](#creator-use-free-for-digital-creators) above).
+
+Have a use case that isn’t covered by the current license? We’d still love to hear from you. Reach out to [contact@boson.ai](mailto:contact@boson.ai) — we’re open to discussing your use case and alternative licensing arrangements.
+```
+
+## Family `noctaluna/krea2-noct-uncensored`
+
+- Representative repo: https://huggingface.co/Noctaluna/Krea2-Noct-Uncensored (59,473 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/llama-3.1`
-
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-8B-Instruct-FP8 (40,525 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://huggingface.co/Noctaluna/Krea2-Noct-Uncensored/blob/main/LICENSE.pdf
 - Gated: no
 
 ### `LICENSE.pdf` (verbatim, truncated)
-Source: https://huggingface.co/nvidia/Llama-3.1-8B-Instruct-FP8/blob/main/LICENSE.pdf
+Source: https://huggingface.co/Noctaluna/Krea2-Noct-Uncensored/blob/main/LICENSE.pdf
 
 ```text
-%PDF-1.7
+%PDF-1.4
 %����
 1 0 obj
-<</Type/Catalog/Pages 2 0 R/Lang(en) /StructTreeRoot 33 0 R/MarkInfo<</Marked true>>/Metadata 142 0 R/ViewerPreferences 143 0 R>>
-endobj
-2 0 obj
-<</Type/Pages/Count 2/Kids[ 3 0 R 25 0 R] >>
+<</Title (KREA COMMUNITY LICENSE AGREEMENT)
+/Producer (Skia/PDF m151 Google Docs Renderer)>>
 endobj
 3 0 obj
-<</Type/Page/Parent 2 0 R/Resources<</Font<</F1 5 0 R/F2 9 0 R/F3 11 0 R/F4 16 0 R/F5 21 0 R/F6 23 0 R>>/ExtGState<</GS7 7 0 R/GS8 8 0 R>>/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[ 0 0 612 792] /Contents 4 0 R/Group<</Type/Group/S/Transparency/CS/DeviceRGB>>/Tabs/S/StructParents 0>>
-endobj
-4 0 obj
-<</Filter/FlateDecode/Length 8185>>
-stream
-x��=ko9���?���E��l��X2yr���lf�0��E��ȖGV�ɿ?V�dw�m�T��b'���*�z?�����o��Ͽ{����������*;[ޜ��~vq�}��e���'E^��ZQfEV���v˧O��/���'�����woD��m��|��0+2�ɢ��ժ�U������lug���������'�:�f�����O��6��������Y��P0cX�2/�e��
-QD�,B��˳�z�jV�����g/fj��1��Ϋ$�����<��Y7y)R ���jSp������w9;W���L�e?�g�l�ۼ{����~e���w�]�����޳�@6M^'7�'�<椖���������>���w@�̜�N��nhz��V�pVaԡG5Q�J@<pe2� �	0ϋB�Bԯ.���B��
-~����O������+�Vqq��G�k��+�y�r_ů�ɺ(D�^��h�������o��~�����*���(���ڀ+sE����w��8�"F��l�\��0��o������]��ƿ�����CR��6�(�M$���(��NFk6F ����&����֞)�;[�`�}TR�M��˕��2��p�i��{`��خ�jD����Q�F�M�m���ɫ$�-H��@�lG�J��;�Ͱ�*�*��s[��.�O��@���������i��T�2�DV�� ��2#h����Ʈ
-����6?.�Z_��+(���"k8F0��1���l��vy�Q�H��c�����A���0���Z�vE?�<��EI�|N��i-^�X>�R䕗p!g���� b�/�;�E�ft?����ސD��aE��:V�r�S����DHj�"�m�4
-��m�H@]e�������;n|E���G,�����ee.b <�$���:&I��
-~����f8��aV�\6�ޅV�2F
-����*��p��B�����uT�wg�ʍ���E�8�Q��
-�#!�T���_�9�F�Ǆ�1��{A��h6D�1�@�Yw3��q�Ӻ�+���Q��K���J@��9R$0��N�§��T*��b�jsȘ��X��V�i��"ЗA.�������*�����9jk��ި\0</J�N.e�@�#]:� ��0hL^��H]Q��`k�RX�2��{(�^ޱ�XiL4J���mRUr���ܹ;l�&���X@E�=;Z��\>�,I~�RU#���H������rΦ�8���N��e���OQ�[ТG� ~<#���"�qK��1،L��s]G@��Nd���~y�8��_D_,�����,4�h���9fI'QD����]Ϥ=i����S侁��9~Mt�Њ��Ԛ�&Oz���"b93G	/��n�P'�����-��[��vk��s��K��loa�W>s� ��o�S���a�Z碧�Ox}��v�vu�=�#U?���\�SMk�o�J�`�;����6�m^��r>1���Z�@d�恢0�,������#+bd�W�1�9I��t����2cr���<���N�0I�q��ʦO��b�w
-N��\|�����Y�\ǖE
-���Nɼm9V���p*��Z� ׵�4�)3m���D���֫��z�x��O�*W6�k�4м��F��V��i��us�)��hT�(hԁ�0�Z�Ey0C?�v_�`h�\�$3$�}�h��k�c��Q��f��ONov����a��xHH�y��cL�e$�'	��K*�cI�	X���Z��`I�r�tA4�:\wd�0�"�E:��ҙ�}��-A���ŗ����g���#�\�~��m0��Уx��)бr�X��']�[�����OC�u�V�axl{.#�|\^����Nb\��\^�L����/s��uS\�����\i�K�72zU�Q�d�*o���<՗.e�G$}�L���څ��vV��rK�m�_�|JL����Ƶ��G���u���7g�jy��͝+�r�ׁ�V��2L�9AD[������1ɪ�[q(�ćU� �r V�nH"���(���]�t������U�����dpv3>�H{��S3��Ù�]oxУ�#Gմ���)|�N��I>�D������^���͍͛�� ��xVn=�\2k���?�X߬(���1��f�	��l�o���4~��yW3i�F���b������k���P���5/�o�n�ۯ����ŝ	#�H:� ��x�r��.����w {�a�>����㫎~&%�>�m1�����b()�Kz�S7��'e2�=w���9�U��k@��c1_,��܆}��1<�N��x]į�w6��i��Ny�
-�hSw�����
-\��7l
-�^��Q���[���7QH�A'*w�+�hk(U�����I���U�VŸV^5Q�8K
-���q0�f�d�j=k����6�pu���G���T�8|�\��<9�S���b�
-�eW��f�~Id�V��̰+�K�k��]�&r���$���]
-�N���#>ҥ���wƮS�Q�~�G�$!����*�$��1�Ui�b:n �	tRH4�V�.q-��F�C�p��H����*c�����5o���rzi� A��>e��U9�OUB�IUy{�߰\��$Np������)X��D	{ĵ��U����h��@b���0��p6�0�_7���)�^�C�%������b������1�>��	�w2�~��gc�0����B�C#�kN@�R$�w?�A�[���m *���հ(c=�8�G!vPHI�w�=uڌ��l��u4?�F��Y�`�Բv"�k����%��u�#ݼdU� �9�]��	t_���w�;' #"m1�$"�K(Ԑ�6A ����:&`�8��<��>)�N|@l����g���*���(U�����X�6j\+�U�44~U,	�4�Xzi�m�h���4"c �����q]�b�-",��v�|�{x���Cl�+�E�X�勴-@[tW6�GL<����j������ϕю���5T���ԫ߲�k�Z�m����W�A����=x`��������T]G����������ֈ`o1�KB~@XQ\`ߏnm!ƃ��
-�Xu�Dl�`�F6<$�R�Y
-��t�W㕌���:�߶͌��C����6�ˏס��ƕ�2�8�ߡZ��QZ�z��	�����a�+�&P���ٛ-(�ڈ�ٹ��ᛷ.r���ͱJ� �i��A������+NL_9/M�sL3�X}��ܥ� &�`����{ǷP]��hz�|���,�)p��"-4��7��i�pƘ�PBe�|�8������T��3�͍��x��v���J�۷���{��]��N�r��gT���z��bn��h�~�ͷ��8��*5��+[hc7��!��)%&��d`�u�˸�o	F�"dTǬ<�d���N�|���]P�l:I�UVD6�I�.�8���Ѽ{�Xt��PZ7H�0�9��nn�����c��W��kÏ��[���&��#w��	Xf���-8H�3�ٍR��'��+m]��m��r%�OX����g� 8�a^ǋ^v>���F/�.��4�K+y*/��t^��O��C'p�`�~��vqp�y*�
-|��� �A��R���-a5y=	���Gߺ2Ԝ��,�s�Vq��6�Ùu�^�D���B�ʽ8��*����}�Rp�Ci�}(J����Hn�4vJ�I|(K;]� }�B�H�1O��QPFSn�`�ė���_�P)7��Jҙ��8ѥ;�׊�7��Ɇ�J�bN6 6��N���#��)22 ���ݺ�N��������ձAWZ}ڻ@W��f��x���_�Ɵ	�ͯ�~	��mP+��E},�ԭaX�t���4��J��?t�z���Ė��R.�+l�!̆Ta�ư7s�D��sR�-����y;�4g+!	%��z�ӟoz�H��KZȩ0��u��bc��G�W>����\����JT�L��(v�#�_�H�:��^ڱ�z#kl�nyz�|zG��z#O2�����uTNT�ks�h�E�[/x\�I��}����:3BVخ�1Ό�ء|V��eZa��	�|��X���hYa��	X���.|�F�S���Ck{�{߽���s�9��w��~�<��w]�3(n����엗>���7X����e,:��z����Q�,��(�������� ��.t.#.z��#�W��N'�Q�FT��E
-��(j�)R�bw�*���>c���a�Bv��a��/w�g|	-�L ���Xy�K?�Q���̳�J�[�2��3�*��m���H�˻ln,0�������Ɩ���Fy����M=q��Y��C3�b0e�;��t�6���mGؔ��(BGU=$ͧN�}�J����y\�rEig�t�8Aұf�
-=	��d0�
-���l�О[�1�sp`��w\�5�8�^�:_+4a�I�ߘA�G�)��S�R֘��������(s��`��fƐ���y�S-~�{�4ր�/m�S9��N���.���*�2�Y�Œ�70O��%k:9�uY�ݙP� �Zq.�q������'�$�	Ь=�`fAN,!prwuB�2�j���4� _tN(VxY]��sԶ�~�i8e!Q�MlzbZ�lR�E:�c�BV+唵-��M�y{��U��GwΠ���?t��v��'_���n���-�᱂w��[d;B̩n�-��u�n��������g#nz�E�n��n����OW
-|�	Z��rv��,F0�-�ދ�gX�����цƏ�Jg�9�u�I���6|]�oV$��D�S�@+U�6+>�&V�
-��8XNES�iI���`V6��E�e�ء%O؜d��|m^n��D>�6_�2>����.e)�x��L��gMty�8�#��.�8�E����.�������|J�-2-U��_a6	X�@�{aa7޾�閗m���w��2�XP#�$�+�a}d*��j���r6R7%T"$�}��06X��r�Q�,��������h�)��k��ɰ%f�_��*�k�Y�������(��T �Y��7��,��f&�{��Ui�t�R+��Q�>�·�
-kb�zH-��*wt�4t(D
-fz�[�E?jTO�z��~�9Ά8A|Ջ��-F;��+fs��ޠa�.�3�]�%jn�{/R9�o�4�֌<e��`���a�d'�H��g�Ѻ����W���T�+fC��i��w�F`���[����-;Oc���+�����1Beji�מ@�&m�ɭwa�;��P,�%��y=���]�!ޑ�`w�(��(@2	g�J[���q��� M�[���|0�v�A�#�S�5��M,�dJ-t�h����r�L��a��$�;`!P�2�W�Я[̴M�p��M)�t���:�)0I�8jV]|����4�娡P���%S/8��^$��8�|' G��|�°�"��?�؝��(��5p�(X0 �#��Ȱ���z���@J��n?cx��p����Q֠?,�{��,�Yxa��+'['_;�	i���M���b̏�c'�ޜ3�gK'(�������>�"
-�;�q0>m��G�������H����x@�+���Cl�\A,�Q_V85-M���ՌN�u�� WL��}/z�M�I�K!�[���.<�ǈ�|CP�nw��n$��{]�ƕ2��(�)N(�8bY)��7�����]�'�����v!���6|+n�rCR=.	h�;���6���/�)���/Z��`g��r�2c�oU4B�⺋-�h���E�:�3W#�	8�_P[Ƿ-G�
-��3��6��&�q�Ơ��C@�7���C%������Eh�������6�R\G��a��8-������tM��*�^���EN���I|��7�"=��"�fm���wF�<[폒ff8 � =��G/ٸ4Ԕs���߼��4%n��\�)�1<��ߖu��(�AD��}r:��;dH�y5�SF���~q�Yҷ�λe����h����)�����Q+"�a=������J:	?�ë0S;Ap�(.�eI��w�c,��҂t�8�t�\�v��~]|N�D�����5��dY�v��|�U�KЅ�'�Y�Ԫ$��8-��f��t)@uk'�^Q��j+�vZ�q�wZ��x���(�����'�]�`��/*�o�@seA2�M+!�����[���洋��I�+l��ͷr�O�>��A�2>��ExK�S�t��l(Y�t+k	�x��vʉK��P$.���#(��
-;M�Oi��Z��-�T[��'��]U�ѮN~m4L�M��3�l�z��xcyPѐ\^ߔ��0��+�Ȭ���r�NF�E?{�����DeX���P�8����x�!O4�(@�t8A�8��Rڨs
-~ht�] 9a��bv��6*H�H� ��|�%��!�����ZR�b�0�햿;+��e�e�ҳO��`�T�U�U��ԗ��A��s�����g�:R����l1�$p����[���MOo��՞�����k��y��?����i�*����J� Ӗ6���g���Xt_��"\�θ��{f�<�A�F�͋�gF{M�0�ۮ�%��j��!��(]\��i�8ng�e�����~q-�77]���r!1F��
-dVb-���k:g���,����o��QI���@�n�/G����ԁ$�۬���~Nuq�wRO�X��#ݚ���%��uu�5B'��_�H������8�ka���os�T�C;�؀�A�at�==��H�ƍ�oqq��.�z�韚���a���o|�&�주�C���[=��z���w���"�V�~?v�_�*b�\�����ٚfb�Ҭb��N=��fi����ZR�+=e���A�&�g�Z_8K�k���v�����5��:-���r�Y�7&�p�Z���?I���!��F,��<����]�l� �!c���~��s�ȍ����\�NE��09�$D�m~��|B�������Iy-SK��*H�M��+���x0����;�q��)o��Gڀ�Q�on٠r�w����N���b׽k�x�b}�c`&JȖٺ�z5�|�z��Xϸ���b��g�rj���u����~�{����#�k?6� [;@��H-�!��!. ua���QW�B�V�I�x'���q8ϋB�|¢�EQ�)
-���B�����R��@�Q�n��`�$�U(e�A���4��'�n�����޳c���aM�%�_]��̂����I��z��p�0�� O����H�4�#Ik�����}ƙ��49RϩZ�-�;�?�M�<��v�g�����C�S*q`&�$>�ԁ���	�;&��Ʒ���y���ߚ`�h�G`4�HQh��<Q����ngE?�j�[Ϻ���/%��z雬݋@و/Ϗ�Y�_�$yC��r��v:{0����׈�*��J,��Ky����.�	��<�\��a�����Ye$�9�	Tt<#2�׾!�� ���<�Hw���e�&����:��B�$#���T��ȥJ�a��W����]�L��I4΍G�&��:�Ojs�q��S�]��o�:[���zX�� �e�y�	�a�����z�l4�� �2�Ô��Aw�jG��	���
-��e\��cʰ�����7Fծ�+�{�w}�I�i�ɨ�Oj�ڮ{�<S6n6�U�tg�[:Y�>3��,p.9����}�2*RC�8�i{n:_��i@^%�˛\�)8�c:�j��o�{���=���9�6}��X�c[�h��<6�[��+����"�{߶�6����9������%�5���<� O0+A8A(�R�f%<$QN�fVB��JH��'1.�� k�C�<Ӂ�����Z��Sz��[�2�������g��!'B
-��H,�t-�#���%9l��yh?2F{FC��	j}��oJL��."�QQ��t��4��r�k7��)T�V��-1�2�X���Z8��|�j�J��q��R��5q/gM� ��eS�:��ϙ��C��l��
-f�ֿ����t���_�r��:3J��T�?�
-endstream
-endobj
-5 0 obj
-<</Type/Font/Subtype/TrueType/Name/F1/BaseFont/BCDEEE+Calibri-Bold/Encoding/WinAnsiEncoding/FontDescriptor 6 0 R/FirstChar 32/LastChar 121/Widths 132 0 R>>
+<</ca 1
+/BM /Normal>>
 endobj
 6 0 obj
-<</Type/FontDescriptor/FontName/BCDEEE+Calibri-Bold/Flags 32/ItalicAngle 0/Ascent 750/Descent -250/CapHeight 750/AvgWidth 536/MaxWidth 1781/FontWeight 700/XHeight 250/StemV 53/FontBBox[ -519 -250 1263 750] /FontFile2 130 0 R>>
-endobj
-7 0 obj
-<</Type/ExtGState/BM/Normal/ca 1>>
+<</Filter /FlateDecode
+/Length 11061>> stream
+x��}ێ$In�{}E<h��FҌ�`���ia�����$@��,���n�p�`FV���a�J������9x)�r�	/�ҙ.���_��4������~��������������������_�����H������_���o�*& ���,���/�p��w�ot�\J)�_�/��^���?���/��/Ƞ��v��߿���A��˯����BQS%����/,��?]~�?_���ކ����JJ�rA6+h��~��P+��?WC��_@T��߆��;J��hz�D)�5�l�7lͱ,.�vj�*oc[c��1�����?/��������\������2,������
+k#��%�ž�Ϡ`a�><��6<T�n�(_��O����O3�i��'�_~�@$j��~��'�2<EP*��8�7+.}X������(�|�5PT�=�N`��`�4Z�J�Z��'T k��O����}�m�I�ZJQƷ_iц���Q�l=��D��������?����u��Ij{�F��C�j|8��S�D`XzͶe��4:#���h+����jH�kIH-���v������'>�+�u��S�fvb�PZ�7���ءsmx���?}�?#�Fpþ��3��v|](��D�{�v���P���䨪A7m�o:�3_�
+���6������@�ݔ��("��h֯������@4�ԑ�//���R��v�'=����_nG��К�>Ԣ|[1�t��i�����Cc���p���<
+R�ޖ�{��Ȧ��%�V�R����4�V�b�.���ݘ>2G7�L���1�^���7����"�����U̱5�Iۼ��_{�Tm��o�L��1���x�嗥�i�9I�mLj���j��%o4�nme��_�A��Ͱs���K/U!P��ӬP�BeY�ϻ�k]���.�Z+�߇is�
+��h�*����.�"@Ez˛�t�jVg�T��v�+}?��;��;rGY�v��3�(%���.��5�:���EE�J��A�
+c�r���%�[:�����*BӞ�{���K�M�ܧ�����f����t��
+����ߒ�m�fy� �@�\�ߚ��Sz����Swi��z8�m�z_˅N癧J?�TYŚ�R1Pk84����N��.z����ND	6�޻p�K����	kλ,]��)Pš��聶-}6�^�v��@j���Y�Qȋ�D�Υ�%@�T��}�*�/����0�}���O�23�*���j�v���]� :��Y�z�PO��) 6���9KR
+Tf�9C�������O�~�2��|`�L�	A�:4۫#|\�ȝ�i��5o���S%`e�<\�+g0�DB?-�'濴�q*Փ�'�z��kc|������Q*C+�Ȝ�k��܉#��(|l�a�M�B�����CjЬ���s̏��E"��]K[��_U)m� 7���;-��QP��̴8xe���X���g%T�a)�e*�1���a��1@T�{a�m��
+y@�dV@Q�'>�Ȓ��,<آ���B&�m�^�c�f�f�H2�(���o��^���8�+i�ձ\B���yݞHC������U�����5���Ů6;�����G�߂������d�h�?^!���b�A4�Ah�5#04eܥ�T`�^Y���X��)\!)�5-S;2�7w�
+!?O���g��	��N�gW�2�k�v��Z��L�	j�>t�{�.�7�JX��J�Dz-Y"L,o���O�Uh[�˞�ԭ�?��z���BW-^�?Xf-��@j)M�s�Ѧ����ă2�L�y)Bo�Pq�W����w��C5�1-�Y����ʤɊ?v��=[J��=�J�RS��G�$Z%��?�;TnBi#7�����a����,�����)V�^F���1J�((�%m��c�����k%�
+�;���BC�<�ba�;<6Q�7,S��O�5(��n�Z
+h�6�9���,(#�Q_?�Q��E#p���d$����W���.�ċ�777�K�Q���ޞ��š�y��;�5o8,RpD�l��\�7eT`n��(�����ؘY@d��a)cq�[�W����G��|����_���T����t���U��+��'Ѧ���{��ę�3�͆�ځۆ��Y�r��!�p�}�:s��b�*�Q�Z��`��=��Ͳ�扵4�p���50��{��#gDoK�1����̰�qc)�ek�I"�
+�խ|�Ű:��!&��Ҋ`m���;�I�����4�����\+[9x��n���9��R�Ro���FДƃ�XE	8�9��"��b�Q��j��-`\�LO'��<ʑ3���άw)���&M�mh��h�IS���ޝW�ދ�"5o{;��b���W�fE6!j�L"e�-����w�*+���|�(���WVo����޷���J�K�Ӎ���[rL��;|���I��~Na,�X�:�Gs�s}�f�Ҡ�y<ɚ���A&�j�a'�D�p����������b-��VM��'osck*�qh�4:�T�wB�0��qH;��D{m�;�*�7�����
+�[���ZNf�bkFFK牙�f�Ïo�G��R��\�BI[bt6��?����e��ò���׌^u|xJk�qr̄fM��8۩Ì�O)J��?�=��҄��v^ӹ�����3�$-@g`�sy��N@�ѹ<��CQr<̲�<�6w
+��\��T�ӽ%�9���*HS�HK�lk@��y���͙��� ���|N���Ӂ֖fc��m𫃕%��g����/�4rqZ�R|����Uqm��a�݋S�y�(i���A��i�qg6ճF+����y��F�p��t�'F"���"(̭��/�Ä*����{�,w!�F[=���6it���r ��p{�	:���h_߂#{�b����YK[g��������iEU 3����f��ƍ����'�6,T�,�T:�.���/��;;E��L)��S�b���B7Ʌ�х���pa�y���wT�5��=��\8�	��u�a���P�z��P�^��S��ײE�^�C�����	�?���>�# ��~�B������X�ϸ9�e�b0�Ȍ)��at@A,�����D��P^`�$m�}eH���A�;���߿-�'�������jS>i���.���M��2܃�_m���NhoҰ��]]�v��Zwu��[�h �F�
+�[HRq��kY��}g(��k_��>�-����J��Ki��"t,�R�׻����_��q��N�T*�8*�J���X�T�qN*6w�L�ƇM[��T��qJ�M�@�<���E�Bu�R�ž\��nХm&��nm2Oޮ+8un8��K� E.�"�B���C��Ohq��n�����|-(3���Wnr&��������<��H�O#V��j�Y�z׏ƹ�
+ʥ�!T�x�1��OCE���6�#�6�1�B����Bq<���֜?�{���.Z�����'6C{1�	�V\�%}4�󎓊����� /Y�jU�N���]�ӤO9��g��A-��0g	j��x�����j�_o����T�'~����]�˚*���E0���HO����w.��:�p�G�}}�f��:X՞7��ѵ��[E��~�4Z�+Oi�~��1�U�s�]�FW�7�zZ4�8!�v���y�]���Sᰩ���z'�^{�W0��!y?�U<@$�ƅ�l�-���*�W��z��US�M{��O,��\N�=~on۴-P��Ws�.�[�7��q5T�r`W�����͞d	��V�;�7K�!
+&�������{E{S��>wC��U���p�
+Q#�Z���p6C�8��v��ڕ�&������&u*#���]�E�W���YA�]����`�O�����G%�W`3Oy��jL��u�Oz��������r� Kg�K;��1�j^_;o�5Plwv��
+�IC��uo�`�t9g�i�'�<k�_�H���H��S���0����}�>�aB�i��������M����P���*��ݕ��Z@�8]aN(���X�ڮBb��{^w0Re2w`��gh��-�o��I��´i���8b�+��Z^aF����3�ހ���篂"�΅�JXo�0���ٕ�s��ɳ�nD��I���ػ'N�ퟵ�B�`�.�t��6��x8-��~�J�k�[�*z�m"ڇ�����4@մ�ˣ�^���������
+��35&M�eĈG�!���%5��*�╖$��4��Xܒ#XVW�H��(*N�|����Q+�W/�.�Ul�_�;\ȵ{�3���q�x�{�z����"����w�HR��[<r�U��|ǉQm����rځZ٘֓�I�9��7�x���+�ý'i��+���h�o��C��Z�V�ҽO6kZ��z(s��B(�ة& ���MK�ę�o�i&��&�h����Hк�6�g���'� ����Ug˲nu�����er��2@}7@oQ!�=��^����)�^���^�`~7�ɿ�F#��\��69�������/ynd|,� s�vH� B5�^EH����J��|����A�v���?&Z�.�k{��
+):S��%�S�b��L�SIj��u�hH���t�ϓ�M���1M��<�&����������;�TW��w�Bŷ@vW}ioNj���X��e6�<a�Z*U��H^���h�ƭ'Ѡ�PX��9��4���qu�$�ff���Y=��y��+�'�*�����9a�ƎRu�~8��I�j�oU�������4�͓Le��]Vs�7w곦�*�hS\{���q�9��\E�Ͷ(��z<�ծ������UӘ�f)�b���?2�{���K}����M�{�
+zG^xPd/��Y=��@���qi$|�B-�H}y�C���Um2t���B�2i�o���C:�Pa�p8�ˋ.f]�`�Jp;YW��jCƍ�&j������EL��;t}�H�Ml����\��JnG�UO�\�v�Ff7���#~��8aZh��Q2/�ת��=�#?��1~��Y�Y~�5�tcs�c��2X'����ЫI�ȱ؋����d�'Y:l�oHZ�����'�eNKi$�e:[���35��u��b�w�Ns��jSE[4�%��
+�#��l�7|��/�"�� ##eͨ��A����E�:�J�`ڄ\Ҽ���(�s�vc��=��$��̰f�N\�"^���ԋ2E�gh5%��6ry�$$���EBiSb�@�Ot�R$Y6-�n�U��-��,E�\u�Tg�y���&D�ǉ��%09�Z�1�~_���W�����QQ��M;�c�~�]�捜�0$N�#���r_D�K1�����p�Eų�MR��5�-���od��A$��[+i�[���&�}{�����rS�lϋ�-e�U��f�dY�1��,O�]�	M<��3�.�{�0v��OM�2���t�n�ң:!���I'�=�����M�B����B�z�5���I2���Yl�l���?�����,�Ϟ�y9��1hżS+����)��O'��tr^֤���t�,�d����/jn�T����P��"y�t
+o�n�,Eѯ��_ci�(�;�jZ�;����BY�GJ���6u��J��'_rl��[�|��W�i)u�ڤ�S����9ʷ�f�v�h�(qf�\Ma_�h�jqW0k.�� ��h�U��`�����O�r?GrO�9U@�B=e�)q�t���IXE�7[2�����c^J�2D1�V�+x��]�����$��{b �Ɔ)����b䮄��|t�\�����.�h���=:����	�zu"��I���/�4$vc�Цo�a�z�:�������[��z�|�ba��(�)(�`��E�B�v<)�u�~�C�����k��M@�[���y}�m5�H}�~��dN����SV��#��CW����y���3������,J�!>y����Y��%7׽�M�:�j�@Y�m��Dd]0=�;>n��Q��9�}�>I�^D��`��J0�E���]��c��Or�P��)Y<�c�$,�^^������<Ӯ��m�hn��{�Vq��z�����T�Օyi����
+�:r�	�)���?:B�Ԑ~^�q�Sp��Aʦ��9]�T�Q��V��^5��.�ĉ����p�6�Ⱦs��8W�ǧ���c��'D����M{�� ����M(	�[tcR�|ʯ�A�r�!xz��eiG����.��ׇ��*B�>�Fu��V���\�T`D�\H�g�Q�X�Ϟԏ� ���}��k4�Y�ۗ�ʑ���v���l�9��K
+A�2l�
+s�������\un�bU��\fz�����ɋgq�� ���²i����|J�����hJ��1YC�]�)��i�řG+>���]$���Q �#�����Gؙ~�0R�뽔�����d�b� ��«4�����~!�cD:lnf����6N��;�^hz@�'en]}�� ����Ĭ���\N$è���tp�@�y� ����V_�+��LșL��)1Њ��:�(�+_�4h.{�M�	�d�	N�	ۇ�	C
+��'i��"�;S�}�1�U��lH��Wր;������J⪖iw��w����!���=�["���^- �s�����i)��Ay@La�R�a[���)�R�O�~M55�R�Ʈ��	����Ay0�&��c���gB�����Z}�¾�P��jq{'_Wfz�7�/ $�̈ ��R�eO��ɦ)t4�G#�R웯��s(\ݻ��<.rg���=)ͣή��-�H��>�q��s	z�y�X"�-�M}Hﲨ_Q�� ��U_���Is ݔ&��;{������K3�� m���Bn6Þ����������g�P6k��@��Mh���8�ᓨ}�l�Չ��y�����l�!L����hS��do�6*i�Fm���7�u�)@�|&E�?x��;0�DXJ��\��E.>�o�2Tl�K��k��Ӽ�� I���\@1:#��sKdQ���Hg3��}��������X{E$U�^6����`;��,��B�m�K��(�Ȉ������[��D^�r�e-����0�#+P�ت���g�3T�!b��Rs�щ�ƫ+LV1���iw� q?,�u-e�F�2�(���~~4[M��B~�0؀{�����{�e��iZ���bf���Ż�?��bi�Ẓ2g-�Yĩ1"�Y{�5��I�i�襌>x��#��k�c-�eM�f#�|�1��uQ�������,E(�`�,X�24��	�O"�����:��Z�.*�u1�=*�9(}N�厇�ݻA�p���f20��
+���F��x�}��@u޴�+7=��%2��`1�!S߳$�����"	c��X��(N�p?�M�ы�r!6��c�xZ���H���t�Z��"�1�_C,��w���vN�C��8��$�Q�]W�,c�p,�˲u0!�jnɣ@��4��tN~ͩP�p����P��x�*O�K�I�Y>kH4$&�����@�Z������]�"��NC-*����h6���D�$wS��1Y�|�Ypuċ���t���'ZԥK�A�/�y��5���\Co� �L�g�dH�4-J��B;�����TFU�����⾚���!]�4O{d�P�I�tE�<��-40��~�Qg����Q�.N��1�t�ٕ����̦�[���
+�ww8%����0�J�]0u{��X-��9y,�'��`cNk�Q�P�~�f���D���@!'49��sJ�S�h�$ph��.̳�-����eͩw��v��������4 ->M�
+��i�;2]m���]���,���:�.�MZ�2����)|C�V�7&���=&�7at9�̧>�NQ�z�#'RTr��sx½�"��8��W��n��7Ŕ�
+ӁqM��5gPȃ�l������g��O��>�6����(W�P(ݕ�����B�I�����}1���E��q=��npMJ�y�]�<�A��C�̙�9<]�b֔�$QЯɅUC�ۘ�QM�ڊ�&jb��5��{��⊷��Z�S�L8,d��E��<?�׷k�{j�=v��XKd'�.j���ӳT��eW�����H(�u4��B7`�"��bO��5���.M�����Q�s� <�c���N�c��D��J����TG�R�P�p�c6@c��<?�O�$vpOM%|r�kt���I�N	�f~���M}�e� ����	^Z���3��y+�ZǏ�*pҏZ,��D�3wCUƐ�z��
+(٘whQ��u��P�n��Y���� �	�C<��7yq7p�V��
+�ߧhӽ��#���58��G m���jΟ�*��3s�~���YUĻ��^�s�><�`*�{ �t�w�:߂ԅkK?l���#��J`�|��:����-d:�ȣ�bVG}��d�!=�l��"dz:CP�mU�$k:9��g)�Ԥ�w�y]�hBe��t'�6��P�R-���$�� |��qd�8V����y�>����D
+nԝY�$��4�1*f{x��c<����L�;]Y�o���B/C���iu���9����I3�j��~NpX]�����$���
+ڌ�T��>S��?��>8���N�0Tγ1c��}��{o����-��4�Z���#�1X�Y��0!��E��V�*y
+$�4�Alc����g�:S��C)?�Bp��<"�3i��n��|xF�<-�4r&0�n����:�-q)�'?��"����hr��Y�nO���I�	���3=M���s��%�10)��+�/6�:8V��"�7Jl��Y2�5� �C��Q+f� xy���O��A�6O�gͩW-�5��(}\Q�;Y�T��SSe�;��
+6k�
+i^t�m�u�褑��u�/[�|]Z���sھwa�N� ��O�U��V�/�[���ʵ4��Q
+M�T��ϱ����#$�������y�L��ކ'��q������.F�Ā�X���Ԡ)�虝祈�<����}�^��z�B�u�5{�::���MǛx{��͹�G����)ڍ��	Z��~���L�o��۵� � ek���Rrl����`�����l���ī���/��[W[*�)+�!���n����֑��O6[o^)�!�y��`Kީ�����+�M5]�g0%�(,�[�EU�mɬ�\�W�����ض���kxo�/D��is���8�w�g�$_\5���I���!�ϓ�1�
+�$N��$Ԝ�a�#��I��S��{/:*_Di����:;�:�X�6����5���-������~�s�Z`�}FGKi���%������!qU�mN�_��g�2K���΁R4�W�;'����J�a�h���R��1Q��S��ƈ��~VO�&��A�{\������������)�1��`�Ġ��Ѱl:K���Ӗ[T{�D��$�=DO�tVAOZ�q��fΟq�#��Ɵ�u(�|,�Y^�9��#�!t0����J������#�s荁�'+8�:��d��;k�᪟��T��;F��:b��s��+x�X�E�T"^�Ŷl]VGB�2R3Ε�	�V�j�(P<��8�^xLB*�Py� RP3g���iuŠ����~�]0�F�c���XN#�M/��U��y�I3m
+M���[aA.dF����)\ե��<L�j�hM=J����.��H�@�b�H�7D¬a�K���tmN@^Ƞ��TI7��%jɇp �#��n�FYb������>ZL��Jky#����������l�k�=Xnu�Ӓw{�9��?f���&�y)�b�%;�M�O���4/H��$�P�����}�|q��C���5�L��q#�R�O.�޷���m@.^;����
+"{/j�R�3��xe�qX�r�Yx�
+5O�%I�v��m�@�H�}g{g��ԠZ�D����O���
+��1��ƨ���*/�;�j��`D�Q�^��>���3C�B��p��"{i�]�1��ũ��:��)�P��V�@�T���A����%���H�$]42��mY����-�q�,|�+[�a�3�Ih��1���������S����ip�w`���6��\�39wX>g��[^Cp���ӣ��urU��gq���t�I}���<r�s�;;i��y�赃��^:���(�XT,q�Zي��݀�􈳉�fg��y-_��sp��	��C�DN��d�^&��a@ȣ�tVvqF��.[�6#oJq�׏�����䌼\~j$ܨ�-��9�hu�䎦���;U�yߏyT�Lx�r#�i^�K���OM��Q�YF��RnI����9�ANf6�
+&�<�c��l##�au���.��R��=�9��w��i L�&�>0�jZ���s �o�pa��vTT�='gJ3)Iՙ-������K�IS�(��g���G�#ע��et��2�"X��������Ss����	�"��a�}j�ἥ��}�I�}��zXGk�sI>I��.y3���X��y�*#W����ֺڤ�y,�J f�ޭ�ߦ�4�!g��� �"jZ˸��WOO�ؘ� [���ك���THk^�Hyu!T��w��}��kQ�G��<��ձ/8�>;��]��a�\���J���� j�m�.ސc��qtfk�0�Fb�4pw԰����i�jNݿ���JGCo�I2N �I�>ۋ��_��y��d��N��c��6ٔ��mU�Zs������i�K�F�dI\q2^�iSC��Tl��	��Mrq���?�F�]��Zi����W�hh�Ҵ��V�ؗ&�D]�����/�p���~��{�gNQe�Ky+B�(��`�>Z��}�I,xA)�c��h��7n���H��Cu2�ɱ:�\�`��[�[s,��]۳&��uv��?q���
+endstream
 endobj
 8 0 obj
-<</Type/ExtGState/BM/Normal/CA 1>>
+<</CA 1
+/ca 1
+/LC 0
+/LJ 0
+/LW 1.33333337
+/ML 10
+/SA true
+/BM /Normal>>
 endobj
 9 0 obj
-<</Type/Font/Subtype/TrueType/Name/F2/BaseFont/BCDFEE+Calibri/Encoding/WinAnsiEncoding/FontDescriptor 10 0 R/FirstChar 32/LastChar 121/Widths 136 0 R>>
+<</Type /Annot
+/Subtype /Link
+/F 4
+/Border [0 0 0]
+/Rect [339.97751 482.61328 429.75061 495.26221]
+/A <</Type /Action
+/S /URI
+/URI (mailto:opensource@krea.ai)>>
+/StructParent 2>>
 endobj
 10 0 obj
-<</Type/FontDescriptor/FontName/BCDFEE+Calibri/Flags 32/ItalicAngle 0/Ascent 750/Descent -250/CapHeight 750/AvgWidth 521/MaxWidth 1743/FontWeight 400/XHeight 250/StemV 52/FontBBox[ -503 -250 1240 750] /FontFile2 134 0 R>>
-endobj
-11 0 obj
-<</Type/Font/Subtype/Type0/BaseFont/BCDGEE+Calibri/Encoding/Identity-H/DescendantFonts 12 0 R/ToUnicode 133 0 R>>
+<</Filter /FlateDecode
+/Length 12555>> stream
+x��}M�l7r����ZP4�$`P�%c�q^��`l�{�?0V=Uf^F�%3^ճ��E[U*^2H��|)/��|)/M��_���}���_��_������Ͽ��/��/��[~�����_�� ���_��ۗ��_�����()�/��^��f�J/���wc������^������_~������?�����'F\D;�����u3?����.��߼�����_�aL�ҋt�bD��� ��^�%�j���3Se����Th/�fR�SEh��L�hy��&L���dy]��#Yܘ��A5yz�ey�7sx��9���_����w?��?����������i����c�Ӫ�z-���y���u̫SC�9����w���;a�:�Ի��l`j4�~"�k�_'O?�_T +d��a�� �|��ӂ��?��
+pՊ�0��JK�֤�	�(SǙ�~|���"
+���0�$�0b1խ�W+�y�j��Me��.�Zak���ED��u���3��_^S�J3�~qyݮ�\h��d(�M�����U�����_v�� 	MҶ���6�n�h��z�`R�p�P�[oY��P�f���
+�ix$�ϗ𭀾N��#|5�Z���w�0y���pkr�1���~�|���A~ }{�k� 3��a���[��46`*�|צ^�z�vįoMmB�bo�u���m#��2Т(����Һ3kU`�&�P��d<��̥�|�"�W��3�*�:
+�dķkۡV�"��!��Z�T�U��/~V����wH_��B-l�B���G����N>R�O�|S^PK}?���
+@�	�7E,�B[WM@�h�y�3�eXC�����T��$S��9�ƀ������^��ӿ��� �(��ҠPә��j��{�b����f6 H)Xʉ���	y݄�"x��/[���ё�����ē=��rZ���Q��0������qiХLO��z�	�a�ߎ�~�.
+�ۇa�B�4����Jn�����)XR`��=E�3�.�R%oM�B��8l�ޑl��ys��B/�gWP~�81Vd��/�ҕ�B����HW����]��=��i��u�{W���T��W3:�����ks��W�")��p`�]ٴ�D<��L�r	a���U"0�-�"�ܧ&ޏ��p���w/8���-��JނN�.~��*/?0��X���Y�����G~�?�`\�O*��~Y���NI�`]�qo7����ڥ�g��h+���P�?E����u�!<���!"$h2����O���q8C�_��a�p'O�_
+�xM�a�C��\<D�$�V�vQ[�x�'�J��t�h�>q�'��\�_>�W����`��~���u�V<���a�F��q�Ȥ�����㆝Rd����.�hy2�z+8;��IۊJ���x�A���-:��b�S��u׳3 QN[*w�{|b�)�:����oD��U�/W�Z���įE����i��A�2�AS!<q����P{�Px/�<�jMɓ�Ic̓\��	x�BG��U���V/2�i��Փ49"(/?(B�^?LU�'
+B?2��l��+�v����"Wr|;�[��,���ц��(��.��O��؊�c1��R4ko�thZ��q�Y����B$�ʅ�-�:p�G簨8�:S?�����025�.$-�j�a��_�!� �zd"�F.Fp6��� ���$�Z�m䃢����鹛 R���IV�6�\�ռ���\�x�Vg
+nsA�.}v�ʠ����]X���]ˀ<�v�Y�s�49�_�x'�U�9�&��K�w�.�E�	zc/�9�H��ʖoLR9�>j�\q���hG)έ#/bP�fo�护C-�~����J������6�&Z'��2a(���[&Q$�����+�Tb��C�9�Q� �|<vQ��e#'o뫙W�ʉ߄�R�°a�C�n̆��y�f�����X��m/ä�;́m�"����8�]3D+�v0�:۽y�V'�U��Ի�d��Ŧ[�a��d-�Z��O���:�\�����j�����b�j�A��qq�OWJ^Ys�����,����. r�n�<�u;br4J�*<"&I�W*���������{	��b�����>�
+Z�[0I���cSIG�}�xyg�����i
+��Y�N�=�_zpr�.f&� �g6k���Yo�HX�w��������4���z��Y0�L����r���ff:WogKZjE��3,���^��Ѵ�{�:6��2R�/ŀ
+y]X����3�;�(�o��FX:~�>���(�<�)z�bꭄ��ܸ�y9oI��_[�K:e�_�ZY,����{.J�O5=DU�Ъ`���ʠ������P������^��;p��V��ڼL�rutCu���U��K0R�����	���F	::K�R+U)3�ō���z)�� �a�Zz�Xm��;�ɂ��SQ��d�F�m�[��v����F0%wI{PP�:Q</-���kΚ�����v���リ��аA%tc+i�\���~0���g"�@Z0o�V�����r�����&^=������<�|X�oǿ`BЊ:9���&9<��=���D?ET�zF���x����{�;h\	�y?�JZ�j��zN���;��Ξ��Fٖ,E�x3O�-
+'���͞��T��IS7��ٮ���*�]���3�T懩�嶏a&�qv�?I�^�����%��sm`g"֗2�Ԝ�.�=�䶃�X���j�N
+������s�}����퀟�#�F�zE@�rM�:5�	�68��p]b�R�6I�$)tG�6q}p�B2,Z��Ĕ�,"�bq3�8��F�0L����6��0o�nDpw<��r�4uN���r������A�K��z' �T��
+*}�~��1��h��)���h�J�ܺK�y�1ko��)���ȬC�Z�bԤ�T��Ѯ�24�2��9��nɖCl�C�?�L�
+�����w*i�8���1_�`� �,�
+ԼP>M�K�.�M!��$&wo��L�[��e#�@�ރ�pN�g��i��k&�ы,�t.���G%�+�B��u�.���ڼ�c
+�W�E;��	��f�zr�㘪%ØR�lD2l�)����[���{Å��%"�R��u�I�������,���҆�4y-��� ��rmW��܍V��My v��X�d�枃�� g���t�A�@�DHU��=�u� 9ծ��U.e:�AJ�RT�2��JwD�rCd���Y���@����7�]��^E���s����­���,�	�S�YЏ'0¤�i�x����p����yG�	qe�C�%����>X���%h��^�#7�^%%\���eG����y��,t1w�`;�+yY����r"��ŕ����~O���m�t+��u�7w3r6�W`&̸�&��2.^�0z
+R���@ePx��w��=�v��˯#}�%��24i^<����b�3B����?M
+�%��7�Z~�#�7ʸ�ݢz��jЉ$�Ql��*��$8&F��O�������4OC��)�e|�ɰ�&�Mi��êO�+P������KSD�=�:@ly,y����L��v_�!���$�w�e-�z�Ӽ����껁+���/��;� Nc��=�&0M]�+���r�B�-ъ�Rv5r��c �[ b�r�7Ag⼇��ҵ��3n���S!1�*�JNJ�F�� l4-\�sŐn�"S��]��T��JnsvBt�5/;�hP֩^�� e���
+�\�=��Nsz��mU� �o���8<��� t�.%�#^��e[���ܱ��&�fT�iБ块'#Q�zZ������䔒93�p�oo"��X�_9�T3���Z3.� '��{�F䁽��w�H)���9��:@%�ߔ�NP���	�V�4FM�q��?r�:�^�{��i�1�޹R��5�[�l�ǰ��@��~�z��5������Y�s�J��ٞ 93��)�I����|G�ֽ���G�>ތ_���y���Y���K��z�|�QrC5�$r?��r�B�y��~�r�8��(v͑��W�G�[�q>�pzb9����y9Ѽ�'�bz��hS�U��e�P��������K"r�ۣ�ʴweω�	����Y)�Hw���A��Dfq-�)b�s�j�5������6�4�'#"G�=-g�M�{{oδʶk��<E�*�X�鬂4�A��M2�7�'q�qSn�O=�s'�~�h9�>
+]$���)����/۩��d������=Î��Nyϖo�z=�r	�
+�'�X��pmP{��$��F *-�{o��*9�� q�n@&q��6Չ�� �>�>#���5��WӞ'��z��T�~�p�Kc:
+��.B��u.'�J��vK�\�nEor��X�J�&��y6�MɆ���L�\�˱�MyO6�%OZQ�d�8.�}._<�>������t��a���^* �<p���������?���ߋ;�:�=y�U�t���~M��5^�c��k���ӮPd��%s �)pߨ[/�!�Q��gZ���v���[�:\��xQ*�D=���[���8�?���ru� 7o�����:�G��Cʈ��-�0��=U:^2I>-	���T��z�s>��������R�ؠ��b�9`:��퀹6�@C�mv� CE����UNGRA���==AE@���>x�;/�_��e0�&v�!T��&I���z�]Y^�q|�1��p����!KP�Q<�>��/G
+<���.'7����tq;u�u"��.����~��{��B�l���c)m�Ľ��1Ӡ쎀䕕�%��q��er<^�g�XN�hK�IW`���&K�P�W�C�X���a�z��_� ꠼O��_��}��[5�����OK�*pmN�r8=zZB�T`y��5L[�,�?�^��)I�[g�u1n��jƅ��eZ���$�S� �R�m�.t/�3z(��۽F��:Hsf��Ux�
+��A���V,
+΃�Y�~����e�����r}C��Hs�-i�R��vL<�7r���Tq���Z��ił�rJ�j%9�d��66�	�{���d��=&�q�4>%"��Cj<��o�]"屵��R���z��[u�J�}�C� W��Gm�x�۩d����u������V� ��N����Q	�2��#b5���]9���u�1�$�4���	{~9�E�F�ˢ4(d�sy��3�#9S�B�]9������m�y����^�uרx�#��ݕ�{��
+ff�n��BA��Z:��2Q�gzun��߂�/Ahҡ1�Ѥ��t�\��7<j���6j��a�~he���*P�����r�ATs;��J�7�'|R
+z�w)��U�ԧ��T�5�rp�l|9��MLM�U΢�`#oɚ\D{
+p���~=ֲ1�郚���I�6�ԋ��ÈϢ�ݧA<y0�R/)�\/aA����)Q��pY�'��sM��'il��Pἵ� �����fZ�3���Lg��E@�\��K���9(�\0���������l�������1̚�6@�N�h���]e�ڬ)�i�Ԥ4�Z��]�30&݂x�Ike���Z�Z1E��'���˰�^�N��Ɩ�IG ��y���=Q���
+�Vd���L~T<��h�g��-�A���8 X֚حU�d�>q��V�˭e�2�����-e@q��>Qq^��^�u_�P��'�u]�߅l�LG1�af��W����{X�&I��"�b�Pm΢��z�-�E����%6���K�56V�R���7�V�e*hi�L5iQ�?\i:���D;�T�9�Eb`�Q�s��@|WgmZm�k�a
+$�ƋzZ�<6�<� ��%QQ!��
+L���ήpa-^$��Z��(t���4/�z�*w�����b��M��ʉ[�;�K%ςYN!(�8Q���#���P��sƂ��07�\��(<r`I�U��`A�O�+���b,��&s!}�q��z�9ig�=�7�<�J@��Q�>�FA���J�����#3�Ĥ���$���,G�[
+�``~��Zm�[���U	���r-��6�C�S����+��`�T��/�`J	�a�S���¬ޱ�ȣ"
+�vs���1)�gVr�6@l]��j�Qdq�C�3���:�k^�Pnd
+�� ɤ�T���|y�É��ˤ�ɒk��u/�\w�Q p�[x���b�=���	}Ԛ�����:�һ8�u�eJ�:���G-@X�9�uC��M�!��a�%ͽ��O�Wכ�W��!$�j���E6J7�1���^+N���jz\��?0e��0������7?�ӿOG=c8�0Ba��dh'.s��0��pM��C/J��������|`��bK�Wez�0�'�Μ�ܹ��'�����{wa�Y9�|s��������z�v}Ao��nn�F� e~[��g�����[�kY��2�N��ܻ�ԍ2;;d�W�����A�J�.���0Y!�t�j��j�z��DX��.�4�Ec�����F��e`(t�ώS'��W綠3%��xG�-���+��o��o�a+�.<髿�r��|ۊ��p�'Λ툚]W1�HU�y�#�7j��}ZRP�M��3���t%�
+'�X4z�x�C�!�i]v��Cb�L�X8�{���C���΃9�E�y�4ߎ���A����>v�鍖�eJ�\�l�5�%��Y�sQ�{ȀF]bV����MC�������T�Y:�<q���fˋ�o�'��������Lځ���{���W����*P?-�-b��IC$��Sی��Y$�hX�_�!��w%J��f?�w�Gx���~жY]Z�ƭ��uQ-w#aG@�,��ҝ^��N� ~��0�w�?�{yuxd��ŕl�NsP�f8*�F�U�)��Ng*,����ƀdN��%�f��k�p#n�\���3%ф�RA���Z�b�n�M�Zt�<%-�T�����������~♈���~R���s�:eK��#��f_�
+�A���1&l�4�}"�N$�Z�+A��(�\'���`R)�vhWG�;�u�tՠ4�㒯�;n�r����,r˞����bK�Rlҽ��EGf��#2�3sJ�Z'_���A��wkm6�3���2Gh�9��_���"�g�n&AT��G��)��H1�Y�'u��9��\{.D����x�ݷ��P���a�m<-P�������▫_B*�U93����I{��b��d���y�'C�n���l�/h��gb��'�7�7b'�8�me�l�;*n�{T-�E(t*�u�]ej�;(�����`�.�@}Os~;WL�U�00gA֠`w���V�^�EX��ͻ1�Nn�sO��鹡�!`�z��A�Q~L�ɛ��I�z� �L^�e��LG7x�{;�E��Bˑ@����M|U�t�}�v��Բޝ2a���������C �:8xxaa�	i�VHC:�D�um��P��p��r;Wt�έ�K�jg�R{/(����D����67�r���1Q{����l��
+��@�OZ-����N}8x÷-�Y�I1���a�5�$��5PP痴I_L.M�&�%�B1GN9ܔ���G�����h_�м�ɑ�&��p��B��ɠO�Z/�>{'$\왦���%�	=�T��J����$)�7���fw8��f���W? :SI�mz�Ժ�f�������r�S.1	��y��P�� �%�ӓA����A�6ۻ*�2�j#���"k�6�D��VT�Ԕj�GU���2g�4Q�+O�J-B�ۺ;��h*Ɉ�O������Sw��6�����ſ1W�h��ϛU���Ylϕ��o�0`�6t�^��u�,�ٹ�%u��K�\��a�{�v�lȚ���k8����o�_�[��c�+����y��r5D�&^�% 7��Kr8V���gP(�Y�fޛ���ɀ�'L�r��wZ�9�Ѽ�������ޓuP�H��&f7KZj�Μ�2P#pPn��TӉ���+�fޝ�n@�߽�ߌ��D��l;gALԍf[���Z|>@�Z ��"i�ʣ�Uلڟ-���dy�W��2���m4�h�i2d EG�=� Rwa��#�ύV�ދ��%-V|Ce����_�<P��USHm�V�&I:���ضA�Z^S"���-G
+@1/\��ڌ��T�i�����<is; �H�_5nD#����5����#��w�����x��SG���aF�'R���HQ�=@{a���tѻ�:��7�4���E��7%�NZ9�D��|��E��X
+:{xm��ñ����_�#n��ױ�x��˩��ͯ$�4lu�J��	ӖD����#�S=c!bo ���Q�r��\������lN�Q��O@��??��{��{��r�0�����'R=+��%L�u��ڑ"�? �X����;�I����$���ǰ-=<i��[G�9�l�;�q�ʃ�!���F�����-ء�S502#C�c��e�佌����Q�$�ց���O�	R��<z� bb�{9+U/��:�lC�`<h�';T��哴V�{c�=��H◱��_Xcv꽾����}Ӑr��j�r� _��r��<"Q~�* 	^���M"�E�V�mF�[��
+;V6{>��Ձ��D�M�D��K���	(�G�Ҙ�`W����`���{I��E��<����֠�ԁ�x�VY�5���?l]?g+w��c���9��^q�AV�m#{�Ho�u�/���{�{�x�$Ͱ1�ފ}<��}F�M�f�ڭJ15Oc'�� M>��z#Ru`/�H��J)3e�M��0E�ˀ�LBS�y�R��6ٗ[\J���AvH�È��2eVpN����?�����S����yʙ2�%�Ъ>�Þ<ŀz]��l|�
+-
+�&��(L�YF7�V�@�Qп\�:��Z4��\��ʦ���J��$7/�����",���?�L>��������WA�ڽ�1���=xu�"�ch��J	u��4�Z���Y�S'x������zn��������j^1��c`<���$*96~lձ�~�^Ehyt5P�2e%_F7���/�*5
+:�I����kC�C�x����Ň���"By��B��/�gv��lQm՛!},+����ʯ���抅j�M�LU��K�]D���	���d\`0��`�����q����N���|*P����>�ߌ�W�R��N��E��3Ζ3xX�!����D����/<rߖG���X�jk��Y��y���HF^�5�I�7󢮑�8���\��è�)ɢ1k��.�-L�
+��r�X��3�
+�x�5Β��%ݽ:�*����L�Y�6�_Xns�S�ձR��L��v��)3��3��93$q�T�4C-�W�L�۷�U:�0μ�o�*r"�t���$���Bo�.�>O^X0�ߋ��.ۣ�KE�x=�h�̚�(�RF(.�v���n��hE��S��]ll�����^��SyA0���]��Qw�Mm�D��m���!�x����vk�Xv�[���s�OG�=x��v_�:���X\��gZkR��E�ŰzqR�t�]�h{�o�O��
+�����{g�����\3h��;���r���7"~{��d�69»5~��RXn��"����Tr�JnF�y�9�Z�8�zz iE2�_'�]m��T=2���pŞ���(����s�=��}��h�I�;A
+��$�=�6J0���oX���8*0����m`���_6G���I����\<v;�5(�]x O���������0�i�j��0�LW|`�({_��N%-I=gP�I ��r�U�No둴����2{"b����A1V�5��5og�Ӓ�v��(�
+ NU�n���ցGr8�a����{��
+!�Mk�]�8�%i�`��bS/��bz��x�0&��Ð�u����i��@��=՜p�X����&<:z ,�j�Qc=6�w�ܐ�CoY�YM�%���p2��I)RZ|'�8(1��&&���� �j��,v��$N����87�[��81vk[��c^=O��Z�#��"(m
+�+��J�f�9�-��㑏��\ܡ`DyJyT�4��.i�O���-6�X�����_PB�:ɮ6`J�Zo��BN9�^�3�!b��:x����hDs�1��}�##��h�k1ytc�ɹ<�߾,����}�Y�X����
+��)��9��uc�f�0�!�d�U^w�R��7�X�ə���͚N���#����M[���1��6�V1As��0�U?a3]"`���Y�B����� ���$��X䝕�}��?j�ts���v�^�\a�����_�a%]�,��W�@�I�f��U(�IB��5�*�cRyn!o�]=��fw��HG�����*��rv��!{��퀫�]��\n�TuH��uW��e�p���wb�/G0T�A���}��(n��o�O;�M�%pt>�y�Q�Y4ϰpҰ2���#��Ew!LT��h�/�2���$P�L2K�B��^����ֱ�S�=�"%���$u+
+.B\7� ��<q}��+c�{��yq�q_��wn׋KUD�������A'g<�f�]��,�\��#I�Rՙuq�S�"���j*֒��'4c��=���*�*�XF ��'����-��D���bh�ڊz��y���^bŽԜ59L1�ΘP��ùߑF��ԝ��Z�q���E˘J��'T�kJ˳[0�U��c��{=l��8�I�����w���3�M����b������id�NlOռ�[�l'�&L�z7�k��p�>���8Q�Q`�D���.�.��� �$r�zo�w�\��bGxq��4�r�S�L��o��a�Ây�Fb'�|�N���8�N-g�,�Y�I���q�9�׽����&��5w�f��Y �鞞�K�\���>=R+B e�º�\oPj��$"��	�@�=�jk ��u��㫗�v5���&��ZU���2X�#�>N�!g�~��& �u�+4�<K[Aj�Yڟ�`��s�L��W�t�\��:i,X�U��u�p�f����?*��: "z�}Ҫ�Gʃ�m2⃆#C�j����(5�-b1��f���-iS9"En �0��5���c�tӁL���pk�x�μܧ�݃��2%br ���$i�S�NMn>�ؠ��G�5w)`�/X�.��jq�Ֆ{��ɬ�$	x��{�ëKT. �h�@�^�rh*z#B��y��Q�5U��L����[OK�ŋ�����
+cz�ѫ��Q��L��U{�^/S��22OIGW'N���4E��r���%����V��i����{׊���U���(���
+�?,GK7�_����p��\�#^\ŏ��(Lu��00vO����l�[��&��l�����s��ͷ7w�������Z�3K:ֻ{���U'o��P�(�ա��\LT�e�(��k��:l0a��h9�
+�]�Y,F��LG�j���X�pQZa1��i4F���1�xKgx"���gt:�Zi��K`��9�w�d/(�T�U�l�q��5x�����A$`�-�6Ѡ v/_Z?����P��w�D��Z�W���L_��^�v�tx`��{ʄ�߲�b���p��b��ZӸtp�m�o��?I�;�|��i�(d�W��5����㚖aB��U�9��t�7N9�.�Iq�yA&�QH�R9��Hc�3_��6�bԽ�y���"�W6��죸�fq��#.�4w��u�l��t�sr?��n�.౪�����<l��m�Y	� �pc�{�:*���tG�(4�Aæ�=��U����RKt=��4�S|O�-��4��Ȩ��VJ"b��s����/l^8�\S��[	������j�e��;�pd9o>�D�N�t��]��u�v�/H�1�.���L�,^�����c��H.��)G�P�7	d��q�UFʭ8S�U4s	�m7�Ё�����7a��ps��ŻHR$@�aX����*OZh��U?qՕ�ӓ`09{RZ�u�+�,���>��t
+ %j)ګ� !���7��V���^uA��bb�e	� ��5�*8�}��w�J���p�?�I�L���m�2m)
+��w6�o�h	V��4mގ�o�C�Qt\�A5�@�_T��.��b�6Ak����s��^)�9�=������l�'gAL��`���=[�x�o���h\�l�	E��AJm�Ͳ�N�s��kgEޯc���RĀ�E���u�v5CT}iP;�Z��2cA�l�&W^��Ŭ���G{�:p����_���_���q��ţ|�G���[q�WL���#p�NoH<����nX�V�����K4�v��f{w�?��zq��\�R&�iy���/N�s$���:���s����q��{��:���ח�h>����Y5�ե�7-�Z�)/�`�`}yE�?���|��/�0���O�˕
+endstream
 endobj
 12 0 obj
-[ 13 0 R] 
+<</Type /Annot
+/Subtype /Link
+/F 4
+/Border [0 0 0]
+/Rect [277.09964 683.7146 377.21548 696.36353]
+/A <</Type /Action
+/S /URI
+/URI (https://krea.ai/krea-2-use-policy)>>
+/StructParent 4>>
 endobj
 13 0 obj
-<</BaseFont/BCDGEE+Calibri/Subtype/CIDFontType2/Type/Font/CIDToGIDMap/Identity/DW 1000/CIDSystemInfo 14 0 R/FontDescriptor 15 0 R/W 135 0 R>>
+<</Type /Annot
+/Subtype /Link
+/F 4
+/Border [0 0 0]
+/Rect [368.85269 256.60425 468.96854 269.25317]
+/A <</Type /Action
+/S /URI
+/URI (https://krea.ai/krea-2-use-policy)>>
+/StructParent 5>>
 endobj
 14 0 obj
-<</Ordering(Identity) /Registry(Adobe) /Supplement 0>>
-endobj
-15 0 obj
-<</Type/FontDescriptor/FontName/BCDGEE+Calibri/Flags 32/ItalicAngle 0/Ascent 750/Descent -250/CapHeight 750/AvgWidth 521/MaxWidth 1743/FontWeight 400/XHeight 250/StemV 52/FontBBox[ -503 -250 1240 750] /FontFile2 134 0 R>>
-endobj
-16 0 obj
-<</Type/Font/Subtype/Type0/BaseFont/SymbolMT/Encoding/Identity-H/DescendantFonts 17 0 R/ToUnicode 137 0 R>>
-endobj
-17 0 obj
-[ 18 0 R] 
-endobj
-18 0 obj
-<</BaseFont/SymbolMT/Subtype/CIDFontType2/Type/Font/CIDToGIDMap/Identity/DW 1000/CIDSystemInfo 19 0 R/FontDescriptor 20 0 R/W 139 0 R>>
-endobj
-19 0 obj
-<</Ordering(Identity) /Registry(Adobe) /Supplement 0>>
-endobj
-20 0 obj
-<</Type/FontDescriptor/FontName/SymbolMT/Flags 32/ItalicAngle 0/Ascent 1005/Descent -216/CapHeight 693/AvgWidth 600/MaxWidth 1113/FontWeight 400/XHeight 250/StemV 60/FontBBox[ 0 -216 1113 693] /FontFile2 138 0 R>>
-endobj
-21 0 obj
-<</Type/Font/Subtype/TrueType/Name/F5/BaseFont/ArialMT/Encoding/WinAnsiEncoding/FontDescriptor 22 0 R/FirstChar 32/LastChar 32/Widths 140 0 R>>
-endobj
-22 0 obj
-<</Type/FontDescriptor/FontName/ArialMT/Flags 32/ItalicAngle 0/Ascent 905/Descent -210/CapHeight 728/AvgWidth 441/MaxWidth 2665/FontWeight 400/XHeight 250/Leading 33/StemV 44/FontBBox[ -665 -210 2000 728] >>
-endobj
-23 0 obj
-<</Type/Font/Subtype/TrueType/Name/F6/BaseFont/Arial-BoldMT/Encoding/WinAnsiEncoding/FontDescriptor 24 0 R/FirstChar 32/LastChar 32/Widths 141 0 R>>
-endobj
-24 0 obj
-<</Type/FontDescriptor/FontName/Arial-BoldMT/Flags 32/ItalicAngle 0/Ascent 905/Descent -210/CapHeight 728/AvgWidth 479/MaxWidth 2628/FontWeight 700/XHeight 250/Leading 33/StemV 47/FontBBox[ -628 -210 2000 728] >>
-endobj
-25 0 obj
-<</Type/Page/Parent 2 0 R/Resources<</Font<</F2 9 0 R/F5 21 0 R/F3 11 0 R/F1 5 0 R/F6 23 0 R/F7 27 0 R>>/ExtGState<</GS7 7 0 R/GS8 8 0 R>>/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[ 0 0 612 792] /Contents 26 0 R/Group<</Type/Group/S/Transparency/CS/DeviceRGB>>/Tabs/S/StructParents 1>>
-endobj
-26 0 obj
-<</Filter/FlateDecode/Length 5201>>
-stream
-x��\Yo�8~���GkakD��	8>�^$��ęA0�J[�h#w{����eU��A��fo�v�u��d_U��~�xS��W�~zw|~�?��VKo�^|��z�O��?_����,�B/��2������^�x}���Og�We�]\�|��c�Ǽ8��$��?��c�-{ޚ��_������������|qʛ�����c�2Ȟ�`:e0eA�<"k�#o��3�!���J���{�������7��?����?H�6]��?��Ʀ�6�A��~�>���o^�k��;�Y�����~j�|}����ƃ+��� �teW���������t�u��4�jOa[��4�uםu2N� �-�|��N��uG�`A��\��"��B��`p�icf�ᖂ莥$	�,,-��|��\�4�(8w��P�~��"��6�+�J�׬`��-j�[�N�<�"Z��7�qDń����]���t;�[���q�d���C[�yb�S���v�&���l�3�9�>�6دB�g�	�rx��ˣ��'!c!���[a������g�R�ڈŃa���{��d�{���F���&�#z�n��.E�vT����aLO���(��,ݽhDi����=W�t��RnQK���Wo��7���;��
-�uf(ד
-3�&15d�q��2�O>�9Lj���x�kaοGg������"-:�1��$z�5;S��^�YBگ��b��7�3�92{���k�
--k&�&�s��U4{b�A���Q�3b4�I4'0�N (�+�/� �8ǻw�[��b\,~���!8��[�K�Xg�X��N��\�� ��#�O-MD[�R�nB�y���R�t�AI��A��s}^���;��{�3MS���k�_�	�j(��(�F�**�߬��%�A���Y� �Ь���q��܀0w$����r[�5��g�S�N�z*�$~4Waw�^��_���+����Pw�c��
-��1+y\�8b�Z�]���y���u�����}x���/��)�t|G��l�^X�$r=�;��A��T��9��
-6�O
-��3��N���H��ݣ���P�����Z4B\���M,��G�~�m���x!I�hgY���3d�48X%ڑ�\Ҽ̎�,sB���D�H�!���\��)�!�G<%���WQ����025��
-H#���R)�m�wd"���Bfȑ<�ųy��X��~^X�B�d�>��l&�Y1�ܓ��� �a�sѡ���F��b���o}��FYY悳�5b���P�Yc��Z�R3�1k�y�]��yݛ ���1��kny��=�X��gW����)V>q�Q�P�6�[x��쥽��,j�9��������Ҽ��5	��"��{k���0���������ڍ�j�W��?�h0�J�@""Dz�� %t���%p�
-h�ǜP�-��'�����e�:�H���E_�v��`u�I�$)!	m���e��<��F�a��<�mdL,���p#=��nu"�8�c�dH6�J� �1�z)$�c�Ώ9Iz:s\�S�g��ؾ�,d`R8�c!w�e9�������v�~8�KG?��'���cn�g��	��b�I�p��_+�}M��w�#k��+�7p"1]��<�ПVp��" ��#�Q�s�t�i2f_(8���@��? �.��s��V���V-;ތv��D}�6ɻ�szZ�p+�ٚ��ү� E`4���;"t>H�D
-��J#�~����YKJ���N1��y�����r�j���>�st
-4P�t^͗��^�6�r�)�=��ןalG��\^*D�{QaTa�Q��)FO��E�#P�H�6>�%T��c����xS�&�
-�TD1N��/cU<^���ȱx�T5����dA�E�Y��ס�"Y:�� �t�ߋ��E���H�Qx/?��!�*ɔ����L,e�PN.YԙTiS=~�=����/C���R��6�N���Q���C�	ِ(��ʲ+�����tX�����:ix8j���|�%���F;�p]� T�`ʌ�1�#�,*�ϩ����L6���k����{_��^���nBC.R�"�.�/��~{J	�TX�_�;3���������(�d�ߣ�>� _�7�0x�N�^�؇�����O���1�o����0R��ޞ��),�n�F����=��������4��_�R�_�����'x�-�+�O����f����l�@
-��`A9�h���[?!�I�7�ha�x�b��S�}�'lv��
-q� �#?J	D���_��3�ai`���5��(+�%�[ŧ�bH�>���� |��� ��ݡ��q���~��O	K�,��F�:�q�`@ SB͇��'�;��2�ӣ�ޥ� �� N,}}b�c	&E��r�n��4����q��2��d%�&����Z�Y���%����G����7�O0���N���{hބ蓢`n�{�>O���2m�v�f~��=W�´f��W4���J������w�*��q���2Hr�@o�(�'Ҕ飹�l�\@��\�o;H̓y6]��FT���4���H�"�h�}ɀsL��D,�]Y7c�Be$�1)�t��/��^��l���Z�;��|��>A�h�+�:Q���^��p���@�v ;��[�f���\�Y��������?�}����c�A�R�c�}�p�Nm^\Ѵ*���Ã櫯�ꉩ1��_��$5���^�D��j�U�M=#������왹�e'�߷܎>�M�����⛘���3�A"ʝ;e1dT,���]t�2* Mb��gqd��F4���p-Y<gt�\������D��h�vk��jcjRC��i���j�qJE�t�C=F���mN5�U�"ͤz�rj{�3<�b�v��R��j���6.��U�ύ��x_���x�ⵦc����&+����
-alt�'���!��m��Q�'o�V�x�TLkEz"�[�7&<&�=�[뵔��VIҩJ�1ya�Gl�a�(�%�P�:l�\qCd�6z�����g���|������[#۷��6��V�sX�Is��X������!�h���g*���z��.�#�"�@�Ƅ��Ԩ^�Q�v�+����:�b�LZտ���^[�41�t�����4�W��:P��Lҡ`����J�dz���f�h�۪mJ�s�x��4�x��Qy�l�܇%Iq9�@R�{�(o��Q(���lw�%����T�bw(�E%��,t�����m:�>z��
-C��{XЛ�Ā��n���|՜��b�p���(o39�N%E��[����:x��	y���O�ۜ��#�	�Y�v����9_I%�SU�̓;�$~��d0�1���`�+>,]m��oZ�^�Eu�B+�i@�">`�b�8��Z)�^��.u�A�^Z������E��U���*U"nH,+b�8NBz)�-.n`��\�^��߃����;4$���g��ZG��
-U��Ƣ\�h��*�$�/OA	.�m��p��F�.>��'(`nT��5g6/ɝ )!�'�q�o�� y>?]�
-��X�(���Bp���T����D ��W�nOP�ARڸr(qai����fZ�P	n�N8�4Rfcơ����V:۸�g�ߵ��Aq�1]l㢟�����ۅ���sV�*(">J`}s�(� ��4�Q�������Y:9��y:��:r	��h��Yh�3�L�0�?�e��UHF'w�=�������ײOәk�s��Y���N�����8�i ,ȓ:�kq�Q��M�㬀E	;�8��*�!��d/BG���p�R~B�]�0����q����{��V���&&u����H۝'aPب��z"��9���6dz�@k� �6d7;zg�����f=Xm��:����Ms�Lb�`nakf�/.�#��NΓ-H�q�~�>��h"���wr�~���̳�Ȇ�-g�W�<9�@ ����ƶ��p��'�M}��~�]�P�����`?��G���:�ĩ���2`_�̜��(c�i�v^"x�J/��RZZ�	Sk� �Ù-�d��xhh'�9�MK3�����{������J�D����D��/m:�d)Rr�����\�p���C.*w�.$�e:[�#�&�֒�T��,(��/fV'bp�,�+���%��pv��8��8��^�fGl8W{�Ѱ`�N"�fj��U��7��-�t� ��d�Ҁ8�R�*�����_��o������j�+_�dC�����s�՝<�ȫ��,�[d�8A�*"���Q[Ⱥ�'��4���y�X}��1�F>����JQ��t!Ƣ��k��yϑ!1 �|b�;����y,O$Π�e�ۑ4vt�K/f�?܍���n��m���S�.-*����ِ{ϟ8v#����4;<�뿤r�r;:t�np��X��2t��8�JoA�vz6�i;~vw SDZ���Y�ih���}"l�A.���8D`meh5��78�N�82%�+�=�h�����%���Q%��d�\����;?q�7I̓bDW'м`��-kɈX���(±�'h{�Z�،E�l�a�a�Ѭ�;���o'=���+��2W�Ev,�&�s~\A�<{;�,t&�59\�Q�=�'b���r�F��?�j�,���������4{L�vQ��JX�n�Q�{6'��*���=rh*�T ,����<G��~�Z�6��ޓRi�k�G`�D�G�> o�£<���7��Tm�q��L�Q�Jn	+�񢁔�Mǥ�|���%jU��I��6 �H'���O�ǀ@�)n��Q�m�7]��$��,�#���>�^"�:���l��˔|
-���d���U�O��,��w��G�-<��]�'���M�|�n��3������W�б�R�J�X�]�h'fs��Z��P?N��(�"�b�KSM��6e
-}�t剧��)�3\��ͫP��5��[g�]��x�ΰ���i�����Bux�����Y�O]���=�����֧LC��v$�}�S�w{�fae� �:߄̰ן�rFu:�wĘ��e��{�����8S�v]�HQ�
-endstream
-endobj
-27 0 obj
-<</Type/Font/Subtype/Type0/BaseFont/BCDHEE+Calibri-Bold/Encoding/Identity-H/DescendantFonts 28 0 R/ToUnicode 129 0 R>>
-endobj
-28 0 obj
-[ 29 0 R] 
-endobj
-29 0 obj
-<</BaseFont/BCDHEE+Calibri-Bold/Subtype/CIDFontType2/Type/Font/CIDToGIDMap/Identity/DW 1000/CIDSystemInfo 30 0 R/FontDescriptor 31 0 R/W 131 0 R>>
-endobj
-30 0 obj
-<</Ordering(Identity) /Registry(Adobe) /Supplement 0>>
-endobj
-31 0 obj
-<</Type/FontDescriptor/FontName/BCDHEE+Calibri-Bold/Flags 32/ItalicAngle 0/Ascent 750/Descent -250/CapHeight 750/AvgWidth 536/MaxWidth 1781/FontWeight 700/XHeight 250/StemV 53/FontBBox[ -519 -250 1263 750] /FontFile2 130 0 R>>
-endobj
-32 0 obj
-<</Author(Meredith Price) /Creator(�� M i c r o s o f t �   W o r d   f o r   M i c r o s o f t   3 6 5) /CreationDate(D:20240613130447-07'00') /ModDate(D:20240613130447-07'00') /Producer(�� M i c r o s o f t �   W o r d   f o r   M i c r o s o f t   3 6 5) >>
-endobj
-40 0 obj
-<</Type/ObjStm/N 89/First 719/Filter/FlateDecode/Length 1421>>
-stream
-x��X�n�8}/��?�x'��@��hI�>��$�Ĩm�4�gDٱ\RL�(q�g.gġ�T�diI���	�H;��&�IGڒ�LM��89���k�d�iF���H�5��&'k2�\dyYM�6xOO,��W��'!�"kq��\MBB�$T��\!� ��#�q��0`��<F`!g�#}�Xx�	S��"��1/8�5[���5X򊤀P!��.� �-I%-L�A�԰P����
-&:�Y^��P���a�{� s��j���U]�n,�A��"�O�b�	KcM�TG<�GJ��jO�HV�WƱ/,�ٙP�j~pc7��_A�g� �*(~���5�B�,��%�������&���y3��Y3�h����1<�m��H+;`ƍS<ky��P�x#�s &�DQy*$�F.(䖆��cƼ{W��pM��EuV]>ݷ�E�y��?-�U����RuvK�����D��E��ETJ�"߯�)!=/�Ow�3I1���\j@���|��j�rX�X�K�5'�	9���将c���U����{u.�T|l�O��dQ]:ד�0~�]"I�
-Rɔ��yY$�ފY7���������&���E��dޗ�F��,�l�l"I[d�Hf~��tsY���D�8��7����H8�%���ge�p1Q�];b��P��r����F��|��t���LR���$�����KR��Y����el�#��ł#�.���g�/���/��p	m,8>[p|���$�}��$�hC,8!_p���.�(ùѵ#�ye}/G�GP���#��|(TQ��pp�R����He�UZ��np���<����|��Ĳ�vb��"d��v;<d[��l�>�"Mk*~��a!�yx�VӸ�!�S6�aĜR���l(u&�/m`���js�#��.y�-���b�Fq��,^����
-ͫ1����\ؐ�taړ�V�ti*��#j7���	e��(���婌:���T&�ZJ��Qk�8��r��2_U��hu���rY�Gr1�βr�'%T��v},r�±%�6�����֪�5�-}���4��v����~\��>����u��]:��x���e�=�8�g9��qݽ5.7m{�u}u�-��=2��f4��	�	�y�����k�H��?C׺����>�o���z���.����67�&޳����z�X�w#�'khh�E�Ǜ~�_��a����������'wm�3Ⱦ��\o���;��?.�ew���b��i���u0�vӬ�ϋ��LY�˶�"�݊W=Y_�u��Y�~8}\=`/�'�C�Hu?�ͪ}����NO�g]�$�o]��4�s��9ô������:�V�p�ĶN������=�����[x��9�߇����͑�o�Js�
-endstream
-endobj
-45 0 obj
-<</O/List/ListNumbering/Disc>>
-endobj
-57 0 obj
-<</O/List/ListNumbering/Decimal>>
-endobj
-62 0 obj
-<</O/List/ListNumbering/Decimal>>
-endobj
-79 0 obj
-<</O/List/ListNumbering/Decimal>>
-endobj
-96 0 obj
-<</O/List/ListNumbering/Decimal>>
-endobj
-105 0 obj
-<</O/List/ListNumbering/Decimal>>
-endobj
-129 0 obj
-<</Filter/FlateDecode/Length 442>>
-stream
-x�}��n�0��<���"�k�&R�ԐDʢ3�Ig5ꂀ�"59d��s�'m�(���̍��jk�QĿ\���(�m�9���7��F�D�5c ~6�z�b���Gs��C-"����]��S���c�t�q�=��?����2��d�(��,Ek>�s=��OF�6۶�ލי���x�FHfB3Mߚ�P7���h�E�R,6�*#c�;�D����zw��J�׿eQ�:Y�I�����-[�V;v/���L(g�
-�@�V�6�9SlK&δ-A���)��5(eR�(t��l�puJ0�"&�*�Se �S����A�� �@��0�����ݟi�4tS�/��;�I�,s&�� �f�h�F5F��Q���[c�
-�����V�!U�ŗF��4G	���)3�'���+}N:����ݶ��8����7eڑΚ��0EM�?41�
-endstream
-endobj
-130 0 obj
-<</Filter/FlateDecode/Length 57352/Length1 145176>>
-stream
-x��\Te����9gf��}@.�Mo��D�26`*�J�DL-�.����V�]��E�a��t��t���ͭ�]Y��-��}�w@PZ�m�����?_����_��s�sx1� ��/ԔW:��) �c8@��%����2���,�>n�-k��� l&��ͫm�.��# s�T��.0<��`�F 媙���=�e�6��� �~��.��wl�� �� Nf̞Q[��n��a{��1A�/�-�c{?{ނE��9^�8ֹ�ʹu�m�X��0P9�vQc�&<�gcy�j7ݼe!�S����y3rV�v� cMcC��nv�8/�8Fc^��C 7<
-����u�ӧ�Mr"��۾�nx���y��{4�~㱬 �zJ�vH���{go�D�-���m<�x3<X"�4�j ��+`�(�����*���h��&<'�*A�$Q�N@��E���U��L4��pN�1��f`�'T��B��~4�\�w!�I�n����W�Bk{���z���m�V#/jOw��wym�k���]Wى����������
-Ϸ#�t�~}��]�>�a�e��BUvH�3/	w֥� ����]'n_��>�~��T������N�M���w����������WP᧾�*˰�#}�I��R��ib�#})�?4@Q�u�c�>����۟4 �ʖ��^��*�%����ܾ��.��*(�+O��T~P���|,[ޫ�
-F]N�*�P�j5DH��7@���W>{y�z��'�]���R��OSM�����_8Woڍ]a�w��Rc�27��.�ӫ�>�(o�{�w�X���f?[������튙����z��{�W�v\�^��(��jA%]�</��\|�r]&�B߃���`_���m���<�
-g�Z(�<� �boB�p?�砚-�{�p��Z��eD��|���A0���zXGx����S����{��E�}���(|�3���L����ys��^q��sZ��Ҿ��^=���/_���7�ըڋҫ`��R�.�ě/�>��6�I+|��k��8����h����f��&�a�G���|�F��@E�jP��
-�PT�� ��v��@��ƈoA������)N��?�Rq3D-F�GMD����JP#Py\��������D`v�0���#�`�P$��g� �C0���G��A��%u��`ú	B#d�^3�� SX��Zl�v�������%>��.4���K��A���Eb(T�W�"a�N�� q,b.X��	�1��&�������m�1o�Gr�ٸ��mJA�\o��1��g>��|�3���g>���o?(S�}��}�)�/�>S.�������5��3��c��g>��|�3���g>��|�3����ؽ����g>��|�3���g>��|�3���g�Mh�LT%ʎ*F%��Q��!���K����	y�*��(�U��*F��pߵ=O���}�3���g>��|�3���g>��|�3���g>��|�3���g>�y�<����|��$����O�b�c��q�֐x$�4Ƌ�
-��� �!F�x��`,�-�v�^�iJ5��2ML�LCL�f��`6�͋ͫ�w$�vN�ȟo���!	R!�C9L�Vj�j�ww+�l�@le��J����Լ[l�y���&��{��_<u��b�8|���W{��?-���Oo�t����j賾�By��09^���W��?�8J�Gt��E'�'� ��
-�8;�a�r	��
-����a64�&� f`�,�%��MasYkf�R����ְ�l����avD%���RRI~�Z�HZI'�%�������Aɾ�G����b�q���g�c����'�7��d�,A�Zl�&�O�߈ߊ߉��3�s�'��/��70��a\�L����5��xAt�8��b|5/�Q6�>�L\5����A��l�k������+>�X���Ǒ���G+��82�$����F�#�I|'��x��@�����⟡���s�W��x�*E�ZQe^�>Gz��L�WCP�����mw�W��x�����쳉^�+�ҫz��+�9�����PU^�}YKb܇�Qu��G�H����7�q_�"���>P��g��k�������k@�C]��fd��Ϫh$���kQ�&�v�Ql=r�mB6��n$?ۮ��A$��j�1|��+�7���v�vb��^��?�'�+��)���L�$?�˄{Äe�� �Q0�ψ���A>�B�{	��j�}��2nS5I�m�$>3���_=�c I"�zf���"�E��̸%��y�G.G��?e�kQw`8 �5��;$��d$��9'���yN$�<�ٍ$Vn/�6uʕ�����ʉ*Ə;ft���e#JK��
-���2xP~�������$kB�%.&<8���j�~*�B�%����Z㒬���4��bBm����J{�q�k�b��%�Xr�%�T��]��C`HZ���bv-���Xu��k�-UfW�#�%��c$6k�K�g�]��\�*]8�����k�j�,E34i�Ъ�bP�!W����%cr@H*�*���w�Jj�]�+�%����*9��\�"�Jn�<��n7��lY�f��5)�zK}�N�X��ZĒ�����W��ؕ��D8Ny�+�R\�J�`c��;`.E��bn98xK�׽Sj�)���A>�n7a~Wpl8B�_l,��mv����
-'��0���-��%��]9!���+��z�%�/UI��{��p����T�����ߘov�֚�u�9kg�X���o�N���Z�\KZ3lX��'1�����Y]��B*�	f�s&:�*�j��"��yk�l%�|\撖�b o�R��ٞ�9f��lȁ*>Wh.����Y?�Sc���9��4ƺ�U�*�sF_%���|���{�k��.(�U��\��gv
-F���&�K��R83�\r��h�������-�C�����PTƳD^���[K��d�I����і��D���Ш4P��dFq��jT������)p_x;�~|9˺���r1M�f�$���f�7;-3,U�C��N>7�ky}�'Z�+���j{wIe���Q�����p����U�����Ѳ�Gve�[�,�[x�o�`�+'�����=/(/�R<�,��|oP�R��Y>���noi,��=��aY�b��b��:��Ը�w嬼�0-Ϟ�V[U�jg�&V;���̪J�[`BQMaUk<�9���-��*�T��#f�-M���\޸��\Ε�9^��@N��JcP�&P��+M�4���r7\����b<nK��|yn���RS�/.ť�o�b�a�,�Z��Թ4��.������JW�tn��9�Lj���9��	FF[Q�M��<�Jg�Qc{U,n�+Q�N�:�~E�(,7���G�����q����F�U��j��t����,Q*���+�������cĵ��U��;uΩ����e�A��Ԧ��;�U�Y��k/M�J5�&:)ňQ쬊������,�UWcFoKP7�:��#���#Q�ΐ�1z3�OKL��5.u:6��<�M痤"AUUE��c+��o�K�#��p��z�F���J*/�o��&X���-���l�>ad-�T_�)����~���z�8D�*>s�]L�l�<aY���R-���7&����U-&�&����]����[Z��}W �黉��V�_7�E������v1�C	�pf�z��1�$���!b�T/S����1�(jJ��DKb�^9e.^'�<q08�A�|dr 29 ���FZ�q�X���SD~)^�_š�����/fB%J�C9��i��b"�N�Du"����[QQ�P�Q~8�8l1{dX׌��Xڌ-���k�A)��6Ŵ	?��SwG�"�'�!����(�-��)�I�ߨd;�kJ���%����%��p��F|J�Ov���ݦ��n���C�����{{��'�;��	$#�E����7	o^�A%�Fx��
-u�;*�[��a�˄C��/^ $<Om �����#�%���%�&�"�$�	��,������x��������;*��I���q�c�G	����6$<@���������K�5��݄���F��_���R�5��	-�ՄUTa%�6�
-­�[7��9���	�7�n \OXBXLXD�����LX@h"�'\Kh$4�# �!�#�%\M��0�0�0�0�0�PO�#L'�j�S	SW&�	U'�
-�$��PI�H�@� �'�#�%�!�&�FF�#��B1��PHN�
-�C	C�	����|Da !�0��C�&d2	2D�Oǘ��	i�TB
-�?!��DH$X		���x���7t�;l"�̈́B4�D�"	��B8!�J����~�D$���#h	����#�(QIP$�H� 2���I� �D8G8K�����r��{yF�%�&|G�����$�o�v�ׄ�_� |N�����;Ԃ��;7����;4�g�qwh�cwh1�#�ܡ%��ݡ�����DM�Cx��#5v������ޛ�7��^#�J�^��G�-��0���;�q�*�D�H�~�;Hx�p���~�>�s��^j����CM?K�M�E�$�	�ԭ����5�������4�)w���Iw�p����!c��C�"u��C<���x�bG<DE�P��T�A*� ��O%��&*y/��T����񈻨�F�4�_Q��Tr�wHb-�\C����v"V������W"V��� ns�B�pOF�Jy�Pɛ��M��S%1'��b���Ƽ�zu��vR�Պr�v��AmGmCmE=�z
-�$�	���P��A=�z����fv�&Խ�_��Aݍ���u'�W����1�Pw�֢֠������0	b�s��Ö�����Fw�ZM�@����%4����&\EB�6p"��	���B6!���i&!�D$�ލ���t-ACP�*��/��>�7T;�k�W�/Q_�r~���!�����P���	�� �7���}��P�R܏jc���K܁|�/&�,"\GXHh&
-��	vBaa(M9�L�ǱWE�m�y�(��;�Dh,�&ҪO��U����F�	�#	e��RB	��G����	1�h��E0"	�p�f!�~����,�G\�PG}�:�:��W�[�7��PE
+<</Filter /FlateDecode
+/Length 11982>> stream
+x��}ۮd�q�{E=`0��@6IÀ�G�,Ȳ ���0����u���vFUf�j6e�A�9:��qY���)���S:U�����??@��������'����������?}���������~_���O����O�s��6=�"ʸ���������X�[ki���<ه����C��������)�����w2qmt���
+Rn9�~���7)%������O�i�b��4h���j:!�X/X��֋��*o�\u��z�YR������V��M��(����;���13���ڨY�1M���ݼׇ����o�������N���w�<wKOX��'�v�4j%����ʐY��[��l�j�T��Oo?�O���2�FX�v>�>SMVȚ�� �� 2H![{O����?����	�h���'\�?��q�Mʉr��E��������/Q���ߠ���4���nV\�,��	k�I���Ȩ�t��@M9l`�HjH�myn�i��l%��;�7�[F���B/6YN����ߗ�IZ[	�
+��;ok+��@�uw����(�=��_��w�)��^iд<p�E�$��M����o?^>x�,0�ޞ��<����_���|+0%{��Yv3-B���t�"}�iѵ
+y_[9/zM�B��R�?��Ϟ@�)���V�/�Ǖq�
+����\!HTk�����ՠ�Ih`ΧE�$�T�gN�;K lE���}t�B��q�nSJ�u���ލ�4zD�`�-n9Qp���[��<4@�X�<���ԇR�ƍ�d���ۤ��w�!~p$;�g鬚�!����r�j�ܛo�zK���6XN�R����`�Ew	݋�,uA�ƍI$��p��0��u3#:����m\3�-p�\9n��p�;0��`${$�'������zQ/vw��b�=9���]����(B�,ܰ�Q��
+����6�����	�zP�֒��T(Q�����/Z�,{�ZGK++� %�%l�\��l|o�/[���N��^I�*v���Y[��K�w޹���Q��9by`J�<NFH-�Z{�������g��F�N����f��t��֫o����?�����������_�o~���ik�7�9Y'�{�(ga�wH~����m��y�|S߬��o?/J�]���MjQ�_��+[ڻ׆�9�ā���,]�~p�˽�=W�ms�vSM����oS ���B�����^D����i��~נ+��dHMj��)�Ek���[�N�����]_�-�;8���h����<mrC.�;��R<�$%k���K�k�R�v(h�o�A�R���]j����vuTU@2w�|���Ԗo#i��0W֡c<?hhv4L
+X�s�o�B��=WG�j���-I@���j���%��C�&�7���s�SQ����W��e��׸5ȅK�Iw�ښề2HD��M*�d�nqo	���9�?�-�UV��^D'���v���^�R[\�3�C'�*�v��K�5�541<t�zn�(d�Rt��7��c7|���v��,��Rz��|;��!U�����E�T
+����K��1�O�m�Ak�^;�C\���q�{�ua���)�u�����aN��Z7Y����J$Ij����V�@L�-���Ҡ�\_��������� Y;[$��������O��]Fnw*
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-[nvidia-open-model-license](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
+Krea Noct is a derivative of Krea 2 and follows the Krea 2 Community License (`LICENSE.pdf`). The model itself may not be sold. Don't use it on real people; every character must be an adult.
 
-[llama3.1](https://huggingface.co/meta-llama/Meta-Llama-3.1-8B/blob/main/LICENSE)
+中文：Krea 2 写实无审查融合模型，无需绕过 LoRA，也能画动漫与插画。8 步、cfg 1、euler/simple、1024×1536。int8 convrot 需 12G 显存；8G 显存请在 Civitai 页面下载 int4 版本。
 ```
+
+## Family `snunlp/kr-sbert-v40k-kluenli-augsts`
+
+- Representative repo: https://huggingface.co/snunlp/KR-SBERT-V40K-klueNLI-augSTS (58,750 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
