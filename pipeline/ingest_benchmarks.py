@@ -1,14 +1,344 @@
-"""Leaderboard adapters -> raw/benchmarks_*.parquet in the common long format (model_id, source, benchmark, metric, value, higher_is_better, as_of, url).
+"""Leaderboard adapters -> raw/benchmarks.parquet in one long format.
 
-Status: stub. Implemented in Phase 3 of the plan (docs/project-knowledge/00_plan.md).
+Columns: source, source_model, match_hint, metric, value, unit, higher_is_better,
+settings, as_of, url, evidence_level, extra (JSON), license_hint.
+
+Adapters are listed in config/sources.yaml (`adapter:`). Each one only reads public,
+no-key endpoints. Sources whose terms are not verified are still read, but build.py
+stores only the per-model value with a link (redistributable false/null), never a
+mirror of the source's table.
+
+Model names are NOT resolved here; match_models.py maps source_model -> HF id.
 """
 from __future__ import annotations
 
-import sys
+import argparse
+import io
+import json
+import re
+import zipfile
+from collections import defaultdict
+
+import pandas as pd
+
+from pipeline._env import get_key
+from pipeline.common import RAW, Http, load_config, log, today
+
+HF = "https://huggingface.co"
+COLS = ["source", "source_model", "match_hint", "metric", "value", "unit", "higher_is_better",
+        "settings", "as_of", "url", "evidence_level", "extra", "license_hint"]
+
+
+def row(**kw) -> dict:
+    out = {c: kw.get(c) for c in COLS}
+    out["evidence_level"] = kw.get("evidence_level", "PUBLISHED")
+    out["extra"] = json.dumps(kw.get("extra") or {})
+    return out
+
+
+def read_parquet(http: Http, url: str, columns: list[str] | None = None) -> pd.DataFrame | None:
+    body = http.get(url, max_age_s=20 * 3600)
+    if body is None:
+        log(f"benchmarks: could not fetch {url}")
+        return None
+    return pd.read_parquet(io.BytesIO(body), columns=columns)
+
+
+# ------------------------------------------------------------------ LMArena
+def adapter_lmarena(http: Http, src: dict) -> list[dict]:
+    out = []
+    for feed in src["feeds"]:
+        url = f"{HF}/api/datasets/lmarena-ai/leaderboard-dataset/parquet/{feed['config']}/latest/0.parquet"
+        df = read_parquet(http, url)
+        if df is None:
+            continue
+        df = df[df["category"] == "overall"]
+        lic = df["license"].fillna("").str.strip()
+        df = df[~lic.str.lower().isin(["proprietary", ""])]
+        rating_col = "rating" if "rating" in df.columns else "score"
+        lo = "rating_lower" if "rating_lower" in df.columns else "score_ci_lower"
+        hi = "rating_upper" if "rating_upper" in df.columns else "score_ci_upper"
+        for _, r in df.iterrows():
+            canon = src["canonical_settings"][feed["metric"]]
+            out.append(row(
+                source=src["id"], source_model=r["model_name"], metric=feed["metric"],
+                value=float(r[rating_col]), unit="elo", higher_is_better=True,
+                settings=f"{canon}; 95% CI [{r[lo]:.1f}, {r[hi]:.1f}]; votes {int(r.get('vote_count') or 0)}",
+                as_of=str(r["leaderboard_publish_date"])[:10],
+                url=f"https://lmarena.ai/leaderboard/{feed['config'].replace('_', '-')}",
+                license_hint=r["license"],
+                extra={"organization": r.get("organization"), "ci": [r[lo], r[hi]]}))
+        log(f"benchmarks: lmarena/{feed['config']}: {sum(1 for o in out if o['metric'] == feed['metric'])} open-license rows")
+    return out
+
+
+# ------------------------------------------------------------------ Open LLM Leaderboard v2
+def adapter_open_llm_leaderboard(http: Http, src: dict) -> list[dict]:
+    url = f"{HF}/api/datasets/open-llm-leaderboard/contents/parquet/default/train/0.parquet"
+    df = read_parquet(http, url)
+    if df is None:
+        return []
+    df = df[(~df["Flagged"].fillna(False)) & (df["Available on the hub"].fillna(True))]
+    pref = {"bfloat16": 0, "float16": 1}
+    df = df.assign(_p=df["Precision"].map(lambda p: pref.get(str(p), 9)))
+    df = df[df["_p"] < 9].sort_values("_p").drop_duplicates("fullname")
+    out = []
+    for feed in src["feeds"]:
+        canon = src["canonical_settings"][feed["metric"]]
+        for _, r in df.iterrows():
+            v = r.get(feed["column"])
+            if pd.isna(v):
+                continue
+            out.append(row(
+                source=src["id"], source_model=r["fullname"], match_hint=r["fullname"],
+                metric=feed["metric"], value=float(v), unit="fraction", higher_is_better=True,
+                settings=f"{canon}; precision {r['Precision']}; chat template {'on' if r.get('Chat Template') else 'off'}",
+                as_of=str(r.get("Submission Date") or "")[:10] or None,
+                url=f"https://huggingface.co/datasets/open-llm-leaderboard/{r['fullname'].replace('/', '__')}-details",
+                license_hint=r.get("Hub License"),
+                extra={"type": r.get("Type"), "params_b": r.get("#Params (B)")}))
+    log(f"benchmarks: open_llm_leaderboard: {len(out)} rows")
+    return out
+
+
+# ------------------------------------------------------------------ Epoch AI
+def adapter_epoch(http: Http, src: dict) -> list[dict]:
+    body = http.get(src["data_url"])
+    if body is None:
+        return []
+    z = zipfile.ZipFile(io.BytesIO(body))
+    meta = pd.read_csv(io.BytesIO(z.read("model_metadata.csv")))
+    meta = meta.dropna(subset=["model_version"])
+    acc = meta.set_index("model_version")["accessibility"].to_dict()
+    group = meta.set_index("model_version")["model_group"].to_dict()
+    out = []
+    for feed in src["feeds"]:
+        df = pd.read_csv(io.BytesIO(z.read(feed["file"])))
+        score_col = "Best score (across scorers)" if "Best score (across scorers)" in df.columns else "mean_score"
+        best: dict[str, dict] = {}
+        for _, r in df.iterrows():
+            ver = r["Model version"]
+            a = str(acc.get(ver) or "")
+            if not a.lower().startswith("open weights"):
+                continue
+            g = group.get(ver) or re.sub(r"_(low|medium|high|xhigh|max|minimal)$", "", ver)
+            v = r[score_col]
+            if pd.isna(v):
+                continue
+            if g not in best or v > best[g]["value"]:
+                best[g] = {"value": float(v), "version": ver, "date": r.get("Started at"),
+                           "release": r.get("Release date"), "stderr": r.get("stderr"),
+                           "access": a, "org": r.get("Organization")}
+        canon = src["canonical_settings"][feed["metric"]]
+        for g, b in best.items():
+            se = f"; stderr {b['stderr']:.3f}" if pd.notna(b["stderr"]) else ""
+            out.append(row(
+                source=src["id"], source_model=g, match_hint=b["version"], metric=feed["metric"],
+                value=b["value"], unit="fraction", higher_is_better=True,
+                settings=f"{canon}; model_version {b['version']}{se}",
+                as_of=str(b["date"] or today())[:10], url="https://epoch.ai/benchmarks",
+                license_hint=b["access"], extra={"organization": b["org"], "release": b["release"]}))
+    log(f"benchmarks: epoch: {len(out)} open-weight rows")
+    return out
+
+
+# ------------------------------------------------------------------ MTEB
+def adapter_mteb(http: Http, src: dict) -> list[dict]:
+    feed = src["feeds"][0]
+    tasks = {t: sub for t, sub in src["pinned_tasks"]}
+    frames = []
+    for i in range(5):
+        url = f"{HF}/datasets/mteb/results/resolve/main/data/train-0000{i}-of-00005.parquet"
+        body = http.get(url, max_age_s=6 * 24 * 3600, timeout=300)
+        if body is None:
+            continue
+        df = pd.read_parquet(io.BytesIO(body), columns=[
+            "model_name", "model_revision", "task_name", "split", "language", "subset", "score",
+            "experiments", "is_public"])
+        df = df[df["task_name"].isin(tasks) & (df["split"] == "test")]
+        frames.append(df)
+    if not frames:
+        return []
+    df = pd.concat(frames, ignore_index=True)
+
+    def keep(r) -> bool:
+        exp = r["experiments"]
+        if isinstance(exp, dict) and exp.get("use_image_modality"):
+            return False
+        want = tasks[r["task_name"]]
+        if want:
+            return r["subset"] == want
+        langs = list(r["language"]) if r["language"] is not None else []
+        return bool(langs) and all(str(x).startswith("eng") for x in langs)
+
+    df = df[df.apply(keep, axis=1)]
+    per_task = df.groupby(["model_name", "model_revision", "task_name"])["score"].mean().reset_index()
+    out = []
+    canon = src["canonical_settings"][feed["metric"]]
+    n_tasks = len(tasks)
+    for (model, rev), g in per_task.groupby(["model_name", "model_revision"]):
+        if g["task_name"].nunique() < n_tasks:
+            continue
+        val = float(g["score"].mean())
+        out.append(row(
+            source=src["id"], source_model=model, match_hint=model, metric=feed["metric"],
+            value=val, unit="fraction" if val <= 1 else "percent", higher_is_better=True,
+            settings=f"{canon}; revision {rev}", as_of=today(),
+            url=f"https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28eng%2C+v2%29",
+            extra={"revision": rev}))
+    # one row per model: prefer the latest-listed revision with full coverage
+    dedup: dict[str, dict] = {}
+    for o in out:
+        dedup[o["source_model"]] = o
+    log(f"benchmarks: mteb: {len(dedup)} models with all {n_tasks} MTEB(eng, v2) tasks")
+    return list(dedup.values())
+
+
+# ------------------------------------------------------------------ OpenVLM
+def adapter_openvlm(http: Http, src: dict) -> list[dict]:
+    j = http.get_json(src["data_url"])
+    if not j:
+        return []
+    t = j.get("time", "")
+    as_of = f"{t[:4]}-{t[4:6]}-{t[6:8]}" if len(t) >= 8 else today()
+    out = []
+    for name, res in j.get("results", {}).items():
+        meta = res.get("META", {})
+        if str(meta.get("OpenSource", "")).lower() != "yes":
+            continue
+        method = meta.get("Method") or [name, None]
+        link = method[1] if len(method) > 1 else None
+        for feed in src["feeds"]:
+            b = res.get(feed["benchmark"]) or {}
+            v = b.get(feed["field"])
+            if v is None and feed["field"] != "Overall":
+                v = b.get("Overall")
+            if not isinstance(v, (int, float)):
+                continue
+            out.append(row(
+                source=src["id"], source_model=method[0] or name, match_hint=link,
+                metric=feed["metric"], value=float(v),
+                unit="points_0_1000" if feed["metric"] == "ocrbench" else "percent",
+                higher_is_better=True, settings=src["canonical_settings"][feed["metric"]],
+                as_of=as_of, url=src["url"],
+                extra={"parameters": meta.get("Parameters"), "org": meta.get("Org")}))
+    log(f"benchmarks: openvlm: {len(out)} rows")
+    return out
+
+
+# ------------------------------------------------------------------ LiveCodeBench
+def adapter_livecodebench(http: Http, src: dict) -> list[dict]:
+    j = http.get_json(src["data_url"])
+    if not j:
+        return []
+    start = pd.Timestamp(src["window_start"]).value // 10**6
+    perf = pd.DataFrame(j["performances"])
+    perf = perf[perf["date"] >= start]
+    window = set(perf["question_id"])
+    links = {m["model_repr"]: m.get("link") for m in j.get("models", [])}
+    out = []
+    for model, g in perf.groupby("model"):
+        if set(g["question_id"]) != window:
+            continue
+        out.append(row(
+            source=src["id"], source_model=model, match_hint=links.get(model),
+            metric="livecodebench", value=float(g["pass@1"].mean()) / 100.0, unit="fraction",
+            higher_is_better=True,
+            settings=f"{src['canonical_settings']['livecodebench']}; {len(window)} problems",
+            as_of=today(), url=src["url"]))
+    log(f"benchmarks: livecodebench: {len(out)} models cover the {len(window)}-problem window")
+    return out
+
+
+# ------------------------------------------------------------------ model-index (self-reported)
+MODEL_INDEX_MAP = [  # (regex on dataset name/type, metric id)
+    (r"gpqa.*diamond", "gpqa_diamond"),
+    (r"\baime\b", "aime"),
+    (r"livecodebench", "livecodebench"),
+    (r"swe-?bench.*verified", "swebench_verified"),
+    (r"\bifeval\b", "ifeval"),
+    (r"\bmmmu\b", "mmmu_val"),
+    (r"mathvista", "mathvista"),
+    (r"ocrbench", "ocrbench"),
+    (r"docvqa", "docvqa_anls"),
+    (r"\bruler\b", "ruler_128k"),
+    (r"longbench.?v2", "longbench_v2"),
+]
+
+
+def adapter_model_index(http: Http, src: dict) -> list[dict]:
+    p = RAW / "models.parquet"
+    if not p.exists():
+        log("benchmarks: model_index needs raw/models.parquet (run ingest_hf first)")
+        return []
+    mdf = pd.read_parquet(p)
+    out = []
+    for _, m in mdf[mdf["model_index"].notna()].iterrows():
+        try:
+            idx = json.loads(m["model_index"]) or []
+        except (TypeError, json.JSONDecodeError):
+            continue
+        for entry in idx if isinstance(idx, list) else []:
+            for res in entry.get("results", []) or []:
+                ds = res.get("dataset") or {}
+                key = f"{ds.get('name', '')} {ds.get('type', '')}".lower()
+                if key.strip().startswith("mteb"):
+                    continue
+                metric = next((mid for rx, mid in MODEL_INDEX_MAP if re.search(rx, key)), None)
+                if not metric:
+                    continue
+                for mt in res.get("metrics", []) or []:
+                    v = mt.get("value")
+                    if not isinstance(v, (int, float)):
+                        continue
+                    out.append(row(
+                        source=src["id"], source_model=m["model_id"], match_hint=m["model_id"],
+                        metric=metric, value=float(v), unit="percent" if v > 1 else "fraction",
+                        higher_is_better=True,
+                        settings=f"self-reported (model card): {ds.get('name')} / {mt.get('type')}",
+                        as_of=m["last_modified"], url=f"https://huggingface.co/{m['model_id']}"))
+                    break
+    log(f"benchmarks: model_index: {len(out)} self-reported rows")
+    return out
+
+
+ADAPTERS = {
+    "lmarena": adapter_lmarena,
+    "open_llm_leaderboard": adapter_open_llm_leaderboard,
+    "epoch": adapter_epoch,
+    "mteb": adapter_mteb,
+    "openvlm": adapter_openvlm,
+    "livecodebench": adapter_livecodebench,
+    "model_index": adapter_model_index,
+}
 
 
 def main() -> int:
-    print("pipeline.ingest_benchmarks: not implemented yet (Phase 3).", file=sys.stderr)
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--only", nargs="*", help="adapter ids to run")
+    ap.add_argument("--offline", action="store_true")
+    args = ap.parse_args()
+    http = Http(token=get_key("HF_TOKEN"), offline=args.offline)
+    rows: list[dict] = []
+    status = defaultdict(int)
+    for src in load_config("sources.yaml")["sources"]:
+        a = src.get("adapter")
+        if args.only and src["id"] not in args.only:
+            continue
+        fn = ADAPTERS.get(a)
+        if not fn:
+            log(f"benchmarks: no adapter for {src['id']}")
+            continue
+        try:
+            got = fn(http, src)
+        except Exception as e:  # noqa: BLE001 - one broken source must not kill the run
+            log(f"benchmarks: adapter {a} failed: {e.__class__.__name__}: {e}")
+            got = []
+        status[src["id"]] = len(got)
+        rows.extend(got)
+    RAW.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows, columns=COLS).to_parquet(RAW / "benchmarks.parquet", index=False)
+    log(f"benchmarks: wrote {len(rows)} rows: {dict(status)}")
     return 0
 
 
