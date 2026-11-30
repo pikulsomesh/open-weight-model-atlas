@@ -5,7 +5,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 CACHE=${ATLAS_BENCH_CACHE:-$HOME/.cache/atlas-bench}
 REF=${WHISPER_REF:-master}
-python3 -m pip install -q pyyaml huggingface_hub numpy soundfile pyarrow faster-whisper jiwer
+python3 -m pip install -q pyyaml huggingface_hub numpy soundfile pyarrow faster-whisper jiwer 'av<15'
 CLIP=$CACHE/asr_clip_600s.wav
 mkdir -p "$CACHE"; [ -f "$CLIP" ] || python3 "$HERE/prepare_audio.py" "$CLIP"
 QREFS=$(cd "$HERE" && python3 -c "

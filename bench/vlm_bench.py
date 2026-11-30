@@ -43,11 +43,12 @@ def one_run(exe: str, model: Path, mmproj: Path, image: str, threads: int, ngl: 
     log = r.stdout + r.stderr
     if r.returncode != 0:
         raise RuntimeError(f"exit {r.returncode}: {log[-500:]}")
-    enc = sum(float(x) for x in re.findall(r"encoded in\s+([\d.]+)\s*ms", log)) / 1000
+    enc = sum(float(x) for x in re.findall(r"(?:encoded in|encoding done in)\s+([\d.]+)\s*ms", log)) / 1000
     pe = re.search(r"prompt eval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*tokens", log)
     ev = re.search(r"\beval time\s*=\s*([\d.]+)\s*ms\s*/\s*(\d+)\s*runs", log)
     if not (pe and ev):
-        raise RuntimeError("could not parse llama_perf timings: " + log[-400:])
+        print("---- llama-mtmd-cli output (tail) ----\n" + log[-4000:] + "\n----", flush=True)
+        raise RuntimeError("could not parse llama_perf timings (full tail printed in job log)")
     pe_s, pe_n, ev_s, ev_n = float(pe.group(1)) / 1000, int(pe.group(2)), float(ev.group(1)) / 1000, int(ev.group(2))
     return {"image_encode_s": enc, "prompt_tok_s": pe_n / pe_s, "tg_tok_s": ev_n / ev_s,
             "latency_s": enc + pe_s + ev_s, "prompt_tokens": pe_n}
