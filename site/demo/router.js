@@ -50,11 +50,19 @@ export function embeddingRoute(q, examplesEmb) {
 // Choose a model for the route given the memory budget and loaded set.
 // Prefers an already-loaded model, then the best-ranked one that fits.
 export function pickModel(route, catalog, { budgetMb, loaded, sizes, hasWebGPU }) {
-  const cands = catalog.filter((m) => m.route === route).sort((a, b) => a.rank - b.rank);
-  if (!cands.length) return { model: null, why: `no model for route ${route}` };
   const reasons = [];
+  let cands = catalog.filter((m) => m.route === route).sort((a, b) => a.rank - b.rank);
+  if (!hasWebGPU && cands.some((m) => m.requires_webgpu)) {
+    cands = cands.filter((m) => !m.requires_webgpu);
+    reasons.push("the specialist for this task needs WebGPU, which this browser lacks");
+    if (!cands.length) {
+      cands = catalog.filter((m) => m.route === "chat" && !m.requires_webgpu).sort((a, b) => a.rank - b.rank);
+      reasons.push("using the general chat model instead");
+    }
+  }
+  if (!cands.length) return { model: null, why: `no model for route ${route}` };
   const already = cands.find((m) => loaded.has(m.id));
-  if (already) return { model: already, why: "already loaded, no download needed" };
+  if (already) return { model: already, why: [...reasons, "already loaded, no download needed"].join("; ") };
   for (const m of cands) {
     const mb = sizes[m.id]?.mb ?? estimateMb(m, hasWebGPU);
     if (mb <= budgetMb) {

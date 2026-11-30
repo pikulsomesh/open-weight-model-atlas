@@ -57,7 +57,9 @@
         "wasm": "q4"
       },
       "max_new_tokens": 768,
-      "rank": 1
+      "rank": 1,
+      "requires_webgpu": true,
+      "note": "Aborts on the WebAssembly backend (out of wasm32 memory in CI, Chromium, 2026-11-30); offered only with WebGPU."
     },
     {
       "id": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",

@@ -134,7 +134,7 @@ function renderCatalog() {
       <td><a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(m.label)}</a></td>
       <td>${m.params_b >= 0.1 ? m.params_b.toFixed(2) + "B" : Math.round(m.params_b * 1000) + "M"}</td>
       <td>${esc(m.license)}</td><td>${size}</td>
-      <td>${state.loaded.has(m.id) ? '<span class="muted">loaded</span>' : `<button type="button" data-load="${esc(m.id)}">Load</button>`}</td></tr>`;
+      <td>${state.loaded.has(m.id) ? '<span class="muted">loaded</span>' : m.requires_webgpu && !state.hasWebGPU ? '<span class="muted small" title="' + esc(m.note || "") + '">needs WebGPU</span>' : `<button type="button" data-load="${esc(m.id)}">Load</button>`}</td></tr>`;
   }).join("");
   const sel = $("route-mode");
   if (sel.options.length === 1) {
@@ -239,6 +239,7 @@ async function decide(text) {
   else if (state.image) r = { route: "classify-image", why: "image attached" };
   else if (mode !== "auto" && mode !== "auto-emb") {
     const m = state.catalog.find((x) => x.id === mode);
+    if (m.requires_webgpu && !state.hasWebGPU) throw new Error(`${m.label} needs WebGPU, which this browser does not offer. Pick another model or use Auto.`);
     return { route: m.route, why: "chosen by you", model: m, modelWhy: "chosen by you" };
   } else if (mode === "auto-emb") r = await embedRoute(text);
   else r = ruleRoute(text);

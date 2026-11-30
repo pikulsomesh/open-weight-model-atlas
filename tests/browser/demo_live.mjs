@@ -46,6 +46,10 @@ try {
   for (const m of catalog) {
     if (only && !only.includes(m.id)) continue;
     const rec = { model: m.id, route: m.route, size_mb: sizes[m.id]?.mb, size_source: sizes[m.id]?.source };
+    if (m.requires_webgpu && !(await page.evaluate(() => window.__demo.hasWebGPU))) {
+      rec.ok = true; rec.skipped = "needs WebGPU (headless runner has none)";
+      console.log(JSON.stringify(rec)); results.push(rec); continue;
+    }
     const t0 = Date.now();
     try {
       await page.selectOption("#route-mode", m.id);
