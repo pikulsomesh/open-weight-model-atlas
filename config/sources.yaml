@@ -1,19 +1,282 @@
-# Which leaderboards/benchmarks feed which sub-area. Filled in Phase 3
-# (plan section 3, "P3 · Data sources"). Each entry must record reuse terms;
-# sources that forbid redistribution are linked, not mirrored.
-version: 0.0.0
-status: stub
-sources: []
-# Entry shape:
-# - id: open_asr_leaderboard
-#   name: Open ASR Leaderboard
-#   url: https://github.com/huggingface/open_asr_leaderboard
-#   sub_areas: [speech.asr]
-#   metrics: [open_asr_wer]
-#   access: github | hf_dataset | api | static_page
-#   refresh: monthly
-#   terms: "<license / terms of reuse, quoted>"
-#   redistributable: true | false
-#   covers_open_weight: true
-#   canonical_settings: "<settings a score must match to be normalized>"
-#   verified_on: YYYY-MM-DD
+# Data sources for the atlas (Phase 3). Each entry records where a score comes from,
+# which taxonomy metric it feeds, the setting a score must match to be normalized
+# (05_normalization.md §2.2), and its reuse terms.
+#
+#   redistributable: true  -> raw rows may be cached/mirrored in this repo or its releases.
+#   redistributable: false -> link out only: the atlas stores only the per-model value it
+#                             cites (with URL), never a mirror of the source's data.
+#   null                   -> terms not found; treated as false until verified.
+#
+#   terms_status: VERIFIED (terms text read on the date in verified_on, quoted in `terms`)
+#                 UNVERIFIED (no terms found / not yet read; treated as non-redistributable)
+#
+# Endpoint shapes were checked from a GitHub-hosted runner on 2026-11-30
+# (tools/probe_sources.py via .github/workflows/probe.yml). No API keys are needed for
+# any source below; HF_TOKEN only raises Hub rate limits.
+
+version: 0.1.0
+status: draft
+
+# ---------------------------------------------------------------- HF inventory knobs
+hf_inventory:
+  min_interval_s: 0.35          # spacing between Hub calls (anonymous tier is rate limited)
+  defaults:
+    max_list: 1000              # models listed per pipeline tag (sorted by downloads)
+    max_keep: 150               # originals kept per tag after filtering
+    min_downloads: 1000         # last-30-day downloads (Hub "downloads" field)
+    min_likes: 10
+  per_tag:
+    text-generation: {max_keep: 450, min_likes: 25}
+    image-text-to-text: {max_keep: 150, min_likes: 15}
+    text-to-image: {max_keep: 80, min_likes: 20}
+    image-to-image: {max_keep: 40, min_likes: 20}
+    feature-extraction: {max_keep: 120, min_likes: 15}
+    sentence-similarity: {max_keep: 120, min_likes: 15}
+    text-ranking: {max_keep: 60, min_likes: 5, min_downloads: 500}
+    text-classification: {allowlist_only: true}   # noisy; rerankers come from the allowlist
+    automatic-speech-recognition: {max_keep: 80, min_likes: 15}
+    text-to-speech: {max_keep: 60, min_likes: 15}
+    audio-to-audio: {max_keep: 30, min_likes: 10}
+    any-to-any: {max_keep: 40, min_likes: 15}
+    summarization: {max_keep: 30, min_likes: 20}
+    text2text-generation: {max_keep: 20, min_likes: 50}
+    visual-question-answering: {max_keep: 20, min_likes: 15}
+    image-to-text: {max_keep: 40, min_likes: 20}
+    document-question-answering: {max_keep: 20, min_likes: 10}
+  # Always included regardless of thresholds (known families, rerankers tagged
+  # text-classification, natively low-bit models).
+  allowlist:
+    - BAAI/bge-reranker-v2-m3
+    - BAAI/bge-reranker-large
+    - BAAI/bge-reranker-base
+    - mixedbread-ai/mxbai-rerank-large-v1
+    - mixedbread-ai/mxbai-rerank-base-v1
+    - jinaai/jina-reranker-v2-base-multilingual
+    - cross-encoder/ms-marco-MiniLM-L6-v2
+    - microsoft/bitnet-b1.58-2B-4T
+  denylist: []
+  variants:
+    pipeline_tags: [text-generation, image-text-to-text]
+    max_models: 220              # originals (by downloads) whose quantized children are listed
+    max_repos_per_method: 6
+    # GGUF labels kept (one per bit width, plus binary/ternary-range types).
+    gguf_types: [IQ1_S, IQ1_M, TQ1_0, TQ2_0, IQ2_XXS, IQ2_M, Q2_K, Q3_K_M, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]
+    repo_bit_labels: [3bit, 4bit, 6bit, 8bit]
+
+# ---------------------------------------------------------------- score sources
+sources:
+  - id: lmarena
+    name: LMArena leaderboard dataset
+    url: https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
+    access: hf_dataset
+    adapter: lmarena
+    refresh: weekly (dataset has `latest` and `full` splits per arena)
+    feeds:
+      - {config: text, metric: lmarena_text, sub_areas: [text.chat, text.small_edge]}
+      - {config: text_to_image, metric: t2i_arena, sub_areas: [imagegen.t2i]}
+      - {config: image_edit, metric: edit_arena, sub_areas: [imagegen.editing]}
+    canonical_settings:
+      lmarena_text: "LMArena text arena, default view (no style control), latest split"
+      t2i_arena: "LMArena text-to-image arena, latest split"
+      edit_arena: "LMArena image-edit arena, latest split"
+    terms: "Dataset card metadata: `license: cc-by-4.0`."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "LMArena (lmarena.ai), leaderboard-dataset on Hugging Face, CC BY 4.0."
+    covers_open_weight: true
+    matching: name   # arena display names -> HF ids via match_models.py
+    verified_on: 2026-11-30
+
+  - id: open_llm_leaderboard_v2
+    name: Open LLM Leaderboard v2 (archived)
+    url: https://huggingface.co/datasets/open-llm-leaderboard/contents
+    access: hf_dataset
+    adapter: open_llm_leaderboard
+    refresh: frozen (archived; historical scores only)
+    feeds:
+      - {column: "IFEval Raw", metric: ifeval, sub_areas: [text.chat, text.small_edge]}
+    canonical_settings:
+      ifeval: "Open LLM Leaderboard v2 harness (lm-eval-harness), IFEval raw accuracy, 0-shot"
+    notes: >
+      Only IFEval is mapped. The leaderboard's GPQA is the full GPQA set (not Diamond) and its
+      MATH is MATH Lvl 5, which do not match taxonomy metrics, so they are not used.
+      Rows are keyed by HF repo id (`fullname`), so matching is exact. Rows flagged, or with
+      Precision other than the original dtype, are skipped.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: null
+
+  - id: epoch_benchmarks
+    name: Epoch AI Benchmarking Hub
+    url: https://epoch.ai/benchmarks
+    data_url: https://epoch.ai/data/benchmark_data.zip
+    access: download
+    adapter: epoch
+    refresh: daily
+    feeds:
+      - {file: gpqa_diamond.csv, metric: gpqa_diamond, sub_areas: [text.reasoning]}
+      - {file: swe_bench_verified.csv, metric: swebench_verified, sub_areas: [text.coding]}
+    canonical_settings:
+      gpqa_diamond: "Epoch AI run (Inspect), mean_score"
+      swebench_verified: "Epoch AI run (Inspect, Epoch scaffold), mean_score"
+    notes: >
+      Epoch's AIME-like file is OTIS Mock AIME 2024-2025, which is not AIME, so it is not
+      mapped to the `aime` metric. Model versions carry a reasoning-effort suffix
+      (e.g. `_high`); the best effort level per model is used and recorded in `settings`.
+    terms: "README in the zip: \"Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.\""
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "Epoch AI, 'Capabilities & benchmarking', epoch.ai/benchmarks, CC BY 4.0."
+    covers_open_weight: true
+    matching: name
+    verified_on: 2026-11-30
+
+  - id: mteb_results
+    name: MTEB results
+    url: https://huggingface.co/datasets/mteb/results
+    access: hf_dataset
+    adapter: mteb
+    refresh: continuous
+    feeds:
+      - {benchmark: "MTEB(eng, v2)", metric: mteb_mean, sub_areas: [retrieval.embeddings]}
+    canonical_settings:
+      mteb_mean: "MTEB(eng, v2), mean of 41 task main scores, test split, English subsets; all 41 tasks required"
+    # Task list pinned from mteb/benchmarks/benchmarks/benchmarks.py (MTEB_EN), read 2026-11-30.
+    # [task, subset filter]; subset null = all English-only subsets of the task.
+    pinned_tasks:
+      - [ArguAna, null]
+      - [ArXivHierarchicalClusteringP2P, null]
+      - [ArXivHierarchicalClusteringS2S, null]
+      - [AskUbuntuDupQuestions, null]
+      - [BIOSSES, null]
+      - [Banking77Classification, null]
+      - [BiorxivClusteringP2P.v2, null]
+      - [CQADupstackGamingRetrieval, null]
+      - [CQADupstackUnixRetrieval, null]
+      - [ClimateFEVERHardNegatives, null]
+      - [FEVERHardNegatives, null]
+      - [FiQA2018, null]
+      - [HotpotQAHardNegatives, null]
+      - [ImdbClassification, null]
+      - [MTOPDomainClassification, null]
+      - [MassiveIntentClassification, null]
+      - [MassiveScenarioClassification, null]
+      - [MedrxivClusteringP2P.v2, null]
+      - [MedrxivClusteringS2S.v2, null]
+      - [MindSmallReranking, null]
+      - [SCIDOCS, null]
+      - [SICK-R, null]
+      - [STS12, null]
+      - [STS13, null]
+      - [STS14, null]
+      - [STS15, null]
+      - [STSBenchmark, null]
+      - [SprintDuplicateQuestions, null]
+      - [StackExchangeClustering.v2, null]
+      - [StackExchangeClusteringP2P.v2, null]
+      - [TRECCOVID, null]
+      - [Touche2020Retrieval.v3, null]
+      - [ToxicConversationsClassification, null]
+      - [TweetSentimentExtractionClassification, null]
+      - [TwentyNewsgroupsClustering.v2, null]
+      - [TwitterSemEval2015, null]
+      - [TwitterURLCorpus, null]
+      - [SummEvalSummarization.v2, null]
+      - [AmazonCounterfactualClassification, en]
+      - [STS17, en-en]
+      - [STS22.v2, en]
+    terms: "Dataset card metadata: `license: cc0-1.0`."
+    terms_status: VERIFIED
+    redistributable: true
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-11-30
+
+  - id: openvlm
+    name: OpenCompass OpenVLM Leaderboard
+    url: https://huggingface.co/spaces/opencompass/open_vlm_leaderboard
+    data_url: http://opencompass.openxlab.space/assets/OpenVLM.json
+    access: static_json
+    adapter: openvlm
+    refresh: irregular (file timestamp 2025-09-17 when checked)
+    feeds:
+      - {benchmark: MMMU_VAL, field: Overall, metric: mmmu_val, sub_areas: [vision.vqa]}
+      - {benchmark: MathVista, field: Overall, metric: mathvista, sub_areas: [vision.reasoning]}
+      - {benchmark: OCRBench, field: Final Score, metric: ocrbench, sub_areas: [vision.ocr_document]}
+    canonical_settings:
+      mmmu_val: "OpenCompass VLMEvalKit run, MMMU val"
+      mathvista: "OpenCompass VLMEvalKit run, MathVista testmini"
+      ocrbench: "OpenCompass VLMEvalKit run, OCRBench final score (0-1000 scale)"
+      openvlm_avg: null   # the leaderboard's average spans a changing benchmark set; not used in v1
+    notes: The file is stale (last updated 2025-09); newer VLMs will lack these scores.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: name
+    verified_on: null
+
+  - id: livecodebench
+    name: LiveCodeBench (code generation)
+    url: https://livecodebench.github.io/leaderboard.html
+    data_url: https://livecodebench.github.io/performances_generation.json
+    access: static_json
+    adapter: livecodebench
+    refresh: irregular (28 models when checked)
+    feeds:
+      - {metric: livecodebench, sub_areas: [text.coding]}
+    canonical_settings:
+      livecodebench: "LiveCodeBench generation, mean pass@1 over problems dated 2025-01-01 or later; models must cover all of them"
+    window_start: "2025-01-01"
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: link   # the file links many models to their HF repo
+    verified_on: null
+
+  - id: hf_model_index
+    name: Model-card evaluation results (model-index)
+    url: https://huggingface.co/docs/hub/model-cards#evaluation-results
+    access: api
+    adapter: model_index
+    refresh: with each HF ingest
+    feeds:
+      - {metric: "*", sub_areas: ["*"]}
+    canonical_settings: {}
+    notes: >
+      Self-reported (PUBLISHED, settings "self-reported (model card)"). Kept as raw values
+      for display; because their settings never equal a canonical setting, they are not
+      normalized (05_normalization.md §2.2).
+    terms: "Model cards are governed by each repository's license."
+    terms_status: VERIFIED
+    redistributable: false
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-11-30
+
+# ---------------------------------------------------------------- linked, not ingested in v1
+linked_only:
+  - id: open_asr_leaderboard
+    name: Open ASR Leaderboard
+    url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
+    sub_areas: [speech.asr]
+    reason: "Results are assembled inside the Space app; no stable results file was found on 2026-11-30. Adapter pending (see PR notes)."
+  - id: tts_arena
+    name: TTS Arena V2
+    url: https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2
+    sub_areas: [speech.tts]
+    reason: "Space ships a compiled app bundle; no public results dataset or reuse terms found. Link out only."
+  - id: swebench_leaderboard
+    name: SWE-bench leaderboard
+    url: https://www.swebench.com/
+    sub_areas: [text.coding]
+    reason: "Scaffold-dependent submissions; Epoch's fixed-scaffold runs are used instead."
+  - id: artificial_analysis
+    name: Artificial Analysis
+    url: https://artificialanalysis.ai/
+    sub_areas: [text.reasoning, imagegen.t2i]
+    reason: "Requires an API key (AA_API_KEY) and attribution; adapter skipped while no key is configured."
