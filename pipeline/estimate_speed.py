@@ -153,14 +153,18 @@ def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu") -> di
 PREFERRED_MACHINE = {"cpu_4c_16g": "gh_ubuntu_x64_4c", "apple_16g": "maintainer_mac_mini_m2_16g"}
 RECORDS = ROOT / "raw" / "records_base.json"
 SPEED_JSON = ROOT / "raw" / "speed.json"
-HEADLINE = {"llm": ("tg128", "gen_tok_s"), "embed": ("pp512", "pp_tok_s"), "rerank": ("pp512", "pp_tok_s"),
-            "vlm": ("tg128", "gen_tok_s"), "asr": ("rtfx_600s_en", "rtfx"), "image": (None, "s_per_image")}
+HEADLINE = {"llm": ("tg128", "gen_tok_s"), "embed": ("pp512|b32_128tok", None), "rerank": ("pp512|b32_pairs_256tok", None),
+            "vlm": ("tg128", "gen_tok_s"), "asr": ("rtfx_600s_en", "rtfx"), "tts": (None, "rtf"),
+            "vision": (None, "images_s"), "image": ("512x512_1step|512x512_4step", "s_per_image")}
 
 
 def quant_slug(row: dict) -> str:
+    """Record-id suffix for a bench row (agreed with the data pipeline):
+    GGUF quants -> gguf-<quant>; ternary -> ternary-<type>; PyTorch FP32 -> the model's base
+    record (resolved later, marker "__base__"); torch dynamic INT8 -> torch-int8-dynamic."""
     q = row["quant"].lower()
-    if row["task"] in ("llm", "embed", "rerank", "vlm") and q in ("bf16", "f16") and row["task"] != "vlm":
-        return q
+    if row.get("backend", "").startswith("pytorch_cpu"):
+        return "torch-int8-dynamic" if q == "int8-dynamic" else "__base__"
     if q.startswith(("tq", "i2_s")):
         return f"ternary-{q}"
     return f"gguf-{q}"
@@ -172,11 +176,12 @@ def measured_entries(rows: list[dict]) -> dict:
     for r in rows:
         if r.get("status") != "ok" or not r.get("tier_id"):
             continue
-        test, metric = HEADLINE.get(r["task"], (None, None))
-        if metric is None or (test and r["test"] != test):
+        if r["task"] not in HEADLINE or r.get("metric") in ("wer_pct", "ndcg10", "ms", "s_per_step"):
             continue
-        if r["task"] == "image" and r["test"] != "512x512_1step":
+        test, metric = HEADLINE[r["task"]]
+        if test and r["test"] not in test.split("|"):
             continue
+        metric = metric or {"tok_s": "pp_tok_s"}.get(r["metric"], r["metric"])
         rid = f"{r['model_id']}::{quant_slug(r)}"
         tier = r["tier_id"]
         prev = out[rid].get(tier)
@@ -204,6 +209,14 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
     records = json.loads(RECORDS.read_text())
     measured = measured_entries(load_rows(globs))
     cfg = yaml.safe_load(open(TIERS))
+    base_ids = {}
+    for rec in records:  # base record = original safetensors weights of each model
+        if rec.get("format") == "safetensors" and not rec.get("quant_method"):
+            base_ids.setdefault(rec["model_id"], rec["id"])
+    for rid in [k for k in measured if k.endswith("::__base__")]:
+        mid = rid.split("::")[0]
+        if mid in base_ids:
+            measured[base_ids[mid]] = {**measured.get(base_ids[mid], {}), **measured.pop(rid)}
     out, n_meas, n_est = {}, 0, 0
     for rec in records:
         rid = rec["id"]
@@ -212,6 +225,8 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
         is_text_gen = rec.get("speed_unit") in (None, "gen_tok_s") and rec.get("format") == "gguf"
         for t in cfg["tiers"]:
             tid = t["id"]
+            if t.get("status") == "retired":
+                continue
             if tid in entries or (rec.get("compute_fit") or {}).get(tid) == "no" or not is_text_gen:
                 continue
             backend = {"cpu": "llama_cpp_cpu", "apple": "llama_cpp_metal"}.get(t["class"], "llama_cpp_cuda")

@@ -1,4 +1,6 @@
-# Models the GitHub-hosted speed harness measures. Protocol:
+# Curated models the GitHub-hosted speed harness measures (edge scope: <=4B parameters;
+# larger models are PUBLISHED-score ceilings only). The bulk of the ~300-model sweep comes
+# from bench/catalog.json (data pipeline); see plan_matrix.py. Protocol:
 # docs/project-knowledge/06_speed_protocol.md
 #
 # Weights come from public, ungated GGUF repos on the Hugging Face Hub. A quant
@@ -26,6 +28,9 @@ ladders:
   full:  [BF16, F16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, IQ4_XS, Q3_K_M, IQ3_M, IQ3_XXS, Q2_K, IQ2_M, IQ2_XXS, IQ1_M, IQ1_S]
   mid:   [BF16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
   large: [Q8_0, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  # Catalog sweep (~300 models): 8 points spanning 16 -> ~1.8 bits, to keep one job near 20 min.
+  catalog: [BF16, F16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  embed: [F16, BF16, Q8_0, Q4_K_M]
 
 llm:
   - {id: qwen3-0.6b,        model_id: Qwen/Qwen3-0.6B,                   repo: unsloth/Qwen3-0.6B-GGUF,                     params_b: 0.6, ladder: full}
@@ -37,9 +42,6 @@ llm:
   - {id: phi-4-mini-it,     model_id: microsoft/Phi-4-mini-instruct,     repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, params_b: 3.8, ladder: mid}
   - {id: qwen3-4b,          model_id: Qwen/Qwen3-4B,                     repo: unsloth/Qwen3-4B-GGUF,                       params_b: 4.0, ladder: mid}
   - {id: gemma-3-4b-it,     model_id: google/gemma-3-4b-it,              repo: bartowski/google_gemma-3-4b-it-GGUF,         params_b: 3.9, ladder: mid}
-  - {id: qwen2.5-7b-it,     model_id: Qwen/Qwen2.5-7B-Instruct,          repo: bartowski/Qwen2.5-7B-Instruct-GGUF,          params_b: 7.6, ladder: large, depths: [0]}
-  - {id: qwen3-8b,          model_id: Qwen/Qwen3-8B,                     repo: unsloth/Qwen3-8B-GGUF,                       params_b: 8.2, ladder: large, depths: [0]}
-  - {id: llama-3.1-8b-it,   model_id: meta-llama/Llama-3.1-8B-Instruct,  repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,   params_b: 8.0, ladder: large, depths: [0]}
 
 # Natively ternary (1.58-bit) models, best-effort:
 #  - bitnet.cpp (Microsoft's reference runtime) with the official BitNet b1.58 2B4T i2_s GGUF;
@@ -115,7 +117,6 @@ vlm:
   - {id: smolvlm2-2.2b-it,   model_id: HuggingFaceTB/SmolVLM2-2.2B-Instruct, repo: ggml-org/SmolVLM2-2.2B-Instruct-GGUF, params_b: 2.2,  quants: [Q8_0, Q4_K_M]}
   - {id: qwen2.5-vl-3b-it,   model_id: Qwen/Qwen2.5-VL-3B-Instruct,          repo: ggml-org/Qwen2.5-VL-3B-Instruct-GGUF,  params_b: 3.8,  quants: [Q8_0, Q4_K_M]}
   - {id: gemma-3-4b-it-vlm,  model_id: google/gemma-3-4b-it,                 repo: ggml-org/gemma-3-4b-it-GGUF,           params_b: 4.3,  quants: [Q8_0, Q4_K_M]}
-  - {id: qwen2.5-vl-7b-it,   model_id: Qwen/Qwen2.5-VL-7B-Instruct,          repo: ggml-org/Qwen2.5-VL-7B-Instruct-GGUF,  params_b: 8.3,  quants: [Q4_K_M], runners: [linux-x64, linux-arm64]}
 
 # Classic vision: ONNX Runtime CPU, batch 1, random input of the stated size
 # (speed does not depend on pixel content). FP32 and dynamic-INT8 exports.

@@ -56,7 +56,10 @@ def one_run(exe: str, model: Path, mmproj: Path, image: str, threads: int, ngl: 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(p)
-    p.add_argument("--model", required=True, help="vlm id from bench/models.yaml")
+    p.add_argument("--model", default="", help="vlm id from bench/models.yaml")
+    p.add_argument("--repo", default="", help="catalog mode: GGUF repo with an mmproj file")
+    p.add_argument("--model-id", default="")
+    p.add_argument("--params-b", type=float, default=0.0)
     p.add_argument("--mtmd-cli", required=True)
     p.add_argument("--backend", default="llama_cpp_cpu")
     p.add_argument("--backend-version", default="")
@@ -65,7 +68,10 @@ def main() -> int:
     p.add_argument("--max-file-gb", type=float, default=0)
     args = p.parse_args()
 
-    m = next(x for x in yaml.safe_load(open(BENCH_DIR / "models.yaml"))["vlm"] if x["id"] == args.model)
+    if args.repo:
+        m = {"model_id": args.model_id, "repo": args.repo, "params_b": args.params_b, "quants": ["Q8_0", "Q4_K_M"]}
+    else:
+        m = next(x for x in yaml.safe_load(open(BENCH_DIR / "models.yaml"))["vlm"] if x["id"] == args.model)
     threads = os.cpu_count() or 1
     info = sysinfo()
     print("sysinfo", json.dumps(info), flush=True)

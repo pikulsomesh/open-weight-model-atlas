@@ -13,7 +13,7 @@ on:
     inputs:
       models: {description: 'Model ids from bench/models.yaml, comma-separated, or "all"', default: all}
       runners: {description: 'linux-x64,linux-arm64,macos-arm64 or "all"', default: all}
-      tasks: {description: 'Any of llm,embed,rerank,ternary,asr,tts,vision,vlm,image', default: 'llm,embed,rerank,ternary,asr,tts,vision,vlm,image'}
+      tasks: {description: 'Any of catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image', default: 'catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image'}
       llama_ref: {description: 'llama.cpp git ref (default: current master, pinned to its commit for the run)', default: master}
   schedule:
     - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
@@ -43,19 +43,32 @@ jobs:
       has_asr: ${{ steps.m.outputs.has_asr }}
       has_tts: ${{ steps.m.outputs.has_tts }}
       modal: ${{ steps.m.outputs.modal }}
+      cat0: ${{ steps.m.outputs.cat0 }}
+      cat1: ${{ steps.m.outputs.cat1 }}
+      cat2: ${{ steps.m.outputs.cat2 }}
+      has_cat0: ${{ steps.m.outputs.has_cat0 }}
+      has_cat1: ${{ steps.m.outputs.has_cat1 }}
+      has_cat2: ${{ steps.m.outputs.has_cat2 }}
       has_modal: ${{ steps.m.outputs.has_modal }}
       llama_sha: ${{ steps.refs.outputs.llama_sha }}
       whisper_sha: ${{ steps.refs.outputs.whisper_sha }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install pyyaml
+      - name: Fetch the model catalog
+        run: |
+          # bench/catalog.json comes from the data pipeline; use the checked-in copy, else the pipeline branch.
+          if [ ! -f bench/catalog.json ]; then
+            git fetch -q origin claude/edge-scope 2>/dev/null && git show FETCH_HEAD:bench/catalog.json > bench/catalog.json 2>/dev/null || rm -f bench/catalog.json
+          fi
+          [ -f bench/catalog.json ] && echo "catalog: $(python3 -c 'import json,sys; d=json.load(open("bench/catalog.json")); print(len(d["models"] if isinstance(d,dict) else d))') models" || echo "no catalog; curated list only"
       - id: m
         env:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
-            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'llm,embed,rerank,ternary,asr,tts,vision,vlm,image' }}" \
-            --commit-message "$COMMIT_MSG"
+            --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image' }}" \
+            --commit-message "$COMMIT_MSG" --catalog bench/catalog.json
       - id: refs
         run: |
           # Pin one backend commit for every job in this run.
@@ -201,8 +214,101 @@ jobs:
         uses: actions/upload-artifact@v4
         with: {name: 'bench-${{ matrix.task }}-${{ matrix.model }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
 
+  cat0:
+    needs: plan
+    if: needs.plan.outputs.has_cat0 == 'true'
+    name: cat0 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.cat0) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+          TASK: ${{ matrix.task }}
+          BACKEND: ${{ matrix.backend }}
+          MODEL_ID: ${{ matrix.model_id }}
+          REPO: ${{ matrix.repo }}
+          PARAMS_B: ${{ matrix.params_b }}
+          MACHINE_ID: ${{ matrix.machine_id }}
+          RUNNER: ${{ matrix.runner }}
+        run: bash bench/run_catalog.sh
+      - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-cat0-${{ strategy.job-index }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
+  cat1:
+    needs: plan
+    if: needs.plan.outputs.has_cat1 == 'true'
+    name: cat1 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.cat1) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+          TASK: ${{ matrix.task }}
+          BACKEND: ${{ matrix.backend }}
+          MODEL_ID: ${{ matrix.model_id }}
+          REPO: ${{ matrix.repo }}
+          PARAMS_B: ${{ matrix.params_b }}
+          MACHINE_ID: ${{ matrix.machine_id }}
+          RUNNER: ${{ matrix.runner }}
+        run: bash bench/run_catalog.sh
+      - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-cat1-${{ strategy.job-index }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
+  cat2:
+    needs: plan
+    if: needs.plan.outputs.has_cat2 == 'true'
+    name: cat2 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.cat2) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+          TASK: ${{ matrix.task }}
+          BACKEND: ${{ matrix.backend }}
+          MODEL_ID: ${{ matrix.model_id }}
+          REPO: ${{ matrix.repo }}
+          PARAMS_B: ${{ matrix.params_b }}
+          MACHINE_ID: ${{ matrix.machine_id }}
+          RUNNER: ${{ matrix.runner }}
+        run: bash bench/run_catalog.sh
+      - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-cat2-${{ strategy.job-index }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
   collect:
-    needs: [plan, llm, ternary, asr, tts, modal]
+    needs: [plan, llm, ternary, asr, tts, modal, cat0, cat1, cat2]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:

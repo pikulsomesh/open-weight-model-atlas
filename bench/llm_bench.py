@@ -68,7 +68,12 @@ def rows_from_bench(results: list[dict], depth_default: int = 0) -> list[dict]:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(p)
-    p.add_argument("--model", required=True, help="llm or ternary id from bench/models.yaml")
+    p.add_argument("--model", default="", help="id from bench/models.yaml (or use --repo/--model-id for catalog models)")
+    p.add_argument("--repo", default="", help="catalog mode: GGUF repo to measure")
+    p.add_argument("--model-id", default="", help="catalog mode: original-weights repo id")
+    p.add_argument("--params-b", type=float, default=0.0, help="catalog mode: parameters in billions")
+    p.add_argument("--task", default="llm", help="catalog mode: llm | embed | rerank")
+    p.add_argument("--ladder", default="catalog", help="catalog mode: ladder name in models.yaml")
     p.add_argument("--gguf", default="", help="measure this local GGUF instead of downloading (needs --quants with one label)")
     p.add_argument("--variant-repo", default="", help="with --gguf: repo the file came from or was made from")
     p.add_argument("--quants", default="", help="comma list; default = the model's ladder")
@@ -82,7 +87,14 @@ def main() -> int:
     p.add_argument("--quality", action="store_true", help="embed task: also measure nDCG@10 per quant")
     args = p.parse_args()
 
-    m, cfg = load_model(args.model)
+    if args.repo:
+        cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))
+        m = {"id": args.model_id.split("/")[-1].lower(), "model_id": args.model_id, "repo": args.repo,
+             "params_b": args.params_b, "task": args.task,
+             "quants": cfg["ladders"][args.ladder if args.task == "llm" else "embed"],
+             "depths": [0, 4096] if args.task == "llm" and args.params_b <= 2.0 else [0]}
+    else:
+        m, cfg = load_model(args.model)
     quants = [q for q in (args.quants.split(",") if args.quants else m["quants"]) if q]
     depths = [int(d) for d in args.depths.split(",")] if args.depths else m["depths"]
     threads = args.threads or os.cpu_count() or 1
@@ -115,7 +127,10 @@ def main() -> int:
         return 0
 
     repos = m["repo"] if isinstance(m["repo"], list) else [m["repo"]]
+    have_unquantized = False
     for q in quants:
+        if q == "F16" and have_unquantized:
+            continue  # BF16 already measured; one unquantized reference is enough
         fname = size = repo = None
         for repo in repos:
             fname, size = resolve_hf_file(repo, q)
@@ -138,6 +153,7 @@ def main() -> int:
             for r in rows_from_bench(results):
                 r.pop("params_from_gguf", None)
                 sink.write(row | r | {"status": "ok"})
+            have_unquantized = have_unquantized or q in ("BF16", "F16")
             qcfg = cfg.get("embed_quality", {})
             if args.quality and m.get("task") == "embed" and m["params_b"] <= qcfg.get("max_params_b", 0):
                 from embed_quality import evaluate

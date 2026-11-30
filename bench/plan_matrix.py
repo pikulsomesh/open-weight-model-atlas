@@ -11,6 +11,7 @@ import argparse
 import json
 import os
 import re
+import sys
 from pathlib import Path
 
 import yaml
@@ -29,11 +30,14 @@ def main() -> int:
     p.add_argument("--runners", default="all")
     p.add_argument("--tasks", default="llm,embed,rerank,ternary,asr,tts,vision,vlm,image")
     p.add_argument("--commit-message", default="")
+    p.add_argument("--catalog", default="", help="bench/catalog.json path; adds the catalog sweep")
+    p.add_argument("--extra-top", type=int, default=5, help="top-N per sub-area also on arm64/macOS")
     a = p.parse_args()
     f = parse_commit_filters(a.commit_message)
     models = f.get("models", a.models or "all")
     runners_sel = f.get("runners", a.runners or "all")
     tasks = set(f.get("tasks", a.tasks or "llm,embed,rerank,ternary,asr,tts,vision,vlm,image").split(","))
+    catalog = f.get("catalog", a.catalog)
 
     cfg = yaml.safe_load(open(HERE / "models.yaml"))
     runners = cfg["runners"]
@@ -65,6 +69,20 @@ def main() -> int:
     asr = [job(r, backend=b, group=g, models=ms) for r in runners if "asr" in tasks and want_runner(r)
            for b in ("whisper_cpp", "faster_whisper") for g, ms in groups.items()]
     out = {"llm": llm, "ternary": ternary, "asr": asr, "tts": speech("tts"), "modal": modal}
+    for i in range(3):
+        out[f"cat{i}"] = []
+    if catalog and "catalog" in tasks and Path(catalog).exists():
+        from catalog_matrix import build, load
+
+        chunks, unsupported = build(load(catalog), runners, want_runner, int(f.get("extra_top", a.extra_top)))
+        for i, c in enumerate(chunks[:3]):
+            out[f"cat{i}"] = c
+        print(f"catalog: {sum(map(len, chunks))} jobs in {len(chunks)} chunk(s); {len(unsupported)} models unsupported",
+              file=sys.stderr)
+        for u in unsupported:
+            print("  unsupported:", *u, file=sys.stderr)
+        if len(chunks) > 3:
+            print(f"::warning::catalog needs {len(chunks)} chunks; only the first 3 run", file=sys.stderr)
     lines = [f"{k}={json.dumps({'include': v})}" for k, v in out.items()]
     lines += [f"has_{k}={'true' if v else 'false'}" for k, v in out.items()]
     if os.environ.get("GITHUB_OUTPUT"):
