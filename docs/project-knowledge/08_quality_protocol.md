@@ -1,0 +1,109 @@
+# 08 · Measured quality protocol
+
+**Status:** DRAFT v0.1.0 (2026-11-30). Code: [`quality/`](../../quality), workflow: [`.github/workflows/quality-eval.yml`](../../.github/workflows/quality-eval.yml), model list: [`quality/models.yaml`](../../quality/models.yaml).
+
+## 1. Why the atlas measures quality itself
+
+Public leaderboards give normalized scores for text, embeddings, VLMs and ImageNet classification. For five v1 sub-areas they do not cover small open models in a form we can use:
+
+| Sub-area | What is missing |
+|---|---|
+| `speech.asr` | The Open ASR Leaderboard's per-model results dataset is not public; few sub-1B models are listed. |
+| `speech.tts` | TTS Arena has no export and covers few open models. |
+| `retrieval.reranking` | MTEB reranking results exist for some models, but most small rerankers are absent or self-reported. |
+| `vision.segmentation` | No maintained leaderboard spans semantic and promptable segmenters. |
+| `imagegen.t2i` | Arena scores exist only for large models; GenEval numbers are self-reported. |
+
+So we run small, standard, reproducible evaluations on GitHub-hosted runners (4 vCPU, 16 GB, x64; see [06_speed_protocol.md](06_speed_protocol.md) §1). Every result is **MEASURED** evidence, carries its sample size and a 95% bootstrap confidence interval, and links to the Actions run that produced it.
+
+## 2. Common rules
+
+- **Models.** The `bench/catalog.json` list (top edge models ≤4B by Hugging Face downloads per sub-area). Models a protocol cannot score are listed under `excluded` in `quality/models.yaml` with the reason, so gaps stay visible.
+- **One job per model.** All variants of a model run sequentially in its job. At most 8 jobs run at once, leaving room for the speed sweep within the account's 20 concurrent jobs.
+- **Fixed inputs.** A `prepare` job builds each evaluation subset once per run from the dataset's official download location, seeded and order-independent (sorted ids, then `random.Random(seed).sample`). Every eval job reads the same files; their SHA-256 hashes are in the subset's `manifest.json`.
+- **Precision.** Original weights are evaluated in fp32 on CPU (bf16/fp16 checkpoints are upcast). Where the catalog has a `<model_id>::torch-int8-dynamic` record, the same job also scores PyTorch dynamic INT8 (`nn.Linear` layers), and the row names that record in `extra.record_id`. This gives MEASURED quantization retention outside text.
+- **Uncertainty.** 95% percentile bootstrap over items (utterances, sentences, queries, images, instances or prompts), 1,000 resamples, seed 0. Corpus-level statistics (WER, mIoU) are recomputed on each resample, not averaged per item.
+- **Failures.** A model that fails to load or run produces no row; the error is kept in the job JSON and in the run summary. A single failed TTS sentence counts as all deletions (WER) and MOS 1.0, so failures cannot improve a score.
+- **Anchors.** Non-model reference points (the BM25 first stage for reranking, the human recordings for TTS) are written to `data/measured/quality/anchors/` and are never atlas rows.
+- **Smoke runs.** A run with `limit>0` scores only the first N items. Its settings string carries `;limit=N`, and its rows are never committed.
+
+## 3. Protocols
+
+The settings string of a row is its canonical string (below) plus `;<precision>` and, for text-to-image, the sampler settings. The pipeline normalizes a row only when its settings start with the canonical string ([05_normalization.md](05_normalization.md)).
+
+### 3.1 ASR: `librispeech_clean_wer` (lower is better)
+
+- **Data:** LibriSpeech test-clean ([OpenSLR 12](https://www.openslr.org/12), CC BY 4.0), 500 utterances sampled with seed 0 from 2,620.
+- **Decoding:** greedy (beam 1), English, no language model, no VAD, 30 s chunking for the few longer utterances. Whisper via `transformers` (multilingual checkpoints get `language=en, task=transcribe`); CTranslate2 conversions via `faster-whisper` (`float32`); wav2vec2 CTC via `transformers`; Qwen3-ASR via its `qwen-asr` package.
+- **Metric:** corpus WER = Σ edits / Σ reference words after the Whisper English text normalizer on both sides (the Open ASR Leaderboard convention).
+- **Canonical:** `librispeech_test_clean;n=500;seed=0;greedy;whisper_en_norm`
+- **Not scored:** monolingual non-English wav2vec2 checkpoints, a diarization pipeline, a forced aligner and a phoneme recognizer (planned for v1.1: FLEURS WER per language).
+
+### 3.2 TTS: `tts_intel_wer` (lower is better) and `tts_utmos` (higher is better)
+
+- **Sentences:** 100 LibriSpeech test-clean transcripts of 6–20 words (seed 1). Their original recordings are the **human anchor**, scored by the same judges.
+- **Voice:** each model's default English voice, named in `models.yaml`. Zero-shot cloning models get one fixed 6–12 s LibriSpeech reference clip from a speaker outside the sentence set, with its transcript.
+- **Intelligibility:** corpus WER of a fixed ASR judge, `openai/whisper-large-v3-turbo` (fp32, greedy, English), on the 16 kHz synthesis, against the input text, with the Whisper English normalizer.
+- **Naturalness proxy:** mean predicted MOS from UTMOS22-strong ([SpeechMOS](https://github.com/tarepan/SpeechMOS) v1.2.0) at 16 kHz.
+- **Canonical:** `librispeech_tc_sentences;n=100;seed=1;judge=whisper-large-v3-turbo;greedy;whisper_en_norm` and `librispeech_tc_sentences;n=100;seed=1;utmos22_strong;16k`
+- **Caveat:** a predicted MOS is not a listening test. UTMOS was trained on English read speech and may misjudge expressive or non-English-accented voices. We report it as a proxy and pair it with intelligibility.
+
+### 3.3 Reranking: `rerank_ndcg10` (higher is better)
+
+- **Data:** BEIR SciFact (300 test queries) and NFCorpus (323 test queries) from the [BEIR distribution](https://github.com/beir-cellar/beir). SciFact is CC BY-NC 2.0 and NFCorpus is for research use; both are used for evaluation only and never redistributed.
+- **Candidates:** BM25 top-30 per query from `bm25s` (Lucene-style k1 = 1.5, b = 0.75, English stemmer and stop words), computed once in the prepare job. Every reranker reorders the same 30 documents.
+- **Scoring:** "title text" documents, truncated at 512 tokens by each model's tokenizer. Cross-encoders via `sentence-transformers`; Qwen3-Reranker with the yes/no prompt from its model card; listwise and LLM-based rerankers through their published packages.
+- **Metric:** nDCG@10 in the `trec_eval` convention (linear gain, log2 discount, ideal ranking from all relevance judgments, so BM25 recall caps the score). Suite value = unweighted mean of the two datasets. The bootstrap resamples queries within each dataset.
+- **Anchor:** BM25 order without reranking.
+- **Canonical:** `beir_scifact+nfcorpus;bm25s_top30;ndcg@10;maxlen512`
+
+### 3.4 Segmentation: `ade20k_miou` and `coco_box_miou` (higher is better)
+
+Semantic and promptable segmenters do different jobs, so each gets the benchmark it was built for. Taxonomy weights are 0.5 each, and coverage 0.5 is enough for a score, so a model with one of the two is still scored.
+
+- **`ade20k_miou`**, for models trained on ADE20K-150: 500 validation images (seed 0) of [ADEChallengeData2016](http://sceneparsing.csail.mit.edu/), single scale, the model processor's default resize, logits resized to the original size. mIoU over the 150 classes, with label 0 ("other") ignored and intersections and unions summed over images. Canonical: `ade20k_val;n=500;seed=0;single_scale;processor_default`. This is lower than the multi-scale, sliding-window numbers in papers. It is comparable across the models measured here, but not with paper numbers.
+- **`coco_box_miou`**, for promptable models (SAM, SAM 2.1, SAM 3): 500 non-crowd COCO val2017 instances of at least 32×32 px (seed 0; annotations CC BY 4.0). The ground-truth box is the prompt, the output is a single mask, and the metric is mean mask IoU against the ground-truth polygon mask. Canonical: `coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask`.
+- **Not scored in v1:** background-removal and salient-object models (they need a matting benchmark), clothes and face parsers, COCO instance and Mapillary panoptic heads, and text-prompted CLIPSeg.
+
+### 3.5 Text-to-image: `clipscore_parti` (higher is better)
+
+- **Prompts:** 32 PartiPrompts ([P2](https://github.com/google-research/parti), Apache-2.0) of at least 5 words, stratified over the 12 categories by round robin (seed 0). Each prompt has a fixed generator seed.
+- **Generation:** `diffusers` `AutoPipelineForText2Image`, fp32 CPU, the model's native resolution (512 px for SD 1.x, 1024 px for SDXL), DPM-Solver++ multistep, 20 steps, guidance 7.5. Distilled few-step models use their model-card settings (sdxl-turbo: 4 steps, guidance 0, 512 px), which are recorded in the settings string. The safety checker stays as shipped, and flagged images are counted in `extra`.
+- **Metric:** CLIPScore = 100 × max(cos(image, text), 0) with `openai/clip-vit-large-patch14` (the torchmetrics convention), mean over prompts.
+- **Canonical:** `partiprompts;n=32;seed=0;clipscore_vitl14`
+- **Caveat:** CLIPScore measures prompt alignment, not aesthetics, and saturates for strong models. With n = 32 the confidence intervals are wide; read differences smaller than the interval as ties.
+
+## 4. Output format
+
+`quality/merge.py` writes the pipeline's long benchmark format (`pipeline/ingest_benchmarks.py` `COLS`) to `data/measured/quality/<task>_<date>_run<id>.csv`, where data-build ingests it as the `atlas_measured` source:
+
+| Column | Value |
+|---|---|
+| `source` | `atlas_measured` |
+| `source_model`, `match_hint` | original Hugging Face repo id (as in `bench/catalog.json`) |
+| `metric`, `value`, `unit`, `higher_is_better` | as in §3 (WER as a fraction) |
+| `settings` | canonical string + `;fp32` or `;int8dyn` (+ sampler settings for T2I) |
+| `as_of`, `url`, `evidence_level` | run date, Actions run URL, `MEASURED` |
+| `extra` | JSON: `n`, `ci95`, `record_id`, `precision`, `machine_id`, `measured_by`, handler, timings |
+
+Per-item scores (for paired tests, for example INT8 against fp32 on the same utterances) go to `data/measured/quality/items/*.jsonl.gz`.
+
+## 5. Normalization caveat
+
+These metrics are measured only on edge models. The best measured edge model therefore sets the reference, and the score means "% of the best measured edge model", not "% of open SOTA". The pipeline marks such references `reference_scope: measured_edge`, and the site and paper must say so wherever these scores appear.
+
+## 6. Running it
+
+```bash
+# all tasks, all models (manual dispatch on main, or a push to a claude/** branch with):
+git commit -m "... [quality]"
+# a subset, smoke-sized:
+git commit -m "... [quality tasks=asr,rerank models=whisper-tiny,bge-reranker-base limit=8]"
+# locally (any OS with Python 3.12):
+python -m quality.prepare asr --out qdata
+TASK=asr MODEL_ID=openai/whisper-tiny HANDLER=hf_whisper bash quality/run_job.sh
+```
+
+## Changelog
+
+- 0.1.0 (2026-11-30): first draft. Five sub-areas, seven metrics, INT8-dynamic variants.
