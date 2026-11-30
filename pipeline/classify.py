@@ -12,6 +12,7 @@ else the ASSUMPTION fallback in config/pipeline.yaml.
 """
 from __future__ import annotations
 
+import fnmatch
 import json
 import re
 
@@ -77,10 +78,24 @@ class Licenser:
         self.edge = lr.get("edge_cases", {})
         audit = load_yaml(CURATED / "license_audit.yaml") or {}
         self.curated = {f["family"]: f for f in audit.get("families") or []}
+        # Optional per-entry repo patterns (fnmatch, case-insensitive), e.g. "meta-llama/llama-3.1-*",
+        # so third-party fine-tunes/re-uploads can be tied to an audited family explicitly.
+        self.patterns = [(p.lower(), f) for f in audit.get("families") or []
+                         for p in (f.get("repo_id_patterns") or [])]
 
-    def classify(self, family: str, tag: str | None) -> dict:
+    def lookup(self, family: str, model_id: str | None) -> dict | None:
         if family in self.curated:
-            c = self.curated[family]
+            return self.curated[family]
+        if model_id:
+            mid = model_id.lower()
+            for pat, f in self.patterns:
+                if fnmatch.fnmatch(mid, pat):
+                    return f
+        return None
+
+    def classify(self, family: str, tag: str | None, model_id: str | None = None) -> dict:
+        c = self.lookup(family, model_id)
+        if c:
             conds = [x["type"] if isinstance(x, dict) else x for x in c.get("conditions", [])]
             return {"license_id": c.get("license_id") or tag or f"LicenseRef-{slug(c['license_name'])}",
                     "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
@@ -201,7 +216,7 @@ def main() -> int:
         if sa == "vision.vqa":
             secondary += ["vision.reasoning", "vision.ocr_document"]
         secondary = [s for s in secondary if s in v1 and s != sa]
-        l = lic.classify(fam, m["license"])
+        l = lic.classify(fam, m["license"], mid)
         gated = str(m["gated"]).lower() not in ("false", "none", "")
 
         base_rec = {
