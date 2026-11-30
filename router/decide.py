@@ -201,8 +201,8 @@ class JuliaRouter:
 
     def _sub_text(self, s) -> str:
         if self.style == "examples" and s.id in EXAMPLES:
-            ex = "; ".join(f'"{e}"' for e in EXAMPLES[s.id])
-            return f"{REQUEST_TEXT.get(s.id, s.name)}. For example: {ex}"
+            # Julia-1 caps each option at 48 tokens, so one short example only.
+            return f'{REQUEST_TEXT.get(s.id, s.name)}, e.g. "{EXAMPLES[s.id][0]}"'
         return REQUEST_TEXT.get(s.id, s.name) if self.style in ("request", "examples") else f"{s.name}. {s.definition}"
 
     def _area_text(self, a) -> str:

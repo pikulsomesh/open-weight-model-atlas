@@ -54,7 +54,11 @@ def main():
                           "What is the user asking for?"):
                 jr.style, jr.instruction = style, instr
                 for mode in ("flat", "hierarchical", "noul"):
-                    acc = sum(jr.decide(it["route_text"], mode).sub_area == it["label"] for it in hand) / len(hand)
+                    try:
+                        acc = sum(jr.decide(it["route_text"], mode).sub_area == it["label"] for it in hand) / len(hand)
+                    except ValueError as e:   # e.g. an option over Julia-1's 48-token limit
+                        print(f"PROBE {style} {mode} failed: {e}", flush=True)
+                        acc = 0.0
                     probe.append({"style": style, "instruction": instr, "mode": mode, "acc": acc})
                     print(f"PROBE {style:8s} {mode:12s} {acc:.3f}  {instr}", flush=True)
         meta["format_probe"] = probe
