@@ -11,12 +11,18 @@ for what in "$@"; do
       tag=$(gh release view --repo ggml-org/llama.cpp --json tagName -q .tagName)
       echo "llama.cpp release: $tag" | tee -a "$GITHUB_STEP_SUMMARY"
       mkdir -p "$RUNNER_TEMP/llama" && cd "$RUNNER_TEMP/llama"
-      gh release download "$tag" --repo ggml-org/llama.cpp --pattern "llama-*-bin-ubuntu-x64.zip" \
-        || gh release download "$tag" --repo ggml-org/llama.cpp --pattern "llama-*-bin-ubuntu-x64.tar.gz"
-      for f in llama-*-bin-ubuntu-x64.*; do
-        case "$f" in *.zip) unzip -q "$f" ;; *.tar.gz) tar xzf "$f" ;; esac
-      done
+      gh release view "$tag" --repo ggml-org/llama.cpp --json assets -q '.assets[].name' > assets.txt
+      echo "release assets:"; cat assets.txt
+      # Plain CPU build for Linux x86-64 (asset naming has changed across releases).
+      asset=$(grep -Ei '(ubuntu|linux)' assets.txt | grep -Ei '(x64|x86_64|amd64)' \
+              | grep -Eiv '(vulkan|cuda|rocm|hip|sycl|openvino|musa|kompute|arm|aarch64|cudart|\.sha|\.sig)' \
+              | grep -Ei '\.(zip|tar\.gz|tgz)$' | head -1)
+      [ -n "$asset" ] || { echo "no Linux x64 CPU asset found"; exit 1; }
+      echo "using asset: $asset" | tee -a "$GITHUB_STEP_SUMMARY"
+      gh release download "$tag" --repo ggml-org/llama.cpp --pattern "$asset"
+      case "$asset" in *.zip) unzip -q "$asset" ;; *) tar xzf "$asset" ;; esac
       server=$(find "$RUNNER_TEMP/llama" -type f -name llama-server | head -1)
+      [ -n "$server" ] || { echo "llama-server not in $asset"; find "$RUNNER_TEMP/llama" | head -50; exit 1; }
       chmod +x "$server"
       echo "LLAMA_SERVER=$server" >> "$GITHUB_ENV"
       echo "LD_LIBRARY_PATH=$(dirname "$server"):${LD_LIBRARY_PATH:-}" >> "$GITHUB_ENV"

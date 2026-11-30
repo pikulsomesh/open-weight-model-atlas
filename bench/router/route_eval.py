@@ -6,6 +6,7 @@ hand-written multi-modality set in prompts.jsonl, with each backend and mode.
 from __future__ import annotations
 
 import argparse
+import json
 import statistics
 import time
 from pathlib import Path
@@ -32,6 +33,11 @@ def main():
         t0 = time.perf_counter()
         jr = JuliaRouter(tree)
         julia_meta = {"load_s": time.perf_counter() - t0}
+        # Log one raw answer so the response format is visible in the job log.
+        raw = jr.engine.predict(state=items[0]["route_text"], questions={"task": {
+            "type": "choice", "instructions": "Which task is this request?",
+            "criteria": {s.id: s.name for a in tree.values() for s in a.sub_areas.values()}}})
+        print("RAW julia answer:", json.dumps(raw, default=str)[:3000], flush=True)
         routers += [("julia", "hierarchical", jr), ("julia", "flat", jr)]
     decisions = []
     for name, mode, r in routers:
@@ -44,6 +50,8 @@ def main():
                               "difficulty": d.difficulty, "latency_ms": round(d.latency_ms, 2),
                               "correct": d.sub_area == it["label"]})
         acc = sum(x["correct"] for x in decisions[-len(items):]) / len(items)
+        for x in decisions[-len(items):][:8]:
+            print("  ", x["id"], x["label"], "->", x["sub_area"], round(x["confidence"], 3), flush=True)
         print(f"{name}/{mode}: acc {acc:.3f}, median {statistics.median(lat):.1f} ms", flush=True)
     write_json(args.out / "routing.json", {"machine": machine_info(), "julia": julia_meta, "decisions": decisions})
 
