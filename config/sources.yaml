@@ -33,7 +33,12 @@ hf_inventory:
     feature-extraction: {max_keep: 120, min_likes: 15}
     sentence-similarity: {max_keep: 120, min_likes: 15}
     text-ranking: {max_keep: 60, min_likes: 5, min_downloads: 500}
-    text-classification: {allowlist_only: true}   # noisy; rerankers come from the allowlist
+    text-classification: {allowlist_only: true}
+    image-classification: {max_keep: 80, min_likes: 5}
+    object-detection: {max_keep: 50, min_likes: 10}
+    zero-shot-object-detection: {max_keep: 20, min_likes: 10}
+    image-segmentation: {max_keep: 40, min_likes: 10}
+    mask-generation: {max_keep: 20, min_likes: 10}   # noisy; rerankers come from the allowlist
     automatic-speech-recognition: {max_keep: 80, min_likes: 15}
     text-to-speech: {max_keep: 60, min_likes: 15}
     audio-to-audio: {max_keep: 30, min_likes: 10}
@@ -258,6 +263,27 @@ sources:
     matching: link   # the file links many models to their HF repo
     verified_on: null
 
+  - id: timm_imagenet
+    name: timm ImageNet-1k validation results
+    url: https://github.com/huggingface/pytorch-image-models/tree/main/results
+    data_url: https://raw.githubusercontent.com/huggingface/pytorch-image-models/main/results/results-imagenet.csv
+    access: github_raw
+    adapter: timm_imagenet
+    refresh: with timm releases
+    feeds:
+      - {column: top1, metric: imagenet_top1, sub_areas: [vision.classification_detection]}
+    canonical_settings:
+      imagenet_top1: "timm results-imagenet.csv (ImageNet-1k val, timm eval at the listed img_size/crop)"
+    notes: >
+      One uniform evaluation harness for ~1,500 timm checkpoints; rows are keyed by timm
+      model name, which is the HF repo `timm/<name>`, so matching is exact.
+    terms: "Repository license: Apache License 2.0 (LICENSE file in the repo root)."
+    terms_status: VERIFIED
+    redistributable: true
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-11-30
+
   - id: hf_model_index
     name: Model-card evaluation results (model-index)
     url: https://huggingface.co/docs/hub/model-cards#evaluation-results
@@ -280,11 +306,16 @@ sources:
 
 # ---------------------------------------------------------------- linked, not ingested in v1
 linked_only:
+  - id: coco_ade20k
+    name: COCO detection / ADE20K segmentation (papers, model cards)
+    url: https://cocodataset.org/
+    sub_areas: [vision.classification_detection, vision.segmentation]
+    reason: "No maintained cross-model leaderboard with uniform settings; only self-reported model-card numbers (raw, not normalized)."
   - id: open_asr_leaderboard
     name: Open ASR Leaderboard
     url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
     sub_areas: [speech.asr]
-    reason: "Results are assembled inside the Space app; no stable results file was found on 2026-11-30. Adapter pending (see PR notes)."
+    reason: "The Space reads its results from hf-audio/open-asr-leaderboard-results, which returned 401 (private) to anonymous and token requests on 2026-11-30. Link out; ask the maintainers about a public export."
   - id: tts_arena
     name: TTS Arena V2
     url: https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2

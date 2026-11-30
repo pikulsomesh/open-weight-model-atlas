@@ -29,10 +29,16 @@ PRIMARY_BY_TAG = {
     "text-to-image": "imagegen.t2i", "image-to-image": "imagegen.editing",
     "feature-extraction": "retrieval.embeddings", "sentence-similarity": "retrieval.embeddings",
     "text-ranking": "retrieval.reranking", "text-classification": "retrieval.reranking",
+    "image-classification": "vision.classification_detection",
+    "object-detection": "vision.classification_detection",
+    "zero-shot-object-detection": "vision.classification_detection",
+    "image-segmentation": "vision.segmentation", "mask-generation": "vision.segmentation",
 }
 SPEED_UNIT = {"text": "gen_tok_s", "vision": "gen_tok_s", "speech": "rtfx",
               "image_generation": "s_per_image", "retrieval": None, "multimodal": None,
               "video": "s_per_video", "audio": None}
+KV_TAGS = {"text-generation", "text2text-generation", "summarization", "image-text-to-text",
+           "visual-question-answering", "any-to-any"}
 TEXT_EMBED_HINTS = ("sentence-transformers", "text-embeddings-inference", "mteb", "embed",
                     "bge", "e5", "gte", "minilm", "mpnet", "nomic", "jina", "arctic")
 SIZE_STOP = re.compile(r"^(\d+(\.\d+)?[bmk]|a\d+(\.\d+)?b|\d+x\d+(\.\d+)?b)$", re.I)
@@ -205,7 +211,8 @@ def main() -> int:
             "context_length": int(kv["context_length"]) if kv.get("context_length") else None,
             **{k: v for k, v in l.items() if k != "license_url"},
             "license_url": l["license_url"] or m["license_link"],
-            "gated_access": gated, "speed_unit": SPEED_UNIT.get(area),
+            "gated_access": gated,
+            "speed_unit": None if sa in ("vision.classification_detection", "vision.segmentation") else SPEED_UNIT.get(area),
             "is_base_checkpoint": is_base_ckpt, "downloads": int(m["downloads"] or 0),
             "likes": int(m["likes"] or 0), "hf_license_tag": m["license"], "kv": kv,
             "accessed": m["accessed"], "listed_under": json.loads(m["listed_under"] or "[]"),
@@ -215,7 +222,7 @@ def main() -> int:
             if weights_gb is None:
                 return None
             oh = mem["overhead_gb"].get(area, 0.5)
-            if area in ("text", "vision"):
+            if tag in KV_TAGS:
                 k = kv_gb(kv, mem["kv_context_tokens"], mem["kv_bytes_per_elem"])
                 if k is None:
                     return None

@@ -1,10 +1,11 @@
 PY ?= python3
 
-.PHONY: help install ingest build license-batches data validate site test clean
+.PHONY: help install ingest lit build license-batches data validate site test clean
 
 help:
 	@echo "install   install the package and dev deps"
 	@echo "ingest    pull raw data (HF Hub, benchmarks, OpenAlex) into raw/"
+	@echo "lit       literature sweep (OpenAlex/arXiv/S2) -> data/lit, then triage"
 	@echo "build     classify, estimate, normalize, merge -> site/data/atlas.json"
 	@echo "license-batches  export license texts for the Phase 4 audit"
 	@echo "data      ingest + build + license-batches + validate (what CI runs)"
@@ -17,6 +18,10 @@ install:
 ingest:
 	$(PY) -m pipeline.ingest_hf
 	$(PY) -m pipeline.ingest_benchmarks
+
+lit:
+	$(PY) -m pipeline.ingest_openalex --out-dir data/lit
+	$(PY) -m pipeline.triage_lit
 
 build:
 	$(PY) -m pipeline.match_models

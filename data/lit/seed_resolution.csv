@@ -1,0 +1,28 @@
+expected_title,arxiv,doi,resolved_by,openalex_id,resolved_title,title_match,n_citers,n_refs
+GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers,2210.17323,,id:https://doi.org/10.48550/arXiv.2210.17323,W4307934016,GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers,1.00,60,1
+AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration,2306.00978,,id:https://doi.org/10.48550/arXiv.2306.00978,W4379260375,AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration,1.00,60,22
+LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale,2208.07339,,id:https://doi.org/10.48550/arXiv.2208.07339,W7133198810,LLM.int8(): 8-Bit Matrix Multiplication for Transformers at Scale,1.00,60,2
+SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,2211.10438,,id:https://doi.org/10.48550/arXiv.2211.10438,W4309591680,SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models,1.00,60,6
+QLoRA: Efficient Finetuning of Quantized LLMs,2305.14314,,id:https://doi.org/10.48550/arXiv.2305.14314,W7133233472,QLoRA: Efficient Finetuning of Quantized LLMs,1.00,60,16
+Extreme Compression of Large Language Models via Additive Quantization,2401.06118,,id:https://doi.org/10.48550/arXiv.2401.06118,W4390833798,Extreme Compression of Large Language Models via Additive Quantization,1.00,60,14
+QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks,2402.04396,,id:https://doi.org/10.48550/arXiv.2402.04396,W7079896301,QuIP#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks,1.00,60,16
+BitNet: Scaling 1-bit Transformers for Large Language Models,2310.11453,,id:https://doi.org/10.48550/arXiv.2310.11453,W4387797345,BitNet: Scaling 1-bit Transformers for Large Language Models,1.00,60,12
+The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits,2402.17764,,id:https://doi.org/10.48550/arXiv.2402.17764,W4392271821,The Era of 1-bit LLMs: All Large Language Models are in 1.58 Bits,1.00,60,8
+How Good Are Low-bit Quantized LLaMA3 Models? An Empirical Study,2404.14047,,id:https://doi.org/10.48550/arXiv.2404.14047,W4405887239,An empirical study of LLaMA3 quantization: from LLMs to MLLMs,0.29,60,24
+Evaluating Quantized Large Language Models,2402.18158,,id:https://doi.org/10.48550/arXiv.2402.18158,W4392340571,Evaluating Quantized Large Language Models,1.00,60,22
+A Comprehensive Evaluation of Quantization Strategies for Large Language Models,2402.16775,,id:https://doi.org/10.48550/arXiv.2402.16775,W4402683730,A Comprehensive Evaluation of Quantization Strategies for Large Language Models,1.00,60,49
+Holistic Evaluation of Language Models,2211.09110,,id:https://doi.org/10.48550/arXiv.2211.09110,W4320003957,Holistic Evaluation of Language Models,1.00,60,16
+Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference,2403.04132,,id:https://doi.org/10.48550/arXiv.2403.04132,W4392616695,Chatbot Arena: An Open Platform for Evaluating LLMs by Human Preference,1.00,60,16
+"LiveBench: A Challenging, Contamination-Free LLM Benchmark",2406.19314,,id:https://doi.org/10.48550/arXiv.2406.19314,W4400141990,"LiveBench: A Challenging, Contamination-Limited LLM Benchmark",0.92,60,37
+Instruction-Following Evaluation for Large Language Models,2311.07911,,id:https://doi.org/10.48550/arXiv.2311.07911,W4388718089,Instruction-Following Evaluation for Large Language Models,1.00,60,15
+Open ASR Leaderboard,2510.06961,,id:https://doi.org/10.48550/arXiv.2510.06961,W4415097571,Open ASR Leaderboard: Towards Reproducible and Transparent Multilingual and Long-Form Speech Recognition Evaluation,0.30,60,18
+MTEB: Massive Text Embedding Benchmark,2210.07316,,id:https://doi.org/10.48550/arXiv.2210.07316,W4386576685,MTEB: Massive Text Embedding Benchmark,1.00,60,4
+MMTEB: Massive Multilingual Text Embedding Benchmark,2502.13595,,id:https://doi.org/10.48550/arXiv.2502.13595,W7134062012,MMTEB: Massive Multilingual Text Embedding Benchmark,1.00,60,63
+GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment,2310.11513,,id:https://doi.org/10.48550/arXiv.2310.11513,W7133233895,GenEval: An object-focused framework for evaluating text-to-image alignment,1.00,60,7
+Model Cards for Model Reporting,1810.03993,,id:https://doi.org/10.48550/arXiv.1810.03993,W2897042519,Model Cards for Model Reporting,1.00,60,0
+Datasheets for Datasets,1803.09010,,id:https://doi.org/10.48550/arXiv.1803.09010,W2795038878,Datasheets for datasets,1.00,60,0
+Behavioral Use Licensing for Responsible AI,2011.03116,,id:https://doi.org/10.48550/arXiv.2011.03116,W3101447603,Behavioral Use Licensing for Responsible AI,1.00,60,0
+The Model Openness Framework,2403.13784,,id:https://doi.org/10.48550/arXiv.2403.13784,W4393063870,"The Model Openness Framework: Promoting Completeness and Openness for Reproducibility, Transparency, and Usability in Artificial Intelligence",0.34,60,29
+Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct,2601.14277,,id:https://doi.org/10.48550/arXiv.2601.14277,W7125417717,Which Quantization Should I Use? A Unified Evaluation of llama.cpp Quantization on Llama-3.1-8B-Instruct,1.00,22,18
+"A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources",2505.15030,,id:https://doi.org/10.48550/arXiv.2505.15030,W4416445255,"A Systematic Evaluation of On-Device LLMs: Quantization, Performance, and Resources",1.00,10,13
+MLPerf Inference Benchmark,1911.02549,,id:https://doi.org/10.48550/arXiv.1911.02549,W3043571714,MLPerf Inference Benchmark,1.00,60,0

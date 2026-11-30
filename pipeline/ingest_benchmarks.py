@@ -302,7 +302,28 @@ def adapter_model_index(http: Http, src: dict) -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------------ timm ImageNet
+def adapter_timm_imagenet(http: Http, src: dict) -> list[dict]:
+    body = http.get(src["data_url"])
+    if body is None:
+        return []
+    df = pd.read_csv(io.BytesIO(body))
+    out = []
+    canon = src["canonical_settings"]["imagenet_top1"]
+    for _, r in df.iterrows():
+        out.append(row(
+            source=src["id"], source_model=r["model"], match_hint=f"timm/{r['model']}",
+            metric="imagenet_top1", value=float(r["top1"]) / 100.0, unit="fraction",
+            higher_is_better=True, settings=f"{canon}; img_size {r['img_size']}",
+            as_of=today(), url=src["url"]))
+    log(f"benchmarks: timm_imagenet: {len(out)} rows")
+    return out
+
+
+MODEL_INDEX_MAP += [(r"imagenet", "imagenet_top1"), (r"coco", "coco_box_map"), (r"ade20k", "ade20k_miou")]
+
 ADAPTERS = {
+    "timm_imagenet": adapter_timm_imagenet,
     "lmarena": adapter_lmarena,
     "open_llm_leaderboard": adapter_open_llm_leaderboard,
     "epoch": adapter_epoch,
