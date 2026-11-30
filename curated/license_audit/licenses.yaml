@@ -716,3 +716,32 @@ licenses:
     fetch run; expected tier B (MAU threshold, as in the earlier Tongyi Qianwen license). Fetch and quote.
   use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
   confidence: low
+
+- id: LicenseRef-ai-pubs-openrail-m-modified
+  name: AI Pubs Open RAIL-M License (Modified, Datalab, v0.1)
+  url: https://huggingface.co/datalab-to/surya-ocr-2/blob/main/LICENSE
+  text_file: ai_pubs_openrail_m_modified_surya.txt
+  tier: B
+  conditions:
+    - type: mau_cap
+      clause: "(a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than five million US Dollars ($5,000,000) in gross revenue in the prior year, except where Your Use is limited to personal use or research purposes;"
+    - type: mau_cap
+      clause: "(b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than five million US dollars ($5,000,000) in total equity or debt funding from any source, except where Your Use is limited to personal use or research purposes; or"
+    - type: aup
+      clause: "The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You cannot use the Model or the Derivatives of the Model in violation of such restrictions."
+  treatment_note: "* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding, and never for competitors of the licensor; use-based restrictions apply."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    saas: Not allowed for any organisation offering a product that competes with Datalab's.
+  confidence: high
+
+- id: LicenseRef-text-pending
+  name: Bespoke license, text not yet fetched
+  url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  conditions: []
+  open_question: >-
+    The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch the
+    text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
+  use_cases: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
+  confidence: low
