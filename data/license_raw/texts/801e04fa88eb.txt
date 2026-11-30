@@ -1,0 +1,14 @@
+p-image-oss for ComfyUI
+Copyright 2026 Pruna AI
+
+The files in this repository were modified by Pruna AI.
+
+diffusion_models/, loras/, vae/ and text_encoders/p-h3-image_text_encoder_*.safetensors
+    p-image-oss, based on MiniMax-H3 by MiniMax (https://huggingface.co/MiniMaxAI/MiniMax-H3), under the MiniMax H3
+    Community License Agreement, see LICENSE. The text encoder is also based on Qwen3-VL-4B by the Qwen team
+    (https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct); its Qwen3-VL-4B parts are under the Apache License 2.0, see
+    LICENSE-APACHE.
+
+text_encoders/p-h3-image_prompt_upsampler_*.safetensors
+    The p-image-oss prompt upsampler, based on Qwen3.5-9B by the Qwen team (https://huggingface.co/Qwen/Qwen3.5-9B),
+    under the Apache License 2.0, see LICENSE-APACHE.
