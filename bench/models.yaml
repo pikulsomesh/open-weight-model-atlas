@@ -1,0 +1,75 @@
+# Models the GitHub-hosted speed harness measures. Protocol:
+# docs/project-knowledge/06_speed_protocol.md
+#
+# Weights come from public, ungated GGUF repos on the Hugging Face Hub. A quant
+# name is matched against files ending in "-<QUANT>.gguf"; quants a repo does not
+# ship are logged as skipped, not failed. Model ids are the original-weights repo
+# (the atlas `model_id`); `repo` is the variant repo (`variant_repo_id`).
+#
+# Disk: runners have 14 GB SSD, so each file is deleted right after it is measured.
+# Memory: macOS arm64 runners have 7 GB RAM, so files above macos_max_gb are skipped there.
+
+defaults:
+  runners: [linux-x64, linux-arm64, macos-arm64]
+  depths: [0, 4096]        # tg128 is measured at both context depths
+  macos_max_gb: 4.5
+
+runners:
+  linux-x64:   {runs_on: ubuntu-24.04,     machine_id: gh_ubuntu_x64_4c}
+  linux-arm64: {runs_on: ubuntu-24.04-arm, machine_id: gh_ubuntu_arm64_4c}
+  macos-arm64: {runs_on: macos-15,         machine_id: gh_macos_arm64}
+
+# Quant ladders. Unquantized (BF16/F16) is included up to ~4B so every model has a
+# reference row. IQ1_S/IQ1_M (~1.6-1.8 bits/weight) are the lowest post-training
+# quants llama.cpp has; they are NOT binary models. True ternary models are below.
+ladders:
+  full:  [BF16, F16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, IQ4_XS, Q3_K_M, IQ3_M, IQ3_XXS, Q2_K, IQ2_M, IQ2_XXS, IQ1_M, IQ1_S]
+  mid:   [BF16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  large: [Q8_0, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+
+llm:
+  - {id: qwen3-0.6b,        model_id: Qwen/Qwen3-0.6B,                   repo: unsloth/Qwen3-0.6B-GGUF,                     params_b: 0.6, ladder: full}
+  - {id: gemma-3-1b-it,     model_id: google/gemma-3-1b-it,              repo: bartowski/google_gemma-3-1b-it-GGUF,         params_b: 1.0, ladder: full}
+  - {id: llama-3.2-1b-it,   model_id: meta-llama/Llama-3.2-1B-Instruct,  repo: bartowski/Llama-3.2-1B-Instruct-GGUF,        params_b: 1.2, ladder: full}
+  - {id: qwen3-1.7b,        model_id: Qwen/Qwen3-1.7B,                   repo: unsloth/Qwen3-1.7B-GGUF,                     params_b: 1.7, ladder: full}
+  - {id: smollm2-1.7b-it,   model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct, repo: bartowski/SmolLM2-1.7B-Instruct-GGUF,     params_b: 1.7, ladder: mid}
+  - {id: llama-3.2-3b-it,   model_id: meta-llama/Llama-3.2-3B-Instruct,  repo: bartowski/Llama-3.2-3B-Instruct-GGUF,        params_b: 3.2, ladder: mid}
+  - {id: phi-4-mini-it,     model_id: microsoft/Phi-4-mini-instruct,     repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, params_b: 3.8, ladder: mid}
+  - {id: qwen3-4b,          model_id: Qwen/Qwen3-4B,                     repo: unsloth/Qwen3-4B-GGUF,                       params_b: 4.0, ladder: mid}
+  - {id: gemma-3-4b-it,     model_id: google/gemma-3-4b-it,              repo: bartowski/google_gemma-3-4b-it-GGUF,         params_b: 3.9, ladder: mid}
+  - {id: qwen2.5-7b-it,     model_id: Qwen/Qwen2.5-7B-Instruct,          repo: bartowski/Qwen2.5-7B-Instruct-GGUF,          params_b: 7.6, ladder: large, depths: [0]}
+  - {id: qwen3-8b,          model_id: Qwen/Qwen3-8B,                     repo: unsloth/Qwen3-8B-GGUF,                       params_b: 8.2, ladder: large, depths: [0]}
+  - {id: llama-3.1-8b-it,   model_id: meta-llama/Llama-3.1-8B-Instruct,  repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,   params_b: 8.0, ladder: large, depths: [0]}
+
+# Natively ternary (1.58-bit) model. Measured two ways, both best-effort:
+#  - llama.cpp TQ2_0 / TQ1_0, quantized in the job from the BF16 master weights;
+#  - bitnet.cpp (Microsoft's reference runtime) with the official i2_s GGUF.
+ternary:
+  - id: bitnet-b1.58-2b-4t
+    model_id: microsoft/bitnet-b1.58-2B-4T
+    bf16_repo: microsoft/bitnet-b1.58-2B-4T-bf16
+    i2s_repo: microsoft/bitnet-b1.58-2B-4T-gguf
+    i2s_file: ggml-model-i2_s.gguf
+    params_b: 2.4
+    quants: [TQ2_0, TQ1_0]
+
+asr:
+  whisper_cpp:   # repo ggerganov/whisper.cpp on the HF Hub
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en.bin}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en.bin}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en.bin}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo-q5_0.bin, quant: Q5_0}
+  faster_whisper:  # CTranslate2, int8 on CPU
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  name: tiny.en}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  name: base.en}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, name: small.en}
+    - {id: distil-large-v3,  model_id: distil-whisper/distil-large-v3, name: distil-large-v3}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, name: large-v3-turbo}
+
+tts:
+  piper:   # repo rhasspy/piper-voices on the HF Hub
+    - {id: piper-en_US-lessac-medium, model_id: rhasspy/piper-voices, file: en/en_US/lessac/medium/en_US-lessac-medium.onnx}
+    - {id: piper-en_US-ryan-high,     model_id: rhasspy/piper-voices, file: en/en_US/ryan/high/en_US-ryan-high.onnx}
+  kokoro:  # kokoro-onnx runtime; weights from its GitHub release (exported from hexgrad/Kokoro-82M)
+    - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, file: kokoro-v1.0.onnx, quant: FP32}
+    - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, file: kokoro-v1.0.int8.onnx, quant: INT8}
