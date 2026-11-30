@@ -115,3 +115,4 @@ Build fails on: missing license tier; any norm score > 100; any speed entry with
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off. Added `cells[]` (compute × model matrix), `references[].frontier`, `norm_score.value_commercial`, `speed.machine_id`, `ternary`/`binary` quant methods, `native_low_bit`, `license_treatment_note`, `gated_access`.
 - 2026-11-30 · v0.3.0 · Edge scope: `role` (required) and `size_band` on records; `edge` added to `references[].frontier`; `torch_dynamic` quant method (PyTorch dynamic INT8 at load time, record id suffix `::torch-int8-dynamic`); edge compute tier ids added, large tiers retired but kept in the enum; `schema_version` 0.3.0.
+- 2026-11-30 · v0.3.0 (cont.) · `references[].reference_scope` (`open_sota` | `measured_edge`); benchmark rows whose `extra.record_id` names a variant (e.g. `::torch-int8-dynamic`) attach to that variant as its own score.

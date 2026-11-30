@@ -825,6 +825,13 @@
             "edge"
           ],
           "description": "overall = best open-weight model of any size (the open SOTA ceiling); commercial = best with license tier A or B; edge = best model with role edge (params_total <= taxonomy edge.max_params)."
+        },
+        "reference_scope": {
+          "enum": [
+            "open_sota",
+            "measured_edge"
+          ],
+          "description": "open_sota = chosen among PUBLISHED/MEASURED results that include models of any size; measured_edge = every candidate is an edge model measured by this project, so the reference is the best measured edge model, not open SOTA (site and paper must say so)."
         }
       }
     },
