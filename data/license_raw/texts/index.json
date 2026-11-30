@@ -1,0 +1,298 @@
+{
+ "832dd9e00a68": {
+  "first_line": "Apache License",
+  "chars": 11343,
+  "seen_in": [
+   "Qwen/Qwen3-4B-Instruct-2507/LICENSE",
+   "Qwen/Qwen3-14B/LICENSE",
+   "Qwen/Qwen3-0.6B/LICENSE",
+   "Qwen/Qwen3-8B/LICENSE",
+   "Qwen/Qwen2.5-7B-Instruct/LICENSE",
+   "Qwen/Qwen2.5-1.5B-Instruct/LICENSE",
+   "Qwen/Qwen2.5-0.5B-Instruct/LICENSE",
+   "Qwen/Qwen3-Embedding-8B/LICENSE",
+   "Qwen/Qwen2.5-Coder-7B-Instruct/LICENSE",
+   "Qwen/Qwen2.5-Coder-14B-Instruct/LICENSE",
+   "Qwen/Qwen2.5-Coder-32B-Instruct/LICENSE",
+   "Qwen/Qwen2.5-Coder-1.5B/LICENSE",
+   "Qwen/Qwen3-Coder-30B-A3B-Instruct/LICENSE",
+   "Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8/LICENSE",
+   "Qwen/Qwen2-VL-2B-Instruct/LICENSE",
+   "Qwen/Qwen2-VL-7B-Instruct/LICENSE",
+   "Qwen/Qwen-Image/LICENSE"
+  ]
+ },
+ "bbedc3fda330": {
+  "first_line": "Apache License",
+  "chars": 11544,
+  "seen_in": [
+   "Qwen/Qwen3.8-27B/LICENSE",
+   "Qwen/Qwen3.5-9B/LICENSE",
+   "Qwen/Qwen3.5-2B/LICENSE",
+   "Qwen/Qwen3.5-4B/LICENSE",
+   "Qwen/Qwen3.5-0.8B/LICENSE"
+  ]
+ },
+ "50cbab8a892c": {
+  "first_line": "Apache License",
+  "chars": 11343,
+  "seen_in": [
+   "Qwen/Qwen3.6-35B-A3B/LICENSE",
+   "Qwen/Qwen3.6-27B/LICENSE"
+  ]
+ },
+ "a0dc42256084": {
+  "first_line": "Qwen Community License 1.0",
+  "chars": 3231,
+  "seen_in": [
+   "Qwen/Qwen3.8-Flash-Next/LICENSE"
+  ]
+ },
+ "ef52482bb785": {
+  "first_line": "Qwen RESEARCH LICENSE AGREEMENT",
+  "chars": 7378,
+  "seen_in": [
+   "Qwen/Qwen2.5-3B-Instruct/LICENSE"
+  ]
+ },
+ "c2cfccb812fe": {
+  "first_line": "MIT License",
+  "chars": 1141,
+  "seen_in": [
+   "microsoft/Florence-2-base/LICENSE",
+   "microsoft/Florence-2-base-ft/LICENSE",
+   "microsoft/Florence-2-large/LICENSE"
+  ]
+ },
+ "f2c6c6028156": {
+  "first_line": "MIT License",
+  "chars": 1084,
+  "seen_in": [
+   "deepseek-ai/DeepSeek-V3.2/LICENSE",
+   "deepseek-ai/DeepSeek-V4.1-Flash-1017/LICENSE",
+   "deepseek-ai/DeepSeek-OCR/LICENSE",
+   "deepseek-ai/DeepSeek-V4-Flash-0731/LICENSE",
+   "deepseek-ai/DeepSeek-V4-Flash/LICENSE"
+  ]
+ },
+ "58d1e17ffe51": {
+  "first_line": "Apache License",
+  "chars": 11357,
+  "seen_in": [
+   "openai/gpt-oss-20b/LICENSE",
+   "openai/gpt-oss-120b/LICENSE"
+  ]
+ },
+ "d6387ef79850": {
+  "first_line": "We aim for our tools to be used safely, responsibly, and democratically, while maximizing your control over how you use them. By using OpenAI gpt-oss-20b, you agree to comply with all applicable law.",
+  "chars": 200,
+  "seen_in": [
+   "openai/gpt-oss-20b/USAGE_POLICY"
+  ]
+ },
+ "fc48d386a7a7": {
+  "first_line": "We aim for our tools to be used safely, responsibly, and democratically, while maximizing your control over how you use them. By using OpenAI gpt-oss-120b, you agree to comply with all applicable law.",
+  "chars": 201,
+  "seen_in": [
+   "openai/gpt-oss-120b/USAGE_POLICY"
+  ]
+ },
+ "30b85b6b9659": {
+  "first_line": "MIT License",
+  "chars": 1070,
+  "seen_in": [
+   "zai-org/GLM-5.3-Flash/LICENSE"
+  ]
+ },
+ "b5c0e5cf74cf": {
+  "first_line": "Qwen RESEARCH LICENSE AGREEMENT",
+  "chars": 7377,
+  "seen_in": [
+   "Qwen/Qwen2.5-VL-3B-Instruct/LICENSE"
+  ]
+ },
+ "64e1b2889b78": {
+  "first_line": "LLAMA 3.1 COMMUNITY LICENSE AGREEMENT",
+  "chars": 7550,
+  "seen_in": [
+   "meta-llama/Llama-3.1-8B-Instruct/LICENSE",
+   "meta-llama/Llama-3.1-405B-FP8/LICENSE",
+   "meta-llama/Llama-3.1-8B/LICENSE",
+   "meta-llama/Llama-3.1-70B-Instruct/LICENSE"
+  ]
+ },
+ "11203fa656a6": {
+  "first_line": "<h2 align=\"center\"> OPT-175B LICENSE AGREEMENT </h2>",
+  "chars": 11035,
+  "seen_in": [
+   "facebook/opt-125m/LICENSE.md",
+   "facebook/opt-350m/LICENSE.md"
+  ]
+ },
+ "d985048c6d69": {
+  "first_line": "MIT License",
+  "chars": 1061,
+  "seen_in": [
+   "baidu/Unlimited-OCR/LICENSE"
+  ]
+ },
+ "b82a2805162b": {
+  "first_line": "%PDF-1.4",
+  "chars": 131352,
+  "seen_in": [
+   "Comfy-Org/Krea-2/LICENSE.pdf"
+  ]
+ },
+ "19b6998b569b": {
+  "first_line": "Copyright (c) 2023 Stability AI",
+  "chars": 14105,
+  "seen_in": [
+   "stabilityai/stable-diffusion-xl-base-1.0/LICENSE.md"
+  ]
+ },
+ "ca02bc51900a": {
+  "first_line": "Apache License",
+  "chars": 9584,
+  "seen_in": [
+   "black-forest-labs/FLUX.2-klein-4b-fp8/LICENSE.md",
+   "black-forest-labs/FLUX.2-klein-base-4B/LICENSE.md",
+   "black-forest-labs/FLUX.2-klein-4B/LICENSE.md",
+   "black-forest-labs/FLUX.2-klein-base-4b-fp8/LICENSE.md"
+  ]
+ },
+ "0b4284c1f870": {
+  "first_line": "LLAMA 3.2 COMMUNITY LICENSE AGREEMENT",
+  "chars": 7635,
+  "seen_in": [
+   "meta-llama/Llama-3.2-1B-Instruct/LICENSE.txt",
+   "meta-llama/Llama-3.2-1B/LICENSE.txt",
+   "meta-llama/Llama-3.2-3B-Instruct/LICENSE.txt",
+   "meta-llama/Llama-3.2-3B/LICENSE.txt"
+  ]
+ },
+ "8dc973f024ff": {
+  "first_line": "Qwen RESEARCH LICENSE AGREEMENT",
+  "chars": 7821,
+  "seen_in": [
+   "Qwen/Qwen-Image-2.1/LICENSE",
+   "Qwen/Qwen-Image-2.1-Turbo/LICENSE"
+  ]
+ },
+ "0ec3bb5e6d9e": {
+  "first_line": "MiniMax-H3-Image COMMUNITY LICENSE AGREEMENT",
+  "chars": 18075,
+  "seen_in": [
+   "MiniMaxAI/MiniMax-H3-Image/LICENSE"
+  ]
+ },
+ "bec48f70bd37": {
+  "first_line": "SAM License",
+  "chars": 7294,
+  "seen_in": [
+   "facebook/sam3/LICENSE"
+  ]
+ },
+ "190f6d7c19b8": {
+  "first_line": "# Coqui Public Model License 1.0.0",
+  "chars": 4014,
+  "seen_in": [
+   "coqui/XTTS-v2/LICENSE.txt"
+  ]
+ },
+ "4b0dfefcb74f": {
+  "first_line": "Apache License",
+  "chars": 10762,
+  "seen_in": [
+   "mixedbread-ai/mxbai-embed-large-v1/LICENSE"
+  ]
+ },
+ "90459cd52fc4": {
+  "first_line": "MIT License",
+  "chars": 1076,
+  "seen_in": [
+   "nvidia/bigvgan_v2_22khz_80band_256x/LICENSE",
+   "nvidia/bigvgan_v2_44khz_128band_512x/LICENSE"
+  ]
+ },
+ "e3b0c44298fc": {
+  "first_line": "",
+  "chars": 0,
+  "seen_in": [
+   "nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/LICENSE"
+  ]
+ },
+ "cfc7749b96f6": {
+  "first_line": "Apache License",
+  "chars": 11358,
+  "seen_in": [
+   "remsky/kokoro-inno-clone-tuner/LICENSE"
+  ]
+ },
+ "1c8f573e830c": {
+  "first_line": "MIT License",
+  "chars": 1064,
+  "seen_in": [
+   "deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/LICENSE",
+   "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B/LICENSE",
+   "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B/LICENSE",
+   "deepseek-ai/DeepSeek-R1/LICENSE"
+  ]
+ },
+ "d7c8a9e5d189": {
+  "first_line": "Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.",
+  "chars": 2693,
+  "seen_in": [
+   "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4/LICENSE",
+   "nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/LICENSE"
+  ]
+ },
+ "646f8936b8dd": {
+  "first_line": "MIT License",
+  "chars": 1073,
+  "seen_in": [
+   "microsoft/bitnet-b1.58-2B-4T/LICENSE"
+  ]
+ },
+ "61d7e939a059": {
+  "first_line": "LFM Open License v1.0",
+  "chars": 10644,
+  "seen_in": [
+   "LiquidAI/LFM2-1.2B/LICENSE"
+  ]
+ },
+ "b280da6f496d": {
+  "first_line": "Modified MIT License",
+  "chars": 1455,
+  "seen_in": [
+   "moonshotai/Kimi-K2-Instruct/LICENSE"
+  ]
+ },
+ "5d7789302c00": {
+  "first_line": "# THIRD_PARTY_NOTICES",
+  "chars": 1664,
+  "seen_in": [
+   "moonshotai/Kimi-K2-Instruct/THIRD_PARTY_NOTICES.md"
+  ]
+ },
+ "6f7b3d94ddd9": {
+  "first_line": "FLUX.1 [dev] Non-Commercial License v1.1.1",
+  "chars": 18491,
+  "seen_in": [
+   "black-forest-labs/FLUX.1-dev/LICENSE.md"
+  ]
+ },
+ "9b60b9d0411f": {
+  "first_line": "STABILITY AI COMMUNITY LICENSE AGREEMENT",
+  "chars": 11725,
+  "seen_in": [
+   "stabilityai/stable-diffusion-3.5-large/LICENSE.md"
+  ]
+ },
+ "55ee9df09fa1": {
+  "first_line": "Apache License",
+  "chars": 10763,
+  "seen_in": [
+   "mixedbread-ai/mxbai-rerank-large-v2/LICENSE"
+  ]
+ }
+}

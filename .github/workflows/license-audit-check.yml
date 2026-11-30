@@ -1,0 +1,21 @@
+name: license-audit-check
+
+# Verifies every quoted license clause against the stored license text, the tier logic,
+# and that curated/license_audit.yaml was regenerated after source edits.
+on:
+  pull_request:
+    paths: ["curated/license_audit/**", "curated/license_audit.yaml", "data/license_texts/**", "tools/build_license_audit.py"]
+  push:
+    branches: [main]
+    paths: ["curated/license_audit/**", "curated/license_audit.yaml", "data/license_texts/**", "tools/build_license_audit.py"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install pyyaml
+      - run: python tools/build_license_audit.py --check
