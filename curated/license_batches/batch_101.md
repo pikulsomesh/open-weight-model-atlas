@@ -2,34 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `internlm/sage-interaction`
-
-- Representative repo: https://huggingface.co/internlm/Sage-Interaction (767 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/music-flamingo-think-2601`
-
-- Representative repo: https://huggingface.co/nvidia/music-flamingo-think-2601-hf (761 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
-```
-
 ## Family `h2oai/h2ogpt-4096-llama2`
 
 - Representative repo: https://huggingface.co/h2oai/h2ogpt-4096-llama2-7b-chat (760 downloads)
@@ -229,11 +201,61 @@ Please report any violation of this Policy, software “bug,” or other problem
 
 ```
 
+## Family `jslin09/bloom`
+
+- Representative repo: https://huggingface.co/jslin09/bloom-560m-finetuned-fraud (760 downloads)
+- Other repos: none
+- HF license tags in family: bigscience-bloom-rail-1.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/music-flamingo-think-2601`
+
+- Representative repo: https://huggingface.co/nvidia/music-flamingo-think-2601-hf (760 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
+```
+
 ## Family `bllossom/llama-3.2-korean-bllossom`
 
-- Representative repo: https://huggingface.co/Bllossom/llama-3.2-Korean-Bllossom-3B (746 downloads)
+- Representative repo: https://huggingface.co/Bllossom/llama-3.2-Korean-Bllossom-3B (756 downloads)
 - Other repos: none
 - HF license tags in family: llama3.2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `zai-org/agentlm`
+
+- Representative repo: https://huggingface.co/zai-org/agentlm-7b (751 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/esft-gate-translation-lite`
+
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-gate-translation-lite (750 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -245,28 +267,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/Akahsizrr/voltron-1.1-mini (745 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/esft-gate-translation-lite`
-
-- Representative repo: https://huggingface.co/deepseek-ai/ESFT-gate-translation-lite (745 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `zai-org/agentlm`
-
-- Representative repo: https://huggingface.co/zai-org/agentlm-7b (745 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -583,7 +583,7 @@ about new releases.
 
 ## Family `deepseek-ai/esft-gate-intent-lite`
 
-- Representative repo: https://huggingface.co/deepseek-ai/ESFT-gate-intent-lite (735 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-gate-intent-lite (739 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

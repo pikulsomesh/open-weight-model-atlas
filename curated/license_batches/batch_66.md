@@ -2,9 +2,84 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `iic/mel`
+
+- Representative repo: https://huggingface.co/IIC/MEL (5,531 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/IIC/MEL/blob/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/IIC/MEL/blob/main/LICENSE
+
+```text
+MEL NON-COMMERCIAL LICENSE AGREEMENT
+Release Date: 23/05/2025
+By using or distributing any portion or element of the MEL Language Model, you agree to be bound by this Agreement, acknowledging the following terms and conditions.
+1. DEFINITIONS
+1.1. Model: Refers to the MEL Language Model, owned by ADIC and by UPM, made available under this Agreement.
+1.2. Licensor: ADIC and UPM.
+1.3. Agreement: Means this Non-Commercial License Agreement.
+1.4. Acceptable Use Policy: Use of the Model is subject to the Acceptable Use Policy defined below. The Licensee agrees to comply with it and ensure that users and/or third parties do not use the Model to:
+i) violate or encourage the violation of fundamental rights of third parties;
+ii) harm or injure any persons, particularly minors or groups of vulnerable, minority, or protected individuals;
+iii) engage in any illegal, invasive, infringing, defamatory, or fraudulent activities;
+iv) generate or disseminate false information or content intended to harm others;
+v) generate or disseminate personally identifiable information that could be used to harm an individual or group of individuals;
+vi) carry out fully automated decision-making that negatively impacts individuals' rights;
+vii) engage in, promote, or encourage illegal activities;
+viii) deliberately distribute viruses, worms, trojans, corrupted files, hoaxes, or other destructive or deceptive elements;
+ix) interfere with the use of the Model to cause malfunction;
+x) disable, interfere with, or circumvent any aspect of the Model;
+xi) use the Model to access any other ADIC or UPM product or service in a way that violates the terms of service of such other ADIC or UPM product or service.
+1.5. Derivative Work(s): Means (a) any derivative work from the Model as recognized by Spanish and European intellectual property laws, and (b) any modifications of the Model and any other model created based on or derived from the Model. For clarity, Derivative Works do not include the output of any Model.
+1.6. Documentation: Means any specifications, manuals, documentation, or other written information provided by ADIC and by UPM related to the Model.
+1.7. Licensee: Means you, your employer, or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+1.8. Non-commercial Use: Means exercising any of the rights granted under this Agreement for research and/or non-commercial purposes. Non-commercial use does not include any production and/or commercial use of the Model or any Derivative Work.
+
+2. LICENSE RIGHTS
+a. Subject to your compliance with this Agreement, the Acceptable Use Policy, and the Documentation, ADIC and UPM grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free, and limited license under ADIC’s or UPM’s intellectual property rights or other proprietary rights embodied in the Model to use, reproduce, distribute, and create Derivative Works from the Model, in each case solely for research and/or non-commercial uses.
+b. You may not use the Model or Derivative Works to enable third parties to use the Model or Derivative Works as part of your hosted service or via your APIs, regardless of whether you are adding substantial additional functionality thereto or not. Merely distributing the Model or Derivative Works for online download without offering any related service is not a violation of this section. If you wish to use the Model or any Derivative Work for commercial and/or production use or make the Model or any Derivative Work available to third parties via your hosted service or APIs, please contact ADIC and UPM. In case of using the Model or any Derivative Work for commercial and/or production purposes, the terms of this license will not apply, and different license terms and conditions must be accepted and acknowledged.
+c. If you distribute or make the Model or any Derivative Work available to a third party, such distribution or availability will remain subject to this Agreement, and you must (i) provide a copy of this Agreement to such third party and (ii) retain the following attribution notice in a "Notice" text file distributed as part of such copies: "MEL is a language model owned by ADIC and by UPM and is distributed under a non-commercial research license granted by ADIC and by UPM.” If you create a Derivative Work from the Model, you must add your own attribution notices to the Notice file included with the Model, clearly indicating which attributions apply to the Model, and you must state in the Notice file that you changed the Model and describe how it was modified.
+
+3. WARRANTY DISCLAIMER
+Unless required by applicable law, the Model and any output or results therefrom are provided "as is" without warranties of any kind, either express or implied, including, without limitation, any warranties of title, non-infringement, merchantability, or fitness for a particular purpose. You are solely responsible for determining the appropriateness of using or redistributing the Model, Derivative Works, or any output or results, and assume any risks associated with your use of the Model, Derivative Works, and any output or results.
+
+4. LIMITATION OF LIABILITY
+In no event will ADIC and UPM be liable under any theory of liability, whether in contract, tort, negligence, products liability or otherwise, arising out of this Agreement, for any lost profits or any direct, indirect, special, consequential, incidental, or punitive damages, even if ADIC and UPM has been advised of the possibility of any of the foregoing. ADIC and UPM shall not be liable to the Licensee for any use of the Model in violation of the terms and conditions of this Agreement.
+
+5. INTELLECTUAL PROPERTY
+a. No trademark licenses are granted under this Agreement, and neither ADIC, UPM nor the Licensee may use any name or mark owned by or associated with the other except as required for reasonable and customary use in describing and redistributing the Model or Derivative Works.
+b. All rights, title, and interest in and to the Model, including all intellectual property rights, are and will remain the exclusive property of ADIC and UPM.
+c. Subject to ADIC's and UPM’s ownership of the Model and Derivative Works created by or for ADIC and for UPM, regarding any Derivative Work created by you, as between you and ADIC and/or UPM, you shall own such Derivative Works. Similarly, any Derivative Work not commissioned by ADIC or by UPM shall be owned by you.
+d. If you initiate litigation or other proceedings against ADIC and/or UPM (including a counterclaim in a lawsuit) alleging that the Model, Derivative Works, outputs, or associated products, or any part thereof, infringe intellectual property rights or other rights you own or are licensable by you, any license granted to you under this Agreement will terminate as of the date such litigation or claim is filed or initiated. You agree to indemnify and hold ADIC and UPM harmless from any third-party claims arising out of or related to your use or distribution of the Model or Derivative Works in violation of this Agreement.
+
+6. TERM AND TERMINATION
+The term of this Agreement will commence upon your acceptance of this Agreement or your access to the Model and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+This Agreement will automatically terminate if the Licensee breaches any of its terms and conditions. Upon termination, the Licensee must cease using the Model and delete all copies of it from any device on which it may reside. Clauses 3 to 5 shall survive the termination of this Agreement.
+
+7. GENERAL PROVISIONS
+7.1. Governing Law: This Agreement shall be governed by and construed in accordance with the laws of Spain.
+7.2. Entire Agreement: This Agreement constitutes the entire agreement between ADIC, UPM and the Licensee regarding the use of the Model and supersedes all prior agreements and understandings, whether oral or written, relating to the Model.
+7.3. Modifications: No modification to this Agreement shall be valid unless in writing and signed by both ADIC, UPM and the Licensee.
+```
+
+## Family `genai-archive/anything-v5`
+
+- Representative repo: https://huggingface.co/genai-archive/anything-v5 (5,472 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `lumiopen/llama-poro-2`
 
-- Representative repo: https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct (5,535 downloads)
+- Representative repo: https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct (5,432 downloads)
 - Other repos: none
 - HF license tags in family: llama3.3
 - Current atlas tier (pre-audit): E
@@ -21,92 +96,76 @@ Built with Llama
 Poro 2 8B Instruct is released under the Llama 3.3 Community License. Please review the license terms before use.
 ```
 
-## Family `sdadas/polish-reranker-roberta-v3`
+## Family `arcee-ai/trinity-nano`
 
-- Representative repo: https://huggingface.co/sdadas/polish-reranker-roberta-v3 (5,514 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `infly/opencoder`
-
-- Representative repo: https://huggingface.co/infly/OpenCoder-1.5B-Instruct (2,759 downloads)
-- Other repos: infly/OpenCoder-8B-Base
+- Representative repo: https://huggingface.co/arcee-ai/Trinity-Nano-Preview (3,155 downloads)
+- Other repos: arcee-ai/Trinity-Nano-Base
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/infly/OpenCoder-1.5B-Instruct/blob/main/LICENSE
+- Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/infly/OpenCoder-1.5B-Instruct/blob/main/LICENSE
+Source: https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/LICENSE
 
 ```text
-Version Release Date: July 16, 2024
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
 
-By engaging in any of the following activities with the Model or any Derivative Model, or by accepting the terms of this Agreement, you consent to be bound by the terms.
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
 
-1. Definitions.
-The following definitions apply to this Agreement:
-1.1. "Derivative Model" refers to any of the following related to the Model: a. Modifications made to the Model; b. Works created based on the Model. c. Any other works derived from the Model.
-1.2. "Legal Entity" means the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (a) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (b) ownership of fifty percent (50%) or more of the outstanding shares, or (c) beneficial ownership of such entity.
-1.3. "Model" encompasses the following components of the machine learning model shared under this Agreement: Software,Checkpoints,Algorithms,Model Weights,Configuration files,Documentation,Code.
-1.4. "Distribution" means any transmission, reproduction, publication or other sharing of the Model or Derivatives of the Model to a third party, including providing the Model as a hosted service made available by electronic or other remote means - e.g. API-based or web access.
-1.5. "You" or "Your" means an individual or Legal Entity exercising permissions granted by this Agreement.
-1.6. "INF" (or "we") means INF Technology (Shanghai) Co., Ltd. and/or any of their affiliates.
-1.7. "Third Parties" means individuals or legal entities that are not under common control with INF or You.
+As used in this agreement, "Model Materials" means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
 
-2. Grant of Rights.
-Your use of the following rights is strictly dependent on your complete adherence to the terms of this Agreement. In accordance with the stipulations of this Agreement, INF grants you the following rights, which are perpetual, global, non-exclusive, free of charge, and royalty-free, and are subject to revocation:
-2.1. The right to publicly perform and display the Model.
-2.2. The right to reproduce and utilize the Model.
-2.3. The right to create derivative works based on the Model.
-2.4. The authority to manufacture, have manufactured, and sell the Model or its derivatives.
-2.5. The ability to offer for sale, distribute, and import the Model or its derivatives through various distribution channels.
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
 
-3. Redistribution.
-You are permitted to reproduce and distribute the Model or any Derivative Models, either in their original form or with modifications, across various mediums, as long as you fulfill the following requirements:
-3.1. If you choose to distribute the Model, it is mandatory to:
-Provide each recipient with a copy of this Agreement.
-3.2. You have the right to:
-a. Append your own copyright statement to the modifications you make.
-b. Offer alternative or supplementary licensing terms and conditions for the use, reproduction, or distribution of your modifications.
-c. Establish terms and conditions for the Derivative Models as a whole.
-d. However, this is only permissible if your use, reproduction, and distribution of the original Model align with the conditions laid out in this Agreement.
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
 
-4. Other Provisions
-4.1. Trademarks. No rights are given to use the trade names, trademarks, service marks, or product names of INF as part of this agreement, except as required for reasonable and customary use in describing the origin of the Model and fulfilling the notice requirements explicitly stated in this Agreement.
-4.2. Disclaimer of Warranty. Unless explicitly stipulated in writing or mandated by law, INF offers the Model strictly in its existing condition, without any form of warranty, whether stated or implied. This includes, but is not limited to, any warranties or conditions regarding the title, non-infringement, merchantability, or suitability for a specific purpose. It is your sole responsibility to assess the suitability of using or redistributing the Model, its derivatives, and any outputs. You also assume all risks related to the exercise of the rights granted by this Agreement.
-4.3. Governing Law and Jurisdiction. This agreement will be governed and construed under PRC laws without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this agreement. The People's Courts in Shanghai shall have exclusive jurisdiction over any dispute arising out of this Agreement.
-4.5. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-4.6. Personal information, IP rights and related. This Model may contain personal information and works with IP rights. You commit to complying with applicable laws and regulations in the handling of personal information and the use of such works. Please note that INF's license granted to you to use the Model does not imply that you have obtained a legitimate basis for processing the related information or works. As an independent personal information processor and IP rights user, you need to ensure full compliance with relevant legal and regulatory requirements when handling personal information and works with IP rights that may be contained in the Model, and are willing to assume solely any risks and consequences that may arise from that.
-4.7. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall INF be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Model and the Complementary Material (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if INF has been advised of the possibility of such damages.
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+
 ```
 
-## Family `shakker-labs/majicflus-v1`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/Shakker-Labs/majicflus_v1 (5,497 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nllg/detikzify-v2`
-
-- Representative repo: https://huggingface.co/nllg/detikzify-v2-8b (5,420 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+```text
+Trinity-Nano-Preview is released under the OpenMDW-1.1 license.
+```
 
 ## Family `ai-coustics/rook-multi-speaker`
 
@@ -119,20 +178,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `kyutai/hibiki-zero`
-
-- Representative repo: https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16 (5,401 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `bigscience/bloom-1b1`
 
-- Representative repo: https://huggingface.co/bigscience/bloom-1b1 (5,393 downloads)
+- Representative repo: https://huggingface.co/bigscience/bloom-1b1 (5,341 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
 - Current atlas tier (pre-audit): E
@@ -289,20 +337,9 @@ ________________
 [1] https://arxiv.org/pdf/2011.03116.pdf
 ```
 
-## Family `lykon/dreamshaper-xl-1-0`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-1-0 (5,308 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `elyza/llama-3-elyza-jp`
 
-- Representative repo: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B (5,267 downloads)
+- Representative repo: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B (5,289 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -504,4 +541,43 @@ LlamaUseReport@meta.com
 ```text
 [Meta Llama 3 Community License](https://llama.meta.com/llama3/license/)
 ```
+
+## Family `minthy/rouwei-0.8`
+
+- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (5,285 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
+```
+
+## Family `lykon/dreamshaper-xl-1-0`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-1-0 (5,253 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ceia-research/lumi`
+
+- Representative repo: https://huggingface.co/ceia-research/lumi-4b (5,234 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

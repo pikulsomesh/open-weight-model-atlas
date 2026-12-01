@@ -4,7 +4,7 @@
 
 ## Family `stable-diffusion-v1-5/stable-diffusion-inpainting`
 
-- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting (271,239 downloads)
+- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting (270,976 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `moonshotai/kimi-k2.5`
 
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.5 (257,467 downloads)
+- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.5 (263,721 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -58,7 +58,7 @@ display "Kimi K2.5" on the user interface of such product or service.
 
 ## Family `h94/ip-adapter-faceid`
 
-- Representative repo: https://huggingface.co/h94/IP-Adapter-FaceID (256,476 downloads)
+- Representative repo: https://huggingface.co/h94/IP-Adapter-FaceID (255,703 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -276,7 +276,7 @@ The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.
 
 ## Family `nvidia/nemotron-mini`
 
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct (246,302 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct (246,397 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -298,7 +298,7 @@ Source: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct/blob/main/LICENS
 
 ## Family `nvidia/llama-3.1-nemotron-nano-vl`
 
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1 (235,920 downloads)
+- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1 (244,611 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -321,7 +321,7 @@ Your use of the model is governed by the [NVIDIA Open License Agreement](https:/
 
 ## Family `tencent/hy3`
 
-- Representative repo: https://huggingface.co/tencent/Hy3-preview (132,366 downloads)
+- Representative repo: https://huggingface.co/tencent/Hy3-preview (134,753 downloads)
 - Other repos: tencent/Hy3
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, E
@@ -419,6 +419,17 @@ Tencent endeavors to promote safe and fair use of its tools and features, includ
 Hy3 preview is released under the **Tencent Hy Community License Agreement**. See [LICENSE](./LICENSE) for details.
 ```
 
+## Family `comfy-org/flux-1-kontext-dev`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Kontext-Dev (235,942 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/nemotron-3-embed`
 
 - Representative repo: https://huggingface.co/nvidia/Nemotron-3-Embed-1B-BF16 (197,325 downloads)
@@ -509,15 +520,4 @@ ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/lic
 
 This project will download and install additional third-party open source software projects. Review the license terms of these open source projects before use.
 ```
-
-## Family `comfy-org/flux-1-kontext-dev`
-
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Kontext-Dev (231,298 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

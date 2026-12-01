@@ -4,7 +4,7 @@
 
 ## Family `mattmdjaga/segformer-b2-clothes`
 
-- Representative repo: https://huggingface.co/mattmdjaga/segformer_b2_clothes (300,468 downloads)
+- Representative repo: https://huggingface.co/mattmdjaga/segformer_b2_clothes (300,879 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -21,7 +21,7 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 
 ## Family `google/t5gemma`
 
-- Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (295,951 downloads)
+- Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (298,663 downloads)
 - Other repos: google/t5gemma-2b-2b-ul2
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
@@ -32,7 +32,18 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-dot-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-dot-v1 (297,702 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-dot-v1 (297,461 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `microsoft/trocr-small-handwritten`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (296,281 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -43,7 +54,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `black-forest-labs/flux.2-dev`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev (287,524 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev (291,579 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -116,9 +127,20 @@ By downloading, accessing, using, Distributing (as defined below), or creating a
 This model falls under the [FLUX Non-Commercial License](https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md).
 ```
 
+## Family `joe32140/modernbert`
+
+- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (290,181 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `bytedance/sdxl-lightning`
 
-- Representative repo: https://huggingface.co/ByteDance/SDXL-Lightning (284,639 downloads)
+- Representative repo: https://huggingface.co/ByteDance/SDXL-Lightning (284,210 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -195,7 +217,7 @@ To generate or disseminate information for the purpose to be used for administra
 
 ## Family `nvidia/segformer-b2-finetuned-ade-512-512`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (284,336 downloads)
+- Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (283,869 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -204,31 +226,9 @@ To generate or disseminate information for the purpose to be used for administra
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `microsoft/trocr-small-handwritten`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (283,561 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `joe32140/modernbert`
-
-- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (279,689 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `google/gemma`
 
-- Representative repo: https://huggingface.co/google/gemma-2b (122,999 downloads)
+- Representative repo: https://huggingface.co/google/gemma-2b (122,906 downloads)
 - Other repos: google/gemma-7b, google/gemma-7b-it, google/gemma-2b-it
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
@@ -239,7 +239,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `opengvlab/internvl3`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL3-1B-hf (66,246 downloads)
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL3-1B-hf (66,364 downloads)
 - Other repos: OpenGVLab/InternVL3-2B-hf, OpenGVLab/InternVL3-1B, OpenGVLab/InternVL3-8B, OpenGVLab/InternVL3-2B, OpenGVLab/InternVL3-8B-hf, OpenGVLab/InternVL3-9B, OpenGVLab/InternVL3-1B-Instruct
 - HF license tags in family: apache-2.0, mit, other
 - Current atlas tier (pre-audit): A, E

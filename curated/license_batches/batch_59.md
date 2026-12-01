@@ -82,42 +82,28 @@ Qwen and other third-party components remain subject to their original licenses.
 GLiDE’s Fastino contributions are licensed under the <a href="https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Fastino Community License</a>. Third-party components retain their original licenses; see the <a href="https://huggingface.co/fastino/GLiDE-2B/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> for attribution.
 ```
 
-## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
+## Family `emilianjr/epicrealism`
 
-- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (8,498 downloads)
+- Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,473 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `fancyfeast/big-asp-v2`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (8,482 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiiuae/falcon-mamba`
-
-- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,652 downloads)
-- Other repos: tiiuae/falcon-mamba-7b-instruct
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-mamba-7b-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+```text
+This model is open access and available to all, with a CreativeML OpenRAIL-M license further specifying rights and usage.
+The CreativeML OpenRAIL License specifies: 
+[Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
+```
 
 ## Family `zai-org/codegeex4-all`
 
-- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (8,352 downloads)
+- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (8,435 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -207,9 +193,31 @@ copyright, please contact us at license@zhipuai.cn.
 The model weights are licensed under the following [License](./LICENSE).
 ```
 
+## Family `tiiuae/falcon-mamba`
+
+- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,589 downloads)
+- Other repos: tiiuae/falcon-mamba-7b-instruct
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://falconllm.tii.ae/falcon-mamba-7b-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
+
+- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (8,339 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `annawegmann/style-embedding`
 
-- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (8,260 downloads)
+- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (8,254 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -220,22 +228,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/multitalker-parakeet-streaming`
 
-- Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (8,241 downloads)
+- Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (8,227 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `organika/sdxl-detector`
-
-- Representative repo: https://huggingface.co/Organika/sdxl-detector (8,215 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-3.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -253,7 +250,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/mistral-nemo-minitron`
 
-- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (8,079 downloads)
+- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (8,100 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -272,4 +269,15 @@ Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/mai
 ```text
 [NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
 ```
+
+## Family `google/shieldgemma`
+
+- Representative repo: https://huggingface.co/google/shieldgemma-9b (5,576 downloads)
+- Other repos: google/shieldgemma-2b
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

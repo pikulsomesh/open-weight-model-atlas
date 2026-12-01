@@ -2,6 +2,39 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `redhatai/llama-3.1`
+
+- Representative repo: https://huggingface.co/RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3 (1,034 downloads)
+- Other repos: none
+- HF license tags in family: llama3.1
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `internlm/internlm-xcomposer2-4khd`
+
+- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b (1,016 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `hishab/titulm-llama-3.2`
+
+- Representative repo: https://huggingface.co/hishab/titulm-llama-3.2-3b-v2.0 (1,012 downloads)
+- Other repos: none
+- HF license tags in family: llama3.2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openintelligencenet/lfm3-omni`
 
 - Representative repo: https://huggingface.co/OpenIntelligenceNet/LFM3-Omni-2B-Uncensored (1,001 downloads)
@@ -99,9 +132,20 @@ END OF TERMS AND CONDITIONS
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `google/t5gemma-s-s-ul2`
+
+- Representative repo: https://huggingface.co/google/t5gemma-s-s-ul2 (998 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `abinayam/gpt-2-tamil`
 
-- Representative repo: https://huggingface.co/abinayam/gpt-2-tamil (998 downloads)
+- Representative repo: https://huggingface.co/abinayam/gpt-2-tamil (989 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -136,31 +180,9 @@ SOFTWARE.
 
 ```
 
-## Family `ninedaywang/polycoder`
-
-- Representative repo: https://huggingface.co/NinedayWang/PolyCoder-160M (997 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bingsu/llama`
-
-- Representative repo: https://huggingface.co/Bingsu/llama-190m-arch (996 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nickmalhotra/projectindus`
 
-- Representative repo: https://huggingface.co/nickmalhotra/ProjectIndus (988 downloads)
+- Representative repo: https://huggingface.co/nickmalhotra/ProjectIndus (980 downloads)
 - Other repos: none
 - HF license tags in family: osl-3.0
 - Current atlas tier (pre-audit): E
@@ -260,6 +282,17 @@ THA*D�"ЁZ>j��P�P�%P!�%P!��T�@*D�"Ё
 T ����T�@*Dt���Di��~�?�i�c���+ݩo��&�?�ꕝ��Y�Ο��T����1���岺�U�D�.|~��~�Ǥ|�~B]3�þ����a�˛���;��tS�:���)	��î��Ⲻ)ELG@�+���xW�6ġ��r�!5ܕ�A��|l29oK��Ӵ����� �	]n	mU�c}�f'�����׌vʞVްv��v���a�aM��v�Ԑ�dj�q75D9���L#�Ԑ�5�{r��L0(gSC����T�55$`M	XS���wSC
 ```
 
+## Family `ninedaywang/polycoder`
+
+- Representative repo: https://huggingface.co/NinedayWang/PolyCoder-160M (978 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `bytedance/dolphin-v2`
 
 - Representative repo: https://huggingface.co/ByteDance/Dolphin-v2 (976 downloads)
@@ -327,51 +360,5 @@ You may distribute copies or make the Materials, or derivative works thereof, av
 9. Other Terms and Conditions.
     a. Any arrangements, understandings, or agreements regarding the Material not stated herein are separate from and independent of the terms and conditions of this Agreement. You shall request a separate license from us, if you use the Materials in ways not expressly agreed to in this Agreement. 
     b. We shall not be bound by any additional or different terms or conditions communicated by you unless expressly agreed.
-```
-
-## Family `reza2kn/bina-0.1-koochik`
-
-- Representative repo: https://huggingface.co/Reza2kn/Bina-0.1-Koochik (975 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This release follows the upstream Surya OCR 2 OpenRAIL license. Review the
-upstream license before redistribution or deployment.
-```
-
-## Family `akhooli/gpt2-small-arabic`
-
-- Representative repo: https://huggingface.co/akhooli/gpt2-small-arabic (967 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-3-super`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Super-120B-A12B-BF16-MTPv2 (953 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**Governing Download Terms:** Use of this model/checkpoint is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
 ```
 

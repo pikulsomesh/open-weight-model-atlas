@@ -1,0 +1,83 @@
+"""Unit tests for the quality harness's metric code (no models, no downloads)."""
+import json
+import math
+
+from quality.common import Result, bootstrap_ci, mean_ci, seeded_sample
+from quality.merge import main as merge_main
+from quality.plan import build, parse_commit_filters
+from quality.run_rerank import ndcg_at_10, suite_ci, suite_value
+from quality.textnorm import corpus_wer, word_errors
+
+
+def test_word_errors_basic():
+    assert word_errors("the cat sat", "the cat sat") == (0, 3)
+    assert word_errors("the cat sat", "the bat sat on") == (2, 3)
+    assert word_errors("hello world", "") == (2, 2)
+    assert corpus_wer([(1, 4), (1, 6)]) == 0.2
+
+
+def test_ndcg():
+    q = {"a": 1, "b": 2}
+    assert math.isclose(ndcg_at_10(["b", "a", "x"], q), 1.0)
+    assert ndcg_at_10(["x", "y"], q) == 0.0
+    worse = ndcg_at_10(["a", "b"], q)
+    assert 0 < worse < 1
+    # relevant doc outside the candidates still counts in the ideal DCG
+    assert ndcg_at_10(["b"], q) < 1.0
+
+
+def test_suite_and_ci():
+    per = {"s": [1.0, 0.0, 1.0, 1.0], "n": [0.5, 0.5]}
+    assert math.isclose(suite_value(per), (0.75 + 0.5) / 2)
+    lo, hi = suite_ci(per, n_boot=200)
+    assert lo <= suite_value(per) <= hi
+
+
+def test_bootstrap_and_sample():
+    m, ci = mean_ci([1, 2, 3, 4, 5])
+    assert m == 3 and ci[0] < 3 < ci[1]
+    assert bootstrap_ci(1, lambda i: 0) == []
+    a = seeded_sample([str(i) for i in range(100)], 10)
+    b = seeded_sample([str(i) for i in reversed(range(100))], 10)
+    assert a == b and len(a) == 10
+
+
+def test_plan_filters():
+    assert parse_commit_filters("x [quality tasks=asr limit=5] y") == {"tasks": "asr", "limit": "5"}
+    cfg = {"defaults": {"timeout_minutes": {"tts": 10, "asr": 10}}, "handlers": {"h": {"pip": ["p"]}, "human": {}},
+           "task_pip": {"tts": ["t"]},
+           "tts": [{"id": "m1", "model_id": "o/m1", "handler": "h", "record_id": "o/m1::f32"}],
+           "asr": [{"id": "w", "model_id": "o/w", "handler": "h", "record_id": "o/w::f32", "int8_record_id": "o/w::i8"}]}
+    out = build(cfg, ["tts", "asr"], "all", 0)
+    ids = [j["id"] for j in out["eval"]]
+    assert ids == ["_human", "m1", "w"]
+    w = out["eval"][-1]
+    assert w["variants"] == "original,int8dyn" and w["record_ids"] == "o/w::f32,o/w::i8"
+    assert out["prep"] == ["asr", "tts"]
+    assert [j["id"] for j in build(cfg, ["asr"], "w", 0)["eval"]] == ["w"]
+
+
+def test_result_and_merge(tmp_path, monkeypatch):
+    r = Result(tmp_path / "parts" / "a.json", "asr", "o/w")
+    r.add(model_id="o/w", metric="librispeech_clean_wer", value=0.05, unit="fraction", higher_is_better=False,
+          settings="librispeech_test_clean;n=500;seed=0;greedy;whisper_en_norm;fp32", n=500, ci95=[0.04, 0.06],
+          record_id="o/w::f32", precision="fp32", items=[{"id": "u1", "errors": 1, "words": 20}])
+    try:
+        raise ValueError("boom")
+    except ValueError as e:
+        r.error("o/w:int8dyn", e)
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.argv", ["merge", "parts", "--out-dir", "outq", "--run-id", "7"])
+    merge_main()
+    csvs = list((tmp_path / "outq").glob("asr_*_run7.csv"))
+    assert len(csvs) == 1
+    text = csvs[0].read_text()
+    assert text.splitlines()[0].startswith("source,source_model,match_hint,metric,value")
+    assert "atlas_measured" in text and "MEASURED" in text
+    assert "boom" in (tmp_path / "summary.md").read_text()
+    # smoke runs never write rows
+    monkeypatch.setattr("sys.argv", ["merge", "parts", "--out-dir", "outs", "--run-id", "8", "--smoke"])
+    merge_main()
+    assert not (tmp_path / "outs").exists()
+    ex = json.loads(json.loads((tmp_path / "parts" / "a.json").read_text())["rows"][0]["extra"])
+    assert ex["record_id"] == "o/w::f32" and ex["n"] == 500

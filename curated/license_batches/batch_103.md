@@ -2,179 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `riverrider/motherlode-code-small-en-v0.1`
+## Family `keremberke/yolov8m-hard-hat-detection`
 
-- Representative repo: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1 (563 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/LICENSE
-
-```text
-Business Source License 1.1
-
-Parameters
-
-Licensor:             Sunstone North Lab LLC
-Licensed Work:        motherlode-code-small-en-v0.1: the model weights in every
-                      format in this repository (model.safetensors, onnx/ and
-                      gguf/), and the files fitted to those weights (centring/,
-                      engine/, heads/ and tower/). The configuration, tokenizer
-                      and sentence-transformers files are bge-small-en-v1.5's
-                      and remain under its MIT License; see NOTICE.
-                      The Licensed Work is (c) 2026 Sunstone North Lab LLC.
-Additional Use Grant: You may make production use of the Licensed Work and of
-                      derivative works of it for any internal purpose,
-                      including commercial development on your own or your
-                      employer's source code and data, with no limit on seats
-                      or users, provided that your use does not include:
-                      (a) offering the Licensed Work or a derivative work of it
-                          to third parties as a hosted or managed embedding,
-                          search or retrieval service; or
-                      (b) supplying the Licensed Work or a derivative work of
-                          it to third parties as part of a product or service,
-                          whether sold, licensed or given away.
-                      For clarity, the rights the Terms below grant everyone
-                      include evaluating and benchmarking the Licensed Work,
-                      publishing measurements of it, and fine-tuning,
-                      converting and redistributing it for non-production use
-                      under this License.
-Change Date:          September 15, 2030
-Change License:       Apache License, Version 2.0
-
-For a license to the uses the Additional Use Grant excludes, contact
-burton@sunstonenorth.com.
-
-Notice
-
-The Business Source License (this document, or the "License") is not an Open
-Source license. However, the Licensed Work will eventually be made available
-under an Open Source License, as stated in this License.
-
------------------------------------------------------------------------------
-
-Business Source License 1.1
-
-License text copyright © 2017 MariaDB Corporation Ab, All Rights Reserved.
-"Business Source License" is a trademark of MariaDB Corporation Ab.
-
-Terms
-
-The Licensor hereby grants you the right to copy, modify, create derivative
-works, redistribute, and make non-production use of the Licensed Work. The
-Licensor may make an Additional Use Grant, above, permitting limited
-production use.
-
-Effective on the Change Date, or the fourth anniversary of the first publicly
-available distribution of a specific version of the Licensed Work under this
-License, whichever comes first, the Licensor hereby grants you rights under
-the terms of the Change License, and the rights granted in the paragraph
-above terminate.
-
-If your use of the Licensed Work does not comply with the requirements
-currently in effect as described in this License, you must purchase a
-commercial license from the Licensor, its affiliated entities, or authorized
-resellers, or you must refrain from using the Licensed Work.
-
-All copies of the original and modified Licensed Work, and derivative works
-of the Licensed Work, are subject to this License. This License applies
-separately for each version of the Licensed Work and the Change Date may vary
-for each version of the Licensed Work released by Licensor.
-
-You must conspicuously display this License on each original or modified copy
-of the Licensed Work. If you receive the Licensed Work in original or
-modified form from a third party, the terms and conditions set forth in this
-License apply to your use of that work.
-
-Any use of the Licensed Work in violation of this License will automatically
-terminate your rights under this License for the current and all other
-versions of the Licensed Work.
-
-This License does not grant you any right in any trademark or logo of
-Licensor or its affiliates (provided that you may use a trademark or logo of
-Licensor as expressly required by this License).
-
-TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON
-AN “AS IS” BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS,
-EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND
-TITLE.
-
-MariaDB hereby grants you permission to use this License’s text to license
-your works, and to refer to it using the trademark “Business Source License”,
-as long as you comply with the Covenants of Licensor below.
-
-Covenants of Licensor
-
-In consideration of the right to use this License’s text and the “Business
-Source License” name and trademark, Licensor covenants to MariaDB, and to all
-other recipients of the licensed work to be provided by Licensor:
-
-1. To specify as the Change License the GPL Version 2.0 or any later version,
-   or a license that is compatible with GPL Version 2.0 or a later version,
-   where “compatible” means that software provided under the Change License can
-   be included in a program with software provided under GPL Version 2.0 or a
-   later version. Licensor may specify additional Change Licenses without
-   limitation.
-
-2. To either: (a) specify an additional grant of rights to use that does not
-   impose any additional restriction on the right granted in this License, as
-   the Additional Use Grant; or (b) insert the text “None”.
-
-3. To specify a Change Date.
-
-4. Not to modify this License in any other way.
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/NOTICE
-
-```text
-motherlode-code-small-en-v0.1 is derived from BAAI/bge-small-en-v1.5
-(https://huggingface.co/BAAI/bge-small-en-v1.5), released under the MIT License
-below, as stated in its card and in FlagEmbedding's LICENSE
-(https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE).
-
-These files are bge-small-en-v1.5's configuration, tokenizer and
-sentence-transformers layout, and remain under that MIT License: config.json,
-tokenizer.json, tokenizer_config.json, special_tokens_map.json, vocab.txt,
-modules.json, sentence_bert_config.json and 1_Pooling/config.json.
-The weights are a derivative work and are licensed as LICENSE states.
-
------------------------------------------------------------------------------
-
-MIT License
-
-Copyright (c) 2022 staoxiao
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Family `keremberke/yolov8m-building-segmentation`
-
-- Representative repo: https://huggingface.co/keremberke/yolov8m-building-segmentation (561 downloads)
+- Representative repo: https://huggingface.co/keremberke/yolov8m-hard-hat-detection (580 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -183,9 +13,26 @@ SOFTWARE.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `nvidia/audio-flamingo-next-think`
+
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-think-hf (573 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
+```
+
 ## Family `nvidia/nv-segment-ct`
 
-- Representative repo: https://huggingface.co/nvidia/NV-Segment-CT (561 downloads)
+- Representative repo: https://huggingface.co/nvidia/NV-Segment-CT (564 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -445,6 +292,176 @@ NVIDIA Open Model License Agreement
   https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 ```
 
+## Family `riverrider/motherlode-code-small-en-v0.1`
+
+- Representative repo: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1 (563 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/LICENSE
+
+```text
+Business Source License 1.1
+
+Parameters
+
+Licensor:             Sunstone North Lab LLC
+Licensed Work:        motherlode-code-small-en-v0.1: the model weights in every
+                      format in this repository (model.safetensors, onnx/ and
+                      gguf/), and the files fitted to those weights (centring/,
+                      engine/, heads/ and tower/). The configuration, tokenizer
+                      and sentence-transformers files are bge-small-en-v1.5's
+                      and remain under its MIT License; see NOTICE.
+                      The Licensed Work is (c) 2026 Sunstone North Lab LLC.
+Additional Use Grant: You may make production use of the Licensed Work and of
+                      derivative works of it for any internal purpose,
+                      including commercial development on your own or your
+                      employer's source code and data, with no limit on seats
+                      or users, provided that your use does not include:
+                      (a) offering the Licensed Work or a derivative work of it
+                          to third parties as a hosted or managed embedding,
+                          search or retrieval service; or
+                      (b) supplying the Licensed Work or a derivative work of
+                          it to third parties as part of a product or service,
+                          whether sold, licensed or given away.
+                      For clarity, the rights the Terms below grant everyone
+                      include evaluating and benchmarking the Licensed Work,
+                      publishing measurements of it, and fine-tuning,
+                      converting and redistributing it for non-production use
+                      under this License.
+Change Date:          September 15, 2030
+Change License:       Apache License, Version 2.0
+
+For a license to the uses the Additional Use Grant excludes, contact
+burton@sunstonenorth.com.
+
+Notice
+
+The Business Source License (this document, or the "License") is not an Open
+Source license. However, the Licensed Work will eventually be made available
+under an Open Source License, as stated in this License.
+
+-----------------------------------------------------------------------------
+
+Business Source License 1.1
+
+License text copyright © 2017 MariaDB Corporation Ab, All Rights Reserved.
+"Business Source License" is a trademark of MariaDB Corporation Ab.
+
+Terms
+
+The Licensor hereby grants you the right to copy, modify, create derivative
+works, redistribute, and make non-production use of the Licensed Work. The
+Licensor may make an Additional Use Grant, above, permitting limited
+production use.
+
+Effective on the Change Date, or the fourth anniversary of the first publicly
+available distribution of a specific version of the Licensed Work under this
+License, whichever comes first, the Licensor hereby grants you rights under
+the terms of the Change License, and the rights granted in the paragraph
+above terminate.
+
+If your use of the Licensed Work does not comply with the requirements
+currently in effect as described in this License, you must purchase a
+commercial license from the Licensor, its affiliated entities, or authorized
+resellers, or you must refrain from using the Licensed Work.
+
+All copies of the original and modified Licensed Work, and derivative works
+of the Licensed Work, are subject to this License. This License applies
+separately for each version of the Licensed Work and the Change Date may vary
+for each version of the Licensed Work released by Licensor.
+
+You must conspicuously display this License on each original or modified copy
+of the Licensed Work. If you receive the Licensed Work in original or
+modified form from a third party, the terms and conditions set forth in this
+License apply to your use of that work.
+
+Any use of the Licensed Work in violation of this License will automatically
+terminate your rights under this License for the current and all other
+versions of the Licensed Work.
+
+This License does not grant you any right in any trademark or logo of
+Licensor or its affiliates (provided that you may use a trademark or logo of
+Licensor as expressly required by this License).
+
+TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON
+AN “AS IS” BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS,
+EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND
+TITLE.
+
+MariaDB hereby grants you permission to use this License’s text to license
+your works, and to refer to it using the trademark “Business Source License”,
+as long as you comply with the Covenants of Licensor below.
+
+Covenants of Licensor
+
+In consideration of the right to use this License’s text and the “Business
+Source License” name and trademark, Licensor covenants to MariaDB, and to all
+other recipients of the licensed work to be provided by Licensor:
+
+1. To specify as the Change License the GPL Version 2.0 or any later version,
+   or a license that is compatible with GPL Version 2.0 or a later version,
+   where “compatible” means that software provided under the Change License can
+   be included in a program with software provided under GPL Version 2.0 or a
+   later version. Licensor may specify additional Change Licenses without
+   limitation.
+
+2. To either: (a) specify an additional grant of rights to use that does not
+   impose any additional restriction on the right granted in this License, as
+   the Additional Use Grant; or (b) insert the text “None”.
+
+3. To specify a Change Date.
+
+4. Not to modify this License in any other way.
+
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/NOTICE
+
+```text
+motherlode-code-small-en-v0.1 is derived from BAAI/bge-small-en-v1.5
+(https://huggingface.co/BAAI/bge-small-en-v1.5), released under the MIT License
+below, as stated in its card and in FlagEmbedding's LICENSE
+(https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE).
+
+These files are bge-small-en-v1.5's configuration, tokenizer and
+sentence-transformers layout, and remain under that MIT License: config.json,
+tokenizer.json, tokenizer_config.json, special_tokens_map.json, vocab.txt,
+modules.json, sentence_bert_config.json and 1_Pooling/config.json.
+The weights are a derivative work and are licensed as LICENSE states.
+
+-----------------------------------------------------------------------------
+
+MIT License
+
+Copyright (c) 2022 staoxiao
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
 ## Family `emonhasan01/banglagpt-pro`
 
 - Representative repo: https://huggingface.co/emonHasan01/BanglaGPT-Pro (560 downloads)
@@ -456,20 +473,9 @@ NVIDIA Open Model License Agreement
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition`
-
-- Representative repo: https://huggingface.co/Bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition (544 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `facebook/mask2former-swin-small-cityscapes-instance`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-cityscapes-instance (543 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-cityscapes-instance (556 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -478,9 +484,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition`
+
+- Representative repo: https://huggingface.co/Bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition (549 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `tencentarc/arc-hunyuan-video`
 
-- Representative repo: https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B (516 downloads)
+- Representative repo: https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B (509 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -511,20 +528,9 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Family `tarka-air/tarka-embedding`
-
-- Representative repo: https://huggingface.co/Tarka-AIR/Tarka-Embedding-150M-V1 (423 downloads)
-- Other repos: Tarka-AIR/Tarka-Embedding-350M-V1
-- HF license tags in family: gemma, other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `huggingpanda/docling-layout`
 
-- Representative repo: https://huggingface.co/HuggingPanda/docling-layout (508 downloads)
+- Representative repo: https://huggingface.co/HuggingPanda/docling-layout (504 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -533,11 +539,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `riffusion/riffusion-model-v1`
+## Family `tarka-air/tarka-embedding`
 
-- Representative repo: https://huggingface.co/riffusion/riffusion-model-v1 (492 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- Representative repo: https://huggingface.co/Tarka-AIR/Tarka-Embedding-150M-V1 (410 downloads)
+- Other repos: Tarka-AIR/Tarka-Embedding-350M-V1
+- HF license tags in family: gemma, other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
