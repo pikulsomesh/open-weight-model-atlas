@@ -27,7 +27,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `baai/bge`
 
 - Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,576,600 downloads)
-- Other repos: BAAI/bge-base-en, BAAI/bge-base-zh-v1.5
+- Other repos: BAAI/bge-base-en, BAAI/bge-base-zh-v1.5, BAAI/bge-base-zh
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
@@ -63,13 +63,13 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ai-coustics/quail-voice-focus`
+## Family `laion/clap-htsat-fused`
 
-- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (7,489,450 downloads)
+- Representative repo: https://huggingface.co/laion/clap-htsat-fused (8,001,013 downloads)
 - Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://ai-coustics.com/legal/model-license
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -77,10 +77,21 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `qwen/qwen3-vl`
 
 - Representative repo: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct (4,042,215 downloads)
-- Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-2B-Thinking
+- Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-8B-Thinking, Qwen/Qwen3-VL-2B-Thinking, Qwen/Qwen3-VL-4B-Thinking, Qwen/Qwen3-VL-2B-Thinking-FP8
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ai-coustics/quail-voice-focus`
+
+- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (7,489,450 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://ai-coustics.com/legal/model-license
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -106,21 +117,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `snowflake/snowflake-arctic-embed-l-v2.0`
-
-- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (6,446,178 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Arctic is licensed under the [Apache-2](https://www.apache.org/licenses/LICENSE-2.0). The released models can be used for commercial purposes free of charge.
-```
 

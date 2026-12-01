@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pikulsomesh/open-weight-model-atlas/config/atlas.schema.json",
   "title": "Open-Weight Model Atlas",
-  "description": "v0.3.0 (edge scope, 2026-11-30; v0.2.0 signed off 2026-11-30). One record = one model x quantization variant; cells[] = the compute-tier x model matrix derived from records. Human-readable spec: docs/project-knowledge/02_schema.md.",
+  "description": "v0.4.0 (edge by hardware: 16 GB / 4-core CPU, 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). One record = one model x quantization variant; cells[] = the compute-tier x model matrix derived from records. Human-readable spec: docs/project-knowledge/02_schema.md.",
   "type": "object",
   "required": [
     "schema_version",
@@ -15,7 +15,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.3.0"
+      "const": "0.4.0"
     },
     "atlas_version": {
       "type": "string",
@@ -374,6 +374,22 @@
             "null"
           ],
           "description": "Id from compute_tiers.yaml reference_machines for MEASURED rows."
+        },
+        "std": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Standard deviation of the measured value across repeats (MEASURED rows; error bars)."
+        },
+        "n_repeats": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Number of repeated measurements behind value and std."
         }
       },
       "allOf": [
@@ -767,7 +783,7 @@
             "edge",
             "reference"
           ],
-          "description": "edge = in the benchmarked edge set (params_total <= taxonomy edge.max_params, or estimated so); reference = larger model kept only as a PUBLISHED-score ceiling (no variants, speed or cells)."
+          "description": "edge = in the benchmarked edge set (params_total <= taxonomy edge.full_ladder_max_params with every variant, or <= edge.max_params with at least one variant that fits an edge.fit_tiers tier; params may be estimated); reference = larger model kept only as a PUBLISHED-score ceiling (no variants, speed or cells)."
         },
         "size_band": {
           "type": [
@@ -778,6 +794,7 @@
             "lt1b",
             "1-2b",
             "2-4b",
+            "4-10b",
             null
           ],
           "description": "Edge size band from taxonomy edge.size_bands; null for reference records."

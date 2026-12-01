@@ -243,6 +243,17 @@ This model is released under the [FLUX Kommunity License v.1.0](LICENSE.md): non
 The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/text_encoder/LICENSE). The prompt upsampler is under [Apache-2.0](https://huggingface.co/black-forest-labs/flux-3-image-klein-pup).
 ```
 
+## Family `sentence-transformers-testing/stsb-bert-tiny-safetensors`
+
+- Representative repo: https://huggingface.co/sentence-transformers-testing/stsb-bert-tiny-safetensors (799,569 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
 - Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,530 downloads)
@@ -410,32 +421,30 @@ Hugging Face - 06/04/2026 via [Hugging Face](https://huggingface.co/nvidia/NVIDI
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `microsoft/trocr`
+## Family `nvidia/cosmos-reason2`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (308,552 downloads)
-- Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
-- HF license tags in family: (none), mit
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `fremycompany/biolord-2023`
-
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (407,554 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/nvidia/Cosmos-Reason2-2B (398,818 downloads)
+- Other repos: nvidia/Cosmos-Reason2-32B, nvidia/Cosmos-Reason2-8B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-My own contributions for this model are covered by the MIT license.
-However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
+This model is released under the  [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license). Additional Information: [Apache License 2.0](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md).
+
+For a custom license, please contact [cosmos-license@nvidia.com](mailto:cosmos-license@nvidia.com).
+
+Under the NVIDIA Open Model License, NVIDIA confirms:
+
+* Models are commercially usable.
+* You are free to create and distribute Derivative Models.
+* NVIDIA does not claim ownership to any outputs generated using the Models or Derivative Models.
+
+**Important Note**: If You bypass, disable, reduce the efficacy of, or circumvent any technical limitation, safety guardrail or associated safety guardrail hyperparameter, encryption, security, digital rights management, or authentication mechanism (collectively “Guardrail”) contained in the Model without a substantially similar Guardrail appropriate for your use case, your rights under this Agreement [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license) will automatically terminate.
 ```
 

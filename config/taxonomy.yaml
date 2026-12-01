@@ -1,6 +1,8 @@
 # Open-Weight Model Atlas: task taxonomy (machine-readable twin of
 # docs/project-knowledge/01_taxonomy.md). Signed off 2026-11-30 (v0.2.0); changes go
-# through the changelog in 01_taxonomy.md. v0.3.0 (2026-11-30): edge scope.
+# through the changelog in 01_taxonomy.md. v0.3.0 (2026-11-30): edge scope. v0.4.0 (2026-12-01):
+# edge redefined by hardware (16 GB / 4-core CPU, up to ~9B at 4-bit); video, audio and
+# multimodal understanding/generation sub-areas promoted to v1.
 #
 # Conventions
 #   scope:             v1 = in the first release; v1.1 = defined now, populated later;
@@ -17,7 +19,7 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.3.0
+version: 0.4.0
 status: signed_off
 
 # Edge scope (owner decision 2026-11-30, taxonomy v0.3.0). The atlas is an atlas of
@@ -27,13 +29,21 @@ status: signed_off
 # no matrix cells. They still enter the overall reference, so an edge model's score reads
 # as a percentage of the best open-weight model of any size.
 edge:
-  max_params: 4.0e+9
+  # v0.4.0 (2026-12-01): edge is defined by hardware, not by a parameter cut. A model is in
+  # the primary (edge) set if it runs on the 4-core / 16 GB CPU tier (fit_tiers): models up
+  # to full_ladder_max_params keep every quant variant; larger models up to max_params are
+  # kept only at the variants that fit a fit_tiers tier ("fits" at 4k context, see
+  # 02_schema.md min_mem_gb), and become reference ceilings when none fits.
+  max_params: 1.0e+10
+  full_ladder_max_params: 4.0e+9
+  fit_tiers: [cpu_4c_16g]
   # When params_total is unknown, it is ESTIMATED from the weight files' bytes (see
   # 02_schema.md); a record with neither is treated as reference (not benchmarked).
   size_bands:
     - {id: lt1b, max_params: 1.0e+9, name: "Tiny (< 1B)"}
     - {id: 1-2b, max_params: 2.0e+9, name: "Small (1-2B)"}
     - {id: 2-4b, max_params: 4.0e+9, name: "Edge (2-4B)"}
+    - {id: 4-10b, max_params: 1.0e+10, name: "Mid (4-10B, 16 GB-fit quants only)"}
 
 areas:
   - id: text
@@ -295,7 +305,7 @@ areas:
 
   - id: video
     name: Video
-    scope: v1.1
+    scope: v1
     sub_areas:
       - id: video.t2v
         name: Text-to-video
@@ -325,7 +335,7 @@ areas:
 
       - id: video.understanding
         name: Video understanding
-        scope: v1.1
+        scope: v1
         definition: Answering questions about video content.
         inclusion_rule: Models taking video (+ text) input and producing text.
         hf_pipeline_tags: [video-text-to-text]
@@ -338,11 +348,11 @@ areas:
 
   - id: multimodal
     name: Multimodal generalists
-    scope: v1.1
+    scope: v1
     sub_areas:
       - id: multimodal.generalist
         name: Any-to-any generalists
-        scope: v1.1
+        scope: v1
         definition: Single models covering several input and output modalities.
         inclusion_rule: Models tagged any-to-any, or whose card documents at least two non-text output or input modalities.
         hf_pipeline_tags: [any-to-any]
@@ -383,11 +393,11 @@ areas:
 
   - id: audio
     name: Audio (non-speech)
-    scope: v1.1
+    scope: v1
     sub_areas:
       - id: audio.music_gen
         name: Music generation
-        scope: v1.1
+        scope: v1
         definition: Generating music or general audio from text.
         inclusion_rule: Models tagged text-to-audio that generate music.
         hf_pipeline_tags: [text-to-audio]
@@ -399,7 +409,7 @@ areas:
 
       - id: audio.understanding
         name: Audio understanding
-        scope: v1.1
+        scope: v1
         definition: Answering questions about or classifying non-speech and mixed audio.
         inclusion_rule: Models tagged audio-text-to-text or audio-classification.
         hf_pipeline_tags: [audio-text-to-text, audio-classification]

@@ -48,7 +48,7 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 330
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       PYTHONUNBUFFERED: "1"
@@ -105,8 +105,9 @@ jobs:
           if [ "${GITHUB_REF_NAME}" = "main" ]; then git push origin HEAD; exit 0; fi
           # Someone (or another workflow) may have pushed meanwhile: replay this commit on top.
           # Generated outputs are owned by this workflow, so on conflict this run's files win.
+          # --autostash: build steps may leave other files modified (e.g. bench/results/calibration.csv).
           for i in 1 2 3; do
-            git pull --rebase -X theirs -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase --autostash -X theirs -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((i * 10))
           done
           exit 1

@@ -101,8 +101,30 @@ def test_size_band_edges():
     assert size_band(1e9) == "1-2b"
     assert size_band(2e9) == "1-2b"
     assert size_band(4e9) == "2-4b"
-    assert size_band(4.1e9) is None
+    assert size_band(4.1e9) == "4-10b"
+    assert size_band(9.2e9) == "4-10b"
+    assert size_band(1.1e10) is None
     assert size_band(None) is None
+
+
+def _rec(rid, fit):
+    return {"id": rid, "compute_fit": {"cpu_4c_16g": fit}, "role": "edge", "size_band": "4-10b", "notes": None}
+
+
+def test_prune_mid_band_keeps_only_fitting_variants():
+    from pipeline.classify import prune_mid_band
+    recs = [_rec("other::bf16", "fits"), _rec("m::bf16", "no"), _rec("m::gguf-q8", "tight"), _rec("m::gguf-q4", "fits")]
+    prune_mid_band(recs, 1, ["cpu_4c_16g"], "note")
+    assert [r["id"] for r in recs] == ["other::bf16", "m::bf16", "m::gguf-q4"]
+    assert recs[1]["role"] == "edge" and recs[1]["notes"] == "note"
+
+
+def test_prune_mid_band_demotes_when_nothing_fits():
+    from pipeline.classify import prune_mid_band
+    recs = [_rec("m::bf16", "no"), _rec("m::gguf-q8", "tight")]
+    prune_mid_band(recs, 0, ["cpu_4c_16g"], "note")
+    assert [r["id"] for r in recs] == ["m::bf16"]
+    assert recs[0]["role"] == "reference" and recs[0]["size_band"] is None
 
 
 def test_taxonomy_doc_matches_yaml():

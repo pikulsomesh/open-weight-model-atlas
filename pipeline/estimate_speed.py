@@ -195,7 +195,7 @@ def measured_entries(rows: list[dict]) -> dict:
             "hardware": f"{r['cpu_model']}, {r['cores_logical']} threads, {r['ram_gb']} GB"
                         + (f", {r['accelerator']}" if r.get("accelerator") not in ("", "none") else ""),
             "std": float(r["value_std"] or 0), "n_repeats": int(r["n_repeats"] or 0),
-            "_source": {"kind": "bench", "title": f"bench-cpu run {r['run_id']} ({r['_file']})",
+            "_source": {"kind": "bench_run", "title": f"bench-cpu run {r['run_id']} ({r['_file']})",
                         "url": f"https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/{r['run_id']}"
                                if r["run_id"].isdigit() else "", "accessed": r["date_utc"][:10]},
         }
