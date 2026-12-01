@@ -120,6 +120,8 @@ Each LLM/ASR job compiles `bench/tools/stream_triad.c` (STREAM-style triad, pthr
 
 `pipeline/estimate_speed.py` fits, per backend, `efficiency = tok_s × file_bytes / (triad_bw × 1e9)` over all MEASURED `tg128` rows (median; leave-one-out MAPE reported), writes `bench/calibration/backend_efficiency.json` and `calibration_points.csv`, and estimates `gen_tok_s = tier_bandwidth × efficiency / weight_bytes` for unmeasured tiers. Estimates are tagged ESTIMATED; prompt processing is never estimated from bandwidth.
 
+**Fit used (v0.2.2, 2026-12-01):** one efficiency per (backend, machine, quant family), where the families are 16-bit (BF16/F16), k-quant (Q2_K to Q8_0, IQ3/IQ4) and low-bit (IQ1/IQ2, ternary). A single efficiency per backend gave a leave-one-model-out MAPE of 108% on 301 llama.cpp points. The arm64 triad (≈111 GB/s) overstates what 4 threads achieve during decoding, and 16-bit and low-bit weights are compute-bound on these CPUs. The per-family fit gives a MAPE of 31.3% and a median absolute error of 18.9%. That is the same order as the 17–27% spread between x64 hosts, so estimates carry about ±20–30%. `cpu_4c_16g` uses the measured x64 triad median, 36.2 GB/s (93 jobs).
+
 Known biases (reported in the paper): GGUF file size overstates bytes read per token for models with large untied input embeddings (only one embedding row is read per token); tier bandwidths for Apple/GPU tiers are vendor peaks, while the triad measures achievable bandwidth on CPUs, so efficiency on those tiers is borrowed until community data arrives.
 
 ## 6. Output format
@@ -147,3 +149,4 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 - 2026-11-30 · v0.1.0 · First draft with harness, workflow and verified runner specs.
 - 2026-11-30 · v0.2.0 · Full v1 modality set: rerankers, VLMs, classic vision, text-to-image added.
 - 2026-12-01 · v0.2.1 · Variance: x64 runner pool mixes CPU SKUs, `replicas=` option, Metal-in-VM caveat; catalog waves (`areas=`, `offset=`, `min_b=`, `max_b=`). faster-whisper decodes audio with soundfile (PyAV <15 no longer has wheels on PyPI), `asr_backends=` filter. Breadth pass: `breadth=1`, `batch=N`, FP32 size guard.
+- 2026-12-01 · v0.2.2 · Calibration per machine and quant family; measured x64 triad bandwidth in `config/compute_tiers.yaml`.
