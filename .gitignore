@@ -20,3 +20,17 @@ cache/
 .DS_Store
 .idea/
 .vscode/
+
+# Paper build outputs (regenerate with paper/figures.py and latexmk)
+paper/generated/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.pdf
+paper/icml2027.*
+paper/algorithm*.sty
+paper/fancyhdr.sty
