@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -70,9 +71,23 @@ jobs:
             git fetch -q origin "$REF" && git show FETCH_HEAD:bench/catalog.json > bench/catalog.json || { echo "::error::no bench/catalog.json on $REF"; exit 1; }
           fi
           [ -f bench/catalog.json ] && echo "catalog: $(python3 -c 'import json,sys; d=json.load(open("bench/catalog.json")); print(len(d["models"] if isinstance(d,dict) else d))') models" || echo "no catalog; curated list only"
+      - name: Jobs already done in an earlier run (skip_run=<run_id>)
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(printf '%s' "$COMMIT_MSG" | grep -o 'skip_run=[0-9]*' | head -1 | cut -d= -f2 || true)
+          [ -z "$RID" ] && exit 0
+          for p in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/${{ github.repository }}/actions/runs/$RID/jobs?per_page=100&page=$p&filter=all" \
+              --jq '.jobs[] | select(.conclusion == "success") | .name' >> /tmp/done.txt || break
+          done
+          sed -E 's/^cat[0-9]+ //' /tmp/done.txt > bench/done_jobs.txt
+          echo "skip_run $RID: $(wc -l < bench/done_jobs.txt) successful jobs"
       - id: m
         env:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
+          SKIP_JOBS_FILE: bench/done_jobs.txt
         run: |
           python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
             --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image' }}" \
