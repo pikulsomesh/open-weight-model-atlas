@@ -7,6 +7,7 @@ set -uo pipefail
 VARIANTS=${VARIANTS:-original}; RECORD_IDS=${RECORD_IDS:-}; OPTS=${OPTS:-'{}'}; LIMIT=${LIMIT:-0}
 SLUG=${SLUG:-$(echo "$MODEL_ID" | tr '/.' '__')}; OUT=${OUT:-out}; DATA=${DATA:-qdata}
 mkdir -p "$OUT"
+[ "$TASK" = tts ] && APT="${APT:-} ffmpeg"
 if [ -n "${APT:-}" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq $APT >/dev/null; fi
 python -m pip install -q --upgrade pip
 python -m pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu

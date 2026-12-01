@@ -19,7 +19,26 @@ from quality.common import Result, bootstrap_ci, env_versions, load_manifest, me
 from quality.textnorm import corpus_wer, word_errors
 
 JUDGE = "openai/whisper-large-v3-turbo"
-UTMOS = ("tarepan/SpeechMOS:v1.2.0", "utmos22_strong")
+UTMOS = ("tarepan/SpeechMOS", "v1.2.0", "utmos22_strong")
+
+
+def load_utmos():
+    """torch.hub's GitHub-API path is rate limited (60 requests/hour per runner IP), so fetch
+    the tagged source archive directly and load it as a local hub repo."""
+    import tarfile
+    import urllib.request
+
+    import torch
+
+    root = Path.home() / ".cache" / "speechmos"
+    src = root / f"SpeechMOS-{UTMOS[1].lstrip('v')}"
+    if not (src / "hubconf.py").exists():
+        root.mkdir(parents=True, exist_ok=True)
+        tgz = root / "src.tar.gz"
+        urllib.request.urlretrieve(f"https://github.com/{UTMOS[0]}/archive/refs/tags/{UTMOS[1]}.tar.gz", tgz)
+        with tarfile.open(tgz) as tf:
+            tf.extractall(root, filter="data")
+    return torch.hub.load(str(src), UTMOS[2], source="local", trust_repo=True)
 CANON_WER = "librispeech_tc_sentences;n={n};seed={seed};judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
 CANON_MOS = "librispeech_tc_sentences;n={n};seed={seed};utmos22_strong;16k"
 
@@ -267,7 +286,7 @@ def main() -> int:
     gc.collect()
 
     # 3) UTMOS
-    pred = torch.hub.load(UTMOS[0], UTMOS[1], trust_repo=True)
+    pred = load_utmos()
     mos = []
     for it in items:
         w = audio[it["id"]]

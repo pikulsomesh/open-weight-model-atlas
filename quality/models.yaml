@@ -25,13 +25,13 @@ handlers:
   qwen_asr: {pip: [qwen-asr], stay_online: true}
   crossencoder: {pip: [sentence-transformers, einops]}
   qwen3_reranker: {pip: [transformers, accelerate]}
-  mxbai_v2: {pip: [mxbai-rerank], stay_online: true}
+  mxbai_v2: {pip: [mxbai-rerank, 'transformers<5'], stay_online: true}
   bge_llm: {pip: [transformers, accelerate]}
   jina_listwise: {pip: [transformers, einops], stay_online: true}
   human: {pip: []}
   kokoro: {pip: [kokoro, "misaki[en]"], apt: [espeak-ng], stay_online: true}
   speecht5: {pip: [sentencepiece, speechbrain], prefetch: [microsoft/speecht5_hifigan, speechbrain/spkrec-xvect-voxceleb], stay_online: true}
-  kitten: {pip: ["kittentts @ git+https://github.com/KittenML/KittenTTS.git"], apt: [espeak-ng], stay_online: true}
+  kitten: {pip: [kittentts], apt: [espeak-ng], stay_online: true}
   parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git"], stay_online: true}
   f5tts: {pip: [f5-tts], prefetch: [charactr/vocos-mel-24khz], stay_online: true}
   xtts: {pip: [coqui-tts], stay_online: true}
@@ -52,7 +52,7 @@ handlers:
 # extra pip packages every job of a task needs
 task_pip:
   asr: [whisper-normalizer]
-  tts: [transformers, accelerate, librosa, whisper-normalizer]
+  tts: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
   rerank: []
   seg: [pycocotools]
   t2i: []
@@ -68,6 +68,7 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: cl-nagoya/ruri-v3-reranker-310m, reason: Japanese-only reranker; English suite does not apply}
     - {model_id: Qwen/Qwen3-VL-Reranker-2B, reason: multimodal reranker without a stable text-only CPU API yet; v1.1}
   speech.tts:
+    - {model_id: ai4bharat/indic-parler-tts, reason: gated repo (access not granted to the project token)}
     - {model_id: microsoft/VibeVoice-1.5B, reason: inference code withdrawn by the publisher}
     - {model_id: kyutai/tts-1.6b-en_fr, reason: streaming moshi runtime; no batch CPU API in v1}
     - {model_id: k2-fsa/OmniVoice, reason: no documented Python inference API found; v1.1}
@@ -146,7 +147,6 @@ tts:
   - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, handler: kokoro, record_id: 'hexgrad/Kokoro-82M::original', opts: {"voice": "af_heart"}}
   - {id: speecht5-tts, model_id: microsoft/speecht5_tts, handler: speecht5, record_id: 'microsoft/speecht5_tts::original'}
   - {id: kitten-tts-nano-0-8-fp32, model_id: KittenML/kitten-tts-nano-0.8-fp32, handler: kitten, record_id: 'KittenML/kitten-tts-nano-0.8-fp32::original'}
-  - {id: indic-parler-tts, model_id: ai4bharat/indic-parler-tts, handler: parler, record_id: 'ai4bharat/indic-parler-tts::f32'}
   - {id: f5-tts, model_id: SWivid/F5-TTS, handler: f5tts, record_id: 'SWivid/F5-TTS::original'}
   - {id: xtts-v2, model_id: coqui/XTTS-v2, handler: xtts, record_id: 'coqui/XTTS-v2::original'}
   - {id: qwen3-tts-12hz-0-6b-customvoice, model_id: Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice, handler: qwen3_tts, record_id: 'Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice::bf16', opts: {"mode": "custom_voice", "speaker": "Ryan"}}
