@@ -19,7 +19,8 @@ CATALOG = Path(__file__).resolve().parent / "catalog.yaml"
 # Sub-areas that are views or input properties, not tasks a prompt asks for.
 # text.small_edge is a size-bounded view of text.chat; text.long_context is decided
 # from the input length, not by the router model.
-NOT_ROUTABLE = {"text.small_edge", "text.long_context"}
+# multimodal.generalist is a kind of model, not a kind of request.
+NOT_ROUTABLE = {"text.small_edge", "text.long_context", "multimodal.generalist"}
 
 
 @dataclass
