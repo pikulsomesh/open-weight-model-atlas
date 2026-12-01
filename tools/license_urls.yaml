@@ -20,3 +20,4 @@ urls:
   tencent_hunyuan_community: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/resolve/main/LICENSE.txt
   bigscience_bloom_rail_1.0: https://huggingface.co/spaces/bigscience/license/raw/main/license.md
   qwen2.5_72b_license: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/LICENSE
+  hai_def_terms: https://developers.google.com/health-ai-developer-foundations/terms
