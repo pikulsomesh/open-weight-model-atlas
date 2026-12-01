@@ -1,6 +1,6 @@
 # 04 · Compute tiers
 
-**Status:** v0.3.0 (edge rows added 2026-11-30 after the owner's edge-scope decision; v0.2.0 signed off 2026-11-30). The definitions are frozen, and later changes go through the changelog below. Hardware numbers marked UNVERIFIED or TO_MEASURE still need a source or a run. Machine-readable twin: [`config/compute_tiers.yaml`](../../config/compute_tiers.yaml).
+**Status:** v0.3.1 (`cpu_4c_16g` defines the edge set, 2026-12-01; edge rows added 2026-11-30 after the owner's edge-scope decision; v0.2.0 signed off 2026-11-30). The definitions are frozen, and later changes go through the changelog below. Hardware numbers marked UNVERIFIED or TO_MEASURE still need a source or a run. Machine-readable twin: [`config/compute_tiers.yaml`](../../config/compute_tiers.yaml).
 
 ## The matrix these tiers feed
 
@@ -103,3 +103,4 @@ gen_tok_s ≈ bandwidth_gbps × efficiency[backend] / (params_active × bits_per
 - 2026-11-30 · v0.2.1 · Phase 5: GitHub runner specs verified against GitHub docs (accessed 2026-11-30); added reference machine `gh_ubuntu_arm64_4c` as a second `cpu_4c_16g` data point; speech/embedding run recipes added. Benchmark flags live in `06_speed_protocol.md`.
 - 2026-11-30 · v0.2.0 · Owner sign-off. Tiers are now the rows of a per-sub-area compute × model matrix, with a cell rule (best feasible variant per tier). Added per-tier specs (cores, RAM, VRAM, unified memory), reference machines (incl. the maintainer's M2 Mac mini, which now represents `apple_16g`), and run recipes. Binary/ternary variants supported.
 - 2026-11-30 · v0.3.0 · Owner decision (edge atlas, models ≤ 4B): added `sbc_4g`, `sbc_8g`, `phone_8g`, `jetson_8g`, `cpu_4c_8g`, `apple_8g` and classes `sbc`, `mobile`, `jetson`; retired `cpu_16c_32g`, `apple_32g`, `apple_64g`, `gpu_24g`, `dc_80g`, `node_8x80g` (kept in the YAML and schema enum with `status: retired`). Vendor figures UNVERIFIED until re-read.
+- 2026-12-01 · v0.3.1 · Owner decision (taxonomy v0.4.0): `cpu_4c_16g` is the tier that defines the edge set (`edge.fit_tiers`). A 4–10B model is edge only through variants that are `fits` on it: min_mem_gb at 4k context ≤ 0.9 × usable memory, with usable = 16 GB minus the 4 GB CPU reserve (ASSUMPTION in `config/pipeline.yaml`), so ≤ 10.8 GB. No tier added or removed.

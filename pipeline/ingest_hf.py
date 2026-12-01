@@ -26,7 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
-from pipeline.common import KNOWLEDGE, RAW, Http, edge_cfg, load_config, log, sub_areas, today
+from pipeline.common import KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, log, sub_areas, today
 
 HF = "https://huggingface.co"
 
@@ -319,6 +319,17 @@ def main() -> int:
         for mid in benchmark_extras(cfg.get("benchmark_extras", {})):
             if mid not in picked and not excluded(mid):
                 picked[mid] = {"listing": {"id": mid}, "tags_from": ["evaluated_by_leaderboard"]}
+    # models the atlas's own evaluation workflows measured (data/measured/quality/*.csv), so
+    # every MEASURED row has a record to attach to even below the listing thresholds
+    qdir = ROOT / "data" / "measured" / "quality"
+    for f in sorted(qdir.glob("*.csv")) if qdir.exists() else []:
+        try:
+            ids = pd.read_csv(f, usecols=["source_model"])["source_model"].dropna().unique()
+        except (ValueError, pd.errors.EmptyDataError):
+            continue
+        for mid in ids:
+            if "/" in str(mid) and mid not in picked and not excluded(mid):
+                picked[mid] = {"listing": {"id": mid}, "tags_from": ["measured_by_atlas"]}
     for mid in dict.fromkeys(bases_of_quants):
         if mid not in picked and not excluded(mid):
             picked[mid] = {"listing": {"id": mid}, "tags_from": ["base_of_trending_quant"]}

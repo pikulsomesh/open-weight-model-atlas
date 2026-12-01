@@ -1,6 +1,6 @@
 # 02 · Record schema
 
-**Status:** v0.3.0 (edge scope, 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Machine-readable twin: [`config/atlas.schema.json`](../../config/atlas.schema.json) (JSON Schema draft 2020-12). A fictitious example lives in [`tests/fixtures/example_atlas.json`](../../tests/fixtures/example_atlas.json) and is validated by `make validate`.
+**Status:** v0.4.0 (edge by hardware, 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Machine-readable twin: [`config/atlas.schema.json`](../../config/atlas.schema.json) (JSON Schema draft 2020-12). A fictitious example lives in [`tests/fixtures/example_atlas.json`](../../tests/fixtures/example_atlas.json) and is validated by `make validate`.
 
 ## Unit of record
 
@@ -116,3 +116,4 @@ Build fails on: missing license tier; any norm score > 100; any speed entry with
 - 2026-11-30 · v0.2.0 · Owner sign-off. Added `cells[]` (compute × model matrix), `references[].frontier`, `norm_score.value_commercial`, `speed.machine_id`, `ternary`/`binary` quant methods, `native_low_bit`, `license_treatment_note`, `gated_access`.
 - 2026-11-30 · v0.3.0 · Edge scope: `role` (required) and `size_band` on records; `edge` added to `references[].frontier`; `torch_dynamic` quant method (PyTorch dynamic INT8 at load time, record id suffix `::torch-int8-dynamic`); edge compute tier ids added, large tiers retired but kept in the enum; `schema_version` 0.3.0.
 - 2026-11-30 · v0.3.0 (cont.) · `references[].reference_scope` (`open_sota` | `measured_edge`); benchmark rows whose `extra.record_id` names a variant (e.g. `::torch-int8-dynamic`) attach to that variant as its own score.
+- 2026-12-01 · v0.4.0 · Edge defined by hardware (taxonomy v0.4.0): `size_band` gains `4-10b`; `role: edge` now means "runs on the 4-core / 16 GB CPU tier" (≤ 4B with every variant, 4–10B with only the variants that fit; the original record of a 4–10B model stays as the model's root record even when it does not fit itself). `schema_version` 0.4.0. `extra.record_id` `<model_id>::original` on measured rows names the original-weights record. Records may now carry the promoted v1 sub-areas `video.understanding`, `multimodal.generalist`, `audio.music_gen`, `audio.understanding`.

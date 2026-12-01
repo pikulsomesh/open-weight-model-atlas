@@ -112,6 +112,7 @@ def main() -> int:
             rid = json.loads(b.get("extra") or "{}").get("record_id")
         except (TypeError, ValueError):
             rid = None
+        # "<model_id>::original" (or any id that is not a variant) = the original-weights record
         key = rid if rid in variant_ids else b["model_id"]
         sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
               "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],

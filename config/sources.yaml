@@ -25,29 +25,37 @@ hf_inventory:
     max_keep: 150               # originals kept per tag after filtering
     min_downloads: 1000         # last-30-day downloads (Hub "downloads" field)
     min_likes: 10
+  # v0.4.0 scope (2026-12-01): everything that runs on a 16 GB / 4-core CPU, as many
+  # models as the Hub offers above the thresholds. Caps are high on purpose; the Hub's
+  # 1000-per-call listing limit is worked around with parameter-range slices (extra_listings).
   per_tag:
-    text-generation: {max_keep: 200, min_likes: 25}   # edge scope: mostly reference ceilings; edge models come from tiny_text/small_text
-    image-text-to-text: {max_keep: 80, min_likes: 15}
-    text-to-image: {max_keep: 140, min_likes: 15}
-    image-to-image: {max_keep: 40, min_likes: 20}
-    feature-extraction: {max_keep: 120, min_likes: 15}
-    sentence-similarity: {max_keep: 120, min_likes: 15}
-    text-ranking: {max_keep: 60, min_likes: 5, min_downloads: 500}
+    text-generation: {max_keep: 300, min_likes: 25}   # top by downloads (mostly reference ceilings); edge text comes from the slices below
+    image-text-to-text: {max_keep: 150, min_likes: 10}
+    text-to-image: {max_keep: 200, min_likes: 10}
+    image-to-image: {max_keep: 60, min_likes: 10}
+    feature-extraction: {max_keep: 300, min_likes: 5, min_downloads: 500}
+    sentence-similarity: {max_keep: 300, min_likes: 5, min_downloads: 500}
+    text-ranking: {max_keep: 120, min_likes: 3, min_downloads: 200}
     text-classification: {allowlist_only: true}
-    image-classification: {max_keep: 120, min_likes: 5}
-    object-detection: {max_keep: 80, min_likes: 5}
-    zero-shot-object-detection: {max_keep: 20, min_likes: 10}
-    image-segmentation: {max_keep: 60, min_likes: 5}
-    mask-generation: {max_keep: 20, min_likes: 10}   # noisy; rerankers come from the allowlist
-    automatic-speech-recognition: {max_keep: 120, min_likes: 10}
-    text-to-speech: {max_keep: 90, min_likes: 10}
-    audio-to-audio: {max_keep: 30, min_likes: 10}
-    any-to-any: {max_keep: 40, min_likes: 15}
-    summarization: {max_keep: 30, min_likes: 20}
-    text2text-generation: {max_keep: 20, min_likes: 50}
-    visual-question-answering: {max_keep: 20, min_likes: 15}
-    image-to-text: {max_keep: 40, min_likes: 20}
-    document-question-answering: {max_keep: 20, min_likes: 10}
+    image-classification: {max_keep: 300, min_likes: 3, min_downloads: 500}
+    object-detection: {max_keep: 200, min_likes: 3, min_downloads: 500}
+    zero-shot-object-detection: {max_keep: 40, min_likes: 5}
+    image-segmentation: {max_keep: 150, min_likes: 3, min_downloads: 500}
+    mask-generation: {max_keep: 40, min_likes: 5}
+    automatic-speech-recognition: {max_keep: 300, min_likes: 5, min_downloads: 500}
+    text-to-speech: {max_keep: 200, min_likes: 5, min_downloads: 300}
+    audio-to-audio: {max_keep: 60, min_likes: 5}
+    any-to-any: {max_keep: 120, min_likes: 5, min_downloads: 200}
+    summarization: {max_keep: 80, min_likes: 10}
+    text2text-generation: {max_keep: 40, min_likes: 30}
+    visual-question-answering: {max_keep: 40, min_likes: 10}
+    image-to-text: {max_keep: 80, min_likes: 10}
+    document-question-answering: {max_keep: 40, min_likes: 5}
+    # promoted to v1 in taxonomy v0.4.0
+    video-text-to-text: {max_keep: 150, min_likes: 3, min_downloads: 100}
+    audio-text-to-text: {max_keep: 100, min_likes: 3, min_downloads: 100}
+    audio-classification: {max_keep: 250, min_likes: 3, min_downloads: 500}
+    text-to-audio: {max_keep: 120, min_likes: 5, min_downloads: 100}
   # Always included regardless of thresholds (known families, rerankers tagged
   # text-classification, natively low-bit models).
   allowlist:
@@ -81,19 +89,36 @@ hf_inventory:
   # Extra listings beyond "top by downloads per tag", so small and new models are not
   # crowded out: sub-1B text models (Hub num_parameters filter) and trending models.
   extra_listings:
-    - {name: tiny_text, pipeline_tag: text-generation, params: {num_parameters: "min:0,max:1B", sort: downloads},
-       max_list: 1000, max_keep: 250, min_downloads: 200, min_likes: 5}
-    - {name: small_text, pipeline_tag: text-generation, params: {num_parameters: "min:1B,max:4B", sort: downloads},
-       max_list: 1000, max_keep: 250, min_downloads: 500, min_likes: 10}
+    # text-generation by parameter range (each slice is its own <=1000 listing)
+    - {name: text_0_05b, pipeline_tag: text-generation, params: {num_parameters: "min:0,max:0.5B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 100, min_likes: 3}
+    - {name: text_05_1b, pipeline_tag: text-generation, params: {num_parameters: "min:0.5B,max:1B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 100, min_likes: 3}
+    - {name: text_1_2b, pipeline_tag: text-generation, params: {num_parameters: "min:1B,max:2B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 200, min_likes: 5}
+    - {name: text_2_4b, pipeline_tag: text-generation, params: {num_parameters: "min:2B,max:4B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 200, min_likes: 5}
+    - {name: text_4_7b, pipeline_tag: text-generation, params: {num_parameters: "min:4B,max:7B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 300, min_likes: 8}
+    - {name: text_7_10b, pipeline_tag: text-generation, params: {num_parameters: "min:7B,max:10B", sort: downloads},
+       max_list: 1000, max_keep: 500, min_downloads: 500, min_likes: 10}
     - {name: small_vlm, pipeline_tag: image-text-to-text, params: {num_parameters: "min:0,max:4B", sort: downloads},
-       max_list: 1000, max_keep: 120, min_downloads: 200, min_likes: 5}
+       max_list: 1000, max_keep: 250, min_downloads: 100, min_likes: 3}
+    - {name: mid_vlm, pipeline_tag: image-text-to-text, params: {num_parameters: "min:4B,max:10B", sort: downloads},
+       max_list: 1000, max_keep: 200, min_downloads: 200, min_likes: 5}
+    - {name: small_embeddings, pipeline_tag: feature-extraction, params: {num_parameters: "min:0,max:1B", sort: downloads},
+       max_list: 1000, max_keep: 200, min_downloads: 300, min_likes: 3}
+    - {name: small_asr, pipeline_tag: automatic-speech-recognition, params: {num_parameters: "min:0,max:2B", sort: downloads},
+       max_list: 1000, max_keep: 150, min_downloads: 300, min_likes: 3}
     - {name: trending_text, pipeline_tag: text-generation, params: {sort: trendingScore},
        max_list: 300, max_keep: 60, min_downloads: 100, min_likes: 10}
     - {name: trending_embeddings, pipeline_tag: feature-extraction, params: {sort: trendingScore},
        max_list: 200, max_keep: 30, min_downloads: 100, min_likes: 5}
   variants:
-    pipeline_tags: [text-generation, image-text-to-text]
-    max_models: 400              # edge originals (by downloads) whose quantized children are listed
+    pipeline_tags: [text-generation, image-text-to-text, video-text-to-text, audio-text-to-text, any-to-any]
+    # edge originals (by downloads) whose quantized children are listed. 4-10B models need a
+    # quantized variant that fits 16 GB to stay in the primary set, so this is generous.
+    max_models: 1400
     # GGUF publisher preference (full quant ladders); then most downloaded
     gguf_preferred_authors: [bartowski, unsloth, ggml-org, lmstudio-community, mradermacher]
     # Pinned to the repos in bench/models.yaml and retention/models.yaml so speed, retention
@@ -297,7 +322,18 @@ sources:
     matching: hf_id
     refresh: with each evaluation run
     feeds: []          # metric ids come from the rows; they must be primary metrics in taxonomy.yaml
-    canonical_settings: {}   # set per metric when the protocol is frozen (normalize uses canonical rows only)
+    # Frozen protocols (2026-12-01). Rows append the runtime precision (";fp32", ";bf16",
+    # ";int8dyn") and, for text-to-image, ";steps=..;cfg=.."; normalize accepts a row whose
+    # settings equal the string below or extend it with ";...". extra.record_id
+    # "<model_id>::original" means the original-weights record.
+    canonical_settings:
+      librispeech_clean_wer: "librispeech_test_clean;n=500;seed=0;greedy;whisper_en_norm"
+      tts_intel_wer: "librispeech_tc_sentences;n=100;seed=1;judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+      tts_utmos: "librispeech_tc_sentences;n=100;seed=1;utmos22_strong;16k"
+      rerank_ndcg10: "beir_scifact+nfcorpus;bm25s_top30;ndcg@10;maxlen512"
+      ade20k_miou: "ade20k_val;n=500;seed=0;single_scale;processor_default"
+      coco_box_miou: "coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask"
+      clipscore_parti: "partiprompts;n=32;seed=0;clipscore_vitl14"
     notes: >
       Long-format CSVs written by the evaluation workflows (one row per model x metric):
       source_model and match_hint = HF repo id, settings = exact protocol string,
