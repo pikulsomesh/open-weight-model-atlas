@@ -1,5 +1,5 @@
 {
- "run_at": "2026-11-30T22:59:34+00:00",
+ "run_at": "2026-12-01T00:41:04+00:00",
  "models_listed": 9145,
  "families_total": 6400,
  "families_chosen": 174,
@@ -12,7 +12,7 @@
   "image_generation": 15
  },
  "unique_license_texts": 29,
- "hub_calls": 640,
+ "hub_calls": 641,
  "token": true,
  "args": {
   "per_tag": 400,
