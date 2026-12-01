@@ -89,7 +89,7 @@ jobs:
   eval:
     needs: [plan, prepare]
     if: needs.plan.outputs.has_eval == 'true'
-    name: ${{ matrix.task }} ${{ matrix.id }}
+    name: ${{ matrix.task }} ${{ matrix.name }}
     runs-on: ubuntu-24.04
     timeout-minutes: ${{ matrix.timeout }}
     strategy:
@@ -116,7 +116,7 @@ jobs:
           OPTS: ${{ matrix.opts }}
           PIP: ${{ matrix.pip }}
           APT: ${{ matrix.apt }}
-          PREFETCH: ${{ matrix.prefetch }}
+          PREFETCH_LIST: ${{ matrix.prefetch }}
           STAY_ONLINE: ${{ matrix.stay_online }}
           SLUG: ${{ matrix.id }}
           LIMIT: ${{ needs.plan.outputs.limit }}
@@ -124,7 +124,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: 'quality-${{ matrix.task }}-${{ matrix.id }}'
+          name: 'quality-${{ matrix.task }}-${{ matrix.name }}'
           path: out/
           if-no-files-found: warn
           retention-days: 14

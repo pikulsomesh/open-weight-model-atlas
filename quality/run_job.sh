@@ -14,7 +14,7 @@ python -m pip install -q torch torchvision torchaudio --index-url https://downlo
 python -m pip install -q -r quality/requirements/base.txt
 # shellcheck disable=SC2086
 [ -n "${PIP:-}" ] && eval python -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu $PIP
-python -m pip freeze > "$OUT/pip_freeze_${TASK}_${SLUG}.txt"
+python -m pip freeze > "$OUT/pip_freeze_${TASK}_${SLUG%%|*}.txt"
 # Prefetch every repo the job needs (model + fixed judges), then go offline.
 case "$TASK" in
   tts) EXTRA_REPOS="openai/whisper-large-v3-turbo ${PREFETCH:-}" ;;
@@ -26,6 +26,7 @@ REPOS="$EXTRA_REPOS"; case "$MODEL_ID" in _*) ;; *) REPOS="$MODEL_ID $REPOS" ;; 
 if [ -n "${REPOS// /}" ] && python -m quality.prefetch $REPOS && [ "${STAY_ONLINE:-0}" != 1 ]; then
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 fi
+run_one() {
 J="$OUT/${TASK}_${SLUG}.json"
 case "$TASK" in
   asr)    python -m quality.run_asr --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
@@ -42,7 +43,7 @@ case "$TASK" in
   *) echo "unknown task $TASK"; exit 2 ;;
 esac
 rc=$?
-echo "exit code $rc"
+echo "exit code $rc ($MODEL_ID)"
 [ -f "$J" ] && python - "$J" <<'PY'
 import json, sys
 d = json.load(open(sys.argv[1]))
@@ -51,4 +52,20 @@ for r in d["rows"]:
 for e in d["errors"]:
     print("ERR", e["where"], e["error"][:300])
 PY
+}
+
+# A batched job carries '|'-separated per-model lists (quality/plan.py batch()).
+IFS='|' read -ra _IDS <<< "$SLUG"; IFS='|' read -ra _MIDS <<< "$MODEL_ID"; IFS='|' read -ra _HS <<< "$HANDLER"
+IFS='|' read -ra _VS <<< "$VARIANTS"; IFS='|' read -ra _RS <<< "$RECORD_IDS"; IFS='|' read -ra _OS <<< "$OPTS"
+IFS='|' read -ra _PS <<< "${PREFETCH_LIST:-}"
+for i in "${!_MIDS[@]}"; do
+  SLUG=${_IDS[$i]}; MODEL_ID=${_MIDS[$i]}; HANDLER=${_HS[$i]}; VARIANTS=${_VS[$i]:-original}
+  RECORD_IDS=${_RS[$i]:-}; OPTS=${_OS[$i]:-'{}'}; PREFETCH=${_PS[$i]:-}
+  unset HF_HUB_OFFLINE TRANSFORMERS_OFFLINE
+  echo "::group::$TASK $MODEL_ID"
+  run_one
+  echo "::endgroup::"
+  # free the HF cache between models so a batch fits the 14 GB disk
+  [ "${#_MIDS[@]}" -gt 1 ] && rm -rf ~/.cache/huggingface/hub/models--* 2>/dev/null
+done
 exit 0

@@ -1,7 +1,8 @@
 """Text-to-image quality: CLIPScore on 32 fixed PartiPrompts (prepare.py t2i).
 
-Generation: diffusers AutoPipelineForText2Image, fp32 CPU, the model's native resolution,
-DPM-Solver++ (multistep) 20 steps, guidance 7.5, one image per prompt with a fixed per-prompt
+Generation: diffusers AutoPipelineForText2Image, fp32 CPU, the model's native resolution capped at
+768 px (SDXL-class models run at 768 to fit the 6-hour job limit on 4 vCPU),
+DPM-Solver++ (multistep) 15 steps, guidance 7.5, one image per prompt with a fixed per-prompt
 seed. Distilled few-step models use their model-card settings (models.yaml opts). The
 pipeline's own safety checker stays as shipped; flagged images are counted.
 Score: CLIPScore = 100 * max(cos(image, text), 0) with openai/clip-vit-large-patch14
@@ -31,7 +32,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--keep-images", default="")
     a = ap.parse_args()
-    opts = {"steps": 20, "guidance": 7.5, "scheduler": "dpmpp", "size": None} | json.loads(a.opts)
+    opts = {"steps": 15, "guidance": 7.5, "scheduler": "dpmpp", "size": None, "max_size": 768} | json.loads(a.opts)
     man = load_manifest(Path(a.data) / "t2i")
     items = man["items"][: a.limit or None]
     res = Result(a.out, "t2i", a.model_id)
@@ -48,7 +49,7 @@ def main() -> int:
         if opts["scheduler"] == "dpmpp" and "unet" in pipe.components:  # flow-matching pipelines keep their own
             pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
         den = pipe.unet if hasattr(pipe, "unet") and pipe.unet is not None else pipe.transformer
-        size = opts["size"] or den.config.sample_size * pipe.vae_scale_factor
+        size = opts["size"] or min(opts["max_size"], den.config.sample_size * pipe.vae_scale_factor)
         res.data["gen"] = {**opts, "size": size, "pipeline": pipe.__class__.__name__}
         load_s = time.time() - t0
         for k, it in enumerate(items):

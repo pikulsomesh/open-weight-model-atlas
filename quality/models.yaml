@@ -11,6 +11,8 @@ version: 0.1.0
 
 defaults:
   runs_on: ubuntu-24.04          # 4 vCPU / 16 GB / 14 GB SSD, x64
+  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, t2i: 1}   # models per job (same environment only)
+  max_timeout: 350
   max_parallel: 6                # per run, of the account's 20 concurrent jobs; leaves room for bench-cpu
   timeout_minutes: {asr: 240, rerank: 240, tts: 300, seg: 180, t2i: 345}
 
@@ -78,7 +80,7 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: "mattmdjaga/segformer_b2_clothes, jonathandinu/face-parsing", reason: domain-specific parsing labels}
     - {model_id: "facebook/mask2former-swin-tiny-coco-instance, facebook/mask2former-swin-large-mapillary-vistas-panoptic", reason: instance/panoptic label sets other than ADE20K; v1.1 (COCO mask AP)}
     - {model_id: CIDAS/clipseg-rd64-refined, reason: text-prompted; no comparable box-prompt or ADE protocol}
-    - {model_id: facebook/sam3.1, reason: same tracker head as sam3; added once sam3 runs}
+    - {model_id: "facebook/sam3, facebook/sam3.1", reason: gated repos (access not granted to the project token)}
 
 asr:
   - {id: whisper-tiny, model_id: openai/whisper-tiny, handler: hf_whisper, record_id: 'openai/whisper-tiny::f32', int8_record_id: 'openai/whisper-tiny::torch-int8-dynamic'}
@@ -175,7 +177,6 @@ seg:
   - {id: sam2-1-hiera-tiny, model_id: facebook/sam2.1-hiera-tiny, handler: sam2, record_id: 'facebook/sam2.1-hiera-tiny::f32', int8_record_id: 'facebook/sam2.1-hiera-tiny::torch-int8-dynamic'}
   - {id: sam2-1-hiera-small, model_id: facebook/sam2.1-hiera-small, handler: sam2, record_id: 'facebook/sam2.1-hiera-small::f32', int8_record_id: 'facebook/sam2.1-hiera-small::torch-int8-dynamic'}
   - {id: sam2-1-hiera-large, model_id: facebook/sam2.1-hiera-large, handler: sam2, record_id: 'facebook/sam2.1-hiera-large::f32', int8_record_id: 'facebook/sam2.1-hiera-large::torch-int8-dynamic'}
-  - {id: sam3, model_id: facebook/sam3, handler: sam3_tracker, record_id: 'facebook/sam3::f32'}
   # --- added beyond the catalog
   - {id: segformer-b1-finetuned-ade-512-512, model_id: nvidia/segformer-b1-finetuned-ade-512-512, handler: semantic, record_id: ''}
   - {id: segformer-b4-finetuned-ade-512-512, model_id: nvidia/segformer-b4-finetuned-ade-512-512, handler: semantic, record_id: ''}

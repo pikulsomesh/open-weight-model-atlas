@@ -62,13 +62,13 @@ The settings string of a row is its canonical string (below) plus `;<precision>`
 Semantic and promptable segmenters do different jobs, so each gets the benchmark it was built for. Taxonomy weights are 0.5 each, and coverage 0.5 is enough for a score, so a model with one of the two is still scored.
 
 - **`ade20k_miou`**, for models trained on ADE20K-150: 500 validation images (seed 0) of [ADEChallengeData2016](http://sceneparsing.csail.mit.edu/), single scale, the model processor's default resize, logits resized to the original size. mIoU over the 150 classes, with label 0 ("other") ignored and intersections and unions summed over images. Canonical: `ade20k_val;n=500;seed=0;single_scale;processor_default`. This is lower than the multi-scale, sliding-window numbers in papers. It is comparable across the models measured here, but not with paper numbers.
-- **`coco_box_miou`**, for promptable models (SAM, SAM 2.1, SAM 3): 500 non-crowd COCO val2017 instances of at least 32×32 px (seed 0; annotations CC BY 4.0). The ground-truth box is the prompt, the output is a single mask, and the metric is mean mask IoU against the ground-truth polygon mask. Canonical: `coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask`.
-- **Not scored in v1:** background-removal and salient-object models (they need a matting benchmark), clothes and face parsers, COCO instance and Mapillary panoptic heads, and text-prompted CLIPSeg.
+- **`coco_box_miou`**, for promptable models (SAM, SAM-HQ, SlimSAM, SAM 2 and 2.1): 500 non-crowd COCO val2017 instances of at least 32×32 px (seed 0; annotations CC BY 4.0). The ground-truth box is the prompt, the output is a single mask, and the metric is mean mask IoU against the ground-truth polygon mask. Canonical: `coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask`.
+- **Not scored in v1:** SAM 3 (gated repository), background-removal and salient-object models (they need a matting benchmark), clothes and face parsers, COCO instance and Mapillary panoptic heads, and text-prompted CLIPSeg.
 
 ### 3.5 Text-to-image: `clipscore_parti` (higher is better)
 
 - **Prompts:** 32 PartiPrompts ([P2](https://github.com/google-research/parti), Apache-2.0) of at least 5 words, stratified over the 12 categories by round robin (seed 0). Each prompt has a fixed generator seed.
-- **Generation:** `diffusers` `AutoPipelineForText2Image`, fp32 CPU, the model's native resolution (512 px for SD 1.x, 1024 px for SDXL), DPM-Solver++ multistep, 20 steps, guidance 7.5. Distilled few-step models use their model-card settings (sdxl-turbo: 4 steps, guidance 0, 512 px), which are recorded in the settings string. The safety checker stays as shipped, and flagged images are counted in `extra`.
+- **Generation:** `diffusers` `AutoPipelineForText2Image`, fp32 CPU, the model's native resolution capped at 768 px (512 px for SD 1.x; SDXL-class models run at 768 px, below their 1024 px native size, because 1024 px at fp32 on 4 vCPU takes about 15 minutes per image and would not fit the 6-hour job limit), DPM-Solver++ multistep, 15 steps, guidance 7.5. Distilled few-step models use their model-card settings (sdxl-turbo: 4 steps, guidance 0, 512 px), which are recorded in the settings string. The safety checker stays as shipped, and flagged images are counted in `extra`.
 - **Metric:** CLIPScore = 100 × max(cos(image, text), 0) with `openai/clip-vit-large-patch14` (the torchmetrics convention), mean over prompts.
 - **Canonical:** `partiprompts;n=32;seed=0;clipscore_vitl14`
 - **Caveat:** CLIPScore measures prompt alignment, not aesthetics, and saturates for strong models. With n = 32 the confidence intervals are wide; read differences smaller than the interval as ties.
@@ -107,3 +107,4 @@ TASK=asr MODEL_ID=openai/whisper-tiny HANDLER=hf_whisper bash quality/run_job.sh
 ## Changelog
 
 - 0.1.0 (2026-11-30): first draft. Five sub-areas, seven metrics, INT8-dynamic variants.
+- 0.1.1 (2026-12-01): scope to 9B (fits 4 vCPU / 16 GB); catalog auto-expansion; several models per job for cheap tasks; T2I 15 steps and a 768 px cap after the smoke run measured ~4 min per 512 px image.

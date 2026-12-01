@@ -57,8 +57,41 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int) -> dict:
                 "apt": " ".join(h.get("apt", [])),
                 "timeout": int(m.get("timeout") or cfg["defaults"]["timeout_minutes"][t]),
             })
+    eval_jobs = batch(eval_jobs, cfg["defaults"].get("batch", {}), cfg["defaults"].get("max_timeout", 350))
     prep = sorted({j["kind"] for j in eval_jobs})
     return {"eval": eval_jobs, "prep": prep}
+
+
+LIST_KEYS = ("id", "model_id", "handler", "variants", "record_ids", "opts", "prefetch")
+
+
+def batch(jobs: list[dict], sizes: dict, max_timeout: int) -> list[dict]:
+    """Pack consecutive models with identical environments (task, data kind, pip, apt, online mode)
+    into one job, up to sizes[task] models: saves the per-job setup (~5 min) and runner slots.
+    Per-model fields become '|'-joined lists that run_job.sh iterates over."""
+    out, groups = [], {}
+    for j in jobs:
+        k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"])
+        n = int(sizes.get(j["task"], 1))
+        g = groups.get(k)
+        if n <= 1 or g is None or len(g) >= n:
+            g = groups[k] = []
+            out.append(g)
+        g.append(j)
+    merged = []
+    for g in out:
+        if len(g) == 1:
+            merged.append(g[0])
+            continue
+        m = dict(g[0])
+        for key in LIST_KEYS:
+            m[key] = "|".join(str(x[key]) for x in g)
+        m["timeout"] = min(max_timeout, sum(x["timeout"] for x in g))
+        m["name"] = f"{g[0]['id']} +{len(g) - 1}"
+        merged.append(m)
+    for m in merged:
+        m.setdefault("name", m["id"])
+    return merged
 
 
 def main() -> int:
