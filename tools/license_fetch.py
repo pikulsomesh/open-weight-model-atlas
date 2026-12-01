@@ -167,8 +167,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--per-tag", type=int, default=400, help="models listed per pipeline tag")
     ap.add_argument("--per-area", type=int, default=15, help="guaranteed families per area")
-    ap.add_argument("--top", type=int, default=150, help="families selected overall")
-    ap.add_argument("--edge-max-params", type=float, default=4e9,
+    ap.add_argument("--top", type=int, default=250, help="families selected overall")
+    ap.add_argument("--edge-max-params", type=float, default=9.5e9,
                     help="only select families with at least one member at or below this size (0 = off)")
     ap.add_argument("--repos-per-family", type=int, default=4)
     args = ap.parse_args()
@@ -369,6 +369,7 @@ def main() -> int:
             "min_params": min(f["params"]) if f["params"] else None,
             "max_params": max(f["params"]) if f["params"] else None,
             "edge_member": bool(f["params"]) and min(f["params"]) <= 4e9,
+            "fits_16gb_member": bool(f["params"]) and min(f["params"]) <= 9.5e9,
             "areas": dict(f["areas"]), "pipeline_tags": dict(f["pipeline_tags"]),
             "root_repos": [m for m, _ in sorted(f["root_repos"].items(), key=lambda kv: -kv[1])][:15],
             "root_license_tags": dict(f["root_license_tags"]),

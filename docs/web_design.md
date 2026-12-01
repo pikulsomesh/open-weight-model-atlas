@@ -36,7 +36,11 @@ links and focus rings light blue, score scale stepped dark-to-red.
   legend, and a table view.
 - **Use-case verdicts**: glyph first (✓ allowed, ◐ conditional, ✗ prohibited, ? unclear).
 - **Feasibility**: "tight" fits get a dashed outline; "does not fit" is an en dash.
-- **Edge cutoff**: thin dashed line labelled "4B edge bound", once per chart.
+- **Edge cutoff**: thin dashed line(s), once per chart, from `edge` in config/taxonomy.yaml (via
+  site/data/meta.json); never hard-code it. When the edge set is defined by a fit tier
+  (`edge.fit_tiers`), `max_params` is a hard ceiling, not the definition: label it "16 GB ceiling"
+  and mark `full_ladder_max_params` as "all quant levels to N". Copy says "runs on a 4-core CPU with
+  16 GB of RAM (up to about 9B at 4-bit)", never "models up to 10B".
 
 ## Type and layout
 

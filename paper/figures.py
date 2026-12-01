@@ -150,8 +150,8 @@ def size_bucket(p):
     if not p:
         return "unknown"
     b = p / 1e9
-    # taxonomy v0.3.0 edge bands; >4B only appears through published scores
-    return "<1B" if b < 1 else "1-2B" if b <= 2 else "2-4B" if b <= 4 else ">4B"
+    # edge bands; >9B only appears through published scores
+    return "<1B" if b < 1 else "1-2B" if b <= 2 else "2-4B" if b <= 4 else "4-9B" if b <= 9 else ">9B"
 
 
 
@@ -232,9 +232,14 @@ def bootstrap_ci(xs, stat=statistics.median, iters=2000, seed=0):
     return bs[int(0.025 * iters)], bs[int(0.975 * iters) - 1]
 
 
-EDGE_MAX_PARAMS = 4e9      # signed-off small/edge threshold (01_taxonomy.md, decision 1)
-EDGE_TIERS = ("cpu_4c_16g", "apple_16g", "gpu_8g")
-SIZE_BUCKETS = ["<1B", "1-2B", "2-4B", ">4B"]
+# Edge = what runs on the host tier: a 4-core CPU with 16 GB RAM (owner, 2026-12-01). At 4 bits that is
+# up to ~9B parameters. Models <=4B get the full quantization ladder; 4-9B models the quants that fit;
+# anything larger enters only as a published-score reference ceiling.
+HOST_TIER = "cpu_4c_16g"
+EDGE_MAX_PARAMS = 9e9      # 16 GB / 4-core fit boundary at ~4 bits
+CORE_MAX_PARAMS = 4e9      # full quantization ladder below this
+EDGE_TIERS = (HOST_TIER,)
+SIZE_BUCKETS = ["<1B", "1-2B", "2-4B", "4-9B", ">9B"]
 
 
 # --------------------------------------------------------------------------- analyses (data + numbers)
@@ -291,17 +296,28 @@ def reach_data(atlas, subs, tier_ids, nums, mode="all"):
 
 
 def edge_data(atlas, subs, nums):
-    """Best <=1B / <=4B / <=4B A/B model per scored sub-area, as % of the open frontier."""
+    """Best <=1B / <=4B / <=9B / <=9B A/B model per scored sub-area that runs on the host tier,
+    as % of the open frontier. Also coverage counts split by evidence level."""
     recs = atlas["records"]
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of") and not s.get("benchmark_gap")
           and s["id"] != "text.small_edge"]
     edge_models = {r["model_id"] for r in recs if r.get("params_total") and r["params_total"] <= EDGE_MAX_PARAMS}
-    nums.set("edge.models", len(edge_models), "{:,}")
-    nums.set("edge.models.sub1b", len({r["model_id"] for r in recs
-                                       if r.get("params_total") and r["params_total"] <= 1e9}), "{:,}")
-    measured = {r["model_id"] for r in recs if r["model_id"] in edge_models and any(
-        (e or {}).get("evidence_level") == "MEASURED" for e in (r.get("speed") or {}).values())}
-    nums.set("edge.models.measured", len(measured), "{:,}")
+    def ids(pred):
+        return {r["model_id"] for r in recs if r["model_id"] in edge_models and pred(r)}
+    nums.set("edge.models", len(edge_models), "{:,}")                       # cataloged
+    nums.set("edge.models.core", len(ids(lambda r: r["params_total"] <= CORE_MAX_PARAMS)), "{:,}")
+    nums.set("edge.models.mid", len(ids(lambda r: r["params_total"] > CORE_MAX_PARAMS)), "{:,}")
+    nums.set("edge.models.sub1b", len(ids(lambda r: r["params_total"] <= 1e9)), "{:,}")
+    nums.set("edge.models.fit", len(ids(lambda r: (r.get("compute_fit") or {}).get(HOST_TIER) in FEASIBLE)), "{:,}")
+    nums.set("edge.models.scored", len(ids(lambda r: any(
+        (v or {}).get("evidence_level") in ("MEASURED", "PUBLISHED") and (v or {}).get("value") is not None
+        for v in (r.get("norm_score") or {}).values()))), "{:,}")
+    nums.set("edge.models.measured", len(ids(lambda r: any(
+        (e or {}).get("evidence_level") == "MEASURED" for e in (r.get("speed") or {}).values()))), "{:,}")
+    nums.set("edge.models.measuredq", len(ids(lambda r: isinstance(r.get("quality_retained_pct"), dict)
+                                              and r["quality_retained_pct"].get("evidence_level") == "MEASURED")),
+             "{:,}")
+    nums.set("edge.variants", sum(1 for r in recs if r["model_id"] in edge_models), "{:,}")
 
     def best(sid, cap, ab=False):
         vals = []
@@ -316,13 +332,14 @@ def edge_data(atlas, subs, nums):
                 vals.append(ns["value"])
         return max(vals) if vals else None
 
-    rows = [(s, best(s["id"], 1e9), best(s["id"], EDGE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS, ab=True))
-            for s in v1]
-    for s, b1, b4, _ in rows:
+    rows = [(s, best(s["id"], 1e9), best(s["id"], CORE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS),
+             best(s["id"], EDGE_MAX_PARAMS, ab=True)) for s in v1]
+    for s, b1, b4, b9, _ in rows:
         k = s["id"].replace(".", "")
+        nums.set(f"edge.best9b.{k}", b9)
         nums.set(f"edge.best4b.{k}", b4)
         nums.set(f"edge.best1b.{k}", b1)
-    for idx, name in ((1, "best1b"), (2, "best4b"), (3, "best4bab")):
+    for idx, name in ((1, "best1b"), (2, "best4b"), (3, "best9b"), (4, "best9bab")):
         vals = [r[idx] for r in rows if r[idx] is not None]
         if vals:
             nums.set(f"edge.{name}.median", statistics.median(vals))
@@ -481,29 +498,30 @@ def draw_sizes(ax, st, seen):
         ax.hist(xs, bins=bins, histtype="stepfilled", alpha=0.20, color=st.AREA_COLOR[area], zorder=2)
         ax.hist(xs, bins=bins, histtype="step", linewidth=1.4, color=st.AREA_COLOR[area], ls=st.AREA_LS[area], zorder=3,
                 label=st.AREA_LABEL[area])
-    st.cutoff(ax, EDGE_MAX_PARAMS, "4B")
+    ax.axvline(CORE_MAX_PARAMS, color=st.GREY, linewidth=0.8, linestyle=(0, (1, 1.5)), zorder=1)
+    st.cutoff(ax, EDGE_MAX_PARAMS, "9B")
     ax.set_xscale("log")
     ax.set_xticks([1e7, 1e9, 1e11], ["10M", "1B", "100B"])
     ax.set_xlabel("Parameters (log scale)")
     ax.set_ylabel("Models")
-    ax.text(0.99, 0.99, "references", transform=ax.transAxes, ha="right", va="top", fontsize=8, color=st.GREY)
-    ax.text(0.02, 0.99, "edge set", transform=ax.transAxes, ha="left", va="top", fontsize=8, color=st.GREY)
 
 
 def draw_edge(ax, st, rows):
-    if not any(r[2] is not None for r in rows):
-        return empty_panel(ax, "Best edge model vs. frontier", "needs scores for models <= 4B")
+    if not any(r[3] is not None for r in rows):
+        return empty_panel(ax, "Best edge model vs. frontier", "needs scores for models that fit 16 GB")
     cb = st.palette()
-    for i, (s, b1, b4, b4ab) in enumerate(rows):
-        xs = [v for v in (b1, b4, b4ab) if v is not None]
+    for i, (s, b1, b4, b9, b9ab) in enumerate(rows):
+        xs = [v for v in (b1, b4, b9, b9ab) if v is not None]
         if xs:
-            ax.plot([min(xs), 100], [i, i], color="#e4e4e4", linewidth=1.2, zorder=1)
+            ax.plot([min(xs), 100], [i, i], color=st.GRAY_BG, linewidth=1.2, zorder=1)
         if b1 is not None:
-            ax.plot(b1, i, "o", ms=5, mfc="white", mec=cb[0], mew=1.2, zorder=3)
+            ax.plot(b1, i, "o", ms=5, mfc="white", mec=st.RED, mew=1.2, zorder=3)
         if b4 is not None:
-            ax.plot(b4, i, "o", ms=5.5, color=cb[0], zorder=4)
-        if b4ab is not None:
-            ax.plot(b4ab, i, "D", ms=4, color=cb[1], zorder=5)
+            ax.plot(b4, i, "o", ms=5.5, color=st.RED, zorder=4)
+        if b9 is not None:
+            ax.plot(b9, i, "s", ms=4.5, color=st.RED_DARK, zorder=5)
+        if b9ab is not None:
+            ax.plot(b9ab, i, "D", ms=4, mfc="none", mec=st.BLUE, mew=1.2, zorder=6)
     ax.axvline(100, color=st.GREY, linewidth=0.9)
     ax.set_yticks(range(len(rows)), [short_sub(r[0]["id"]) for r in rows])
     # area brackets: colour strip at the left edge so area identity is not text-colour alone
@@ -515,10 +533,11 @@ def draw_edge(ax, st, rows):
     ax.set_xlim(0, 103)
     ax.set_xlabel("% of best open model")
     import matplotlib.lines as ml
-    ax.legend(handles=[ml.Line2D([], [], marker="o", ls="", mfc="white", mec=cb[0], mew=1.2, label=r"$\leq$1B"),
-                       ml.Line2D([], [], marker="o", ls="", color=cb[0], label=r"$\leq$4B"),
-                       ml.Line2D([], [], marker="D", ls="", color=cb[1], label=r"$\leq$4B, A/B")],
-              loc="upper center", bbox_to_anchor=(0.5, -0.24), ncol=3, handletextpad=0.1, columnspacing=0.8)
+    ax.legend(handles=[ml.Line2D([], [], marker="o", ls="", mfc="white", mec=st.RED, mew=1.2, label=r"$\leq$1B"),
+                       ml.Line2D([], [], marker="o", ls="", color=st.RED, label=r"$\leq$4B"),
+                       ml.Line2D([], [], marker="s", ls="", color=st.RED_DARK, label=r"$\leq$9B"),
+                       ml.Line2D([], [], marker="D", ls="", mfc="none", mec=st.BLUE, mew=1.2, label="A/B")],
+              loc="upper center", bbox_to_anchor=(0.45, -0.2), ncol=4, handletextpad=0.05, columnspacing=0.6)
 
 
 def draw_license(ax, st, by):
@@ -715,8 +734,13 @@ def short_sub(sid):
     return SUB_SHORT.get(tail, tail.replace("_", " "))
 
 
-TIER_KIND = {"cpu": "CPU", "apple": "Mac", "gpu": "GPU", "dc": "DC", "node": "8x", "rpi5": "Pi 5",
+TIER_KIND = {"sbc": "SBC", "cpu": "CPU", "apple": "Mac", "gpu": "GPU", "dc": "DC", "node": "8x", "rpi5": "Pi 5",
              "phone": "Phone", "jetson": "Jetson", "laptop": "Laptop"}
+
+
+def tier_mem(t):
+    m = re.search(r"(\d+)g$", t)
+    return int(m.group(1)) if m else None
 
 
 def short_tier(t):
@@ -727,8 +751,10 @@ def short_tier(t):
 
 
 def draw_reach_tiers(ax, st, v1, grids, tier_ids):
-    """Median (IQR band) over sub-areas of the best reachable score per tier, overall vs A/B."""
+    """Median (IQR band) over sub-areas of the best reachable score per tier, overall vs A/B.
+    Only tiers with at most 16 GB, the edge band; the host tier is set in bold."""
     cb = st.palette()
+    tier_ids = [t for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16]
     any_ = False
     for frontier, color, ls in (("overall", cb[0], "-"), ("commercial", cb[1], "--")):
         g = grids[frontier]
@@ -749,6 +775,9 @@ def draw_reach_tiers(ax, st, v1, grids, tier_ids):
     if not any_:
         return empty_panel(ax, "Best reachable per tier", "needs scored variants with fit")
     ax.set_xticks(range(len(tier_ids)), [short_tier(t) for t in tier_ids], rotation=90)
+    for lab, t in zip(ax.get_xticklabels(), tier_ids):
+        if t == HOST_TIER:
+            lab.set_fontweight("bold")
     ax.set_ylim(0, 103)
     ax.set_ylabel("Best reachable (%)")
     ax.set_xlabel("Compute tier (memory)")

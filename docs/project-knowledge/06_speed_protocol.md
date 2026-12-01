@@ -18,6 +18,17 @@ Runner pools mix CPU models, so every row records the CPU model, logical/physica
 
 The maintainer's Mac mini (Apple M2, 16 GB; machine id `maintainer_mac_mini_m2_16g`, tier `apple_16g`) runs the same harness by hand (`measured_by: project`). Anyone else's results are `measured_by: community` (see [`CONTRIBUTING.md`](../../CONTRIBUTING.md)).
 
+## 1b. What gets measured: the catalog sweep (edge scope)
+
+The atlas measures open-weight models **≤ 4B parameters** (the Phase 1 small/edge line); larger models appear only as PUBLISHED-score ceilings.
+
+- **Selection rule:** `bench/catalog.json`, exported by the data pipeline: base records with `params_total ≤ 4e9`, ranked by Hugging Face downloads within each sub-area, capped per area (≈90 text, 40 embeddings, 40 classification/detection, 25 ASR, 25 VQA, 20 segmentation, 15 rerankers, 15 TTS, 10 text-to-image).
+- **One job per model.** Every model runs on the x64 runner (`cpu_4c_16g`); the top 5 per sub-area by downloads also run on arm64 Linux and the M1 macOS VM.
+- **Backend per sub-area** (`bench/catalog_matrix.py`): text, embeddings, rerankers and VLMs with a GGUF build go through llama.cpp, using the quant ladder BF16 → IQ1_M. Other models use the original checkpoint on PyTorch CPU (`bench/hf_bench.py`: sentence-transformers, transformers, diffusers), at FP32 and torch dynamic INT8.
+- Models with no runnable build (e.g. text/VQA models without GGUF) are listed in the plan log as unsupported, never silently dropped.
+- Curated extras in `bench/models.yaml` cover runtimes the catalog does not carry: whisper.cpp and faster-whisper, Piper and Kokoro, stable-diffusion.cpp, ONNX Runtime vision, and the ternary BitNet models.
+- **Hub rate limits:** jobs share one token, so every Hub call backs off on HTTP 429 and repo listings are cached per job.
+
 ## 2. Constraints
 
 - **Disk (14 GB):** models up to ~8B at ≤8-bit. Each GGUF is deleted right after it is measured. Larger models stay ESTIMATED.
@@ -63,11 +74,42 @@ The maintainer's Mac mini (Apple M2, 16 GB; machine id `maintainer_mac_mini_m2_1
 - `RTF = synthesis seconds / seconds of audio produced`, model loading excluded, default speaker, speed 1.0, CPU only. One warm-up, 3 timed runs.
 - Models: Piper `en_US-lessac-medium`, Piper `en_US-ryan-high`, Kokoro-82M via `kokoro-onnx` (FP32 and INT8 exports).
 
-### 3.4 Not measured on runners
+### 3.4 Rerankers
 
-- **Text-to-image** (seconds per 1024² image at fixed steps): SDXL-class models are impractically slow on 4 vCPUs, so image speed is PUBLISHED or community-MEASURED only (`bench/run_image.sh` stays a stub).
+Cross-encoders through llama-bench in embedding mode: `pp512` = one 512-token query+document pair per batch (tokens/s; pairs/s = tokens/s ÷ 512). Models: `rerank:` in `bench/models.yaml`.
+
+### 3.5 Vision-language models (llama.cpp `llama-mtmd-cli`)
+
+- One fixed 896×672 PNG made by `bench/tools/make_test_image.py` (deterministic shapes and text), prompt "Describe this image in detail.", 128 generated tokens with EOS ignored, temperature 0, context 4096.
+- From llama.cpp's own timings: `image_encode_896x672` (s, vision encoder), `prompt_with_image` (tok/s, text + image tokens), `tg128` (tok/s) and `end_to_end_896x672_tg128` (s = encode + prompt + generation; model load excluded).
+- One warm-up run, then 3 timed runs, each a fresh process. CPU everywhere, Metal as well on macOS.
+
+### 3.6 Classic vision (ONNX Runtime)
+
+- Batch 1, random input at the model's native size (224, 512 or 800 px; speed does not depend on pixel content), intra-op threads = all logical cores.
+- 10 warm-up inferences, then 3 blocks of 20 timed inferences, one images/s sample per block. FP32 and dynamic-INT8 exports of each model (`vision:` in `bench/models.yaml`): classification (ResNet-50, MobileNetV2, ViT-B/16), detection (DETR-R50, YOLOS-tiny), segmentation (SegFormer-B0).
+
+### 3.7 Text-to-image (stable-diffusion.cpp)
+
+- Fixed prompt, seed 42, `euler_a`; cfg 1.0 for turbo models, 7.0 for SD 1.5. Metric: seconds per image from the CLI's own generation timer (model load excluded).
+- Weight types `f16`, `q8_0`, `q4_0` (converted at load time) form the quant ladder.
+- SD-Turbo at 512² (1 and 4 steps), SDXL-Turbo at 512² and 1024² (1 step, Linux only: the 7 GB macOS VM is skipped above 512²), SD 1.5 at 512² (20 steps).
+- **Not measured on runners:** FLUX/SD3-class models and 20–50-step SDXL base at 1024². They need more memory and hours per image on 4 vCPUs; they stay PUBLISHED or community-MEASURED.
+
+### 3.8 Not measured on runners
+
 - **Video generation:** out of scope for v1 (too heavy); future work.
-- **GPU tiers:** no GPU runners are free for public repos; GPU rows come from community CSVs or stay ESTIMATED.
+- **GPU tiers:** no GPU runners are free for public repos, so GPU rows come from community CSVs or stay ESTIMATED.
+- **Summarization** uses the text-LLM speed rows (same models), so it has no separate benchmark.
+
+### 3.9 Quality rows measured alongside speed (quant retention)
+
+So that quality retained per quant is MEASURED for non-text modalities too, some jobs add one quality row per variant (`metric` names the score; these rows are never used as speed):
+
+- **ASR:** WER (%) on the first 200 LibriSpeech test-clean utterances (CC BY 4.0), same greedy settings, lowercase/no-punctuation normalisation, for every whisper.cpp quant file (F16, Q8_0, Q5_x) and faster-whisper compute type (FP32, INT8).
+- **Embeddings:** nDCG@10 on a SciFact subset (all test queries; relevant docs plus seeded random distractors to 1,000 docs; docs cut to 1,200 characters), via `llama-embedding` with the model's own pooling, for models ≤ 0.7B.
+- Text-LLM retention (perplexity/KLD and task accuracy per GGUF quant) is measured by the data pipeline (`curated/quant_retention.csv`) on the same repos and quant labels as `bench/models.yaml`.
+- Retention = variant score ÷ F16/BF16 score of the same model (for WER, the inverse ratio of error rates is reported as well).
 
 ## 4. Memory bandwidth (for calibration)
 
@@ -93,8 +135,13 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 
 - Report the mean of 3 timed repeats with the sample standard deviation; keep raw samples.
 - Runs on different days land on different physical hosts, so the site shows the median across runs per (machine, variant, test) and the paper reports the coefficient of variation across monthly runs.
+- The `ubuntu-24.04` x64 label is not one machine. In run 46513033521 (2026-11-30) the 4-vCPU jobs landed on four CPU SKUs: AMD EPYC 7763, EPYC 9V45, EPYC 9V74 and Intel Xeon 6975P-C, with STREAM triad between 32.7 and 49.7 GB/s. The same Q4_K_M 1B-class model can differ by more than 1.5x across SKUs, while the 3 in-job repeats vary by about 1%. So every row keeps `cpu_model` and `mem_bw_gbps`, and the error bar for the x64 tier is the spread across hosts, not the in-job std. The arm64 label was homogeneous in the same run (Neoverse-N2, 105.8 to 116.4 GB/s).
+- To measure that spread, `[bench models=<id> runners=linux-x64 replicas=N quants=Q4_K_M,Q8_0]` runs the same job on N fresh runners (column `run_id` is shared; `cpu_model` tells the hosts apart). `catalog_ref=<branch>` makes the plan job read `bench/catalog.json` from another branch instead of the checked-in copy.
+- macOS runners are virtual machines (`Apple M1 (Virtual)`). In that run, Metal through the VM's paravirtual GPU generated tokens a median 5.9x slower than the CPU backend (47 model x quant pairs, range 0.8x to 18x) and was mixed for prompt processing (57 pairs, CPU/Metal ratio 0.6 to 2.9), so `llama_cpp_metal` rows from `gh_macos_arm64` are kept but never stand in for a real Apple GPU; the `apple_16g` tier uses the maintainer's Mac mini.
 - A result with CV > 15% across its 3 repeats is flagged in the summary and re-run next month before it is used for calibration.
 
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft with harness, workflow and verified runner specs.
+- 2026-11-30 · v0.2.0 · Full v1 modality set: rerankers, VLMs, classic vision, text-to-image added.
+- 2026-12-01 · v0.2.1 · Variance: x64 runner pool mixes CPU SKUs, `replicas=` option, Metal-in-VM caveat; catalog waves (`areas=`, `offset=`, `min_b=`, `max_b=`). faster-whisper decodes audio with soundfile (PyAV <15 no longer has wheels on PyPI), `asr_backends=` filter.

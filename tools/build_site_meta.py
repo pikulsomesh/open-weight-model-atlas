@@ -33,7 +33,13 @@ def main() -> None:
     machines = [{k: m.get(k) for k in ["id", "name", "tier", "kind", "cpu", "cpu_cores", "ram_gb", "accelerator", "os"]}
                 for m in ct.get("reference_machines", [])]
     out = {"taxonomy_version": tax.get("version"), "compute_tiers_version": ct.get("version"),
-           "areas": areas, "tiers": tiers, "machines": machines}
+           "areas": areas, "tiers": tiers, "machines": machines,
+           # Edge bound: the site reads its cutoff from here so it follows taxonomy.yaml.
+           "edge": {k: v for k, v in {
+               "max_params": float(tax["edge"]["max_params"]),
+               "full_ladder_max_params": tax["edge"].get("full_ladder_max_params"),
+               "fit_tiers": tax["edge"].get("fit_tiers"),
+               "size_bands": tax["edge"].get("size_bands", [])}.items() if v is not None}}
     path = ROOT / "site/data/meta.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {path.relative_to(ROOT)}: {sum(len(a['sub_areas']) for a in areas)} sub-areas, {len(tiers)} tiers")
