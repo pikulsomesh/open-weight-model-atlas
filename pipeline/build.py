@@ -65,6 +65,17 @@ def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
     return {"backend": best["backend"], "command": best.get("command")} if best else None
 
 
+REPO_URL = "https://github.com/pikulsomesh/open-weight-model-atlas"
+
+
+def anonymize_repo_urls(text: str) -> str:
+    """Links into this project's own repo (bench runs, curated tables, Actions runs) become
+    "repo:<path>" so site/data names no account (tools/check_anonymity.py; double-blind
+    review). The site resolves them against ATLAS_CONFIG.repoUrl, or shows plain text
+    when the anonymous config leaves it empty."""
+    return text.replace(REPO_URL + "/", "repo:").replace(REPO_URL, "repo:")
+
+
 def is_original(r: dict) -> bool:
     """The original-weights record of a model (torch_dynamic variants share its repo id)."""
     return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
@@ -211,7 +222,7 @@ def main() -> int:
              "references": [{k: v for k, v in x.items() if not k.startswith("_")} for x in references],
              "records": out_records, "cells": cells}
     SITE_DATA.mkdir(parents=True, exist_ok=True)
-    (SITE_DATA / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":")))
+    (SITE_DATA / "atlas.json").write_text(anonymize_repo_urls(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"))))
 
     # ---- coverage report (edge scope: targets count role=edge models)
     targets = load_config("pipeline.yaml")["coverage_targets"]

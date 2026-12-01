@@ -132,3 +132,9 @@ def test_taxonomy_doc_matches_yaml():
     r = validate.Report()
     validate.check_taxonomy_doc(r)
     assert not r.errors, r.errors
+
+
+def test_anonymize_repo_urls():
+    from pipeline.build import REPO_URL, anonymize_repo_urls
+    t = anonymize_repo_urls(f'["{REPO_URL}/actions/runs/1","{REPO_URL}","https://huggingface.co/x"]')
+    assert t == '["repo:actions/runs/1","repo:","https://huggingface.co/x"]'
