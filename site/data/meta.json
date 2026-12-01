@@ -1,0 +1,716 @@
+{
+ "taxonomy_version": "0.3.0",
+ "compute_tiers_version": "0.3.0",
+ "areas": [
+  {
+   "id": "text",
+   "name": "Text",
+   "scope": "v1",
+   "sub_areas": [
+    {
+     "id": "text.chat",
+     "name": "Chat and instruction following",
+     "scope": "v1",
+     "definition": "General-purpose assistant dialogue and instruction following in natural language.",
+     "notes": "Arena covers only models that were submitted to it; IFEval fills coverage for smaller models.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "lmarena_text",
+       "name": "LMArena text arena score",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "ifeval",
+       "name": "IFEval accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "text.reasoning",
+     "name": "Reasoning (math and science)",
+     "scope": "v1",
+     "definition": "Multi-step quantitative and scientific problem solving.",
+     "notes": "Self-reported numbers differ in settings (sampling, number of attempts). Prefer third-party runs; record settings in the source entry.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "gpqa_diamond",
+       "name": "GPQA Diamond accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "aime",
+       "name": "AIME (most recent year available) accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "text.coding",
+     "name": "Coding",
+     "scope": "v1",
+     "definition": "Code generation and repository-level software engineering.",
+     "notes": "SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "livecodebench",
+       "name": "LiveCodeBench pass@1",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "swebench_verified",
+       "name": "SWE-bench Verified resolved rate",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "text.summarization",
+     "name": "Summarization",
+     "scope": "v1",
+     "definition": "Condensing a source document into a faithful, shorter text.",
+     "notes": "No maintained, contamination-limited open leaderboard for modern LLM summarization was identified (UNVERIFIED). Decision 2026-11-30 - in v1 as a filter that inherits text.chat scores with a visible \"proxy\" badge; the paper says so.",
+     "benchmark_gap": true,
+     "proxy_of": "text.chat",
+     "metrics": []
+    },
+    {
+     "id": "text.long_context",
+     "name": "Long context",
+     "scope": "v1",
+     "definition": "Retrieval and reasoning over inputs of 32k tokens or more.",
+     "notes": "min_mem_gb is defined at 4k context; long-context use needs far more KV-cache memory. The site must show this caveat.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "ruler_128k",
+       "name": "RULER average accuracy at 128k",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "longbench_v2",
+       "name": "LongBench v2 accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "text.small_edge",
+     "name": "Small / edge text models",
+     "scope": "retired",
+     "definition": "A size-bounded view of text.chat for on-device use.",
+     "notes": "Retired in v0.3.0. The whole atlas is now size-bounded (edge.max_params), and every sub-area has an edge reference (best edge model) next to the overall one.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "lmarena_text",
+       "name": "LMArena text arena score",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "ifeval",
+       "name": "IFEval accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "speech",
+   "name": "Speech",
+   "scope": "v1",
+   "sub_areas": [
+    {
+     "id": "speech.asr",
+     "name": "Automatic speech recognition",
+     "scope": "v1",
+     "definition": "Transcribing spoken audio to text.",
+     "notes": "The same leaderboard reports RTFx; that is a speed figure and goes in speed{}, not in quality.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "open_asr_wer",
+       "name": "Open ASR Leaderboard mean WER",
+       "higher_is_better": false,
+       "weight": 0.5
+      },
+      {
+       "id": "librispeech_clean_wer",
+       "name": "LibriSpeech test-clean WER (seeded 500-utterance sample; MEASURED by the atlas)",
+       "higher_is_better": false,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "speech.tts",
+     "name": "Text-to-speech",
+     "scope": "v1",
+     "definition": "Generating natural speech from text in a fixed or preset voice.",
+     "notes": "v0.3.0 - primary metrics are our own MEASURED intelligibility WER + UTMOS (the TTS Arena has no export and thin open-model coverage; arena numbers, if any, are shown as PUBLISHED context, not scored).",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "tts_intel_wer",
+       "name": "Intelligibility WER (fixed ASR judge on 100 Harvard sentences; MEASURED)",
+       "higher_is_better": false,
+       "weight": 0.5
+      },
+      {
+       "id": "tts_utmos",
+       "name": "UTMOS22 predicted MOS on the same audio (MEASURED)",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "speech.s2s",
+     "name": "Speech-to-speech (spoken dialogue)",
+     "scope": "v1",
+     "definition": "End-to-end models that take speech in and return speech out (spoken assistants, speech translation).",
+     "notes": "No credible maintained open benchmark identified (UNVERIFIED). Listed, unscored in v1.",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": []
+    },
+    {
+     "id": "speech.voice_cloning",
+     "name": "Voice cloning (zero-shot TTS)",
+     "scope": "v1",
+     "definition": "Speaking arbitrary text in the voice of a short reference recording.",
+     "notes": "No maintained leaderboard; numbers are self-reported under differing protocols. Dual-use - see ethics section of the paper.",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "speaker_sim",
+       "name": "Speaker similarity (cosine of speaker embeddings)",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "clone_wer",
+       "name": "Intelligibility WER of cloned speech",
+       "higher_is_better": false,
+       "weight": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "vision",
+   "name": "Vision understanding",
+   "scope": "v1",
+   "sub_areas": [
+    {
+     "id": "vision.vqa",
+     "name": "Vision-language models (general VQA)",
+     "scope": "v1",
+     "definition": "Answering open or multiple-choice questions about images.",
+     "notes": "MMMU mixes multiple-choice and open questions, so no single chance floor applies.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "mmmu_val",
+       "name": "MMMU (val) accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "openvlm_avg",
+       "name": "OpenVLM Leaderboard average",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "vision.reasoning",
+     "name": "Visual reasoning",
+     "scope": "v1",
+     "definition": "Mathematical and diagrammatic reasoning over images.",
+     "notes": null,
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "mathvista",
+       "name": "MathVista (testmini) accuracy",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": "vision.ocr_document",
+     "name": "OCR and document understanding",
+     "scope": "v1",
+     "definition": "Reading text in images and answering questions about documents, charts and forms.",
+     "notes": "Pure OCR engines (no QA) are not covered by DocVQA; decide whether they need a separate metric.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "ocrbench",
+       "name": "OCRBench score",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "docvqa_anls",
+       "name": "DocVQA (test) ANLS",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "vision.classification_detection",
+     "name": "Image classification and object detection",
+     "scope": "v1",
+     "definition": "Assigning labels to images or localizing objects with boxes.",
+     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "imagenet_top1",
+       "name": "ImageNet-1k top-1 accuracy",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "coco_box_map",
+       "name": "COCO box mAP",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "vision.segmentation",
+     "name": "Segmentation",
+     "scope": "v1",
+     "definition": "Pixel-level masks (semantic, instance, promptable).",
+     "notes": "Moved to v1 (owner decision 2026-11-30). Promptable segmenters are not comparable on ADE20K; partial gap, so most records are listed with self-reported or no scores.",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "ade20k_miou",
+       "name": "ADE20K mIoU",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "coco_box_miou",
+       "name": "Box-prompted mask mIoU on COCO val2017 instances (promptable segmenters; MEASURED)",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "image_generation",
+   "name": "Image generation",
+   "scope": "v1",
+   "sub_areas": [
+    {
+     "id": "imagegen.t2i",
+     "name": "Text-to-image",
+     "scope": "v1",
+     "definition": "Generating an image from a text prompt.",
+     "notes": "Pick one arena as primary in Phase 3 based on open-model coverage and reuse terms.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "t2i_arena",
+       "name": "Text-to-image arena score",
+       "higher_is_better": true,
+       "weight": 0.5
+      },
+      {
+       "id": "clipscore_parti",
+       "name": "CLIPScore (ViT-L/14) on 50 PartiPrompts (MEASURED)",
+       "higher_is_better": true,
+       "weight": 0.5
+      }
+     ]
+    },
+    {
+     "id": "imagegen.editing",
+     "name": "Image editing",
+     "scope": "v1",
+     "definition": "Modifying an input image according to a text instruction.",
+     "notes": "Partial gap - few open editing models are on arenas; objective editing benchmarks are young. Decide in Phase 3.",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "edit_arena",
+       "name": "Image-edit arena score",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Video",
+   "scope": "v1.1",
+   "sub_areas": [
+    {
+     "id": "video.t2v",
+     "name": "Text-to-video",
+     "scope": "v1.1",
+     "definition": "Generating a video clip from a text prompt.",
+     "notes": "Too heavy for GitHub-hosted runners; speed stays ESTIMATED or PUBLISHED.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "vbench_total",
+       "name": "VBench total score",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": "video.i2v",
+     "name": "Image-to-video",
+     "scope": "v1.1",
+     "definition": "Animating an input image into a video clip.",
+     "notes": null,
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "vbench_i2v",
+       "name": "VBench-I2V total score",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": "video.understanding",
+     "name": "Video understanding",
+     "scope": "v1.1",
+     "definition": "Answering questions about video content.",
+     "notes": null,
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "videomme",
+       "name": "Video-MME accuracy (without subtitles)",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "multimodal",
+   "name": "Multimodal generalists",
+   "scope": "v1.1",
+   "sub_areas": [
+    {
+     "id": "multimodal.generalist",
+     "name": "Any-to-any generalists",
+     "scope": "v1.1",
+     "definition": "Single models covering several input and output modalities.",
+     "notes": "Proposal - no score of its own. A generalist gets one record per sub-area it is evaluated in (via secondary_sub_areas), plus a \"generalist\" tag.",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": []
+    }
+   ]
+  },
+  {
+   "id": "retrieval",
+   "name": "Retrieval",
+   "scope": "v1",
+   "sub_areas": [
+    {
+     "id": "retrieval.embeddings",
+     "name": "Text embeddings",
+     "scope": "v1",
+     "definition": "Encoding text into vectors for search, clustering and similarity.",
+     "notes": "Pin one MTEB benchmark version (English vs multilingual) in sources.yaml; scores across versions are not comparable.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "mteb_mean",
+       "name": "MTEB mean task score (fixed benchmark version)",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": "retrieval.reranking",
+     "name": "Rerankers",
+     "scope": "v1",
+     "definition": "Scoring query-document pairs to reorder retrieval candidates.",
+     "notes": "In v1 (decision 2026-11-30). text-classification is noisy and needs an allowlist of known rerankers.",
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "rerank_ndcg10",
+       "name": "nDCG@10 on a fixed reranking suite",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "audio",
+   "name": "Audio (non-speech)",
+   "scope": "v1.1",
+   "sub_areas": [
+    {
+     "id": "audio.music_gen",
+     "name": "Music generation",
+     "scope": "v1.1",
+     "definition": "Generating music or general audio from text.",
+     "notes": "No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.",
+     "benchmark_gap": true,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "fad",
+       "name": "Frechet Audio Distance on a fixed set",
+       "higher_is_better": false,
+       "weight": 1.0
+      }
+     ]
+    },
+    {
+     "id": "audio.understanding",
+     "name": "Audio understanding",
+     "scope": "v1.1",
+     "definition": "Answering questions about or classifying non-speech and mixed audio.",
+     "notes": null,
+     "benchmark_gap": false,
+     "proxy_of": null,
+     "metrics": [
+      {
+       "id": "mmau",
+       "name": "MMAU accuracy",
+       "higher_is_better": true,
+       "weight": 1.0
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "tiers": [
+  {
+   "id": "sbc_4g",
+   "name": "Single-board computer, 4 GB RAM",
+   "class": "sbc",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 4,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "Raspberry Pi 5, 4 GB (4x Cortex-A76 @ 2.4 GHz)",
+   "reference_machines": []
+  },
+  {
+   "id": "sbc_8g",
+   "name": "Single-board computer, 8 GB RAM",
+   "class": "sbc",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "Raspberry Pi 5, 8 GB (4x Cortex-A76 @ 2.4 GHz)",
+   "reference_machines": []
+  },
+  {
+   "id": "phone_8g",
+   "name": "Smartphone, 8 GB RAM",
+   "class": "mobile",
+   "status": null,
+   "cpu_cores": 8,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "Recent flagship Android phone, 8 GB LPDDR5X (e.g. Snapdragon 8 Gen 3 class)",
+   "reference_machines": []
+  },
+  {
+   "id": "jetson_8g",
+   "name": "Embedded GPU module, 8 GB unified memory",
+   "class": "jetson",
+   "status": null,
+   "cpu_cores": 6,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "NVIDIA Jetson Orin Nano 8 GB developer kit",
+   "reference_machines": []
+  },
+  {
+   "id": "cpu_4c_8g",
+   "name": "4-core CPU, 8 GB RAM",
+   "class": "cpu",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "Entry-level laptop, 4 cores, 8 GB dual-channel DDR4-3200",
+   "reference_machines": []
+  },
+  {
+   "id": "apple_8g",
+   "name": "Apple Silicon, 8 GB unified memory",
+   "class": "apple",
+   "status": null,
+   "cpu_cores": 8,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "Apple M1 MacBook Air, 8 GB",
+   "reference_machines": []
+  },
+  {
+   "id": "cpu_4c_16g",
+   "name": "4-core CPU, 16 GB RAM",
+   "class": "cpu",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 16,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "GitHub-hosted standard Linux runner for public repos",
+   "reference_machines": [
+    "gh_ubuntu_x64_4c"
+   ]
+  },
+  {
+   "id": "apple_16g",
+   "name": "Apple Silicon, 16 GB unified memory",
+   "class": "apple",
+   "status": null,
+   "cpu_cores": 8,
+   "ram_gb": 16,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "Apple M2 Mac mini, 16 GB (maintainer-owned, so MEASURED rows are possible)",
+   "reference_machines": [
+    "maintainer_mac_mini_m2_16g"
+   ]
+  },
+  {
+   "id": "gpu_8g",
+   "name": "Consumer GPU, 8 GB VRAM",
+   "class": "gpu",
+   "status": null,
+   "cpu_cores": null,
+   "ram_gb": null,
+   "vram_gb": 8,
+   "unified_memory": false,
+   "representative": "NVIDIA GeForce RTX 4060",
+   "reference_machines": []
+  },
+  {
+   "id": "gpu_16g",
+   "name": "Consumer GPU, 16 GB VRAM",
+   "class": "gpu",
+   "status": null,
+   "cpu_cores": null,
+   "ram_gb": null,
+   "vram_gb": 16,
+   "unified_memory": false,
+   "representative": "NVIDIA GeForce RTX 4060 Ti 16GB",
+   "reference_machines": []
+  }
+ ],
+ "machines": [
+  {
+   "id": "gh_ubuntu_x64_4c",
+   "name": "GitHub-hosted standard Linux runner (public repo)",
+   "tier": "cpu_4c_16g",
+   "kind": "ci_runner",
+   "cpu": "x86-64, 4 vCPU (model varies per run; logged by lscpu)",
+   "cpu_cores": 4,
+   "ram_gb": 16,
+   "accelerator": null,
+   "os": "Ubuntu 24.04 (runner image; label ubuntu-24.04)"
+  },
+  {
+   "id": "gh_ubuntu_arm64_4c",
+   "name": "GitHub-hosted standard arm64 Linux runner (public repo)",
+   "tier": "cpu_4c_16g",
+   "kind": "ci_runner",
+   "cpu": "arm64, 4 vCPU (model logged by lscpu)",
+   "cpu_cores": 4,
+   "ram_gb": 16,
+   "accelerator": null,
+   "os": "Ubuntu 24.04 (runner image; label ubuntu-24.04-arm)"
+  },
+  {
+   "id": "gh_macos_arm64",
+   "name": "GitHub-hosted arm64 macOS runner (public repo)",
+   "tier": null,
+   "kind": "ci_runner",
+   "cpu": "Apple M1, 3 vCPU (virtual machine)",
+   "cpu_cores": 3,
+   "ram_gb": 7,
+   "accelerator": "Apple GPU (shared memory; availability inside the VM is recorded per run)",
+   "os": "macOS 15 (runner image; label macos-15)"
+  },
+  {
+   "id": "maintainer_mac_mini_m2_16g",
+   "name": "Maintainer's Mac mini (Apple M2, 16 GB)",
+   "tier": "apple_16g",
+   "kind": "maintainer",
+   "cpu": "Apple M2, 8-core CPU (4 performance + 4 efficiency)",
+   "cpu_cores": 8,
+   "ram_gb": 16,
+   "accelerator": "Apple M2 10-core GPU, unified memory",
+   "os": "macOS"
+  }
+ ]
+}

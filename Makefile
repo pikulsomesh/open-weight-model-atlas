@@ -40,6 +40,7 @@ data: ingest build license-batches validate
 
 validate:
 	$(PY) -m pipeline.validate
+	$(PY) tools/check_anonymity.py site
 
 site:
 	cd site && $(PY) -m http.server 8000
