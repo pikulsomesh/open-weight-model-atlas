@@ -1,0 +1,126 @@
+# Router pilot catalog (v0, 2026-11-30). NOT part of the frozen Phase 1 definitions.
+#
+# Until site/data/atlas.json holds real records, the router reads its candidate
+# models from this file. Once the pipeline produces atlas.json, router/tree.py
+# builds the same structure from atlas records (sub_area, norm_score, min_mem_gb,
+# license_tier, variant_repo_id/variant_file) and this file only adds what the atlas
+# does not store: how to run a model (GGUF repo + quant pattern) and a chat-template note.
+#
+# Ordering inside a sub-area = fallback chain (best first). For the pilot the order is
+# a hypothesis to be tested by bench/router/quality.py, not a published ranking.
+# est_mem_gb: resident set size of llama-server with the model at 4k context, MEASURED on a
+# GitHub-hosted 4-vCPU Linux runner (router-bench smoke run, 2026-11-30), rounded up.
+# RSS counts the memory-mapped weights, so it is close to what must be free to load.
+# Licenses are as stated on the model cards (UNVERIFIED until the Phase 4 audit).
+
+version: 0.1.0
+context_tokens: 4096
+reserve_gb: 1.0          # ASSUMPTION: memory kept free for the OS, router and server.
+
+models:
+  qwen25_1p5b_instruct:
+    name: Qwen2.5-1.5B-Instruct (generalist, small)
+    role: generalist
+    params_b: 1.5
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-1.5B-Instruct-GGUF, bartowski/Qwen2.5-1.5B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 2.1
+  qwen25_coder_1p5b:
+    name: Qwen2.5-Coder-1.5B-Instruct (code specialist)
+    role: specialist
+    params_b: 1.5
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF, bartowski/Qwen2.5-Coder-1.5B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 2.1
+  qwen25_math_1p5b:
+    name: Qwen2.5-Math-1.5B-Instruct (math specialist)
+    role: specialist
+    params_b: 1.5
+    license_id: apache-2.0
+    gguf: {repos: [bartowski/Qwen2.5-Math-1.5B-Instruct-GGUF, QuantFactory/Qwen2.5-Math-1.5B-Instruct-GGUF, lmstudio-community/Qwen2.5-Math-1.5B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 2.1
+  qwen25_7b_instruct:
+    name: Qwen2.5-7B-Instruct (generalist, large baseline)
+    role: generalist
+    params_b: 7.6
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-7B-Instruct-GGUF, bartowski/Qwen2.5-7B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 8.4
+
+  # ---- 7B specialists: same size as the large generalist (tests "specialist vs generalist" at equal size)
+  qwen25_coder_7b:
+    name: Qwen2.5-Coder-7B-Instruct (code specialist, 7B)
+    role: specialist
+    params_b: 7.6
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-Coder-7B-Instruct-GGUF, bartowski/Qwen2.5-Coder-7B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 8.4
+  qwen25_math_7b:
+    name: Qwen2.5-Math-7B-Instruct (math specialist, 7B)
+    role: specialist
+    params_b: 7.6
+    license_id: apache-2.0
+    gguf: {repos: [bartowski/Qwen2.5-Math-7B-Instruct-GGUF, QuantFactory/Qwen2.5-Math-7B-Instruct-GGUF, lmstudio-community/Qwen2.5-Math-7B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 8.4
+
+  # ---- cross-modal arm (llama.cpp multimodal, ggml-org pre-quantized GGUFs; mmproj = projector)
+  qwen25_omni_7b:
+    name: Qwen2.5-Omni-7B (any-to-any generalist; audio + image + text in)
+    role: generalist
+    params_b: 7.0
+    license_id: apache-2.0
+    gguf: {repos: [ggml-org/Qwen2.5-Omni-7B-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    est_mem_gb: 9.5
+  qwen3_asr_0p6b:
+    name: Qwen3-ASR-0.6B (speech recognition specialist)
+    role: specialist
+    params_b: 0.6
+    license_id: apache-2.0
+    gguf: {repos: [ggml-org/Qwen3-ASR-0.6B-GGUF], quant: [q4_k_m, q8_0, f16], mmproj: true}
+    est_mem_gb: 1.5
+  smolvlm2_2p2b:
+    name: SmolVLM2-2.2B-Instruct (small vision-language specialist)
+    role: specialist
+    params_b: 2.2
+    license_id: apache-2.0
+    gguf: {repos: [ggml-org/SmolVLM2-2.2B-Instruct-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    est_mem_gb: 3.0
+  internvl3_2b:
+    name: InternVL3-2B-Instruct (small vision-language specialist)
+    role: specialist
+    params_b: 2.1
+    license_id: UNVERIFIED
+    gguf: {repos: [ggml-org/InternVL3-2B-Instruct-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    est_mem_gb: 3.0
+
+# Small generative model used only as a router baseline (kept resident, grammar-constrained).
+routers:
+  qwen25_0p5b_instruct:
+    name: Qwen2.5-0.5B-Instruct (router baseline)
+    params_b: 0.5
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-0.5B-Instruct-GGUF, bartowski/Qwen2.5-0.5B-Instruct-GGUF], quant: q4_k_m}
+
+# Sub-area -> fallback chain. Sub-areas with no runnable model in the pilot are
+# still in the tree (the router can name them) but resolve to "unsupported".
+routes:
+  text.reasoning: [qwen25_math_1p5b, qwen25_1p5b_instruct]
+  text.coding: [qwen25_coder_1p5b, qwen25_1p5b_instruct]
+  text.chat: [qwen25_1p5b_instruct]
+  text.summarization: [qwen25_1p5b_instruct]
+  speech.asr: [qwen3_asr_0p6b, qwen25_omni_7b]
+  vision.ocr_document: [internvl3_2b, smolvlm2_2p2b, qwen25_omni_7b]
+  vision.vqa: [internvl3_2b, smolvlm2_2p2b, qwen25_omni_7b]
+
+# Same chains one size up (7B specialists, 7B generalist as the fallback).
+routes_7b:
+  text.reasoning: [qwen25_math_7b, qwen25_7b_instruct]
+  text.coding: [qwen25_coder_7b, qwen25_7b_instruct]
+  text.chat: [qwen25_7b_instruct]
+  text.summarization: [qwen25_7b_instruct]
+
+# Pilot baselines: "one model for everything".
+baselines:
+  generalist_small: qwen25_1p5b_instruct
+  generalist_large: qwen25_7b_instruct
+  generalist_omni: qwen25_omni_7b

@@ -1,0 +1,109 @@
+# Router pilot, cross-modal arm (docs/router_design.md): audio and document specialists vs
+# one any-to-any generalist, plus that generalist on the text tasks. The aggregate job also
+# pulls the latest router-bench artifacts so one report covers every arm.
+name: router-crossmodal
+
+on:
+  workflow_dispatch:
+    inputs:
+      n:
+        description: Items per task
+        default: "200"
+      bench_run_id:
+        description: router-bench run to merge into the report (empty = latest successful on this branch)
+        default: ""
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "bench/router/crossmodal.py"
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: router-crossmodal-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  N_ITEMS: ${{ inputs.n || '200' }}
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  crossmodal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {model: qwen3_asr_0p6b, task: asr}
+          - {model: qwen25_omni_7b, task: asr}
+          - {model: internvl3_2b, task: docvqa}
+          - {model: smolvlm2_2p2b, task: docvqa}
+          - {model: qwen25_omni_7b, task: docvqa}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bench/router/setup_ci.sh llama
+      - run: python -m bench.router.crossmodal --model ${{ matrix.model }} --task ${{ matrix.task }} --n "$N_ITEMS" --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "router-xm-${{ matrix.model }}-${{ matrix.task }}", path: results/}
+
+  omni-text:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    strategy:
+      fail-fast: false
+      matrix:
+        task: [gsm8k, humaneval]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: bench/router/setup_ci.sh llama
+      - run: |
+          NA=$([ "${{ matrix.task }}" = "gsm8k" ] && echo "--n 200" || echo "")
+          python -m bench.router.quality --model qwen25_omni_7b --task ${{ matrix.task }} $NA --out results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "router-xm-omni-${{ matrix.task }}", path: results/}
+
+  aggregate:
+    needs: [crossmodal, omni-text]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --quiet pyyaml
+      - uses: actions/download-artifact@v4
+        with: {pattern: "router-xm-*", path: results, merge-multiple: true}
+      - id: bench
+        run: |
+          RID="${{ inputs.bench_run_id }}"
+          if [ -z "$RID" ]; then
+            RID=$(gh api "repos/${{ github.repository }}/actions/workflows/router-bench.yml/runs?branch=${{ github.ref_name }}&status=success&per_page=1" -q '.workflow_runs[0].id // empty')
+          fi
+          echo "run_id=$RID" >> "$GITHUB_OUTPUT"
+          echo "router-bench run merged: ${RID:-none}"
+      - if: steps.bench.outputs.run_id != ''
+        uses: actions/download-artifact@v4
+        with:
+          pattern: "router-*"
+          path: results
+          merge-multiple: true
+          run-id: ${{ steps.bench.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - run: |
+          rm -f results/report.md results/summary.json
+          python -m bench.router.aggregate --results results
+          cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "=== SUMMARY_JSON_BEGIN"; cat results/summary.json; echo "=== SUMMARY_JSON_END"
+      - uses: actions/upload-artifact@v4
+        with: {name: router-full-report, path: results/}
