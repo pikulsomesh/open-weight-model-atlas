@@ -1,11 +1,11 @@
-# License batch 04 (2026-12-01)
+# License batch 04 (2026-11-30)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `qwen/qwen2.5-vl`
 
 - Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (4,057,791 downloads)
-- Other repos: Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-32B-Instruct
+- Other repos: Qwen/Qwen2.5-VL-3B-Instruct
 - HF license tags in family: (none), apache-2.0
 - Current atlas tier (pre-audit): A, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -49,7 +49,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `facebook/opt`
 
 - Representative repo: https://huggingface.co/facebook/opt-125m (5,039,051 downloads)
-- Other repos: facebook/opt-350m, facebook/opt-1.3b
+- Other repos: facebook/opt-350m
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
 - Card license_link: https://huggingface.co/facebook/opt-125m/blob/main/LICENSE.md

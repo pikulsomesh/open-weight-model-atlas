@@ -321,9 +321,36 @@ def adapter_timm_imagenet(http: Http, src: dict) -> list[dict]:
     return out
 
 
+def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
+    """The project's own GitHub-runner evaluations: every CSV under src['path'] in the long
+    benchmark format (COLS). Rows must be MEASURED and keyed by HF repo id (match_hint)."""
+    from pipeline.common import ROOT
+    base = ROOT / src["path"]
+    out = []
+    for f in sorted(base.rglob("*.csv")) if base.exists() else []:
+        df = pd.read_csv(f, dtype=str, keep_default_na=False)
+        missing = [c for c in ("source_model", "match_hint", "metric", "value", "settings") if c not in df.columns]
+        if missing:
+            log(f"benchmarks: atlas_measured: {f.name} lacks {missing}; skipped")
+            continue
+        for _, r in df.iterrows():
+            if r.get("evidence_level", "MEASURED") != "MEASURED" or not r["value"]:
+                continue
+            extra = r.get("extra") or "{}"
+            out.append(row(
+                source=src["id"], source_model=r["source_model"], match_hint=r["match_hint"] or r["source_model"],
+                metric=r["metric"], value=float(r["value"]), unit=r.get("unit") or None,
+                higher_is_better=str(r.get("higher_is_better", "")).lower() in ("true", "1"),
+                settings=r["settings"], as_of=r.get("as_of") or today(), url=r.get("url") or src["url"],
+                evidence_level="MEASURED", extra=json.loads(extra) if extra.startswith("{") else {"note": extra}))
+    log(f"benchmarks: atlas_measured: {len(out)} rows")
+    return out
+
+
 MODEL_INDEX_MAP += [(r"imagenet", "imagenet_top1"), (r"coco", "coco_box_map"), (r"ade20k", "ade20k_miou")]
 
 ADAPTERS = {
+    "atlas_measured": adapter_atlas_measured,
     "timm_imagenet": adapter_timm_imagenet,
     "lmarena": adapter_lmarena,
     "open_llm_leaderboard": adapter_open_llm_leaderboard,

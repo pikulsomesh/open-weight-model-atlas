@@ -93,3 +93,20 @@ def test_licenser_size_specific_pattern_beats_family(monkeypatch):
     assert lic.lookup("qwen/qwen2.5", "Qwen/Qwen2.5-3B-Instruct")["tier"] == "D"
     assert lic.lookup("qwen/qwen2.5", "Qwen/Qwen2.5-7B-Instruct")["tier"] == "A"
     assert lic.lookup("qwen/qwen2.5", None)["tier"] == "A"
+
+
+def test_size_band_edges():
+    from pipeline.common import size_band
+    assert size_band(1.44e8) == "lt1b"
+    assert size_band(1e9) == "1-2b"
+    assert size_band(2e9) == "1-2b"
+    assert size_band(4e9) == "2-4b"
+    assert size_band(4.1e9) is None
+    assert size_band(None) is None
+
+
+def test_taxonomy_doc_matches_yaml():
+    from pipeline import validate
+    r = validate.Report()
+    validate.check_taxonomy_doc(r)
+    assert not r.errors, r.errors
