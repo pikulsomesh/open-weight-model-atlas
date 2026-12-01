@@ -73,6 +73,8 @@ try {
     await real.goto(`http://localhost:${port}/`);
     await real.waitForSelector("#matrix tbody tr th", { timeout: 60000 });
     if (await real.isVisible("#sample-banner")) fail("real snapshot present but sample banner shown");
+    const defTask = await real.inputValue("#sub-area");
+    if (defTask !== "text.chat") fail("default task should be text.chat (taxonomy order), got " + defTask);
     const n = await real.$$eval("#matrix tbody tr", (r) => r.length);
     console.log("real snapshot:", await real.textContent("#snapshot"), "rows shown:", n);
     if (errs.length) fail("page errors on real data: " + errs.join(" | "));
