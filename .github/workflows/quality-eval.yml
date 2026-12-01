@@ -42,13 +42,21 @@ jobs:
       max_parallel: ${{ steps.m.outputs.max_parallel }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q pyyaml
+      - run: pip install -q pyyaml huggingface_hub
+      - name: Fetch the newest bench/catalog.json (auto-expansion source)
+        run: |
+          # first ref that has the file wins: main, then the pipeline branch while its PR is open
+          for ref in main claude/edge-16gb; do
+            git fetch -q --depth=1 origin "$ref" 2>/dev/null && git show FETCH_HEAD:bench/catalog.json > catalog.json 2>/dev/null \
+              && { echo "catalog from $ref: $(python3 -c 'import json;print(len(json.load(open("catalog.json"))["models"]))') models"; break; }
+            rm -f catalog.json
+          done
       - id: m
         env:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
           python3 quality/plan.py --tasks "${{ inputs.tasks || 'all' }}" --models "${{ inputs.models || 'all' }}" \
-            --limit "${{ inputs.limit || '0' }}" --commit-message "$COMMIT_MSG"
+            --limit "${{ inputs.limit || '0' }}" --commit-message "$COMMIT_MSG" --catalog catalog.json
 
   prepare:
     needs: plan

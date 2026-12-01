@@ -67,12 +67,28 @@ def main() -> int:
     p.add_argument("--models", default="all")
     p.add_argument("--limit", default="0")
     p.add_argument("--commit-message", default="")
+    p.add_argument("--catalog", default="", help="bench/catalog.json to auto-expand from (optional)")
+    p.add_argument("--offline", action="store_true", help="skip Hub metadata lookups for catalog rules")
     a = p.parse_args()
     f = parse_commit_filters(a.commit_message)
     tasks_s = f.get("tasks", a.tasks or "all")
     tasks = TASKS if tasks_s == "all" else [t for t in tasks_s.split(",") if t in TASKS]
     limit = int(f.get("limit", a.limit or 0))
     cfg = yaml.safe_load((HERE / "models.yaml").read_text())
+    use_cat = f.get("catalog", "1") != "0" and a.catalog and Path(a.catalog).exists()
+    if use_cat:
+        import sys
+
+        sys.path.insert(0, str(HERE.parent))
+        from quality.catalog_auto import expand
+
+        add, skipped = expand(Path(a.catalog), cfg, online=not a.offline)
+        for t, lst in add.items():
+            cfg[t] = list(cfg.get(t) or []) + lst
+        print(f"# catalog: +{sum(len(v) for v in add.values())} auto jobs {({k: len(v) for k, v in add.items()})}; "
+              f"{len(skipped)} skipped")
+        for sk in skipped:
+            print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
     out = build(cfg, tasks, f.get("models", a.models or "all"), limit)
     lines = [f"eval={json.dumps({'include': out['eval']})}",
              f"prep={json.dumps({'kind': out['prep']})}",
