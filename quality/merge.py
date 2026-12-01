@@ -42,7 +42,7 @@ def main() -> int:
         if "task" not in d or "rows" not in d:
             continue
         jobs.append(d)
-        by_task[d["task"]] += d["rows"]
+        by_task[d["task"]] += [r | {"_updated": d.get("updated", 0)} for r in d["rows"]]
         for an in d.get("anchors", []):
             anchors[d["task"]].append(an | {"run_url": d.get("run_url")})
         for rid, per in d.get("items", {}).items():
@@ -53,6 +53,14 @@ def main() -> int:
     date = today()
     lines = [f"**{sum(len(v) for v in by_task.values())} quality rows** from {len(jobs)} jobs"
              + (" (SMOKE: limited item counts, not committed)" if a.smoke else ""), ""]
+    for task in list(by_task):  # one row per (record, metric, settings): the newest job wins
+        best = {}
+        for r in by_task[task]:
+            ex = json.loads(r["extra"])
+            key = (ex.get("record_id"), r["metric"], r["settings"])
+            if key not in best or r.get("_updated", 0) >= best[key].get("_updated", 0):
+                best[key] = r
+        by_task[task] = list(best.values())
     for task in sorted(by_task):
         rows = sorted(by_task[task], key=lambda r: (r["metric"], r["source_model"], r["extra"]))
         if not a.smoke and rows:
