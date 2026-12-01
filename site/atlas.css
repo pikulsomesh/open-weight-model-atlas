@@ -1,0 +1,69 @@
+.lede { max-width: 780px; color: var(--muted); }
+.banner { background: var(--red-tint); color: var(--gray-900); border: 1px solid var(--accent); border-radius: 8px; padding: 8px 12px; margin: 12px 0; }
+.controls { margin: 12px 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.tabs button[aria-selected="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.controls .row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.controls .grow { flex: 1; min-width: 160px; }
+.controls input[type=search] { width: 100%; max-width: 260px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+fieldset.lic { border: 0; padding: 0; margin: 0; display: inline-flex; gap: 8px; align-items: center; }
+fieldset.lic legend { float: left; margin-right: 6px; padding: 0; }
+.info h2 { font-size: 1.15em; margin: 16px 0 4px; }
+.info p { margin: 4px 0; max-width: 900px; }
+.badge { font-size: 0.7em; border-radius: 4px; padding: 1px 6px; border: 1px solid; vertical-align: middle; font-weight: 600; }
+.badge.warn { color: var(--accent-text); }
+.matrix-wrap { overflow-x: auto; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; }
+#matrix { border-collapse: separate; border-spacing: 0; width: max-content; min-width: 100%; }
+#matrix th, #matrix td { border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); }
+#matrix thead th { position: sticky; top: 0; background: var(--panel); min-width: 96px; max-width: 130px; font-size: 0.85em; z-index: 1; }
+#matrix tbody th { position: sticky; left: 0; background: var(--panel); min-width: 170px; max-width: 230px; font-weight: 500; color: var(--fg); z-index: 1; word-break: break-word; }
+#matrix th.corner { left: 0; z-index: 3; position: sticky; }
+#matrix td { text-align: center; min-width: 96px; cursor: pointer; font-size: 0.88em; }
+#matrix td:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+#matrix td.no, #matrix td.na { color: var(--muted); cursor: default; }
+#matrix td.fit-tight { outline: 1px dashed var(--fg); outline-offset: -4px; }
+#matrix td .q { font-size: 0.85em; color: var(--muted); }
+#matrix td .score { font-size: 1.15em; font-weight: 650; }
+#matrix td .sp { font-size: 0.85em; white-space: nowrap; }
+#matrix td.s1 { background: var(--score-1); } #matrix td.s2 { background: var(--score-2); } #matrix td.s3 { background: var(--score-3); }
+#matrix td.s4 { background: var(--score-4); } #matrix td.s5 { background: var(--score-5); }
+#matrix td[class*=" s"] { color: var(--score-ink); }
+#matrix td[class*=" s"] .q, #matrix td[class*=" s"] .ev { color: var(--score-ink); border-color: var(--score-ink); opacity: 0.85; }
+.fit-tight-key { outline: 1px dashed var(--fg); padding: 0 3px; }
+.lic { font-weight: 700; padding: 0 5px; border-radius: 3px; border: 1px solid; color: var(--fg); font-size: 0.92em; }
+.lic-A { background: var(--lic-a-bg); border-color: var(--lic-a-bd); } .lic-B { background: var(--lic-b-bg); border-color: var(--lic-b-bd); }
+.lic-C { background: var(--lic-c-bg); border-color: var(--lic-c-bd); } .lic-D { background: var(--lic-d-bg); border-color: var(--lic-d-bd); }
+.lic-E { background: var(--lic-e-bg); border-color: var(--lic-e-bd); border-style: dashed; }
+.detail { position: relative; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin-top: 16px; }
+.detail h2 { font-size: 1.1em; margin: 0 28px 4px 0; word-break: break-word; }
+.detail h3 { font-size: 0.95em; margin: 8px 0 4px; }
+.detail .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 8px 20px; }
+.detail .close { position: absolute; top: 8px; right: 8px; }
+.detail pre { white-space: pre-wrap; word-break: break-all; background: var(--bg); padding: 6px 8px; border-radius: 6px; font-size: 0.85em; }
+.use-allowed::before { content: "✓ "; } .use-conditional::before { content: "◐ "; } .use-prohibited { color: var(--bad); } .use-prohibited::before { content: "✗ "; } .use-unclear { color: var(--muted); } .use-unclear::before { content: "? "; }
+.why { border-left: 3px solid var(--accent); background: var(--panel); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; max-width: 900px; }
+#matrix tr.large th { background: var(--bg); }
+.ref-tag { font-size: 0.8em; font-weight: 600; color: var(--link); border: 1px solid var(--link); border-radius: 3px; padding: 0 4px; }
+#more { margin-top: 8px; }
+.prose { max-width: 960px; }
+.prose li { margin: 4px 0; }
+table.compare { font-size: 0.86em; min-width: 760px; }
+table.compare th[scope], table.compare tbody th { font-weight: 600; color: var(--fg); }
+table.compare tr.ours { background: var(--score-2); }
+/* Coverage chart. Categorical slots come from --series-* in styles.css. */
+.viz-wrap { position: relative; }
+.viz-wrap svg { display: block; max-width: 100%; height: auto; }
+.viz-legend svg { flex: none; }
+.viz-root .grid { stroke: var(--line); stroke-width: 1; }
+.viz-root .baseline { stroke: var(--muted); stroke-width: 1; }
+.viz-root .tick, .viz-root .axis { fill: var(--muted); font-size: 11px; }
+.viz-root .axis { font-size: 12px; }
+.viz-root .edge { stroke: var(--fg); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.viz-root .hist { fill-opacity: 0.18; stroke-width: 2; stroke-linejoin: round; }
+.viz-root .hit { fill: transparent; }
+.viz-root .hit.on { fill: color-mix(in srgb, var(--fg) 6%, transparent); }
+.viz-tip { position: absolute; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font-size: 12px; pointer-events: none; min-width: 140px; box-shadow: 0 2px 8px rgb(0 0 0 / 0.12); }
+.viz-tip i, .viz-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.viz-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.viz-legend button { font-size: 0.85em; padding: 2px 8px; display: inline-flex; align-items: center; gap: 6px; }
+.viz-legend button[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }

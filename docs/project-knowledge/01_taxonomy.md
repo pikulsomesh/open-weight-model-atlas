@@ -1,6 +1,6 @@
 # 01 · Taxonomy of task areas
 
-**Status:** v0.2.0, signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
+**Status:** v0.3.0 (edge scope, owner decision 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
 
 ## Purpose
 
@@ -8,21 +8,22 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 
 ## Scope
 
+- **Edge atlas (v0.3.0).** The benchmarked set is open-weight models with `params_total <= 4e9` (`edge.max_params` in the YAML) in every v1 sub-area, in three size bands: tiny (< 1B), small (1–2B), edge (2–4B). These records have `role: edge`. Larger models are kept only as **reference ceilings** (`role: reference`): published scores, no quantized variants, no speed, no matrix cells. They still enter the overall reference, so an edge model's score reads as a percentage of the best open-weight model of any size. Each sub-area also has an `edge` reference (best edge model). When a repo publishes no parameter count, it is ESTIMATED from the weight files (2 bytes per parameter), which errs toward `reference`.
 - **v1** (first release): text, speech, image generation, vision-language models (VQA, visual reasoning, OCR/document), embeddings and rerankers.
-- **v1.1** (defined now so the schema is stable, populated later): video, music/audio, classical vision (classification, detection, segmentation), multimodal generalists.
+- **v1.1** (defined now so the schema is stable, populated later): video, music/audio, multimodal generalists. (Classic vision moved to v1 on 2026-11-30.)
 
 ## Rules
 
 1. **Primary metrics are quality only.** Speed figures that leaderboards publish (e.g. ASR RTFx) go in the record's `speed` block, never in quality.
 2. **Instruct vs base vs quantized repackage are different records.** Base checkpoints are not scored in chat-style sub-areas.
 3. **One sub-area, one reference.** A model's score in a sub-area is relative to the best open-weight model in that same sub-area (see `05_normalization.md`). Scores are not comparable across sub-areas.
-4. **Derived views** (`text.small_edge`) reuse another sub-area's metrics with a narrower inclusion rule and their own reference model.
+4. **Retired sub-areas** keep their id and row (scope `retired`) so old snapshots resolve, but are not built. `text.small_edge` was retired in v0.3.0: the whole atlas is now size-bounded.
 5. **Benchmark gaps are shown, not papered over.** A sub-area with `benchmark_gap: true` is listed on the site with an "unscored" or "proxy" badge.
 6. **Sources are UNVERIFIED** in this draft. Each benchmark URL, metric definition and reuse licence is confirmed in `config/sources.yaml` during Phase 3. HF pipeline tag names are checked against `https://huggingface.co/api/tasks` at the same time.
 
 ## Sub-areas
 
-25 sub-areas in 9 areas: 15 in v1, 10 in v1.1. ↑ = higher is better, ↓ = lower is better.
+25 sub-areas in 8 areas: 18 in v1, 6 in v1.1, 1 retired. `pipeline/validate.py` checks these counts and every row's scope against `config/taxonomy.yaml`. ↑ = higher is better, ↓ = lower is better.
 
 ### Text (`text`, scope v1)
 
@@ -33,14 +34,14 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | **Coding**<br>`text.coding` | v1 | Code generation and repository-level software engineering. *Include:* Text-generation models (general or code-specialized) with results on a primary metric. | `text-generation` | LiveCodeBench pass@1 (↑)<br>SWE-bench Verified resolved rate (↑) | [LiveCodeBench leaderboard](https://livecodebench.github.io/leaderboard.html)<br>[SWE-bench leaderboard](https://www.swebench.com/) | no |
 | **Summarization**<br>`text.summarization` | v1 | Condensing a source document into a faithful, shorter text. *Include:* Text-generation or text2text-generation/summarization models. | `text-generation`, `summarization`, `text2text-generation` | proxy of `text.chat` | none | **YES** |
 | **Long context**<br>`text.long_context` | v1 | Retrieval and reasoning over inputs of 32k tokens or more. *Include:* Text-generation models with an advertised context window of at least 32k tokens and a published long-context result. | `text-generation` | RULER average accuracy at 128k (↑)<br>LongBench v2 accuracy (↑) | [RULER](https://github.com/NVIDIA/RULER)<br>[LongBench v2](https://longbench2.github.io/) | no |
-| **Small / edge text models**<br>`text.small_edge` | v1 | A size-bounded view of text.chat for on-device use. *Include:* text.chat records with params_total <= 4e9 (signed off 2026-11-30). | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | same as text.chat | no |
+| **Small / edge text models**<br>`text.small_edge` | retired | Retired in v0.3.0 (every text record is now edge; use the `edge` reference). Was: a size-bounded view of text.chat, params_total <= 4e9. | `text-generation` | LMArena text arena score (↑)<br>IFEval accuracy (↑) | same as text.chat | no |
 
 ### Speech (`speech`, scope v1)
 
 | Sub-area | Scope | Definition / inclusion | HF pipeline_tag(s) | Primary metric(s) | Benchmark source(s) | Gap |
 |---|---|---|---|---|---|---|
-| **Automatic speech recognition**<br>`speech.asr` | v1 | Transcribing spoken audio to text. *Include:* Models tagged automatic-speech-recognition, including multitask speech models evaluated on ASR. v1 scores English only. | `automatic-speech-recognition` | Open ASR Leaderboard mean WER (↓) | [Open ASR Leaderboard](https://github.com/huggingface/open_asr_leaderboard) | no |
-| **Text-to-speech**<br>`speech.tts` | v1 | Generating natural speech from text in a fixed or preset voice. *Include:* Models tagged text-to-speech. | `text-to-speech` | TTS Arena score (↑) | [TTS Arena (Hugging Face Space; link out](https://huggingface.co/spaces/TTS-AGI/TTS-Arena) | **YES** |
+| **Automatic speech recognition**<br>`speech.asr` | v1 | Transcribing spoken audio to text. *Include:* Models tagged automatic-speech-recognition, including multitask speech models evaluated on ASR. v1 scores English only. | `automatic-speech-recognition` | Open ASR Leaderboard mean WER (↓)<br>LibriSpeech test-clean WER, MEASURED (↓) | [Open ASR Leaderboard](https://github.com/huggingface/open_asr_leaderboard) | no |
+| **Text-to-speech**<br>`speech.tts` | v1 | Generating natural speech from text in a fixed or preset voice. *Include:* Models tagged text-to-speech. | `text-to-speech` | Intelligibility WER, MEASURED (↓)<br>UTMOS predicted MOS, MEASURED (↑) | [TTS Arena (Hugging Face Space; link out](https://huggingface.co/spaces/TTS-AGI/TTS-Arena) | **YES** |
 | **Speech-to-speech (spoken dialogue)**<br>`speech.s2s` | v1 | End-to-end models that take speech in and return speech out (spoken assistants, speech translation). *Include:* Models whose model card documents speech input and speech output in one model. | `audio-to-audio`, `any-to-any` | none | none | **YES** |
 | **Voice cloning (zero-shot TTS)**<br>`speech.voice_cloning` | v1 | Speaking arbitrary text in the voice of a short reference recording. *Include:* TTS models that document zero-shot speaker adaptation from reference audio. | `text-to-speech` | Speaker similarity (cosine of speaker embeddings) (↑)<br>Intelligibility WER of cloned speech (↓) | [Seed-TTS-eval protocol (published numbers in papers)](https://github.com/BytedanceSpeech/seed-tts-eval) | **YES** |
 
@@ -51,14 +52,14 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | **Vision-language models (general VQA)**<br>`vision.vqa` | v1 | Answering open or multiple-choice questions about images. *Include:* Models taking image + text input and producing text. | `image-text-to-text`, `visual-question-answering` | MMMU (val) accuracy (↑)<br>OpenVLM Leaderboard average (↑) | [MMMU](https://mmmu-benchmark.github.io/)<br>[OpenCompass OpenVLM Leaderboard](https://huggingface.co/spaces/opencompass/open_vlm_leaderboard) | no |
 | **Visual reasoning**<br>`vision.reasoning` | v1 | Mathematical and diagrammatic reasoning over images. *Include:* Same models as vision.vqa with a published result. | `image-text-to-text` | MathVista (testmini) accuracy (↑) | [MathVista](https://mathvista.github.io/) | no |
 | **OCR and document understanding**<br>`vision.ocr_document` | v1 | Reading text in images and answering questions about documents, charts and forms. *Include:* VLMs and dedicated OCR/document models with a published result. | `image-text-to-text`, `image-to-text`, `document-question-answering` | OCRBench score (↑)<br>DocVQA (test) ANLS (↑) | [OCRBench](https://github.com/Yuliang-Liu/MultimodalOCR)<br>[DocVQA](https://www.docvqa.org/) | no |
-| **Image classification and object detection**<br>`vision.classification_detection` | v1.1 | Assigning labels to images or localizing objects with boxes. *Include:* Models tagged image-classification, object-detection or zero-shot-object-detection. | `image-classification`, `object-detection`, `zero-shot-object-detection` | ImageNet-1k top-1 accuracy (↑)<br>COCO box mAP (↑) | Model cards / papers (PUBLISHED) | no |
-| **Segmentation**<br>`vision.segmentation` | v1.1 | Pixel-level masks (semantic, instance, promptable). *Include:* Models tagged image-segmentation or mask-generation. | `image-segmentation`, `mask-generation` | ADE20K mIoU (↑) | Model cards / papers (PUBLISHED) | **YES** |
+| **Image classification and object detection**<br>`vision.classification_detection` | v1 | Assigning labels to images or localizing objects with boxes. *Include:* Models tagged image-classification, object-detection or zero-shot-object-detection. | `image-classification`, `object-detection`, `zero-shot-object-detection` | ImageNet-1k top-1 accuracy (↑)<br>COCO box mAP (↑) | Model cards / papers (PUBLISHED) | no |
+| **Segmentation**<br>`vision.segmentation` | v1 | Pixel-level masks (semantic, instance, promptable). *Include:* Models tagged image-segmentation or mask-generation. | `image-segmentation`, `mask-generation` | ADE20K mIoU (↑)<br>Box-prompted COCO mask mIoU, MEASURED (↑) | Model cards / papers (PUBLISHED) | **YES** |
 
 ### Image generation (`image_generation`, scope v1)
 
 | Sub-area | Scope | Definition / inclusion | HF pipeline_tag(s) | Primary metric(s) | Benchmark source(s) | Gap |
 |---|---|---|---|---|---|---|
-| **Text-to-image**<br>`imagegen.t2i` | v1 | Generating an image from a text prompt. *Include:* Models tagged text-to-image. | `text-to-image` | Text-to-image arena score (↑)<br>GenEval overall (↑) | [Artificial Analysis text-to-image arena (link out)](https://artificialanalysis.ai/text-to-image)<br>[LMArena text-to-image](https://lmarena.ai/leaderboard)<br>[GenEval](https://github.com/djghosh13/geneval) | no |
+| **Text-to-image**<br>`imagegen.t2i` | v1 | Generating an image from a text prompt. *Include:* Models tagged text-to-image. | `text-to-image` | Text-to-image arena score (↑)<br>CLIPScore on PartiPrompts, MEASURED (↑) | [Artificial Analysis text-to-image arena (link out)](https://artificialanalysis.ai/text-to-image)<br>[LMArena text-to-image](https://lmarena.ai/leaderboard)<br>[GenEval](https://github.com/djghosh13/geneval) | no |
 | **Image editing**<br>`imagegen.editing` | v1 | Modifying an input image according to a text instruction. *Include:* Models tagged image-to-image that document instruction-based editing. | `image-to-image` | Image-edit arena score (↑) | [LMArena image edit (link out)](https://lmarena.ai/leaderboard) | **YES** |
 
 ### Video (`video`, scope v1.1)
@@ -99,20 +100,23 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | `speech.s2s` | No credible maintained benchmark identified. | List models, unscored. |
 | `speech.voice_cloning` | Only self-reported numbers under differing protocols. | Show PUBLISHED numbers with protocol noted; no normalized score unless protocols match. |
 | `imagegen.editing` | Few open models on arenas; objective benchmarks are young. | Arena score where present; revisit in Phase 3. |
-| `vision.segmentation` (v1.1) | Promptable segmenters not comparable on ADE20K. | Revisit in v1.1. |
+| `vision.segmentation` (v1) | Promptable segmenters not comparable on ADE20K. | Revisit in v1.1. |
 | `multimodal.generalist` (v1.1) | No single benchmark. | No own score; scored in each component sub-area. |
 | `audio.music_gen` (v1.1) | No maintained leaderboard; FAD self-reported with different embeddings. | Revisit in v1.1. |
 
 ## Decisions (owner sign-off, 2026-11-30)
 
-1. **Small/edge threshold:** `params_total <= 4e9`. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) separately shows which larger models, e.g. 7B at 4-bit, still fit.
+1. **Small/edge threshold:** `params_total <= 4e9`. Since v0.3.0 this bound defines the whole atlas, not one view. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) separately shows which larger models, e.g. 7B at 4-bit, still fit.
 2. **Rerankers:** in v1.
 3. **Summarization:** in v1 as a proxy of `text.chat` with a visible badge.
 4. **Chat metrics:** arena score + IFEval.
-5. **Classic vision** (classification, detection, segmentation): v1.1.
+5. **Classic vision** (classification, detection, segmentation): v1 (changed from v1.1 on 2026-11-30, see changelog).
 6. **ASR:** English-only in v1 (single source: Open ASR Leaderboard).
 
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off: small/edge ≤4B, rerankers v1, summarization proxy (`proxy_of` added to YAML), classic vision v1.1.
+- 2026-11-30 · v0.2.1 · Owner decision: the ICML snapshot covers all modalities, so classic vision (`vision.classification_detection`, `vision.segmentation`) moves to v1. ImageNet top-1 is normalized from timm's uniform results file.
+- 2026-11-30 · v0.3.0 · Owner decision: edge atlas. Benchmarked set = models ≤ 4B params (`edge` block: max_params, size bands lt1b / 1-2b / 2-4b); larger models become reference ceilings (published scores only). `text.small_edge` retired (scope `retired`). New `edge` reference frontier. Fixed the stale header count (was "15 in v1, 10 in v1.1" in 9 areas; correct: 18 v1, 6 v1.1, 1 retired, 8 areas) and added a validate check so doc and YAML cannot drift.
+- 2026-11-30 · v0.3.0 (cont.) · Measured metrics for sub-areas no public leaderboard covers at edge size (protocols in the quality-eval workflow; canonical settings frozen after the first run): `librispeech_clean_wer` (ASR, with `open_asr_wer`), `tts_intel_wer` + `tts_utmos` (TTS; replaces `tts_arena`), `coco_box_miou` (segmentation, with `ade20k_miou`), `clipscore_parti` (t2i; replaces `geneval`). References built only from measured edge models are flagged `reference_scope: measured_edge`.

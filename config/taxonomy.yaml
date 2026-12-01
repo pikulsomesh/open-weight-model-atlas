@@ -1,9 +1,10 @@
 # Open-Weight Model Atlas: task taxonomy (machine-readable twin of
 # docs/project-knowledge/01_taxonomy.md). Signed off 2026-11-30 (v0.2.0); changes go
-# through the changelog in 01_taxonomy.md.
+# through the changelog in 01_taxonomy.md. v0.3.0 (2026-11-30): edge scope.
 #
 # Conventions
-#   scope:             v1 = in the first release; v1.1 = defined now, populated later.
+#   scope:             v1 = in the first release; v1.1 = defined now, populated later;
+#                      retired = kept so old ids resolve, not built.
 #   hf_pipeline_tags:  Hugging Face Hub pipeline_tag values that feed this sub-area.
 #                      Tag names are UNVERIFIED until checked against
 #                      https://huggingface.co/api/tasks in Phase 3.
@@ -16,8 +17,23 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.2.0
+version: 0.3.0
 status: signed_off
+
+# Edge scope (owner decision 2026-11-30, taxonomy v0.3.0). The atlas is an atlas of
+# open-weight models for edge devices: the benchmarked set (role: edge) is every v1
+# sub-area's models with params_total <= max_params. Larger models are kept only as
+# reference ceilings (role: reference): PUBLISHED scores, no quantized variants, no speed,
+# no matrix cells. They still enter the overall reference, so an edge model's score reads
+# as a percentage of the best open-weight model of any size.
+edge:
+  max_params: 4.0e+9
+  # When params_total is unknown, it is ESTIMATED from the weight files' bytes (see
+  # 02_schema.md); a record with neither is treated as reference (not benchmarked).
+  size_bands:
+    - {id: lt1b, max_params: 1.0e+9, name: "Tiny (< 1B)"}
+    - {id: 1-2b, max_params: 2.0e+9, name: "Small (1-2B)"}
+    - {id: 2-4b, max_params: 4.0e+9, name: "Edge (2-4B)"}
 
 areas:
   - id: text
@@ -99,7 +115,7 @@ areas:
 
       - id: text.small_edge
         name: Small / edge text models
-        scope: v1
+        scope: retired   # v0.3.0: every benchmarked text model is now edge; use the edge reference instead
         definition: A size-bounded view of text.chat for on-device use.
         inclusion_rule: text.chat records with params_total <= 4e9 (signed off 2026-11-30).
         hf_pipeline_tags: [text-generation]
@@ -109,7 +125,7 @@ areas:
         sources:
           - {name: same as text.chat, url: null, status: UNVERIFIED}
         benchmark_gap: false
-        notes: Derived view. The reference model is the best model within the size bound, so scores here are not comparable with text.chat scores.
+        notes: Retired in v0.3.0. The whole atlas is now size-bounded (edge.max_params), and every sub-area has an edge reference (best edge model) next to the overall one.
 
   - id: speech
     name: Speech
@@ -122,7 +138,8 @@ areas:
         inclusion_rule: Models tagged automatic-speech-recognition, including multitask speech models evaluated on ASR. v1 scores English only.
         hf_pipeline_tags: [automatic-speech-recognition]
         primary_metrics:
-          - {id: open_asr_wer, name: Open ASR Leaderboard mean WER, kind: error_rate, higher_is_better: false, weight: 1.0}
+          - {id: open_asr_wer, name: Open ASR Leaderboard mean WER, kind: error_rate, higher_is_better: false, weight: 0.5}
+          - {id: librispeech_clean_wer, name: LibriSpeech test-clean WER (seeded 500-utterance sample; MEASURED by the atlas), kind: error_rate, higher_is_better: false, weight: 0.5}
         sources:
           - {name: Open ASR Leaderboard, url: "https://github.com/huggingface/open_asr_leaderboard", status: UNVERIFIED}
         benchmark_gap: false
@@ -135,11 +152,12 @@ areas:
         inclusion_rule: Models tagged text-to-speech.
         hf_pipeline_tags: [text-to-speech]
         primary_metrics:
-          - {id: tts_arena, name: TTS Arena score, kind: arena_elo, higher_is_better: true, weight: 1.0}
+          - {id: tts_intel_wer, name: Intelligibility WER (fixed ASR judge on 100 Harvard sentences; MEASURED), kind: error_rate, higher_is_better: false, weight: 0.5}
+          - {id: tts_utmos, name: UTMOS22 predicted MOS on the same audio (MEASURED), kind: composite, higher_is_better: true, weight: 0.5}
         sources:
           - {name: TTS Arena (Hugging Face Space; link out, do not mirror), url: "https://huggingface.co/spaces/TTS-AGI/TTS-Arena", status: UNVERIFIED}
         benchmark_gap: true
-        notes: Partial gap - arena coverage of open models is thin and its reuse terms are unknown. Candidate objective fallback (intelligibility WER via a fixed ASR model + a MOS predictor) would be MEASURED by us; decide in Phase 3.
+        notes: v0.3.0 - primary metrics are our own MEASURED intelligibility WER + UTMOS (the TTS Arena has no export and thin open-model coverage; arena numbers, if any, are shown as PUBLISHED context, not scored).
 
       - id: speech.s2s
         name: Speech-to-speech (spoken dialogue)
@@ -215,7 +233,7 @@ areas:
 
       - id: vision.classification_detection
         name: Image classification and object detection
-        scope: v1.1
+        scope: v1
         definition: Assigning labels to images or localizing objects with boxes.
         inclusion_rule: Models tagged image-classification, object-detection or zero-shot-object-detection.
         hf_pipeline_tags: [image-classification, object-detection, zero-shot-object-detection]
@@ -223,22 +241,24 @@ areas:
           - {id: imagenet_top1, name: ImageNet-1k top-1 accuracy, kind: accuracy, higher_is_better: true, weight: 0.5}
           - {id: coco_box_map, name: COCO box mAP, kind: map, higher_is_better: true, weight: 0.5}
         sources:
+          - {name: timm ImageNet results (results-imagenet.csv), url: "https://github.com/huggingface/pytorch-image-models/tree/main/results", status: VERIFIED}
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: false
-        notes: v1.1 (decision 2026-11-30); outside the v1 scope. Classification and detection may need to be split.
+        notes: Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.
 
       - id: vision.segmentation
         name: Segmentation
-        scope: v1.1
+        scope: v1
         definition: Pixel-level masks (semantic, instance, promptable).
         inclusion_rule: Models tagged image-segmentation or mask-generation.
         hf_pipeline_tags: [image-segmentation, mask-generation]
         primary_metrics:
-          - {id: ade20k_miou, name: ADE20K mIoU, kind: iou, higher_is_better: true, weight: 1.0}
+          - {id: ade20k_miou, name: ADE20K mIoU, kind: iou, higher_is_better: true, weight: 0.5}
+          - {id: coco_box_miou, name: Box-prompted mask mIoU on COCO val2017 instances (promptable segmenters; MEASURED), kind: iou, higher_is_better: true, weight: 0.5}
         sources:
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: true
-        notes: Promptable segmenters are not comparable on ADE20K; partial gap.
+        notes: Moved to v1 (owner decision 2026-11-30). Promptable segmenters are not comparable on ADE20K; partial gap, so most records are listed with self-reported or no scores.
 
   - id: image_generation
     name: Image generation
@@ -252,11 +272,11 @@ areas:
         hf_pipeline_tags: [text-to-image]
         primary_metrics:
           - {id: t2i_arena, name: Text-to-image arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
-          - {id: geneval, name: GenEval overall, kind: accuracy, higher_is_better: true, weight: 0.5}
+          - {id: clipscore_parti, name: CLIPScore (ViT-L/14) on 50 PartiPrompts (MEASURED), kind: composite, higher_is_better: true, weight: 0.5}
         sources:
           - {name: Artificial Analysis text-to-image arena (link out), url: "https://artificialanalysis.ai/text-to-image", status: UNVERIFIED}
           - {name: LMArena text-to-image, url: "https://lmarena.ai/leaderboard", status: UNVERIFIED}
-          - {name: GenEval, url: "https://github.com/djghosh13/geneval", status: UNVERIFIED}
+          - {name: PartiPrompts (CLIPScore measured by the atlas), url: "https://github.com/google-research/parti", status: UNVERIFIED}
         benchmark_gap: false
         notes: Pick one arena as primary in Phase 3 based on open-model coverage and reuse terms.
 

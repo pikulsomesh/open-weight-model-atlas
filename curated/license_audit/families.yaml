@@ -1,0 +1,3519 @@
+# Phase 4 license audit: one entry per model family. NOT LEGAL ADVICE.
+# Seeded from data/license_raw/families.json (license-fetch runs 2026-11-30; the second run selects families
+# with at least one member <= 4B params, the edge focus), then hand-reviewed. edge_member: true = has a
+# <= 4B member, null = not in the edge-first
+# selection (only larger members, or size unknown): lower priority for the measured set.
+# `family` matches pipeline/classify.py:family_of(); entries with '@' in the key are size-specific
+# and match only through repo_id_patterns (fnmatch, case-insensitive). `license` points to
+# curated/license_audit/licenses.yaml. Not curated on purpose (per-repo HF tag rules apply):
+#   davidau/qwen3.8: community fine-tune; inherits Qwen3.8 (Apache-2.0) per the inheritance rule
+#   remsky/kokoro-inno-clone-tuner: community fine-tune of Kokoro; inherits Apache-2.0
+#   timm/vit: licenses differ per checkpoint (Apache-2.0, MIT, CC-BY-NC-4.0); the per-repo HF tag rule applies
+#   qwen/qwen2.5: mixed by size; see pattern entries
+#   qwen/qwen2.5-coder: mixed by size; see pattern entries
+#   qwen/qwen2.5-vl: mixed by size; see pattern entries
+#   black-forest-labs/flux.2-klein: mixed by size; see pattern entries
+#   comfy-org/flux-2-klein: mixed by size; see pattern entries
+families:
+- family: nreimers/minilm-l6-h384-uncased
+  area: retrieval
+  license: mit
+  repos_checked:
+  - nreimers/MiniLM-L6-H384-uncased
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 164081472
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/nreimers/MiniLM-L6-H384-uncased
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: argmaxinc/whisperkit-coreml
+  area: speech
+  license: mit
+  repos_checked:
+  - argmaxinc/whisperkit-coreml
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 107696962
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/argmaxinc/whisperkit-coreml
+  last_checked: '2026-11-30'
+  notes: Core ML conversion of OpenAI Whisper; MIT, consistent with the upstream Whisper repository (MIT). No license file
+    in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: qwen/qwen3
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-4B-Instruct-2507
+  - Qwen/Qwen3-14B
+  - Qwen/Qwen3-0.6B
+  - Qwen/Qwen3-8B
+  hf_license_tags:
+    apache-2.0: 15
+  downloads_30d: 71447288
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.596
+  edge_member: true
+- family: qwen/qwen3.8
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3.8-27B
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 52759913
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: baai/bge-small-en-v1.5
+  area: retrieval
+  license: mit
+  repos_checked:
+  - BAAI/bge-small-en-v1.5
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 43487757
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/BAAI/bge-small-en-v1.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.033
+  edge_member: true
+- family: qwen/qwen3.5
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3.5-9B
+  - Qwen/Qwen3.5-2B
+  - Qwen/Qwen3.5-4B
+  - Qwen/Qwen3.5-0.8B
+  hf_license_tags:
+    apache-2.0: 13
+  downloads_30d: 41214146
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.873
+  edge_member: true
+- family: baai/bge-m3
+  area: retrieval
+  license: mit
+  repos_checked:
+  - BAAI/bge-m3
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 37279320
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/BAAI/bge-m3
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: google/gemma-4
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/gemma-4-31B-it
+  - google/gemma-4-26B-A4B-it
+  - google/gemma-4-12B-it
+  - google/gemma-4-26B-A4B-it-assistant
+  hf_license_tags:
+    apache-2.0: 9
+  downloads_30d: 35928053
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/google/gemma-4-31B-it
+  last_checked: '2026-11-30'
+  notes: Gemma 4 moved from the Gemma Terms of Use to Apache-2.0 (HF tag and LICENSE file). No license file in the repo root;
+    classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.42
+  edge_member: true
+- family: qwen/qwen3.6
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3.6-35B-A3B
+  - Qwen/Qwen3.6-27B
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 31798199
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: openai-community/gpt2
+  area: text
+  license: mit
+  repos_checked:
+  - openai-community/gpt2
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 30186258
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/openai-community/gpt2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.137
+  edge_member: true
+- family: qwen/qwen3.8-flash-next
+  area: vision
+  license: LicenseRef-qwen-community-1.0
+  repos_checked:
+  - Qwen/Qwen3.8-Flash-Next
+  hf_license_tags:
+    other: 1
+  downloads_30d: 30007271
+  selected_because: top 15 in area vision_language
+  gated_access: true
+  source_url: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: sentence-transformers/paraphrase-multilingual-minilm-l12-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 24818227
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.118
+  edge_member: true
+- family: ornith-ai/ornith-1.5
+  area: text
+  license: mit
+  repos_checked:
+  - ornith-ai/Ornith-1.5-9B-GGUF
+  - ornith-ai/Ornith-1.5-35B-A3B-GGUF
+  - ornith-ai/Ornith-1.5-397B-GGUF
+  - ornith-ai/Ornith-1.5-35B-A3B-NVFP4
+  hf_license_tags:
+    mit: 14
+    (none): 8
+  downloads_30d: 23757594
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/ornith-ai/Ornith-1.5-9B-GGUF
+  last_checked: '2026-11-30'
+  notes: Published mainly as GGUF/NVFP4 checkpoints; tag MIT on the official repos, some repos untagged. No LICENSE file in
+    the repo root.
+  confidence: medium
+  edge_member: null
+- family: microsoft/florence-2
+  area: vision
+  license: mit
+  repos_checked:
+  - microsoft/Florence-2-base
+  - microsoft/Florence-2-base-ft
+  hf_license_tags:
+    mit: 2
+  downloads_30d: 23257296
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/microsoft/Florence-2-base/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.232
+  edge_member: true
+- family: openai/clip-vit
+  area: vision
+  license: LicenseRef-unlicensed-card
+  repos_checked:
+  - openai/clip-vit-base-patch32
+  - openai/clip-vit-base-patch16
+  hf_license_tags:
+    (none): 2
+  downloads_30d: 18270859
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/openai/clip-vit-base-patch32
+  last_checked: '2026-11-30'
+  notes: 'HF repos carry no license tag or file. The OpenAI CLIP GitHub repository is MIT (data/license_texts/openai_clip_LICENSE.txt),
+    but it is not stated that this covers the Hub weights. Card: "Any deployed use case of the model - whether commercial
+    or not - is currently out of scope" (a usage recommendation, not a license term). Expected tier A once confirmed.'
+  edge_member: null
+- family: sentence-transformers/all-mpnet
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/all-mpnet-base-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 17887894
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/all-mpnet-base-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.109
+  edge_member: true
+- family: jonatasgrosman/wav2vec2-large-xlsr-53-japanese
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - jonatasgrosman/wav2vec2-large-xlsr-53-japanese
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 15534681
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: baai/bge-large-en-v1.5
+  area: retrieval
+  license: mit
+  repos_checked:
+  - BAAI/bge-large-en-v1.5
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 15519911
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/BAAI/bge-large-en-v1.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.335
+  edge_member: true
+- family: hexgrad/kokoro
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - hexgrad/Kokoro-82M
+  - hexgrad/Kokoro-82M-v1.1-zh
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 15420147
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/hexgrad/Kokoro-82M
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.082
+  edge_member: true
+- family: qwen/qwen3-vl
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-VL-8B-Instruct
+  - Qwen/Qwen3-VL-4B-Instruct
+  - Qwen/Qwen3-VL-2B-Instruct
+  - Qwen/Qwen3-VL-235B-A22B-Instruct
+  hf_license_tags:
+    apache-2.0: 7
+  downloads_30d: 14924295
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 2.128
+  edge_member: true
+- family: google/gemma-4-e4b
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - google/gemma-4-E4B-it
+  - google/gemma-4-E4B
+  - google/gemma-4-E4B-it-assistant
+  - google/gemma-4-E4B-it-qat-q4_0-unquantized
+  hf_license_tags:
+    apache-2.0: 5
+  downloads_30d: 14002404
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/google/gemma-4-E4B-it
+  last_checked: '2026-11-30'
+  notes: Gemma 4 edge variant; Apache-2.0. No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.079
+  edge_member: true
+- family: google/vit
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/vit-base-patch16-224
+  - google/vit-base-patch16-384
+  - google/vit-base-patch32-384
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 12998431
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/google/vit-base-patch16-224
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.087
+  edge_member: true
+- family: deepseek-ai/deepseek-v3.2
+  area: text
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-V3.2
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 12947569
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-V3.2/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: baai/bge
+  area: retrieval
+  license: mit
+  repos_checked:
+  - BAAI/bge-base-en-v1.5
+  - BAAI/bge-base-en
+  - BAAI/bge-base-zh-v1.5
+  hf_license_tags:
+    mit: 3
+  downloads_30d: 12522007
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/BAAI/bge-base-en-v1.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.109
+  edge_member: true
+- family: nomic-ai/nomic-embed-text-v1.5
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - nomic-ai/nomic-embed-text-v1.5
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 11277023
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.137
+  edge_member: true
+- family: intfloat/multilingual-e5-small
+  area: retrieval
+  license: mit
+  repos_checked:
+  - intfloat/multilingual-e5-small
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 10418958
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/intfloat/multilingual-e5-small
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.118
+  edge_member: true
+- family: qwen/qwen3-embedding
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-Embedding-0.6B
+  - Qwen/Qwen3-Embedding-8B
+  - Qwen/Qwen3-Embedding-4B
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 10219958
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-Embedding-8B/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.596
+  edge_member: true
+- family: intfloat/multilingual-e5-large
+  area: retrieval
+  license: mit
+  repos_checked:
+  - intfloat/multilingual-e5-large
+  - intfloat/multilingual-e5-large-instruct
+  hf_license_tags:
+    mit: 2
+  downloads_30d: 9625010
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/intfloat/multilingual-e5-large
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.56
+  edge_member: true
+- family: sentence-transformers/paraphrase-multilingual-mpnet
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 9327382
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.278
+  edge_member: true
+- family: thinkingmachines/inkling-2-mini
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - thinkingmachines/Inkling-2-Mini
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 9232791
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: openai/gpt-oss
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - openai/gpt-oss-20b
+  - openai/gpt-oss-120b
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 9035436
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  notes: Apache-2.0 plus a USAGE_POLICY file whose only requirement is to "comply with all applicable law"; no extra condition.
+  min_params_b: 20.915
+  edge_member: false
+- family: zai-org/glm-5.3-flash
+  area: vision
+  license: mit
+  repos_checked:
+  - zai-org/GLM-5.3-Flash
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 8975811
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: comfy-org/qwen-image-2.1
+  area: image_generation
+  license: LicenseRef-qwen-research-2026
+  repos_checked:
+  - Comfy-Org/Qwen-Image-2.1
+  hf_license_tags:
+    other: 1
+  downloads_30d: 8811717
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Comfy-Org/Qwen-Image-2.1
+  last_checked: '2026-11-30'
+  notes: Comfy-Org repackage of Qwen/Qwen-Image-2.1 for ComfyUI; inherits the Qwen Research License (tag "other" consistent
+    with the parent).
+  edge_member: null
+- family: openai/clip-vit-large-patch14
+  area: vision
+  license: LicenseRef-unlicensed-card
+  repos_checked:
+  - openai/clip-vit-large-patch14
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 8256392
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/openai/clip-vit-large-patch14
+  last_checked: '2026-11-30'
+  notes: 'Same as openai/clip-vit: no license on the Hub repo; GitHub repo is MIT. Expected tier A once confirmed.'
+  min_params_b: 0.428
+  edge_member: true
+- family: google/gemma-4-e2b
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - google/gemma-4-E2B-it
+  - google/gemma-4-E2B
+  - google/gemma-4-E2B-it-qat-q4_0-unquantized
+  - google/gemma-4-E2B-it-assistant
+  hf_license_tags:
+    apache-2.0: 5
+  downloads_30d: 7641696
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/google/gemma-4-E2B-it
+  last_checked: '2026-11-30'
+  notes: Gemma 4 edge variant; Apache-2.0. No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.078
+  edge_member: true
+- family: qwen/qwen3-asr
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-ASR-1.7B
+  - Qwen/Qwen3-ASR-0.6B-hf
+  - Qwen/Qwen3-ASR-1.7B-hf
+  - Qwen/Qwen3-ASR-0.6B
+  hf_license_tags:
+    apache-2.0: 4
+  downloads_30d: 7599521
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-ASR-1.7B
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.782
+  edge_member: true
+- family: ai-coustics/quail-voice-focus
+  area: speech
+  license: LicenseRef-ai-coustics-model
+  repos_checked:
+  - ai-coustics/quail-voice-focus
+  hf_license_tags:
+    other: 1
+  downloads_30d: 7489450
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/ai-coustics/quail-voice-focus
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: ibm-granite/granite-embedding-small-english-r2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - ibm-granite/granite-embedding-small-english-r2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 7372631
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/ibm-granite/granite-embedding-small-english-r2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.048
+  edge_member: true
+- family: deepseek-ai/deepseek-v4.1-flash-1017
+  area: text
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-V4.1-Flash-1017
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 6951560
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: ornith-ai/ornith-1.0
+  area: text
+  license: mit
+  repos_checked:
+  - ornith-ai/Ornith-1.0-9B-GGUF
+  - ornith-ai/Ornith-1.0-35B
+  - ornith-ai/Ornith-1.0-35B-GGUF
+  - ornith-ai/Ornith-1.0-9B
+  hf_license_tags:
+    mit: 7
+  downloads_30d: 6457095
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/ornith-ai/Ornith-1.0-9B-GGUF
+  last_checked: '2026-11-30'
+  notes: No LICENSE file in the repo root; tag MIT.
+  confidence: medium
+  min_params_b: 0.001
+  edge_member: true
+- family: snowflake/snowflake-arctic-embed-l-v2.0
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Snowflake/snowflake-arctic-embed-l-v2.0
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 6446178
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.568
+  edge_member: true
+- family: nvidia/parakeet-tdt
+  area: speech
+  license: cc-by-4.0
+  repos_checked:
+  - nvidia/parakeet-tdt-0.6b-v3
+  - nvidia/parakeet-tdt-0.6b-v2
+  - nvidia/parakeet-tdt-1.1b
+  hf_license_tags:
+    cc-by-4.0: 3
+  downloads_30d: 6334935
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.6
+  edge_member: true
+- family: openai/whisper
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - openai/whisper-base
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 6146219
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/openai/whisper-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.073
+  edge_member: true
+- family: meta-llama/llama-3.1
+  area: text
+  license: LicenseRef-llama3.1
+  repos_checked:
+  - meta-llama/Llama-3.1-8B-Instruct
+  - meta-llama/Llama-3.1-405B-FP8
+  - meta-llama/Llama-3.1-8B
+  - meta-llama/Llama-3.1-70B-Instruct
+  hf_license_tags:
+    llama3.1: 4
+  downloads_30d: 6087782
+  selected_because: top 15 in area text
+  gated_access: true
+  source_url: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: laion/clip-vit-b-32-laion2b-s34b-b79k
+  area: vision
+  license: mit
+  repos_checked:
+  - laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 5661181
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/laion/CLIP-ViT-B-32-laion2B-s34B-b79K
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.151
+  edge_member: true
+- family: pyannote/speaker-diarization-3.1
+  area: speech
+  license: mit
+  repos_checked:
+  - pyannote/speaker-diarization-3.1
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 5651150
+  selected_because: top 15 in area speech
+  gated_access: true
+  source_url: https://huggingface.co/pyannote/speaker-diarization-3.1
+  last_checked: '2026-11-30'
+  notes: Gated (contact info required); MIT. No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: comfy-org/minimax-h3-image
+  area: image_generation
+  license: LicenseRef-minimax-h3-image-community
+  repos_checked:
+  - Comfy-Org/MiniMax-H3-Image
+  hf_license_tags:
+    other: 1
+  downloads_30d: 5419608
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Comfy-Org/MiniMax-H3-Image
+  last_checked: '2026-11-30'
+  notes: Comfy-Org repackage of MiniMaxAI/MiniMax-H3-Image; inherits the parent license.
+  edge_member: null
+- family: facebook/opt
+  area: text
+  license: LicenseRef-opt-175b
+  repos_checked:
+  - facebook/opt-125m
+  - facebook/opt-350m
+  hf_license_tags:
+    other: 2
+  downloads_30d: 5224878
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/facebook/opt-125m/blob/main/LICENSE.md
+  last_checked: '2026-11-30'
+  notes: 'HF tag is "other"; the repo LICENSE.md is the OPT-175B non-commercial research license. Note: opt-125m/350m are
+    among the most downloaded test models on the Hub.'
+  min_params_b: 0.125
+  edge_member: true
+- family: alibaba-nlp/gte-multilingual
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Alibaba-NLP/gte-multilingual-base
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 5185003
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/Alibaba-NLP/gte-multilingual-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.305
+  edge_member: true
+- family: openai/whisper-large-v3-turbo
+  area: speech
+  license: mit
+  repos_checked:
+  - openai/whisper-large-v3-turbo
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 5151669
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/openai/whisper-large-v3-turbo
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.809
+  edge_member: true
+- family: qwen/qwen3-tts-12hz
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+  - Qwen/Qwen3-TTS-12Hz-0.6B-Base
+  - Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign
+  - Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+  hf_license_tags:
+    apache-2.0: 4
+  downloads_30d: 5138591
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.906
+  edge_member: true
+- family: baidu/unlimited-ocr
+  area: vision
+  license: mit
+  repos_checked:
+  - baidu/Unlimited-OCR
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 5136881
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 3.336
+  edge_member: true
+- family: comfy-org/krea-2
+  area: image_generation
+  license: LicenseRef-krea-2-community
+  repos_checked:
+  - Comfy-Org/Krea-2
+  hf_license_tags:
+    other: 1
+  downloads_30d: 5053657
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Comfy-Org/Krea-2/blob/main/LICENSE.pdf
+  last_checked: '2026-11-30'
+  notes: Comfy-Org repackage of krea/Krea-2; inherits the Krea 2 Community License.
+  edge_member: null
+- family: k2-fsa/omnivoice
+  area: speech
+  license: cc-by-nc-4.0
+  repos_checked:
+  - k2-fsa/OmniVoice
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 4948122
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/k2-fsa/OmniVoice
+  last_checked: '2026-11-30'
+  notes: 'No HF license tag. Card: "The pre-trained model is licensed under the CC-BY-NC due to constraints from its training
+    data (e.g., Emilia)." (data/license_texts/card_k2-fsa_OmniVoice.txt). Version not stated; read as CC-BY-NC-4.0.'
+  confidence: medium
+  min_params_b: 0.613
+  edge_member: true
+- family: stabilityai/stable-diffusion-xl
+  area: image_generation
+  license: LicenseRef-openrail-pp-m
+  repos_checked:
+  - stabilityai/stable-diffusion-xl-base-1.0
+  hf_license_tags:
+    openrail++: 1
+  downloads_30d: 4715563
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md
+  last_checked: '2026-11-30'
+  min_params_b: 2.567
+  edge_member: true
+- family: pyannote/speaker-diarization-community-1
+  area: speech
+  license: cc-by-4.0
+  repos_checked:
+  - pyannote/speaker-diarization-community-1
+  hf_license_tags:
+    cc-by-4.0: 1
+  downloads_30d: 4688260
+  selected_because: top 15 in area speech
+  gated_access: true
+  source_url: https://huggingface.co/pyannote/speaker-diarization-community-1
+  last_checked: '2026-11-30'
+  notes: Gated (contact info required). No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: huggingfacetb/smollm2
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - HuggingFaceTB/SmolLM2-135M
+  - HuggingFaceTB/SmolLM2-360M
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 4619258
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/HuggingFaceTB/SmolLM2-135M
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.135
+  edge_member: true
+- family: openai/whisper-small
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - openai/whisper-small
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 4576096
+  selected_because: top 15 in area speech
+  gated_access: false
+  source_url: https://huggingface.co/openai/whisper-small
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.242
+  edge_member: true
+- family: google/gemma-3
+  area: vision
+  license: LicenseRef-gemma
+  repos_checked:
+  - google/gemma-3-4b-it
+  - google/gemma-3-12b-it
+  - google/gemma-3-27b-it
+  - google/gemma-3-1b-it
+  hf_license_tags:
+    gemma: 6
+  downloads_30d: 4126068
+  selected_because: top 15 in area vision_language
+  gated_access: true
+  source_url: https://huggingface.co/google/gemma-3-4b-it
+  last_checked: '2026-11-30'
+  min_params_b: 0.268
+  edge_member: true
+- family: meta-llama/llama-3.2
+  area: text
+  license: LicenseRef-llama3.2
+  repos_checked:
+  - meta-llama/Llama-3.2-1B-Instruct
+  - meta-llama/Llama-3.2-1B
+  - meta-llama/Llama-3.2-3B-Instruct
+  - meta-llama/Llama-3.2-3B
+  hf_license_tags:
+    llama3.2: 4
+  downloads_30d: 4107606
+  selected_because: top 15 in area text
+  gated_access: true
+  source_url: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/LICENSE.txt
+  last_checked: '2026-11-30'
+  min_params_b: 1.236
+  edge_member: true
+- family: qwen/qwen3-coder
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-Coder-30B-A3B-Instruct
+  - Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 3577573
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen-image-2.1
+  area: image_generation
+  license: LicenseRef-qwen-research-2026
+  repos_checked:
+  - Qwen/Qwen-Image-2.1
+  hf_license_tags:
+    other: 1
+  downloads_30d: 3462577
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen-image-2.1-turbo
+  area: image_generation
+  license: LicenseRef-qwen-research-2026
+  repos_checked:
+  - Qwen/Qwen-Image-2.1-Turbo
+  hf_license_tags:
+    other: 1
+  downloads_30d: 3327382
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen-Image-2.1-Turbo/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: google/siglip2
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/siglip2-base-patch16-224
+  - google/siglip2-base-patch16-naflex
+  - google/siglip2-base-patch16-256
+  - google/siglip2-base-patch16-384
+  hf_license_tags:
+    apache-2.0: 6
+  downloads_30d: 3076316
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/google/siglip2-base-patch16-224
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.375
+  edge_member: true
+- family: minimaxai/minimax-h3-image
+  area: image_generation
+  license: LicenseRef-minimax-h3-image-community
+  repos_checked:
+  - MiniMaxAI/MiniMax-H3-Image
+  hf_license_tags:
+    other: 1
+  downloads_30d: 2871361
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: tongyi-mai/z-image-turbo
+  area: image_generation
+  license: apache-2.0
+  repos_checked:
+  - Tongyi-MAI/Z-Image-Turbo
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2830973
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: eleutherai/pythia
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - EleutherAI/pythia-160m
+  - EleutherAI/pythia-70m-deduped
+  - EleutherAI/pythia-14m
+  - EleutherAI/pythia-410m
+  hf_license_tags:
+    apache-2.0: 4
+  downloads_30d: 2754953
+  selected_because: top 15 in area text
+  gated_access: false
+  source_url: https://huggingface.co/EleutherAI/pythia-160m
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.014
+  edge_member: true
+- family: openbmb/minicpm-v-4.7
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - openbmb/MiniCPM-V-4.7-35B-A3B
+  - openbmb/MiniCPM-V-4.7-1B
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 2664557
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.554
+  edge_member: true
+- family: timm/tf-efficientnetv2-s.in21k-ft-in1k
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - timm/tf_efficientnetv2_s.in21k_ft_in1k
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2593873
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/timm/tf_efficientnetv2_s.in21k_ft_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.022
+  edge_member: true
+- family: laion/clip-vit-l-14-laion2b-s32b-b82k
+  area: vision
+  license: mit
+  repos_checked:
+  - laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 2506580
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/laion/CLIP-ViT-L-14-laion2B-s32B-b82K
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.428
+  edge_member: true
+- family: zai-org/glm-ocr
+  area: vision
+  license: mit
+  repos_checked:
+  - zai-org/GLM-OCR
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 2444749
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/zai-org/GLM-OCR
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.325
+  edge_member: true
+- family: timm/mobilenetv3-small-100.lamb-in1k
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - timm/mobilenetv3_small_100.lamb_in1k
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2034569
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.003
+  edge_member: true
+- family: google/siglip2-giant-opt-patch16-384
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/siglip2-giant-opt-patch16-384
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2012970
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/google/siglip2-giant-opt-patch16-384
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.872
+  edge_member: true
+- family: google/siglip
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/siglip-base-patch16-224
+  - google/siglip-base-patch16-384
+  - google/siglip-base-patch16-256
+  - google/siglip-base-patch16-256-multilingual
+  hf_license_tags:
+    apache-2.0: 5
+  downloads_30d: 1821264
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/google/siglip-base-patch16-224
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.203
+  edge_member: true
+- family: timm/efficientvit-l2.r288-in1k
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - timm/efficientvit_l2.r288_in1k
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1788479
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/timm/efficientvit_l2.r288_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.064
+  edge_member: true
+- family: timm/resnet18.a1-in1k
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - timm/resnet18.a1_in1k
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1775074
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/timm/resnet18.a1_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.012
+  edge_member: true
+- family: facebook/sam3
+  area: vision
+  license: LicenseRef-meta-sam
+  repos_checked:
+  - facebook/sam3
+  hf_license_tags:
+    other: 1
+  downloads_30d: 1654268
+  selected_because: top 15 in area classic_vision
+  gated_access: true
+  source_url: https://huggingface.co/facebook/sam3/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  confidence: medium
+  min_params_b: 0.86
+  edge_member: true
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
+- family: google/owlv2
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/owlv2-base-patch16-ensemble
+  - google/owlv2-base-patch16-finetuned
+  - google/owlv2-base-patch16
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 1547278
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/google/owlv2-base-patch16-ensemble
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.155
+  edge_member: true
+- family: laion/clip-convnext
+  area: vision
+  license: mit
+  repos_checked:
+  - laion/CLIP-convnext_base_w-laion2B-s13B-b82K-augreg
+  - laion/CLIP-convnext_base_w_320-laion_aesthetic-s13B-b82K-augreg
+  - laion/CLIP-convnext_base_w-laion2B-s13B-b82K
+  - laion/CLIP-convnext_base_w_320-laion_aesthetic-s13B-b82K
+  hf_license_tags:
+    mit: 5
+  downloads_30d: 1530231
+  selected_because: top 15 in area classic_vision
+  gated_access: false
+  source_url: https://huggingface.co/laion/CLIP-convnext_base_w-laion2B-s13B-b82K-augreg
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: comfy-org/flux-1-dev
+  area: image_generation
+  license: LicenseRef-flux1-dev-nc
+  repos_checked:
+  - Comfy-Org/Flux-1-Dev
+  hf_license_tags:
+    other: 1
+  downloads_30d: 1490622
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Comfy-Org/Flux-1-Dev
+  last_checked: '2026-11-30'
+  notes: Comfy-Org repackage of black-forest-labs/FLUX.1-dev; inherits the non-commercial license.
+  edge_member: null
+- family: qwen/qwen-image-edit-2511
+  area: image_generation
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen-Image-Edit-2511
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1438715
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen-Image-Edit-2511
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: stable-diffusion-v1-5/stable-diffusion-v1-5
+  area: image_generation
+  license: creativeml-openrail-m
+  repos_checked:
+  - stable-diffusion-v1-5/stable-diffusion-v1-5
+  hf_license_tags:
+    creativeml-openrail-m: 1
+  downloads_30d: 1407651
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5
+  last_checked: '2026-11-30'
+  min_params_b: 0.86
+  edge_member: true
+- family: sg161222/realvisxl-v5.0
+  area: image_generation
+  license: LicenseRef-openrail-pp-m
+  repos_checked:
+  - SG161222/RealVisXL_V5.0
+  hf_license_tags:
+    openrail++: 1
+  downloads_30d: 1380718
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/SG161222/RealVisXL_V5.0
+  last_checked: '2026-11-30'
+  notes: Community fine-tune of SDXL; OpenRAIL++-M use restrictions carry over to derivatives.
+  min_params_b: 2.567
+  edge_member: true
+- family: comfy-org/flux-2-dev
+  area: image_generation
+  license: LicenseRef-flux-nc-2.1
+  repos_checked:
+  - Comfy-Org/Flux-2-Dev
+  hf_license_tags:
+    other: 1
+  downloads_30d: 1341358
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Comfy-Org/Flux-2-Dev
+  last_checked: '2026-11-30'
+  notes: Comfy-Org repackage of black-forest-labs/FLUX.2-dev; inherits the non-commercial license.
+  edge_member: null
+- family: thenlper/gte-small
+  area: retrieval
+  license: mit
+  repos_checked:
+  - thenlper/gte-small
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 5064275
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/thenlper/gte-small
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.033
+  edge_member: true
+- family: intfloat/multilingual-e5
+  area: retrieval
+  license: mit
+  repos_checked:
+  - intfloat/multilingual-e5-base
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 4932490
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/intfloat/multilingual-e5-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.278
+  edge_member: true
+- family: coqui/xtts-v2
+  area: speech
+  license: LicenseRef-coqui-cpml-1.0
+  repos_checked:
+  - coqui/XTTS-v2
+  hf_license_tags:
+    other: 1
+  downloads_30d: 4563758
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: openai/whisper-large-v3
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - openai/whisper-large-v3
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 4255217
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/openai/whisper-large-v3
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.543
+  edge_member: true
+- family: qwen/qwen3-reranker
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-Reranker-4B
+  - Qwen/Qwen3-Reranker-0.6B
+  - Qwen/Qwen3-Reranker-8B
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 4100669
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-Reranker-4B
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.596
+  edge_member: true
+- family: jonatasgrosman/wav2vec2-large-xlsr-53-portuguese
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - jonatasgrosman/wav2vec2-large-xlsr-53-portuguese
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 3969711
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: moondream/parakeet-ultra
+  area: speech
+  license: cc-by-4.0
+  repos_checked:
+  - moondream/parakeet-ultra
+  hf_license_tags:
+    cc-by-4.0: 1
+  downloads_30d: 3702240
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/moondream/parakeet-ultra
+  last_checked: '2026-11-30'
+  notes: 'Fine-tune of NVIDIA Parakeet; card: "License is CC-BY-4.0, same as the original." No license file in the repo root;
+    classified from the HF license tag (card metadata).'
+  confidence: medium
+  min_params_b: 0.627
+  edge_member: true
+- family: microsoft/wavlm-large
+  area: retrieval
+  license: cc-by-sa-3.0
+  repos_checked:
+  - microsoft/wavlm-large
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 3209986
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/microsoft/wavlm-large
+  last_checked: '2026-11-30'
+  notes: 'No HF license tag. Card: "The official license can be found [here](https://github.com/microsoft/UniSpeech/blob/main/LICENSE)",
+    which is CC-BY-SA-3.0.'
+  confidence: medium
+  edge_member: null
+- family: resembleai/chatterbox
+  area: speech
+  license: mit
+  repos_checked:
+  - ResembleAI/chatterbox
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 3105889
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/ResembleAI/chatterbox
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: jonatasgrosman/wav2vec2-large-xlsr-53-russian
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - jonatasgrosman/wav2vec2-large-xlsr-53-russian
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2806500
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-russian
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: sentence-transformers/distiluse
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/distiluse-base-multilingual-cased-v1
+  - sentence-transformers/distiluse-base-multilingual-cased-v2
+  - sentence-transformers/distiluse-base-multilingual-cased
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 2695623
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v1
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.135
+  edge_member: true
+- family: hindsight-ai/hs-rerank-1
+  area: retrieval
+  license: mit
+  repos_checked:
+  - hindsight-ai/hs-rerank-1
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 2599595
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/hindsight-ai/hs-rerank-1
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.114
+  edge_member: true
+- family: openbmb/minicpm5
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - openbmb/MiniCPM5-2B
+  - openbmb/MiniCPM5-2B-GGUF
+  - openbmb/MiniCPM5-2B-DSpark
+  - openbmb/MiniCPM5-1B
+  hf_license_tags:
+    apache-2.0: 5
+  downloads_30d: 2469276
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/openbmb/MiniCPM5-2B
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.324
+  edge_member: true
+- family: pnnbao-ump/vieneu-tts-v3-turbo
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - pnnbao-ump/VieNeu-TTS-v3-Turbo
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2447904
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/pnnbao-ump/VieNeu-TTS-v3-Turbo
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.131
+  edge_member: true
+- family: mahmoudashraf/mms
+  area: speech
+  license: cc-by-nc-4.0
+  repos_checked:
+  - MahmoudAshraf/mms-300m-1130-forced-aligner
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 2355905
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner
+  last_checked: '2026-11-30'
+  notes: Forced aligner built on Meta MMS (CC-BY-NC-4.0). No license file in the repo root; classified from the HF license
+    tag (card metadata).
+  confidence: medium
+  min_params_b: 0.315
+  edge_member: true
+- family: vikhyatk/moondream2
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - vikhyatk/moondream2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2343871
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/vikhyatk/moondream2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.927
+  edge_member: true
+- family: nvidia/parakeet-unified-en
+  area: speech
+  license: LicenseRef-nvidia-open-model
+  repos_checked:
+  - nvidia/parakeet-unified-en-0.6b
+  hf_license_tags:
+    other: 1
+  downloads_30d: 2202913
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/parakeet-unified-en-0.6b
+  last_checked: '2026-11-30'
+  min_params_b: 0.6
+  edge_member: true
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
+- family: sentence-transformers/paraphrase-mpnet
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/paraphrase-mpnet-base-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2166372
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.109
+  edge_member: true
+- family: mistralai/voxtral-mini
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - mistralai/Voxtral-Mini-4B-Realtime-2602
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2130761
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/mistralai/Voxtral-Mini-4B-Realtime-2602
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: baai/bge-small-zh-v1.5
+  area: retrieval
+  license: mit
+  repos_checked:
+  - BAAI/bge-small-zh-v1.5
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 2121138
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/BAAI/bge-small-zh-v1.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.024
+  edge_member: true
+- family: intfloat/e5-small-v2
+  area: retrieval
+  license: mit
+  repos_checked:
+  - intfloat/e5-small-v2
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 2089613
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/intfloat/e5-small-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.033
+  edge_member: true
+- family: mixedbread-ai/mxbai-embed-large-v1
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - mixedbread-ai/mxbai-embed-large-v1
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2070609
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/mixedbread-ai/mxbai-embed-large-v1/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.335
+  edge_member: true
+- family: facebook/musicgen-medium
+  area: speech
+  license: cc-by-nc-4.0
+  repos_checked:
+  - facebook/musicgen-medium
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 1966198
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/facebook/musicgen-medium
+  last_checked: '2026-11-30'
+  notes: 'Card: "Code is released under MIT, model weights are released under CC-BY-NC 4.0." Music is a v1.1 area. No license
+    file in the repo root; classified from the HF license tag (card metadata).'
+  confidence: medium
+  edge_member: null
+- family: mistralai/mistral
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - mistralai/Mistral-7B-Instruct-v0.2
+  - mistralai/Mistral-7B-v0.1
+  - mistralai/Mistral-7B-Instruct-v0.1
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 1951121
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: nvidia/bigvgan-v2-22khz-80band-256x
+  area: speech
+  license: mit
+  repos_checked:
+  - nvidia/bigvgan_v2_22khz_80band_256x
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1911927
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: alibaba-nlp/gte-large-en-v1.5
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Alibaba-NLP/gte-large-en-v1.5
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1835823
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.434
+  edge_member: true
+- family: deepseek-ai/deepseek-ocr
+  area: vision
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-OCR
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1815122
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 3.336
+  edge_member: true
+- family: baai/bge-reranker-large
+  area: retrieval
+  license: mit
+  repos_checked:
+  - BAAI/bge-reranker-large
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1780387
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/BAAI/bge-reranker-large
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.56
+  edge_member: true
+- family: google/embeddinggemma
+  area: retrieval
+  license: LicenseRef-gemma
+  repos_checked:
+  - google/embeddinggemma-300m
+  - google/embeddinggemma-300m-qat-q8_0-unquantized
+  hf_license_tags:
+    gemma: 2
+  downloads_30d: 1755140
+  selected_because: top overall
+  gated_access: true
+  source_url: https://huggingface.co/google/embeddinggemma-300m
+  last_checked: '2026-11-30'
+  min_params_b: 0.303
+  edge_member: true
+- family: jhgan/ko-sroberta-multitask
+  area: retrieval
+  license: LicenseRef-unlicensed-card
+  repos_checked:
+  - jhgan/ko-sroberta-multitask
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 1724473
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/jhgan/ko-sroberta-multitask
+  last_checked: '2026-11-30'
+  min_params_b: 0.111
+  edge_member: true
+- family: sentence-transformers/paraphrase-minilm-l6-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/paraphrase-MiniLM-L6-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1706669
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.023
+  edge_member: true
+- family: nvidia/nvidia-nemotron-3-nano
+  area: text
+  license: LicenseRef-nvidia-nemotron-open-model
+  repos_checked:
+  - nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
+  - nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
+  hf_license_tags:
+    other: 2
+  downloads_30d: 1701904
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  notes: The LICENSE file in NVIDIA-Nemotron-3-Nano-4B-BF16 is empty (0 bytes); the card names the NVIDIA Nemotron Open Model
+    License.
+  confidence: medium
+  min_params_b: 3.974
+  edge_member: true
+- family: intfloat/e5
+  area: retrieval
+  license: mit
+  repos_checked:
+  - intfloat/e5-base-v2
+  - intfloat/e5-base
+  - intfloat/e5-base-unsupervised
+  hf_license_tags:
+    mit: 3
+  downloads_30d: 1651192
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/intfloat/e5-base-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.109
+  edge_member: true
+- family: sentence-transformers/paraphrase-minilm-l3-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/paraphrase-MiniLM-L3-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1636073
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.017
+  edge_member: true
+- family: facebook/wav2vec2
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - facebook/wav2vec2-base-960h
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1589528
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/facebook/wav2vec2-base-960h
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.094
+  edge_member: true
+- family: qwen/qwen3-coder-next
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen3-Coder-Next-FP8
+  - Qwen/Qwen3-Coder-Next
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 1550727
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen3-Coder-Next-FP8
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: qwen/qwen2-vl
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen2-VL-2B-Instruct
+  - Qwen/Qwen2-VL-7B-Instruct
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 1514234
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 2.209
+  edge_member: true
+- family: nvidia/bigvgan-v2-44khz-128band-512x
+  area: speech
+  license: mit
+  repos_checked:
+  - nvidia/bigvgan_v2_44khz_128band_512x
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1512144
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: deepseek-ai/deepseek-v4-flash-0731
+  area: text
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-V4-Flash-0731
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1496945
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: openai/whisper-tiny
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - openai/whisper-tiny
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1492708
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/openai/whisper-tiny
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.038
+  edge_member: true
+- family: deepseek-ai/deepseek-v4-flash
+  area: text
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-V4-Flash
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1476719
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: timm/resnet50.a1-in1k
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - timm/resnet50.a1_in1k
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1466487
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/timm/resnet50.a1_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.026
+  edge_member: true
+- family: deepseek-ai/deepseek-r1-distill-qwen
+  area: text
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-R1-Distill-Qwen-32B
+  - deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B
+  - deepseek-ai/DeepSeek-R1-Distill-Qwen-7B
+  hf_license_tags:
+    mit: 3
+  downloads_30d: 1454932
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  notes: Distilled into Qwen2.5 base models (Apache-2.0), compatible with MIT.
+  min_params_b: 1.777
+  edge_member: true
+- family: falconsai/nsfw-image-detection
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Falconsai/nsfw_image_detection
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1453935
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Falconsai/nsfw_image_detection
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.086
+  edge_member: true
+- family: sentence-transformers/multi-qa-mpnet
+  area: retrieval
+  license: LicenseRef-unlicensed-card
+  repos_checked:
+  - sentence-transformers/multi-qa-mpnet-base-dot-v1
+  - sentence-transformers/multi-qa-mpnet-base-cos-v1
+  hf_license_tags:
+    (none): 2
+  downloads_30d: 1451293
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/multi-qa-mpnet-base-dot-v1
+  last_checked: '2026-11-30'
+  notes: No license tag or file on either repo. Other sentence-transformers repos are Apache-2.0; expected tier A once confirmed.
+  min_params_b: 0.109
+  edge_member: true
+- family: deepseek-ai/deepseek-r1
+  area: text
+  license: mit
+  repos_checked:
+  - deepseek-ai/DeepSeek-R1
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1413009
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 684.49
+  edge_member: false
+- family: cambridgeltl/sapbert-from-pubmedbert-fulltext
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - cambridgeltl/SapBERT-from-PubMedBERT-fulltext
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1382871
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.109
+  edge_member: true
+- family: openai/whisper-tiny.en
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - openai/whisper-tiny.en
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1382445
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/openai/whisper-tiny.en
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: idea-research/grounding-dino
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - IDEA-Research/grounding-dino-base
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1365581
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/IDEA-Research/grounding-dino-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.233
+  edge_member: true
+- family: depth-anything/depth-anything-v2-small
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - depth-anything/Depth-Anything-V2-Small-hf
+  - depth-anything/Depth-Anything-V2-Small
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 1357232
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.025
+  edge_member: true
+- family: nvidia/nvidia-nemotron-3-super
+  area: text
+  license: LicenseRef-nvidia-nemotron-open-model
+  repos_checked:
+  - nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  - nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-NVFP4
+  hf_license_tags:
+    other: 2
+  downloads_30d: 1336505
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
+  last_checked: '2026-11-30'
+  confidence: medium
+  edge_member: null
+- family: google/gemma-2
+  area: text
+  license: LicenseRef-gemma
+  repos_checked:
+  - google/gemma-2-9b-it
+  - google/gemma-2-2b-it
+  hf_license_tags:
+    gemma: 2
+  downloads_30d: 1336372
+  selected_because: top overall
+  gated_access: true
+  source_url: https://huggingface.co/google/gemma-2-9b-it
+  last_checked: '2026-11-30'
+  min_params_b: 2.614
+  edge_member: true
+- family: distilbert/distilgpt2
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - distilbert/distilgpt2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1325660
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/distilbert/distilgpt2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.088
+  edge_member: true
+- family: alibaba-nlp/gte-reranker-modernbert
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Alibaba-NLP/gte-reranker-modernbert-base
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1323932
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.15
+  edge_member: true
+- family: nvidia/nvidia-nemotron-3.5-lightning
+  area: text
+  license: LicenseRef-openmdw-1.1
+  repos_checked:
+  - nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
+  - nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16
+  hf_license_tags:
+    other: 2
+  downloads_30d: 1317688
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: zai-org/glm-4.7-flash
+  area: text
+  license: mit
+  repos_checked:
+  - zai-org/GLM-4.7-Flash
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1262288
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/zai-org/GLM-4.7-Flash
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  edge_member: null
+- family: jinaai/jina-embeddings-v3
+  area: retrieval
+  license: cc-by-nc-4.0
+  repos_checked:
+  - jinaai/jina-embeddings-v3
+  - jinaai/jina-embeddings-v3-hf
+  hf_license_tags:
+    cc-by-nc-4.0: 2
+  downloads_30d: 1254917
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/jinaai/jina-embeddings-v3
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.559
+  edge_member: true
+- family: openai-community/gpt2-large
+  area: text
+  license: mit
+  repos_checked:
+  - openai-community/gpt2-large
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1239408
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/openai-community/gpt2-large
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.812
+  edge_member: true
+- family: supersoniclabs/julia-1
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - SupersonicLabs/Julia-1
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1860
+  selected_because: 'explicit include: 144M thinking model, router candidate (owner)'
+  gated_access: false
+  source_url: https://huggingface.co/SupersonicLabs/Julia-1
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.144
+  edge_member: true
+- family: microsoft/bitnet-b1.58
+  area: text
+  license: mit
+  repos_checked:
+  - microsoft/bitnet-b1.58-2B-4T
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 8105
+  selected_because: 'explicit include: native ternary'
+  gated_access: false
+  source_url: https://huggingface.co/microsoft/bitnet-b1.58-2B-4T/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.85
+  edge_member: true
+- family: huggingfacetb/smollm3
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - HuggingFaceTB/SmolLM3-3B
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 134739
+  selected_because: 'explicit include: small/edge text'
+  gated_access: false
+  source_url: https://huggingface.co/HuggingFaceTB/SmolLM3-3B
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 3.075
+  edge_member: true
+- family: huggingfacetb/smolvlm2
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - HuggingFaceTB/SmolVLM2-2.2B-Instruct
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 197195
+  selected_because: 'explicit include: small VLM'
+  gated_access: false
+  source_url: https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.507
+  edge_member: true
+- family: liquidai/lfm2
+  area: text
+  license: LicenseRef-lfm-open-1.0
+  repos_checked:
+  - LiquidAI/LFM2-1.2B
+  hf_license_tags:
+    other: 1
+  downloads_30d: 17922
+  selected_because: 'explicit include: edge text, bespoke license'
+  gated_access: false
+  source_url: https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 1.17
+  edge_member: true
+- family: google/gemma-3n-e4b
+  area: vision
+  license: LicenseRef-gemma
+  repos_checked:
+  - google/gemma-3n-E4B-it
+  hf_license_tags:
+    gemma: 1
+  downloads_30d: 259391
+  selected_because: 'explicit include: edge multimodal'
+  gated_access: true
+  source_url: https://huggingface.co/google/gemma-3n-E4B-it
+  last_checked: '2026-11-30'
+  min_params_b: 7.85
+  edge_member: false
+- family: ibm-granite/granite-3.3
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - ibm-granite/granite-3.3-2b-instruct
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 26414
+  selected_because: 'explicit include: small text'
+  gated_access: false
+  source_url: https://huggingface.co/ibm-granite/granite-3.3-2b-instruct
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 2.534
+  edge_member: true
+- family: moonshotai/kimi-k2
+  area: text
+  license: LicenseRef-kimi-modified-mit
+  repos_checked:
+  - moonshotai/Kimi-K2-Instruct
+  hf_license_tags:
+    other: 1
+  downloads_30d: 511122
+  selected_because: 'explicit include: modified MIT'
+  gated_access: false
+  source_url: https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 1026.408
+  edge_member: false
+- family: zai-org/glm-4.5
+  area: text
+  license: mit
+  repos_checked:
+  - zai-org/GLM-4.5
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 152031
+  selected_because: 'explicit include: open frontier'
+  gated_access: false
+  source_url: https://huggingface.co/zai-org/GLM-4.5
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 358.338
+  edge_member: false
+- family: mistralai/mistral-small-3.2
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - mistralai/Mistral-Small-3.2-24B-Instruct-2506
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 254439
+  selected_because: 'explicit include: mid-size text'
+  gated_access: false
+  source_url: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 24.011
+  edge_member: false
+- family: coherelabs/c4ai-command-r7b-12-2024
+  area: text
+  license: LicenseRef-cohere-labs-cc-by-nc
+  repos_checked:
+  - CohereLabs/c4ai-command-r7b-12-2024
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 1033
+  selected_because: 'explicit include: non-commercial example'
+  gated_access: true
+  source_url: https://huggingface.co/CohereLabs/c4ai-command-r7b-12-2024
+  last_checked: '2026-11-30'
+  min_params_b: 8.028
+  edge_member: false
+- family: black-forest-labs/flux.1-dev
+  area: image_generation
+  license: LicenseRef-flux1-dev-nc
+  repos_checked:
+  - black-forest-labs/FLUX.1-dev
+  hf_license_tags:
+    other: 1
+  downloads_30d: 725157
+  selected_because: 'explicit include: non-commercial image gen'
+  gated_access: true
+  source_url: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+  last_checked: '2026-11-30'
+  min_params_b: 11.901
+  edge_member: false
+- family: black-forest-labs/flux.1-schnell
+  area: image_generation
+  license: apache-2.0
+  repos_checked:
+  - black-forest-labs/FLUX.1-schnell
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 720888
+  selected_because: 'explicit include: permissive image gen'
+  gated_access: true
+  source_url: https://huggingface.co/black-forest-labs/FLUX.1-schnell
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 11.891
+  edge_member: false
+- family: stabilityai/stable-diffusion-3.5-large
+  area: image_generation
+  license: LicenseRef-stability-community
+  repos_checked:
+  - stabilityai/stable-diffusion-3.5-large
+  hf_license_tags:
+    other: 1
+  downloads_30d: 58571
+  selected_because: 'explicit include: community license with revenue cap'
+  gated_access: true
+  source_url: https://huggingface.co/stabilityai/stable-diffusion-3.5-large/blob/main/LICENSE.md
+  last_checked: '2026-11-30'
+  min_params_b: 8.146
+  edge_member: false
+- family: qwen/qwen-image
+  area: image_generation
+  license: apache-2.0
+  repos_checked:
+  - Qwen/Qwen-Image
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 880909
+  selected_because: 'explicit include: permissive image gen'
+  gated_access: false
+  source_url: https://huggingface.co/Qwen/Qwen-Image/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 20.43
+  edge_member: false
+- family: usefulsensors/moonshine
+  area: speech
+  license: mit
+  repos_checked:
+  - UsefulSensors/moonshine-base
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 71069
+  selected_because: 'explicit include: edge ASR'
+  gated_access: false
+  source_url: https://huggingface.co/UsefulSensors/moonshine-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.062
+  edge_member: true
+- family: jinaai/jina-reranker-v2
+  area: retrieval
+  license: cc-by-nc-4.0
+  repos_checked:
+  - jinaai/jina-reranker-v2-base-multilingual
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 436678
+  selected_because: 'explicit include: non-commercial reranker example'
+  gated_access: false
+  source_url: https://huggingface.co/jinaai/jina-reranker-v2-base-multilingual
+  last_checked: '2026-11-30'
+  notes: 'Card: "licenced for research and evaluation purposes under CC-BY-NC-4.0". No license file in the repo root; classified
+    from the HF license tag (card metadata).'
+  confidence: medium
+  min_params_b: 0.278
+  edge_member: true
+- family: mixedbread-ai/mxbai-rerank-large-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - mixedbread-ai/mxbai-rerank-large-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 58357
+  selected_because: 'explicit include: reranker'
+  gated_access: false
+  source_url: https://huggingface.co/mixedbread-ai/mxbai-rerank-large-v2/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 1.544
+  edge_member: true
+- family: alibaba-nlp/gte-modernbert
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - Alibaba-NLP/gte-modernbert-base
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 816673
+  selected_because: 'explicit include: embeddings'
+  gated_access: false
+  source_url: https://huggingface.co/Alibaba-NLP/gte-modernbert-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.149
+  edge_member: true
+- family: facebook/sam2-hiera-large
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - facebook/sam2-hiera-large
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 23512
+  selected_because: 'explicit include: segmentation'
+  gated_access: false
+  source_url: https://huggingface.co/facebook/sam2-hiera-large
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.224
+  edge_member: true
+- family: ultralytics/yolov8
+  area: vision
+  license: agpl-3.0
+  repos_checked:
+  - Ultralytics/YOLOv8
+  hf_license_tags:
+    agpl-3.0: 1
+  downloads_30d: 111137
+  selected_because: 'explicit include: AGPL detection example'
+  gated_access: false
+  source_url: https://huggingface.co/Ultralytics/YOLOv8
+  last_checked: '2026-11-30'
+  notes: 'Dual-licensed: AGPL-3.0 or a paid Ultralytics Enterprise license. No license file in the repo root; classified from
+    the HF license tag (card metadata).'
+  confidence: medium
+  edge_member: null
+- family: pekingu/rtdetr-r50vd
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - PekingU/rtdetr_r50vd
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 187963
+  selected_because: 'explicit include: permissive detection'
+  gated_access: false
+  source_url: https://huggingface.co/PekingU/rtdetr_r50vd
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.043
+  edge_member: true
+- family: microsoft/florence-2-large
+  area: vision
+  license: mit
+  repos_checked:
+  - microsoft/Florence-2-large
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 281325
+  selected_because: 'explicit include: small vision foundation model'
+  gated_access: false
+  source_url: https://huggingface.co/microsoft/Florence-2-large/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  min_params_b: 0.777
+  edge_member: true
+- family: qwen/qwen2.5@apache
+  area: text
+  license: apache-2.0
+  repo_id_patterns:
+  - Qwen/Qwen2.5-0.5B*
+  - Qwen/Qwen2.5-1.5B*
+  - Qwen/Qwen2.5-7B*
+  - Qwen/Qwen2.5-14B*
+  - Qwen/Qwen2.5-32B*
+  repos_checked:
+  - Qwen/Qwen2.5-7B-Instruct
+  - Qwen/Qwen2.5-1.5B-Instruct
+  - Qwen/Qwen2.5-0.5B-Instruct
+  source_url: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE
+  notes: 'Qwen2.5 licenses differ by size: 3B is Qwen Research (D) and 72B uses the Qwen License; the other sizes are Apache-2.0.'
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5@3b
+  area: text
+  license: LicenseRef-qwen-research
+  repo_id_patterns:
+  - Qwen/Qwen2.5-3B*
+  repos_checked:
+  - Qwen/Qwen2.5-3B-Instruct
+  source_url: https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/blob/main/LICENSE
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5@72b
+  area: text
+  license: LicenseRef-qwen
+  repo_id_patterns:
+  - Qwen/Qwen2.5-72B*
+  repos_checked:
+  - Qwen/Qwen2.5-72B-Instruct
+  source_url: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5-coder@apache
+  area: text
+  license: apache-2.0
+  repo_id_patterns:
+  - Qwen/Qwen2.5-Coder-0.5B*
+  - Qwen/Qwen2.5-Coder-1.5B*
+  - Qwen/Qwen2.5-Coder-7B*
+  - Qwen/Qwen2.5-Coder-14B*
+  - Qwen/Qwen2.5-Coder-32B*
+  repos_checked:
+  - Qwen/Qwen2.5-Coder-7B-Instruct
+  - Qwen/Qwen2.5-Coder-14B-Instruct
+  - Qwen/Qwen2.5-Coder-32B-Instruct
+  - Qwen/Qwen2.5-Coder-1.5B
+  source_url: https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/blob/main/LICENSE
+  notes: Qwen2.5-Coder-3B is under the Qwen Research License; the other sizes are Apache-2.0.
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5-coder@3b
+  area: text
+  license: LicenseRef-qwen-research
+  repo_id_patterns:
+  - Qwen/Qwen2.5-Coder-3B*
+  repos_checked:
+  - Qwen/Qwen2.5-Coder-3B-Instruct (tag "other" in the Hub listing)
+  source_url: https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct
+  confidence: medium
+  notes: License text not fetched in this run; classified from the HF tag "other" and the Qwen2.5 3B pattern. Re-check.
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5-vl@apache
+  area: vision
+  license: apache-2.0
+  repo_id_patterns:
+  - Qwen/Qwen2.5-VL-7B*
+  - Qwen/Qwen2.5-VL-32B*
+  repos_checked:
+  - Qwen/Qwen2.5-VL-7B-Instruct
+  source_url: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5-vl@3b
+  area: vision
+  license: LicenseRef-qwen-research
+  repo_id_patterns:
+  - Qwen/Qwen2.5-VL-3B*
+  repos_checked:
+  - Qwen/Qwen2.5-VL-3B-Instruct
+  source_url: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: qwen/qwen2.5-vl@72b
+  area: vision
+  license: LicenseRef-qwen
+  repo_id_patterns:
+  - Qwen/Qwen2.5-VL-72B*
+  repos_checked: []
+  source_url: https://huggingface.co/Qwen/Qwen2.5-VL-72B-Instruct
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+  confidence: medium
+  notes: Text verified for Qwen2.5-72B-Instruct; the VL 72B is assumed to use the same Qwen License Agreement. Re-check.
+- family: black-forest-labs/flux.2-klein@4b
+  area: image_generation
+  license: apache-2.0
+  repo_id_patterns:
+  - black-forest-labs/FLUX.2-klein-4b*
+  - black-forest-labs/FLUX.2-klein-base-4b*
+  - Comfy-Org/Flux-2-Klein-4B*
+  repos_checked:
+  - black-forest-labs/FLUX.2-klein-4B
+  - black-forest-labs/FLUX.2-klein-base-4B
+  - black-forest-labs/FLUX.2-klein-4b-fp8
+  - Comfy-Org/Flux-2-Klein-4B
+  source_url: https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/blob/main/LICENSE.md
+  notes: FLUX.2 [klein] 4B is Apache-2.0; the 9B variants are under the FLUX Non-Commercial License.
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: black-forest-labs/flux.2-klein@9b
+  area: image_generation
+  license: LicenseRef-flux-nc-2.1
+  repo_id_patterns:
+  - black-forest-labs/FLUX.2-klein-9b*
+  - black-forest-labs/FLUX.2-klein-base-9b*
+  - Comfy-Org/Flux-2-Klein-9B*
+  repos_checked:
+  - Comfy-Org/Flux-2-Klein-9B (license_name flux-non-commercial-license)
+  source_url: https://huggingface.co/black-forest-labs/FLUX.2-klein-9B
+  confidence: medium
+  notes: 9B license file not fetched in this run; HF metadata names flux-non-commercial-license. Re-check the exact version.
+  gated_access: false
+  last_checked: '2026-11-30'
+  edge_member: null
+- family: sentence-transformers/all-minilm-l6-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/all-MiniLM-L6-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 158921445
+  selected_because: most downloaded embedding model (the fetcher grouped it under its base model nreimers/MiniLM-L6-H384-uncased)
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2
+  last_checked: '2026-11-30'
+  min_params_b: 0.023
+  edge_member: true
+- family: cross-encoder/ms-marco-minilm-l6-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - cross-encoder/ms-marco-MiniLM-L6-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 52441642
+  selected_because: top 15 in area retrieval
+  gated_access: false
+  source_url: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.023
+  edge_member: true
+- family: opengvlab/internvl2
+  area: vision
+  license: mit
+  repos_checked:
+  - OpenGVLab/InternVL2-1B
+  - OpenGVLab/InternVL2-2B
+  hf_license_tags:
+    mit: 2
+  downloads_30d: 1169500
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/OpenGVLab/InternVL2-1B
+  last_checked: '2026-11-30'
+  notes: 'Card: "This project is released under the MIT License"; components (Qwen2-0.5B, InternLM2-1.8B) are Apache-2.0.'
+  confidence: medium
+  min_params_b: 0.938
+  edge_member: true
+- family: nvidia/nvidia-nemotron-parse-2.0
+  area: vision
+  license: LicenseRef-openmdw-1.1
+  repos_checked:
+  - nvidia/NVIDIA-Nemotron-Parse-2.0
+  hf_license_tags:
+    openmdw-1.1: 1
+  downloads_30d: 1032906
+  selected_because: top 15 in area vision_language
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  notes: 'Card: the included tokenizer is under CC-BY-4.0 (tier B* on its own); the weights are OpenMDW-1.1.'
+  confidence: medium
+  min_params_b: 0.903
+  edge_member: true
+- family: lykon/dreamshaper-7
+  area: image_generation
+  license: creativeml-openrail-m
+  repos_checked:
+  - Lykon/dreamshaper-7
+  hf_license_tags:
+    creativeml-openrail-m: 1
+  downloads_30d: 901653
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Lykon/dreamshaper-7
+  last_checked: '2026-11-30'
+  min_params_b: 0.86
+  edge_member: true
+- family: cagliostrolab/animagine-xl-4.0
+  area: image_generation
+  license: LicenseRef-openrail-pp-m
+  repos_checked:
+  - cagliostrolab/animagine-xl-4.0
+  hf_license_tags:
+    openrail++: 1
+  downloads_30d: 767124
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/cagliostrolab/animagine-xl-4.0
+  last_checked: '2026-11-30'
+  min_params_b: 2.567
+  edge_member: true
+- family: laxhar/noobai-xl-1.1
+  area: image_generation
+  license: LicenseRef-faipl-1.0-sd
+  repos_checked:
+  - Laxhar/noobai-XL-1.1
+  hf_license_tags:
+    other: 1
+  downloads_30d: 600170
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://freedevproject.org/faipl-1.0-sd/
+  last_checked: '2026-11-30'
+  notes: Fair AI Public License 1.0-SD inherited from Illustrious-XL, plus extra usage restrictions in the card.
+  min_params_b: 2.567
+  edge_member: true
+  confidence: medium
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
+- family: stabilityai/sdxl-turbo
+  area: image_generation
+  license: LicenseRef-stability-community
+  repos_checked:
+  - stabilityai/sdxl-turbo
+  hf_license_tags:
+    other: 1
+  downloads_30d: 478174
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/stabilityai/sdxl-turbo/blob/main/LICENSE.md
+  last_checked: '2026-11-30'
+  notes: 'HF license_name is still "sai-nc-community", but the repo LICENSE.md is the Stability AI Community License (verified:
+    same revenue clause, data/license_texts/stability_community_license_sdxl_turbo.txt). Tag and text disagree; the atlas
+    follows the text.'
+  confidence: medium
+  min_params_b: 2.567
+  edge_member: true
+- family: compvis/stable-diffusion-v1-4
+  area: image_generation
+  license: creativeml-openrail-m
+  repos_checked:
+  - CompVis/stable-diffusion-v1-4
+  hf_license_tags:
+    creativeml-openrail-m: 1
+  downloads_30d: 423000
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/CompVis/stable-diffusion-v1-4
+  last_checked: '2026-11-30'
+  min_params_b: 0.86
+  edge_member: true
+- family: stabilityai/sd-turbo
+  area: image_generation
+  license: LicenseRef-stability-community
+  repos_checked:
+  - stabilityai/sd-turbo
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 348536
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/stabilityai/sd-turbo/blob/main/LICENSE.md
+  last_checked: '2026-11-30'
+  notes: No HF license tag; the repo LICENSE.md is the Stability AI Community License (same file as sdxl-turbo).
+  confidence: medium
+  min_params_b: 0.866
+  edge_member: true
+- family: xinsir/controlnet-openpose-sdxl-1.0
+  area: image_generation
+  license: apache-2.0
+  repos_checked:
+  - xinsir/controlnet-openpose-sdxl-1.0
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 273541
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/xinsir/controlnet-openpose-sdxl-1.0
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.251
+  edge_member: true
+- family: xinsir/controlnet-union-sdxl-1.0
+  area: image_generation
+  license: apache-2.0
+  repos_checked:
+  - xinsir/controlnet-union-sdxl-1.0
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 233168
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/xinsir/controlnet-union-sdxl-1.0
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.256
+  edge_member: true
+- family: cagliostrolab/animagine-xl-3.1
+  area: image_generation
+  license: LicenseRef-openrail-pp-m
+  repos_checked:
+  - cagliostrolab/animagine-xl-3.1
+  hf_license_tags:
+    openrail++: 1
+  downloads_30d: 214611
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/cagliostrolab/animagine-xl-3.1
+  last_checked: '2026-11-30'
+  min_params_b: 2.567
+  edge_member: true
+- family: tencent-hunyuan/hunyuandit-v1.1-diffusers-distilled
+  area: image_generation
+  license: LicenseRef-tencent-hunyuan-community
+  repos_checked:
+  - Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled
+  hf_license_tags:
+    other: 1
+  downloads_30d: 198367
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt
+  last_checked: '2026-11-30'
+  notes: License text from the parent repo Tencent-Hunyuan/HunyuanDiT (LICENSE.txt), as linked in the card.
+  min_params_b: 1.517
+  edge_member: true
+- family: sg161222/realistic-vision-v5.1-novae
+  area: image_generation
+  license: creativeml-openrail-m
+  repos_checked:
+  - SG161222/Realistic_Vision_V5.1_noVAE
+  hf_license_tags:
+    creativeml-openrail-m: 1
+  downloads_30d: 198263
+  selected_because: top 15 in area image_generation
+  gated_access: false
+  source_url: https://huggingface.co/SG161222/Realistic_Vision_V5.1_noVAE
+  last_checked: '2026-11-30'
+  min_params_b: 0.86
+  edge_member: true
+- family: cross-encoder/ms-marco-minilm-l4-v2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - cross-encoder/ms-marco-MiniLM-L4-v2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 2498064
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L4-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.019
+  edge_member: true
+- family: zhengpeng7/birefnet
+  area: vision
+  license: mit
+  repos_checked:
+  - ZhengPeng7/BiRefNet
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1305691
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/ZhengPeng7/BiRefNet
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.221
+  edge_member: true
+- family: google/embeddinggemma-2
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - google/embeddinggemma-2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1190977
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/google/embeddinggemma-2
+  last_checked: '2026-11-30'
+  notes: EmbeddingGemma 2 follows Gemma 4 onto Apache-2.0 (the first EmbeddingGemma is under the Gemma terms).
+  confidence: medium
+  min_params_b: 0.744
+  edge_member: true
+- family: nomic-ai/nomic-embed-text-v1
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - nomic-ai/nomic-embed-text-v1
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1130524
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nomic-ai/nomic-embed-text-v1
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.137
+  edge_member: true
+- family: microsoft/table-transformer-structure-recognition
+  area: vision
+  license: mit
+  repos_checked:
+  - microsoft/table-transformer-structure-recognition
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 1122180
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/microsoft/table-transformer-structure-recognition
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.029
+  edge_member: true
+- family: openbmb/voxcpm2
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - openbmb/VoxCPM2
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1115531
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/openbmb/VoxCPM2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 2.29
+  edge_member: true
+- family: nvidia/nemotron-3.5-asr-streaming
+  area: speech
+  license: LicenseRef-openmdw-1.1
+  repos_checked:
+  - nvidia/nemotron-3.5-asr-streaming-0.6b
+  hf_license_tags:
+    other: 1
+  downloads_30d: 1097963
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b
+  last_checked: '2026-11-30'
+  notes: Card names OpenMDW-1.1; no LICENSE file in the repo root.
+  confidence: medium
+  min_params_b: 0.638
+  edge_member: true
+- family: jinaai/jina-embeddings-v2-small-en
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - jinaai/jina-embeddings-v2-small-en
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1034018
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/jinaai/jina-embeddings-v2-small-en
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.033
+  edge_member: true
+- family: sentence-transformers/labse
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - sentence-transformers/LaBSE
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1016007
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/LaBSE
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.471
+  edge_member: true
+- family: nvidia/canary
+  area: speech
+  license: cc-by-4.0
+  repos_checked:
+  - nvidia/canary-1b-v2
+  hf_license_tags:
+    cc-by-4.0: 1
+  downloads_30d: 990952
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nvidia/canary-1b-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.979
+  edge_member: true
+- family: facebook/bart-large-cnn
+  area: text
+  license: mit
+  repos_checked:
+  - facebook/bart-large-cnn
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 989274
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/facebook/bart-large-cnn
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.406
+  edge_member: true
+- family: pekingu/rtdetr-r101vd-coco-o365
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - PekingU/rtdetr_r101vd_coco_o365
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 954452
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/PekingU/rtdetr_r101vd_coco_o365
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.077
+  edge_member: true
+- family: tinyllama/tinyllama
+  area: text
+  license: apache-2.0
+  repos_checked:
+  - TinyLlama/TinyLlama-1.1B-Chat-v1.0
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 923042
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 1.1
+  edge_member: true
+- family: kresnik/wav2vec2-large-xlsr-korean
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - kresnik/wav2vec2-large-xlsr-korean
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 920196
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.317
+  edge_member: true
+- family: amunchet/rorshark-vit
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - amunchet/rorshark-vit-base
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 889590
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/amunchet/rorshark-vit-base
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.086
+  edge_member: true
+- family: facebook/w2v-bert-2.0
+  area: retrieval
+  license: mit
+  repos_checked:
+  - facebook/w2v-bert-2.0
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 869997
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/facebook/w2v-bert-2.0
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.58
+  edge_member: true
+- family: freepik/nsfw-image-detector
+  area: vision
+  license: mit
+  repos_checked:
+  - Freepik/nsfw_image_detector
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 835085
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Freepik/nsfw_image_detector
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.086
+  edge_member: true
+- family: bigscience/bloomz
+  area: text
+  license: LicenseRef-text-pending
+  repos_checked:
+  - bigscience/bloomz-560m
+  hf_license_tags:
+    bigscience-bloom-rail-1.0: 1
+  downloads_30d: 819367
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/bigscience/bloomz-560m
+  last_checked: '2026-11-30'
+  notes: BigScience BLOOM RAIL 1.0 (HF tag bigscience-bloom-rail-1.0); text queued for the next fetch. Expected B* (use-based
+    restrictions).
+  min_params_b: 0.559
+  edge_member: true
+- family: google/siglip-so400m-patch14-384
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - google/siglip-so400m-patch14-384
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 804817
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/google/siglip-so400m-patch14-384
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.878
+  edge_member: true
+- family: datalab-to/surya-ocr-2
+  area: vision
+  license: LicenseRef-ai-pubs-openrail-m-modified
+  repos_checked:
+  - datalab-to/surya-ocr-2-gguf
+  - datalab-to/surya-ocr-2
+  hf_license_tags:
+    openrail: 2
+  downloads_30d: 800539
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/datalab-to/surya-ocr-2-gguf/blob/main/LICENSE
+  last_checked: '2026-11-30'
+  notes: 'Card: "The model weights use a modified AI Pubs Open Rail-M license (free for research, personal use, and startups
+    under $5M funding/revenue)."'
+  min_params_b: 0.686
+  edge_member: true
+- family: intfloat/e5-large-v2
+  area: retrieval
+  license: mit
+  repos_checked:
+  - intfloat/e5-large-v2
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 797134
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/intfloat/e5-large-v2
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.335
+  edge_member: true
+- family: timm/efficientnetv2-rw-s.ra2-in1k
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - timm/efficientnetv2_rw_s.ra2_in1k
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 762603
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.024
+  edge_member: true
+- family: sentence-transformers/multi-qa-minilm-l6-cos-v1
+  area: retrieval
+  license: LicenseRef-unlicensed-card
+  repos_checked:
+  - sentence-transformers/multi-qa-MiniLM-L6-cos-v1
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 761530
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1
+  last_checked: '2026-11-30'
+  notes: No license tag or file. Other sentence-transformers repos are Apache-2.0; expected tier A once confirmed.
+  min_params_b: 0.023
+  edge_member: true
+- family: hustvl/yolos-small
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - hustvl/yolos-small
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 756872
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/hustvl/yolos-small
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.031
+  edge_member: true
+- family: whereisai/uae-large-v1
+  area: retrieval
+  license: mit
+  repos_checked:
+  - WhereIsAI/UAE-Large-V1
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 752045
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/WhereIsAI/UAE-Large-V1
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.335
+  edge_member: true
+- family: jinaai/jina-reranker-v3
+  area: retrieval
+  license: cc-by-nc-4.0
+  repos_checked:
+  - jinaai/jina-reranker-v3
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 744459
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/jinaai/jina-reranker-v3
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.597
+  edge_member: true
+- family: nomic-ai/nomic-embed-text-v2-moe
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - nomic-ai/nomic-embed-text-v2-moe
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 736214
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/nomic-ai/nomic-embed-text-v2-moe
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.475
+  edge_member: true
+- family: coherelabs/cohere-transcribe-03-2026
+  area: speech
+  license: apache-2.0
+  repos_checked:
+  - CohereLabs/cohere-transcribe-03-2026
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 733136
+  selected_because: top overall
+  gated_access: true
+  source_url: https://huggingface.co/CohereLabs/cohere-transcribe-03-2026
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 2.066
+  edge_member: true
+- family: bkai-foundation-models/vietnamese-bi-encoder
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - bkai-foundation-models/vietnamese-bi-encoder
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 732248
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/bkai-foundation-models/vietnamese-bi-encoder
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.135
+  edge_member: true
+- family: ibm-granite/granite-embedding
+  area: retrieval
+  license: apache-2.0
+  repos_checked:
+  - ibm-granite/granite-embedding-278m-multilingual
+  - ibm-granite/granite-embedding-97m-multilingual-r2
+  - ibm-granite/granite-embedding-311m-multilingual-r2
+  - ibm-granite/granite-embedding-107m-multilingual
+  hf_license_tags:
+    apache-2.0: 6
+  downloads_30d: 723143
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.03
+  edge_member: true
+- family: timm/repvgg-a0.rvgg-in1k
+  area: vision
+  license: mit
+  repos_checked:
+  - timm/repvgg_a0.rvgg_in1k
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 712460
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/timm/repvgg_a0.rvgg_in1k
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.009
+  edge_member: true
+- family: marqo/nsfw-image-detection-384
+  area: vision
+  license: apache-2.0
+  repos_checked:
+  - Marqo/nsfw-image-detection-384
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 705929
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/Marqo/nsfw-image-detection-384
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.006
+  edge_member: true
+- family: ai-forever/frida
+  area: retrieval
+  license: mit
+  repos_checked:
+  - ai-forever/FRIDA
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 700958
+  selected_because: top overall
+  gated_access: false
+  source_url: https://huggingface.co/ai-forever/FRIDA
+  last_checked: '2026-11-30'
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  confidence: medium
+  min_params_b: 0.823
+  edge_member: true

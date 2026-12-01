@@ -1,0 +1,25 @@
+{
+ "run_at": "2026-12-01T00:41:04+00:00",
+ "models_listed": 9145,
+ "families_total": 6400,
+ "families_chosen": 174,
+ "per_area_selected": {
+  "retrieval": 15,
+  "speech": 15,
+  "text": 15,
+  "vision_language": 15,
+  "classic_vision": 15,
+  "image_generation": 15
+ },
+ "unique_license_texts": 29,
+ "hub_calls": 641,
+ "token": true,
+ "args": {
+  "per_tag": 400,
+  "per_area": 15,
+  "top": 150,
+  "edge_max_params": 4000000000.0,
+  "repos_per_family": 4
+ },
+ "evidence_level": "PUBLISHED (Hub metadata and repo files)"
+}
