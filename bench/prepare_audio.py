@@ -74,3 +74,37 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+def prepare_quality_set(out_dir: Path, repo: str, revision: str, config: str, split: str, n: int) -> Path:
+    """Write the first n utterances of a LibriSpeech parquet split as 16 kHz WAVs plus refs.tsv
+    (file<TAB>reference). Returns the refs.tsv path."""
+    import pyarrow.parquet as pq
+    import soundfile as sf
+    from huggingface_hub import HfApi, hf_hub_download
+
+    out_dir.mkdir(parents=True, exist_ok=True)
+    refs = out_dir / "refs.tsv"
+    if refs.exists():
+        return refs
+    files = sorted(f for f in HfApi().list_repo_files(repo, repo_type="dataset", revision=revision)
+                   if f.endswith(".parquet") and f"{config}/" in f and f"/{split}" in f.replace("-", "/"))
+    if not files:
+        raise RuntimeError(f"no {config}/{split} parquet in {repo}@{revision}")
+    lines = []
+    for f in files:
+        t = pq.read_table(hf_hub_download(repo, f, repo_type="dataset", revision=revision))
+        for item in t.to_pylist():
+            data, sr = sf.read(io.BytesIO(item["audio"]["bytes"]), dtype="float32")
+            if sr != SR:
+                idx = np.arange(0, len(data), sr / SR)
+                data = np.interp(idx, np.arange(len(data)), data).astype("float32")
+            wav = out_dir / f"{len(lines):04d}.wav"
+            write(wav, data)
+            lines.append(f"{wav.name}\t{item['text']}")
+            if len(lines) >= n:
+                break
+        if len(lines) >= n:
+            break
+    refs.write_text("\n".join(lines) + "\n")
+    return refs
