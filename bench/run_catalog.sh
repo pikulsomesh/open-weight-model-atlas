@@ -3,6 +3,27 @@
 # Env (from the workflow matrix): TASK, BACKEND (gguf|hf), MODEL_ID, REPO, PARAMS_B, MACHINE_ID, RUNNER.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+# Batched job: ITEMS = "model_id,repo,params_b;..." (shared TASK/BACKEND/LADDER/DEPTHS come from the
+# matrix). Ladder per item: <=4B keeps LADDER, larger uses LADDER9 (breadth9 / large9). A failing model
+# never stops the rest of the batch.
+if [ -n "${ITEMS:-}" ]; then
+  IFS=';' read -ra LIST <<< "$ITEMS"
+  BASE_LADDER=${LADDER:-catalog}
+  for i in "${!LIST[@]}"; do
+    IFS=',' read -r MODEL_ID REPO PARAMS_B <<< "${LIST[$i]}"
+    export MODEL_ID REPO PARAMS_B
+    if python3 -c "import sys; sys.exit(0 if float('$PARAMS_B') > 4 else 1)"; then
+      export LADDER=$([ "$BASE_LADDER" = breadth ] && echo breadth9 || echo large9)
+    else
+      export LADDER=$BASE_LADDER
+    fi
+    echo "::group::[$((i+1))/${#LIST[@]}] $TASK $MODEL_ID ($LADDER)"
+    ITEMS= bash "$0" || echo "::warning::catalog item failed: $TASK $MODEL_ID"
+    rm -rf "$HOME/.cache/huggingface/hub/models--"* 2>/dev/null || true  # 14 GB disk: keep one model at a time
+    echo "::endgroup::"
+  done
+  exit 0
+fi
 CACHE=${ATLAS_BENCH_CACHE:-$HOME/.cache/atlas-bench}
 SLUG=$(echo "$MODEL_ID" | tr '/' '_')
 OUT="out/cat_${TASK}_${SLUG}_${RUNNER}.csv"
@@ -22,13 +43,17 @@ if [ "$BACKEND" = gguf ]; then
   "$HERE/tools/build_llama.sh" "$REF" "$CACHE/llama-cpu" cpu
   python3 "$HERE/llm_bench.py" --llama-bench "$CACHE/llama-cpu/bin/llama-bench" --backend llama_cpp_cpu \
     --repo "$REPO" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --task "$TASK" --max-file-gb "$MAXGB" \
-    --ladder "${LADDER:-catalog}" \
+    --ladder "${LADDER:-catalog}" ${DEPTHS:+--depths "$DEPTHS"} \
     --quality "${COMMON[@]}"
 else
-  python3 -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch
+  # torch and torchvision from the same CPU index: otherwise timm/transformers pull a PyPI torchvision
+  # built against another torch, and every vision model fails at import time. PIP_EXTRA_INDEX_URL keeps
+  # later installs on the same index.
+  export PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
+  python3 -m pip install -q torch torchvision
   case "$TASK" in
     embed|rerank) python3 -m pip install -q sentence-transformers einops ;;
-    vision) python3 -m pip install -q transformers pillow timm ;;
+    vision) python3 -m pip install -q transformers pillow timm scipy ;;
     asr) python3 -m pip install -q transformers soundfile pyarrow jiwer librosa ;;
     tts|music) python3 -m pip install -q transformers soundfile sentencepiece phonemizer ;;
     image) python3 -m pip install -q diffusers transformers accelerate ;;

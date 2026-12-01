@@ -62,19 +62,23 @@ def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads:
     t1 = timed(lambda: m.encode([text], batch_size=1), repeats * 5, warmup=3)
     rows = [{"test": "b32_128tok", "metric": "texts_s", "vals": [32 / t for t in t32]},
             {"test": "b1_128tok_latency", "metric": "ms", "vals": [1000 * t for t in t1]}]
-    if quality:
-        import yaml
+    if quality:  # a quality failure must not discard the speed rows above
+        try:
+            import yaml
 
-        from embed_quality import load_scifact, ndcg10
+            from embed_quality import load_scifact, ndcg10
 
-        cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))["embed_quality"]
-        corpus, queries, qrels = load_scifact(cfg["repo"], cfg["corpus_size"], cfg["max_chars"])
-        dids, qids = list(corpus), list(queries)
-        d = m.encode([corpus[x] for x in dids], batch_size=32, normalize_embeddings=True)
-        q = m.encode([queries[x] for x in qids], batch_size=32, normalize_embeddings=True,
-                     prompt_name="query" if "query" in (getattr(m, "prompts", {}) or {}) else None)
-        rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
-                     "vals": [ndcg10(q, d, qids, dids, qrels)], "note": "quality row, not speed"})
+            cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))["embed_quality"]
+            corpus, queries, qrels = load_scifact(cfg["repo"], cfg["corpus_size"], cfg["max_chars"])
+            dids, qids = list(corpus), list(queries)
+            d = m.encode([corpus[x] for x in dids], batch_size=32, normalize_embeddings=True)
+            q = m.encode([queries[x] for x in qids], batch_size=32, normalize_embeddings=True,
+                         prompt_name="query" if "query" in (getattr(m, "prompts", {}) or {}) else None)
+            rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
+                         "vals": [ndcg10(q, d, qids, dids, qrels)], "note": "quality row, not speed"})
+        except Exception as e:  # noqa: BLE001
+            rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
+                         "error": f"{type(e).__name__}: {str(e)[:250]}"})
     return rows
 
 
@@ -114,6 +118,11 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     w = size.get("width") or size.get("shortest_edge") or h
     if isinstance(size, dict) and "longest_edge" in size and "height" not in size:
         h = w = min(int(size["longest_edge"]), 800)
+    msz = getattr(cfg, "image_size", None) or getattr(getattr(cfg, "vision_config", None), "image_size", None)
+    if isinstance(msz, int):  # the model's own input size wins over the processor's resize target
+        h = w = msz
+    elif isinstance(msz, (list, tuple)) and len(msz) == 2:
+        h, w = msz
     x = torch.randn(1, 3, int(h), int(w))
     with torch.inference_mode():
         f = lambda: model(pixel_values=x)  # noqa: E731
@@ -231,7 +240,7 @@ def main() -> int:
     ap.add_argument("--quality", action="store_true")
     ap.add_argument("--audio", default="")
     ap.add_argument("--quality-refs", default="")
-    ap.add_argument("--params-b", default="")
+    ap.add_argument("--params-b", type=float, default=0.0)
     a = ap.parse_args()
 
     import torch
@@ -250,6 +259,10 @@ def main() -> int:
         "variant_file": "", "params_b": a.params_b, "context_depth": ""}
     for v in a.variants.split(","):
         row = base | {"quant": v}
+        if a.params_b * 4 > 11:  # FP32 weights (INT8-dynamic also loads FP32 first) vs 16 GB RAM / 14 GB disk
+            sink.write(row | {"test": "all", "status": "skipped",
+                              "notes": f"{a.params_b} B params = {a.params_b * 4:.0f} GB in FP32, over the 11 GB budget of a 16 GB runner"})
+            continue
         try:
             if a.task == "embed":
                 rows = run_embed(a.model_id, v, a.repeats, a.quality, threads)
@@ -266,14 +279,19 @@ def main() -> int:
             else:
                 rows = run_image(a.model_id, v, a.repeats, threads)
             for r in rows:
+                if "error" in r:
+                    sink.write(row | {"test": r["test"], "metric": r["metric"], "status": "failed",
+                                      "notes": r["error"].replace("\n", " ")})
+                    continue
                 mean, std = stats(r["vals"])
                 sink.write(row | {"test": r["test"], "metric": r["metric"], "value_mean": round(mean, 4),
                                   "value_std": round(std, 4), "n_repeats": len(r["vals"]),
                                   "values_raw": ";".join(f"{x:.4f}" for x in r["vals"]), "status": "ok",
                                   "notes": r.get("note", "")})
         except Exception as e:  # noqa: BLE001
-            sink.write(row | {"test": "all", "status": "failed",
-                              "notes": f"{type(e).__name__}: {str(e)[:280]}".replace("\n", " ")})
+            cause = e.__cause__ or e.__context__  # transformers' lazy-import errors hide the real one here
+            why = f"{type(e).__name__}: {str(e)[:200]}" + (f" | cause {type(cause).__name__}: {str(cause)[:200]}" if cause else "")
+            sink.write(row | {"test": "all", "status": "failed", "notes": why.replace("\n", " ")})
     return 0
 
 
