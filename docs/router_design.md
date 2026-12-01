@@ -126,25 +126,27 @@ All numbers are MEASURED on GitHub `ubuntu-latest` runners (4 vCPU AMD EPYC, 16 
 |---|---|---|---|
 | 7B generalist, always loaded | 8.1 GB | 0.865 (0.826–0.897) | — |
 | **Oracle-routed 7B specialists** (Math-7B / Coder-7B) | 8.1 GB, one at a time | **0.918** (0.885–0.942) | **+0.052 (+0.019 to +0.085)** |
-| Oracle-routed 1.5B specialists (Math-1.5B / Coder-1.5B) | 2.0 GB | 0.783 (0.738–0.822) | −0.082 (−0.124 to −0.044) |
-| 1.5B generalist | 2.0 GB | 0.637 | −0.228 |
-| Omni-7B any-to-any generalist | 14 GB | 0.841 (0.800–0.875) | −0.025 (−0.063 to +0.011) |
-| Routed 1.5B specialists, trained-embedding router | 2.0 GB | 0.780 | — |
-| Routed 1.5B specialists, keyword router | 2.0 GB | 0.769 | — |
-| Routed 1.5B specialists, Julia-1 (flat, area known) | 2.0 GB | 0.687 | — |
-| Routed 1.5B specialists, Qwen2.5-0.5B LLM router | 2.0 GB | 0.62–0.64 | — |
+| Oracle-routed 1.5B specialists (Math-1.5B / Coder-1.5B) | 2.0 GB | 0.783 (0.738–0.822) | −0.082 (−0.124 to −0.041) |
+| 1.5B generalist | 2.0 GB | 0.637 (0.587–0.685) | −0.228 (−0.277 to −0.179) |
+| Omni-7B any-to-any generalist | 14 GB | 0.841 (0.800–0.875) | −0.025 (−0.060 to +0.014) |
+| **Routed 7B specialists, trained-embedding or keyword router** | 8.1 GB, one at a time | **0.915** (0.882–0.939) | **+0.049 (+0.016 to +0.082)** |
+| Routed 7B specialists, Julia-1 (flat, area known) | 8.1 GB, one at a time | 0.893 (0.857–0.921) | +0.027 (−0.003 to +0.058) |
+| Routed 1.5B specialists, trained-embedding router | 2.0 GB | 0.780 (0.735–0.820) | −0.085 (−0.126 to −0.044) |
+| Routed 1.5B specialists, keyword router | 2.0 GB | 0.769 (0.723–0.810) | −0.096 (−0.140 to −0.055) |
+| Routed 1.5B specialists, Julia-1 (flat, area known) | 2.0 GB | 0.687 (0.637–0.732) | −0.179 (−0.228 to −0.129) |
+| Routed 1.5B specialists, Qwen2.5-0.5B LLM router | 2.0 GB | 0.618–0.643 | −0.247 to −0.223 |
 
-Two clear results. **At equal size, focused models beat the generalist**: +14.6 points at 1.5B and +5.2 points at 7B (the 7B interval excludes zero). **A smaller specialist does not beat a larger generalist** on these tasks: the 1.5B specialists stay 8 points under the 7B generalist. The real-router rows for the 7B specialists are in `summary.json` (`routed-*-7b` ids); with routing accuracy near 0.99/0.93 on these sets (§8.4) they land close to the oracle.
+Two clear results. **At equal size, focused models beat the generalist**: +14.6 points at 1.5B and +5.2 points at 7B (the 7B interval excludes zero). **A smaller specialist does not beat a larger generalist** on these tasks: the 1.5B specialists stay 8 points under the 7B generalist. The gain survives a real router: with the trained-embedding or keyword router, routed 7B specialists reach 0.915, +4.9 points over the 7B generalist, only 0.3 below the oracle. Zero-shot Julia-1 loses about half of the gain. Full rows for every router configuration are in `summary.json` (`systems`) and `report.md`.
 
 ### 8.3 Cross-modal arm (does the any-to-any 7B beat dedicated small models?)
 
 | Task | Dedicated model | Score | Omni-7B | Paired difference |
 |---|---|---|---|---|
-| ASR, LibriSpeech test-clean (n=200), corpus WER, lower is better | Qwen3-ASR-0.6B | **0.019** | 0.208 | Specialist 10× lower WER at 1/12 the parameters |
+| ASR, LibriSpeech test-clean (n=200), corpus WER, lower is better | Qwen3-ASR-0.6B | **0.019** (0.015–0.024) | 0.208 (0.142–0.311) | −0.189 (bootstrap 2k: −0.296 to −0.122); 10× lower WER at about 1/12 the parameters |
 | DocVQA validation, ANLS (n=187 items both finished) | InternVL3-2B | 0.868 | **0.934** | −0.065 (bootstrap 2k: −0.110 to −0.023) |
 | DocVQA (same 187) | SmolVLM2-2.2B | 0.796 | 0.934 | — |
 
-The Omni-7B DocVQA job hit the 6 h job limit after 187 of 200 items; the comparison uses only the items all three models finished. Omni-7B resident memory was about 14 GB, close to the 16 GB runner limit. So the pattern holds for speech (a 0.6B specialist wins by a wide margin) but not for document VQA, where the 7B any-to-any model is better than the 2B specialists.
+The Omni-7B DocVQA job hit the 6 h job limit after 187 of 200 items; the comparison uses only the items all three models finished. The report's unpaired Omni-7B figure (n=180 saved before the timeout) is 0.931 (0.893–0.964). Omni-7B resident memory was 13.7–15.5 GB, close to the 16 GB runner limit, against 6.0 GB for Qwen3-ASR-0.6B and 8.6 GB for InternVL3-2B in the same jobs. So the pattern holds for speech (a 0.6B specialist wins by a wide margin) but not for document VQA, where the 7B any-to-any model is better than the 2B specialists.
 
 ### 8.4 Routing accuracy (hand-written set n=63 over 15 sub-areas; GSM8K/HumanEval labels)
 
@@ -173,7 +175,7 @@ Per model: 1.5B cold load 3.1–3.5 s, warm 0.95 s, decode about 37 tok/s; 7B co
 
 Partly, and the honest version is more interesting than the original hypothesis.
 
-- **Supported:** "focused beats general at the same memory budget". On math + code, routing between two same-size specialists beats the same-size generalist at 1.5B (+14.6 points) and at 7B (+5.2 points, CI excludes zero), at the same peak memory, because only one model is resident at a time. For speech recognition, a 0.6B dedicated model beats the 7B any-to-any model by 10× in WER.
+- **Supported:** "focused beats general at the same memory budget". On math + code, routing between two same-size specialists beats the same-size generalist at 1.5B (+14.6 points) and at 7B (+5.2 points with an oracle, +4.9 with a real 22M-parameter router; both CIs exclude zero), at the same peak memory, because only one model is resident at a time. For speech recognition, a 0.6B dedicated model beats the 7B any-to-any model by 10× in WER.
 - **Not supported:** "three small specialists beat one bigger generalist". 1.5B specialists stay 8 points below the 7B generalist on math + code, and the 2B document-VQA models are below Omni-7B. Where the atlas says the big model is best, the router should pick it, which is the design in §5.
 - **The bottleneck is the router, not the specialists.** With an oracle the 1.5B system gets 0.783; zero-shot Julia-1 gets 0.687 because it confuses math word problems with coding. A 22M embedding model with a tiny trained head nearly closes the gap on in-distribution text but generalises poorly to the hand-written set.
 
