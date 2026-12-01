@@ -38,7 +38,7 @@
     </ul>
 
     <h2>How it differs from existing tools</h2>
-    <!-- AUTHOR-VERIFY: every cell comes from docs/project-knowledge/11_related_work_notes.md (coverage matrix, read 2026-11-30). Re-check the linked pages before publishing. -->
+    <!-- AUTHOR-VERIFY: every cell comes from docs/project-knowledge/11_related_work_notes.md (coverage matrix, read 2026-11-30; open-weight-models list read 2026-12-01). Re-check the linked pages before publishing. -->
     <p class="small muted">✓ covered · ◐ partly · ✗ not covered · ? could not verify from the public pages we read (November 2026).</p>
     <div class="table-wrap">
       <table class="compare">
@@ -52,6 +52,7 @@
           <tr><th><a href="https://huggingface.co/spaces/mteb/leaderboard">MTEB / MMTEB</a></th><td>◐ embeddings</td><td>✗</td><td>✗</td><td>✗</td><td>◐ task averages</td><td>✓</td></tr>
           <tr><th><a href="https://github.com/huggingface/open_asr_leaderboard">Open ASR Leaderboard</a></th><td>◐ speech</td><td>✗ open and closed mixed</td><td>◐ speed on one GPU</td><td>✗</td><td>✗ raw average WER</td><td>✓</td></tr>
           <tr><th><a href="https://huggingface.co/spaces/Intel/low_bit_open_llm_leaderboard">Intel low-bit leaderboard</a></th><td>◐ text</td><td>✗</td><td>✗</td><td>✓ int4 methods</td><td>✗ raw average</td><td>?</td></tr>
+          <tr><th><a href="https://github.com/xigh/open-weight-models">open-weight-models list</a></th><td>◐ text and VLM</td><td>◐ commercial-only filter and a license table</td><td>◐ Q4 size estimates and a memory-budget table; nothing measured</td><td>✗</td><td>◐ copied from model cards</td><td>◐ manual curation, with a Hub scanner for candidates</td></tr>
           <tr class="ours"><th>This atlas</th><td>✓ text, speech, vision, image generation, embeddings, rerankers</td><td>✓ tiers A–E, clause quoted</td><td>✓ edge to workstation tiers; measured on GitHub runners</td><td>✓ per level, incl. 2-bit and ternary</td><td>✓ vs best open model per task</td><td>✓ monthly, versioned</td></tr>
         </tbody>
       </table>
