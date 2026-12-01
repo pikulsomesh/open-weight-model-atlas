@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-30T23:49:10Z",
+ "generated_at": "2026-12-01T01:31:12Z",
  "selection": {
   "max_params": 4000000000.0,
   "rank": "hf_downloads within sub_area",
@@ -5893,7 +5893,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 219947,
-   "license_tier": "E",
+   "license_tier": "A",
    "variants": [
     {
      "record_id": "nvidia/Nemotron-Labs-Diffusion-3B::bf16",
@@ -8174,7 +8174,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 70635,
-   "license_tier": "E",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct::f32",
@@ -13692,7 +13692,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 382696,
-   "license_tier": "E",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "briaai/RMBG-2.0::f32",
@@ -13837,7 +13837,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 271723,
-   "license_tier": "E",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "nvidia/segformer-b0-finetuned-ade-512-512::f32",
@@ -15663,7 +15663,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "1-2b",
    "hf_downloads": 603222,
-   "license_tier": "E",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "tencent/HunyuanOCR::bf16",
