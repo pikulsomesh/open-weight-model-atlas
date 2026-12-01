@@ -15,7 +15,9 @@ SEP = "<#atlas#>"
 def load_scifact(repo: str, corpus_size: int, max_chars: int):
     from huggingface_hub import HfApi, hf_hub_download
 
-    files = HfApi().list_repo_files(repo, repo_type="dataset")
+    from lib.common import hf_retry
+
+    files = hf_retry(HfApi().list_repo_files, repo, repo_type="dataset")
     pick = lambda pat: next(f for f in files if pat in f)  # noqa: E731
     corpus_f = pick("corpus.jsonl")
     queries_f = pick("queries.jsonl")

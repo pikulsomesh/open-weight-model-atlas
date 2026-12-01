@@ -20,16 +20,13 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from lib.common import (BENCH_DIR, CsvSink, add_common_args, base_row, hf_download,  # noqa: E402
-                        resolve_hf_file, stats, sysinfo)
+                        repo_files, resolve_hf_file, stats, sysinfo)
 
 PROMPT = "Describe this image in detail."
 
 
 def find_mmproj(repo: str) -> tuple[str | None, int | None]:
-    from huggingface_hub import HfApi
-
-    sib = HfApi().model_info(repo, files_metadata=True).siblings
-    cands = [(s.rfilename, s.size) for s in sib if Path(s.rfilename).name.lower().startswith("mmproj")]
+    cands = [f for f in repo_files(repo) if Path(f[0]).name.lower().startswith("mmproj")]
     for pref in ("q8_0", "f16", "bf16", ""):
         hit = [c for c in cands if pref in c[0].lower()]
         if hit:
