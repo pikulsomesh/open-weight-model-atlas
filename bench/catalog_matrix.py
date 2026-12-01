@@ -103,15 +103,17 @@ def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_p
     print(f"catalog wave: models {offset}..{offset + len(jobs)} of {total}", file=__import__("sys").stderr)
     if batch > 1:  # group by task inside the wave so a batch holds models of one kind
         jobs.sort(key=lambda j: (j["runner"] != "linux-x64", j["task"], j["backend"], j["rank"]))
+        # Job outputs are capped at 1 MB, so a batch carries "model_id,repo,params_b" triples and the
+        # shared fields once; run_catalog.sh picks the ladder per item from params_b.
         packed, cur = [], []
-        keys = ("task", "backend", "model_id", "repo", "params_b", "ladder", "depths")
         for j in jobs + [None]:
             if cur and (j is None or len(cur) == batch or (j["runner"], j["task"], j["backend"]) !=
                         (cur[0]["runner"], cur[0]["task"], cur[0]["backend"])):
                 head = cur[0]
-                packed.append({**{k: head[k] for k in ("runner", "runs_on", "machine_id", "task", "backend", "sub_area")},
+                packed.append({**{k: head[k] for k in ("runner", "runs_on", "machine_id", "task", "backend", "depths")},
                                "model_id": f"{len(cur)} models from {head['model_id']}", "repo": "", "params_b": 0,
-                               "ladder": "", "depths": "", "items": json.dumps([{k: x[k] for k in keys} for x in cur])})
+                               "ladder": "breadth" if breadth else "catalog",
+                               "items": ";".join(f"{x['model_id']},{x['repo']},{x['params_b']}" for x in cur)})
                 cur = []
             if j is not None:
                 cur.append(j)

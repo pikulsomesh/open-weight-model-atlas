@@ -3,14 +3,21 @@
 # Env (from the workflow matrix): TASK, BACKEND (gguf|hf), MODEL_ID, REPO, PARAMS_B, MACHINE_ID, RUNNER.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
-# Batched job: ITEMS is a JSON list of {task, backend, model_id, repo, params_b, ladder, depths};
-# measure each in turn, and a failing model never stops the rest of the batch.
+# Batched job: ITEMS = "model_id,repo,params_b;..." (shared TASK/BACKEND/LADDER/DEPTHS come from the
+# matrix). Ladder per item: <=4B keeps LADDER, larger uses LADDER9 (breadth9 / large9). A failing model
+# never stops the rest of the batch.
 if [ -n "${ITEMS:-}" ]; then
-  N=$(python3 -c 'import json,os; print(len(json.loads(os.environ["ITEMS"])))')
-  for ((i=0; i<N; i++)); do
-    eval "$(python3 -c 'import json,os,shlex,sys; it=json.loads(os.environ["ITEMS"])[int(sys.argv[1])]
-for k,v in it.items(): print(f"export {k.upper()}={shlex.quote(str(v))}")' "$i")"
-    echo "::group::[$((i+1))/$N] $TASK $MODEL_ID"
+  IFS=';' read -ra LIST <<< "$ITEMS"
+  BASE_LADDER=${LADDER:-catalog}
+  for i in "${!LIST[@]}"; do
+    IFS=',' read -r MODEL_ID REPO PARAMS_B <<< "${LIST[$i]}"
+    export MODEL_ID REPO PARAMS_B
+    if python3 -c "import sys; sys.exit(0 if float('$PARAMS_B') > 4 else 1)"; then
+      export LADDER=$([ "$BASE_LADDER" = breadth ] && echo breadth9 || echo large9)
+    else
+      export LADDER=$BASE_LADDER
+    fi
+    echo "::group::[$((i+1))/${#LIST[@]}] $TASK $MODEL_ID ($LADDER)"
     ITEMS= bash "$0" || echo "::warning::catalog item failed: $TASK $MODEL_ID"
     rm -rf "$HOME/.cache/huggingface/hub/models--"* 2>/dev/null || true  # 14 GB disk: keep one model at a time
     echo "::endgroup::"
