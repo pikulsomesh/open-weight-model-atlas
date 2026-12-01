@@ -2,34 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `allenai/llama-3.1-tulu-3`
-
-- Representative repo: https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B (9,178 downloads)
-- Other repos: allenai/Llama-3.1-Tulu-3-8B-DPO, allenai/Llama-3.1-Tulu-3-8B-SFT, allenai/Llama-3.1-Tulu-3-70B, allenai/Llama-3.1-Tulu-3-8B-RM, allenai/Llama-3.1-Tulu-3-70B-SFT, allenai/Llama-3.1-Tulu-3-70B-DPO
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `notice.txt` (verbatim)
-Source: https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B/blob/main/notice.txt
-
-```text
-Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved. Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms. Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
-```
-
-### Model card: License section (verbatim)
-
-```text
-All Llama 3.1 Tülu3 models are released under Meta's [Llama 3.1 Community License Agreement](https://www.llama.com/llama3_1/license/).
-Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc.
-Tülu3 is intended for research and educational use.
-For more information, please see our [Responsible Use Guidelines](https://allenai.org/responsible-use).
-
-The models have been fine-tuned using a dataset mix with outputs generated from third party models and are subject to additional terms: 
-[Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Qwen License Agreement](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE) (models were improved using Qwen 2.5).
-```
-
 ## Family `shakker-labs/flux.1-dev-controlnet-union-pro-2.0`
 
 - Representative repo: https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro-2.0 (28,692 downloads)
@@ -258,4 +230,15 @@ Model Derivatives.
 Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
+
+## Family `deepseek-ai/deepseek-vl2-tiny`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-tiny (26,878 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

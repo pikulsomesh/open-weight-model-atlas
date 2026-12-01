@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `jhgan/ko-sbert-nli`
-
-- Representative repo: https://huggingface.co/jhgan/ko-sbert-nli (92,625 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `google/pegasus-xsum`
 
 - Representative repo: https://huggingface.co/google/pegasus-xsum (91,692 downloads)
@@ -581,6 +570,17 @@ Krea does not claim copyright or other intellectual property rights over content
 - Representative repo: https://huggingface.co/shootstuff/LUSTIFY-v2.0 (85,076 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `gsdf/counterfeit-v2.5`
+
+- Representative repo: https://huggingface.co/gsdf/Counterfeit-V2.5 (84,405 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

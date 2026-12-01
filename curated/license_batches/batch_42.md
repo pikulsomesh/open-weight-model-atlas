@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `shakker-labs/flux.1-dev-controlnet-union-pro`
-
-- Representative repo: https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro (12,240 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `openbmb/minicpm-llama3-v-2-5`
 
 - Representative repo: https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5 (12,195 downloads)
@@ -275,6 +264,17 @@ See [LICENSE](./LICENSE)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `litert-community/gemma3`
+
+- Representative repo: https://huggingface.co/litert-community/Gemma3-1B-IT (11,131 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

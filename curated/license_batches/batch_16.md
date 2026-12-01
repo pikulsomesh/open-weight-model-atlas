@@ -410,17 +410,6 @@ Hugging Face - 06/04/2026 via [Hugging Face](https://huggingface.co/nvidia/NVIDI
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `google/medgemma`
-
-- Representative repo: https://huggingface.co/google/medgemma-4b-it (467,433 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `microsoft/trocr`
 
 - Representative repo: https://huggingface.co/microsoft/trocr-base-printed (308,552 downloads)
@@ -431,4 +420,22 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `fremycompany/biolord-2023`
+
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (407,554 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+My own contributions for this model are covered by the MIT license.
+However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
+```
 

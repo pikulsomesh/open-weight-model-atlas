@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `gsdf/counterfeit-v2.5`
-
-- Representative repo: https://huggingface.co/gsdf/Counterfeit-V2.5 (84,405 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `facebook/sam3.1`
 
 - Representative repo: https://huggingface.co/facebook/sam3.1 (84,077 downloads)
@@ -483,6 +472,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `rundiffusion/juggernaut-xl-lightning`
+
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-Lightning (77,565 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
