@@ -1,0 +1,38 @@
+# Quantization-retention harness: which GGUF files are scored against their own BF16
+# reference. Protocol: docs/project-knowledge/07_quant_retention_protocol.md
+#
+# KEEP IN SYNC with bench/models.yaml (speed harness): same model ids, same GGUF repos,
+# same quant labels, so speed rows and retention rows join one-to-one on
+# (model_id, variant_repo_id, quant_type). A quant name matches a file ending in
+# "-<QUANT>.gguf" (case-insensitive); quants a repo does not ship are skipped by plan.py.
+#
+# Only models with an unquantized GGUF (BF16/F16) are listed: retention is measured
+# against the model's own unquantized weights, never against another quant.
+
+reference_quants: [BF16, F16]   # first one the repo ships is the reference
+
+ladders:
+  full: [BF16, F16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, IQ4_XS, Q3_K_M, IQ3_M, IQ3_XXS, Q2_K, IQ2_M, IQ2_XXS, IQ1_M, IQ1_S]
+  mid:  [BF16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+
+# Task sizes. Every quant of a model is scored on exactly the same task subset
+# (llama.cpp shuffles with a fixed seed), so differences are paired.
+tasks:
+  hellaswag:     {n: 1000, chance: 0.25, file: hellaswag_val_full.txt, flag: --hellaswag,       count_flag: --hellaswag-tasks}
+  winogrande:    {n: 1267, chance: 0.50, file: winogrande-debiased-eval.csv, flag: --winogrande, count_flag: --winogrande-tasks}
+  arc_challenge: {n: 1172, chance: 0.25, file: arc-challenge-validation.bin, flag: --multiple-choice, count_flag: --multiple-choice-tasks}
+kld:
+  file: wiki.test.raw
+  ctx: 512
+  chunks: 32
+
+llm:
+  - {id: qwen3-0.6b,      model_id: Qwen/Qwen3-0.6B,                     repo: unsloth/Qwen3-0.6B-GGUF,                      params_b: 0.6, ladder: full}
+  - {id: gemma-3-1b-it,   model_id: google/gemma-3-1b-it,                repo: bartowski/google_gemma-3-1b-it-GGUF,          params_b: 1.0, ladder: full}
+  - {id: llama-3.2-1b-it, model_id: meta-llama/Llama-3.2-1B-Instruct,    repo: bartowski/Llama-3.2-1B-Instruct-GGUF,         params_b: 1.2, ladder: full}
+  - {id: qwen3-1.7b,      model_id: Qwen/Qwen3-1.7B,                     repo: unsloth/Qwen3-1.7B-GGUF,                      params_b: 1.7, ladder: full}
+  - {id: smollm2-1.7b-it, model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct, repo: bartowski/SmolLM2-1.7B-Instruct-GGUF,         params_b: 1.7, ladder: mid}
+  - {id: llama-3.2-3b-it, model_id: meta-llama/Llama-3.2-3B-Instruct,    repo: bartowski/Llama-3.2-3B-Instruct-GGUF,         params_b: 3.2, ladder: mid}
+  - {id: phi-4-mini-it,   model_id: microsoft/Phi-4-mini-instruct,       repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, params_b: 3.8, ladder: mid}
+  - {id: qwen3-4b,        model_id: Qwen/Qwen3-4B,                       repo: unsloth/Qwen3-4B-GGUF,                        params_b: 4.0, ladder: mid}
+  - {id: gemma-3-4b-it,   model_id: google/gemma-3-4b-it,                repo: bartowski/google_gemma-3-4b-it-GGUF,          params_b: 3.9, ladder: mid}

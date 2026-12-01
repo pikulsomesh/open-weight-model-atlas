@@ -1,6 +1,6 @@
 # 04 · Compute tiers
 
-**Status:** v0.2.0, signed off by the owner 2026-11-30. The definitions are frozen, and later changes go through the changelog below. Hardware numbers marked UNVERIFIED or TO_MEASURE still need a source or a run. Machine-readable twin: [`config/compute_tiers.yaml`](../../config/compute_tiers.yaml).
+**Status:** v0.3.1 (`cpu_4c_16g` defines the edge set, 2026-12-01; edge rows added 2026-11-30 after the owner's edge-scope decision; v0.2.0 signed off 2026-11-30). The definitions are frozen, and later changes go through the changelog below. Hardware numbers marked UNVERIFIED or TO_MEASURE still need a source or a run. Machine-readable twin: [`config/compute_tiers.yaml`](../../config/compute_tiers.yaml).
 
 ## The matrix these tiers feed
 
@@ -33,25 +33,34 @@ For model *M*, sub-area *S* and tier *T*:
 
 | Tier id | CPU cores | RAM | GPU / VRAM | Unified | Representative hardware | Peak bandwidth (GB/s) | Status | Reference machine (MEASURED) |
 |---|---|---|---|---|---|---|---|---|
+| `sbc_4g` | 4 | 4 GB | — | no | Raspberry Pi 5, 4 GB (4× Cortex-A76) | 17.1 | DERIVED (4 B × 4267 MT/s; inputs UNVERIFIED, [Raspberry Pi](https://www.raspberrypi.com/products/raspberry-pi-5/)) | community |
+| `sbc_8g` | 4 | 8 GB | — | no | Raspberry Pi 5, 8 GB | 17.1 | DERIVED (as above) | community |
+| `phone_8g` | 8 | 8 GB | mobile GPU/NPU (unused by the fit rule) | yes | Flagship Android, LPDDR5X (Snapdragon 8 Gen 3 class) | 68.3 | DERIVED (8 B × 8533 MT/s; inputs UNVERIFIED) | community |
+| `jetson_8g` | 6 | 8 GB | Ampere, 1024 CUDA cores | yes | NVIDIA Jetson Orin Nano 8 GB | 68 (102 in Super mode) | UNVERIFIED ([NVIDIA](https://developer.nvidia.com/embedded/jetson-modules)) | community |
+| `cpu_4c_8g` | 4 | 8 GB | — | no | Entry laptop, dual-channel DDR4-3200 | 51.2 | DERIVED (2 × 8 B × 3200 MT/s) | community |
+| `apple_8g` | 8 | 8 GB | Apple M1 GPU | yes | MacBook Air M1, 8 GB | 68.25 | UNVERIFIED | community |
 | `cpu_4c_16g` | 4 | 16 GB | — | no | GitHub-hosted Linux runner | — | TO_MEASURE | `gh_ubuntu_x64_4c` |
-| `cpu_16c_32g` | 8–16 | 32 GB | — | no | Desktop, dual-channel DDR5-5600 | 89.6 | DERIVED (2 × 8 B × 5600 MT/s) | community |
+| ~~`cpu_16c_32g`~~ (retired) | 8–16 | 32 GB | — | no | Desktop, dual-channel DDR5-5600 | 89.6 | DERIVED (2 × 8 B × 5600 MT/s) | community |
 | `apple_16g` | 8 | 16 GB | Apple M2 GPU | yes | **Mac mini, Apple M2, 16 GB** | 100 | UNVERIFIED | `maintainer_mac_mini_m2_16g` |
-| `apple_32g` | — | 32 GB | Apple GPU | yes | M4 Pro | 273 | UNVERIFIED ([Apple](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | community |
-| `apple_64g` | — | 64 GB | Apple GPU | yes | M4 Max (64 GB configuration) | 546 | UNVERIFIED ([Apple](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | community |
+| ~~`apple_32g`~~ (retired) | — | 32 GB | Apple GPU | yes | M4 Pro | 273 | UNVERIFIED ([Apple](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | community |
+| ~~`apple_64g`~~ (retired) | — | 64 GB | Apple GPU | yes | M4 Max (64 GB configuration) | 546 | UNVERIFIED ([Apple](https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/)) | community |
 | `gpu_8g` | — | — | RTX 4060, 8 GB | no | RTX 4060 | 272 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/)) | community |
 | `gpu_16g` | — | — | RTX 4060 Ti, 16 GB | no | RTX 4060 Ti 16GB | 288 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/)) | community |
-| `gpu_24g` | — | — | RTX 4090, 24 GB | no | RTX 4090 | 1008 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)) | community |
-| `dc_80g` | — | — | H100 SXM, 80 GB | no | H100 SXM 80GB | 3350 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/data-center/h100/)) | community |
-| `node_8x80g` | — | — | 8 × H100 SXM, 640 GB | no | 8 × H100 SXM, NVLink | 26,800 aggregate | DERIVED (8 × per-GPU) | community |
+| ~~`gpu_24g`~~ (retired) | — | — | RTX 4090, 24 GB | no | RTX 4090 | 1008 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/)) | community |
+| ~~`dc_80g`~~ (retired) | — | — | H100 SXM, 80 GB | no | H100 SXM 80GB | 3350 | UNVERIFIED ([NVIDIA](https://www.nvidia.com/en-us/data-center/h100/)) | community |
+| ~~`node_8x80g`~~ (retired) | — | — | 8 × H100 SXM, 640 GB | no | 8 × H100 SXM, NVLink | 26,800 aggregate | DERIVED (8 × per-GPU) | community |
 
 The `apple_16g` row uses the maintainer's M2 Mac mini, so that tier can carry MEASURED numbers from a real machine. A newer base M4 has more bandwidth (120 GB/s, UNVERIFIED), which makes M2 a conservative row. At 4-bit, 7B-class models are expected to fit in 16 GB, and the matrix will show this for each model.
+
+Since v0.3.0 the atlas covers models ≤ 4B parameters, so tiers above 16 GB add nothing: a 4B model in BF16 needs about 8 GB plus KV cache. Those tiers are **retired** (`status: retired` in the YAML): their ids stay valid for older snapshots, but builds emit no cells for them and speed estimation skips them. New tier classes and their v1 fit assumptions (all ASSUMPTION, `config/pipeline.yaml`): `sbc` (RAM − 1 GB), `mobile` (50 % of RAM for one foreground app; GGUF and ONNX only, since safetensors need a conversion step on phones), `jetson` (unified memory − 1.5 GB; CUDA quant methods allowed).
 
 ## Reference machines
 
 | Machine id | What | CPU | RAM | Accelerator | Spec status |
 |---|---|---|---|---|---|
-| `gh_ubuntu_x64_4c` | GitHub-hosted standard Linux runner (public repo) | x86-64, 4 vCPU (model logged per run) | 16 GB | — | UNVERIFIED ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
-| `gh_macos_arm64` | GitHub-hosted arm64 macOS runner | Apple Silicon (to confirm) | to confirm | Apple GPU | UNVERIFIED |
+| `gh_ubuntu_x64_4c` | GitHub-hosted standard Linux runner, `ubuntu-24.04` (public repo) | x86-64, 4 vCPU (model logged per run) | 16 GB | — | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
+| `gh_ubuntu_arm64_4c` | GitHub-hosted arm64 Linux runner, `ubuntu-24.04-arm` (public repo) | arm64, 4 vCPU (model logged per run) | 16 GB | — | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
+| `gh_macos_arm64` | GitHub-hosted arm64 macOS runner, `macos-15` | Apple M1, 3 vCPU (VM) | 7 GB | Apple GPU (availability in the VM recorded per run) | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
 | `maintainer_mac_mini_m2_16g` | Maintainer's Mac mini | Apple M2, 8-core (4P + 4E) | 16 GB unified | M2 10-core GPU | UNVERIFIED (confirm with `system_profiler`) |
 
 Every MEASURED speed entry names its `machine_id` and logs the actual CPU model, core count, OS and backend version. Community submissions add their own machines.
@@ -91,4 +100,7 @@ gen_tok_s ≈ bandwidth_gbps × efficiency[backend] / (params_active × bits_per
 ## Changelog
 
 - 2026-11-30 · v0.1.0 · First draft. All vendor figures UNVERIFIED.
+- 2026-11-30 · v0.2.1 · Phase 5: GitHub runner specs verified against GitHub docs (accessed 2026-11-30); added reference machine `gh_ubuntu_arm64_4c` as a second `cpu_4c_16g` data point; speech/embedding run recipes added. Benchmark flags live in `06_speed_protocol.md`.
 - 2026-11-30 · v0.2.0 · Owner sign-off. Tiers are now the rows of a per-sub-area compute × model matrix, with a cell rule (best feasible variant per tier). Added per-tier specs (cores, RAM, VRAM, unified memory), reference machines (incl. the maintainer's M2 Mac mini, which now represents `apple_16g`), and run recipes. Binary/ternary variants supported.
+- 2026-11-30 · v0.3.0 · Owner decision (edge atlas, models ≤ 4B): added `sbc_4g`, `sbc_8g`, `phone_8g`, `jetson_8g`, `cpu_4c_8g`, `apple_8g` and classes `sbc`, `mobile`, `jetson`; retired `cpu_16c_32g`, `apple_32g`, `apple_64g`, `gpu_24g`, `dc_80g`, `node_8x80g` (kept in the YAML and schema enum with `status: retired`). Vendor figures UNVERIFIED until re-read.
+- 2026-12-01 · v0.3.1 · Owner decision (taxonomy v0.4.0): `cpu_4c_16g` is the tier that defines the edge set (`edge.fit_tiers`). A 4–10B model is edge only through variants that are `fits` on it: min_mem_gb at 4k context ≤ 0.9 × usable memory, with usable = 16 GB minus the 4 GB CPU reserve (ASSUMPTION in `config/pipeline.yaml`), so ≤ 10.8 GB. No tier added or removed.

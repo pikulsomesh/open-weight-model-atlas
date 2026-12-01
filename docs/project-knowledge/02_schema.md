@@ -1,6 +1,6 @@
 # 02 · Record schema
 
-**Status:** v0.2.0, signed off by the owner 2026-11-30. Frozen: later changes go through the changelog below. Machine-readable twin: [`config/atlas.schema.json`](../../config/atlas.schema.json) (JSON Schema draft 2020-12). A fictitious example lives in [`tests/fixtures/example_atlas.json`](../../tests/fixtures/example_atlas.json) and is validated by `make validate`.
+**Status:** v0.4.0 (edge by hardware, 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Machine-readable twin: [`config/atlas.schema.json`](../../config/atlas.schema.json) (JSON Schema draft 2020-12). A fictitious example lives in [`tests/fixtures/example_atlas.json`](../../tests/fixtures/example_atlas.json) and is validated by `make validate`.
 
 ## Unit of record
 
@@ -40,7 +40,9 @@ Rules: every score and speed entry carries its own `evidence_level`. Scalar fiel
 | `sub_area` | string | ✓ | primary sub-area id from `taxonomy.yaml` | — |
 | `secondary_sub_areas` | string[] | | other sub-areas the model is scored in | — |
 | `release_date` | date\|null | | first public release of the weights | `evidence` |
-| `params_total` | number\|null | ✓ | parameter count (not billions) | `evidence` |
+| `params_total` | number\|null | ✓ | parameter count (not billions). If the repo publishes none, ESTIMATED as weight-file bytes / 2 (fp16), noted in `notes` | `evidence` |
+| `role` | enum | ✓ | `edge` = benchmarked set (`params_total <= 4e9`, taxonomy `edge.max_params`); `reference` = larger model kept as a PUBLISHED-score ceiling only (no variants, speed or cells) | (derived) |
+| `size_band` | enum\|null |  | `lt1b`, `1-2b`, `2-4b` for edge records; null for reference | (derived) |
 | `params_active` | number\|null | ✓ | active params per token; = total for dense | `evidence` |
 | `quant_method` | enum | ✓ | `none, gguf, awq, gptq, mlx, exl2, bnb, fp8, hqq, ternary, binary, other` | — |
 | `native_low_bit` | bool | | true if trained at low bit width (e.g. ternary), not quantized afterwards | — |
@@ -112,3 +114,7 @@ Build fails on: missing license tier; any norm score > 100; any speed entry with
 
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off. Added `cells[]` (compute × model matrix), `references[].frontier`, `norm_score.value_commercial`, `speed.machine_id`, `ternary`/`binary` quant methods, `native_low_bit`, `license_treatment_note`, `gated_access`.
+- 2026-11-30 · v0.3.0 · Edge scope: `role` (required) and `size_band` on records; `edge` added to `references[].frontier`; `torch_dynamic` quant method (PyTorch dynamic INT8 at load time, record id suffix `::torch-int8-dynamic`); edge compute tier ids added, large tiers retired but kept in the enum; `schema_version` 0.3.0.
+- 2026-11-30 · v0.3.0 (cont.) · `references[].reference_scope` (`open_sota` | `measured_edge`); benchmark rows whose `extra.record_id` names a variant (e.g. `::torch-int8-dynamic`) attach to that variant as its own score.
+- 2026-12-01 · v0.4.0 · Edge defined by hardware (taxonomy v0.4.0): `size_band` gains `4-10b`; `role: edge` now means "runs on the 4-core / 16 GB CPU tier" (≤ 4B with every variant, 4–10B with only the variants that fit; the original record of a 4–10B model stays as the model's root record even when it does not fit itself). `schema_version` 0.4.0. `extra.record_id` `<model_id>::original` on measured rows names the original-weights record. Records may now carry the promoted v1 sub-areas `video.understanding`, `multimodal.generalist`, `audio.music_gen`, `audio.understanding`.
+- 2026-12-01 · v0.4.0 (cont.) · `speed` entries may carry `std` and `n_repeats` (error bars for MEASURED rows from the speed harness).

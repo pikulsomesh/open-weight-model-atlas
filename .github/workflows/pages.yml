@@ -1,0 +1,69 @@
+name: pages
+
+# Publishes site/ to GitHub Pages (needs Settings > Pages > Source: GitHub Actions).
+# With anonymous=true it instead builds an anonymized copy (config.anonymous.js,
+# identifying-string check) and uploads it as the "site-anonymous" artifact for
+# an anonymous host; it never deploys that copy to this account's Pages URL,
+# because the URL itself would name the account.
+on:
+  push:
+    branches: [main]
+    paths: ["site/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+    inputs:
+      anonymous:
+        description: "Build the anonymous copy instead of deploying"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site
+        run: |
+          mkdir -p _site && cp -r site/. _site/
+          touch _site/.nojekyll
+          pip install --quiet pyyaml && python3 tools/build_site_meta.py && cp site/data/meta.json _site/data/meta.json
+          # Per-task data files so a visitor downloads one task, not the whole snapshot.
+          if [ -f site/data/atlas.json ]; then python3 tools/split_atlas.py site/data/atlas.json _site/data/atlas; fi
+          if [ "${{ inputs.anonymous }}" = "true" ]; then
+            cp site/config.anonymous.js _site/config.js
+            rm _site/config.anonymous.js
+            python3 tools/check_anonymity.py _site
+            # config.js is skipped by the check; verify the swapped copy too.
+            ! grep -Eiq 'github\.com/|pikulsomesh' _site/config.js
+          else
+            python3 tools/check_anonymity.py site
+          fi
+      - if: ${{ inputs.anonymous }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-anonymous
+          path: _site
+      - if: ${{ !inputs.anonymous }}
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    if: ${{ !inputs.anonymous }}
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
