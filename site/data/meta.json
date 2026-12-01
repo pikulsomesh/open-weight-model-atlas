@@ -712,5 +712,25 @@
    "accelerator": "Apple M2 10-core GPU, unified memory",
    "os": "macOS"
   }
- ]
+ ],
+ "edge": {
+  "max_params": 4000000000.0,
+  "size_bands": [
+   {
+    "id": "lt1b",
+    "max_params": 1000000000.0,
+    "name": "Tiny (< 1B)"
+   },
+   {
+    "id": "1-2b",
+    "max_params": 2000000000.0,
+    "name": "Small (1-2B)"
+   },
+   {
+    "id": "2-4b",
+    "max_params": 4000000000.0,
+    "name": "Edge (2-4B)"
+   }
+  ]
+ }
 }

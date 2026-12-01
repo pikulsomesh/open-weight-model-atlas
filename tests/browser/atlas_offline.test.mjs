@@ -52,6 +52,16 @@ try {
   await page.setViewportSize({ width: 375, height: 800 });
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   if (sw > 375) fail("horizontal page scroll at phone width: " + sw);
+  // The edge bound comes from meta.json (taxonomy edge.max_params), not from code.
+  const eb = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await eb.route(/\/data\/meta\.json$/, async (r) => { const res = await r.fetch(); const j = await res.json(); j.edge = { ...(j.edge || {}), max_params: 9.5e9 }; r.fulfill({ response: res, json: j }); });
+  await eb.goto(`http://localhost:${port}/about.html`);
+  await eb.waitForSelector("#coverage .viz-wrap svg line.edge", { state: "attached" });
+  const ebText = await eb.$$eval(".edge-max", (e) => e.map((x) => x.textContent));
+  const ebLabel = await eb.textContent("#coverage .viz-wrap svg");
+  if (!ebText.length || ebText.some((t) => t !== "9.5B")) fail("edge bound text should follow meta.json: " + ebText);
+  if (!/edge bound, 9\.5B/.test(ebLabel)) fail("coverage chart edge line should follow meta.json");
+  await eb.close();
   // Smoke test on the real snapshot when one is committed.
   if (existsSync(path.join(root, "site/data/atlas.json"))) {
     const real = await browser.newPage({ viewport: { width: 1280, height: 900 } });

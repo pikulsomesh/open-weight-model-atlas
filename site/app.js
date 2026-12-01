@@ -19,7 +19,8 @@
     D: "D: research or non-commercial only",
     E: "E: unclear, not yet audited",
   };
-  const EDGE_MAX = 4e9; // edge / small-model bound (signed off 2026-11-30)
+  let EDGE_MAX = 4e9; // replaced by meta.edge.max_params (taxonomy.yaml edge.max_params) at init
+  const fmtB = (n) => (n >= 1e9 ? +(n / 1e9).toFixed(1) + "B" : Math.round(n / 1e6) + "M");
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
   const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", limit: 40, index: null, cache: {}, demoIds: new Set() };
 
@@ -27,6 +28,8 @@
 
   async function init() {
     st.meta = await getJson("data/meta.json");
+    if (st.meta.edge?.max_params) EDGE_MAX = st.meta.edge.max_params;
+    document.querySelectorAll(".edge-max").forEach((e) => (e.textContent = fmtB(EDGE_MAX)));
     try { st.index = await getJson("data/atlas/index.json"); st.atlas = { ...st.index, records: [], cells: [] }; }
     catch {
       try { st.atlas = await getJson("data/atlas.json"); }
@@ -145,7 +148,7 @@
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
       ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best with a commercial-friendly license (tier A or B): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
-      ${edgeRef ? `<p class="small">Best model at or under 4B parameters: <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
+      ${edgeRef ? `<p class="small">Best model at or under ${fmtB(EDGE_MAX)} parameters: <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
     const cells = st.atlas.cells.filter((c) => c.sub_area === st.sub);
@@ -153,7 +156,7 @@
     const recsByModel = new Map();
     for (const r of st.atlas.records) { if (!recsByModel.has(r.model_id)) recsByModel.set(r.model_id, []); recsByModel.get(r.model_id).push(r); }
     st._recsByModel = recsByModel;
-    // Schema 0.3.0: reference (>4B) models have records but no cells.
+    // Schema 0.3.0: reference (over the edge bound) models have records but no cells.
     const refIds = st.atlas.records.filter((r) => r.sub_area === st.sub && r.role === "reference").map((r) => r.model_id);
     let models = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo)
       .filter((m) => st.lic.has(m.lic || "E"))
@@ -172,7 +175,7 @@
     models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
     st._cells = cells;
 
-    $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger model${nLarge === 1 ? "" : "s"} (over 4B parameters) hidden; tick "Show larger reference models" to compare.` : "";
+    $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger model${nLarge === 1 ? "" : "s"} (over ${fmtB(EDGE_MAX)} parameters) hidden; tick "Show larger reference models" to compare.` : "";
     if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; $("more").hidden = true; return; }
     // Rows = models (best score first), columns = compute tiers. Long lists are paged.
     // Tiers from meta.json, in its order, limited to tiers that have cells; unknown tier ids are appended.

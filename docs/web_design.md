@@ -36,7 +36,8 @@ links and focus rings light blue, score scale stepped dark-to-red.
   legend, and a table view.
 - **Use-case verdicts**: glyph first (✓ allowed, ◐ conditional, ✗ prohibited, ? unclear).
 - **Feasibility**: "tight" fits get a dashed outline; "does not fit" is an en dash.
-- **Edge cutoff**: thin dashed line labelled "4B edge bound", once per chart.
+- **Edge cutoff**: thin dashed line labelled "edge bound, <N>B", once per chart. N comes from
+  `edge.max_params` in config/taxonomy.yaml (via site/data/meta.json); never hard-code it.
 
 ## Type and layout
 
