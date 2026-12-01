@@ -41,7 +41,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -112,7 +112,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct (6,094,765 downloads)
 - Other repos: Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-32B-Instruct, Qwen/Qwen2.5-7B, Qwen/Qwen2.5-1.5B, Qwen/Qwen2.5-14B-Instruct, Qwen/Qwen2.5-3B, Qwen/Qwen2.5-72B-Instruct, Qwen/Qwen2.5-14B
 - HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, D, E
+- Current atlas tier (pre-audit): A, B, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
