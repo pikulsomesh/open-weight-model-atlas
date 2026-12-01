@@ -2,9 +2,41 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nvidia/llama-3.1-nemotron-safety-guard`
+
+- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (9,073 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
+
+**Model Developer:** NVIDIA
+
+**Model Dates:**
+
+Trained between Feb 2025 and July 2025
+
+### Deployment Geography: 
+Global
+
+### Use Case: 
+This model is intended for developers and researchers building LLMs 
+
+### Release Date: 
+10/28/2025
+```
+
 ## Family `mlabonne/meta-llama-3.1`
 
-- Representative repo: https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated (9,124 downloads)
+- Representative repo: https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated (9,065 downloads)
 - Other repos: none
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
@@ -13,20 +45,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ozzygt/realvisxl-v4.0-inpainting`
-
-- Representative repo: https://huggingface.co/OzzyGT/RealVisXL_V4.0_inpainting (9,095 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/nemotron-3-content-safety`
 
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (8,997 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (9,058 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -166,41 +187,20 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
-## Family `nvidia/llama-3.1-nemotron-safety-guard`
+## Family `ebanlee/kobart-summary-v3`
 
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (8,920 downloads)
+- Representative repo: https://huggingface.co/EbanLee/kobart-summary-v3 (8,861 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
-
-**Model Developer:** NVIDIA
-
-**Model Dates:**
-
-Trained between Feb 2025 and July 2025
-
-### Deployment Geography: 
-Global
-
-### Use Case: 
-This model is intended for developers and researchers building LLMs 
-
-### Release Date: 
-10/28/2025
-```
 
 ## Family `keremberke/yolov5m-license-plate`
 
-- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,869 downloads)
+- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,861 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -209,9 +209,9 @@ This model is intended for developers and researchers building LLMs
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ebanlee/kobart-summary-v3`
+## Family `fancyfeast/big-asp-v2`
 
-- Representative repo: https://huggingface.co/EbanLee/kobart-summary-v3 (8,850 downloads)
+- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (8,686 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -219,31 +219,23 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `emilianjr/epicrealism`
-
-- Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,697 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is open access and available to all, with a CreativeML OpenRAIL-M license further specifying rights and usage.
-The CreativeML OpenRAIL License specifies: 
-[Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
-```
 
 ## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
 
-- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,621 downloads)
+- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,625 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/maskformer-swin-tiny-coco`
+
+- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-coco (8,621 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

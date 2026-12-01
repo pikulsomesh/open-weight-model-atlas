@@ -4,7 +4,7 @@
 
 ## Family `mistralai/mistral`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2 (885,526 downloads)
+- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2 (879,643 downloads)
 - Other repos: mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -12,28 +12,6 @@
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `idea-research/grounding-dino`
-
-- Representative repo: https://huggingface.co/IDEA-Research/grounding-dino-base (1,365,581 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/deepseek-r1-distill-qwen`
-
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B (527,020 downloads)
-- Other repos: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B, deepseek-ai/DeepSeek-R1-Distill-Qwen-7B, deepseek-ai/DeepSeek-R1-Distill-Qwen-14B
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-32B/blob/main/LICENSE
 
 ## Family `comfy-org/flux-2-dev`
 
@@ -46,9 +24,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `distilbert/distilgpt2`
+
+- Representative repo: https://huggingface.co/distilbert/distilgpt2 (1,336,973 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alibaba-nlp/gte-reranker-modernbert`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base (1,334,096 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sg161222/realvisxl-v5.0`
+
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0 (1,330,073 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): B
+- Card license_link: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen2-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (895,574 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (896,107 downloads)
 - Other repos: Qwen/Qwen2-VL-7B-Instruct, Qwen/Qwen2-VL-72B-Instruct, Qwen/Qwen2-VL-2B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A
@@ -263,9 +274,9 @@ Source: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `distilbert/distilgpt2`
+## Family `timm/mobilenetv3-small-100.lamb-in1k`
 
-- Representative repo: https://huggingface.co/distilbert/distilgpt2 (1,325,660 downloads)
+- Representative repo: https://huggingface.co/timm/mobilenetv3_small_100.lamb_in1k (1,309,650 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -274,20 +285,20 @@ Source: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/main/LICENSE
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `alibaba-nlp/gte-reranker-modernbert`
+## Family `openai-community/gpt2-large`
 
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-reranker-modernbert-base (1,323,635 downloads)
+- Representative repo: https://huggingface.co/openai-community/gpt2-large (1,250,416 downloads)
 - Other repos: none
-- HF license tags in family: apache-2.0
+- HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jinaai/jina-embeddings-v3`
 
-- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (1,027,084 downloads)
+- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (996,683 downloads)
 - Other repos: jinaai/jina-embeddings-v3-hf
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -302,20 +313,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 `jina-embeddings-v3` is listed on AWS & Azure. If you need to use it beyond those platforms or on-premises within your company, note that the models is licensed under CC BY-NC 4.0. For commercial usage inquiries, feel free to [contact us](https://jina.ai/contact-sales/).
 ```
 
-## Family `openai-community/gpt2-large`
-
-- Representative repo: https://huggingface.co/openai-community/gpt2-large (1,239,408 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `opengvlab/internvl2`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-1B (1,066,390 downloads)
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-1B (1,044,489 downloads)
 - Other repos: OpenGVLab/InternVL2-2B, OpenGVLab/InternVL2-8B, OpenGVLab/InternVL2-4B, OpenGVLab/InternVL2-26B, OpenGVLab/InternVL2-40B, OpenGVLab/InternVL2-8B-MPO
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A

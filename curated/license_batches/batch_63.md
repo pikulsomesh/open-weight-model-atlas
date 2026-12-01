@@ -2,20 +2,20 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `lykon/aam-xl-animemix`
+## Family `deepseek-ai/deepseek-vl`
 
-- Representative repo: https://huggingface.co/Lykon/AAM_XL_AnimeMix (6,400 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (3,847 downloads)
+- Other repos: deepseek-ai/deepseek-vl-7b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lgai-exaone/exaone-3.0`
 
-- Representative repo: https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct (6,356 downloads)
+- Representative repo: https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct (6,278 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -196,28 +196,6 @@ understood, and agrees to be bound by the terms and conditions of this Agreement
 The model is licensed under [EXAONE AI Model License Agreement 1.1 - NC](./LICENSE)
 ```
 
-## Family `bodhan-ai/indic-transcribe-flex`
-
-- Representative repo: https://huggingface.co/bodhan-ai/indic-transcribe-flex (6,350 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/deepseek-vl`
-
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (3,516 downloads)
-- Other repos: deepseek-ai/deepseek-vl-7b-chat
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `inferact/kimi-k3-dspark`
 
 - Representative repo: https://huggingface.co/Inferact/Kimi-K3-DSpark (6,269 downloads)
@@ -285,9 +263,9 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 For any questions regarding this license, please contact <license@moonshot.ai>.
 ```
 
-## Family `facebook/mask2former-swin-tiny-cityscapes-semantic`
+## Family `lykon/aam-xl-animemix`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (6,231 downloads)
+- Representative repo: https://huggingface.co/Lykon/AAM_XL_AnimeMix (6,267 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -296,9 +274,26 @@ For any questions regarding this license, please contact <license@moonshot.ai>.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `nvidia/segformer-b0-finetuned-cityscapes-512-1024`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-512-1024 (6,154 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
+
 ## Family `digiplay/majicmix-realistic-v6`
 
-- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v6 (6,223 downloads)
+- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v6 (6,112 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -309,7 +304,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/mambavision-t`
 
-- Representative repo: https://huggingface.co/nvidia/MambaVision-T-1K (6,073 downloads)
+- Representative repo: https://huggingface.co/nvidia/MambaVision-T-1K (6,095 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -392,9 +387,20 @@ HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 [NVIDIA Source Code License-NC](https://huggingface.co/nvidia/MambaVision-T-1K/blob/main/LICENSE)
 ```
 
+## Family `uminosachi/realisticvisionv51-v51vae-inpainting`
+
+- Representative repo: https://huggingface.co/Uminosachi/realisticVisionV51_v51VAE-inpainting (6,056 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `meina/meinamix-v11`
 
-- Representative repo: https://huggingface.co/Meina/MeinaMix_V11 (6,042 downloads)
+- Representative repo: https://huggingface.co/Meina/MeinaMix_V11 (6,005 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -405,7 +411,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sweetcocoa/pop2piano`
 
-- Representative repo: https://huggingface.co/sweetcocoa/pop2piano (6,016 downloads)
+- Representative repo: https://huggingface.co/sweetcocoa/pop2piano (5,945 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -4,7 +4,7 @@
 
 ## Family `mesolitica/llama2-embedding`
 
-- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (503,322 downloads)
+- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (481,702 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `microsoft/trocr`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (308,552 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (297,368 downloads)
 - Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
 - HF license tags in family: (none), mit
 - Current atlas tier (pre-audit): E
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `fremycompany/biolord-2023`
 
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (407,554 downloads)
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (408,172 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -44,7 +44,7 @@ However, given the data used to train this model originates from UMLS and Snomed
 
 ## Family `meta-llama/llama-2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-2-7b-hf (179,293 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-2-7b-hf (179,010 downloads)
 - Other repos: meta-llama/Llama-2-13b-chat-hf, meta-llama/Llama-2-7b-chat-hf
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -189,22 +189,11 @@ Link: https://huggingface.co/meta-llama/Llama-2-7b-hf/blob/main/USE_POLICY.md
 
 ## Family `facebook/mask2former-swin-large-ade-semantic`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (383,122 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (386,212 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `qwen/qwen3-omni`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (321,546 downloads)
-- Other repos: Qwen/Qwen3-Omni-30B-A3B-Thinking, Qwen/Qwen3-Omni-30B-A3B-Captioner
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -240,17 +229,6 @@ You agree you will not use, or allow others to use, the Software or any derivati
 4. Generate or disseminate false or misleading information with the intent to cause harm.
 5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
 ```
-
-## Family `rizvandwiki/gender-classification`
-
-- Representative repo: https://huggingface.co/rizvandwiki/gender-classification (359,201 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `unsloth/qwen-image-2.1-turbo`
 
@@ -337,9 +315,31 @@ Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 H
 This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 ```
 
+## Family `google/paligemma`
+
+- Representative repo: https://huggingface.co/google/paligemma-3b-pt-224 (169,432 downloads)
+- Other repos: google/paligemma-3b-ft-cococap-448, google/paligemma-3b-mix-224, google/paligemma-3b-pt-448, google/paligemma-3b-pt-896, google/paligemma-3b-mix-448
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `qwen/qwen3-omni`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (305,471 downloads)
+- Other repos: Qwen/Qwen3-Omni-30B-A3B-Thinking, Qwen/Qwen3-Omni-30B-A3B-Captioner
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/llama-nemotron-embed`
 
-- Representative repo: https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2 (350,939 downloads)
+- Representative repo: https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2 (351,795 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

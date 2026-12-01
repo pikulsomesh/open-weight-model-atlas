@@ -203,7 +203,7 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 
 ## Family `microsoft/table-transformer-structure-recognition`
 
-- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,122,180 downloads)
+- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,124,254 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -214,7 +214,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nomic-ai/nomic-embed-text-v1`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,097,242 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,124,143 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -225,7 +225,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sshleifer/tiny-gpt2`
 
-- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (1,070,452 downloads)
+- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (1,075,665 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -234,23 +234,23 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `swivid/f5-tts`
+## Family `salesforce/blip-image-captioning`
 
-- Representative repo: https://huggingface.co/SWivid/F5-TTS (1,064,474 downloads)
+- Representative repo: https://huggingface.co/Salesforce/blip-image-captioning-base (1,057,639 downloads)
 - Other repos: none
-- HF license tags in family: cc-by-nc-4.0
-- Current atlas tier (pre-audit): D
+- HF license tags in family: bsd-3-clause
+- Current atlas tier (pre-audit): A
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `salesforce/blip-image-captioning`
+## Family `swivid/f5-tts`
 
-- Representative repo: https://huggingface.co/Salesforce/blip-image-captioning-base (1,064,364 downloads)
+- Representative repo: https://huggingface.co/SWivid/F5-TTS (1,048,171 downloads)
 - Other repos: none
-- HF license tags in family: bsd-3-clause
-- Current atlas tier (pre-audit): A
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
 - Card license_link: none
 - Gated: no
 
@@ -336,14 +336,14 @@ This model and its associated configuration files are licensed under the [OpenMD
 This project will download and install additional third-party open source software projects. Review the license terms of these open source projects before use. Contributions are accepted under the policy in [CONTRIBUTING.md](CONTRIBUTING.md).<br>
 ```
 
-## Family `zai-org/glm-5.2`
+## Family `openai/whisper-tiny`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (984,829 downloads)
-- Other repos: zai-org/GLM-5.2-FP8
-- HF license tags in family: mit
+- Representative repo: https://huggingface.co/openai/whisper-tiny (1,032,730 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
