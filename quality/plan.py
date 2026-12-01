@@ -138,7 +138,8 @@ def main() -> int:
              f"prep={json.dumps({'kind': out['prep']})}",
              f"has_eval={'true' if out['eval'] else 'false'}",
              f"limit={limit}", f"max_parallel={cfg['defaults']['max_parallel']}",
-             f"merge_runs={f.get('merge_runs', '').replace(',', ' ')}"]
+             f"merge_runs={f.get('merge_runs', '').replace(',', ' ')}",
+             f"has_collect={'true' if out['eval'] or f.get('merge_runs') else 'false'}"]
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write("\n".join(lines) + "\n")

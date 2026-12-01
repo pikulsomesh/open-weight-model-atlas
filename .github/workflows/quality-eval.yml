@@ -41,6 +41,7 @@ jobs:
       limit: ${{ steps.m.outputs.limit }}
       max_parallel: ${{ steps.m.outputs.max_parallel }}
       merge_runs: ${{ steps.m.outputs.merge_runs }}
+      has_collect: ${{ steps.m.outputs.has_collect }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pyyaml huggingface_hub
@@ -133,7 +134,8 @@ jobs:
 
   collect:
     needs: [plan, eval]
-    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_eval == 'true'
+    # also runs alone ([quality tasks=none merge_runs=...]) to fold in jobs of runs still in progress
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.has_collect == 'true'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
