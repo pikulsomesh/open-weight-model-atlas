@@ -374,6 +374,22 @@
             "null"
           ],
           "description": "Id from compute_tiers.yaml reference_machines for MEASURED rows."
+        },
+        "std": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Standard deviation of the measured value across repeats (MEASURED rows; error bars)."
+        },
+        "n_repeats": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Number of repeated measurements behind value and std."
         }
       },
       "allOf": [
