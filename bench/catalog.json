@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-01T12:53:44Z",
+ "generated_at": "2026-12-01T18:38:02Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -105724,6 +105724,37 @@
    ]
   },
   {
+   "model_id": "openmmlab/upernet-convnext-base",
+   "sub_area": "vision.segmentation",
+   "params_total": 122115756.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 9375,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "openmmlab/upernet-convnext-base::f32",
+     "repo": "openmmlab/upernet-convnext-base",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.489,
+     "min_mem_gb": 1.29
+    },
+    {
+     "record_id": "openmmlab/upernet-convnext-base::torch-int8-dynamic",
+     "repo": "openmmlab/upernet-convnext-base",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.489,
+     "min_mem_gb": 0.92
+    }
+   ]
+  },
+  {
    "model_id": "facebook/maskformer-swin-tiny-coco",
    "sub_area": "vision.segmentation",
    "params_total": 41783122.0,
@@ -106435,6 +106466,37 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 0.19,
      "min_mem_gb": 0.85
+    }
+   ]
+  },
+  {
+   "model_id": "nielsr/slimsam-50-uniform",
+   "sub_area": "vision.segmentation",
+   "params_total": 27962032.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 3143,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "nielsr/slimsam-50-uniform::f32",
+     "repo": "nielsr/slimsam-50-uniform",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.112,
+     "min_mem_gb": 0.91
+    },
+    {
+     "record_id": "nielsr/slimsam-50-uniform::torch-int8-dynamic",
+     "repo": "nielsr/slimsam-50-uniform",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.112,
+     "min_mem_gb": 0.83
     }
    ]
   },
@@ -107652,6 +107714,27 @@
      "quant_method": "none",
      "disk_gb": 0.098,
      "min_mem_gb": 0.9
+    }
+   ]
+  },
+  {
+   "model_id": "facebook/mask2former-swin-base-IN21k-ade-semantic",
+   "sub_area": "vision.segmentation",
+   "params_total": 215975394.5,
+   "params_evidence": "ESTIMATED",
+   "size_band": "lt1b",
+   "hf_downloads": 331,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "facebook/mask2former-swin-base-IN21k-ade-semantic::original",
+     "repo": "facebook/mask2former-swin-base-IN21k-ade-semantic",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.432,
+     "min_mem_gb": 1.23
     }
    ]
   },
