@@ -418,6 +418,17 @@ principles.
 - **Commercial Use**: This model is not available for commercial use without a separate commercial license from Stability. We encourage professional artists, designers, and creators to use our Creator License. Please visit https://stability.ai/license to learn more.
 ```
 
+## Family `facebook/mask2former-swin`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-base-ade-semantic (14,627 downloads)
+- Other repos: facebook/mask2former-swin-base-coco-panoptic, facebook/mask2former-swin-base-coco-instance, facebook/mask2former-swin-base-IN21k-ade-semantic
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/segformer-b4-finetuned-ade-512-512`
 
 - Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512 (30,616 downloads)
@@ -433,23 +444,5 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ```text
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
-## Family `fremycompany/biolord-2023-c`
-
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-C (30,341 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nlm.nih.gov/databases/umls.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-My own contributions for this model are covered by the MIT license.
-However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
 ```
 

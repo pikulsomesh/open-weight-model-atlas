@@ -53,6 +53,14 @@ def main() -> int:
     date = today()
     lines = [f"**{sum(len(v) for v in by_task.values())} quality rows** from {len(jobs)} jobs"
              + (" (SMOKE: limited item counts, not committed)" if a.smoke else ""), ""]
+    # rows already committed by an earlier merge (e.g. a collect-only run) are not written twice
+    seen = set()
+    for f in Path(a.out_dir).glob("*.csv"):
+        for r in csv.DictReader(open(f)):
+            try:
+                seen.add((json.loads(r["extra"]).get("record_id"), r["metric"], r["settings"]))
+            except (ValueError, KeyError):
+                pass
     for task in list(by_task):  # one row per (record, metric, settings): the newest job wins
         best = {}
         for r in by_task[task]:
@@ -60,7 +68,7 @@ def main() -> int:
             key = (ex.get("record_id"), r["metric"], r["settings"])
             if key not in best or r.get("_updated", 0) >= best[key].get("_updated", 0):
                 best[key] = r
-        by_task[task] = list(best.values())
+        by_task[task] = [r for k, r in best.items() if k not in seen]
     for task in sorted(by_task):
         rows = sorted(by_task[task], key=lambda r: (r["metric"], r["source_model"], r["extra"]))
         if not a.smoke and rows:

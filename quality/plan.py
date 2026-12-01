@@ -76,7 +76,7 @@ def batch(jobs: list[dict], sizes: dict, max_timeout: int) -> list[dict]:
     out, groups = [], {}
     for j in jobs:
         k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"], j.get("pip_nodeps", ""))
-        n = int(sizes.get(j["task"], 1))
+        n = int(sizes.get(j["handler"], sizes.get(j["task"], 1)))  # a handler size overrides the task size
         g = groups.get(k)
         if n <= 1 or g is None or len(g) >= n:
             g = groups[k] = []
@@ -138,7 +138,8 @@ def main() -> int:
              f"prep={json.dumps({'kind': out['prep']})}",
              f"has_eval={'true' if out['eval'] else 'false'}",
              f"limit={limit}", f"max_parallel={cfg['defaults']['max_parallel']}",
-             f"merge_runs={f.get('merge_runs', '').replace(',', ' ')}"]
+             f"merge_runs={f.get('merge_runs', '').replace(',', ' ')}",
+             f"has_collect={'true' if out['eval'] or f.get('merge_runs') else 'false'}"]
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write("\n".join(lines) + "\n")
