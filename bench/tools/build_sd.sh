@@ -13,7 +13,8 @@ JOBS=$( (nproc || sysctl -n hw.logicalcpu) 2>/dev/null )
 # Build only the CLI (the server example needs a JS toolchain). Target name changed over time.
 LOG=$PREFIX/build.log
 cmake --build "$PREFIX" --target sd-cli -j "$JOBS" >"$LOG" 2>&1 || \
-  cmake --build "$PREFIX" --target sd -j "$JOBS" >>"$LOG" 2>&1 || { grep -E "error|Error" "$LOG" | tail -40 >&2; exit 1; }
-BIN=$(ls "$PREFIX"/bin/sd-cli "$PREFIX"/bin/sd 2>/dev/null | head -1)
+  cmake --build "$PREFIX" --target sd -j "$JOBS" >>"$LOG" 2>&1 || { echo "--- sd.cpp build log (tail) ---" >&2; tail -60 "$LOG" >&2; exit 1; }
+BIN=$(ls "$PREFIX"/bin/sd-cli "$PREFIX"/bin/sd 2>/dev/null | head -1 || true)  # ls exits 1 when one name is missing
+[ -n "$BIN" ] || { echo "no sd-cli/sd binary in $PREFIX/bin" >&2; exit 1; }
 echo "built stable-diffusion.cpp $(git -C "$SRC" rev-parse --short HEAD)"
 echo "$BIN"
