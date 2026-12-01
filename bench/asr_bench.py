@@ -120,8 +120,16 @@ def main() -> int:
                 row |= {"variant_repo": f"faster-whisper:{v['name']}", "variant_file": "",
                         "backend_version": f"faster-whisper {metadata.version('faster-whisper')}"}
 
+                import numpy as np
+                import soundfile as sf
+
                 def run(f: Path) -> str:
-                    segs, _ = model.transcribe(str(f), beam_size=1, language="en", vad_filter=False)
+                    # Decode with soundfile (16 kHz mono WAVs from prepare_audio.py) instead of faster-whisper's
+                    # PyAV path: PyAV <15 has no wheels left on PyPI and >=15 breaks faster-whisper's av.open().
+                    audio, sr = sf.read(str(f), dtype="float32", always_2d=True)
+                    assert sr == 16000, f"{f}: expected 16 kHz, got {sr}"
+                    segs, _ = model.transcribe(np.ascontiguousarray(audio.mean(axis=1)), beam_size=1,
+                                               language="en", vad_filter=False)
                     return " ".join(s.text for s in segs)
 
                 def timed(f: Path) -> float:
