@@ -1,0 +1,52 @@
+\section{Introduction}
+\label{sec:intro}
+
+% AUTHOR-REWRITE: the opening paragraph sets the voice of the paper. Replace it with your own framing.
+% AUTHOR-STORY: one or two sentences on why you built this, from first-hand experience (e.g. trying to pick models for a 16 GB Mac mini and finding that no leaderboard answered task + hardware + license together). Concrete beats general here.
+Someone who wants to run a model on a laptop, a phone-class board or a 16\,GB desktop asks a concrete question: \emph{which open-weight model should I use for this task, on this device, under this license, and how much quality do I give up compared with the best open model?} Edge deployment is where this question matters most. Data stays on the device, the model works offline, and nothing is paid per token. But the budget is a few gigabytes of memory, so the answer is almost always a small model, a quantized one, or both.
+
+% AUTHOR-VERIFY: each description below is from the tool's own page as read on 2026-11-30 (open-weight-models list: 2026-12-01) (docs/project-knowledge/11_related_work_notes.md, "Prior tools and leaderboards"). Re-read before submission; these tools change often.
+\paragraph{Why existing resources do not answer it.} Each widely used resource answers one part of the question, and Table~\ref{tab:gap} lays them side by side. \emph{Artificial Analysis} covers many modalities, but its speed figures come from hosted API endpoints. Its own methodology says they are not meant to represent performance on any particular hardware, and it lists quantization as a known limitation \citep{aa2026methodology}. \emph{whichllm} and \emph{llmfit} detect a user's hardware and rank text LLMs that fit, using published scores \citep{whichllm,llmfit}. Neither documents how much quality a quantization costs, neither filters by license, and neither covers speech, images or retrieval. \emph{LMArena} \citep{chiang2024arena} and the archived \emph{Open LLM Leaderboard} \citep{openllmlb} rank text models by quality only, with no hardware or license dimension. \emph{MTEB} \citep{enevoldsen2025mmteb} and the \emph{Open ASR Leaderboard} \citep{openasr} are the reference leaderboards for embeddings and speech recognition. Each covers one modality, and Open ASR times models on a single datacenter GPU. The \emph{Intel low-bit leaderboard} compares int4 quantization methods for text models but reports no speed or license \citep{intel2024lowbit}. The closest in framing is the curated \emph{open-weight-models} list \citep{anel2026owm}: it keeps only commercially usable licenses and suggests models per memory budget, from under 4\,GB to 256\,GB. It covers text and vision-language models only, its memory figures are Q4 size estimates, and its scores are copied from model cards, with nothing measured. None of them measures quality or speed on edge hardware outside text, and none tells a reader how close the best model that fits their device comes to the open frontier, in their modality, under a license they can use.
+
+% AUTHOR-DECIDE: placement of the comparison. Option A (current): a compact table on page 1-2 with tools/leaderboards only; research studies stay in Related Work and Appendix Table 7. Option B: one merged table in Related Work. A answers "why not tool X?" before a reviewer asks; B saves ~8 lines.
+\begin{table}[t]
+\centering
+\caption{What existing resources cover, as stated on their own pages (read 2026-11-30). \checkmark\ yes, $\circ$ partly, -- no.}
+\label{tab:gap}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & Modal- & Use-rights & Edge & Quant. & On-device & Re- \\
+Resource & ities & license tier & hardware & loss & speed & fresh \\
+\midrule
+Artificial Analysis & \checkmark & $\circ$ & -- & $\circ$ & -- & \checkmark \\
+whichllm & text & -- & \checkmark & -- & est. & \checkmark \\
+llmfit & text & -- & \checkmark & -- & $\circ$ & $\circ$ \\
+LMArena & text & -- & -- & -- & -- & \checkmark \\
+Open LLM Leaderboard & text & -- & -- & -- & -- & archived \\
+MTEB & embed. & -- & -- & -- & -- & \checkmark \\
+Open ASR Leaderboard & ASR & -- & -- & -- & 1 GPU & \checkmark \\
+Intel low-bit LB & text & -- & -- & \checkmark & -- & ? \\
+open-weight-models list & text, VLM & $\circ$ & $\circ$ & -- & -- & manual \\
+\midrule
+\textbf{This work} & \textbf{5 areas} & \textbf{A--E} & \textbf{\AV{tiers.count} tiers} & \textbf{meas.} & \textbf{meas.} & \textbf{monthly} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{What we build.} \Atlas is an atlas of open-weight models for edge hardware. We measure every open-weight model of at most 4B parameters that falls in a v1 sub-area (\AV{edge.models} models, \AV{edge.models.sub1b} of them under 1B) in five areas: text, speech, vision, image generation and retrieval. For each model we record its quantized variants, its license tier, quality retained per quantization level, and speed on public CI runners and a 16\,GB consumer machine. Larger models enter only through published scores. They define the open frontier that each small model is measured against, so the atlas can say, for each sub-area, what fraction of the best open model a device-sized model reaches. On a fixed memory budget, quantized larger models usually beat smaller models at full precision \citep{lee2025tradeoffs}, so every comparison is made per compute tier.
+% AUTHOR-VERIFY: Lee et al. 2025 read at abstract depth only; confirm the claim in the paper body.
+Low-bit quantization that is harmless for a large chat model can break a small one \citep{patodiya2026broken,singh2026saying}. The few studies outside text \citep{chen2025edgeasr,huang2024llama3quant} use their own protocols, so we cannot yet say whether speech or image generators degrade like text models at the same bits. We measure this directly.
+
+% AUTHOR-REWRITE: the contribution list is what reviewers quote back. Make each item one claim you would defend in a rebuttal.
+% AUTHOR-DECIDE: four contributions (current) or three (fold "measured speed" into the dataset item). Three reads stronger if speed results are thin by Jan 8.
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{An edge-model dataset across modalities} (\S\ref{sec:design}). It covers all \AV{subareas.v1} v1 sub-areas of a 25-sub-area taxonomy (\AV{subareas.scored} scored; \AV{subareas.gap} listed unscored for lack of a benchmark). Each record is one model $\times$ one quantization variant, with a normalized score, a license tier with the governing clause quoted, quality retained, memory fit on \AV{tiers.count} compute tiers, speed, and an evidence level for every number: \lev{measured}, \lev{published} or \lev{estimated}.
+\item \textbf{A frontier-relative score} (\S\ref{sec:norm}). Each score is relative to the best open-weight model of \emph{any} size in the same sub-area. It is computed against all licenses and against commercially usable (A/B) licenses only, and six sensitivity analyses test the method choices (\S\ref{sec:validity}).
+\item \textbf{Measurements on public infrastructure} (\S\ref{sec:retention}--\ref{sec:speed}). Quality retention per quantization level and decode speed with repeats are measured on GitHub-hosted runners in all five areas, and a bandwidth model is calibrated on the runs.
+\item \textbf{Findings} (\S\ref{sec:findings}). We report how close the best $\leq$4B and $\leq$1B models come to the open frontier in each sub-area, what a commercial license costs, how quality falls with bits in each modality, and whether a router over small focused models matches one larger generalist.
+\end{enumerate}
+
+\Atlas runs no new capability benchmark. It puts existing results on one scale per sub-area and adds our own retention and speed measurements. All data, code and a Croissant record \citep{croissant} are released with the paper (\anondata, \anonurl).

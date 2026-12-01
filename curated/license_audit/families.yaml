@@ -1249,6 +1249,7 @@ families:
   confidence: medium
   min_params_b: 0.86
   edge_member: true
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
 - family: google/owlv2
   area: vision
   license: apache-2.0
@@ -1630,6 +1631,7 @@ families:
   last_checked: '2026-11-30'
   min_params_b: 0.6
   edge_member: true
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
 - family: sentence-transformers/paraphrase-mpnet
   area: retrieval
   license: apache-2.0
@@ -2860,6 +2862,7 @@ families:
   min_params_b: 2.567
   edge_member: true
   confidence: medium
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
 - family: stabilityai/sdxl-turbo
   area: image_generation
   license: LicenseRef-stability-community

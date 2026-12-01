@@ -2464,7 +2464,7 @@ families:
   edge_member: true
   min_params_b: 0.86
   confidence: medium
-  reviewed_by: claude-draft (owner review pending)
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
   last_checked: '2026-11-30'
 - family: google/owlv2
   area: vision
@@ -3203,7 +3203,7 @@ families:
   edge_member: true
   min_params_b: 0.6
   confidence: high
-  reviewed_by: claude-draft (owner review pending)
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
   last_checked: '2026-11-30'
 - family: sentence-transformers/paraphrase-mpnet
   area: retrieval
@@ -5677,7 +5677,7 @@ families:
   edge_member: true
   min_params_b: 2.567
   confidence: medium
-  reviewed_by: claude-draft (owner review pending)
+  reviewed_by: owner (asterisk treatment approved 2026-12-01)
   last_checked: '2026-11-30'
 - family: stabilityai/sdxl-turbo
   area: image_generation

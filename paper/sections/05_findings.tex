@@ -1,0 +1,49 @@
+\section{Findings from the Snapshot}
+% AUTHOR-DECIDE: which finding is the headline that ICML main-track reviewers will judge the paper on. Option A: cross-modal quantization retention (F3), which nobody has compared on one protocol. Option B: routed specialists vs one generalist (F5), which is your core hypothesis but needs the cross-modal run to carry a main-track paper. Order the subsections so the headline comes first.
+\label{sec:findings}
+
+All numbers in this section are generated from snapshot \AV{atlas.version} by \texttt{paper/figures.py}. Each finding states the question and the analysis, both fixed before the snapshot was frozen (Appendix~\ref{app:prereg}), then the result.
+
+\subsection{How close do edge-sized models come to the frontier?}
+\label{sec:f-reach}
+For each scored sub-area we take the best model of at most 4B parameters, and of at most 1B, that fits at least one edge tier (4-core CPU with 16\,GB, 16\,GB unified memory, or an 8\,GB GPU), counting only \lev{measured} or \lev{published} scores (Figure~\ref{fig:main-edge}b). The best $\leq$4B model reaches a median of \AV{edge.best4b.median}\% of the open frontier (minimum \AV{edge.best4b.min}\%), and \AV{edge.best4b.n90} of \AV{edge.best4b.n} sub-areas reach at least 90\%. Below 1B the median is \AV{edge.best1b.median}\%. Restricted to A/B licenses, the $\leq$4B median is \AV{edge.best4bab.median}\%. \PENDING{Interpretation: which sub-areas are already served on the edge (we expect embeddings, rerankers and ASR, whose best open models are small) and which are not (we expect reasoning, coding and long-context text, where the frontier is set by large mixture-of-experts models).} Appendix Figure~\ref{fig:reach} gives the full compute-tier matrix, from a 4-core CPU to an 8-GPU node. On the 16\,GB tier, the best model of any size that fits reaches a median of \AV{reachmp.overall.apple_16g.median}\%, which shows how much a 4-bit 7--8B model adds over the $\leq$4B set.
+
+
+\subsection{What does a commercial license cost?}
+\label{sec:f-license}
+Appendix Figure~\ref{fig:gap} compares, per sub-area and metric, the best A/B-licensed model with the best model of any license. In \AV{gap.nsame} of \AV{gap.nmetrics} sub-area metrics the overall frontier model is itself A/B-licensed. Where it is not, the commercially usable frontier sits a median \AV{gap.median} points below it (maximum \AV{gap.max}). Across all original checkpoints, \AV{license.all.A.pct}\% are tier A, \AV{license.all.B.pct}\% tier B, \AV{license.all.D.pct}\% tier D and \AV{license.all.E.pct}\% remain unclear (Figure~\ref{fig:main-edge}c). \AV{license.strict.n} families carry an asterisk under the strict policy, and \AV{license.curated.n} were audited by hand. \PENDING{Which areas the gap concentrates in. We expect it to be largest where the best open models carry non-commercial or bespoke licenses (image generation, TTS and voice cloning) and near zero in embeddings.}
+
+
+\begin{figure*}[t]
+\centering
+\genfig[\textwidth]{fig_main_quant}
+\caption{\textbf{\PENDING{takeaway, e.g. below 4 bits text models lose more than speech models, and small models lose most}} (a) Quality retained vs.\ effective bits per weight (log scale), filled = \lev{measured}, open = \lev{published}; lines are per-area medians per bit level; dashed line at 95\%. Retention uses each area's own metric. (b) Median retention at 3.5--5 bits by size bucket and area, with 95\% bootstrap intervals (n per point in Appendix~\ref{app:speed}). (c) Estimated (Eq.~\ref{eq:speed}) vs.\ measured decode speed; error bars are one standard deviation over 3 repeats; dashed $y=x$.}
+\label{fig:main-quant}
+\end{figure*}
+
+\subsection{How does quality fall with bits, across modalities?}
+\label{sec:f-retention}
+Figure~\ref{fig:main-quant}a plots \lev{measured} and \lev{published} retention against effective bits per weight (\AV{retention.npoints} model--variant pairs). Retention ratios use each area's own metric (accuracy, WER, ANLS, nDCG, GenEval), so we compare areas only within the same size bucket, and we also report a scale-free view: the share of items whose output changes after quantization. \TODO{Add the outputs-changed rate once per-item outputs are stored.} At about 4 bits, median retention is \AV{retention.text.4bit.median}\% for text, \AV{retention.speech.4bit.median}\% for speech recognition, \AV{retention.vision.4bit.median}\% for vision-language, \AV{retention.image_generation.4bit.median}\% for image generation and \AV{retention.retrieval.4bit.median}\% for retrieval. At about 2 bits the text median is \AV{retention.text.2bit.median}\%. By size (Figure~\ref{fig:main-quant}b), 4-bit retention is \AV{retention.size.lt1B.4bit}\% below 1B parameters, \AV{retention.size.1to2B.4bit}\% at 1--2B and \AV{retention.size.2to4B.4bit}\% at 2--4B (\lev{published} reference models above 4B: \AV{retention.size.gt4B.4bit}\%). \PENDING{Whether non-text modalities degrade faster than text at the same bits. Prior work suggests small models lose most \citep{song2025ondevice,singh2026saying}, and we found no prior study that compares modalities on one protocol.}
+
+
+
+
+\subsection{How good are speed estimates?}
+\label{sec:f-speed}
+On \AV{speed.npairs} (model, tier) pairs that have both a measurement and an estimate from Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out, the mean absolute percentage error is \AV{speed.mape.all}\% overall, \AV{speed.mape.cpu_4c_16g}\% on the 4-core CPU tier and \AV{speed.mape.apple_16g}\% on the 16\,GB reference machine (Figure~\ref{fig:main-quant}c). \PENDING{Compare with the 11.6--36\% reported for active-parameter roofline models \citep{qiu2026gguf}; state which tiers keep \lev{estimated} speeds and with what error band.}
+
+
+\begin{figure*}[t]
+\centering
+\genfig[\textwidth]{fig_main_router}
+\caption{\textbf{\PENDING{takeaway, e.g. the routed set matches the 7B generalist within X points at half the resident memory}} (a) Accuracy on pooled GSM8K + HumanEval items with 95\% Wilson intervals; orange = always-loaded larger generalist. (b) Routing accuracy of each router on the 63 hand-written prompts (blind 15-way), 95\% Wilson intervals. (c) Median time to first token vs.\ peak resident model memory in a mixed 12-request session, per loading strategy.}
+\label{fig:main-router}
+\end{figure*}
+
+\subsection{Do routed small specialists match one large generalist?}
+\label{sec:router}
+% AUTHOR-STORY: this is your idea (the "Swiss-army knife" of small models on disk, loaded on demand). Two sentences in your words on why you believe focused small models beat one big generalist will make this subsection read as a hypothesis you hold, not a feature list.
+% AUTHOR-DECIDE: keep the router study in the main text (needs the cross-modal extension by Jan 8) or move it to an appendix "use case" and keep the main text on the dataset.
+A motivating deployment pattern is to keep many small focused models on disk, load the one that is best for each request and the free memory, and unload it afterwards, instead of keeping one large generalist resident. We test the quality premise of that pattern. On a pooled set of GSM8K and HumanEval items, a router sends each item to a 1.5B math or code specialist (4-bit GGUF). We compare that system with a 1.5B generalist of the same size and with a 7.6B generalist that is always loaded. We report realistic routers first: a 144M-parameter open-weight reasoning model \citep{julia1}, a 22M-parameter embedding classifier and a keyword rule. An oracle that sees the true task label gives the upper bound.
+% AUTHOR-VERIFY: confirm no author is affiliated with the Julia-1 publisher; if one is, using it as the router breaks anonymity, so cite neutrally or swap the router. All runs use the same runner, quantization and decoding settings (Appendix~\ref{app:router}). With oracle routing (upper bound), the specialists reach \AV{router.oracleroutedspecialists1.acc}\% (difference vs.\ the 7.6B generalist \AV{router.oracleroutedspecialists1.delta} points, 95\% paired-bootstrap CI \AV{router.oracleroutedspecialists1.deltaci}). The same-size generalist reaches \AV{router.generalist15bsamesize.acc}\% and the 7.6B generalist \AV{router.generalist7balwaysloaded.acc}\%. In a mixed 12-request session, on-demand loading reaches the first token in \AV{router.session.ondemandcold.ttft}\,s (cold) with at most \AV{router.session.ondemandcold.maxgb}\,GB resident, against \AV{router.session.bigresident.ttft}\,s and \AV{router.session.bigresident.maxgb}\,GB for the resident generalist (Figure~\ref{fig:main-router}). \PENDING{Conclusion, stated with its scope: two text tasks with clear specialists; how much routing errors erode the oracle result; and the planned cross-modal extension (ASR, OCR/documents, embeddings vs.\ one any-to-any generalist of similar total size), which must be in the submitted version if this subsection stays in the main text.}
+

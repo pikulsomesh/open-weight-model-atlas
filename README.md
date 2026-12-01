@@ -35,6 +35,10 @@ API keys are read from environment variables only (see `.env.example`). Never co
 
 Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISHED** (paper, model card, leaderboard) or **ESTIMATED** (computed by us). They are never mixed silently.
 
+## How this is built
+
+The atlas is built in collaboration with an AI assistant (code, data pipeline, literature triage, analysis and drafting). The maintainer reviews, verifies and approves everything that is merged and takes responsibility for it.
+
 ## Licenses
 
 Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`). License tiers shown in the atlas are guidance, **not legal advice**. Where a license case is debatable the atlas takes the stricter reading and marks it with an asterisk.

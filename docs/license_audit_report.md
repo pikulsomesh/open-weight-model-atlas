@@ -81,3 +81,7 @@ Image generation stays the outlier at the edge too. Small image models are mostl
 ## Not curated on purpose
 
 `timm/vit` has a different license per checkpoint (Apache-2.0, MIT and CC-BY-NC-4.0), so the per-repo tag rules in `config/license_rules.yaml` apply. Community fine-tunes (`davidau/qwen3.8`, `remsky/kokoro-inno-clone-tuner`) inherit their parent's license under the inheritance rule.
+
+## Owner decisions
+
+- 2026-12-01: the owner approved four asterisk treatments: SAM License → C\*, FLUX Kommunity License → D\*, NVIDIA Open Model License → B\*, Fair AI Public License 1.0-SD → C\*. The affected family entries carry `reviewed_by: owner`.
