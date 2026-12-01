@@ -12,7 +12,8 @@ python3 -m pip install -q pyyaml huggingface_hub numpy
 
 if [ "$BACKEND" = gguf ]; then
   REF=${LLAMA_REF:-master}
-  MAXGB=0; [ $MAC = 1 ] && MAXGB=4.5
+  # 16 GB RAM / 14 GB disk on Linux: cap single files at 11 GB (an 8-9B Q8_0 fits, BF16 does not)
+  MAXGB=11; [ $MAC = 1 ] && MAXGB=4.5
   if [ "$TASK" = vlm ]; then
     SKIP_METAL=$((1 - MAC)) bash "$HERE/run_vlm.sh" --repo "$REPO" --model-id "$MODEL_ID" --params-b "$PARAMS_B" \
       --max-file-gb "$MAXGB" "${COMMON[@]}"
@@ -21,6 +22,7 @@ if [ "$BACKEND" = gguf ]; then
   "$HERE/tools/build_llama.sh" "$REF" "$CACHE/llama-cpu" cpu
   python3 "$HERE/llm_bench.py" --llama-bench "$CACHE/llama-cpu/bin/llama-bench" --backend llama_cpp_cpu \
     --repo "$REPO" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --task "$TASK" --max-file-gb "$MAXGB" \
+    --ladder "${LADDER:-catalog}" \
     --quality "${COMMON[@]}"
 else
   python3 -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch

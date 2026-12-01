@@ -49,6 +49,8 @@ jobs:
       has_cat0: ${{ steps.m.outputs.has_cat0 }}
       has_cat1: ${{ steps.m.outputs.has_cat1 }}
       has_cat2: ${{ steps.m.outputs.has_cat2 }}
+      cat3: ${{ steps.m.outputs.cat3 }}
+      has_cat3: ${{ steps.m.outputs.has_cat3 }}
       has_modal: ${{ steps.m.outputs.has_modal }}
       llama_sha: ${{ steps.refs.outputs.llama_sha }}
       whisper_sha: ${{ steps.refs.outputs.whisper_sha }}
@@ -236,6 +238,7 @@ jobs:
           MODEL_ID: ${{ matrix.model_id }}
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
+          LADDER: ${{ matrix.ladder }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -267,6 +270,7 @@ jobs:
           MODEL_ID: ${{ matrix.model_id }}
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
+          LADDER: ${{ matrix.ladder }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -298,6 +302,7 @@ jobs:
           MODEL_ID: ${{ matrix.model_id }}
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
+          LADDER: ${{ matrix.ladder }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -307,8 +312,40 @@ jobs:
         uses: actions/upload-artifact@v4
         with: {name: 'bench-cat2-${{ strategy.job-index }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
 
+  cat3:
+    needs: plan
+    if: needs.plan.outputs.has_cat3 == 'true'
+    name: cat3 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.plan.outputs.cat3) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: bash bench/tools/runner_prep.sh
+      - name: Benchmark
+        env:
+          LLAMA_REF: ${{ needs.plan.outputs.llama_sha }}
+          TASK: ${{ matrix.task }}
+          BACKEND: ${{ matrix.backend }}
+          MODEL_ID: ${{ matrix.model_id }}
+          REPO: ${{ matrix.repo }}
+          PARAMS_B: ${{ matrix.params_b }}
+          LADDER: ${{ matrix.ladder }}
+          MACHINE_ID: ${{ matrix.machine_id }}
+          RUNNER: ${{ matrix.runner }}
+        run: bash bench/run_catalog.sh
+      - if: always()
+        run: echo "=== ATLAS_CSV_BEGIN ==="; cat out/*.csv 2>/dev/null; echo "=== ATLAS_CSV_END ==="
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'bench-cat3-${{ strategy.job-index }}-${{ matrix.runner }}', path: out/, if-no-files-found: warn}
+
   collect:
-    needs: [plan, llm, ternary, asr, tts, modal, cat0, cat1, cat2]
+    needs: [plan, llm, ternary, asr, tts, modal, cat0, cat1, cat2, cat3]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-24.04
     permissions:

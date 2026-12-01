@@ -69,20 +69,22 @@ def main() -> int:
     asr = [job(r, backend=b, group=g, models=ms) for r in runners if "asr" in tasks and want_runner(r)
            for b in ("whisper_cpp", "faster_whisper") for g, ms in groups.items()]
     out = {"llm": llm, "ternary": ternary, "asr": asr, "tts": speech("tts"), "modal": modal}
-    for i in range(3):
+    for i in range(4):
         out[f"cat{i}"] = []
     if catalog and "catalog" in tasks and Path(catalog).exists():
         from catalog_matrix import build, load
 
-        chunks, unsupported = build(load(catalog), runners, want_runner, int(f.get("extra_top", a.extra_top)))
-        for i, c in enumerate(chunks[:3]):
+        chunks, unsupported = build(load(catalog), runners, want_runner, int(f.get("extra_top", a.extra_top)),
+                                    max_params=float(f.get("max_b", 9.5)) * 1e9,
+                                    min_params=float(f.get("min_b", 0)) * 1e9)
+        for i, c in enumerate(chunks[:4]):
             out[f"cat{i}"] = c
         print(f"catalog: {sum(map(len, chunks))} jobs in {len(chunks)} chunk(s); {len(unsupported)} models unsupported",
               file=sys.stderr)
         for u in unsupported:
             print("  unsupported:", *u, file=sys.stderr)
-        if len(chunks) > 3:
-            print(f"::warning::catalog needs {len(chunks)} chunks; only the first 3 run", file=sys.stderr)
+        if len(chunks) > 4:
+            print(f"::warning::catalog needs {len(chunks)} chunks; only the first 4 run", file=sys.stderr)
     lines = [f"{k}={json.dumps({'include': v})}" for k, v in out.items()]
     lines += [f"has_{k}={'true' if v else 'false'}" for k, v in out.items()]
     if os.environ.get("GITHUB_OUTPUT"):

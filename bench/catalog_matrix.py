@@ -48,11 +48,15 @@ def pick_gguf(variants: list[dict]) -> str | None:
     return repos[0] if repos else None
 
 
-def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_params: float = 4e9):
+EDGE_FULL_LADDER_MAX = 4e9  # <=4B: full quant ladder; 4-9B: the quants that fit a 16 GB / 14 GB-disk runner
+
+
+def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_params: float = 9.5e9,
+          min_params: float = 0.0):
     jobs, unsupported, seen = [], [], set()
     by_area = defaultdict(list)
     for m in catalog:
-        if (m.get("params_total") or 0) > max_params or m["model_id"] in seen:
+        if not (min_params < (m.get("params_total") or 0) <= max_params) or m["model_id"] in seen:
             continue
         seen.add(m["model_id"])
         by_area[m["sub_area"]].append(m)
@@ -69,13 +73,17 @@ def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_p
                 continue
             use = "gguf" if (gguf and "gguf" in backend) else "hf"
             params_b = round((m.get("params_total") or 0) / 1e9, 3)
-            rs = ["linux-x64"] + (["linux-arm64", "macos-arm64"] if rank < extra_top else [])
+            big = (m.get("params_total") or 0) > EDGE_FULL_LADDER_MAX
+            # the 7 GB macOS VM cannot hold 4-9B models; arm64 Linux can
+            extra = ["linux-arm64"] if big else ["linux-arm64", "macos-arm64"]
+            rs = ["linux-x64"] + (extra if rank < extra_top else [])
             for r in rs:
                 if not want_runner(r):
                     continue
                 jobs.append({"runner": r, "runs_on": runners[r]["runs_on"], "machine_id": runners[r]["machine_id"],
                              "task": task, "backend": use, "model_id": m["model_id"], "repo": gguf if use == "gguf" else m["model_id"],
-                             "params_b": params_b, "sub_area": area, "rank": rank})
+                             "params_b": params_b, "sub_area": area, "rank": rank,
+                             "ladder": "large9" if big else "catalog"})
     # x64 first so the atlas's main tier fills in early
     jobs.sort(key=lambda j: (j["runner"] != "linux-x64", j["rank"], j["task"]))
     chunks = [jobs[i:i + 256] for i in range(0, len(jobs), 256)]

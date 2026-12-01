@@ -91,7 +91,7 @@ def main() -> int:
         cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))
         m = {"id": args.model_id.split("/")[-1].lower(), "model_id": args.model_id, "repo": args.repo,
              "params_b": args.params_b, "task": args.task,
-             "quants": cfg["ladders"][args.ladder if args.task == "llm" else "embed"],
+             "quants": cfg["ladders"][args.ladder if args.task == "llm" or args.ladder == "large9" else "embed"],
              "depths": [0, 4096] if args.task == "llm" and args.params_b <= 2.0 else [0]}
     else:
         m, cfg = load_model(args.model)
