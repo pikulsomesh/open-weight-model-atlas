@@ -48,7 +48,6 @@ Confidence: 58 high (license file read and quoted), 111 medium (decided from the
 | sentence-transformers/multi-qa-mpnet, jhgan/ko-sroberta-multitask | No license tag, file or card statement. |
 | ai-coustics/quail-voice-focus | Runs only through the vendor SDK under a separate agreement. Is it open-weight at all? |
 | sentence-transformers/multi-qa-minilm-l6-cos-v1 | No license tag, file or card statement. Expected A. |
-| google/medgemma | Health AI Developer Foundations terms not yet fetched (queued). Expected B. |
 | fremycompany/biolord-2023 | Weights MIT per the author, but use needs UMLS and SNOMED CT licences. Is that a condition on the model or only on the data? |
 | facebook/mask2former-swin-large-ade-semantic, microsoft/trocr | GitHub code is MIT (and one TrOCR repo is tagged MIT), but nothing says it covers the checkpoints. Expected A. |
 | eustlb/higgs-audio-v2-tokenizer | Mirror of the official Boson AI repo, whose license was not fetched. |
@@ -84,20 +83,21 @@ The atlas scope now covers everything that runs on a 4-core CPU with 16 GB RAM, 
 | Area (families with a ≤9.5B member) | A | B | C | D | E |
 |---|---|---|---|---|---|
 | Text | 25 | 9 | 0 | 3 | 0 |
-| Vision (VLM + classic) | 64 | 8 | 1 | 2 | 4 |
+| Vision (VLM + classic) | 64 | 9 | 1 | 2 | 3 |
 | Retrieval | 69 | 1 | 0 | 4 | 10 |
 | Speech | 30 | 8 | 0 | 5 | 0 |
 | Image generation | 4 | 12 | 1 | 3 | 0 |
-| **All (263)** | **192** | **38** | **2** | **17** | **14** |
+| **All (263)** | **192** | **39** | **2** | **17** | **13** |
 
-<!-- AUTHOR-VERIFY: weighted by 30-day downloads of these 263 families, A = 90.3 %, B = 5.1 %, D = 2.6 %, E = 1.7 %, C = 0.2 %. Confidence: 56 high, 193 medium, 14 low. 17 families are gated on the Hub. -->
+<!-- AUTHOR-VERIFY: weighted by 30-day downloads of these 263 families, A = 90.3 %, B = 5.2 %, D = 2.6 %, E = 1.7 %, C = 0.2 %. Confidence: 57 high, 193 medium, 13 low. 17 families are gated on the Hub. -->
 
-Five new license texts were read and quoted, and one known text now covers more families:
+Six new license texts were read and quoted, and one known text now covers more families:
 
 - **BigScience RAIL 1.0** (BLOOM, BLOOMZ). The text is in the `bloom-560m` repo, which resolves the BLOOMZ open question: B\*, the same treatment as OpenRAIL-M.
 - **Tencent Hunyuan Community License, HunyuanOCR version.** Unlike the HunyuanDiT version, it excludes the EU, the UK and South Korea (B\*). The same license name can carry different territory terms, so the atlas keys each Tencent license by its text.
 - **EXAONE AI Model License 1.1 - NC** (EXAONE 3.5, 7.8B). Research only, and outputs may not be used to improve other models (D).
 - **MiniMax-Music3 Community License.** Free to use, with a US$20M yearly revenue threshold, a "MiniMax-Music3" UI notice and an acceptable-use policy (B). It has no territory exclusion, unlike MiniMax-H3.
+- **Health AI Developer Foundations Terms** (MedGemma). Use restrictions passed on downstream, a ban on uses that would make Google a medical-device "manufacturer", and a Notice file (B).
 - **NVIDIA Source Code License for SegFormer.** The model card links to it, and it limits use to research or evaluation (D). `nvidia/segformer-b0-finetuned-ade-512-512` is tagged only `other` on the Hub.
 - **Modified AI Pubs Open RAIL-M** now also covers Chandra OCR 2 and Surya OCR 2.5. Both are tagged `openrail` on the Hub, which hides the US$5M funding or revenue limit (B\*).
 

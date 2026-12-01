@@ -4632,7 +4632,7 @@ families:
   fits_16gb_member: true
 - family: google/medgemma
   area: vision
-  license: LicenseRef-text-pending
+  license: LicenseRef-hai-def
   repos_checked:
   - google/medgemma-4b-it
   hf_license_tags:
@@ -4640,10 +4640,10 @@ families:
   downloads_30d: 470075
   selected_because: top overall
   gated_access: true
-  source_url: https://huggingface.co/google/medgemma-4b-it
+  source_url: https://developers.google.com/health-ai-developer-foundations/terms
   last_checked: '2026-12-01'
-  notes: HF license_name health-ai-developer-foundations; terms at https://developers.google.com/health-ai-developer-foundations/terms
-    (queued for the next fetch). Expected tier B (use restrictions incl. clinical use).
+  confidence: high
+  notes: HF license_name health-ai-developer-foundations; the card says use is governed by the Health AI Developer Foundations terms (fetched 2026-12-01).
   min_params_b: 4.3
   edge_member: false
   fits_16gb_member: true

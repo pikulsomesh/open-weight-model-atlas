@@ -9,10 +9,10 @@ not_legal_advice: Tiers summarise our reading of each license text and quote the
 generated_by: tools/build_license_audit.py from curated/license_audit/{licenses,families}.yaml
 tier_counts:
   A: 228
-  B: 46
+  B: 47
   C: 4
   D: 28
-  E: 16
+  E: 15
 families:
 - family: nreimers/minilm-l6-h384-uncased
   area: retrieval
@@ -8934,24 +8934,37 @@ families:
   last_checked: '2026-12-01'
 - family: google/medgemma
   area: vision
-  license_id: LicenseRef-text-pending
-  license_name: Bespoke license, text not yet fetched
-  license_url: https://huggingface.co/docs/hub/repositories-licenses
-  tier: E
+  license_id: LicenseRef-hai-def
+  license_name: Health AI Developer Foundations Terms of Use (Google)
+  license_url: https://developers.google.com/health-ai-developer-foundations/terms
+  tier: B
+  conditions:
+  - type: aup
+    clause: You must include the use restrictions in Section 3.2 as an enforceable provision in any agreement (e.g.,
+      license agreement, terms of use, etc.) governing the use and/or Distribution of HAI-DEF or Model Derivatives
+      and you must notify subsequent users you Distribute to that HAI-DEF or Model Derivatives are subject to the
+      use restrictions in Section 3.2.
+  - type: aup
+    clause: for any use that could cause a Health Regulatory Authority to deem Google to be a "manufacturer" of
+      a medical device; or
+  - type: attribution
+    clause: 'All Distributions (other than through a Hosted Service) must be accompanied by a "Notice" text file
+      that contains the following notice:'
   use_cases:
-    internal_tool: unclear
-    saas: unclear
-    on_device: unclear
-    finetune_redistribute: unclear
-    api_resale: unclear
-  open_question: The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch
-    the text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes:
+    saas: Bound by the HAI-DEF Prohibited Use Policy; clinical use may need Health Regulatory Authorization.
+    finetune_redistribute: Pass on the section 3.2 use restrictions and ship the Notice file.
   gated_access: true
   repos_checked:
   - google/medgemma-4b-it
-  source_url: https://huggingface.co/google/medgemma-4b-it
-  notes: HF license_name health-ai-developer-foundations; terms at https://developers.google.com/health-ai-developer-foundations/terms
-    (queued for the next fetch). Expected tier B (use restrictions incl. clinical use).
+  source_url: https://developers.google.com/health-ai-developer-foundations/terms
+  notes: HF license_name health-ai-developer-foundations; the card says use is governed by the Health AI Developer
+    Foundations terms (fetched 2026-12-01).
   hf_license_tags:
     other: 1
   downloads_30d: 470075
@@ -8959,7 +8972,7 @@ families:
   edge_member: false
   fits_16gb_member: true
   min_params_b: 4.3
-  confidence: low
+  confidence: high
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-12-01'
 - family: nlpai-lab/kure-v1
@@ -10416,10 +10429,6 @@ open_questions:
 - family: mesolitica/llama2-embedding
   license_id: LicenseRef-unlicensed-card
   question: No license tag, file or card statement.
-- family: google/medgemma
-  license_id: LicenseRef-text-pending
-  question: The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch the
-    text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
 - family: microsoft/trocr
   license_id: LicenseRef-unlicensed-card
   question: Is the MIT tag on trocr-base-str meant for the whole family? Expected A.

@@ -867,3 +867,21 @@ licenses:
     internal_tool: '"Non-commercially" means research or evaluation purposes only.'
     finetune_redistribute: Derivatives must keep the non-commercial use limitation (section 3.2).
   confidence: medium
+
+- id: LicenseRef-hai-def
+  name: Health AI Developer Foundations Terms of Use (Google)
+  url: https://developers.google.com/health-ai-developer-foundations/terms
+  text_file: web_hai_def_terms.txt
+  tier: B
+  conditions:
+    - type: aup
+      clause: "You must include the use restrictions in Section 3.2 as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or Distribution of HAI-DEF or Model Derivatives and you must notify subsequent users you Distribute to that HAI-DEF or Model Derivatives are subject to the use restrictions in Section 3.2."
+    - type: aup
+      clause: "for any use that could cause a Health Regulatory Authority to deem Google to be a \"manufacturer\" of a medical device; or"
+    - type: attribution
+      clause: "All Distributions (other than through a Hosted Service) must be accompanied by a \"Notice\" text file that contains the following notice:"
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    saas: Bound by the HAI-DEF Prohibited Use Policy; clinical use may need Health Regulatory Authorization.
+    finetune_redistribute: Pass on the section 3.2 use restrictions and ship the Notice file.
+  confidence: high
