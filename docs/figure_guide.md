@@ -19,7 +19,8 @@ Add the drawing code to `paper/figures.py` so the figure regenerates from a snap
 | Library | seaborn on matplotlib |
 | Palette | the atlas palette (below), nothing else |
 | Font | Helvetica Neue, then Helvetica, then Arial, then Liberation Sans (Arial-metric, installed in CI). The font used is logged in `provenance.json`. |
-| Sizes | tick labels 9 pt, axis labels 11 pt, legend 9 pt, panel labels (a), (b)... 11 pt bold, top left outside the axes |
+| Sizes | tick labels 9 pt, axis labels 11 pt, legend 9 pt |
+| Panel labels | bold uppercase A, B, C... with no parentheses, 11 pt, at the top-left corner of each panel's full rectangle (including tick labels), aligned across panels so each reads as one labelled block; captions refer to A, B, C (owner, 2026-11-30) |
 | Width | designed at print size: 3.25 in (one column) or 6.75 in (full width). Never scaled in LaTeX. |
 | Layout | every main-paper figure has at least 3 panels: 1×3, 2×3, or 2 large + 3 small via `subplot_mosaic`; `layout="constrained"`; one shared legend |
 | Colour | fixed per area (`AREA_COLOR`) and per license tier (`TIER_COLOR`) in every figure. Colour is never the only channel: areas also get a marker (`AREA_MARKER`) and line style (`AREA_LS`), tiers D and E a hatch (`TIER_HATCH`), and series get direct labels where they fit. |
