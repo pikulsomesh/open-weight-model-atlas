@@ -1,0 +1,11 @@
+// Site-wide settings. The only file that may hold identifying links.
+// An anonymous deploy (for double-blind review) replaces this file with
+// config.anonymous.js; nothing else in site/ names a person, account or repo.
+window.ATLAS_CONFIG = {
+  anonymous: false,
+  // Link shown in the footer ("source code"). Empty string hides it.
+  repoUrl: "https://github.com/pikulsomesh/open-weight-model-atlas",
+  // Opt-in sharing of browser speed measurements as a prefilled GitHub issue.
+  // Empty string hides the button (copy-to-clipboard stays available).
+  issueUrl: "https://github.com/pikulsomesh/open-weight-model-atlas/issues/new",
+};

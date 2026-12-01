@@ -21,6 +21,9 @@ cache/
 .idea/
 .vscode/
 
+# built by tools/split_atlas.py in the pages workflow
+site/data/atlas/
+
 # Paper build outputs (regenerate with paper/figures.py and latexmk)
 paper/generated/
 paper/*.aux
