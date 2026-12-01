@@ -30,8 +30,9 @@ def data_kind(task: str, handler: str) -> str:
     return task
 
 
-def build(cfg: dict, tasks: list[str], models: str, limit: int) -> dict:
-    want = (lambda s: True) if models in ("", "all") else (lambda s: s in models.split(","))
+def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "") -> dict:
+    sk = set(skip.split(",")) if skip else set()
+    want = (lambda s: s not in sk) if models in ("", "all") else (lambda s: s in models.split(",") and s not in sk)
     hcfg, tpip = cfg["handlers"], cfg.get("task_pip", {})
     eval_jobs = []
     for t in tasks:
@@ -122,7 +123,7 @@ def main() -> int:
               f"{len(skipped)} skipped")
         for sk in skipped:
             print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
-    out = build(cfg, tasks, f.get("models", a.models or "all"), limit)
+    out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""))
     # GitHub caps a matrix at 256 jobs: "[quality shard=1/2]" splits a big plan deterministically.
     k, n = (int(x) for x in f.get("shard", "1/1").split("/"))
     out["eval"] = [j for i, j in enumerate(out["eval"]) if i % n == k - 1]
@@ -133,7 +134,8 @@ def main() -> int:
     lines = [f"eval={json.dumps({'include': out['eval']})}",
              f"prep={json.dumps({'kind': out['prep']})}",
              f"has_eval={'true' if out['eval'] else 'false'}",
-             f"limit={limit}", f"max_parallel={cfg['defaults']['max_parallel']}"]
+             f"limit={limit}", f"max_parallel={cfg['defaults']['max_parallel']}",
+             f"merge_runs={f.get('merge_runs', '').replace(',', ' ')}"]
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write("\n".join(lines) + "\n")

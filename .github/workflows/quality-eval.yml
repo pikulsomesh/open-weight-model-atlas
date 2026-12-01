@@ -40,6 +40,7 @@ jobs:
       has_eval: ${{ steps.m.outputs.has_eval }}
       limit: ${{ steps.m.outputs.limit }}
       max_parallel: ${{ steps.m.outputs.max_parallel }}
+      merge_runs: ${{ steps.m.outputs.merge_runs }}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pyyaml huggingface_hub
@@ -136,12 +137,21 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
       - uses: actions/download-artifact@v4
         with: {pattern: 'quality-*', path: parts/}
+      - name: Add job results from earlier (e.g. cancelled) runs
+        if: needs.plan.outputs.merge_runs != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for r in ${{ needs.plan.outputs.merge_runs }}; do
+            gh run download "$r" -p 'quality-*' -D "parts/run$r" || echo "::warning::no artifacts from run $r"
+          done
       - name: Merge
         run: |
           SMOKE=""; [ "${{ needs.plan.outputs.limit }}" != "0" ] && SMOKE=--smoke
