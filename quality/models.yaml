@@ -36,7 +36,7 @@ handlers:
   kitten: {pip: [kittentts], apt: [espeak-ng], stay_online: true}
   parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git"], stay_online: true}
   f5tts: {pip: [f5-tts], prefetch: [charactr/vocos-mel-24khz], stay_online: true}
-  xtts: {pip: [coqui-tts], stay_online: true}
+  xtts: {pip: [coqui-tts, six], stay_online: true}
   qwen3_tts: {pip: [qwen-tts], stay_online: true}
   voxcpm: {pip: [voxcpm], stay_online: true}
   chatterbox: {pip: [chatterbox-tts], stay_online: true}
@@ -70,6 +70,7 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: cl-nagoya/ruri-v3-reranker-310m, reason: Japanese-only reranker; English suite does not apply}
     - {model_id: Qwen/Qwen3-VL-Reranker-2B, reason: multimodal reranker without a stable text-only CPU API yet; v1.1}
   speech.tts:
+    - {model_id: "KittenML/kitten-tts-nano-0.8-fp32, KittenML/kitten-tts-mini-0.8", reason: the PyPI kittentts (0.1.x) cannot load 0.8 checkpoints; retry when a matching release is published}
     - {model_id: ai4bharat/indic-parler-tts, reason: gated repo (access not granted to the project token)}
     - {model_id: microsoft/VibeVoice-1.5B, reason: inference code withdrawn by the publisher}
     - {model_id: kyutai/tts-1.6b-en_fr, reason: streaming moshi runtime; no batch CPU API in v1}
@@ -148,7 +149,6 @@ rerank:
 tts:
   - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, handler: kokoro, record_id: 'hexgrad/Kokoro-82M::original', opts: {"voice": "af_heart"}}
   - {id: speecht5-tts, model_id: microsoft/speecht5_tts, handler: speecht5, record_id: 'microsoft/speecht5_tts::original'}
-  - {id: kitten-tts-nano-0-8-fp32, model_id: KittenML/kitten-tts-nano-0.8-fp32, handler: kitten, record_id: 'KittenML/kitten-tts-nano-0.8-fp32::original'}
   - {id: f5-tts, model_id: SWivid/F5-TTS, handler: f5tts, record_id: 'SWivid/F5-TTS::original'}
   - {id: xtts-v2, model_id: coqui/XTTS-v2, handler: xtts, record_id: 'coqui/XTTS-v2::original'}
   - {id: qwen3-tts-12hz-0-6b-customvoice, model_id: Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice, handler: qwen3_tts, record_id: 'Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice::bf16', opts: {"mode": "custom_voice", "speaker": "Ryan"}}
@@ -165,7 +165,6 @@ tts:
   - {id: mms-tts-eng, model_id: facebook/mms-tts-eng, handler: vits, record_id: ''}
   - {id: chatterbox, model_id: ResembleAI/chatterbox, handler: chatterbox, record_id: ''}
   - {id: dia-1-6b, model_id: nari-labs/Dia-1.6B-0626, handler: dia, record_id: ''}
-  - {id: kitten-tts-mini-0-8, model_id: KittenML/kitten-tts-mini-0.8, handler: kitten, record_id: ''}
 
 seg:
   - {id: segformer-b0-finetuned-ade-512-512, model_id: nvidia/segformer-b0-finetuned-ade-512-512, handler: semantic, record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::f32', int8_record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::torch-int8-dynamic'}

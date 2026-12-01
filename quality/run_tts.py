@@ -223,7 +223,9 @@ def main() -> int:
     d = Path(a.data) / "tts"
     man = load_manifest(d)
     items = man["items"][: a.limit or None]
-    ref = {"path": str(d / man["reference_voice"]["audio"]), "text": man["reference_voice"]["text"]}
+    # LibriSpeech transcripts are upper case without punctuation; cloning models expect normal text.
+    rt = man["reference_voice"]["text"].lower().strip()
+    ref = {"path": str(d / man["reference_voice"]["audio"]), "text": rt[:1].upper() + rt[1:] + ". "}
     res = Result(a.out, "tts", a.model_id)
     res.data["env"] = env_versions(["torch", "transformers", "kokoro", "kittentts", "parler-tts", "f5-tts",
                                     "coqui-tts", "qwen-tts", "voxcpm", "librosa"])
@@ -282,6 +284,8 @@ def main() -> int:
                         generate_kwargs={"language": "en", "task": "transcribe", "num_beams": 1})["text"]
         hyps.append(h)
         pairs.append(word_errors(it["text"], h))
+        if len(hyps) <= 3:
+            print(f"judge sample {it['id']} dur={w.size / 16000:.1f}s ref={it['text'][:80]!r} hyp={h[:80]!r}", flush=True)
     del asr
     gc.collect()
 
