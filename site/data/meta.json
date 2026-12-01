@@ -1,6 +1,6 @@
 {
- "taxonomy_version": "0.2.1",
- "compute_tiers_version": "0.2.1",
+ "taxonomy_version": "0.3.0",
+ "compute_tiers_version": "0.3.0",
  "areas": [
   {
    "id": "text",
@@ -112,9 +112,9 @@
     {
      "id": "text.small_edge",
      "name": "Small / edge text models",
-     "scope": "v1",
+     "scope": "retired",
      "definition": "A size-bounded view of text.chat for on-device use.",
-     "notes": "Derived view. The reference model is the best model within the size bound, so scores here are not comparable with text.chat scores.",
+     "notes": "Retired in v0.3.0. The whole atlas is now size-bounded (edge.max_params), and every sub-area has an edge reference (best edge model) next to the overall one.",
      "benchmark_gap": false,
      "proxy_of": null,
      "metrics": [
@@ -152,7 +152,13 @@
        "id": "open_asr_wer",
        "name": "Open ASR Leaderboard mean WER",
        "higher_is_better": false,
-       "weight": 1.0
+       "weight": 0.5
+      },
+      {
+       "id": "librispeech_clean_wer",
+       "name": "LibriSpeech test-clean WER (seeded 500-utterance sample; MEASURED by the atlas)",
+       "higher_is_better": false,
+       "weight": 0.5
       }
      ]
     },
@@ -161,15 +167,21 @@
      "name": "Text-to-speech",
      "scope": "v1",
      "definition": "Generating natural speech from text in a fixed or preset voice.",
-     "notes": "Partial gap - arena coverage of open models is thin and its reuse terms are unknown. Candidate objective fallback (intelligibility WER via a fixed ASR model + a MOS predictor) would be MEASURED by us; decide in Phase 3.",
+     "notes": "v0.3.0 - primary metrics are our own MEASURED intelligibility WER + UTMOS (the TTS Arena has no export and thin open-model coverage; arena numbers, if any, are shown as PUBLISHED context, not scored).",
      "benchmark_gap": true,
      "proxy_of": null,
      "metrics": [
       {
-       "id": "tts_arena",
-       "name": "TTS Arena score",
+       "id": "tts_intel_wer",
+       "name": "Intelligibility WER (fixed ASR judge on 100 Harvard sentences; MEASURED)",
+       "higher_is_better": false,
+       "weight": 0.5
+      },
+      {
+       "id": "tts_utmos",
+       "name": "UTMOS22 predicted MOS on the same audio (MEASURED)",
        "higher_is_better": true,
-       "weight": 1.0
+       "weight": 0.5
       }
      ]
     },
@@ -312,7 +324,13 @@
        "id": "ade20k_miou",
        "name": "ADE20K mIoU",
        "higher_is_better": true,
-       "weight": 1.0
+       "weight": 0.5
+      },
+      {
+       "id": "coco_box_miou",
+       "name": "Box-prompted mask mIoU on COCO val2017 instances (promptable segmenters; MEASURED)",
+       "higher_is_better": true,
+       "weight": 0.5
       }
      ]
     }
@@ -339,8 +357,8 @@
        "weight": 0.5
       },
       {
-       "id": "geneval",
-       "name": "GenEval overall",
+       "id": "clipscore_parti",
+       "name": "CLIPScore (ViT-L/14) on 50 PartiPrompts (MEASURED)",
        "higher_is_better": true,
        "weight": 0.5
       }
@@ -525,6 +543,78 @@
  ],
  "tiers": [
   {
+   "id": "sbc_4g",
+   "name": "Single-board computer, 4 GB RAM",
+   "class": "sbc",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 4,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "Raspberry Pi 5, 4 GB (4x Cortex-A76 @ 2.4 GHz)",
+   "reference_machines": []
+  },
+  {
+   "id": "sbc_8g",
+   "name": "Single-board computer, 8 GB RAM",
+   "class": "sbc",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "Raspberry Pi 5, 8 GB (4x Cortex-A76 @ 2.4 GHz)",
+   "reference_machines": []
+  },
+  {
+   "id": "phone_8g",
+   "name": "Smartphone, 8 GB RAM",
+   "class": "mobile",
+   "status": null,
+   "cpu_cores": 8,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "Recent flagship Android phone, 8 GB LPDDR5X (e.g. Snapdragon 8 Gen 3 class)",
+   "reference_machines": []
+  },
+  {
+   "id": "jetson_8g",
+   "name": "Embedded GPU module, 8 GB unified memory",
+   "class": "jetson",
+   "status": null,
+   "cpu_cores": 6,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "NVIDIA Jetson Orin Nano 8 GB developer kit",
+   "reference_machines": []
+  },
+  {
+   "id": "cpu_4c_8g",
+   "name": "4-core CPU, 8 GB RAM",
+   "class": "cpu",
+   "status": null,
+   "cpu_cores": 4,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": false,
+   "representative": "Entry-level laptop, 4 cores, 8 GB dual-channel DDR4-3200",
+   "reference_machines": []
+  },
+  {
+   "id": "apple_8g",
+   "name": "Apple Silicon, 8 GB unified memory",
+   "class": "apple",
+   "status": null,
+   "cpu_cores": 8,
+   "ram_gb": 8,
+   "vram_gb": null,
+   "unified_memory": true,
+   "representative": "Apple M1 MacBook Air, 8 GB",
+   "reference_machines": []
+  },
+  {
    "id": "cpu_4c_16g",
    "name": "4-core CPU, 16 GB RAM",
    "class": "cpu",
@@ -539,21 +629,6 @@
    ]
   },
   {
-   "id": "cpu_16c_32g",
-   "name": "8-16-core CPU, 32 GB RAM",
-   "class": "cpu",
-   "status": null,
-   "cpu_cores": {
-    "min": 8,
-    "max": 16
-   },
-   "ram_gb": 32,
-   "vram_gb": null,
-   "unified_memory": false,
-   "representative": "Desktop with dual-channel DDR5-5600",
-   "reference_machines": []
-  },
-  {
    "id": "apple_16g",
    "name": "Apple Silicon, 16 GB unified memory",
    "class": "apple",
@@ -566,30 +641,6 @@
    "reference_machines": [
     "maintainer_mac_mini_m2_16g"
    ]
-  },
-  {
-   "id": "apple_32g",
-   "name": "Apple Silicon, 32 GB unified memory",
-   "class": "apple",
-   "status": null,
-   "cpu_cores": null,
-   "ram_gb": 32,
-   "vram_gb": null,
-   "unified_memory": true,
-   "representative": "Apple M4 Pro",
-   "reference_machines": []
-  },
-  {
-   "id": "apple_64g",
-   "name": "Apple Silicon, 64 GB unified memory",
-   "class": "apple",
-   "status": null,
-   "cpu_cores": null,
-   "ram_gb": 64,
-   "vram_gb": null,
-   "unified_memory": true,
-   "representative": "Apple M4 Max (configuration offering 64 GB)",
-   "reference_machines": []
   },
   {
    "id": "gpu_8g",
@@ -613,42 +664,6 @@
    "vram_gb": 16,
    "unified_memory": false,
    "representative": "NVIDIA GeForce RTX 4060 Ti 16GB",
-   "reference_machines": []
-  },
-  {
-   "id": "gpu_24g",
-   "name": "Consumer GPU, 24 GB VRAM",
-   "class": "gpu",
-   "status": null,
-   "cpu_cores": null,
-   "ram_gb": null,
-   "vram_gb": 24,
-   "unified_memory": false,
-   "representative": "NVIDIA GeForce RTX 4090",
-   "reference_machines": []
-  },
-  {
-   "id": "dc_80g",
-   "name": "Datacenter GPU, 80 GB",
-   "class": "gpu",
-   "status": null,
-   "cpu_cores": null,
-   "ram_gb": null,
-   "vram_gb": 80,
-   "unified_memory": false,
-   "representative": "NVIDIA H100 SXM 80GB",
-   "reference_machines": []
-  },
-  {
-   "id": "node_8x80g",
-   "name": "8-GPU node (8 x 80 GB)",
-   "class": "gpu_node",
-   "status": null,
-   "cpu_cores": null,
-   "ram_gb": null,
-   "vram_gb": 640,
-   "unified_memory": false,
-   "representative": "8 x NVIDIA H100 SXM 80GB with NVLink",
    "reference_machines": []
   }
  ],
