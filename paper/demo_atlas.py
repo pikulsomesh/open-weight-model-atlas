@@ -24,6 +24,12 @@ QUANTS = [("none", 16, "bf16"), ("gguf", 8.5, "Q8_0"), ("gguf", 6.6, "Q6_K"), ("
           ("gguf", 3.9, "Q3_K_M"), ("gguf", 2.6, "Q2_K"), ("gguf", 1.75, "IQ1_M")]
 
 
+def tmem(mem, tid):
+    """Usable memory for a tier; tiers not listed get 75% of the GB in their id."""
+    import re
+    return mem.get(tid, 0.75 * int(re.search(r"(\d+)g$", tid).group(1)))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -60,7 +66,7 @@ def main():
                     score = min(100, 100 * q / best * ret / 100)
                     scorec = min(100, 100 * q / bestab * ret / 100)
                     need = p * bits / 8 / 1e9 * 1.15 + 0.5
-                    fit = {t["id"]: ("fits" if need <= 0.9 * mem[t["id"]] else "tight" if need <= mem[t["id"]] else "no")
+                    fit = {t["id"]: ("fits" if need <= 0.9 * tmem(mem, t["id"]) else "tight" if need <= tmem(mem, t["id"]) else "no")
                            for t in tiers}
                     rid = f"{mid}::{qt.lower()}"
                     records.append({
