@@ -26,7 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
-from pipeline.common import KNOWLEDGE, RAW, Http, load_config, log, sub_areas, today
+from pipeline.common import KNOWLEDGE, RAW, Http, edge_cfg, load_config, log, sub_areas, today
 
 HF = "https://huggingface.co"
 
@@ -384,7 +384,12 @@ def main() -> int:
 
     # ---- 3. quantized variants for top text / VLM originals
     vcfg = cfg["variants"]
-    targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"])].sort_values("downloads", ascending=False)
+    # edge scope: only models inside the edge bound get variants (reference ceilings do not)
+    edge_max = float(edge_cfg()["max_params"])
+    est = mdf["params_total"].fillna(mdf["weights_bytes_files"].fillna(mdf["weights_bytes_dtype"]) / 2)
+    targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"]) & (est <= edge_max)] \
+        .sort_values("downloads", ascending=False)
+    prefer = [a.lower() for a in vcfg.get("gguf_preferred_authors", [])]
     n_targets = args.max_variants_models or vcfg["max_models"]
     variants = []
     keep_labels = set(vcfg["gguf_types"])
@@ -397,8 +402,16 @@ def main() -> int:
         for k in kids:
             meth = is_quantized_repo(k) or "other"
             best[meth].append(k)
-        # GGUF: the single most-downloaded repo, all kept quant labels
-        for k in best.get("gguf", [])[:1]:
+        # GGUF: one repo per model, all kept quant labels. Publishers with full quant ladders
+        # (same ones the speed/retention harnesses use) first, then the most downloaded.
+        gg = best.get("gguf", [])
+        gg = sorted(gg, key=lambda k: (prefer.index(k["id"].split("/")[0].lower())
+                                       if k["id"].split("/")[0].lower() in prefer else len(prefer),
+                                       -(k.get("downloads") or 0)))
+        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid)
+        if pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
+            gg = [k for k in gg if k["id"] == pinned] or [{"id": pinned}]
+        for k in gg[:1]:
             tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
             for label, info in parse_gguf_files(tree).items():
                 if label not in keep_labels:

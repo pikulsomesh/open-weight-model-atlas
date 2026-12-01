@@ -57,14 +57,32 @@ def taxonomy() -> dict:
 
 
 def sub_areas(scope: set[str] | None = None) -> dict[str, dict]:
-    """sub-area id -> sub-area dict (with 'area' added)."""
+    """sub-area id -> sub-area dict (with 'area' added). Retired sub-areas are left out
+    unless asked for explicitly."""
     out: dict[str, dict] = {}
     for area in taxonomy()["areas"]:
         for sa in area["sub_areas"]:
             if scope and sa["scope"] not in scope:
                 continue
+            if not scope and sa["scope"] == "retired":
+                continue
             out[sa["id"]] = {**sa, "area": area["id"]}
     return out
+
+
+def edge_cfg() -> dict:
+    return taxonomy().get("edge") or {"max_params": 4e9, "size_bands": []}
+
+
+def size_band(params: float | None) -> str | None:
+    """Edge size band id for a parameter count, or None above the edge bound / unknown."""
+    if not params:
+        return None
+    for i, b in enumerate(edge_cfg()["size_bands"]):
+        m = float(b["max_params"])
+        if (params < m) if i == 0 else (params <= m):   # first band is "< 1B", the rest inclusive
+            return b["id"]
+    return None
 
 
 def metric_index() -> dict[str, list[tuple[str, dict]]]:

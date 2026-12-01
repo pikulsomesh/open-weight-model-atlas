@@ -1,17 +1,6 @@
-# License batch 21 (2026-12-01)
+# License batch 21 (2026-11-30)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `stable-diffusion-v1-5/stable-diffusion-inpainting`
-
-- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting (271,239 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `moonshotai/kimi-k2.5`
 
@@ -418,4 +407,21 @@ This project will download and install additional third-party open source softwa
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tiiuae/falcon`
+
+- Representative repo: https://huggingface.co/tiiuae/falcon-7b (133,855 downloads)
+- Other repos: tiiuae/falcon-7b-instruct, tiiuae/falcon-40b, tiiuae/falcon-11B, tiiuae/falcon-40b-instruct, tiiuae/falcon-11B-vlm
+- HF license tags in family: apache-2.0, unknown
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Falcon-7B is made available under the Apache 2.0 license.
+```
 

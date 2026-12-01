@@ -4,6 +4,7 @@ epoch_benchmarks	DeepSeek V4 Pro 0813
 epoch_benchmarks	DeepSeek V4.1 Flash
 epoch_benchmarks	DeepSeek-V4-Pro
 epoch_benchmarks	Eurus-2-7B-PRIME
+epoch_benchmarks	GLM-4.7
 epoch_benchmarks	GLM-5.3-Flash
 epoch_benchmarks	Gemma 3 12B
 epoch_benchmarks	Gemma 3 27B
@@ -14,6 +15,7 @@ epoch_benchmarks	Hermes 2 Theta Llama-3 70B
 epoch_benchmarks	Inkling
 epoch_benchmarks	Inkling 2 Mini
 epoch_benchmarks	Inkling-Small
+epoch_benchmarks	Kimi K2 Thinking
 epoch_benchmarks	Kimi K2.5
 epoch_benchmarks	Kimi K2.6
 epoch_benchmarks	Kimi K2.7 Code
@@ -54,6 +56,7 @@ epoch_benchmarks	Qwen3.6 27B
 epoch_benchmarks	Tulu 3 (Tülu 3) 70B
 epoch_benchmarks	WizardLM-2 8x22B
 epoch_benchmarks	Yi-1.5-34B
+epoch_benchmarks	Yi-34B
 epoch_benchmarks	gpt-oss-120b
 epoch_benchmarks	phi-3-medium 14B
 livecodebench	Claude-3-Haiku
@@ -118,8 +121,8 @@ lmarena	Falcon 180B Chat
 lmarena	FastChat-T5 3B
 lmarena	GLM-4.6
 lmarena	GLM-4.6V
+lmarena	GLM-4.7
 lmarena	GLM-5.3-Flash
-lmarena	GLM-Image
 lmarena	GPT4All 13B Snoozy
 lmarena	Gemma 3 12B IT
 lmarena	Gemma 3 27B IT
@@ -127,6 +130,8 @@ lmarena	Gemma 3 4B IT
 lmarena	Gemma 3n E4B IT
 lmarena	Gemma 4 26B A4B
 lmarena	Gemma 4 31B
+lmarena	Granite 3.1 8B Instruct
+lmarena	Granite 4.1 8B
 lmarena	Granite 4.2 30B
 lmarena	Granite-4.0-H-Small
 lmarena	Guanaco 33B
@@ -143,6 +148,7 @@ lmarena	Jamba 1.5 Large
 lmarena	Jamba 1.5 Mini
 lmarena	Kimi K2 Preview (0711)
 lmarena	Kimi K2 Preview (0905)
+lmarena	Kimi K2 Thinking Turbo
 lmarena	Kimi K2.5 (Instant)
 lmarena	Kimi K2.5 (Thinking)
 lmarena	Kimi K2.6
@@ -153,6 +159,7 @@ lmarena	LLaMA 13B
 lmarena	Ling-flash-2.0
 lmarena	Llama 2 70B Chat
 lmarena	Llama 2 70B SteerLM Chat
+lmarena	Llama 3 70B Instruct
 lmarena	Llama 3.1 405B Instruct (BF16)
 lmarena	Llama 3.1 405B Instruct (FP8)
 lmarena	Llama 3.1 Nemotron 51B Instruct
@@ -201,7 +208,6 @@ lmarena	Olmo 3.1 32B Think
 lmarena	OpenAssistant Pythia 12B
 lmarena	OpenChat 3.5
 lmarena	OpenChat 3.5 (0106)
-lmarena	Phi-3 Small 8K Instruct
 lmarena	QwQ-32B
 lmarena	QwQ-32B-Preview
 lmarena	Qwen-14B-Chat
@@ -211,6 +217,8 @@ lmarena	Qwen1.5-14B-Chat
 lmarena	Qwen1.5-32B-Chat
 lmarena	Qwen1.5-72B-Chat
 lmarena	Qwen3-235B-A22B-Thinking (2507)
+lmarena	Qwen3-Coder-480B-A35B-Instruct
+lmarena	Qwen3-Next-80B-A3B-Thinking
 lmarena	Qwen3-VL-235B-A22B-Instruct
 lmarena	Qwen3-VL-235B-A22B-Thinking
 lmarena	Qwen3.5-27B
@@ -219,6 +227,7 @@ lmarena	Qwen3.5-397B-A17B
 lmarena	Qwen3.8-27B
 lmarena	RWKV-4 Raven 14B
 lmarena	Ring-flash-2.0
+lmarena	SOLAR 10.7B Instruct v1.0
 lmarena	Snowflake Arctic Instruct
 lmarena	StableLM Tuned Alpha 7B
 lmarena	Starling LM 7B Beta
@@ -234,7 +243,9 @@ lmarena	Vicuna 7B
 lmarena	WizardLM 13B
 lmarena	WizardLM 70B
 lmarena	Yi 1.5 34B Chat
+lmarena	Yi 34B Chat
 lmarena	Zephyr 7B Alpha
+lmarena	Zephyr 7B Beta
 lmarena	Zephyr ORPO 141B A35B v0.1
 lmarena	gpt-oss-120b
 openvlm	AKI-4B
@@ -255,6 +266,7 @@ openvlm	InternVL-Chat-V1.5
 openvlm	InternVL3-14B
 openvlm	InternVL3-38B
 openvlm	InternVL3-78B
+openvlm	InternVL3-8B
 openvlm	InternVL3-9B
 openvlm	Kimi-VL-A3B-Instruct
 openvlm	Kimi-VL-A3B-Thinking
@@ -286,7 +298,6 @@ openvlm	Ola-7b
 openvlm	OpenFlamingo v2
 openvlm	Ovis-U1-3B
 openvlm	Ovis2-16B
-openvlm	Ovis2-1B
 openvlm	Ovis2-2B
 openvlm	Ovis2-34B
 openvlm	Ovis2-4B
@@ -298,6 +309,7 @@ openvlm	QTuneVL1.5-2B
 openvlm	QTuneVL1.5-3B
 openvlm	Qwen-VL
 openvlm	Qwen-VL-Chat
+openvlm	Qwen2.5-VL-32B
 openvlm	Qwen2.5-VL-72B
 openvlm	R-4B
 openvlm	RBDash-v1.5

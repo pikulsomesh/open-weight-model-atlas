@@ -18,7 +18,8 @@ import re
 
 import pandas as pd
 
-from pipeline.common import CURATED, RAW, load_config, load_yaml, log, none_nan, slug, sub_areas, write_json
+from pipeline.common import (CURATED, RAW, edge_cfg, load_config, load_yaml, log, none_nan, size_band, slug,
+                             sub_areas, write_json)
 
 PRIMARY_BY_TAG = {
     "text-generation": "text.chat", "text2text-generation": "text.chat",
@@ -38,6 +39,8 @@ PRIMARY_BY_TAG = {
 SPEED_UNIT = {"text": "gen_tok_s", "vision": "gen_tok_s", "speech": "rtfx",
               "image_generation": "s_per_image", "retrieval": None, "multimodal": None,
               "video": "s_per_video", "audio": None}
+# areas whose safetensors models the speed harness also runs with torch dynamic INT8
+INT8_DYNAMIC_AREAS = {"retrieval", "speech", "vision"}
 KV_TAGS = {"text-generation", "text2text-generation", "summarization", "image-text-to-text",
            "visual-question-answering", "any-to-any"}
 TEXT_EMBED_HINTS = ("sentence-transformers", "text-embeddings-inference", "mteb", "embed",
@@ -152,7 +155,9 @@ def main() -> int:
     pipe = load_config("pipeline.yaml")
     mem = pipe["memory_model"]
     ct = load_config("compute_tiers.yaml")
-    tiers = ct["tiers"]
+    tiers = [t for t in ct["tiers"] if t.get("status") != "retired"]
+    edge_max = float(edge_cfg()["max_params"])
+    cuda_classes = set(pipe.get("cuda_classes") or ["gpu", "gpu_node"])
     fit_frac = ct["fit_rule"]["fits_fraction"]
     fmt_ok = pipe["format_support"]
     gpu_only = set(pipe["gpu_only_quant"])
@@ -168,7 +173,7 @@ def main() -> int:
         out = {}
         for t in tiers:
             cls = t["class"]
-            if fmt not in fmt_ok.get(cls, []) or (qm in gpu_only and cls not in ("gpu", "gpu_node")) \
+            if fmt not in fmt_ok.get(cls, []) or (qm in gpu_only and cls not in cuda_classes) \
                     or (fmt == "mlx" and cls != "apple"):
                 out[t["id"]] = "no"
                 continue
@@ -203,6 +208,14 @@ def main() -> int:
         chat_capable = bool(m["conversational"]) or bool(re.search(r"(instruct|chat|-it\b|-it-)", mid, re.I))
         is_base_ckpt = area == "text" and not chat_capable
         params = float(m["params_total"]) if pd.notna(m["params_total"]) else None
+        wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
+        params_est = False
+        if not params and pd.notna(wbytes) and wbytes:
+            # ESTIMATED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
+            # errs toward "reference" (not benchmarked), never toward a false edge claim.
+            params, params_est = float(wbytes) / 2, True
+        role = "edge" if params and params <= edge_max else "reference"
+        band = size_band(params) if role == "edge" else None
         act = None
         mm = re.search(r"-A(\d+(?:\.\d+)?)B\b", mid)
         if mm:
@@ -214,8 +227,6 @@ def main() -> int:
         if area == "text" and not is_base_ckpt:
             if sa != "text.summarization":
                 secondary.append("text.summarization")
-            if params and params <= 4e9:
-                secondary.append("text.small_edge")
         if sa == "vision.vqa":
             secondary += ["vision.reasoning", "vision.ocr_document"]
         secondary = [s for s in secondary if s in v1 and s != sa]
@@ -225,7 +236,7 @@ def main() -> int:
         base_rec = {
             "model_id": mid, "family": fam, "base_model": base, "area": area, "sub_area": sa,
             "secondary_sub_areas": secondary, "release_date": m["created_at"],
-            "params_total": params, "params_active": act,
+            "params_total": params, "params_active": act, "role": role, "size_band": band,
             "context_length": int(kv["context_length"]) if kv.get("context_length") else None,
             **{k: v for k, v in l.items() if k != "license_url"},
             "license_url": l["license_url"] or m["license_link"],
@@ -248,7 +259,6 @@ def main() -> int:
             return round(weights_gb + oh, 2)
 
         # original weights
-        wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
         wgb = float(wbytes) / 1e9 if pd.notna(wbytes) and wbytes else None
         st = json.loads(m["params_by_dtype"] or "{}")
         dom = max(st, key=st.get) if st else None
@@ -265,19 +275,38 @@ def main() -> int:
         records.append({**base_rec,
                         "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
                         "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
-                        "quant_bits": bits, "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes else None,
+                        "quant_bits": bits,
+                        "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes and not params_est else None,
                         "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
                         "compute_fit": fit_for(area, mgb, fmt, qm),
                         "evidence": {k: v for k, v in {
-                            "params_total": "PUBLISHED" if params else None,
-                            "params_active": ("ESTIMATED" if mm else "PUBLISHED") if act else None,
+                            "params_total": ("ESTIMATED" if params_est else "PUBLISHED") if params else None,
+                            "params_active": ("ESTIMATED" if mm or params_est else "PUBLISHED") if act else None,
                             "disk_gb": "PUBLISHED" if wgb else None,
                             "min_mem_gb": "ESTIMATED" if mgb else None,
                             "context_length": "PUBLISHED" if kv.get("context_length") else None,
                             "release_date": "PUBLISHED" if m["created_at"] else None,
                             "license_tier": "PUBLISHED"}.items() if v},
                         "is_variant": False, "variant_license": None,
-                        "notes": "Base (pretrained) checkpoint: listed, not scored for chat." if is_base_ckpt else None})
+                        "notes": "; ".join(x for x in (
+                            "Base (pretrained) checkpoint: listed, not scored for chat." if is_base_ckpt else None,
+                            "Parameter count ESTIMATED from weight-file bytes at 2 bytes/parameter." if params_est else None,
+                            "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
+                            if role == "reference" else None) if x) or None})
+        if role == "reference":
+            continue   # larger models: original weights only
+        if area in INT8_DYNAMIC_AREAS and fmt == "safetensors" and qm == "none" and params:
+            # PyTorch dynamic INT8 (applied at load time; measured by the speed harness).
+            igb = params / 1e9  # 1 byte per weight (linear layers; ESTIMATED upper bound for the rest)
+            im = memory(igb)
+            records.append({**records[-1], "id": f"{mid}::torch-int8-dynamic", "quant_method": "torch_dynamic",
+                            "quant_type": "INT8", "quant_bits": 8, "bits_per_weight": None,
+                            "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": im,
+                            "compute_fit": fit_for(area, im, "safetensors", "torch_dynamic"),
+                            "evidence": {**records[-1]["evidence"], "min_mem_gb": "ESTIMATED"},
+                            "is_variant": True, "variant_license": None,
+                            "notes": "PyTorch dynamic INT8 quantization of the original weights at load time "
+                                     "(torch.ao.quantization.quantize_dynamic); no separate repo."})
 
         if vdf.empty:
             continue
@@ -332,8 +361,9 @@ def main() -> int:
     for r in uniq:
         if not r["is_variant"]:
             by_area[r["area"]] = by_area.get(r["area"], 0) + 1
+    n_edge = sum(1 for r in uniq if not r["is_variant"] and r["role"] == "edge")
     log(f"classify: {len(uniq)} records ({sum(by_area.values())} models: {by_area}); "
-        f"dropped {len(dropped)} models")
+        f"{n_edge} edge models (<= {edge_max:.0e} params); dropped {len(dropped)} models")
     return 0
 
 

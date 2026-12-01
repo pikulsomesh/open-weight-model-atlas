@@ -1,4 +1,4 @@
-# License batch 16 (2026-12-01)
+# License batch 16 (2026-11-30)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -149,7 +149,7 @@ You agree not to use the Model or Derivatives of the Model:
 ## Family `bigscience/bloomz`
 
 - Representative repo: https://huggingface.co/bigscience/bloomz-560m (819,367 downloads)
-- Other repos: none
+- Other repos: bigscience/bloomz-3b
 - HF license tags in family: bigscience-bloom-rail-1.0
 - Current atlas tier (pre-audit): E
 - Card license_link: https://huggingface.co/docs/hub/repositories-licenses
@@ -265,10 +265,21 @@ This model is released under the [FLUX Kommunity License v.1.0](LICENSE.md): non
 The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/text_encoder/LICENSE). The prompt upsampler is under [Apache-2.0](https://huggingface.co/black-forest-labs/flux-3-image-klein-pup).
 ```
 
+## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
+
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,530 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `meta-llama/meta-llama-3`
 
 - Representative repo: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct (530,717 downloads)
-- Other repos: meta-llama/Meta-Llama-3-70B, meta-llama/Meta-Llama-3-8B, meta-llama/Meta-Llama-3-70B-Instruct
+- Other repos: meta-llama/Meta-Llama-3-70B, meta-llama/Meta-Llama-3-8B
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -399,17 +410,6 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/blob/main/USE_POLICY.md
-
-## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
-
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,530 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nanonets/nanonets-ocr2`
 
