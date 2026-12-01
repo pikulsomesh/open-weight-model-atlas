@@ -12,6 +12,7 @@ number follows the warm-up + 3 timed repeats rule of 06_speed_protocol.md.
   --task asr      transformers ASR pipeline (30 s chunks): RTFx on the 600 s clip; WER on 200 utterances
   --task tts      transformers text-to-speech pipeline: RTF on the fixed paragraph
   --task image    diffusers text-to-image: s/image at 512x512 and 4 steps (and s/step)
+  --task music    transformers text-to-audio (e.g. MusicGen): RTF for ~10 s of audio
 """
 from __future__ import annotations
 
@@ -180,6 +181,28 @@ def run_tts(model_id: str, variant: str, repeats: int, threads: int) -> list[dic
              "note": f"audio {secs:.1f} s"}]
 
 
+def run_music(model_id: str, variant: str, repeats: int, threads: int) -> list[dict]:
+    from transformers import pipeline
+
+    p = pipeline("text-to-audio", model=model_id, device="cpu", trust_remote_code=True)
+    if variant == "INT8-DYNAMIC":
+        int8(p.model)
+    res = {}
+
+    def f():  # ~10 s at MusicGen's 50 Hz token rate; other models use their own default length
+        res["o"] = p("calm piano melody with soft strings", forward_params={"max_new_tokens": 500})
+
+    try:
+        t = timed(f, repeats)
+    except (TypeError, ValueError):
+        def f():  # noqa: F811 - models without max_new_tokens
+            res["o"] = p("calm piano melody with soft strings")
+        t = timed(f, repeats)
+    o = res["o"]
+    secs = o["audio"].shape[-1] / o["sampling_rate"]
+    return [{"test": "rtf_text_to_audio", "metric": "rtf", "vals": [v / secs for v in t], "note": f"audio {secs:.1f} s"}]
+
+
 def run_image(model_id: str, variant: str, repeats: int, threads: int) -> list[dict]:
     import torch
     from diffusers import AutoPipelineForText2Image
@@ -202,7 +225,7 @@ def run_image(model_id: str, variant: str, repeats: int, threads: int) -> list[d
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(ap)
-    ap.add_argument("--task", required=True, choices=["embed", "rerank", "vision", "asr", "tts", "image"])
+    ap.add_argument("--task", required=True, choices=["embed", "rerank", "vision", "asr", "tts", "image", "music"])
     ap.add_argument("--model-id", required=True, help="HF repo of the original weights")
     ap.add_argument("--variants", default="FP32,INT8-DYNAMIC")
     ap.add_argument("--quality", action="store_true")
@@ -238,6 +261,8 @@ def main() -> int:
                 rows = run_asr(a.model_id, v, a.repeats, threads, a.audio, a.quality_refs if a.quality else "")
             elif a.task == "tts":
                 rows = run_tts(a.model_id, v, a.repeats, threads)
+            elif a.task == "music":
+                rows = run_music(a.model_id, v, a.repeats, threads)
             else:
                 rows = run_image(a.model_id, v, a.repeats, threads)
             for r in rows:

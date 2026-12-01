@@ -30,7 +30,7 @@ else
     embed|rerank) python3 -m pip install -q sentence-transformers einops ;;
     vision) python3 -m pip install -q transformers pillow timm ;;
     asr) python3 -m pip install -q transformers soundfile pyarrow jiwer librosa ;;
-    tts) python3 -m pip install -q transformers soundfile sentencepiece phonemizer ;;
+    tts|music) python3 -m pip install -q transformers soundfile sentencepiece phonemizer ;;
     image) python3 -m pip install -q diffusers transformers accelerate ;;
   esac
   EXTRA=()

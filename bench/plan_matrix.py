@@ -75,8 +75,9 @@ def main() -> int:
         from catalog_matrix import build, load
 
         chunks, unsupported = build(load(catalog), runners, want_runner, int(f.get("extra_top", a.extra_top)),
-                                    max_params=float(f.get("max_b", 9.5)) * 1e9,
-                                    min_params=float(f.get("min_b", 0)) * 1e9)
+                                    max_params=float(f.get("max_b", 10)) * 1e9,
+                                    min_params=float(f.get("min_b", 0)) * 1e9,
+                                    areas=f.get("areas", ""), offset=int(f.get("offset", 0)))
         for i, c in enumerate(chunks[:4]):
             out[f"cat{i}"] = c
         print(f"catalog: {sum(map(len, chunks))} jobs in {len(chunks)} chunk(s); {len(unsupported)} models unsupported",

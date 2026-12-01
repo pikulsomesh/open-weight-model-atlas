@@ -28,6 +28,7 @@ ROUTES = [
     ("vision.ocr_document", "vlm", "gguf"),
     ("multimodal.", "vlm", "gguf"),
     ("imagegen.t2i", "image", "hf"),
+    ("audio.music_gen", "music", "hf"),
 ]
 GGUF_PREF = ["bartowski", "unsloth", "ggml-org", "lmstudio-community"]
 
@@ -51,12 +52,17 @@ def pick_gguf(variants: list[dict]) -> str | None:
 EDGE_FULL_LADDER_MAX = 4e9  # <=4B: full quant ladder; 4-9B: the quants that fit a 16 GB / 14 GB-disk runner
 
 
-def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_params: float = 9.5e9,
-          min_params: float = 0.0):
+def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_params: float = 1e10,
+          min_params: float = 0.0, areas: str = "", offset: int = 0, limit: int = 1024):
+    """Return (chunks of <=256 jobs, unsupported). `areas` = comma list of sub-area prefixes;
+    `offset`/`limit` select a wave of the sorted job list, so very large catalogs run as
+    several consecutive runs of at most 4 x 256 jobs."""
     jobs, unsupported, seen = [], [], set()
     by_area = defaultdict(list)
     for m in catalog:
         if not (min_params < (m.get("params_total") or 0) <= max_params) or m["model_id"] in seen:
+            continue
+        if areas and not any(m["sub_area"].startswith(a) for a in areas.split(",")):
             continue
         seen.add(m["model_id"])
         by_area[m["sub_area"]].append(m)
@@ -86,6 +92,9 @@ def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_p
                              "ladder": "large9" if big else "catalog"})
     # x64 first so the atlas's main tier fills in early
     jobs.sort(key=lambda j: (j["runner"] != "linux-x64", j["rank"], j["task"]))
+    total = len(jobs)
+    jobs = jobs[offset:offset + limit]
+    print(f"catalog wave: jobs {offset}..{offset + len(jobs)} of {total}", file=__import__("sys").stderr)
     chunks = [jobs[i:i + 256] for i in range(0, len(jobs), 256)]
     return chunks, unsupported
 
