@@ -231,7 +231,7 @@ def main() -> int:
     ap.add_argument("--quality", action="store_true")
     ap.add_argument("--audio", default="")
     ap.add_argument("--quality-refs", default="")
-    ap.add_argument("--params-b", default="")
+    ap.add_argument("--params-b", type=float, default=0.0)
     a = ap.parse_args()
 
     import torch
