@@ -1,6 +1,79 @@
-# License batch 20 (2026-11-30)
+# License batch 20 (2026-12-01)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `opengvlab/internvl2-5`
+
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,214 downloads)
+- Other repos: OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-78B-MPO
+- HF license tags in family: mit, other
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This project is released under the MIT License. This project uses the pre-trained Qwen2.5-3B-Instruct as a component, which is licensed under the Apache License 2.0.
+```
+
+## Family `nvidia/nvidia-nemotron-nano`
+
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2 (278,029 downloads)
+- Other repos: nvidia/NVIDIA-Nemotron-Nano-9B-v2-FP8, nvidia/NVIDIA-Nemotron-Nano-9B-v2-Japanese
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Governing Terms: Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
+
+## Family `nateraw/vit-age-classifier`
+
+- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (304,431 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mattmdjaga/segformer-b2-clothes`
+
+- Representative repo: https://huggingface.co/mattmdjaga/segformer_b2_clothes (300,468 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
+
+## Family `google/t5gemma`
+
+- Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (295,951 downloads)
+- Other repos: google/t5gemma-2b-2b-ul2
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-dot-v1`
 
@@ -387,73 +460,6 @@ To generate or disseminate information for the purpose to be used for administra
 - Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (284,336 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/trocr-small-handwritten`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (283,561 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nvidia-nemotron-nano`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2 (278,029 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
-```
-
-## Family `google/gemma`
-
-- Representative repo: https://huggingface.co/google/gemma-2b (122,999 downloads)
-- Other repos: google/gemma-7b, google/gemma-7b-it, google/gemma-2b-it
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/segformer-b0-finetuned-ade-512-512`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512 (271,723 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
-## Family `stable-diffusion-v1-5/stable-diffusion-inpainting`
-
-- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting (271,239 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
