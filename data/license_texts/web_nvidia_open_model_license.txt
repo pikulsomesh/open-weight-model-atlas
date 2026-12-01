@@ -1,16 +1,16 @@
 Source: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 
-NVIDIA Open Models License 
+NVIDIA Open Models License
 
- Agreements 
+ Agreements
 
- Agreements 
+ Agreements
 
- Agreements 
+ Agreements
 
- Download PDF 
+ Download PDF
 
- NVIDIA Open Model License Agreement 
+ NVIDIA Open Model License Agreement
 
 IMPORTANT NOTICE – PLEASE READ AND AGREE BEFORE USING THE NVIDIA MODELS.
 
@@ -80,58 +80,58 @@ Version Release Date: October 24, 2025
 
 Company Information
 
- About Us 
+ About Us
 
- Company Overview 
+ Company Overview
 
- Investors 
+ Investors
 
- Venture Capital (NVentures) 
+ Venture Capital (NVentures)
 
- NVIDIA Foundation 
+ NVIDIA Foundation
 
- Research 
+ Research
 
- Corporate Sustainability 
+ Corporate Sustainability
 
- Technologies 
+ Technologies
 
- Careers 
+ Careers
 
 News and Events
 
- Newsroom 
+ Newsroom
 
- Company Blog 
+ Company Blog
 
- Technical Blog 
+ Technical Blog
 
- Webinars 
+ Webinars
 
- Stay Informed 
+ Stay Informed
 
- Events Calendar 
+ Events Calendar
 
- GTC AI Conference 
+ GTC AI Conference
 
- NVIDIA On-Demand 
+ NVIDIA On-Demand
 
 Popular Links
 
- Developers 
+ Developers
 
- Partners 
+ Partners
 
- Executive Insights 
+ Executive Insights
 
- Startups and VCs 
+ Startups and VCs
 
- Documentation 
+ Documentation
 
- Technical Training 
+ Technical Training
 
- Training for IT Professionals 
+ Training for IT Professionals
 
- Professional Services for Data Science 
+ Professional Services for Data Science
 
 Follow NVIDIA
