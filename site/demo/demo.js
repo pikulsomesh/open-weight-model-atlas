@@ -55,7 +55,10 @@ async function restartWorker() {
 }
 const isAbort = (e) => /Aborted|out of memory|memory access out of bounds|RangeError/i.test(String(e?.message || e));
 
-function call(msg, onToken) {
+// The worker sets its message handler only after the runtime import finishes,
+// so anything posted earlier (e.g. right after a restart) would be dropped.
+async function call(msg, onToken) {
+  await workerReady;
   return new Promise((resolve, reject) => {
     state.pending.set(msg.runId ?? msg.key, { resolve, reject, onToken });
     worker.postMessage(msg);
