@@ -71,7 +71,7 @@ def main() -> int:
     groups = {"small": "whisper-tiny.en,whisper-base.en,whisper-small.en",
               "large": "whisper-large-v3-turbo,distil-large-v3"}
     asr = [job(r, backend=b, group=g, models=ms) for r in runners if "asr" in tasks and want_runner(r)
-           for b in ("whisper_cpp", "faster_whisper") for g, ms in groups.items()]
+           for b in f.get("asr_backends", "whisper_cpp,faster_whisper").split(",") for g, ms in groups.items()]
     out = {"llm": llm, "ternary": ternary, "asr": asr, "tts": speech("tts"), "modal": modal}
     for i in range(4):
         out[f"cat{i}"] = []
