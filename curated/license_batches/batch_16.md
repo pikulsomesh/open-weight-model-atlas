@@ -1,4 +1,4 @@
-# License batch 16 (2026-11-30)
+# License batch 16 (2026-12-01)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -10,17 +10,6 @@
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/embeddinggemma`
-
-- Representative repo: https://huggingface.co/google/embeddinggemma-300m (880,849 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
@@ -163,7 +152,7 @@ You agree not to use the Model or Derivatives of the Model:
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -411,105 +400,20 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/blob/main/USE_POLICY.md
 
-## Family `cagliostrolab/animagine-xl-4.0`
-
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-4.0 (767,124 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model adopts the original [CreativeML Open RAIL++-M License](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) from Stability AI without any modifications or additional restrictions. The license terms remain exactly as specified in the original SDXL license, which includes:
-
-- ✅ **Permitted**: Commercial use, modifications, distributions, private use
-- ❌ **Prohibited**: Illegal activities, harmful content generation, discrimination, exploitation
-- ⚠️ **Requirements**: Include license copy, state changes, preserve notices
-- 📝 **Warranty**: Provided "AS IS" without warranties
-
-Please refer to the [original SDXL license](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for the complete and authoritative terms and conditions.
-```
-
-## Family `nvidia/nvidia-nemotron-3-nano`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 (472,786 downloads)
-- Other repos: nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
-
-### Reasoning Benchmark Evaluations
-
-We evaluated our model on the following benchmarks:
-
-| Task | NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 | Qwen3-30B-A3B-Thinking-2507 | GPT-OSS-20B |
-| ----- | :---- | :---- | :---- |
-| **General Knowledge** |  |  |  |
-| MMLU-Pro | 78.3 | **80.9** | 75.0 |
-| **Reasoning** |  |  |  |
-| AIME25 (no tools) | 89.1 | 85.0 | **91.7** |
-| AIME25 (with tools) | **99.2** | \- | 98.7 |
-| GPQA (no tools) | 73.0 | **73.4** | 71.5 |
-| GPQA (with tools) | **75.0** | \- | 74.2 |
-| LiveCodeBench (v6 2025-08–2025-05) | **68.3** | 66.0 | 61.0 |
-| SciCode (subtask) | 33.3 | 33.0 | **34.0** |
-| HLE (no tools) | 10.6 | 9.8 | **10.9** |
-| HLE (with tools) | 15.5 | \- | **17.3** |
-| MiniF2F pass@1 | **50.0** | 5.7 | 12.1 |
-| MiniF2F pass@32 | **79.9** | 16.8 | 43.0 |
-| **Agentic** |  |  |  |
-| Terminal Bench (hard subset) | 8.5 | 5.0 | 6.0 |
-| SWE-Bench (OpenHands) | **38.8** | 22.0 | 34.0 |
-| TauBench V2 (Airline) | 48.0 | **58.0** | 38.0 |
-| TauBench V2 (Retail) | 56.9 | **58.8** | 38.0 |
-| TauBench V2 (Telecom) | 42.2 | 26.3 | **49.7** |
-| TauBench V2 (Average) | **49.0** | 47.7 | 48.7 |
-| BFCL v4 | **53.8** | 46.4\* | \- |
-| **Chat & Instruction Following** |  |  |  |
-| IFBench (prompt) | **71.5** | 51.0 | 65.0 |
-| Scale AI Multi Challenge | 38.5 | **44.8** | 33.8 |
-| Arena-Hard-V2 (Hard Prompt) | **72.1** | 49.6\* | 71.2\* |
-| Arena-Hard-V2 (Creative Writing) |  63.2 | **66.0\*** | 25.9& |
-| Arena-Hard-V2 (Average) | **67.7** | 57.8 | 48.6 |
-| **Long Context** |  |  |  |
-| AA-LCR | 35.9 | **59.0** | 34.0 |
-| RULER-100@256k | **92.9** | 89.4 | \- |
-| RULER-100@512k | **91.3** | 84.0 | \- |
-| RULER-100@1M | **86.3** | 77.5 | \- |
-| **Multilingual** |  |  |  |
-| MMLU-ProX (avg over langs) | 59.5 | **77.6\*** | 69.1\* |
-| WMT24++ (en-\>xx) | **86.2** | 85.6 | 83.2 |
-
-All evaluation results were collected via [Nemo Evaluator SDK](https://github.com/NVIDIA-NeMo/Evaluator) and [Nemo Skills](https://github.com/NVIDIA-NeMo/Skills). The open source container on Nemo Skills packaged via NVIDIA’s Nemo Evaluator SDK used for evaluations can be found [here](https://catalog.ngc.nvidia.com/orgs/nvidia/teams/eval-factory/containers/nemo_skills?version=25.11). In addition to Nemo Skills, the evaluations also used dedicated packaged containers for Tau-2 Bench, ArenaHard v2, AA_LCR. A reproducibility tutorial along with all configs can be found in [Nemo Evaluator SDK examples](https://github.com/NVIDIA-NeMo/Evaluator/tree/main/packages/nemo-evaluator-launcher/examples/nemotron/nano-v3-reproducibility.md). The configs are also available in this HF repo [here](./nemo-evaluator-launcher-configs/local_nvidia_nemotron_3_nano_30b_a3b.yaml). \* denotes the accuracy numbers are measured by us.
-
-
-### Deployment Geography: Global
-
-### Use Case
-
-NVIDIA-Nemotron-3-Nano-30B-A3B-BF16 is a general purpose reasoning and chat model intended to be used in English and coding languages. Other non-English languages (English, Spanish, French, German, Japanese, Italian) are also supported. This model is intended to be used by developers designing AI Agent systems, chatbots, RAG systems, and other AI-powered applications. This model is also suitable for typical instruction-following tasks.
-
-### Release Date
-
-December 15, 2025 via [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16)
-```
-
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
 - Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,530 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nanonets/nanonets-ocr2`
+
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (691,676 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -518,34 +422,77 @@ December 15, 2025 via [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotr
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `qwen/qwen3.8-flash-next`
+## Family `llava-hf/llava-1.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.8-Flash-Next (725,546 downloads)
+- Representative repo: https://huggingface.co/llava-hf/llava-1.5-7b-hf (684,160 downloads)
+- Other repos: none
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+```
+
+## Family `zai-org/glm-5.3`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-5.3 (627,206 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Card license_link: none
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE
+Source: https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE
 
 ```text
-Qwen Community License 1.0
+GLM-5.3 License
 
-Copyright (c) 2026 Qwen
+Copyright (c) 2026 Z.AI
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software, including the model weights, parameters, configuration files, inference code and associated documentation files (collectively, the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, sell, deploy, host, fine-tune, and create derivative works from (collectively, "Use" or "Using") copies of the Software; and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+Permission is hereby granted, free of charge, to any person or entity (the "Licensee") obtaining a copy of this software — including the model weights, parameters, configuration files, inference and training code, and associated documentation (collectively, the "Software") — to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software; to run, deploy, fine-tune, or otherwise modify the Software and create derivative works from it; and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
 
-1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. If the Software (or any derivative works thereof) is Used for any of the licensee's commercial products or services that have more than 100,000,000 monthly active users or US$ 20,000,000 (or equivalent in other currencies) monthly revenue, respective model name must be prominently displayed on the user interface of such product or service; and,
+1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. The Licensee's use of the Software must comply with applicable laws and regulations.
 
-2. If the licensee or any of its affiliates conducts a Model as a Service or AI Work Assistant business, the licensee shall obtain a separate license from Qwen before Using the Software or its derivative works for any commercial purpose. The foregoing requirement shall not apply to the licensee's internal Use of the Software, provided that such Use does not make the Software, its outputs, or its underlying model capabilities available to any third party.
+2. "Model as a Service" means giving a third party access to language model inference or fine-tuning (e.g., via API) in a manner that allows such third party to exercise meaningful control over the inputs, parameters, or training data. This does not include (a) end-user products with model capabilities solely embedded within specific features or harnesses, or (b) mere relaying of requests to models hosted by others.
+If the Licensee or any of its affiliates operates a Model as a Service business, and the aggregate revenue of the Licensee and its affiliates exceeds 10 billion US dollars (or the equivalent in other currencies) in total over any consecutive 12 months, the Licensee must pass Z.AI's security review before using the Software or its derivative works for any commercial purpose. The scope and method of the security review shall be reasonably determined by Z.AI.
 
-"Model as a Service" means giving a third party access to language model inference or fine-tuning (e.g., via API or a hosted endpoint) in a manner that allows such third parties to exercise meaningful control over the inputs, parameters, or training data. This does not include the mere relaying of requests to models hosted by other third parties. 
-“AI Work Assistant” means an independent AI-powered product primarily designed for AI-assisted coding or office productivity (e.g., Qoder and QwenWork). It does not include: (a) a single-purpose AI tool (such as an AI translation tool); (b) an AI assistant primarily designed for a domain other than coding or office productivity (such as Taobao AI Shopping Assistant or AMap AI Chat); or (c) an AI assistant that is a feature of a product whose primary purpose is not AI-assisted coding or office productivity.
+3. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL Z.AI OR ITS AFFILIATES OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
-THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL QWEN, ITS AFFILIATES OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. THE USE OF THE SOFTWARE MUST COMPLY WITH APPLICABLE LAWS AND REGULATIONS, AND MUST NOT INFRINGE THE INTELLECTUAL PROPERTY RIGHTS OF ANY THIRD PARTY.
+For any questions regarding this license, please contact glmlicense@z.ai.
 
-For any questions regarding this license, please contact model-business@notice.qwencloud.com.
+-----
+
+版权所有 (c) 2026 Z.AI
+
+特此免费授予任何获得本软件副本的个人或实体（"被许可方"）——包括模型权重、参数、配置文件、推理和训练代码及相关文档（统称"软件"）——不受限制地处理本软件的权利，包括但不限于：使用、复制、修改、合并、发布、分发、再许可和/或销售软件副本；运行、部署、微调或以其他方式修改软件并创建衍生作品；以及允许获得软件的其他人行使上述权利，但须遵守以下条件：
+
+1. 上述版权声明和本许可声明应包含在软件的所有副本或实质性部分中。被许可方对软件的使用必须符合适用法律法规。
+
+2. "模型即服务"指以允许第三方对输入、参数或训练数据行使实质性控制的方式，向第三方提供语言模型推理或微调服务（如通过API）。不包括：(a) 模型能力仅嵌入特定功能或框架中的终端用户产品，或(b) 单纯转发请求至他人托管的模型。
+若被许可方或其关联方运营"模型即服务"业务，且被许可方及关联方在任意连续12个月内累计总收入超过100亿美元（或等值其他货币），则被许可方在使用软件或其衍生作品进行任何商业用途之前，须通过Z.AI的安全审查。安全审查的范围和方式由Z.AI合理确定。
+
+3. 软件及其任何输出和结果均按"现状"提供，不附带任何形式的保证，无论是明示还是暗示，包括但不限于适销性、特定用途适用性和不侵权的保证。在任何情况下，Z.AI或其关联方或版权持有人均不对任何索赔、损害或其他责任承担责任，无论该责任是基于合同、侵权或其他方式，因软件或使用软件而产生或与之相关。
+
+如对本许可有任何疑问，请联系 glmlicense@z.ai。
+
 ```
+
+## Family `rundiffusion/juggernaut-xl-v9`
+
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (616,882 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

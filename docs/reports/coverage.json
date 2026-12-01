@@ -1,30 +1,30 @@
 {
- "generated_at": "2026-11-30T22:27:45Z",
- "records": 3502,
- "cells": 30770,
+ "generated_at": "2026-12-01T00:17:33Z",
+ "records": 3500,
+ "cells": 30740,
  "models_by_area": {
-  "text": 713,
+  "text": 712,
   "vision": 525,
   "image_generation": 120,
-  "retrieval": 333,
+  "retrieval": 332,
   "speech": 211
  },
  "license_tiers": {
-  "A": 1270,
-  "D": 63,
-  "E": 535,
-  "C": 22,
-  "B": 12
+  "A": 1274,
+  "D": 83,
+  "E": 457,
+  "C": 24,
+  "B": 62
  },
  "text_size_bands": {
   "15-40B": 65,
   "4-15B": 160,
   "<1B (tiny)": 163,
   "1-4B (small/edge)": 180,
-  ">40B": 90
+  ">40B": 89
  },
  "quant_methods": {
-  "none": 1866,
+  "none": 1864,
   "ternary": 16,
   "gguf": 1129,
   "mlx": 285,
@@ -42,7 +42,7 @@
    "scored": 5
   },
   "retrieval.embeddings": {
-   "models": 270,
+   "models": 269,
    "scored": 96
   },
   "retrieval.reranking": {
@@ -62,7 +62,7 @@
    "scored": 0
   },
   "text.chat": {
-   "models": 693,
+   "models": 692,
    "scored": 168
   },
   "text.coding": {
@@ -78,7 +78,7 @@
    "scored": 48
   },
   "text.summarization": {
-   "models": 493,
+   "models": 492,
    "scored": 168
   },
   "vision.classification_detection": {
@@ -104,7 +104,7 @@
  },
  "targets": {
   "text_models": [
-   713,
+   712,
    200
   ],
   "vision_models": [
@@ -116,7 +116,7 @@
    20
   ],
   "retrieval_models": [
-   333,
+   332,
    20
   ],
   "speech_models": [
