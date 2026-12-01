@@ -30,6 +30,8 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
+  # max-parallel caps (8 in a catalog-only or a curated-only run, 16 if both) leave room in the
+  # account's 20 concurrent jobs for the other project workflows.
   plan:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
     runs-on: ubuntu-24.04
@@ -90,6 +92,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.llm) }}
     steps:
       - uses: actions/checkout@v4
@@ -119,6 +122,7 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix: ${{ fromJSON(needs.plan.outputs.ternary) }}
     steps:
       - uses: actions/checkout@v4
@@ -145,6 +149,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.asr) }}
     steps:
       - uses: actions/checkout@v4
@@ -172,6 +177,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix: ${{ fromJSON(needs.plan.outputs.tts) }}
     steps:
       - uses: actions/checkout@v4
@@ -196,6 +202,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.modal) }}
     steps:
       - uses: actions/checkout@v4
@@ -229,6 +236,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.cat0) }}
     steps:
       - uses: actions/checkout@v4
@@ -261,6 +269,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.cat1) }}
     steps:
       - uses: actions/checkout@v4
@@ -293,6 +302,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.cat2) }}
     steps:
       - uses: actions/checkout@v4
@@ -325,6 +335,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.cat3) }}
     steps:
       - uses: actions/checkout@v4
