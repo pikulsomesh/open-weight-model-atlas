@@ -11,7 +11,7 @@ version: 0.1.0
 
 defaults:
   runs_on: ubuntu-24.04          # 4 vCPU / 16 GB / 14 GB SSD, x64
-  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, t2i: 1}   # models per job (same environment only)
+  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, t2i: 1, sam: 1, sam2: 1, samhq: 1}   # models per job (same environment only)
   max_timeout: 350
   # catalog auto-expansion per task (top by downloads); T2I is ~2-3 runner-hours per model on CPU
   auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, t2i: 8}
@@ -79,6 +79,7 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: k2-fsa/OmniVoice, reason: no documented Python inference API found; v1.1}
     - {model_id: nineninesix/gepard-1.0, reason: no documented Python inference API found; v1.1}
   vision.segmentation:
+    - {model_id: "syscv-community/sam-hq-vit-base, syscv-community/sam-hq-vit-large", reason: "first run gave mIoU ~0.07 (mask post-processing mismatch in our SamHQ path); rows withdrawn until fixed"}
     - {model_id: "ZhengPeng7/BiRefNet, briaai/RMBG-1.4, briaai/RMBG-2.0, PramaLLC/BEN2", reason: salient-object / background removal; needs a matting benchmark (v1.1)}
     - {model_id: "mattmdjaga/segformer_b2_clothes, jonathandinu/face-parsing", reason: domain-specific parsing labels}
     - {model_id: "facebook/mask2former-swin-tiny-coco-instance, facebook/mask2former-swin-large-mapillary-vistas-panoptic", reason: instance/panoptic label sets other than ADE20K; v1.1 (COCO mask AP)}
@@ -196,8 +197,6 @@ seg:
   - {id: sam-vit-large, model_id: facebook/sam-vit-large, handler: sam, record_id: ''}
   - {id: slimsam-77-uniform, model_id: nielsr/slimsam-77-uniform, handler: sam, record_id: ''}
   - {id: slimsam-50-uniform, model_id: nielsr/slimsam-50-uniform, handler: sam, record_id: ''}
-  - {id: sam-hq-vit-base, model_id: syscv-community/sam-hq-vit-base, handler: samhq, record_id: ''}
-  - {id: sam-hq-vit-large, model_id: syscv-community/sam-hq-vit-large, handler: samhq, record_id: ''}
   - {id: sam2-1-hiera-base-plus, model_id: facebook/sam2.1-hiera-base-plus, handler: sam2, record_id: ''}
   - {id: sam2-hiera-tiny, model_id: facebook/sam2-hiera-tiny, handler: sam2, record_id: ''}
   - {id: sam2-hiera-large, model_id: facebook/sam2-hiera-large, handler: sam2, record_id: ''}

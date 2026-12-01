@@ -76,7 +76,7 @@ def batch(jobs: list[dict], sizes: dict, max_timeout: int) -> list[dict]:
     out, groups = [], {}
     for j in jobs:
         k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"], j.get("pip_nodeps", ""))
-        n = int(sizes.get(j["task"], 1))
+        n = int(sizes.get(j["handler"], sizes.get(j["task"], 1)))  # a handler size overrides the task size
         g = groups.get(k)
         if n <= 1 or g is None or len(g) >= n:
             g = groups[k] = []
