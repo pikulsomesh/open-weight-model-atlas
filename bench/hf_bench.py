@@ -44,6 +44,8 @@ def timed(fn, repeats: int, warmup: int = 1) -> list[float]:
 def int8(model):
     import torch
 
+    # BF16/FP16 checkpoints: dynamic INT8 needs FP32 Linear layers
+    model.float()
     # in place: some wrappers (e.g. sentence-transformers CrossEncoder.model) have no setter
     return torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
 
