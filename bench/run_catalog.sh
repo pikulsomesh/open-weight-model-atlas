@@ -3,6 +3,20 @@
 # Env (from the workflow matrix): TASK, BACKEND (gguf|hf), MODEL_ID, REPO, PARAMS_B, MACHINE_ID, RUNNER.
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
+# Batched job: ITEMS is a JSON list of {task, backend, model_id, repo, params_b, ladder, depths};
+# measure each in turn, and a failing model never stops the rest of the batch.
+if [ -n "${ITEMS:-}" ]; then
+  N=$(python3 -c 'import json,os; print(len(json.loads(os.environ["ITEMS"])))')
+  for ((i=0; i<N; i++)); do
+    eval "$(python3 -c 'import json,os,shlex,sys; it=json.loads(os.environ["ITEMS"])[int(sys.argv[1])]
+for k,v in it.items(): print(f"export {k.upper()}={shlex.quote(str(v))}")' "$i")"
+    echo "::group::[$((i+1))/$N] $TASK $MODEL_ID"
+    ITEMS= bash "$0" || echo "::warning::catalog item failed: $TASK $MODEL_ID"
+    rm -rf "$HOME/.cache/huggingface/hub/models--"* 2>/dev/null || true  # 14 GB disk: keep one model at a time
+    echo "::endgroup::"
+  done
+  exit 0
+fi
 CACHE=${ATLAS_BENCH_CACHE:-$HOME/.cache/atlas-bench}
 SLUG=$(echo "$MODEL_ID" | tr '/' '_')
 OUT="out/cat_${TASK}_${SLUG}_${RUNNER}.csv"
@@ -22,7 +36,7 @@ if [ "$BACKEND" = gguf ]; then
   "$HERE/tools/build_llama.sh" "$REF" "$CACHE/llama-cpu" cpu
   python3 "$HERE/llm_bench.py" --llama-bench "$CACHE/llama-cpu/bin/llama-bench" --backend llama_cpp_cpu \
     --repo "$REPO" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --task "$TASK" --max-file-gb "$MAXGB" \
-    --ladder "${LADDER:-catalog}" \
+    --ladder "${LADDER:-catalog}" ${DEPTHS:+--depths "$DEPTHS"} \
     --quality "${COMMON[@]}"
 else
   python3 -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch

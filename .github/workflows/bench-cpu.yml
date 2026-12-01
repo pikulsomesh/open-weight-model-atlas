@@ -267,6 +267,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -300,6 +302,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -333,6 +337,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -366,6 +372,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh

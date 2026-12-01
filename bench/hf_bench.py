@@ -250,6 +250,10 @@ def main() -> int:
         "variant_file": "", "params_b": a.params_b, "context_depth": ""}
     for v in a.variants.split(","):
         row = base | {"quant": v}
+        if a.params_b * 4 > 11:  # FP32 weights (INT8-dynamic also loads FP32 first) vs 16 GB RAM / 14 GB disk
+            sink.write(row | {"test": "all", "status": "skipped",
+                              "notes": f"{a.params_b} B params = {a.params_b * 4:.0f} GB in FP32, over the 11 GB budget of a 16 GB runner"})
+            continue
         try:
             if a.task == "embed":
                 rows = run_embed(a.model_id, v, a.repeats, a.quality, threads)
