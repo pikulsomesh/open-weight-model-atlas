@@ -1,0 +1,336 @@
+source	source_model
+epoch_benchmarks	DBRX
+epoch_benchmarks	DeepSeek V4 Pro 0813
+epoch_benchmarks	DeepSeek V4.1 Flash
+epoch_benchmarks	DeepSeek-V4-Pro
+epoch_benchmarks	Eurus-2-7B-PRIME
+epoch_benchmarks	GLM-4.7
+epoch_benchmarks	GLM-5.3-Flash
+epoch_benchmarks	Gemma 3 12B
+epoch_benchmarks	Gemma 3 27B
+epoch_benchmarks	Gemma 3 4B
+epoch_benchmarks	Gemma 4 26B A4B
+epoch_benchmarks	Gemma 4 31B IT
+epoch_benchmarks	Hermes 2 Theta Llama-3 70B
+epoch_benchmarks	Inkling
+epoch_benchmarks	Inkling 2 Mini
+epoch_benchmarks	Inkling-Small
+epoch_benchmarks	Kimi K2 Thinking
+epoch_benchmarks	Kimi K2.5
+epoch_benchmarks	Kimi K2.6
+epoch_benchmarks	Kimi K2.7 Code
+epoch_benchmarks	Kimi K3
+epoch_benchmarks	Kimi K3.1 Pro
+epoch_benchmarks	Llama 2-70B
+epoch_benchmarks	Llama 3.1-405B
+epoch_benchmarks	Llama 3.2 90B
+epoch_benchmarks	Llama 4 Maverick
+epoch_benchmarks	Llama 4 Scout
+epoch_benchmarks	Magistral Small 1.0
+epoch_benchmarks	Magistral Small 1.2
+epoch_benchmarks	MiniMax-M3
+epoch_benchmarks	Ministral 8B
+epoch_benchmarks	Mistral 7B v0.3
+epoch_benchmarks	Mistral Large 2 (Jul 2024)
+epoch_benchmarks	Mistral Large 2 (Nov 2024)
+epoch_benchmarks	Mistral Large 4
+epoch_benchmarks	Mistral Large 4 Preview
+epoch_benchmarks	Mistral NeMo
+epoch_benchmarks	Mistral Small 3
+epoch_benchmarks	Mistral Small 3.1
+epoch_benchmarks	Mistral Small 3.2
+epoch_benchmarks	Mixtral 8x22B
+epoch_benchmarks	Mixtral 8x7B
+epoch_benchmarks	Muse Spark Open
+epoch_benchmarks	Nemotron 3 Ultra
+epoch_benchmarks	QwQ-32B
+epoch_benchmarks	Qwen1.5-32B
+epoch_benchmarks	Qwen1.5-72B
+epoch_benchmarks	Qwen2-72B
+epoch_benchmarks	Qwen3-235B-A22B-Thinking (Jul 2025)
+epoch_benchmarks	Qwen3-30B-A3B-Thinking (Jul 2025)
+epoch_benchmarks	Qwen3.5 397B-A17B
+epoch_benchmarks	Qwen3.5-35B-A3B
+epoch_benchmarks	Qwen3.5-9B
+epoch_benchmarks	Qwen3.6 27B
+epoch_benchmarks	Tulu 3 (Tülu 3) 70B
+epoch_benchmarks	WizardLM-2 8x22B
+epoch_benchmarks	Yi-1.5-34B
+epoch_benchmarks	Yi-34B
+epoch_benchmarks	gpt-oss-120b
+epoch_benchmarks	phi-3-medium 14B
+livecodebench	Claude-3-Haiku
+livecodebench	Claude-3.5-Sonnet-20241022
+livecodebench	Claude-Opus-4
+livecodebench	Claude-Opus-4 (Thinking)
+livecodebench	Claude-Sonnet-4
+livecodebench	Claude-Sonnet-4 (Thinking)
+livecodebench	EXAONE-4.0-32B
+livecodebench	GPT-4-Turbo-2024-04-09
+livecodebench	GPT-4O-2024-08-06
+livecodebench	GPT-4O-mini-2024-07-18
+livecodebench	Gemini-2.5-Flash-04-17
+livecodebench	Gemini-2.5-Flash-05-20
+livecodebench	Gemini-2.5-Pro-05-06
+livecodebench	Gemini-2.5-Pro-06-05
+livecodebench	Grok-3-Mini (High)
+livecodebench	O3 (High)
+livecodebench	O3-Mini-2025-01-31 (High)
+livecodebench	O3-Mini-2025-01-31 (Low)
+livecodebench	O3-Mini-2025-01-31 (Med)
+livecodebench	O4-Mini (High)
+livecodebench	O4-Mini (Low)
+livecodebench	O4-Mini (Medium)
+livecodebench	XBai-o4-medium
+lmarena	Alpaca 13B
+lmarena	Athene 70B (0725)
+lmarena	Athene V2 Chat
+lmarena	Aya Expanse 32B
+lmarena	Aya Expanse 8B
+lmarena	BAGEL
+lmarena	Beam 1.0 501B A23B
+lmarena	ChatGLM 6B
+lmarena	ChatGLM2 6B
+lmarena	ChatGLM3 6B
+lmarena	Code Llama 34B Instruct
+lmarena	Code Llama 70B Instruct
+lmarena	Command A (03-2025)
+lmarena	Command R
+lmarena	Command R (08-2024)
+lmarena	Command R+
+lmarena	Command R+ (08-2024)
+lmarena	Cosmos3-Super-Text2Image
+lmarena	Cosmos3-Super-Text2Image (Agentic)
+lmarena	DBRX Instruct Preview
+lmarena	DeepSeek-Coder-V2
+lmarena	DeepSeek-V2.5
+lmarena	DeepSeek-V2.5 (1210)
+lmarena	DeepSeek-V3.1
+lmarena	DeepSeek-V3.1 (Thinking)
+lmarena	DeepSeek-V3.1-Terminus
+lmarena	DeepSeek-V3.1-Terminus (Thinking)
+lmarena	DeepSeek-V4-Flash
+lmarena	DeepSeek-V4-Flash Preview (High)
+lmarena	DeepSeek-V4-Pro
+lmarena	DeepSeek-V4-Pro (High, 20260813)
+lmarena	DeepSeek-V4-Pro Preview (High)
+lmarena	DeepSeek-V4.1-Flash-20260910 (Max)
+lmarena	Dolly 2.0 12B
+lmarena	Dolphin 2.2.1 Mistral 7B
+lmarena	Falcon 180B Chat
+lmarena	FastChat-T5 3B
+lmarena	GLM-4.6
+lmarena	GLM-4.6V
+lmarena	GLM-4.7
+lmarena	GLM-5.3-Flash
+lmarena	GPT4All 13B Snoozy
+lmarena	Gemma 3 12B IT
+lmarena	Gemma 3 27B IT
+lmarena	Gemma 3 4B IT
+lmarena	Gemma 3n E4B IT
+lmarena	Gemma 4 26B A4B
+lmarena	Gemma 4 31B
+lmarena	Granite 3.1 8B Instruct
+lmarena	Granite 4.1 8B
+lmarena	Granite 4.2 30B
+lmarena	Granite-4.0-H-Small
+lmarena	Guanaco 33B
+lmarena	HiDream-O1-Image
+lmarena	HunyuanImage 3.0
+lmarena	HunyuanImage 3.0 Instruct
+lmarena	INTELLECT-3
+lmarena	Ideogram 4.0 (Quality)
+lmarena	Inkling
+lmarena	Inkling 2 Mini
+lmarena	Inkling 2 Small
+lmarena	Inkling-Small
+lmarena	Jamba 1.5 Large
+lmarena	Jamba 1.5 Mini
+lmarena	Kimi K2 Preview (0711)
+lmarena	Kimi K2 Preview (0905)
+lmarena	Kimi K2 Thinking Turbo
+lmarena	Kimi K2.5 (Instant)
+lmarena	Kimi K2.5 (Thinking)
+lmarena	Kimi K2.6
+lmarena	Kimi K3 (Max)
+lmarena	Kimi K3.1 Pro (Max)
+lmarena	Koala 13B
+lmarena	LLaMA 13B
+lmarena	Ling-flash-2.0
+lmarena	Llama 2 70B Chat
+lmarena	Llama 2 70B SteerLM Chat
+lmarena	Llama 3 70B Instruct
+lmarena	Llama 3.1 405B Instruct (BF16)
+lmarena	Llama 3.1 405B Instruct (FP8)
+lmarena	Llama 3.1 Nemotron 51B Instruct
+lmarena	Llama 3.1 Nemotron Ultra 253B v1
+lmarena	Llama 3.3 Nemotron Super 49B v1
+lmarena	Llama 3.3 Nemotron Super 49B v1.5
+lmarena	Llama 4 Maverick 17B 128E Instruct
+lmarena	Llama 4 Scout 17B 16E Instruct
+lmarena	LongCat-Flash-Chat
+lmarena	MPT 30B Chat
+lmarena	MPT 7B Chat
+lmarena	MiMo-V2-Flash (Non-Thinking)
+lmarena	MiMo-V2-Flash (Thinking)
+lmarena	MiMo-V2.5
+lmarena	MiMo-V2.5-Pro
+lmarena	MiMo-V2.6-Flash
+lmarena	MiMo-V2.6-Pro
+lmarena	MiniMax-M1
+lmarena	MiniMax-M2.1 Preview
+lmarena	MiniMax-M3
+lmarena	Ministral 8B (2410)
+lmarena	Mistral 7B Instruct
+lmarena	Mistral Large (2411)
+lmarena	Mistral Large 2 (2407)
+lmarena	Mistral Large 3
+lmarena	Mistral Large 4
+lmarena	Mistral Medium 3.5
+lmarena	Mistral Small 24B Instruct (2501)
+lmarena	Mistral Small 3.1 24B Instruct (2503)
+lmarena	Mistral Small 3.2 (2506)
+lmarena	Mixtral 8x22B Instruct v0.1
+lmarena	Mixtral 8x7B Instruct v0.1
+lmarena	Molmo 2 8B
+lmarena	Muse Glimmer
+lmarena	NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)
+lmarena	NVIDIA-Nemotron-3-Super-120B-A12B
+lmarena	NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)
+lmarena	NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)
+lmarena	NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)
+lmarena	Nemotron-4 340B Instruct
+lmarena	Nous Hermes 2 Mixtral 8x7B DPO
+lmarena	OLMo 2 32B Instruct (0325)
+lmarena	Olmo 3 32B Think
+lmarena	Olmo 3.1 32B Instruct
+lmarena	Olmo 3.1 32B Think
+lmarena	OpenAssistant Pythia 12B
+lmarena	OpenChat 3.5
+lmarena	OpenChat 3.5 (0106)
+lmarena	QwQ-32B
+lmarena	QwQ-32B-Preview
+lmarena	Qwen-14B-Chat
+lmarena	Qwen-Max (0919)
+lmarena	Qwen1.5-110B-Chat
+lmarena	Qwen1.5-14B-Chat
+lmarena	Qwen1.5-32B-Chat
+lmarena	Qwen1.5-72B-Chat
+lmarena	Qwen3-235B-A22B-Thinking (2507)
+lmarena	Qwen3-Coder-480B-A35B-Instruct
+lmarena	Qwen3-Next-80B-A3B-Thinking
+lmarena	Qwen3-VL-235B-A22B-Instruct
+lmarena	Qwen3-VL-235B-A22B-Thinking
+lmarena	Qwen3.5-27B
+lmarena	Qwen3.5-35B-A3B
+lmarena	Qwen3.5-397B-A17B
+lmarena	Qwen3.8-27B
+lmarena	RWKV-4 Raven 14B
+lmarena	Ring-flash-2.0
+lmarena	SOLAR 10.7B Instruct v1.0
+lmarena	Snowflake Arctic Instruct
+lmarena	StableLM Tuned Alpha 7B
+lmarena	Starling LM 7B Beta
+lmarena	Step-3
+lmarena	Step1X-Edit
+lmarena	StripedHyena Nous 7B
+lmarena	Trinity Large Preview
+lmarena	Trinity Large Thinking
+lmarena	Tulu 2 DPO 70B
+lmarena	Vicuna 13B
+lmarena	Vicuna 33B
+lmarena	Vicuna 7B
+lmarena	WizardLM 13B
+lmarena	WizardLM 70B
+lmarena	Yi 1.5 34B Chat
+lmarena	Yi 34B Chat
+lmarena	Zephyr 7B Alpha
+lmarena	Zephyr 7B Beta
+lmarena	Zephyr ORPO 141B A35B v0.1
+lmarena	gpt-oss-120b
+openvlm	AKI-4B
+openvlm	CogVLM-17B-Chat
+openvlm	CogVLM2-19B-Chat
+openvlm	DeepSeek-VL-1.3B
+openvlm	DeepSeek-VL-7B
+openvlm	Emu2_chat
+openvlm	Flash-VL-2B-Dynamic-ISS
+openvlm	GLM-4v-9B
+openvlm	HawkVL-2B
+openvlm	InstructBLIP-7B
+openvlm	InternLM-XComposer
+openvlm	InternLM-XComposer2
+openvlm	InternLM-XComposer2-1.8B
+openvlm	InternLM-XComposer2-4KHD
+openvlm	InternVL-Chat-V1.5
+openvlm	InternVL3-14B
+openvlm	InternVL3-38B
+openvlm	InternVL3-78B
+openvlm	InternVL3-8B
+openvlm	InternVL3-9B
+openvlm	Kimi-VL-A3B-Instruct
+openvlm	Kimi-VL-A3B-Thinking
+openvlm	Kimi-VL-A3B-Thinking-2506
+openvlm	LLaVA-InternLM-7B (QLoRA)
+openvlm	LLaVA-InternLM2-20B (QLoRA)
+openvlm	LLaVA-InternLM2-7B (QLoRA)
+openvlm	LLaVA-Next-Interleave-7B
+openvlm	LLaVA-Next-Interleave-7B-DPO
+openvlm	LLaVA-Next-Llama3
+openvlm	LLaVA-Next-Mistral-7B
+openvlm	LLaVA-Next-Qwen-32B
+openvlm	LLaVA-Next-Vicuna-13B
+openvlm	LLaVA-Next-Vicuna-7B
+openvlm	LLaVA-Next-Yi-34B
+openvlm	LLaVA-OneVision-72B
+openvlm	LLaVA-v1-7B
+openvlm	LLaVA-v1.5-13B
+openvlm	LLaVA-v1.5-13B (QLoRA)
+openvlm	Long-VITA-16K
+openvlm	MiMo-VL-7B
+openvlm	Mini-InternVL-Chat-2B-V1.5
+openvlm	Mini-InternVL-Chat-4B-V1.5
+openvlm	MiniGPT-4-v1-7B
+openvlm	MiniGPT-4-v2
+openvlm	Monkey
+openvlm	Monkey-Chat
+openvlm	Ola-7b
+openvlm	OpenFlamingo v2
+openvlm	Ovis-U1-3B
+openvlm	Ovis2-16B
+openvlm	Ovis2-2B
+openvlm	Ovis2-34B
+openvlm	Ovis2-4B
+openvlm	Ovis2-8B
+openvlm	PaliGemma-3B-mix-448
+openvlm	PandaGPT-13B
+openvlm	QTuneVL1-2B
+openvlm	QTuneVL1.5-2B
+openvlm	QTuneVL1.5-3B
+openvlm	Qwen-VL
+openvlm	Qwen-VL-Chat
+openvlm	Qwen2.5-VL-32B
+openvlm	Qwen2.5-VL-72B
+openvlm	R-4B
+openvlm	RBDash-v1.5
+openvlm	Ristretto-3B
+openvlm	SAIL-VL-1.5-2B
+openvlm	SAIL-VL-1.5-8B
+openvlm	SAIL-VL-1.6-8B
+openvlm	ShareGPT4V-13B
+openvlm	ShareGPT4V-7B
+openvlm	SmolVLM-256M
+openvlm	SmolVLM-500M
+openvlm	SmolVLM2-256M
+openvlm	SmolVLM2-500M
+openvlm	TransCore-M
+openvlm	VARCO-VISION-2.0-1.7B
+openvlm	VARCO-VISION-2.0-14B
+openvlm	VisualGLM
+openvlm	WeMM
+openvlm	WeThink-Qwen2.5VL-7B
+openvlm	XVERSE-V-13B
+openvlm	granite-vision-3.1-2b-preview
+openvlm	granite-vision-3.2-2b
+openvlm	mPLUG-Owl2
+openvlm	valley2_dpo
