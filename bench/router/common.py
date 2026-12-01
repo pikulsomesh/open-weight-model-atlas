@@ -42,6 +42,31 @@ def load_items(task: str, n: int | None = None) -> list[dict]:
     return items[:n] if n else items
 
 
+def router_training_set(per_class: int = 400, seed: int = 0) -> tuple[list[str], list[str]]:
+    """Labeled requests for the text sub-areas, from TRAIN splits only (disjoint from every
+    evaluation set): GSM8K train -> text.reasoning, MBPP train/validation -> text.coding,
+    Dolly-15k summarization -> text.summarization, other Dolly categories -> text.chat."""
+    import random
+    from datasets import load_dataset
+
+    rng = random.Random(seed)
+    data = {"text.reasoning": [r["question"] for r in load_dataset("openai/gsm8k", "main", split="train")]}
+    code = []
+    for split in ("train", "validation"):
+        code += [r["text"] for r in load_dataset("google-research-datasets/mbpp", "full", split=split)]
+    data["text.coding"] = code
+    dolly = load_dataset("databricks/databricks-dolly-15k", split="train")
+    data["text.summarization"] = [f"{r['instruction']}\n\n{r['context']}" for r in dolly if r["category"] == "summarization"]
+    data["text.chat"] = [r["instruction"] for r in dolly if r["category"] in
+                         ("open_qa", "general_qa", "brainstorming", "creative_writing", "classification")]
+    texts, labels = [], []
+    for lab, xs in data.items():
+        rng.shuffle(xs)
+        texts += xs[:per_class]
+        labels += [lab] * len(xs[:per_class])
+    return texts, labels
+
+
 def _num(s: str) -> float | None:
     s = s.replace(",", "").replace("$", "").strip().rstrip(".")
     try:

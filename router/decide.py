@@ -149,6 +149,40 @@ class EmbedRouter:
                         {"task": dict(zip(self.ids, map(float, sims)))})
 
 
+class TrainedEmbedRouter:
+    """Supervised router: logistic regression on sentence embeddings of labeled example
+    requests. Covers only the sub-areas it has training data for (falls back to the first
+    sub-area of the given area otherwise)."""
+    name = "embed-trained"
+
+    def __init__(self, tree: dict[str, Area], texts: list[str], labels: list[str],
+                 model: str = "sentence-transformers/all-MiniLM-L6-v2"):
+        from sentence_transformers import SentenceTransformer
+        from sklearn.linear_model import LogisticRegression
+
+        self.tree = tree
+        t0 = time.perf_counter()
+        self.model = SentenceTransformer(model, device="cpu")
+        x = self.model.encode([t[:MAX_STATE_CHARS] for t in texts], normalize_embeddings=True, batch_size=64)
+        self.clf = LogisticRegression(max_iter=2000, C=4.0).fit(x, labels)
+        self.load_s = time.perf_counter() - t0
+        self.n_train = len(texts)
+
+    def decide(self, prompt: str, mode: str = "flat", area: str | None = None) -> Decision:
+        t0 = time.perf_counter()
+        v = self.model.encode([prompt[:MAX_STATE_CHARS]], normalize_embeddings=True)
+        p = self.clf.predict_proba(v)[0]
+        probs = dict(zip(self.clf.classes_, map(float, p)))
+        allowed = {k: v for k, v in probs.items() if not area or k in self.tree[area].sub_areas}
+        if allowed:
+            sub = max(allowed, key=allowed.get)
+        else:
+            sub = next(iter(self.tree[area].sub_areas))
+        a = next(x.id for x in self.tree.values() if sub in x.sub_areas)
+        return Decision(a, sub, probs.get(sub, 0.0), None, self.name, mode, (time.perf_counter() - t0) * 1e3,
+                        {"task": probs})
+
+
 class LlmRouter:
     """A small generative LLM as router: llama.cpp with a grammar that only allows one label.
     Kept resident (it is the always-on component), so only the decision cost is per request."""

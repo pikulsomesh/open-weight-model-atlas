@@ -17,10 +17,10 @@ import statistics
 import time
 from pathlib import Path
 
-from router.decide import EmbedRouter, JuliaRouter, KeywordRouter, LlmRouter
+from router.decide import EmbedRouter, JuliaRouter, KeywordRouter, LlmRouter, TrainedEmbedRouter
 from router.tree import build_tree, load_catalog
 
-from .common import load_items, machine_info, write_json
+from .common import load_items, machine_info, router_training_set, write_json
 
 
 def area_of(tree, sub):
@@ -70,8 +70,13 @@ def main():
         er = EmbedRouter(tree)
         meta["embed_load_s"] = er.load_s
         configs.append(("embed", "flat", er))
+        texts, labels = router_training_set()
+        tr = TrainedEmbedRouter(tree, texts, labels)
+        meta["embed_trained_load_s"] = tr.load_s
+        meta["embed_trained_n_train"] = tr.n_train
+        configs.append(("embed-trained", "flat", tr))
     except ImportError:
-        print("sentence-transformers not installed; skipping embed baseline")
+        print("sentence-transformers not installed; skipping embed baselines")
     lr = None
     if os.environ.get("LLAMA_SERVER"):
         from router.serve import resolve_gguf
