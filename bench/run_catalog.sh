@@ -53,7 +53,7 @@ else
   python3 -m pip install -q torch torchvision
   case "$TASK" in
     embed|rerank) python3 -m pip install -q sentence-transformers einops ;;
-    vision) python3 -m pip install -q transformers pillow timm ;;
+    vision) python3 -m pip install -q transformers pillow timm scipy ;;
     asr) python3 -m pip install -q transformers soundfile pyarrow jiwer librosa ;;
     tts|music) python3 -m pip install -q transformers soundfile sentencepiece phonemizer ;;
     image) python3 -m pip install -q diffusers transformers accelerate ;;

@@ -118,6 +118,11 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     w = size.get("width") or size.get("shortest_edge") or h
     if isinstance(size, dict) and "longest_edge" in size and "height" not in size:
         h = w = min(int(size["longest_edge"]), 800)
+    msz = getattr(cfg, "image_size", None) or getattr(getattr(cfg, "vision_config", None), "image_size", None)
+    if isinstance(msz, int):  # the model's own input size wins over the processor's resize target
+        h = w = msz
+    elif isinstance(msz, (list, tuple)) and len(msz) == 2:
+        h, w = msz
     x = torch.randn(1, 3, int(h), int(w))
     with torch.inference_mode():
         f = lambda: model(pixel_values=x)  # noqa: E731
