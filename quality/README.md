@@ -21,3 +21,4 @@ Trigger from a `claude/**` branch with a commit message containing, for example:
     [quality tasks=asr,rerank,seg auto=only]     catalog models only
     [quality skip=a,b merge_runs=123]            skip slugs; fold in artifacts of run 123
     [quality shard=1/2]                          half of a plan larger than 256 jobs
+    [quality tasks=none merge_runs=123,456]      collect only: commit finished jobs of runs still running
