@@ -30,7 +30,7 @@ def data_kind(task: str, handler: str) -> str:
     return task
 
 
-def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "") -> dict:
+def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", auto: str = "") -> dict:
     sk = set(skip.split(",")) if skip else set()
     want = (lambda s: s not in sk) if models in ("", "all") else (lambda s: s in models.split(",") and s not in sk)
     hcfg, tpip = cfg["handlers"], cfg.get("task_pip", {})
@@ -41,6 +41,8 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "") 
             entries.insert(0, {"id": "_human", "model_id": "_human/librispeech-test-clean", "handler": "human",
                                "record_id": ""})
         for m in entries:
+            if auto == "only" and not m.get("auto"):
+                continue
             if not (want(m["id"]) or (m["id"] == "_human" and any(want(x["id"]) for x in cfg.get(t) or []))):
                 continue
             h = hcfg[m["handler"]]
@@ -123,7 +125,7 @@ def main() -> int:
               f"{len(skipped)} skipped")
         for sk in skipped:
             print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
-    out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""))
+    out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""), f.get("auto", ""))
     # GitHub caps a matrix at 256 jobs: "[quality shard=1/2]" splits a big plan deterministically.
     k, n = (int(x) for x in f.get("shard", "1/1").split("/"))
     out["eval"] = [j for i, j in enumerate(out["eval"]) if i % n == k - 1]

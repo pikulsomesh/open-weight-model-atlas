@@ -124,8 +124,12 @@ def expand(catalog: Path, curated: dict, online: bool = True) -> tuple[dict[str,
              and m["model_id"] not in excluded]
     meta = hub_meta([m["model_id"] for m in cands]) if online else {}
     add, skipped, used = {t: [] for t in SUB.values()}, [], {m["id"] for t in SUB.values() for m in curated.get(t) or []}
-    for m in cands:
+    caps = (curated.get("defaults") or {}).get("auto_cap", {})
+    for m in sorted(cands, key=lambda x: -(x.get("hf_downloads") or 0)):
         task = SUB[m["sub_area"]]
+        if len(add[task]) >= int(caps.get(task, 10**6)):
+            skipped.append({"model_id": m["model_id"], "task": task, "reason": "over the auto cap for this task"})
+            continue
         h, opts, why = rule(task, m["model_id"], m.get("params_total") or 0, meta.get(m["model_id"], {}))
         if not h:
             skipped.append({"model_id": m["model_id"], "task": task, "reason": why})

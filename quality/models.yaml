@@ -13,6 +13,8 @@ defaults:
   runs_on: ubuntu-24.04          # 4 vCPU / 16 GB / 14 GB SSD, x64
   batch: {asr: 3, rerank: 3, seg: 5, tts: 1, t2i: 1}   # models per job (same environment only)
   max_timeout: 350
+  # catalog auto-expansion per task (top by downloads); T2I is ~2-3 runner-hours per model on CPU
+  auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, t2i: 8}
   max_parallel: 6                # per run, of the account's 20 concurrent jobs; leaves room for bench-cpu
   timeout_minutes: {asr: 240, rerank: 240, tts: 300, seg: 180, t2i: 345}
 
