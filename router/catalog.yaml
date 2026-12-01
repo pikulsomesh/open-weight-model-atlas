@@ -47,6 +47,22 @@ models:
     gguf: {repos: [Qwen/Qwen2.5-7B-Instruct-GGUF, bartowski/Qwen2.5-7B-Instruct-GGUF], quant: q4_k_m}
     est_mem_gb: 8.4
 
+  # ---- 7B specialists: same size as the large generalist (tests "specialist vs generalist" at equal size)
+  qwen25_coder_7b:
+    name: Qwen2.5-Coder-7B-Instruct (code specialist, 7B)
+    role: specialist
+    params_b: 7.6
+    license_id: apache-2.0
+    gguf: {repos: [Qwen/Qwen2.5-Coder-7B-Instruct-GGUF, bartowski/Qwen2.5-Coder-7B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 8.4
+  qwen25_math_7b:
+    name: Qwen2.5-Math-7B-Instruct (math specialist, 7B)
+    role: specialist
+    params_b: 7.6
+    license_id: apache-2.0
+    gguf: {repos: [bartowski/Qwen2.5-Math-7B-Instruct-GGUF, QuantFactory/Qwen2.5-Math-7B-Instruct-GGUF, lmstudio-community/Qwen2.5-Math-7B-Instruct-GGUF], quant: q4_k_m}
+    est_mem_gb: 8.4
+
   # ---- cross-modal arm (llama.cpp multimodal, ggml-org pre-quantized GGUFs; mmproj = projector)
   qwen25_omni_7b:
     name: Qwen2.5-Omni-7B (any-to-any generalist; audio + image + text in)
@@ -95,6 +111,13 @@ routes:
   speech.asr: [qwen3_asr_0p6b, qwen25_omni_7b]
   vision.ocr_document: [internvl3_2b, smolvlm2_2p2b, qwen25_omni_7b]
   vision.vqa: [internvl3_2b, smolvlm2_2p2b, qwen25_omni_7b]
+
+# Same chains one size up (7B specialists, 7B generalist as the fallback).
+routes_7b:
+  text.reasoning: [qwen25_math_7b, qwen25_7b_instruct]
+  text.coding: [qwen25_coder_7b, qwen25_7b_instruct]
+  text.chat: [qwen25_7b_instruct]
+  text.summarization: [qwen25_7b_instruct]
 
 # Pilot baselines: "one model for everything".
 baselines:

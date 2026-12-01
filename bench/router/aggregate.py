@@ -137,10 +137,16 @@ def main():
         omni = cat["baselines"].get("generalist_omni")
         if omni and all((omni, t) in correct for t in tasks):
             systems["any-to-any generalist Omni-7B (always loaded)"] = system(lambda t, i: omni)
+        first7 = lambda sub: (cat.get("routes_7b", {}).get(sub) or [None])[0]
+        have7 = all((first7(label_of[t]), t) in correct for t in tasks)
+        if have7:
+            systems["oracle-routed specialists (7B each)"] = system(lambda t, i: first7(label_of[t]))
         for key in configs:
             dec = {d["id"]: d["sub_area"] for d in routing["decisions"]
                    if (d["backend"], d["mode"], d["setting"]) == key}
             systems[f"{'/'.join(key)}-routed specialists"] = system(lambda t, i, dec=dec: first(dec.get(i, "")))
+            if have7 and key[0] in ("embed-trained", "julia", "keyword"):
+                systems[f"{'/'.join(key)}-routed specialists (7B each)"] = system(lambda t, i, dec=dec: first7(dec.get(i, "")))
         n = len(next(iter(systems.values())))
         md += ["## System comparison on the mixed set (GSM8K + HumanEval items pooled)", "",
                f"n = {n} items. Routed systems use the first model in the sub-area's chain; a prompt routed to a sub-area "

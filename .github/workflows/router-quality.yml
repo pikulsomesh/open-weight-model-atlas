@@ -28,7 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: [qwen25_1p5b_instruct, qwen25_coder_1p5b, qwen25_math_1p5b, qwen25_7b_instruct]
+        model: [qwen25_coder_7b, qwen25_math_7b]
         task: [gsm8k, humaneval]
     steps:
       - uses: actions/checkout@v4

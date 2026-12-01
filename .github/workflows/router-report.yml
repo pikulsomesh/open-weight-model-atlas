@@ -40,9 +40,14 @@ jobs:
       - if: steps.runs.outputs.router_bench != ''
         uses: actions/download-artifact@v4
         with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_bench }}", github-token: "${{ github.token }}"}
-      - if: steps.runs.outputs.router_quality != ''
-        uses: actions/download-artifact@v4
-        with: {pattern: "router-quality-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_quality }}", github-token: "${{ github.token }}"}
+      - name: merge every router-quality run (oldest first, newer cells overwrite)
+        run: |
+          mkdir -p results
+          for id in $(gh api "repos/${{ github.repository }}/actions/workflows/router-quality.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=20" -q '.workflow_runs | reverse | .[].id'); do
+            gh run download "$id" --repo "${{ github.repository }}" --pattern "router-quality-*" --dir "rq_$id" 2>/dev/null || continue
+            find "rq_$id" -name "quality_*.json" -exec cp {} results/ \;
+            echo "merged router-quality run $id"
+          done
       - if: steps.runs.outputs.router_route != ''
         uses: actions/download-artifact@v4
         with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_route }}", github-token: "${{ github.token }}"}
