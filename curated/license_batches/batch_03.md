@@ -1,4 +1,4 @@
-# License batch 03 (2026-11-30)
+# License batch 03 (2026-12-01)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -8,7 +8,7 @@
 - Other repos: Qwen/Qwen3-Embedding-8B, Qwen/Qwen3-Embedding-4B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -19,7 +19,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -30,7 +30,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: BAAI/bge-base-en, BAAI/bge-base-zh-v1.5
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -47,7 +47,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 - Other repos: intfloat/multilingual-e5-large-instruct
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -58,7 +58,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -69,7 +69,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-8B-Thinking, Qwen/Qwen3-VL-2B-Thinking
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -102,7 +102,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -113,7 +113,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
