@@ -18,6 +18,17 @@ Runner pools mix CPU models, so every row records the CPU model, logical/physica
 
 The maintainer's Mac mini (Apple M2, 16 GB; machine id `maintainer_mac_mini_m2_16g`, tier `apple_16g`) runs the same harness by hand (`measured_by: project`). Anyone else's results are `measured_by: community` (see [`CONTRIBUTING.md`](../../CONTRIBUTING.md)).
 
+## 1b. What gets measured: the catalog sweep (edge scope)
+
+The atlas measures open-weight models **≤ 4B parameters** (the Phase 1 small/edge line); larger models appear only as PUBLISHED-score ceilings.
+
+- **Selection rule:** `bench/catalog.json`, exported by the data pipeline: base records with `params_total ≤ 4e9`, ranked by Hugging Face downloads within each sub-area, capped per area (≈90 text, 40 embeddings, 40 classification/detection, 25 ASR, 25 VQA, 20 segmentation, 15 rerankers, 15 TTS, 10 text-to-image).
+- **One job per model.** Every model runs on the x64 runner (`cpu_4c_16g`); the top 5 per sub-area by downloads also run on arm64 Linux and the M1 macOS VM.
+- **Backend per sub-area** (`bench/catalog_matrix.py`): text, embeddings, rerankers and VLMs with a GGUF build go through llama.cpp, using the quant ladder BF16 → IQ1_M. Other models use the original checkpoint on PyTorch CPU (`bench/hf_bench.py`: sentence-transformers, transformers, diffusers), at FP32 and torch dynamic INT8.
+- Models with no runnable build (e.g. text/VQA models without GGUF) are listed in the plan log as unsupported, never silently dropped.
+- Curated extras in `bench/models.yaml` cover runtimes the catalog does not carry: whisper.cpp and faster-whisper, Piper and Kokoro, stable-diffusion.cpp, ONNX Runtime vision, and the ternary BitNet models.
+- **Hub rate limits:** jobs share one token, so every Hub call backs off on HTTP 429 and repo listings are cached per job.
+
 ## 2. Constraints
 
 - **Disk (14 GB):** models up to ~8B at ≤8-bit. Each GGUF is deleted right after it is measured. Larger models stay ESTIMATED.
