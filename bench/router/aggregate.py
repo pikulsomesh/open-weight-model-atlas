@@ -1,4 +1,4 @@
-"""Combine routing, quality and latency results into report.md + summary.json."""
+"""Combine routing, quality, latency and cross-modal results into report.md + summary.json."""
 from __future__ import annotations
 
 import argparse
