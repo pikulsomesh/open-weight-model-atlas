@@ -43,7 +43,8 @@ def timed(fn, repeats: int, warmup: int = 1) -> list[float]:
 def int8(model):
     import torch
 
-    return torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+    # in place: some wrappers (e.g. sentence-transformers CrossEncoder.model) have no setter
+    return torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
 
 
 def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads: int) -> list[dict]:
@@ -81,7 +82,7 @@ def run_rerank(model_id: str, variant: str, repeats: int, threads: int) -> list[
 
     m = CrossEncoder(model_id, device="cpu", trust_remote_code=True, max_length=512)
     if variant == "INT8-DYNAMIC":
-        m.model = int8(m.model)
+        int8(m.model)
     q = "how do small language models run on edge devices"
     doc = (TEXT * 8)[:1100]
     pairs = [(q, doc)] * 32
@@ -91,8 +92,9 @@ def run_rerank(model_id: str, variant: str, repeats: int, threads: int) -> list[
 
 def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[dict]:
     import torch
-    from transformers import AutoConfig, AutoImageProcessor
     import transformers
+    from huggingface_hub import hf_hub_download
+    from transformers import AutoConfig
 
     cfg = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
     arch = (cfg.architectures or [""])[0]
@@ -100,8 +102,13 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     model = cls.from_pretrained(model_id, trust_remote_code=True).eval()
     if variant == "INT8-DYNAMIC":
         model = int8(model)
-    proc = AutoImageProcessor.from_pretrained(model_id, trust_remote_code=True)
-    size = getattr(proc, "size", {}) or {}
+    try:  # read the input size straight from the processor config (no torchvision needed)
+        pcfg = json.load(open(hf_hub_download(model_id, "preprocessor_config.json")))
+    except Exception:  # noqa: BLE001
+        pcfg = {}
+    size = pcfg.get("size") or {}
+    if isinstance(size, int):
+        size = {"height": size, "width": size}
     h = size.get("height") or size.get("shortest_edge") or 224
     w = size.get("width") or size.get("shortest_edge") or h
     if isinstance(size, dict) and "longest_edge" in size and "height" not in size:
