@@ -46,7 +46,11 @@ if [ "$BACKEND" = gguf ]; then
     --ladder "${LADDER:-catalog}" ${DEPTHS:+--depths "$DEPTHS"} \
     --quality "${COMMON[@]}"
 else
-  python3 -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch
+  # torch and torchvision from the same CPU index: otherwise timm/transformers pull a PyPI torchvision
+  # built against another torch, and every vision model fails at import time. PIP_EXTRA_INDEX_URL keeps
+  # later installs on the same index.
+  export PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
+  python3 -m pip install -q torch torchvision
   case "$TASK" in
     embed|rerank) python3 -m pip install -q sentence-transformers einops ;;
     vision) python3 -m pip install -q transformers pillow timm ;;
