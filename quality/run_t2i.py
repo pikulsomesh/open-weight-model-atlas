@@ -42,11 +42,13 @@ def main() -> int:
     try:
         from diffusers import AutoPipelineForText2Image, DPMSolverMultistepScheduler
 
-        pipe = AutoPipelineForText2Image.from_pretrained(a.model_id, torch_dtype=torch.float32)
+        dtype = torch.bfloat16 if opts.get("dtype") == "bf16" else torch.float32
+        pipe = AutoPipelineForText2Image.from_pretrained(a.model_id, torch_dtype=dtype)
         pipe.set_progress_bar_config(disable=True)
-        if opts["scheduler"] == "dpmpp":
+        if opts["scheduler"] == "dpmpp" and "unet" in pipe.components:  # flow-matching pipelines keep their own
             pipe.scheduler = DPMSolverMultistepScheduler.from_config(pipe.scheduler.config)
-        size = opts["size"] or pipe.unet.config.sample_size * pipe.vae_scale_factor
+        den = pipe.unet if hasattr(pipe, "unet") and pipe.unet is not None else pipe.transformer
+        size = opts["size"] or den.config.sample_size * pipe.vae_scale_factor
         res.data["gen"] = {**opts, "size": size, "pipeline": pipe.__class__.__name__}
         load_s = time.time() - t0
         for k, it in enumerate(items):
@@ -54,7 +56,7 @@ def main() -> int:
             with torch.inference_mode():
                 out = pipe(it["prompt"], num_inference_steps=opts["steps"], guidance_scale=opts["guidance"],
                            height=size, width=size, generator=g)
-            images[it["id"]] = out.images[0]
+            images[it["id"]] = out.images[0].convert("RGB")
             nsfw = getattr(out, "nsfw_content_detected", None)
             flagged += int(bool(nsfw and nsfw[0]))
             print(f"gen {k + 1}/{len(items)} {time.time() - t0:.0f}s", flush=True)
@@ -87,8 +89,8 @@ def main() -> int:
     m, ci = mean_ci(scores)
     lim = f";limit={a.limit}" if a.limit else ""
     res.add(model_id=a.model_id, metric="clipscore_parti", value=m, unit="clipscore", higher_is_better=True,
-            settings=CANON.format(**man["spec"]) + f";steps={opts['steps']};cfg={opts['guidance']};fp32" + lim,
-            n=len(scores), ci95=ci, record_id=rid, precision="fp32",
+            settings=CANON.format(**man["spec"]) + f";steps={opts['steps']};cfg={opts['guidance']};{opts.get('dtype', 'fp32')}" + lim,
+            n=len(scores), ci95=ci, record_id=rid, precision=opts.get("dtype", "fp32"),
             extra={"handler": a.handler, "gen": res.data.get("gen"), "flagged_by_safety_checker": flagged,
                    "missing": len(items) - len(done), "gen_wall_s": round(gen_s, 1),
                    "load_s": round(locals().get("load_s", 0), 1)},

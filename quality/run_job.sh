@@ -14,17 +14,28 @@ python -m pip install -q -r quality/requirements/base.txt
 # shellcheck disable=SC2086
 [ -n "${PIP:-}" ] && eval python -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu $PIP
 python -m pip freeze > "$OUT/pip_freeze_${TASK}_${SLUG}.txt"
+# Prefetch every repo the job needs (model + fixed judges), then go offline.
+case "$TASK" in
+  tts) EXTRA_REPOS="openai/whisper-large-v3-turbo ${PREFETCH:-}" ;;
+  t2i) EXTRA_REPOS="openai/clip-vit-large-patch14 ${PREFETCH:-}" ;;
+  *)   EXTRA_REPOS="${PREFETCH:-}" ;;
+esac
+REPOS="$EXTRA_REPOS"; case "$MODEL_ID" in _*) ;; *) REPOS="$MODEL_ID $REPOS" ;; esac
+# Handlers that pull repos at runtime by other names stay online.
+if [ -n "${REPOS// /}" ] && python -m quality.prefetch $REPOS && [ "${STAY_ONLINE:-0}" != 1 ]; then
+  export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+fi
 J="$OUT/${TASK}_${SLUG}.json"
 case "$TASK" in
   asr)    python -m quality.run_asr --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" \
             $(case "$MODEL_ID" in *.en) echo --english-only;; esac) ;;
   rerank) python -m quality.run_rerank --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
-            --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" ;;
+            --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" $( [ "$TASK" = rerank ] && echo --opts "$OPTS" ) ;;
   tts)    python -m quality.run_tts --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-audio "$OUT/audio_${SLUG}" ;;
   seg)    python -m quality.run_seg --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
-            --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" ;;
+            --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" $( [ "$TASK" = rerank ] && echo --opts "$OPTS" ) ;;
   t2i)    python -m quality.run_t2i --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-images "$OUT/images_${SLUG}" ;;
   *) echo "unknown task $TASK"; exit 2 ;;

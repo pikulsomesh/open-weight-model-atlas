@@ -127,6 +127,50 @@ def synthesizer(handler: str, model_id: str, opts: dict, ref: dict):
             torch.manual_seed(0)
             return np.asarray(m.generate(text=t, cfg_value=2.0, inference_timesteps=10), dtype="float32"), sr
         return run
+    if handler == "chatterbox":
+        from chatterbox.tts import ChatterboxTTS
+
+        m = ChatterboxTTS.from_pretrained(device="cpu")
+
+        def run(t):
+            torch.manual_seed(0)
+            return m.generate(t).squeeze().numpy().astype("float32"), m.sr
+        return run
+    if handler == "bark":
+        from transformers import AutoProcessor, BarkModel
+
+        proc, m = AutoProcessor.from_pretrained(model_id), BarkModel.from_pretrained(model_id).eval()
+        preset = opts.get("voice", "v2/en_speaker_6")
+
+        def run(t):
+            torch.manual_seed(0)
+            with torch.inference_mode():
+                w = m.generate(**proc(t, voice_preset=preset), do_sample=True)
+            return w.squeeze().numpy().astype("float32"), m.generation_config.sample_rate
+        return run
+    if handler == "vits":
+        from transformers import AutoTokenizer, VitsModel
+
+        tok, m = AutoTokenizer.from_pretrained(model_id), VitsModel.from_pretrained(model_id).eval()
+
+        def run(t):
+            torch.manual_seed(0)
+            with torch.inference_mode():
+                w = m(**tok(t, return_tensors="pt")).waveform
+            return w.squeeze().numpy().astype("float32"), m.config.sampling_rate
+        return run
+    if handler == "dia":
+        from transformers import AutoProcessor, DiaForConditionalGeneration
+
+        proc, m = AutoProcessor.from_pretrained(model_id), DiaForConditionalGeneration.from_pretrained(model_id).eval()
+
+        def run(t):
+            torch.manual_seed(0)
+            inp = proc(text=[f"[S1] {t}"], padding=True, return_tensors="pt")
+            with torch.inference_mode():
+                out = m.generate(**inp, max_new_tokens=3072, guidance_scale=3.0, temperature=1.8, top_p=0.90, top_k=45)
+            return np.asarray(proc.batch_decode(out)[0], dtype="float32").reshape(-1), 44100
+        return run
     raise ValueError(f"unknown handler {handler}")
 
 

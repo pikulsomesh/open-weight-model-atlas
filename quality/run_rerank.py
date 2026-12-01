@@ -44,22 +44,24 @@ def doc_text(d: dict) -> str:
     return (d["title"] + " " + d["text"]).strip() if d["title"] else d["text"]
 
 
-def scorer(handler: str, model_id: str, int8: bool):
+def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
     """Returns fn(query, [doc texts]) -> [scores] (higher = more relevant)."""
     torch = torch_setup()
+    opts = opts or {}
+    dtype = torch.bfloat16 if opts.get("dtype") == "bf16" else torch.float32
     if handler == "crossencoder":
         from sentence_transformers import CrossEncoder
 
         ce = CrossEncoder(model_id, max_length=512, device="cpu", trust_remote_code=True)
         if int8:
-            ce.model = int8_dynamic(ce.model)
+            int8_dynamic(ce.model)
         return lambda q, docs: [float(x) for x in ce.predict([(q, d) for d in docs], batch_size=16,
                                                               show_progress_bar=False)]
     if handler == "qwen3_reranker":
         from transformers import AutoModelForCausalLM, AutoTokenizer
 
         tok = AutoTokenizer.from_pretrained(model_id, padding_side="left")
-        m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=torch.float32).eval()
+        m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).eval()
         if int8:
             m = int8_dynamic(m)
         yes, no = tok.convert_tokens_to_ids("yes"), tok.convert_tokens_to_ids("no")
@@ -78,7 +80,7 @@ def scorer(handler: str, model_id: str, int8: bool):
                 batch = tok.pad({"input_ids": ids}, padding=True, return_tensors="pt")
                 with torch.inference_mode():
                     logits = m(**batch).logits[:, -1, :]
-                pair = torch.stack([logits[:, no], logits[:, yes]], dim=1).log_softmax(dim=1)
+                pair = torch.stack([logits[:, no], logits[:, yes]], dim=1).float().log_softmax(dim=1)
                 out += pair[:, 1].exp().tolist()
             return out
         return run
@@ -107,6 +109,33 @@ def scorer(handler: str, model_id: str, int8: bool):
                 s[x["index"]] = float(x["relevance_score"])
             return s
         return run
+    if handler == "bge_llm":
+        # BAAI bge-reranker-v2-gemma recipe (FlagEmbedding LLM reranker): score = logit of "Yes".
+        from transformers import AutoModelForCausalLM, AutoTokenizer
+
+        tok = AutoTokenizer.from_pretrained(model_id)
+        m = AutoModelForCausalLM.from_pretrained(model_id, torch_dtype=dtype).eval()
+        prompt = ("Given a query A and a passage B, determine whether the passage contains an answer to the query by "
+                  "providing a prediction of either 'Yes' or 'No'.")
+        yes = tok("Yes", add_special_tokens=False)["input_ids"][0]
+        sep = tok("\n", add_special_tokens=False)["input_ids"]
+        p_ids = tok(prompt, add_special_tokens=False)["input_ids"]
+
+        def run(q, docs):
+            out = []
+            q_ids = tok(f"A: {q}", add_special_tokens=False, max_length=128, truncation=True)["input_ids"]
+            for i in range(0, len(docs), 4):
+                ids = []
+                for d in docs[i:i + 4]:
+                    d_ids = tok(f"B: {d}", add_special_tokens=False, max_length=384, truncation=True)["input_ids"]
+                    ids.append([tok.bos_token_id] + q_ids + sep + d_ids + sep + p_ids)
+                batch = tok.pad({"input_ids": ids}, padding=True, return_tensors="pt")
+                with torch.inference_mode():
+                    lg = m(**batch).logits
+                last = batch["attention_mask"].sum(1) - 1 if tok.padding_side == "right" else torch.full((len(ids),), lg.shape[1] - 1)
+                out += lg[torch.arange(len(ids)), last, yes].float().tolist()
+            return out
+        return run
     raise ValueError(f"unknown handler {handler}")
 
 
@@ -119,6 +148,7 @@ def main() -> int:
     ap.add_argument("--variants", default="original")
     ap.add_argument("--record-ids", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--opts", default="{}")
     a = ap.parse_args()
     d = Path(a.data) / "rerank"
     man = load_manifest(d)
@@ -136,7 +166,7 @@ def main() -> int:
     for v, rid in zip(variants, rids):
         try:
             t0 = time.time()
-            fn = scorer(a.handler, a.model_id, v == "int8dyn")
+            fn = scorer(a.handler, a.model_id, v == "int8dyn", json.loads(a.opts))
             load_s, t1, per_ds, items = time.time() - t0, time.time(), {}, []
             for ds, blob in data.items():
                 per_ds[ds] = []
@@ -149,7 +179,7 @@ def main() -> int:
                     if k % 50 == 0:
                         print(f"[{v}] {ds} {k}/{len(blob['queries'])} mean={sum(per_ds[ds]) / len(per_ds[ds]):.4f}",
                               flush=True)
-            prec = "int8dyn" if v == "int8dyn" else "fp32"
+            prec = "int8dyn" if v == "int8dyn" else json.loads(a.opts).get("dtype", "fp32")
             res.add(model_id=a.model_id, metric="rerank_ndcg10", value=suite_value(per_ds), unit="ndcg",
                     higher_is_better=True, settings=f"{canon};{prec}" + (f";limit={a.limit}" if a.limit else ""),
                     n=sum(len(x) for x in per_ds.values()), ci95=suite_ci(per_ds), record_id=rid, precision=prec,

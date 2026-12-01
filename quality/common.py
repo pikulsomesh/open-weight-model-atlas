@@ -170,4 +170,6 @@ def int8_dynamic(model):
     `<model_id>::torch-int8-dynamic` variant (same recipe as the speed harness)."""
     import torch
 
-    return torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8)
+    # in place: some wrappers (sentence-transformers CrossEncoder) break if the module is reassigned
+    torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
+    return model

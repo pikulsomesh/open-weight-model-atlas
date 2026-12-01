@@ -51,7 +51,9 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int) -> dict:
                 "task": t, "id": m["id"], "model_id": m["model_id"], "handler": m["handler"],
                 "variants": ",".join(variants), "record_ids": ",".join(rids),
                 "opts": json.dumps(m.get("opts") or {}), "kind": data_kind(t, m["handler"]),
-                "pip": " ".join(f"'{p}'" for p in list(tpip.get(t, [])) + list(h.get("pip", []))),
+                "pip": " ".join(f"'{p}'" for p in list(tpip.get(t, [])) + list(h.get("pip", [])) + list(m.get("pip", []))),
+                "prefetch": " ".join(list(h.get("prefetch", [])) + list(m.get("prefetch", []))),
+                "stay_online": "1" if (m.get("stay_online") or h.get("stay_online")) else "0",
                 "apt": " ".join(h.get("apt", [])),
                 "timeout": int(m.get("timeout") or cfg["defaults"]["timeout_minutes"][t]),
             })

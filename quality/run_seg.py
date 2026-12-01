@@ -29,7 +29,7 @@ def ade_eval(model_id: str, handler: str, int8: bool, d: Path, items: list, log)
 
     proc = AutoImageProcessor.from_pretrained(model_id)
     if handler == "mask2former":
-        from transformers import Mask2FormerForUniversalSegmentation as M
+        from transformers import AutoModelForUniversalSegmentation as M
     else:
         from transformers import AutoModelForSemanticSegmentation as M
     model = M.from_pretrained(model_id).eval()
@@ -70,6 +70,8 @@ def coco_eval(model_id: str, handler: str, int8: bool, d: Path, items: list, log
     torch = torch_setup()
     if handler == "sam":
         from transformers import SamModel as M, SamProcessor as P
+    elif handler == "samhq":
+        from transformers import SamHQModel as M, SamHQProcessor as P
     elif handler == "sam2":
         from transformers import Sam2Model as M, Sam2Processor as P
     elif handler == "sam3_tracker":
@@ -89,7 +91,7 @@ def coco_eval(model_id: str, handler: str, int8: bool, d: Path, items: list, log
         inputs = proc(images=img, input_boxes=[boxes], return_tensors="pt")
         with torch.inference_mode():
             out = model(**inputs, multimask_output=False)
-        if handler == "sam":
+        if handler in ("sam", "samhq"):
             masks = proc.image_processor.post_process_masks(out.pred_masks, inputs["original_sizes"],
                                                             inputs["reshaped_input_sizes"])[0]
         else:

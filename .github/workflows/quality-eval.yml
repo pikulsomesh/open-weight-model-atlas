@@ -23,10 +23,6 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: quality-eval-${{ github.ref }}
-  cancel-in-progress: false
-
 env:
   HF_TOKEN: ${{ secrets.HF_TOKEN }}
   HF_HUB_DISABLE_PROGRESS_BARS: '1'
@@ -112,6 +108,8 @@ jobs:
           OPTS: ${{ matrix.opts }}
           PIP: ${{ matrix.pip }}
           APT: ${{ matrix.apt }}
+          PREFETCH: ${{ matrix.prefetch }}
+          STAY_ONLINE: ${{ matrix.stay_online }}
           SLUG: ${{ matrix.id }}
           LIMIT: ${{ needs.plan.outputs.limit }}
         run: bash quality/run_job.sh

@@ -43,8 +43,8 @@ def transcriber(handler: str, model_id: str, int8: bool, english_only: bool):
 
         def run(a):
             with torch.inference_mode():
-                out = pipe({"raw": a, "sampling_rate": 16000}, chunk_length_s=30,
-                           **({"generate_kwargs": gk} if gk else {}))
+                kw = {"chunk_length_s": 30} if len(a) > 30 * 16000 else {}  # only the few >30 s utterances
+                out = pipe({"raw": a, "sampling_rate": 16000}, **kw, **({"generate_kwargs": gk} if gk else {}))
             return out["text"]
         return run
     if handler == "faster_whisper":
@@ -65,6 +65,57 @@ def transcriber(handler: str, model_id: str, int8: bool, english_only: bool):
         def run(a):
             r = m.transcribe(audio=[(a, 16000)], language="English")
             return r[0].text if hasattr(r[0], "text") else str(r[0])
+        return run
+    if handler == "nemo":
+        import tempfile
+
+        import soundfile as sf
+        from nemo.collections.asr.models import ASRModel
+
+        m = ASRModel.from_pretrained(model_id, map_location="cpu").eval()
+        if int8:
+            m = int8_dynamic(m)
+        tmp = Path(tempfile.mkdtemp())
+
+        def run(a):
+            f = tmp / "u.wav"
+            sf.write(f, a, 16000)
+            with torch.inference_mode():
+                r = m.transcribe([str(f)], batch_size=1, verbose=False)
+            r = r[0] if isinstance(r, tuple) else r
+            x = r[0]
+            return x.text if hasattr(x, "text") else str(x)
+        return run
+    if handler == "voxtral":
+        from transformers import AutoProcessor, VoxtralForConditionalGeneration
+
+        proc = AutoProcessor.from_pretrained(model_id)
+        m = VoxtralForConditionalGeneration.from_pretrained(model_id, torch_dtype=torch.bfloat16).eval()
+
+        def run(a):
+            inp = proc.apply_transcription_request(language="en", audio=a, model_id=model_id, sampling_rate=16000,
+                                                   format=["wav"], return_tensors="pt")
+            inp = inp.to(dtype=torch.bfloat16) if hasattr(inp, "to") else inp
+            with torch.inference_mode():
+                out = m.generate(**inp, max_new_tokens=400, do_sample=False)
+            return proc.batch_decode(out[:, inp.input_ids.shape[1]:], skip_special_tokens=True)[0]
+        return run
+    if handler == "granite_speech":
+        from transformers import AutoModelForSpeechSeq2Seq, AutoProcessor
+
+        proc = AutoProcessor.from_pretrained(model_id)
+        tok = proc.tokenizer
+        m = AutoModelForSpeechSeq2Seq.from_pretrained(model_id, torch_dtype=torch.bfloat16).eval()
+        chat = [{"role": "system", "content": "Knowledge Cutoff Date: April 2024.\nToday's Date: April 9, 2025.\n"
+                 "You are Granite, developed by IBM. You are a helpful AI assistant"},
+                {"role": "user", "content": "<|audio|>can you transcribe the speech into a written format?"}]
+        prompt = tok.apply_chat_template(chat, tokenize=False, add_generation_prompt=True)
+
+        def run(a):
+            inp = proc(prompt, torch.from_numpy(a)[None], device="cpu", return_tensors="pt")
+            with torch.inference_mode():
+                out = m.generate(**inp, max_new_tokens=400, do_sample=False, num_beams=1)
+            return tok.batch_decode(out[:, inp["input_ids"].shape[1]:], skip_special_tokens=True)[0]
         return run
     raise ValueError(f"unknown handler {handler}")
 
@@ -112,6 +163,9 @@ def main() -> int:
                     items=[{"id": it["id"], "errors": p[0], "words": p[1], "hyp": h}
                            for it, p, h in zip(items, pairs, hyps)])
             del fn
+            import gc
+
+            gc.collect()
         except Exception as e:  # noqa: BLE001 - record and continue with the next variant
             res.error(f"{a.model_id}:{v}", e)
     return 0 if res.data["rows"] else 1
