@@ -144,22 +144,52 @@ class CsvSink:
     def write(self, row: dict) -> None:
         self.w.writerow({k: row.get(k, "") for k in CSV_COLUMNS})
         self.f.flush()
-        print("ROW", json.dumps({k: row.get(k, "") for k in ("model_id", "quant", "backend", "test", "value_mean", "value_std", "status")}))
+        print("ROW", json.dumps({k: row.get(k, "") for k in ("model_id", "quant", "backend", "test", "value_mean", "value_std", "status", "notes")}))
+
+
+def hf_retry(fn, *a, tries: int = 6, **kw):
+    """Call a huggingface_hub function, backing off on HTTP 429/5xx. Many parallel jobs
+    share one token, and the Hub rate-limits API calls per account."""
+    import random
+    import time
+
+    for i in range(tries):
+        try:
+            return fn(*a, **kw)
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            retry = any(c in msg for c in ("429", "Too Many Requests", "502", "503", "504", "timed out"))
+            if not retry or i == tries - 1:
+                raise
+            wait = min(300, 15 * 2 ** i) * (0.5 + random.random())
+            print(f"HF rate limit/server error, retrying in {wait:.0f}s: {msg[:120]}", flush=True)
+            time.sleep(wait)
+
+
+_INFO_CACHE: dict = {}
+
+
+def repo_files(repo: str, repo_type: str = "model") -> list[tuple[str, int | None]]:
+    """(filename, size) for every file in a repo; one API call per repo per process."""
+    key = (repo, repo_type)
+    if key not in _INFO_CACHE:
+        from huggingface_hub import HfApi
+
+        api = HfApi()
+        fn = api.model_info if repo_type == "model" else api.dataset_info
+        info = hf_retry(fn, repo, files_metadata=True)
+        _INFO_CACHE[key] = [(s.rfilename, s.size) for s in info.siblings]
+    return _INFO_CACHE[key]
 
 
 def resolve_hf_file(repo: str, pattern: str, repo_type: str = "model") -> tuple[str | None, int | None]:
     """Find the single file in `repo` whose name ends with `-<pattern>.gguf` (case-insensitive),
     or matches `pattern` exactly when it contains a slash or a dot. Split GGUFs are skipped."""
-    from huggingface_hub import HfApi
-
-    api = HfApi()
     try:
-        info = api.model_info(repo, files_metadata=True) if repo_type == "model" else \
-            api.dataset_info(repo, files_metadata=True)
+        files = repo_files(repo, repo_type)
     except Exception as e:  # noqa: BLE001
         print(f"resolve: cannot read {repo}: {e}")
         return None, None
-    files = [(s.rfilename, s.size) for s in info.siblings]
     if "/" in pattern or pattern.endswith((".gguf", ".bin", ".onnx")):
         hits = [f for f in files if f[0] == pattern]
     else:
@@ -172,7 +202,7 @@ def resolve_hf_file(repo: str, pattern: str, repo_type: str = "model") -> tuple[
 def hf_download(repo: str, filename: str, repo_type: str = "model") -> Path:
     from huggingface_hub import hf_hub_download
 
-    return Path(hf_hub_download(repo, filename, repo_type=repo_type))
+    return Path(hf_retry(hf_hub_download, repo, filename, repo_type=repo_type))
 
 
 def add_common_args(p) -> None:

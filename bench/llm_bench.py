@@ -25,7 +25,7 @@ from lib.common import (BENCH_DIR, CsvSink, add_common_args, base_row, hf_downlo
 
 def load_model(model_id: str) -> tuple[dict, dict]:
     cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))
-    for m in cfg["llm"] + cfg.get("ternary", []) + cfg.get("tq_models", []) + [{**e, "task": "embed", "depths": [0]} for e in cfg.get("embed", [])]:
+    for m in cfg["llm"] + cfg.get("ternary", []) + cfg.get("tq_models", []) + [{**e, "task": t, "depths": [0]} for t in ("embed", "rerank") for e in cfg.get(t, [])]:
         if m["id"] == model_id:
             m.setdefault("repo", m.get("i2s_repo", ""))
             m = {**cfg["defaults"], **m}
@@ -68,7 +68,12 @@ def rows_from_bench(results: list[dict], depth_default: int = 0) -> list[dict]:
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(p)
-    p.add_argument("--model", required=True, help="llm or ternary id from bench/models.yaml")
+    p.add_argument("--model", default="", help="id from bench/models.yaml (or use --repo/--model-id for catalog models)")
+    p.add_argument("--repo", default="", help="catalog mode: GGUF repo to measure")
+    p.add_argument("--model-id", default="", help="catalog mode: original-weights repo id")
+    p.add_argument("--params-b", type=float, default=0.0, help="catalog mode: parameters in billions")
+    p.add_argument("--task", default="llm", help="catalog mode: llm | embed | rerank")
+    p.add_argument("--ladder", default="catalog", help="catalog mode: ladder name in models.yaml")
     p.add_argument("--gguf", default="", help="measure this local GGUF instead of downloading (needs --quants with one label)")
     p.add_argument("--variant-repo", default="", help="with --gguf: repo the file came from or was made from")
     p.add_argument("--quants", default="", help="comma list; default = the model's ladder")
@@ -79,9 +84,17 @@ def main() -> int:
     p.add_argument("--max-file-gb", type=float, default=0, help="skip files larger than this")
     p.add_argument("--keep-files", action="store_true", help="do not delete GGUFs after measuring")
     p.add_argument("--depths", default="", help="override context depths, e.g. 0,4096")
+    p.add_argument("--quality", action="store_true", help="embed task: also measure nDCG@10 per quant")
     args = p.parse_args()
 
-    m, _ = load_model(args.model)
+    if args.repo:
+        cfg = yaml.safe_load(open(BENCH_DIR / "models.yaml"))
+        m = {"id": args.model_id.split("/")[-1].lower(), "model_id": args.model_id, "repo": args.repo,
+             "params_b": args.params_b, "task": args.task,
+             "quants": cfg["ladders"][args.ladder if args.task == "llm" or args.ladder == "large9" else "embed"],
+             "depths": [0, 4096] if args.task == "llm" and args.params_b <= 2.0 else [0]}
+    else:
+        m, cfg = load_model(args.model)
     quants = [q for q in (args.quants.split(",") if args.quants else m["quants"]) if q]
     depths = [int(d) for d in args.depths.split(",")] if args.depths else m["depths"]
     threads = args.threads or os.cpu_count() or 1
@@ -90,16 +103,16 @@ def main() -> int:
     bw = None if args.no_bandwidth else measure_bandwidth(threads)
     print("mem_bw_gbps", bw, flush=True)
     sink = CsvSink(args.out)
-    embed = m.get("task") == "embed"
+    embed = m.get("task") in ("embed", "rerank")
     first = ["-p", "512", "-n", "0", "-embd", "1"] if embed else ["-p", "512", "-n", "128"]
     base = base_row(args, info, bw) | {
         "task": m.get("task", "llm"), "backend": args.backend, "n_gpu_layers": args.ngl,
-        "model_id": m["model_id"], "variant_repo": m["repo"], "params_b": m["params_b"],
+        "model_id": m["model_id"], "params_b": m["params_b"],
     }
 
     if args.gguf:
         g = Path(args.gguf)
-        base["variant_repo"] = args.variant_repo or base["variant_repo"]
+        base["variant_repo"] = args.variant_repo or str(m["repo"])
         row = base | {"quant": quants[0], "variant_file": g.name, "file_size_bytes": g.stat().st_size}
         try:
             results = llama_bench(args.llama_bench, g, threads, args.ngl, args.repeats, first)
@@ -113,18 +126,26 @@ def main() -> int:
             sink.write(row | {"test": "all", "status": "failed", "notes": str(e)[:300].replace("\n", " ")})
         return 0
 
+    repos = m["repo"] if isinstance(m["repo"], list) else [m["repo"]]
+    have_unquantized = False
     for q in quants:
-        fname, size = resolve_hf_file(m["repo"], q)
-        row = base | {"quant": q, "variant_file": fname or "", "file_size_bytes": size or ""}
+        if q == "F16" and have_unquantized:
+            continue  # BF16 already measured; one unquantized reference is enough
+        fname = size = repo = None
+        for repo in repos:
+            fname, size = resolve_hf_file(repo, q)
+            if fname:
+                break
+        row = base | {"quant": q, "variant_repo": repo, "variant_file": fname or "", "file_size_bytes": size or ""}
         if not fname:
-            print(f"skip {q}: not in {m['repo']}")
+            print(f"skip {q}: not in {repos}")
             continue
         if args.max_file_gb and size and size / 1e9 > args.max_file_gb:
             sink.write(row | {"test": "all", "status": "skipped",
                               "notes": f"file {size/1e9:.1f} GB > {args.max_file_gb} GB limit on this machine"})
             continue
         try:
-            path = hf_download(m["repo"], fname)
+            path = hf_download(repo, fname)
             results = llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats, first)
             for d in [d for d in depths if d]:
                 results += llama_bench(args.llama_bench, path, threads, args.ngl, args.repeats,
@@ -132,6 +153,18 @@ def main() -> int:
             for r in rows_from_bench(results):
                 r.pop("params_from_gguf", None)
                 sink.write(row | r | {"status": "ok"})
+            have_unquantized = have_unquantized or q in ("BF16", "F16")
+            qcfg = cfg.get("embed_quality", {})
+            if args.quality and m.get("task") == "embed" and m["params_b"] <= qcfg.get("max_params_b", 0):
+                from embed_quality import evaluate
+
+                exe = str(Path(args.llama_bench).with_name("llama-embedding"))
+                try:
+                    score, note = evaluate(exe, path, m["id"], qcfg, threads)
+                    sink.write(row | {"test": "ndcg10_scifact_subset", "metric": "ndcg10", "value_mean": round(score, 2),
+                                      "n_repeats": 1, "status": "ok", "notes": note + "; quality row, not speed"})
+                except Exception as e:  # noqa: BLE001
+                    sink.write(row | {"test": "ndcg10_scifact_subset", "status": "failed", "notes": str(e)[:300]})
         except Exception as e:  # noqa: BLE001 - record and continue with the next quant
             sink.write(row | {"test": "all", "status": "failed", "notes": str(e)[:300].replace("\n", " ")})
         finally:
