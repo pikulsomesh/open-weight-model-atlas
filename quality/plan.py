@@ -90,6 +90,13 @@ def main() -> int:
         for sk in skipped:
             print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
     out = build(cfg, tasks, f.get("models", a.models or "all"), limit)
+    # GitHub caps a matrix at 256 jobs: "[quality shard=1/2]" splits a big plan deterministically.
+    k, n = (int(x) for x in f.get("shard", "1/1").split("/"))
+    out["eval"] = [j for i, j in enumerate(out["eval"]) if i % n == k - 1]
+    if len(out["eval"]) > 256:
+        print(f"# WARNING: {len(out['eval'])} jobs > 256; keeping the first 256. Use shard=1/N.")
+        out["eval"] = out["eval"][:256]
+    out["prep"] = sorted({j["kind"] for j in out["eval"]})
     lines = [f"eval={json.dumps({'include': out['eval']})}",
              f"prep={json.dumps({'kind': out['prep']})}",
              f"has_eval={'true' if out['eval'] else 'false'}",
