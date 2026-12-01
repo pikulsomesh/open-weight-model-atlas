@@ -54,13 +54,16 @@ try {
   if (sw > 375) fail("horizontal page scroll at phone width: " + sw);
   // The edge bound comes from meta.json (taxonomy edge.max_params), not from code.
   const eb = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await eb.route(/\/data\/meta\.json$/, async (r) => { const res = await r.fetch(); const j = await res.json(); j.edge = { ...(j.edge || {}), max_params: 9.5e9 }; r.fulfill({ response: res, json: j }); });
+  await eb.route(/\/data\/meta\.json$/, async (r) => { const res = await r.fetch(); const j = await res.json(); j.edge = { ...(j.edge || {}), max_params: 1e10, full_ladder_max_params: 4e9, fit_tiers: ["cpu_4c_16g"] }; r.fulfill({ response: res, json: j }); });
   await eb.goto(`http://localhost:${port}/about.html`);
   await eb.waitForSelector("#coverage .viz-wrap svg line.edge", { state: "attached" });
   const ebText = await eb.$$eval(".edge-max", (e) => e.map((x) => x.textContent));
   const ebLabel = await eb.textContent("#coverage .viz-wrap svg");
-  if (!ebText.length || ebText.some((t) => t !== "9.5B")) fail("edge bound text should follow meta.json: " + ebText);
-  if (!/edge bound, 9\.5B/.test(ebLabel)) fail("coverage chart edge line should follow meta.json");
+  // A fit-tier edge set: copy gives the practical 4-bit size, never "up to 10B".
+  if (!ebText.length || ebText.some((t) => !/about 9B parameters at 4-bit/.test(t))) fail("edge copy should follow meta.json fit tiers: " + ebText);
+  if (!/16 GB ceiling, 10B/.test(ebLabel) || !/all quant levels to 4B/.test(ebLabel)) fail("coverage chart should mark the 16 GB ceiling and the full-ladder bound");
+  const ebLines = await eb.$$eval("#coverage .viz-wrap svg line.edge", (l) => l.length);
+  if (ebLines !== 2) fail("expected two edge lines, got " + ebLines);
   await eb.close();
   // Smoke test on the real snapshot when one is committed.
   if (existsSync(path.join(root, "site/data/atlas.json"))) {
