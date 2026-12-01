@@ -219,7 +219,13 @@
     const r = recById()[c.best_variant_id] || {};
     const tier = st.meta.tiers.find((t) => t.id === c.compute_tier) || {};
     const src = Object.fromEntries((r.sources || []).map((s) => [s.id, s]));
-    const link = (sid) => (src[sid] ? `<a href="${esc(src[sid].url)}" target="_blank" rel="noopener">${esc(src[sid].title || src[sid].kind)}</a>` : esc(sid || ""));
+    // "repo:<path>" = this project's own repo (kept out of site/data for anonymous review)
+    const srcUrl = (u) => (u && u.startsWith("repo:") ? ((window.ATLAS_CONFIG && window.ATLAS_CONFIG.repoUrl) ? `${window.ATLAS_CONFIG.repoUrl}/${u.slice(5)}` : "") : u);
+    const link = (sid) => {
+      if (!src[sid]) return esc(sid || "");
+      const u = srcUrl(src[sid].url), t = esc(src[sid].title || src[sid].kind);
+      return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
+    };
     const ns = r.norm_score?.[c.sub_area];
     const uses = r.license_use_cases ? Object.entries(r.license_use_cases).map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, " "))}</td><td class="use-${esc(v)}">${esc(v)}</td></tr>`).join("") : "";
     const raw = Object.values(r.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
