@@ -33,10 +33,14 @@ def load_scifact(repo: str, corpus_size: int, max_chars: int):
     corpus = {str(d["_id"]): (d.get("title", "") + ". " + d.get("text", ""))[:max_chars] for d in read_jsonl(dl(corpus_f))}
     queries = {str(q["_id"]): q["text"] for q in read_jsonl(dl(queries_f))}
     qrels: dict[str, set[str]] = {}
-    lines = dl(qrels_f).read_text().splitlines()
-    for l in lines[1:] if lines and not lines[0].split()[-1].isdigit() else lines:
-        parts = l.split("\t") if "\t" in l else l.split()
-        qid, did, score = parts[0], parts[-2], parts[-1]
+    qp = dl(qrels_f)
+    if ".jsonl" in qp.name:  # mteb/scifact ships qrels as JSON lines: {"query-id", "corpus-id", "score"}
+        triples = [(str(r["query-id"]), str(r["corpus-id"]), r["score"]) for r in read_jsonl(qp)]
+    else:  # BEIR TSV with an optional header row
+        lines = qp.read_text().splitlines()
+        rows = lines[1:] if lines and not lines[0].split()[-1].isdigit() else lines
+        triples = [(p[0], p[-2], p[-1]) for p in ((l.split("\t") if "\t" in l else l.split()) for l in rows)]
+    for qid, did, score in triples:
         if int(float(score)) > 0 and did in corpus and qid in queries:
             qrels.setdefault(qid, set()).add(did)
     rel_docs = sorted({d for ds in qrels.values() for d in ds})
