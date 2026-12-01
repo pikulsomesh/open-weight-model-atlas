@@ -24,8 +24,8 @@ This model is licensed under the [Qwen Research License Agreement](https://huggi
 - Representative repo: https://huggingface.co/datalab-to/chandra-ocr-2 (1,153,136 downloads)
 - Other repos: none
 - HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Current atlas tier (pre-audit): B
+- Card license_link: https://huggingface.co/datalab-to/surya-ocr-2/blob/main/LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)

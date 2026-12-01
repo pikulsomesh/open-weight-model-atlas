@@ -1,12 +1,14 @@
 {
- "generated_at": "2026-12-01T03:15:38Z",
+ "generated_at": "2026-12-01T07:50:35Z",
  "records": 13646,
  "cells": 53210,
  "edge_models": 3708,
  "reference_models": 922,
  "edge_models_by_evidence": {
   "cataloged": 3708,
-  "quality_PUBLISHED": 397
+  "quality_PUBLISHED": 397,
+  "speed_ESTIMATED": 980,
+  "speed_MEASURED": 9
  },
  "edge_sub_areas": 17,
  "models_by_area": {
@@ -30,10 +32,10 @@
   "retrieval": 17
  },
  "license_tiers": {
-  "A": 2444,
-  "D": 244,
-  "E": 885,
-  "B": 86,
+  "A": 2446,
+  "D": 249,
+  "E": 863,
+  "B": 101,
   "C": 49
  },
  "size_bands": {
