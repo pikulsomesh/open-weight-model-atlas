@@ -2,17 +2,17 @@
 # curated/license_audit/licenses.yaml and families.yaml, then run
 #   python tools/build_license_audit.py
 # NOT LEGAL ADVICE.
-version: 0.1.0
+version: 0.3.0
 status: draft (assistant audit, owner review pending)
 not_legal_advice: Tiers summarise our reading of each license text and quote the clause that drives the decision.
   Deployers must read the license and consult counsel.
 generated_by: tools/build_license_audit.py from curated/license_audit/{licenses,families}.yaml
 tier_counts:
-  A: 161
-  B: 32
+  A: 228
+  B: 46
   C: 4
-  D: 19
-  E: 7
+  D: 28
+  E: 16
 families:
 - family: nreimers/minilm-l6-h384-uncased
   area: retrieval
@@ -98,6 +98,7 @@ families:
   downloads_30d: 71447288
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.596
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -154,6 +155,7 @@ families:
   downloads_30d: 43487757
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.033
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -185,6 +187,7 @@ families:
   downloads_30d: 41214146
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.873
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -246,6 +249,7 @@ families:
   downloads_30d: 35928053
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.42
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -303,6 +307,7 @@ families:
   downloads_30d: 30186258
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.137
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -378,6 +383,7 @@ families:
   downloads_30d: 24818227
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.118
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -412,6 +418,9 @@ families:
     (none): 8
   downloads_30d: 23757594
   selected_because: top 15 in area text
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.954
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -441,6 +450,7 @@ families:
   downloads_30d: 23257296
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.232
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -499,6 +509,7 @@ families:
   downloads_30d: 17887894
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.109
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -556,6 +567,7 @@ families:
   downloads_30d: 15519911
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.335
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -586,6 +598,7 @@ families:
   downloads_30d: 15420147
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.082
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -618,6 +631,7 @@ families:
   downloads_30d: 14924295
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.128
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -651,6 +665,7 @@ families:
   downloads_30d: 14002404
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.079
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -682,6 +697,7 @@ families:
   downloads_30d: 12998431
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.087
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -741,6 +757,7 @@ families:
   downloads_30d: 12522007
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.109
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -770,6 +787,7 @@ families:
   downloads_30d: 11277023
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.137
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -800,6 +818,7 @@ families:
   downloads_30d: 10418958
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.118
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -830,6 +849,7 @@ families:
   downloads_30d: 10219958
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.596
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -861,6 +881,7 @@ families:
   downloads_30d: 9625010
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.56
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -890,6 +911,7 @@ families:
   downloads_30d: 9327382
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.278
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -948,6 +970,7 @@ families:
   downloads_30d: 9035436
   selected_because: top 15 in area text
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 20.915
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -1039,6 +1062,7 @@ families:
   downloads_30d: 8256392
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.428
   confidence: low
   reviewed_by: claude-draft (owner review pending)
@@ -1072,6 +1096,7 @@ families:
   downloads_30d: 7641696
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.078
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1104,6 +1129,7 @@ families:
   downloads_30d: 7599521
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.782
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1159,6 +1185,7 @@ families:
   downloads_30d: 7372631
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.048
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1219,6 +1246,7 @@ families:
   downloads_30d: 6457095
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.001
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1248,6 +1276,7 @@ families:
   downloads_30d: 6446178
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.568
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1285,6 +1314,7 @@ families:
   downloads_30d: 6334935
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.6
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1314,6 +1344,7 @@ families:
   downloads_30d: 6146219
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.073
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1366,6 +1397,9 @@ families:
     llama3.1: 4
   downloads_30d: 6087782
   selected_because: top 15 in area text
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.03
   confidence: high
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -1395,6 +1429,7 @@ families:
   downloads_30d: 5661181
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.151
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1508,6 +1543,7 @@ families:
   downloads_30d: 5224878
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.125
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -1537,6 +1573,7 @@ families:
   downloads_30d: 5185003
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.305
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1567,6 +1604,7 @@ families:
   downloads_30d: 5151669
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.809
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1599,6 +1637,7 @@ families:
   downloads_30d: 5138591
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.906
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1628,6 +1667,7 @@ families:
   downloads_30d: 5136881
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 3.336
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -1699,6 +1739,7 @@ families:
   downloads_30d: 4948122
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.613
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1732,6 +1773,7 @@ families:
   downloads_30d: 4715563
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.567
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -1793,6 +1835,7 @@ families:
   downloads_30d: 4619258
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.135
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1822,6 +1865,7 @@ families:
   downloads_30d: 4576096
   selected_because: top 15 in area speech
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.242
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -1870,6 +1914,7 @@ families:
   downloads_30d: 4126068
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.268
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -1928,6 +1973,7 @@ families:
   downloads_30d: 4107606
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.236
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -1988,6 +2034,9 @@ families:
     other: 1
   downloads_30d: 3462577
   selected_because: top 15 in area image_generation
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 7.115
   confidence: high
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -2020,6 +2069,9 @@ families:
     other: 1
   downloads_30d: 3327382
   selected_because: top 15 in area image_generation
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 7.115
   confidence: high
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -2051,6 +2103,7 @@ families:
   downloads_30d: 3076316
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.375
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2123,6 +2176,9 @@ families:
     apache-2.0: 1
   downloads_30d: 2830973
   selected_because: top 15 in area image_generation
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 6.155
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -2154,6 +2210,7 @@ families:
   downloads_30d: 2754953
   selected_because: top 15 in area text
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.014
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2184,6 +2241,7 @@ families:
   downloads_30d: 2664557
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.554
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2213,6 +2271,7 @@ families:
   downloads_30d: 2593873
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.022
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2243,6 +2302,7 @@ families:
   downloads_30d: 2506580
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.428
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2273,6 +2333,7 @@ families:
   downloads_30d: 2444749
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.325
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2302,6 +2363,7 @@ families:
   downloads_30d: 2034569
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.003
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2331,6 +2393,7 @@ families:
   downloads_30d: 2012970
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.872
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2363,6 +2426,7 @@ families:
   downloads_30d: 1821264
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.203
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2392,6 +2456,7 @@ families:
   downloads_30d: 1788479
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.064
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2421,6 +2486,7 @@ families:
   downloads_30d: 1775074
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.012
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2462,6 +2528,7 @@ families:
   downloads_30d: 1654268
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.86
   confidence: medium
   reviewed_by: owner (asterisk treatment approved 2026-12-01)
@@ -2493,6 +2560,7 @@ families:
   downloads_30d: 1547278
   selected_because: top 15 in area classic_vision
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.155
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2624,6 +2692,7 @@ families:
   downloads_30d: 1407651
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.86
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -2657,6 +2726,7 @@ families:
   downloads_30d: 1380718
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.567
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -2717,6 +2787,7 @@ families:
   downloads_30d: 5064275
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.033
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2747,6 +2818,7 @@ families:
   downloads_30d: 4932490
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.278
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2804,6 +2876,7 @@ families:
   downloads_30d: 4255217
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.543
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2835,6 +2908,7 @@ families:
   downloads_30d: 4100669
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.596
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -2895,6 +2969,7 @@ families:
   downloads_30d: 3702240
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.627
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3012,6 +3087,7 @@ families:
   downloads_30d: 2695623
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.135
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3042,6 +3118,7 @@ families:
   downloads_30d: 2599595
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.114
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3074,6 +3151,7 @@ families:
   downloads_30d: 2469276
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.324
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3103,6 +3181,7 @@ families:
   downloads_30d: 2447904
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.131
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3137,6 +3216,7 @@ families:
   downloads_30d: 2355905
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.315
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3166,6 +3246,7 @@ families:
   downloads_30d: 2343871
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.927
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3201,6 +3282,7 @@ families:
   downloads_30d: 2202913
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.6
   confidence: high
   reviewed_by: owner (asterisk treatment approved 2026-12-01)
@@ -3230,6 +3312,7 @@ families:
   downloads_30d: 2166372
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.109
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3258,6 +3341,9 @@ families:
     apache-2.0: 1
   downloads_30d: 2130761
   selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 4.43
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -3287,6 +3373,7 @@ families:
   downloads_30d: 2121138
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.024
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3317,6 +3404,7 @@ families:
   downloads_30d: 2089613
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.033
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3345,6 +3433,7 @@ families:
   downloads_30d: 2070609
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.335
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -3407,6 +3496,9 @@ families:
     apache-2.0: 3
   downloads_30d: 1951121
   selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 7.242
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -3462,6 +3554,7 @@ families:
   downloads_30d: 1835823
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.434
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3491,6 +3584,7 @@ families:
   downloads_30d: 1815122
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 3.336
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -3521,6 +3615,7 @@ families:
   downloads_30d: 1780387
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.56
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3562,6 +3657,7 @@ families:
   downloads_30d: 1755140
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.303
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -3589,6 +3685,7 @@ families:
   downloads_30d: 1724473
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.111
   confidence: low
   reviewed_by: claude-draft (owner review pending)
@@ -3618,6 +3715,7 @@ families:
   downloads_30d: 1706669
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.023
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3654,6 +3752,7 @@ families:
   downloads_30d: 1701904
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 3.974
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3686,6 +3785,7 @@ families:
   downloads_30d: 1651192
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.109
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3715,6 +3815,7 @@ families:
   downloads_30d: 1636073
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.017
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3744,6 +3845,7 @@ families:
   downloads_30d: 1589528
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.094
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3801,6 +3903,7 @@ families:
   downloads_30d: 1514234
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.209
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -3884,6 +3987,7 @@ families:
   downloads_30d: 1492708
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.038
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3940,6 +4044,7 @@ families:
   downloads_30d: 1466487
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.026
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -3972,6 +4077,7 @@ families:
   downloads_30d: 1454932
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.777
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4001,6 +4107,7 @@ families:
   downloads_30d: 1453935
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.086
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4031,6 +4138,7 @@ families:
   downloads_30d: 1451293
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.109
   confidence: low
   reviewed_by: claude-draft (owner review pending)
@@ -4060,6 +4168,7 @@ families:
   downloads_30d: 1413009
   selected_because: top overall
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 684.49
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4089,6 +4198,7 @@ families:
   downloads_30d: 1382871
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.109
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4117,6 +4227,9 @@ families:
     apache-2.0: 1
   downloads_30d: 1382445
   selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.038
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
@@ -4145,6 +4258,7 @@ families:
   downloads_30d: 1365581
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.233
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4175,6 +4289,7 @@ families:
   downloads_30d: 1357232
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.025
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4247,6 +4362,7 @@ families:
   downloads_30d: 1336372
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.614
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4276,6 +4392,7 @@ families:
   downloads_30d: 1325660
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.088
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4305,6 +4422,7 @@ families:
   downloads_30d: 1323932
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.15
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4398,6 +4516,7 @@ families:
   downloads_30d: 1254917
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.559
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4428,6 +4547,7 @@ families:
   downloads_30d: 1239408
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.812
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4457,6 +4577,7 @@ families:
   downloads_30d: 1860
   selected_because: 'explicit include: 144M thinking model, router candidate (owner)'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.144
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4486,6 +4607,7 @@ families:
   downloads_30d: 8105
   selected_because: 'explicit include: native ternary'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.85
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4515,6 +4637,7 @@ families:
   downloads_30d: 134739
   selected_because: 'explicit include: small/edge text'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 3.075
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4544,6 +4667,7 @@ families:
   downloads_30d: 197195
   selected_because: 'explicit include: small VLM'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.507
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4567,7 +4691,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
+  use_case_notes: &id014
     internal_tool: Commercial use only while annual revenue is below US$10M ("Threshold" shall mean annual revenue
       of 10 million United States dollars ($10,000,000) or more).
   gated_access: false
@@ -4579,6 +4703,7 @@ families:
   downloads_30d: 17922
   selected_because: 'explicit include: edge text, bespoke license'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.17
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4619,6 +4744,7 @@ families:
   downloads_30d: 259391
   selected_because: 'explicit include: edge multimodal'
   edge_member: false
+  fits_16gb_member: true
   min_params_b: 7.85
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4648,6 +4774,7 @@ families:
   downloads_30d: 26414
   selected_because: 'explicit include: small text'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.534
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4686,6 +4813,7 @@ families:
   downloads_30d: 511122
   selected_because: 'explicit include: modified MIT'
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 1026.408
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4716,6 +4844,7 @@ families:
   downloads_30d: 152031
   selected_because: 'explicit include: open frontier'
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 358.338
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4745,6 +4874,7 @@ families:
   downloads_30d: 254439
   selected_because: 'explicit include: mid-size text'
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 24.011
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4777,6 +4907,7 @@ families:
   downloads_30d: 1033
   selected_because: 'explicit include: non-commercial example'
   edge_member: false
+  fits_16gb_member: true
   min_params_b: 8.028
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4810,6 +4941,7 @@ families:
   downloads_30d: 725157
   selected_because: 'explicit include: non-commercial image gen'
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 11.901
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4839,6 +4971,7 @@ families:
   downloads_30d: 720888
   selected_because: 'explicit include: permissive image gen'
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 11.891
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4883,6 +5016,7 @@ families:
   downloads_30d: 58571
   selected_because: 'explicit include: community license with revenue cap'
   edge_member: false
+  fits_16gb_member: true
   min_params_b: 8.146
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4911,6 +5045,7 @@ families:
   downloads_30d: 880909
   selected_because: 'explicit include: permissive image gen'
   edge_member: false
+  fits_16gb_member: false
   min_params_b: 20.43
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -4941,6 +5076,7 @@ families:
   downloads_30d: 71069
   selected_because: 'explicit include: edge ASR'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.062
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -4975,6 +5111,7 @@ families:
   downloads_30d: 436678
   selected_because: 'explicit include: non-commercial reranker example'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.278
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5003,6 +5140,7 @@ families:
   downloads_30d: 58357
   selected_because: 'explicit include: reranker'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.544
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5032,6 +5170,7 @@ families:
   downloads_30d: 816673
   selected_because: 'explicit include: embeddings'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.149
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5061,6 +5200,7 @@ families:
   downloads_30d: 23512
   selected_because: 'explicit include: segmentation'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.224
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5126,6 +5266,7 @@ families:
   downloads_30d: 187963
   selected_because: 'explicit include: permissive detection'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.043
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5155,6 +5296,7 @@ families:
   downloads_30d: 281325
   selected_because: 'explicit include: small vision foundation model'
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.777
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5478,6 +5620,7 @@ families:
   downloads_30d: 158921445
   selected_because: most downloaded embedding model (the fetcher grouped it under its base model nreimers/MiniLM-L6-H384-uncased)
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.023
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5507,6 +5650,7 @@ families:
   downloads_30d: 52441642
   selected_because: top 15 in area retrieval
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.023
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5538,6 +5682,7 @@ families:
   downloads_30d: 1169500
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.938
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5570,6 +5715,7 @@ families:
   downloads_30d: 1032906
   selected_because: top 15 in area vision_language
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.903
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5607,6 +5753,7 @@ families:
   downloads_30d: 901653
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.86
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5639,6 +5786,7 @@ families:
   downloads_30d: 767124
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.567
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5675,6 +5823,7 @@ families:
   downloads_30d: 600170
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.567
   confidence: medium
   reviewed_by: owner (asterisk treatment approved 2026-12-01)
@@ -5720,6 +5869,7 @@ families:
   downloads_30d: 478174
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.567
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5757,6 +5907,7 @@ families:
   downloads_30d: 423000
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.86
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5800,6 +5951,7 @@ families:
   downloads_30d: 348536
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.866
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5829,6 +5981,7 @@ families:
   downloads_30d: 273541
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.251
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5858,6 +6011,7 @@ families:
   downloads_30d: 233168
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.256
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -5890,6 +6044,7 @@ families:
   downloads_30d: 214611
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.567
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5933,6 +6088,7 @@ families:
   downloads_30d: 198367
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.517
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5970,6 +6126,7 @@ families:
   downloads_30d: 198263
   selected_because: top 15 in area image_generation
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.86
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -5999,6 +6156,7 @@ families:
   downloads_30d: 2498064
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.019
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6029,6 +6187,7 @@ families:
   downloads_30d: 1305691
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.221
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6058,6 +6217,7 @@ families:
   downloads_30d: 1190977
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.744
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6087,6 +6247,7 @@ families:
   downloads_30d: 1130524
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.137
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6117,6 +6278,7 @@ families:
   downloads_30d: 1122180
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.029
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6146,6 +6308,7 @@ families:
   downloads_30d: 1115531
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.29
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6178,6 +6341,7 @@ families:
   downloads_30d: 1097963
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.638
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6207,6 +6371,7 @@ families:
   downloads_30d: 1034018
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.033
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6236,6 +6401,7 @@ families:
   downloads_30d: 1016007
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.471
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6268,6 +6434,7 @@ families:
   downloads_30d: 990952
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.979
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6298,6 +6465,7 @@ families:
   downloads_30d: 989274
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.406
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6327,6 +6495,7 @@ families:
   downloads_30d: 954452
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.077
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6356,6 +6525,7 @@ families:
   downloads_30d: 923042
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 1.1
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6385,6 +6555,7 @@ families:
   downloads_30d: 920196
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.317
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6414,6 +6585,7 @@ families:
   downloads_30d: 889590
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.086
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6444,6 +6616,7 @@ families:
   downloads_30d: 869997
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.58
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6474,39 +6647,53 @@ families:
   downloads_30d: 835085
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.086
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
 - family: bigscience/bloomz
   area: text
-  license_id: LicenseRef-text-pending
-  license_name: Bespoke license, text not yet fetched
-  license_url: https://huggingface.co/docs/hub/repositories-licenses
-  tier: E
+  license_id: LicenseRef-bigscience-bloom-rail-1.0
+  license_name: BigScience RAIL License v1.0 (BLOOM)
+  license_url: https://huggingface.co/bigscience/bloom-560m/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: aup
+    clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot
+      use the Model and the Derivatives of the Model for the specified restricted uses.
+  - type: aup
+    clause: Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by
+      You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the Model or
+      Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model
+      or Derivatives of the Model are subject to paragraph 5.
   use_cases:
-    internal_tool: unclear
-    saas: unclear
-    on_device: unclear
-    finetune_redistribute: unclear
-    api_resale: unclear
-  open_question: The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch
-    the text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: &id015
+    saas: Users of the service must be bound by the Attachment A use restrictions (paragraph 5).
+    finetune_redistribute: Derivatives must carry the use-based restrictions.
+  treatment_note: '* RAIL use restrictions are treated as tier B (acceptable-use condition): commercial use is allowed,
+    but the restrictions must be passed on to every downstream user.'
   gated_access: false
   repos_checked:
   - bigscience/bloomz-560m
-  source_url: https://huggingface.co/bigscience/bloomz-560m
-  notes: BigScience BLOOM RAIL 1.0 (HF tag bigscience-bloom-rail-1.0); text queued for the next fetch. Expected
-    B* (use-based restrictions).
+  source_url: https://huggingface.co/bigscience/bloom-560m/blob/main/LICENSE
+  notes: BigScience RAIL License v1.0 (HF tag bigscience-bloom-rail-1.0); text taken from the bloom-560m repo LICENSE
+    (same license family).
   hf_license_tags:
     bigscience-bloom-rail-1.0: 1
   downloads_30d: 819367
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.559
-  confidence: low
+  confidence: high
   reviewed_by: claude-draft (owner review pending)
-  last_checked: '2026-11-30'
+  last_checked: '2026-12-01'
 - family: google/siglip-so400m-patch14-384
   area: vision
   license_id: Apache-2.0
@@ -6532,6 +6719,7 @@ families:
   downloads_30d: 804817
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.878
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6560,7 +6748,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
+  use_case_notes: &id013
     saas: Not allowed for any organisation offering a product that competes with Datalab's.
   treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding,
     and never for competitors of the licensor; use-based restrictions apply.'
@@ -6576,6 +6764,7 @@ families:
   downloads_30d: 800539
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.686
   confidence: high
   reviewed_by: claude-draft (owner review pending)
@@ -6606,6 +6795,7 @@ families:
   downloads_30d: 797134
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.335
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6635,6 +6825,7 @@ families:
   downloads_30d: 762603
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.024
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6663,6 +6854,7 @@ families:
   downloads_30d: 761530
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.023
   confidence: low
   reviewed_by: claude-draft (owner review pending)
@@ -6692,6 +6884,7 @@ families:
   downloads_30d: 756872
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.031
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6722,6 +6915,7 @@ families:
   downloads_30d: 752045
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.335
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6755,6 +6949,7 @@ families:
   downloads_30d: 744459
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.597
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6784,6 +6979,7 @@ families:
   downloads_30d: 736214
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.475
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6813,6 +7009,7 @@ families:
   downloads_30d: 733136
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 2.066
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6842,6 +7039,7 @@ families:
   downloads_30d: 732248
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.135
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6874,6 +7072,7 @@ families:
   downloads_30d: 723143
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.03
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6904,6 +7103,7 @@ families:
   downloads_30d: 712460
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.009
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6933,6 +7133,7 @@ families:
   downloads_30d: 705929
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.006
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
@@ -6963,10 +7164,3214 @@ families:
   downloads_30d: 700958
   selected_because: top overall
   edge_member: true
+  fits_16gb_member: true
   min_params_b: 0.823
   confidence: medium
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-11-30'
+- family: black-forest-labs/flux-3-image-klein
+  area: image_generation
+  license_id: LicenseRef-flux-kommunity-1.0
+  license_name: FLUX Kommunity License v1.0
+  license_url: https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: You may only access, use, Distribute, or create Derivatives of the FLUX Model or Derivatives for Non-Commercial
+      Purposes, except as set forth in Section 2.a.
+  - type: mau_cap
+    clause: “Qualifying User” means you, if at any time you together with your affiliates’ gross annualized revenue
+      is less than US$5,000,000.
+  - type: output_use_restriction
+    clause: use the FLUX Model, any Derivatives, or any Output or results from the FLUX Model or Derivative to improve
+      any other artificial intelligence model that performs any function similar to a FLUX Model or Derivative;
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes:
+    internal_tool: Commercial use of Outputs only for Qualifying Users (under US$5M gross annualized revenue), with
+      content filters.
+    saas: Possibly for Qualifying Users generating Outputs in production; read Section 2.a and 2.e.
+    finetune_redistribute: Non-commercial only.
+  treatment_note: '* Treated as D, not B: the license is non-commercial except that organisations under US$5M revenue
+    may run the model in production to generate Outputs for commercial use. Distributing the model or derivatives
+    commercially is not allowed.'
+  gated_access: true
+  repos_checked:
+  - black-forest-labs/flux-3-image-klein
+  - black-forest-labs/flux-3-image-klein-base
+  source_url: https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md
+  notes: HF license_name flux-kommunity-license; LICENSE.md is identical to the FLUX Kommunity License 1.0 text
+    already audited.
+  hf_license_tags:
+    other: 2
+  downloads_30d: 1202531
+  selected_because: top 15 in area image_generation
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 5.538
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: datalab-to/chandra-ocr-2
+  area: vision
+  license_id: LicenseRef-ai-pubs-openrail-m-modified
+  license_name: AI Pubs Open RAIL-M License (Modified, Datalab, v0.1)
+  license_url: https://huggingface.co/datalab-to/surya-ocr-2/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: (a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than
+      five million US Dollars ($5,000,000) in gross revenue in the prior year, except where Your Use is limited
+      to personal use or research purposes;
+  - type: mau_cap
+    clause: (b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than
+      five million US dollars ($5,000,000) in total equity or debt funding from any source, except where Your Use
+      is limited to personal use or research purposes; or
+  - type: aup
+    clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You cannot
+      use the Model or the Derivatives of the Model in violation of such restrictions.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id013
+  treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding,
+    and never for competitors of the licensor; use-based restrictions apply.'
+  gated_access: false
+  repos_checked:
+  - datalab-to/chandra-ocr-2
+  source_url: https://huggingface.co/datalab-to/chandra-ocr-2/blob/main/LICENSE
+  notes: HF tag "openrail", but the LICENSE file is the modified AI Pubs Open RAIL-M (same text as Surya).
+  hf_license_tags:
+    openrail: 1
+  downloads_30d: 1153851
+  selected_because: top 15 in area vision_language
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 5.296
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: openmoss-team/moss-image
+  area: image_generation
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - OpenMOSS-Team/MOSS-Image-SFT
+  source_url: https://huggingface.co/OpenMOSS-Team/MOSS-Image-SFT/blob/main/LICENSE
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 634007
+  selected_because: top 15 in area image_generation
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 5.082
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: remsky/kokoro-inno-clone-tuner
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - remsky/kokoro-inno-clone-tuner
+  source_url: https://huggingface.co/remsky/kokoro-inno-clone-tuner/blob/main/LICENSE
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 1658333
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.01
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: deepseek-ai/deepseek-r1-0528-qwen3
+  area: text
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - deepseek-ai/DeepSeek-R1-0528-Qwen3-8B
+  source_url: https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B/blob/main/LICENSE
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 961559
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.191
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: infomaniak-ai/vllm-translategemma
+  area: vision
+  license_id: LicenseRef-gemma
+  license_name: Gemma Terms of Use
+  license_url: https://ai.google.dev/gemma/terms
+  tier: B
+  conditions:
+  - type: aup
+    clause: 'You must not use any of the Gemma Services: for the restricted uses set forth in the Gemma Prohibited
+      Use Policy at gemma.ai/resources/prohibited_use_policy ("Prohibited Use Policy"), which is hereby incorporated
+      by reference into this Agreement; or'
+  - type: aup
+    clause: You must include the use restrictions referenced in Section 3.2 as an enforceable provision in any agreement
+      (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Gemma or Model Derivatives
+      and you must provide notice to subsequent users you Distribute to that Gemma or Model Derivatives are subject
+      to the use restrictions in Section 3.2.
+  - type: attribution
+    clause: 'All Distributions (other than through a Hosted Service) must be accompanied by a "Notice " text file
+      that contains the following notice: "Gemma is provided under and subject to the Gemma Terms of Use found at
+      gemma.ai/resources/terms".'
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id006
+  gated_access: false
+  repos_checked:
+  - Infomaniak-AI/vllm-translategemma-4b-it
+  source_url: https://huggingface.co/Infomaniak-AI/vllm-translategemma-4b-it
+  notes: Repackage of Google TranslateGemma 4B for vLLM; HF tag gemma, so the Gemma Terms of Use apply. No license
+    file in the repo root.
+  hf_license_tags:
+    gemma: 1
+  downloads_30d: 883162
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 4.971
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: qwen/qwen2.5-omni
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Qwen/Qwen2.5-Omni-7B
+  - Qwen/Qwen2.5-Omni-3B
+  - Qwen/Qwen2.5-Omni-7B-AWQ
+  - Qwen/Qwen2.5-Omni-7B-GPTQ-Int4
+  source_url: https://huggingface.co/Qwen/Qwen2.5-Omni-7B/blob/main/LICENSE
+  notes: 7B repos carry the Apache-2.0 LICENSE; the 3B model is research-only (see qwen/qwen2.5-omni@3b).
+  hf_license_tags:
+    other: 4
+  downloads_30d: 754283
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 5.537
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: microsoft/vibevoice-asr
+  area: speech
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - microsoft/VibeVoice-ASR
+  source_url: https://huggingface.co/microsoft/VibeVoice-ASR
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 734380
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.674
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/efficientnetv2-rw-m.agc-in1k
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/efficientnetv2_rw_m.agc_in1k
+  source_url: https://huggingface.co/timm/efficientnetv2_rw_m.agc_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 695267
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.054
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: mcgill-nlp/llm2vec-meta-llama-3
+  area: retrieval
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+  - McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp-supervised
+  source_url: https://huggingface.co/McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 2
+  downloads_30d: 691101
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.0
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: cl-nagoya/ruri-v3
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - cl-nagoya/ruri-v3-310m
+  - cl-nagoya/ruri-v3-30m
+  - cl-nagoya/ruri-v3-130m
+  - cl-nagoya/ruri-v3-70m
+  source_url: https://huggingface.co/cl-nagoya/ruri-v3-310m
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 4
+  downloads_30d: 684801
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.037
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: llava-hf/llava-1.5
+  area: vision
+  license_id: LicenseRef-llama2
+  license_name: Llama 2 Community License Agreement
+  license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama2/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: If, on the Llama 2 version release date, the monthly active users of the products or services made available
+      by or for Licensee, or Licensee's affiliates, is greater than 700 million monthly active users in the preceding
+      calendar month, you must request a license from Meta, which Meta may grant to you in its sole discretion,
+      and you are not authorized to exercise any of the rights under this Agreement unless or until Meta otherwise
+      expressly grants you such rights.
+  - type: aup
+    clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade compliance
+      laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available at https://ai.meta.com/llama/use-policy),
+      which is hereby incorporated by reference into this Agreement.
+  - type: output_use_restriction
+    clause: You will not use the Llama Materials or any output or results of the Llama Materials to improve any
+      other large language model (excluding Llama 2 or derivative works thereof).
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes:
+    internal_tool: Allowed under the AUP and the 700M MAU threshold; outputs may not be used to improve other LLMs.
+    finetune_redistribute: Fine-tunes of Llama 2 are allowed; ship the license and the Notice text.
+  gated_access: false
+  repos_checked:
+  - llava-hf/llava-1.5-7b-hf
+  source_url: https://huggingface.co/llava-hf/llava-1.5-7b-hf
+  notes: No license file; the card License section says the Llama 2 base is under the LLAMA 2 Community License,
+    and the HF tag is llama2.
+  hf_license_tags:
+    llama2: 1
+  downloads_30d: 684160
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 7.063
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: google/siglip2-so400m-patch14-384
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - google/siglip2-so400m-patch14-384
+  source_url: https://huggingface.co/google/siglip2-so400m-patch14-384
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 681671
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.136
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: adamcodd/vit
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - AdamCodd/vit-base-nsfw-detector
+  source_url: https://huggingface.co/AdamCodd/vit-base-nsfw-detector
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 676835
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.086
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: redis/langcache-embed-v1
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: No license stated anywhere; ask the authors.
+  gated_access: false
+  repos_checked:
+  - redis/langcache-embed-v1
+  source_url: https://huggingface.co/redis/langcache-embed-v1
+  notes: 'Card contains "License: Unknown" (commented out).'
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 675057
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.149
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: qwen/qwen2
+  area: text
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Qwen/Qwen2-7B-Instruct
+  - Qwen/Qwen2-7B
+  - Qwen/Qwen2-0.5B-Instruct
+  source_url: https://huggingface.co/Qwen/Qwen2-7B-Instruct/blob/main/LICENSE
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 673705
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.494
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: neuml/pubmedbert
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - NeuML/pubmedbert-base-embeddings
+  - NeuML/pubmedbert-base-embeddings-matryoshka
+  source_url: https://huggingface.co/NeuML/pubmedbert-base-embeddings
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 667142
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.109
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: gradium/phonon
+  area: speech
+  license_id: CC-BY-NC-4.0
+  license_name: Creative Commons Attribution-NonCommercial 4.0 International
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+      and
+  - type: attribution
+    clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes: *id005
+  gated_access: true
+  repos_checked:
+  - gradium/phonon-31m-en
+  - gradium/phonon-40m-de
+  - gradium/phonon-40m-fr
+  - gradium/phonon-40m-multilingual
+  source_url: https://huggingface.co/gradium/phonon-31m-en/blob/main/LICENSE
+  notes: Six of seven repos are tagged CC-BY-NC-4.0; only phonon-31m-en is Apache-2.0 (see gradium/phonon@31m-en).
+  hf_license_tags:
+    apache-2.0: 1
+    cc-by-nc-4.0: 6
+  downloads_30d: 665883
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.041
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: vovanphuc/sup-simcse-vietnamese-phobert
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: No license tag, file or card statement.
+  gated_access: false
+  repos_checked:
+  - VoVanPhuc/sup-SimCSE-VietNamese-phobert-base
+  source_url: https://huggingface.co/VoVanPhuc/sup-SimCSE-VietNamese-phobert-base
+  notes: No license tag, file or card statement in the repos checked.
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 660683
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.136
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: minimaxai/minimax-music3
+  area: speech
+  license_id: LicenseRef-minimax-music3-community
+  license_name: MiniMax-Music3 Community License
+  license_url: https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: You shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io with
+      the subject line “MiniMax-Music3 licensing - authorization request”, if the aggregate yearly revenue generated
+      from such products and services provided by you and/or any of your affiliates exceeds 20 million US dollars
+      (or equivalent in other currencies).
+  - type: naming_restriction
+    clause: You shall prominently display “MiniMax-Music3” on the user interface of commercial product or service
+      that uses the Software.
+  - type: aup
+    clause: Your use of the Software must comply with applicable laws and regulations (including trade-compliance
+      laws and regulations) and must comply with the Acceptable Use Policy in Exhibit A.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes:
+    saas: Hosted services that generate outputs must keep safeguards against infringing or AUP-violating use (section
+      4); "MiniMax-Music3" shown in the UI.
+    api_resale: Same as SaaS; above US$20M yearly revenue needs written authorization.
+  gated_access: false
+  repos_checked:
+  - MiniMaxAI/MiniMax-Music3
+  source_url: https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE
+  notes: No HF license tag; the repo LICENSE is the MiniMax-Music3 Community License.
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 659215
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.432
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: liquidai/lfm3-omni
+  area: speech
+  license_id: LicenseRef-lfm-open-1.0
+  license_name: LFM Open License v1.0 (Liquid AI)
+  license_url: https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: (a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal
+      Entity not exceeding the Threshold. (b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity
+      that exceeds the Threshold is not licensed under this Agreement.
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id014
+  gated_access: false
+  repos_checked:
+  - LiquidAI/LFM3-Omni-2B
+  source_url: https://huggingface.co/LiquidAI/LFM3-Omni-2B/blob/main/LICENSE
+  hf_license_tags:
+    other: 1
+  downloads_30d: 658233
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.167
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/efficientnet-b0.ra-in1k
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/efficientnet_b0.ra_in1k
+  source_url: https://huggingface.co/timm/efficientnet_b0.ra_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 656977
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.005
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: sentence-transformers/all-distilroberta-v1
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - sentence-transformers/all-distilroberta-v1
+  source_url: https://huggingface.co/sentence-transformers/all-distilroberta-v1
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 641073
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.082
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: idea-research/grounding-dino-tiny
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - IDEA-Research/grounding-dino-tiny
+  source_url: https://huggingface.co/IDEA-Research/grounding-dino-tiny
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 637169
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.172
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: shibing624/text2vec
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - shibing624/text2vec-base-chinese
+  - shibing624/text2vec-base-chinese-paraphrase
+  - shibing624/text2vec-base-multilingual
+  source_url: https://huggingface.co/shibing624/text2vec-base-chinese
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 3
+  downloads_30d: 635593
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.102
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: mixedbread-ai/deepset-mxbai-embed-de-large-v1
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - mixedbread-ai/deepset-mxbai-embed-de-large-v1
+  source_url: https://huggingface.co/mixedbread-ai/deepset-mxbai-embed-de-large-v1/blob/main/LICENSE
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 632733
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.487
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: rinna/japanese-gpt-neox-small
+  area: text
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - rinna/japanese-gpt-neox-small
+  source_url: https://huggingface.co/rinna/japanese-gpt-neox-small
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 631171
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.204
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: conservationxlabs/miewid-msv3
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: No license tag, file or card statement.
+  gated_access: false
+  repos_checked:
+  - conservationxlabs/miewid-msv3
+  source_url: https://huggingface.co/conservationxlabs/miewid-msv3
+  notes: No license tag, file or card statement in the repos checked.
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 621071
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.051
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/edgenext-small.usi-in1k
+  area: vision
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/edgenext_small.usi_in1k
+  source_url: https://huggingface.co/timm/edgenext_small.usi_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 612396
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.006
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: jinaai/jina-embeddings-v2
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - jinaai/jina-embeddings-v2-base-en
+  - jinaai/jina-embeddings-v2-base-de
+  - jinaai/jina-embeddings-v2-base-code
+  - jinaai/jina-embeddings-v2-base-zh
+  source_url: https://huggingface.co/jinaai/jina-embeddings-v2-base-en
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 5
+  downloads_30d: 609340
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.137
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: baidu/unlimited-ocr-2
+  area: vision
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - baidu/Unlimited-OCR-2
+  source_url: https://huggingface.co/baidu/Unlimited-OCR-2
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 608806
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 3.344
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: tencent/hunyuanocr
+  area: vision
+  license_id: LicenseRef-tencent-hunyuan-ocr-community
+  license_name: Tencent Hunyuan Community License Agreement (HunyuanOCR, 2025-11-25)
+  license_url: https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: region_exclusion
+    clause: “Territory” shall mean the worldwide territory, excluding the territory of the European Union, United
+      Kingdom and South Korea.
+  - type: mau_cap
+    clause: If, on the Tencent Hunyuan version release date, the monthly active users of all products or services
+      made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar
+      month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and
+      You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise
+      expressly grants You such rights.
+  - type: output_use_restriction
+    clause: You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to
+      improve any other AI model (other than Tencent Hunyuan or Model Derivatives thereof).
+  - type: aup
+    clause: Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including trade
+      compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works, which
+      is hereby incorporated by reference into this Agreement.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes:
+    internal_tool: Only outside the EU, UK and South Korea.
+    finetune_redistribute: Distribution only within the Territory, with the section 5(a)/(b) use restrictions passed
+      on.
+  treatment_note: '* Tier B, but note the territory exclusion: unlike the HunyuanDiT version, this license grants
+    no rights in the EU, the UK or South Korea.'
+  gated_access: false
+  repos_checked:
+  - tencent/HunyuanOCR
+  source_url: https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE
+  notes: This Tencent Hunyuan license version excludes the EU, the UK and South Korea (HunyuanDiT's does not).
+  hf_license_tags:
+    other: 1
+  downloads_30d: 603222
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.12
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: sentence-transformers/all-roberta-large-v1
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - sentence-transformers/all-roberta-large-v1
+  source_url: https://huggingface.co/sentence-transformers/all-roberta-large-v1
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 602875
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.355
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: sentence-transformers/nli-mpnet
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - sentence-transformers/nli-mpnet-base-v2
+  source_url: https://huggingface.co/sentence-transformers/nli-mpnet-base-v2
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 602207
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.109
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/resnet34.a1-in1k
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/resnet34.a1_in1k
+  source_url: https://huggingface.co/timm/resnet34.a1_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 585968
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.022
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: distil-whisper/distil-large-v3
+  area: speech
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - distil-whisper/distil-large-v3
+  source_url: https://huggingface.co/distil-whisper/distil-large-v3
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 581231
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.756
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: laion/clip-vit-h-14-laion2b-s32b-b79k
+  area: vision
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - laion/CLIP-ViT-H-14-laion2B-s32B-b79K
+  source_url: https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 577951
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.986
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: eustlb/higgs-audio-v2-tokenizer
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: Fetch the license of the official bosonai/higgs-audio-v2-tokenizer repo.
+  gated_access: false
+  repos_checked:
+  - eustlb/higgs-audio-v2-tokenizer
+  source_url: https://huggingface.co/eustlb/higgs-audio-v2-tokenizer
+  notes: Mirror of bosonai/higgs-audio-v2-tokenizer with no license tag or file; the official repo governs and was
+    not fetched.
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 570291
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.201
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: qwen/qwen3-vl-embedding
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Qwen/Qwen3-VL-Embedding-2B
+  - Qwen/Qwen3-VL-Embedding-8B
+  source_url: https://huggingface.co/Qwen/Qwen3-VL-Embedding-2B
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 568258
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.128
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: ibm-granite/granite-docling
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - ibm-granite/granite-docling-258M
+  source_url: https://huggingface.co/ibm-granite/granite-docling-258M
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 559275
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.258
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: ibm-granite/granite-4.1
+  area: text
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - ibm-granite/granite-4.1-3b
+  source_url: https://huggingface.co/ibm-granite/granite-4.1-3b
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 550838
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 3.403
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: jinaai/jina-embeddings-v5-omni-small
+  area: retrieval
+  license_id: CC-BY-NC-4.0
+  license_name: Creative Commons Attribution-NonCommercial 4.0 International
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+      and
+  - type: attribution
+    clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes: *id005
+  gated_access: false
+  repos_checked:
+  - jinaai/jina-embeddings-v5-omni-small
+  source_url: https://huggingface.co/jinaai/jina-embeddings-v5-omni-small
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 542738
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.626
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: sentence-transformers/msmarco-bert
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: No license tag, file or card statement.
+  gated_access: false
+  repos_checked:
+  - sentence-transformers/msmarco-bert-base-dot-v5
+  source_url: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5
+  notes: No license tag, file or card statement in the repos checked.
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 541599
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.109
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: cointegrated/rubert-tiny2
+  area: retrieval
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - cointegrated/rubert-tiny2
+  source_url: https://huggingface.co/cointegrated/rubert-tiny2
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 532985
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.029
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: sentence-transformers/msmarco-distilbert
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - sentence-transformers/msmarco-distilbert-base-tas-b
+  - sentence-transformers/msmarco-distilbert-base-v4
+  source_url: https://huggingface.co/sentence-transformers/msmarco-distilbert-base-tas-b
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 2
+  downloads_30d: 532212
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.066
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: meta-llama/meta-llama-3
+  area: text
+  license_id: LicenseRef-llama3
+  license_name: Meta Llama 3 Community License Agreement
+  license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama3/LICENSE
+  tier: B
+  conditions:
+  - type: naming_restriction
+    clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+      or service that uses any of them, including another AI model, you shall (A) provide a copy of this Agreement
+      with any such Llama Materials; and (B) prominently display “Built with Meta Llama 3” on a related website,
+      user interface, blogpost, about page, or product documentation. If you use the Llama Materials to create,
+      train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also
+      include “Llama 3” at the beginning of any such AI model name.
+  - type: mau_cap
+    clause: If, on the Meta Llama 3 version release date, the monthly active users of the products or services made
+      available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users in
+      the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its sole
+      discretion, and you are not authorized to exercise any of the rights under this Agreement unless or until
+      Meta otherwise expressly grants you such rights.
+  - type: aup
+    clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade compliance
+      laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available at https://llama.meta.com/llama3/use-policy),
+      which is hereby incorporated by reference into this Agreement.
+  - type: output_use_restriction
+    clause: You will not use the Llama Materials or any output or results of the Llama Materials to improve any
+      other large language model (excluding Meta Llama 3 or derivative works thereof).
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: &id016
+    saas: A product that uses the model must display "Built with Meta Llama 3".
+    finetune_redistribute: The fine-tune's name must start with "Llama 3".
+  gated_access: true
+  repos_checked:
+  - meta-llama/Meta-Llama-3-8B-Instruct
+  source_url: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/blob/main/LICENSE
+  hf_license_tags:
+    llama3: 1
+  downloads_30d: 530717
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.03
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: alibaba-nlp/gte
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Alibaba-NLP/gte-base-en-v1.5
+  source_url: https://huggingface.co/Alibaba-NLP/gte-base-en-v1.5
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 525477
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.137
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: paddlepaddle/pp-doclayoutv3-safetensors
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - PaddlePaddle/PP-DocLayoutV3_safetensors
+  source_url: https://huggingface.co/PaddlePaddle/PP-DocLayoutV3_safetensors
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 510336
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.033
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: microsoft/phi-3-mini
+  area: text
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - microsoft/Phi-3-mini-4k-instruct
+  - microsoft/Phi-3-mini-128k-instruct
+  source_url: https://huggingface.co/microsoft/Phi-3-mini-4k-instruct/blob/main/LICENSE
+  hf_license_tags:
+    mit: 2
+  downloads_30d: 509504
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 3.821
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/convnext-tiny.in12k-ft-in1k
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/convnext_tiny.in12k_ft_in1k
+  source_url: https://huggingface.co/timm/convnext_tiny.in12k_ft_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 508630
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.029
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: mesolitica/llama2-embedding
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: No license tag, file or card statement.
+  gated_access: false
+  repos_checked:
+  - mesolitica/llama2-embedding-1b-8k
+  - mesolitica/llama2-embedding-2b-8k-contrastive
+  source_url: https://huggingface.co/mesolitica/llama2-embedding-1b-8k
+  notes: No license tag, file or card statement in the repos checked.
+  hf_license_tags:
+    (none): 2
+  downloads_30d: 507400
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.947
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: liquidai/lfm2.5-audio
+  area: speech
+  license_id: LicenseRef-lfm-open-1.0
+  license_name: LFM Open License v1.0 (Liquid AI)
+  license_url: https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: (a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal
+      Entity not exceeding the Threshold. (b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity
+      that exceeds the Threshold is not licensed under this Agreement.
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id014
+  gated_access: false
+  repos_checked:
+  - LiquidAI/LFM2.5-Audio-1.5B
+  - LiquidAI/LFM2.5-Audio-1.5B-JP
+  source_url: https://huggingface.co/LiquidAI/LFM2.5-Audio-1.5B/blob/main/LICENSE
+  hf_license_tags:
+    other: 2
+  downloads_30d: 504685
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.47
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/wide-resnet50-2.racm-in1k
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/wide_resnet50_2.racm_in1k
+  source_url: https://huggingface.co/timm/wide_resnet50_2.racm_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 487108
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.069
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: openai/whisper-medium
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - openai/whisper-medium
+  source_url: https://huggingface.co/openai/whisper-medium
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 485696
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.764
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: google/medgemma
+  area: vision
+  license_id: LicenseRef-text-pending
+  license_name: Bespoke license, text not yet fetched
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch
+    the text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
+  gated_access: true
+  repos_checked:
+  - google/medgemma-4b-it
+  source_url: https://huggingface.co/google/medgemma-4b-it
+  notes: HF license_name health-ai-developer-foundations; terms at https://developers.google.com/health-ai-developer-foundations/terms
+    (queued for the next fetch). Expected tier B (use restrictions incl. clinical use).
+  hf_license_tags:
+    other: 1
+  downloads_30d: 470075
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 4.3
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: nlpai-lab/kure-v1
+  area: retrieval
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - nlpai-lab/KURE-v1
+  source_url: https://huggingface.co/nlpai-lab/KURE-v1
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 468335
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.568
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: sarahai/uzbek-stt-3
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - sarahai/uzbek-stt-3
+  source_url: https://huggingface.co/sarahai/uzbek-stt-3
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 465744
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.315
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: facebook/sam-vit
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - facebook/sam-vit-base
+  source_url: https://huggingface.co/facebook/sam-vit-base
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 464691
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.094
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: deepvk/user-bge-m3
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - deepvk/USER-bge-m3
+  source_url: https://huggingface.co/deepvk/USER-bge-m3
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 464290
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.359
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: pfnet/plamo-embedding
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - pfnet/plamo-embedding-1b
+  source_url: https://huggingface.co/pfnet/plamo-embedding-1b/blob/main/LICENSE.txt
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 456469
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.051
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: lightonai/lightonocr-2
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - lightonai/LightOnOCR-2-1B
+  source_url: https://huggingface.co/lightonai/LightOnOCR-2-1B
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 456468
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.006
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: microsoft/trocr
+  area: vision
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: Is the MIT tag on trocr-base-str meant for the whole family? Expected A.
+  gated_access: false
+  repos_checked:
+  - microsoft/trocr-base-printed
+  - microsoft/trocr-base-handwritten
+  - microsoft/trocr-base-stage1
+  - microsoft/trocr-base-str
+  source_url: https://huggingface.co/microsoft/trocr-base-printed
+  notes: Only trocr-base-str is tagged MIT; trocr-base-printed, -handwritten and -stage1 have no tag, file or card
+    statement.
+  hf_license_tags:
+    (none): 3
+    mit: 1
+  downloads_30d: 455199
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.333
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: snowflake/snowflake-arctic-embed-xs
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Snowflake/snowflake-arctic-embed-xs
+  source_url: https://huggingface.co/Snowflake/snowflake-arctic-embed-xs
+  notes: No HF tag or file; the card License section says "Arctic is licensed under the Apache-2" and "The released
+    models can be used for commercial purposes free of charge."
+  hf_license_tags:
+    (none): 1
+  downloads_30d: 444569
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.023
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: erwanf/gpt2-mini
+  area: text
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - erwanf/gpt2-mini
+  source_url: https://huggingface.co/erwanf/gpt2-mini
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 444075
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.039
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: marqo/marqo-fashionsiglip
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Marqo/marqo-fashionSigLIP
+  source_url: https://huggingface.co/Marqo/marqo-fashionSigLIP
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 442993
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.203
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: google/siglip2-so400m-patch16-256
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - google/siglip2-so400m-patch16-256
+  source_url: https://huggingface.co/google/siglip2-so400m-patch16-256
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 442928
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.136
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: alibaba-nlp/gte-multilingual-reranker
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Alibaba-NLP/gte-multilingual-reranker-base
+  source_url: https://huggingface.co/Alibaba-NLP/gte-multilingual-reranker-base
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 440473
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.306
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: nvidia/nemotron-labs-diffusion
+  area: text
+  license_id: LicenseRef-nvidia-nemotron-open-model
+  license_name: NVIDIA Nemotron Open Model License
+  license_url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+  tier: A
+  conditions:
+  - type: attribution
+    clause: 'If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that
+      You distribute must include a readable copy of the following attribution notice within a “Notice” text file
+      with such copies and the following statement: “Licensed by NVIDIA Corporation under the NVIDIA Nemotron Model
+      License.”'
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  use_case_notes: *id007
+  gated_access: false
+  repos_checked:
+  - nvidia/Nemotron-Labs-Diffusion-3B
+  - nvidia/Nemotron-Labs-Diffusion-8B
+  source_url: https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B
+  notes: HF license_name nvidia-nemotron-open-model-license; no license file in the repo root.
+  hf_license_tags:
+    other: 2
+  downloads_30d: 435481
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 3.832
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: openbmb/minicpm-ocr-1.0
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - openbmb/MiniCPM-OCR-1.0
+  source_url: https://huggingface.co/openbmb/MiniCPM-OCR-1.0
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 434890
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 1.3
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: facebook/seamless-m4t-v2-large
+  area: speech
+  license_id: CC-BY-NC-4.0
+  license_name: Creative Commons Attribution-NonCommercial 4.0 International
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+      and
+  - type: attribution
+    clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes: *id005
+  gated_access: false
+  repos_checked:
+  - facebook/seamless-m4t-v2-large
+  source_url: https://huggingface.co/facebook/seamless-m4t-v2-large
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 431638
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.309
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: bigscience/bloom
+  area: text
+  license_id: LicenseRef-bigscience-bloom-rail-1.0
+  license_name: BigScience RAIL License v1.0 (BLOOM)
+  license_url: https://huggingface.co/bigscience/bloom-560m/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: aup
+    clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot
+      use the Model and the Derivatives of the Model for the specified restricted uses.
+  - type: aup
+    clause: Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by
+      You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the Model or
+      Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model
+      or Derivatives of the Model are subject to paragraph 5.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id015
+  treatment_note: '* RAIL use restrictions are treated as tier B (acceptable-use condition): commercial use is allowed,
+    but the restrictions must be passed on to every downstream user.'
+  gated_access: false
+  repos_checked:
+  - bigscience/bloom-560m
+  source_url: https://huggingface.co/bigscience/bloom-560m/blob/main/LICENSE
+  hf_license_tags:
+    bigscience-bloom-rail-1.0: 1
+  downloads_30d: 430585
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.559
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: qwen/qwen3-forcedaligner
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Qwen/Qwen3-ForcedAligner-0.6B
+  source_url: https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 418082
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.918
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: ibm-granite/granite-4.0
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - ibm-granite/granite-4.0-1b-speech
+  source_url: https://huggingface.co/ibm-granite/granite-4.0-1b-speech
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 417245
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.313
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: ilyagusev/saiga-llama3
+  area: text
+  license_id: LicenseRef-llama3
+  license_name: Meta Llama 3 Community License Agreement
+  license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama3/LICENSE
+  tier: B
+  conditions:
+  - type: naming_restriction
+    clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+      or service that uses any of them, including another AI model, you shall (A) provide a copy of this Agreement
+      with any such Llama Materials; and (B) prominently display “Built with Meta Llama 3” on a related website,
+      user interface, blogpost, about page, or product documentation. If you use the Llama Materials to create,
+      train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also
+      include “Llama 3” at the beginning of any such AI model name.
+  - type: mau_cap
+    clause: If, on the Meta Llama 3 version release date, the monthly active users of the products or services made
+      available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users in
+      the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its sole
+      discretion, and you are not authorized to exercise any of the rights under this Agreement unless or until
+      Meta otherwise expressly grants you such rights.
+  - type: aup
+    clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade compliance
+      laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available at https://llama.meta.com/llama3/use-policy),
+      which is hereby incorporated by reference into this Agreement.
+  - type: output_use_restriction
+    clause: You will not use the Llama Materials or any output or results of the Llama Materials to improve any
+      other large language model (excluding Meta Llama 3 or derivative works thereof).
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id016
+  gated_access: false
+  repos_checked:
+  - IlyaGusev/saiga_llama3_8b
+  source_url: https://huggingface.co/IlyaGusev/saiga_llama3_8b
+  notes: Fine-tune of Llama 3 8B; license_link points to the Llama 3 license.
+  hf_license_tags:
+    other: 1
+  downloads_30d: 417009
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 8.03
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: emrecan/bert
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - emrecan/bert-base-turkish-cased-mean-nli-stsb-tr
+  source_url: https://huggingface.co/emrecan/bert-base-turkish-cased-mean-nli-stsb-tr
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 414732
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.111
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timkond/s-pubmedbert-medquad
+  area: retrieval
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - TimKond/S-PubMedBert-MedQuAD
+  source_url: https://huggingface.co/TimKond/S-PubMedBert-MedQuAD
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 413058
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.109
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: openai/whisper-base.en
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - openai/whisper-base.en
+  source_url: https://huggingface.co/openai/whisper-base.en
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 409826
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.073
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: fremycompany/biolord-2023
+  area: retrieval
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: Weights MIT per the author, but use requires UMLS and SNOMED CT licences. Is that a license condition
+    on the model (then B or worse) or only on the data?
+  gated_access: false
+  repos_checked:
+  - FremyCompany/BioLORD-2023
+  source_url: https://huggingface.co/FremyCompany/BioLORD-2023
+  notes: 'Card: "My own contributions for this model are covered by the MIT license. However, given the data used
+    to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of
+    UMLS and SnomedCT before using this model."'
+  hf_license_tags:
+    other: 1
+  downloads_30d: 407554
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.109
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: liquidai/lfm3-audio
+  area: speech
+  license_id: LicenseRef-lfm-open-1.0
+  license_name: LFM Open License v1.0 (Liquid AI)
+  license_url: https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: (a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal
+      Entity not exceeding the Threshold. (b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity
+      that exceeds the Threshold is not licensed under this Agreement.
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id014
+  gated_access: false
+  repos_checked:
+  - LiquidAI/LFM3-Audio-2B
+  source_url: https://huggingface.co/LiquidAI/LFM3-Audio-2B/blob/main/LICENSE
+  hf_license_tags:
+    other: 1
+  downloads_30d: 407371
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.002
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: nvidia/nvidia-nemotron-nano
+  area: text
+  license_id: LicenseRef-nvidia-open-model
+  license_name: NVIDIA Open Model License Agreement
+  license_url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+  tier: B
+  conditions:
+  - type: aup
+    clause: AI Ethics. Use of the Models under the Agreement must be consistent with NVIDIA’s Trustworthy AI terms
+      found at https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/.
+  - type: attribution
+    clause: 'If you distribute the Model, You must give any other recipients of the Model a copy of this Agreement
+      and include the following attribution notice within a “Notice” text file with such copies: “Licensed by NVIDIA
+      Corporation under the NVIDIA Open Model License”;'
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  treatment_note: '* Commercial use is explicitly allowed; the atlas classifies it as tier B because use must follow
+    NVIDIA''s Trustworthy AI terms (an acceptable-use condition).'
+  gated_access: false
+  repos_checked:
+  - nvidia/NVIDIA-Nemotron-Nano-9B-v2
+  - nvidia/NVIDIA-Nemotron-Nano-12B-v2-VL-NVFP4-QAD
+  source_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-Nano-9B-v2
+  notes: HF license_name nvidia-open-model-license; no license file in the repo root.
+  hf_license_tags:
+    other: 2
+  downloads_30d: 402275
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 7.699
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: nvidia/segformer-b0-finetuned-ade-512-512
+  area: vision
+  license_id: LicenseRef-nvidia-segformer
+  license_name: NVIDIA Source Code License for SegFormer
+  license_url: https://github.com/NVlabs/SegFormer/blob/master/LICENSE
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: The Work and any derivative works thereof only may be used or intended for use non-commercially.
+  - type: attribution
+    clause: You may reproduce or distribute the Work only if (a) you do so under this License, (b) you include a
+      complete copy of this License with your distribution, and (c) you retain without modification any copyright,
+      patent, trademark, or attribution notices that are present in the Work.
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes:
+    internal_tool: '"Non-commercially" means research or evaluation purposes only.'
+    finetune_redistribute: Derivatives must keep the non-commercial use limitation (section 3.2).
+  gated_access: false
+  repos_checked:
+  - nvidia/segformer-b0-finetuned-ade-512-512
+  source_url: https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512
+  notes: HF tag "other"; the card License section links to the NVlabs SegFormer LICENSE (non-commercial).
+  hf_license_tags:
+    other: 1
+  downloads_30d: 401750
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.004
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: datalab-to/surya-ocr-2.5
+  area: vision
+  license_id: LicenseRef-ai-pubs-openrail-m-modified
+  license_name: AI Pubs Open RAIL-M License (Modified, Datalab, v0.1)
+  license_url: https://huggingface.co/datalab-to/surya-ocr-2/blob/main/LICENSE
+  tier: B
+  conditions:
+  - type: mau_cap
+    clause: (a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than
+      five million US Dollars ($5,000,000) in gross revenue in the prior year, except where Your Use is limited
+      to personal use or research purposes;
+  - type: mau_cap
+    clause: (b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than
+      five million US dollars ($5,000,000) in total equity or debt funding from any source, except where Your Use
+      is limited to personal use or research purposes; or
+  - type: aup
+    clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You cannot
+      use the Model or the Derivatives of the Model in violation of such restrictions.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id013
+  treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding,
+    and never for competitors of the licensor; use-based restrictions apply.'
+  gated_access: false
+  repos_checked:
+  - datalab-to/surya-ocr-2.5
+  source_url: https://huggingface.co/datalab-to/surya-ocr-2.5/blob/main/LICENSE
+  notes: HF tag "openrail", but the LICENSE file is the modified AI Pubs Open RAIL-M.
+  hf_license_tags:
+    openrail: 1
+  downloads_30d: 388176
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.689
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: facebook/mms-tts-hat
+  area: speech
+  license_id: CC-BY-NC-4.0
+  license_name: Creative Commons Attribution-NonCommercial 4.0 International
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+      and
+  - type: attribution
+    clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes: *id005
+  gated_access: false
+  repos_checked:
+  - facebook/mms-tts-hat
+  source_url: https://huggingface.co/facebook/mms-tts-hat
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    cc-by-nc-4.0: 1
+  downloads_30d: 386876
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.036
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: yehor/w2v-xls-r-uk
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Yehor/w2v-xls-r-uk
+  source_url: https://huggingface.co/Yehor/w2v-xls-r-uk
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 385769
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.315
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: salesforce/blip-image-captioning-large
+  area: vision
+  license_id: BSD-3-Clause
+  license_name: BSD 3-Clause License
+  license_url: https://opensource.org/license/bsd-3-clause
+  tier: A
+  conditions:
+  - type: attribution
+    clause: 1. Redistributions of source code must retain the above copyright notice, this list of conditions and
+      the following disclaimer.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Salesforce/blip-image-captioning-large
+  source_url: https://huggingface.co/Salesforce/blip-image-captioning-large
+  notes: Card adds "This release is for research purposes only in support of an academic paper." This reads as a
+    disclaimer, not a license term.
+  hf_license_tags:
+    bsd-3-clause: 1
+  downloads_30d: 385375
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.47
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: facebook/mask2former-swin-large-ade-semantic
+  area: vision
+  license_id: LicenseRef-unlicensed-card
+  license_name: No license stated on the model card or in the repository
+  license_url: https://huggingface.co/docs/hub/repositories-licenses
+  tier: E
+  use_cases:
+    internal_tool: unclear
+    saas: unclear
+    on_device: unclear
+    finetune_redistribute: unclear
+    api_resale: unclear
+  open_question: Does the GitHub MIT license cover the released checkpoints? Expected A.
+  gated_access: false
+  repos_checked:
+  - facebook/mask2former-swin-large-ade-semantic
+  source_url: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic
+  notes: HF tag "other" and no card statement. The GitHub repo says "The majority of Mask2Former is licensed under
+    a MIT License", but does not say that this covers the checkpoints.
+  hf_license_tags:
+    other: 1
+  downloads_30d: 383122
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.216
+  confidence: low
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: briaai/rmbg-2.0
+  area: vision
+  license_id: CC-BY-NC-4.0
+  license_name: Creative Commons Attribution-NonCommercial 4.0 International
+  license_url: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+      and
+  - type: attribution
+    clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes: *id005
+  gated_access: true
+  repos_checked:
+  - briaai/RMBG-2.0
+  source_url: https://huggingface.co/briaai/RMBG-2.0
+  notes: HF license_name bria-rmbg-2.0 with license_link to CC BY-NC 4.0; commercial use needs a separate agreement
+    with Bria. Gated repo; card not fully read.
+  hf_license_tags:
+    other: 1
+  downloads_30d: 382873
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.221
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: timm/resnet18.a3-in1k
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - timm/resnet18.a3_in1k
+  source_url: https://huggingface.co/timm/resnet18.a3_in1k
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 382175
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.012
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: microsoft/table-transformer-detection
+  area: vision
+  license_id: MIT
+  license_name: MIT License
+  license_url: https://opensource.org/license/mit
+  tier: A
+  conditions:
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Software.
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - microsoft/table-transformer-detection
+  source_url: https://huggingface.co/microsoft/table-transformer-detection
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    mit: 1
+  downloads_30d: 375929
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.029
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: coherelabs/cohere-transcribe-arabic-07-2026
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: true
+  repos_checked:
+  - CohereLabs/cohere-transcribe-arabic-07-2026
+  source_url: https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 375388
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 2.066
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: snowflake/snowflake-arctic-embed-m
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - Snowflake/snowflake-arctic-embed-m
+  source_url: https://huggingface.co/Snowflake/snowflake-arctic-embed-m
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 372948
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.109
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: facebook/detr-resnet-50
+  area: vision
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - facebook/detr-resnet-50
+  source_url: https://huggingface.co/facebook/detr-resnet-50
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 368979
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.042
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: cross-encoder/ms-marco-tinybert-l2-v2
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - cross-encoder/ms-marco-TinyBERT-L2-v2
+  source_url: https://huggingface.co/cross-encoder/ms-marco-TinyBERT-L2-v2
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 366371
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.004
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: monologg/kobert
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - monologg/kobert
+  source_url: https://huggingface.co/monologg/kobert
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 365859
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.092
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: canopylabs/orpheus
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: true
+  repos_checked:
+  - canopylabs/orpheus-3b-0.1-ft
+  source_url: https://huggingface.co/canopylabs/orpheus-3b-0.1-ft
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 364905
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 3.783
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: dragonkue/bge-reranker-v2-m3-ko
+  area: retrieval
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - dragonkue/bge-reranker-v2-m3-ko
+  source_url: https://huggingface.co/dragonkue/bge-reranker-v2-m3-ko
+  notes: No license file in the repo root; classified from the HF license tag (card metadata).
+  hf_license_tags:
+    apache-2.0: 1
+  downloads_30d: 364806
+  selected_because: top overall
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.568
+  confidence: medium
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: lgai-exaone/exaone-3.5
+  area: text
+  license_id: LicenseRef-exaone-1.1-nc
+  license_name: EXAONE AI Model License Agreement 1.1 - NC
+  license_url: https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct/blob/main/LICENSE
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for any commercial
+      purposes, including but not limited to, developing or deploying products, services, or applications that generate
+      revenue, whether directly or indirectly.
+  - type: output_use_restriction
+    clause: Furthermore, the Licensee shall not use the Model, Derivatives or Output to develop or improve other
+      models.
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes:
+    internal_tool: Research use only (evaluation, testing, academic research).
+    finetune_redistribute: Derivatives for research only, distributed with a copy of the Agreement.
+  gated_access: false
+  repos_checked:
+  - LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct
+  source_url: https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct/blob/main/LICENSE
+  hf_license_tags:
+    other: 1
+  downloads_30d: 364405
+  selected_because: top overall
+  edge_member: false
+  fits_16gb_member: true
+  min_params_b: 7.818
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: qwen/qwen2.5-omni@3b
+  area: speech
+  license_id: LicenseRef-qwen-research
+  license_name: Qwen Research License Agreement (2024-09-19)
+  license_url: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE
+  tier: D
+  conditions:
+  - type: non_commercial
+    clause: You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under
+      Alibaba Cloud's intellectual property or other rights owned by us embodied in the Materials to use, reproduce,
+      distribute, copy, create derivative works of, and make modifications to the Materials FOR NON-COMMERCIAL PURPOSES
+      ONLY.
+  use_cases:
+    internal_tool: prohibited
+    saas: prohibited
+    on_device: prohibited
+    finetune_redistribute: conditional
+    api_resale: prohibited
+  use_case_notes: *id009
+  gated_access: false
+  repos_checked:
+  - Qwen/Qwen2.5-Omni-3B
+  repo_id_patterns:
+  - Qwen/Qwen2.5-Omni-3B*
+  source_url: https://huggingface.co/Qwen/Qwen2.5-Omni-3B/blob/main/LICENSE
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 3.0
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
+- family: gradium/phonon@31m-en
+  area: speech
+  license_id: Apache-2.0
+  license_name: Apache License 2.0
+  license_url: https://www.apache.org/licenses/LICENSE-2.0
+  tier: A
+  conditions:
+  - type: attribution
+    clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+  use_cases:
+    internal_tool: allowed
+    saas: allowed
+    on_device: allowed
+    finetune_redistribute: allowed
+    api_resale: allowed
+  gated_access: false
+  repos_checked:
+  - gradium/phonon-31m-en
+  repo_id_patterns:
+  - gradium/phonon-31m-en*
+  source_url: https://huggingface.co/gradium/phonon-31m-en/blob/main/LICENSE
+  edge_member: true
+  fits_16gb_member: true
+  min_params_b: 0.031
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-01'
 open_questions:
 - family: openai/clip-vit
   license_id: LicenseRef-unlicensed-card
@@ -6989,11 +10394,39 @@ open_questions:
   license_id: LicenseRef-unlicensed-card
   question: The Hub repo has no license tag, no license file and no license statement in the card. Ask the publisher,
     or find an authoritative upstream source for the weights' license.
-- family: bigscience/bloomz
-  license_id: LicenseRef-text-pending
-  question: The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch the
-    text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
 - family: sentence-transformers/multi-qa-minilm-l6-cos-v1
   license_id: LicenseRef-unlicensed-card
   question: The Hub repo has no license tag, no license file and no license statement in the card. Ask the publisher,
     or find an authoritative upstream source for the weights' license.
+- family: redis/langcache-embed-v1
+  license_id: LicenseRef-unlicensed-card
+  question: No license stated anywhere; ask the authors.
+- family: vovanphuc/sup-simcse-vietnamese-phobert
+  license_id: LicenseRef-unlicensed-card
+  question: No license tag, file or card statement.
+- family: conservationxlabs/miewid-msv3
+  license_id: LicenseRef-unlicensed-card
+  question: No license tag, file or card statement.
+- family: eustlb/higgs-audio-v2-tokenizer
+  license_id: LicenseRef-unlicensed-card
+  question: Fetch the license of the official bosonai/higgs-audio-v2-tokenizer repo.
+- family: sentence-transformers/msmarco-bert
+  license_id: LicenseRef-unlicensed-card
+  question: No license tag, file or card statement.
+- family: mesolitica/llama2-embedding
+  license_id: LicenseRef-unlicensed-card
+  question: No license tag, file or card statement.
+- family: google/medgemma
+  license_id: LicenseRef-text-pending
+  question: The family uses a bespoke license whose text was not captured in the 2026-11-30 fetch runs. Fetch the
+    text (URL in source_url), quote the clauses and classify. See the family notes for the expected tier.
+- family: microsoft/trocr
+  license_id: LicenseRef-unlicensed-card
+  question: Is the MIT tag on trocr-base-str meant for the whole family? Expected A.
+- family: fremycompany/biolord-2023
+  license_id: LicenseRef-unlicensed-card
+  question: Weights MIT per the author, but use requires UMLS and SNOMED CT licences. Is that a license condition
+    on the model (then B or worse) or only on the data?
+- family: facebook/mask2former-swin-large-ade-semantic
+  license_id: LicenseRef-unlicensed-card
+  question: Does the GitHub MIT license cover the released checkpoints? Expected A.
