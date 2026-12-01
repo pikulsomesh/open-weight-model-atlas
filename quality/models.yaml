@@ -41,7 +41,7 @@ handlers:
   xtts: {pip: [coqui-tts, six], stay_online: true}
   qwen3_tts: {pip: [qwen-tts], stay_online: true}
   voxcpm: {pip: [voxcpm], stay_online: true}
-  chatterbox: {pip: [chatterbox-tts], stay_online: true}
+  chatterbox: {pip_nodeps: [chatterbox-tts], pip: [resemble-perth, conformer, s3tokenizer, diffusers, safetensors, omegaconf, pykakasi], stay_online: true}
   bark: {pip: [transformers]}
   vits: {pip: [transformers]}
   dia: {pip: [transformers], stay_online: true}

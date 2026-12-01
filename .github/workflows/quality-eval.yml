@@ -117,6 +117,7 @@ jobs:
           OPTS: ${{ matrix.opts }}
           PIP: ${{ matrix.pip }}
           APT: ${{ matrix.apt }}
+          PIP_NODEPS: ${{ matrix.pip_nodeps }}
           PREFETCH_LIST: ${{ matrix.prefetch }}
           STAY_ONLINE: ${{ matrix.stay_online }}
           SLUG: ${{ matrix.id }}

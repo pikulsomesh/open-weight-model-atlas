@@ -14,6 +14,8 @@ python -m pip install -q torch torchvision torchaudio --index-url https://downlo
 python -m pip install -q -r quality/requirements/base.txt
 # shellcheck disable=SC2086
 [ -n "${PIP:-}" ] && eval python -m pip install -q --extra-index-url https://download.pytorch.org/whl/cpu $PIP
+# packages whose pinned requirements cannot build on Python 3.12 (their real deps are in PIP)
+[ -n "${PIP_NODEPS:-}" ] && eval python -m pip install -q --no-deps $PIP_NODEPS
 python -m pip freeze > "$OUT/pip_freeze_${TASK}_${SLUG%%|*}.txt"
 # Prefetch every repo the job needs (model + fixed judges), then go offline.
 case "$TASK" in

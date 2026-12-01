@@ -58,6 +58,7 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", 
                 "prefetch": " ".join(list(h.get("prefetch", [])) + list(m.get("prefetch", []))),
                 "stay_online": "1" if (m.get("stay_online") or h.get("stay_online")) else "0",
                 "apt": " ".join(h.get("apt", [])),
+                "pip_nodeps": " ".join(f"'{p}'" for p in h.get("pip_nodeps", [])),
                 "timeout": int(m.get("timeout") or cfg["defaults"]["timeout_minutes"][t]),
             })
     eval_jobs = batch(eval_jobs, cfg["defaults"].get("batch", {}), cfg["defaults"].get("max_timeout", 350))
@@ -74,7 +75,7 @@ def batch(jobs: list[dict], sizes: dict, max_timeout: int) -> list[dict]:
     Per-model fields become '|'-joined lists that run_job.sh iterates over."""
     out, groups = [], {}
     for j in jobs:
-        k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"])
+        k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"], j.get("pip_nodeps", ""))
         n = int(sizes.get(j["task"], 1))
         g = groups.get(k)
         if n <= 1 or g is None or len(g) >= n:
