@@ -103,8 +103,16 @@ def main() -> int:
     retention = load_retention()
 
     # ---- attach raw scores to original records (variants only if a row names them)
+    # rows whose extra.record_id names a variant record (e.g. <model_id>::torch-int8-dynamic)
+    # attach to that variant, so its own MEASURED score wins over a retention estimate
+    variant_ids = {r["id"] for r in recs if r["is_variant"]}
     by_model: dict[str, dict[str, dict]] = defaultdict(dict)
     for _, b in bdf.iterrows():
+        try:
+            rid = json.loads(b.get("extra") or "{}").get("record_id")
+        except (TypeError, ValueError):
+            rid = None
+        key = rid if rid in variant_ids else b["model_id"]
         sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
               "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],
               "measured_by": None, "settings": b["settings"], "as_of": b["as_of"] or today(),
@@ -113,12 +121,12 @@ def main() -> int:
                           "redistributable": srcs.get(b["source"], {}).get("redistributable")},
               "_canonical": canonical_ok(b["settings"], canon.get((b["source"], b["metric"]))),
               "_source_model": b["source_model"], "_match": b["match_method"]}
-        cur = by_model[b["model_id"]].get(b["metric"])
+        cur = by_model[key].get(b["metric"])
         better = (cur is None or (sc["_canonical"] and not cur["_canonical"])
                   or (sc["_canonical"] == cur["_canonical"]
                       and (sc["value"] > cur["value"]) == sc["higher_is_better"]))
         if better:
-            by_model[b["model_id"]][b["metric"]] = sc
+            by_model[key][b["metric"]] = sc
 
     metric_owner = defaultdict(set)
     for sid, sa in tax.items():
@@ -126,11 +134,11 @@ def main() -> int:
             metric_owner[m["id"]].add(sid)
 
     for r in recs:
-        r["raw_scores"] = {} if r["is_variant"] else dict(by_model.get(r["model_id"], {}))
+        r["raw_scores"] = dict(by_model.get(r["id"], {})) if r["is_variant"] else dict(by_model.get(r["model_id"], {}))
         if r["area"] == "text" and not r["is_base_checkpoint"]:
             for metric in r["raw_scores"]:
                 for sid in metric_owner[metric]:
-                    if tax[sid]["area"] == "text" and sid not in (r["sub_area"], "text.small_edge") \
+                    if tax[sid]["area"] == "text" and sid != r["sub_area"] \
                             and tax[sid]["scope"] == "v1" and sid not in r["secondary_sub_areas"]:
                         r["secondary_sub_areas"].append(sid)
 
@@ -162,15 +170,25 @@ def main() -> int:
                 if not sc or not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
                     continue
                 cands.append((r, sc["value"]))
-            for frontier in ("overall", "commercial"):
-                pool = [c for c in cands if frontier == "overall" or c[0]["license_tier"] in ("A", "B")]
+            for frontier in ("overall", "commercial", "edge"):
+                # overall = open SOTA of any size (reference ceilings included); edge = best model
+                # inside the edge bound, so the site can rank edge models against each other too.
+                pool = [c for c in cands if frontier == "overall"
+                        or (frontier == "commercial" and c[0]["license_tier"] in ("A", "B"))
+                        or (frontier == "edge" and c[0].get("role") == "edge")]
                 if not pool:
                     continue
                 sign = 1 if m["higher_is_better"] else -1
                 pool.sort(key=lambda c: (-sign * c[1], c[0]["release_date"] or "9999", c[0]["model_id"]))
                 r0, v0 = pool[0]
                 refs[(sid, m["id"], frontier)] = v0
+                # measured_edge: every candidate is an edge model measured by us, so the reference
+                # is "best measured edge model", not open SOTA; the site and paper must say so
+                scope = ("measured_edge" if all(c[0].get("role") == "edge" and
+                                                c[0]["raw_scores"][m["id"]]["evidence_level"] == "MEASURED"
+                                                for c in pool) else "open_sota")
                 references.append({"sub_area": sid, "metric": m["id"], "model_id": r0["model_id"],
+                                   "reference_scope": scope,
                                    "value": v0, "as_of": r0["raw_scores"][m["id"]]["as_of"],
                                    "previous_model_id": prev_refs.get((sid, m["id"], frontier)),
                                    "frontier": frontier, "_n_candidates": len(pool)})

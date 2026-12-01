@@ -8,7 +8,7 @@
 - Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-assistant, google/gemma-4-E4B-it-qat-q4_0-unquantized
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: https://ai.google.dev/gemma/docs/gemma_4_license
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -19,7 +19,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -30,7 +30,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -41,7 +41,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -52,7 +52,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: Qwen/Qwen3-Reranker-0.6B, Qwen/Qwen3-Reranker-8B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -63,7 +63,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: ornith-ai/Ornith-1.5-35B-A3B-FP8, ornith-ai/Ornith-1.5-122B-FP8, ornith-ai/Ornith-1.5-397B-FP8, ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B, ornith-ai/Ornith-1.5-122B
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: https://huggingface.co/ornith-ai/Ornith-1.5-9B/blob/main/LICENSE
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -74,7 +74,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -84,8 +84,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,359,045 downloads)
 - Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Current atlas tier (pre-audit): B
+- Card license_link: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE
 - Gated: yes
 
 ### `LICENSE.txt` (verbatim)
@@ -214,7 +214,7 @@ Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLI
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -225,7 +225,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: EleutherAI/pythia-70m-deduped, EleutherAI/pythia-14m, EleutherAI/pythia-410m, EleutherAI/pythia-1.4b, EleutherAI/pythia-2.8b, EleutherAI/pythia-1b, EleutherAI/pythia-410m-deduped, EleutherAI/pythia-1.4b-deduped, EleutherAI/pythia-1b-deduped, EleutherAI/pythia-14m-deduped, EleutherAI/pythia-2.8b-deduped
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

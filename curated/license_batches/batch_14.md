@@ -2,6 +2,28 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `sshleifer/tiny-gpt2`
+
+- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (1,070,452 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `swivid/f5-tts`
+
+- Representative repo: https://huggingface.co/SWivid/F5-TTS (1,064,474 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `salesforce/blip-image-captioning`
 
 - Representative repo: https://huggingface.co/Salesforce/blip-image-captioning-base (1,064,364 downloads)
@@ -18,8 +40,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0 (1,032,906 downloads)
 - Other repos: none
 - HF license tags in family: openmdw-1.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Current atlas tier (pre-audit): A
+- Card license_link: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
@@ -93,24 +115,13 @@ This model and its associated configuration files are licensed under the [OpenMD
 This project will download and install additional third-party open source software projects. Review the license terms of these open source projects before use. Contributions are accepted under the policy in [CONTRIBUTING.md](CONTRIBUTING.md).<br>
 ```
 
-## Family `zai-org/glm-5.2`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (984,829 downloads)
-- Other repos: zai-org/GLM-5.2-FP8
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
-
 ## Family `jinaai/jina-embeddings-v3`
 
 - Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (1,027,084 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
-- Card license_link: none
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -127,7 +138,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -144,7 +155,7 @@ Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) lic
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -155,7 +166,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -163,10 +174,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `tinyllama/tinyllama`
 
 - Representative repo: https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0 (923,042 downloads)
-- Other repos: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T, TinyLlama/TinyLlama-1.1B-step-50K-105b
+- Other repos: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T, TinyLlama/TinyLlama-1.1B-step-50K-105b, TinyLlama/TinyLlama-1.1B-Chat-v0.3
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -177,18 +188,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/bart-large-cnn`
-
-- Representative repo: https://huggingface.co/facebook/bart-large-cnn (988,552 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

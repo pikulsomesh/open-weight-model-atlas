@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/pikulsomesh/open-weight-model-atlas/config/atlas.schema.json",
   "title": "Open-Weight Model Atlas",
-  "description": "v0.2.0, signed off 2026-11-30. One record = one model x quantization variant; cells[] = the compute-tier x model matrix derived from records. Human-readable spec: docs/project-knowledge/02_schema.md.",
+  "description": "v0.3.0 (edge scope, 2026-11-30; v0.2.0 signed off 2026-11-30). One record = one model x quantization variant; cells[] = the compute-tier x model matrix derived from records. Human-readable spec: docs/project-knowledge/02_schema.md.",
   "type": "object",
   "required": [
     "schema_version",
@@ -15,7 +15,7 @@
   "additionalProperties": false,
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "atlas_version": {
       "type": "string",
@@ -73,17 +73,24 @@
     },
     "compute_tier_id": {
       "enum": [
+        "sbc_4g",
+        "sbc_8g",
+        "phone_8g",
+        "jetson_8g",
+        "cpu_4c_8g",
+        "apple_8g",
         "cpu_4c_16g",
-        "cpu_16c_32g",
         "apple_16g",
-        "apple_32g",
-        "apple_64g",
         "gpu_8g",
         "gpu_16g",
+        "cpu_16c_32g",
+        "apple_32g",
+        "apple_64g",
         "gpu_24g",
         "dc_80g",
         "node_8x80g"
-      ]
+      ],
+      "description": "Retired tiers (status: retired in compute_tiers.yaml) stay in the enum so older snapshots validate; builds emit no cells for them."
     },
     "license_tier": {
       "enum": [
@@ -426,7 +433,8 @@
         "compute_fit",
         "evidence",
         "sources",
-        "last_checked"
+        "last_checked",
+        "role"
       ],
       "additionalProperties": false,
       "properties": {
@@ -513,9 +521,10 @@
             "hqq",
             "ternary",
             "binary",
+            "torch_dynamic",
             "other"
           ],
-          "description": "ternary/binary cover 1.58-bit and 1-bit variants, whether native or post-training."
+          "description": "ternary/binary cover 1.58-bit and 1-bit variants, whether native or post-training. torch_dynamic = PyTorch dynamic INT8 quantization applied at load time (no separate repo)."
         },
         "quant_type": {
           "type": [
@@ -752,6 +761,26 @@
             "null"
           ],
           "description": "Download requires accepting terms or sharing contact details. Not a license condition."
+        },
+        "role": {
+          "enum": [
+            "edge",
+            "reference"
+          ],
+          "description": "edge = in the benchmarked edge set (params_total <= taxonomy edge.max_params, or estimated so); reference = larger model kept only as a PUBLISHED-score ceiling (no variants, speed or cells)."
+        },
+        "size_band": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "lt1b",
+            "1-2b",
+            "2-4b",
+            null
+          ],
+          "description": "Edge size band from taxonomy edge.size_bands; null for reference records."
         }
       }
     },
@@ -792,9 +821,17 @@
         "frontier": {
           "enum": [
             "overall",
-            "commercial"
+            "commercial",
+            "edge"
           ],
-          "description": "overall = best open-weight model (any tier); commercial = best model with license tier A or B."
+          "description": "overall = best open-weight model of any size (the open SOTA ceiling); commercial = best with license tier A or B; edge = best model with role edge (params_total <= taxonomy edge.max_params)."
+        },
+        "reference_scope": {
+          "enum": [
+            "open_sota",
+            "measured_edge"
+          ],
+          "description": "open_sota = chosen among PUBLISHED/MEASURED results that include models of any size; measured_edge = every candidate is an edge model measured by this project, so the reference is the best measured edge model, not open SOTA (site and paper must say so)."
         }
       }
     },
