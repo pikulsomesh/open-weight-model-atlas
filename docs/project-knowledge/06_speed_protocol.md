@@ -144,4 +144,4 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 
 - 2026-11-30 · v0.1.0 · First draft with harness, workflow and verified runner specs.
 - 2026-11-30 · v0.2.0 · Full v1 modality set: rerankers, VLMs, classic vision, text-to-image added.
-- 2026-12-01 · v0.2.1 · Variance: x64 runner pool mixes CPU SKUs, `replicas=` option, Metal-in-VM caveat; catalog waves (`areas=`, `offset=`, `min_b=`, `max_b=`).
+- 2026-12-01 · v0.2.1 · Variance: x64 runner pool mixes CPU SKUs, `replicas=` option, Metal-in-VM caveat; catalog waves (`areas=`, `offset=`, `min_b=`, `max_b=`). faster-whisper decodes audio with soundfile (PyAV <15 no longer has wheels on PyPI), `asr_backends=` filter.
