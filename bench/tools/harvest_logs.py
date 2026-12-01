@@ -20,7 +20,13 @@ TS = re.compile(r"^﻿?\d{4}-\d\d-\d\dT[\d:.]+Z ")
 
 
 def gh(path: str) -> str:
-    return subprocess.run(["gh", "api", path], capture_output=True, text=True).stdout
+    import time
+    for attempt in range(5):  # the Actions API returns occasional 502s on large runs
+        r = subprocess.run(["gh", "api", path], capture_output=True, text=True)
+        if r.returncode == 0:
+            return r.stdout
+        time.sleep(5 * (attempt + 1))
+    return r.stdout
 
 
 def blocks(log: str) -> list[str]:
@@ -98,14 +104,15 @@ def main() -> int:
     jobs = []
     page = 1
     while True:
-        js = json.loads(gh(f"repos/{REPO}/actions/runs/{run_id}/jobs?per_page=100&page={page}"))["jobs"]
+        js = json.loads(gh(f"repos/{REPO}/actions/runs/{run_id}/jobs?per_page=50&page={page}") or "{}").get("jobs", [])
         jobs += js
-        if len(js) < 100:
+        if len(js) < 50:
             break
         page += 1
     rows, seen = [], set()
     collect = [j for j in jobs if j["name"] == "collect" and j["conclusion"] == "success"]
-    for j in (collect or [j for j in jobs if j["name"] not in ("plan", "collect")]):
+    ran = [j for j in jobs if j["name"] not in ("plan", "collect") and j.get("conclusion") in ("success", "failure")]
+    for j in (collect or ran):
         log = gh(f"repos/{REPO}/actions/jobs/{j['id']}/logs")
         bl = blocks(log)
         found = [r for b in bl for r in csv.DictReader(io.StringIO(b))]
