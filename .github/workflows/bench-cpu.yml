@@ -19,7 +19,7 @@ on:
     - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
   push:
     branches: ['claude/**']
-    paths: ['bench/**', '.github/workflows/bench-cpu.yml']
+    paths: ['bench/**', '.github/workflows/bench-cpu.yml', 'docs/project-knowledge/06_speed_protocol.md']
 
 permissions:
   contents: read
