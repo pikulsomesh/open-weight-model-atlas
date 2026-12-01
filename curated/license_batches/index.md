@@ -1,4 +1,4 @@
-# License batches for the Phase 4 audit (2026-12-01)
+# License batches for the Phase 4 audit (2026-11-30)
 
 Raw license texts exported by `pipeline/export_license_batch.py`. Not audit decisions; not legal advice.
 
