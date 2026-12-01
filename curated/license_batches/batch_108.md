@@ -4,7 +4,7 @@
 
 ## Family `abacusai/smaug-qwen2`
 
-- Representative repo: https://huggingface.co/abacusai/Smaug-Qwen2-72B-Instruct (82 downloads)
+- Representative repo: https://huggingface.co/abacusai/Smaug-Qwen2-72B-Instruct (91 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -13,9 +13,20 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `manu/sentence-croissant-alpha-v0.2`
+
+- Representative repo: https://huggingface.co/manu/sentence_croissant_alpha_v0.2 (86 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `manu/sentence-croissant-alpha-v0.3`
 
-- Representative repo: https://huggingface.co/manu/sentence_croissant_alpha_v0.3 (80 downloads)
+- Representative repo: https://huggingface.co/manu/sentence_croissant_alpha_v0.3 (77 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -37,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `argilla-warehouse/llama-3.1`
 
-- Representative repo: https://huggingface.co/argilla-warehouse/Llama-3.1-8B-MagPie-Ultra (59 downloads)
+- Representative repo: https://huggingface.co/argilla-warehouse/Llama-3.1-8B-MagPie-Ultra (67 downloads)
 - Other repos: none
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
@@ -48,7 +59,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `yifanzhang114/slime-vicuna`
 
-- Representative repo: https://huggingface.co/yifanzhang114/SliME-vicuna-13B (16 downloads)
+- Representative repo: https://huggingface.co/yifanzhang114/SliME-vicuna-13B (22 downloads)
 - Other repos: yifanzhang114/SliME-vicuna-7B
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -69,7 +80,7 @@ https://github.com/yfzhang114/SliME/issues
 
 ## Family `zero-vision/llama-3-mixsensev1-1`
 
-- Representative repo: https://huggingface.co/Zero-Vision/Llama-3-MixSenseV1_1 (15 downloads)
+- Representative repo: https://huggingface.co/Zero-Vision/Llama-3-MixSenseV1_1 (25 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -175,7 +186,7 @@ This project utilizes certain datasets and checkpoints that are subject to their
 
 ## Family `yifanzhang114/slime-llama3`
 
-- Representative repo: https://huggingface.co/yifanzhang114/SliME-Llama3-8B (15 downloads)
+- Representative repo: https://huggingface.co/yifanzhang114/SliME-Llama3-8B (21 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -2,6 +2,39 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `timinar/baby-llama`
+
+- Representative repo: https://huggingface.co/timinar/baby-llama-58m (1,580 downloads)
+- Other repos: none
+- HF license tags in family: unknown
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `matei-dorian/segformer-b5-finetuned-human-parsing`
+
+- Representative repo: https://huggingface.co/matei-dorian/segformer-b5-finetuned-human-parsing (1,577 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `linkanjarad/mobilenet-v2-1.0-224-plant-disease-identification`
+
+- Representative repo: https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification (1,576 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `bananamind/bananamind-2.5-pro`
 
 - Representative repo: https://huggingface.co/BananaMind/BananaMind-2.5-Pro (1,551 downloads)
@@ -57,20 +90,9 @@ This repository is released under the [BananaMind Community License 1.0](LICENSE
 The distillation teacher, [HuggingFaceTB/SmolLM2-360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), is published under Apache 2.0. BananaMind-2.5-Pro retains the BananaMind student architecture and checkpoint license; teacher attribution and the exact teacher revision are recorded above.
 ```
 
-## Family `timinar/baby-llama`
-
-- Representative repo: https://huggingface.co/timinar/baby-llama-58m (1,532 downloads)
-- Other repos: none
-- HF license tags in family: unknown
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `meta-llama/llamaguard`
 
-- Representative repo: https://huggingface.co/meta-llama/LlamaGuard-7b (1,530 downloads)
+- Representative repo: https://huggingface.co/meta-llama/LlamaGuard-7b (1,519 downloads)
 - Other repos: none
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -214,7 +236,7 @@ Link: https://huggingface.co/meta-llama/LlamaGuard-7b/blob/main/USE_POLICY.md
 
 ## Family `seallms/seallms-v3`
 
-- Representative repo: https://huggingface.co/SeaLLMs/SeaLLMs-v3-1.5B-Chat (1,508 downloads)
+- Representative repo: https://huggingface.co/SeaLLMs/SeaLLMs-v3-1.5B-Chat (1,504 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -223,20 +245,9 @@ Link: https://huggingface.co/meta-llama/LlamaGuard-7b/blob/main/USE_POLICY.md
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `chuanli11/llama-3.2`
-
-- Representative repo: https://huggingface.co/chuanli11/Llama-3.2-3B-Instruct-uncensored (1,492 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `stabilityai/stablelm-2`
 
-- Representative repo: https://huggingface.co/stabilityai/stablelm-2-12b (874 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stablelm-2-12b (877 downloads)
 - Other repos: stabilityai/stablelm-2-12b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -401,9 +412,20 @@ LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Source License Agreement](https://huggingface.co/nvidia/NL-Diffusion-Image/raw/main/LICENSE).
 ```
 
+## Family `chuanli11/llama-3.2`
+
+- Representative repo: https://huggingface.co/chuanli11/Llama-3.2-3B-Instruct-uncensored (1,433 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `llava-hf/bakllava-v1`
 
-- Representative repo: https://huggingface.co/llava-hf/bakLlava-v1-hf (1,410 downloads)
+- Representative repo: https://huggingface.co/llava-hf/bakLlava-v1-hf (1,415 downloads)
 - Other repos: none
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -417,44 +439,5 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Llama 2 is licensed under the LLAMA 2 Community License, 
 Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-```
-
-## Family `silma-ai/silma-kashif`
-
-- Representative repo: https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0 (1,391 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `notice.txt` (verbatim)
-Source: https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0/blob/main/notice.txt
-
-```text
-Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
-```
-
-## Family `pfnet/plamo-3`
-
-- Representative repo: https://huggingface.co/pfnet/plamo-3-0.8b-fin-instruct (1,377 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-PLaMo-3-0.8B-Fin-Instruct is released under the PLaMo Community License.
-
-- (EN) https://plamo.preferredai.jp/info/plamo-community-license-en
-- (JA) https://plamo.preferredai.jp/info/plamo-community-license-ja
-
-Please review the PLaMo Community License and contact us via this form for commercial use:
-https://forms.gle/mTL8tBLrMYXKNZD56
 ```
 

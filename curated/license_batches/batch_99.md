@@ -4,7 +4,7 @@
 
 ## Family `facebook/layerskip-llama2`
 
-- Representative repo: https://huggingface.co/facebook/layerskip-llama2-7B (820 downloads)
+- Representative repo: https://huggingface.co/facebook/layerskip-llama2-7B (822 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -396,9 +396,20 @@ This model combines components under the following licences:
 - **Training datasets** remain under their own terms (see [Training data](#training-data)).
 ```
 
+## Family `ict-time-and-querit/ict-time-and-querit-embedding-v1`
+
+- Representative repo: https://huggingface.co/ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 (817 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `stabilityai/stablebeluga`
 
-- Representative repo: https://huggingface.co/stabilityai/StableBeluga-7B (818 downloads)
+- Representative repo: https://huggingface.co/stabilityai/StableBeluga-7B (817 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -447,17 +458,6 @@ Source: https://huggingface.co/stabilityai/StableBeluga-7B/blob/main/Notice
 Llama 2 is licensed under the LLAMA 2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
 
 ```
-
-## Family `ict-time-and-querit/ict-time-and-querit-embedding-v1`
-
-- Representative repo: https://huggingface.co/ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 (817 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `guminiresearch/gumini`
 
@@ -602,7 +602,7 @@ For commercial use, contact Alibaba Cloud.
 
 ## Family `deepseek-ai/esft-token-math-lite`
 
-- Representative repo: https://huggingface.co/deepseek-ai/ESFT-token-math-lite (812 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-token-math-lite (815 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -622,17 +622,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `typhoon-ai/typhoon2.1-gemma3`
-
-- Representative repo: https://huggingface.co/typhoon-ai/typhoon2.1-gemma3-4b (807 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `malaysia-ai/qwen3`
 
 - Representative repo: https://huggingface.co/malaysia-ai/Qwen3-1.7B-Multilingual-TTS (805 downloads)
@@ -643,4 +632,21 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-labs-audio-visual-flamingo`
+
+- Representative repo: https://huggingface.co/nvidia/nemotron-labs-audio-visual-flamingo-hf (802 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Underlying datasets and components retain their original licenses and distribution terms. AVF uses Qwen2.5-7B as the base LLM and Apache 2.0 component, with AF-Whisper/OmniVinci-derived components under NVIDIA OneWay Noncommercial terms.
+```
 

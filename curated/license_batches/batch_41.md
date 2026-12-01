@@ -105,17 +105,6 @@ under the mihu brand. "mihu" is a trademark of Hunters AI.
 ---
 ```
 
-## Family `funaudiollm/sensevoicesmall`
-
-- Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (26,229 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nyralabs/crisperwhisper2.0-large`
 
 - Representative repo: https://huggingface.co/nyralabs/CrisperWhisper2.0_large (26,169 downloads)
@@ -348,20 +337,20 @@ only. For commercial licensing of either,
 [contact Nyra](https://www.nyra-labs.com/crisperwhisper).
 ```
 
-## Family `nvidia/segformer-b1-finetuned-ade-512-512`
+## Family `funaudiollm/sensevoicesmall`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b1-finetuned-ade-512-512 (26,140 downloads)
+- Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (25,946 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lolirimuru/moefussion`
 
-- Representative repo: https://huggingface.co/LoliRimuru/moeFussion (26,073 downloads)
+- Representative repo: https://huggingface.co/LoliRimuru/moeFussion (25,886 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -411,6 +400,17 @@ Released under the [Sapiens2 License](https://github.com/facebookresearch/sapien
 - Representative repo: https://huggingface.co/Manojb/stable-diffusion-2-1-base (25,168 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/anylora`
+
+- Representative repo: https://huggingface.co/Lykon/AnyLoRA (25,140 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

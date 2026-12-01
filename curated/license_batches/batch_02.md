@@ -15,7 +15,7 @@
 
 ## Family `sentence-transformers/all-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,829,341 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,893,618 downloads)
 - Other repos: sentence-transformers/all-mpnet-base-v1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-japanese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (15,534,681 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (15,588,159 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-large-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (15,513,274 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (15,466,321 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -54,7 +54,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `baai/bge-reranker-v2-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (14,322,062 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (14,300,099 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -65,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `hexgrad/kokoro`
 
-- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,923,459 downloads)
+- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,914,556 downloads)
 - Other repos: hexgrad/Kokoro-82M-v1.1-zh
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -93,7 +93,7 @@ This repository and the model weights are licensed under the [MIT License](LICEN
 
 ## Family `google/vit`
 
-- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (12,192,113 downloads)
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (12,152,187 downloads)
 - Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -115,7 +115,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nomic-ai/nomic-embed-text-v1.5`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,896,412 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,773,892 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

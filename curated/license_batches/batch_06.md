@@ -30,20 +30,9 @@ Our code is released under the Apache 2.0 License. The pre-trained model is lice
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `openai/whisper-large-v3-turbo`
-
-- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,236,159 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `openai/whisper-small`
 
-- Representative repo: https://huggingface.co/openai/whisper-small (4,214,370 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-small (4,228,986 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -52,9 +41,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `openai/whisper-large-v3-turbo`
+
+- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,206,437 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (3,969,711 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,033,834 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -96,20 +96,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `eleutherai/pythia`
-
-- Representative repo: https://huggingface.co/EleutherAI/pythia-160m (1,704,177 downloads)
-- Other repos: EleutherAI/pythia-70m-deduped, EleutherAI/pythia-14m, EleutherAI/pythia-410m, EleutherAI/pythia-1.4b, EleutherAI/pythia-160m-deduped, EleutherAI/pythia-2.8b, EleutherAI/pythia-1b, EleutherAI/pythia-410m-deduped, EleutherAI/pythia-6.9b, EleutherAI/pythia-1.4b-deduped, EleutherAI/pythia-1b-deduped
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `meta-llama/llama-3.2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,359,045 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,375,502 downloads)
 - Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): B
@@ -235,4 +224,15 @@ any dispute arising out of this Agreement.
 
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLICY.md
+
+## Family `resembleai/chatterbox`
+
+- Representative repo: https://huggingface.co/ResembleAI/chatterbox (3,065,112 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

@@ -2,16 +2,78 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `fredzhang7/distilgpt2-stable-diffusion-v2`
+## Family `internlm/internlm2-5-1`
 
-- Representative repo: https://huggingface.co/FredZhang7/distilgpt2-stable-diffusion-v2 (1,836 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm2_5-1_8b-chat (1,844 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/ising-calibration-1`
+
+- Representative repo: https://huggingface.co/nvidia/Ising-Calibration-1-35B-A3B (1,842 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/nvidia/Ising-Calibration-1-35B-A3B/blob/main/NOTICE
+
+```text
+NVIDIA Ising Calibration 1 NIM
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This NIM container is governed by the NVIDIA Software License Agreement
+and the Product-Specific Terms for NVIDIA AI Products. Use of the model
+is governed by the NVIDIA Open Model License.
+
+================================================================================
+Third-Party Software Attribution
+================================================================================
+
+This product includes a model derived from the following third-party work:
+
+Qwen3.5-35B-A3B
+Copyright 2026 Alibaba Cloud
+Licensed under the Apache License, Version 2.0
+https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+
+A copy of the Apache License, Version 2.0 is included in the file
+APACHE-2.0.txt and is also available at:
+http://www.apache.org/licenses/LICENSE-2.0
+
+The NVIDIA-Ising-Calibration-1 model is a derivative work of Qwen3.5-35B-A3B,
+created through supervised fine-tuning on quantum calibration experiment data.
+The model weights and configuration have been modified from the original.
+
+The original model card is available at:
+https://huggingface.co/Qwen/Qwen3.5-35B-A3B
+
+```
+
+## Family `nvidia/muse-spark-open`
+
+- Representative repo: https://huggingface.co/nvidia/Muse-Spark-Open-816B-A42B-DFlash2 (1,840 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**GOVERNING TERMS:** Use of the model/checkpoints is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/). <br>
+**Additional Information:** Meta’s Muse Model [License](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md). **Built with Muse Spark Open**.
+```
 
 ## Family `nyralabs/crisperwhisper2.0-small`
 
@@ -245,11 +307,11 @@ only. For commercial licensing of either,
 [contact Nyra](https://www.nyra-labs.com/crisperwhisper).
 ```
 
-## Family `sdadas/polish-gpt2-medium`
+## Family `fredzhang7/distilgpt2-stable-diffusion-v2`
 
-- Representative repo: https://huggingface.co/sdadas/polish-gpt2-medium (1,817 downloads)
+- Representative repo: https://huggingface.co/FredZhang7/distilgpt2-stable-diffusion-v2 (1,818 downloads)
 - Other repos: none
-- HF license tags in family: lgpl
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -258,7 +320,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `denaya/indosbert-large`
 
-- Representative repo: https://huggingface.co/denaya/indoSBERT-large (1,816 downloads)
+- Representative repo: https://huggingface.co/denaya/indoSBERT-large (1,804 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -285,17 +347,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: (none), apache-2.0
 - Current atlas tier (pre-audit): A, E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiiuae/falcon3-mamba`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Base (950 downloads)
-- Other repos: tiiuae/Falcon3-Mamba-7B-Instruct
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -334,155 +385,14 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ```
 
-## Family `internlm/internlm2-5-1`
+## Family `human-centered-summarization/financial-summarization-pegasus`
 
-- Representative repo: https://huggingface.co/internlm/internlm2_5-1_8b-chat (1,747 downloads)
+- Representative repo: https://huggingface.co/human-centered-summarization/financial-summarization-pegasus (1,744 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ai-sage/gigachat4`
-
-- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (547 downloads)
-- Other repos: ai-sage/GigaChat4-37B-A4B-base, ai-sage/GigaChat4-708B-A41B-bf16, ai-sage/GigaChat4-708B-A41B-base
-- HF license tags in family: mit, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
-- Gated: no
-
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
-
-```text
-# Noncommercial License for individuals 1.0
-
-Copyright (c) 2026 Giga
-
-## Acceptance
-
-In order to get any license under these terms, you must agree
-to them as both strict obligations and conditions to all
-your licenses.
-
-## Copyright License
-
-The licensor grants you a copyright license for the software
-to do everything you might do with the software that would
-otherwise infringe the licensor's copyright in it for any
-permitted purpose, other than distributing the software or
-making changes or new works based on the software.
-
-## Model Modifications and Distribution
-
-For purposes of these terms, "model" means any machine learning
-model provided by the licensor as part of the software, including
-its weights and checkpoints. "Derivatives" means modified versions
-of the model, adapters and other model components derived from it,
-and models trained to reproduce or transfer its capabilities using
-it as a teacher or its outputs as training data. In the definition
-of Derivatives, references to the model also include its Derivatives.
-Outputs are not Derivatives merely because the model or a Derivative
-generated them.
-
-Notwithstanding the restrictions on distribution and on making
-changes or new works above, the licensor grants you an additional
-copyright license to use, reproduce, modify, and distribute the
-model and to create, use, reproduce, modify, and distribute
-Derivatives, solely for noncommercial purposes. You agree to use
-the model and all Derivatives solely for noncommercial purposes.
-Using the model or Derivatives to generate outputs for
-commercial purposes is prohibited.
-
-When distributing the model or Derivatives, you must include
-a copy of these terms and retain existing copyright and
-license notices. Each recipient receives an offer directly
-from the licensor to exercise the rights granted under these
-terms. You must make the same offer under these terms for
-the copyright you hold in your contributions to distributed
-Derivatives, and must not grant permissions for the model or
-Derivatives that conflict with these terms. All other terms
-remain applicable.
-
-## Noncommercial Purposes
-
-Any noncommercial purpose is a permitted purpose.
-
-## Personal Uses
-
-Personal use for research, experiment, and testing for
-the benefit of public knowledge, personal study, private
-entertainment, hobby projects, amateur pursuits, or religious
-observance, without any anticipated commercial application,
-is use for a permitted purpose.
-
-## Noncommercial Organizations
-
-Use by any charitable organization, educational institution,
-public research organization, public safety or health
-organization, environmental protection organization,
-or government institution is prohibited.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the
-law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of
-your licenses to anyone else, or prevent the licensor from
-granting licenses to anyone else. These terms do not imply
-any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or
-contributes to infringement of any patent, your patent license
-for the software granted under these terms ends immediately. If
-your company makes such a claim, your patent license ends
-immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have
-violated any of these terms, or done anything with the software
-not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
-and take practical steps to correct past violations, within
-10 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without
-any warranty or condition, and the licensor will not be liable
-to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these
-terms, and the **software** is the software the licensor makes
-available under these terms.
-
-**You** refers to the individual agreeing to these
-terms.
-
-**Your licenses** are all the licenses granted to you for the
-software under these terms.
-
-**Use** means anything you do with the software requiring one
-of your licenses.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-GigaChat 4 37B-A4B is released under the [Noncommercial License for individuals 1.0](LICENSE.txt).
-```
 

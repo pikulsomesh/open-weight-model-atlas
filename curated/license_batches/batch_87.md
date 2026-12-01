@@ -2,9 +2,52 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `sdadas/polish-gpt2-medium`
+
+- Representative repo: https://huggingface.co/sdadas/polish-gpt2-medium (1,742 downloads)
+- Other repos: none
+- HF license tags in family: lgpl
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openintelligencenet/lfm3`
+
+- Representative repo: https://huggingface.co/OpenIntelligenceNet/LFM3-1.7B-Uncensored (1,723 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `drbaph/breeze-tts-2-comfyui`
+
+- Representative repo: https://huggingface.co/drbaph/Breeze-TTS-2-comfyui (1,722 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+- **Weights**: the Breeze TTS 2 model weights, these derivative files, and self-hosted outputs are
+  governed by the BreezeBlue Research and Non-Commercial License (see `license_link`). Commercial
+  use requires written authorization from RESONIA, INC.
+- **Node-pack code**: [ComfyUI-Breeze-TTS-2](https://github.com/saganaki22/ComfyUI-Breeze-TTS-2)
+  is Apache-2.0. The Breeze TTS source code is also Apache-2.0.
+```
+
 ## Family `tokyotech-llm/swallow`
 
-- Representative repo: https://huggingface.co/tokyotech-llm/Swallow-7b-instruct-hf (997 downloads)
+- Representative repo: https://huggingface.co/tokyotech-llm/Swallow-7b-instruct-hf (993 downloads)
 - Other repos: tokyotech-llm/Swallow-7b-hf
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -157,48 +200,16 @@ Llama 2 is licensed under the LLAMA 2 Community License, Copyright © Meta Platf
 Llama 2 is licensed under the LLAMA 2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
 ```
 
-## Family `human-centered-summarization/financial-summarization-pegasus`
+## Family `tiiuae/falcon3-mamba`
 
-- Representative repo: https://huggingface.co/human-centered-summarization/financial-summarization-pegasus (1,738 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openintelligencenet/lfm3`
-
-- Representative repo: https://huggingface.co/OpenIntelligenceNet/LFM3-1.7B-Uncensored (1,723 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `drbaph/breeze-tts-2-comfyui`
-
-- Representative repo: https://huggingface.co/drbaph/Breeze-TTS-2-comfyui (1,722 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/tiiuae/Falcon3-Mamba-7B-Base (869 downloads)
+- Other repos: tiiuae/Falcon3-Mamba-7B-Instruct
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-- **Weights**: the Breeze TTS 2 model weights, these derivative files, and self-hosted outputs are
-  governed by the BreezeBlue Research and Non-Commercial License (see `license_link`). Commercial
-  use requires written authorization from RESONIA, INC.
-- **Node-pack code**: [ComfyUI-Breeze-TTS-2](https://github.com/saganaki22/ComfyUI-Breeze-TTS-2)
-  is Apache-2.0. The Breeze TTS source code is also Apache-2.0.
-```
 
 ## Family `apple/simplesd`
 
@@ -335,6 +346,17 @@ This model's weights have the following lineage, each layer carrying its own lic
 For practical purposes, we distribute the final merged weights directly. Users must comply with **both** the CC BY-NC 4.0 license and the NVIDIA Open Model License. Please refer to each license for the full terms and conditions.
 ```
 
+## Family `facebook/mask2former-swin-large-cityscapes-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-panoptic (1,668 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `desert-ant-labs/clear`
 
 - Representative repo: https://huggingface.co/desert-ant-labs/clear (1,655 downloads)
@@ -358,7 +380,7 @@ Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingf
 
 ## Family `gronlp/gpt2-small-italian`
 
-- Representative repo: https://huggingface.co/GroNLP/gpt2-small-italian (1,645 downloads)
+- Representative repo: https://huggingface.co/GroNLP/gpt2-small-italian (1,647 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -366,32 +388,4 @@ Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingf
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-flash`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Flash-1B (1,641 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/audio-flamingo-next-captioner`
-
-- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf (1,638 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
-```
 

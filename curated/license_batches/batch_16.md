@@ -4,7 +4,7 @@
 
 ## Family `deepseek-ai/deepseek-v3`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (866,047 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (875,858 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -135,6 +135,17 @@ You agree not to use the Model or Derivatives of the Model:
 -	For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories.
 ```
 
+## Family `sentence-transformers-testing/stsb-bert-tiny-safetensors`
+
+- Representative repo: https://huggingface.co/sentence-transformers-testing/stsb-bert-tiny-safetensors (823,201 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `black-forest-labs/flux-3-image-klein-comfy`
 
 - Representative repo: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy (811,799 downloads)
@@ -243,20 +254,9 @@ This model is released under the [FLUX Kommunity License v.1.0](LICENSE.md): non
 The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/text_encoder/LICENSE). The prompt upsampler is under [Apache-2.0](https://huggingface.co/black-forest-labs/flux-3-image-klein-pup).
 ```
 
-## Family `sentence-transformers-testing/stsb-bert-tiny-safetensors`
-
-- Representative repo: https://huggingface.co/sentence-transformers-testing/stsb-bert-tiny-safetensors (799,569 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,530 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (762,310 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -323,7 +323,7 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 ## Family `rundiffusion/juggernaut-xl-v9`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (616,882 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (603,453 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -412,7 +412,7 @@ Hugging Face - 06/04/2026 via [Hugging Face](https://huggingface.co/nvidia/NVIDI
 
 ## Family `sentence-transformers/msmarco-bert`
 
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (541,599 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (538,971 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -2,33 +2,11 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `rundiffusion/juggernaut-xl-v8`
+## Family `facebook/mask2former-swin-tiny-cityscapes-instance`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v8 (4,886 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-instance (4,797 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/codegemma`
-
-- Representative repo: https://huggingface.co/google/codegemma-7b (2,463 downloads)
-- Other repos: google/codegemma-2b
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: https://ai.google.dev/gemma/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `zatochu/easyfluff`
-
-- Representative repo: https://huggingface.co/zatochu/EasyFluff (4,761 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -113,6 +91,17 @@ GOVERNING TERMS: Use of this model is governed by the [OpenMDW License Agreement
 
 This model is ready for commercial/non-commercial use.
 ```
+
+## Family `google/codegemma`
+
+- Representative repo: https://huggingface.co/google/codegemma-7b (2,408 downloads)
+- Other repos: google/codegemma-2b
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: https://ai.google.dev/gemma/terms
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen-image-2.1-pe-t2i`
 
@@ -289,7 +278,7 @@ Tencent endeavors to promote safe and fair use of its tools and features, includ
 
 ## Family `sdadas/polish-gpt2-xl`
 
-- Representative repo: https://huggingface.co/sdadas/polish-gpt2-xl (4,710 downloads)
+- Representative repo: https://huggingface.co/sdadas/polish-gpt2-xl (4,688 downloads)
 - Other repos: none
 - HF license tags in family: lgpl
 - Current atlas tier (pre-audit): E
@@ -535,22 +524,33 @@ This model was trained using PyTorch, which is licensed under the BSD 3-Clause L
 Copyright (c) 2026 Supertone Inc.
 ```
 
-## Family `publicprompts/all-in-one-pixel-model`
+## Family `openbmb/minicpm-embedding-light`
 
-- Representative repo: https://huggingface.co/PublicPrompts/All-In-One-Pixel-Model (4,676 downloads)
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-Embedding-Light (4,633 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `openbmb/minicpm-embedding-light`
+## Family `sinkinai/hassaku-hentai`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-Embedding-Light (4,662 downloads)
+- Representative repo: https://huggingface.co/sinkinai/hassaku-hentai (4,632 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `warmbloodaban/anything-to-real-characters`
+
+- Representative repo: https://huggingface.co/WarmBloodAban/Anything_to_Real_Characters (4,615 downloads)
+- Other repos: none
+- HF license tags in family: artistic-2.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

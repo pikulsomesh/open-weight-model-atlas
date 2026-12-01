@@ -2,9 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `flax-sentence-embeddings/all-datasets-v4-minilm-l6`
+## Family `sweetcocoa/pop2piano`
 
-- Representative repo: https://huggingface.co/flax-sentence-embeddings/all_datasets_v4_MiniLM-L6 (5,932 downloads)
+- Representative repo: https://huggingface.co/sweetcocoa/pop2piano (5,945 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -12,45 +12,6 @@
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `uminosachi/realisticvisionv51-v51vae-inpainting`
-
-- Representative repo: https://huggingface.co/Uminosachi/realisticVisionV51_v51VAE-inpainting (5,931 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kkonjeong/wav2vec2`
-
-- Representative repo: https://huggingface.co/Kkonjeong/wav2vec2-base-korean (5,895 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/segformer-b0-finetuned-cityscapes-512-1024`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-512-1024 (5,873 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
 
 ## Family `bodhan-ai/indic-speak`
 
@@ -63,9 +24,20 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `kkonjeong/wav2vec2`
+
+- Representative repo: https://huggingface.co/Kkonjeong/wav2vec2-base-korean (5,847 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/codeqwen1.5`
 
-- Representative repo: https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat (5,794 downloads)
+- Representative repo: https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat (5,774 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -131,9 +103,20 @@ If you are commercially using the Materials, and your product or service has mor
     b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
 ```
 
+## Family `facebook/mask2former-swin-tiny-cityscapes-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (5,764 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `xlabs-ai/flux-controlnet-collections`
 
-- Representative repo: https://huggingface.co/XLabs-AI/flux-controlnet-collections (5,790 downloads)
+- Representative repo: https://huggingface.co/XLabs-AI/flux-controlnet-collections (5,736 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -289,14 +272,39 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 For any questions regarding this license, please contact <license@moonshot.ai>.
 ```
 
-## Family `sdadas/st-polish-paraphrase-from-mpnet`
+## Family `flax-sentence-embeddings/all-datasets-v4-minilm-l6`
 
-- Representative repo: https://huggingface.co/sdadas/st-polish-paraphrase-from-mpnet (5,710 downloads)
+- Representative repo: https://huggingface.co/flax-sentence-embeddings/all_datasets_v4_MiniLM-L6 (5,715 downloads)
 - Other repos: none
-- HF license tags in family: lgpl
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openbmb/minicpm-v-2`
+
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2 (5,709 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+#### Model License
+* The code in this repo is released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License. 
+* The usage of MiniCPM-V series model weights must strictly follow [MiniCPM Model License.md](https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md).
+* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration, are also available for free commercial use.
+
+
+#### Statement
+* As a LLM, MiniCPM-V 2.0 generates contents by learning a large mount of texts, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-V 2.0 does not represent the views and positions of the model developers
+* We will not be liable for any problems arising from the use of the MinCPM-V open Source model, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
+```
 

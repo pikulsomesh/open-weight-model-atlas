@@ -4,7 +4,7 @@
 
 ## Family `qwen/qwen1.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (108,242 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (107,794 downloads)
 - Other repos: Qwen/Qwen1.5-7B, Qwen/Qwen1.5-0.5B-Chat, Qwen/Qwen1.5-0.5B, Qwen/Qwen1.5-1.8B, Qwen/Qwen1.5-4B-Chat, Qwen/Qwen1.5-7B-Chat, Qwen/Qwen1.5-4B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -72,31 +72,9 @@ You may reproduce and distribute copies of the Materials or derivative works the
     b. We shall not be bound by any additional or different terms or conditions communicated by You unless expressly agreed.
 ```
 
-## Family `google/paligemma`
-
-- Representative repo: https://huggingface.co/google/paligemma-3b-pt-224 (169,671 downloads)
-- Other repos: google/paligemma-3b-ft-cococap-448, google/paligemma-3b-mix-224, google/paligemma-3b-pt-448, google/paligemma-3b-pt-896, google/paligemma-3b-mix-448
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `roneneldan/tinystories`
-
-- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (341,208 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `lykon/dreamshaper`
 
-- Representative repo: https://huggingface.co/Lykon/DreamShaper (335,457 downloads)
+- Representative repo: https://huggingface.co/Lykon/DreamShaper (345,142 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -150,9 +128,20 @@ display "Kimi K2.7 Code" on the user interface of such product or service.
 
 ## Family `nousresearch/hermes-3-llama-3.1`
 
-- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (326,004 downloads)
+- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (325,809 downloads)
 - Other repos: none
 - HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `roneneldan/tinystories`
+
+- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (322,156 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -262,6 +251,17 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
+## Family `rizvandwiki/gender-classification`
+
+- Representative repo: https://huggingface.co/rizvandwiki/gender-classification (307,250 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `opengvlab/internvl2-5`
 
 - Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,214 downloads)
@@ -281,7 +281,7 @@ This project is released under the MIT License. This project uses the pre-traine
 
 ## Family `nateraw/vit-age-classifier`
 
-- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (304,431 downloads)
+- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (303,687 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

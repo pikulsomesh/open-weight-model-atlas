@@ -2,11 +2,61 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `wvolf/vit-deepfake-detection`
+## Family `ilyagusev/gemma-2`
 
-- Representative repo: https://huggingface.co/Wvolf/ViT_Deepfake_Detection (949 downloads)
+- Representative repo: https://huggingface.co/IlyaGusev/gemma-2-2b-it-abliterated (974 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `akhooli/gpt2-small-arabic`
+
+- Representative repo: https://huggingface.co/akhooli/gpt2-small-arabic (959 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-3-super`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Super-120B-A12B-BF16-MTPv2 (953 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**Governing Download Terms:** Use of this model/checkpoint is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
+```
+
+## Family `wvolf/vit-deepfake-detection`
+
+- Representative repo: https://huggingface.co/Wvolf/ViT_Deepfake_Detection (948 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `unfilteredai/unfilteredai`
+
+- Representative repo: https://huggingface.co/UnfilteredAI/UNfilteredAI-1B (945 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -99,11 +149,11 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
-## Family `amahdaouy/domurls-bert`
+## Family `phamhai/llama-3.2`
 
-- Representative repo: https://huggingface.co/amahdaouy/DomURLs_BERT (937 downloads)
+- Representative repo: https://huggingface.co/phamhai/Llama-3.2-3B-Instruct-Frog (937 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -121,55 +171,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/segformer-b3-finetuned-cityscapes-1024-1024`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-cityscapes-1024-1024 (936 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `unfilteredai/unfilteredai`
-
-- Representative repo: https://huggingface.co/UnfilteredAI/UNfilteredAI-1B (934 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ilyagusev/gemma-2`
-
-- Representative repo: https://huggingface.co/IlyaGusev/gemma-2-2b-it-abliterated (933 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `langboat/bloom-1b4-zh`
 
-- Representative repo: https://huggingface.co/Langboat/bloom-1b4-zh (930 downloads)
+- Representative repo: https://huggingface.co/Langboat/bloom-1b4-zh (927 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `phamhai/llama-3.2`
-
-- Representative repo: https://huggingface.co/phamhai/Llama-3.2-3B-Instruct-Frog (927 downloads)
-- Other repos: none
-- HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

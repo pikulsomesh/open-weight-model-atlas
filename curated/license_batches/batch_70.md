@@ -4,7 +4,7 @@
 
 ## Family `kotajiro/yayoi-mix`
 
-- Representative repo: https://huggingface.co/Kotajiro/yayoi_mix (4,393 downloads)
+- Representative repo: https://huggingface.co/Kotajiro/yayoi_mix (4,399 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -13,33 +13,16 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `demo-leaderboard/gpt2-demo`
+## Family `lykon/dreamshaper-xl-turbo`
 
-- Representative repo: https://huggingface.co/demo-leaderboard/gpt2-demo (4,356 downloads)
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-turbo (4,340 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kblueleaf/kohaku-xl-zeta`
-
-- Representative repo: https://huggingface.co/KBlueLeaf/Kohaku-XL-Zeta (4,340 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Fair-AI-public-1.0-sd
-```
 
 ## Family `meralion/meralion-omnivoice-hokkien-tts`
 
@@ -57,17 +40,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Please refer to the [MERaLiON-3 Public Licence](https://huggingface.co/datasets/MERaLiON/MERaLiON_Public_Licence/blob/main/MERaLiON-3-Public-Licence.pdf) for model terms.
 ```
-
-## Family `lykon/dreamshaper-xl-turbo`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-turbo (4,303 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `retro-diffusion/rd-flow-64`
 
@@ -270,7 +242,7 @@ This model is a derivative of `nvidia/nemotron-3.5-asr-streaming-0.6b` and is di
 
 ## Family `jhgan/ko-sbert-multitask`
 
-- Representative repo: https://huggingface.co/jhgan/ko-sbert-multitask (4,273 downloads)
+- Representative repo: https://huggingface.co/jhgan/ko-sbert-multitask (4,242 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -850,4 +822,26 @@ Contact [UkisAI](https://ukisai.com/contact) for terms.
 
 Nothing in the Swift Open License limits rights in Qwen3.8-27B itself under Apache 2.0.
 ```
+
+## Family `demo-leaderboard/gpt2-demo`
+
+- Representative repo: https://huggingface.co/demo-leaderboard/gpt2-demo (4,186 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `internlm/internlm2-math-plus`
+
+- Representative repo: https://huggingface.co/internlm/internlm2-math-plus-7b (4,153 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

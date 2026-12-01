@@ -4,7 +4,7 @@
 
 ## Family `snowflake/snowflake-arctic-embed-l-v2.0`
 
-- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (6,446,178 downloads)
+- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (6,636,905 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -43,7 +43,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pyannote/speaker-diarization-3.1`
 
-- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,651,150 downloads)
+- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,709,533 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -52,9 +52,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `alibaba-nlp/gte-multilingual`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (5,660,961 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openai/whisper`
 
-- Representative repo: https://huggingface.co/openai/whisper-base (5,623,190 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-base (5,454,881 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -65,7 +76,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/opt`
 
-- Representative repo: https://huggingface.co/facebook/opt-125m (5,039,051 downloads)
+- Representative repo: https://huggingface.co/facebook/opt-125m (5,139,564 downloads)
 - Other repos: facebook/opt-350m, facebook/opt-1.3b
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -154,17 +165,6 @@ This License Agreement (as may be amended in accordance with this License Agreem
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
-
-## Family `alibaba-nlp/gte-multilingual`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (5,123,435 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3.8`
 

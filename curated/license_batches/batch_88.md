@@ -2,6 +2,34 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nvidia/nemotron-flash`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Flash-1B (1,641 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/audio-flamingo-next-captioner`
+
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf (1,638 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
+```
+
 ## Family `datalab-to/chandra`
 
 - Representative repo: https://huggingface.co/datalab-to/chandra (1,636 downloads)
@@ -313,17 +341,6 @@ This model was trained using PyTorch, which is licensed under the BSD 3-Clause L
 Copyright (c) 2025 Supertone Inc.
 ```
 
-## Family `facebook/mask2former-swin-large-cityscapes-panoptic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-panoptic (1,612 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `inclusionai/zwz2`
 
 - Representative repo: https://huggingface.co/inclusionAI/ZwZ2-9B (1,607 downloads)
@@ -433,7 +450,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `deepseek-ai/deepseek-math`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-math-7b-rl (1,580 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-math-7b-rl (1,586 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -537,20 +554,9 @@ You agree not to use the Model or Derivatives of the Model:
 -	For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories.
 ```
 
-## Family `linkanjarad/mobilenet-v2-1.0-224-plant-disease-identification`
-
-- Representative repo: https://huggingface.co/linkanjarad/mobilenet_v2_1.0_224-plant-disease-identification (1,572 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `apple/mobileclip-s0-timm`
 
-- Representative repo: https://huggingface.co/apple/mobileclip_s0_timm (1,568 downloads)
+- Representative repo: https://huggingface.co/apple/mobileclip_s0_timm (1,582 downloads)
 - Other repos: none
 - HF license tags in family: apple-amlr
 - Current atlas tier (pre-audit): E

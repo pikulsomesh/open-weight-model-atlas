@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `facebook/mask2former-swin-small-coco-instance`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-coco-instance (28,584 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `google/txgemma`
 
 - Representative repo: https://huggingface.co/google/txgemma-2b-predict (28,106 downloads)
@@ -31,48 +42,9 @@ use](https://developers.google.com/health-ai-developer-foundations/terms).
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `trmteb/turkish-embedding-model`
-
-- Representative repo: https://huggingface.co/trmteb/turkish-embedding-model (27,996 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bm-k/kosimcse-roberta-multitask`
-
-- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (27,890 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (27,764 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `apple/mobilevit-small`
 
-- Representative repo: https://huggingface.co/apple/mobilevit-small (27,428 downloads)
+- Representative repo: https://huggingface.co/apple/mobilevit-small (28,024 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -174,9 +146,37 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
 
+## Family `bm-k/kosimcse-roberta-multitask`
+
+- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (27,901 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (27,541 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
+
 ## Family `deepseek-ai/deepseek-vl2-tiny`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-tiny (26,878 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-tiny (26,982 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -185,11 +185,11 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lykon/anylora`
+## Family `nvidia/segformer-b1-finetuned-ade-512-512`
 
-- Representative repo: https://huggingface.co/Lykon/AnyLoRA (26,635 downloads)
+- Representative repo: https://huggingface.co/nvidia/segformer-b1-finetuned-ade-512-512 (26,837 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -2,9 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `typhoon-ai/llama-3-typhoon-v1.5`
+## Family `shenzhi-wang/llama3`
 
-- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,585 downloads)
+- Representative repo: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat (9,593 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -12,7 +12,7 @@
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct/blob/main/LICENSE
+Source: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat/blob/main/LICENSE
 
 ```text
 META LLAMA 3 COMMUNITY LICENSE AGREEMENT
@@ -134,9 +134,9 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `shenzhi-wang/llama3`
+## Family `typhoon-ai/llama-3-typhoon-v1.5`
 
-- Representative repo: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat (9,581 downloads)
+- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,591 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -144,7 +144,7 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat/blob/main/LICENSE
+Source: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct/blob/main/LICENSE
 
 ```text
 META LLAMA 3 COMMUNITY LICENSE AGREEMENT
@@ -383,7 +383,7 @@ These weights were initialized from MiniMax H3 and subsequently trained by the D
 
 ## Family `tokyotech-llm/llama-3-swallow`
 
-- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1 (9,527 downloads)
+- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1 (9,531 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -604,20 +604,9 @@ Governing Terms: Your use of this model is governed by the: [NVIDIA Nemotron Ope
 
 ## Family `mlabonne/daredevil`
 
-- Representative repo: https://huggingface.co/mlabonne/Daredevil-8B-abliterated (9,515 downloads)
+- Representative repo: https://huggingface.co/mlabonne/Daredevil-8B-abliterated (9,501 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `abacusai/llama-3-smaug`
-
-- Representative repo: https://huggingface.co/abacusai/Llama-3-Smaug-8B (9,480 downloads)
-- Other repos: none
-- HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -629,6 +618,28 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/l0wgear/manga-ocr-2025-onnx (9,470 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `abacusai/llama-3-smaug`
+
+- Representative repo: https://huggingface.co/abacusai/Llama-3-Smaug-8B (9,468 downloads)
+- Other repos: none
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `timm/mobilevitv2-050.cvnets-in1k`
+
+- Representative repo: https://huggingface.co/timm/mobilevitv2_050.cvnets_in1k (9,459 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -706,22 +717,5 @@ g.  Governing Law.  This Agreement will be governed by and constructed in accord
 “Stability AI Materials” means, collectively, Stability’s proprietary Models, Software and Documentation (and any portion or combination thereof) made available under this Agreement. 
 
 “Trade Control Laws” means any applicable U.S. and non-U.S. export control and trade sanctions laws and regulations.
-```
-
-## Family `nvidia/mit-b3`
-
-- Representative repo: https://huggingface.co/nvidia/mit-b3 (9,344 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 

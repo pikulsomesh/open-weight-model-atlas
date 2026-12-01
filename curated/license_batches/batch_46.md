@@ -178,9 +178,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/mask2former-swin-large-coco-instance`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (17,140 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (17,397 downloads)
 - Other repos: none
 - HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `stablediffusionapi/majicmixrealistic`
+
+- Representative repo: https://huggingface.co/stablediffusionapi/majicmixrealistic (17,013 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -204,52 +215,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The WeVisCut code is released under the [Apache License 2.0](https://github.com/Tencent/WeVisCut/blob/main/LICENSE). Model weights and third-party components are subject to their respective license terms.
 ```
 
-## Family `liuhaotian/llava-v1.6-vicuna`
-
-- Representative repo: https://huggingface.co/liuhaotian/llava-v1.6-vicuna-7b (16,706 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Llama 2 is licensed under the LLAMA 2 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-
-**Where to send questions or comments about the model:**
-https://github.com/haotian-liu/LLaVA/issues
-```
-
-## Family `black-forest-labs/flux.2-dev-nvfp4`
-
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (16,615 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-large-cityscapes-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-semantic (16,474 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `openbmb/minicpm-v-2-6`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2_6 (16,418 downloads)
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2_6 (16,624 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -272,11 +240,22 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 * We will not be liable for any problems arising from the use of the MinCPM-V models, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
 ```
 
-## Family `nvidia/segformer-b0-finetuned-cityscapes-1024-1024`
+## Family `black-forest-labs/flux.2-dev-nvfp4`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024 (16,261 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (16,615 downloads)
 - Other repos: none
 - HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `liuhaotian/llava-v1.6-vicuna`
+
+- Representative repo: https://huggingface.co/liuhaotian/llava-v1.6-vicuna-7b (16,303 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -286,6 +265,21 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+
+**Where to send questions or comments about the model:**
+https://github.com/haotian-liu/LLaVA/issues
 ```
+
+## Family `ollieturnbull/p-iggen`
+
+- Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (16,191 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

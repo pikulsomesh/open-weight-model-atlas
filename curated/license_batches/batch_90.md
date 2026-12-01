@@ -2,6 +2,78 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `manu/bge-fr-en`
+
+- Representative repo: https://huggingface.co/manu/bge-fr-en (1,402 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `pfnet/plamo-3`
+
+- Representative repo: https://huggingface.co/pfnet/plamo-3-0.8b-fin-instruct (1,377 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+PLaMo-3-0.8B-Fin-Instruct is released under the PLaMo Community License.
+
+- (EN) https://plamo.preferredai.jp/info/plamo-community-license-en
+- (JA) https://plamo.preferredai.jp/info/plamo-community-license-ja
+
+Please review the PLaMo Community License and contact us via this form for commercial use:
+https://forms.gle/mTL8tBLrMYXKNZD56
+```
+
+## Family `bigscience/bloomz-1b1`
+
+- Representative repo: https://huggingface.co/bigscience/bloomz-1b1 (1,375 downloads)
+- Other repos: none
+- HF license tags in family: bigscience-bloom-rail-1.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `silma-ai/silma-kashif`
+
+- Representative repo: https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0 (1,373 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `notice.txt` (verbatim)
+Source: https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0/blob/main/notice.txt
+
+```text
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
+```
+
+## Family `gronlp/gpt2-medium-dutch-embeddings`
+
+- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-dutch-embeddings (1,367 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `lithosai/kimi-k3.1-pro-dspark`
 
 - Representative repo: https://huggingface.co/LithosAI/Kimi-K3.1-Pro-DSpark (1,361 downloads)
@@ -68,39 +140,6 @@ CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 For any questions regarding this license, please contact <license@moonshot.ai>.
 ```
-
-## Family `gronlp/gpt2-medium-dutch-embeddings`
-
-- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-dutch-embeddings (1,357 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bigscience/bloomz-1b1`
-
-- Representative repo: https://huggingface.co/bigscience/bloomz-1b1 (1,350 downloads)
-- Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `matei-dorian/segformer-b5-finetuned-human-parsing`
-
-- Representative repo: https://huggingface.co/matei-dorian/segformer-b5-finetuned-human-parsing (1,347 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qodo/qodo-embed-1`
 
@@ -192,11 +231,11 @@ You agree not to use the Qodo Model or Derivatives of the Qodo Model:
 <!--
 ```
 
-## Family `bigscience/bloomz-1b7`
+## Family `yhavinga/gpt-neo`
 
-- Representative repo: https://huggingface.co/bigscience/bloomz-1b7 (1,335 downloads)
+- Representative repo: https://huggingface.co/yhavinga/gpt-neo-125M-dutch (1,342 downloads)
 - Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -205,7 +244,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `gronlp/gpt2-medium-italian-embeddings`
 
-- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-italian-embeddings (1,322 downloads)
+- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-italian-embeddings (1,334 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -214,33 +253,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `yhavinga/gpt-neo`
+## Family `bigscience/bloomz-1b7`
 
-- Representative repo: https://huggingface.co/yhavinga/gpt-neo-125M-dutch (1,312 downloads)
+- Representative repo: https://huggingface.co/bigscience/bloomz-1b7 (1,322 downloads)
 - Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `arthurz/mamba`
-
-- Representative repo: https://huggingface.co/ArthurZ/mamba-130m (1,304 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `manu/bge-fr-en`
-
-- Representative repo: https://huggingface.co/manu/bge-fr-en (1,301 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: bigscience-bloom-rail-1.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

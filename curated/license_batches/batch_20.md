@@ -4,7 +4,7 @@
 
 ## Family `stable-diffusion-v1-5/stable-diffusion-inpainting`
 
-- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting (271,239 downloads)
+- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting (270,976 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -58,7 +58,7 @@ display "Kimi K2.5" on the user interface of such product or service.
 
 ## Family `h94/ip-adapter-faceid`
 
-- Representative repo: https://huggingface.co/h94/IP-Adapter-FaceID (256,476 downloads)
+- Representative repo: https://huggingface.co/h94/IP-Adapter-FaceID (255,703 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -276,7 +276,7 @@ The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.
 
 ## Family `nvidia/nemotron-mini`
 
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct (246,302 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct (246,397 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
