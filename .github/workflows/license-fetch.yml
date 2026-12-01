@@ -7,8 +7,9 @@ name: license-fetch
 on:
   workflow_dispatch:
     inputs:
-      top: {description: "families selected overall", default: "150"}
+      top: {description: "families selected overall", default: "250"}
       per_area: {description: "guaranteed families per area", default: "15"}
+      edge_max_params: {description: "select families with a member at or below this many params", default: "9.5e9"}
   push:
     branches: ["claude/**"]
     paths:
@@ -26,7 +27,27 @@ permissions:
   contents: write
 
 jobs:
+  # Run on a push only when this branch itself changed the fetcher inputs relative to main,
+  # so branches that merely merged main do not get refreshed data commits.
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.g.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - id: g
+        run: |
+          if [ "${{ github.event_name }}" != "push" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          git fetch -q origin main
+          changed=$(git diff --name-only "$(git merge-base origin/main HEAD)" HEAD -- \
+            tools/license_fetch.py tools/license_urls.py tools/license_urls.yaml \
+            curated/license_audit/includes.yaml .github/workflows/license-fetch.yml)
+          echo "changed: $changed"
+          if [ -n "$changed" ]; then echo "run=true" >> "$GITHUB_OUTPUT"; else echo "run=false" >> "$GITHUB_OUTPUT"; fi
   fetch:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -38,7 +59,7 @@ jobs:
       - name: Fetch license evidence
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python tools/license_fetch.py --top "${{ inputs.top || '150' }}" --per-area "${{ inputs.per_area || '15' }}"
+        run: python tools/license_fetch.py --top "${{ inputs.top || '250' }}" --per-area "${{ inputs.per_area || '15' }}" --edge-max-params "${{ inputs.edge_max_params || '9.5e9' }}"
       - name: Fetch canonical license pages
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

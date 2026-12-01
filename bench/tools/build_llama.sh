@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build llama-bench (and llama-quantize) from ggml-org/llama.cpp at a given ref.
+# Build llama-bench, llama-quantize and llama-mtmd-cli from ggml-org/llama.cpp at a given ref.
 # Usage: bench/tools/build_llama.sh <ref> <prefix> [cpu|metal]
 # Builds natively on the machine it runs on (GGML_NATIVE), so binaries are never
 # cached across runners: GitHub's pools mix CPU models with different ISA extensions.
@@ -16,5 +16,5 @@ if [ "$FLAVOR" = metal ]; then EXTRA+=(-DGGML_METAL=ON); else EXTRA+=(-DGGML_MET
 cmake -S "$SRC" -B "$PREFIX" -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON \
   -DLLAMA_CURL=OFF -DLLAMA_BUILD_SERVER=OFF -DLLAMA_BUILD_TESTS=OFF "${EXTRA[@]}" >/dev/null
 JOBS=$( (nproc || sysctl -n hw.logicalcpu) 2>/dev/null )
-cmake --build "$PREFIX" --target llama-bench llama-quantize -j "$JOBS" >/dev/null
+cmake --build "$PREFIX" --target llama-bench llama-quantize llama-mtmd-cli llama-embedding -j "$JOBS" >/dev/null
 echo "built llama.cpp $(git -C "$SRC" rev-parse --short HEAD) ($FLAVOR) -> $PREFIX/bin"

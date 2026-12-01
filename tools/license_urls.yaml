@@ -16,3 +16,8 @@ urls:
   krea_2_community_license: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
   cohere_labs_cc_by_nc_license: https://cohere.com/cohere-labs-cc-by-nc-license
   openmdw_1.1: https://openmdw.ai/license/1-1/
+  faipl_1.0_sd: https://freedevproject.org/faipl-1.0-sd/
+  tencent_hunyuan_community: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/resolve/main/LICENSE.txt
+  bigscience_bloom_rail_1.0: https://huggingface.co/spaces/bigscience/license/raw/main/license.md
+  qwen2.5_72b_license: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/LICENSE
+  hai_def_terms: https://developers.google.com/health-ai-developer-foundations/terms

@@ -1,4 +1,4 @@
-# Compute tiers. v0.2.0, signed off 2026-11-30 (definitions frozen; numbers marked
+# Compute tiers. v0.3.0 (edge scope); v0.2.0 signed off 2026-11-30 (definitions frozen; numbers marked
 # UNVERIFIED/TO_MEASURE still need sources or runs). See docs/project-knowledge/04_compute_tiers.md.
 #
 # These tiers are the ROWS of the atlas matrix (one matrix per sub-area: rows =
@@ -15,8 +15,8 @@
 # estimate_speed.py multiplies it by a per-backend efficiency factor (null until
 # calibrated against MEASURED runs, Phase 5) and divides by bytes read per token.
 
-version: 0.2.1
-status: signed_off
+version: 0.3.1
+status: signed_off   # v0.2.0 signed off; v0.3.0 edge rows added 2026-11-30 (owner scope decision)
 
 fit_rule:
   # ASSUMPTION: fits if min_mem_gb <= fits_fraction * usable_mem_gb;
@@ -92,6 +92,9 @@ reference_machines:
 # How to run a variant on a tier class. Commands are illustrative templates; exact
 # flags and pinned versions are fixed in the Phase 5 protocol.
 run_recipes:
+  - {tier_class: sbc, format: gguf, backend: "llama.cpp (CPU, ARM NEON)", command: "llama-cli -m <file.gguf> -t 4 -c 4096"}
+  - {tier_class: mobile, format: gguf, backend: "llama.cpp Android/iOS build or an on-device app embedding it (support per model UNVERIFIED)", command: null}
+  - {tier_class: jetson, format: gguf, backend: "llama.cpp (CUDA, JetPack)", command: "llama-cli -m <file.gguf> -ngl 99 -c 4096"}
   - {tier_class: cpu, format: gguf, backend: llama.cpp (CPU), command: "llama-cli -m <file.gguf> -t <cores> -c 4096"}
   - {tier_class: cpu, format: gguf, quant_method: ternary, backend: "llama.cpp ternary types or bitnet.cpp (support per model UNVERIFIED)", command: null}
   - {tier_class: apple, format: mlx, backend: mlx-lm, command: "mlx_lm.generate --model <repo> --prompt <text>"}
@@ -112,6 +115,119 @@ cell_selection:
   status: signed_off
 
 tiers:
+  # v0.3.0 (edge scope, 2026-11-30): edge device rows first, smallest memory first.
+  # Tiers with status: retired are kept so older snapshots resolve; builds emit no cells
+  # for them and estimate_speed skips them.
+  - id: sbc_4g
+    name: Single-board computer, 4 GB RAM
+    class: sbc
+    v1_measured: false
+    cpu_cores: 4
+    ram_gb: 4
+    accelerator: null
+    vram_gb: null
+    unified_memory: false
+    reference_machines: []
+    memory_gb: 4
+    usable_mem_gb: {value: null, status: ASSUMPTION, note: "RAM minus a headless-OS reserve (pipeline.yaml fit_fallback.sbc)."}
+    representative: "Raspberry Pi 5, 4 GB (4x Cortex-A76 @ 2.4 GHz)"
+    representative_spec: {claim: "4x Cortex-A76 2.4 GHz, LPDDR4X-4267, 32-bit bus", status: UNVERIFIED, source: "https://www.raspberrypi.com/products/raspberry-pi-5/"}
+    bandwidth_gbps:
+      value: 17.1
+      status: DERIVED
+      formula: "4 bytes (32-bit bus) x 4267 MT/s"
+      note: "Inputs UNVERIFIED (product brief)."
+  - id: sbc_8g
+    name: Single-board computer, 8 GB RAM
+    class: sbc
+    v1_measured: false
+    cpu_cores: 4
+    ram_gb: 8
+    accelerator: null
+    vram_gb: null
+    unified_memory: false
+    reference_machines: []
+    memory_gb: 8
+    usable_mem_gb: {value: null, status: ASSUMPTION, note: "RAM minus a headless-OS reserve (pipeline.yaml fit_fallback.sbc)."}
+    representative: "Raspberry Pi 5, 8 GB (4x Cortex-A76 @ 2.4 GHz)"
+    representative_spec: {claim: "4x Cortex-A76 2.4 GHz, LPDDR4X-4267, 32-bit bus", status: UNVERIFIED, source: "https://www.raspberrypi.com/products/raspberry-pi-5/"}
+    bandwidth_gbps:
+      value: 17.1
+      status: DERIVED
+      formula: "4 bytes (32-bit bus) x 4267 MT/s"
+      note: "Inputs UNVERIFIED (product brief)."
+  - id: phone_8g
+    name: Smartphone, 8 GB RAM
+    class: mobile
+    v1_measured: false
+    cpu_cores: 8
+    ram_gb: 8
+    accelerator: "Mobile GPU / NPU (not used by the v1 fit rule)"
+    vram_gb: null
+    unified_memory: true
+    reference_machines: []
+    memory_gb: 8
+    usable_mem_gb: {value: null, status: ASSUMPTION, note: "Share of RAM one foreground app can hold before the OS kills it (pipeline.yaml fit_fallback.mobile); UNVERIFIED, varies by OS and vendor."}
+    representative: "Recent flagship Android phone, 8 GB LPDDR5X (e.g. Snapdragon 8 Gen 3 class)"
+    bandwidth_gbps:
+      value: 68.3
+      status: DERIVED
+      formula: "8 bytes (64-bit bus) x 8533 MT/s (LPDDR5X)"
+      note: "Inputs UNVERIFIED (SoC product brief); sustained bandwidth is lower under thermal limits."
+  - id: jetson_8g
+    name: Embedded GPU module, 8 GB unified memory
+    class: jetson
+    v1_measured: false
+    cpu_cores: 6
+    ram_gb: 8
+    accelerator: "NVIDIA Ampere GPU (1024 CUDA cores)"
+    vram_gb: null
+    unified_memory: true
+    reference_machines: []
+    memory_gb: 8
+    usable_mem_gb: {value: null, status: ASSUMPTION, note: "Unified memory minus the JetPack OS reserve (pipeline.yaml fit_fallback.jetson)."}
+    representative: "NVIDIA Jetson Orin Nano 8 GB developer kit"
+    representative_spec: {claim: "6-core Cortex-A78AE, 1024-core Ampere GPU, 8 GB LPDDR5 128-bit", status: UNVERIFIED, source: "https://developer.nvidia.com/embedded/jetson-modules"}
+    bandwidth_gbps:
+      value: 68
+      status: UNVERIFIED
+      source: "https://developer.nvidia.com/embedded/jetson-modules"
+      note: "102 GB/s in the 'Super' power mode (UNVERIFIED)."
+  - id: cpu_4c_8g
+    name: 4-core CPU, 8 GB RAM
+    class: cpu
+    v1_measured: false
+    cpu_cores: 4
+    ram_gb: 8
+    accelerator: null
+    vram_gb: null
+    unified_memory: false
+    reference_machines: []
+    memory_gb: 8
+    usable_mem_gb: {value: null, status: ASSUMPTION, note: "RAM minus OS/runtime reserve (pipeline.yaml fit_fallback.cpu)."}
+    representative: "Entry-level laptop, 4 cores, 8 GB dual-channel DDR4-3200"
+    bandwidth_gbps:
+      value: 51.2
+      status: DERIVED
+      formula: "2 channels x 8 bytes x 3200 MT/s"
+      note: "Single-channel 8 GB laptops get half."
+  - id: apple_8g
+    name: Apple Silicon, 8 GB unified memory
+    class: apple
+    v1_measured: false
+    cpu_cores: 8
+    ram_gb: 8
+    accelerator: Apple integrated GPU
+    vram_gb: null
+    unified_memory: true
+    reference_machines: []
+    memory_gb: 8
+    usable_mem_gb: {value: null, status: ASSUMPTION, note: "Share of unified memory usable by the GPU (pipeline.yaml fit_fallback.apple)."}
+    representative: "Apple M1 MacBook Air, 8 GB"
+    bandwidth_gbps:
+      value: 68.25
+      status: UNVERIFIED
+      source: "Apple M1 tech specs (URL to add)"
   - id: cpu_4c_16g
     name: 4-core CPU, 16 GB RAM
     class: cpu
@@ -137,6 +253,7 @@ tiers:
       reference_point: {value: 51.2, status: DERIVED, formula: "2 channels x 8 bytes x 3200 MT/s (dual-channel DDR4-3200)", note: "Typical-laptop comparison only; not used for estimates."}
 
   - id: cpu_16c_32g
+    status: retired   # v0.3.0 edge scope
     name: 8-16-core CPU, 32 GB RAM
     class: cpu
     v1_measured: false
@@ -167,6 +284,7 @@ tiers:
     bandwidth_gbps: {value: 100, status: UNVERIFIED, source: "Apple M2 announcement / Mac mini (2023) tech specs (URL to add)", note: "Bandwidth depends on chip, not RAM size. A newer base M4 is higher (120 GB/s, UNVERIFIED), so M2 is a conservative row."}
 
   - id: apple_32g
+    status: retired   # v0.3.0 edge scope
     name: Apple Silicon, 32 GB unified memory
     class: apple
     v1_measured: false
@@ -182,6 +300,7 @@ tiers:
     bandwidth_gbps: {value: 273, status: UNVERIFIED, source: "https://www.apple.com/newsroom/2024/10/apple-introduces-m4-pro-and-m4-max/"}
 
   - id: apple_64g
+    status: retired   # v0.3.0 edge scope
     name: Apple Silicon, 64 GB unified memory
     class: apple
     v1_measured: false
@@ -227,6 +346,7 @@ tiers:
     bandwidth_gbps: {value: 288, status: UNVERIFIED, source: "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/", note: "Low-bandwidth choice; 16 GB cards span roughly 2x in bandwidth. Open question."}
 
   - id: gpu_24g
+    status: retired   # v0.3.0 edge scope
     name: Consumer GPU, 24 GB VRAM
     class: gpu
     v1_measured: false
@@ -242,6 +362,7 @@ tiers:
     bandwidth_gbps: {value: 1008, status: UNVERIFIED, source: "https://www.nvidia.com/en-us/geforce/graphics-cards/40-series/rtx-4090/"}
 
   - id: dc_80g
+    status: retired   # v0.3.0 edge scope
     name: Datacenter GPU, 80 GB
     class: gpu
     v1_measured: false
@@ -257,6 +378,7 @@ tiers:
     bandwidth_gbps: {value: 3350, status: UNVERIFIED, source: "https://www.nvidia.com/en-us/data-center/h100/"}
 
   - id: node_8x80g
+    status: retired   # v0.3.0 edge scope
     name: 8-GPU node (8 x 80 GB)
     class: gpu_node
     v1_measured: false

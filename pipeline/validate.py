@@ -6,6 +6,7 @@ the build in the draft phase; flip STRICT_UNVERIFIED once Phase 1 is frozen.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -172,18 +173,67 @@ def check_atlas(r: Report, path: Path, validator: Draft202012Validator, sub_area
             r.err(f"{label}: reference for unknown sub-area {ref['sub_area']}")
 
 
+def check_coverage(r: Report, path: Path, strict: bool) -> None:
+    """Edge-scope coverage targets (config/pipeline.yaml coverage_targets): role=edge models."""
+    data = json.loads(path.read_text())
+    tgt = yaml.safe_load((CONFIG / "pipeline.yaml").read_text())["coverage_targets"]
+    counts: dict[str, int] = {}
+    total = 0
+    for rec in data["records"]:
+        if rec["variant_repo_id"] == rec["model_id"] and rec.get("role") == "edge" \
+                and rec["quant_method"] != "torch_dynamic":
+            counts[rec["area"]] = counts.get(rec["area"], 0) + 1
+            total += 1
+    checks = [("edge models", total, tgt.get("edge_models", 0))]
+    checks += [(f"{a} edge models", counts.get(a, 0), n) for a, n in (tgt.get("edge_models_per_area") or {}).items()]
+    for label, have, need in checks:
+        if have < need:
+            msg = f"coverage: {label} {have}, target {need}"
+            r.err(msg) if strict else r.warn(msg)
+
+
+def check_taxonomy_doc(r: Report) -> None:
+    """01_taxonomy.md must list the same sub-areas and scopes as taxonomy.yaml."""
+    doc = ROOT / "docs" / "project-knowledge" / "01_taxonomy.md"
+    if not doc.exists():
+        return
+    text = doc.read_text()
+    tax = load_yaml("taxonomy.yaml")
+    rows = dict(re.findall(r"^\| \*\*[^*]+\*\*<br>`([a-z_]+\.[a-z0-9_]+)` \| ([a-z0-9.]+) \|", text, re.M))
+    yaml_ids = {sa["id"]: sa["scope"] for a in tax["areas"] for sa in a["sub_areas"]}
+    for sid, scope in yaml_ids.items():
+        if sid not in rows:
+            r.err(f"taxonomy doc: {sid} missing from 01_taxonomy.md")
+        elif rows[sid] != scope:
+            r.err(f"taxonomy doc: {sid} scope {rows[sid]} in 01_taxonomy.md, {scope} in taxonomy.yaml")
+    for sid in set(rows) - set(yaml_ids):
+        r.err(f"taxonomy doc: {sid} in 01_taxonomy.md but not in taxonomy.yaml")
+    counts = {}
+    for s in yaml_ids.values():
+        counts[s] = counts.get(s, 0) + 1
+    m = re.search(r"(\d+) sub-areas in (\d+) areas: (\d+) in v1, (\d+) in v1\.1(?:, (\d+) retired)?", text)
+    want = (len(yaml_ids), len(tax["areas"]), counts.get("v1", 0), counts.get("v1.1", 0), counts.get("retired", 0))
+    got = tuple(int(x or 0) for x in m.groups()) if m else None
+    if got != want:
+        r.err(f"taxonomy doc: header counts {got} != taxonomy.yaml {want} "
+              "(expected 'N sub-areas in A areas: X in v1, Y in v1.1, Z retired')")
+
+
 def main() -> int:
+    strict_cov = "--strict-coverage" in sys.argv
     r = Report()
     schema = json.loads(SCHEMA_PATH.read_text())
     Draft202012Validator.check_schema(schema)
     validator = Draft202012Validator(schema, format_checker=FormatChecker())
 
     sub_areas = check_taxonomy(r)
+    check_taxonomy_doc(r)
     check_license_rules(r)
     machines = check_compute_tiers(r, schema)
     check_atlas(r, FIXTURE, validator, sub_areas, machines)
     if ATLAS.exists():
         check_atlas(r, ATLAS, validator, sub_areas, machines)
+        check_coverage(r, ATLAS, strict_cov)
     else:
         r.warn("site/data/atlas.json not built yet; validated fixture only")
 
