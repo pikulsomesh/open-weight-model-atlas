@@ -17,18 +17,32 @@ CODE_TEMPLATE = ("Complete the following Python function. Reply with the complet
                  "in a single ```python code block.\n\n```python\n{prompt}```")
 
 
+def retry(fn, tries: int = 6, base: float = 10.0):
+    """Call fn(), retrying transient Hub/network errors with exponential backoff."""
+    import time
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # HfHubHTTPError (429/5xx), connection resets
+            if k == tries - 1:
+                raise
+            wait = base * 2 ** k
+            print(f"retry {k + 1}/{tries - 1} in {wait:.0f}s after {e.__class__.__name__}: {str(e)[:120]}", flush=True)
+            time.sleep(wait)
+
+
 def load_items(task: str, n: int | None = None) -> list[dict]:
     """Eval items with a gold sub-area label. gsm8k -> text.reasoning, humaneval -> text.coding."""
     if task in ("gsm8k", "humaneval"):
         from datasets import load_dataset
     if task == "gsm8k":
-        ds = load_dataset("openai/gsm8k", "main", split="test")
+        ds = retry(lambda: load_dataset("openai/gsm8k", "main", split="test"))
         items = [{"id": f"gsm8k-{i}", "task": task, "label": "text.reasoning",
                   "prompt": r["question"] + MATH_SUFFIX, "route_text": r["question"],
                   "answer": r["answer"].split("####")[-1].strip().replace(",", "")}
                  for i, r in enumerate(ds)]
     elif task == "humaneval":
-        ds = load_dataset("openai/openai_humaneval", split="test")
+        ds = retry(lambda: load_dataset("openai/openai_humaneval", split="test"))
         items = [{"id": r["task_id"], "task": task, "label": "text.coding",
                   "prompt": CODE_TEMPLATE.format(prompt=r["prompt"]), "route_text": r["prompt"],
                   "src_prompt": r["prompt"], "test": r["test"], "entry_point": r["entry_point"]}
