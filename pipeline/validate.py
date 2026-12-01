@@ -100,7 +100,7 @@ def check_compute_tiers(r: Report, schema: dict) -> set[str]:
         r.err(f"compute_tiers: ids {ids} differ from schema enum {schema_ids}")
     for t in ct["tiers"]:
         bw = t.get("bandwidth_gbps", {})
-        if bw.get("value") is not None and bw.get("status") not in {"UNVERIFIED", "DERIVED", "VERIFIED"}:
+        if bw.get("value") is not None and bw.get("status") not in {"UNVERIFIED", "DERIVED", "VERIFIED", "MEASURED"}:
             r.err(f"compute_tiers: {t['id']} bandwidth has value but no valid status")
         if bw.get("status") == "UNVERIFIED":
             msg = f"compute_tiers: {t['id']} bandwidth is UNVERIFIED"
