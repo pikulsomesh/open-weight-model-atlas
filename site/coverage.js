@@ -1,10 +1,11 @@
 // Coverage chart for the About page: overlaid histograms of model counts by
-// parameter size, one per modality (area), log-spaced bins, 4B edge bound marked.
+// parameter size, one per modality (area), log-spaced bins, edge bound marked
+// (meta.edge.max_params, from taxonomy.yaml).
 // Reads data/atlas.json (or the fictitious sample) and data/meta.json.
 (function () {
   "use strict";
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const EDGE = 4e9;
+  let EDGE = 4e9;
   // Bin edges (parameters): half-decade steps from 10M to 1T.
   const EDGES = [1e7, 3e7, 1e8, 3e8, 1e9, 3e9, 1e10, 3e10, 1e11, 3e11, 1e12];
   // Second channel for the categorical colours: one dash pattern per series.
@@ -17,6 +18,8 @@
 
   async function init() {
     const meta = await getJson("data/meta.json");
+    if (meta.edge?.max_params) EDGE = meta.edge.max_params;
+    document.querySelectorAll(".edge-max").forEach((e) => (e.textContent = fmt(EDGE)));
     let atlas, sample = false;
     const models = new Map(); // one entry per model, not per quantized variant
     try {
@@ -34,7 +37,7 @@
     const total = models.size;
     const edgeCount = [...models.values()].filter((r) => (r.role ? r.role === "edge" : r.params_total <= EDGE)).length;
     root.innerHTML = `
-      <p class="small">${total} models${sample ? " (fictitious sample data until the first snapshot)" : ""}, ${edgeCount} of them at or under 4B parameters.
+      <p class="small">${total} models${sample ? " (fictitious sample data until the first snapshot)" : ""}, ${edgeCount} of them at or under ${fmt(EDGE)} parameters, the edge bound.
         Each outline is one modality; overlaps show where modalities share a size range. Click a legend entry to hide or show it.</p>
       <div class="viz-legend" role="group" aria-label="Modalities">${series.map((s) => `<button type="button" aria-pressed="true" data-s="${s.id}"><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" style="stroke:var(--series-${s.slot})" stroke-width="2.5" stroke-dasharray="${DASH[s.slot - 1]}"/></svg>${esc(s.name)}</button>`).join("")}</div>
       <div class="viz-wrap"><svg role="img" aria-label="Histogram of model counts by parameter size, per modality"></svg><div class="viz-tip" hidden></div></div>
@@ -70,7 +73,7 @@
     g += `<text class="axis" x="${(W + m.l) / 2}" y="${H - 4}" text-anchor="middle">Parameters (log scale)</text>`;
     g += `<text class="axis" transform="translate(11 ${(H - m.b + m.t) / 2}) rotate(-90)" text-anchor="middle">Models</text>`;
     // Edge bound.
-    g += `<line class="edge" x1="${lx(EDGE)}" x2="${lx(EDGE)}" y1="${m.t}" y2="${H - m.b}"/><text class="tick" x="${lx(EDGE) + 4}" y="${m.t - 8}">4B edge bound</text>`;
+    g += `<line class="edge" x1="${lx(EDGE)}" x2="${lx(EDGE)}" y1="${m.t}" y2="${H - m.b}"/><text class="tick" x="${lx(EDGE) + 4}" y="${m.t - 8}">edge bound, ${fmt(EDGE)}</text>`;
     for (const s of on) {
       let d = `M${x(0)},${y(0)}`;
       s.counts.forEach((c, b) => { d += ` L${x(b)},${y(c)} L${x(b + 1)},${y(c)}`; });

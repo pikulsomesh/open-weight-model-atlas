@@ -20,8 +20,8 @@
     <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
     <h1>Which small open-weight model fits your device, task and license?</h1>
     <p class="lede">
-      An atlas of open-weight models for edge and local hardware. Models up to 4B parameters are the focus, with
-      larger models shown as reference ceilings. Pick a task: each row is a model, each column a class of hardware,
+      An atlas of open-weight models for edge and local hardware. The focus is models that run on a 4-core CPU
+      with 16 GB of RAM (up to <span class="edge-max">4B</span> parameters), with larger models shown as reference ceilings. Pick a task: each row is a model, each column a class of hardware,
       and a cell shows the best quantization that fits, its score as a percentage of the best open model for the task,
       and its speed. Every number carries its evidence level.
     </p>
@@ -39,7 +39,7 @@
         <label>Task <select id="sub-area"></select></label>
         <fieldset class="lic"><legend>License tiers</legend><span id="lic-boxes"></span></fieldset>
         <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
-        <label title="Models over 4B parameters are shown as reference ceilings"><input type="checkbox" id="show-large"> Show larger reference models</label>
+        <label title="Models over the edge bound are shown as reference ceilings"><input type="checkbox" id="show-large"> Show larger reference models</label>
         <label class="grow">Find <input type="search" id="search" placeholder="model name"></label>
       </div>
     </section>
