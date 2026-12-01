@@ -8,7 +8,7 @@
 
 ## Edge reframing (owner decision, 2026-11-30)
 
-The paper is an atlas of **open-weight models for edge hardware**: every model with **≤ 4B total parameters** in a v1 sub-area is measured (target ~300 models across all areas, including the sub-1B class); larger models enter only through published scores and define the frontier. Headline: how close the best ≤4B (and ≤1B) model comes to the open frontier per sub-area (`fig_edge`), plus the small-specialists-vs-generalist test. A model-size histogram per area (`fig_sizes`) shows coverage. The gap versus Artificial Analysis, whichllm, llmfit, LMArena, Open LLM Leaderboard, MTEB, Open ASR and the Intel low-bit leaderboard is answered on page 1 (Table `tab:gap`).
+The paper is an atlas of **open-weight models for edge hardware**: the edge is defined by hardware (owner, 2026-12-01): **every model that runs on a 4-core CPU with 16 GB RAM**, i.e. up to ~9B parameters at 4 bits. ≤4B models get the full quantization ladder; 4–9B models get the quants that fit; larger models enter only through published scores and define the frontier. Coverage is reported per evidence level, never as one "evaluated" count: cataloged, PUBLISHED-scored, MEASURED speed, MEASURED quality (`edge.models*` numbers). Headline: how close the best model that runs on the 16 GB host (and the best ≤4B and ≤1B) comes to the open frontier per sub-area (`fig_edge`), plus the small-specialists-vs-generalist test. A model-size histogram per area (`fig_sizes`) shows coverage. The gap versus Artificial Analysis, whichllm, llmfit, LMArena, Open LLM Leaderboard, MTEB, Open ASR and the Intel low-bit leaderboard is answered on page 1 (Table `tab:gap`).
 
 ### Compute plan for ~300 measured models on GitHub-hosted runners
 

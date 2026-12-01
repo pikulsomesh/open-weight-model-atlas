@@ -7,6 +7,7 @@ Rules (owner, 2026-11-30; mirrored in docs/figure_guide.md):
   * Font: Helvetica Neue -> Helvetica -> Arial -> Liberation Sans
     (Liberation Sans is the Arial-metric fallback installed in CI). The font actually used is logged.
   * Print sizes: tick labels 9 pt, axis labels 11 pt, legend 9 pt, panel labels 11 pt bold.
+  * Panel labels: bold uppercase A, B, C (no parentheses) at the top-left corner of each panel.
   * Designed at final print size: COL = 3.25 in (one ICML column), FULL = 6.75 in (two).
   * Fixed colour per area and per license tier across every figure; evidence level is
     shown by marker fill (MEASURED filled, PUBLISHED open, ESTIMATED never in main figures).
@@ -107,11 +108,25 @@ def apply():
     return FONT_USED
 
 
-def panel_labels(axes, x=-0.02, y=1.02):
-    """(a), (b), ... in the top-left corner of each axis, outside the plot area."""
-    for i, ax in enumerate(axes):
-        ax.text(x, y, f"({chr(97 + i)})", transform=ax.transAxes, fontsize=PANEL, fontweight="bold",
-                ha="right", va="bottom", color=INK)
+def panel_labels(axes):
+    """Bold uppercase A, B, C... at the top-left corner of each panel's full rectangle (axes plus tick
+    labels and axis labels), above the plot area, so every panel reads as one labelled block (owner,
+    2026-11-30). The label is a left-aligned axes title, so constrained layout reserves room for it;
+    it is then shifted left to the panel's outer edge. Call after everything else is drawn."""
+    axes = list(axes)
+    if not axes:
+        return
+    fig = axes[0].figure
+    titles = [ax.set_title(chr(65 + i), loc="left", fontsize=PANEL, fontweight="bold", color=INK, pad=4)
+              for i, ax in enumerate(axes)]
+    fig.canvas.draw()                       # resolve layout before measuring
+    r = fig.canvas.get_renderer()
+    for ax, t in zip(axes, titles):
+        t.set_visible(False)
+        x0 = ax.get_tightbbox(r).x0         # display coords, without the label itself
+        t.set_visible(True)
+        t.set_x(ax.transAxes.inverted().transform((x0, 0))[0])
+        t.set_ha("left")
 
 
 def cutoff(ax, x, label=None, axis="x"):
