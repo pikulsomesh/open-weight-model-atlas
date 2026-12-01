@@ -157,7 +157,7 @@ jobs:
           SMOKE=""; [ "${{ needs.plan.outputs.limit }}" != "0" ] && SMOKE=--smoke
           python -m quality.merge parts --out-dir data/measured/quality --run-id "${{ github.run_id }}" $SMOKE
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
-          echo "=== ATLAS_QUALITY_BEGIN ==="; cat data/measured/quality/*_run${{ github.run_id }}.csv 2>/dev/null; echo "=== ATLAS_QUALITY_END ==="
+          echo "=== ATLAS_QUALITY_BEGIN ==="; cat data/measured/quality/*_run${{ github.run_id }}.csv 2>/dev/null || true; echo "=== ATLAS_QUALITY_END ==="
       - name: Commit results
         if: needs.plan.outputs.limit == '0'
         env:

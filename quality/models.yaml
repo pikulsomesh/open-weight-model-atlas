@@ -36,7 +36,7 @@ handlers:
   kokoro: {pip: [kokoro, "misaki[en]"], apt: [espeak-ng], stay_online: true}
   speecht5: {pip: [sentencepiece, speechbrain], prefetch: [microsoft/speecht5_hifigan, speechbrain/spkrec-xvect-voxceleb], stay_online: true}
   kitten: {pip: [kittentts], apt: [espeak-ng], stay_online: true}
-  parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git"], stay_online: true}
+  parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git", 'protobuf>=5'], stay_online: true}
   f5tts: {pip: [f5-tts], prefetch: [charactr/vocos-mel-24khz], stay_online: true}
   xtts: {pip: [coqui-tts, six], stay_online: true}
   qwen3_tts: {pip: [qwen-tts], stay_online: true}
@@ -44,7 +44,7 @@ handlers:
   chatterbox: {pip: [chatterbox-tts], stay_online: true}
   bark: {pip: [transformers]}
   vits: {pip: [transformers]}
-  dia: {pip: [transformers]}
+  dia: {pip: [transformers], stay_online: true}
   semantic: {pip: [transformers]}
   mask2former: {pip: [transformers, scipy]}
   sam: {pip: [transformers]}
