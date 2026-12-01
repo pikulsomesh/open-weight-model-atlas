@@ -48,11 +48,15 @@ def main() -> int:
         return {"runner": runner, "runs_on": runners[runner]["runs_on"],
                 "machine_id": runners[runner]["machine_id"], **kw}
 
-    llm = [job(r, model=m["id"])
+    # replicas=N repeats each llm job on N fresh runners: GitHub's x64 pool mixes CPU SKUs, so this
+    # samples the between-host spread that the 3 in-job repeats cannot see. quants= narrows the ladder.
+    reps, quants = int(f.get("replicas", 1)), f.get("quants", "")
+    llm = [job(r, model=m["id"], rep=str(k), quants=quants)
            for m in cfg["llm"] if "llm" in tasks and want_model(m["id"])
-           for r in m.get("runners", cfg["defaults"]["runners"]) if want_runner(r)]
+           for r in m.get("runners", cfg["defaults"]["runners"]) if want_runner(r)
+           for k in range(reps)]
     for t in ("embed", "rerank"):
-        llm += [job(r, model=m["id"]) for m in cfg.get(t, []) if t in tasks and want_model(m["id"])
+        llm += [job(r, model=m["id"], rep="0", quants="") for m in cfg.get(t, []) if t in tasks and want_model(m["id"])
                 for r in cfg["defaults"]["runners"] if want_runner(r)]
     # vision (one job per runner), vlm and image (one job per model x runner) share one job type
     modal = [job(r, task="vision", model="all") for r in runners if "vision" in tasks and want_runner(r)]
