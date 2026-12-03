@@ -247,9 +247,9 @@ tiers:
       accessed: 2026-11-30
       source: "https://docs.github.com/en/actions/reference/runners/github-hosted-runners"
     bandwidth_gbps:
-      value: null
-      status: TO_MEASURE
-      note: "Cloud VM; channel count and DIMM speed are not published. Measure with a STREAM-style triad inside the bench job and log the CPU model."
+      value: 36.2
+      status: MEASURED
+      note: "STREAM-style triad (bench/tools/stream_triad.c, 4 threads) inside bench jobs on GitHub's ubuntu-24.04 x64 runners, median of 93 job-level measurements on 2026-11-30/12-01 (range 30.7-50.0 GB/s across 5 CPU types). The arm64 runner measured median 111.2 GB/s (39 jobs, 101.7-117.2). Source rows: bench/results/*.csv, column mem_bw_gbps."
       reference_point: {value: 51.2, status: DERIVED, formula: "2 channels x 8 bytes x 3200 MT/s (dual-channel DDR4-3200)", note: "Typical-laptop comparison only; not used for estimates."}
 
   - id: cpu_16c_32g

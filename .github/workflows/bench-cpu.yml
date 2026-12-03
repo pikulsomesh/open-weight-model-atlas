@@ -31,7 +31,7 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
-  # max-parallel caps (8 in a catalog-only or a curated-only run, 16 if both) leave room in the
+  # max-parallel caps (12 in a catalog-only run, 8 in a curated-only run) leave room in the
   # account's 20 concurrent jobs for the other project workflows.
   plan:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
@@ -251,7 +251,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat0) }}
     steps:
       - uses: actions/checkout@v4
@@ -267,6 +267,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -284,7 +286,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat1) }}
     steps:
       - uses: actions/checkout@v4
@@ -300,6 +302,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -317,7 +321,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat2) }}
     steps:
       - uses: actions/checkout@v4
@@ -333,6 +337,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -350,7 +356,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
-      max-parallel: 2
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat3) }}
     steps:
       - uses: actions/checkout@v4
@@ -366,6 +372,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh

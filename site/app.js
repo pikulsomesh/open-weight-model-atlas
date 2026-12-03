@@ -67,9 +67,12 @@
 
   // ---------- helpers ----------
   const subMeta = (id) => { for (const a of st.meta.areas) for (const s of a.sub_areas) if (s.id === id) return { ...s, area: a }; return { id, name: id, area: { id: id.split(".")[0], name: id.split(".")[0] } }; };
+  // Tasks that have cells, in taxonomy order (text.chat first), not file order.
   function withData() {
-    if (st.index) return Object.keys(st.index.sub_areas).filter((k) => st.index.sub_areas[k].cells > 0);
-    return [...new Set(st.atlas.cells.map((c) => c.sub_area))];
+    const has = st.index ? Object.keys(st.index.sub_areas).filter((k) => st.index.sub_areas[k].cells > 0) : [...new Set(st.atlas.cells.map((c) => c.sub_area))];
+    const order = st.meta.areas.flatMap((a) => a.sub_areas.map((s) => s.id));
+    const rank = (k) => (order.indexOf(k) < 0 ? 1e6 : order.indexOf(k));
+    return has.sort((a, b) => rank(a) - rank(b));
   }
   const recById = () => {
     if (st._recSrc !== st.atlas.records) { st._recSrc = st.atlas.records; st._rec = Object.fromEntries(st.atlas.records.map((r) => [r.id, r])); }

@@ -40,14 +40,16 @@ def wer(refs: list[str], hyps: list[str]) -> float:
 
 
 def whisper_cpp_time(exe: str, model: Path, wav: Path, threads: int) -> float:
-    r = subprocess.run([exe, "-m", str(model), "-f", str(wav), "-t", str(threads), *WHISPER_ARGS],
+    # no "-np" here: whisper-cli now skips whisper_print_timings() under --no-prints
+    args = [a for a in WHISPER_ARGS if a != "-np"]
+    r = subprocess.run([exe, "-m", str(model), "-f", str(wav), "-t", str(threads), *args],
                        capture_output=True, text=True)
     if r.returncode != 0:
         raise RuntimeError(r.stderr[-600:])
     total = re.search(r"total time\s*=\s*([\d.]+)\s*ms", r.stderr)
     load = re.search(r"load time\s*=\s*([\d.]+)\s*ms", r.stderr)
     if not (total and load):
-        raise RuntimeError("whisper timings not found")
+        raise RuntimeError("whisper timings not found: " + r.stderr[-300:].replace("\n", " "))
     return (float(total.group(1)) - float(load.group(1))) / 1000
 
 

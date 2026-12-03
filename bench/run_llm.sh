@@ -11,7 +11,7 @@ set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 CACHE=${ATLAS_BENCH_CACHE:-$HOME/.cache/atlas-bench}
 REF=${LLAMA_REF:-master}
-python3 -c "import yaml, huggingface_hub" 2>/dev/null || python3 -m pip install -q pyyaml huggingface_hub
+python3 -c "import yaml, huggingface_hub, numpy" 2>/dev/null || python3 -m pip install -q pyyaml huggingface_hub numpy
 
 "$HERE/tools/build_llama.sh" "$REF" "$CACHE/llama-cpu" cpu
 python3 "$HERE/llm_bench.py" --llama-bench "$CACHE/llama-cpu/bin/llama-bench" \

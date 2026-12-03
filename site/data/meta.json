@@ -1,6 +1,6 @@
 {
- "taxonomy_version": "0.3.0",
- "compute_tiers_version": "0.3.0",
+ "taxonomy_version": "0.4.0",
+ "compute_tiers_version": "0.3.1",
  "areas": [
   {
    "id": "text",
@@ -386,7 +386,7 @@
   {
    "id": "video",
    "name": "Video",
-   "scope": "v1.1",
+   "scope": "v1",
    "sub_areas": [
     {
      "id": "video.t2v",
@@ -425,7 +425,7 @@
     {
      "id": "video.understanding",
      "name": "Video understanding",
-     "scope": "v1.1",
+     "scope": "v1",
      "definition": "Answering questions about video content.",
      "notes": null,
      "benchmark_gap": false,
@@ -444,12 +444,12 @@
   {
    "id": "multimodal",
    "name": "Multimodal generalists",
-   "scope": "v1.1",
+   "scope": "v1",
    "sub_areas": [
     {
      "id": "multimodal.generalist",
      "name": "Any-to-any generalists",
-     "scope": "v1.1",
+     "scope": "v1",
      "definition": "Single models covering several input and output modalities.",
      "notes": "Proposal - no score of its own. A generalist gets one record per sub-area it is evaluated in (via secondary_sub_areas), plus a \"generalist\" tag.",
      "benchmark_gap": true,
@@ -502,12 +502,12 @@
   {
    "id": "audio",
    "name": "Audio (non-speech)",
-   "scope": "v1.1",
+   "scope": "v1",
    "sub_areas": [
     {
      "id": "audio.music_gen",
      "name": "Music generation",
-     "scope": "v1.1",
+     "scope": "v1",
      "definition": "Generating music or general audio from text.",
      "notes": "No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.",
      "benchmark_gap": true,
@@ -524,7 +524,7 @@
     {
      "id": "audio.understanding",
      "name": "Audio understanding",
-     "scope": "v1.1",
+     "scope": "v1",
      "definition": "Answering questions about or classifying non-speech and mixed audio.",
      "notes": null,
      "benchmark_gap": false,
@@ -714,7 +714,11 @@
   }
  ],
  "edge": {
-  "max_params": 4000000000.0,
+  "max_params": 10000000000.0,
+  "full_ladder_max_params": 4000000000.0,
+  "fit_tiers": [
+   "cpu_4c_16g"
+  ],
   "size_bands": [
    {
     "id": "lt1b",
@@ -730,6 +734,11 @@
     "id": "2-4b",
     "max_params": 4000000000.0,
     "name": "Edge (2-4B)"
+   },
+   {
+    "id": "4-10b",
+    "max_params": 10000000000.0,
+    "name": "Mid (4-10B, 16 GB-fit quants only)"
    }
   ]
  }

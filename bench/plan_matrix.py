@@ -81,13 +81,15 @@ def main() -> int:
         chunks, unsupported = build(load(catalog), runners, want_runner, int(f.get("extra_top", a.extra_top)),
                                     max_params=float(f.get("max_b", 10)) * 1e9,
                                     min_params=float(f.get("min_b", 0)) * 1e9,
-                                    areas=f.get("areas", ""), offset=int(f.get("offset", 0)))
+                                    areas=f.get("areas", ""), offset=int(f.get("offset", 0)),
+                                    breadth=f.get("breadth", "") == "1", batch=int(f.get("batch", 1)))
         skip = os.environ.get("SKIP_JOBS_FILE", "")
         if skip and Path(skip).exists():  # jobs that already succeeded in the run named by skip_run=
             done = {l.strip() for l in open(skip) if l.strip()}
             flat = [j for c in chunks for j in c if f"{j['task']} {j['model_id']} ({j['runner']})" not in done]
             print(f"skip_run: {sum(map(len, chunks)) - len(flat)} catalog jobs already done", file=sys.stderr)
-            chunks = [flat[i:i + 256] for i in range(0, len(flat), 256)]
+            size = min(256, max(1, -(-len(flat) // 4)))  # spread over 4 chunks, as catalog_matrix does
+            chunks = [flat[i:i + size] for i in range(0, len(flat), size)]
         for i, c in enumerate(chunks[:4]):
             out[f"cat{i}"] = c
         print(f"catalog: {sum(map(len, chunks))} jobs in {len(chunks)} chunk(s); {len(unsupported)} models unsupported",
