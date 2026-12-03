@@ -78,14 +78,22 @@ def calibrate(globs: list[str]) -> dict:
     by_backend: dict[str, list[dict]] = defaultdict(list)
     for p in pts:
         by_backend[p["backend"]].append(p)
-    out = {"method": "median of tok_s*file_bytes/(triad_bw); leave-one-model-out MAPE", "backends": {}}
+    out = {"method": "median of tok_s*file_bytes/(triad_bw) per (machine, quant family); "
+                     "leave-one-model-out errors", "backends": {}}
     loo_rows = []
     for be, ps in sorted(by_backend.items()):
         effs = [p["eff"] for p in ps]
         med = statistics.median(effs)
-        errs = []
+        global_errs, errs = [], []
         for p in ps:  # leave-one-model-out: refit without any variant of this model
             others = [x["eff"] for x in ps if x["model_id"] != p["model_id"]]
+            if others:
+                g = statistics.median(others)
+                global_errs.append(abs(p["bw_gbps"] * g / p["size_gb"] - p["tok_s"]) / p["tok_s"])
+            # The headline fit is per machine and quant family: 16-bit weights are compute-bound on
+            # CPUs without native BF16, and IQ1/IQ2/ternary dequantisation is not bandwidth-bound.
+            others = [x["eff"] for x in ps if x["model_id"] != p["model_id"]
+                      and x["machine_id"] == p["machine_id"] and quant_family(x["quant"]) == quant_family(p["quant"])]
             if not others:
                 continue
             eta = statistics.median(others)
@@ -94,12 +102,17 @@ def calibrate(globs: list[str]) -> dict:
             loo_rows.append({**p, "eta_lomo": round(eta, 4), "pred_tok_s_lomo": round(pred, 3),
                              "abs_pct_err": round(100 * errs[-1], 1)})
         q = statistics.quantiles(effs, n=4) if len(effs) >= 4 else [min(effs), med, max(effs)]
-        per_machine = defaultdict(list)
+        per_machine, per_family = defaultdict(list), defaultdict(list)
         for p in ps:
             per_machine[p["machine_id"]].append(p)
+            per_family[quant_family(p["quant"])].append(p["eff"])
         out["backends"][be] = {
             "efficiency": round(med, 3), "iqr": [round(q[0], 3), round(q[-1], 3)], "n_points": len(ps),
             "lomo_mape_pct": round(100 * statistics.fmean(errs), 1) if errs else None,
+            "lomo_median_ape_pct": round(100 * statistics.median(errs), 1) if errs else None,
+            "lomo_mape_pct_single_eta": round(100 * statistics.fmean(global_errs), 1) if global_errs else None,
+            "by_quant_family": {f: {"efficiency": round(statistics.median(v), 3), "n_points": len(v)}
+                                for f, v in sorted(per_family.items())},
             "by_machine": {m: {"efficiency": round(statistics.median([x["eff"] for x in v]), 3),
                                "triad_bw_gbps": round(statistics.median([x["bw_gbps"] for x in v]), 1),
                                "n_points": len(v)} for m, v in sorted(per_machine.items())},
@@ -124,16 +137,26 @@ def calibrate(globs: list[str]) -> dict:
     return out
 
 
-def efficiency_for(backend: str) -> float | None:
+def quant_family(quant: str) -> str:
+    q = (quant or "").upper()
+    if q in ("BF16", "F16", "F32"):
+        return "16bit"
+    if q.startswith(("IQ1", "IQ2", "TQ", "I2_S")):
+        return "low_bit"
+    return "k_quant"
+
+
+def efficiency_for(backend: str, quant: str = "") -> float | None:
     if CALIB_JSON.exists():
         be = json.loads(CALIB_JSON.read_text())["backends"].get(backend)
         if be:
-            return be["efficiency"]
+            fam = (be.get("by_quant_family") or {}).get(quant_family(quant)) if quant else None
+            return fam["efficiency"] if fam else be["efficiency"]
     cfg = yaml.safe_load(open(TIERS))
     return (cfg.get("backend_efficiency", {}).get(backend) or {}).get("value")
 
 
-def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu") -> dict | None:
+def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu", quant: str = "") -> dict | None:
     """ESTIMATED gen tok/s for a model whose weights are `size_gb` GB, on `tier_id`. None if
     the tier has no bandwidth or the backend has no calibration."""
     cfg = yaml.safe_load(open(TIERS))
@@ -141,7 +164,7 @@ def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu") -> di
     if tier is None:
         raise KeyError(tier_id)
     bw = (tier.get("bandwidth_gbps") or {}).get("value")
-    eff = efficiency_for(backend)
+    eff = efficiency_for(backend, quant)
     if not bw or eff is None or size_gb <= 0:
         return None
     return {"value": round(bw * eff / size_gb, 2), "metric": "gen_tok_s", "evidence_level": "ESTIMATED",
@@ -195,7 +218,7 @@ def measured_entries(rows: list[dict]) -> dict:
             "hardware": f"{r['cpu_model']}, {r['cores_logical']} threads, {r['ram_gb']} GB"
                         + (f", {r['accelerator']}" if r.get("accelerator") not in ("", "none") else ""),
             "std": float(r["value_std"] or 0), "n_repeats": int(r["n_repeats"] or 0),
-            "_source": {"kind": "bench", "title": f"bench-cpu run {r['run_id']} ({r['_file']})",
+            "_source": {"kind": "bench_run", "title": f"bench-cpu run {r['run_id']} ({r['_file']})",
                         "url": f"https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/{r['run_id']}"
                                if r["run_id"].isdigit() else "", "accessed": r["date_utc"][:10]},
         }
@@ -230,9 +253,10 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
             if tid in entries or (rec.get("compute_fit") or {}).get(tid) == "no" or not is_text_gen:
                 continue
             backend = {"cpu": "llama_cpp_cpu", "apple": "llama_cpp_metal"}.get(t["class"], "llama_cpp_cuda")
-            est = estimate(rec.get("disk_gb") or 0, tid, backend) if rec.get("disk_gb") else None
+            q = rid.rsplit("::gguf-", 1)[-1] if "::gguf-" in rid else ""
+            est = estimate(rec.get("disk_gb") or 0, tid, backend, q) if rec.get("disk_gb") else None
             if est is None and backend != "llama_cpp_cpu":
-                est = estimate(rec.get("disk_gb") or 0, tid, "llama_cpp_cpu") if rec.get("disk_gb") else None
+                est = estimate(rec.get("disk_gb") or 0, tid, "llama_cpp_cpu", q) if rec.get("disk_gb") else None
                 if est:
                     est["source"] += " (CPU-calibrated efficiency borrowed; no data for this backend yet)"
             if est:

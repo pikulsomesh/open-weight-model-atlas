@@ -1,4 +1,4 @@
-"""Merge everything into site/data/atlas.json (schema 0.3.0) plus a coverage report and the
+"""Merge everything into site/data/atlas.json (schema 0.4.0) plus a coverage report and the
 benchmark catalog for the speed harness (bench/catalog.json).
 
 Inputs : raw/records_scored.json, raw/references.json, config/compute_tiers.yaml,
@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 
 from pipeline.common import RAW, ROOT, SITE_DATA, edge_cfg, load_config, log, now_iso, today, write_json
 
-SCHEMA_VERSION = "0.3.0"
+SCHEMA_VERSION = "0.4.0"
 EV_ORDER = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
 RECORD_KEYS = ["id", "model_id", "role", "size_band", "variant_repo_id", "variant_file", "family", "base_model", "area",
                "sub_area", "secondary_sub_areas", "release_date", "params_total", "params_active",
@@ -65,6 +65,17 @@ def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
     return {"backend": best["backend"], "command": best.get("command")} if best else None
 
 
+REPO_URL = "https://github.com/pikulsomesh/open-weight-model-atlas"
+
+
+def anonymize_repo_urls(text: str) -> str:
+    """Links into this project's own repo (bench runs, curated tables, Actions runs) become
+    "repo:<path>" so site/data names no account (tools/check_anonymity.py; double-blind
+    review). The site resolves them against ATLAS_CONFIG.repoUrl, or shows plain text
+    when the anonymous config leaves it empty."""
+    return text.replace(REPO_URL + "/", "repo:").replace(REPO_URL, "repo:")
+
+
 def is_original(r: dict) -> bool:
     """The original-weights record of a model (torch_dynamic variants share its repo id)."""
     return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
@@ -74,6 +85,9 @@ def write_catalog(recs: list[dict], cfg: dict) -> None:
     """bench/catalog.json: edge models ranked by downloads within each sub-area, capped per
     sub-area, with every runnable variant the atlas knows (record ids join speed rows)."""
     caps = cfg.get("per_sub_area", {})
+    ecfg = edge_cfg()
+    ladder_max = float(ecfg.get("full_ladder_max_params") or ecfg["max_params"])
+    fit_tiers = list(ecfg.get("fit_tiers") or [])
     fmt_of = {"torch_dynamic": "torch_dynamic"}
     by_model = defaultdict(list)
     for r in recs:
@@ -90,6 +104,10 @@ def write_catalog(recs: list[dict], cfg: dict) -> None:
     for sid, items in sorted(picked.items()):
         items.sort(key=lambda x: (-x[0].get("downloads", 0), x[0]["model_id"]))
         for o, rs in items[:caps[sid]]:
+            if (o.get("params_total") or 0) > ladder_max:   # 4-10B: only variants that fit 16 GB / 4-core
+                rs = [r for r in rs if any(r["compute_fit"].get(t) == "fits" for t in fit_tiers)]
+                if not rs:
+                    continue
             out.append({"model_id": o["model_id"], "sub_area": sid, "params_total": o["params_total"],
                         "params_evidence": (o.get("evidence") or {}).get("params_total"),
                         "size_band": o.get("size_band"), "hf_downloads": o.get("downloads", 0),
@@ -101,7 +119,8 @@ def write_catalog(recs: list[dict], cfg: dict) -> None:
                                      for r in sorted(rs, key=lambda r: (r["is_variant"], -(r.get("quant_bits") or 0)))]})
     path = ROOT / "bench" / "catalog.json"
     path.parent.mkdir(parents=True, exist_ok=True)
-    write_json(path, {"generated_at": now_iso(), "selection": {"max_params": edge_cfg()["max_params"],
+    write_json(path, {"generated_at": now_iso(), "selection": {"max_params": ecfg["max_params"],
+                      "full_ladder_max_params": ladder_max, "fit_tiers": fit_tiers,
                       "rank": "hf_downloads within sub_area", "caps": caps}, "models": out})
     log(f"build: bench/catalog.json with {len(out)} models")
 
@@ -203,7 +222,7 @@ def main() -> int:
              "references": [{k: v for k, v in x.items() if not k.startswith("_")} for x in references],
              "records": out_records, "cells": cells}
     SITE_DATA.mkdir(parents=True, exist_ok=True)
-    (SITE_DATA / "atlas.json").write_text(json.dumps(atlas, ensure_ascii=False, separators=(",", ":")))
+    (SITE_DATA / "atlas.json").write_text(anonymize_repo_urls(json.dumps(atlas, ensure_ascii=False, separators=(",", ":"))))
 
     # ---- coverage report (edge scope: targets count role=edge models)
     targets = load_config("pipeline.yaml")["coverage_targets"]
@@ -220,6 +239,24 @@ def main() -> int:
             members[sid].add(r["model_id"])
             if n["value"] is not None:
                 scored[sid].add(r["model_id"])
+    # counts by evidence level (never mixed): a model counts once per level if any of its
+    # records carries a value at that level
+    ev_models = defaultdict(set)
+    for r in out_records:
+        if r["role"] != "edge":
+            continue
+        mid_ = r["model_id"]
+        for n in (r["norm_score"] or {}).values():
+            if n.get("value") is not None and n.get("evidence_level"):
+                ev_models[f"quality_{n['evidence_level']}"].add(mid_)
+        for sp_ in (r["speed"] or {}).values():
+            if sp_ and sp_.get("evidence_level"):
+                ev_models[f"speed_{sp_['evidence_level']}"].add(mid_)
+        qr_ = r.get("quality_retained_pct") or {}
+        if qr_.get("evidence_level"):
+            ev_models[f"retention_{qr_['evidence_level']}"].add(mid_)
+    by_evidence = {"cataloged": len(edge), **{k: len(v) for k, v in sorted(ev_models.items())}}
+    edge_sa = {r["sub_area"] for r in edge}
     tiers_lic = Counter(r["license_tier"] for r in edge)
     bands = Counter(r["size_band"] for r in edge)
     est = sum(1 for r in edge if (r["evidence"] or {}).get("params_total") == "ESTIMATED")
@@ -227,6 +264,7 @@ def main() -> int:
     per_area = targets.get("edge_models_per_area", {})
     cov = {"generated_at": atlas["generated_at"], "records": len(out_records), "cells": len(cells),
            "edge_models": len(edge), "reference_models": len(origs) - len(edge),
+           "edge_models_by_evidence": by_evidence, "edge_sub_areas": len(edge_sa),
            "models_by_area": dict(models_by_area), "reference_models_by_area": dict(ref_by_area),
            "license_tiers": dict(tiers_lic), "size_bands": dict(bands), "params_estimated": est,
            "quant_methods": dict(qm),
@@ -236,9 +274,12 @@ def main() -> int:
     rep = ROOT / "docs" / "reports"
     write_json(rep / "coverage.json", cov)
     lines = [f"# Atlas coverage ({today()})", "",
-             "Generated by `pipeline/build.py`. Edge models = original-weight records with params_total <= "
-             "taxonomy edge.max_params (role edge); reference models are larger ceilings with published scores only.", "",
+             "Generated by `pipeline/build.py`. Edge models (role edge) = models that run on the 16 GB / 4-core CPU "
+             "tier: <= taxonomy edge.full_ladder_max_params with every quant variant, or up to edge.max_params "
+             "with only the variants that fit. Reference models are larger ceilings with published scores only.", "",
              f"- Edge models: {len(edge)} (target {targets['edge_models']}); reference ceilings: {len(origs) - len(edge)}",
+             f"- Edge models by evidence level (each counted separately, never summed): "
+             + ", ".join(f"{k} {v}" for k, v in by_evidence.items()) + f"; across {len(edge_sa)} sub-areas",
              f"- Records: {len(out_records)} (model x quant variant), matrix cells: {len(cells)}",
              f"- Size bands (edge): {dict(sorted(bands.items(), key=lambda x: str(x[0])))}; params ESTIMATED from file size: {est}",
              f"- License tiers (edge models): {dict(sorted(tiers_lic.items()))}",

@@ -1,6 +1,6 @@
 # 01 · Taxonomy of task areas
 
-**Status:** v0.3.0 (edge scope, owner decision 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
+**Status:** v0.4.0 (edge by hardware, owner decision 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). Frozen: later changes go through the changelog below. Benchmark sources remain UNVERIFIED until Phase 3. Machine-readable twin: [`config/taxonomy.yaml`](../../config/taxonomy.yaml). If the two disagree, the YAML is authoritative and this file must be regenerated.
 
 ## Purpose
 
@@ -8,7 +8,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 
 ## Scope
 
-- **Edge atlas (v0.3.0).** The benchmarked set is open-weight models with `params_total <= 4e9` (`edge.max_params` in the YAML) in every v1 sub-area, in three size bands: tiny (< 1B), small (1–2B), edge (2–4B). These records have `role: edge`. Larger models are kept only as **reference ceilings** (`role: reference`): published scores, no quantized variants, no speed, no matrix cells. They still enter the overall reference, so an edge model's score reads as a percentage of the best open-weight model of any size. Each sub-area also has an `edge` reference (best edge model). When a repo publishes no parameter count, it is ESTIMATED from the weight files (2 bytes per parameter), which errs toward `reference`.
+- **Edge atlas (v0.4.0: defined by hardware).** The benchmarked set is every open-weight model in a v1 sub-area that runs on a 4-core CPU with 16 GB RAM (the `cpu_4c_16g` tier, `edge.fit_tiers` in the YAML). Models with `params_total <= 4e9` (`edge.full_ladder_max_params`) keep their full quant ladder, in three size bands: tiny (< 1B), small (1–2B), edge (2–4B). Models from 4B to 10B (`edge.max_params`; about 9B is the practical limit at 4-bit) form a fourth band, mid (4-10B), and keep **only** the quantized variants whose estimated memory at 4k context fits that tier; if none fits, the model becomes a reference ceiling. These records have `role: edge`. Larger models are kept only as **reference ceilings** (`role: reference`): published scores, no quantized variants, no speed, no matrix cells. They still enter the overall reference, so an edge model's score reads as a percentage of the best open-weight model of any size. Each sub-area also has an `edge` reference (best edge model). When a repo publishes no parameter count, it is ESTIMATED from the weight files (2 bytes per parameter), which errs toward `reference`.
 - **v1** (first release): text, speech, image generation, vision-language models (VQA, visual reasoning, OCR/document), embeddings and rerankers.
 - **v1.1** (defined now so the schema is stable, populated later): video, music/audio, multimodal generalists. (Classic vision moved to v1 on 2026-11-30.)
 
@@ -23,7 +23,7 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 
 ## Sub-areas
 
-25 sub-areas in 8 areas: 18 in v1, 6 in v1.1, 1 retired. `pipeline/validate.py` checks these counts and every row's scope against `config/taxonomy.yaml`. ↑ = higher is better, ↓ = lower is better.
+25 sub-areas in 8 areas: 22 in v1, 2 in v1.1, 1 retired. `pipeline/validate.py` checks these counts and every row's scope against `config/taxonomy.yaml`. ↑ = higher is better, ↓ = lower is better.
 
 ### Text (`text`, scope v1)
 
@@ -68,13 +68,13 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 |---|---|---|---|---|---|---|
 | **Text-to-video**<br>`video.t2v` | v1.1 | Generating a video clip from a text prompt. *Include:* Models tagged text-to-video. | `text-to-video` | VBench total score (↑) | [VBench](https://github.com/Vchitect/VBench) | no |
 | **Image-to-video**<br>`video.i2v` | v1.1 | Animating an input image into a video clip. *Include:* Models tagged image-to-video. | `image-to-video` | VBench-I2V total score (↑) | [VBench](https://github.com/Vchitect/VBench) | no |
-| **Video understanding**<br>`video.understanding` | v1.1 | Answering questions about video content. *Include:* Models taking video (+ text) input and producing text. | `video-text-to-text` | Video-MME accuracy (without subtitles) (↑) | [Video-MME](https://video-mme.github.io/) | no |
+| **Video understanding**<br>`video.understanding` | v1 | Answering questions about video content. *Include:* Models taking video (+ text) input and producing text. | `video-text-to-text` | Video-MME accuracy (without subtitles) (↑) | [Video-MME](https://video-mme.github.io/) | no |
 
 ### Multimodal generalists (`multimodal`, scope v1.1)
 
 | Sub-area | Scope | Definition / inclusion | HF pipeline_tag(s) | Primary metric(s) | Benchmark source(s) | Gap |
 |---|---|---|---|---|---|---|
-| **Any-to-any generalists**<br>`multimodal.generalist` | v1.1 | Single models covering several input and output modalities. *Include:* Models tagged any-to-any, or whose card documents at least two non-text output or input modalities. | `any-to-any` | none | none | **YES** |
+| **Any-to-any generalists**<br>`multimodal.generalist` | v1 | Single models covering several input and output modalities. *Include:* Models tagged any-to-any, or whose card documents at least two non-text output or input modalities. | `any-to-any` | none | none | **YES** |
 
 ### Retrieval (`retrieval`, scope v1)
 
@@ -87,8 +87,8 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 
 | Sub-area | Scope | Definition / inclusion | HF pipeline_tag(s) | Primary metric(s) | Benchmark source(s) | Gap |
 |---|---|---|---|---|---|---|
-| **Music generation**<br>`audio.music_gen` | v1.1 | Generating music or general audio from text. *Include:* Models tagged text-to-audio that generate music. | `text-to-audio` | Frechet Audio Distance on a fixed set (↓) | none | **YES** |
-| **Audio understanding**<br>`audio.understanding` | v1.1 | Answering questions about or classifying non-speech and mixed audio. *Include:* Models tagged audio-text-to-text or audio-classification. | `audio-text-to-text`, `audio-classification` | MMAU accuracy (↑) | [MMAU](https://sakshi113.github.io/mmau_homepage/) | no |
+| **Music generation**<br>`audio.music_gen` | v1 | Generating music or general audio from text. *Include:* Models tagged text-to-audio that generate music. | `text-to-audio` | Frechet Audio Distance on a fixed set (↓) | none | **YES** |
+| **Audio understanding**<br>`audio.understanding` | v1 | Answering questions about or classifying non-speech and mixed audio. *Include:* Models tagged audio-text-to-text or audio-classification. | `audio-text-to-text`, `audio-classification` | MMAU accuracy (↑) | [MMAU](https://sakshi113.github.io/mmau_homepage/) | no |
 
 
 ## Sub-areas flagged as benchmark gaps
@@ -101,12 +101,12 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 | `speech.voice_cloning` | Only self-reported numbers under differing protocols. | Show PUBLISHED numbers with protocol noted; no normalized score unless protocols match. |
 | `imagegen.editing` | Few open models on arenas; objective benchmarks are young. | Arena score where present; revisit in Phase 3. |
 | `vision.segmentation` (v1) | Promptable segmenters not comparable on ADE20K. | Revisit in v1.1. |
-| `multimodal.generalist` (v1.1) | No single benchmark. | No own score; scored in each component sub-area. |
-| `audio.music_gen` (v1.1) | No maintained leaderboard; FAD self-reported with different embeddings. | Revisit in v1.1. |
+| `multimodal.generalist` (v1) | No single benchmark. | No own score; scored in each component sub-area. |
+| `audio.music_gen` (v1) | No maintained leaderboard; FAD self-reported with different embeddings. | Listed with memory fit and speed; quality is a gap until a measured protocol exists. |
 
 ## Decisions (owner sign-off, 2026-11-30)
 
-1. **Small/edge threshold:** `params_total <= 4e9`. Since v0.3.0 this bound defines the whole atlas, not one view. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) separately shows which larger models, e.g. 7B at 4-bit, still fit.
+1. **Edge threshold:** since v0.4.0 a hardware bound, not a parameter cut: a model is edge if it runs on the 4-core / 16 GB CPU tier. Up to 4B every variant is kept; from 4B to 10B only the variants that fit. The `apple_16g` tier (reference machine: an M2 Mac mini, 16 GB) shows the same fit on Apple silicon.
 2. **Rerankers:** in v1.
 3. **Summarization:** in v1 as a proxy of `text.chat` with a visible badge.
 4. **Chat metrics:** arena score + IFEval.
@@ -120,3 +120,4 @@ Every atlas record is placed in exactly one primary **sub-area** (plus optional 
 - 2026-11-30 · v0.2.1 · Owner decision: the ICML snapshot covers all modalities, so classic vision (`vision.classification_detection`, `vision.segmentation`) moves to v1. ImageNet top-1 is normalized from timm's uniform results file.
 - 2026-11-30 · v0.3.0 · Owner decision: edge atlas. Benchmarked set = models ≤ 4B params (`edge` block: max_params, size bands lt1b / 1-2b / 2-4b); larger models become reference ceilings (published scores only). `text.small_edge` retired (scope `retired`). New `edge` reference frontier. Fixed the stale header count (was "15 in v1, 10 in v1.1" in 9 areas; correct: 18 v1, 6 v1.1, 1 retired, 8 areas) and added a validate check so doc and YAML cannot drift.
 - 2026-11-30 · v0.3.0 (cont.) · Measured metrics for sub-areas no public leaderboard covers at edge size (protocols in the quality-eval workflow; canonical settings frozen after the first run): `librispeech_clean_wer` (ASR, with `open_asr_wer`), `tts_intel_wer` + `tts_utmos` (TTS; replaces `tts_arena`), `coco_box_miou` (segmentation, with `ade20k_miou`), `clipscore_parti` (t2i; replaces `geneval`). References built only from measured edge models are flagged `reference_scope: measured_edge`.
+- 2026-12-01 · v0.4.0 · Owner decision: edge is defined by hardware (everything that runs on a 4-core / 16 GB CPU, up to about 9B at 4-bit). `edge.max_params` 1e10, `edge.full_ladder_max_params` 4e9, `edge.fit_tiers` [cpu_4c_16g]; new size band `4-10b` whose models keep only the variants that fit (none fitting → reference ceiling). Promoted to v1: `video.understanding`, `multimodal.generalist`, `audio.music_gen`, `audio.understanding` (areas video, multimodal and audio now mixed v1/v1.1). Counts: 22 v1, 2 v1.1, 1 retired. Coverage is reported separately per evidence level (cataloged / PUBLISHED score / MEASURED speed / MEASURED quality).

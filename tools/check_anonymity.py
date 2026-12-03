@@ -17,13 +17,16 @@ PATTERNS = [
     r"googletagmanager|google-analytics|plausible\.io",  # tracking
 ]
 SKIP = {"config.js"}
+# The raw snapshot is not deployed: the pages build splits it (rewriting repo links) and
+# removes it, then runs this check on the built site, where the split files are covered.
+SKIP_PATHS = {"data/atlas.json"}
 TEXT = {".html", ".js", ".mjs", ".css", ".json", ".md", ".txt", ".svg"}
 
 
 def main(root: str) -> int:
     bad = []
     for p in sorted(Path(root).rglob("*")):
-        if not p.is_file() or p.name in SKIP or p.suffix not in TEXT:
+        if not p.is_file() or p.name in SKIP or p.suffix not in TEXT or p.relative_to(root).as_posix() in SKIP_PATHS:
             continue
         text = p.read_text(encoding="utf-8", errors="replace")
         for pat in PATTERNS:

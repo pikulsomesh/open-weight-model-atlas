@@ -51,25 +51,38 @@ matching:
   auto_accept: 0.85     # >= : used without review
   review_min: 0.40      # [review_min, auto_accept) -> curated/match_review.csv
 
-coverage_targets:       # edge scope (taxonomy v0.3.0): counts of role=edge original-weight models
-  edge_models: 300
+coverage_targets:       # taxonomy v0.4.0 (16 GB / 4-core scope): counts of role=edge original-weight models
+  edge_models: 2500
   edge_models_per_area:
-    text: 90
-    retrieval: 50
-    speech: 40
-    vision: 80
-    image_generation: 20
-# Benchmark catalog (bench/catalog.json) for the speed harness: top edge models by HF
-# downloads per sub-area. Caps agreed with the speed thread 2026-11-30.
+    text: 1200
+    retrieval: 300
+    speech: 300
+    vision: 500
+    image_generation: 100
+    video: 30
+    audio: 100
+    multimodal: 20
+# Benchmark catalog (bench/catalog.json) for the speed and quality harnesses: top edge
+# models by HF downloads per sub-area. 2026-12-01: caps raised to "everything runnable"
+# (the speed thread runs ~1,400 jobs/day and filters to models with a runnable build;
+# 4-10B models carry only their 16 GB-fit variants).
 catalog:
   include_base_checkpoints: false
   per_sub_area:
-    text.chat: 90
-    retrieval.embeddings: 40
-    retrieval.reranking: 15
-    speech.asr: 25
-    speech.tts: 15
-    vision.vqa: 25
-    vision.classification_detection: 40
-    vision.segmentation: 20
-    imagegen.t2i: 10
+    text.chat: 1500
+    text.summarization: 50
+    retrieval.embeddings: 400
+    retrieval.reranking: 120
+    speech.asr: 300
+    speech.tts: 200
+    speech.s2s: 40
+    vision.vqa: 400
+    vision.ocr_document: 80
+    vision.classification_detection: 400
+    vision.segmentation: 150
+    imagegen.t2i: 150
+    imagegen.editing: 40
+    video.understanding: 100
+    audio.understanding: 200
+    audio.music_gen: 60
+    multimodal.generalist: 80

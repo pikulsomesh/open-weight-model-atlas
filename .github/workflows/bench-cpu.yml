@@ -23,6 +23,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 env:
   HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -30,6 +31,8 @@ env:
   PYTHONUNBUFFERED: '1'
 
 jobs:
+  # max-parallel caps (12 in a catalog-only run, 8 in a curated-only run) leave room in the
+  # account's 20 concurrent jobs for the other project workflows.
   plan:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
     runs-on: ubuntu-24.04
@@ -58,15 +61,33 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install pyyaml
       - name: Fetch the model catalog
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
         run: |
-          # bench/catalog.json comes from the data pipeline; use the checked-in copy, else the pipeline branch.
-          if [ ! -f bench/catalog.json ]; then
-            git fetch -q origin claude/edge-scope 2>/dev/null && git show FETCH_HEAD:bench/catalog.json > bench/catalog.json 2>/dev/null || rm -f bench/catalog.json
+          # bench/catalog.json comes from the data pipeline: the checked-in copy by default, or the copy on
+          # another branch when the push message carries "[bench ... catalog_ref=<branch>]".
+          REF=$(printf '%s' "$COMMIT_MSG" | grep -o 'catalog_ref=[^] ]*' | head -1 | cut -d= -f2 || true)
+          if [ -n "$REF" ]; then
+            git fetch -q origin "$REF" && git show FETCH_HEAD:bench/catalog.json > bench/catalog.json || { echo "::error::no bench/catalog.json on $REF"; exit 1; }
           fi
           [ -f bench/catalog.json ] && echo "catalog: $(python3 -c 'import json,sys; d=json.load(open("bench/catalog.json")); print(len(d["models"] if isinstance(d,dict) else d))') models" || echo "no catalog; curated list only"
+      - name: Jobs already done in an earlier run (skip_run=<run_id>)
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          RID=$(printf '%s' "$COMMIT_MSG" | grep -o 'skip_run=[0-9]*' | head -1 | cut -d= -f2 || true)
+          [ -z "$RID" ] && exit 0
+          for p in 1 2 3 4 5 6 7 8 9 10; do
+            gh api "repos/${{ github.repository }}/actions/runs/$RID/jobs?per_page=100&page=$p&filter=all" \
+              --jq '.jobs[] | select(.conclusion == "success") | .name' >> /tmp/done.txt || break
+          done
+          sed -E 's/^cat[0-9]+ //' /tmp/done.txt > bench/done_jobs.txt
+          echo "skip_run $RID: $(wc -l < bench/done_jobs.txt) successful jobs"
       - id: m
         env:
           COMMIT_MSG: ${{ github.event.head_commit.message }}
+          SKIP_JOBS_FILE: bench/done_jobs.txt
         run: |
           python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
             --runners "${{ inputs.runners || 'all' }}" --tasks "${{ inputs.tasks || 'catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image' }}" \
@@ -86,6 +107,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.llm) }}
     steps:
       - uses: actions/checkout@v4
@@ -115,6 +137,7 @@ jobs:
     timeout-minutes: 200
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix: ${{ fromJSON(needs.plan.outputs.ternary) }}
     steps:
       - uses: actions/checkout@v4
@@ -141,6 +164,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.asr) }}
     steps:
       - uses: actions/checkout@v4
@@ -168,6 +192,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix: ${{ fromJSON(needs.plan.outputs.tts) }}
     steps:
       - uses: actions/checkout@v4
@@ -192,6 +217,7 @@ jobs:
     timeout-minutes: 340
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix: ${{ fromJSON(needs.plan.outputs.modal) }}
     steps:
       - uses: actions/checkout@v4
@@ -225,6 +251,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat0) }}
     steps:
       - uses: actions/checkout@v4
@@ -240,6 +267,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -257,6 +286,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat1) }}
     steps:
       - uses: actions/checkout@v4
@@ -272,6 +302,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -289,6 +321,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat2) }}
     steps:
       - uses: actions/checkout@v4
@@ -304,6 +337,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -321,6 +356,7 @@ jobs:
     timeout-minutes: 300
     strategy:
       fail-fast: false
+      max-parallel: 3
       matrix: ${{ fromJSON(needs.plan.outputs.cat3) }}
     steps:
       - uses: actions/checkout@v4
@@ -336,6 +372,8 @@ jobs:
           REPO: ${{ matrix.repo }}
           PARAMS_B: ${{ matrix.params_b }}
           LADDER: ${{ matrix.ladder }}
+          DEPTHS: ${{ matrix.depths }}
+          ITEMS: ${{ matrix.items }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh

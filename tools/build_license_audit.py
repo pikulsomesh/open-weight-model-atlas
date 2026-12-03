@@ -156,6 +156,7 @@ def build(licenses: dict, families: list) -> dict:
             "downloads_30d": f.get("downloads_30d"),
             "selected_because": f.get("selected_because"),
             "edge_member": f.get("edge_member"),
+            "fits_16gb_member": f.get("fits_16gb_member"),
             "min_params_b": f.get("min_params_b"),
             "confidence": f.get("confidence") or lic.get("confidence", "medium"),
             "reviewed_by": f.get("reviewed_by", "claude-draft (owner review pending)"),
@@ -169,7 +170,7 @@ def build(licenses: dict, families: list) -> dict:
               for e in out if e["tier"] == "E"]
     counts = {t: sum(1 for e in out if e["tier"] == t) for t in "ABCDE"}
     return {
-        "version": "0.1.0",
+        "version": "0.3.0",
         "status": "draft (assistant audit, owner review pending)",
         "not_legal_advice": "Tiers summarise our reading of each license text and quote the clause that drives "
                             "the decision. Deployers must read the license and consult counsel.",

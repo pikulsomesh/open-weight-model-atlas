@@ -33,6 +33,10 @@ ladders:
   embed: [F16, BF16, Q8_0, Q4_K_M]
   # 4-9B models on a 4-core / 16 GB runner: 4-bit first (breadth), then the other quants that fit.
   large9: [Q4_K_M, Q8_0, Q6_K, Q5_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M]
+  # Breadth wave over the ~3,000-model catalog: the two most-used quants (<=4B) or 4-bit only (4-9B),
+  # context depth 0 only, several models per job. Full ladders follow for the top models per sub-area.
+  breadth: [Q4_K_M, Q8_0]
+  breadth9: [Q4_K_M]
 
 llm:
   - {id: qwen3-0.6b,        model_id: Qwen/Qwen3-0.6B,                   repo: unsloth/Qwen3-0.6B-GGUF,                     params_b: 0.6, ladder: full}

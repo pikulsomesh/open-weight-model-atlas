@@ -1,11 +1,28 @@
-# License batch 04 (2026-11-30)
+# License batch 04 (2026-12-01)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `snowflake/snowflake-arctic-embed-l-v2.0`
+
+- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (6,636,905 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Arctic is licensed under the [Apache-2](https://www.apache.org/licenses/LICENSE-2.0). The released models can be used for commercial purposes free of charge.
+```
+
 ## Family `qwen/qwen2.5-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (4,057,791 downloads)
-- Other repos: Qwen/Qwen2.5-VL-3B-Instruct
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (3,929,583 downloads)
+- Other repos: Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-32B-Instruct
 - HF license tags in family: (none), apache-2.0
 - Current atlas tier (pre-audit): A, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -26,7 +43,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pyannote/speaker-diarization-3.1`
 
-- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,651,150 downloads)
+- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,709,533 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -35,9 +52,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `alibaba-nlp/gte-multilingual`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (5,660,961 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openai/whisper`
 
-- Representative repo: https://huggingface.co/openai/whisper-base (5,623,190 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-base (5,454,881 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,8 +76,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/opt`
 
-- Representative repo: https://huggingface.co/facebook/opt-125m (5,039,051 downloads)
-- Other repos: facebook/opt-350m
+- Representative repo: https://huggingface.co/facebook/opt-125m (5,139,564 downloads)
+- Other repos: facebook/opt-350m, facebook/opt-1.3b
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
 - Card license_link: https://huggingface.co/facebook/opt-125m/blob/main/LICENSE.md
@@ -127,6 +155,17 @@ This License Agreement (as may be amended in accordance with this License Agreem
 
 ```
 
+## Family `openai/gpt-oss`
+
+- Representative repo: https://huggingface.co/openai/gpt-oss-20b (5,188,235 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE
+
 ## Family `baidu/unlimited-ocr`
 
 - Representative repo: https://huggingface.co/baidu/Unlimited-OCR (5,136,881 downloads)
@@ -138,17 +177,6 @@ This License Agreement (as may be amended in accordance with this License Agreem
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
 
-## Family `alibaba-nlp/gte-multilingual`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (5,123,435 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `qwen/qwen3.8`
 
 - Representative repo: https://huggingface.co/Qwen/Qwen3.8-27B (5,121,847 downloads)
@@ -159,26 +187,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
-
-## Family `openai/gpt-oss`
-
-- Representative repo: https://huggingface.co/openai/gpt-oss-20b (5,058,523 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE
-
-## Family `qwen/qwen3.6`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3.6-35B-A3B (2,851,393 downloads)
-- Other repos: Qwen/Qwen3.6-27B
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.6-35B-A3B/blob/main/LICENSE
 

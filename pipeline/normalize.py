@@ -109,13 +109,17 @@ def main() -> int:
     by_model: dict[str, dict[str, dict]] = defaultdict(dict)
     for _, b in bdf.iterrows():
         try:
-            rid = json.loads(b.get("extra") or "{}").get("record_id")
+            ex = json.loads(b.get("extra") or "{}")
         except (TypeError, ValueError):
-            rid = None
+            ex = {}
+        rid = ex.get("record_id")
+        # schema: MEASURED scores say who measured them; the quality harness writes it in extra
+        mby = (ex.get("measured_by") or "project") if b["evidence_level"] == "MEASURED" else None
+        # "<model_id>::original" (or any id that is not a variant) = the original-weights record
         key = rid if rid in variant_ids else b["model_id"]
         sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
               "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],
-              "measured_by": None, "settings": b["settings"], "as_of": b["as_of"] or today(),
+              "measured_by": mby, "settings": b["settings"], "as_of": b["as_of"] or today(),
               "_source": {"source_id": b["source"], "url": b["url"],
                           "title": srcs.get(b["source"], {}).get("name", b["source"]),
                           "redistributable": srcs.get(b["source"], {}).get("redistributable")},

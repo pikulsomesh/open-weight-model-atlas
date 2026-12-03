@@ -27,7 +27,10 @@ PRIMARY_BY_TAG = {
     "image-text-to-text": "vision.vqa", "visual-question-answering": "vision.vqa",
     "image-to-text": "vision.ocr_document", "document-question-answering": "vision.ocr_document",
     "automatic-speech-recognition": "speech.asr", "text-to-speech": "speech.tts",
-    "audio-to-audio": "speech.s2s", "any-to-any": "speech.s2s",
+    "audio-to-audio": "speech.s2s", "any-to-any": "multimodal.generalist",
+    "video-text-to-text": "video.understanding",
+    "audio-text-to-text": "audio.understanding", "audio-classification": "audio.understanding",
+    "text-to-audio": "audio.music_gen",
     "text-to-image": "imagegen.t2i", "image-to-image": "imagegen.editing",
     "feature-extraction": "retrieval.embeddings", "sentence-similarity": "retrieval.embeddings",
     "text-ranking": "retrieval.reranking", "text-classification": "retrieval.reranking",
@@ -39,10 +42,14 @@ PRIMARY_BY_TAG = {
 SPEED_UNIT = {"text": "gen_tok_s", "vision": "gen_tok_s", "speech": "rtfx",
               "image_generation": "s_per_image", "retrieval": None, "multimodal": None,
               "video": "s_per_video", "audio": None}
+# sub-area overrides of SPEED_UNIT (text-out models in otherwise non-text areas)
+SPEED_UNIT_BY_SA = {"video.understanding": "gen_tok_s", "multimodal.generalist": "gen_tok_s",
+                    "audio.understanding": None, "audio.music_gen": None,
+                    "vision.classification_detection": None, "vision.segmentation": None}
 # areas whose safetensors models the speed harness also runs with torch dynamic INT8
 INT8_DYNAMIC_AREAS = {"retrieval", "speech", "vision"}
 KV_TAGS = {"text-generation", "text2text-generation", "summarization", "image-text-to-text",
-           "visual-question-answering", "any-to-any"}
+           "visual-question-answering", "any-to-any", "video-text-to-text", "audio-text-to-text"}
 TEXT_EMBED_HINTS = ("sentence-transformers", "text-embeddings-inference", "mteb", "embed",
                     "bge", "e5", "gte", "minilm", "mpnet", "nomic", "jina", "arctic")
 SIZE_STOP = re.compile(r"^(\d+(\.\d+)?[bmk]|a\d+(\.\d+)?b|\d+x\d+(\.\d+)?b)$", re.I)
@@ -149,6 +156,29 @@ def kv_gb(kv: dict, ctx: int, bpe: int) -> float | None:
     return per_tok * ctx / 1e9
 
 
+MID_NOTE = ("Above the full-ladder bound: only the quantized variants that fit the 16 GB / 4-core CPU tier "
+            "are in the primary set; the original weights are listed for reference.")
+DEMOTED_NOTE = ("Reference ceiling: no variant of this model fits the 16 GB / 4-core CPU tier at 4k context, "
+                "so it gets published scores only, no variants, speed or cells.")
+
+
+def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edge_max_note: str) -> None:
+    """For a 4-10B model (records[orig_idx] and the variants appended after it): keep only
+    the variants that fit a fit_tiers tier. If none fits (the original included), demote the
+    model to a reference ceiling: original record only, role reference, no size band."""
+    orig = records[orig_idx]
+    tail = records[orig_idx + 1:]
+    fits = lambda r: any(r["compute_fit"].get(t) == "fits" for t in fit_tiers)
+    keep = [r for r in tail if fits(r)]
+    del records[orig_idx + 1:]
+    if keep or fits(orig):
+        records.extend(keep)
+        orig["notes"] = "; ".join(x for x in (orig.get("notes"), edge_max_note) if x)
+        return
+    orig.update(role="reference", size_band=None,
+                notes="; ".join(x for x in (orig.get("notes"), DEMOTED_NOTE) if x))
+
+
 def main() -> int:
     tax = sub_areas()
     v1 = {k for k, v in tax.items() if v["scope"] == "v1"}
@@ -156,7 +186,10 @@ def main() -> int:
     mem = pipe["memory_model"]
     ct = load_config("compute_tiers.yaml")
     tiers = [t for t in ct["tiers"] if t.get("status") != "retired"]
-    edge_max = float(edge_cfg()["max_params"])
+    ecfg = edge_cfg()
+    edge_max = float(ecfg["max_params"])
+    ladder_max = float(ecfg.get("full_ladder_max_params") or edge_max)
+    fit_tiers = list(ecfg.get("fit_tiers") or [])
     cuda_classes = set(pipe.get("cuda_classes") or ["gpu", "gpu_node"])
     fit_frac = ct["fit_rule"]["fits_fraction"]
     fmt_ok = pipe["format_support"]
@@ -215,6 +248,9 @@ def main() -> int:
             # errs toward "reference" (not benchmarked), never toward a false edge claim.
             params, params_est = float(wbytes) / 2, True
         role = "edge" if params and params <= edge_max else "reference"
+        # above the full-ladder bound a model is edge only through a variant that fits a
+        # fit_tiers tier (decided after its variants are built, below)
+        mid_band = role == "edge" and params > ladder_max
         band = size_band(params) if role == "edge" else None
         act = None
         mm = re.search(r"-A(\d+(?:\.\d+)?)B\b", mid)
@@ -241,7 +277,7 @@ def main() -> int:
             **{k: v for k, v in l.items() if k != "license_url"},
             "license_url": l["license_url"] or m["license_link"],
             "gated_access": gated,
-            "speed_unit": None if sa in ("vision.classification_detection", "vision.segmentation") else SPEED_UNIT.get(area),
+            "speed_unit": SPEED_UNIT_BY_SA[sa] if sa in SPEED_UNIT_BY_SA else SPEED_UNIT.get(area),
             "is_base_checkpoint": is_base_ckpt, "downloads": int(m["downloads"] or 0),
             "likes": int(m["likes"] or 0), "hf_license_tag": m["license"], "kv": kv,
             "accessed": m["accessed"], "listed_under": json.loads(m["listed_under"] or "[]"),
@@ -293,6 +329,7 @@ def main() -> int:
                             "Parameter count ESTIMATED from weight-file bytes at 2 bytes/parameter." if params_est else None,
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
+        orig_idx = len(records) - 1
         if role == "reference":
             continue   # larger models: original weights only
         if area in INT8_DYNAMIC_AREAS and fmt == "safetensors" and qm == "none" and params:
@@ -309,6 +346,8 @@ def main() -> int:
                                      "(torch.ao.quantization.quantize_dynamic); no separate repo."})
 
         if vdf.empty:
+            if mid_band:
+                prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
             continue
         for _, v in vdf[vdf["model_id"] == mid].iterrows():
             vb = float(v["bytes"]) if pd.notna(v["bytes"]) and v["bytes"] else None
@@ -347,6 +386,8 @@ def main() -> int:
                                 "license_tier": "PUBLISHED"}.items() if val},
                             "is_variant": True, "variant_license": vlic, "variant_accessed": v["accessed"],
                             "notes": None})
+        if mid_band:
+            prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
 
     # de-duplicate ids (two repos can yield the same quant label; keep the first = most downloaded)
     seen, uniq = set(), []
