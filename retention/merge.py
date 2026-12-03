@@ -200,14 +200,14 @@ def main() -> int:
         if r["task"] != "mean" or r["retained_adj_pct"] == "" or r["reference_quant"] == r["quant_type"]:
             continue
         v = float(r["retained_adj_pct"])
-        capped = min(100.0, v)
+        capped = max(0.0, min(100.0, v))   # schema range 0..110; below chance -> 0
         ci = f" (95% CI {r['ci95_lo']}-{r['ci95_hi']})" if r["ci95_lo"] != "" else ""
         out.append({"model_id": r["model_id"], "quant_method": "gguf", "quant_type": r["quant_type"],
                     "quant_bits": r["quant_bits"], "size_bucket": "", "area": "text", "metric": TASKS_LABEL,
                     "retained_pct": round(capped, 2), "evidence_level": "MEASURED",
                     "source_url": r["run_url"] or REPO_FILE,
                     "notes": f"harness: {r['variant_repo_id']} vs {r['reference_quant']}, measured {v:.2f}%{ci}"
-                             + ("; capped at 100" if v > 100 else "")})
+                             + ("; capped at 100" if v > 100 else "; floored at 0 (below chance)" if v < 0 else "")})
         bucket_vals[(r["quant_type"], r["size_bucket"])].append((r["model_id"], capped))
     for (q, b), vals in sorted(bucket_vals.items()):
         if len({m for m, _ in vals}) < 2 or not b:
