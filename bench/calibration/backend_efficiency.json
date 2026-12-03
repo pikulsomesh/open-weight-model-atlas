@@ -27,23 +27,23 @@
       "evidence_level": "ESTIMATED (fitted on MEASURED rows)"
     },
     "llama_cpp_cpu": {
-      "efficiency": 0.593,
+      "efficiency": 0.735,
       "iqr": [
-        0.262,
-        0.83
+        0.599,
+        0.887
       ],
-      "n_points": 301,
-      "lomo_mape_pct": 31.3,
-      "lomo_median_ape_pct": 18.9,
-      "lomo_mape_pct_single_eta": 108.1,
+      "n_points": 890,
+      "lomo_mape_pct": 25.5,
+      "lomo_median_ape_pct": 17.9,
+      "lomo_mape_pct_single_eta": 57.1,
       "by_quant_family": {
         "16bit": {
           "efficiency": 0.846,
           "n_points": 15
         },
         "k_quant": {
-          "efficiency": 0.661,
-          "n_points": 242
+          "efficiency": 0.76,
+          "n_points": 831
         },
         "low_bit": {
           "efficiency": 0.242,
@@ -62,9 +62,9 @@
           "n_points": 65
         },
         "gh_ubuntu_x64_4c": {
-          "efficiency": 0.708,
-          "triad_bw_gbps": 35.4,
-          "n_points": 179
+          "efficiency": 0.808,
+          "triad_bw_gbps": 35.2,
+          "n_points": 768
         }
       },
       "evidence_level": "ESTIMATED (fitted on MEASURED rows)"
