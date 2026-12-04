@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `vita-mllm/vita-1.5`
+
+- Representative repo: https://huggingface.co/VITA-MLLM/VITA-1.5 (100 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `abacusai/dracarys`
 
 - Representative repo: https://huggingface.co/abacusai/Dracarys-72B-Instruct (99 downloads)
@@ -204,26 +215,5 @@ Please report any violation of this Policy, software “bug,” or other problem
 
 ```text
 This project utilizes certain datasets and checkpoints that are subject to their respective original licenses. Users must comply with all terms and conditions of these original licenses.including but not limited to  Llama3 and SigLIP. Meta Llama 3 is licensed under the [Meta Llama 3 Community License](https://llama.meta.com/llama3/license/), Copyright © Meta Platforms, Inc. All Rights Reserved. And [MIT LICENSE](https://www.apache.org/licenses/LICENSE-2.0) for Florence2 model. The project itself is licensed under the [Apache LICENSE 2.0](https://www.apache.org/licenses/LICENSE-2.0) .
-```
-
-## Family `yifanzhang114/slime-llama3`
-
-- Representative repo: https://huggingface.co/yifanzhang114/SliME-Llama3-8B (27 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Llama 3 is licensed under the LLAMA 3 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-
-**Where to send questions or comments about the model:**
-https://github.com/yfzhang114/SliME/issues
 ```
 

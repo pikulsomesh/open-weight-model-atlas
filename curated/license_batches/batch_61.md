@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `sao10k/l3`
-
-- Representative repo: https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2 (4,019 downloads)
-- Other repos: Sao10K/L3-8B-Lunaris-v1
-- HF license tags in family: cc-by-nc-4.0, llama3
-- Current atlas tier (pre-audit): D, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `inclusionai/ui-venus-2`
 
 - Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (6,772 downloads)
@@ -40,17 +29,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 ```
-
-## Family `prompthero/openjourney`
-
-- Representative repo: https://huggingface.co/prompthero/openjourney (6,584 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `bodhan-ai/indic-transcribe-flex`
 
@@ -112,6 +90,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
 ```
+
+## Family `prompthero/openjourney`
+
+- Representative repo: https://huggingface.co/prompthero/openjourney (6,459 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tencent/kalm-embedding-gemma3`
 
@@ -243,4 +232,15 @@ This Agreement states all the terms agreed between the parties and supersedes al
 4.9 No Waiver
 Google will not be treated as having waived any rights by not exercising (or delaying the exercise of) any rights under this Agreement.
 ```
+
+## Family `deepseek-ai/deepseek-vl`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (4,229 downloads)
+- Other repos: deepseek-ai/deepseek-vl-7b-chat
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

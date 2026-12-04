@@ -96,6 +96,17 @@ mamba_ssm: Apache License 2.0
 This project is currently not accepting contributions.
 ```
 
+## Family `keremberke/yolov5n-license-plate`
+
+- Representative repo: https://huggingface.co/keremberke/yolov5n-license-plate (2,036 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `mincofficial/minico-m1-1105`
 
 - Representative repo: https://huggingface.co/Mincofficial/Minico-M1-1105 (2,019 downloads)
@@ -192,28 +203,6 @@ commercially.
 
 Built on LFM2.5-350M by Liquid AI. Attribution notices from the base model are kept in `LICENSE`.
 ```
-
-## Family `keremberke/yolov5n-license-plate`
-
-- Representative repo: https://huggingface.co/keremberke/yolov5n-license-plate (2,018 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `denaya/indosbert-large`
-
-- Representative repo: https://huggingface.co/denaya/indoSBERT-large (1,962 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sbintuitions/sarashina-embedding-v2`
 
@@ -845,4 +834,15 @@ Source: https://huggingface.co/royokong/e5-v/blob/main/LICENSE
    See the License for the specific language governing permissions and
    limitations under the License.
 ```
+
+## Family `anakin87/gemma-2`
+
+- Representative repo: https://huggingface.co/anakin87/gemma-2-2b-neogenesis-ita (1,903 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

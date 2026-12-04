@@ -78,7 +78,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `audeering/wav2vec2-large-robust-24-ft-age-gender`
 
-- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,418,061 downloads)
+- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,422,481 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-sa-4.0
 - Current atlas tier (pre-audit): D
@@ -532,7 +532,7 @@ Creative Commons may be contacted at creativecommons.org.
 
 ## Family `intfloat/e5-small-v2`
 
-- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,293,659 downloads)
+- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,296,533 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -543,7 +543,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `vikhyatk/moondream2`
 
-- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,261,981 downloads)
+- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,219,895 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

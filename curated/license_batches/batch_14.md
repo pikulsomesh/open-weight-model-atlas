@@ -4,7 +4,7 @@
 
 ## Family `nomic-ai/nomic-embed-text-v1`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,156,241 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,169,434 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -29,6 +29,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 This model is licensed under the [Qwen Research License Agreement](https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE).
 ```
+
+## Family `microsoft/table-transformer-structure-recognition`
+
+- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,100,479 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `datalab-to/chandra-ocr-2`
 
@@ -104,17 +115,6 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
 ```
 
-## Family `microsoft/table-transformer-structure-recognition`
-
-- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,092,802 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `openbmb/voxcpm2`
 
 - Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,078,220 downloads)
@@ -134,7 +134,7 @@ Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) lic
 
 ## Family `openai/whisper-tiny`
 
-- Representative repo: https://huggingface.co/openai/whisper-tiny (1,049,446 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-tiny (1,072,821 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -156,22 +156,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/bart-large-cnn`
 
-- Representative repo: https://huggingface.co/facebook/bart-large-cnn (1,014,389 downloads)
+- Representative repo: https://huggingface.co/facebook/bart-large-cnn (1,020,184 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `salesforce/blip-image-captioning`
-
-- Representative repo: https://huggingface.co/Salesforce/blip-image-captioning-base (1,014,338 downloads)
-- Other repos: none
-- HF license tags in family: bsd-3-clause
-- Current atlas tier (pre-audit): A
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -183,6 +172,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/labse`
+
+- Representative repo: https://huggingface.co/sentence-transformers/LaBSE (1,000,887 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

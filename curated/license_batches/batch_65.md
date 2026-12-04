@@ -2,25 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `lumiopen/llama-poro-2`
-
-- Representative repo: https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct (5,428 downloads)
-- Other repos: none
-- HF license tags in family: llama3.3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Built with Llama
-
-Poro 2 8B Instruct is released under the Llama 3.3 Community License. Please review the license terms before use.
-```
-
 ## Family `arcee-ai/trinity-nano`
 
 - Representative repo: https://huggingface.co/arcee-ai/Trinity-Nano-Preview (3,211 downloads)
@@ -166,9 +147,9 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
 ```
 
-## Family `flax-sentence-embeddings/all-datasets-v4-minilm-l6`
+## Family `taylorai/gte-tiny`
 
-- Representative repo: https://huggingface.co/flax-sentence-embeddings/all_datasets_v4_MiniLM-L6 (5,394 downloads)
+- Representative repo: https://huggingface.co/TaylorAI/gte-tiny (5,348 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -177,9 +158,9 @@ Commercial and broader use licenses may be available from Licensor at the follow
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `taylorai/gte-tiny`
+## Family `flax-sentence-embeddings/all-datasets-v4-minilm-l6`
 
-- Representative repo: https://huggingface.co/TaylorAI/gte-tiny (5,348 downloads)
+- Representative repo: https://huggingface.co/flax-sentence-embeddings/all_datasets_v4_MiniLM-L6 (5,308 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -382,17 +363,6 @@ understood, and agrees to be bound by the terms and conditions of this Agreement
 The model is licensed under [EXAONE AI Model License Agreement 1.1 - NC](./LICENSE)
 ```
 
-## Family `rufimelo/legal-bertimbau-sts-large-ma-v3`
-
-- Representative repo: https://huggingface.co/rufimelo/Legal-BERTimbau-sts-large-ma-v3 (5,256 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `genai-archive/anything-v5`
 
 - Representative repo: https://huggingface.co/genai-archive/anything-v5 (5,243 downloads)
@@ -422,4 +392,32 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 **ADDITIONAL INFORMATION** : The Qwen3.5-4B draft base is governed by the [Apache 2.0 License](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE). **Qwen3.5-4B**. The Qwen3.8-27B target model is governed by the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). **Qwen3.8-27B**.
 ```
+
+## Family `kblueleaf/kohaku-xl-epsilon`
+
+- Representative repo: https://huggingface.co/KBlueLeaf/Kohaku-XL-Epsilon (5,218 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**This model is licensed under "Fair-AI public license 1.0-SD", please refer to the original License for more information: https://freedevproject.org/faipl-1.0-sd/**
+```
+
+## Family `rufimelo/legal-bertimbau-sts-large-ma-v3`
+
+- Representative repo: https://huggingface.co/rufimelo/Legal-BERTimbau-sts-large-ma-v3 (5,140 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

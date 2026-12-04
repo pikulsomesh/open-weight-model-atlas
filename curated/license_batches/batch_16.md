@@ -245,7 +245,7 @@ The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,105 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (766,875 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -401,7 +401,7 @@ Hugging Face - 06/04/2026 via [Hugging Face](https://huggingface.co/nvidia/NVIDI
 
 ## Family `sentence-transformers/msmarco-bert`
 
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (531,833 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (528,230 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -439,7 +439,7 @@ Under the NVIDIA Open Model License, NVIDIA confirms:
 
 ## Family `mesolitica/llama2-embedding`
 
-- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (471,982 downloads)
+- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (460,975 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

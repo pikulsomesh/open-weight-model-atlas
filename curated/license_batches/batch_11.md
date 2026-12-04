@@ -4,22 +4,11 @@
 
 ## Family `mit/ast-finetuned-audioset-10-10-0.4593`
 
-- Representative repo: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 (1,576,518 downloads)
+- Representative repo: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 (1,566,431 downloads)
 - Other repos: none
 - HF license tags in family: bsd-3-clause
 - Current atlas tier (pre-audit): A
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `intfloat/e5`
-
-- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (949,636 downloads)
-- Other repos: intfloat/e5-base
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -31,6 +20,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `intfloat/e5`
+
+- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (945,307 downloads)
+- Other repos: intfloat/e5-base
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -52,9 +52,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
 
-## Family `facebook/wav2vec2`
+## Family `timm/resnet50.a1-in1k`
 
-- Representative repo: https://huggingface.co/facebook/wav2vec2-base-960h (1,461,307 downloads)
+- Representative repo: https://huggingface.co/timm/resnet50.a1_in1k (1,484,666 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -63,9 +63,9 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `timm/resnet50.a1-in1k`
+## Family `facebook/wav2vec2`
 
-- Representative repo: https://huggingface.co/timm/resnet50.a1_in1k (1,456,923 downloads)
+- Representative repo: https://huggingface.co/facebook/wav2vec2-base-960h (1,465,678 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

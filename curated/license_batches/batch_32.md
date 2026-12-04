@@ -4,8 +4,8 @@
 
 ## Family `state-spaces/mamba`
 
-- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (46,493 downloads)
-- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-790m-hf
+- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (45,687 downloads)
+- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-790m-hf
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `diffusers/stable-diffusion-xl-1.0-inpainting-0.1`
 
-- Representative repo: https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1 (57,137 downloads)
+- Representative repo: https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1 (56,545 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -35,28 +35,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bigcode/tiny-starcoder-py`
+## Family `facebook/mask2former-swin-large-mapillary-vistas-semantic`
 
-- Representative repo: https://huggingface.co/bigcode/tiny_starcoder_py (56,311 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-semantic (56,117 downloads)
 - Other repos: none
-- HF license tags in family: bigcode-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
-```
-
-## Family `mesolitica/wav2vec2-xls-r`
-
-- Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (55,697 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -276,6 +259,17 @@ Boson Higgs TTS 3 Research and Non-Commercial License — see [LICENSE](./LICENS
 
 Have a use case that isn’t covered by the current license? We’d still love to hear from you. Reach out to [contact@boson.ai](mailto:contact@boson.ai) — we’re open to discussing your use case and alternative licensing arrangements.
 ```
+
+## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
+
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (54,771 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `google/t5gemma-2`
 

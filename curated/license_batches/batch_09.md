@@ -13,17 +13,6 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `sentence-transformers/paraphrase-mpnet`
-
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,115,984 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `google/gemma-3`
 
 - Representative repo: https://huggingface.co/google/gemma-3-4b-it (1,037,991 downloads)
@@ -32,6 +21,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Current atlas tier (pre-audit): B
 - Card license_link: https://ai.google.dev/gemma/terms
 - Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/paraphrase-mpnet`
+
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,092,586 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/musicgen-medium`
 
-- Representative repo: https://huggingface.co/facebook/musicgen-medium (1,973,547 downloads)
+- Representative repo: https://huggingface.co/facebook/musicgen-medium (1,978,240 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D

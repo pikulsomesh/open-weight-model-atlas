@@ -129,6 +129,17 @@ This model is a derivative of Qwen-Image 2.1 and is released under the [Qwen Res
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `d0rj/rut5`
+
+- Representative repo: https://huggingface.co/d0rj/rut5-base-summ (36,397 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `stabilityai/stable-audio-3-small-music`
 
 - Representative repo: https://huggingface.co/stabilityai/stable-audio-3-small-music (29,221 downloads)
@@ -207,17 +218,6 @@ Link: https://huggingface.co/stabilityai/stable-audio-3-small-music/blob/main/LI
 
 ### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/stabilityai/stable-audio-3-small-music/blob/main/NOTICE
-
-## Family `d0rj/rut5`
-
-- Representative repo: https://huggingface.co/d0rj/rut5-base-summ (35,768 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `noctaluna/noct-q-anime-uncensored-qwen-image-2.1`
 
@@ -402,7 +402,7 @@ END OF TERMS AND CONDITIONS
 
 ## Family `ncbi/medcpt-article-encoder`
 
-- Representative repo: https://huggingface.co/ncbi/MedCPT-Article-Encoder (34,436 downloads)
+- Representative repo: https://huggingface.co/ncbi/MedCPT-Article-Encoder (34,567 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

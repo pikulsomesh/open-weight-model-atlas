@@ -2,32 +2,22 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `liuhaotian/llava-v1.5`
+## Family `lykon/dreamshaper-xl-lightning`
 
-- Representative repo: https://huggingface.co/liuhaotian/llava-v1.5-7b (72,552 downloads)
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-lightning (72,445 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `bm-k/kosimcse-roberta`
 
-```text
-Llama 2 is licensed under the LLAMA 2 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-
-**Where to send questions or comments about the model:**
-https://github.com/haotian-liu/LLaVA/issues
-```
-
-## Family `lykon/dreamshaper-xl-lightning`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-lightning (72,445 downloads)
+- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta (72,189 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -184,26 +174,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This model inherits the [NVIDIA Source Code License for SegFormer](https://github.com/NVlabs/SegFormer/blob/master/LICENSE). Please review the license terms before use.
 ```
 
-## Family `nvidia/segformer-b5-finetuned-ade-640-640`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-ade-640-640 (66,706 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `pritamdeka/s-pubmedbert-ms-marco`
 
-- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (66,369 downloads)
+- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (66,336 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-2.0
 - Current atlas tier (pre-audit): E
@@ -285,5 +258,22 @@ IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 
 ```text
 Model weights are released under the [CircleStone Labs Non-Commercial License](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md), falling under **derivative model** category.
+```
+
+## Family `nvidia/segformer-b5-finetuned-ade-640-640`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-ade-640-640 (66,053 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 

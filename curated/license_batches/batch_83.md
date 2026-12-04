@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `anakin87/gemma-2`
-
-- Representative repo: https://huggingface.co/anakin87/gemma-2-2b-neogenesis-ita (1,903 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/ising-calibration-1`
 
 - Representative repo: https://huggingface.co/nvidia/Ising-Calibration-1-35B-A3B (1,873 downloads)
@@ -56,17 +45,6 @@ The original model card is available at:
 https://huggingface.co/Qwen/Qwen3.5-35B-A3B
 
 ```
-
-## Family `infgrad/stella-large-zh-v2`
-
-- Representative repo: https://huggingface.co/infgrad/stella-large-zh-v2 (1,870 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/nvidia-nemotronlabs-ai-for-media-sports-basketball`
 
@@ -500,22 +478,16 @@ SOFTWARE.
 
 ```
 
-## Family `or4cl3ai/soundslayerai`
+## Family `facebook/mask2former-swin-large-cityscapes-panoptic`
 
-- Representative repo: https://huggingface.co/or4cl3ai/SoundSlayerAI (1,861 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-panoptic (1,858 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-SoundSlayerAI is released under the Openrail license. Please refer to the LICENSE file for more details.
-```
 
 ## Family `tencent/songprep`
 
@@ -1156,4 +1128,156 @@ If renamed, the model must carry the suffix:
 
 *This model contributes to digital inclusion, cultural preservation, and the advancement of indigenous language technologies in Nigeria.*
 ```
+
+## Family `svector-corporation/sptk-2`
+
+- Representative repo: https://huggingface.co/SVECTOR-CORPORATION/SPTK-2 (1,818 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/SVECTOR-CORPORATION/SPTK-2/blob/main/LICENSE
+
+```text
+SVECTOR LICENSE AGREEMENT
+
+Release Date: April 10, 2025
+
+By downloading, using, distributing, or otherwise interacting with the SVECTOR Materials (defined below), you agree to abide by the terms of this SVECTOR License Agreement ("Agreement"). If you do not agree to these terms, you may not use the Materials.
+
+---
+
+ 1. Definitions
+
+a. "Agreement" means this SVECTOR License Agreement.
+
+b. "We" or "Us" refers to SVECTOR Corporation, the creator and rights holder of the Materials.
+
+c. "You" or "Your" means the individual or entity using the Materials.
+
+d. "Third Parties" means individuals or organizations not affiliated with or under common control with SVECTOR.
+
+e. "SVECTOR Materials" refers to any artificial intelligence models developed and released by SVECTOR Corporation, including model weights, training and inference code, configurations, optimizers, datasets (if any), and any associated documentation.
+
+f. "Source" form refers to the human-readable form of the Materials, including code and configuration files.
+
+g. "Object" form refers to any compiled, executable, or transformed version of the Source form.
+
+---
+
+ 2. Grant of Rights
+
+SVECTOR Corporation grants you a non-exclusive, worldwide, non-transferable, revocable, and royalty-free license to use, reproduce, and modify the Materials for research and personal use only.
+
+Commercial use is strictly prohibited without prior written permission from SVECTOR Corporation.
+
+---
+
+ 3. Redistribution and Embedding Requirements
+
+You may distribute or embed the SVECTOR Materials or derivative works in any form, provided you meet the following conditions:
+
+a. You must not use the Materials in any commercial product, tool, platform, or service without obtaining a commercial license from SVECTOR Corporation.
+
+b. You must retain the following notice in any form of redistribution:
+
+ʼʼʼ
+This model is developed and owned by SVECTOR Corporation.
+All rights reserved.
+Visit: https://svector.co.in
+ʼʼʼ
+
+c. If you use or fine-tune the model in a product, application, paper, service, or system (commercial or research), you must include clear attribution as follows:
+
+ʼʼʼ
+"This model is based on [Model Name], created by SVECTOR Corporation."
+ʼʼʼ
+
+d. You must not use the SVECTOR name, logo, or trademark without explicit permission, except as required for attribution.
+
+---
+
+ 4. Commercial Use
+
+You must contact and receive express written permission from SVECTOR Corporation before using the SVECTOR Materials or any derivative work in a commercial setting, including but not limited to:
+
+- SaaS platforms  
+- Chatbots or virtual assistants for businesses  
+- Paid software or services  
+- Enterprise integrations  
+- Advertising platforms  
+- AI APIs or embedded systems
+
+Contact us at: legal@svector.co.in to request a commercial license.
+
+---
+
+ 5. Restrictions
+
+You shall not:
+
+- Use the Materials in any way that violates laws or regulations.  
+- Use the Materials to generate or assist in harmful, offensive, or unlawful content.  
+- Reverse-engineer, decompile, or disassemble the Materials unless permitted by applicable law.
+
+---
+
+ 6. Intellectual Property
+
+a. SVECTOR Corporation retains full and exclusive ownership of all intellectual property rights in and to the Materials.
+
+b. You may own derivative works you create only for research or non-commercial use. Commercial derivatives require prior licensing and authorization.
+
+---
+
+ 7. Warranty Disclaimer
+
+THE MATERIALS ARE PROVIDED “AS IS” WITHOUT ANY WARRANTIES, EXPRESS OR IMPLIED. SVECTOR CORPORATION DISCLAIMS ALL WARRANTIES INCLUDING, BUT NOT LIMITED TO, MERCHANTABILITY, NON-INFRINGEMENT, AND FITNESS FOR A PARTICULAR PURPOSE.
+
+---
+
+ 8. Limitation of Liability
+
+SVECTOR CORPORATION SHALL NOT BE LIABLE FOR ANY DAMAGES, INCLUDING DIRECT, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING FROM THE USE OR INABILITY TO USE THE MATERIALS.
+
+---
+
+ 9. Termination
+
+This Agreement is effective until terminated. Your rights under this Agreement will terminate automatically without notice if you fail to comply with its terms. Upon termination, you must delete all copies of the Materials in your possession.
+
+---
+
+ 10. Governing Law
+
+This Agreement shall be governed by the laws of the Republic of India. Any dispute arising from this Agreement shall be subject to the exclusive jurisdiction of the courts in Ahmedabad, Gujarat, India.
+
+---
+
+ 11. Contact
+
+For questions, licensing inquiries, or commercial use requests, please contact:
+
+SVECTOR Corporation  
+Email: legal@svector.co.in  
+Website: [https://svector.co.in](https://svector.co.in)
+
+---
+
+© 2025 SVECTOR Corporation. All Rights Reserved.
+```
+
+## Family `nvidia/nemotron-flash`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Flash-1B (1,814 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

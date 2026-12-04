@@ -2,49 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `unsloth/nvidia-nemotron-3-nano`
-
-- Representative repo: https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B (7,632 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B/blob/main/LICENSE
-
-```text
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
-
-### Deployment Geography: Global
-
-### Use Case
-
-NVIDIA-Nemotron-3-Nano-4B is an edge-ready small language model intended for Agentic AI in edge platforms (Jetson Thor, GeForce RTX, DGX Spark). It targets key-uses including AI gaming NPCs (teammates / companions), local voice assistants (for devices, apps, and games), and IoT automation. It is to be used in English and coding languages.
-
-### Release Date: 3/16/2026
-
-Huggingface 3/16/2026 via [https://huggingface.co/](https://huggingface.co/)
-```
-
-## Family `languagebind/video-llava`
-
-- Representative repo: https://huggingface.co/LanguageBind/Video-LLaVA-7B-hf (7,601 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `organika/sdxl-detector`
 
 - Representative repo: https://huggingface.co/Organika/sdxl-detector (7,567 downloads)
@@ -67,17 +24,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
-
-- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (7,499 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `tiiuae/falcon-h1-tiny-r`
 
 - Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-R-0.6B (2,831 downloads)
@@ -89,22 +35,16 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bigcode/gpt-bigcode-santacoder`
+## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
 
-- Representative repo: https://huggingface.co/bigcode/gpt_bigcode-santacoder (7,023 downloads)
+- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (7,097 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is licenses under the CodeML Open RAIL-M v0.1 license. You can find the full license [here](https://huggingface.co/spaces/bigcode/license).
-```
 
 ## Family `bodhan-ai/indic-transcribe-core`
 
@@ -127,6 +67,23 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bigcode/gpt-bigcode-santacoder`
+
+- Representative repo: https://huggingface.co/bigcode/gpt_bigcode-santacoder (6,920 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is licenses under the CodeML Open RAIL-M v0.1 license. You can find the full license [here](https://huggingface.co/spaces/bigcode/license).
+```
 
 ## Family `zai-org/cogvlm2-llama3`
 
@@ -222,5 +179,108 @@ For the CogVLM2 open source model based on the LLama3 series model as the base m
 
 ```text
 This model is released under the CogVLM2 [LICENSE](LICENSE). For models built with Meta Llama 3, please also adhere to the [LLAMA3_LICENSE](LLAMA3_LICENSE).
+```
+
+## Family `sao10k/l3`
+
+- Representative repo: https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2 (4,019 downloads)
+- Other repos: Sao10K/L3-8B-Lunaris-v1
+- HF license tags in family: cc-by-nc-4.0, llama3
+- Current atlas tier (pre-audit): D, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `aubmindlab/aragpt2`
+
+- Representative repo: https://huggingface.co/aubmindlab/aragpt2-base (6,863 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/aubmindlab/aragpt2-base/blob/main/LICENSE
+
+```text
+==========================================
+SOFTWARE LICENSE AGREEMENT - AraGPT2
+==========================================
+
+* NAME:  AraGPT2: Pre-Training Text Discriminatorsfor Arabic Language Understanding
+
+* ACKNOWLEDGMENTS
+
+This [software] was generated by [American
+University of Beirut] (“Owners”). The statements
+made herein are solely the responsibility of the author[s].
+
+ The following software programs and programs have been used in the
+ generation of [AraGPT2]:
+
+	+ gpt-2-simple
+	   - Max Woolf, 2020.
+	   - License and link : https://github.com/minimaxir/gpt-2-simple
+
+	+ GPT2-ML
+	   - Zhibo Zhang, GPT2-ML: GPT-2 for Multiple Languages, 2019
+	   - License and link : https://github.com/imcaspar/gpt2-ml
+
+	+ PyArabic
+	   - T. Zerrouki, Pyarabic, An Arabic language library for Python,
+	        https://pypi.python.org/pypi/pyarabic/, 2010
+	   - License and link: https://github.com/linuxscout/pyarabic/
+
+* LICENSE
+
+This software and database is being provided to you, the LICENSEE,
+by the Owners under the following license. By obtaining, using and/or
+copying this software and database, you agree that you have read,
+understood, and will comply with these terms and conditions.  You
+further agree that you have read and you will abide by the license
+agreements provided in the above links under “acknowledgements”:
+Permission to use, copy, modify and distribute this software and
+database and its documentation for any purpose and without fee or
+royalty is hereby granted, provided that you agree to comply with the
+following copyright notice and statements, including the disclaimer,
+and that the same appear on ALL copies of the software, database and
+documentation, including modifications that you make for internal use
+or for distribution. [AraGPT2] Copyright 2020 by [American University
+of Beirut]. All rights reserved. If you remix, transform, or build
+upon the material, you must distribute your contributions under the
+same license as this one. You may not apply legal terms or technological
+measures that legally restrict others from doing anything this license
+permits. THIS SOFTWARE IS PROVIDED "AS IS" AND THE OWNERS MAKE NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE,
+BUT NOT LIMITATION, THE OWNERS MAKE NO REPRESENTATIONS OR WARRANTIES OF
+MERCHANT-ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF
+THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD
+PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS. The name of the
+Owners may not be used in advertising or publicity pertaining to
+distribution of the software and/or database. Title to copyright in
+this software, database and any associated documentation shall at all
+times remain with the Owners and LICENSEE agrees to preserve same.
+
+The use of AraGPT2 should be cited as follows:
+
+@inproceedings{antoun-etal-2021-aragpt2,
+    title = "{A}ra{GPT}2: Pre-Trained Transformer for {A}rabic Language Generation",
+    author = "Antoun, Wissam  and
+      Baly, Fady  and
+      Hajj, Hazem",
+    booktitle = "Proceedings of the Sixth Arabic Natural Language Processing Workshop",
+    month = apr,
+    year = "2021",
+    address = "Kyiv, Ukraine (Virtual)",
+    publisher = "Association for Computational Linguistics",
+    url = "https://www.aclweb.org/anthology/2021.wanlp-1.21",
+    pages = "196--207",
+}
+
+[AraGPT2] Copyright 2020 by [American University of Beirut].
+All rights reserved.
+==========================================
 ```
 

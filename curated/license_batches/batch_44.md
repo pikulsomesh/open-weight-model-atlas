@@ -13,20 +13,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `microsoft/trocr-small-printed`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-small-printed (19,855 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `pritamdeka/biobert-mnli-snli-scinli-scitail-mednli-stsb`
 
-- Representative repo: https://huggingface.co/pritamdeka/BioBERT-mnli-snli-scinli-scitail-mednli-stsb (19,836 downloads)
+- Representative repo: https://huggingface.co/pritamdeka/BioBERT-mnli-snli-scinli-scitail-mednli-stsb (19,861 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-3.0
 - Current atlas tier (pre-audit): E
@@ -642,6 +631,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mlabonne/chimerallama-3`
+
+- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v3 (9,219 downloads)
+- Other repos: mlabonne/ChimeraLlama-3-8B-v2
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

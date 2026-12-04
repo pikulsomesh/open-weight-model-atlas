@@ -2,31 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `alimama-creative/flux.1-turbo-alpha`
-
-- Representative repo: https://huggingface.co/alimama-creative/FLUX.1-Turbo-Alpha (15,291 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sg161222/realistic-vision-v4.0-novae`
-
-- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE (15,142 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `playgroundai/playground-v2.5-1024px-aesthetic`
 
-- Representative repo: https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic (15,078 downloads)
+- Representative repo: https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic (15,228 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -115,22 +93,22 @@ You agree not to use Playground v2.5 or any derivative works thereof:
 
 ```
 
-## Family `monadical-labs/minecraft-skin-generator-sdxl`
+## Family `sg161222/realistic-vision-v4.0-novae`
 
-- Representative repo: https://huggingface.co/monadical-labs/minecraft-skin-generator-sdxl (15,049 downloads)
+- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE (15,142 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `pritamdeka/s-biobert-snli-multinli-stsb`
+## Family `monadical-labs/minecraft-skin-generator-sdxl`
 
-- Representative repo: https://huggingface.co/pritamdeka/S-BioBert-snli-multinli-stsb (15,049 downloads)
+- Representative repo: https://huggingface.co/monadical-labs/minecraft-skin-generator-sdxl (15,049 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -148,9 +126,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `pritamdeka/s-biobert-snli-multinli-stsb`
+
+- Representative repo: https://huggingface.co/pritamdeka/S-BioBert-snli-multinli-stsb (14,691 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/cosmos-predict2`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Cosmos-Predict2 (14,489 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-coco-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (14,456 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `apple/mobilevit-xx-small`
 
-- Representative repo: https://huggingface.co/apple/mobilevit-xx-small (14,678 downloads)
+- Representative repo: https://huggingface.co/apple/mobilevit-xx-small (14,260 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -251,17 +262,6 @@ Model Derivatives.
 Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
-
-## Family `comfy-org/cosmos-predict2`
-
-- Representative repo: https://huggingface.co/Comfy-Org/Cosmos-Predict2 (14,489 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `allenai/wilddet3d`
 

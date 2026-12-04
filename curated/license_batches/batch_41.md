@@ -2,23 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (26,605 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `google/gemma-3n-e2b`
 
 - Representative repo: https://huggingface.co/google/gemma-3n-E2B-it (26,351 downloads)
@@ -27,17 +10,6 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/segformer-b1-finetuned-ade-512-512`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b1-finetuned-ade-512-512 (26,271 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
@@ -232,6 +204,28 @@ By downloading, accessing, using, Distributing (as defined below), or creating a
 
 ```
 
+## Family `xenova/llama2.c-stories15m`
+
+- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (25,533 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b1-finetuned-ade-512-512`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b1-finetuned-ade-512-512 (25,526 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `funaudiollm/sensevoicesmall`
 
 - Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (25,266 downloads)
@@ -267,7 +261,7 @@ Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo/blob/main/NOTICE
 
 ## Family `lykon/anylora`
 
-- Representative repo: https://huggingface.co/Lykon/AnyLoRA (25,027 downloads)
+- Representative repo: https://huggingface.co/Lykon/AnyLoRA (25,150 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E

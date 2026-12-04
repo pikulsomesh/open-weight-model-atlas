@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `tiiuae/falcon-h1-tiny-tool-calling`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M (2,213 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `google/codegemma`
 
 - Representative repo: https://huggingface.co/google/codegemma-2b (2,190 downloads)
@@ -289,22 +278,22 @@ Version Release Date: October 24, 2025
 The use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) and the use of the post-processing scripts are licensed under [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt).
 ```
 
-## Family `drivendata/pasketti-phonetic`
+## Family `lysandre/tiny-vit-random`
 
-- Representative repo: https://huggingface.co/drivendata/pasketti-phonetic (2,159 downloads)
+- Representative repo: https://huggingface.co/lysandre/tiny-vit-random (2,166 downloads)
 - Other repos: none
-- HF license tags in family: bigcode-openrail-m
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lysandre/tiny-vit-random`
+## Family `drivendata/pasketti-phonetic`
 
-- Representative repo: https://huggingface.co/lysandre/tiny-vit-random (2,141 downloads)
+- Representative repo: https://huggingface.co/drivendata/pasketti-phonetic (2,159 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: bigcode-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -333,9 +322,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `denaya/indosbert-large`
+
+- Representative repo: https://huggingface.co/denaya/indoSBERT-large (2,112 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/segformer-b4-finetuned-cityscapes-1024-1024`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-cityscapes-1024-1024 (2,114 downloads)
+- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-cityscapes-1024-1024 (2,104 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

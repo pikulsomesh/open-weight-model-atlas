@@ -4,7 +4,7 @@
 
 ## Family `intfloat/multilingual-e5-small`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-small (10,161,640 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-small (10,248,320 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `intfloat/multilingual-e5-large`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-large (7,865,934 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-large (7,883,876 downloads)
 - Other repos: intfloat/multilingual-e5-large-instruct
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -43,7 +43,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `sentence-transformers/paraphrase-multilingual-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2 (9,212,656 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2 (9,168,352 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -76,7 +76,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `laion/clap-htsat-fused`
 
-- Representative repo: https://huggingface.co/laion/clap-htsat-fused (8,326,452 downloads)
+- Representative repo: https://huggingface.co/laion/clap-htsat-fused (8,465,146 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

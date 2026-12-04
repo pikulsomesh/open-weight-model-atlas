@@ -4,7 +4,7 @@
 
 ## Family `codellama/codellama`
 
-- Representative repo: https://huggingface.co/codellama/CodeLlama-7b-hf (83,792 downloads)
+- Representative repo: https://huggingface.co/codellama/CodeLlama-7b-hf (84,426 downloads)
 - Other repos: codellama/CodeLlama-7b-Instruct-hf, codellama/CodeLlama-7b-Python-hf
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -237,17 +237,6 @@ Krea does not claim copyright or other intellectual property rights over content
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `classla/wav2vec2-xls-r-parlaspeech-hr`
-
-- Representative repo: https://huggingface.co/classla/wav2vec2-xls-r-parlaspeech-hr (98,854 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -1096,6 +1085,17 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ```
+
+## Family `microsoft/trocr-large-handwritten`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-large-handwritten (96,820 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/nemotron-3-nano-omni`
 

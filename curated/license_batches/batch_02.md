@@ -15,7 +15,7 @@
 
 ## Family `sentence-transformers/all-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,654,256 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,624,235 downloads)
 - Other repos: sentence-transformers/all-mpnet-base-v1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-japanese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (15,718,627 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (15,784,111 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -91,17 +91,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This repository and the model weights are licensed under the [MIT License](LICENSE).
 ```
 
-## Family `google/vit`
-
-- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (11,402,685 downloads)
-- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `google/gemma-4`
 
 - Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,096,160 downloads)
@@ -113,9 +102,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `google/vit`
+
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (10,727,896 downloads)
+- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nomic-ai/nomic-embed-text-v1.5`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,468,203 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,319,575 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

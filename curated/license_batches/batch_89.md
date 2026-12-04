@@ -2,39 +2,22 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nineninesix/kani-tts`
+## Family `rufimelo/bert-large-portuguese-cased-sts`
 
-- Representative repo: https://huggingface.co/nineninesix/kani-tts-400m-ky (1,328 downloads)
+- Representative repo: https://huggingface.co/rufimelo/bert-large-portuguese-cased-sts (1,317 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.liquid.ai/lfm-license
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bigcode/starcoderbase`
+## Family `sdadas/polish-gpt2-medium`
 
-- Representative repo: https://huggingface.co/bigcode/starcoderbase-1b (1,326 downloads)
+- Representative repo: https://huggingface.co/sdadas/polish-gpt2-medium (1,313 downloads)
 - Other repos: none
-- HF license tags in family: bigcode-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
-```
-
-## Family `bigscience/bloomz-1b7`
-
-- Representative repo: https://huggingface.co/bigscience/bloomz-1b7 (1,322 downloads)
-- Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
+- HF license tags in family: lgpl
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -422,9 +405,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The WeVisCut code is released under the [Apache License 2.0](https://github.com/Tencent/WeVisCut/blob/main/LICENSE). Model weights and third-party components are subject to their respective license terms.
 ```
 
+## Family `nvidia/hymba`
+
+- Representative repo: https://huggingface.co/nvidia/Hymba-1.5B-Base (1,272 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `uisikdag/yolo-v8-football-players-detection`
+
+- Representative repo: https://huggingface.co/uisikdag/yolo-v8-football-players-detection (1,272 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `ise-uiuc/magicoder-s-ds`
 
-- Representative repo: https://huggingface.co/ise-uiuc/Magicoder-S-DS-6.7B (1,281 downloads)
+- Representative repo: https://huggingface.co/ise-uiuc/Magicoder-S-DS-6.7B (1,251 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -519,28 +524,6 @@ You agree not to use the Model or Derivatives of the Model:
 
 ```
 
-## Family `nvidia/hymba`
-
-- Representative repo: https://huggingface.co/nvidia/Hymba-1.5B-Base (1,272 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `uisikdag/yolo-v8-football-players-detection`
-
-- Representative repo: https://huggingface.co/uisikdag/yolo-v8-football-players-detection (1,240 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `desert-ant-labs/moderator`
 
 - Representative repo: https://huggingface.co/desert-ant-labs/moderator (1,238 downloads)
@@ -561,4 +544,15 @@ Licensing: <licensing@desertant.com>.
 
 Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/moderator/blob/main/THIRD_PARTY_NOTICES.md).
 ```
+
+## Family `tencentarc/timelens`
+
+- Representative repo: https://huggingface.co/TencentARC/TimeLens-7B (707 downloads)
+- Other repos: TencentARC/TimeLens-8B
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/TencentARC/TimeLens/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

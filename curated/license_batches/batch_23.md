@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `failspy/meta-llama-3`
+
+- Representative repo: https://huggingface.co/failspy/Meta-Llama-3-8B-Instruct-abliterated-v3 (155,474 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `minimaxai/minimax-m2.7`
 
 - Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M2.7 (149,905 downloads)
@@ -222,17 +233,6 @@ of this Policy through one of the following means:
 * Reporting violations of the Acceptable Use Policy or unlicensed uses of Llama 3.1: LlamaUseReport@meta.com
 ```
 
-## Family `imvladikon/wav2vec2-xls-r`
-
-- Representative repo: https://huggingface.co/imvladikon/wav2vec2-xls-r-300m-hebrew (148,947 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sg161222/realistic-vision-v6.0-b1-novae`
 
 - Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V6.0_B1_noVAE (148,716 downloads)
@@ -330,16 +330,48 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
-## Family `facebook/mask2former-swin-large-mapillary-vistas-panoptic`
+## Family `imvladikon/wav2vec2-xls-r`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-panoptic (145,338 downloads)
+- Representative repo: https://huggingface.co/imvladikon/wav2vec2-xls-r-300m-hebrew (146,214 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jonathandinu/face-parsing`
+
+- Representative repo: https://huggingface.co/jonathandinu/face-parsing (141,461 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is licensed under terms compatible with **BOTH** the original [SegFormer research code](https://github.com/NVlabs/SegFormer) **AND** the source [CelebAMask-HQ training data](https://github.com/switchablenorms/CelebAMask-HQ) used to create it:
+
+> The use of this software is RESTRICTED to **non-commercial research and educational purposes**.
+
+---
+
+If you use this model in academic work, please cite as:
+
+ʼʼʼ
+@article{dinu2022face,
+  title={Face parsing model},
+  author={Dinu, Jonathan},
+  journal={https://huggingface.co/jonathandinu/face-parsing},
+  year={2022}
+}
+ʼʼʼ
+```
 
 ## Family `black-forest-labs/flux.1-kontext-dev`
 
@@ -415,38 +447,6 @@ By downloading, accessing, using, Distributing (as defined below), or creating a
 
 ```text
 This model falls under the [FLUX.1 \[dev\] Non-Commercial License](https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev).
-```
-
-## Family `jonathandinu/face-parsing`
-
-- Representative repo: https://huggingface.co/jonathandinu/face-parsing (138,516 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is licensed under terms compatible with **BOTH** the original [SegFormer research code](https://github.com/NVlabs/SegFormer) **AND** the source [CelebAMask-HQ training data](https://github.com/switchablenorms/CelebAMask-HQ) used to create it:
-
-> The use of this software is RESTRICTED to **non-commercial research and educational purposes**.
-
----
-
-If you use this model in academic work, please cite as:
-
-ʼʼʼ
-@article{dinu2022face,
-  title={Face parsing model},
-  author={Dinu, Jonathan},
-  journal={https://huggingface.co/jonathandinu/face-parsing},
-  year={2022}
-}
-ʼʼʼ
 ```
 
 ## Family `deepseek-ai/deepseek-coder`
@@ -556,20 +556,14 @@ You agree not to use the Model or Derivatives of the Model:
 
 ```
 
-## Family `nvidia/segformer-b3-finetuned-ade-512-512`
+## Family `sg161222/realvisxl-v4.0`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-ade-512-512 (137,414 downloads)
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V4.0 (137,352 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
 

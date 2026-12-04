@@ -2,22 +2,22 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `keremberke/yolov8n-hard-hat-detection`
+## Family `internlm/internlm-xcomposer2-4khd`
 
-- Representative repo: https://huggingface.co/keremberke/yolov8n-hard-hat-detection (1,045 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b (1,009 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `gronlp/gpt2-small-dutch-embeddings`
+## Family `redhatai/llama-3.1`
 
-- Representative repo: https://huggingface.co/GroNLP/gpt2-small-dutch-embeddings (1,041 downloads)
+- Representative repo: https://huggingface.co/RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3 (1,004 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `aubmindlab/aragpt2-medium`
 
-- Representative repo: https://huggingface.co/aubmindlab/aragpt2-medium (1,023 downloads)
+- Representative repo: https://huggingface.co/aubmindlab/aragpt2-medium (1,002 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -115,39 +115,6 @@ The use of AraGPT2 should be cited as follows:
 All rights reserved.
 ==========================================
 ```
-
-## Family `partai/tooka-sbert-v2-large`
-
-- Representative repo: https://huggingface.co/PartAI/Tooka-SBERT-V2-Large (1,017 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `internlm/internlm-xcomposer2-4khd`
-
-- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b (1,009 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `redhatai/llama-3.1`
-
-- Representative repo: https://huggingface.co/RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3 (1,004 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `typhoon-ai/llama3.2-typhoon2`
 
@@ -242,9 +209,48 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ninedaywang/polycoder`
 
-- Representative repo: https://huggingface.co/NinedayWang/PolyCoder-160M (966 downloads)
+- Representative repo: https://huggingface.co/NinedayWang/PolyCoder-160M (969 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-3-super`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Super-120B-A12B-BF16-MTPv2 (966 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**Governing Download Terms:** Use of this model/checkpoint is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
+```
+
+## Family `tomaarsen/mpnet`
+
+- Representative repo: https://huggingface.co/tomaarsen/mpnet-base-nli-matryoshka (963 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ilyagusev/gemma-2`
+
+- Representative repo: https://huggingface.co/IlyaGusev/gemma-2-2b-it-abliterated (962 downloads)
+- Other repos: none
+- HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

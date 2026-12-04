@@ -4,8 +4,19 @@
 
 ## Family `distilbert/distilgpt2`
 
-- Representative repo: https://huggingface.co/distilbert/distilgpt2 (1,315,126 downloads)
+- Representative repo: https://huggingface.co/distilbert/distilgpt2 (1,317,695 downloads)
 - Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mistralai/mistral`
+
+- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2 (861,257 downloads)
+- Other repos: mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -29,17 +40,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
 ```
-
-## Family `mistralai/mistral`
-
-- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2 (858,896 downloads)
-- Other repos: mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen2-vl`
 

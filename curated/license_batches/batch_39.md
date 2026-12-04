@@ -2,9 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `qwen/qwen3.8-2.4t`
+## Family `ncbi/medcpt-query-encoder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B (29,747 downloads)
+- Representative repo: https://huggingface.co/ncbi/MedCPT-Query-Encoder (29,940 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -12,26 +12,41 @@
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B/blob/main/LICENSE
+Source: https://huggingface.co/ncbi/MedCPT-Query-Encoder/blob/main/LICENSE
 
 ```text
-Qwen3.8-Max License
+                          PUBLIC DOMAIN NOTICE
+              National Center for Biotechnology Information
 
-Copyright (c) 2026 Qwen
+This software/database is a "United States Government Work" under the terms of
+the United States Copyright Act.  It was written as part of the author's
+official duties as a United States Government employee and thus cannot be
+copyrighted.  This software/database is freely available to the public for use.
+The National Library of Medicine and the U.S. Government have not placed any
+restriction on its use or reproduction.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software, including the model weights, parameters, configuration files, inference code and associated documentation files (collectively, the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, sell, deploy, host, fine-tune, and create derivative works from (collectively, "Use" or "Using") copies of the Software; and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+Although all reasonable efforts have been taken to ensure the accuracy and
+reliability of the software and data, the NLM and the U.S. Government do not and
+cannot warrant the performance or results that may be obtained by using this
+software or data. The NLM and the U.S. Government disclaim all warranties,
+express or implied, including warranties of performance, merchantability or
+fitness for any particular purpose.
 
-1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software. If the Software (or any derivative works thereof) is Used for any of the licensee's commercial products or services that have more than 100,000,000 monthly active users or US$ 20,000,000 (or equivalent in other currencies) monthly revenue, respective model name must be prominently displayed on the user interface of such product or service; and,
-
-2. If the licensee or any of its affiliates conducts a Model as a Service or AI Work Assistant business, and the aggregate revenue of the licensee and its affiliates exceeds US$50,000,000 (or the equivalent amount in any other currencies) during any consecutive twelve (12) months, the licensee shall obtain a separate license from Qwen before Using the Software or its derivative works for any commercial purpose. The foregoing requirement shall not apply to the licensee's internal Use of the Software, provided that such Use does not make the Software, its outputs, or its underlying model capabilities available to any third party.
-
-"Model as a Service" means giving a third party access to language model inference or fine-tuning (e.g., via API or a hosted endpoint) in a manner that allows such third parties to exercise meaningful control over the inputs, parameters, or training data. This does not include the mere relaying of requests to models hosted by other third parties. 
-“AI Work Assistant” means an independent AI-powered product primarily designed for AI-assisted coding or office productivity (e.g., Qoder and QwenWork). It does not include: (a) a single-purpose AI tool (such as an AI translation tool); (b) an AI assistant primarily designed for a domain other than coding or office productivity (such as Taobao AI Shopping Assistant or AMap AI Chat); or (c) an AI assistant that is a feature of a product whose primary purpose is not AI-assisted coding or office productivity.
-
-THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL QWEN, ITS AFFILIATES OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. THE USE OF THE SOFTWARE MUST COMPLY WITH APPLICABLE LAWS AND REGULATIONS, AND MUST NOT INFRINGE THE INTELLECTUAL PROPERTY RIGHTS OF ANY THIRD PARTY.
-
-For any questions regarding this license, please contact model-business@notice.qwencloud.com.
+Please cite the author in any work or product based on this material:
+Qiao Jin, Won Kim, Qingyu Chen, Donald C Comeau, Lana Yeganova, John Wilbur, Zhiyong Lu.
+MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval
 ```
+
+## Family `ckpt/anything-v3.0`
+
+- Representative repo: https://huggingface.co/ckpt/anything-v3.0 (29,559 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/lfm3-vl`
 
@@ -217,34 +232,6 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
-## Family `ckpt/anything-v3.0`
-
-- Representative repo: https://huggingface.co/ckpt/anything-v3.0 (29,199 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/segformer-b4-finetuned-ade-512-512`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512 (28,907 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `nvidia/nemotron-3.5-rerank`
 
 - Representative repo: https://huggingface.co/nvidia/Nemotron-3.5-Rerank-8B-BF16 (19,531 downloads)
@@ -333,41 +320,6 @@ mistralai/Ministral-3-8B-Instruct-2512-BF16 is licensed under the Apache-2.0 Lic
 **Additional Information:** The [Ministral-3-8B-Instruct-2512-BF16](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512-BF16) base model is governed by the [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0.txt).
 ```
 
-## Family `ncbi/medcpt-query-encoder`
-
-- Representative repo: https://huggingface.co/ncbi/MedCPT-Query-Encoder (28,767 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/ncbi/MedCPT-Query-Encoder/blob/main/LICENSE
-
-```text
-                          PUBLIC DOMAIN NOTICE
-              National Center for Biotechnology Information
-
-This software/database is a "United States Government Work" under the terms of
-the United States Copyright Act.  It was written as part of the author's
-official duties as a United States Government employee and thus cannot be
-copyrighted.  This software/database is freely available to the public for use.
-The National Library of Medicine and the U.S. Government have not placed any
-restriction on its use or reproduction.
-
-Although all reasonable efforts have been taken to ensure the accuracy and
-reliability of the software and data, the NLM and the U.S. Government do not and
-cannot warrant the performance or results that may be obtained by using this
-software or data. The NLM and the U.S. Government disclaim all warranties,
-express or implied, including warranties of performance, merchantability or
-fitness for any particular purpose.
-
-Please cite the author in any work or product based on this material:
-Qiao Jin, Won Kim, Qingyu Chen, Donald C Comeau, Lana Yeganova, John Wilbur, Zhiyong Lu.
-MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval
-```
-
 ## Family `sd2-community/stable-diffusion-2-1`
 
 - Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-1-base (14,502 downloads)
@@ -378,6 +330,23 @@ MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b4-finetuned-ade-512-512`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512 (28,446 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
 ## Family `facebook/sapiens2-seg`
 
@@ -395,4 +364,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
 ```
+
+## Family `facebook/mask2former-swin-small-coco-instance`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-coco-instance (27,971 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

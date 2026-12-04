@@ -2,16 +2,22 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `microsoft/trocr`
+## Family `mattmdjaga/segformer-b2-clothes`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (289,665 downloads)
-- Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
-- HF license tags in family: (none), mit
+- Representative repo: https://huggingface.co/mattmdjaga/segformer_b2_clothes (419,061 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
 ## Family `fremycompany/biolord-2023`
 
@@ -31,9 +37,20 @@ My own contributions for this model are covered by the MIT license.
 However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
 ```
 
+## Family `microsoft/trocr`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (284,293 downloads)
+- Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
+- HF license tags in family: (none), mit
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `meta-llama/llama-2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-2-7b-hf (174,812 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-2-7b-hf (164,996 downloads)
 - Other repos: meta-llama/Llama-2-13b-chat-hf, meta-llama/Llama-2-7b-chat-hf
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -178,7 +195,7 @@ Link: https://huggingface.co/meta-llama/Llama-2-7b-hf/blob/main/USE_POLICY.md
 
 ## Family `facebook/mask2former-swin-large-ade-semantic`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (382,908 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (378,923 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -186,23 +203,6 @@ Link: https://huggingface.co/meta-llama/Llama-2-7b-hf/blob/main/USE_POLICY.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mattmdjaga/segformer-b2-clothes`
-
-- Representative repo: https://huggingface.co/mattmdjaga/segformer_b2_clothes (381,479 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
 
 ## Family `minimaxai/minimax-m3`
 
@@ -593,7 +593,7 @@ Version Release Date: October 24, 2025
 
 ## Family `lykon/dreamshaper`
 
-- Representative repo: https://huggingface.co/Lykon/DreamShaper (346,431 downloads)
+- Representative repo: https://huggingface.co/Lykon/DreamShaper (343,233 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

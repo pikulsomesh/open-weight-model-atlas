@@ -154,9 +154,20 @@ GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Model License
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `nvidia/segformer-b2-finetuned-ade-512-512`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (323,192 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `microsoft/trocr-small-handwritten`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (320,775 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (323,084 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -168,17 +179,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `joe32140/modernbert`
 
 - Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (316,921 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `roneneldan/tinystories`
-
-- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (314,575 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -204,14 +204,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This project is released under the MIT License. This project uses the pre-trained Qwen2.5-3B-Instruct as a component, which is licensed under the Apache License 2.0.
 ```
 
-## Family `google/t5gemma`
+## Family `roneneldan/tinystories`
 
-- Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (296,887 downloads)
-- Other repos: google/t5gemma-2b-2b-ul2
-- HF license tags in family: gemma
+- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (301,672 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: yes
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

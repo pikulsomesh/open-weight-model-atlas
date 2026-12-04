@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `comfy-org/flux-1-krea-dev`
-
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Krea-Dev (49,982 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `speech-arena-2025/df-arena`
 
 - Representative repo: https://huggingface.co/Speech-Arena-2025/DF_Arena_1B_V_1 (49,888 downloads)
@@ -361,6 +350,17 @@ OmAI Model License v1.0
 
    END OF TERMS AND CONDITIONS
 ```
+
+## Family `mesolitica/wav2vec2-xls-r`
+
+- Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (48,701 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint`
 

@@ -32,7 +32,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pyannote/speaker-diarization-3.1`
 
-- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,730,021 downloads)
+- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,735,088 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -65,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/opt`
 
-- Representative repo: https://huggingface.co/facebook/opt-125m (5,212,868 downloads)
+- Representative repo: https://huggingface.co/facebook/opt-125m (5,204,355 downloads)
 - Other repos: facebook/opt-350m, facebook/opt-1.3b
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -157,7 +157,7 @@ This License Agreement (as may be amended in accordance with this License Agreem
 
 ## Family `openai/whisper`
 
-- Representative repo: https://huggingface.co/openai/whisper-base (5,263,877 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-base (5,192,451 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

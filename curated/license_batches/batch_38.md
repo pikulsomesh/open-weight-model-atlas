@@ -409,7 +409,7 @@ END OF TERMS AND CONDITIONS
 
 ## Family `facebook/mask2former-swin`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-base-ade-semantic (15,483 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-base-ade-semantic (15,470 downloads)
 - Other repos: facebook/mask2former-swin-base-coco-panoptic, facebook/mask2former-swin-base-coco-instance, facebook/mask2former-swin-base-IN21k-ade-semantic
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

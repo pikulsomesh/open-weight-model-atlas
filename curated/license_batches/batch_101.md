@@ -2,9 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `cahya/gpt2-large-indonesian`
+## Family `willcb/qwen3`
 
-- Representative repo: https://huggingface.co/cahya/gpt2-large-indonesian-522M (450 downloads)
+- Representative repo: https://huggingface.co/willcb/Qwen3-0.6B (458 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -12,6 +12,43 @@
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/opencodereasoning-nemotron-1.1`
+
+- Representative repo: https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-1.1-32B (457 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/OpenCodeReasoning-Nemotron-1.1-32B/blob/main/LICENSE
+
+```text
+/*
+ * SPDX-FileCopyrightText: Copyright (c) 2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+ * SPDX-License-Identifier: Apache-2.0
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ * http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+```
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). Additional Information: [Apache License Version 2.0](https://huggingface.co/Qwen/Qwen2.5-32B/blob/main/LICENSE).
+```
 
 ## Family `openyourmind/gemma-4`
 
@@ -26,7 +63,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `aubmindlab/aragpt2-large`
 
-- Representative repo: https://huggingface.co/aubmindlab/aragpt2-large (396 downloads)
+- Representative repo: https://huggingface.co/aubmindlab/aragpt2-large (410 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -295,9 +332,9 @@ Improved using Qwen.
 
 ```
 
-## Family `gaussalgo/t5-lm-large-text2sql-spider`
+## Family `flax-community/papugapt2-large`
 
-- Representative repo: https://huggingface.co/gaussalgo/T5-LM-Large-text2sql-spider (358 downloads)
+- Representative repo: https://huggingface.co/flax-community/papuGaPT2-large (352 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -306,9 +343,9 @@ Improved using Qwen.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `flax-community/papugapt2-large`
+## Family `gaussalgo/t5-lm-large-text2sql-spider`
 
-- Representative repo: https://huggingface.co/flax-community/papuGaPT2-large (333 downloads)
+- Representative repo: https://huggingface.co/gaussalgo/T5-LM-Large-text2sql-spider (352 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -333,17 +370,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/sarvamai/shuka-1 (319 downloads)
 - Other repos: none
 - HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `yhavinga/gpt2-large-dutch`
-
-- Representative repo: https://huggingface.co/yhavinga/gpt2-large-dutch (312 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

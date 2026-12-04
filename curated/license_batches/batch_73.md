@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `tiantiaf/whisper-large-v3-narrow-accent`
-
-- Representative repo: https://huggingface.co/tiantiaf/whisper-large-v3-narrow-accent (3,514 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `huihui-ai/llama-3.2`
 
 - Representative repo: https://huggingface.co/huihui-ai/Llama-3.2-3B-Instruct-abliterated (3,512 downloads)
@@ -231,35 +220,24 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `destitech/controlnet-inpaint-dreamer-sdxl`
+## Family `openchat/openchat-3.5-0106-gemma`
 
-- Representative repo: https://huggingface.co/destitech/controlnet-inpaint-dreamer-sdxl (3,437 downloads)
+- Representative repo: https://huggingface.co/openchat/openchat-3.5-0106-gemma (3,432 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://ai.google.dev/gemma/terms
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `swap-uniba/llamantino-2`
 
-- Representative repo: https://huggingface.co/swap-uniba/LLaMAntino-2-7b-hf-ITA (3,437 downloads)
+- Representative repo: https://huggingface.co/swap-uniba/LLaMAntino-2-7b-hf-ITA (3,426 downloads)
 - Other repos: none
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openchat/openchat-3.5-0106-gemma`
-
-- Representative repo: https://huggingface.co/openchat/openchat-3.5-0106-gemma (3,433 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://ai.google.dev/gemma/terms
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -291,4 +269,26 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
 ```
+
+## Family `vsevolod/company-names-similarity-sentence-transformer`
+
+- Representative repo: https://huggingface.co/Vsevolod/company-names-similarity-sentence-transformer (3,356 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/pegasus-large`
+
+- Representative repo: https://huggingface.co/google/pegasus-large (3,333 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

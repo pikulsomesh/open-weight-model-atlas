@@ -2,22 +2,11 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `vsevolod/company-names-similarity-sentence-transformer`
+## Family `destitech/controlnet-inpaint-dreamer-sdxl`
 
-- Representative repo: https://huggingface.co/Vsevolod/company-names-similarity-sentence-transformer (3,358 downloads)
+- Representative repo: https://huggingface.co/destitech/controlnet-inpaint-dreamer-sdxl (3,305 downloads)
 - Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/pegasus-large`
-
-- Representative repo: https://huggingface.co/google/pegasus-large (3,357 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -26,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `llava-hf/vip-llava`
 
-- Representative repo: https://huggingface.co/llava-hf/vip-llava-7b-hf (3,353 downloads)
+- Representative repo: https://huggingface.co/llava-hf/vip-llava-7b-hf (3,298 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -256,9 +245,9 @@ Please report any violation of this Policy or other problems that could lead to 
 
 ```
 
-## Family `embaas/sentence-transformers-multilingual-e5`
+## Family `inclusionai/singvl-s1`
 
-- Representative repo: https://huggingface.co/embaas/sentence-transformers-multilingual-e5-base (3,140 downloads)
+- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (3,130 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -267,9 +256,20 @@ Please report any violation of this Policy or other problems that could lead to 
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `inclusionai/singvl-s1`
+## Family `hf-audio/wav2vec2-bert-cv16-en`
 
-- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (3,130 downloads)
+- Representative repo: https://huggingface.co/hf-audio/wav2vec2-bert-CV16-en (3,108 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `chendelong/directsam-1800px-0424`
+
+- Representative repo: https://huggingface.co/chendelong/DirectSAM-1800px-0424 (3,106 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -22,7 +22,7 @@ use](https://developers.google.com/health-ai-developer-foundations/terms).
 
 ## Family `bm-k/kosimcse-roberta-multitask`
 
-- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (27,845 downloads)
+- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (27,833 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -33,7 +33,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `apple/mobilevit-small`
 
-- Representative repo: https://huggingface.co/apple/mobilevit-small (27,763 downloads)
+- Representative repo: https://huggingface.co/apple/mobilevit-small (27,737 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -134,17 +134,6 @@ Model Derivatives.
 Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
-
-## Family `facebook/mask2former-swin-small-coco-instance`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-coco-instance (27,743 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nyralabs/crisperwhisper2.0-large`
 
@@ -391,7 +380,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cointegrated/labse-en-ru`
 
-- Representative repo: https://huggingface.co/cointegrated/LaBSE-en-ru (27,051 downloads)
+- Representative repo: https://huggingface.co/cointegrated/LaBSE-en-ru (27,146 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -410,6 +399,23 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (26,840 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
 ## Family `radixark/qwen3.8`
 

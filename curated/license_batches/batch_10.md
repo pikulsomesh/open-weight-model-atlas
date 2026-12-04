@@ -32,7 +32,7 @@ Apache 2.0
 
 ## Family `timm/resnet18.a1-in1k`
 
-- Representative repo: https://huggingface.co/timm/resnet18.a1_in1k (1,802,405 downloads)
+- Representative repo: https://huggingface.co/timm/resnet18.a1_in1k (1,831,129 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -43,7 +43,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jhgan/ko-sroberta-multitask`
 
-- Representative repo: https://huggingface.co/jhgan/ko-sroberta-multitask (1,750,515 downloads)
+- Representative repo: https://huggingface.co/jhgan/ko-sroberta-multitask (1,758,587 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -82,7 +82,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `sentence-transformers/paraphrase-minilm-l3-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,676,328 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,693,047 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -93,7 +93,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,652,794 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,649,615 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

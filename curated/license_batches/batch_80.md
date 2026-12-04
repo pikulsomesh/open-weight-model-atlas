@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `baichuan-inc/baichuanmed-ocr`
-
-- Representative repo: https://huggingface.co/baichuan-inc/BaichuanMed-OCR-7B (2,318 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/minimax-m3-dspark`
 
 - Representative repo: https://huggingface.co/nvidia/MiniMax-M3-DSpark (2,314 downloads)
@@ -31,6 +20,17 @@ Governing Terms: Use of this model is governed by the [NVIDIA Open Model License
 
 **ADDITIONAL INFORMATION** : [MiniMax Community License](https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE). **MiniMax-M3** .
 ```
+
+## Family `foduucom/stockmarket-pattern-detection-yolov8`
+
+- Representative repo: https://huggingface.co/foduucom/stockmarket-pattern-detection-yolov8 (2,309 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `iapp/openthai2.1-asr-streaming-20261202`
 
@@ -440,17 +440,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
 ```
 
-## Family `foduucom/stockmarket-pattern-detection-yolov8`
-
-- Representative repo: https://huggingface.co/foduucom/stockmarket-pattern-detection-yolov8 (2,254 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `deepseek-community/deepseek-vl`
 
 - Representative repo: https://huggingface.co/deepseek-community/deepseek-vl-1.3b-chat (2,253 downloads)
@@ -789,4 +778,15 @@ The TangoFlux checkpoints are for non-commercial research use only. They are sub
 
 This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved
 ```
+
+## Family `tiiuae/falcon-h1-tiny-tool-calling`
+
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M (2,213 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
