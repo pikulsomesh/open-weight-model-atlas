@@ -40,8 +40,33 @@ def pick_files(files: dict[str, int], quants: list[str]) -> dict[str, dict]:
 def list_repo(repo: str) -> dict[str, int]:
     from huggingface_hub import HfApi
     api = HfApi(token=os.environ.get("HF_TOKEN") or None)
-    return {e.path: getattr(e, "size", 0) or 0 for e in api.list_repo_tree(repo, recursive=True)
-            if e.path.lower().endswith(".gguf")}
+    try:
+        return {e.path: getattr(e, "size", 0) or 0 for e in api.list_repo_tree(repo, recursive=True)
+                if e.path.lower().endswith(".gguf")}
+    except Exception as e:   # missing / gated repo: treat as empty, plan reports the skip
+        print(f"warn: cannot list {repo}: {type(e).__name__}", file=sys.stderr)
+        return {}
+
+
+def choose_reference(m: dict, cfg: dict, files: dict, max_gb: float) -> tuple[str | None, dict | None, str | None]:
+    """(quant label, {file, bytes}, download repo or None) of the reference.
+    1. an unquantized file (reference_quants) in the model's own repo that fits the runner disk;
+    2. the same from the model's ref_repos (another publisher's conversion of the same weights);
+    3. reference_fallback (Q8_0) from the own repo, for models whose BF16 file exceeds the
+       runner disk (7-9B). Retention is then relative to Q8_0, recorded in reference_quant."""
+    def fits(info): return info["bytes"] / 1e9 <= max_gb
+    for q in cfg["reference_quants"]:
+        if q in files and fits(files[q]):
+            return q, files[q], None
+    for rr in m.get("ref_repos") or []:
+        rf = pick_files(list_repo(rr), cfg["reference_quants"])
+        for q in cfg["reference_quants"]:
+            if q in rf and fits(rf[q]):
+                return q, rf[q], rr
+    for q in cfg.get("reference_fallback") or []:
+        if q in files and fits(files[q]):
+            return q, files[q], None
+    return None, None, None
 
 
 def main() -> int:
@@ -64,11 +89,14 @@ def main() -> int:
             continue
         ladder = cfg["ladders"][m["ladder"]]
         files = pick_files(list_repo(m["repo"]), ladder)
-        ref_q = next((q for q in cfg["reference_quants"] if q in files), None)
+        ref_q, ref_info, ref_repo = choose_reference(m, cfg, files, a.max_gb)
         if not ref_q:
-            skipped.append(f"{m['id']}: no unquantized GGUF in {m['repo']}")
+            skipped.append(f"{m['id']}: no usable reference GGUF in {m['repo']} or {m.get('ref_repos') or '-'}")
             continue
-        quants = [q for q in ladder if q in files and (not want_q or q in want_q or q == ref_q)]
+        files[ref_q] = ref_info
+        ref_rank = ladder.index(ref_q) if ref_q in ladder else -1
+        quants = [q for q in ladder if q in files and ladder.index(q) >= ref_rank
+                  and (not want_q or q in want_q or q == ref_q)]
         for q in ladder:
             if q not in files:
                 skipped.append(f"{m['id']}: {q} not shipped by {m['repo']}")
@@ -79,12 +107,13 @@ def main() -> int:
                 continue
             for t in tasks:
                 eval_jobs.append({"model": m["id"], "model_id": m["model_id"], "repo": m["repo"],
+                                  "dl_repo": ref_repo if (q == ref_q and ref_repo) else "",
                                   "quant": q, "file": files[q]["file"], "task": t,
                                   "reference": q == ref_q})
         others = {q: files[q]["file"] for q in quants if q != ref_q and files[q]["bytes"] / 1e9 <= a.max_gb}
-        if others and files[ref_q]["bytes"] / 1e9 <= a.max_gb:
+        if others:
             kld_jobs.append({"model": m["id"], "model_id": m["model_id"], "repo": m["repo"],
-                             "ref_quant": ref_q, "ref_file": files[ref_q]["file"],
+                             "ref_quant": ref_q, "ref_file": ref_info["file"], "ref_repo": ref_repo or "",
                              "quants": json.dumps(others)})
 
     if len(eval_jobs) > 256:

@@ -149,6 +149,7 @@ jobs:
           mkdir -p results
           python3 retention/run_task.py eval --bin llama-bin --data taskdata --repo "${{ matrix.repo }}" \
             --model-id "${{ matrix.model_id }}" --file "${{ matrix.file }}" --quant "${{ matrix.quant }}" \
+            --dl-repo "${{ matrix.dl_repo }}" \
             --task "${{ matrix.task }}" --reference "${{ matrix.reference }}" --out "$OUT" $N
       - uses: actions/upload-artifact@v4
         if: always()
@@ -187,7 +188,7 @@ jobs:
           export LD_LIBRARY_PATH=$PWD/llama-bin
           C=""; [ "${{ needs.plan.outputs.smoke }}" = true ] && C="--chunks 4"
           python3 retention/run_task.py kld --bin llama-bin --data taskdata --repo "${{ matrix.repo }}" \
-            --model-id "${{ matrix.model_id }}" --ref-file "${{ matrix.ref_file }}" \
+            --model-id "${{ matrix.model_id }}" --ref-file "${{ matrix.ref_file }}" --ref-repo "${{ matrix.ref_repo }}" \
             --ref-quant "${{ matrix.ref_quant }}" --quants "$QUANTS" \
             --out-dir "results/kld_${{ matrix.model }}" --work "$RUNNER_TEMP" $C
       - uses: actions/upload-artifact@v4

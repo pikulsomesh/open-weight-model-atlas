@@ -56,3 +56,9 @@ Raw ratios (`retained_raw_pct`) are kept in the measured CSV for comparison with
   KLD is the more sensitive signal for high-bit quants and is reported alongside.
 * imatrix calibration differs between GGUF publishers; a factor belongs to the measured repo's file,
   and applying it to another publisher's file of the same quant type is an approximation.
+
+## Reference selection (2026-12-04)
+
+1. The model's own unquantized GGUF (BF16, then F16), if it fits the runner disk (`--max-gb`, 9.5 GB).
+2. Otherwise, an unquantized GGUF of the same weights from another publisher (`ref_repos` in `retention/models.yaml`). The reference rows keep the model's own repo as `variant_repo_id`, and `variant_file` names the file that was used.
+3. Otherwise, `Q8_0` from the model's own repo (`reference_fallback`). This applies to 7–9B models, whose BF16 files are 15–18 GB. Their retention is relative to Q8_0, which the `reference_quant` column records. On the ≤4B models measured so far, Q8_0 retained a median 100% vs BF16.

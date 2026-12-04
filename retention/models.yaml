@@ -10,10 +10,15 @@
 # against the model's own unquantized weights, never against another quant.
 
 reference_quants: [BF16, F16]   # first one the repo ships is the reference
+# When no unquantized file fits the runner disk (7-9B BF16 is ~15-18 GB vs --max-gb 9.5),
+# Q8_0 is the reference and retention is "vs Q8_0" (reference_quant column). Q8_0 itself
+# retains a median 100% vs BF16 on the <=4B models measured so far (run 46560175406).
+reference_fallback: [Q8_0]
 
 ladders:
   full: [BF16, F16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, IQ4_XS, Q3_K_M, IQ3_M, IQ3_XXS, Q2_K, IQ2_M, IQ2_XXS, IQ1_M, IQ1_S]
   mid:  [BF16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  large: [BF16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M]
 
 # Task sizes. Every quant of a model is scored on exactly the same task subset
 # (llama.cpp shuffles with a fixed seed), so differences are paired.
@@ -31,8 +36,16 @@ llm:
   - {id: gemma-3-1b-it,   model_id: google/gemma-3-1b-it,                repo: bartowski/google_gemma-3-1b-it-GGUF,          params_b: 1.0, ladder: full}
   - {id: llama-3.2-1b-it, model_id: meta-llama/Llama-3.2-1B-Instruct,    repo: bartowski/Llama-3.2-1B-Instruct-GGUF,         params_b: 1.2, ladder: full}
   - {id: qwen3-1.7b,      model_id: Qwen/Qwen3-1.7B,                     repo: unsloth/Qwen3-1.7B-GGUF,                      params_b: 1.7, ladder: full}
-  - {id: smollm2-1.7b-it, model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct, repo: bartowski/SmolLM2-1.7B-Instruct-GGUF,         params_b: 1.7, ladder: mid}
-  - {id: llama-3.2-3b-it, model_id: meta-llama/Llama-3.2-3B-Instruct,    repo: bartowski/Llama-3.2-3B-Instruct-GGUF,         params_b: 3.2, ladder: mid}
-  - {id: phi-4-mini-it,   model_id: microsoft/Phi-4-mini-instruct,       repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, params_b: 3.8, ladder: mid}
+  - {id: smollm2-1.7b-it, model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct, repo: bartowski/SmolLM2-1.7B-Instruct-GGUF,         params_b: 1.7, ladder: mid,
+     ref_repos: [HuggingFaceTB/SmolLM2-1.7B-Instruct-GGUF, unsloth/SmolLM2-1.7B-Instruct-GGUF]}
+  - {id: llama-3.2-3b-it, model_id: meta-llama/Llama-3.2-3B-Instruct,    repo: bartowski/Llama-3.2-3B-Instruct-GGUF,         params_b: 3.2, ladder: mid,
+     ref_repos: [unsloth/Llama-3.2-3B-Instruct-GGUF, lmstudio-community/Llama-3.2-3B-Instruct-GGUF]}
+  - {id: phi-4-mini-it,   model_id: microsoft/Phi-4-mini-instruct,       repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, params_b: 3.8, ladder: mid,
+     ref_repos: [unsloth/Phi-4-mini-instruct-GGUF, lmstudio-community/Phi-4-mini-instruct-GGUF]}
   - {id: qwen3-4b,        model_id: Qwen/Qwen3-4B,                       repo: unsloth/Qwen3-4B-GGUF,                        params_b: 4.0, ladder: mid}
   - {id: gemma-3-4b-it,   model_id: google/gemma-3-4b-it,                repo: bartowski/google_gemma-3-4b-it-GGUF,          params_b: 3.9, ladder: mid}
+  # 4-9B (16 GB / 4-core scope, 2026-12-04): reference falls back to Q8_0 (runner disk)
+  - {id: qwen3-8b,          model_id: Qwen/Qwen3-8B,                         repo: unsloth/Qwen3-8B-GGUF,                         params_b: 8.2, ladder: large}
+  - {id: llama-3.1-8b-it,   model_id: meta-llama/Llama-3.1-8B-Instruct,      repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,     params_b: 8.0, ladder: large}
+  - {id: qwen2.5-7b-it,     model_id: Qwen/Qwen2.5-7B-Instruct,              repo: bartowski/Qwen2.5-7B-Instruct-GGUF,            params_b: 7.6, ladder: large}
+  - {id: mistral-7b-it-v0.3, model_id: mistralai/Mistral-7B-Instruct-v0.3,   repo: bartowski/Mistral-7B-Instruct-v0.3-GGUF,       params_b: 7.2, ladder: large}

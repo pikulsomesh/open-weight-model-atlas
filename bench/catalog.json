@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T16:59:05Z",
+ "generated_at": "2026-12-04T19:16:21Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -3930,27 +3930,6 @@
    ]
   },
   {
-   "model_id": "wraps/FLUX.2-klein-9B-Blitz-ComfyUI",
-   "sub_area": "imagegen.editing",
-   "params_total": 84060439.0,
-   "params_evidence": "ESTIMATED",
-   "size_band": "lt1b",
-   "hf_downloads": 3530,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "wraps/FLUX.2-klein-9B-Blitz-ComfyUI::original",
-     "repo": "wraps/FLUX.2-klein-9B-Blitz-ComfyUI",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.168,
-     "min_mem_gb": 1.67
-    }
-   ]
-  },
-  {
    "model_id": "alimama-creative/FLUX.1-dev-Controlnet-Inpainting-Beta",
    "sub_area": "imagegen.editing",
    "params_total": 2140889088.0,
@@ -6509,6 +6488,27 @@
      "quant_method": "none",
      "disk_gb": 6.938,
      "min_mem_gb": 8.44
+    }
+   ]
+  },
+  {
+   "model_id": "wraps/FLUX.2-klein-9B-Blitz-ComfyUI",
+   "sub_area": "imagegen.t2i",
+   "params_total": 84060439.0,
+   "params_evidence": "ESTIMATED",
+   "size_band": "lt1b",
+   "hf_downloads": 3530,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "wraps/FLUX.2-klein-9B-Blitz-ComfyUI::original",
+     "repo": "wraps/FLUX.2-klein-9B-Blitz-ComfyUI",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.168,
+     "min_mem_gb": 1.67
     }
    ]
   },
@@ -90135,37 +90135,6 @@
      "quant_type": "INT8",
      "quant_method": "torch_dynamic",
      "disk_gb": 0.087,
-     "min_mem_gb": 0.82
-    }
-   ]
-  },
-  {
-   "model_id": "timm/efficientnetv2_rw_s.ra2_in1k",
-   "sub_area": "vision.classification_detection",
-   "params_total": 24102144.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 2029714,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "timm/efficientnetv2_rw_s.ra2_in1k::f32",
-     "repo": "timm/efficientnetv2_rw_s.ra2_in1k",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.096,
-     "min_mem_gb": 0.9
-    },
-    {
-     "record_id": "timm/efficientnetv2_rw_s.ra2_in1k::torch-int8-dynamic",
-     "repo": "timm/efficientnetv2_rw_s.ra2_in1k",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.096,
      "min_mem_gb": 0.82
     }
    ]
