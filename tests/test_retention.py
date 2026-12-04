@@ -32,3 +32,20 @@ def test_pick_files_matches_speed_rule():
 def test_chance_adjusted():
     assert merge.adj(0.25, 0.5, 0.25) == 0
     assert merge.adj(0.5, 0.5, 0.25) == 100
+
+
+def test_choose_reference_order(monkeypatch):
+    cfg = {"reference_quants": ["BF16", "F16"], "reference_fallback": ["Q8_0"]}
+    gb = 1e9
+    # own BF16 that fits wins
+    q, info, rr = plan.choose_reference({}, cfg, {"BF16": {"file": "a-BF16.gguf", "bytes": 3 * gb}}, 9.5)
+    assert (q, rr) == ("BF16", None)
+    # no own reference: another publisher's F16
+    monkeypatch.setattr(plan, "list_repo", lambda repo: {"m-f16.gguf": 6 * gb} if repo == "other/m" else {})
+    q, info, rr = plan.choose_reference({"ref_repos": ["missing/m", "other/m"]}, cfg,
+                                        {"Q8_0": {"file": "m-Q8_0.gguf", "bytes": 4 * gb}}, 9.5)
+    assert (q, info["file"], rr) == ("F16", "m-f16.gguf", "other/m")
+    # 8B: BF16 too big for the runner disk -> Q8_0 fallback
+    q, info, rr = plan.choose_reference({}, cfg, {"BF16": {"file": "b.gguf", "bytes": 16 * gb},
+                                                  "Q8_0": {"file": "q8.gguf", "bytes": 8.7 * gb}}, 9.5)
+    assert (q, rr) == ("Q8_0", None)
