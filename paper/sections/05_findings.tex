@@ -18,7 +18,7 @@ Appendix Figure~\ref{fig:gap} compares, per sub-area and metric, the best A/B-li
 \begin{figure*}[t]
 \centering
 \genfig[\textwidth]{fig_main_quant}
-\caption{\textbf{Text holds to 4 bits and collapses near 2; at 8 bits every area keeps nearly all quality except a few sub-1B non-text models.} \textbf{A}~Quality retained vs.\ effective bits per weight (log scale), all \lev{measured}; line = text median per bit level; dashed line at 95\%. Retention uses each area's own metric. \textbf{B}~Retention at 8 bits (Q8\_0 for text, dynamic int8 otherwise) by size band and area; one open marker per model, bar = median. \textbf{C}~Estimated (Eq.~\ref{eq:speed}) vs.\ measured decode speed; semi-transparent points (darker = more overlap), one per (model, runner); error bars are one standard deviation over 3 repeats; dashed $y=x$.}
+\caption{\textbf{Text keeps a median \AV{retention.text.4bit.median}\% at 4 bits and collapses near 2; at 8 bits every area keeps nearly all quality except a few sub-1B non-text models.} \textbf{A}~Quality retained vs.\ effective bits per weight (log scale), all \lev{measured}; line = text median per bit level; dashed line at 95\%. Retention uses each area's own metric. \textbf{B}~Retention at 8 bits (Q8\_0 for text, dynamic int8 otherwise) by size band and area; one open marker per model, bar = median. \textbf{C}~Estimated (Eq.~\ref{eq:speed}) vs.\ measured decode speed; semi-transparent points (darker = more overlap), one per (model, runner); error bars are one standard deviation over 3 repeats; dashed $y=x$.}
 \label{fig:main-quant}
 \end{figure*}
 
