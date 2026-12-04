@@ -111,13 +111,14 @@ def render(a) -> str:
         L.append("")
     sp = csv_rows(a.speed_csv)
     st = Counter(r.get("status", "") for r in sp)
-    L.append(f"Speed rows (MEASURED, GitHub-hosted runners): {len(sp)} "
-             f"({', '.join(f"{k or 'blank'} {v}" for k, v in st.most_common()) or 'none'}); "
+    st_txt = ", ".join(f"{k or 'blank'} {v}" for k, v in st.most_common()) or "none"
+    L.append(f"Speed rows (MEASURED, GitHub-hosted runners): {len(sp)} ({st_txt}); "
              f"{len({r.get('model_id') for r in sp if r.get('status') == 'ok'})} models with at least one ok row.")
     qr = csv_rows(a.quality_csv)
     qm = Counter(r.get("metric", "") for r in qr)
+    qm_txt = ", ".join(f"{k} {v}" for k, v in sorted(qm.items()))
     L.append(f"Quality rows (MEASURED): {len(qr)} for {len({r.get('source_model') for r in qr})} models"
-             + (f" ({', '.join(f"{k} {v}" for k, v in sorted(qm.items()))})" if qm else "") + ".")
+             + (f" ({qm_txt})" if qm else "") + ".")
     L.append("")
 
     ol, nl = leaders(old), leaders(new)
