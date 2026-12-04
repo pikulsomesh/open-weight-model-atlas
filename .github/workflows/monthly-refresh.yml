@@ -13,8 +13,8 @@
 #
 # Triggers: monthly schedule, manual dispatch, and pushes to claude/** branches whose head
 # commit message contains "[refresh ...]" (test of this workflow; options as key=value, e.g.
-# "[refresh backfill=1 max_speed=3 max_quality=2]"). A push test opens its PR against the
-# pushed branch, not main. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
+# "[refresh backfill=1 max_speed=3 max_quality=2]"). A push test commits its result back onto
+# the pushed branch and opens no PR. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
 # ingest and rebuilds from that run's refresh-raw artifact (kept 14 days).
 name: monthly-refresh
 
@@ -233,6 +233,15 @@ jobs:
                   docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -q -m "data: monthly refresh ${D} (run ${{ github.run_id }})"
+          if [ "${{ github.event_name }}" = push ]; then
+            # Test push: a new branch cut from a claude/** branch carries its workflow edits, which
+            # GITHUB_TOKEN may not push, so the result goes back onto the tested branch (as in data-build).
+            for i in 1 2 3; do
+              git pull --rebase --autostash -X theirs -q origin "$BASE" && git push -q origin "HEAD:$BASE" && exit 0
+              sleep $((i * 10))
+            done
+            exit 1
+          fi
           git push -q origin "$B"
           {
             echo "Automated monthly refresh from [run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
