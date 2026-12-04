@@ -13,13 +13,14 @@
   };
   // Plain-language tier names, badges and the license card live in license.js (window.ATLAS_LIC).
   const LIC = window.ATLAS_LIC;
+  const FAM = window.ATLAS_FAMILY;
   let EDGE_MAX = 4e9; // fallback only; records carry role, and meta.edge comes from taxonomy.yaml
   const fmtB = (n) => (n >= 1e9 ? +(n / 1e9).toFixed(1) + "B" : Math.round(n / 1e6) + "M");
   // When the edge set is defined by a fit tier, max_params is only a hard ceiling, so the copy
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", evf: "all", limit: 40, index: null, cache: {}, demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", hw: "all", fam: "", evf: "all", limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -51,6 +52,8 @@
     st.fitsOnly = p.get("fits") === "1";
     st.showLarge = p.get("large") === "1";
     st.evf = ["speed", "quality", "any"].includes(p.get("ev")) ? p.get("ev") : "all";
+    st.hw = st.meta.tiers.some((t) => t.id === p.get("hw")) ? p.get("hw") : "all";
+    st.fam = p.get("fam") || "";
   }
   function writeHash() {
     const p = new URLSearchParams({ task: st.sub });
@@ -58,6 +61,8 @@
     if (st.fitsOnly) p.set("fits", "1");
     if (st.showLarge) p.set("large", "1");
     if (st.evf !== "all") p.set("ev", st.evf);
+    if (st.hw !== "all") p.set("hw", st.hw);
+    if (st.fam) p.set("fam", st.fam);
     history.replaceState(null, "", "#" + p.toString());
   }
 
@@ -113,6 +118,9 @@
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
+    $("hw").innerHTML = '<option value="all">Compare all hardware</option>' + st.meta.tiers.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+    $("hw").onchange = (e) => { st.hw = e.target.value; st.limit = 40; render(); };
+    $("fam").onchange = (e) => { st.fam = e.target.value; st.limit = 40; render(); };
     $("more").onclick = () => { st.limit += 40; draw(); };
     $("search").oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); st.limit = 40; render(); };
     $("matrix").onclick = (e) => { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); };
@@ -132,6 +140,7 @@
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
+    $("hw").value = st.hw;
   }
 
   // ---------- matrix ----------
@@ -180,10 +189,17 @@
     const refIds = st.atlas.records.filter((r) => r.sub_area === st.sub && r.role === "reference").map((r) => r.model_id);
     let models = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo)
       .filter((m) => st.lic.has(m.lic || "E"))
-      .filter((m) => !st.q || m.id.toLowerCase().includes(st.q));
+      .filter((m) => !st.q || m.id.toLowerCase().includes(st.q) || FAM.familyOf(m.rec).toLowerCase().includes(st.q));
+    models.forEach((m) => (m.fam = FAM.familyOf(m.rec)));
+    // Family list for this task, from the models the other filters leave (counts follow the filters).
+    fillFamilies(models.filter((m) => st.showLarge || !m.large));
+    if (st.fam) models = models.filter((m) => m.fam === st.fam);
     const nLarge = models.filter((m) => m.large).length;
     if (!st.showLarge) models = models.filter((m) => !m.large);
     if (st.fitsOnly) models = models.filter((m) => cells.some((c) => c.model_id === m.id && c.feasibility !== "no"));
+    // One device chosen: keep models that fit it (reference ceilings stay when shown).
+    const hwCell = (mid) => { const i = cellAt.get(mid + "|" + st.hw); return i === undefined ? null : cells[i]; };
+    if (st.hw !== "all") models = models.filter((m) => m.large || (hwCell(m.id) && hwCell(m.id).feasibility !== "no" && hwCell(m.id).best_variant_id));
     if (st.evf !== "all") {
       const want = st.evf;
       models = models.filter((m) => {
@@ -200,7 +216,11 @@
       for (const c of cells) if (c.model_id === mid && c.norm_score != null && c.norm_score > v) v = c.norm_score;
       bestOf.set(mid, v); return v;
     };
-    models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
+    // Best score first; on one device, that device's score, then its speed.
+    const hwScore = (m) => hwCell(m.id)?.norm_score ?? (m.large ? best(m.id) : -1);
+    const hwSpeed = (m) => hwCell(m.id)?.speed?.value ?? -1;
+    if (st.hw !== "all") models.sort((a, b) => (a.large - b.large) || hwScore(b) - hwScore(a) || hwSpeed(b) - hwSpeed(a));
+    else models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
     st._cells = cells;
 
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show larger reference models" to compare.` : "";
@@ -208,13 +228,13 @@
     // Rows = models (best score first), columns = compute tiers. Long lists are paged.
     // Tiers from meta.json, in its order, limited to tiers that have cells; unknown tier ids are appended.
     const used = new Set(cells.map((c) => c.compute_tier));
-    const tiers = st.meta.tiers.filter((t) => used.has(t.id));
-    for (const id of used) if (!tiers.some((t) => t.id === id)) tiers.push({ id, name: id });
+    const tiers = st.meta.tiers.filter((t) => used.has(t.id) && (st.hw === "all" || t.id === st.hw));
+    if (st.hw === "all") for (const id of used) if (!tiers.some((t) => t.id === id)) tiers.push({ id, name: id });
     const shown = models.slice(0, st.limit);
     const head = `<thead><tr><th class="corner">${models.length} model${models.length === 1 ? "" : "s"}</th>${tiers.map((t) => `<th scope="col" title="${esc(t.representative || "")}">${esc(t.name)}</th>`).join("")}</tr></thead>`;
     const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
         <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
-        <div class="small muted">${esc(m.id.split("/")[0])} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
+        <div class="small muted">${esc(m.fam)}${FAM.isNamed(m.fam) && m.fam.toLowerCase() !== m.id.split("/")[0].toLowerCase() ? ` · ${esc(m.id.split("/")[0])}` : ""} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
         · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
         ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>${tiers.map((t) => {
@@ -226,6 +246,22 @@
     $("more").hidden = models.length <= st.limit;
     $("more").textContent = `Show more (${models.length - shown.length} left)`;
     $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
+  }
+
+  // Family dropdown: named families by model count, then other publishers (account names).
+  function fillFamilies(models) {
+    const n = new Map();
+    for (const m of models) n.set(m.fam, (n.get(m.fam) || 0) + 1);
+    if (st.fam && !n.has(st.fam)) n.set(st.fam, 0);
+    const opt = ([f, k]) => `<option value="${esc(f)}">${esc(f)} (${k})</option>`;
+    const byCount = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]);
+    const all = [...n.entries()];
+    const named = all.filter(([f]) => FAM.isNamed(f)).sort(byCount);
+    const other = all.filter(([f]) => !FAM.isNamed(f)).sort(byCount);
+    $("fam").innerHTML = `<option value="">All families (${models.length})</option>`
+      + (named.length ? `<optgroup label="Model families">${named.map(opt).join("")}</optgroup>` : "")
+      + (other.length ? `<optgroup label="Other publishers">${other.map(opt).join("")}</optgroup>` : "");
+    $("fam").value = st.fam;
   }
 
   function cellHtml(c, i) {

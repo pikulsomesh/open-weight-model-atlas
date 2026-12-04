@@ -39,6 +39,8 @@
       <div id="areas" class="tabs" role="tablist"></div>
       <div class="row">
         <label>Task <select id="sub-area"></select></label>
+        <label>My hardware <select id="hw"></select></label>
+        <label>Model family <select id="fam"></select></label>
         <label>License: I need it for <select id="lic-use"></select></label>
         <details class="lic-more"><summary>Pick tiers</summary><fieldset class="lic-set"><legend class="sr-only">License tiers</legend><span id="lic-boxes"></span></fieldset></details>
         <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
@@ -49,7 +51,7 @@
           <option value="speed">Measured speed</option>
           <option value="quality">Measured quality</option>
         </select></label>
-        <label class="grow">Find <input type="search" id="search" placeholder="model name"></label>
+        <label class="grow">Find <input type="search" id="search" placeholder="model or family name"></label>
       </div>
     </section>
 
@@ -75,6 +77,7 @@
   <script src="config.js"></script>
   <script src="evidence.js"></script>
   <script src="license.js"></script>
+  <script src="families.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

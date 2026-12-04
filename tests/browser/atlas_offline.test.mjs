@@ -55,6 +55,20 @@ try {
   if (!/No models match/.test(await page.textContent("#matrix"))) fail("evidence filter should drop unmeasured models");
   if (!page.url().includes("ev=speed")) fail("evidence filter should be kept in the URL");
   await page.selectOption("#ev-filter", "all");
+  // Hardware: one device = one column, kept in the URL.
+  const hwId = (await page.$$eval("#hw option", (o) => o.map((x) => x.value))).includes("cpu_4c_16g") ? "cpu_4c_16g" : await page.$eval("#hw option:nth-child(2)", (o) => o.value);
+  await page.selectOption("#hw", hwId);
+  if (await page.$$eval("#matrix thead th", (t) => t.length - 1) !== 1) fail("one device should show one column");
+  if (!page.url().includes("hw=" + hwId)) fail("hardware should be kept in the URL");
+  await page.selectOption("#hw", "all");
+  // Family filter: options come from the data; picking one keeps only that family.
+  const fams = await page.$$eval("#fam option", (o) => o.map((x) => x.value).filter(Boolean));
+  if (!fams.length) fail("family dropdown is empty");
+  await page.selectOption("#fam", fams[0]);
+  const famRows = await page.$$eval("#matrix tbody th .muted", (t) => t.map((x) => x.textContent));
+  if (!famRows.length || famRows.some((t) => !t.includes(fams[0]))) fail("family filter kept other families: " + famRows.join(" | "));
+  if (!page.url().includes("fam=")) fail("family should be kept in the URL");
+  await page.selectOption("#fam", "");
   // Area switch.
   await page.click('#areas button[data-area="speech"]');
   const sub = await page.inputValue("#sub-area");
