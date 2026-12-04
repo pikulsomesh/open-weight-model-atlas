@@ -80,9 +80,13 @@ jobs:
         run: make license-batches
       - name: Validate
         run: python -m pipeline.validate
+      - name: Coverage audit (evidence levels per sub-area, gap queues)
+        run: python tools/coverage_audit.py
       - name: Coverage summary
         if: always()
-        run: test -f docs/reports/coverage.md && cat docs/reports/coverage.md >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          test -f docs/reports/coverage.md && cat docs/reports/coverage.md >> "$GITHUB_STEP_SUMMARY"
+          test -f docs/reports/coverage_audit.md && cat docs/reports/coverage_audit.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Upload raw data (not committed)
         if: always()
         uses: actions/upload-artifact@v4
@@ -99,7 +103,7 @@ jobs:
             git checkout -b "data-refresh/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
           fi
           git add site/data/atlas.json bench/catalog.json curated/license_batches docs/project-knowledge/20_model_inventory.csv \
-                  curated/match_review.csv curated/license_batches docs/reports
+                  curated/match_review.csv curated/license_batches docs/reports bench/queue
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "data: pipeline build $(date -u +%Y-%m-%d) (run ${GITHUB_RUN_ID})"
           if [ "${GITHUB_REF_NAME}" = "main" ]; then git push origin HEAD; exit 0; fi

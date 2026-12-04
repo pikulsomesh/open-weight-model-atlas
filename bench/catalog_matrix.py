@@ -54,18 +54,21 @@ EDGE_FULL_LADDER_MAX = 4e9  # <=4B: full quant ladder; 4-9B: the quants that fit
 
 def build(catalog: list[dict], runners: dict, want_runner, extra_top: int, max_params: float = 1e10,
           min_params: float = 0.0, areas: str = "", offset: int = 0, limit: int = 1024,
-          breadth: bool = False, batch: int = 1):
+          breadth: bool = False, batch: int = 1, only: set | None = None):
     """Return (chunks of <=256 jobs, unsupported). `areas` = comma list of sub-area prefixes;
     `offset`/`limit` select a wave of the sorted job list, so very large catalogs run as
     several consecutive runs of at most 4 x 256 jobs. `breadth` switches to the breadth ladders at
     context depth 0; `batch` > 1 packs that many consecutive same-runner, same-task models into one
-    job (one llama.cpp build and one runner start per batch)."""
+    job (one llama.cpp build and one runner start per batch). `only` = model ids to keep (the gap
+    queue written by tools/coverage_audit.py); None keeps every model."""
     jobs, unsupported, seen = [], [], set()
     by_area = defaultdict(list)
     for m in catalog:
         if not (min_params < (m.get("params_total") or 0) <= max_params) or m["model_id"] in seen:
             continue
         if areas and not any(m["sub_area"].startswith(a) for a in areas.split(",")):
+            continue
+        if only is not None and m["model_id"] not in only:
             continue
         seen.add(m["model_id"])
         by_area[m["sub_area"]].append(m)
