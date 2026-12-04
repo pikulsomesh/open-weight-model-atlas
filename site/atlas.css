@@ -67,3 +67,31 @@ table.compare tr.ours { background: var(--score-2); }
 .viz-legend { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
 .viz-legend button { font-size: 0.85em; padding: 2px 8px; display: inline-flex; align-items: center; gap: 6px; }
 .viz-legend button[aria-pressed="false"] { opacity: 0.45; text-decoration: line-through; }
+/* Evidence counts strip (index) */
+.evidence ul { list-style: none; padding: 0; margin: 12px 0 4px; display: flex; flex-wrap: wrap; gap: 8px 12px; }
+.evidence li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 0.9em; }
+.evidence li strong { font-size: 1.15em; margin-right: 2px; }
+.evidence p { margin: 2px 0 8px; }
+/* Quantization ladder and measured-results charts */
+.ladder { grid-column: 1 / -1; margin-top: 8px; }
+.ladder-chart { overflow-x: auto; }
+.viz-root .panel { font-weight: 700; font-size: 13px; fill: var(--fg); }
+.viz-root .stem { stroke: var(--line); stroke-width: 2; }
+.viz-root .dot { stroke: var(--accent); stroke-width: 1.5; }
+.viz-root .dot.m { fill: var(--accent); }
+.viz-root .dot.e { fill: var(--bg); stroke-dasharray: 2 1.5; }
+.viz-root .bar { fill: var(--red-light); }
+.viz-root .err { stroke: var(--fg); stroke-width: 1.2; }
+.prose.wide { max-width: 1100px; }
+.chart-controls { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 6px 0; font-size: 0.92em; }
+.viz-root .pt { stroke-width: 1.4; }
+.viz-root .pt.m { fill: var(--accent); stroke: var(--accent); fill-opacity: 0.55; }
+.viz-root .pt.e { fill: none; stroke: var(--gray-500); stroke-width: 1; }
+.viz-root .rline { fill: none; stroke-width: 2; }
+.qual-task { margin: 18px 0; }
+.qual-task h3 { font-size: 1em; margin: 0 0 4px; }
+.qual-task td.num, .qual-task th.num { text-align: right; }
+.viz-legend > span { display: inline-flex; align-items: center; gap: 6px; }
+.chart-controls select { max-width: 100%; }
+.chart-controls label { max-width: 100%; }
+.prose code, .detail code { overflow-wrap: anywhere; }

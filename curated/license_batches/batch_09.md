@@ -46,6 +46,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `timm/efficientnetv2-rw-s.ra2-in1k`
+
+- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (2,029,714 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `facebook/musicgen-medium`
 
 - Representative repo: https://huggingface.co/facebook/musicgen-medium (1,978,240 downloads)
@@ -100,15 +111,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE
-
-## Family `deepseek-ai/deepseek-r1`
-
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (1,888,902 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/LICENSE
 
