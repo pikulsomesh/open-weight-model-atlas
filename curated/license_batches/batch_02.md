@@ -4,7 +4,7 @@
 
 ## Family `qwen/qwen3.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (5,375,458 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (5,354,462 downloads)
 - Other repos: Qwen/Qwen3.5-2B, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-122B-A10B, Qwen/Qwen3.5-397B-A17B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@
 
 ## Family `sentence-transformers/all-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,654,256 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,624,235 downloads)
 - Other repos: sentence-transformers/all-mpnet-base-v1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-japanese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (15,718,627 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (15,784,111 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-large-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (15,390,873 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (15,326,433 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -54,7 +54,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `baai/bge-reranker-v2-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (14,217,134 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (14,108,645 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -65,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `hexgrad/kokoro`
 
-- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,930,626 downloads)
+- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,923,369 downloads)
 - Other repos: hexgrad/Kokoro-82M-v1.1-zh
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -76,7 +76,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `deepseek-ai/deepseek-v3.2`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3.2 (13,291,661 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3.2 (13,545,816 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -91,10 +91,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This repository and the model weights are licensed under the [MIT License](LICENSE).
 ```
 
-## Family `google/vit`
+## Family `google/gemma-4`
 
-- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (11,402,685 downloads)
-- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
+- Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,096,160 downloads)
+- Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-12B, google/gemma-4-26B-A4B, google/gemma-4-31B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-31B-it-qat-q4_0-unquantized-assistant, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -102,10 +102,10 @@ This repository and the model weights are licensed under the [MIT License](LICEN
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `google/gemma-4`
+## Family `google/vit`
 
-- Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,032,046 downloads)
-- Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-12B, google/gemma-4-26B-A4B, google/gemma-4-31B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-31B-it-qat-q4_0-unquantized-assistant, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
+- Representative repo: https://huggingface.co/google/vit-base-patch16-224 (10,727,896 downloads)
+- Other repos: google/vit-base-patch16-384, google/vit-base-patch32-384
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -115,7 +115,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nomic-ai/nomic-embed-text-v1.5`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,468,203 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (10,319,575 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

@@ -2,11 +2,22 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `aiml-tuda/llavaguard-v1.2`
+## Family `migtissera/tess-2.0-llama-3`
 
-- Representative repo: https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf (17,254 downloads)
-- Other repos: AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf
-- HF license tags in family: (none)
+- Representative repo: https://huggingface.co/migtissera/Tess-2.0-Llama-3-8B (18,315 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-coco-instance`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (18,235 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -15,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/segformer-b0-finetuned-cityscapes-1024-1024`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024 (18,028 downloads)
+- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024 (18,120 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -30,11 +41,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
-## Family `facebook/mask2former-swin-large-coco-instance`
+## Family `aiml-tuda/llavaguard-v1.2`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (17,999 downloads)
-- Other repos: none
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf (17,115 downloads)
+- Other repos: AIML-TUDA/LlavaGuard-v1.2-0.5B-OV-hf
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -43,7 +54,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `akhooli/arabic-sbert`
 
-- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (17,823 downloads)
+- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (17,834 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -54,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ine007/wainsfwillustrious-v140`
 
-- Representative repo: https://huggingface.co/Ine007/waiNSFWIllustrious_v140 (17,388 downloads)
+- Representative repo: https://huggingface.co/Ine007/waiNSFWIllustrious_v140 (17,486 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -63,20 +74,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `black-forest-labs/flux.2-dev-nvfp4`
-
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (16,863 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `openbmb/minicpm-v-2-6`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2_6 (16,630 downloads)
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2_6 (16,916 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -99,20 +99,26 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 * We will not be liable for any problems arising from the use of the MinCPM-V models, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
 ```
 
-## Family `google/functiongemma`
+## Family `nvidia/fixer`
 
-- Representative repo: https://huggingface.co/google/functiongemma-270m-it (16,568 downloads)
+- Representative repo: https://huggingface.co/nvidia/Fixer (16,468 downloads)
 - Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+### Model card: License section (verbatim)
+
+```text
+Your use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
+
 ## Family `nvidia/cosmos-reason1`
 
-- Representative repo: https://huggingface.co/nvidia/Cosmos-Reason1-7B (16,277 downloads)
+- Representative repo: https://huggingface.co/nvidia/Cosmos-Reason1-7B (16,300 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -137,20 +143,14 @@ Under the NVIDIA Open Model License, NVIDIA confirms:
 **Important Note**: If You bypass, disable, reduce the efficacy of, or circumvent any technical limitation, safety guardrail or associated safety guardrail hyperparameter, encryption, security, digital rights management, or authentication mechanism (collectively “Guardrail”) contained in the Model without a substantially similar Guardrail appropriate for your use case, your rights under this Agreement [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license) will automatically terminate.
 ```
 
-## Family `nvidia/fixer`
+## Family `digiplay/dreamshaper-8`
 
-- Representative repo: https://huggingface.co/nvidia/Fixer (16,242 downloads)
+- Representative repo: https://huggingface.co/digiplay/DreamShaper_8 (16,089 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Your use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
-```
 

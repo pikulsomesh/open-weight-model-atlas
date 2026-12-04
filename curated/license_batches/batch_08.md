@@ -4,7 +4,7 @@
 
 ## Family `google/gemma-4-e2b`
 
-- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,449,625 downloads)
+- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,482,251 downloads)
 - Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized, google/gemma-4-E2B-it-assistant, google/gemma-4-E2B-it-qat-q4_0-unquantized-assistant
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/glm-ocr`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,476,705 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,520,495 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -34,7 +34,7 @@ The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/Pad
 
 ## Family `systran/faster-whisper-medium`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,471,651 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,490,239 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -45,7 +45,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `comfy-org/flux-2-klein`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (1,696,508 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (1,721,473 downloads)
 - Other repos: Comfy-Org/Flux-2-Klein-9B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -54,9 +54,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `ornith-ai/ornith-1.0`
+
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,173,888 downloads)
+- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `mahmoudashraf/mms`
 
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,437,785 downloads)
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,436,973 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -67,7 +78,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `audeering/wav2vec2-large-robust-24-ft-age-gender`
 
-- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,418,061 downloads)
+- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,422,481 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-sa-4.0
 - Current atlas tier (pre-audit): D
@@ -519,20 +530,9 @@ Creative Commons may be contacted at creativecommons.org.
 
 ```
 
-## Family `ornith-ai/ornith-1.0`
-
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,139,053 downloads)
-- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `intfloat/e5-small-v2`
 
-- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,293,659 downloads)
+- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,296,533 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -543,7 +543,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `vikhyatk/moondream2`
 
-- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,261,981 downloads)
+- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,219,895 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -554,7 +554,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `black-forest-labs/flux.2-klein`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (707,411 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (711,361 downloads)
 - Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D

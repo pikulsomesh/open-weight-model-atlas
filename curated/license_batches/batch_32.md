@@ -2,13 +2,57 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `instantx/flux.1-dev-ip-adapter`
+## Family `state-spaces/mamba`
 
-- Representative repo: https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter (58,788 downloads)
+- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (45,687 downloads)
+- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-790m-hf
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `diffusers/stable-diffusion-xl-1.0-inpainting-0.1`
+
+- Representative repo: https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1 (56,545 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `baichuan-inc/baichuan2`
+
+- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (56,369 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-mapillary-vistas-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-semantic (56,117 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cagliostrolab/animagine-xl-3.0`
+
+- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (55,584 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -16,12 +60,32 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The model is released under [flux-1-dev-non-commercial-license](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md). All copyright reserved.
+This model is licensed under the [CreativeML Open RAIL++-M License](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md).
+
+To ensure full compatibility with the upstream SDXL ecosystem and standard usage rights, this model adheres strictly to the original SDXL terms, which include:
+
+- ✅ **Permitted**: Commercial use, modifications, distribution, private use
+- ❌ **Prohibited**: Illegal activities, harmful content generation, discrimination, exploitation
+
+*Note: This license supersedes any previous community license tags (e.g., FAIPL) applied to earlier versions of this repository, ensuring full compatibility with the standard SDXL ecosystem.*
+
+Please refer to the [full license agreement](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for complete details.
 ```
+
+## Family `fluidinference/parakeet-realtime-eou`
+
+- Representative repo: https://huggingface.co/FluidInference/parakeet-realtime-eou-120m-coreml (55,192 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `bosonai/higgs-tts-3`
 
-- Representative repo: https://huggingface.co/bosonai/higgs-tts-3-4b (57,745 downloads)
+- Representative repo: https://huggingface.co/bosonai/higgs-tts-3-4b (55,164 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -196,10 +260,10 @@ Boson Higgs TTS 3 Research and Non-Commercial License — see [LICENSE](./LICENS
 Have a use case that isn’t covered by the current license? We’d still love to hear from you. Reach out to [contact@boson.ai](mailto:contact@boson.ai) — we’re open to discussing your use case and alternative licensing arrangements.
 ```
 
-## Family `state-spaces/mamba`
+## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
 
-- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (46,493 downloads)
-- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-790m-hf
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (54,771 downloads)
+- Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -207,176 +271,31 @@ Have a use case that isn’t covered by the current license? We’d still love t
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `diffusers/stable-diffusion-xl-1.0-inpainting-0.1`
+## Family `google/t5gemma-2`
 
-- Representative repo: https://huggingface.co/diffusers/stable-diffusion-xl-1.0-inpainting-0.1 (57,137 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
+- Representative repo: https://huggingface.co/google/t5gemma-2-1b-1b (31,532 downloads)
+- Other repos: google/t5gemma-2-270m-270m, google/t5gemma-2-4b-4b
+- HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `speech-arena-2025/df-arena`
+## Family `nvidia/music-flamingo`
 
-- Representative repo: https://huggingface.co/Speech-Arena-2025/DF_Arena_1B_V_1 (56,433 downloads)
+- Representative repo: https://huggingface.co/nvidia/music-flamingo-hf (54,433 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/Speech-Arena-2025/DF_Arena_1B_V_1/blob/main/LICENSE.txt
-
-```text
-===========================================
-
-Portions of this software are derived from third-party projects distributed under the MIT License.
-These portions remain under their original MIT terms (see Section 1 below).
-
-All original contributions and modifications are provided under a
-Non-Commercial License as described in Section 2 below.
-
-For commercial use, a separate commercial license agreement is required (see Section 3).
-
-----------------------------------------------------------------------
-Section 1: Upstream Code (MIT License)
-----------------------------------------------------------------------
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the “Software”), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-THE SOFTWARE.
-
-----------------------------------------------------------------------
-Section 2: Original Contributions (Non-Commercial License)
-----------------------------------------------------------------------
-
-Permission is hereby granted to use, copy, modify, and distribute the original
-contributions, in source or binary form, for research
-and non-commercial purposes only, subject to the following conditions:
-
-1. Any distribution of this software must include this license text in full.
-2. Any derivative work must clearly indicate the modifications made and retain
-   the non-commercial restriction.
-3. No part of this software may be sold, licensed, or used in a commercial
-   product or service without prior written permission.
-4. Non-commercial use includes academic research, teaching, and personal experimentation.
-
-THE ORIGINAL CONTRIBUTIONS ARE PROVIDED “AS IS” WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
-
-----------------------------------------------------------------------
-Section 3: Commercial Licensing
-----------------------------------------------------------------------
-
-Commercial use of this software, including but not limited to use in products,
-services, or for-profit research, requires a separate commercial license.
-
-To inquire about commercial licensing, please contact:
-
-Email: ajinkya.kulkarni@idiap.ch
-
-----------------------------------------------------------------------
-END OF LICENSE
-----------------------------------------------------------------------
-```
-
-### Model card: License section (verbatim)
-
-```text
-We use a non-commercial license which can be found [here](./LICENSE.txt)
-```
-
-## Family `baichuan-inc/baichuan2`
-
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (56,369 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bigcode/tiny-starcoder-py`
-
-- Representative repo: https://huggingface.co/bigcode/tiny_starcoder_py (56,311 downloads)
-- Other repos: none
-- HF license tags in family: bigcode-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
-```
-
-## Family `fluidinference/parakeet-realtime-eou`
-
-- Representative repo: https://huggingface.co/FluidInference/parakeet-realtime-eou-120m-coreml (56,166 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mesolitica/wav2vec2-xls-r`
-
-- Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (55,697 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cagliostrolab/animagine-xl-3.0`
-
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (55,584 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is licensed under the [CreativeML Open RAIL++-M License](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md).
-
-To ensure full compatibility with the upstream SDXL ecosystem and standard usage rights, this model adheres strictly to the original SDXL terms, which include:
-
-- ✅ **Permitted**: Commercial use, modifications, distribution, private use
-- ❌ **Prohibited**: Illegal activities, harmful content generation, discrimination, exploitation
-
-*Note: This license supersedes any previous community license tags (e.g., FAIPL) applied to earlier versions of this repository, ensuring full compatibility with the standard SDXL ecosystem.*
-
-Please refer to the [full license agreement](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for complete details.
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
 

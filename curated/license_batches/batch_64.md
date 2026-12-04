@@ -2,63 +2,50 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `infly/opencoder`
+## Family `coral-project/roest-v3-wav2vec2`
 
-- Representative repo: https://huggingface.co/infly/OpenCoder-8B-Base (3,021 downloads)
-- Other repos: infly/OpenCoder-1.5B-Instruct
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/CoRal-project/roest-v3-wav2vec2-315m (5,578 downloads)
+- Other repos: none
+- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/infly/OpenCoder-8B-Base/blob/main/LICENSE
+- Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/infly/OpenCoder-8B-Base/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sdadas/polish-reranker-roberta-v3`
+
+- Representative repo: https://huggingface.co/sdadas/polish-reranker-roberta-v3 (5,577 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jaykwok/qwen3-asr`
+
+- Representative repo: https://huggingface.co/jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame (3,654 downloads)
+- Other repos: jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf
+- HF license tags in family: apache-2.0, other
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-Version Release Date: July 16, 2024
+The base model [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) is released under Apache-2.0.
 
-By engaging in any of the following activities with the Model or any Derivative Model, or by accepting the terms of this Agreement, you consent to be bound by the terms.
-
-1. Definitions.
-The following definitions apply to this Agreement:
-1.1. "Derivative Model" refers to any of the following related to the Model: a. Modifications made to the Model; b. Works created based on the Model. c. Any other works derived from the Model.
-1.2. "Legal Entity" means the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (a) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (b) ownership of fifty percent (50%) or more of the outstanding shares, or (c) beneficial ownership of such entity.
-1.3. "Model" encompasses the following components of the machine learning model shared under this Agreement: Software,Checkpoints,Algorithms,Model Weights,Configuration files,Documentation,Code.
-1.4. "Distribution" means any transmission, reproduction, publication or other sharing of the Model or Derivatives of the Model to a third party, including providing the Model as a hosted service made available by electronic or other remote means - e.g. API-based or web access.
-1.5. "You" or "Your" means an individual or Legal Entity exercising permissions granted by this Agreement.
-1.6. "INF" (or "we") means INF Technology (Shanghai) Co., Ltd. and/or any of their affiliates.
-1.7. "Third Parties" means individuals or legal entities that are not under common control with INF or You.
-
-2. Grant of Rights.
-Your use of the following rights is strictly dependent on your complete adherence to the terms of this Agreement. In accordance with the stipulations of this Agreement, INF grants you the following rights, which are perpetual, global, non-exclusive, free of charge, and royalty-free, and are subject to revocation:
-2.1. The right to publicly perform and display the Model.
-2.2. The right to reproduce and utilize the Model.
-2.3. The right to create derivative works based on the Model.
-2.4. The authority to manufacture, have manufactured, and sell the Model or its derivatives.
-2.5. The ability to offer for sale, distribute, and import the Model or its derivatives through various distribution channels.
-
-3. Redistribution.
-You are permitted to reproduce and distribute the Model or any Derivative Models, either in their original form or with modifications, across various mediums, as long as you fulfill the following requirements:
-3.1. If you choose to distribute the Model, it is mandatory to:
-Provide each recipient with a copy of this Agreement.
-3.2. You have the right to:
-a. Append your own copyright statement to the modifications you make.
-b. Offer alternative or supplementary licensing terms and conditions for the use, reproduction, or distribution of your modifications.
-c. Establish terms and conditions for the Derivative Models as a whole.
-d. However, this is only permissible if your use, reproduction, and distribution of the original Model align with the conditions laid out in this Agreement.
-
-4. Other Provisions
-4.1. Trademarks. No rights are given to use the trade names, trademarks, service marks, or product names of INF as part of this agreement, except as required for reasonable and customary use in describing the origin of the Model and fulfilling the notice requirements explicitly stated in this Agreement.
-4.2. Disclaimer of Warranty. Unless explicitly stipulated in writing or mandated by law, INF offers the Model strictly in its existing condition, without any form of warranty, whether stated or implied. This includes, but is not limited to, any warranties or conditions regarding the title, non-infringement, merchantability, or suitability for a specific purpose. It is your sole responsibility to assess the suitability of using or redistributing the Model, its derivatives, and any outputs. You also assume all risks related to the exercise of the rights granted by this Agreement.
-4.3. Governing Law and Jurisdiction. This agreement will be governed and construed under PRC laws without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this agreement. The People's Courts in Shanghai shall have exclusive jurisdiction over any dispute arising out of this Agreement.
-4.5. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-4.6. Personal information, IP rights and related. This Model may contain personal information and works with IP rights. You commit to complying with applicable laws and regulations in the handling of personal information and the use of such works. Please note that INF's license granted to you to use the Model does not imply that you have obtained a legitimate basis for processing the related information or works. As an independent personal information processor and IP rights user, you need to ensure full compliance with relevant legal and regulatory requirements when handling personal information and works with IP rights that may be contained in the Model, and are willing to assume solely any risks and consequences that may arise from that.
-4.7. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall INF be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Model and the Complementary Material (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if INF has been advised of the possibility of such damages.
+This fine-tuned checkpoint was trained on [litagin/Galgame_Speech_ASR_16kHz](https://huggingface.co/datasets/litagin/Galgame_Speech_ASR_16kHz). Users must review and comply with the dataset license and upstream terms before redistribution, commercial use, or further fine-tuning. This model card does not grant rights beyond the upstream model and dataset licenses.
 ```
 
 ## Family `qwen/codeqwen1.5`
 
-- Representative repo: https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat (5,701 downloads)
+- Representative repo: https://huggingface.co/Qwen/CodeQwen1.5-7B-Chat (5,562 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -124,175 +111,9 @@ If you are commercially using the Materials, and your product or service has mor
     b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
 ```
 
-## Family `retro-diffusion/rd-flow-64`
-
-- Representative repo: https://huggingface.co/Retro-Diffusion/rd-flow-64 (5,650 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE.md
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/Retro-Diffusion/rd-flow-64/blob/main/LICENSE.md
-
-```text
-# RD Flow 64 Model License
-
-Version 1.0, November 25, 2026
-Copyright (c) 2026 Astropulse, LLC (Retro Diffusion)
-
-This license covers the RD Flow 64 model. In short: the model is free for non-commercial use, and the images you make
-with it are yours, to use however you like, commercially included. The model itself, access to it, and anything made
-from it may not be sold or used commercially, and the images may not be used to train other models. For commercial
-use, generate with [Retro Diffusion](https://retrodiffusion.ai).
-
-By downloading, using, copying, modifying or distributing the Model, you agree to this license.
-
-## 1. Definitions
-
-- **"Model"** means the RD Flow 64 model weights, configuration and any other files Astropulse publishes with them
-  (including on Hugging Face at Retro-Diffusion/rd-flow-64), except the prompt reader described in section 8.
-- **"Derivative"** means any model or set of weights created from, based on or including any part of the Model:
-  fine-tunes, merges, adapters and LoRAs trained on or for it, quantized or converted copies, and models distilled
-  from it.
-- **"Outputs"** means the images you generate with the Model or a Derivative.
-- **"Commercial Use"** means any use intended for, or directed toward, commercial advantage or monetary compensation,
-  directly or indirectly, including the uses listed in section 3.
-- **"You"** means the person or organization exercising rights under this license.
-
-## 2. What you may do
-
-Astropulse grants you a worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable license to use,
-copy, modify, create Derivatives of, and distribute the Model and Derivatives, for non-commercial purposes only, under
-the terms of this license. Personal projects, hobby use, education and research are non-commercial uses.
-
-## 3. What you may not do with the Model, access to it, or Derivatives
-
-You may not, without a separate written license from Astropulse:
-
-1. Sell, rent, lease, license, sublicense, trade or otherwise transfer the Model or a Derivative for any payment or
-   other consideration.
-2. Provide access to the Model or a Derivative to others in exchange for payment, a subscription, advertising revenue
-   or any other consideration, for example through a website, an app, a bot or an API.
-3. Include, embed or bundle the Model or a Derivative in any commercial product or service, or have a commercial
-   product or service call the Model or a Derivative, for example a game that ships the Model or generates images with
-   it while it runs.
-4. Use the Model or a Derivative to provide services to others for payment, for example a paid image-generation or
-   commission service, or an advertising or marketing service that produces material for clients.
-5. Use the Model or a Derivative in any other Commercial Use.
-
-These limits apply to the Model and Derivatives. They do not limit what you do with your Outputs, except as stated in
-section 4.
-
-## 4. No training on Outputs
-
-You may not use Outputs, in whole or in part, to train, fine-tune, distill or otherwise create or improve any machine
-learning model, including a Derivative, and you may not allow or help anyone else to do so.
-
-## 5. Your Outputs are yours
-
-As between you and Astropulse, you own the Outputs you generate. Astropulse claims no ownership of, and no rights in,
-your Outputs. Subject only to section 4 and applicable law, you may use your Outputs for any purpose, commercial uses
-included. For example, you may:
-
-- generate images in advance and include them in a game, app or other product as assets;
-- use them on your website, in your publications and in advertising for your own products and services;
-- sell them directly, or sell products that include them.
-
-You are responsible for your Outputs and for how you use them. Whether an Output can be protected by copyright depends
-on the law where you are, and Astropulse makes no promise about it.
-
-## 6. Redistribution and attribution
-
-If you distribute the Model or a Derivative, you must:
-
-1. include a copy of this license, and distribute the Model or Derivative under this same license only;
-2. keep the copyright notice above, and state any changes you made;
-3. credit the Model as "RD Flow 64 by Retro Diffusion" with a link to https://retrodiffusion.ai.
-
-## 7. Acceptable use
-
-You may not use the Model, a Derivative or Outputs to break any law, or to create sexual content involving minors,
-content that harasses or threatens real people, or content that infringes the rights of others.
-
-## 8. The prompt reader
-
-The prompt reader in the `text_encoder/` folder is part of Qwen3-VL-4B-Instruct by the Qwen team. It is licensed by
-its authors under the Apache License 2.0 (see `text_encoder/LICENSE` and `text_encoder/NOTICE`), and this license does
-not change its terms.
-
-## 9. Termination
-
-Your rights under this license end automatically if you break any of its terms. When they end, you must stop using
-and distributing the Model and all Derivatives. Sections 4, 5, 10 and 11 continue to apply.
-
-## 10. No warranty
-
-THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY
-WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT OUTPUTS WILL BE FREE OF THIRD
-PARTY RIGHTS.
-
-## 11. Limitation of liability
-
-TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ASTROPULSE, LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL, DERIVATIVES OR OUTPUTS,
-OR THEIR USE.
-
-## 12. Commercial licensing
-
-For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai).
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-The RD Flow 64 weights are licensed under the [RD Flow 64 Model License](LICENSE.md). In short:
-
-- **The model is non-commercial.** The model, access to it and anything made from it (fine-tunes, merges, LoRAs,
-  distillations) may not be sold, traded or used commercially: no games that ship it or call it, no paid or
-  ad-supported sites, apps or APIs offering it, no paid services built on it.
-- **Your images are yours.** You own the images you make and can use them for anything, commercially included:
-  assets in a game, images on your website or in your ads, or selling them directly.
-- **No training on outputs.** Images made with RD Flow 64 may not be used to train or improve any AI model.
-
-The prompt reader in `text_encoder/` is part of Qwen3-VL-4B-Instruct by the Qwen team and stays under the Apache 2.0
-license. For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai). The inference code on GitHub
-is MIT licensed.
-```
-
-## Family `sdadas/polish-reranker-roberta-v3`
-
-- Representative repo: https://huggingface.co/sdadas/polish-reranker-roberta-v3 (5,646 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xlabs-ai/flux-controlnet-collections`
-
-- Representative repo: https://huggingface.co/XLabs-AI/flux-controlnet-collections (5,637 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Our weights fall under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License<br/>
-```
-
 ## Family `lsx-uniwue/moderngbert`
 
-- Representative repo: https://huggingface.co/LSX-UniWue/ModernGBERT_134M (5,577 downloads)
+- Representative repo: https://huggingface.co/LSX-UniWue/ModernGBERT_134M (5,553 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -458,9 +279,26 @@ We release the ModernGBERT models under a research-only RAIL-M license. See [lic
 [Data Take Down](https://www.informatik.uni-wuerzburg.de/datascience/projects/nlp/llammlein/)
 ```
 
-## Family `nllg/detikzify-v2`
+## Family `xlabs-ai/flux-controlnet-collections`
 
-- Representative repo: https://huggingface.co/nllg/detikzify-v2-8b (5,569 downloads)
+- Representative repo: https://huggingface.co/XLabs-AI/flux-controlnet-collections (5,497 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Our weights fall under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License<br/>
+```
+
+## Family `huang2020/qwen3`
+
+- Representative repo: https://huggingface.co/Huang2020/Qwen3-4B-Domino-b16 (5,492 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -469,12 +307,172 @@ We release the ModernGBERT models under a research-only RAIL-M license. See [lic
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `jaykwok/qwen3-asr`
+## Family `iic/mel`
 
-- Representative repo: https://huggingface.co/jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame (3,648 downloads)
-- Other repos: jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
+- Representative repo: https://huggingface.co/IIC/MEL (5,478 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/IIC/MEL/blob/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/IIC/MEL/blob/main/LICENSE
+
+```text
+MEL NON-COMMERCIAL LICENSE AGREEMENT
+Release Date: 23/05/2025
+By using or distributing any portion or element of the MEL Language Model, you agree to be bound by this Agreement, acknowledging the following terms and conditions.
+1. DEFINITIONS
+1.1. Model: Refers to the MEL Language Model, owned by ADIC and by UPM, made available under this Agreement.
+1.2. Licensor: ADIC and UPM.
+1.3. Agreement: Means this Non-Commercial License Agreement.
+1.4. Acceptable Use Policy: Use of the Model is subject to the Acceptable Use Policy defined below. The Licensee agrees to comply with it and ensure that users and/or third parties do not use the Model to:
+i) violate or encourage the violation of fundamental rights of third parties;
+ii) harm or injure any persons, particularly minors or groups of vulnerable, minority, or protected individuals;
+iii) engage in any illegal, invasive, infringing, defamatory, or fraudulent activities;
+iv) generate or disseminate false information or content intended to harm others;
+v) generate or disseminate personally identifiable information that could be used to harm an individual or group of individuals;
+vi) carry out fully automated decision-making that negatively impacts individuals' rights;
+vii) engage in, promote, or encourage illegal activities;
+viii) deliberately distribute viruses, worms, trojans, corrupted files, hoaxes, or other destructive or deceptive elements;
+ix) interfere with the use of the Model to cause malfunction;
+x) disable, interfere with, or circumvent any aspect of the Model;
+xi) use the Model to access any other ADIC or UPM product or service in a way that violates the terms of service of such other ADIC or UPM product or service.
+1.5. Derivative Work(s): Means (a) any derivative work from the Model as recognized by Spanish and European intellectual property laws, and (b) any modifications of the Model and any other model created based on or derived from the Model. For clarity, Derivative Works do not include the output of any Model.
+1.6. Documentation: Means any specifications, manuals, documentation, or other written information provided by ADIC and by UPM related to the Model.
+1.7. Licensee: Means you, your employer, or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+1.8. Non-commercial Use: Means exercising any of the rights granted under this Agreement for research and/or non-commercial purposes. Non-commercial use does not include any production and/or commercial use of the Model or any Derivative Work.
+
+2. LICENSE RIGHTS
+a. Subject to your compliance with this Agreement, the Acceptable Use Policy, and the Documentation, ADIC and UPM grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free, and limited license under ADIC’s or UPM’s intellectual property rights or other proprietary rights embodied in the Model to use, reproduce, distribute, and create Derivative Works from the Model, in each case solely for research and/or non-commercial uses.
+b. You may not use the Model or Derivative Works to enable third parties to use the Model or Derivative Works as part of your hosted service or via your APIs, regardless of whether you are adding substantial additional functionality thereto or not. Merely distributing the Model or Derivative Works for online download without offering any related service is not a violation of this section. If you wish to use the Model or any Derivative Work for commercial and/or production use or make the Model or any Derivative Work available to third parties via your hosted service or APIs, please contact ADIC and UPM. In case of using the Model or any Derivative Work for commercial and/or production purposes, the terms of this license will not apply, and different license terms and conditions must be accepted and acknowledged.
+c. If you distribute or make the Model or any Derivative Work available to a third party, such distribution or availability will remain subject to this Agreement, and you must (i) provide a copy of this Agreement to such third party and (ii) retain the following attribution notice in a "Notice" text file distributed as part of such copies: "MEL is a language model owned by ADIC and by UPM and is distributed under a non-commercial research license granted by ADIC and by UPM.” If you create a Derivative Work from the Model, you must add your own attribution notices to the Notice file included with the Model, clearly indicating which attributions apply to the Model, and you must state in the Notice file that you changed the Model and describe how it was modified.
+
+3. WARRANTY DISCLAIMER
+Unless required by applicable law, the Model and any output or results therefrom are provided "as is" without warranties of any kind, either express or implied, including, without limitation, any warranties of title, non-infringement, merchantability, or fitness for a particular purpose. You are solely responsible for determining the appropriateness of using or redistributing the Model, Derivative Works, or any output or results, and assume any risks associated with your use of the Model, Derivative Works, and any output or results.
+
+4. LIMITATION OF LIABILITY
+In no event will ADIC and UPM be liable under any theory of liability, whether in contract, tort, negligence, products liability or otherwise, arising out of this Agreement, for any lost profits or any direct, indirect, special, consequential, incidental, or punitive damages, even if ADIC and UPM has been advised of the possibility of any of the foregoing. ADIC and UPM shall not be liable to the Licensee for any use of the Model in violation of the terms and conditions of this Agreement.
+
+5. INTELLECTUAL PROPERTY
+a. No trademark licenses are granted under this Agreement, and neither ADIC, UPM nor the Licensee may use any name or mark owned by or associated with the other except as required for reasonable and customary use in describing and redistributing the Model or Derivative Works.
+b. All rights, title, and interest in and to the Model, including all intellectual property rights, are and will remain the exclusive property of ADIC and UPM.
+c. Subject to ADIC's and UPM’s ownership of the Model and Derivative Works created by or for ADIC and for UPM, regarding any Derivative Work created by you, as between you and ADIC and/or UPM, you shall own such Derivative Works. Similarly, any Derivative Work not commissioned by ADIC or by UPM shall be owned by you.
+d. If you initiate litigation or other proceedings against ADIC and/or UPM (including a counterclaim in a lawsuit) alleging that the Model, Derivative Works, outputs, or associated products, or any part thereof, infringe intellectual property rights or other rights you own or are licensable by you, any license granted to you under this Agreement will terminate as of the date such litigation or claim is filed or initiated. You agree to indemnify and hold ADIC and UPM harmless from any third-party claims arising out of or related to your use or distribution of the Model or Derivative Works in violation of this Agreement.
+
+6. TERM AND TERMINATION
+The term of this Agreement will commence upon your acceptance of this Agreement or your access to the Model and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+This Agreement will automatically terminate if the Licensee breaches any of its terms and conditions. Upon termination, the Licensee must cease using the Model and delete all copies of it from any device on which it may reside. Clauses 3 to 5 shall survive the termination of this Agreement.
+
+7. GENERAL PROVISIONS
+7.1. Governing Law: This Agreement shall be governed by and construed in accordance with the laws of Spain.
+7.2. Entire Agreement: This Agreement constitutes the entire agreement between ADIC, UPM and the Licensee regarding the use of the Model and supersedes all prior agreements and understandings, whether oral or written, relating to the Model.
+7.3. Modifications: No modification to this Agreement shall be valid unless in writing and signed by both ADIC, UPM and the Licensee.
+```
+
+## Family `tencent/hunyuanimage-3.0`
+
+- Representative repo: https://huggingface.co/tencent/HunyuanImage-3.0 (5,449 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/tencent/HunyuanImage-3.0/blob/main/LICENSE
+
+```text
+TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT
+Tencent Hunyuan Image 3.0 Release Date: September 28, 2025
+THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA AND IS EXPRESSLY LIMITED TO THE TERRITORY, AS DEFINED BELOW.
+By clicking to agree or by using, reproducing, modifying, distributing, performing or displaying any portion or element of the Tencent Hunyuan Works, including via any Hosted Service, You will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
+1.	DEFINITIONS.
+a.	“Acceptable Use Policy” shall mean the policy made available by Tencent as set forth in the Exhibit A.
+b.	“Agreement” shall mean the terms and conditions for use, reproduction, distribution, modification, performance and displaying of Tencent Hunyuan Works or any portion or element thereof set forth herein.
+c.	“Documentation” shall mean the specifications, manuals and documentation for Tencent Hunyuan made publicly available by Tencent.
+d.	“Hosted Service” shall mean a hosted service offered via an application programming interface (API), web access, or any other electronic or remote means.
+e.	“Licensee,” “You” or “Your” shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Tencent Hunyuan Works for any purpose and in any field of use.
+f.	“Materials” shall mean, collectively, Tencent’s proprietary Tencent Hunyuan and Documentation (and any portion thereof) as made available by Tencent under this Agreement.
+g.	“Model Derivatives” shall mean all: (i) modifications to Tencent Hunyuan or any Model Derivative of Tencent Hunyuan; (ii) works based on Tencent Hunyuan or any Model Derivative of Tencent Hunyuan; or (iii) any other machine learning model which is created by transfer of patterns of the weights, parameters, operations, or Output of Tencent Hunyuan or any Model Derivative of Tencent Hunyuan, to that model in order to cause that model to perform similarly to Tencent Hunyuan or a Model Derivative of Tencent Hunyuan, including distillation methods, methods that use intermediate data representations, or methods based on the generation of synthetic data Outputs by Tencent Hunyuan or a Model Derivative of Tencent Hunyuan for training that model. For clarity, Outputs by themselves are not deemed Model Derivatives.
+h.	“Output” shall mean the information and/or content output of Tencent Hunyuan or a Model Derivative that results from operating or otherwise using Tencent Hunyuan or a Model Derivative, including via a Hosted Service.
+i.	“Tencent,” “We” or “Us” shall mean the applicable entity or entities in the Tencent corporate family that own(s) intellectual property or other rights embodied in or utilized by the Materials.
+j.	“Tencent Hunyuan” shall mean the large language models, text/image/video/audio/3D generation models, and multimodal large language models and their software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing made publicly available by Us, including, without limitation to, Tencent Hunyuan Image 2.1 released at [
+https://github.com/Tencent-Hunyuan/HunyuanImage-3.0;https://huggingface.co/tencent/HunyuanImage-3.0;https://huggingface.co/tencent/HunyuanImage-3.0-Instruct;https://modelscope.cn/models/Tencent-Hunyuan HunyuanImage-3.0/;https://ai.gitcode.com/tencent_hunyuan/HunyuanImage-3.0].
+k.	“Tencent Hunyuan Works” shall mean: (i) the Materials; (ii) Model Derivatives; and (iii) all derivative works thereof.
+l.	“Territory” shall mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South Korea. 
+m.	“Third Party” or “Third Parties” shall mean individuals or legal entities that are not under common control with Us or You.
+n.	“including” shall mean including but not limited to.
+2.	GRANT OF RIGHTS.
+We grant You, for the Territory only, a non-exclusive, non-transferable and royalty-free limited license under Tencent’s intellectual property or other rights owned by Us embodied in or utilized by the Materials to use, reproduce, distribute, create derivative works of (including Model Derivatives), and make modifications to the Materials, only in accordance with the terms of this Agreement and the Acceptable Use Policy, and You must not violate (or encourage or permit anyone else to violate) any term of this Agreement or the Acceptable Use Policy.
+3.	DISTRIBUTION.
+You may, subject to Your compliance with this Agreement, distribute or make available to Third Parties the Tencent Hunyuan Works, exclusively in the Territory, provided that You meet all of the following conditions:
+a.	You must provide all such Third Party recipients of the Tencent Hunyuan Works or products or services using them a copy of this Agreement;
+b.	You must cause any modified files to carry prominent notices stating that You changed the files;
+c.	You are encouraged to: (i) publish at least one technology introduction blogpost or one public statement expressing Your experience of using the Tencent Hunyuan Works; and (ii) mark the products or services developed by using the Tencent Hunyuan Works to indicate that the product/service is “Powered by Tencent Hunyuan”; and
+d.	All distributions to Third Parties (other than through a Hosted Service) must be accompanied by a “Notice” text file that contains the following notice: “Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.”
+You may add Your own copyright statement to Your modifications and, except as set forth in this Section and in Section 5, may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Model Derivatives as a whole, provided Your use, reproduction, modification, distribution, performance and display of the work otherwise complies with the terms and conditions of this Agreement (including as regards the Territory). If You receive Tencent Hunyuan Works from a Licensee as part of an integrated end user product, then this Section 3 of this Agreement will not apply to You.
+e.  In the event that You use, integrate, implement, or otherwise deploy the Tencent Hunyuan Works, in whole or in part, to provide, enable, or support any service, product, or functionality to third parties, You shall clearly, accurately, and prominently disclose to all end users the full legal name and entity of the actual provider of such service, product, or functionality. You shall expressly and conspicuously state that Tencent is not affiliated with, associated with, sponsoring, or endorsing any such service, product, or functionality. You shall not use or display any name, logo, trademark, trade name, or other indicia of Tencent in any manner that could be construed as, or be likely to create, confusion, deception, or a false impression regarding any relationship, affiliation, sponsorship, or endorsement by Tencent. 
+
+4.	ADDITIONAL COMMERCIAL TERMS.
+If, on the Tencent Hunyuan version release date, the monthly active users of all products or services made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise expressly grants You such rights.
+5.	RULES OF USE.
+a.	Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works, which is hereby incorporated by reference into this Agreement. You must include the use restrictions referenced in these Sections 5(a) and 5(b) as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Tencent Hunyuan Works and You must provide notice to subsequent users to whom You distribute that Tencent Hunyuan Works are subject to the use restrictions in these Sections 5(a) and 5(b).
+b.	You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to improve any other AI model (other than Tencent Hunyuan or Model Derivatives thereof).
+c.	You must not use, reproduce, modify, distribute, or display the Tencent Hunyuan Works, Output or results of the Tencent Hunyuan Works outside the Territory. Any such use outside the Territory is unlicensed and unauthorized under this Agreement.
+6.	INTELLECTUAL PROPERTY.
+a.	Subject to Tencent’s ownership of Tencent Hunyuan Works made by or for Tencent and intellectual property rights therein, conditioned upon Your compliance with the terms and conditions of this Agreement, as between You and Tencent, You will be the owner of any derivative works and modifications of the Materials and any Model Derivatives that are made by or for You.
+b.	No trademark licenses are granted under this Agreement, and in connection with the Tencent Hunyuan Works, Licensee may not use any name or mark owned by or associated with Tencent or any of its affiliates, except as required for reasonable and customary use in describing and distributing the Tencent Hunyuan Works. Tencent hereby grants You a license to use “Tencent Hunyuan” (the “Mark”) in the Territory solely as required to comply with the provisions of Section 3(c), provided that You comply with any applicable laws related to trademark protection. All goodwill arising out of Your use of the Mark will inure to the benefit of Tencent.
+c.	If You commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against Us or any person or entity alleging that the Materials or any Output, or any portion of any of the foregoing, infringe any intellectual property or other right owned or licensable by You, then all licenses granted to You under this Agreement shall terminate as of the date such lawsuit or other proceeding is filed. You will defend, indemnify and hold harmless Us from and against any claim by any Third Party arising out of or related to Your or the Third Party’s use or distribution of the Tencent Hunyuan Works.
+d.	Tencent claims no rights in Outputs You generate. You and Your users are solely responsible for Outputs and their subsequent uses.
+7.	DISCLAIMERS OF WARRANTY AND LIMITATIONS OF LIABILITY.
+a.	We are not obligated to support, update, provide training for, or develop any further version of the Tencent Hunyuan Works or to grant any license thereto.
+b.	UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE TENCENT HUNYUAN WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
+c.	TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL TENCENT OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS, EVEN IF TENCENT OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+8.	SURVIVAL AND TERMINATION.
+a.	The term of this Agreement shall commence upon Your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+b.	We may terminate this Agreement if You breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, You must promptly delete and cease use of the Tencent Hunyuan Works. Sections 6(a), 6(c), 7 and 9 shall survive the termination of this Agreement.
+9.	GOVERNING LAW AND JURISDICTION.
+a.	This Agreement and any dispute arising out of or relating to it will be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+b.	Exclusive jurisdiction and venue for any dispute arising out of or relating to this Agreement will be a court of competent jurisdiction in the Hong Kong Special Administrative Region of the People’s Republic of China, and Tencent and Licensee consent to the exclusive jurisdiction of such court with respect to any such dispute.
+ 
+EXHIBIT A
+ACCEPTABLE USE POLICY
+
+Tencent reserves the right to update this Acceptable Use Policy from time to time.
+Last modified: November 5, 2024
+
+Tencent endeavors to promote safe and fair use of its tools and features, including Tencent Hunyuan. You agree not to use Tencent Hunyuan or Model Derivatives:
+1.	Outside the Territory;
+2.	In any way that violates any applicable national, federal, state, local, international or any other law or regulation;
+3.	To harm Yourself or others;
+4.	To repurpose or distribute output from Tencent Hunyuan or any Model Derivatives to harm Yourself or others; 
+5.	To override or circumvent the safety guardrails and safeguards We have put in place;
+6.	For the purpose of exploiting, harming or attempting to exploit or harm minors in any way;
+7.	To generate or disseminate verifiably false information and/or content with the purpose of harming others or influencing elections;
+8.	To generate or facilitate false online engagement, including fake reviews and other means of fake online engagement;
+9.	To intentionally defame, disparage or otherwise harass others;
+10.	To generate and/or disseminate malware (including ransomware) or any other content to be used for the purpose of harming electronic systems;
+11.	To generate or disseminate personal identifiable information with the purpose of harming others;
+12.	To generate or disseminate information (including images, code, posts, articles), and place the information in any public context (including –through the use of bot generated tweets), without expressly and conspicuously identifying that the information and/or content is machine generated;
+13.	To impersonate another individual without consent, authorization, or legal right;
+14.	To make high-stakes automated decisions in domains that affect an individual’s safety, rights or wellbeing (e.g., law enforcement, migration, medicine/health, management of critical infrastructure, safety components of products, essential services, credit, employment, housing, education, social scoring, or insurance);
+15.	In a manner that violates or disrespects the social ethics and moral standards of other countries or regions;
+16.	To perform, facilitate, threaten, incite, plan, promote or encourage violent extremism or terrorism;
+17.	For any use intended to discriminate against or harm individuals or groups based on protected characteristics or categories, online or offline social behavior or known or predicted personal or personality characteristics;
+18.	To intentionally exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person pertaining to that group in a manner that causes or is likely to cause that person or another person physical or psychological harm;
+19.	For military purposes;
+20.	To engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or other professional practices.
+
+```
+
+## Family `lumiopen/llama-poro-2`
+
+- Representative repo: https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct (5,428 downloads)
+- Other repos: none
+- HF license tags in family: llama3.3
+- Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
@@ -483,86 +481,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The base model [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) is released under Apache-2.0.
+Built with Llama
 
-This fine-tuned checkpoint was trained on [litagin/Galgame_Speech_ASR_16kHz](https://huggingface.co/datasets/litagin/Galgame_Speech_ASR_16kHz). Users must review and comply with the dataset license and upstream terms before redistribution, commercial use, or further fine-tuning. This model card does not grant rights beyond the upstream model and dataset licenses.
-```
-
-## Family `coral-project/roest-v3-wav2vec2`
-
-- Representative repo: https://huggingface.co/CoRal-project/roest-v3-wav2vec2-315m (5,564 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inferact/kimi-k3-dspark`
-
-- Representative repo: https://huggingface.co/Inferact/Kimi-K3-DSpark (5,542 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/Inferact/Kimi-K3-DSpark/blob/main/LICENSE
-
-```text
-Kimi K3 License
-
-Copyright (c) 2026 Moonshot AI
-
-Permission is hereby granted, free of charge, to any person (the "Licensee")
-obtaining a copy of this software — including the model weights, parameters,
-configuration files, inference and training code, and associated documentation
-(collectively, the "Software") — to deal in the Software without restriction.
-This includes, without limitation, the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of the Software; to run,
-deploy, fine-tune, or otherwise modify the Software and create derivative works
-from it; and to permit persons to whom the Software is furnished to do so, in
-each case subject to the following conditions:
-
-1. The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software. Licensee's use of the
-Software must comply with applicable laws and regulations.
-
-2. "Model as a Service" means giving a third party access to language model
-inference or fine-tuning (e.g., via API) in a manner that allows such third
-party to exercise meaningful control over the inputs, parameters, or training
-data. This does not include (a) end-user products with model capabilities solely
-embedded within specific features or harnesses, or (b) mere relaying of requests
-to models hosted by others.
-
-If the Licensee or any of its affiliates operates a Model as a Service business,
-and the aggregate revenue of the Licensee and its affiliates exceeds 20 million
-US dollars (or the equivalent in other currencies) in total over any consecutive
-12 months, the Licensee must enter into a separate agreement with Moonshot AI
-before using the Software or its derivative works for any commercial purpose. 
-
-3. If the Software (or any derivative works thereof) is used for any of the
-Licensee's commercial products or services that have more than 100 million
-monthly active users, or more than 20 million US dollars (or equivalent in other
-currencies) in monthly revenue, "Kimi K3" must be prominently displayed on the
-user interface of such product or service.
-
-4. The requirements set forth in Sections 2 and 3 do not apply to: (a) internal
-use of the Software, defined as any use that does not make the Software, its
-outputs, or its underlying capabilities available to third parties; or (b) any
-use of the Software accessed through Moonshot AI's official products or
-certified inference partners.
-
-5. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS”
-BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
-AND NONINFRINGEMENT. IN NO EVENT SHALL MOONSHOT AI OR ITS AFFILIATES OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-For any questions regarding this license, please contact <license@moonshot.ai>.
+Poro 2 8B Instruct is released under the Llama 3.3 Community License. Please review the license terms before use.
 ```
 

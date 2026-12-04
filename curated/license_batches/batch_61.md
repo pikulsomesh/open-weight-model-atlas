@@ -2,9 +2,20 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `inclusionai/ui-venus-2`
+
+- Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (6,772 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/riva-translate`
 
-- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,627 downloads)
+- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,675 downloads)
 - Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
 - HF license tags in family: (none), other
 - Current atlas tier (pre-audit): E
@@ -19,9 +30,81 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
 ```
 
+## Family `bodhan-ai/indic-transcribe-flex`
+
+- Representative repo: https://huggingface.co/bodhan-ai/indic-transcribe-flex (6,582 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ollieturnbull/p-iggen`
+
+- Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (6,500 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/medasr`
+
+- Representative repo: https://huggingface.co/google/medasr (6,499 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `internlm/internlm2-1`
+
+- Representative repo: https://huggingface.co/internlm/internlm2-1_8b (6,492 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `minthy/rouwei-0.8`
+
+- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (6,479 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
+```
+
+## Family `prompthero/openjourney`
+
+- Representative repo: https://huggingface.co/prompthero/openjourney (6,459 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `tencent/kalm-embedding-gemma3`
 
-- Representative repo: https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511 (6,666 downloads)
+- Representative repo: https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511 (6,450 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -150,64 +233,9 @@ This Agreement states all the terms agreed between the parties and supersedes al
 Google will not be treated as having waived any rights by not exercising (or delaying the exercise of) any rights under this Agreement.
 ```
 
-## Family `google/medasr`
-
-- Representative repo: https://huggingface.co/google/medasr (6,600 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `prompthero/openjourney`
-
-- Representative repo: https://huggingface.co/prompthero/openjourney (6,584 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inclusionai/ui-venus-2`
-
-- Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (6,578 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `internlm/internlm2-1`
-
-- Representative repo: https://huggingface.co/internlm/internlm2-1_8b (6,492 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/recurrentgemma`
-
-- Representative repo: https://huggingface.co/google/recurrentgemma-2b-it (2,860 downloads)
-- Other repos: google/recurrentgemma-9b, google/recurrentgemma-2b, google/recurrentgemma-9b-it
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `deepseek-ai/deepseek-vl`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (4,028 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (4,229 downloads)
 - Other repos: deepseek-ai/deepseek-vl-7b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -215,32 +243,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bodhan-ai/indic-transcribe-flex`
-
-- Representative repo: https://huggingface.co/bodhan-ai/indic-transcribe-flex (6,376 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tencent/weviscut`
-
-- Representative repo: https://huggingface.co/tencent/WeVisCut (6,307 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The WeVisCut code is released under the [Apache License 2.0](https://github.com/Tencent/WeVisCut/blob/main/LICENSE). Model weights and third-party components are subject to their respective license terms.
-```
 

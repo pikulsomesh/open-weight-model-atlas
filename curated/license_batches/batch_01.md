@@ -4,7 +4,7 @@
 
 ## Family `sentence-transformers/all-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (156,551,592 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (155,447,930 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `argmaxinc/whisperkit-coreml`
 
-- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (106,598,553 downloads)
+- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (106,335,267 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (16,901,693 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (17,200,741 downloads)
 - Other repos: Qwen/Qwen3-14B, Qwen/Qwen3-0.6B, Qwen/Qwen3-8B, Qwen/Qwen3-32B, Qwen/Qwen3-4B, Qwen/Qwen3-1.7B, Qwen/Qwen3-30B-A3B, Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-30B-A3B-Instruct-2507, Qwen/Qwen3-8B-Base, Qwen/Qwen3-4B-Base
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cross-encoder/ms-marco-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (51,689,216 downloads)
+- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (51,553,117 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-small-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (41,868,153 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (41,698,530 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -65,7 +65,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `baai/bge-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-m3 (37,765,038 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-m3 (37,635,195 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -76,7 +76,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openai-community/gpt2`
 
-- Representative repo: https://huggingface.co/openai-community/gpt2 (30,690,053 downloads)
+- Representative repo: https://huggingface.co/openai-community/gpt2 (30,883,591 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -87,7 +87,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-multilingual-minilm-l12-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (24,236,070 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (24,048,949 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -98,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `microsoft/florence-2`
 
-- Representative repo: https://huggingface.co/microsoft/Florence-2-base (21,904,186 downloads)
+- Representative repo: https://huggingface.co/microsoft/Florence-2-base (21,332,930 downloads)
 - Other repos: microsoft/Florence-2-base-ft
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -109,8 +109,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen2.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct (5,575,403 downloads)
-- Other repos: Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-32B-Instruct, Qwen/Qwen2.5-7B, Qwen/Qwen2.5-1.5B, Qwen/Qwen2.5-14B-Instruct, Qwen/Qwen2.5-3B, Qwen/Qwen2.5-72B-Instruct, Qwen/Qwen2.5-14B
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct (5,529,521 downloads)
+- Other repos: Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-32B-Instruct, Qwen/Qwen2.5-7B, Qwen/Qwen2.5-1.5B, Qwen/Qwen2.5-14B-Instruct, Qwen/Qwen2.5-72B-Instruct, Qwen/Qwen2.5-3B, Qwen/Qwen2.5-14B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, B, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0

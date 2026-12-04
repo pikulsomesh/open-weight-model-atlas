@@ -2,20 +2,31 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `deepseek-ai/deepseek-coder-v2-lite`
+## Family `keepitreal/vietnamese-sbert`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct (77,710 downloads)
+- Representative repo: https://huggingface.co/keepitreal/vietnamese-sbert (77,983 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `laxhar/noobai-xl-vpred-1.0`
+
+- Representative repo: https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0 (76,744 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Card license_link: https://freedevproject.org/faipl-1.0-sd/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `fremycompany/biolord-2023-m`
 
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (77,254 downloads)
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (76,507 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -31,20 +42,9 @@ My own contributions for this model are covered by the MIT license.
 However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
 ```
 
-## Family `laxhar/noobai-xl-vpred-1.0`
-
-- Representative repo: https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0 (76,719 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `supertone/supertonic-3`
 
-- Representative repo: https://huggingface.co/Supertone/supertonic-3 (75,027 downloads)
+- Representative repo: https://huggingface.co/Supertone/supertonic-3 (76,078 downloads)
 - Other repos: none
 - HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
@@ -279,31 +279,9 @@ This model was trained using PyTorch, which is licensed under the BSD 3-Clause L
 Copyright (c) 2026 Supertone Inc.
 ```
 
-## Family `internlm/internlm`
-
-- Representative repo: https://huggingface.co/internlm/internlm-chat-7b (74,947 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentence-transformers/msmarco-distilbert-cos-v5`
-
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-distilbert-cos-v5 (74,391 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `huggyllama/llama`
 
-- Representative repo: https://huggingface.co/huggyllama/llama-7b (74,175 downloads)
+- Representative repo: https://huggingface.co/huggyllama/llama-7b (75,088 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -393,9 +371,9 @@ If any provision or part of a provision of this License is unlawful, void or une
 
 ```
 
-## Family `bm-k/kosimcse-roberta`
+## Family `internlm/internlm`
 
-- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta (72,599 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm-chat-7b (74,790 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -406,7 +384,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liuhaotian/llava-v1.5`
 
-- Representative repo: https://huggingface.co/liuhaotian/llava-v1.5-7b (72,552 downloads)
+- Representative repo: https://huggingface.co/liuhaotian/llava-v1.5-7b (74,147 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -425,13 +403,13 @@ Copyright (c) Meta Platforms, Inc. All Rights Reserved.
 https://github.com/haotian-liu/LLaVA/issues
 ```
 
-## Family `nvidia/llama-3.1-nemotron-nano`
+## Family `nvidia/mit-b2`
 
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1 (65,922 downloads)
-- Other repos: nvidia/Llama-3.1-Nemotron-Nano-4B-v1.1
+- Representative repo: https://huggingface.co/nvidia/mit-b2 (73,827 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -439,12 +417,28 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-GOVERNING TERMS: Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). Additional Information: [Llama 3.1 Community License Agreement](https://www.llama.com/llama3_1/license/). Built with Llama.
-
-**Model Developer:** NVIDIA
-
-**Model Dates:** Trained between August 2024 and March 2025
-
-**Data Freshness:** The pretraining data has a cutoff of 2023 per Meta Llama 3.1 8B
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
+
+## Family `sentence-transformers/msmarco-distilbert-cos-v5`
+
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-distilbert-cos-v5 (73,468 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `onethink/onethinker`
+
+- Representative repo: https://huggingface.co/OneThink/OneThinker-8B (57,519 downloads)
+- Other repos: OneThink/OneThinker-SFT-Qwen3-8B
+- HF license tags in family: (none), apache-2.0
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

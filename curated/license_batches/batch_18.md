@@ -4,7 +4,7 @@
 
 ## Family `qwen/qwen1.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (107,215 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (106,479 downloads)
 - Other repos: Qwen/Qwen1.5-7B, Qwen/Qwen1.5-0.5B-Chat, Qwen/Qwen1.5-0.5B, Qwen/Qwen1.5-1.8B, Qwen/Qwen1.5-4B-Chat, Qwen/Qwen1.5-7B-Chat, Qwen/Qwen1.5-4B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -74,7 +74,7 @@ You may reproduce and distribute copies of the Materials or derivative works the
 
 ## Family `qwen/qwen3-omni`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (295,693 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (295,527 downloads)
 - Other repos: Qwen/Qwen3-Omni-30B-A3B-Thinking, Qwen/Qwen3-Omni-30B-A3B-Captioner
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -85,7 +85,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `moonshotai/kimi-k2.7-code`
 
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.7-Code (328,763 downloads)
+- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.7-Code (326,750 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -126,20 +126,9 @@ display "Kimi K2.7 Code" on the user interface of such product or service.
 
 ```
 
-## Family `nousresearch/hermes-3-llama-3.1`
-
-- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (324,636 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/personaplex`
 
-- Representative repo: https://huggingface.co/nvidia/personaplex-7b-v1 (322,363 downloads)
+- Representative repo: https://huggingface.co/nvidia/personaplex-7b-v1 (326,298 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -154,9 +143,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). ADDITIONAL INFORMATION: [CC-BY-4.0](https://huggingface.co/kyutai/moshiko-pytorch-bf16).
 ```
 
+## Family `nousresearch/hermes-3-llama-3.1`
+
+- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (324,557 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b2-finetuned-ade-512-512`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (323,192 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `microsoft/trocr-small-handwritten`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (320,775 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (323,084 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -165,9 +176,9 @@ GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Model License
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `roneneldan/tinystories`
+## Family `joe32140/modernbert`
 
-- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (314,575 downloads)
+- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (316,921 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -178,7 +189,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `opengvlab/internvl2-5`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,033 downloads)
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,348 downloads)
 - Other repos: OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-78B-MPO
 - HF license tags in family: mit, other
 - Current atlas tier (pre-audit): A, E
@@ -193,20 +204,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This project is released under the MIT License. This project uses the pre-trained Qwen2.5-3B-Instruct as a component, which is licensed under the Apache License 2.0.
 ```
 
-## Family `joe32140/modernbert`
+## Family `roneneldan/tinystories`
 
-- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (301,697 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nateraw/vit-age-classifier`
-
-- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (298,627 downloads)
+- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (301,672 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

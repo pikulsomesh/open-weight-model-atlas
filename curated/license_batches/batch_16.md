@@ -4,7 +4,7 @@
 
 ## Family `deepseek-ai/deepseek-v3`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (875,287 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (883,332 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -137,7 +137,7 @@ You agree not to use the Model or Derivatives of the Model:
 
 ## Family `black-forest-labs/flux-3-image-klein-comfy`
 
-- Representative repo: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy (812,556 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy (822,055 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -245,7 +245,7 @@ The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (761,105 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (766,875 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -256,7 +256,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/glm-5.3`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.3 (633,591 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-5.3 (637,603 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -299,20 +299,9 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 ```
 
-## Family `nanonets/nanonets-ocr2`
-
-- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (616,848 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `rundiffusion/juggernaut-xl-v9`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (599,825 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (598,782 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -321,9 +310,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `nanonets/nanonets-ocr2`
+
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (580,120 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/nvidia-nemotron-3-ultra`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 (550,493 downloads)
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 (537,947 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -401,7 +401,7 @@ Hugging Face - 06/04/2026 via [Hugging Face](https://huggingface.co/nvidia/NVIDI
 
 ## Family `sentence-transformers/msmarco-bert`
 
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (531,833 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (528,230 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -412,7 +412,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/cosmos-reason2`
 
-- Representative repo: https://huggingface.co/nvidia/Cosmos-Reason2-2B (406,254 downloads)
+- Representative repo: https://huggingface.co/nvidia/Cosmos-Reason2-2B (408,687 downloads)
 - Other repos: nvidia/Cosmos-Reason2-32B, nvidia/Cosmos-Reason2-8B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -439,7 +439,7 @@ Under the NVIDIA Open Model License, NVIDIA confirms:
 
 ## Family `mesolitica/llama2-embedding`
 
-- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (471,982 downloads)
+- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (460,975 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

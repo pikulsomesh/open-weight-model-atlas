@@ -4,7 +4,7 @@
 
 ## Family `playgroundai/playground-v2.5-1024px-aesthetic`
 
-- Representative repo: https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic (15,078 downloads)
+- Representative repo: https://huggingface.co/playgroundai/playground-v2.5-1024px-aesthetic (15,228 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -93,6 +93,17 @@ You agree not to use Playground v2.5 or any derivative works thereof:
 
 ```
 
+## Family `sg161222/realistic-vision-v4.0-novae`
+
+- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE (15,142 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `monadical-labs/minecraft-skin-generator-sdxl`
 
 - Representative repo: https://huggingface.co/monadical-labs/minecraft-skin-generator-sdxl (15,049 downloads)
@@ -104,31 +115,9 @@ You agree not to use Playground v2.5 or any derivative works thereof:
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `pritamdeka/s-biobert-snli-multinli-stsb`
-
-- Representative repo: https://huggingface.co/pritamdeka/S-BioBert-snli-multinli-stsb (15,049 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alimama-creative/flux.1-turbo-alpha`
-
-- Representative repo: https://huggingface.co/alimama-creative/FLUX.1-Turbo-Alpha (14,990 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `johnny-z/anima-light-lavender`
 
-- Representative repo: https://huggingface.co/Johnny-Z/Anima-Light-Lavender (14,960 downloads)
+- Representative repo: https://huggingface.co/Johnny-Z/Anima-Light-Lavender (14,945 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -137,9 +126,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `pritamdeka/s-biobert-snli-multinli-stsb`
+
+- Representative repo: https://huggingface.co/pritamdeka/S-BioBert-snli-multinli-stsb (14,691 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/cosmos-predict2`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Cosmos-Predict2 (14,489 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-coco-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (14,456 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `apple/mobilevit-xx-small`
 
-- Representative repo: https://huggingface.co/apple/mobilevit-xx-small (14,678 downloads)
+- Representative repo: https://huggingface.co/apple/mobilevit-xx-small (14,260 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -241,24 +263,13 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
 
-## Family `comfy-org/cosmos-predict2`
+## Family `allenai/wilddet3d`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Cosmos-Predict2 (14,446 downloads)
+- Representative repo: https://huggingface.co/allenai/WildDet3D (14,218 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nvidia-nemotron-labs-dory1.0`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 (12,952 downloads)
-- Other repos: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-MXFP8
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
+- Card license_link: https://github.com/facebookresearch/sam3/blob/main/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -266,12 +277,12 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-**Governing Download Terms:** Use of this model is governed by the [OpenMDW-1.1 model license](https://openmdw.ai/license/1-1/).
+This model uses SAM 3 and LingBot-Depth weights, and is licensed under the [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE). This model is intended for research and educational use in accordance with Ai2's [Responsible Use Guidelines](https://allenai.org/responsible-use).
 ```
 
 ## Family `jetjodh/sam3`
 
-- Representative repo: https://huggingface.co/jetjodh/sam3 (14,001 downloads)
+- Representative repo: https://huggingface.co/jetjodh/sam3 (14,053 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -344,15 +355,4 @@ b. If you institute litigation or other proceedings against Meta or any entity (
 
 8. Modifications and Amendments. Meta may modify this Agreement from time to time; provided that they are similar in spirit to the current version of the Agreement, but may differ in detail to address new problems or concerns. All such changes will be effective immediately. Your continued use of the SAM Materials after any modification to this Agreement constitutes your agreement to such modification. Except as provided in this Agreement, no modification or addition to any provision of this Agreement will be binding unless it is in writing and signed by an authorized representative of both you and Meta.
 ```
-
-## Family `facebook/mask2former-swin-large-coco-panoptic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (13,966 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

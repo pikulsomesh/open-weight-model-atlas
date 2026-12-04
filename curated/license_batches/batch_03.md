@@ -4,7 +4,7 @@
 
 ## Family `intfloat/multilingual-e5-small`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-small (10,161,640 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-small (10,248,320 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `intfloat/multilingual-e5-large`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-large (7,865,934 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-large (7,883,876 downloads)
 - Other repos: intfloat/multilingual-e5-large-instruct
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge`
 
-- Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,614,991 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,651,750 downloads)
 - Other repos: BAAI/bge-base-en, BAAI/bge-base-zh-v1.5, BAAI/bge-base-zh
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -41,10 +41,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
 
-## Family `qwen/qwen3-embedding`
+## Family `sentence-transformers/paraphrase-multilingual-mpnet`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B (5,620,484 downloads)
-- Other repos: Qwen/Qwen3-Embedding-8B, Qwen/Qwen3-Embedding-4B
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2 (9,168,352 downloads)
+- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -52,10 +52,10 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `sentence-transformers/paraphrase-multilingual-mpnet`
+## Family `qwen/qwen3-embedding`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2 (9,212,656 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B (5,503,110 downloads)
+- Other repos: Qwen/Qwen3-Embedding-8B, Qwen/Qwen3-Embedding-4B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -65,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ai-coustics/quail-voice-focus`
 
-- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (8,441,776 downloads)
+- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (8,911,541 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -76,7 +76,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `laion/clap-htsat-fused`
 
-- Representative repo: https://huggingface.co/laion/clap-htsat-fused (8,326,452 downloads)
+- Representative repo: https://huggingface.co/laion/clap-htsat-fused (8,465,146 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -87,7 +87,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ibm-granite/granite-embedding-small-english-r2`
 
-- Representative repo: https://huggingface.co/ibm-granite/granite-embedding-small-english-r2 (7,680,870 downloads)
+- Representative repo: https://huggingface.co/ibm-granite/granite-embedding-small-english-r2 (7,835,087 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -98,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-small`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small (7,653,043 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small (7,806,570 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -109,7 +109,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct (3,897,783 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct (3,831,491 downloads)
 - Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-8B-Thinking, Qwen/Qwen3-VL-2B-Thinking, Qwen/Qwen3-VL-4B-Thinking
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
