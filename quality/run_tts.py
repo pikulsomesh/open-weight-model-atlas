@@ -15,8 +15,8 @@ import os
 import time
 from pathlib import Path
 
-from quality.common import Result, bootstrap_ci, env_versions, load_manifest, mean_ci, torch_setup
-from quality.textnorm import corpus_wer, word_errors
+from quality.common import Result, env_versions, load_manifest, torch_setup
+from quality.textnorm import word_errors
 
 JUDGE = "openai/whisper-large-v3-turbo"
 UTMOS = ("tarepan/SpeechMOS", "v1.2.0", "utmos22_strong")
@@ -86,24 +86,24 @@ def synthesizer(handler: str, model_id: str, opts: dict, ref: dict):
         from parler_tts import ParlerTTSForConditionalGeneration
         from transformers import AutoTokenizer
 
-        m = ParlerTTSForConditionalGeneration.from_pretrained(model_id).eval()
+        # model card recipe: one tokenizer (the repo's) for description and prompt, no attention masks
+        m = ParlerTTSForConditionalGeneration.from_pretrained(
+            model_id, attn_implementation=opts.get("attn", "eager")).eval()
         tok = AutoTokenizer.from_pretrained(model_id)
-        dtok = AutoTokenizer.from_pretrained(m.config.text_encoder._name_or_path)
-        desc = dtok(opts.get("description", "A female speaker delivers clear, moderately paced speech with very clear audio "
-                                            "and no background noise."), return_tensors="pt")
+        desc = tok(opts.get("description", "A female speaker delivers a slightly expressive and animated speech with a "
+                                           "moderate speed and pitch. The recording is of very high quality, with the "
+                                           "speaker's voice sounding clear and very close up."), return_tensors="pt")
 
         def run(t):
             torch.manual_seed(0)
-            pr = tok(t, return_tensors="pt")
             with torch.inference_mode():
-                g = m.generate(input_ids=desc.input_ids, attention_mask=desc.attention_mask,
-                               prompt_input_ids=pr.input_ids, prompt_attention_mask=pr.attention_mask)
+                g = m.generate(input_ids=desc.input_ids, prompt_input_ids=tok(t, return_tensors="pt").input_ids)
             return g.cpu().numpy().squeeze().astype("float32"), m.config.sampling_rate
         return run
     if handler == "f5tts":
         from f5_tts.api import F5TTS
 
-        m = F5TTS(device="cpu")
+        m = F5TTS(model=opts.get("model", "F5TTS_v1_Base"), device="cpu")
 
         def run(t):
             wav, sr, _ = m.infer(ref_file=ref["path"], ref_text=ref["text"], gen_text=t, seed=0, show_info=lambda *x: None)
@@ -190,6 +190,47 @@ def synthesizer(handler: str, model_id: str, opts: dict, ref: dict):
                 out = m.generate(**inp, max_new_tokens=3072, guidance_scale=3.0, temperature=1.8, top_p=0.90, top_k=45)
             return np.asarray(proc.batch_decode(out)[0], dtype="float32").reshape(-1), 44100
         return run
+    if handler == "kittenml":
+        from kittenml import KittenTTS
+
+        m = KittenTTS(model_id, **{k: opts[k] for k in ("backend", "weights", "device") if k in opts})
+        voice = opts.get("voice")
+        sr = int(getattr(m, "sample_rate", 24000))
+
+        def run(t):
+            w = m.generate(t, voice=voice) if voice else m.generate(t)
+            return np.asarray(w.detach().cpu() if hasattr(w, "detach") else w, dtype="float32"), sr
+        return run
+    if handler == "pocket_tts":
+        from pocket_tts import TTSModel
+
+        m = TTSModel.load_model(**({"language": opts["language"]} if opts.get("language") else {}))
+        state = m.get_state_for_audio_prompt(opts.get("voice", "alba"))
+
+        def run(t):
+            torch.manual_seed(0)
+            return m.generate_audio(state, t).detach().cpu().numpy().astype("float32"), m.sample_rate
+        return run
+    if handler == "neutts":
+        from neutts import NeuTTS
+
+        m = NeuTTS(backbone_repo=model_id, backbone_device="cpu", codec_repo=opts.get("codec", "neuphonic/neucodec"),
+                   codec_device="cpu", seed=0)
+        codes = m.encode_reference(ref["path"])
+
+        def run(t):
+            torch.manual_seed(0)
+            return np.asarray(m.infer(t, codes, ref["text"].strip()), dtype="float32"), m.sample_rate
+        return run
+    if handler == "soprano":
+        from soprano import SopranoTTS
+
+        m = SopranoTTS(backend="transformers", device="cpu", model_path=opts.get("model_path"))
+
+        def run(t):
+            torch.manual_seed(0)
+            return m.infer(t).detach().cpu().numpy().astype("float32").reshape(-1), 32000
+        return run
     raise ValueError(f"unknown handler {handler}")
 
 
@@ -204,6 +245,39 @@ def to16k(wav, sr):
     return librosa.resample(wav, orig_sr=sr, target_sr=16000).astype("float32")
 
 
+def item_shard(spec: str) -> tuple[int, int]:
+    """"k/n" -> (k, n); "" -> (1, 1). Shard k of n holds items k-1, k-1+n, ... of the fixed list."""
+    if not spec:
+        return 1, 1
+    k, n = (int(x) for x in spec.split("/"))
+    if not 1 <= k <= n:
+        raise ValueError(f"bad item shard {spec}")
+    return k, n
+
+
+def tts_metrics(per_item: list[dict]) -> dict:
+    """Corpus WER and mean UTMOS with 95% percentile-bootstrap CIs over sentences. Items must be in
+    the manifest order, so a merged set of shards gives the same numbers as one unsharded job."""
+    from quality.common import bootstrap_ci, mean_ci
+    from quality.textnorm import corpus_wer
+
+    pairs = [(x["errors"], x["words"]) for x in per_item]
+    m_mos, mos_ci = mean_ci([x["utmos"] for x in per_item])
+    return {"wer": corpus_wer(pairs), "wer_ci": bootstrap_ci(len(pairs), lambda idx: corpus_wer(pairs, idx)),
+            "mos": m_mos, "mos_ci": mos_ci, "n": len(per_item)}
+
+
+def tts_row_args(*, model_id: str, record_id: str, per_item: list[dict], settings_wer: str, settings_mos: str,
+                 precision: str, extra: dict) -> list[dict]:
+    """Keyword arguments for the two rows (Result.add / common.make_row) of one model."""
+    k = tts_metrics(per_item)
+    base = {"model_id": model_id, "n": k["n"], "record_id": record_id, "precision": precision, "extra": extra}
+    return [base | {"metric": "tts_intel_wer", "value": k["wer"], "unit": "fraction", "higher_is_better": False,
+                    "settings": settings_wer, "ci95": k["wer_ci"]},
+            base | {"metric": "tts_utmos", "value": k["mos"], "unit": "mos_1_5", "higher_is_better": True,
+                    "settings": settings_mos, "ci95": k["mos_ci"]}]
+
+
 def main() -> int:
     import numpy as np
     import soundfile as sf
@@ -216,20 +290,26 @@ def main() -> int:
     ap.add_argument("--opts", default="{}", help="JSON handler options (voice, speaker, mode, ...)")
     ap.add_argument("--record-ids", default="")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--item-shard", default="", help="k/n: score only every n-th sentence from k-1 (slow models)")
     ap.add_argument("--keep-audio", default="", help="directory to save the 16 kHz syntheses")
     a = ap.parse_args()
     import json
 
     d = Path(a.data) / "tts"
     man = load_manifest(d)
-    items = man["items"][: a.limit or None]
+    all_items = man["items"][: a.limit or None]
+    shard_k, shard_n = item_shard(a.item_shard)
+    idxs = [i for i in range(len(all_items)) if i % shard_n == shard_k - 1]
+    items = [all_items[i] for i in idxs]
     # LibriSpeech transcripts are upper case without punctuation; cloning models expect normal text.
     rt = man["reference_voice"]["text"].lower().strip()
     ref = {"path": str(d / man["reference_voice"]["audio"]), "text": rt[:1].upper() + rt[1:] + ". "}
     res = Result(a.out, "tts", a.model_id)
-    res.data["env"] = env_versions(["torch", "transformers", "kokoro", "kittentts", "parler-tts", "f5-tts",
-                                    "coqui-tts", "qwen-tts", "voxcpm", "librosa"])
+    res.data["env"] = env_versions(["torch", "transformers", "kokoro", "kittentts", "kittenml", "parler-tts", "f5-tts",
+                                    "coqui-tts", "qwen-tts", "voxcpm", "pocket-tts", "neutts", "soprano-tts", "librosa"])
+    opts = json.loads(a.opts)
     rid = a.record_ids or f"{a.model_id}::original"
+    precision = opts.get("precision", "fp32")
     torch = torch_setup()
 
     # 1) synthesize
@@ -240,7 +320,7 @@ def main() -> int:
                 w, sr = sf.read(d / it["human_audio"], dtype="float32")
                 audio[it["id"]] = to16k(w, sr)
         else:
-            fn = synthesizer(a.handler, a.model_id, json.loads(a.opts), ref)
+            fn = synthesizer(a.handler, a.model_id, opts, ref)
             load_s = time.time() - t0
             res.data["load_s"] = round(load_s, 1)
             for k, it in enumerate(items):
@@ -253,7 +333,8 @@ def main() -> int:
                     if fails <= 3:
                         res.error(f"synth:{it['id']}", e)
                 if k % 10 == 0:
-                    print(f"synth {k}/{len(items)} ({time.time() - t0:.0f}s)", flush=True)
+                    print(f"synth {k}/{len(items)} ({time.time() - t0:.0f}s) last dur={audio[it['id']].size / 16000:.1f}s",
+                          flush=True)
             del fn
     except Exception as e:  # noqa: BLE001
         res.error(f"{a.model_id}:load", e)
@@ -302,25 +383,32 @@ def main() -> int:
 
     spec = man["spec"]
     lim = f";limit={a.limit}" if a.limit else ""
-    wer = corpus_wer(pairs)
-    wer_ci = bootstrap_ci(len(pairs), lambda idx: corpus_wer(pairs, idx))
-    m_mos, mos_ci = mean_ci(mos)
-    per_item = [{"id": it["id"], "errors": p[0], "words": p[1], "hyp": h, "utmos": round(s, 4),
-                 "dur_s": round(audio[it["id"]].size / 16000, 2)} for it, p, h, s in zip(items, pairs, hyps, mos)]
-    extra = {"handler": a.handler, "opts": json.loads(a.opts), "failed_sentences": fails,
+    per_item = [{"id": it["id"], "idx": i, "errors": p[0], "words": p[1], "hyp": h, "utmos": round(s, 4),
+                 "dur_s": round(audio[it["id"]].size / 16000, 2)}
+                for i, it, p, h, s in zip(idxs, items, pairs, hyps, mos)]
+    extra = {"handler": a.handler, "opts": opts, "failed_sentences": fails,
              "synth_wall_s": round(synth_s, 1), "audio_s": round(sum(x["dur_s"] for x in per_item), 1)}
+    settings_wer = CANON_WER.format(**spec) + f";{precision}" + lim
+    settings_mos = CANON_MOS.format(**spec) + f";{precision}" + lim
     if a.handler == "human":
-        res.anchor(name="human_recordings", metric="tts_intel_wer", value=wer, ci95=wer_ci, n=len(items))
-        res.anchor(name="human_recordings", metric="tts_utmos", value=m_mos, ci95=mos_ci, n=len(items))
+        k = tts_metrics(per_item)
+        res.anchor(name="human_recordings", metric="tts_intel_wer", value=k["wer"], ci95=k["wer_ci"], n=k["n"])
+        res.anchor(name="human_recordings", metric="tts_utmos", value=k["mos"], ci95=k["mos_ci"], n=k["n"])
         res.data["items"]["_human"] = {"per_item": per_item}
         res.flush()
         return 0
-    res.add(model_id=a.model_id, metric="tts_intel_wer", value=wer, unit="fraction", higher_is_better=False,
-            settings=CANON_WER.format(**spec) + ";fp32" + lim, n=len(items), ci95=wer_ci, record_id=rid,
-            precision="fp32", extra=extra, items=per_item)
-    res.add(model_id=a.model_id, metric="tts_utmos", value=m_mos, unit="mos_1_5", higher_is_better=True,
-            settings=CANON_MOS.format(**spec) + ";fp32" + lim, n=len(items), ci95=mos_ci, record_id=rid,
-            precision="fp32", extra=extra)
+    if shard_n > 1:
+        # rows only once every shard is in: quality/merge.py joins them (same CIs as one job)
+        res.partial(model_id=a.model_id, record_id=rid, shard=shard_k, n_shards=shard_n, n_total=len(all_items),
+                    settings_wer=settings_wer, settings_mos=settings_mos, precision=precision, extra=extra,
+                    per_item=per_item, machine_id=res.data["machine_id"], run_url=res.data["run_url"],
+                    measured_by="project" if os.environ.get("GITHUB_ACTIONS") == "true" else "community")
+        k = tts_metrics(per_item)
+        print(f"shard {shard_k}/{shard_n}: n={k['n']} wer={k['wer']:.4f} utmos={k['mos']:.3f}", flush=True)
+        return 0
+    for kw in tts_row_args(model_id=a.model_id, record_id=rid, per_item=per_item, settings_wer=settings_wer,
+                           settings_mos=settings_mos, precision=precision, extra=extra):
+        res.add(**kw, items=per_item if kw["metric"] == "tts_intel_wer" else None)
     return 0
 
 

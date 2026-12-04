@@ -18,11 +18,38 @@ import json
 from collections import defaultdict
 from pathlib import Path
 
-from quality.common import LONG_COLS, today
+from quality.common import LONG_COLS, make_row, today
 
 
 def fmt(v: float, metric: str) -> str:
     return f"{100 * v:.2f}%" if metric.endswith("wer") else f"{v:.4f}" if v < 10 else f"{v:.2f}"
+
+
+def join_shards(task: str, rid: str, n: int, shards: dict) -> tuple[list[dict], list[dict], str]:
+    """Item shards of one slow model (quality/run_tts.py --item-shard k/n) -> the rows one job would give."""
+    missing = sorted(set(range(1, n + 1)) - set(shards))
+    if missing:
+        return [], [], f"incomplete: shard(s) {missing} of {n} have no result yet"
+    if task != "tts":
+        return [], [], f"item shards are not supported for task {task}"
+    from quality.run_tts import tts_row_args
+
+    parts = [shards[k] for k in range(1, n + 1)]
+    per_item = sorted((x for p in parts for x in p["per_item"]), key=lambda x: x["idx"])
+    if len(per_item) != parts[0]["n_total"] or len({x["idx"] for x in per_item}) != len(per_item):
+        return [], [], f"shards cover {len(per_item)} items, expected {parts[0]['n_total']}"
+    p0 = parts[0]
+    extra = dict(p0["extra"])
+    extra.update(failed_sentences=sum(p["extra"].get("failed_sentences", 0) for p in parts),
+                 synth_wall_s=round(sum(p["extra"].get("synth_wall_s", 0) for p in parts), 1),
+                 audio_s=round(sum(p["extra"].get("audio_s", 0) for p in parts), 1),
+                 item_shards=n, shard_runs=sorted({p["run_url"] for p in parts}))
+    rows = []
+    for kw in tts_row_args(model_id=p0["model_id"], record_id=rid, per_item=per_item, settings_wer=p0["settings_wer"],
+                           settings_mos=p0["settings_mos"], precision=p0["precision"], extra=extra):
+        row = make_row(**kw, machine=p0["machine_id"], url=p0["run_url"], measured_by=p0.get("measured_by"))
+        rows.append(row | {"_updated": max(p["_updated"] for p in parts)})
+    return rows, per_item, ""
 
 
 def main() -> int:
@@ -34,6 +61,7 @@ def main() -> int:
     ap.add_argument("--summary", default="summary.md")
     a = ap.parse_args()
     by_task, anchors, items, errors, jobs = defaultdict(list), defaultdict(list), defaultdict(list), [], []
+    partials = defaultdict(dict)  # (task, record_id, n_shards, settings) -> {shard: partial}
     for f in sorted(Path(a.parts).rglob("*.json")):
         try:
             d = json.loads(f.read_text())
@@ -49,6 +77,19 @@ def main() -> int:
             items[d["task"]].append({"record_id": rid, "model_id": d["model_id"], **per})
         for e in d.get("errors", []):
             errors.append({"task": d["task"], "model_id": d["model_id"], **e})
+        for pt in d.get("partials", []):
+            key = (d["task"], pt["record_id"], pt["n_shards"], pt["settings_wer"])
+            cur = partials[key].get(pt["shard"])
+            if cur is None or d.get("updated", 0) >= cur["_updated"]:
+                partials[key][pt["shard"]] = pt | {"_updated": d.get("updated", 0)}
+    for (task, rid, n, _), shards in sorted(partials.items()):
+        rows, its, err = join_shards(task, rid, n, shards)
+        if err:
+            errors.append({"task": task, "model_id": next(iter(shards.values()))["model_id"],
+                           "where": f"{rid}:item-shards", "error": err})
+            continue
+        by_task[task] += rows
+        items[task].append({"record_id": rid, "model_id": rows[0]["source_model"], "tts_intel_wer": its})
     out = Path(a.out_dir)
     date = today()
     lines = [f"**{sum(len(v) for v in by_task.values())} quality rows** from {len(jobs)} jobs"

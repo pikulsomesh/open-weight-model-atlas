@@ -123,20 +123,21 @@ class Result:
     def add(self, *, model_id: str, metric: str, value: float, unit: str, higher_is_better: bool,
             settings: str, n: int, ci95: list[float], record_id: str, precision: str,
             extra: dict | None = None, items: list | None = None) -> None:
-        ex = {"n": n, "ci95": [round(c, 6) for c in ci95], "machine_id": self.data["machine_id"],
-              "record_id": record_id, "precision": precision, "measured_by": "project"
-              if os.environ.get("GITHUB_ACTIONS") == "true" else "community"}
-        ex.update(extra or {})
-        row = {"source": SOURCE_ID, "source_model": model_id, "match_hint": model_id,
-               "metric": metric, "value": round(float(value), 6), "unit": unit,
-               "higher_is_better": bool(higher_is_better), "settings": settings,
-               "as_of": today(), "url": run_url(), "evidence_level": "MEASURED",
-               "extra": json.dumps(ex, sort_keys=True), "license_hint": None}
+        row = make_row(model_id=model_id, metric=metric, value=value, unit=unit, higher_is_better=higher_is_better,
+                       settings=settings, n=n, ci95=ci95, record_id=record_id, precision=precision, extra=extra,
+                       machine=self.data["machine_id"], url=run_url())
         self.data["rows"].append(row)
         if items is not None:
             self.data["items"].setdefault(record_id, {})[metric] = items
         print("RESULT", json.dumps({"record_id": record_id, "metric": metric,
-                                    "value": row["value"], "ci95": ex["ci95"], "n": n}), flush=True)
+                                    "value": row["value"], "ci95": json.loads(row["extra"])["ci95"], "n": n}), flush=True)
+        self.flush()
+
+    def partial(self, **kw) -> None:
+        """One item shard of a model that is too slow for one job: per-item scores only. quality/merge.py
+        turns a complete set of shards into the same rows a single job would have written."""
+        self.data.setdefault("partials", []).append(kw)
+        print("PARTIAL", json.dumps({k: v for k, v in kw.items() if k != "per_item"}, default=float), flush=True)
         self.flush()
 
     def anchor(self, **kw) -> None:
@@ -151,6 +152,21 @@ class Result:
         print(f"ERROR {where}: {exc.__class__.__name__}: {exc}", file=sys.stderr, flush=True)
         print(tb, file=sys.stderr, flush=True)
         self.flush()
+
+
+def make_row(*, model_id: str, metric: str, value: float, unit: str, higher_is_better: bool, settings: str,
+             n: int, ci95: list[float], record_id: str, precision: str, extra: dict | None, machine: str,
+             url: str, measured_by: str | None = None) -> dict:
+    """One long-format row (pipeline/ingest_benchmarks.py COLS)."""
+    ex = {"n": n, "ci95": [round(c, 6) for c in ci95], "machine_id": machine,
+          "record_id": record_id, "precision": precision, "measured_by": measured_by or (
+              "project" if os.environ.get("GITHUB_ACTIONS") == "true" else "community")}
+    ex.update(extra or {})
+    return {"source": SOURCE_ID, "source_model": model_id, "match_hint": model_id,
+            "metric": metric, "value": round(float(value), 6), "unit": unit,
+            "higher_is_better": bool(higher_is_better), "settings": settings,
+            "as_of": today(), "url": url, "evidence_level": "MEASURED",
+            "extra": json.dumps(ex, sort_keys=True), "license_hint": None}
 
 
 def load_manifest(data_dir: Path) -> dict:
