@@ -1,23 +1,23 @@
 {
- "generated_at": "2026-12-04T16:59:04Z",
- "records": 13472,
- "cells": 51630,
- "edge_models": 3614,
+ "generated_at": "2026-12-04T19:16:20Z",
+ "records": 13470,
+ "cells": 51620,
+ "edge_models": 3613,
  "reference_models": 924,
  "edge_models_by_evidence": {
-  "cataloged": 3614,
+  "cataloged": 3613,
   "quality_ESTIMATED": 41,
   "quality_MEASURED": 128,
-  "quality_PUBLISHED": 391,
+  "quality_PUBLISHED": 390,
   "retention_ESTIMATED": 173,
-  "retention_MEASURED": 4,
+  "retention_MEASURED": 5,
   "speed_ESTIMATED": 977,
   "speed_MEASURED": 1074
  },
  "edge_sub_areas": 17,
  "models_by_area": {
   "text": 1174,
-  "vision": 982,
+  "vision": 981,
   "retrieval": 587,
   "audio": 159,
   "speech": 522,
@@ -36,7 +36,7 @@
   "retrieval": 16
  },
  "license_tiers": {
-  "A": 2395,
+  "A": 2394,
   "D": 233,
   "E": 833,
   "B": 104,
@@ -45,14 +45,14 @@
  "size_bands": {
   "4-10b": 654,
   "1-2b": 416,
-  "lt1b": 2005,
+  "lt1b": 2004,
   "2-4b": 539
  },
  "params_estimated": 594,
  "quant_methods": {
-  "none": 3607,
+  "none": 3606,
   "gguf": 6652,
-  "torch_dynamic": 1616,
+  "torch_dynamic": 1615,
   "ternary": 7,
   "awq": 72,
   "mlx": 470,
@@ -70,11 +70,11 @@
    "scored": 0
   },
   "imagegen.editing": {
-   "models": 29,
+   "models": 28,
    "scored": 0
   },
   "imagegen.t2i": {
-   "models": 117,
+   "models": 118,
    "scored": 12
   },
   "multimodal.generalist": {
@@ -118,8 +118,8 @@
    "scored": 0
   },
   "vision.classification_detection": {
-   "models": 376,
-   "scored": 101
+   "models": 375,
+   "scored": 100
   },
   "vision.ocr_document": {
    "models": 472,
@@ -140,7 +140,7 @@
  },
  "targets": {
   "edge_models": [
-   3614,
+   3613,
    2500
   ],
   "text_models": [
@@ -156,7 +156,7 @@
    300
   ],
   "vision_models": [
-   982,
+   981,
    500
   ],
   "image_generation_models": [
