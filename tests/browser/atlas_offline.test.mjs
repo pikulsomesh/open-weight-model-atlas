@@ -32,7 +32,15 @@ try {
   await page.check("#show-large");
   const rowsAll = await nRows();
   if (!(rowsAll > rows)) fail("show-large should add reference rows");
+  // License tiers show plain-language names, not bare letters.
+  const legend = await page.textContent("#lic-legend");
+  for (const w of ["Commercial OK", "Non-commercial", "Not reviewed"]) if (!legend.includes(w)) fail("license legend missing " + w);
+  await page.selectOption("#lic-use", "permissive");
+  if (!page.url().includes("lic=A")) fail("use preset should set the tiers in the URL");
+  await page.selectOption("#lic-use", "any");
+  await page.click("details.lic-more summary");
   await page.uncheck('#lic-boxes input[value="D"]');
+  if (await page.inputValue("#lic-use") !== "custom") fail("custom tier pick should show as custom");
   const rows2 = await nRows();
   if (!(rows2 < rowsAll)) fail("license filter did not remove a row");
   if (!page.url().includes("lic=")) fail("filters should be kept in the URL");
@@ -41,6 +49,7 @@ try {
   await page.waitForSelector("#detail:not([hidden])");
   const d = await page.textContent("#detail");
   if (!/not legal advice/i.test(d)) fail("detail must say not legal advice");
+  if (!/Can I use it for/.test(d)) fail("detail should show the use-case table");
   // Evidence filter: the sample has no MEASURED numbers, so "Measured speed" empties the matrix.
   await page.selectOption("#ev-filter", "speed");
   if (!/No models match/.test(await page.textContent("#matrix"))) fail("evidence filter should drop unmeasured models");

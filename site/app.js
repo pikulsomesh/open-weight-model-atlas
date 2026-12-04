@@ -11,14 +11,8 @@
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
     ESTIMATED: "Computed by this project from other quantities",
   };
-  // Tier names and one-line tests from docs/project-knowledge/03_license_tiers.md.
-  const LIC_HELP = {
-    A: "A: permissive commercial (e.g. MIT, Apache-2.0)",
-    B: "B: commercial with conditions (user cap, naming, acceptable-use policy, service or output restrictions)",
-    C: "C: copyleft (derivatives must use the same license)",
-    D: "D: research or non-commercial only",
-    E: "E: unclear, not yet audited",
-  };
+  // Plain-language tier names, badges and the license card live in license.js (window.ATLAS_LIC).
+  const LIC = window.ATLAS_LIC;
   let EDGE_MAX = 4e9; // fallback only; records carry role, and meta.edge comes from taxonomy.yaml
   const fmtB = (n) => (n >= 1e9 ? +(n / 1e9).toFixed(1) + "B" : Math.round(n / 1e6) + "M");
   // When the edge set is defined by a fit tier, max_params is only a hard ceiling, so the copy
@@ -106,13 +100,16 @@
     const subs = withData();
     const areas = st.meta.areas.filter((a) => a.sub_areas.some((s) => subs.includes(s.id)));
     $("areas").innerHTML = areas.map((a) => `<button type="button" role="tab" data-area="${a.id}">${esc(a.name)}</button>`).join("");
-    $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC_HELP[t])}"><input type="checkbox" value="${t}"> ${t}</label>`).join("");
+    $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC.tip(t))}"><input type="checkbox" value="${t}"> ${LIC.badge(t)}</label>`).join("");
+    $("lic-legend").innerHTML = `License tiers: ${["A", "B", "C", "D", "E"].map((t) => LIC.badge(t)).join(" ")} <a href="about.html#licenses">What do these mean?</a>`;
+    $("lic-use").innerHTML = LIC.USE_PRESETS.map((u) => `<option value="${u.id}">${esc(u.label)}</option>`).join("") + '<option value="custom" hidden>Custom tiers</option>';
+    $("lic-use").onchange = (e) => { const u = LIC.USE_PRESETS.find((x) => x.id === e.target.value); if (!u) return; st.lic = new Set(u.tiers.split("")); st.limit = 40; syncControls(); render(); };
     $("areas").onclick = (e) => {
       const b = e.target.closest("[data-area]"); if (!b) return;
       st.sub = subs.find((s) => s.startsWith(b.dataset.area + ".")); st.limit = 40; syncControls(); render();
     };
     $("sub-area").onchange = (e) => { st.sub = e.target.value; st.limit = 40; render(); };
-    $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; render(); };
+    $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; syncControls(); render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
@@ -130,6 +127,8 @@
     $("sub-area").innerHTML = opts.map((s) => `<option value="${s}">${esc(subMeta(s).name)}</option>`).join("");
     $("sub-area").value = st.sub;
     $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
+    const key = [...st.lic].sort().join("");
+    $("lic-use").value = LIC.USE_PRESETS.find((u) => u.tiers === key)?.id || "custom";
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
@@ -168,7 +167,7 @@
       <p>${esc(sm.definition || "")}</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
-      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best with a commercial-friendly license (tier A or B): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
+      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best you can use commercially (${LIC.TIERS.A.short} or ${LIC.TIERS.B.short.toLowerCase()}): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
       ${edgeRef ? `<p class="small">Best edge model (runs on the edge hardware set): <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
@@ -216,7 +215,7 @@
     const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
         <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
         <div class="small muted">${esc(m.id.split("/")[0])} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
-        · <span class="lic lic-${esc(m.lic)}" title="${esc((LIC_HELP[m.lic] || "") + (m.rec.license_treatment_note ? " " + m.rec.license_treatment_note : ""))}">${esc(m.lic || "?")}${m.rec.license_treatment_note ? "*" : ""}</span>${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
+        · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
         ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>${tiers.map((t) => {
       const i = cellAt.get(m.id + "|" + t.id);
@@ -253,7 +252,6 @@
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
     };
     const ns = r.norm_score?.[c.sub_area];
-    const uses = r.license_use_cases ? Object.entries(r.license_use_cases).map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, " "))}</td><td class="use-${esc(v)}">${esc(v)}</td></tr>`).join("") : "";
     const raw = Object.values(r.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
     const machine = c.speed?.machine_id && st.meta.machines.find((m) => m.id === c.speed.machine_id);
     $("detail").hidden = false;
@@ -272,15 +270,14 @@
           ${raw ? `<table class="small"><thead><tr><th>Metric</th><th>Value</th><th></th><th>Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
         <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
           <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
-        <div><h3>License <span class="lic lic-${esc(r.license_tier)}">${esc(r.license_tier)}${r.license_treatment_note ? "*" : ""}</span></h3>
-          <p class="small">${esc(r.license_id)} · ${esc(LIC_HELP[r.license_tier] || "")}${r.license_conditions?.length ? ` · conditions: ${r.license_conditions.map((x) => esc(x.replace(/_/g, " "))).join(", ")}` : ""}</p>
-          ${r.license_treatment_note ? `<p class="small">How the atlas treats this: ${esc(r.license_treatment_note.replace(/^\*\s*/, ""))}</p>` : ""}
-          ${uses ? `<table class="small"><tbody>${uses}</tbody></table>` : ""}
-          <p class="small muted">Guidance, not legal advice.</p></div>
+        <div class="lic-block"><h3>License</h3><div class="lic-card">${LIC.card(r, null)}</div></div>
       </div>
       ${ladderHtml(c.model_id)}
       <p class="small muted">Last checked ${esc(r.last_checked)}. Sources: ${(r.sources || []).map((s) => link(s.id)).join(", ")}</p>`;
     $("detail").querySelector(".close").onclick = () => ($("detail").hidden = true);
+    // Quoted clauses arrive with licenses.json (loaded once, on first use).
+    LIC.load().then((L) => { const el = $("detail").querySelector(".lic-card"); if (L && el && st._detail === i) el.innerHTML = LIC.card(r, L); });
+    st._detail = i;
     $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 

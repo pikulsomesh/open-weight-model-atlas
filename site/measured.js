@@ -223,7 +223,7 @@
         const lower = rs[0].higher_is_better === false;
         rs.sort((a, b) => (b.norm_score ?? -1) - (a.norm_score ?? -1) || (lower ? a.value - b.value : b.value - a.value));
         const ref = refOf(sub);
-        const row = (q, i) => `<tr title="${esc(q.settings || "")}"><td class="num">${i + 1}</td><td><a href="https://huggingface.co/${esc(q.model_id)}" target="_blank" rel="noopener">${esc(q.model_id)}</a></td><td>${esc(q.variant)}</td><td class="num">${fmtP(q.params_total)}</td><td><span class="lic lic-${esc(q.license_tier)}">${esc(q.license_tier || "?")}</span></td><td class="num">${fmtNum(q.value)}</td><td class="num">${q.norm_score != null ? Math.round(q.norm_score) + "%" : ""}</td></tr>`;
+        const row = (q, i) => `<tr title="${esc(q.settings || "")}"><td class="num">${i + 1}</td><td><a href="https://huggingface.co/${esc(q.model_id)}" target="_blank" rel="noopener">${esc(q.model_id)}</a></td><td>${esc(q.variant)}</td><td class="num">${fmtP(q.params_total)}</td><td>${window.ATLAS_LIC ? window.ATLAS_LIC.badge(q.license_tier) : esc(q.license_tier || "?")}</td><td class="num">${fmtNum(q.value)}</td><td class="num">${q.norm_score != null ? Math.round(q.norm_score) + "%" : ""}</td></tr>`;
         const head = `<thead><tr><th class="num">#</th><th>Model</th><th>Variant</th><th class="num">Params</th><th>License</th><th class="num">${esc(metricName[metric] || metric)}${lower ? " (lower is better)" : ""}</th><th class="num">% of best measured</th></tr></thead>`;
         const top = rs.slice(0, 10), rest = rs.slice(10);
         return `<div class="qual-task"><h3>${esc(subName[sub] || sub)} · ${esc(metricName[metric] || metric)} <span class="small muted">${rs.length} rows ${ev("MEASURED")}</span></h3>

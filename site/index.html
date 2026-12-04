@@ -39,7 +39,8 @@
       <div id="areas" class="tabs" role="tablist"></div>
       <div class="row">
         <label>Task <select id="sub-area"></select></label>
-        <fieldset class="lic"><legend>License tiers</legend><span id="lic-boxes"></span></fieldset>
+        <label>License: I need it for <select id="lic-use"></select></label>
+        <details class="lic-more"><summary>Pick tiers</summary><fieldset class="lic-set"><legend class="sr-only">License tiers</legend><span id="lic-boxes"></span></fieldset></details>
         <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
         <label title="Models over the edge bound are shown as reference ceilings"><input type="checkbox" id="show-large"> Show larger reference models</label>
         <label>Evidence <select id="ev-filter">
@@ -52,6 +53,7 @@
       </div>
     </section>
 
+    <p class="lic-legend small" id="lic-legend"></p>
     <section id="sub-info" class="info"></section>
 
     <section class="matrix-wrap">
@@ -72,6 +74,7 @@
   </footer>
   <script src="config.js"></script>
   <script src="evidence.js"></script>
+  <script src="license.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
