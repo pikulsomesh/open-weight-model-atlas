@@ -157,7 +157,7 @@ jobs:
     needs: [catalog, speed, quality]
     if: always() && needs.catalog.result == 'success'
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 300   # the rebuild alone takes ~1 h (build) + ~10 min (license batches)
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GH_TOKEN: ${{ github.token }}
@@ -167,6 +167,12 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
+      - name: Restore HTTP response cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/http
+          key: http-${{ github.run_id }}
+          restore-keys: http-
       - run: pip install -e ".[dev]"
       - uses: actions/download-artifact@v4
         with: {name: refresh-raw, path: raw/}
