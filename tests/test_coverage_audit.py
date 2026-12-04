@@ -18,7 +18,8 @@ def test_failure_reason_buckets():
     assert fr("OSError: You are trying to access a gated repo. 403") == "gated repo"
     assert fr("ModuleNotFoundError: No module named 'xformers'") == "missing dependency"
     assert fr("ValueError: does not recognize this architecture") == "architecture not supported by runner"
-    assert fr("AssertionError: Input height (224) doesn't match model (448).") == "other failure"
+    assert fr("AssertionError: Input height (224) doesn't match model (448).").startswith("input size mismatch")
+    assert fr("TypeError: forward() missing 1 required positional argument") == "other failure"
 
 
 def test_harness_lookup():

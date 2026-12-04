@@ -77,6 +77,8 @@ def failure_reason(note: str) -> str:
         return "out of memory"
     if "timeout" in n or "timed out" in n or "time limit" in n:
         return "timeout"
+    if "doesn't match model" in n or "must be divisible by window" in n or "size of tensor a (197)" in n:
+        return "input size mismatch (fixed: timm pretrained_cfg.input_size)"
     if "no space" in n:
         return "disk full"
     if "does not recognize" in n or "not supported" in n or "unknown model architecture" in n \
@@ -223,7 +225,8 @@ def main() -> int:
             reason = "not run yet"
         owner = OWNED_ELSEWHERE.get(task or "", "")
         # only models a plain re-run can close; failures wait for the harness fix named in the report
-        queue = reason in ("not run yet", "tried, no speed row", "failed: timeout", "failed: disk full") and not owner
+        queue = (reason in ("not run yet", "tried, no speed row", "failed: timeout", "failed: disk full")
+                 or reason.startswith("failed: input size mismatch")) and not owner
         note = (fails.get(m["model_id"]) or [""])[-1][:160].replace("\n", " ")
         speed_gaps.append({"model_id": m["model_id"], "sub_area": m["sub_area"], "task": task or "",
                            "params_b": round(m["params"] / 1e9, 3), "hf_downloads": m["downloads"],
@@ -311,7 +314,7 @@ def main() -> int:
           "## Why edge models lack measured speed", "", "| Reason | Models |", "|---|---:|"]
     for k, v in reasons.most_common():
         L.append(f"| {k} | {v} |")
-    L += ["", "Queued = not run yet, or a run that timed out. Every other reason needs a change first: a harness fix "
+    L += ["", "Queued = not run yet, a run that timed out, or a failure the harness now fixes (timm input sizes). Every other reason needs a change first: a harness fix "
           "for failures (the error is in `last_error`), a quantized or BF16 path for models too large in FP32, "
           "a GGUF build or a transformers path for models without one, a runner for sub-areas with none, and "
           "access for gated repos. Base checkpoints are listed, not benchmarked. ASR and TTS gaps are listed "

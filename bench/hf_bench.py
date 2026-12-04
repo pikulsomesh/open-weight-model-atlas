@@ -121,6 +121,9 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     if isinstance(size, dict) and "longest_edge" in size and "height" not in size:
         h = w = min(int(size["longest_edge"]), 800)
     msz = getattr(cfg, "image_size", None) or getattr(getattr(cfg, "vision_config", None), "image_size", None)
+    pre = getattr(cfg, "pretrained_cfg", None) or {}  # timm checkpoints: pretrained_cfg.input_size = [3, H, W]
+    if not msz and isinstance(pre, dict) and len(pre.get("input_size") or []) == 3:
+        msz = list(pre["input_size"][1:])
     if isinstance(msz, int):  # the model's own input size wins over the processor's resize target
         h = w = msz
     elif isinstance(msz, (list, tuple)) and len(msz) == 2:

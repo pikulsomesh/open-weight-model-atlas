@@ -7,7 +7,7 @@
   "measured_speed": 1317,
   "measured_quality": 420,
   "speed_gaps": 2311,
-  "speed_gaps_queued": 326,
+  "speed_gaps_queued": 359,
   "quality_gaps_top": 170
  },
  "speed_gap_reasons": {
@@ -15,12 +15,13 @@
   "base checkpoint (not benchmarked)": 459,
   "no GGUF build": 442,
   "failed: architecture not supported by runner": 227,
-  "failed: other failure": 189,
   "no runner for this sub-area": 182,
+  "failed: other failure": 156,
   "not in bench catalog": 110,
   "skipped: too large for the runner (FP32 or file size)": 95,
   "failed: missing dependency": 37,
   "failed: gated repo": 33,
+  "failed: input size mismatch (fixed: timm pretrained_cfg.input_size)": 33,
   "failed: file not found": 21,
   "tried, no speed row": 1,
   "failed: out of memory": 1
@@ -217,7 +218,7 @@
    "measured_quality": 0,
    "top10_measured_quality": 0,
    "speed_gaps": 120,
-   "speed_gaps_queued": 8,
+   "speed_gaps_queued": 41,
    "quality_gaps_top": 20,
    "quality_harness": "none yet"
   },
