@@ -1,0 +1,24 @@
+[
+ {
+  "name": "human_recordings",
+  "metric": "tts_intel_wer",
+  "value": 0.03177257525083612,
+  "ci95": [
+   0.011494252873563218,
+   0.066006600660066
+  ],
+  "n": 100,
+  "run_url": "https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/46641405651"
+ },
+ {
+  "name": "human_recordings",
+  "metric": "tts_utmos",
+  "value": 3.994649016857147,
+  "ci95": [
+   3.9230896162986757,
+   4.061094739437103
+  ],
+  "n": 100,
+  "run_url": "https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/46641405651"
+ }
+]
