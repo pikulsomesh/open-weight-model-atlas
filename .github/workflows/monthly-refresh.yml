@@ -1,0 +1,237 @@
+# Monthly refresh of the whole atlas, on GitHub-hosted runners only (public repo: Actions
+# minutes are free, so this costs $0). Secrets: HF_TOKEN (Hub rate limits), passed on to
+# the measurement workflows with `secrets: inherit`.
+#
+#   1. catalog  - re-pull the Hugging Face catalog and leaderboards (make ingest + build) and
+#                 pick the models that are new since the last catalog and not yet measured
+#                 (tools/refresh_new_models.py).
+#   2. speed    - bench-cpu.yml on those models only (catalog breadth pass on linux-x64).
+#   3. quality  - quality-eval.yml on those models only (auto-expansion rules, auto=only).
+#   4. publish  - add the new result CSVs, rebuild atlas.json and the site data, validate,
+#                 write docs/changelog/<date>.md and open a PR from data-refresh/<date>-<run>.
+#                 Nothing is ever pushed to main; merging the PR redeploys the site (pages.yml).
+#
+# Triggers: monthly schedule, manual dispatch, and pushes to claude/** branches whose head
+# commit message contains "[refresh ...]" (test of this workflow; options as key=value, e.g.
+# "[refresh backfill=1 max_speed=3 max_quality=2]"). A push test opens its PR against the
+# pushed branch, not main.
+name: monthly-refresh
+
+on:
+  schedule:
+    - cron: "17 5 2 * *"   # 05:17 UTC on the 2nd of each month
+  workflow_dispatch:
+    inputs:
+      max_speed: {description: 'Most new models to speed-test (by downloads; the rest wait a month)', default: '400'}
+      max_quality: {description: 'Most new models to quality-test', default: '60'}
+      backfill: {description: 'Also measure cataloged models that were never measured', type: boolean, default: false}
+      bench_filters: {description: 'bench-cpu plan filters', default: 'tasks=catalog runners=linux-x64 extra_top=0 breadth=1 batch=8'}
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/monthly-refresh.yml", "tools/refresh_*.py"]
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: read
+
+concurrency:
+  group: monthly-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  catalog:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[refresh')
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+    outputs:
+      has_speed: ${{ steps.pick.outputs.has_speed }}
+      has_quality: ${{ steps.pick.outputs.has_quality }}
+      bench_filters: ${{ steps.opts.outputs.bench_filters }}
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - id: opts
+        env:
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          # dispatch inputs, else "[refresh k=v ...]" from a test push, else the defaults
+          opt() { v=$(printf '%s' "$COMMIT_MSG" | grep -o "\[refresh[^]]*\]" | grep -o "$1=[^] ]*" | head -1 | cut -d= -f2-); echo "${v:-$2}"; }
+          echo "max_speed=$(opt max_speed '${{ inputs.max_speed || '400' }}')" >> "$GITHUB_OUTPUT"
+          echo "max_quality=$(opt max_quality '${{ inputs.max_quality || '60' }}')" >> "$GITHUB_OUTPUT"
+          B=$(opt backfill '${{ inputs.backfill && '1' || '0' }}'); [ "$B" = true ] && B=1
+          echo "backfill=$B" >> "$GITHUB_OUTPUT"
+          F='${{ inputs.bench_filters || 'tasks=catalog runners=linux-x64 extra_top=0 breadth=1 batch=8' }}'
+          echo "bench_filters=$F" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Keep the current build for the changelog
+        run: |
+          mkdir -p refresh/old
+          git show origin/main:bench/catalog.json > refresh/old/catalog.json 2>/dev/null || cp bench/catalog.json refresh/old/catalog.json
+          cp site/data/atlas.json refresh/old/atlas.json
+          cp docs/reports/coverage.json refresh/old/coverage.json || true
+      - name: Restore HTTP response cache
+        uses: actions/cache/restore@v4
+        with:
+          path: cache/http
+          key: http-${{ github.run_id }}
+          restore-keys: http-
+      - run: pip install -e ".[dev]"
+      - run: python -m pytest -q tests
+      - name: Ingest (HF Hub + leaderboards)
+        run: make ingest
+      - name: Save HTTP response cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: cache/http
+          key: http-${{ github.run_id }}
+      - name: Build (new bench/catalog.json)
+        run: make build
+      - name: Pick new, unmeasured models
+        id: pick
+        run: |
+          BF=""; [ "${{ steps.opts.outputs.backfill }}" = 1 ] && BF=--backfill
+          python tools/refresh_new_models.py --old refresh/old/catalog.json --new bench/catalog.json --out refresh \
+            --max-speed "${{ steps.opts.outputs.max_speed }}" --max-quality "${{ steps.opts.outputs.max_quality }}" $BF
+          mkdir -p refresh/speed refresh/quality
+          cp refresh/catalog_speed.json refresh/speed/catalog.json
+          cp refresh/catalog_quality.json refresh/quality/catalog.json
+          python -c "import json; d=json.load(open('refresh/new_models.json')); print('speed:', *d['speed'][:50]); print('quality:', *d['quality'][:50])"
+      - uses: actions/upload-artifact@v4
+        with: {name: refresh-raw, path: raw/, retention-days: 14}
+      - uses: actions/upload-artifact@v4
+        with: {name: refresh-meta, path: refresh/, retention-days: 30}
+      - uses: actions/upload-artifact@v4
+        with: {name: refresh-catalog-speed, path: refresh/speed/catalog.json, retention-days: 7}
+      - uses: actions/upload-artifact@v4
+        with: {name: refresh-catalog-quality, path: refresh/quality/catalog.json, retention-days: 7}
+
+  speed:
+    needs: catalog
+    if: needs.catalog.outputs.has_speed == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    uses: ./.github/workflows/bench-cpu.yml
+    with:
+      called: true
+      catalog_artifact: refresh-catalog-speed
+      filters: ${{ needs.catalog.outputs.bench_filters }}
+    secrets: inherit
+
+  quality:
+    needs: catalog
+    if: needs.catalog.outputs.has_quality == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: read
+    uses: ./.github/workflows/quality-eval.yml
+    with:
+      called: true
+      catalog_artifact: refresh-catalog-quality
+      filters: auto=only
+    secrets: inherit
+
+  publish:
+    needs: [catalog, speed, quality]
+    if: always() && needs.catalog.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - uses: actions/download-artifact@v4
+        with: {name: refresh-raw, path: raw/}
+      - uses: actions/download-artifact@v4
+        with: {name: refresh-meta, path: refresh/}
+      - name: Speed results of this run
+        if: needs.speed.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: {name: results-merged, path: parts/speed}
+      - name: Quality results of this run
+        if: needs.quality.result != 'skipped'
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: {name: refresh-quality-results, path: parts/quality}
+      - name: Add them to the data
+        id: add
+        run: |
+          D=$(date -u +%F); echo "date=$D" >> "$GITHUB_OUTPUT"
+          SPEED=""
+          if ls parts/speed/*.csv >/dev/null 2>&1; then
+            SPEED="bench/results/${D}_run${{ github.run_id }}_refresh.csv"
+            cp "$(ls parts/speed/*.csv | head -1)" "$SPEED"
+          fi
+          QUAL=""
+          if ls parts/quality/*.csv >/dev/null 2>&1; then
+            cp parts/quality/*.csv data/measured/quality/
+            QUAL=$(cd parts/quality && ls *.csv | sed 's|^|data/measured/quality/|' | tr '\n' ' ')
+          fi
+          echo "speed=$SPEED" >> "$GITHUB_OUTPUT"; echo "quality=$QUAL" >> "$GITHUB_OUTPUT"
+          echo "speed: ${SPEED:-none}; quality: ${QUAL:-none}; speed job ${{ needs.speed.result }}, quality job ${{ needs.quality.result }}"
+      - name: Rebuild atlas.json and the site data
+        run: |
+          python -m pipeline.ingest_benchmarks --only atlas_measured --append
+          make build
+          make license-batches
+          make validate
+          python tools/build_site_meta.py
+      - name: Changelog
+        run: |
+          python tools/refresh_changelog.py --date "${{ steps.add.outputs.date }}" \
+            --old-atlas refresh/old/atlas.json --new-atlas site/data/atlas.json \
+            --old-coverage refresh/old/coverage.json --new-coverage docs/reports/coverage.json \
+            --new-models refresh/new_models.json \
+            --speed-csv ${{ steps.add.outputs.speed }} --quality-csv ${{ steps.add.outputs.quality }} \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --out "docs/changelog/${{ steps.add.outputs.date }}.md"
+          cat "docs/changelog/${{ steps.add.outputs.date }}.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Commit to a refresh branch and open a PR
+        run: |
+          D="${{ steps.add.outputs.date }}"
+          BASE="${GITHUB_REF_NAME}"
+          B="data-refresh/${D}-${{ github.run_id }}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$B"
+          git add site/data bench/catalog.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
+                  docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -q -m "data: monthly refresh ${D} (run ${{ github.run_id }})"
+          git push -q origin "$B"
+          {
+            echo "Automated monthly refresh from [run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo "Speed job: ${{ needs.speed.result }}; quality job: ${{ needs.quality.result }}. Tests, schema validation and the anonymity check passed in the run."
+            echo "PRs opened by Actions do not trigger other workflows, so the checks list may be empty."
+            echo; cat "docs/changelog/${D}.md"
+          } > body.md
+          head -c 60000 body.md > body_cut.md
+          jq -n --arg t "Monthly atlas refresh ${D}" --arg h "$B" --arg b "$BASE" --rawfile body body_cut.md \
+            '{title:$t, head:$h, base:$b, body:$body}' > pr.json
+          if gh api "repos/${{ github.repository }}/pulls" --input pr.json --jq .html_url; then exit 0; fi
+          echo "::warning::Could not open the PR (Settings > Actions > General > Allow GitHub Actions to create pull requests). Opening an issue instead."
+          jq -n --arg t "Monthly atlas refresh ${D}: review branch ${B}" \
+            --arg body "Actions could not open the PR. Compare and open it here: ${{ github.server_url }}/${{ github.repository }}/compare/${BASE}...${B}?expand=1" \
+            '{title:$t, body:$body}' > issue.json
+          gh api "repos/${{ github.repository }}/issues" --input issue.json --jq .html_url
