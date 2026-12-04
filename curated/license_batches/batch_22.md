@@ -134,7 +134,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `unsloth/meta-llama-3.1`
 
-- Representative repo: https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct (152,863 downloads)
+- Representative repo: https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct (152,471 downloads)
 - Other repos: unsloth/Meta-Llama-3.1-8B
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
