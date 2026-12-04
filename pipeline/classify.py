@@ -57,6 +57,19 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
                  "reasoning", "fp8", "bf16", "gguf", "awq", "gptq", "mlx", "pt", "v0", "latest"}
 
 
+NAME_SIZE = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([BbMm])(?![A-Za-z0-9])")
+
+
+def name_params(model_id: str) -> float | None:
+    """Largest size token in the repo name ("Hermes-4-14B" -> 1.4e10, "SmolLM2-360M" -> 3.6e8);
+    MoE active-size tokens ("A3B") and "8x7B"-style products are ignored (None)."""
+    name = model_id.split("/")[-1]
+    if re.search(r"\d+x\d+(\.\d+)?[Bb]", name):
+        return None
+    vals = [float(n) * (1e9 if u in "Bb" else 1e6) for n, u in NAME_SIZE.findall(name)]
+    return max(vals) if vals else None
+
+
 def family_of(model_id: str) -> str:
     """Family slug: author + name up to the first size/variant token, e.g.
     meta-llama/Llama-3.1-8B-Instruct -> meta-llama/llama-3.1; Qwen/Qwen2.5-7B -> qwen/qwen2.5."""
@@ -243,6 +256,22 @@ def main() -> int:
         params = float(m["params_total"]) if pd.notna(m["params_total"]) else None
         wbytes = m["weights_bytes_files"] if pd.notna(m["weights_bytes_files"]) else m["weights_bytes_dtype"]
         params_est = False
+        params_fix = None
+        if params:
+            # Sanity check of the Hub's safetensors parameter count (2026-12-04): packed or
+            # partial metadata can report e.g. 424,960 for a 14B model. Treated as broken when
+            # the weight files hold > 1000 bytes per reported parameter (fp32 is 4; repos with
+            # several checkpoints or bundled encoders stay well below 1000), or, without file
+            # sizes, when the name states a size > 100x larger. Names alone are not trusted
+            # otherwise: drafts, adapters and distills carry their base model's size.
+            # Then the count is ESTIMATED from the files (bytes / 2) or from the name.
+            nb = name_params(mid)
+            wb = float(wbytes) if pd.notna(wbytes) and wbytes else None
+            if (wb and wb / params > 1000) or (not wb and nb and nb > 100 * params):
+                params_fix = f"Hub metadata reported {params:,.0f} parameters (implausible); "
+                params = wb / 2 if wb else nb
+                params_est = True
+                params_fix += ("ESTIMATED from weight-file bytes." if wb else "ESTIMATED from the size in the model name.")
         if not params and pd.notna(wbytes) and wbytes:
             # ESTIMATED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
             # errs toward "reference" (not benchmarked), never toward a false edge claim.
@@ -326,7 +355,8 @@ def main() -> int:
                         "is_variant": False, "variant_license": None,
                         "notes": "; ".join(x for x in (
                             "Base (pretrained) checkpoint: listed, not scored for chat." if is_base_ckpt else None,
-                            "Parameter count ESTIMATED from weight-file bytes at 2 bytes/parameter." if params_est else None,
+                            params_fix or ("Parameter count ESTIMATED from weight-file bytes at 2 bytes/parameter."
+                                           if params_est else None),
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
         orig_idx = len(records) - 1
