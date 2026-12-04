@@ -53,7 +53,13 @@ def int8(model):
 def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads: int) -> list[dict]:
     from sentence_transformers import SentenceTransformer
 
-    m = SentenceTransformer(model_id, device="cpu", trust_remote_code=True)
+    try:
+        m = SentenceTransformer(model_id, device="cpu", trust_remote_code=True)
+    except AssertionError as e:  # stella / arctic-embed-v2 / new gte remote code: xformers path is GPU-only
+        if "xformers" not in str(e):
+            raise
+        m = SentenceTransformer(model_id, device="cpu", trust_remote_code=True,
+                                config_kwargs={"use_memory_efficient_attention": False, "unpad_inputs": False})
     if variant == "INT8-DYNAMIC":
         m = int8(m)
     tok = m.tokenizer
@@ -263,9 +269,10 @@ def run_music(model_id: str, variant: str, repeats: int, threads: int) -> list[d
 
 def run_image(model_id: str, variant: str, repeats: int, threads: int) -> list[dict]:
     import torch
-    from diffusers import AutoPipelineForText2Image
+    from diffusers import AutoPipelineForInpainting, AutoPipelineForText2Image
 
-    p = AutoPipelineForText2Image.from_pretrained(model_id, torch_dtype=torch.float32)
+    inpaint = "inpaint" in model_id.lower()  # 9-channel UNets need an image and a mask
+    p = (AutoPipelineForInpainting if inpaint else AutoPipelineForText2Image).from_pretrained(model_id, torch_dtype=torch.float32)
     p.set_progress_bar_config(disable=True)
     if variant == "INT8-DYNAMIC":
         for name in ("unet", "transformer", "text_encoder", "text_encoder_2"):
@@ -275,6 +282,11 @@ def run_image(model_id: str, variant: str, repeats: int, threads: int) -> list[d
     kw = dict(prompt="a red bicycle leaning against a stone wall, morning light", num_inference_steps=steps,
               height=512, width=512, guidance_scale=0.0 if "turbo" in model_id.lower() else 5.0,
               generator=torch.Generator().manual_seed(42))
+    if inpaint:
+        from PIL import Image
+
+        kw |= {"image": Image.new("RGB", (512, 512), (128, 128, 128)), "mask_image": Image.new("L", (512, 512), 255),
+               "strength": 1.0}
     t = timed(lambda: p(**kw), repeats)
     return [{"test": f"512x512_{steps}step", "metric": "s_per_image", "vals": t},
             {"test": "512x512_per_step", "metric": "s_per_step", "vals": [v / steps for v in t]}]
