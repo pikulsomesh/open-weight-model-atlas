@@ -11,7 +11,7 @@
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html" aria-current="page">Atlas</a> <a href="about.html">Why this exists</a> <a href="demo/">Try it live</a></nav>
+    <nav><a href="index.html" aria-current="page">Atlas</a> <a href="measured.html">Measured results</a> <a href="about.html">Why this exists</a> <a href="demo/">Try it live</a></nav>
   </header>
   <main>
     <div id="sample-banner" class="banner" hidden>
@@ -33,6 +33,8 @@
       <a href="about.html">How it compares</a>.
     </aside>
 
+    <section id="evidence" class="evidence" hidden></section>
+
     <section class="controls" aria-label="Filters">
       <div id="areas" class="tabs" role="tablist"></div>
       <div class="row">
@@ -40,6 +42,12 @@
         <fieldset class="lic"><legend>License tiers</legend><span id="lic-boxes"></span></fieldset>
         <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
         <label title="Models over the edge bound are shown as reference ceilings"><input type="checkbox" id="show-large"> Show larger reference models</label>
+        <label>Evidence <select id="ev-filter">
+          <option value="all">All models</option>
+          <option value="any">Anything measured</option>
+          <option value="speed">Measured speed</option>
+          <option value="quality">Measured quality</option>
+        </select></label>
         <label class="grow">Find <input type="search" id="search" placeholder="model name"></label>
       </div>
     </section>
@@ -63,6 +71,7 @@
     <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
   </footer>
   <script src="config.js"></script>
+  <script src="evidence.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

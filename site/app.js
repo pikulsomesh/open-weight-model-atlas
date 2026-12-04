@@ -25,7 +25,7 @@
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", limit: 40, index: null, cache: {}, demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", evf: "all", limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -56,12 +56,14 @@
     if (p.get("lic")) st.lic = new Set(p.get("lic").split(""));
     st.fitsOnly = p.get("fits") === "1";
     st.showLarge = p.get("large") === "1";
+    st.evf = ["speed", "quality", "any"].includes(p.get("ev")) ? p.get("ev") : "all";
   }
   function writeHash() {
     const p = new URLSearchParams({ task: st.sub });
     if (st.lic.size < 5) p.set("lic", [...st.lic].sort().join(""));
     if (st.fitsOnly) p.set("fits", "1");
     if (st.showLarge) p.set("large", "1");
+    if (st.evf !== "all") p.set("ev", st.evf);
     history.replaceState(null, "", "#" + p.toString());
   }
 
@@ -84,6 +86,17 @@
     const large = r.role ? r.role === "reference" : r.params_total > EDGE_MAX;
     return { id: mid, rec: r, params: r.params_total, active: r.params_active, lic: r.license_tier, licId: r.license_id, gated: r.gated_access, large };
   }
+  const hasMeasuredSpeed = (r) => Object.values(r.speed || {}).some((s) => s.evidence_level === "MEASURED");
+  const hasMeasuredQuality = (r) => Object.values(r.raw_scores || {}).some((s) => s.evidence_level === "MEASURED");
+  // "mean_chance_adjusted(hellaswag,winogrande,arc_challenge)" -> readable text.
+  const BENCH = { hellaswag: "HellaSwag", winogrande: "WinoGrande", arc_challenge: "ARC-Challenge", arc_easy: "ARC-Easy", mmlu: "MMLU", piqa: "PIQA" };
+  const metricText = (m) => { const x = /^mean_chance_adjusted\((.*)\)$/.exec(m || ""); return x ? "chance-adjusted mean accuracy on " + x[1].split(",").map((b) => BENCH[b] || b).join(", ") : m; };
+  const fmtNum = (v) => (v == null ? "" : v === 0 ? "0" : v >= 100 ? String(Math.round(v)) : v >= 10 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v.toPrecision(2));
+  // In-job spread of a MEASURED speed: "± std" over n repeats on one runner.
+  const pm = (s) => (s && s.evidence_level === "MEASURED" && s.std != null ? ` ± ${fmtNum(s.std)}` : "");
+  // GitHub's x64 runner label mixes CPU types, so speeds there vary more between runs than within one
+  // (docs/project-knowledge/06_speed_protocol.md, replica run 46553878408).
+  const HOST_SPREAD = { gh_ubuntu_x64_4c: "Between runners of this label (five CPU types), generation speed varied with a coefficient of variation of 17–27%, much more than the in-job ± shown here." };
   const fmtParams = (n) => (!n ? "?" : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : Math.round(n / 1e6) + "M");
   const shortName = (mid) => mid.split("/").pop();
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
@@ -102,6 +115,7 @@
     $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
+    $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
     $("more").onclick = () => { st.limit += 40; draw(); };
     $("search").oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); st.limit = 40; render(); };
     $("matrix").onclick = (e) => { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); };
@@ -118,6 +132,7 @@
     $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
+    $("ev-filter").value = st.evf;
   }
 
   // ---------- matrix ----------
@@ -170,6 +185,14 @@
     const nLarge = models.filter((m) => m.large).length;
     if (!st.showLarge) models = models.filter((m) => !m.large);
     if (st.fitsOnly) models = models.filter((m) => cells.some((c) => c.model_id === m.id && c.feasibility !== "no"));
+    if (st.evf !== "all") {
+      const want = st.evf;
+      models = models.filter((m) => {
+        const rs = recsByModel.get(m.id) || [];
+        const sp = rs.some(hasMeasuredSpeed), q = rs.some(hasMeasuredQuality);
+        return want === "speed" ? sp : want === "quality" ? q : sp || q;
+      });
+    }
     const bestOf = new Map();
     const best = (mid) => {
       if (bestOf.has(mid)) return bestOf.get(mid);
@@ -209,7 +232,7 @@
   function cellHtml(c, i) {
     if (!c) return '<td class="na" title="Not assessed">·</td>';
     if (c.feasibility === "no" || !c.best_variant_id) return '<td class="no" title="Does not fit in this hardware\'s memory">–</td>';
-    const sp = c.speed ? `${c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)} ${UNIT[c.speed.metric] || ""}` : "";
+    const sp = c.speed ? `${c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)}${pm(c.speed)} ${UNIT[c.speed.metric] || ""}` : "";
     return `<td data-cell="${i}" tabindex="0" class="fit-${c.feasibility} ${scoreClass(c.norm_score)}">
       <div class="q">${esc(c.quant_label || "")}</div>
       <div class="score">${c.norm_score != null ? Math.round(c.norm_score) + "%" : "<span class=muted>no score</span>"}</div>
@@ -247,17 +270,86 @@
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercial-friendly model.</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}
           ${raw ? `<table class="small"><thead><tr><th>Metric</th><th>Value</th><th></th><th>Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
-        <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
-          <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>` : "<p class=muted>No speed data.</p>"}</div>
+        <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
+          <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
         <div><h3>License <span class="lic lic-${esc(r.license_tier)}">${esc(r.license_tier)}${r.license_treatment_note ? "*" : ""}</span></h3>
           <p class="small">${esc(r.license_id)} · ${esc(LIC_HELP[r.license_tier] || "")}${r.license_conditions?.length ? ` · conditions: ${r.license_conditions.map((x) => esc(x.replace(/_/g, " "))).join(", ")}` : ""}</p>
           ${r.license_treatment_note ? `<p class="small">How the atlas treats this: ${esc(r.license_treatment_note.replace(/^\*\s*/, ""))}</p>` : ""}
           ${uses ? `<table class="small"><tbody>${uses}</tbody></table>` : ""}
           <p class="small muted">Guidance, not legal advice.</p></div>
       </div>
+      ${ladderHtml(c.model_id)}
       <p class="small muted">Last checked ${esc(r.last_checked)}. Sources: ${(r.sources || []).map((s) => link(s.id)).join(", ")}</p>`;
     $("detail").querySelector(".close").onclick = () => ($("detail").hidden = true);
     $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  // ---------- quantization ladder (detail panel) ----------
+  // Every variant of one model: quality retained vs the model's own full-precision reference
+  // (panel A) and MEASURED speed on the 4-core / 16 GB CPU tier with its in-job std (panel B).
+  const LADDER_TIER = "cpu_4c_16g";
+  function ladderHtml(mid) {
+    let rows = (st._recsByModel.get(mid) || []).map((r) => ({
+      r, ret: r.quality_retained_pct && typeof r.quality_retained_pct === "object" ? r.quality_retained_pct : null,
+      sp: r.speed?.[LADDER_TIER]?.evidence_level === "MEASURED" ? r.speed[LADDER_TIER] : null,
+    }));
+    const anyRet = rows.some((x) => x.ret), anySp = rows.some((x) => x.sp);
+    if (!anyRet && !anySp) return "";
+    // The full-precision reference row only matters when there are retention values to compare.
+    rows = rows.filter((x) => x.ret || x.sp || (anyRet && x.r.quant_method === "none"))
+      .sort((a, b) => (b.r.bits_per_weight || 0) - (a.r.bits_per_weight || 0));
+    const lab = (r) => r.quant_type || r.id.split("::").pop();
+    const unit = rows.find((x) => x.sp)?.sp.metric;
+    const tbl = rows.map(({ r, ret, sp }) => `<tr><td><code>${esc(lab(r))}</code></td><td>${r.bits_per_weight ? esc(fmtNum(r.bits_per_weight)) : ""}</td><td>${r.disk_gb != null ? esc(fmtNum(r.disk_gb)) : ""}</td>
+      <td>${ret ? `${esc(fmtNum(ret.value))}% ${ev(ret.evidence_level)}` : r.quant_method === "none" ? "reference" : ""}</td>
+      <td>${sp ? `${esc(fmtNum(sp.value))}${pm(sp)} ${esc(UNIT[sp.metric] || sp.metric)} ${ev("MEASURED")}` : ""}</td></tr>`).join("");
+    const refNote = rows.find((x) => x.ret)?.ret;
+    return `<div class="ladder viz-root"><h3>Quantization ladder</h3>
+      <p class="small muted">${refNote ? `Quality retained = score of each variant as % of <code>${esc((refNote.vs || "").split("::").pop())}</code> on ${esc(metricText(refNote.metric) || "the task metric")}. ` : "No quality-retention value for this model yet. "}${anySp ? "Speed: MEASURED on the 4-core CPU with 16 GB tier, mean ± std of repeated runs in one job." : "No measured speed for this model yet."}</p>
+      <div class="viz-wrap ladder-chart">${ladderSvg(rows, lab, unit, anyRet, anySp)}</div>
+      <details><summary class="small">Table view</summary><div class="table-wrap"><table class="small"><thead><tr><th>Variant</th><th>Bits/weight</th><th>Disk GB</th><th>Quality retained</th><th>Speed</th></tr></thead><tbody>${tbl}</tbody></table></div></details></div>`;
+  }
+  // Round a tick step to 1, 2 or 5 times a power of ten.
+  const niceStep = (span, n) => { const raw = span / n, p = 10 ** Math.floor(Math.log10(raw)), f = raw / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
+  function ladderSvg(rows, lab, unit, anyRet, anySp) {
+    const both = anyRet && anySp;
+    const rh = 22, top = 30, W = both ? 640 : 380, H = top + rows.length * rh + 30, lw = 92, gap = 34;
+    const pw = both ? (W - lw - gap - 44) / 2 : W - lw - 44;
+    const ax = lw, bx = both ? lw + pw + gap : lw;
+    const rets = rows.filter((x) => x.ret).map((x) => x.ret.value);
+    const lo = rets.length ? Math.max(0, Math.floor(Math.min(...rets, 80) / 10) * 10) : 0;
+    const hi = Math.max(100, ...rets);
+    const xa = (v) => ax + ((v - lo) / (hi - lo)) * pw;
+    const smaxRaw = Math.max(1e-9, ...rows.filter((x) => x.sp).map((x) => x.sp.value + (x.sp.std || 0)));
+    const sstep = niceStep(smaxRaw, 4), smax = Math.ceil(smaxRaw / sstep) * sstep;
+    const xb = (v) => bx + (v / smax) * pw;
+    let g = "";
+    const letter = (L, x) => (both ? `<text class="panel" x="${x}" y="14">${L}</text>` : "");
+    if (anyRet) {
+      g += letter("A", 2) + `<text class="axis" x="${ax}" y="14">Quality retained (%)</text>`;
+      for (let v = lo; v <= hi + 1e-9; v += hi - lo > 30 ? 20 : 10) g += `<line class="grid" x1="${xa(v)}" x2="${xa(v)}" y1="${top - 6}" y2="${H - 26}"/><text class="tick" x="${xa(v)}" y="${H - 12}" text-anchor="middle">${v}</text>`;
+      g += `<line class="edge" x1="${xa(100)}" x2="${xa(100)}" y1="${top - 6}" y2="${H - 26}"/>`;
+    }
+    if (anySp) {
+      g += letter("B", bx - gap + 6) + `<text class="axis" x="${bx}" y="14">Speed${unit ? ", " + esc(UNIT[unit] || unit) : ""} (4-core CPU, 16 GB)</text>`;
+      for (let v = 0; v <= smax + 1e-9; v += sstep) g += `<line class="grid" x1="${xb(v)}" x2="${xb(v)}" y1="${top - 6}" y2="${H - 26}"/><text class="tick" x="${xb(v)}" y="${H - 12}" text-anchor="middle">${fmtNum(v) || 0}</text>`;
+    }
+    rows.forEach(({ r, ret, sp }, i) => {
+      const y = top + i * rh + rh / 2;
+      g += `<text class="tick" x="${lw - 8}" y="${y + 4}" text-anchor="end">${esc(lab(r))}</text>`;
+      if (ret && anyRet) {
+        const m = ret.evidence_level === "MEASURED";
+        g += `<line class="stem" x1="${xa(lo)}" x2="${xa(ret.value)}" y1="${y}" y2="${y}"/><circle class="dot ${m ? "m" : "e"}" cx="${xa(ret.value)}" cy="${y}" r="5"><title>${esc(lab(r))}: ${fmtNum(ret.value)}% retained (${ret.evidence_level})</title></circle>`;
+      }
+      if (sp) {
+        g += `<rect class="bar" x="${bx}" y="${y - 6}" width="${Math.max(1, xb(sp.value) - bx)}" height="12"><title>${esc(lab(r))}: ${fmtNum(sp.value)}${pm(sp)} ${esc(UNIT[sp.metric] || sp.metric)}</title></rect>`;
+        if (sp.std) g += `<line class="err" x1="${xb(sp.value - sp.std)}" x2="${xb(sp.value + sp.std)}" y1="${y}" y2="${y}"/><line class="err" x1="${xb(sp.value - sp.std)}" x2="${xb(sp.value - sp.std)}" y1="${y - 4}" y2="${y + 4}"/><line class="err" x1="${xb(sp.value + sp.std)}" x2="${xb(sp.value + sp.std)}" y1="${y - 4}" y2="${y + 4}"/>`;
+        g += `<text class="tick" x="${xb(sp.value + (sp.std || 0)) + 4}" y="${y + 4}">${fmtNum(sp.value)}</text>`;
+      }
+    });
+    const key = [anyRet ? "● MEASURED · ○ ESTIMATED. Dashed line = 100% of the reference." : "", anySp ? "Whiskers = ± std." : ""].join(" ");
+    return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Quality retained and measured speed per quantization variant">${g}</svg>
+      <p class="small muted">${key}</p>`;
   }
 
   init().catch((e) => {
