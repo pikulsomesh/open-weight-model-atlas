@@ -11,21 +11,16 @@
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
     ESTIMATED: "Computed by this project from other quantities",
   };
-  // Tier names and one-line tests from docs/project-knowledge/03_license_tiers.md.
-  const LIC_HELP = {
-    A: "A: permissive commercial (e.g. MIT, Apache-2.0)",
-    B: "B: commercial with conditions (user cap, naming, acceptable-use policy, service or output restrictions)",
-    C: "C: copyleft (derivatives must use the same license)",
-    D: "D: research or non-commercial only",
-    E: "E: unclear, not yet audited",
-  };
+  // Plain-language tier names, badges and the license card live in license.js (window.ATLAS_LIC).
+  const LIC = window.ATLAS_LIC;
+  const FAM = window.ATLAS_FAMILY;
   let EDGE_MAX = 4e9; // fallback only; records carry role, and meta.edge comes from taxonomy.yaml
   const fmtB = (n) => (n >= 1e9 ? +(n / 1e9).toFixed(1) + "B" : Math.round(n / 1e6) + "M");
   // When the edge set is defined by a fit tier, max_params is only a hard ceiling, so the copy
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", evf: "all", limit: 40, index: null, cache: {}, demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", hw: "all", fam: "", evf: "all", limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -57,6 +52,8 @@
     st.fitsOnly = p.get("fits") === "1";
     st.showLarge = p.get("large") === "1";
     st.evf = ["speed", "quality", "any"].includes(p.get("ev")) ? p.get("ev") : "all";
+    st.hw = st.meta.tiers.some((t) => t.id === p.get("hw")) ? p.get("hw") : p.get("hw") === "all" ? "all" : defaultHw();
+    st.fam = p.get("fam") || "";
   }
   function writeHash() {
     const p = new URLSearchParams({ task: st.sub });
@@ -64,10 +61,14 @@
     if (st.fitsOnly) p.set("fits", "1");
     if (st.showLarge) p.set("large", "1");
     if (st.evf !== "all") p.set("ev", st.evf);
+    if (st.hw !== defaultHw()) p.set("hw", st.hw);
+    if (st.fam) p.set("fam", st.fam);
     history.replaceState(null, "", "#" + p.toString());
   }
 
   // ---------- helpers ----------
+  // Default device = the atlas's own edge tier (meta.edge.fit_tiers, from taxonomy.yaml).
+  const defaultHw = () => { const t = st.meta.edge?.fit_tiers?.[0]; return st.meta.tiers.some((x) => x.id === t) ? t : "all"; };
   const subMeta = (id) => { for (const a of st.meta.areas) for (const s of a.sub_areas) if (s.id === id) return { ...s, area: a }; return { id, name: id, area: { id: id.split(".")[0], name: id.split(".")[0] } }; };
   // Tasks that have cells, in taxonomy order (text.chat first), not file order.
   function withData() {
@@ -106,16 +107,26 @@
     const subs = withData();
     const areas = st.meta.areas.filter((a) => a.sub_areas.some((s) => subs.includes(s.id)));
     $("areas").innerHTML = areas.map((a) => `<button type="button" role="tab" data-area="${a.id}">${esc(a.name)}</button>`).join("");
-    $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC_HELP[t])}"><input type="checkbox" value="${t}"> ${t}</label>`).join("");
+    $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC.tip(t))}"><input type="checkbox" value="${t}"> ${LIC.badge(t)}</label>`).join("");
+    $("lic-legend").innerHTML = `License tiers: ${["A", "B", "C", "D", "E"].map((t) => LIC.badge(t)).join(" ")} <a href="about.html#licenses">What do these mean?</a>`;
+    $("lic-use").innerHTML = LIC.USE_PRESETS.map((u) => `<option value="${u.id}">${esc(u.label)}</option>`).join("") + '<option value="custom" hidden>Custom tiers</option>';
+    $("lic-use").onchange = (e) => { const u = LIC.USE_PRESETS.find((x) => x.id === e.target.value); if (!u) return; st.lic = new Set(u.tiers.split("")); st.limit = 40; syncControls(); render(); };
     $("areas").onclick = (e) => {
       const b = e.target.closest("[data-area]"); if (!b) return;
       st.sub = subs.find((s) => s.startsWith(b.dataset.area + ".")); st.limit = 40; syncControls(); render();
     };
     $("sub-area").onchange = (e) => { st.sub = e.target.value; st.limit = 40; render(); };
-    $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; render(); };
+    $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; syncControls(); render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
+    $("hw").innerHTML = '<option value="all">Compare all hardware</option>' + st.meta.tiers.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
+    $("hw").onchange = (e) => { st.hw = e.target.value; st.limit = 40; render(); };
+    $("fam").onchange = (e) => { st.fam = e.target.value; st.limit = 40; render(); };
+    $("shortlist").onclick = (e) => {
+      const b = e.target.closest("[data-cell]"); if (b) { showDetail(+b.dataset.cell); return; }
+      if (e.target.closest("[data-hw-all]")) { st.hw = "all"; syncControls(); render(); }
+    };
     $("more").onclick = () => { st.limit += 40; draw(); };
     $("search").oninput = (e) => { st.q = e.target.value.trim().toLowerCase(); st.limit = 40; render(); };
     $("matrix").onclick = (e) => { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); };
@@ -130,9 +141,12 @@
     $("sub-area").innerHTML = opts.map((s) => `<option value="${s}">${esc(subMeta(s).name)}</option>`).join("");
     $("sub-area").value = st.sub;
     $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
+    const key = [...st.lic].sort().join("");
+    $("lic-use").value = LIC.USE_PRESETS.find((u) => u.tiers === key)?.id || "custom";
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
+    $("hw").value = st.hw;
   }
 
   // ---------- matrix ----------
@@ -168,7 +182,7 @@
       <p>${esc(sm.definition || "")}</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
-      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best with a commercial-friendly license (tier A or B): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
+      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best you can use commercially (${LIC.TIERS.A.short} or ${LIC.TIERS.B.short.toLowerCase()}): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
       ${edgeRef ? `<p class="small">Best edge model (runs on the edge hardware set): <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
@@ -181,10 +195,14 @@
     const refIds = st.atlas.records.filter((r) => r.sub_area === st.sub && r.role === "reference").map((r) => r.model_id);
     let models = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo)
       .filter((m) => st.lic.has(m.lic || "E"))
-      .filter((m) => !st.q || m.id.toLowerCase().includes(st.q));
+      .filter((m) => !st.q || m.id.toLowerCase().includes(st.q) || FAM.familyOf(m.rec).toLowerCase().includes(st.q));
+    models.forEach((m) => (m.fam = FAM.familyOf(m.rec)));
     const nLarge = models.filter((m) => m.large).length;
     if (!st.showLarge) models = models.filter((m) => !m.large);
     if (st.fitsOnly) models = models.filter((m) => cells.some((c) => c.model_id === m.id && c.feasibility !== "no"));
+    // One device chosen: keep models that fit it (reference ceilings stay when shown).
+    const hwCell = (mid) => { const i = cellAt.get(mid + "|" + st.hw); return i === undefined ? null : cells[i]; };
+    if (st.hw !== "all") models = models.filter((m) => m.large || (hwCell(m.id) && hwCell(m.id).feasibility !== "no" && hwCell(m.id).best_variant_id));
     if (st.evf !== "all") {
       const want = st.evf;
       models = models.filter((m) => {
@@ -193,6 +211,9 @@
         return want === "speed" ? sp : want === "quality" ? q : sp || q;
       });
     }
+    // Family list for this task, from the models the other filters leave (counts follow the filters).
+    fillFamilies(models.filter((m) => !m.large));
+    if (st.fam) models = models.filter((m) => m.fam === st.fam);
     const bestOf = new Map();
     const best = (mid) => {
       if (bestOf.has(mid)) return bestOf.get(mid);
@@ -201,22 +222,28 @@
       for (const c of cells) if (c.model_id === mid && c.norm_score != null && c.norm_score > v) v = c.norm_score;
       bestOf.set(mid, v); return v;
     };
-    models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
+    // Best score first; on one device, that device's score, then its speed.
+    const hwScore = (m) => hwCell(m.id)?.norm_score ?? (m.large ? best(m.id) : -1);
+    const hwSpeed = (m) => hwCell(m.id)?.speed?.value ?? -1;
+    if (st.hw !== "all") models.sort((a, b) => (a.large - b.large) || hwScore(b) - hwScore(a) || hwSpeed(b) - hwSpeed(a));
+    else models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
     st._cells = cells;
 
+    drawShortlist(models, hwCell, best);
+    $("matrix-title").textContent = st.hw === "all" ? "Compare across hardware" : `All ${models.filter((m) => !m.large).length} models that fit: ${st.meta.tiers.find((t) => t.id === st.hw)?.name || st.hw}`;
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show larger reference models" to compare.` : "";
     if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; $("more").hidden = true; return; }
     // Rows = models (best score first), columns = compute tiers. Long lists are paged.
     // Tiers from meta.json, in its order, limited to tiers that have cells; unknown tier ids are appended.
     const used = new Set(cells.map((c) => c.compute_tier));
-    const tiers = st.meta.tiers.filter((t) => used.has(t.id));
-    for (const id of used) if (!tiers.some((t) => t.id === id)) tiers.push({ id, name: id });
+    const tiers = st.meta.tiers.filter((t) => used.has(t.id) && (st.hw === "all" || t.id === st.hw));
+    if (st.hw === "all") for (const id of used) if (!tiers.some((t) => t.id === id)) tiers.push({ id, name: id });
     const shown = models.slice(0, st.limit);
     const head = `<thead><tr><th class="corner">${models.length} model${models.length === 1 ? "" : "s"}</th>${tiers.map((t) => `<th scope="col" title="${esc(t.representative || "")}">${esc(t.name)}</th>`).join("")}</tr></thead>`;
     const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
         <a href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
-        <div class="small muted">${esc(m.id.split("/")[0])} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
-        · <span class="lic lic-${esc(m.lic)}" title="${esc((LIC_HELP[m.lic] || "") + (m.rec.license_treatment_note ? " " + m.rec.license_treatment_note : ""))}">${esc(m.lic || "?")}${m.rec.license_treatment_note ? "*" : ""}</span>${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
+        <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}
+        · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
         ${st.demoIds.has(m.id) ? `<a class="small" href="demo/#model=${encodeURIComponent(m.id)}">try it live</a>` : ""}</th>${tiers.map((t) => {
       const i = cellAt.get(m.id + "|" + t.id);
@@ -227,6 +254,60 @@
     $("more").hidden = models.length <= st.limit;
     $("more").textContent = `Show more (${models.length - shown.length} left)`;
     $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
+  }
+
+  // Shortlist: top five edge models for the chosen device, as cards. Ranking = the device's
+  // score (% of best open model), then speed; models with no score yet come last and say so.
+  function drawShortlist(models, hwCell, best) {
+    const box = $("shortlist");
+    const sm = subMeta(st.sub);
+    if (st.hw === "all") {
+      box.innerHTML = `<p class="small muted">Pick a device under "My hardware" to get a shortlist of the five best models that fit it.</p>`;
+      return;
+    }
+    const tier = st.meta.tiers.find((t) => t.id === st.hw) || { name: st.hw };
+    const top = models.filter((m) => !m.large).slice(0, 5);
+    if (!top.length) { box.innerHTML = `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`; return; }
+    const card = (m, k) => {
+      const c = hwCell(m.id), i = st._cells.indexOf(c);
+      const r = recById()[c.best_variant_id] || m.rec;
+      const ns = r.norm_score?.[st.sub];
+      const sp = c.speed ? `${fmtNum(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}` : '<span class="muted">no speed data</span>';
+      return `<li class="pick">
+        <div class="pick-head"><span class="pick-rank">${k + 1}</span>
+          <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
+          <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}</div></div></div>
+        <dl class="pick-facts">
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<strong>${Math.round(c.norm_score)}%</strong> of best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Speed</dt><dd>${sp}</dd>
+          <dt>Version</dt><dd>${esc(c.quant_label || "")}${c.feasibility === "tight" ? " · fits only tightly" : ""}${r.disk_gb != null ? ` · ${esc(fmtNum(r.disk_gb))} GB` : ""}</dd>
+          <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
+        </dl>
+        <div class="pick-actions"><button type="button" data-cell="${i}">Details, license and how to run</button>${st.demoIds.has(m.id) ? ` <a href="demo/#model=${encodeURIComponent(m.id)}">Try it live</a>` : ""}</div></li>`;
+    };
+    const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
+    box.innerHTML = `<h2>Top picks: ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
+      <p class="small muted">${tier.representative ? "Example: " + esc(tier.representative) + ". " : ""}Ranked by quality, then speed, among models that fit${st.fam ? ` from the ${esc(st.fam)} family` : ""}${st.lic.size < 5 ? " under the license choice above" : ""}.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}
+      <button type="button" class="link" data-hw-all>Compare all hardware</button></p>
+      <ol class="picks">${top.map(card).join("")}</ol>`;
+  }
+
+  // Family dropdown: named families by model count, then other publishers (account names).
+  // "Family · publisher", without repeating a publisher that is also the family name.
+  const orgLine = (m) => { const org = m.id.split("/")[0]; return esc(m.fam) + (FAM.isNamed(m.fam) && m.fam.toLowerCase() !== org.toLowerCase() ? " · " + esc(org) : ""); };
+  function fillFamilies(models) {
+    const n = new Map();
+    for (const m of models) n.set(m.fam, (n.get(m.fam) || 0) + 1);
+    if (st.fam && !n.has(st.fam)) n.set(st.fam, 0);
+    const opt = ([f, k]) => `<option value="${esc(f)}">${esc(f)} (${k})</option>`;
+    const byCount = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]);
+    const all = [...n.entries()];
+    const named = all.filter(([f]) => FAM.isNamed(f)).sort(byCount);
+    const other = all.filter(([f]) => !FAM.isNamed(f)).sort(byCount);
+    $("fam").innerHTML = `<option value="">All families (${models.length})</option>`
+      + (named.length ? `<optgroup label="Model families">${named.map(opt).join("")}</optgroup>` : "")
+      + (other.length ? `<optgroup label="Other publishers">${other.map(opt).join("")}</optgroup>` : "");
+    $("fam").value = st.fam;
   }
 
   function cellHtml(c, i) {
@@ -253,7 +334,6 @@
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
     };
     const ns = r.norm_score?.[c.sub_area];
-    const uses = r.license_use_cases ? Object.entries(r.license_use_cases).map(([k, v]) => `<tr><td>${esc(k.replace(/_/g, " "))}</td><td class="use-${esc(v)}">${esc(v)}</td></tr>`).join("") : "";
     const raw = Object.values(r.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
     const machine = c.speed?.machine_id && st.meta.machines.find((m) => m.id === c.speed.machine_id);
     $("detail").hidden = false;
@@ -272,15 +352,14 @@
           ${raw ? `<table class="small"><thead><tr><th>Metric</th><th>Value</th><th></th><th>Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
         <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
           <p class="small">${c.speed.backend ? "Backend: " + esc(c.speed.backend) + ". " : ""}${c.speed.context_tokens ? "Context: " + esc(c.speed.context_tokens) + " tokens. " : ""}${c.speed.hardware ? "Hardware: " + esc(c.speed.hardware) + ". " : ""}${machine ? "Machine: " + esc(machine.name) + "." : ""} ${link(c.speed.source)}</p>${HOST_SPREAD[c.speed.machine_id] && c.speed.evidence_level === "MEASURED" ? `<p class="small muted">${HOST_SPREAD[c.speed.machine_id]}</p>` : ""}` : "<p class=muted>No speed data.</p>"}</div>
-        <div><h3>License <span class="lic lic-${esc(r.license_tier)}">${esc(r.license_tier)}${r.license_treatment_note ? "*" : ""}</span></h3>
-          <p class="small">${esc(r.license_id)} · ${esc(LIC_HELP[r.license_tier] || "")}${r.license_conditions?.length ? ` · conditions: ${r.license_conditions.map((x) => esc(x.replace(/_/g, " "))).join(", ")}` : ""}</p>
-          ${r.license_treatment_note ? `<p class="small">How the atlas treats this: ${esc(r.license_treatment_note.replace(/^\*\s*/, ""))}</p>` : ""}
-          ${uses ? `<table class="small"><tbody>${uses}</tbody></table>` : ""}
-          <p class="small muted">Guidance, not legal advice.</p></div>
+        <div class="lic-block"><h3>License</h3><div class="lic-card">${LIC.card(r, null)}</div></div>
       </div>
       ${ladderHtml(c.model_id)}
       <p class="small muted">Last checked ${esc(r.last_checked)}. Sources: ${(r.sources || []).map((s) => link(s.id)).join(", ")}</p>`;
     $("detail").querySelector(".close").onclick = () => ($("detail").hidden = true);
+    // Quoted clauses arrive with licenses.json (loaded once, on first use).
+    LIC.load().then((L) => { const el = $("detail").querySelector(".lic-card"); if (L && el && st._detail === i) el.innerHTML = LIC.card(r, L); });
+    st._detail = i;
     $("detail").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 

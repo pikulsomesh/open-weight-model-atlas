@@ -19,7 +19,14 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   // UI checks run on the fictitious sample so they do not depend on the snapshot.
   await page.route(/\/data\/atlas(\.json|\/index\.json)$/, (r) => r.fulfill({ status: 404, body: "" }));
+  // Default view: a shortlist for the edge device tier (meta.edge.fit_tiers), one matrix column.
   await page.goto(`http://localhost:${port}/`);
+  await page.waitForSelector("#shortlist h2, #shortlist p");
+  const defHw = await page.inputValue("#hw");
+  const fitTier = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).edge?.fit_tiers?.[0]);
+  if (fitTier && defHw !== fitTier) fail(`default hardware should be ${fitTier}, got ${defHw}`);
+  if (fitTier && !(await page.$$("#shortlist .pick")).length && !/No model fits/.test(await page.textContent("#shortlist"))) fail("shortlist should show picks or say none fit");
+  await page.goto(`http://localhost:${port}/#hw=all`);
   await page.waitForSelector("#matrix thead th");
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
   // Columns = compute tiers, rows = models.
@@ -32,7 +39,15 @@ try {
   await page.check("#show-large");
   const rowsAll = await nRows();
   if (!(rowsAll > rows)) fail("show-large should add reference rows");
+  // License tiers show plain-language names, not bare letters.
+  const legend = await page.textContent("#lic-legend");
+  for (const w of ["Commercial OK", "Non-commercial", "Not reviewed"]) if (!legend.includes(w)) fail("license legend missing " + w);
+  await page.selectOption("#lic-use", "permissive");
+  if (!page.url().includes("lic=A")) fail("use preset should set the tiers in the URL");
+  await page.selectOption("#lic-use", "any");
+  await page.click("details.lic-more summary");
   await page.uncheck('#lic-boxes input[value="D"]');
+  if (await page.inputValue("#lic-use") !== "custom") fail("custom tier pick should show as custom");
   const rows2 = await nRows();
   if (!(rows2 < rowsAll)) fail("license filter did not remove a row");
   if (!page.url().includes("lic=")) fail("filters should be kept in the URL");
@@ -41,11 +56,30 @@ try {
   await page.waitForSelector("#detail:not([hidden])");
   const d = await page.textContent("#detail");
   if (!/not legal advice/i.test(d)) fail("detail must say not legal advice");
+  if (!/Can I use it for/.test(d)) fail("detail should show the use-case table");
   // Evidence filter: the sample has no MEASURED numbers, so "Measured speed" empties the matrix.
   await page.selectOption("#ev-filter", "speed");
   if (!/No models match/.test(await page.textContent("#matrix"))) fail("evidence filter should drop unmeasured models");
   if (!page.url().includes("ev=speed")) fail("evidence filter should be kept in the URL");
   await page.selectOption("#ev-filter", "all");
+  // Hardware: one device = one column, kept in the URL.
+  // A non-default device goes into the URL; the default (edge tier) is left out of it.
+  const hwOpts = await page.$$eval("#hw option", (o) => o.map((x) => x.value).filter((v) => v !== "all"));
+  const hwId = hwOpts.includes("gpu_16g") ? "gpu_16g" : hwOpts[hwOpts.length - 1];
+  await page.selectOption("#hw", hwId);
+  const oneCol = await page.$$eval("#matrix thead th", (t) => t.length - 1);
+  if (oneCol !== 1 && !/No models match/.test(await page.textContent("#matrix"))) fail("one device should show one column, got " + oneCol);
+  if (!page.url().includes("hw=" + hwId)) fail("hardware should be kept in the URL");
+  await page.selectOption("#hw", "all");
+  if (!page.url().includes("hw=all")) fail("compare-all should be kept in the URL");
+  // Family filter: options come from the data; picking one keeps only that family.
+  const fams = await page.$$eval("#fam option", (o) => o.map((x) => x.value).filter(Boolean));
+  if (!fams.length) fail("family dropdown is empty");
+  await page.selectOption("#fam", fams[0]);
+  const famRows = await page.$$eval("#matrix tbody th .muted", (t) => t.map((x) => x.textContent));
+  if (!famRows.length || famRows.some((t) => !t.includes(fams[0]))) fail("family filter kept other families: " + famRows.join(" | "));
+  if (!page.url().includes("fam=")) fail("family should be kept in the URL");
+  await page.selectOption("#fam", "");
   // Area switch.
   await page.click('#areas button[data-area="speech"]');
   const sub = await page.inputValue("#sub-area");
