@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `keepitreal/vietnamese-sbert`
-
-- Representative repo: https://huggingface.co/keepitreal/vietnamese-sbert (77,983 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `laxhar/noobai-xl-vpred-1.0`
 
 - Representative repo: https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0 (76,744 downloads)
@@ -23,24 +12,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `fremycompany/biolord-2023-m`
-
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (76,507 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nlm.nih.gov/databases/umls.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-My own contributions for this model are covered by the MIT license.
-However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
-```
 
 ## Family `supertone/supertonic-3`
 
@@ -430,6 +401,35 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/dreamshaper-xl-lightning`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-lightning (73,403 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `fremycompany/biolord-2023-m`
+
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (73,285 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nlm.nih.gov/databases/umls.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+My own contributions for this model are covered by the MIT license.
+However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
+```
 
 ## Family `onethink/onethinker`
 

@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baichuan-inc/baichuan2`
 
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (56,369 downloads)
+- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (56,141 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cagliostrolab/animagine-xl-3.0`
 
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (55,584 downloads)
+- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (55,853 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E

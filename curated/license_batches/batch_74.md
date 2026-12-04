@@ -104,6 +104,17 @@ attribution details.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `hf-audio/wav2vec2-bert-cv16-en`
+
+- Representative repo: https://huggingface.co/hf-audio/wav2vec2-bert-CV16-en (3,160 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `facebook/perception-lm`
 
 - Representative repo: https://huggingface.co/facebook/Perception-LM-8B (3,156 downloads)
@@ -256,20 +267,9 @@ Please report any violation of this Policy or other problems that could lead to 
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `hf-audio/wav2vec2-bert-cv16-en`
-
-- Representative repo: https://huggingface.co/hf-audio/wav2vec2-bert-CV16-en (3,108 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `chendelong/directsam-1800px-0424`
 
-- Representative repo: https://huggingface.co/chendelong/DirectSAM-1800px-0424 (3,106 downloads)
+- Representative repo: https://huggingface.co/chendelong/DirectSAM-1800px-0424 (3,097 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
