@@ -19,7 +19,14 @@ try {
   page.on("pageerror", (e) => errors.push(e.message));
   // UI checks run on the fictitious sample so they do not depend on the snapshot.
   await page.route(/\/data\/atlas(\.json|\/index\.json)$/, (r) => r.fulfill({ status: 404, body: "" }));
+  // Default view: a shortlist for the edge device tier (meta.edge.fit_tiers), one matrix column.
   await page.goto(`http://localhost:${port}/`);
+  await page.waitForSelector("#shortlist h2, #shortlist p");
+  const defHw = await page.inputValue("#hw");
+  const fitTier = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).edge?.fit_tiers?.[0]);
+  if (fitTier && defHw !== fitTier) fail(`default hardware should be ${fitTier}, got ${defHw}`);
+  if (fitTier && !(await page.$$("#shortlist .pick")).length && !/No model fits/.test(await page.textContent("#shortlist"))) fail("shortlist should show picks or say none fit");
+  await page.goto(`http://localhost:${port}/#hw=all`);
   await page.waitForSelector("#matrix thead th");
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
   // Columns = compute tiers, rows = models.
@@ -56,11 +63,15 @@ try {
   if (!page.url().includes("ev=speed")) fail("evidence filter should be kept in the URL");
   await page.selectOption("#ev-filter", "all");
   // Hardware: one device = one column, kept in the URL.
-  const hwId = (await page.$$eval("#hw option", (o) => o.map((x) => x.value))).includes("cpu_4c_16g") ? "cpu_4c_16g" : await page.$eval("#hw option:nth-child(2)", (o) => o.value);
+  // A non-default device goes into the URL; the default (edge tier) is left out of it.
+  const hwOpts = await page.$$eval("#hw option", (o) => o.map((x) => x.value).filter((v) => v !== "all"));
+  const hwId = hwOpts.includes("gpu_16g") ? "gpu_16g" : hwOpts[hwOpts.length - 1];
   await page.selectOption("#hw", hwId);
-  if (await page.$$eval("#matrix thead th", (t) => t.length - 1) !== 1) fail("one device should show one column");
+  const oneCol = await page.$$eval("#matrix thead th", (t) => t.length - 1);
+  if (oneCol !== 1 && !/No models match/.test(await page.textContent("#matrix"))) fail("one device should show one column, got " + oneCol);
   if (!page.url().includes("hw=" + hwId)) fail("hardware should be kept in the URL");
   await page.selectOption("#hw", "all");
+  if (!page.url().includes("hw=all")) fail("compare-all should be kept in the URL");
   // Family filter: options come from the data; picking one keeps only that family.
   const fams = await page.$$eval("#fam option", (o) => o.map((x) => x.value).filter(Boolean));
   if (!fams.length) fail("family dropdown is empty");

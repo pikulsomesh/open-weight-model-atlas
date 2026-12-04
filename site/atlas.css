@@ -121,3 +121,21 @@ blockquote.clause { margin: 6px 0; padding: 4px 10px; border-left: 3px solid var
   .controls .row > label:has(input[type=checkbox]) { flex-direction: row; align-items: center; gap: 6px; }
   .controls .row > label select, .controls input[type=search] { width: 100%; max-width: none; }
 }
+/* Shortlist cards */
+.shortlist h2 { font-size: 1.15em; margin: 18px 0 2px; }
+ol.picks { list-style: none; padding: 0; margin: 10px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.pick { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.pick-head { display: flex; gap: 10px; align-items: flex-start; }
+.pick-rank { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-fg); font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9em; }
+.pick-name { font-weight: 650; word-break: break-word; }
+.pick-facts { display: grid; grid-template-columns: auto 1fr; gap: 3px 10px; margin: 0; font-size: 0.9em; }
+.pick-facts dt { color: var(--muted); }
+.pick-facts dd { margin: 0; }
+.pick-actions { margin-top: auto; display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 0.9em; }
+button.link { background: none; border: 0; padding: 0; color: var(--link); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.matrix-title { font-size: 1.05em; margin: 18px 0 0; }
+details.glossary { margin: 8px 0; font-size: 0.92em; max-width: 900px; }
+details.glossary summary { cursor: pointer; color: var(--link); }
+details.glossary dl { margin: 6px 0; }
+details.glossary dt { font-weight: 600; margin-top: 6px; }
+details.glossary dd { margin: 2px 0 0 0; }
