@@ -40,6 +40,7 @@ def load_utmos():
             tf.extractall(root, filter="data")
     return torch.hub.load(str(src), UTMOS[2], source="local", trust_repo=True)
 CANON_WER = "librispeech_tc_sentences;n={n};seed={seed};judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+TEXT_TAG = ";input=sentence_case"   # protocol v2 (2026-12-04); v1 rows fed the upper-case transcripts
 CANON_MOS = "librispeech_tc_sentences;n={n};seed={seed};utmos22_strong;16k"
 
 
@@ -245,6 +246,14 @@ def to16k(wav, sr):
     return librosa.resample(wav, orig_sr=sr, target_sr=16000).astype("float32")
 
 
+def sentence_case(t: str) -> str:
+    """LibriSpeech transcripts are upper case without punctuation. Character-level models (F5, E2, Parler,
+    Bark, Dia) read that as shouting or spell it out, so every model gets the sentence in ordinary case
+    with a final period (proper nouns stay lower case). The judge's normalizer ignores case and punctuation."""
+    t = " ".join(t.lower().split())
+    return (t[:1].upper() + t[1:] + ".") if t else t
+
+
 def item_shard(spec: str) -> tuple[int, int]:
     """"k/n" -> (k, n); "" -> (1, 1). Shard k of n holds items k-1, k-1+n, ... of the fixed list."""
     if not spec:
@@ -325,7 +334,7 @@ def main() -> int:
             res.data["load_s"] = round(load_s, 1)
             for k, it in enumerate(items):
                 try:
-                    w, sr = fn(it["text"])
+                    w, sr = fn(sentence_case(it["text"]))
                     audio[it["id"]] = to16k(w, sr)
                 except Exception as e:  # noqa: BLE001 - one bad sentence counts as a failure
                     fails += 1
@@ -388,8 +397,8 @@ def main() -> int:
                 for i, it, p, h, s in zip(idxs, items, pairs, hyps, mos)]
     extra = {"handler": a.handler, "opts": opts, "failed_sentences": fails,
              "synth_wall_s": round(synth_s, 1), "audio_s": round(sum(x["dur_s"] for x in per_item), 1)}
-    settings_wer = CANON_WER.format(**spec) + f";{precision}" + lim
-    settings_mos = CANON_MOS.format(**spec) + f";{precision}" + lim
+    settings_wer = CANON_WER.format(**spec) + TEXT_TAG + f";{precision}" + lim
+    settings_mos = CANON_MOS.format(**spec) + TEXT_TAG + f";{precision}" + lim
     if a.handler == "human":
         k = tts_metrics(per_item)
         res.anchor(name="human_recordings", metric="tts_intel_wer", value=k["wer"], ci95=k["wer_ci"], n=k["n"])
