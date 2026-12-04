@@ -2,9 +2,20 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `alibaba-nlp/gte-large-en-v1.5`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (2,175,374 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `systran/faster-whisper-tiny`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,127,727 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,124,606 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -35,9 +46,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `alibaba-nlp/gte-large-en-v1.5`
+## Family `timm/efficientnetv2-rw-s.ra2-in1k`
 
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (2,053,662 downloads)
+- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (2,029,714 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -59,7 +70,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-small.en`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (1,933,039 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (1,977,912 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -70,7 +81,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-base.en`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (1,927,099 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (1,964,689 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -81,7 +92,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/bigvgan-v2-22khz-80band-256x`
 
-- Representative repo: https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x (1,924,735 downloads)
+- Representative repo: https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x (1,930,609 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -100,21 +111,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE
-
-## Family `baai/bge-small-zh-v1.5`
-
-- Representative repo: https://huggingface.co/BAAI/bge-small-zh-v1.5 (1,897,585 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
-```
 

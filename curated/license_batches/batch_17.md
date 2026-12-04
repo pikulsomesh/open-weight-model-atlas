@@ -21,7 +21,7 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 
 ## Family `fremycompany/biolord-2023`
 
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (407,719 downloads)
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (410,681 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -236,17 +236,6 @@ You agree you will not use, or allow others to use, the Software or any derivati
 5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
 ```
 
-## Family `google/paligemma`
-
-- Representative repo: https://huggingface.co/google/paligemma-3b-pt-224 (164,690 downloads)
-- Other repos: google/paligemma-3b-ft-cococap-448, google/paligemma-3b-mix-224, google/paligemma-3b-pt-448, google/paligemma-3b-pt-896, google/paligemma-3b-mix-448
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `unsloth/qwen-image-2.1-turbo`
 
 - Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-FP8 (369,503 downloads)
@@ -331,6 +320,17 @@ Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 H
 ```text
 This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 ```
+
+## Family `google/paligemma`
+
+- Representative repo: https://huggingface.co/google/paligemma-3b-pt-224 (155,608 downloads)
+- Other repos: google/paligemma-3b-ft-cococap-448, google/paligemma-3b-mix-224, google/paligemma-3b-pt-448, google/paligemma-3b-pt-896, google/paligemma-3b-mix-448
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/llama-nemotron-embed`
 

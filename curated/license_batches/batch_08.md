@@ -34,7 +34,7 @@ The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/Pad
 
 ## Family `systran/faster-whisper-medium`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,490,239 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,513,199 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -67,7 +67,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mahmoudashraf/mms`
 
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,436,973 downloads)
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,428,944 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D

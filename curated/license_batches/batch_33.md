@@ -244,13 +244,13 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `comfy-org/flux-1-krea-dev`
+## Family `deepseek-ai/deepseek-llm`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Krea-Dev (49,982 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-llm-7b-base (31,797 downloads)
+- Other repos: deepseek-ai/deepseek-llm-7b-chat, deepseek-ai/deepseek-llm-67b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md
+- Card license_link: LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
