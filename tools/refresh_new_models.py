@@ -50,7 +50,18 @@ def ids_in_csvs(patterns: list[str], columns: tuple[str, ...]) -> set[str]:
     return seen
 
 
-def pick(new: dict, old: dict, measured: set[str], backfill: bool, cap: int, subs=None) -> tuple[list, int]:
+def speed_runnable(m: dict) -> bool:
+    """Same routing as bench/catalog_matrix.py: skip sub-areas without a runner and GGUF-only
+    tasks without a GGUF variant, so the cap is not spent on jobs the plan would drop."""
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bench"))
+    from catalog_matrix import pick_gguf, route
+
+    task, backend = route(m.get("sub_area", ""))
+    return bool(task) and (backend != "gguf" or bool(pick_gguf(m.get("variants", []))))
+
+
+def pick(new: dict, old: dict, measured: set[str], backfill: bool, cap: int, subs=None,
+         keep=None) -> tuple[list, int]:
     old_ids = {m["model_id"] for m in old.get("models", [])}
     cands, seen = [], set()
     for m in new.get("models", []):
@@ -58,6 +69,8 @@ def pick(new: dict, old: dict, measured: set[str], backfill: bool, cap: int, sub
         if mid in seen or mid in measured or (not backfill and mid in old_ids):
             continue
         if subs and not m.get("sub_area", "").startswith(subs):
+            continue
+        if keep and not keep(m):
             continue
         seen.add(mid)
         cands.append(m)
@@ -78,8 +91,16 @@ def main(argv: list[str] | None = None) -> int:
     old, new = load_catalog(a.old), load_catalog(a.new)
     speed_done = ids_in_csvs(SPEED_GLOBS, ("model_id",))
     quality_done = ids_in_csvs([QUALITY_GLOB], ("source_model", "match_hint"))
-    speed, speed_left = pick(new, old, speed_done, a.backfill, a.max_speed)
-    quality, quality_left = pick(new, old, quality_done, a.backfill, a.max_quality, QUALITY_SUBS)
+    speed, speed_left = pick(new, old, speed_done, a.backfill, a.max_speed, keep=speed_runnable)
+    # curated quality/models.yaml entries are run by their own dispatches; the refresh only adds auto ones
+    qcfg = Path("quality/models.yaml")
+    curated = set()
+    if qcfg.exists():
+        import yaml
+
+        cfg = yaml.safe_load(qcfg.read_text()) or {}
+        curated = {e.get("model_id") for v in cfg.values() if isinstance(v, list) for e in v if isinstance(e, dict)}
+    quality, quality_left = pick(new, old, quality_done | curated, a.backfill, a.max_quality, QUALITY_SUBS)
 
     old_ids = {m["model_id"] for m in old.get("models", [])}
     new_ids = {m["model_id"] for m in new.get("models", [])}

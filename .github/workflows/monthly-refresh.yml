@@ -14,7 +14,8 @@
 # Triggers: monthly schedule, manual dispatch, and pushes to claude/** branches whose head
 # commit message contains "[refresh ...]" (test of this workflow; options as key=value, e.g.
 # "[refresh backfill=1 max_speed=3 max_quality=2]"). A push test opens its PR against the
-# pushed branch, not main.
+# pushed branch, not main. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
+# ingest and rebuilds from that run's refresh-raw artifact (kept 14 days).
 name: monthly-refresh
 
 on:
@@ -26,6 +27,7 @@ on:
       max_quality: {description: 'Most new models to quality-test', default: '60'}
       backfill: {description: 'Also measure cataloged models that were never measured', type: boolean, default: false}
       bench_filters: {description: 'bench-cpu plan filters', default: 'tasks=catalog runners=linux-x64 extra_top=0 breadth=1 batch=8'}
+      reuse_run: {description: 'Skip the ingest: reuse raw data from this earlier monthly-refresh run id', default: ''}
   push:
     branches: ["claude/**"]
     paths: [".github/workflows/monthly-refresh.yml", "tools/refresh_*.py"]
@@ -67,6 +69,7 @@ jobs:
           echo "max_quality=$(opt max_quality '${{ inputs.max_quality || '60' }}')" >> "$GITHUB_OUTPUT"
           B=$(opt backfill '${{ inputs.backfill && '1' || '0' }}'); [ "$B" = true ] && B=1
           echo "backfill=$B" >> "$GITHUB_OUTPUT"
+          echo "reuse_run=$(opt reuse_run '${{ inputs.reuse_run }}')" >> "$GITHUB_OUTPUT"
           F='${{ inputs.bench_filters || 'tasks=catalog runners=linux-x64 extra_top=0 breadth=1 batch=8' }}'
           echo "bench_filters=$F" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -89,9 +92,14 @@ jobs:
       - run: pip install -e ".[dev]"
       - run: python -m pytest -q tests
       - name: Ingest (HF Hub + leaderboards)
+        if: steps.opts.outputs.reuse_run == ''
         run: make ingest
+      - name: Raw data of an earlier run (reuse_run)
+        if: steps.opts.outputs.reuse_run != ''
+        uses: actions/download-artifact@v4
+        with: {name: refresh-raw, path: raw/, run-id: '${{ steps.opts.outputs.reuse_run }}', github-token: '${{ github.token }}'}
       - name: Save HTTP response cache
-        if: always()
+        if: always() && steps.opts.outputs.reuse_run == ''
         uses: actions/cache/save@v4
         with:
           path: cache/http

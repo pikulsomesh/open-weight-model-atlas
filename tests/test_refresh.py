@@ -24,6 +24,13 @@ def test_pick_new_only_and_backfill():
     assert {m["model_id"] for m in got} == {"b", "d"}
 
 
+def test_speed_runnable():
+    assert rn.speed_runnable({"sub_area": "speech.asr"})
+    assert not rn.speed_runnable({"sub_area": "audio.understanding"})
+    assert not rn.speed_runnable({"sub_area": "text.chat", "variants": []})
+    assert rn.speed_runnable({"sub_area": "text.chat", "variants": [{"format": "gguf", "repo": "bartowski/x"}]})
+
+
 def test_main_writes_catalogs(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
     (tmp_path / "old.json").write_text(json.dumps(cat(("a", "text.chat", 5))))
