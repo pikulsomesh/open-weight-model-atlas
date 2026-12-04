@@ -1,21 +1,97 @@
-# License batch 50 (2026-12-01)
+# License batch 50 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `segmind/tiny-sd`
+## Family `openchat/openchat-3.6`
 
-- Representative repo: https://huggingface.co/segmind/tiny-sd (12,720 downloads)
+- Representative repo: https://huggingface.co/openchat/openchat-3.6-8b-20240522 (12,384 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `inclusionai/duo-1.0-distill-quant`
+## Family `google/shieldgemma-2`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant (12,634 downloads)
+- Representative repo: https://huggingface.co/google/shieldgemma-2-4b-it (12,356 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `litert-community/gemma3`
+
+- Representative repo: https://huggingface.co/litert-community/Gemma3-1B-IT (12,181 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `microsoft/trocr-small-stage1`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (12,126 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `prs-eth/marigold-normals-v1-1`
+
+- Representative repo: https://huggingface.co/prs-eth/marigold-normals-v1-1 (12,029 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sd2-community/stable-diffusion-2-inpainting`
+
+- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-inpainting (12,011 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `desert-ant-labs/uhm`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/uhm (12,003 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://license.desertant.com/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/uhm/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
+## Family `inclusionai/duo-1.0-causal`
+
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (11,950 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -23,7 +99,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant/blob/main/LICENSE
+Source: https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/main/LICENSE
 
 ```text
 MiniMax H3 COMMUNITY LICENSE AGREEMENT
@@ -114,7 +190,7 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 ```
 
 ### `NOTICE` (verbatim)
-Source: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant/blob/main/NOTICE
+Source: https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/main/NOTICE
 
 ```text
 MiniMax H3 is licensed under the MiniMax H3 Community License Agreement,
@@ -128,105 +204,36 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
-## Family `sdadas/stella-pl-retrieval`
+## Family `nvidia/eagle2.5`
 
-- Representative repo: https://huggingface.co/sdadas/stella-pl-retrieval-8k (12,587 downloads)
+- Representative repo: https://huggingface.co/nvidia/Eagle2.5-8B (11,897 downloads)
 - Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openbmb/minicpm-llama3-v-2-5`
-
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5 (12,554 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-#### Model License
-* The code in this repo is released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License. 
-* The usage of MiniCPM-V series model weights must strictly follow [MiniCPM Model License.md](https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md).
-* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration, are also available for free commercial use.
-
-
-
-#### Statement
-* As an LLM, MiniCPM-Llama3-V 2.5 generates contents by learning a large mount of texts, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-Llama3-V 2.5 does not represent the views and positions of the model developers
-* We will not be liable for any problems arising from the use of the MinCPM-V open Source model, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
-```
-
-## Family `openchat/openchat-3.6`
-
-- Representative repo: https://huggingface.co/openchat/openchat-3.6-8b-20240522 (12,488 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepmount00/llama-3`
-
-- Representative repo: https://huggingface.co/DeepMount00/Llama-3-8b-Ita (12,453 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/shieldgemma-2`
-
-- Representative repo: https://huggingface.co/google/shieldgemma-2-4b-it (12,370 downloads)
-- Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-tiny-coco-panoptic`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-coco-panoptic (12,174 downloads)
+```text
+- The code is released under the Apache 2.0 license as found in the [LICENSE](https://www.apache.org/licenses/LICENSE-2.0) file.
+- The pretrained model weights are released under the NSCLv1 license, where user may use for academic or non-profit research purposes only.
+- The service is a research preview intended for non-commercial use only, and is subject to the following licenses and terms:
+  - Model License of Qwen2.5-7B-Instruct: [Apache-2.0](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE)
+  - Model License of siglip2-so400m-patch16-512: [Apache-2.0](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md)
+  - Models are improved using Qwen.
+  - Furthermore, users are reminded to ensure that their use of the dataset and checkpoints is in compliance with all applicable laws and regulations.
+```
+
+## Family `shakker-labs/flux.1-dev-controlnet-union-pro`
+
+- Representative repo: https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro (11,832 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sd2-community/stable-diffusion-2-inpainting`
-
-- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-inpainting (12,163 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/trocr-small-stage1`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (12,162 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
