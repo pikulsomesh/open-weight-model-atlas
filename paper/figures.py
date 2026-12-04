@@ -710,12 +710,17 @@ def draw_speed(ax, st, rows):
     if not rows:
         return empty_panel(ax, "Estimated vs. measured speed", "needs calibration CSV")
     cb = st.palette()
-    tiers_ = sorted({r["compute_tier"] for r in rows})[:3]
-    for i, t in enumerate(tiers_):
-        sel = [r for r in rows if r["compute_tier"] == t]
+    # group by the machine that ran the job (the tier field is empty for the macOS runner)
+    names = {"gh_ubuntu_x64_4c": "Linux x64, 4 cores", "gh_ubuntu_arm64_4c": "Linux arm64, 4 cores",
+             "gh_macos_arm64": "macOS arm64, 3 cores"}
+    groups = sorted({r.get("machine_id") or r["compute_tier"] for r in rows},
+                    key=lambda m: -sum(1 for r in rows if (r.get("machine_id") or r["compute_tier"]) == m))[:3]
+    for i, t in enumerate(groups):
+        sel = [r for r in rows if (r.get("machine_id") or r["compute_tier"]) == t]
+        # semi-transparent, no marker edge, so dense regions read darker where points overlap
         ax.errorbar([r["measured"] for r in sel], [r["estimated"] for r in sel], xerr=[r["measured_sd"] for r in sel],
-                    fmt=["o", "s", "^"][i], ms=4, color=cb[[0, 1, 2][i]], elinewidth=0.8, capsize=0,
-                    label=t.replace("_", " "))
+                    fmt=["o", "s", "^"][i], ms=3.5, color=cb[i], mew=0, elinewidth=0.5, capsize=0,
+                    alpha=0.25, label=names.get(t, t.replace("_", " ")))
     lo = min(min(r["measured"], r["estimated"]) for r in rows) * 0.7
     hi = max(max(r["measured"], r["estimated"]) for r in rows) * 1.4
     ax.plot([lo, hi], [lo, hi], color=st.GREY, linewidth=0.9, linestyle=(0, (4, 2)))
@@ -725,7 +730,11 @@ def draw_speed(ax, st, rows):
     ax.set_ylim(lo, hi)
     ax.set_xlabel("Measured decode (tok/s, log)")
     ax.set_ylabel("Estimated (tok/s, log)")
-    ax.legend(loc="upper left", handletextpad=0.2)
+    import matplotlib.lines as ml
+    ax.legend(handles=[ml.Line2D([], [], marker=["o", "s", "^"][i], ls="", ms=4, color=cb[i],
+                                 label=names.get(t, t.replace("_", " "))) for i, t in enumerate(groups)],
+              loc="lower right", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2, frameon=True,
+              framealpha=0.9, edgecolor="none", facecolor="white")
 
 
 def short_system(n):
