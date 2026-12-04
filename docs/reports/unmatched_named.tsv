@@ -1,5 +1,6 @@
 source	source_model
 epoch_benchmarks	DBRX
+epoch_benchmarks	DeepSeek V4 Flash 0731
 epoch_benchmarks	DeepSeek V4 Pro 0813
 epoch_benchmarks	DeepSeek V4.1 Flash
 epoch_benchmarks	DeepSeek-V4-Pro
@@ -294,6 +295,7 @@ openvlm	ShareGPT4V-7B
 openvlm	SmolVLM2-256M
 openvlm	SmolVLM2-500M
 openvlm	TransCore-M
+openvlm	VARCO-VISION-2.0-1.7B
 openvlm	VARCO-VISION-2.0-14B
 openvlm	VisualGLM
 openvlm	WeMM

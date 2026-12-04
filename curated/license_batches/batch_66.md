@@ -1,89 +1,177 @@
-# License batch 66 (2026-12-01)
+# License batch 66 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `iic/mel`
+## Family `ncair1/igbo-asr`
 
-- Representative repo: https://huggingface.co/IIC/MEL (5,531 downloads)
+- Representative repo: https://huggingface.co/NCAIR1/Igbo-ASR (5,294 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/IIC/MEL/blob/main/LICENSE
-- Gated: no
+- Card license_link: none
+- Gated: yes
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/IIC/MEL/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-MEL NON-COMMERCIAL LICENSE AGREEMENT
-Release Date: 23/05/2025
-By using or distributing any portion or element of the MEL Language Model, you agree to be bound by this Agreement, acknowledging the following terms and conditions.
-1. DEFINITIONS
-1.1. Model: Refers to the MEL Language Model, owned by ADIC and by UPM, made available under this Agreement.
-1.2. Licensor: ADIC and UPM.
-1.3. Agreement: Means this Non-Commercial License Agreement.
-1.4. Acceptable Use Policy: Use of the Model is subject to the Acceptable Use Policy defined below. The Licensee agrees to comply with it and ensure that users and/or third parties do not use the Model to:
-i) violate or encourage the violation of fundamental rights of third parties;
-ii) harm or injure any persons, particularly minors or groups of vulnerable, minority, or protected individuals;
-iii) engage in any illegal, invasive, infringing, defamatory, or fraudulent activities;
-iv) generate or disseminate false information or content intended to harm others;
-v) generate or disseminate personally identifiable information that could be used to harm an individual or group of individuals;
-vi) carry out fully automated decision-making that negatively impacts individuals' rights;
-vii) engage in, promote, or encourage illegal activities;
-viii) deliberately distribute viruses, worms, trojans, corrupted files, hoaxes, or other destructive or deceptive elements;
-ix) interfere with the use of the Model to cause malfunction;
-x) disable, interfere with, or circumvent any aspect of the Model;
-xi) use the Model to access any other ADIC or UPM product or service in a way that violates the terms of service of such other ADIC or UPM product or service.
-1.5. Derivative Work(s): Means (a) any derivative work from the Model as recognized by Spanish and European intellectual property laws, and (b) any modifications of the Model and any other model created based on or derived from the Model. For clarity, Derivative Works do not include the output of any Model.
-1.6. Documentation: Means any specifications, manuals, documentation, or other written information provided by ADIC and by UPM related to the Model.
-1.7. Licensee: Means you, your employer, or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-1.8. Non-commercial Use: Means exercising any of the rights granted under this Agreement for research and/or non-commercial purposes. Non-commercial use does not include any production and/or commercial use of the Model or any Derivative Work.
+*(Part of N-ATLaS: Nigeria – Automatic Transcription and Language Systems)*  
 
-2. LICENSE RIGHTS
-a. Subject to your compliance with this Agreement, the Acceptable Use Policy, and the Documentation, ADIC and UPM grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free, and limited license under ADIC’s or UPM’s intellectual property rights or other proprietary rights embodied in the Model to use, reproduce, distribute, and create Derivative Works from the Model, in each case solely for research and/or non-commercial uses.
-b. You may not use the Model or Derivative Works to enable third parties to use the Model or Derivative Works as part of your hosted service or via your APIs, regardless of whether you are adding substantial additional functionality thereto or not. Merely distributing the Model or Derivative Works for online download without offering any related service is not a violation of this section. If you wish to use the Model or any Derivative Work for commercial and/or production use or make the Model or any Derivative Work available to third parties via your hosted service or APIs, please contact ADIC and UPM. In case of using the Model or any Derivative Work for commercial and/or production purposes, the terms of this license will not apply, and different license terms and conditions must be accepted and acknowledged.
-c. If you distribute or make the Model or any Derivative Work available to a third party, such distribution or availability will remain subject to this Agreement, and you must (i) provide a copy of this Agreement to such third party and (ii) retain the following attribution notice in a "Notice" text file distributed as part of such copies: "MEL is a language model owned by ADIC and by UPM and is distributed under a non-commercial research license granted by ADIC and by UPM.” If you create a Derivative Work from the Model, you must add your own attribution notices to the Notice file included with the Model, clearly indicating which attributions apply to the Model, and you must state in the Notice file that you changed the Model and describe how it was modified.
+**Effective Date:** September 2025  
+**Version:** 1.0  
 
-3. WARRANTY DISCLAIMER
-Unless required by applicable law, the Model and any output or results therefrom are provided "as is" without warranties of any kind, either express or implied, including, without limitation, any warranties of title, non-infringement, merchantability, or fitness for a particular purpose. You are solely responsible for determining the appropriateness of using or redistributing the Model, Derivative Works, or any output or results, and assume any risks associated with your use of the Model, Derivative Works, and any output or results.
+---
 
-4. LIMITATION OF LIABILITY
-In no event will ADIC and UPM be liable under any theory of liability, whether in contract, tort, negligence, products liability or otherwise, arising out of this Agreement, for any lost profits or any direct, indirect, special, consequential, incidental, or punitive damages, even if ADIC and UPM has been advised of the possibility of any of the foregoing. ADIC and UPM shall not be liable to the Licensee for any use of the Model in violation of the terms and conditions of this Agreement.
+## 1. Introduction & Scope  
+Awarri Technologies, in partnership with the Federal Government of Nigeria, hereby releases **Igbo-ASR**, an Automatic Speech Recognition (ASR) model for the Igbo language, based on the Whisper Small architecture. This model is one of the components of N-ATLaS (Nigeria – Automatic Transcription and Language Systems).  
 
-5. INTELLECTUAL PROPERTY
-a. No trademark licenses are granted under this Agreement, and neither ADIC, UPM nor the Licensee may use any name or mark owned by or associated with the other except as required for reasonable and customary use in describing and redistributing the Model or Derivative Works.
-b. All rights, title, and interest in and to the Model, including all intellectual property rights, are and will remain the exclusive property of ADIC and UPM.
-c. Subject to ADIC's and UPM’s ownership of the Model and Derivative Works created by or for ADIC and for UPM, regarding any Derivative Work created by you, as between you and ADIC and/or UPM, you shall own such Derivative Works. Similarly, any Derivative Work not commissioned by ADIC or by UPM shall be owned by you.
-d. If you initiate litigation or other proceedings against ADIC and/or UPM (including a counterclaim in a lawsuit) alleging that the Model, Derivative Works, outputs, or associated products, or any part thereof, infringe intellectual property rights or other rights you own or are licensable by you, any license granted to you under this Agreement will terminate as of the date such litigation or claim is filed or initiated. You agree to indemnify and hold ADIC and UPM harmless from any third-party claims arising out of or related to your use or distribution of the Model or Derivative Works in violation of this Agreement.
+Igbo-ASR is released under an Open-Source Research and Innovation License inspired by permissive licenses such as Apache 2.0 and MIT, but with additional restrictions tailored for responsible use in Nigeria and globally.  
 
-6. TERM AND TERMINATION
-The term of this Agreement will commence upon your acceptance of this Agreement or your access to the Model and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
-This Agreement will automatically terminate if the Licensee breaches any of its terms and conditions. Upon termination, the Licensee must cease using the Model and delete all copies of it from any device on which it may reside. Clauses 3 to 5 shall survive the termination of this Agreement.
+The model is intended to support:  
 
-7. GENERAL PROVISIONS
-7.1. Governing Law: This Agreement shall be governed by and construed in accordance with the laws of Spain.
-7.2. Entire Agreement: This Agreement constitutes the entire agreement between ADIC, UPM and the Licensee regarding the use of the Model and supersedes all prior agreements and understandings, whether oral or written, relating to the Model.
-7.3. Modifications: No modification to this Agreement shall be valid unless in writing and signed by both ADIC, UPM and the Licensee.
+- Research and academic study  
+- Education and capacity development  
+- Civic technology and accessibility initiatives  
+- Linguistic and cultural preservation, and community projects  
+
+⚠️ Igbo-ASR is *not* an enterprise-grade or commercial system. Commercial or large-scale enterprise use requires a separate licensing agreement (see Section 3).  
+
+---
+
+## 2. License Grant  
+Subject to compliance with these Terms, users are granted a worldwide, royalty-free, non-exclusive, non-transferable license to:  
+
+- Download, use, and run Igbo-ASR for permitted purposes  
+- Modify, adapt, and create derivative works of Igbo-ASR  
+- Redistribute Igbo-ASR and derivative works under these same Terms  
+
+**Conditions:**  
+1. Attribution must be given to:  
+   > “Awarri Technologies and the Federal Government of Nigeria, developers of N-ATLaS (Igbo-ASR).”  
+
+2. Derivative works must be released under the same license, ensuring consistency and traceability.  
+3. If Igbo-ASR or its derivatives are renamed, they must carry the suffix: **“Powered by Awarri.”**  
+
+---
+
+## 3. User License Cap (1000 Users)  
+Use of Igbo-ASR is limited to organizations, institutions, or projects with no more than **1000 active end-users**.  
+
+- An *active end-user* is an individual who directly interacts with Igbo-ASR outputs (e.g., via an app, website, or integrated service) within a rolling 30-day period.  
+- Organizations exceeding the 1000-user cap must obtain a **commercial license** directly from Awarri Technologies in partnership with the Federal Ministry of Communications, Innovation, and Digital Economy.  
+
+---
+
+## 4. Acceptable Use  
+
+### ✅ Permitted Use Cases include (but are not limited to):  
+- Academic and non-profit research  
+- Accessibility for persons with disabilities  
+- Language and cultural preservation projects  
+- Civic technology and public benefit applications  
+- Education, training, and community innovation  
+
+### ❌ Prohibited Use Cases include (but are not limited to):  
+- Surveillance or unlawful monitoring  
+- Discriminatory profiling or exclusionary practices  
+- Disinformation, impersonation, or synthetic fraud  
+- Military, intelligence, or weaponized deployment  
+- Exploitative, harmful, or unlawful applications  
+
+---
+
+## 5. Limitations & Disclaimer  
+- Igbo-ASR is released **“as-is”**, without warranties of any kind, express or implied.  
+
+**Known limitations include:**  
+- Dialectal coverage: Some regional dialects of Igbo may have varying accuracy levels  
+- Code-switching: Reduced performance when mixing Igbo with English or other languages  
+- Audio quality: Performance degrades with poor audio or excessive background noise  
+- Children’s speech: Limited training data for younger speakers  
+
+Neither Awarri Technologies nor the Federal Government of Nigeria shall be liable for damages arising from the use of Igbo-ASR.  
+
+---
+
+## 6. Ethical & Cultural Considerations  
+Users must:  
+
+- Respect Nigeria’s cultural and linguistic diversity, particularly within Igbo speaking communities  
+- Ensure transparent reporting of accuracy, bias, and limitations  
+- Uphold human rights and privacy standards in all deployments  
+
+---
+
+## 7. Data & Privacy  
+- All training data used in Igbo-ASR was either publicly available or government-approved for use.  
+- Users are strictly prohibited from using Igbo-ASR for unauthorized personal data scraping, collection, or profiling.  
+
+---
+
+## 8. Governance & Updates  
+- Governance and oversight are led by the Federal Ministry of Communications, Innovation, and Digital Economy, in collaboration with the National Centre for Artificial Intelligence & Robotics (NCAIR).  
+- Awarri Technologies shall act as the technical maintainer and custodian of Igbo-ASR.  
+- Updates, improvements, and community contributions will be published periodically.  
+- Users must comply with the specific Terms attached to each version release.  
+
+---
+
+## 9. Legal & Jurisdiction  
+- These Terms are governed by the laws of the Federal Republic of Nigeria.  
+- In the event of a dispute, parties agree to seek resolution first through mediation under the auspices of the Federal Ministry of Justice, before pursuing litigation in Nigerian courts.  
+
+---
+
+## 10. Termination  
+The Federal Government of Nigeria and Awarri Technologies reserve the right to revoke, suspend, or terminate usage rights if these Terms are violated.  
+
+Termination may apply to individual users, institutions, or organizations found in breach.  
+
+---
+
+## 11. Contact & Attribution  
+
+For licensing, inquiries, and commercial partnerships regarding Igbo-ASR, contact:  
+
+**Awarri Technologies**  
+- Email: [datasupport@awarri.com](mailto:datasupport@awarri.com)  
+- Website: [awarri.com](https://awarri.com)  
+
+**Federal Ministry of Communications, Innovation, and Digital Economy**  
+- Email: [ncair@nitda.gov.ng] 
+- Website: [https://ncair.nitda.gov.ng/]  
+
+**Required attribution in all public use:**  
+> “Igbo-ASR is powered by Awarri Technologies in an initiative of the Federal Ministry of Communications, Innovation and Digital Economy.”  
+
+If renamed, the model must carry the suffix:  
+> **“Powered by Awarri.”**  
+
+
+---
+
+*This model contributes to digital inclusion, cultural preservation, an
 ```
 
-## Family `genai-archive/anything-v5`
+## Family `rufimelo/legal-bertimbau-sts-large-ma-v3`
 
-- Representative repo: https://huggingface.co/genai-archive/anything-v5 (5,472 downloads)
+- Representative repo: https://huggingface.co/rufimelo/Legal-BERTimbau-sts-large-ma-v3 (5,256 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lumiopen/llama-poro-2`
+## Family `kblueleaf/kohaku-xl-epsilon`
 
-- Representative repo: https://huggingface.co/LumiOpen/Llama-Poro-2-8B-Instruct (5,432 downloads)
+- Representative repo: https://huggingface.co/KBlueLeaf/Kohaku-XL-Epsilon (5,206 downloads)
 - Other repos: none
-- HF license tags in family: llama3.3
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://freedevproject.org/faipl-1.0-sd/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -91,96 +179,34 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-Built with Llama
-
-Poro 2 8B Instruct is released under the Llama 3.3 Community License. Please review the license terms before use.
+**This model is licensed under "Fair-AI public license 1.0-SD", please refer to the original License for more information: https://freedevproject.org/faipl-1.0-sd/**
 ```
 
-## Family `arcee-ai/trinity-nano`
+## Family `sinkinai/hassaku-hentai`
 
-- Representative repo: https://huggingface.co/arcee-ai/Trinity-Nano-Preview (3,155 downloads)
-- Other repos: arcee-ai/Trinity-Nano-Base
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/sinkinai/hassaku-hentai (5,205 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+## Family `ceia-research/lumi`
 
-By exercising rights granted to you under this agreement, you accept and agree
-to its terms.
-
-As used in this agreement, "Model Materials" means the materials provided to
-you under this agreement, consisting of: (1) one or more machine learning
-models (including architecture and parameters); and (2) all related artifacts
-(including associated data, documentation and software) that are provided to
-you hereunder.
-
-Subject to your compliance with this agreement, permission is hereby granted,
-free of charge, to deal in the Model Materials without restriction, including
-under all copyright, patent, database, and trade secret rights included or
-embodied therein.
-
-If you distribute any portion of the Model Materials, you shall retain in your
-distribution (1) a copy of this agreement, and (2) all copyright notices and
-other notices of origin included in the Model Materials that are applicable to
-your distribution.
-
-If you file, maintain, or voluntarily participate in a lawsuit against any
-person or entity asserting that the Model Materials directly or indirectly
-infringe any patent or copyright, then all rights and grants made to you
-hereunder are terminated, unless that lawsuit was in response to a
-corresponding lawsuit first brought against you.
-
-This agreement does not impose any restrictions or obligations with respect to
-any use, modification, or sharing of any outputs generated by using the Model
-Materials.
-
-THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
-ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
-TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
-
-YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
-APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
-ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
-MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
-REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
-DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
-ANYTHING INCORPORATED OR EMBODIED THEREIN.
-
-IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
-USE THEREOF OR OTHER DEALINGS THEREIN.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Trinity-Nano-Preview is released under the OpenMDW-1.1 license.
-```
-
-## Family `ai-coustics/rook-multi-speaker`
-
-- Representative repo: https://huggingface.co/ai-coustics/rook-multi-speaker (5,418 downloads)
+- Representative repo: https://huggingface.co/ceia-research/lumi-4b (5,180 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://ai-coustics.com/legal/model-license
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `bigscience/bloom-1b1`
 
-- Representative repo: https://huggingface.co/bigscience/bloom-1b1 (5,341 downloads)
+- Representative repo: https://huggingface.co/bigscience/bloom-1b1 (5,139 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
 - Current atlas tier (pre-audit): E
@@ -337,216 +363,22 @@ ________________
 [1] https://arxiv.org/pdf/2011.03116.pdf
 ```
 
-## Family `elyza/llama-3-elyza-jp`
+## Family `rundiffusion/juggernaut-xl-v8`
 
-- Representative repo: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B (5,289 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v8 (5,131 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-META LLAMA 3 COMMUNITY LICENSE AGREEMENT
-Meta Llama 3 Version Release Date: April 18, 2024
+## Family `nvidia/music-flamingo-2601`
 
-“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
-Llama Materials set forth herein.
-
-“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
-distributed by Meta at https://llama.meta.com/get-started/.
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
-this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
-regulations to provide legal consent and that has legal authority to bind your employer or such other
-person or entity if you are entering in this Agreement on their behalf.
-
-“Meta Llama 3” means the foundational large language models and software and algorithms, including
-machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
-fine-tuning enabling code and other elements of the foregoing distributed by Meta at
-https://llama.meta.com/llama-downloads.
-
-“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
-portion thereof) made available under this Agreement.
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
-principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
-outside of the EEA or Switzerland).
-
-By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
-you agree to be bound by this Agreement.
-
-1. License Rights and Redistribution.
-
-  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
-limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
-Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
-Llama Materials.
-
-  b. Redistribution and Use.
-
-      i. If you distribute or make available the Llama Materials (or any derivative works
-thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
-a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
-Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
-use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
-distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
-name.
-
-      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
-of an integrated end user product, then Section 2 of this Agreement will not apply to you.
-
-      iii. You must retain in all copies of the Llama Materials that you distribute the following
-attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
-licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
-Reserved.”
-
-      iv. Your use of the Llama Materials must comply with applicable laws and regulations
-(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
-Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
-reference into this Agreement.
-
-      v. You will not use the Llama Materials or any output or results of the Llama Materials to
-improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
-
-2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
-of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
-million monthly active users in the preceding calendar month, you must request a license from Meta,
-which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
-rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
-
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
-OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
-ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
-INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
-MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
-DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
-ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
-RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
-OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
-INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
-OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-
-5. Intellectual Property.
-
-  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
-Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
-or any of its affiliates, except as required for reasonable and customary use in describing and
-redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
-use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
-comply with Meta’s brand guidelines (currently accessible at
-https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
-of the Mark will inure to the benefit of Meta.
-
-  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
-respect to any derivative works and modifications of the Llama Materials that are made by you, as
-between you and Meta, you are and will be the owner of such derivative works and modifications.
-
-  c. If you institute litigation or other proceedings against Meta or any entity (including a
-cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
-results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
-rights owned or licensable by you, then any licenses granted to you under this Agreement shall
-terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
-harmless Meta from and against any claim by any third party arising out of or related to your use or
-distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
-Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
-accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
-breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
-and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
-Agreement.
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
-the State of California without regard to choice of law principles, and the UN Convention on Contracts
-for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
-exclusive jurisdiction of any dispute arising out of this Agreement.
-```
-
-### `Notice` (verbatim)
-Source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/Notice
-
-```text
-Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
-
-```
-
-### `USE_POLICY.md` (verbatim)
-Source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/USE_POLICY.md
-
-```text
-# Meta Llama 3 Acceptable Use Policy
-
-Meta is committed to promoting safe and fair use of its tools and features, including Meta Llama 3. If you
-access or use Meta Llama 3, you agree to this Acceptable Use Policy (“Policy”). The most recent copy of
-this policy can be found at [https://llama.meta.com/llama3/use-policy](https://llama.meta.com/llama3/use-policy)
-
-## Prohibited Uses
-
-We want everyone to use Meta Llama 3 safely and responsibly. You agree you will not use, or allow
-others to use, Meta Llama 3 to:
-
-1. Violate the law or others’ rights, including to:
-    1. Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:
-        1. Violence or terrorism
-        2. Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material
-        3. Human trafficking, exploitation, and sexual violence
-        4. The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.
-        5. Sexual solicitation
-        6. Any other criminal activity
-    2. Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals
-    3. Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services
-    4. Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices
-    5. Collect, process, disclose, generate, or infer health, demographic, or other sensitive personal or private information about individuals without rights and consents required by applicable laws
-    6. Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any products or services using the Llama Materials
-    7. Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system
-
-2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of Meta Llama 3 related to the following:
-    1. Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State
-    2. Guns and illegal weapons (including weapon development)
-    3. Illegal drugs and regulated/controlled substances
-    4. Operation of critical infrastructure, transportation technologies, or heavy machinery
-    5. Self-harm or harm to others, including suicide, cutting, and eating disorders
-    6. Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual
-
-3. Intentionally deceive or mislead others, including use of Meta Llama 3 related to the following:
-    1. Generating, promoting, or furthering fraud or the creation or promotion of disinformation
-    2. Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content
-    3. Generating, promoting, or further distributing spam
-    4. Impersonating another individual without consent, authorization, or legal right
-    5. Representing that the use of Meta Llama 3 or outputs are human-generated
-    6. Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement
-
-4. Fail to appropriately disclose to end users any known dangers of your AI system
-
-Please report any violation of this Policy, software “bug,” or other problems that could lead to a violation
-of this Policy through one of the following means:
-
-● Reporting issues with the model: [https://github.com/meta-llama/llama3](https://github.com/meta-llama/llama3)
-● Reporting risky content generated by the model:
-developers.facebook.com/llama_output_feedback
-● Reporting bugs and security concerns: facebook.com/whitehat/info
-● Reporting violations of the Acceptable Use Policy or unlicensed uses of Meta Llama 3:
-LlamaUseReport@meta.com
-```
-
-### Model card: License section (verbatim)
-
-```text
-[Meta Llama 3 Community License](https://llama.meta.com/llama3/license/)
-```
-
-## Family `minthy/rouwei-0.8`
-
-- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (5,285 downloads)
+- Representative repo: https://huggingface.co/nvidia/music-flamingo-2601-hf (5,031 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -556,25 +388,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
 
-## Family `lykon/dreamshaper-xl-1-0`
+## Family `slseanwu/midi-llm-llama-3.2`
 
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-1-0 (5,253 downloads)
+- Representative repo: https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B (4,988 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ceia-research/lumi`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/ceia-research/lumi-4b (5,234 downloads)
+```text
+This model is based on Llama 3.2 and is subject to the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/).
+```
+
+## Family `yntec/epicphotogasm`
+
+- Representative repo: https://huggingface.co/Yntec/epiCPhotoGasm (4,985 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -1,10 +1,10 @@
-# License batch 97 (2026-12-01)
+# License batch 97 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `amahdaouy/domurls-bert`
+## Family `deepseek-ai/esft-token-summary-lite`
 
-- Representative repo: https://huggingface.co/amahdaouy/DomURLs_BERT (925 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-token-summary-lite (858 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,85 +13,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `intel/llava-gemma`
+## Family `nickmuchi/yolos-small-finetuned-license-plate-detection`
 
-- Representative repo: https://huggingface.co/Intel/llava-gemma-2b (920 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE.md
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/Intel/llava-gemma-2b/blob/main/LICENSE.md
-
-```text
-Intel Research Use License Agreement 
-
-By using or distributing any portion or element of the Material, You agree to be
-bound by this Agreement.
-
-1. Definitions.
-“Agreement” means the terms and conditions for use, reproduction and
-distribution of the Material set forth herein. “Material” means model weights or
-other software Intel makes available to you under this Agreement. “You” or
-“Your” means you, or your employer or any other person or entity (if you are
-entering into this Agreement on such person or entity’s behalf), of the age
-required under applicable laws, rules or regulations to provide legal consent
-and that has legal authority to bind your employer or such other person or
-entity if you are entering in this Agreement on their behalf.
-
-2. License. 
-Intel grants to You, a limited, non-transferable, non-sublicensable,
-non-exclusive, worldwide, royalty-free, license under Intel’s copyrights in the
-Material, to use, reproduce, display, and distribute the Material solely for
-research purposes. 
-
-    2.1 Restrictions. Except as authorized above, You will not: (a) use Material in any other way; (b) reverse engineer, decompile, or disassemble the Material, or (c) use Material to violate or aid in the violation of any international human right.
-
-    2.2 No Implied License. Except for the express license in Section 2, Intel does not grant You any express or implied license under any legal theory. Any other licenses from Intel require additional consideration. Nothing in this Agreement requires Intel to grant any additional license.
-
-3. Third party programs. 
-Your use of certain third-party software with or within the Material is subject
-to your compliance with licensing you obtain directly from that third-party. A
-listing of any such third-party software may accompany the Material.
-
-4. No Warranty. 
-The Material is provided “as is,” without any express or implied warranty of any
-kind including warranties of merchantability, non-infringement, title, or
-fitness for a particular purpose. The Material may be pre-release and may not be
-fully functional. Intel is not required to maintain, update, or support any
-Material. You are solely responsible for determining the appropriateness of
-using or distributing the Material and assume any risks associated with Your use
-of the Material.
-
-5. Limitation on Liability. 
-IN NO EVENT WILL INTEL BE LIABLE TO YOU UNDER ANY THEORY OF LIABILITY FOR ANY
-LOST PROFITS OR DAMAGES (INCLUDING BUT NOT LIMITED TO DIRECT, INDIRECT,
-SPECULATIVE, SPECIAL OR CONSEQUENTIAL DAMAGES) WHATSOEVER ARISING OUT OF OR IN
-CONNECTION WITH THIS AGREEMENT (EVEN IF INTEL HAS BEEN ADVISED OF THE
-POSSIBILITY OF SUCH LOSSES OR DAMAGES).
-
-6. Term and Termination. 
-The term of this Agreement will commence upon Your acceptance of this Agreement
-or access to the Material and will continue in full force and effect until
-terminated in accordance with the terms and conditions herein. Intel may
-terminate this Agreement if You are in breach of any term or condition of this
-Agreement. Upon termination of this Agreement, You shall delete and cease use of
-the Material. Sections 4, 5 and 7 will survive the termination of this
-Agreement.
-
-7. Governing Law and Jurisdiction. 
-All disputes will be governed by the laws of the United States of America and
-the State of Delaware without reference to conflict of law principles and
-subject to the exclusive jurisdiction of the state or federal courts sitting in
-the State of Delaware, and each party agrees that it submits to the personal
-jurisdiction and venue of those courts and waives any objections.
-```
-
-## Family `gronlp/gpt2-small-dutch-embeddings`
-
-- Representative repo: https://huggingface.co/GroNLP/gpt2-small-dutch-embeddings (919 downloads)
+- Representative repo: https://huggingface.co/nickmuchi/yolos-small-finetuned-license-plate-detection (850 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -100,31 +24,9 @@ jurisdiction and venue of those courts and waives any objections.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `metric-ai/armenian-text-embeddings-1`
+## Family `stabilityai/stablebeluga`
 
-- Representative repo: https://huggingface.co/Metric-AI/armenian-text-embeddings-1 (919 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `beomi/exaone-3.5`
-
-- Representative repo: https://huggingface.co/beomi/EXAONE-3.5-2.4B-Instruct-Llamafied (899 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `stabilityai/stablebeluga2`
-
-- Representative repo: https://huggingface.co/stabilityai/StableBeluga2 (899 downloads)
+- Representative repo: https://huggingface.co/stabilityai/StableBeluga-7B (849 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -132,7 +34,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/stabilityai/StableBeluga2/blob/main/LICENSE.txt
+Source: https://huggingface.co/stabilityai/StableBeluga-7B/blob/main/LICENSE.txt
 
 ```text
 STABLE BELUGA NON-COMMERCIAL COMMUNITY LICENSE AGREEMENT	
@@ -166,22 +68,430 @@ If you institute litigation or other proceedings against Stability AI (including
 
 ```
 
-## Family `beomi/llama-2-ko`
+### `Notice` (verbatim)
+Source: https://huggingface.co/stabilityai/StableBeluga-7B/blob/main/Notice
 
-- Representative repo: https://huggingface.co/beomi/llama-2-ko-7b (897 downloads)
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
+
+```
+
+## Family `deepseek-ai/esft-token-translation-lite`
+
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-token-translation-lite (842 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `guminiresearch/gumini`
+
+- Representative repo: https://huggingface.co/GuminiResearch/Gumini-1B-Base (832 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE
+- Gated: no
+
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/beomi/llama-2-ko-7b/blob/main/LICENSE
+Source: https://huggingface.co/GuminiResearch/Gumini-1B-Base/blob/main/LICENSE
 
 ```text
-Llama-2-Ko 7b MIT License under LLAMA 2 COMMUNITY LICENSE AGREEMENT
+Qwen RESEARCH LICENSE AGREEMENT
 
-Copyright (c) 2023 L. Junbum (Beomi)
+Release Date: September 19, 2024
+
+By clicking to agree or by using or distributing any portion or element of the Qwen Materials, you will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
+
+1. Definitions
+    a. This Qwen RESEARCH LICENSE AGREEMENT (this "Agreement") shall mean the terms and conditions for use, reproduction, distribution and modification of the Materials as defined by this Agreement.
+    b. "We" (or "Us") shall mean Alibaba Cloud.
+    c. "You" (or "Your") shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Materials for any purpose and in any field of use.
+    d. "Third Parties" shall mean individuals or legal entities that are not under common control with us or you.
+    e. "Qwen" shall mean the large language models, and software and algorithms, consisting of trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by us.
+    f. "Materials" shall mean, collectively, Alibaba Cloud s proprietary Qwen and Documentation (and any portion thereof) made available under this Agreement.
+    g. "Source" form shall mean the preferred form for making modifications, including but not limited to model source code, documentation source, and configuration files.
+    h. "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+    i. "Non-Commercial" shall mean for research or evaluation purposes only.
+
+2. Grant of Rights
+    a. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Alibaba Cloud s intellectual property or other rights owned by us embodied in the Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Materials FOR NON-COMMERCIAL PURPOSES ONLY.
+    b. If you are commercially using the Materials, you shall request a license from us.
+
+3. Redistribution
+You may distribute copies or make the Materials, or derivative works thereof, available as part of a product or service that contains any of them, with or without modifications, and in Source or Object form, provided that you meet the following conditions:
+    a. You shall give any other recipients of the Materials or derivative works a copy of this Agreement;
+    b. You shall cause any modified files to carry prominent notices stating that you changed the files;
+    c. You shall retain in all copies of the Materials that you distribute the following attribution notices within a "Notice" text file distributed as a part of such copies: "Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved."; and
+    d. You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such derivative works as a whole, provided your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
+
+4. Rules of use
+    a. The Materials may be subject to export controls or restrictions in China, the United States or other countries or regions. You shall comply with applicable laws and regulations in your use of the Materials.
+    b. If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model that is distributed or made available, you shall prominently display "Built with Qwen" or "Improved using Qwen" in the related product documentation.
+
+5. Intellectual Property
+    a. We retain ownership of all intellectual property rights in and to the Materials and derivatives made by or for us. Conditioned upon compliance with the terms and conditions of this Agreement, with respect to any derivative works and modifications of the Materials that are made by you, you are and will be the owner of such derivative works and modifications.
+    b. No trademark license is granted to use the trade names, trademarks, service marks, or product names of us, except as required to fulfill notice requirements under this Agreement or as required for reasonable and customary use in describing and redistributing the Materials.
+    c. If you commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against us or any entity alleging that the Materials or any output therefrom, or any part of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is commenced or brought.
+
+6. Disclaimer of Warranty and Limitation of Liability
+    a. We are not obligated to support, update, provide training for, or develop any further version of the Qwen Materials or to grant any license thereto.
+    b. THE MATERIALS ARE PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTY OF ANY KIND INCLUDING WARRANTIES OF MERCHANTABILITY, NONINFRINGEMENT, OR FITNESS FOR A PARTICULAR PURPOSE. WE MAKE NO WARRANTY AND ASSUME NO RESPONSIBILITY FOR THE SAFETY OR STABILITY OF THE MATERIALS AND ANY OUTPUT THEREFROM.
+    c. IN NO EVENT SHALL WE BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE MATERIALS OR ANY OUTPUT OF IT, NO MATTER HOW IT IS CAUSED.
+    d. You will defend, indemnify and hold harmless us from and against any claim by any third party arising out of or related to your use or distribution of the Materials.
+
+7. Survival and Termination
+    a. The term of this Agreement shall commence upon your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+    b. We may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you must delete and cease use of the Materials. Sections 6 and 8 shall survive the termination of this Agreement.
+
+8. Governing Law and Jurisdiction
+    a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+    b. The People s Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
+
+9. Other Terms and Conditions
+    a. Any arrangements, understandings, or agreements regarding the Material not stated herein are separate from and independent of the terms and conditions of this Agreement. You shall request a separate license from us, if you use the Materials in ways not expressly agreed to in this Agreement.
+    b. We shall not be bound by any additional or different terms or conditions communicated by you unless expressly agreed.
+
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/GuminiResearch/Gumini-1B-Base/blob/main/NOTICE
+
+```text
+NOTICE
+
+Gumini-1B
+Copyright (c) 2025 Gumin Kwon
+
+========================================
+Built with Qwen
+========================================
+
+QWEN ATTRIBUTION
+----------------
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT.
+Copyright (c) Alibaba Cloud. All Rights Reserved.
+
+MODIFICATIONS MADE:
+- Reduced layers from 36 to 10 (inherited first 10 layers)
+- Continued training on Korean-English dataset (~393M tokens)
+- Added model identity information
+
+This model is for NON-COMMERCIAL/RESEARCH purposes only.
+
+========================================
+
+INHERITUNE ATTRIBUTION (CC BY 4.0)
+----------------------------------
+Training method from:
+"Inheritune: Training Smaller Yet More Attentive Language Models"
+Sanyal et al., 2024
+https://arxiv.org/abs/2404.08634
+
+========================================
+
+TRAINING DATA ATTRIBUTION
+-------------------------
+- FineWeb-Edu: ODC-By 1.0
+- CulturaX: CC BY 4.0  
+- Wikipedia: CC BY-SA 3.0
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+### Qwen Research License (Non-Commercial)
+
+This model is **Built with Qwen** and derived from Qwen 2.5 3B.
+
+ʼʼʼ
+Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT.
+Copyright (c) Alibaba Cloud. All Rights Reserved.
+ʼʼʼ
+
+**This model is for NON-COMMERCIAL / RESEARCH use only.**  
+For commercial use, contact Alibaba Cloud.
+
+### Inheritune Paper (CC BY 4.0)
+
+ʼʼʼbibtex
+@inproceedings{Sanyal2024inheritune,
+  title={Inheritune: Training Smaller Yet More Attentive Language Models},
+  author={Sunny Sanyal and Ravid Shwartz-Ziv and Alexandros G. Dimakis and Sujay Sanghavi},
+  year={2024},
+  url={https://arxiv.org/abs/2404.08634}
+}
+ʼʼʼ
+```
+
+## Family `deepseek-ai/esft-token-law-lite`
+
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-token-law-lite (831 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `kkt94/llama-v-jepa-lm-llama3.1`
+
+- Representative repo: https://huggingface.co/kkt94/Llama-V-JEPA-LM-Llama3.1-8B (829 downloads)
+- Other repos: none
+- HF license tags in family: llama3.1
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.llama.com/llama3_1/license/
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/kkt94/Llama-V-JEPA-LM-Llama3.1-8B/blob/main/LICENSE
+
+```text
+LLAMA 3.1 COMMUNITY LICENSE AGREEMENT
+Llama 3.1 Version Release Date: July 23, 2024
+
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
+Llama Materials set forth herein.
+
+“Documentation” means the specifications, manuals and documentation accompanying Llama 3.1
+distributed by Meta at https://llama.meta.com/doc/overview.
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
+this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
+regulations to provide legal consent and that has legal authority to bind your employer or such other
+person or entity if you are entering in this Agreement on their behalf.
+
+“Llama 3.1” means the foundational large language models and software and algorithms, including
+machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
+fine-tuning enabling code and other elements of the foregoing distributed by Meta at
+https://llama.meta.com/llama-downloads.
+
+“Llama Materials” means, collectively, Meta’s proprietary Llama 3.1 and Documentation (and any
+portion thereof) made available under this Agreement.
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
+principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
+outside of the EEA or Switzerland).
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
+you agree to be bound by this Agreement.
+
+1. License Rights and Redistribution.
+
+  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
+limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
+Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
+Llama Materials.
+
+  b. Redistribution and Use.
+
+      i. If you distribute or make available the Llama Materials (or any derivative works
+thereof), or a product or service (including another AI model) that contains any of them, you shall (A)
+provide a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with
+Llama” on a related website, user interface, blogpost, about page, or product documentation. If you use
+the Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or
+otherwise improve an AI model, which is distributed or made available, you shall also include “Llama” at
+the beginning of any such AI model name.
+
+      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
+of an integrated end user product, then Section 2 of this Agreement will not apply to you.
+
+      iii. You must retain in all copies of the Llama Materials that you distribute the following
+attribution notice within a “Notice” text file distributed as a part of such copies: “Llama 3.1 is
+licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights
+Reserved.”
+
+      iv. Your use of the Llama Materials must comply with applicable laws and regulations
+(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
+Materials (available at https://llama.meta.com/llama3_1/use-policy), which is hereby incorporated by
+reference into this Agreement.
+
+2. Additional Commercial Terms. If, on the Llama 3.1 version release date, the monthly active users
+of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
+million monthly active users in the preceding calendar month, you must request a license from Meta,
+which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
+rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
+OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
+ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
+INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
+DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
+ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
+RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
+OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
+INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
+OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+
+  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
+Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
+or any of its affiliates, except as required for reasonable and customary use in describing and
+redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
+use “Llama” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
+comply with Meta’s brand guidelines (currently accessible at
+https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
+of the Mark will inure to the benefit of Meta.
+
+  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
+respect to any derivative works and modifications of the Llama Materials that are made by you, as
+between you and Meta, you are and will be the owner of such derivative works and modifications.
+
+  c. If you institute litigation or other proceedings against Meta or any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Llama 3.1 outputs or
+results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
+rights owned or licensable by you, then any licenses granted to you under this Agreement shall
+terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
+harmless Meta from and against any claim by any third party arising out of or related to your use or
+distribution of the Llama Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
+Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
+accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
+breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
+and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
+Agreement.
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
+the State of California without regard to choice of law principles, and the UN Convention on Contracts
+for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
+exclusive jurisdiction of any dispute arising out of this Agreement.
+```
+
+### `LICENSE_LLAMA3_2` (verbatim)
+Source: https://huggingface.co/kkt94/Llama-V-JEPA-LM-Llama3.1-8B/blob/main/LICENSE_LLAMA3_2
+
+```text
+LLAMA 3.2 COMMUNITY LICENSE AGREEMENT
+Llama 3.2 Version Release Date: September 25, 2024
+
+“Agreement” means the terms and conditions for use, reproduction, distribution 
+and modification of the Llama Materials set forth herein.
+
+“Documentation” means the specifications, manuals and documentation accompanying Llama 3.2
+distributed by Meta at https://llama.meta.com/doc/overview.
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are 
+entering into this Agreement on such person or entity’s behalf), of the age required under
+applicable laws, rules or regulations to provide legal consent and that has legal authority
+to bind your employer or such other person or entity if you are entering in this Agreement
+on their behalf.
+
+“Llama 3.2” means the foundational large language models and software and algorithms, including
+machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
+fine-tuning enabling code and other elements of the foregoing distributed by Meta at 
+https://www.llama.com/llama-downloads.
+
+“Llama Materials” means, collectively, Meta’s proprietary Llama 3.2 and Documentation (and 
+any portion thereof) made available under this Agreement.
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, 
+if you are an entity, your principal place of business is in the EEA or Switzerland) 
+and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland). 
+
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
+you agree to be bound by this Agreement.
+
+
+1. License Rights and Redistribution.
+
+    a. Grant of Rights. You are granted a non-exclusive, worldwide, 
+non-transferable and royalty-free limited license under Meta’s intellectual property or other rights 
+owned by Meta embodied in the Llama Materials to use, reproduce, distribute, copy, create derivative works 
+of, and make modifications to the Llama Materials.  
+
+    b. Redistribution and Use.  
+
+        i. If you distribute or make available the Llama Materials (or any derivative works thereof), 
+or a product or service (including another AI model) that contains any of them, you shall (A) provide
+a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Llama”
+on a related website, user interface, blogpost, about page, or product documentation. If you use the
+Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or
+otherwise improve an AI model, which is distributed or made available, you shall also include “Llama”
+at the beginning of any such AI model name.
+
+        ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part
+of an integrated end user product, then Section 2 of this Agreement will not apply to you. 
+
+        iii. You must retain in all copies of the Llama Materials that you distribute the 
+following attribution notice within a “Notice” text file distributed as a part of such copies: 
+“Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms,
+Inc. All Rights Reserved.”
+
+        iv. Your use of the Llama Materials must comply with applicable laws and regulations
+(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for
+the Llama Materials (available at https://www.llama.com/llama3_2/use-policy), which is hereby 
+incorporated by reference into this Agreement.
+  
+2. Additional Commercial Terms. If, on the Llama 3.2 version release date, the monthly active users
+of the products or services made available by or for Licensee, or Licensee’s affiliates, 
+is greater than 700 million monthly active users in the preceding calendar month, you must request 
+a license from Meta, which Meta may grant to you in its sole discretion, and you are not authorized to
+exercise any of the rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY OUTPUT AND 
+RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS
+ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES
+OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE
+FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED
+WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, 
+WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, 
+FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN 
+IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+
+    a. No trademark licenses are granted under this Agreement, and in connection with the Llama Materials, 
+neither Meta nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, 
+except as required for reasonable and customary use in describing and redistributing the Llama Materials or as 
+set forth in this Section 5(a). Meta hereby grants you a license to use “Llama” (the “Mark”) solely as required 
+to comply with the last sentence of Section 1.b.i. You will comply with Meta’s brand guidelines (currently accessible 
+at https://about.meta.com/brand/resources/meta/company-brand/). All goodwill arising out of your use of the Mark 
+will inure to the benefit of Meta.
+
+    b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with respect to any
+    derivative works and modifications of the Llama Materials that are made by you, as between you and Meta,
+    you are and will be the owner of such derivative works and modifications.
+
+    c. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or
+    counterclaim in a lawsuit) alleging that the Llama Materials or Llama 3.2 outputs or results, or any portion
+    of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable
+    by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or
+    claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third
+    party arising out of or related to your use or distribution of the Llama Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access
+to the Llama Materials and will continue in full force and effect until terminated in accordance with the terms
+and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this
+Agreement. Upon termination of this Agreement, you shall delete and cease use of the Llama Materials. Sections 3,
+4 and 7 shall survive the termination of this Agreement. 
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of 
+California without regard to choice of law principles, and the UN Convention on Contracts for the International
+Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of
+any dispute arising out of this Agreement. 
+```
+
+### `LICENSE_VJEPA2` (verbatim)
+Source: https://huggingface.co/kkt94/Llama-V-JEPA-LM-Llama3.1-8B/blob/main/LICENSE_VJEPA2
+
+```text
+MIT License
+
+Copyright (c) Meta Platforms, Inc. and affiliates.
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -200,170 +510,59 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-LLAMA 2 COMMUNITY LICENSE AGREEMENT	
-Llama 2 Version Release Date: July 18, 2023
-
-"Agreement" means the terms and conditions for use, reproduction, distribution and 
-modification of the Llama Materials set forth herein.
-
-"Documentation" means the specifications, manuals and documentation 
-accompanying Llama 2 distributed by Meta at ai.meta.com/resources/models-and-
-libraries/llama-downloads/.
-
-"Licensee" or "you" means you, or your employer or any other person or entity (if 
-you are entering into this Agreement on such person or entity's behalf), of the age 
-required under applicable laws, rules or regulations to provide legal consent and that 
-has legal authority to bind your employer or such other person or entity if you are 
-entering in this Agreement on their behalf.
-
-"Llama 2" means the foundational large language models and software and 
-algorithms, including machine-learning model code, trained model weights, 
-inference-enabling code, training-enabling code, fine-tuning enabling code and other 
-elements of the foregoing distributed by Meta at ai.meta.com/resources/models-and-
-libraries/llama-downloads/.
-
-"Llama Materials" means, collectively, Meta's proprietary Llama 2 and 
-Documentation (and any portion thereof) made available under this Agreement.
-
-"Meta" or "we" means Meta Platforms Ireland Limited (if you are located in or, if you 
-are an entity, your principal place of business is in the EEA or Switzerland) and Meta 
-Platforms, Inc. (if you are located outside of the EEA or Switzerland). 
-
-By clicking "I Accept" below or by using or distributing any portion or element of the 
-Llama Materials, you agree to be bound by this Agreement.
-
-1. License Rights and Redistribution. 
-
-      a. Grant of Rights. You are granted a non-exclusive, worldwide, non-
-transferable and royalty-free limited license under Meta's intellectual property or 
-other rights owned by Meta embodied in the Llama Materials to use, reproduce, 
-distribute, copy, create derivative works of, and make modifications to the Llama 
-Materials.  
-      
-      b. Redistribution and Use.  
-
-            i. If you distribute or make the Llama Materials, or any derivative works 
-thereof, available to a third party, you shall provide a copy of this Agreement to such 
-third party. 
-            ii.  If you receive Llama Materials, or any derivative works thereof, from 
-a Licensee as part of an integrated end user product, then Section 2 of this 
-Agreement will not apply to you. 
-
-            iii. You must retain in all copies of the Llama Materials that you 
-distribute the following attribution notice within a "Notice" text file distributed as a 
-part of such copies: "Llama 2 is licensed under the LLAMA 2 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved."
-
-            iv. Your use of the Llama Materials must comply with applicable laws 
-and regulations (including trade compliance laws and regulations) and adhere to the 
-Acceptable Use Policy for the Llama Materials (available at 
-https://ai.meta.com/llama/use-policy), which is hereby incorporated by reference into 
-this Agreement.
-
-            v. You will not use the Llama Materials or any output or results of the 
-Llama Materials to improve any other large language model (excluding Llama 2 or 
-derivative works thereof).  
-
-2. Additional Commercial Terms. If, on the Llama 2 version release date, the 
-monthly active users of the products or services made available by or for Licensee, 
-or Licensee's affiliates, is greater than 700 million monthly active users in the 
-preceding calendar month, you must request a license from Meta, which Meta may 
-grant to you in its sole discretion, and you are not authorized to exercise any of the 
-rights under this Agreement unless or until Meta otherwise expressly grants you 
-such rights.
-            
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE 
-LLAMA MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE 
-PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, 
-EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY 
-WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR 
-FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE 
-FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING 
-THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR 
-USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE 
-LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, 
-NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS 
-AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, 
-CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN 
-IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF 
-ANY OF THE FOREGOING.
- 
-5. Intellectual Property.
-
-      a. No trademark licenses are granted under this Agreement, and in 
-connection with the Llama Materials, neither Meta nor Licensee may use any name 
-or mark owned by or associated with the other or any of its affiliates, except as 
-required for reasonable and customary use in describing and redistributing the 
-Llama Materials.
-
-      b. Subject to Meta's ownership of Llama Materials and derivatives made by or 
-for Meta, with respect to any derivative works and modifications of the Llama 
-Materials that are made by you, as between you and Meta, you are and will be the 
-owner of such derivative works and modifications.
-
-      c. If you institute litigation or other proceedings against Meta or any entity 
-(including a cross-claim or counterclaim in a lawsuit) alleging that the Llama 
-Materials or Llama 2 outputs or results, or any portion of any of the foregoing, 
-constitutes infringement of intellectual property or other rights owned or licensable 
-by you, then any licenses granted to you under this Agreement shall terminate as of 
-the date such litigation or claim is filed or instituted. You will indemnify and hold 
-harmless Meta from and against any claim by any third party arising out of or related 
-to your use or distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your 
-acceptance of this Agreement or access to the Llama Materials and will continue in 
-full force and effect until terminated in accordance with the terms and conditions 
-herein. Meta may terminate this Agreement if you are in breach of any term or 
-condition of this Agreement. Upon termination of this Agreement, you shall delete 
-and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the 
-termination of this Agreement. 
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and 
-construed under the laws of the State of California without regard to choice of law 
-principles, and the UN Convention on Contracts for the International Sale of Goods 
-does not apply to this Agreement. The courts of California shall have exclusive 
-jurisdiction of any dispute arising out of this Agreement. 
-
 ```
 
-## Family `jojo-ai-mst/myanmargpt`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/jojo-ai-mst/MyanmarGPT-Chat (891 downloads)
+```text
+This model combines components under the following licences:
+
+- **Language model: Llama 3.1 Community License.** The language-model weights and tokenizer are a fine-tuned derivative of [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct) (Llama Materials), governed by the [Llama 3.1 Community License](https://www.llama.com/llama3_1/license/) (`LICENSE`) and the [Llama 3.1 Acceptable Use Policy](https://www.llama.com/llama3_1/use-policy/) (`USE_POLICY.md`). Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved. (`NOTICE`)
+- **Video encoder: MIT License.** The encoder weights are the V-JEPA 2.1 ViT-g checkpoint `vjepa2_1_vitg_384.pt` released by Meta with [facebookresearch/vjepa2](https://github.com/facebookresearch/vjepa2) (MIT, `LICENSE_VJEPA2`), unchanged (frozen). `vjepa2_1_encoder.py` is adapted from that repository under the MIT License.
+- **Bridge weights and model code** are distributed together with, and subject to, the Llama 3.1 Community License as part of this Llama derivative.
+- **Training data component: Llama 3.2 Community License.** The training data include the FGQA split of [PLM-Video-Human](https://huggingface.co/datasets/facebook/PLM-Video-Human), an output of Llama 3.2 that is subject to the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/) (`LICENSE_LLAMA3_2`) and the [Llama 3.2 Acceptable Use Policy](https://www.llama.com/llama3_2/use-policy/) (`USE_POLICY_LLAMA3_2.md`); as that license requires for models trained on it, the model name begins with "Llama". Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved. (`NOTICE_LLAMA3_2`)
+- **Training datasets** remain under their own terms (see [Training data](#training-data)).
+```
+
+## Family `deepcogito/cogito-v1`
+
+- Representative repo: https://huggingface.co/deepcogito/cogito-v1-preview-llama-3B (828 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `openbmb/minicpm`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-2B-dpo-bf16-llama-format (886 downloads)
+```text
+This repository and the model weights are licensed under the [Llama 3.2 Community License Agreement](https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE) (Llama models' default license agreement).
+```
+
+## Family `huihui-ai/deepseek-r1-distill-qwen`
+
+- Representative repo: https://huggingface.co/huihui-ai/DeepSeek-R1-Distill-Qwen-1.5B-abliterated (822 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/OpenBMB/General-Model-License/blob/main/%E9%80%9A%E7%94%A8%E6%A8%A1%E5%9E%8B%E8%AE%B8%E5%8F%AF%E5%8D%8F%E8%AE%AE-%E6%9D%A5%E6%BA%90%E8%AF%B4%E6%98%8E-%E5%AE%A3%E4%BC%A0%E9%99%90%E5%88%B6-%E5%95%86%E4%B8%9A%E6%8E%88%E6%9D%83.md
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `orcarouter/lfm3`
+## Family `blackfrost-ai/lfm3`
 
-- Representative repo: https://huggingface.co/orcarouter/LFM3-1.7B-abliterated (881 downloads)
+- Representative repo: https://huggingface.co/Blackfrost-AI/LFM3-1.7B-DERISKED (810 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
-- Gated: yes
+- Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/orcarouter/LFM3-1.7B-abliterated/blob/main/LICENSE
+Source: https://huggingface.co/Blackfrost-AI/LFM3-1.7B-DERISKED/blob/main/LICENSE
 
 ```text
 LFM Open License v1.0 
@@ -442,22 +641,16 @@ END OF TERMS AND CONDITIONS
 ### Model card: License section (verbatim)
 
 ```text
-The [**LFM Open License v1.0**](./LICENSE), inherited from the base model
-[`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B). See the license for its
-terms and prohibited uses.
+This derivative retains the upstream **LFM Open License v1.0 (lfm1.0)**; the complete upstream license text must accompany any authorized distribution. Consult that license for the applicable rights and conditions. Consult the complete license for applicable rights and conditions.
+
+See the [`LiquidAI/LFM3-1.7B`](https://huggingface.co/LiquidAI/LFM3-1.7B) repository for upstream documentation and attribution.
+
+The information on this page is provided as-is. For questions or responsible reporting, use this repository's [Discussions](https://huggingface.co/Blackfrost-AI/LFM3-1.7B-DERISKED/discussions).
 
 ---
 
-<h2 align="center">One Gateway. Every Model.</h2>
-
-<p align="center"><strong>Route Smarter · Ship Safer · Spend Less</strong></p>
-
-<p align="center">
-  <a href="https://www.orcarouter.ai">Website</a> ·
-  <a href="https://www.orcarouter.ai/models">Models</a> ·
-  <a href="https://github.com/Continuum-AI-Corp">GitHub</a> ·
-  <a href="https://discord.gg/yAh6Tex6kx">Discord</a> ·
-  <a href="https://x.com/OrcaRouter">X</a>
-</p>
+<div align="center">
+  <p><b>LFM3-1.7B-DERISKED</b> · © 2026 Blackfrost Softwares Corp. · <a href="https://blackfrostai.com">blackfrostai.com</a></p>
+</div>
 ```
 

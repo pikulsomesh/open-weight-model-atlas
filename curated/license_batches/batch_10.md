@@ -1,21 +1,10 @@
-# License batch 10 (2026-12-01)
+# License batch 10 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `systran/faster-whisper-small.en`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (1,867,005 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `deepseek-ai/deepseek-ocr`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (1,850,594 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (1,859,937 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `timm/resnet18.a1-in1k`
 
-- Representative repo: https://huggingface.co/timm/resnet18.a1_in1k (1,804,577 downloads)
+- Representative repo: https://huggingface.co/timm/resnet18.a1_in1k (1,802,405 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -35,48 +24,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `baai/bge-reranker-large`
-
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-large (1,765,476 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
-```
-
-## Family `jhgan/ko-sroberta-multitask`
-
-- Representative repo: https://huggingface.co/jhgan/ko-sroberta-multitask (1,740,559 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `systran/faster-whisper-large-v3`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-large-v3 (1,731,550 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `kindlingai/glm-5.3-exlr8-k2-k3-k4`
 
-- Representative repo: https://huggingface.co/kindlingai/glm-5.3-exlr8-k2-k3-k4 (1,698,868 downloads)
+- Representative repo: https://huggingface.co/kindlingai/glm-5.3-exlr8-k2-k3-k4 (1,775,495 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -143,9 +93,59 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 ```
 
-## Family `sentence-transformers/paraphrase-minilm-l6-v2`
+## Family `jhgan/ko-sroberta-multitask`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,689,631 downloads)
+- Representative repo: https://huggingface.co/jhgan/ko-sroberta-multitask (1,750,515 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `baai/bge-reranker-large`
+
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-large (1,749,743 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
+```
+
+## Family `systran/faster-whisper-large-v3`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-large-v3 (1,732,351 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-r1`
+
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (1,714,087 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/LICENSE
+
+## Family `sentence-transformers/paraphrase-minilm-l3-v2`
+
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,676,328 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -154,9 +154,9 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `sentence-transformers/paraphrase-minilm-l3-v2`
+## Family `sentence-transformers/paraphrase-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,655,472 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,652,794 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -167,7 +167,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/sam3`
 
-- Representative repo: https://huggingface.co/facebook/sam3 (1,654,405 downloads)
+- Representative repo: https://huggingface.co/facebook/sam3 (1,637,839 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): C

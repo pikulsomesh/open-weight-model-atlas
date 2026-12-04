@@ -1,78 +1,142 @@
-# License batch 43 (2026-12-01)
+# License batch 43 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/llama-nemotron-rerank`
+## Family `theimposterimposters/lustify-v2.0`
 
-- Representative repo: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2 (22,126 downloads)
+- Representative repo: https://huggingface.co/TheImposterImposters/LUSTIFY-v2.0 (22,127 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
+- Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jimmycarter/krea2-turbo-bbox`
+
+- Representative repo: https://huggingface.co/jimmycarter/krea2-turbo-bbox (22,100 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/jimmycarter/krea2-turbo-bbox/blob/main/LICENSE.md
 
 ```text
-All binary model files and source code files are licensed under the OpenMDW-1.1 License.
+# KREA 2 COMMUNITY LICENSE AGREEMENT
 
-------------
-Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+KREA 2 Community License Agreement v.1, Date: June 22, 2026
 
+This Krea 2 Community License Agreement (this "Agreement") is a legal agreement between you, whether an individual or an entity ("You" or "you"), and Krea.ai, Inc., a Delaware corporation ("Krea"), governing Your use of the Krea 2 model, which is made available in two downloadable variants: "Krea 2 Raw" and "Krea 2 Turbo." This includes the model weights, parameters, architecture, documentation, and any associated materials made available by Krea under this Agreement (collectively, the "Krea Model").
 
-OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+BY DOWNLOADING, ACCESSING, COPYING, USING, OR DISTRIBUTING KREA 2 RAW MODEL, KREA 2 TURBO MODEL, OR ANY DERIVATIVE THEREOF, YOU ACKNOWLEDGE THAT YOU HAVE READ, UNDERSTOOD, AND AGREE TO BE BOUND BY THE TERMS AND CONDITIONS OF THIS AGREEMENT. IF YOU DO NOT AGREE TO THESE TERMS, YOU MAY NOT USE THE KREA MODEL.
 
-By exercising rights granted to you under this agreement, you accept and agree
-to its terms.
+## 1. DEFINITIONS
 
-As used in this agreement, "Model Materials" means the materials provided to
-you under this agreement, consisting of: (1) one or more machine learning
-models (including architecture and parameters); and (2) all related artifacts
-(including associated data, documentation and software) that are provided to
-you hereunder.
+"Commercial Use" means any use of the Krea Model, Derivatives, or Outputs in connection with any business, trade, or commercial activity, including but not limited to the sale, licensing, or distribution of products or services, or the generation of revenue, whether directly or indirectly.
 
-Subject to your compliance with this agreement, permission is hereby granted,
-free of charge, to deal in the Model Materials without restriction, including
-under all copyright, patent, database, and trade secret rights included or
-embodied therein.
+"Content Filters" means technical and organizational safeguards designed to prevent prohibited uses and prohibited Outputs, including but not limited to prompt filtering, output filtering, abuse detection, user reporting, moderation workflows, and human review.
 
-If you distribute any portion of the Model Materials, you shall retain in your
-distribution (1) a copy of this agreement, and (2) all copyright notices and
-other notices of origin included in the Model Materials that are applicable to
-your distribution.
-If you file, maintain, or voluntarily participate in a lawsuit against any
-person or entity asserting that the Model Materials directly or indirectly
-infringe any patent or copyright, then all rights and grants made to you
-hereunder are terminated, unless that lawsuit was in response to a
-corresponding lawsuit first brought against you.
+"Derivative" or "Derivative Model" means any (a) modified version of the Krea Model, including any fine-tuned, distilled, or merged version, (b) work based on the Krea Model, or (c) otherwise modifying the Krea Model or any portion thereof.
 
-This agreement does not impose any restrictions or obligations with respect to
-any use, modification, or sharing of any outputs generated by using the Model
-Materials.
+"Enterprise License" means a separate commercial license agreement between you and Krea for use of the Krea Model beyond the scope permitted under this Agreement.
 
-THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
-ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
-TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+"Output" means any content, data, images, or other materials generated by the Krea Model or any Derivative Model in response to an input or prompt. For the avoidance of doubt, Outputs do not include any components of the Krea Model, such as fine-tuned versions, weights, or parameters.
 
-YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
-APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
-ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
-MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
-REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
-DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
-ANYTHING INCORPORATED OR EMBODIED THEREIN.
-IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
-USE THEREOF OR OTHER DEALINGS THEREIN.
+"You", "Your", "you" or "your" means the individual or entity entering into this Agreement. If you are entering into this Agreement on behalf of your employer or another person or entity, "you" and "your" also mean that person or entity, and you represent and warrant that (a) you have reached the age of legal consent under applicable law and (b) you have the legal authority to bind that person or entity to this Agreement.
+
+## 2. LICENSE GRANT AND COMMERCIAL USE TERMS
+
+**2.1 Grant of Rights.** Subject to this Agreement, Krea grants you a limited, non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free license to use, reproduce, distribute, copy, create Derivatives of, make modifications to, and generate Outputs from the Krea Model. Commercial Use of the Krea Model is permitted under this Agreement only if you satisfy the requirements of Section 2.3. Any Commercial Use that does not satisfy Section 2.3 requires an Enterprise License from Krea prior to such use.
+
+**2.2 Reservation of Rights.** Krea reserves all rights not expressly granted. No other licenses are granted, whether by waiver, estoppel, implication, or otherwise.
+
+**2.3 Revenue Threshold for Commercial Use.** Commercial Use under this Agreement of the Krea Model, Derivatives, or Outputs is permitted only if you (including all affiliated entities under common ownership or control) have total company-wide annual revenue of less than one million United States dollars ($1,000,000 USD), calculated on a trailing twelve-month basis and including all revenue from all sources. If you meet or exceed this threshold, you must obtain a separate enterprise license from Krea prior to any Commercial Use. If your revenue meets or exceeds this threshold at any time during your use of the Krea Model under this Agreement, you must immediately cease Commercial Use and contact Krea. Enterprise license inquiries may be directed to opensource@krea.ai.
+
+## 3. DISTRIBUTION REQUIREMENTS
+
+**3.1 Distribution Requirements.** If you distribute or make available the Krea Model (or any Derivative thereof), or a product or service (including another AI model) that contains any of them, you shall (a) provide a copy of this Agreement and require each recipient to be bound by the Terms of this Agreement; (b) include "Krea" at the beginning of any such AI model name (e.g., "Krea 2 [Your Model Name]"); and (c) retain the following attribution notice within a "Notice" text file distributed as part of such copies: "Krea 2 is licensed under the Krea 2 Community License Agreement. For more information, visit https://krea.ai/krea-2-licensing."
+
+**3.2 Derivative Distribution Requirements.** In the case of distribution of Derivatives made by you: (a) your attribution notice must state that you have modified the Krea Model; (b) any terms you impose on recipients of your Derivatives must not conflict with this Agreement, must not restrict their rights to use the Krea Model under this Agreement, and must include warranty and liability protections for Krea that are at least as strong as those in this Agreement; and (c) you must not represent that your Derivatives are official Krea products or endorsed by Krea, unless Krea authorizes you to do so in writing.
+
+**3.3 No Removal of Notices.** You shall not remove, alter, or obscure any copyright notices, license terms, attribution notices, or other proprietary markings contained in or accompanying the Krea Model.
+
+## 4. RESTRICTIONS AND PROHIBITED USES
+
+**4.1 General Restrictions.** You shall not, and shall not permit any third party to:
+
+(a) Use the Krea Model, any Derivative, or any Output in violation of applicable law, regulation, this Agreement, or the Acceptable Use Policy;
+
+(b) Sublicense, sell, lease, or otherwise transfer the Krea Model or any rights therein, except as expressly permitted under Section 3 (Distribution Requirements);
+
+(c) Circumvent or remove any security, usage restrictions, content provenance, or watermarking mechanisms in the Krea Model; or
+
+(d) Use or distribute the Krea Model in any manner that does not comply with applicable trade compliance laws and regulations, including United States export control and sanctions laws.
+
+**4.2 Content Filtering Requirement.** You must implement reasonable and appropriate Content Filter measures to detect, prevent, and mitigate the generation or distribution of prohibited, harmful, or unlawful content through your deployment of the Krea Model or any Derivative. Such measures may include, but are not limited to: (a) open-source content classifiers, such as Falconsai/nsfw_image_detection, NudeNet, or CompVis safety checker; (b) commercial content moderation APIs, such as Hive Moderation or Microsoft Azure AI Content Safety; (c) manual human review processes; and/or (d) any combination of the foregoing or other technically appropriate measures.
+
+The foregoing Content Filters are provided as examples only and do not constitute an endorsement, recommendation, or warranty by Krea. Krea is not responsible for the accuracy, availability, licensing terms, or performance of any third-party Content Filters. You are solely responsible for evaluating and selecting Content Filters appropriate to your use case and applicable legal requirements.
+
+**4.3 Content Provenance and AI Disclosure.** Where required by applicable law, regulation, or platform policy, you must clearly disclose that Outputs were generated using artificial intelligence. You are solely responsible for compliance with all applicable content provenance, labeling, and disclosure requirements.
+
+**4.4 Acceptable Use Policy Compliance.** You must comply with the Acceptable Use Policy, which is incorporated herein by reference.
+
+## 5. INTELLECTUAL PROPERTY
+
+**5.1 Krea's Ownership.** As between you and Krea, Krea retains all right, title, and interest in and to the Krea Model, including all intellectual property rights therein. Nothing in this Agreement transfers or assigns to you any ownership interest in the Krea Model.
+
+**5.2 Ownership of Derivatives.** Subject to Krea's ownership of the underlying Krea Model, you own all right, title, and interest in and to any Derivatives that you create, including any original contributions, modifications, or improvements made by you. Such ownership is subject to and does not limit Krea's rights in the underlying Krea Model or your obligations under this Agreement.
+
+**5.3 Outputs.** You own all Outputs you generate, subject to your compliance with this Agreement. Krea claims no ownership of Outputs. You are solely and exclusively responsible for all Outputs, including their content, accuracy, legality, and any and all consequences of their use or distribution.
+
+**5.4 Trademarks and Implied Licenses.** You may use the Krea name only as set forth in Section 3 (Distribution Requirements). No other license or right in any Krea intellectual property is granted or implied.
+
+## 6. DISCLAIMER OF WARRANTIES
+
+UNLESS REQUIRED BY APPLICABLE LAW, THE KREA MODEL IS PROVIDED "AS IS" AND "WITH ALL FAULTS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, OR ACCURACY. KREA DOES NOT WARRANT THAT THE KREA MODEL WILL MEET YOUR REQUIREMENTS, THAT THE OPERATION OF THE KREA MODEL WILL BE UNINTERRUPTED OR ERROR-FREE, OR THAT DEFECTS IN THE KREA MODEL WILL BE CORRECTED.
+
+KREA MAKES NO REPRESENTATIONS OR WARRANTIES REGARDING THE ACCURACY, RELIABILITY, COMPLETENESS, OR QUALITY OF ANY OUTPUTS GENERATED BY THE KREA MODEL. YOU ACKNOWLEDGE THAT OUTPUTS MAY CONTAIN ERRORS, INACCURACIES, BIASES, CONTENT THAT INFRINGES OR MISAPPROPRIATES THIRD-PARTY INTELLECTUAL PROPERTY OR OTHER RIGHTS, OR OBJECTIONABLE CONTENT, AND YOU ASSUME ALL RISK ASSOCIATED WITH YOUR USE OF ANY OUTPUTS. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING THE KREA MODEL AND ASSUME ALL RISKS ASSOCIATED WITH YOUR USE OF THE KREA MODEL AND ANY OUTPUTS.
+
+## 7. LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL KREA, ITS AFFILIATES, OFFICERS, DIRECTORS, EMPLOYEES, AGENTS, LICENSORS, OR SUPPLIERS BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, PUNITIVE, OR EXEMPLARY DAMAGES, INCLUDING BUT NOT LIMITED TO DAMAGES FOR LOSS OF PROFITS, GOODWILL, USE, DATA, OR OTHER INTANGIBLE LOSSES, ARISING OUT OF OR IN CONNECTION WITH THIS AGREEMENT OR YOUR USE OF OR INABILITY TO USE THE KREA MODEL, REGARDLESS OF THE THEORY OF LIABILITY (CONTRACT, TORT, PRODUCTS LIABILITY, STRICT LIABILITY, WARRANTY OR OTHERWISE) AND EVEN IF KREA HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THE LIMITATIONS OF LIABILITY SET FORTH IN THIS SECTION SHALL APPLY NOTWITHSTANDING ANY FAILURE OF ESSENTIAL PURPOSE OF ANY LIMITED REMEDY.
+
+## 8. INDEMNIFICATION
+
+You will indemnify, defend, and hold harmless Krea and its affiliates, officers, directors, employees, agents, licensors, and suppliers from and against any and all claims, demands, actions, suits, proceedings, losses, damages, liabilities, costs, and expenses (including reasonable attorneys' fees and court costs) arising out of or in connection with: (a) your access to, use, deployment, or distribution of the Krea Model, any Derivative, or any Output; (b) any Derivative created by you or any Output generated by you, including any claim arising from the content, accuracy, or legality of such Output; (c) your breach of this Agreement, including your failure to implement content filters where required (d) your violation of any applicable law, regulation, or third-party right; and (e) any claim that your use of the Krea Model, any Derivative, or any Output infringes, misappropriates, or otherwise violates any intellectual property, privacy, publicity, or other right of any third party.
+
+Krea reserves the right, at your expense, to assume the exclusive defense and control of any matter subject to indemnification by you, and you agree to cooperate with Krea's defense of such claims. You shall not settle any claim without Krea's prior written consent.
+
+For the avoidance of doubt, Krea has no obligation to indemnify, defend, or hold harmless you or any third party for any claim, loss, or liability arising from or related to the Krea Model, any Derivative, any Output, or this Agreement. All indemnification obligations under this Agreement run solely from you to Krea.
+
+## 9. TERMINATION
+
+**9.1 Termination for Breach.** This Agreement and all rights granted hereunder will terminate automatically and immediately upon any breach by you of any term or condition of this Agreement.
+
+**9.2 Termination for Convenience.** Krea may terminate this Agreement or any rights granted to you under this Agreement for any reason upon thirty (30) days' prior written or electronic notice to you.
+
+**9.3 Litigation Termination.** If you bring any legal claim or initiate any legal proceeding (including any cross-claim or counterclaim) against Krea or any other person or entity arising out of or relating to the Krea Model, any Derivative, any Output, or this Agreement, all licenses granted to you under this Agreement will automatically terminate as of the date such claim or proceeding is filed.
+
+**9.4 Effect of Termination.** Upon termination of this Agreement for any reason, you must immediately cease all use of the Krea Model and any Derivatives, and destroy all copies of the Krea Model and any Derivatives in your possession or control. Termination shall not relieve you of any obligations accrued prior to termination, including indemnification obligations.
+
+**9.5 Survival.** Sections 1, 4, 5, 6, 7, 8, 9.4, 9.5, and 10 shall survive any termination or expiration of this Agreement.
+
+## 10. GENERAL
+
+**10.1 Governing Law.** This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, United States of America, without regard to its conflict of laws principles.
+
+**10.2 Entire Agreement.** This Agreement, together with the Acceptable Use Policy incorporated herein by reference, constitutes the entire agreement between you and Krea with respect to the subject matter hereof and supersedes all prior or contemporaneous communications, representations, or agreements, whether oral or written.
+
+**10.3 Severability and Waiver.** If any provision of this Agreement is held invalid or unenforceable, the remaining provisions continue in full force and effect. Krea's failure to exercise or enforce any right or provision of this Agreement will not operate as a waiver of such right or provision.
+
 ```
 
 ## Family `apple/fastvlm`
 
-- Representative repo: https://huggingface.co/apple/FastVLM-0.5B (21,186 downloads)
+- Representative repo: https://huggingface.co/apple/FastVLM-0.5B (21,040 downloads)
 - Other repos: apple/FastVLM-1.5B
 - HF license tags in family: apple-amlr
 - Current atlas tier (pre-audit): E
@@ -174,96 +238,9 @@ Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
 
-## Family `nvidia/nemotron-3.5-parse`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3.5-Parse (21,652 downloads)
-- Other repos: none
-- HF license tags in family: openmdw-1.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/main/LICENSE
-
-```text
-Unless separately indicated, the model weights and NVIDIA-provided source code
-and documentation are licensed under the OpenMDW-1.1 License.
-The tokenizer included with this model is separately licensed under the
-MIT license. See TOKENIZER_ATTRIBUTION.md for the license text,
-original copyright notice, source, and NVIDIA modification history.
-
-------------
-Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-
-
-OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
-
-By exercising rights granted to you under this agreement, you accept and agree
-to its terms.
-
-As used in this agreement, "Model Materials" means the materials provided to
-you under this agreement, consisting of: (1) one or more machine learning
-models (including architecture and parameters); and (2) all related artifacts
-(including associated data, documentation and software) that are provided to
-you hereunder.
-
-Subject to your compliance with this agreement, permission is hereby granted,
-free of charge, to deal in the Model Materials without restriction, including
-under all copyright, patent, database, and trade secret rights included or
-embodied therein.
-
-If you distribute any portion of the Model Materials, you shall retain in your
-distribution (1) a copy of this agreement, and (2) all copyright notices and
-other notices of origin included in the Model Materials that are applicable to
-your distribution.
-If you file, maintain, or voluntarily participate in a lawsuit against any
-person or entity asserting that the Model Materials directly or indirectly
-infringe any patent or copyright, then all rights and grants made to you
-hereunder are terminated, unless that lawsuit was in response to a
-corresponding lawsuit first brought against you.
-
-This agreement does not impose any restrictions or obligations with respect to
-any use, modification, or sharing of any outputs generated by using the Model
-Materials.
-
-THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
-ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
-TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
-
-YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
-APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
-ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
-MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
-REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
-DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
-ANYTHING INCORPORATED OR EMBODIED THEREIN.
-IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
-USE THEREOF OR OTHER DEALINGS THEREIN.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Your use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://openmdw.ai/license/1-1/). Use of the tokenizer included in this model is governed by the [MIT license and tokenizer attribution](https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/main/TOKENIZER_ATTRIBUTION.md). See [third-party notices](https://huggingface.co/nvidia/Nemotron-3.5-Parse/blob/main/THIRD_PARTY_NOTICES.md) for separately installed dependencies.<br>
-
-Tokenizer source and modifications are documented in [TOKENIZER_ATTRIBUTION.md](TOKENIZER_ATTRIBUTION.md).
-
-The portable ParseBench pipeline has its own [license](reference/parsebench/pipeline/LICENSE)
-and [third-party notices](reference/parsebench/pipeline/THIRD_PARTY_NOTICES.md),
-including the separately installed benchmark environment. See the
-[component inventory](reference/package/benchmark_environment_components.json)
-and [package build evidence](reference/package/README.md) for exact versions and digests.
-```
-
 ## Family `black-forest-labs/flux.1-krea-dev`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev (21,452 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev (21,492 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -337,9 +314,88 @@ By downloading, accessing, using, Distributing (as defined below), or creating a
 This model falls under the [`FLUX.1 [dev]` Non-Commercial License](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md).
 ```
 
+## Family `taylorai/bge-micro`
+
+- Representative repo: https://huggingface.co/TaylorAI/bge-micro (21,474 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/llama-nemotron-rerank`
+
+- Representative repo: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2 (21,390 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2/blob/main/LICENSE
+
+```text
+All binary model files and source code files are licensed under the OpenMDW-1.1 License.
+
+------------
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
+
+As used in this agreement, "Model Materials" means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
+
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
+
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+```
+
 ## Family `multimodalart/higgs-audio-v3-tts`
 
-- Representative repo: https://huggingface.co/multimodalart/higgs-audio-v3-tts-4b-transformers (21,257 downloads)
+- Representative repo: https://huggingface.co/multimodalart/higgs-audio-v3-tts-4b-transformers (21,267 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -506,519 +562,9 @@ V. DEFINITIONS
 "Higgs Materials" means, collectively, Higgs Audio v3, the Documentation, and any other materials made available 
 ```
 
-## Family `breezeblue/breeze-tts-2`
-
-- Representative repo: https://huggingface.co/BreezeBlue/Breeze-TTS-2 (20,957 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE
-
-```text
-BREEZEBLUE RESEARCH AND NON-COMMERCIAL LICENSE AGREEMENT
-
-Version 1.1
-Last Updated: September 1, 2026
-
-This BreezeBlue Research and Non-Commercial License Agreement (the
-"Agreement") is entered into between RESONIA, INC., doing business as
-BreezeBlue ("BreezeBlue," "Licensor," "we," or "us"), and the individual or
-entity accessing, using, modifying, or distributing any Model Materials
-("You," "Your," or "Licensee").
-
-By accessing, downloading, using, modifying, or distributing any portion of
-the Model Materials or a Derivative Model, You acknowledge that You have read,
-understood, and agreed to this Agreement. If You act on behalf of an entity,
-You represent that You have authority to bind that entity, and "You" includes
-both You and that entity.
-
-This Agreement permits research and non-commercial use of the Model Materials
-free of charge. It does not grant any commercial rights and is not an open
-source license. Commercial use requires a separate written license from
-BreezeBlue.
-
-
-1. DEFINITIONS
-
-1.1 "Model" means the Breeze TTS 2 model.
-
-1.2 "Model Materials" means the Model weights, checkpoints, parameters,
-adapters, model-specific tokenizer or codec weights, embeddings, and other
-machine-learning artifacts that BreezeBlue expressly makes available under
-this Agreement, together with any accompanying documentation expressly
-designated as part of the Model Materials.
-
-Model Materials do not include source code expressly licensed under the
-Apache License, Version 2.0, or any third-party component made available under
-its own license.
-
-1.3 "Derivative Model" means any modification, adaptation, fine-tune, LoRA,
-merge, quantization, distillation, or other model that is based on or derived
-from the Model Materials, including a model created using the weights,
-parameters, activations, embeddings, or Outputs of the Model Materials to
-replicate or materially transfer their speech or audio generation
-capabilities. Outputs themselves are not Derivative Models.
-
-1.4 "Output" means audio, speech, text, metadata, or other content generated
-by the Model Materials or a Derivative Model in response to an input.
-
-1.5 "Research Purpose" means academic or scientific research that is not
-primarily intended for commercial advantage or monetary compensation,
-including peer-reviewed research, reproducibility studies, benchmarking,
-evaluation, security testing, and red-teaming.
-
-1.6 "Non-Commercial Purpose" means personal, educational, hobbyist, or other
-use that is not primarily intended for commercial advantage or monetary
-compensation, including limited evaluation and testing.
-
-1.7 "Commercial Purpose" means any use primarily intended for or directed
-toward commercial advantage, business benefit, or monetary compensation,
-whether direct or indirect. Commercial Purpose includes, without limitation:
-
-(a) production use or use in a product, service, or business operation;
-
-(b) hosting or making the Model Materials, a Derivative Model, or their
-functionality available through an API, SaaS offering, application, plug-in,
-website, or other service;
-
-(c) creating or providing content, products, or services for a fee, for a
-client, in connection with advertising, sponsorship, subscription revenue,
-or any other monetized activity;
-
-(d) using the Model Materials, a Derivative Model, or Outputs for an
-organization's internal operations beyond limited evaluation; or
-
-(e) distributing, licensing, selling, or otherwise commercializing the Model
-Materials or a Derivative Model.
-
-The status of a Licensee as a for-profit entity does not, by itself, make
-limited internal research, benchmarking, evaluation, security testing, or
-red-teaming a Commercial Purpose, provided that the use is not deployed in
-production, made available to customers or other external end users, used to
-generate revenue, or used to train or improve a non-BreezeBlue generative
-model.
-
-1.8 "Affiliate" means an entity that directly or indirectly controls, is
-controlled by, or is under common control with a party, where "control" means
-ownership or control of more than fifty percent (50%) of the voting interests
-of that entity.
-
-
-2. RESEARCH AND NON-COMMERCIAL LICENSE
-
-Subject to Your continued compliance with this Agreement, BreezeBlue grants
-You a limited, non-exclusive, worldwide, non-transferable, non-sublicensable,
-royalty-free license under BreezeBlue's intellectual property rights in the
-Model Materials to:
-
-(a) access, use, reproduce, and modify the Model Materials;
-
-(b) create Derivative Models; and
-
-(c) distribute the Model Materials and Derivative Models as expressly
-permitted by Section 4,
-
-in each case solely for a Research Purpose or Non-Commercial Purpose.
-
-No rights are granted except as expressly stated in this Agreement.
-
-
-3. COMMERCIAL USE
-
-No Commercial Purpose is permitted under this Agreement. Any Commercial
-Purpose involving the Model Materials, a Derivative Model, or an Output
-requires a separate written commercial license from BreezeBlue.
-
-For clarity, this Agreement does not include a creator, content monetization,
-small-business, revenue-threshold, or other implied commercial-use exception.
-
-This Agreement governs only the open-weight Model Materials and their
-self-hosted use. Outputs generated through BreezeBlue's hosted products or
-APIs are governed by the applicable Terms of Service, plan terms, and any
-separate written agreement, rather than this Agreement.
-
-For commercial licensing inquiries, contact:
-
-Website: https://breezeblue.ai
-Email: contact@breeze.blue
-
-
-4. DISTRIBUTION AND ATTRIBUTION
-
-You may distribute the Model Materials or a Derivative Model solely for a
-Research Purpose or Non-Commercial Purpose and only if You:
-
-(a) provide every recipient with a complete copy of this Agreement and any
-NOTICE file accompanying the Model Materials;
-
-(b) retain all copyright, attribution, provenance, and proprietary notices;
-
-(c) include the following notice in a NOTICE file distributed with the Model
-Materials or Derivative Model:
-
-"Breeze TTS 2 is licensed under the BreezeBlue Research and Non-Commercial
-License Agreement. Copyright (c) 2026 RESONIA, INC. All Rights Reserved.";
-
-(d) clearly identify any modifications You made and, for a Derivative Model,
-state prominently in its model card, repository, and documentation:
-
-"Derived from Breeze TTS 2 by BreezeBlue and licensed for research and
-non-commercial use only.";
-
-(e) license the distributed Model Materials or Derivative Model under this
-Agreement without adding terms that conflict with or reduce the protections
-of this Agreement.
-
-You may not use "BreezeBlue," "Breeze TTS 2," or any confusingly similar name
-as the primary name of a Derivative Model, product, or service, or in any way
-that suggests endorsement, affiliation, official status, or successor status.
-Reasonable descriptive attribution required by this Section is permitted.
-
-Publication of non-commercial research results, benchmark results, and
-illustrative samples in papers, reports, conference presentations, model
-cards, repositories, or non-monetized demonstrations is permitted, provided
-that You reasonably acknowledge Breeze TTS 2 and comply with this Agreement.
-
-
-5. USE RESTRICTIONS
-
-You will not, and will not permit any third party to:
-
-(a) use the Model Materials, a Derivative Model, or any Output for a
-Commercial Purpose without a separate written commercial license;
-
-(b) use the Model Materials, a Derivative Model, or any Output to create,
-train, fine-tune, distill, evaluate for training selection, or otherwise
-improve any non-BreezeBlue foundational or generative speech, audio,
-language, or multimodal model, except for creating a Derivative Model solely
-for a Research Purpose or Non-Commercial Purpose under this Agreement;
-
-(c) use the Model Materials, a Derivative Model, or any Output to clone,
-simulate, imitate, or impersonate a real person's voice, identity, likeness,
-or persona without that person's explicit and legally sufficient consent;
-
-(d) submit or use reference audio, speaker embeddings, voice prompts,
-recordings, performances, or other materials unless You have all rights,
-licenses, permissions, and consents necessary for that use;
-
-(e) use the Model Materials, a Derivative Model, or any Output to defraud,
-deceive, harass, stalk, threaten, defame, exploit, or cause harm to any person;
-
-(f) generate or distribute sexual, exploitative, or otherwise harmful content
-involving a minor;
-
-(g) engage in deceptive political persuasion, election interference, voter
-suppression, synthetic robocalls, or false impersonation of a candidate,
-public official, or other person in a political context;
-
-(h) identify, authenticate, track, surveil, or profile a person using voice or
-other biometric characteristics without a lawful basis and all consent
-required by applicable law;
-
-(i) distribute synthetic audio in circumstances where a reasonable person
-would be materially misled about its origin or authenticity, or fail to make
-any disclosure required by applicable law;
-
-(j) remove, obscure, alter, or circumvent any copyright notice, attribution,
-watermark, provenance signal, safety mechanism, or other proprietary notice
-included in the Model Materials or Outputs;
-
-(k) attempt to extract or reconstruct non-public training data, source data,
-trade secrets, or proprietary components from the Model Materials, except to
-the extent such a restriction is prohibited by applicable law; or
-
-(l) use, export, re-export, transfer, or make available the Model Materials or
-a Derivative Model in violation of any applicable law, regulation, export
-control, or trade sanction.
-
-Nothing in Section 5(k) prohibits ordinary inspection, loading, conversion,
-quantization, modification, or fine-tuning of the released Model Materials as
-expressly permitted by this Agreement.
-
-
-6. LEGAL COMPLIANCE AND THIRD-PARTY RIGHTS
-
-You are solely responsible for ensuring that Your use of the Model Materials,
-Derivative Models, inputs, and Outputs complies with all applicable laws and
-regulations and does not infringe or violate any third-party right, including
-intellectual property, privacy, publicity, biometric privacy,
-recording-consent, consumer-protection, election, and other applicable rights.
-
-This Agreement grants no right to use, reproduce, clone, simulate, imitate,
-or otherwise exploit any third-party voice, identity, likeness, persona,
-performance, recording, copyrighted work, trademark, or other protected
-material. You are solely responsible for obtaining all necessary rights,
-licenses, permissions, notices, and consents.
-
-BreezeBlue does not represent or warrant that any Model Material or Output is
-cleared for Your intended use, unique, accurate, non-infringing, or suitable
-for any particular purpose.
-
-
-7. INTELLECTUAL PROPERTY
-
-7.1 Model Materials. BreezeBlue and its licensors retain all right, title, and
-interest in and to the Model Materials. Except for the limited license granted
-in Section 2, no right or interest in the Model Materials is transferred to
-You.
-
-7.2 Derivative Models. As between You and BreezeBlue, You own the original
-modifications You contribute to a Derivative Model, to the extent permitted by
-applicable law. That ownership is subject to BreezeBlue's ownership of the
-underlying Model Materials and to every restriction in this Agreement. A
-Derivative Model remains governed by this Agreement.
-
-7.3 Outputs. As between You and BreezeBlue, and to the extent permitted by
-applicable law, You own Outputs You lawfully generate. Output ownership does
-not remove or limit the non-commercial restrictions in this Agreement, grant
-rights in third-party material, or authorize any use prohibited by this
-Agreement.
-
-7.4 Trademarks. No trademark license is granted except the limited right to
-make accurate descriptive references required for attribution under Section
-4. All goodwill arising from permitted use of BreezeBlue's marks belongs to
-BreezeBlue.
-
-7.5 Feedback. If You voluntarily provide suggestions, comments, or other
-feedback about the Model Materials, You grant BreezeBlue a perpetual,
-irrevocable, worldwide, royalty-free, fully paid, transferable, sublicensable,
-non-exclusive license to use and exploit that feedback without restriction or
-compensation.
-
-7.6 Intellectual Property Claims. If You or Your Affiliate brings a claim or
-legal proceeding alleging that the Model Materials, a Derivative Model, or an
-Output infringes intellectual property rights owned or licensable by You or
-Your Affiliate, the licenses granted to You under this Agreement terminate
-automatically when the claim or proceeding is filed.
-
-
-8. REPRESENTATIONS
-
-You represent and warrant that:
-
-(a) You have legal capacity and authority to enter into this Agreement;
-
-(b) You will use and distribute the Model Materials, Derivative Models, and
-Outputs only as permitted by this Agreement;
-
-(c) You have all necessary rights and consents for Your inputs and intended
-uses; and
-
-(d) You are not prohibited from receiving or using the Model Materials under
-applicable export-control, sanctions, or other laws.
-
-
-9. DISCLAIMER OF WARRANTIES
-
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE MODEL MATERIALS,
-DERIVATIVE MODELS, OUTPUTS, AND ALL RELATED MATERIALS ARE PROVIDED "AS IS" AND
-"AS AVAILABLE," WITH ALL FAULTS AND WITHOUT WARRANTIES OF ANY KIND, WHETHER
-EXPRESS, IMPLIED, STATUTORY, OR OTHERWISE.
-
-BREEZEBLUE DISCLAIMS ALL WARRANTIES, INCLUDING WARRANTIES OF TITLE,
-NON-INFRINGEMENT, MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE,
-ACCURACY, RELIABILITY, SECURITY, AND ANY WARRANTY THAT THE MODEL MATERIALS OR
-OUTPUTS WILL BE ERROR-FREE, UNINTERRUPTED, UNIQUE, OR SUITABLE FOR YOUR USE.
-
-YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS AND LAWFULNESS
-OF YOUR USE AND ASSUME ALL RISKS ARISING FROM THAT USE.
-
-
-10. LIMITATION OF LIABILITY
-
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BREEZEBLUE AND ITS
-AFFILIATES, LICENSORS, OFFICERS, DIRECTORS, EMPLOYEES, CONTRACTORS, AND AGENTS
-WILL NOT BE LIABLE UNDER ANY THEORY OF LIABILITY FOR ANY INDIRECT, INCIDENTAL,
-SPECIAL, CONSEQUENTIAL, EXEMPLARY, OR PUNITIVE DAMAGES, OR FOR ANY LOSS OF
-PROFITS, REVENUE, BUSINESS, GOODWILL, DATA, OR USE, ARISING OUT OF OR RELATING
-TO THIS AGREEMENT, THE MODEL MATERIALS, ANY DERIVATIVE MODEL, OR ANY OUTPUT,
-EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, BREEZEBLUE'S TOTAL
-AGGREGATE LIABILITY ARISING OUT OF OR RELATING TO THIS AGREEMENT WILL NOT
-EXCEED ONE HUNDRED U.S. DOLLARS (US$100).
-
-
-11. INDEMNIFICATION
-
-You agree to defend, indemnify, and hold harmless BreezeBlue and its
-Affiliates, licensors, officers, directors, employees, contractors, and agents
-from and against any third-party claim, demand, action, proceeding, damage,
-loss, liability, judgment, settlement, cost, or expense, including reasonable
-attorneys' fees, arising out of or relating to:
-
-(a) Your access to, use, modification, or distribution of the Model Materials
-or a Derivative Model;
-
-(b) Your inputs or Outputs;
-
-(c) Your violation of this Agreement or applicable law; or
-
-(d) Your infringement, misappropriation, or violation of any third-party
-right.
-
-
-12. TERM AND TERMINATION
-
-This Agreement begins when You first access or use the Model Materials and
-continues until terminated.
-
-BreezeBlue may terminate this Agreement if You materially breach it. For a
-material breach that is reasonably capable of cure, BreezeBlue will provide
-written notice and at least thirty (30) days to cure before termination.
-BreezeBlue may terminate immediately for a breach of Section 3, Section 5, or
-applicable law, or where delay would reasonably create legal, security, fraud,
-or safety risk.
-
-Upon termination, You must immediately cease using and distributing the Model
-Materials and Derivative Models, delete all copies under Your control, and,
-upon reasonable request, confirm deletion in writing. Termination does not
-require deletion of an Output lawfully created before termination, but no
-Output may be used in violation of this Agreement or applicable law.
-
-BreezeBlue may stop distributing the Model Materials prospectively. Such
-discontinuation alone does not terminate rights already granted to a Licensee
-that remains in compliance with this Agreement.
-
-Sections 3, 5, 6, 7, 9, 10, 11, 12, and 13 survive termination to the extent
-necessary to give them effect.
-
-
-13. GOVERNING LAW AND JURISDICTION
-
-This Agreement is governed by and construed in accordance with the laws of the
-State of Delaware, without regard to its conflict-of-laws principles. The
-United Nations Convention on Contracts for the International Sale of Goods
-does not apply.
-
-To the extent permitted by applicable law, any dispute arising out of or
-relating to this Agreement shall be brought exclusively in the state or
-federal courts located in the State of Delaware, and each party consents to
-the personal jurisdiction and venue of those courts.
-
-
-14. MISCELLANEOUS
-
-14.1 Entire Agreement. This Agreement and any NOTICE file accompanying the
-Model Materials constitute the entire agreement concerning the Model
-Materials and supersede prior or contemporaneous understandings concerning
-the same subject matter.
-
-14.2 Separate Software Licenses. Source code and third-party components may be
-made available under separate licenses. Those separate licenses govern only
-the materials expressly identified as subject to them and do not grant any
-right to use the Model Materials.
-
-14.3 Assignment. You may not assign or transfer this Agreement or any right
-under it without BreezeBlue's prior written consent. BreezeBlue may assign
-this Agreement in connection with a merger, acquisition, reorganization, sale
-of assets, or operation of law.
-
-14.4 Severability. If any provision is held invalid or unenforceable, it will
-be enforced to the maximum extent permitted, and the remaining provisions
-will remain in effect.
-
-14.5 No Waiver. Failure to enforce a provision is not a waiver of the right to
-enforce it later.
-
-14.6 No Endorsement. Nothing in this Agreement creates an agency,
-partnership, joint venture, employment, fiduciary, sponsorship, or endorsement
-relationship between the parties.
-
-14.7 Updates. BreezeBlue may publish new versions of this Agreement. A new
-version applies only if You expressly accept it or access Model Materials
-released under that new version. Your continued use of a previously obtained
-version of the Model Materials remains governed by the version You accepted,
-unless applicable law requires otherwise.
-
-
-15. CONTACT
-
-Questions and commercial licensing requests may be sent to:
-
-RESONIA, INC., doing business as BreezeBlue
-Website: https://breezeblue.ai
-Email: contact@breeze.blue
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-The source code is licensed under the [Apache License, Version 2.0](https://github.com/breezeblue-ai/breeze-tts/blob/main/LICENSE). The audio tokenizer is based on [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) by the Alibaba Qwen Team and is licensed under the Apache License, Version 2.0. Model weights, checkpoints, adapters, derivative models, and self-hosted outputs are governed separately by the [BreezeBlue Research and Non-Commercial License](https://huggingface.co/BreezeBlue/Breeze-TTS-2/blob/main/LICENSE). The Apache License does not grant rights to use the model commercially.
-
-If you have an active paid subscription, outputs you generate through BreezeBlue's hosted platform or API at [breezeblue.ai](https://breezeblue.ai/) can be used commercially, subject to our [Terms of Service](https://breezeblue.ai/legal/terms). A paid subscription does not grant commercial rights to the open-weight model or self-hosted outputs.
-
-You are responsible for complying with applicable laws and obtaining all necessary rights and consents for inputs, reference audio, voices, and outputs. Unauthorized voice cloning, impersonation, fraud, and other unlawful or harmful uses are prohibited.
-
-The code and Model Materials are provided "AS IS," without warranties or liability to the maximum extent permitted by law. Third-party components remain subject to their respective licenses.
-```
-
-## Family `stabilityai/stable-cascade`
-
-- Representative repo: https://huggingface.co/stabilityai/stable-cascade (20,750 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/stabilityai/stable-cascade/blob/main/LICENSE
-
-```text
-STABILITY AI NON-COMMERCIAL RESEARCH COMMUNITY LICENSE AGREEMENT	
-Dated: November 28, 2023
-
-By using or distributing any portion or element of the Models, Software, Software Products or Derivative Works, you agree to be bound by this Agreement.
-
-"Agreement" means this Stable Non-Commercial Research Community License Agreement.
-
-“AUP” means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may be updated from time to time.
-
-"Derivative Work(s)” means (a) any derivative work of the Software Products as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model’s output. For clarity, Derivative Works do not include the output of any Model.
-
-“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software.
-
-"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-
-“Model(s)" means, collectively, Stability AI’s proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing, made available under this Agreement.
-
-“Non-Commercial Uses” means exercising any of the rights granted herein for the purpose of research or non-commercial purposes. Non-Commercial Uses does not include any production use of the Software Products or any Derivative Works. 
-
-"Stability AI" or "we" means Stability AI Ltd. and its affiliates.
-
-
-"Software" means Stability AI’s proprietary software made available under this Agreement. 
-
-“Software Products” means the Models, Software and Documentation, individually or in any combination. 
-
-
-
-1. 	License Rights and Redistribution. 
-a.  	Subject to your compliance with this Agreement, the AUP (which is hereby incorporated herein by reference), and the Documentation, Stability AI grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Stability AI’s intellectual property or other rights owned or controlled by Stability AI embodied in the Software Products to use, reproduce, distribute, and create Derivative Works of, the Software Products, in each case for Non-Commercial Uses only. 
-b.   You may not use the Software Products or Derivative Works to enable third parties to use the Software Products or Derivative Works as part of your hosted service or via your APIs, whether you are adding substantial additional functionality thereto or not. Merely distributing the Software Products or Derivative Works for download online without offering any related service (ex. by distributing the Models on HuggingFace) is not a violation of this subsection. If you wish to use the Software Products or any Derivative Works for commercial or production use or you wish to make the Software Products or any Derivative Works available to third parties via your hosted service or your APIs, contact Stability AI at https://stability.ai/contact.    
-c.	If you distribute or make the Software Products, or any Derivative Works thereof, available to a third party, the Software Products, Derivative Works, or any portion thereof, respectively, will remain subject to this Agreement and you must (i) provide a copy of this Agreement to such third party, and (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.” If you create a Derivative Work of a Software Product, you may add your own attribution notices to the Notice file included with the Software Product, provided that you clearly indicate which attributions apply to the Software Product and you must state in the NOTICE file that you changed the Software Product and how it was modified.
-2.	Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS  AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS, DERIVATIVE WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS. 
-3.	Limitation of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. 
-4.   	Intellectual Property.
-a. 	No trademark licenses are granted under this Agreement, and in connection with the Software Products or Derivative Works, neither Stability AI nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Software Products or Derivative Works. 
-b.	Subject to Stability AI’s ownership of the Software Products and Derivative Works made by or for Stability AI, with respect to any Derivative Works that are made by you, as between you and Stability AI, you are and will be the owner of such Derivative Works 
-c. 	If you institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products, Derivative Works or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to your use or distribution of the Software Products or Derivative Works in violation of this Agreement. 
-5. 	Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Software Products and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of any Software Products or Derivative Works. Sections 2-4 shall survive the termination of this Agreement. 
-
-6.	Governing Law. This Agreement will be governed by and construed in accordance with the laws of the United States and the State of California without regard to choice of law 
-principles. 
-
-```
-
 ## Family `llava-hf/llava-interleave-qwen`
 
-- Representative repo: https://huggingface.co/llava-hf/llava-interleave-qwen-0.5b-hf (20,075 downloads)
+- Representative repo: https://huggingface.co/llava-hf/llava-interleave-qwen-0.5b-hf (20,178 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -1090,20 +636,117 @@ You may reproduce and distribute copies of the Materials or derivative works the
 This project utilizes certain datasets and checkpoints that are subject to their respective original licenses. Users must comply with all terms and conditions of these original licenses, including but not limited to the OpenAI Terms of Use for the dataset and the specific licenses for base language models for checkpoints trained using the dataset [Tongyi Qianwen LICENSE AGREEMENT](https://github.com/QwenLM/Qwen/blob/main/Tongyi%20Qianwen%20LICENSE%20AGREEMENT) and [META LLAMA 3 COMMUNITY LICENSE AGREEMENT](https://llama.meta.com/llama3/license/)). This project does not impose any additional constraints beyond those stipulated in the original licenses. Furthermore, users are reminded to ensure that their use of the dataset and checkpoints is in compliance with all applicable laws and regulations.
 ```
 
-## Family `pritamdeka/biobert-mnli-snli-scinli-scitail-mednli-stsb`
+## Family `llamaindex/ocria-nano-1`
 
-- Representative repo: https://huggingface.co/pritamdeka/BioBERT-mnli-snli-scinli-scitail-mednli-stsb (20,018 downloads)
+- Representative repo: https://huggingface.co/llamaindex/OCRia-nano-1 (20,043 downloads)
 - Other repos: none
-- HF license tags in family: cc-by-nc-3.0
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/llamaindex/OCRia-nano-1/blob/main/LICENSE
 
-## Family `xenova/llama2.c-stories15m`
+```text
+                    OCRia-nano-1 MODEL LICENSE
 
-- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (19,832 downloads)
+Licensor: LlamaIndex, Inc.
+Based on the AI Pubs Open RAIL-M License, Version 0.1, March 2, 2023 (http://licenses.ai/), as modified below.
+
+LICENSING INQUIRIES: Anyone interested in licensing the Model or the Licensed Code, including for uses that Attachment A restricts, may contact LlamaIndex at https://www.llamaindex.ai/contact. This notice does not change the terms below.
+
+PLEASE READ THESE TERMS CAREFULLY BEFORE USING THE MODEL, THE LICENSED CODE OR A DERIVATIVE WORK OF EITHER MADE AVAILABLE IN CONNECTION WITH THESE TERMS.  BY DOWNLOADING, REPRODUCING, DISTRIBUTING OR USING THE MODEL, THE LICENSED CODE OR A DERIVATIVE WORK OF EITHER IN ANY MANNER, YOU (“YOU”) AGREE TO BE BOUND BY THESE TERMS (THE “AGREEMENT”) TO THE EXCLUSION OF ALL OTHER TERMS. YOU REPRESENT AND WARRANT THAT YOU HAVE THE AUTHORITY TO ENTER INTO THIS AGREEMENT; IF YOU ARE ENTERING INTO THIS AGREEMENT ON BEHALF OF AN ORGANIZATION OR ENTITY, REFERENCES TO AND “YOU” IN THIS AGREEMENT, REFER TO THAT ORGANIZATION OR ENTITY. IF YOU DO NOT AGREE TO ALL OF THE FOLLOWING, YOU MAY NOT DOWNLOAD, REPRODUCE, DISTRIBUTE OR USE THE MODEL, THE LICENSED CODE OR A DERIVATIVE WORK OF EITHER IN ANY MANNER.
+ Section  I:  PREAMBLE
+This OpenRAIL-M License, as modified, is generally applicable to any machine-learning Model.
+The “Open” nomenclature indicates that the licensed Model is be freely accessible to downstream and other users.  The “RAIL” nomenclature indicates that there are use restrictions prohibiting the use of the Model. These restrictions are intended to avoid potential misuse. This License specifies that the  use restrictions in the original License must apply to such derivatives. As modified, this License also covers the Licensed Code that Licensor distributes with the Model, on the same terms as the Model (see paragraph 1A).
+NOW THEREFORE, You and Licensor agree as follows:
+1. Definitions
+(a) “Complementary Material” means the applicable source code and scripts used to define, run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if any. This includes any accompanying documentation, tutorials, examples, and any related information, if any. Complementary Material is not licensed under this License, except for the Licensed Code, which is.
+(b) "Contribution" means any work, including the original version of the Model and any modifications or additions to that Model or Derivatives of the Model thereof, that is intentionally submitted to Licensor for inclusion in the Model by the rights owner or by an individual or legal entity authorized to submit on behalf of the rights owner. For the purposes of this definition, “submitted” means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Model, but excluding communication that is conspicuously marked or otherwise designated in writing by the rights owner as "Not a Contribution."
+(c) "Contributor"  means Licensor and any individual or legal entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Model.
+(d) “Data” means a collection of information and/or content extracted from the dataset used with the Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under this License.
+(e) “Derivatives of the Model” means all modifications to the Model, works based on the Model, or any other model which is created or initialized by transfer of patterns of the weights, parameters, activations or output of the Model, to the other model, in order to cause the other model to perform similarly to the Model, including - but not limited to - distillation methods entailing the use of intermediate data representations or methods based on the generation of synthetic data by the Model for training the other model.
+(f) “Distribution” means any transmission, reproduction, publication, distribution, or other sharing of the Licensed Materials to a third party, including providing the Model or the Licensed Code as a hosted service made available by electronic or other remote means, including but not limited to API-based or web access.
+(g) “Harm” includes but is not limited to physical, mental, psychological, financial and reputational damage, pain, or loss
+(h) "License" means the terms and conditions for use, reproduction, and Distribution as defined in this document.
+(i) “Licensor” means LlamaIndex, Inc., the rights owner of the Model, together with any entity authorized by it to distribute the Model.
+(j) “Model” means any accompanying machine-learning based assemblies (including checkpoints), consisting of learnt weights, parameters (including optimizer states), corresponding to the model architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or in part on the Data, using the Complementary Material.
+(k) “Output” means the results of operating a Model or the Licensed Code as embodied in informational content resulting therefrom, including transcriptions and layout boxes.
+(l) “Third Parties” means individuals or legal entities that are not under common control with Licensor or You.
+(m) "You" (or "Your")  means an individual or legal entity exercising permissions granted by this License and/or making use of the Model for whichever purpose and in any field of use, including usage of the Model in an end-use application, including but not limited to a chatbot, translator, or image generator.
+(n) “Research Purposes” means (i) non-commercial research, teaching and study, including at academic and non-profit institutions; (ii) evaluating or benchmarking the Model, by any person or organization, including publishing the results; and (iii) internal research and development that does not use the Model, its Derivatives or its Output in a product, service or production workflow offered to or used for third parties or for Your business operations.
+(o) “Competing Service” means any product or service, including any API, hosted service or software, that offers document parsing, optical character recognition, or extraction of text, tables, charts or fields from documents, and that competes with any product or service offered by Licensor or its affiliates, including LlamaParse and LlamaCloud.
+(p) “Licensed Code” means the configuration and data files (including character sets and model metadata), and any source code, that Licensor distributes together with the Model under this License in the repository in which Licensor publishes the Model, and any other file Licensor marks as licensed under this License. LiteParse, the software Licensor publishes to run the Model, is licensed separately under the Apache License, Version 2.0, and is not Licensed Code.
+(q) “Derivatives of the Licensed Code” means any modification of the Licensed Code, any work based on or derived from the Licensed Code, including a translation or port of it to another programming language or framework, and any software that incorporates the Licensed Code in whole or in part.
+(r) “Licensed Materials” means the Model, Derivatives of the Model, the Licensed Code and Derivatives of the Licensed Code.
+1A. Licensed Code. Every grant, condition, use-based restriction and other provision of this License that applies to the Model applies equally to the Licensed Code, and every provision that applies to Derivatives of the Model applies equally to Derivatives of the Licensed Code. In particular, the Licensed Code may be used, reproduced, modified and Distributed only as this License permits for the Model, and the use-based restrictions of Attachment A, including its revenue and funding thresholds and the Competing Service restriction, apply to the Licensed Code and to its Output. The Licensed Code is not open-source software.
+                                              Section II:   INTELLECTUAL PROPERTY RIGHTS
+Both copyright and patent grants may apply to the Model and Derivatives of the Model. The Model and Derivatives of the Model are subject to additional terms as described in Section III, which shall govern the use of the Model and Derivatives of the Model even in the event Section II is held unenforceable.
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the Model and Derivatives of the Model.
+3. Grant of Patent License. Subject to the terms and conditions of this License and where and as applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Model and/or Derivatives of the Model where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Model or Derivatives of the Model to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model or Derivative of the Model and/or a Contribution incorporated within the Model or Derivative of the Model constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for the Model and/or Derivative of the Model shall terminate as of the date such litigation is asserted or filed.
+Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
+4. Distribution and Redistribution. You may host the Model or Derivatives of the Model for remote access by Third Parties, including but not limited to  software-as-a-service, reproduce,  or Distribute copies of the Model or Derivatives of the Model thereof in any medium, with or without modifications, provided that You meet the conditions in this Section III:
+(a) Use-based restrictions in paragraph 5 MUST be included as an enforceable provision by You in any type of legal agreement (for example, a license) governing the use and/or distribution of the Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model and Derivatives of the Model are subject to paragraph 5;
+(b) You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this License;
+(c) You must cause any modified files to carry prominent notices stating that You changed the files; and
+(d) You must retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Model or  Derivatives of the Model.
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions, consistent with paragraph 4.a., for use, reproduction, or Distribution of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use, reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
+5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You cannot use the Model or the Derivatives of the Model in violation of such restrictions. You may use the Model subject to this License, including only for lawful purposes and in accordance with the License. Use may include creating any content with, fine-tuning, updating, running, training, evaluating and/or re-parametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model to comply with the terms of this paragraph 5.
+6.  The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You generate using the Model. You are solely responsible for the Output you generate and its subsequent uses. No use of the Output can contravene any provision as stated in the License.
+7.  Attribution.  In connection with any use or Distribution of any Model or Derivatives of the Model, You agree to give appropriate credit and attribution to Licensor, provide a link to the original Model or Derivatives of the Model, provide a copy of this License, and identify any changes You have made to the Model or Derivatives of the Model (collectively, the “Attribution”).  The Attribution must not suggest endorsement by any Licensor.
+8.  Share-a-Like.  As a condition to the license and authorizations herein, You agree to apply this License (to the exclusion of all others) to any and all copies of the Model, Derivatives of the Model, and any changes or improvements to the Model or Derivatives of the Model. This paragraph does not apply to Output, except that Output may not be used to create a Derivative of the Model (for example, by distillation) other than for Research Purposes.
+Section IV: OTHER PROVISIONS
+9. Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License, update the Model through electronic means, or cause modification to the Output resulting from updates to the Model based.
+10. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensors.
+11. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Model (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Model and Derivatives of the Model, and assume any risks associated with Your exercise of permissions under this License.
+12. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Model (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+13. Accepting Warranty or Additional Liability. While Distributing the Model or Derivatives of the Model, You may choose to charge a fee in exchange for support, warranty, indemnity, or other obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor or Licensor, and only if You agree to indemnify, defend, and hold each Contributor and the Licensor harmless for any liability incurred by, or claims asserted against, such Contributor or Licensor by reason of your accepting any such warranty or additional liability.
+14. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+END OF TERMS AND CONDITIONS
+
+ Attachment A
+USE RESTRICTIONS
+As conditions to the Licenses set forth in this Agreement, You agree not to use, reproduce, modify, create or Distribute the Licensed Materials or Output (collectively, “Use”)  in any of the following ways:
+1. Legal:
+(a) In any way that violates any applicable national, federal, state, local or international law or regulation; or
+(b) to directly or indirectly infringe or misappropriate any third party intellectual property rights (including those of Licensor or any Contributor)
+2. Commercial:
+(a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than two million US Dollars ($2,000,000) in gross revenue in the prior year, except where Your Use is limited to personal use or Research Purposes;
+(b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than two million US dollars ($2,000,000) in total equity or debt funding from any source, except where Your Use is limited to personal use or Research Purposes; or
+(c) to provide, or as part of, a Competing Service, whatever Your revenue or funding, except for Research Purposes.
+Anyone interested in licensing the Model or the Licensed Code, including commercial and broader use licenses for the uses restricted above, may contact LlamaIndex at: https://www.llamaindex.ai/contact
+
+Attachment B
+THIRD-PARTY NOTICE
+The Model was trained by Licensor and does not include third-party model weights. Part of its training labels were produced by OCRia-1, a model of Licensor; training also used public datasets under their own licenses, as listed in the Model's technical report. The Data is not licensed under this License.
+The Model is run by LiteParse (https://github.com/run-llama/liteparse), licensed under the Apache License, Version 2.0, and by ONNX Runtime (https://github.com/microsoft/onnxruntime), licensed under the MIT License, or tract (https://github.com/sonos/tract), licensed under the Apache License, Version 2.0 or the MIT License. None of these are included in the Model, and each is governed by its own license.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+The weights are released under the [OCRia-nano-1 Model License](LICENSE), based on the AI Pubs Open RAIL-M license:
+
+- **Free for research:** academic and non-profit research, teaching, evaluation and benchmarking by anyone (including
+  publishing the results), and internal R&D that does not reach a product or production workflow.
+- **Free for personal use, and for commercial use** by organizations under $2M in annual revenue and under $2M in
+  total funding.
+- **Commercial license needed** above those thresholds, and for any use in a document parsing, OCR or extraction
+  product or service that competes with LlamaParse or LlamaCloud, whatever your size.
+
+**Licensing:** anyone interested in licensing OCRia-nano-1 may contact LlamaIndex at
+[https://www.llamaindex.ai/contact](https://www.llamaindex.ai/contact).
+
+You own your outputs. [LiteParse](https://github.com/run-llama/liteparse), which runs the models, is open source under
+the Apache License 2.0 and is not covered by this license; ONNX Runtime (MIT), which LiteParse downloads to run them,
+keeps its own license. See Attachment B of the license.
+```
+
+## Family `microsoft/trocr-small-printed`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-small-printed (19,855 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

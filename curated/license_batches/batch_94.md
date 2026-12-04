@@ -1,10 +1,10 @@
-# License batch 94 (2026-12-01)
+# License batch 94 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/segformer-b3-finetuned-cityscapes-1024-1024`
+## Family `akahsizrr/voltron-1.1-mini`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-cityscapes-1024-1024 (1,076 downloads)
+- Representative repo: https://huggingface.co/Akahsizrr/voltron-1.1-mini (1,033 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -13,368 +13,31 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/nemotron-ocr-v2`
+## Family `internlm/internlm-xcomposer2-4khd`
 
-- Representative repo: https://huggingface.co/nvidia/nemotron-ocr-v2 (1,074 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/nemotron-ocr-v2/blob/main/LICENSE
-
-```text
-All binary model files are licensed under NVIDIA Open Model License Agreement.
-All source code files are licensed under the Apache 2.0 License. 
-
-------------
-NVIDIA Open Model License Agreement
-Last Modified: October 24, 2025
-https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-
-This NVIDIA Open Model License Agreement (the “Agreement”) is a legal agreement between the Legal Entity You represent, or if no entity is identified, You and NVIDIA Corporation and its Affiliates (“NVIDIA”) and governs Your use of the Models that NVIDIA provides to You under this Agreement. NVIDIA and You are each a “party” and collectively the “parties.”
-
-NVIDIA models released under this Agreement are intended to be used permissively and enable the further development of AI technologies. Subject to the terms of this Agreement, NVIDIA confirms that:
-
-- Models are commercially usable.
-- You are free to create and distribute Derivative Models.
-- NVIDIA does not claim ownership to any outputs generated using the Models or Derivative Models.
-By using, reproducing, modifying, distributing, performing or displaying any portion or element of the Model or Derivative Model, or otherwise accepting the terms of this Agreement, you agree to be bound by this Agreement.
-
-1. Definitions. The following definitions apply to this Agreement:
-
-1.1 "Derivative Model" means all (a) modifications to the Model, (b) works based on the Model, and (c) any other derivative works of the Model. An output is not a Derivative Model.
-
-1.2 "Legal Entity" means the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (a) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (b) ownership of fifty percent (50%) or more of the outstanding shares, or (c) beneficial ownership of such entity.
-
-1.3 “Model” means the machine learning model, software, checkpoints, learnt weights, algorithms, parameters, configuration files and documentation shared under this Agreement.
-
-1.4 "NVIDIA Cosmos Model" means a multimodal Model shared under this Agreement
-
-1.5 "Special-Purpose Model" means a Model that is only competent in a narrow set of purpose-specific tasks and should not be used for unintended or general-purpose applications
-
-1.6 “You” or “Your” means an individual or Legal Entity exercising permissions granted by this Agreement.
-
-2. Conditions for Use, License Grant, AI Ethics and IP Ownership.
-
-2.1 Conditions for Use. The Model and any Derivative Model are subject to additional terms as described in Section 2 and Section 3 of this Agreement and govern Your use. If You institute copyright or patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model or a Derivative Model constitutes direct or contributory copyright or patent infringement, then any licenses granted to You under this Agreement for that Model or Derivative Model will terminate as of the date such litigation is filed. If You bypass, disable, reduce the efficacy of, or circumvent any technical limitation, safety guardrail or associated safety guardrail hyperparameter, encryption, security, digital rights management, or authentication mechanism (collectively “Guardrail”) contained in the Model without a substantially similar Guardrail appropriate for your use case, your rights under this Agreement will automatically terminate. NVIDIA may indicate in relevant documentation that a Model is a Special-Purpose Model. NVIDIA may update this Agreement to comply with legal and regulatory requirements at any time and You agree to either comply with any updated license or cease Your copying, use, and distribution of the Model and any Derivative Model.
-
-2.2 License Grant. The rights granted herein are explicitly conditioned on Your full compliance with the terms of this Agreement. Subject to the terms and conditions of this Agreement, NVIDIA hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, revocable (as stated in Section 2.1) license to publicly perform, publicly display, reproduce, use, create derivative works of, make, have made, sell, offer for sale, distribute (through multiple tiers of distribution) and import the Model.
-
-2.3 AI Ethics. Use of the Models under the Agreement must be consistent with NVIDIA’s Trustworthy AI terms found at https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/.
-
-2.4 NVIDIA owns the Model and any Derivative Models created by NVIDIA. Subject to NVIDIA’s underlying ownership rights in the Model or its Derivative Models, You are and will be the owner of Your Derivative Models. NVIDIA claims no ownership rights in outputs. You are responsible for outputs and their subsequent uses. Except as expressly granted in this Agreement, (a) NVIDIA reserves all rights, interests and remedies in connection with the Model and (b) no other license or right is granted to you by implication, estoppel or otherwise.
-
-3. Redistribution. You may reproduce and distribute copies of the Model or Derivative Models thereof in any medium, with or without modifications, provided that You meet the following conditions:
-
-3.1 If you distribute the Model, You must give any other recipients of the Model a copy of this Agreement and include the following attribution notice within a “Notice” text file with such copies: “Licensed by NVIDIA Corporation under the NVIDIA Open Model License”;
-
-3.2 If you distribute or make available a NVIDIA Cosmos Model, or a product or service (including an AI model) that contains or uses a NVIDIA Cosmos Model, use a NVIDIA Cosmos Model to create a Derivative Model, or use a NVIDIA Cosmos Model or its outputs to create, train, fine tune, or otherwise improve an AI model, you will include “Built on NVIDIA Cosmos” on a related website, user interface, blogpost, about page, or product documentation; and
-
-3.3 You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Models as a whole, provided Your use, reproduction, and distribution of the Model otherwise complies with the conditions stated in this Agreement.
-
-4. Separate Components. The Models may include or be distributed with components provided with separate legal notices or terms that accompany the components, such as an Open Source Software License or other third-party license. The components are subject to the applicable other licenses, including any proprietary notices, disclaimers, requirements and extended use rights; except that this Agreement will prevail regarding the use of third-party Open Source Software License, unless a third-party Open Source Software License requires its license terms to prevail. “Open Source Software License” means any software, data or documentation subject to any license identified as an open source license by the Open Source Initiative (https://opensource.org), Free Software Foundation (https://www.fsf.org) or other similar open source organization or listed by the Software Package Data Exchange (SPDX) Workgroup under the Linux Foundation (https://www.spdx.org).
-
-5. Trademarks. This Agreement does not grant permission to use the trade names, trademarks, service marks, or product names of NVIDIA, except as required for reasonable and customary use in describing the origin of the Model and reproducing the content of the “Notice” text file.
-
-6. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, NVIDIA provides the Model on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for reviewing Model documentation, including any Special-Purpose Model limitations, and determining the appropriateness of using or redistributing the Model, Derivative Models and outputs. You assume any risks associated with Your exercise of permissions under this Agreement.
-
-7. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, will NVIDIA be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use the Model, Derivative Models or outputs (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if NVIDIA has been advised of the possibility of such damages.
-
-8. Indemnity. You will indemnify and hold harmless NVIDIA from and against any claim by any third party arising out of or related to your use or distribution of the Model, Derivative Models or outputs.
-
-9. Feedback. NVIDIA appreciates your feedback, and You agree that NVIDIA may use it without restriction or compensation to You.
-
-10. Governing Law. This Agreement will be governed in all respects by the laws of the United States and the laws of the State of Delaware, without regard to conflict of laws principles or the United Nations Convention on Contracts for the International Sale of Goods. The state and federal courts residing in Santa Clara County, California will have exclusive jurisdiction over any dispute or claim arising out of or related to this Agreement, and the parties irrevocably consent to personal jurisdiction and venue in those courts; except that, either party may apply for injunctive remedies or an equivalent type of urgent legal relief in any jurisdiction.
-
-11. Trade and Compliance. You agree to comply with all applicable export, import, trade and economic sanctions laws and regulations, as amended, including without limitation U.S. Export Administration Regulations and Office of Foreign Assets Control regulations. These laws include restrictions on destinations, end-users and end-use.
-
-Version Release Date: October 24, 2025
-
------------------
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-   1. Definitions.
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-   END OF TERMS AND CONDITIONS
-   APPENDIX: How to apply the Apache License to your work.
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
-   
-
-```
-
-## Family `sarvamai/sarvam-1-v0.5`
-
-- Representative repo: https://huggingface.co/sarvamai/sarvam-1-v0.5 (1,065 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b (1,028 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/sarvamai/sarvam-1-v0.5/blob/main/LICENSE.md
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-# Sarvam AI Research License
+## Family `hishab/titulm-llama-3.2`
 
-If You want to use a Sarvam Model, a Derivative or an Output for any purpose that is not expressly authorized under this Agreement, You must request a license from Sarvam AI, which Sarvam AI may grant to You in Sarvam AI's sole discretion. To discuss such a license, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
+- Representative repo: https://huggingface.co/hishab/titulm-llama-3.2-3b-v2.0 (1,026 downloads)
+- Other repos: none
+- HF license tags in family: llama3.2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
 
-## 1. Scope and acceptance
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-**1.1. Scope of the Agreement.** This Agreement applies to any use, modification, or Distribution of any Sarvam Model by You, regardless of the source You obtained a copy of such Sarvam Model. 
+## Family `aubmindlab/aragpt2-medium`
 
-**1.2. Acceptance.** By accessing, using, modifying, Distributing a Sarvam Model, or by creating, using or distributing a Derivative of the Sarvam Model, You agree to be bound by this Agreement. 
-
-**1.3. Acceptance on behalf of a third-party.** If You accept this Agreement on behalf of Your employer or another person or entity, You warrant and represent that You have the authority to act and accept this Agreement on their behalf. In such a case, the word "You" in this Agreement will refer to Your employer or such other person or entity.
-
-## 2. License 
-
-**2.1. Grant of rights**.  Subject to Section 3 below, Sarvam AI hereby grants You a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable, limited license to use, copy, modify, and Distribute under the conditions provided in Section 2.2 below, the Sarvam Model and any Derivatives made by or for Sarvam AI and to create Derivatives of the Sarvam Model for non-commercial and research purposes only.
-
-**2.2. Distribution of Sarvam Model and Derivatives made by or for Sarvam AI.** Subject to Section 3 below, You may Distribute copies of the Sarvam Model and/or Derivatives made by or for Sarvam AI, under the following conditions: 
-You must make available a copy of this Agreement to third-party recipients of the Sarvam Models and/or Derivatives made by or for Sarvam AI you Distribute, it being specified that any rights to use the Sarvam Models and/or Derivatives made by or for Sarvam AI shall be directly granted by Sarvam AI to said third-party recipients pursuant to the Sarvam AI Research License agreement executed between these parties;  
-You must retain in all copies of the Sarvam Models the following attribution notice within a "Notice" text file distributed as part of such copies: "Licensed by Sarvam AI under the Sarvam AI Research License".  
-
-**2.3. Distribution of Derivatives made by or for You.** Subject to Section 3 below, You may Distribute any Derivatives made by or for You under additional or different terms and conditions, provided that:
-In any event, the use and modification of Sarvam Model and/or Derivatives made by or for Sarvam AI shall remain governed by the terms and conditions of this Agreement;
-You include in any such Derivatives made by or for You prominent notices stating that You modified the concerned Sarvam Model; and
-Any terms and conditions You impose on any third-party recipients relating to Derivatives made by or for You shall neither limit such third-party recipients' use of the Sarvam Model or any Derivatives made by or for Sarvam AI in accordance with the Sarvam AI Research License nor conflict with any of its terms and conditions.
-
-**2.4. Commercial Use.**Any use of the Sarvam Model, Derivatives, or Outputs for commercial purposes requires explicit written permission from Sarvam AI. To request such permission, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
-
-## 3. Limitations
-
-**3.1. Misrepresentation.** You must not misrepresent or imply, through any means, that the Derivatives made by or for You and/or any modified version of the Sarvam Model You Distribute under your name and responsibility is an official product of Sarvam AI or has been endorsed, approved or validated by Sarvam AI, unless You are authorized by Us to do so in writing. 
-
-**3.2. Usage Limitation.** You shall only use the Sarvam Models, Derivatives (whether or not created by Sarvam AI) and Outputs for non-commercial and Research Purposes, unless you have obtained explicit written permission from Sarvam AI for commercial use.
-
-## 4. Intellectual Property
-
-**4.1. Trademarks.** No trademark licenses are granted under this Agreement, and in connection with the Sarvam Models, You may not use any name or mark owned by or associated with Sarvam AI or any of its affiliates, except (i) as required for reasonable and customary use in describing and Distributing the Sarvam Models and Derivatives made by or for Sarvam AI and (ii) for attribution purposes as required by this Agreement.
-
-**4.2. Outputs.** We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs You generate and their subsequent uses in accordance with this Agreement. Any Outputs shall be subject to the restrictions set out in Section 3 of this Agreement.
-
-**4.3. Derivatives.** By entering into this Agreement, You accept that any Derivatives that You may create or that may be created for You shall be subject to the restrictions set out in Section 3 of this Agreement. 
-
-## 5. Liability
-
-**5.1. Limitation of liability.** In no event, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall Sarvam AI be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use the Sarvam Models and Derivatives (including but not limited to damages for loss of data, loss of goodwill, loss of expected profit or savings, work stoppage, computer failure or malfunction, or any damage caused by malware or security breaches), even if  Sarvam AI has been advised of the possibility of such damages. 
-
-**5.2. Indemnification.** You agree to indemnify and hold harmless Sarvam AI from and against any claims, damages, or losses arising out of or related to Your use or Distribution of the Sarvam Models and Derivatives.
-
-## 6. Warranty
-
-**6.1. Disclaimer.** Unless required by applicable law or prior agreed to by Sarvam AI in writing, Sarvam AI provides the Sarvam Models and Derivatives on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. Sarvam AI does not represent nor warrant that the Sarvam Models and Derivatives will be error-free, meet Your or any third party's requirements, be secure or will allow You or any third party to achieve any kind of result or generate any kind of content. You are solely responsible for determining the appropriateness of using or Distributing the Sarvam Models and Derivatives and assume any risks associated with Your exercise of rights under this Agreement.
-
-## 7. Termination
-
-**7.1. Term.** This Agreement is effective as of the date of your acceptance of this Agreement or access to the concerned Sarvam Models or Derivatives and will continue until terminated in accordance with the following terms. 
-
-**7.2. Termination.** Sarvam AI may terminate this Agreement at any time if You are in breach of this Agreement. Upon termination of this Agreement, You must cease to use all Sarvam Models and Derivatives and shall permanently delete any copy thereof. The following provisions, in their relevant parts, will survive any termination or expiration of this Agreement, each for the duration necessary to achieve its own intended purpose (e.g. the liability provision will survive until the end of the applicable limitation period):Sections 5 (Liability), 6(Warranty), 7 (Termination) and 8 (General Provisions). 
-
-**7.3. Litigation.** If You initiate any legal action or proceedings against Us or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the Model or a Derivative, or any part thereof, infringe upon intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement will immediately terminate as of the date such legal action or claim is filed or initiated.
-
-## 8. General provisions
-
-**8.1. Governing laws.** This Agreement will be governed by the laws of India, without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. 
-
-**8.2. Competent jurisdiction.** The courts of Karnataka, Bangalore, India shall have exclusive jurisdiction of any dispute arising out of this Agreement.
-
-**8.3. Severability.** If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-
-## 9. Definitions 
-
-"Agreement": means this Sarvam AI Research License agreement governing the access, use, and Distribution of the Sarvam Models, Derivatives and Outputs. 
-
-"Derivative": means any (i) modified version of the Sarvam Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the Sarvam Model, or (iii) any other derivative work thereof. 
-
-"Distribution", "Distributing", "Distribute" or "Distributed": means supplying, providing or making available, by any means, a copy of the Sarvam Models and/or the Derivatives as the case may be, subject to Section 3 of this Agreement. 
-
-"Sarvam AI", "We" or "Us": means Sarvam AI, a Private Limited registered under the Indian Companies Act, 1956 having it's registered office at Sarvam AI, 2nd Floor, 732 Urban Vault, CMH Road, Bangalore 560036. 
-
-"Sarvam Model": means the foundational large language model(s), and its elements which include algorithms, software, instructed checkpoints, parameters, source code (inference code, evaluation code and, if applicable, fine-tuning code) and any other elements associated thereto made available by Sarvam AI under this Agreement, including, if any, the technical documentation, manuals and instructions for the use and operation thereof. 
-
-"Research Purposes": means any use of a Sarvam Model, Derivative, or Output that is solely for (a) personal, scientific or academic research, and (b) for non-profit and non-commercial purposes. For illustration purposes, Research Purposes does not include (1) any usage of the Sarvam Model, Derivative or Output by individuals or contractors employed in or engaged by companies in the context of (a) their daily tasks, or (b) any activity (including but not limited to any testing or proof-of-concept) that is intended to generate revenue, nor (2) any Distribution by a commercial entity of the Sarvam Model, Derivative or Output whether in return for payment or free of charge, in any medium or form, including but not limited to through a hosted or managed service (e.g. SaaS, cloud instances, etc.), or behind a software layer. Any such commercial use requires explicit written permission from Sarvam AI.
-
-"Outputs": means any content generated by the operation of the Sarvam Models or the Derivatives from  a prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of a Sarvam Models, such as any fine-tuned versions of the Sarvam Models, the weights, or parameters. 
-
-"You": means the individual or entity entering into this Agreement with Sarvam AI.
-
-```
-
-## Family `facebook/meta-encoder-v1`
-
-- Representative repo: https://huggingface.co/facebook/meta-encoder-v1 (1,063 downloads)
+- Representative repo: https://huggingface.co/aubmindlab/aragpt2-medium (1,023 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -382,692 +45,199 @@ Any terms and conditions You impose on any third-party recipients relating to De
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/facebook/meta-encoder-v1/blob/main/LICENSE
+Source: https://huggingface.co/aubmindlab/aragpt2-medium/blob/main/LICENSE
 
 ```text
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
+==========================================
+SOFTWARE LICENSE AGREEMENT - AraGPT2
+==========================================
 
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+* NAME:  AraGPT2: Pre-Training Text Discriminatorsfor Arabic Language Understanding
 
-   1. Definitions.
+* ACKNOWLEDGMENTS
 
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
+This [software] was generated by [American
+University of Beirut] (“Owners”). The statements
+made herein are solely the responsibility of the author[s].
 
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
+ The following software programs and programs have been used in the
+ generation of [AraGPT2]:
 
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
+	+ gpt-2-simple
+	   - Max Woolf, 2020.
+	   - License and link : https://github.com/minimaxir/gpt-2-simple
 
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
+	+ GPT2-ML
+	   - Zhibo Zhang, GPT2-ML: GPT-2 for Multiple Languages, 2019
+	   - License and link : https://github.com/imcaspar/gpt2-ml
 
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
+	+ PyArabic
+	   - T. Zerrouki, Pyarabic, An Arabic language library for Python,
+	        https://pypi.python.org/pypi/pyarabic/, 2010
+	   - License and link: https://github.com/linuxscout/pyarabic/
 
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
+* LICENSE
 
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
+This software and database is being provided to you, the LICENSEE,
+by the Owners under the following license. By obtaining, using and/or
+copying this software and database, you agree that you have read,
+understood, and will comply with these terms and conditions.  You
+further agree that you have read and you will abide by the license
+agreements provided in the above links under “acknowledgements”:
+Permission to use, copy, modify and distribute this software and
+database and its documentation for any purpose and without fee or
+royalty is hereby granted, provided that you agree to comply with the
+following copyright notice and statements, including the disclaimer,
+and that the same appear on ALL copies of the software, database and
+documentation, including modifications that you make for internal use
+or for distribution. [AraGPT2] Copyright 2020 by [American University
+of Beirut]. All rights reserved. If you remix, transform, or build
+upon the material, you must distribute your contributions under the
+same license as this one. You may not apply legal terms or technological
+measures that legally restrict others from doing anything this license
+permits. THIS SOFTWARE IS PROVIDED "AS IS" AND THE OWNERS MAKE NO
+REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED. BY WAY OF EXAMPLE,
+BUT NOT LIMITATION, THE OWNERS MAKE NO REPRESENTATIONS OR WARRANTIES OF
+MERCHANT-ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE OF
+THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD
+PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS. The name of the
+Owners may not be used in advertising or publicity pertaining to
+distribution of the software and/or database. Title to copyright in
+this software, database and any associated documentation shall at all
+times remain with the Owners and LICENSEE agrees to preserve same.
 
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
+The use of AraGPT2 should be cited as follows:
 
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
+@inproceedings{antoun-etal-2021-aragpt2,
+    title = "{A}ra{GPT}2: Pre-Trained Transformer for {A}rabic Language Generation",
+    author = "Antoun, Wissam  and
+      Baly, Fady  and
+      Hajj, Hazem",
+    booktitle = "Proceedings of the Sixth Arabic Natural Language Processing Workshop",
+    month = apr,
+    year = "2021",
+    address = "Kyiv, Ukraine (Virtual)",
+    publisher = "Association for Computational Linguistics",
+    url = "https://www.aclweb.org/anthology/2021.wanlp-1.21",
+    pages = "196--207",
+}
 
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright [yyyy] [name of copyright owner]
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-
+[AraGPT2] Copyright 2020 by [American University of Beirut].
+All rights reserved.
+==========================================
 ```
 
-## Family `sdadas/polish-gpt2-small`
+## Family `redhatai/llama-3.1`
 
-- Representative repo: https://huggingface.co/sdadas/polish-gpt2-small (1,060 downloads)
+- Representative repo: https://huggingface.co/RedHatAI/Llama-3.1-8B-Instruct-speculator.eagle3 (1,014 downloads)
 - Other repos: none
-- HF license tags in family: lgpl
+- HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `desert-ant-labs/moderator`
+## Family `typhoon-ai/llama3.2-typhoon2`
 
-- Representative repo: https://huggingface.co/desert-ant-labs/moderator (1,056 downloads)
+- Representative repo: https://huggingface.co/typhoon-ai/llama3.2-typhoon2-3b-instruct (1,014 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): E
-- Card license_link: https://license.desertant.com/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `mondk/lfm3`
 
-```text
-[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
-apps, and a commercial license is required at scale. Full terms are at the link.
-Licensing: <licensing@desertant.com>.
-
-Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/moderator/blob/main/THIRD_PARTY_NOTICES.md).
-```
-
-## Family `nbailab/borealis-embed`
-
-- Representative repo: https://huggingface.co/NbAiLab/borealis-embed-212m (1,054 downloads)
+- Representative repo: https://huggingface.co/mondk/LFM3-1.7B-Claude-Code-Safetensors (993 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/NbAiLab/borealis-embed-212m/blob/main/LICENSE
+- Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/NbAiLab/borealis-embed-212m/blob/main/LICENSE
+Source: https://huggingface.co/mondk/LFM3-1.7B-Claude-Code-Safetensors/blob/main/LICENSE
 
 ```text
-                               NB-License
-                         Version 1.0, June 2026
-                        https://ai.nb.no/license/
+LFM Open License v1.0 
 
-This license (henceforth: NB-license) establishes terms and conditions for use
-of Borealis models with the following copyright notice: Borealis Copyright 2026
-Nasjonalbiblioteket.
-
-This model is a fine-tuned derivative of Gemma 3, licensed under the Gemma Terms
-of Use. The original model is available from Google at
-https://deepmind.google/models/gemma/gemma-3/. Modifications, fine-tuning, and
-subsequent derivative works are distributed under the NB-license. The original
-Gemma Terms of Use notices, disclaimers, attribution, and use restrictions
-remain fully intact and are provided at https://ai.google.dev/gemma/terms. The
-additional usage restrictions apply only to our derivative work.
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
 1. Definitions.
 
-- "License" means the terms and conditions for use, reproduction, and
-Distribution as defined in this document.
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by this document.
 
-- "Licensor" means the copyright owner or entity authorized by the copyright
-owner that is granting the License, including the persons or entities that may
-have rights in the Model and/or distributing the Model.
+"Licensor" shall mean Liquid AI, Inc.
 
-- "You" (or "Your") means an individual or Legal Entity exercising permissions
-granted by this License and/or making use of the Model for whichever purpose and
-in any field of use, including usage of the Model in an end-use application -
-e.g. chatbot, translator, image generator.
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
 
-- "Third Parties" means individuals or legal entities that are not under common
-control with Licensor or You.
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
 
-- "Data" means a collection of information and/or content extracted from the
-dataset used with the Model, including to train, pretrain, or otherwise evaluate
-the Model. The Data is not licensed under this License.
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
 
-- "Output" means the results of operating a Model as embodied in informational
-content resulting therefrom.
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
 
-- "Model" means any accompanying machine-learning based assemblies (including
-checkpoints), consisting of learnt weights, parameters (including optimizer
-states), corresponding to the model architecture as embodied in the
-Complementary Material, that have been trained or tuned, in whole or in part on
-the Data, using the Complementary Material.
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work.
 
-- "Derivatives of the Model" means all modifications to the Model, works based
-on the Model, or any other model which is created or initialized by transfer of
-patterns of the weights, parameters, activations or output of the Model, to the
-other model, in order to cause the other model to perform similarly to the
-Model, including - but not limited to - distillation methods entailing the use
-of intermediate data representations or methods based on the generation of
-synthetic data by the Model for training the other model.
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
 
-- "Complementary Material" means the accompanying source code and scripts used
-to define, run, load, benchmark or evaluate the Model, and used to prepare data
-for training or evaluation, if any. This includes any accompanying
-documentation, tutorials, examples, etc, if any.
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
 
-- "Distribution" means any transmission, reproduction, publication or other
-sharing of the Model or Derivatives of the Model to a third party, including
-providing the Model as a hosted service made available by electronic or other
-remote means - e.g. API-based or web access.
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
 
-- “Use” includes accessing and utilizing a Model or Derivates of a Model,  which
-may also include creating content, fine-tuning, updating, running, training,
-evaluating and/or re-parametrizing such Model or Derivates of a Model.
+"Commercial Use" shall mean any use of the Work for direct or indirect commercial advantage or monetary compensation.
 
-- "Contribution" means any work of authorship, including the original version of
-the Model and any modifications or additions to that Model or Derivatives of the
-Model thereof, that is intentionally submitted to Licensor for inclusion in the
-Model.
+"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized and operated exclusively for religious, charitable, scientific, testing for public safety, literary, or educational purposes, and which is exempt from federal income tax under Section 501(c)(3) of the United States Internal Revenue Code of 1986, as amended, or any equivalent non-profit or charitable organization in a foreign jurisdiction.
 
-- "Contributor" means Licensor and any individual or Legal Entity on behalf of
-whom a Contribution has been received by Licensor and subsequently incorporated
-within the Model.
+"Non-Commercial or Research Purposes" shall mean purposes that do not involve any use of the Work or a Derivative Work for Commercial Use.
 
-2. Grant of License.
+"Threshold" shall mean annual revenue of 10 million United States dollars ($10,000,000) or more.
 
-Subject to the terms and conditions of this License, each Contributor hereby
-grants to You a time-unlimited, worldwide, non-exclusive, no-charge, royalty-
-free license to use, make, have made, reproduce, prepare derivatives of the
-model, publicly display, publicly perform, sublicense, offer to sell, sell,
-import and otherwise transfer or distribute the model and derivatives of the
-model.
+2. Grant of Copyright License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
 
-3. Redistribution
+3. Grant of Patent License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
 
-You may reproduce and distribute copies of the model or derivatives of the model
-in any medium, with or without modifications, provided that You meet the
-following conditions: (a) You must give any other recipients of the model or
-derivatives of the model a copy of this License; and (b) You must retain all
-copyright notices in any redistribution of the model or derivatives of the
-model, excluding those notices that do not pertain to any part of a derivative
-of the model; and (c) You must include the use-based restrictions in section 4
-as a condition precedent to effect any type of legal agreement (e.g. a license)
-governing the use and/or distribution of the model or its Derivatives, and give
-such notice to any subsequent Third Party recipients;
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
 
-4. Use-based Restrictions.
+(a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
 
-You can only use the Model in compliance with the following conditions:
+(b) You must cause any modified files to carry prominent notices stating that You changed the files; and
 
-(a) You must comply with applicable laws and regulations.
+(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
 
-(b) You must not use the model to intentionally recreate material from the
-training data, whether protected by intellectual property rights or as personal
-data
+(d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
 
-(c) Neither the name of the National library nor the names of creators or
-publishers of training data may be used to endorse or promote products derived
-from this model without specific prior written permission.
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
 
-(d) You must not use the Model or its outputs, to provide end-user services
-whose primary purpose is to summarize, restate, copy, or otherwise replace
-services for access to the press publications licensed as training data, unless you have a separate agreement with the
-copyright holders. This includes, but is not limited to, services that provide
-users with functional substitutes for access to the original press content.
+5. Commercial Use Limitation.
 
-5. Outputs.
+(a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal Entity not exceeding the Threshold.
 
-Except as set forth herein, Licensor claims no rights in the Output You generate
-with a model. You are accountable for the Output You generate and its subsequent
-uses. No use of the Output may contravene any provision as stated in this
-License, hereunder section 4 on use-based restrictions.
+(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that exceeds the Threshold is not licensed under this Agreement.
 
-6. Disclaimer of Warranty.
+(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use of the Work or a Derivative Work for Non-Commercial or Research Purposes.
 
-Unless required by applicable law or agreed to in writing, Licensor provides the
-Work (and each Contributor provides its Contributions) on an "AS IS" BASIS,
-WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
-including, without limitation, any warranties or conditions of TITLE, NON-
-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are
-solely responsible for determining the appropriateness of using or
-redistributing the Work and assume any risks associated with Your exercise of
-permissions under this License. The Licensor makes no representations or
-warranties that the Model or its Output will be free from factual inaccuracies,
-biases, or potential misinterpretation of the underlying training data. You are
-solely responsible for ensuring that any use of the Model adheres to applicable
-legal and ethical standards.
+6. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
 
-7. Limitation of Liability.
+7. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except for the reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
 
-In no event and under no legal theory, whether in tort (including negligence),
-contract, or otherwise, unless required by applicable law (such as deliberate
-and grossly negligent acts) or agreed to in writing, shall any Contributor be
-liable to You for damages, including any direct, indirect, special, incidental,
-or consequential damages of any character arising as a result of this License or
-out of the use or inability to use the Work (including but not limited to
-damages for loss of goodwill, work stoppage, computer failure or malfunction, or
-any and all other commercial damages or losses), even if such Contributor has
-been advised of the possibility of such damages.
+8. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
 
-8. Accepting Warranty or Additional Liability.
+9. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
 
-While redistributing the Work or Derivative Works thereof, You may choose to
-offer, and charge a fee for, acceptance of support, warranty, indemnity, or
-other liability obligations and/or rights consistent with this License. However,
-in accepting such obligations, You may act only on Your own behalf and on Your
-sole responsibility, not on behalf of any other Contributor, and only if You
-agree to indemnify, defend, and hold each Contributor harmless for any liability
-incurred by, or claims asserted against, such Contributor by reason of your
-accepting any such warranty or additional liability.
+10. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
 
-9. Term and Termination.
+11. Termination. This License will terminate automatically and immediately if You fail to comply with any of its terms and conditions. Upon termination, You must cease all use of the Work and any Derivative Works and delete all copies in Your possession.
 
-The term of this Agreement will commence upon your acceptance of this Agreement
-and will continue in full force and effect until terminated in accordance with
-the terms and conditions herein. Licensor may terminate this Agreement if you
-are in breach of any term or condition of this Agreement. Upon termination of
-this Agreement, you shall cease use of the licensed model. Section 7 shall
-survive the termination of this Agreement. Termination of the agreement does not
-affect your continued rights to use parts of the model the licensed model was
-based on (if warm trained) under its original license.
-
-10. Governing Law and Jurisdiction.
-
-This Agreement will be governed and construed under the laws of Norway. The Oslo
-District Court shall have exclusive jurisdiction of any dispute arising out of
-this Agreement.
-
+END OF TERMS AND CONDITIONS
 ```
 
-### `LICENSE_FAQ.pdf` (verbatim, truncated)
-Source: https://huggingface.co/NbAiLab/borealis-embed-212m/blob/main/LICENSE_FAQ.pdf
+## Family `bytedance/dolphin-v2`
 
-```text
-%PDF-1.7
-%����
-1 0 obj
-<</Type/Catalog/Pages 2 0 R/Lang(en) /StructTreeRoot 28 0 R/Outlines 22 0 R/MarkInfo<</Marked true>>/Metadata 86 0 R/ViewerPreferences 87 0 R>>
-endobj
-2 0 obj
-<</Type/Pages/Count 2/Kids[ 3 0 R 17 0 R] >>
-endobj
-3 0 obj
-<</Type/Page/Parent 2 0 R/Resources<</Font<</F1 5 0 R/F2 12 0 R/F3 14 0 R>>/ExtGState<</GS10 10 0 R/GS11 11 0 R>>/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/Annots[ 16 0 R] /MediaBox[ 0 0 595.25 842] /Contents 4 0 R/Group<</Type/Group/S/Transparency/CS/DeviceRGB>>/Tabs/S/StructParents 0>>
-endobj
-4 0 obj
-<</Filter/FlateDecode/Length 3105>>
-stream
-x��\[o�8~���Gk0�E�F-
-/�6-f�ә�(�<8�$��V6v:���ěH[��h,ɔxxn��E�f����͛ٯ�~y%�.vw�d��~��������迗	J�?J�(��*G$�hF����ŗ������������n6���K"�	*�<*�Uet�e�>~�It�g���)nN?^^|}�$��<��g��i�>i1�ś$}_�1��ӷsB�'��\�^�sL�'N�z�!�,�')������9��8L��xלc\�yrM�$��7���ݜ����?./�/�uy�|#6�ҬD��pK�h��D����Ȕ$>S�i���$!�$C("cQ�P�%��>��l�f1�.�<��l���,c�6_���^]�#aО-b9F��������Y�o��o�a���b\Njm�(&���a����pE��6�l��_Z����P�/MrD��}Q�y�kCl�I�I�3��H�G�7�����/9R���n+!{C�^��jD�aTz�39M�2�n�����qE���g���si����\�e�{����y�����87���d�@��݂�h=B-e}�#�)�T7�d��/�U�z,1�R��M'�pC½IwfRx��uh�j��G�-��ٴ�ՈOd�0�`p��UyG� �&��N:�5�ny��2��I4[��׾R<�?lu, ;HZ��Ǎ�y:�f^�(�Τ�D�pR����BI�6����Mi�|��o ��}\05��^p |A�
-L.�i@��?��E�mOq
-��W�@�Xb�����/ƃ��z#�iJ͑[Эz�揄��}�ju���������t�}i�-Ƣ(IP����R�H�>
-����ڄ�V����t�a�Dm'����dW=��|��JH� �ey?��"���5�1�뛅&	�n�ٶ|��V�)�듄�i�rs�0d%!ƢQ�p���;oPJ���8.%~W¶@��w#4��i�rVFԡS�V���- ��à��$�����}�19f@�mҔb�H�x�{@�n�j�n��|5@��>;>�6����^��+��j�Z���є��.�����j�ɂN�k���
-�>jjK���py*<ox��dT�o���=?о
-���"�vʑ�N���~P���E� �A�H5R0�s�*�S#<Y�8C��>Ȉ�?�3>�[�C�HA@u2a8tpPR��PJt�V.���Iʡ��)5�[5��_V���U��ʊssIc�?�"sq�$6�=��^s%�6zl�
-���
-:�0�I�Y��vo
-��񒧸,3/Sm�83Z-�K���)c<u1�Ѕs�U�"$9u!h5';2�����:�Sy�]@��#ɼD)�
-0�g"S�Nò��Ӷ�@�#A��텆�Y� �v���Y	h�+A���S�T�ߨ����K�f'!���=� �W��E���Ы�o] ~�US�إ�8��F���jL�����q#k��w�V.Rj�=+ޏ��iΑ�;r;n��\�������'�Q�G7K���5۵����mog�L١,���!t��uKJ�����JG�a�/�O�b����~{˺Qp= v�LHV������h��٫�L���헏2S���Q�uf�#V>����dZhO�X��iUL�.z<�]�m��'���c� �L�md0 ��ɀi�uǙ.sld�ɣ��j5�i�܂�&���"�%����)Vp'�j�	�G���9<w��6�*�e��[C\���6�43K���}d�H9��	�b;��.y���#��K�[.I~���1�s=<��`���K]� |��qZ�.��C�X�� ���q���F�Dm�R%U���QP1�c	���;�y����K�0#h�8g����Y"���즳ִ<Mg�B��q+eq�[.@i��*������9��(��M�>)P�G���qFy��`=ܖ�M-���*e��q��kl�F�z�J�.��-p�Jo�k��X��fGhwcT�Z:��Og�]�C����%�33>��s�d)ܥa��wقe���jWJ�Bg����ʈ.uk��?�J�q�ot�["��#�>��Y��r������Τ���-*�ѵi��%��.6�b���<�-b[���)�Y����B`��[TB=k
-����?�BU?���BǴZK|R6��ݴ#3p>{����m�zx���D Φ�����>j��Fj�|����2����M�
-�,�NP@�� ��Su'D���)�(:����`@x���0���ka�Ӫ� �{�d��G"[dW��fH&�g~���p����\�Gy��)`��8CT� ���� ��f���<18��>vyn��S��2�_ cug���ۯ����x���ii��7��̿�:�ߟ*�~s-fzQ�L�`Hi@	Bn�.�/�����0!�4�NZP&p����*���*��0�0ڗ��ř{��.��zؠ��'�'�e��;}�?24"#�m'�ΣQ�l�yA�o���y�򎣞2���S���柎L�ڕ����w[ڣ�y��jw�,V���B�O��"��)#��xp���vT��Nƣ��ٹKU±�:Z_�-
-�s����f_h4V�(�kc5���ѹo��"M�%-��4��1X8�ˊ��4t�0LsˆR��g�\�o��u����!X���U����[���^Ey��P~������Uધ���>6����pX,�׫���>����ק������nqx�w��/�~�C]��(&8�/����d�1|լ���xb8A9̵���m�,췔l�/��!Hw�n{s�����${����5G�⚃�����<q�3�ٌ'�^
-���?؟����3�L��:����L������[n�5{\zo�`
-����O�<Q������U����c�g�}k
-h���|t����,(j�V�_DuE��8u̱��x}����͛&?`Ե�I���tv��3���l$C��"%���߮)����+�?\���ơf���W�;�=�ܶQjw;��۰=�"�B�I���:e�
-endstream
-endobj
-5 0 obj
-<</Type/Font/Subtype/Type0/BaseFont/BCDEEE+AptosDisplay/Encoding/Identity-H/DescendantFonts 6 0 R/ToUnicode 78 0 R>>
-endobj
-6 0 obj
-[ 7 0 R] 
-endobj
-7 0 obj
-<</BaseFont/BCDEEE+AptosDisplay/Subtype/CIDFontType2/Type/Font/CIDToGIDMap/Identity/DW 1000/CIDSystemInfo 8 0 R/FontDescriptor 9 0 R/W 80 0 R>>
-endobj
-8 0 obj
-<</Ordering(Identity) /Registry(Adobe) /Supplement 0>>
-endobj
-9 0 obj
-<</Type/FontDescriptor/FontName/BCDEEE+AptosDisplay/Flags 32/ItalicAngle 0/Ascent 939/Descent -282/CapHeight 939/AvgWidth 540/MaxWidth 1672/FontWeight 400/XHeight 250/StemV 54/FontBBox[ -503 -282 1169 939] /FontFile2 79 0 R>>
-endobj
-10 0 obj
-<</Type/ExtGState/BM/Normal/ca 1>>
-endobj
-11 0 obj
-<</Type/ExtGState/BM/Normal/CA 1>>
-endobj
-12 0 obj
-<</Type/Font/Subtype/TrueType/Name/F2/BaseFont/BCDFEE+AptosDisplay/Encoding/WinAnsiEncoding/FontDescriptor 13 0 R/FirstChar 32/LastChar 121/Widths 81 0 R>>
-endobj
-13 0 obj
-<</Type/FontDescriptor/FontName/BCDFEE+AptosDisplay/Flags 32/ItalicAngle 0/Ascent 939/Descent -282/CapHeight 939/AvgWidth 540/MaxWidth 1672/FontWeight 400/XHeight 250/StemV 54/FontBBox[ -503 -282 1169 939] /FontFile2 79 0 R>>
-endobj
-14 0 obj
-<</Type/Font/Subtype/TrueType/Name/F3/BaseFont/BCDGEE+ArialMT/Encoding/WinAnsiEncoding/FontDescriptor 15 0 R/FirstChar 32/LastChar 121/Widths 82 0 R>>
-endobj
-15 0 obj
-<</Type/FontDescriptor/FontName/BCDGEE+ArialMT/Flags 32/ItalicAngle 0/Ascent 905/Descent -210/CapHeight 728/AvgWidth 441/MaxWidth 2665/FontWeight 400/XHeight 250/Leading 33/StemV 44/FontBBox[ -665 -210 2000 728] /FontFile2 83 0 R>>
-endobj
-16 0 obj
-<</Subtype/Link/Rect[ 295.42 460.4 303.81 474.95] /BS<</W 0>>/F 4/Dest[ 3 0 R/XYZ 68 82 0] /StructParent 1>>
-endobj
-17 0 obj
-<</Type/Page/Parent 2 0 R/Resources<</Font<</F3 14 0 R/F4 19 0 R/F2 12 0 R>>/ExtGState<</GS10 10 0 R/GS11 11 0 R>>/ProcSet[/PDF/Text/ImageB/ImageC/ImageI] >>/MediaBox[ 0 0 595.25 842] /Contents 18 0 R/Group<</Type/Group/S/Transparency/CS/DeviceRGB>>/Tabs/S/StructParents 2>>
-endobj
-18 0 obj
-<</Filter/FlateDecode/Length 4105>>
-stream
-x��]�o7�n���~��f�o�.i/Hq�.�"�Y�����fm���o�%9Crf�V���+i�����ۻ�m��7�|���${����M2��^�z1�����w/�?�ϲ4���m�dI��ҼJ�2O>m��~�Kr{~������?�D�����L��e�H�,m�*i�,]4�嶿��[�%7]���f�*��W�g�f�����m��b�̫���E9� ���y�/ܪ�� ��4���Ǽ��>�GѥN��������ߝ������{�qx����A�����>�kr�����=�}~�%˫*�1��4o�ǩE�V�@{9ť�|7W�GoA��W���,��2\�V�(ƛ+�m�����^q�<00�\�8<.B;��`�X����"M_��J#�e��y���$}@�b��5��j`Oϼ�o�85?;}Ų�x�����gHfo�7��˂��'fE�
-�51զ��qvh�{[�����G�"KEAӔ\�����r�n��dâf��M�<ϴ"R�td"����UTy��
-2P���g��92vߘc�(�2��5��a�\���_����$*u�����m�mS!�&d
-2ʦ\���S=ٟ�Ɛ��܂��^ZO��+�	@��q�w�b�sQ���@d�iV7��&1���G�$xj�9����`�eD �1�y���vnp����C4�� n�7�݀} �՝����|�Ѻ(5�H���'�vp��a�ȝGhhڱcD�n�/�^(L��"����fB�[)��[��[���B0j�j���ѓՠ� u�B�(��]�{ޅ��ڈ� 1[�����lK9�����e�e���:�1��¬��%Flcb�<�Q9����"�o�r!a9nD��W%;���Y��l���\����޹�ػ��
-�0%I��:��<c��sp�66�����J�q�l��o�)��ǗI�&ĉRuۦa)EP~*��"-�����E�КC�܁ݘ�9� Aa㵔�}�_�L���Ll1��y[6�U=�<j�`�� ����S��X��e��G M��#!�=Y]��"ht^|�qMνY¥u��t��G�ʸ���q��j����aM���{w:�p���hȂ*o����[m|�B����Q���.s�hXs*�r2b��3H1�,�]$f�+���%eX��(b�!�qo=
-|�e���ח;� ����~�FSJ@P�H� 2�͋DBE��*"�.Ң��72�`Z�@�1h����{#Î���" ���_�%}�{gr��r�~Di|��9U��邉����1�A�@�A��q ˺�������|�H޶�U>o������B��J^ؽ�a@�&�����̸�I&�^��dDTi��?��?�"ו�,��G����ƕ]AN�3�p�w��]���ךX?��%��*�EZr+��	4	V�H��Û���8�2S#�3>�=9���2���j܎�x��e9O�����i�
-eH%�>��i���b'/1CѪ�#�D�DL��Q�.SQ
-��q'�&x#LƬY+o��ݙx�I�ĖȪ�SA%|Ff��i4zD�+��(!�$��\��y/�*&V�oB��0z������]�G4�^��rڈ����r�z@Kcd� `y �N��`����L7�	ɺ�Dɺ�j(e�@Qy*��<��x�ڪ���U�CAR\as��#Ⱥ�hza\嵎�jo�>t�(XÆ��֡8����o�s�AL4�{��@~��Q]�f#oSA�К�����AT6݃�4 l��s�T�J�3ߒ���?�`z�ےD��oA����P�p�օTt���0�I(P���	u ND�K�(���n�q� �E���l�F�>w(v�0����y��w�O��e��C�b�Շ��E8GO�fROĴ� ���3-r�������!��GyĖ�R&,���Z�gOW6j��ð�����l!<���N.�F�+��r��Y��|U�*�Db#��t�?����Q�>�|�%!�o |q��Ɲ��2'"o�v�:&��/G<�z�^E �,�f��o���O#\�'�l|A
-��ȍ	1n܌- !=B�e�
-��Wzy��s�!���9����2����RmM���Z�#�ʒ�
-�_t����"�d͐��h�(�"�^�@@1o=H������0(��U�d\��Gr�r��.�
-Ի��!$���(S�Y{���{��N$G@O�L�#5m���F�H��o�fo�-Nmâ��H��b48�.e��� �������Q�暤�� �Pt��0�"S;s@���Y�϶�ʮ,�%�ȉaL���	�@Ė�"�;�ژ�/�d�a�@T����dY�IUO�q�'Jߕ���黨����	�����l�HEզU�5�[����`��� JC��pq;D)��Ls�/���@�A�g���F0�$�Pj��e�����s����T����A�޴�ކ�����@1lt� �'q�2R(��[g�H���`w(����=U�5�8��v�;. ����qįBd_���l�c�SG�R�{�ڪ�V<�V�P��'� ����&!��9�~1�&+�ON����R(�������,$Vo��6�CP�ܣ�dQg3WF��/uݤ"��5z&���9ם�꫞���u����Y��A^�؋�>��r[���i�vK�_���M<����&eKIw���eL��x�ojCM���]�*�snJ�����.>X�_g�h����G��1x��0�c�SaGź�I5��W�h�����{�7��'����OGU�U[���n��	��%����3G%����;C�
-x�Eg�Ľ}e7V�u!a�j7M��/}^H��c�C�B�͐��#d�>�
-�C# L�T�5�&�|�Q�����J����H��Td~d����b#eY+`b:�=���*KZ1.�/TU�m�
-���Cu���]�+�o�9�w �|w������Hf	bn�jٌ�D[o��g��S\7�@m�F_�e�0W�c>��F����+;�n�8�Xݛ��N�H�U�����P��(��"n�S���	I�M+�T�ܸ1��D.�r���� s��~�ѴA0��ţvѤ�j$��R��9�j6��(���+��ш�!�80���}O) NoDD��A|
-�"�	�Hϳ2�=��5�����1l�y&IY��טq���8�Sq�m$C� �}򺒝[#Uv��}�+�'>@c����ťH5�5�rq�������"���/���I�*�O�p�,$ �.��N�ᆿj�����OLd�o�sb2�lޜ�l�W��(j���<5I����Ly�gۻ��6�tC��E���\�G�_�^�?������խԅ��<���M����:\���[:��yl�<������b�[ot�}�M��P�������|�#��A/+t����Û?�w���f*�\�a�+�Z��'�壹��oGo�0UV�e{��L�ũ�;S��c�Nu��h��OI?[_�1}��2s+�yG�?F�`3=nи¾�H\T���]�^�:B|�r&����~�	��l�jz�"w��jr'���B������A49%�ǜK,18>X��%�'�+A�/��9~�$P����g9yo�8���]�l�c��p�j�%Rޠ9�=�i�h/��]���2s{-�㐘���r���D�Q�2]!�%�a���Vd�`�����8�[l/�v��[���hu,<,�D�ʼ���6?y+�k�����SY��¯�lǝd)|6!�1Z�F>Ag	M#��S��A��\��PPm��F��!΁�0��W@���F�ѥ!_P�L�Q�70|�-,�~'w�3�AO�>�w�0[�F�Զ��D�E�٨�/F���[�ޣY��gK�/3��~��M^�[t�e���l��B����{ƒ�؈���:VTȈ��-X�؇��C1<�L����B���Nus�?A�t)ק<��O��`����.,�fl��K���{S��@�~���e�Bz�����Fz��c�����&,f�@��I%��5Z�
-endstream
-endobj
-19 0 obj
-<</Type/Font/Subtype/TrueType/Name/F4/BaseFont/BCDHEE+Calibri/Encoding/WinAnsiEncoding/FontDescriptor 20 0 R/FirstChar 32/LastChar 32/Widths 84 0 R>>
-endobj
-20 0 obj
-<</Type/FontDescriptor/FontName/BCDHEE+Calibri/Flags 32/ItalicAngle 0/Ascent 952/Descent -250/CapHeight 750/AvgWidth 521/MaxWidth 1743/FontWeight 400/XHeight 250/StemV 52/FontBBox[ -503 -250 1240 750] /FontFile2 85 0 R>>
-endobj
-21 0 obj
-<</Author(�� O l a u s   I n g s k o g   B e r g s t r � m) /Creator(Microsoft Word) /CreationDate(D:20260521053528-07'00') /ModDate(D:20260521053528-07'00') >>
-endobj
-22 0 obj
-<</Type/Outlines/First 23 0 R/Last 27 0 R>>
-endobj
-23 0 obj
-<</Title(What licenses apply to the use of the model?) /Parent 22 0 R/Dest[ 3 0 R/XYZ 68 660 0] /Next 24 0 R>>
-endobj
-24 0 obj
-<</Title(What kind of license is the NB-license?) /Parent 22 0 R/Dest[ 3 0 R/XYZ 68 538 0] /Prev 23 0 R/Next 25 0 R>>
-endobj
-25 0 obj
-<</Title(What are the demands for use of the NB-license?) /Parent 22 0 R/Dest[ 3 0 R/XYZ 68 300 0] /Prev 24 0 R/Next 26 0 R>>
-endobj
-26 0 obj
-<</Title(What are the use-based restrictions of the license?) /Parent 22 0 R/Dest[ 3 0 R/XYZ 68 164 0] /Prev 25 0 R/Next 27 0 R>>
-endobj
-27 0 obj
-<</Title(Can I lose the license to use the model in original or derivative form?) /Parent 22 0 R/Dest[ 17 0 R/XYZ 68 246 0] /Prev 26 0 R>>
-endobj
-35 0 obj
-<</Type/ObjStm/N 49/First 370/Filter/FlateDecode/Length 876>>
-stream
-x��VMo�H���=�8�P�6-��M;��=(ά�ƖE��7��z��l�8�f��'��1T����@\x2%�d*�EI� ��L�����&k���%��s��㑜�"�ry�CV��Ԩ4��T�l�����[.*#Ĝ��W����UĦ06l������Ŧ7�͚���y����aǃ�8����@vJm)�N<a�+]xr�,`�ߥ@8��f'�
-�Ф5B �v��F�<>� b�6�$x�T�"�\V�ꕺL��fj��V�:��oQ���iѿ[Ǎ:���/R�KJ�3{�����.� |<D1!�z
-c�w㎇��!�xH���U�a�$�Dj���0S�o��&���"o����n~2�UW�z;�Ӈ0�f���yIC�M.���t�z@a
-����m����:;yqI�S�i*��>����䭒B�h��_����#iT�t�u�����/�tv��+1�(�J�+�s���8}�.N;�Ȅ1�oGat�d`l�e`|&�L'B���9ԬL�I�����'��i�~2%��N� �)�F
-���jY�!8�W�p"ĊT�48B���qO<8��Ń^<x��Ŋ���xxxxxxA�� =b�KX��ghYj֮��!M�CC�;0���qh��� �g'���ҽ�_�����=y�S'T��/WP�i��y\��4ַ����>�5�U�wu��4�P���߻~�w����϶��i��	�V�b��^}�]�������OV��]�-�׫����+�P[v�F�_-��8�̧�޶���M��k;�Bҷ>�1$O�G�4��wۄu������������i���q��'�L;��)}�����Ͼ:A�?
-endstream
-endobj
-78 0 obj
-<</Filter/FlateDecode/Length 317>>
-stream
-x�]�Mn� ����e��l��&�e)uɋ��N��8E�1�d���$����O�<f��ͮ����Î�G{���i�X�g�	˨T�]	�b�I|q;O�F�#)K�|zqrv���O�D�w+�*}������^�����)�**���v��&X�l�ו�����q����0b�0�N���H��U���WE@�}�N���,��w�iΪ@|�@ZH����H��E�t�#�1�#�#�S�R���t�����1�Yt����`|m�bU#=cP�3!aP�� e���C��4�3k}�q����q���W�ф�����
-endstream
-endobj
-79 0 obj
-<</Filter/FlateDecode/Length 10060/Length1 23940>>
-stream
-x��|y|׹�93�l˶�`�m��b�����&��m�`K�-[#��,�0���(������L�B�fk�כn��]�MooB������i����wΌd�q�$�����ќ9�w����!�0B(*2ml-*n��~��	�ݭm��Z�?�@�s��X��'�r��ЌC���2��t�g����t�?���sn�#Y�P�( ����}qC.�@(��~oͽ���u���a@��D/�[��~�o�'�L����n����-��P������ܚ�� x�i��e��ي��Ō�wڞ;�/w T�SX�����Ϡb�������2�b���a�z矺OoO^�w��B����������kݸ�EE�S ��S��Bq��ч��<�|�~N`�J���+5�&�%�F2Y3�ɑJ^"�KN�O�2�e�L�1�q�9�l��V�Cϣ��ET�L	��2�^�WI˾\<�}���t�<�P�WI�^�4���r᫟��\
--:.�Z��������>�Rf������Ѽ�
-��_��eҞ��~J�/�ӂ�i�ٿ}u�15(�ݏt�4/S�<�y��?��Vz��'��E{��S�������-뫷Y��a�f�d��'����q�.0�zzٿ��}z����O�d�_��?	��J"O��$�R��F��Q��U�q�yݼn^7�������Y/|����%O�w�峮a^A�_d�˾����S�n^7�|�׾b�o~����ȷ��[�t�1}����9q�R��� �Bըգ�mFvx�B#�Q�z/f�טp����j
-��B�-�I��@�?a�#��R+8Qz5�G�«��AEx�O����:��S`����,�P�����z�' �4���a#^��q%n���� �kj����ۿ�[Go���=�w���������t���zmVK߽}�֮-��͛��Z��6nX����~횺�ZM|\>O���W����x|4
-�A�ꠒ7����C���Q[��ә����)(˫%7oX"f@�`-�hl�76wvp��n:	#m�z�����
-2�m�:#�b�kh?�];e�>2�炨)��#6�M��6��w�A�>�c���6�W!����Z�Hsk #wQ�z�l�_�R��#�u���4b���z��w��� gḠ"O����q�>[�t��0���u��|1�B��� �����P�	j�츤O<��q��Luw�y<�:.q��(CF� �p��1X����ٗL��Y�}HA�T�1�,qL#2PB&�(�E�8c�@�`L%�����%h�h��3������Z˘��&�)Τf�� #� lFO�q"��-t�"�3e_��Z$�Q�$c��1���� z����wv<�F��� QE����qf�Q?���`��q����M�l^-n4�v��l�y�|�]\�ޖ�7���<��Muc�|�:�8�0t��G�k*�Mټz���@�6�!�&�;��m�&�����	4�gؼq,��+�JЛB��۪�	����*�J�Q���*�3D���k����E�hj����5�;h��A��*{\�� ^fb�vm0�l����M[ H�2�@��7���'��}@���ԘcV�r����tD��C$�`��笠e4ת�fg'Y���P[�V=h�d
-� v6g1g��qX���|�Dv��Cb>���E�t�{��S����T옾���OL��}� ��[�,x����E�AM4o|"����y@�,��R:�	�&w���:rw��
-E_	���:t����l�����.�i��zR��k���Cc�� �0�u�/º�@��`���t'����ۀ4�G�	�6q�f��F!zt�\PO��'�E�n�(O�~x��VX�H e����6��u���}£�C�A��A,��0�7�z�Ǩ�m`DB��mtm�K�C�e��uf a�.Aq�-zHe	�7�B���R��" Yk��|Gm������8jj<�(���̀H��#���~A�q|�2ob�~�FXE�g-����~���d2��$�@��QC����A�&�l��2m�y��z�4;b0q�дK�E]���_���~���T偡�2�A�Vq&� �������@Hq��[���lT&q;�H����'w����M�#���6�	y%DVP�1Q��LN�
-���I �z*B�p<�()�dNI>Y��.��G��t�E|�HyP�J)�l��~��*�RH���
-���LO[ �:%�1���a���� f╸N������@A�_�I� ��k�t�-�a�~)y�闎3X	ٞ$#M�}��m7j�2Z������qԶC$5�uȳef�2��Q�b�2F�IL*#�T��@tRN���a��!�j�U�g#�����s$T�N�� ���17�yF�@����I$BՆO�*��
-�K��`���V�څpSvD��%��`_];&5���"|.����1-*����\��V��9l4C���� RGn)��(UO��zѦq�'�Qdd��G1��8V�X�-�Nꪤ�4 ��T�c�A� &�2H����/���%2���=�։�Ϩ��&�a�ʉ�'��!�:�PM�/do�#P�����s�q"F1t��b��L�{e$%������Ґ��Nm���DS/��$��)7�ȝMTG�w���^b��(�یg�sV5��l�v�UqZe�I. ;��<D_cf�Y�����@���r�\|�K����:�gW���b��������np�&�\*�hǨz�9=�]\a���c�"�^�[A	�,~iv<yˋ�`�0~�4G�C�
-n���U7�G�P�r\�D\�c`;�ɛԦ�&S8?���)F��΁w���:��1�Dy]�R��& 5�D�-�R#^������xҋ�e�h�+�	�lBX��I9f�89A8A���Ea���a��"A�UtT��(��,kͅ���a�悰vS�em�1�m[Рm]ֶ,k�>�mZ�i7ί�n���v���vݼ����6����>�����5�am]^X[����F�V�k�t���ua�I��vwY��kWpG�˹"��9��rNX[�k�jG��m�찶t�e풜�ڒ���8�1��E��0�� _�.\�M��r��gu�皴s٬Y]��Zn94�s��s��蚝��d��٥�*��,˨ܒej"�LҞ1kYFgZEj{J��=լ1'V���L�n�9�,�=�"�]Y�hO2Ǜfd��P��0�23fbM&9���Fm�Ƌ�pKcPմ%��ZI�Aš j���1���؝w��U���[;.��p�d��;�e�s2"�ш�B�R�h�1�M>�(6�y	\jG;��4>if&�W��Rÿ��'��P���:�Oy&J�h�9�#+��E��jE6�G��P{� �5�Q'P@��� } �Ê!�w �{�n�L��zX�A1� ��!���b"�-г��>��8�0*�ﹶ�8:�o�^�7 %�4T��LY3��y�\Y|�=^����MKÌ�T_�y�8�*cJjfŢ�;Rt)ys�K�J�3f�+�6�����.1��*f�#3J�Bɾ���hQnnqqh5�����&�XQYֲ�m��쭷�j�^���>z�����"r�'{���-���5e�6v4�=�g�ɺ��X�C~�';P�x�mJ���
-��(��cEQI
-pi�%X���4������[n�l�i���򪏞�#�������"Fŏ��"V��y6���f0�;7!����q��T��,�G�MI���Y���p1��
-��):Q�R+�y�bQ5�Ғb�0���q����z�s��P�_�~�ݛ�z��n�}���k�87+s��]��:ftv��{�m5[
-�î�?���2M	�9(E�
-�P��BjЯ��˔.I�dd�0�bFzF//Ib�z%��#G��W��t�S	��̧�7��?u�������v���^�K��/��3}����޿��������߂�u�J�dnB������8[w�Ŵ�����X���o��q#�g����J��$����0"��յ֤a�Y�Z� ��j:��(�jl�KR����O����/\X*
--Z%���쬏��}��5V~���e���2�U��FP�`��Gz�r���ۏ^�1G^u��"����?�
-�^^
-VHD�!� �!�s栄$b�׊��ŋ��[��+�Ö���Q��Rg�3�y�W"��q�Cu���5o/�q�J�O���+��ÇC�y��sf�s���B�/hj�4fޏ�"�
-�~��k�W�G�����������E���I���>lz��A��Q�K���!fď�,4�C�W�W��'�z*�(��BnP�p��b��jS%J@3L�	XE�QI�z�$�$���O���7�����	y�	�{�]�ž���HgJɊTz}2R�+mJ�ХTT����H�-�H;�w�03R��
-Poy)�,�m�m�)��i��Y�������T���~l��jI]��k��E̚�[-Ρ��9c��#�F�k_e�;׶��o?#�i!�5�T	JA�y���FX3RY��yJp���K�Q����t_�:�p����-�
-^����ԍ�����v�y��U�����6�n��m�{��w��Ĭ�,�Q)�L�8�����V�����	�/{\/�s}�.{H9�3vh�N��6�Af����ν%4|C���q���&נ��]�NȞ/$"!+��i�f)6'Q�$$"%�~Ux�k��C�|�dBщ����[����O���>�s=�ѳG��޿�j���d���gd!ɾ�(�a ">d�Ԋ�I����H�ce�I?�2����_x37,x�n��0��?�G�׿/u��w}���?_M^��L�����f�|���I��J���A��Φ(��x�`�i
--���/-)]����'rπGJ���Y���]EW��k.m��,��o)=x�R ]� �5�F�����r�5�
-�������ե�y+V���ȏ+(@�
-!%G��+�j
-d�
-Z�y�j��\TüȾC"��!s�b��,��I�J�5���|�\~������к����޸,��8X��7�w�t��/��X��}����o��Ʀ�C�A�ٳ�T��n�r���Y׾?�������t�Y�bnJK��-�VVV�-��)Wg�iS�[Otv���y|��r�pz�.'~vն��٠���|������ְ
-����@�_,F�7x�R���L�.���o8�U[�{x!�����K��8�l�u���ޠ^��a�|=i�/�
-ɬW$�l̡g���EK�.*��d�\/���/\XNn�Gld��{\��a�yGh)8ZJ��C߆cY����ʢŒ����䜓�*X$WqUqS�=0��lج��Ƿ?�O�j����j���5�QH䗴��tHzZ� ��H 5����I��Z������;-2�u����}�#���������9Y:��{��� iR2���K2?f]�5O��V����������e��kk�f���>�^9Vi����F��ݫ�p�(WQ_P|�>��5>����T��XH	=��_h��}�}��A�fB��D��+̤��Q��b_ߋ�����OۆKK�m�}%%>�Ϋ�����]o��՝���>��;�u�&t���8)˦�$%�$�Pq��n��K<`�~��cw���p��~᜹�a��x	N����1��@踼�LS7�^����J�o>��܎��C��Sf�}��SB\�x�D<�Q�ֈ.O+��KϬw5��+5�~�P����և��Z�ߠEh�)5_�H�?'-W�t3�B\t�ʤ�UHG%���x�M�8�>��d��L�C
-���gշ�l���S8���2�a���egwwvz��,�����;���=�k�����8[M�j]n�p��}eռ2�̬�Bg��VG�Ԁ���A>W$%%�(B��E�����!9���r1T~鿥�����KQ� ��>��o\'!C�-�>{����B���GwKq��n��n������j�����x:�G����5��:+�׋�U�!�L���
-r�"�ب��v�$ǇNq
-N{4t2ϯ؅׋�j�4�:�H�HHP*E<�$)v(�V�R^.bR&1�����Bw�l�|4t6_��i�Z���fg_/�:
-��y�} �O|9ϔ�/�Bf=3d�EO�4h5��P>���	��[��O�3��[|r���yc=~�7S����Wwlj8z���m���k����?"��ƀ���\T�����0o���
-vCx�� {�&z�*�0$���[����(��/�ec�c℠��h����O�y2w=��=�/�6������o�zv��V��ݴ��n�a�6�o�~�u��o\��9�q�X���3�~���C�ICv��Jf�	�3(qӊ�8Ύ��D�3��ȸ,;�H�A�V���o*9� Y%��=[�JV�d��:���8N��"�ʢ�i��b���v��{�춵�z�����|W���%w5}M���Ꙃ%}��3e�k�l�.��o|�\Q�c�;����*�'v5�\%=�Q!{�
-x�9�L9�D|�'���無G�n}th�-���o�2��{G��柺e���#-��y�P�~�o{3P�)i4�2{|*	٭�� ����_K��L-\Z_��t�Z|ڇ�o��^�����euue��D�=�&x�'����>�����	�tV� p@�Kȑ+�+���Z��������F��������{Ѷ��T�,�m(��/+���g��J��5+]M�}û������!~q������	�0Ŀ`�1�pQ�C������f��_|���)����`J�%2`70ny.�0�/CI����X��9;��﨓���ڠ֜MN`7lvu9��y"�_��1��I6�'�b �"1�*`J�`Uw��
-ֽ)��(~��:Y�	��_��O���_�ϭ��C���,o�7�/����4}�r>�%�������e�����.���;+�tƔ�?WyU�mR9LKP�b��b�rM,�Y1�*�wJy�E-%R9��D���Y�O)şR�?G�����?*?P~�Z��Yn���f�J�9(�OW┓��/TV�,_J��9ˎ��B~���@�� ��ϥIm�����a�dk�6���:�-�����Cj+b`����K�D����NBFy��� y&h��X��{�6��ˏK��	~�.~R����a���D��!��q��Q�z��fP�z��f�Lu�Ԗ����\�6����Q"A=*�U(U�C��r��I�Ԗ�$��hQb��Nd%�+��Ц�,��A�Q�)��B�zP�x��ŧ��q��&����)��rX{�#\��%�z�Ep{ݽ>��-x�ﳻ]��j��k�����\��k�l�B������	�����q�8w/��{�^����^�j�9�����8/�8�����x���[G��n��*����~/�v�z'��!�e�	~����/7����x�ݦ�����Z��"0�
-z	�"	��B�8�=EN��	E��k7��:�
-A6ψ@��W��P�5�����9��&؀�>�w�l�|�W�Q�,���g��|n�w�p����ow�Z�FT#D�ü``+�{�n��|��m�;m.U3�kw�@F����Ҋ�(��w%���7Jp�}�0�O�[�| �8�V�Cd�aw�%
-T����>�9��j�%O���qؽ����NP��}0�%����9��絁c ;�Me����*�P��"Jw���,	q?���o�k�nP�8`����u;�a"����ډD�J�|�{�FE��r��S��τQ�)o?���$}�.��H#�^����P��JY���s{�����GZl}~/�1ih�M�.Z�lcIY�� x�9��[mN^�`���>���PGs;=�8*����=�X&�Vș�~�ɏs����"�xb8�Ȋh�`�YP��|Q��Fptdd��I!5zE����m�[|`.H�6��� ���-�S2CD�ܻ]�n�}gs�ج1���Ӹ����c��;ɬQ\˨�ہ���$�M�U�{��p�����EU�"�HA��y � ��~��3Y��+!��� ��w���<F�Ľ��� Mc��Ҍ������l#���n��o�˂��w��}<�=�8T���Z�Y����w/��X5��5#vh�P!̬F(j��>�s^ڳ���CP[)d���9��8��Q` 3��\K/�B�������j@��d��<�^���{h�f� ���`����K�O�(B��qK��#Tm;��|0�E��J��~�^x��	��ă �ESp��.�zrC]x*�-B�P=X�m@�P¬-�:��z��uDK/F�����bvR;x%ks�U��M�e��Ŋ���섶Vb�>˧�uS˸�z��(�|Tb�$Z$9>�#�4lf+}z� y�?�Ad���(��L8�S��v�E��u
-����	I�O�4��g�*�Ţ'���O�0bE�F\��|	�p��/E=L]퀾����0ά�(r�1��O�vB�P��m1��P�uPm��+m�\�P^DHo�Bu�%ڣ�����C��.�{®��.?Ʈ�,�����xф��T[�O�I$�����R�	:VZ�2 ���a"�I�r��Z�By�R>��1ِd?7�iV��V��$��� ��z���ɫ�4E��HRO�Wl�?�6BTv/�7�.z��+LH��lYy�C5G`k(��ă�d�裿�%�p��6I֎H[8IN[�6�T�J'Q��S�H�";)����:���G�~�8�шWy�D��>io"Xx��$����~0LK!��dZ���$z��0��hd?�J;@,��� ؽQ��I�Ryh̊^�@� 3����F��c��Y��/��IV��a�qq�E�b�����Es���Dl59�p�n����#��2�?�����t_�I�/�hD��Q:S%ciX�A�'�,r����鞬q��|�_ O��=�L�q�"_T��'���w��$��	'�,��$�,>J/r��.<"��a*������?ɫl�.n��IgN�;=�*�&#YR��O�'ϧ��x�uI�����Hf&��OwI��������q� �l�=���+�j#͂���[�� �i�G�{��������ғ��c���Jm�����	�K�b����R����v;�uzIᒊ�E�8����Wɕ.&�>ǈ�߻��SɕBY�9�d���,*�(\�������>;�Nb�N^|+�R�e�"K�e�s�s�#�#�[#�l��ܐ�@��+'������ZD5����o�tZ/A���݅�!4�UX��0�Ya9b��F����G9�'-�3֡\�㬓���a�w���CƐ��Y�F�x�h �����`��O����W�D�{I�����A=�ȷ�G�cP?�.A��.�F�A�7�c%��8��N��6�P7c�6��[p ���q���/ oO㧡}?�����~�B~M��@�3����o�o����B�6�����:�~�qa�e�P�1	P'��wͤ2���2��g
-�.e*�^ά���Yu3�u+��&f3�f��nt�X����j�z��� s �#̽P�y ��wp�,	Faǯ�9/M�8��C��'�B�~5�@�%��P����J!5DE�S�]~<�{������/u�]u���E.5ȥ��Iϸ�WZ��p-2�]_��_�I��?n�M� *{��c!
-X�"����(c%*xU�EO��H9�Ϳv�Ml��m�����_��^2������8܁':�8��7�;{�)�
-����S�k�;�;?� V�?�
-endstream
-endobj
-80 0 obj
-[ 0[ 471]  1[ 580]  26[ 583]  28[ 656]  62[ 509]  73[ 235]  98[ 681]  134[ 695]  174[ 886]  205[ 489]  230[ 519]  232[ 493]  238[ 519]  244[ 494]  267[ 283 439]  275[ 506]  278[ 210]  295[ 447]  299[ 244]  305[ 800 506]  314[ 513]  341[ 519]  344[ 310]  348[ 463]  357[ 304]  362[ 506]  381[ 433]  389[ 433]  985[ 193]  998[ 486]  1009[ 349] ] 
-endobj
-81 0 obj
-[ 193 0 0 0 0 0 0 0 0 0 0 0 0 349 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 486 0 0 583 656 0 0 0 0 0 235 0 0 0 0 681 0 0 0 0 0 0 0 0 886 0 0 0 0 0 0 0 0 0 489 519 493 519 494 283 439 506 210 0 447 244 800 506 513 519 0 310 463 304 506 433 0 0 433] 
-endobj
-82 0 obj
-[ 278 0 0 0 0 0 0 0 333 333 0 0 278 333 278 278 556 556 556 0 556 0 0 0 0 0 278 0 0 0 0 0 0 667 667 0 0 0 611 0 0 278 0 0 0 0 722 0 667 0 0 667 611 0 0 944 0 667 0 278 0 278 0 0 0 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500] 
-endobj
-83 0 obj
-<</Filter/FlateDecode/Length 38832/Length1 93532>>
-stream
-x��}|T�����{ﾓ�y'�wY� �Dr��� !f1��/	�T�Z��Z��
-�K�y����WE#�X[�
-*>?y�Z|&�?sw7@������k���=wϜ33gfΜ{���  �� ��srr���R@Z���yyS��7w���@?m�f����ѻ �5 ��EmW,��H���e �vŲ�=���W,Q vnlmiZxfޭb_� �oł��lO�`~H��U�w�%�09iي��Kn$�w߱�麶�u6�LAyey˪&�Ml��a�ߕM�[�.|Ha��ʶ��B�a��˷]���@�\��� ���|�o�~|�_�#px�ݡ�9}��گv�]!�qfM�<��I�3�L��v}u�5�?�K0��N��Ƞ­ b*�K����d#�`��y؁#L�o`M0��"	��pF��u�� �L/S�/%�E�H�,�g�D:U �P_�G��g
-�RD%Z0��=\ �Vs��̗ ���
-�0�(b�G�q�~
-��B���P�X���`��z?��v� �c�al{@ ��2��&il�������GZ�����v��}��p'�s�(Et�=B��;>�9�V�i%b�$"-E\G����ЃX�n����r����6Y����n�oA>u���#��m�1��R�_����S�������"�����Ab�� ���l��w������ߣkb��;�@h�Q�X܌Ab�� 1�Ab�� 1�Ab�� 1��?�_¢�����%1��d˿[�� 1�O��޿�?�����Ah�z� �B5L���|��\�������ɉ���4�_���i�(���B��
-�Q�
-*�sp��Q3܆�̠�'\k�}py^�����Ǻ6OA����F�,�`�4l&�f�øۯ����'H�`���#�-�i��ro���V0J>�¾��20�w��"�����u����|���B�����5��g�߳b�� 1�Ab���Ah�	�`f���s�Q3�!�����\�j��A\�`'tBC��k�����\iSVN�~���l}��ە@%����^�л|�C�0	Ƈ6���|���K���ص'Μ��֣�]�׿q�"��uE�R��_��Qg-V�xٞ����V
-����aý#F��=&7o���P0��5V����r�Ӫ.�>cf���sj��^Z�wY���������]�w<y=��Ǽm����گZٶ���˖.Y�zŢ�u��έ�9�D-�tqQ�Ă	������3j���a�dqv)άA�����Ԕ���g�Z�&�AF	��pW6*��Q<�)SF�	��)h�,�<_FSu1�|I%����T$��A��J�[�z��J�̛U����n������:�Q�mȻ\�@�Hk-W4ҨTh�״*˱����]�b9:�d-�i���:��M���A�hC��wy���.�h,��i�V=�����r�F��HY�{��R-ޫ�@�>�&�i}e1�ܮt�8�#(ÂF�u�{aS}�ƚ||��-�Ro8�v6��'�խ;���i���)ڶYu�ֺx��aؖfW6*q�;ЈUs����id-���Y�����%�K��.u��4��h0�zWgF��:J����Ҋn_SyfGf_ߕ�*��׌�!�Æ툋�0V۹L�@���✫�=`Y�5rOE�Дf5�s�&�e�'���`+m!��Ś��1 O�弽&f�n%�@p������H��-�8��d�հ>�k^�6|8wC�S�q��7r�5A�v��
-4T�m�|s��.��UX��?�.�W`����O����`�&y.��Gk�7�ѓ�����=�x9%��u�FR�/�-���9�Y�ꔊ@cĶU5�����"��XV�4�Q�k�)��y�Ϊ	���t�^4�+��Tjr�p�3�\�`�`�4o����"jj����˟��5�Pa�C�j�������N��x��s)e�ŕ���`���>����ʸ �_�(�=O��}�;G���@T���@c�)�/p+�;�CEh�h�:N0��v�Vy�m�J&���5���`�8��� :�_v�O�����^��]ׂs�VWMcrJ;�d�����3��G�}k}M]'%�����1��z�*�R�Ky!�(<UM�I����G�뵂^�盃�2c��@s�����@} ��A!\�F�,3���a�"�F��y�^����+�Ё��:՜�NT
-```
-
-### Model card: License section (verbatim)
-
-```text
-The license of this model is an adaptation of the Apache 2.0 license with
-additional use-based restrictions. In particular, users of the model are
-required to refrain from intentionally using the model to recreate data the
-model has been trained on. The license also requires users not to use the model
-or its output to provide end-user services whose primary purpose is to give
-access to licensed press publications in the training data.
-
-For more information, see the [LICENSE](./LICENSE) and the [License FAQ](./LICENSE_FAQ.pdf).
-```
-
-## Family `keremberke/yolov8n-hard-hat-detection`
-
-- Representative repo: https://huggingface.co/keremberke/yolov8n-hard-hat-detection (1,048 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lorenzodemattei/geppetto`
-
-- Representative repo: https://huggingface.co/LorenzoDeMattei/GePpeTto (1,047 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `symanto/sn-xlm-roberta`
-
-- Representative repo: https://huggingface.co/symanto/sn-xlm-roberta-base-snli-mnli-anli-xnli (1,040 downloads)
+- Representative repo: https://huggingface.co/ByteDance/Dolphin-v2 (985 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -1075,369 +245,175 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/symanto/sn-xlm-roberta-base-snli-mnli-anli-xnli/blob/main/LICENSE
+Source: https://huggingface.co/ByteDance/Dolphin-v2/blob/main/LICENSE
 
 ```text
-Creative Commons Legal Code
+Qwen RESEARCH LICENSE AGREEMENT
 
-Attribution-NonCommercial-ShareAlike 3.0 Unported
+Qwen RESEARCH LICENSE AGREEMENT Release Date: September 19, 2024
 
-    CREATIVE COMMONS CORPORATION IS NOT A LAW FIRM AND DOES NOT PROVIDE
-    LEGAL SERVICES. DISTRIBUTION OF THIS LICENSE DOES NOT CREATE AN
-    ATTORNEY-CLIENT RELATIONSHIP. CREATIVE COMMONS PROVIDES THIS
-    INFORMATION ON AN "AS-IS" BASIS. CREATIVE COMMONS MAKES NO WARRANTIES
-    REGARDING THE INFORMATION PROVIDED, AND DISCLAIMS LIABILITY FOR
-    DAMAGES RESULTING FROM ITS USE.
-
-License
-
-THE WORK (AS DEFINED BELOW) IS PROVIDED UNDER THE TERMS OF THIS CREATIVE
-COMMONS PUBLIC LICENSE ("CCPL" OR "LICENSE"). THE WORK IS PROTECTED BY
-COPYRIGHT AND/OR OTHER APPLICABLE LAW. ANY USE OF THE WORK OTHER THAN AS
-AUTHORIZED UNDER THIS LICENSE OR COPYRIGHT LAW IS PROHIBITED.
-
-BY EXERCISING ANY RIGHTS TO THE WORK PROVIDED HERE, YOU ACCEPT AND AGREE
-TO BE BOUND BY THE TERMS OF THIS LICENSE. TO THE EXTENT THIS LICENSE MAY
-BE CONSIDERED TO BE A CONTRACT, THE LICENSOR GRANTS YOU THE RIGHTS
-CONTAINED HERE IN CONSIDERATION OF YOUR ACCEPTANCE OF SUCH TERMS AND
-CONDITIONS.
+By clicking to agree or by using or distributing any portion or element of the Qwen Materials, you will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
 
 1. Definitions
+    a. This Qwen RESEARCH LICENSE AGREEMENT (this "Agreement") shall mean the terms and conditions for use, reproduction, distribution and modification of the Materials as defined by this Agreement.
+    b. "We" (or "Us") shall mean Alibaba Cloud.
+    c. "You" (or "Your") shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Materials for any purpose and in any field of use.
+    d. "Third Parties" shall mean individuals or legal entities that are not under common control with us or you.
+    e. "Qwen" shall mean the large language models, and software and algorithms, consisting of trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by us.
+    f. "Materials" shall mean, collectively, Alibaba Cloud's proprietary Qwen and Documentation (and any portion thereof) made available under this Agreement.
+    g. "Source" form shall mean the preferred form for making modifications, including but not limited to model source code, documentation source, and configuration files.
+    h. "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+    i. "Non-Commercial" shall mean for research or evaluation purposes only.
 
- a. "Adaptation" means a work based upon the Work, or upon the Work and
-    other pre-existing works, such as a translation, adaptation,
-    derivative work, arrangement of music or other alterations of a
-    literary or artistic work, or phonogram or performance and includes
-    cinematographic adaptations or any other form in which the Work may be
-    recast, transformed, or adapted including in any form recognizably
-    derived from the original, except that a work that constitutes a
-    Collection will not be considered an Adaptation for the purpose of
-    this License. For the avoidance of doubt, where the Work is a musical
-    work, performance or phonogram, the synchronization of the Work in
-    timed-relation with a moving image ("synching") will be considered an
-    Adaptation for the purpose of this License.
- b. "Collection" means a collection of literary or artistic works, such as
-    encyclopedias and anthologies, or performances, phonograms or
-    broadcasts, or other works or subject matter other than works listed
-    in Section 1(g) below, which, by reason of the selection and
-    arrangement of their contents, constitute intellectual creations, in
-    which the Work is included in its entirety in unmodified form along
-    with one or more other contributions, each constituting separate and
-    independent works in themselves, which together are assembled into a
-    collective whole. A work that constitutes a Collection will not be
-    considered an Adaptation (as defined above) for the purposes of this
-    License.
- c. "Distribute" means to make available to the public the original and
-    copies of the Work or Adaptation, as appropriate, through sale or
-    other transfer of ownership.
- d. "License Elements" means the following high-level license attributes
-    as selected by Licensor and indicated in the title of this License:
-    Attribution, Noncommercial, ShareAlike.
- e. "Licensor" means the individual, individuals, entity or entities that
-    offer(s) the Work under the terms of this License.
- f. "Original Author" means, in the case of a literary or artistic work,
-    the individual, individuals, entity or entities who created the Work
-    or if no individual or entity can be identified, the publisher; and in
-    addition (i) in the case of a performance the actors, singers,
-    musicians, dancers, and other persons who act, sing, deliver, declaim,
-    play in, interpret or otherwise perform literary or artistic works or
-    expressions of folklore; (ii) in the case of a phonogram the producer
-    being the person or legal entity who first fixes the sounds of a
-    performance or other sounds; and, (iii) in the case of broadcasts, the
-    organization that transmits the broadcast.
- g. "Work" means the literary and/or artistic work offered under the terms
-    of this License including without limitation any production in the
-    literary, scientific and artistic domain, whatever may be the mode or
-    form of its expression including digital form, such as a book,
-    pamphlet and other writing; a lecture, address, sermon or other work
-    of the same nature; a dramatic or dramatico-musical work; a
-    choreographic work or entertainment in dumb show; a musical
-    composition with or without words; a cinematographic work to which are
-    assimilated works expressed by a process analogous to cinematography;
-    a work of drawing, painting, architecture, sculpture, engraving or
-    lithography; a photographic work to which are assimilated works
-    expressed by a process analogous to photography; a work of applied
-    art; an illustration, map, plan, sketch or three-dimensional work
-    relative to geography, topography, architecture or science; a
-    performance; a broadcast; a phonogram; a compilation of data to the
-    extent it is protected as a copyrightable work; or a work performed by
-    a variety or circus performer to the extent it is not otherwise
-    considered a literary or artistic work.
- h. "You" means an individual or entity exercising rights under this
-    License who has not previously violated the terms of this License with
-    respect to the Work, or who has received express permission from the
-    Licensor to exercise rights under this License despite a previous
-    violation.
- i. "Publicly Perform" means to perform public recitations of the Work and
-    to communicate to the public those public recitations, by any means or
-    process, including by wire or wireless means or public digital
-    performances; to make available to the public Works in such a way that
-    members of the public may access these Works from a place and at a
-    place individually chosen by them; to perform the Work to the public
-    by any means or process and the communication to the public of the
-    performances of the Work, including by public digital performance; to
-    broadcast and rebroadcast the Work by any means including signs,
-    sounds or images.
- j. "Reproduce" means to make copies of the Work by any means including
-    without limitation by sound or visual recordings and the right of
-    fixation and reproducing fixations of the Work, including storage of a
-    protected performance or phonogram in digital form or other electronic
-    medium.
+2. Grant of Rights
+    a. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Alibaba Cloud's intellectual property or other rights owned by us embodied in the Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Materials FOR NON-COMMERCIAL PURPOSES ONLY. 
+    b. If you are commercially using the Materials, you shall request a license from us.
 
-2. Fair Dealing Rights. Nothing in this License is intended to reduce,
-limit, or restrict any uses free from copyright or rights arising from
-limitations or exceptions that are provided for in connection with the
-copyright protection under copyright law or other applicable laws.
+3. Redistribution
+You may distribute copies or make the Materials, or derivative works thereof, available as part of a product or service that contains any of them, with or without modifications, and in Source or Object form, provided that you meet the following conditions:
+    a. You shall give any other recipients of the Materials or derivative works a copy of this Agreement;
+    b. You shall cause any modified files to carry prominent notices stating that you changed the files;
+    c. You shall retain in all copies of the Materials that you distribute the following attribution notices within a "Notice" text file distributed as a part of such copies: "Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved."; and
+    d. You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such derivative works as a whole, provided your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
 
-3. License Grant. Subject to the terms and conditions of this License,
-Licensor hereby grants You a worldwide, royalty-free, non-exclusive,
-perpetual (for the duration of the applicable copyright) license to
-exercise the rights in the Work as stated below:
+4. Rules of use
+    a. The Materials may be subject to export controls or restrictions in China, the United States or other countries or regions. You shall comply with applicable laws and regulations in your use of the Materials.
+    b. If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved using Qwen” in the related product documentation.
 
- a. to Reproduce the Work, to incorporate the Work into one or more
-    Collections, and to Reproduce the Work as incorporated in the
-    Collections;
- b. to create and Reproduce Adaptations provided that any such Adaptation,
-    including any translation in any medium, takes reasonable steps to
-    clearly label, demarcate or otherwise identify that changes were made
-    to the original Work. For example, a translation could be marked "The
-    original work was translated from English to Spanish," or a
-    modification could indicate "The original work has been modified.";
- c. to Distribute and Publicly Perform the Work including as incorporated
-    in Collections; and,
- d. to Distribute and Publicly Perform Adaptations.
+5. Intellectual Property
+    a. We retain ownership of all intellectual property rights in and to the Materials and derivatives made by or for us. Conditioned upon compliance with the terms and conditions of this Agreement, with respect to any derivative works and modifications of the Materials that are made by you, you are and will be the owner of such derivative works and modifications.
+    b. No trademark license is granted to use the trade names, trademarks, service marks, or product names of us, except as required to fulfill notice requirements under this Agreement or as required for reasonable and customary use in describing and redistributing the Materials.
+    c. If you commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against us or any entity alleging that the Materials or any output therefrom, or any part of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is commenced or brought.
 
-The above rights may be exercised in all media and formats whether now
-known or hereafter devised. The above rights include the right to make
-such modifications as are technically necessary to exercise the rights in
-other media and formats. Subject to Section 8(f), all rights not expressly
-granted by Licensor are hereby reserved, including but not limited to the
-rights described in Section 4(e).
+6. Disclaimer of Warranty and Limitation of Liability
+    a. We are not obligated to support, update, provide training for, or develop any further version of the Qwen Materials or to grant any license thereto.
+    b. THE MATERIALS ARE PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTY OF ANY KIND INCLUDING WARRANTIES OF MERCHANTABILITY, NONINFRINGEMENT, OR FITNESS FOR A PARTICULAR PURPOSE. WE MAKE NO WARRANTY AND ASSUME NO RESPONSIBILITY FOR THE SAFETY OR STABILITY OF THE MATERIALS AND ANY OUTPUT THEREFROM.
+    c. IN NO EVENT SHALL WE BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE MATERIALS OR ANY OUTPUT OF IT, NO MATTER HOW IT’S CAUSED.
+    d. You will defend, indemnify and hold harmless us from and against any claim by any third party arising out of or related to your use or distribution of the Materials.
 
-4. Restrictions. The license granted in Section 3 above is expressly made
-subject to and limited by the following restrictions:
+7. Survival and Termination.
+    a. The term of this Agreement shall commence upon your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+    b. We may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you must delete and cease use of the Materials. Sections 6 and 8 shall survive the termination of this Agreement.
 
- a. You may Distribute or Publicly Perform the Work only under the terms
-    of this License. You must include a copy of, or the Uniform Resource
-    Identifier (URI) for, this License with every copy of the Work You
-    Distribute or Publicly Perform. You may not offer or impose any terms
-    on the Work that restrict the terms of this License or the ability of
-    the recipient of the Work to exercise the rights granted to that
-    recipient under the terms of the License. You may not sublicense the
-    Work. You must keep intact all notices that refer to this License and
-    to the disclaimer of warranties with every copy of the Work You
-    Distribute or Publicly Perform. When You Distribute or Publicly
-    Perform the Work, You may not impose any effective technological
-    measures on the Work that restrict the ability of a recipient of the
-    Work from You to exercise the rights granted to that recipient under
-    the terms of the License. This Section 4(a) applies to the Work as
-    incorporated in a Collection, but this does not require the Collection
-    apart from the Work itself to be made subject to the terms of this
-    License. If You create a Collection, upon notice from any Licensor You
-    must, to the extent practicable, remove from the Collection any credit
-    as required by Section 4(d), as requested. If You create an
-    Adaptation, upon notice from any Licensor You must, to the extent
-    practicable, remove from the Adaptation any credit as required by
-    Section 4(d), as requested.
- b. You may Distribute or Publicly Perform an Adaptation only under: (i)
-    the terms of this License; (ii) a later version of this License with
-    the same License Elements as this License; (iii) a Creative Commons
-    jurisdiction license (either this or a later license version) that
-    contains the same License Elements as this License (e.g.,
-    Attribution-NonCommercial-ShareAlike 3.0 US) ("Applicable License").
-    You must include a copy of, or the URI, for Applicable License with
-    every copy of each Adaptation You Distribute or Publicly Perform. You
-    may not offer or impose any terms on the Adaptation that restrict the
-    terms of the Applicable License or the ability of the recipient of the
-    Adaptation to exercise the rights granted to that recipient under the
-    terms of the Applicable License. You must keep intact all notices that
-    refer to the Applicable License and to the disclaimer of warranties
-    with every copy of the Work as included in the Adaptation You
-    Distribute or Publicly Perform. When You Distribute or Publicly
-    Perform the Adaptation, You may not impose any effective technological
-    measures on the Adaptation that restrict the ability of a recipient of
-    the Adaptation from You to exercise the rights granted to that
-    recipient under the terms of the Applicable License. This Section 4(b)
-    applies to the Adaptation as incorporated in a Collection, but this
-    does not require the Collection apart from the Adaptation itself to be
-    made subject to the terms of the Applicable License.
- c. You may not exercise any of the rights granted to You in Section 3
-    above in any manner that is primarily intended for or directed toward
-    commercial advantage or private monetary compensation. The exchange of
-    the Work for other copyrighted works by means of digital file-sharing
-    or otherwise shall not be considered to be intended for or directed
-    toward commercial advantage or private monetary compensation, provided
-    there is no payment of any monetary compensation in con-nection with
-    the exchange of copyrighted works.
- d. If You Distribute, or Publicly Perform the Work or any Adaptations or
-    Collections, You must, unless a request has been made pursuant to
-    Section 4(a), keep intact all copyright notices for the Work and
-    provide, reasonable to the medium or means You are utilizing: (i) the
-    name of the Original Author (or pseudonym, if applicable) if supplied,
-    and/or if the Original Author and/or Licensor designate another party
-    or parties (e.g., a sponsor institute, publishing entity, journal) for
-    attribution ("Attribution Parties") in Licensor's copyright notice,
-    terms of service or by other reasonable means, the name of such party
-    or parties; (ii) the title of the Work if supplied; (iii) to the
-    extent reasonably practicable, the URI, if any, that Licensor
-    specifies to be associated with the Work, unless such URI does not
-    refer to the copyright notice or licensing information for the Work;
-    and, (iv) consistent with Section 3(b), in the case of an Adaptation,
-    a credit identifying the use of the Work in the Adaptation (e.g.,
-    "French translation of the Work by Original Author," or "Screenplay
-    based on original Work by Original Author"). The credit required by
-    this Section 4(d) may be implemented in any reasonable manner;
-    provided, however, that in the case of a Adaptation or Collection, at
-    a minimum such credit will appear, if a credit for all contributing
-    authors of the Adaptation or Collection appears, then as part of these
-    credits and in a manner at least as prominent as the credits for the
-    other contributing authors. For the avoidance of doubt, You may only
-    use the credit required by this Section for the purpose of attribution
-    in the manner set out above and, by exercising Your rights under this
-    License, You may not implicitly or explicitly assert or imply any
-    connection with, sponsorship or endorsement by the Original Author,
-    Licensor and/or Attribution Parties, as appropriate, of You or Your
-    use of the Work, without the separate, express prior written
-    permission of the Original Author, Licensor and/or Attribution
-    Parties.
- e. For the avoidance of doubt:
+8. Governing Law and Jurisdiction.
+    a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+    b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
 
-     i. Non-waivable Compulsory License Schemes. In those jurisdictions in
-        which the right to collect royalties through any statutory or
-        compulsory licensing scheme cannot be waived, the Licensor
-        reserves the exclusive right to collect such royalties for any
-        exercise by You of the rights granted under this License;
-    ii. Waivable Compulsory License Schemes. In those jurisdictions in
-        which the right to collect royalties through any statutory or
-        compulsory licensing scheme can be waived, the Licensor reserves
-        the exclusive right to collect such royalties for any exercise by
-        You of the rights granted under this License if Your exercise of
-        such rights is for a purpose or use which is otherwise than
-        noncommercial as permitted under Section 4(c) and otherwise waives
-        the right to collect royalties through any statutory or compulsory
-        licensing scheme; and,
-   iii. Voluntary License Schemes. The Licensor reserves the right to
-        collect royalties, whether individually or, in the event that the
-        Licensor is a member of a collecting society that administers
-        voluntary licensing schemes, via that society, from any exercise
-        by You of the rights granted under this License that is for a
-        purpose or use which is otherwise than noncommercial as permitted
-        under Section 4(c).
- f. Except as otherwise agreed in writing by the Licensor or as may be
-    otherwise permitted by applicable law, if You Reproduce, Distribute or
-    Publicly Perform the Work either by itself or as part of any
-    Adaptations or Collections, You must not distort, mutilate, modify or
-    take other derogatory action in relation to the Work which would be
-    prejudicial to the Original Author's honor or reputation. Licensor
-    agrees that in those jurisdictions (e.g. Japan), in which any exercise
-    of the right granted in Section 3(b) of this License (the right to
-    make Adaptations) would be deemed to be a distortion, mutilation,
-    modification or other derogatory action prejudicial to the Original
-    Author's honor and reputation, the Licensor will waive or not assert,
-    as appropriate, this Section, to the fullest extent permitted by the
-    applicable national law, to enable You to reasonably exercise Your
-    right under Section 3(b) of this License (right to make Adaptations)
-    but not otherwise.
-
-5. Representations, Warranties and Disclaimer
-
-UNLESS OTHERWISE MUTUALLY AGREED TO BY THE PARTIES IN WRITING AND TO THE
-FULLEST EXTENT PERMITTED BY APPLICABLE LAW, LICENSOR OFFERS THE WORK AS-IS
-AND MAKES NO REPRESENTATIONS OR WARRANTIES OF ANY KIND CONCERNING THE
-WORK, EXPRESS, IMPLIED, STATUTORY OR OTHERWISE, INCLUDING, WITHOUT
-LIMITATION, WARRANTIES OF TITLE, MERCHANTABILITY, FITNESS FOR A PARTICULAR
-PURPOSE, NONINFRINGEMENT, OR THE ABSENCE OF LATENT OR OTHER DEFECTS,
-ACCURACY, OR THE PRESENCE OF ABSENCE OF ERRORS, WHETHER OR NOT
-DISCOVERABLE. SOME JURISDICTIONS DO NOT ALLOW THE EXCLUSION OF IMPLIED
-WARRANTIES, SO THIS EXCLUSION MAY NOT APPLY TO YOU.
-
-6. Limitation on Liability. EXCEPT TO THE EXTENT REQUIRED BY APPLICABLE
-LAW, IN NO EVENT WILL LICENSOR BE LIABLE TO YOU ON ANY LEGAL THEORY FOR
-ANY SPECIAL, INCIDENTAL, CONSEQUENTIAL, PUNITIVE OR EXEMPLARY DAMAGES
-ARISING OUT OF THIS LICENSE OR THE USE OF THE WORK, EVEN IF LICENSOR HAS
-BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-7. Termination
-
- a. This License and the rights granted hereunder will terminate
-    automatically upon any breach by You of the terms of this License.
-    Individuals or entities who have received Adaptations or Collections
-    from You under this License, however, will not have their licenses
-    terminated provided such individuals or entities remain in full
-    compliance with those licenses. Sections 1, 2, 5, 6, 7, and 8 will
-    survive any termination of this License.
- b. Subject to the above terms and conditions, the license granted here is
-    perpetual (for the duration of the applicable copyright in the Work).
-    Notwithstanding the above, Licensor reserves the right to release the
-    Work under different license terms or to stop distributing the Work at
-    any time; provided, however that any such election will not serve to
-    withdraw this License (or any other license that has been, or is
-    required to be, granted under the terms of this License), and this
-    License will continue in full force and effect unless terminated as
-    stated above.
-
-8. Miscellaneous
-
- a. Each time You Distribute or Publicly Perform the Work or a Collection,
-    the Licensor offers to the recipient a license to the Work on the same
-    terms and conditions as the license granted to You under this License.
- b. Each time You Distribute or Publicly Perform an Adaptation, Licensor
-    offers to the recipient a license to the original Work on the same
-    terms and conditions as the license granted to You under this License.
- c. If any provision of this License is invalid or unenforceable under
-    applicable law, it shall not affect the validity or enforceability of
-    the remainder of the terms of this License, and without further action
-    by the parties to this agreement, such provision shall be reformed to
-    the minimum extent necessary to make such provision valid and
-    enforceable.
- d. No term or provision of this License shall be deemed waived and no
-    breach consented to unless such waiver or consent shall be in writing
-    and signed by the party to be charged with such waiver or consent.
- e. This License constitutes the entire agreement between the parties with
-    respect to the Work licensed here. There are no understandings,
-    agreements or representations with respect to the Work not specified
-    here. Licensor shall not be bound by any additional provisions that
-    may appear in any communication from You. This License may not be
-    modified without the mutual written agreement of the Licensor and You.
- f. The rights granted under, and the subject matter referenced, in this
-    License were drafted utilizing the terminology of the Berne Convention
-    for the Protection of Literary and Artistic Works (as amended on
-    September 28, 1979), the Rome Convention of 1961, the WIPO Copyright
-    Treaty of 1996, the WIPO Performances and Phonograms Treaty of 1996
-    and the Universal Copyright Convention (as revised on July 24, 1971).
-    These rights and subject matter take effect in the relevant
-    jurisdiction in which the License terms are sought to be enforced
-    according to the corresponding provisions of the implementation of
-    those treaty provisions in the applicable national law. If the
-    standard suite of rights granted under applicable copyright law
-    includes additional rights not granted under this License, such
-    additional rights are deemed to be included in the License; this
-    License is not intended to restrict the license of any rights under
-    applicable law.
-
-
-Creative Commons Notice
-
-    Creative Commons is not a party to this License, and makes no warranty
-    whatsoever in connection with the Work. Creative Commons will not be
-    liable to You or any party on any legal theory for any damages
-    whatsoever, including without limitation any general, special,
-    incidental or consequential damages arising in connection to this
-    license. Notwithstanding the foregoing two (2) sentences, if Creative
-    Commons has expressly identified itself as the Licensor hereunder, it
-    shall have all rights and obligations of Licensor.
-
-    Except for the limited purpose of indicating to the public that the
-    Work is licensed under the CCPL, Creative Commons does not authorize
-    the use by either party of the trademark "Creative Commons" or any
-    related trademark or logo of Creative Commons without the prior
-    written consent of Creative Commons. Any permitted use will be in
-    compliance with Creative Commons' then-current trademark usage
-    guidelines, as may be published on its website or otherwise made
-    available upon request from time to time. For the avoidance of doubt,
-    this trademark restriction does not form part of this License.
-
-    Creative Commons may be contacted at https://creativecommons.org/.
-
+9. Other Terms and Conditions.
+    a. Any arrangements, understandings, or agreements regarding the Material not stated herein are separate from and independent of the terms and conditions of this Agreement. You shall request a separate license from us, if you use the Materials in ways not expressly agreed to in this Agreement. 
+    b. We shall not be bound by any additional or different terms or conditions communicated by you unless expressly agreed.
 ```
+
+## Family `nickmalhotra/projectindus`
+
+- Representative repo: https://huggingface.co/nickmalhotra/ProjectIndus (983 downloads)
+- Other repos: none
+- HF license tags in family: osl-3.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE_AGREEMENT_ PROJECT_INDUS.docx` (verbatim, truncated)
+Source: https://huggingface.co/nickmalhotra/ProjectIndus/blob/main/LICENSE_AGREEMENT_ PROJECT_INDUS.docx
+
+```text
+PK     ! �ŷ��  �   [Content_Types].xml �(�                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ��MO�@��&��f��.x0�P8�qT5��Na�~ew ��N)4FѢ�	���>��N��wk�Ĥ�+� ���J�i�^��z�,K(��;(�
+�NO�ϫ )�n�
+6CW�'9+R�8:)}��k�� 䛘?��/���a+o�s���;�\�D0�e�ua�U0��R ��S_Rz���:�5i�C:��w&T'?l�h4Q+�E�{a��/}T\y9�ԙ������RKh�+Z�^BJ4sk���
+����<�<����p�`�ip�N�xQC3�g��v��?��*�pe ߠ��"5t!�!�*,a�ԙ�'x�H�=:�]܍�*Nu�%�*�@(���'����C'�5x�|�]lЭH+	���'���I��1��������z7��>���Z�
+�_��q��#���6F   �� PK     ! �U~�   �   _rels/.rels �(�                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ��MK1���!̽;�*"��^D�Md�C2��������(�.Ե�3y��3C֛��+�4xW��(A������yX܂JB���Wp����b��#InJ����*�E�b�=[J���M�%���a �B�,o0�f@=a��� n�����o�A��;�N�<��v��"��e�Ө�b�R���1�REF7Z�n���hYȐjy��#1'�<犦��7�����9m�.�����3󭄓�Y�  �� PK     ! ��4��0  ��    word/document.xml�}ks�ʖ��[u�C�k�=I�l��@ʙ�)�#ь-�H�ޓ��,&t Y����q��?�ɬ���N���]�c��Y�޽��o_gy�a��o'�Y�P�	Ʈ�����:m��(����>��dE�������_�Ɓ��Q?&0�}XΝ�N�q<�p~9S:�����AL�3'�������e��Ŧ�d�����Q��m���N�霯�f���	�sgj�1���Cx�$���y��D�&�/��SIϞJ9�U=�H~�D��G3�^6ӎ�S^6��x&�e3I�gj�l�G�4{�����ps�3;�?���~Y�Oa��w���+�����خ��+���3̤�gP�g��z�8�%��d���O����?���'�W���9�{Q�>���H��yH=�c�GSw�����7��$E x�y��\(Ij�X���a3a��'{7��ʋg�%v�X?Qf	�w�+�o^�"�d�+�d>��	����d�sgC�8�[���y���<��BI�����8O�5������c{jGkD����ZO��e`4��>B���f6��f�mX���g̕T�ȣ�[�pjρSΜ�{?�;V�A �	���_�Wv�� �9� ��.������vh� )eC5,I�O�U�I1^U������ƃ�N�MIm�4q}�&�qѠ{��x�#�Z�J���%Q�v��f~��r�����NJÓs���q��qaG�е=�p��Q�o'J�`����~�'���_���Wz��C|q�����$�ǁi�Wf��c>(�"\OK�;��+Z$��hn;�Z�F4|�'ĺ������������\]�en���xՒ�nK�4�x�H�N�P�^�����;�*�ƫ����w�'W�g"
+�Z.�3�ЖLQS�;#���1���X� �ڥw&?��Lr)�3��ʠ�$i܄�Q'&=��HA[��49^wIW���]J����[�d@=j��2�~ W��VE"�G��B*��Ei
+$��*�n�BUY��E�����Zi
+�缓_�P�w�`�|?�Վ��[!*� v����q�H�YD�
++@^m{�Հf[^E�)%������}H)�>�JK���}�@C���EX�- T�� *�Ӛ ��� �-�u0��J���1qa�+P�� �&�p�����?>�?���=��6P�%c$�1�2�(���c���H����$� �\$f,G8�?v�7�,样�8|�������au\ϣu�9C����J�)����ǡM�E�B�~#>���EV�Y0v'+��DL;�+0Q�t�i���<t�Y?�A|���x{F�@B|:v�������W^�V���`���d�*"8�5�Z��̨�<0���7o8s������)p��7��v0I�f���<���Yքݻ�^,6�S:*�bb�̇��2�ҥ�7���О'��������{�qzMH��~���v^*ôz�ިw���UM-U�}��(k]�����o"��������������q�c�@����>�>ޡx��$;���v#(��JG�%���ͪ�*��4����>�~8񶶉�;ON�ovj~,~��q»�9u܉��#��������iD���c�RR}��т|�:dA^���C�n����*�x���G����V�S�D��M��?�)?z��yu�����uC@��`�-���PI;r�Cr�ĿIO��,b RWhf6�j+��o�@���o�,XgՋ:�%+�����:�{������8�p�����r��}G��7�OH�6��]�IO7ڸ�`��8g�,�D��=t>B��C3Z ���+��:BW��-:=r�򜮩�d�0���eUh�r��6,r|�����#�{6���JL#���$X�c��9ad�i��h���AL&�n���"��������f��$mo�cHб�-0��|�t7�S/�
+�u�����I'��F�v<j㼰N`?��5��\���{���&ڼӁ�2�������ϧûw�o&^�t�p��<Ɛ��2���d�,;�?��2��%:�(K-I��m�]�H�E�(OG��o�	B����'���T�qG��:�+JO�NR�w�����%B���.��pU�����<��'�}�6T~�U���_g���(�`�4DU9����8���u�a�� I�A�.$B�=�� }���0r���$������4y�+t�R��GM~���M�2���v!���g�P�qAN�4���)�ҝ���O��˪,lm��4%�%o��ɂ_�4[zװ��GuK�D}#;9��N��r ��ͶfB�+(b�u����Mrm��8�����h���(��z`�^Z�|h�Bq���7���=�m�:�T-Ah�e\omI�(��L~��9jGn�um���eZr�ʳ�g���=YE?��HoRb�&���Y]�q{����� 6����n��/|��AL��$^��- ����8�ث���`QfQ�?�jI�춐X�ϼu��S�����@d��x��W�ø�*�P��1V��N'��q�
+~�y��EC
+�>^8��F�$�.�u�Y�z{V�i�=7� �=���K+�N�Kafa��M�HIR�KSYf]�C��5�|���'׷0����:�0h�hu��j�T��&�7���b�ܽ�c���ǰ���i�����!������v1���xh>?s�F��GG�=��d���en���!Ӛ�0^�K{��9&���T�i�����[k�qP���'��to"���T�� �Eޮg��x��bS-�n����O�izL$K\Q�)o�����|��v̖���Ѳ�4CL�'Dz<zmc���5��7G[�R��e�7���eV��4@��F���>�'���u(Nm%�%� 	�+�Hf�SY�`��=��튮4��=�U�CT��ѵ���.��gQ���49�x}-��T1�F(uUw9�C��nh)��k3�3�jYbǐ��Tz&��R���%>/X��c�tL�y�7����,o�=���5[��Z��ί�c�_$uc�&Hy����z0@�S����w�0�8�H)�����C�|\�s����Ռ|� ƀp���t��\���iU!��	8 �!`F��#��o0�������__:�,�1���s�,ܳ�x@�iH�7�=����d�Or�$���1������fn�����;#�`����*���"�Ť`w)�Ύ}a(^_��ԅ/�)��R������>s��ӋBf*��8��~���Ɵ`�!�C7%�e�1e��K�E��S�⠘���b�k�3�O������G5�.����VzhWͪΧ����|�eNDM�Z"ÿ�����Wp��=�k�bWAoI6NX�4A�7���(�b\�z�����n�ȯ����a�����*IqZ��fLL�j�2��jF tҔg@E����"��]_�m�V_4��Ot� :>U"��Ŝ*eto&�����J�Qm���ǜ����y��f �=������]����4
+���.ZcQ}�
+���Ƣ�TA�V�i/)��T4ׁ�<*4mG�{�-�2E���^aG�e�@{���������ɟ�����K,��Ύ@F������-�q�v�;�FQچP*��H*�3����7��)��$��V��
+̽e��$�s(��TLf�,"J� ���t�f�D�������Zu�A�<f'6�?_�,k���v���=ZػV$*j����<Z����;�!��.;,%�:#�a�X~h���;�f��X�y���<��gU�h�rx�r^ep���o�`D�>v�O�[�MK��y��"W�~F���m7�<�(���6I|�������\�k���b�S�ȦK챺c갖$d9�,����g��J�zbw�_bZbK�V�'2Ъ�Օf����d3S՛���Q�=+��T��]d��/�X��L�����Ƙ�3^�����Y�'"���U���!���gF�<�\�eA-cP�0�Ρ,Qw������Xt���}@22�`��q�<Sx��o.���Y�����\�o�_���L 
+s��Y?c	n+<c����c�dB}���2��U�ӳ�7��e��
+[A?e��u�R��1���ҵ:�V�R��zGʗX�-���{�Ï^��k�P�gui�Xjh����\�Sh���L�$��w��hi	��V.3P�/bՕ�KVժ�1�H1�"
+<^q;1F=���ĉ����hua�iWC�q�;p�5A�c����8/3;`�bG��mjF�݂�K-E�JOI/MS:��Ǥ3�8?�mH/L��``��dU��f;_����u�^?�R�5��Uyf��"�E��Ve�p�9K�,Z�/�_��w�(@7��$i�Ԓh]0�Qx��脷�*USG�-�m����U���evEy˄���Ҧ�S�h��j��lu�gA�h�[3+(��+U�	ե���aĻb$%�0qn�?vcX&UAaP�bD{��y�8���t�E�|�$��O�"Wf:�\�դ�j��흖�A�&�8�R�f�´�՟z�Xm�"v�UI��Yn�;Ռ��s_-S ������P��
+���[��>AI��Z[�C��룢�j����ѫb4�ΞfP��Қ˃��^�`����@�eE��W�M�^p��D����k������Q��`j����>���N�7��iH�H6e��@�����^ExD�P,'D��~�{Ŷ����f�&�{���XT|Y|&o�}W\;�ޥ����<�v
+�"k�j=
+�?*l�6��1�J#M�*�N��*�$��@�}����R>���)�U��D��K��R�hIE���:�|��T�5�5H&��3��qu�)v5�p�%۬=�v��j/X������1�3�g��B��>�K�-����y��
+H}z���Џh���~^삢K������o%�3׳�弹Ww>5�xmd$ؒjG��C�[��a8@�s�/~����>����2'u b�GCđ�9!E�(׍��Z���r��ST�.����:��)�j�[��I�,�u990�:�R����`�
+��<1�	�y�	,�^�x<Ԩ-p���BuaB��x|ν�{x�֩��d^@��yMKoK
+��٥��|�C�ϖiȪ�q�Y�+7�f�VF�����녲�y_�Q��@����M�贩�T\���X^��c`G�^-���� ��'��U��k�v}!�ᵶ�̘5�`A���9��rP��ܘ���?p  V�aVG-�\s ��)ҍ��Y7u�P��E��E���b�d�c��u���FG�[E�I:5!��ȫ1G�I����X+S�Ւ���p{�h������3����[�J�l���fu6.J�M؍|3�g�	��G;�Ք��2�C�3{���w1�?�=`��`�NV,2X��/x_&C��2�/��Y�/ٶp���i��Բ~T�(�+�Ȉ�.�bQ;^�IV� ��zT!+����?e����p1�3Ix|�0���^=��-&9��!Ǻ_9��{Ѫ2����L�U;j�y?��㌕���*X�u���v��ج����+�?QW%�iŐԭpŰ4�-`��Q���*���2�E�5�١ޣB�yL�ڶ�k�Z^q��E�Ό�oۉ���*���9.[n�M�I:�&���s]���l�)u����}A���U���J�B/RWh>�tI~�ۍ�Q�mKn�4��ahGUT�����ճ��JrN���Ze~�ލl��T��3���a��_x6�lC���ΐ�۰Px�ùL�TI������q������3s��i��W�E����V{���V\+�R궭vG����X]��A���Z0HKn˺�%A�h�e-�t���U������W��w�_=���~�~C{��{��e�rUC�ۂ�S�24�l+��9���oC@�s>���!~�̵*J�F�Z<���1Eb�2+^��(>ٕ��%T��<(�<��M\��N�1۵��� t�a�hR>��T� ������h�����R�ݵ_\�r=4֚����.vpƌ�����{���;<|9o	���e�P[�~��S"�xX�K���0_u����V���އ`�՘�V�T�w��S��Ca�cT����ty�޻��R������㱛䅲�l.���U�t�bw���G���T��t���̞譖*�y[�!w���*8�^������9�*��o��?�i����2�-kBGS�e��S�=�������M�4]�OC�Y�=+�]Ò7��1 |����6����oi����?����c�����6��?���̨�cq��]Zݑz����w���-݈�_�q�Mn��8y/2�Dgv�u�Kڟ��3c�1^nh����"fI��;c�i4�L�'F��6�5Py�<�1�6�����i�l$y�p	D���6�ǙG53��<�������^v
+��ӎ�K�W������$��x=��-�6����v���'����7h�X�h,�1J�uϧ/�A�NW��)�Px$���Gc�<)}����@���7�&8�6��%"�Дד��2��^LW`��;ϽO*%����~h�<Zl�ww��ؔ+��
+ ��d��e��ſ��4���ogx��;�=��� =�t�­	K<�j ߽�9�&�����_�^�ĺ��YGI7*���M4t�+��}�Q�	]��m1�/�/ݎd�@������"�9�G+U��$���j}��v�L5�5���y���� #L�b΂�+,����������u����QA�	r5���N��]�&��b�������G��%֌�@f�10i�R�����?IY4L{��t>嘅�g�6/_�%@��F�U�^��%`�H.�	�z�"�o�U��x��z`��E1fn����z�|��ҹ���"�
+��`ݵ�0#ކ�߱�Ѩ|% ���dQ��>]ĶZ�Wܣw	�2M�i��D�O0��QT0�i@Ί�~U��������n�6�V�P+�}����1c�<'�M#ml��28k�dA6X�F�΁��֑~�k6�r
+�v��vC�آ��zf	�&Si����9�8`	|ٮהSp$M2��2E�DK�=��Ōt��
+N���}+ORP��|D��7;�=��v��2C^{�_]�y���7�/�ޕ9 ��C���s	Q���1X���k]Mb�]������Ç=��c�o���pH��n{� ��D�����Z��$��ťb��5�d��p3��wS�^߸�8���0/k�"Q����K��鍆uѤ���9�i�C���������v�����KX+ ����WD�����{݇Q�D����t�ao� �F�`�����!2_��? ����l��ϛr���]0�V��_�����,����H���6G~�QotisK����JXh�~;������z|��?����Ӽ2��A��i�6�Vo��}��w��h�QO�����vps=4�KHk����6�1�Q�C��M��0�Kvc@F�0��P����*��3��������Ҽ��tws��P&��&�U��_�BD����vd�̓���=��<�Rh��{c��nH�/Le�/@����A�{;J�^Z���+h�����KeYMȈlɲ����d���µ�4c0�D�r�b�3�$���͐���R�O�!� ��ͳ�g��6T�0�x8�צbj]sSK��%��Uz��7l84��1˽���M'w�qWL���d.X�6����b6�MAw�]�ah��7�Ĳ��įX_Np��	�r�/YLɷ���_�A�7��'J��,�:(C
+�� 5�&FfPg�$`��0�	 f�����E@�<�;w�I��U3b�������rb�@B@�F}I7�aP̥�\H���>$�1,k5duu��;�=e�uA�u�;�&����-,��E���¡V�}�u&�e?x��
+A,0� ���� �h��5R*�Vo�n���U�;r��Ndi���F�$��N���RQ��=
+=�bT�J�����R�b���
+h�e�Q!��URg�Ȝ,]�R���c�Ie��X�����F"���ȨK�㈂,���,+Y͖��n>�����c��߲ǐumM�2x��zl�d�|6��8`I�)u�w&�녥�'��'��߳2v��F��x���������@I"�of�hG�T��(�C�~����xWWTV��08� ݷ���º�$��}��!����!wᣓ��,�:XHb���e������1J^�h&_�����G��4��K���mR�v�>-X�����R6�NSf1���d��R�,3a�w²#|1�!�/Jވ���jŌ�1�4�h�A"�AٴGz�$E�t���M)>���q0'��y������U~:�!S�@�a�ԕMKފ�T��$��M����ch�z-n�&��/{IHR��d]���*̊*5���v�d����^��������?z��dd�ȕ���7���fY�U�����v.	R�@�">f5�8�o��0�h��-SchW�G�6q�Ɇ��3�5����{�e�������[^c�m��#������ͥ6ࡅ7��ި��I����c���z8��4�(8�1$E<�𕲐����!Bҷ�,Y���q`�8���2"�-�*Z�5�ѧ�C�M$#� �i�:d�z"n�?>�,?0��@C>?���}��e�����q�c,~6p���7�ȇH�"��;�mp�`��S=�^ނ6������45���b}�l�_�2䖕/#`j�il�R���=E/��1U�=ڡ�%�� ���*�Z!H� �a�����O �صGqߜ<q,�í$E$��`Y��.KGa(Z(�۪ޭ�&&K&��P�p��y�B�����ɘ۽�=�(�
+��R�t��ب3�4�=X\ꔧ���������� ��}����57��o�-�?   ���\Ys�8�+(��l�+�}�6���ڎ�Ifja��P�
+�x�v��A�R��V�������� N�2?K�w'���������5�G<���čP�)>�:��g�7�݉���mƉ�i�BVЊV)狑�}������I�u��US��w'S�*&f����:N��/Q����5�����}�d�[gS*�E��Dwc#���D�J�Ub�aBw`i3-��c�f-�:3]�lH�\>l~�EF�[������s
+�3��;�+帙�qlo���0>���		�*"K�M
+>�?�he9L�*�0�H��I�ly��8�ؐ�.t%E�/�g-�EF�e���,�+:�
+��9|/yΩ����䬪�P�Հ�(/*Ih����*V��u�
+�+�:�~�2-+	E�H�:�ňF���w9#T�R��2�H��MYKRI)�uN%��iqO&��+�c���0ѴX{|�큫@��M��=��%��7#�{���T�i�7���RI.����9��X~(���~�(��Jy_�� �[(讖xG@���^�/Q��BE�9X��V��V�}ڷQ�{n�4j�t��T��C`�yN�2�|4��в����Q��ɷ�z�a,/@Ƭy����\w��#���9�(\��SK�e�o~�Aރ�Z���W��qں�E=iZ�|�/�i˺�lQ���_v�!6����$��\@w������%�3�̻ivE�F^<����c'����vk^s��²n�P�	S�~^��mJ��-?ٰd���-A�6���'�~�n�ݻ$#RЌM���9��}�0��3�ߓ;����1S��y�2���ؽ�.�BE��p]�ܛ�3*x	,��dy�5ͱŔ	y�0h�QY4�fy��!�R��zO�Ru�.g�U��������J6ß\�1��&����pB�B6����x�S�*45�6Þ�k�u��[�p��U���҂f�j��H]G�BӰ�ά�h��Lb��>Z��,{N+yˊ�	����_TK0<��	�c�?.�U�v�;��Q��\O��vh�J����_��_��@M�����S����_����P��>�U*g�v�U�Z��45��z0\�?v��.*�n����9�(ɋ��mc�!
+����@�	/�2R]ۅVqY��
+>Dt�;���%6E���2��q0��o�'��b$�8U]�1&�SF+eu� e�R�3�K���E�Ǭ�ws�e�᣶Z�����,�R���ʥ،�U�o~\)T=�딋�M)=��i��PC-R]��w9��� eLg�����5::}�WOV3C}�����*�=�j(�Zf�RtH3TD�a�Bh��z��Ȫ$U-fIu>����h��V�~XC�iSժ~pҴ�r0�i���vva�!π^�	��j�sج������9�;-_a�9�w��6ڝWiN���j����@]yv/dؖ;�{q;7&���Wr{}q�;��V����n/>�ю��E���(�5Aێ��q�t�iNy;��NW�n�����jtt�J��Bhv���E9�%n������Pڢ���ɍ&�4��h�<8�npcQ~[�բ,PM�d�RP���?[���Q9c�d�LZ�T1�$��Z�}��{����-b�sf<m�u�$�	����e��su�sg���`#*2�Fhr@�-1US�����v'�~>|V��2(�� �ӲRA��g �Y:3T��]S��@&�h�=���F�$��<.���&�_&4[g	�d`��3���v��
+T��f y`Yu~(-'S��`��`9|�|�1ՔW�
+�0�ZM1�l��G3D��՗V�m��6���8%7�2�����Tѧc�\�n���ls� ��F�7�.vA�X�h�%|N��s��5x�B� ��|̔F�*ǭ��)���U��T��`]�mp��]�>Zv��?�#��w��	�C��嚥�,�՗e�e�Y���ِ�Jޖst�H��ķUeT���X�_�&E�G�^��ռ-��u�T�9�'���j���/v�7#/�;���4�v��N��k������6���J[���,��}�:ۆ]?��Ž\��kn���3�O��͕�F�?.e��g���׾D=�*�[6jC�n�.�hM�?����K[!d7i;~EI�{4����0������_�������h=͡�i�F���Q��'ϿЭ�,H|4-��=I�[ @7��{�{�����oF=m`/t���?������\��3���_7l?p��׏�Y�5���أ R��e�z�� �ȳ�0~n��
+�<�8U��W�����(������;|9�Nq[�ӗ3Zl�[]�ۿ��p`G=غ���=�h8vCHP��ч�i���I��Ѻg:nh��U*kԕ4ߋb��A���5�[�f걿ڴ:"|�?�bD����>?�����]oU�2�l��£��{����R�[Vߏ5C�0F��ݨ��JzѐkY^�X���K�:%5���T�i0u��P�������˫t�W�0�羌Ў�A�h�Q�O��e�C���[C\Ӵ~�>��o�����f��F�j�m�����R��Y�˲�z	����}�F��:�>N!�w��f<���!sg�l�=0՚ݻM֍�z���鮈?�u[p�&��Y�3�P��#[O�X�������-ԣ�D_�^�������2��H��u����7�hۛ�1�A���K�Ν�����i��Q�1���u�J���l��M������ ՟�UL��C<�тf�����-�b_yZ��?��`V���ytX��}�浚�;j��fs�R|9�~�HS=X�/�,7r�P7z�2mݷ��&ۓ�]`���Bx\}n �����i��{�������nw�ݻ�4�����23�0p���u>�Y��Zfm�k[f��((��x0��K�gs�������n �+g۶��I�ϭȵzǤLm�����9��I"~�pFh�4�{ ��s���s���G~�9?�d����f⣹^Ӈ�1�� ź�$���_Ëє�I`���1=}�Ol�	z�檫@;ͺm�6�}LG�-�����0׊�-R�D֧���m��l�����6�p��EfX�T�tT�6ұǘь�[6�F��]�f:'D�q`��ȼf��R���o:LG�K������3�߶g��`:��H�,��q�2����֭,'����j�I����~�"q�:��:���FH���Sl���2ŋo86/��)Pi:��킳��]�ݫХƋ���  �� PK     ! -���J  N   word/_rels/document.xml.rels �(�                                                                                                                                                                                                                                                                 ��KO�0��&�ҽF��1��b���iKڋʿ�f�0�N]�CzΗӛ��~�.�c[��@�lU�������*E�$l˶����:�t�6morQ6ab�ȹ-��E_*m�@M�{Q|��*���,=Xz��ʄ�]I�����uU�<�b���Lo@�`�Q��<�s����}�[;*pΟfW���xP�Ҹ8(.��O5�mבa�\�O�b���;��axTy� �K��ISi���e���x��,	��$:������+ �*,�X��6"�w�0y�hd�\7^_�?]��\>��<o?��?   �� PK     ! �����  �     word/footnotes.xmlԖ�n�0��'����JP�Jk֩wպ=�kL���MH�~6Ǭd�W�E���?�g��?��9`�g׿�\3�S������E�:JC�3�qOX��ۯ_�$�\3��r���h��Z� �rL���I�x�o��gAT\� �|���#��9��Tn�C�i�T��([�
+�J��ÿ�5�Ǡ`�x�c��jT�U#�j�X5"��H��摂1�vi9&��H�r���3��qI�6�r(�o�X�������azQ����Ͱ�h��L�&��S\,ӎ�7n)Y��/z}kz�跗^ӎ5ǭ>�B�NWN�]��㨤��:j@��đ3��O:�f�r�( Zt�*�Ol���]��8��6w�h,���{�i���>����
+������OF��/������2��:N��!C`��3�1g ��4��tqVj�C��%��
+{܉��H�?�?$/�@#��=#��_'W�چ:or�9c^r(̤�(y�3.�ka,2��
+w��S(�R��c-��v�q�g�UN��0��Ps��-Ѕ_oFy�ص'#�]�Q���Zj^Z���?�j��ҟ���e���p�B�W��(���9�Yڋw�&�ilƺg
+b���������`{z�����,�fC���1�3MXY�^��Ż���=���a���G!:{P�?   �� PK     ! �d�*�  �     word/endnotes.xmlԖ�r�0��;�w`t��񁉝i⦓�N�>�"d�	:�$����8���`rU_Xi?�~�.��Y���T�5n|��EB�~~�z�,���	�'kp"�m�~�-b�.ўEp�Aj��!�8%�F�Z���ݎb���_�I%0�ڮ���iP��q-Q���8�8Eʐc���Dp�}P8dw}��j���z��(���G�Ƒ.ln>��I�q�i��G��'������P����!��ˉKd�+ͨ9Y�?o0��Y�����Մd"!�4i(br��������ʿ��$��]n��d�4�j�v��V��nJՠ"��Qp�R�v6�f�r�H�˚y��ڿZ۶:�8$���XVE�11���C�CB�{�&f3�[x�4g��O{�9&_cY3 ��q���j8թ8������tb��*J��
+�/2(E�MtG$���;�H�?W?��eG���=u-�p'W��:/r��`^R$m�d8~�s��kf#������p�6Qܥ�%�����s=l��*���IZ�&)d����s�����n����|���Ai��,㬋��\�^�������iKv(�L�3��p=T�T�%�v�v�b���2��g��sr# ���ֽb4{��T5����I	,��</_/�U�/�2�o����?D�������   �� PK     ! �X���  �
+     word/header1.xml���R�0��;�w��d;	�h��S�Y�5X���8y��|LkJsc�+�߮Wڵ�o�"v�X��E�!
+��*�r�@�^�f(��Ȕ�J�:0�n�_�\I�� ��&���9��-͘ �\pj�UkwN��j���B��a�w�(ʬW+"wĢG��h�!�=�ӌ��#:r��x��#@��q�GMNFM������z��q�w>n:��IW�H�>i6���N����f&�����l� �m�� ���<�� �p�`�o#"UK��d�*e�$m(j��F&�����ГJ_����܂�9f{�[�h͐�U�;E��IWf�C���mwci0�5��G	؉�y����R�Wk����	�^;�W�L�����bH�l"��;ǣRs��h`�i q0�l�Ϣa�j�]u{XV�Z��]b��=��`� 6uiv%n򊽖8��ntOd�u���(Gz�B�f�Vw4�9�c�.9�U�q�����R��q#�!�9D����W�(~(oپ���|�AK8Pi�]$���qr;������¿ȕև�l���SY���-��@a8����Ckz2��ؚlsw4S�|2���9����� �gL�/��k+n��]������O�&ҥ���Z�0�?H�%�����*U岼��s�  �� PK     ! ��]ߑ  !     word/footer1.xml��Ko�8���;:�$��G�v���Э�����m�I��_�~�zYY9���&���4��k83�?9��ґCǻv��a$�C����j� m�I,:G��/�|�+�X�:t6�$ƚn'��GTI-W�J��jQ��R��w=7%JR�5���#��q�Ќ*�c�b�!ʰÉ�]��[<��� xC߫�:��ت����@��F�#�y�~;�_'ݴ#u�A;R-�x=�e��\Iŉ��ZcNԯmr���hő9���_-�UI���b��2dq',(r�l�r����J2��RZ���[pw�������I�2�[΄I���!�R�M��݁����Mٽ������װ�^jm�lN�&���q��u��6�M�(-�Hx�P�!�O�[��\�a�) ~Ч��Ǣ`r��궜�aY�lW,':�k��-�С	7Q�"���C6D��n��2Q�w�%�½���D��F{8�Ľ=�\���Z��mb�oH����a-�"�Ay �p����b/��u����g*�旅��|�#�x�|�s���z��BI�����Y�ݓ8f�X-Ț���|	�;��N#9�+d�?=����-����+b`0a6V�e.����h�~�UD ��`3�:����^�\()W����9*�0� :��%�n�E�F�i����N�
+�h��z��|�[op����v����[.-ԙ�)[�ml*wR����9Ƭ��\J�T�
+?i�JAe����Tb��Wg��g���8�r�tL s�l]>�]�DB�{i+2�	� #QL3�c�-��3������������������վ6�l���;WC���|;��Cq��aa"<E�&wQ�e�g�z�����t0�=/����RoU�E����   �� PK     ! ��g��  �      word/theme/theme1.xml�YK�G�����z��a�5�H�k�6޵���Rk���i��ڵ0�`�r	��C��B1��c�I���I3-�ď]�	��U?�������4s����:G��[=Wq��ؘ$aǽ}0,�\GH��e	�,܋;�v�����8�:n$��|�,F0��96�	�M���.�c��AoL˵J�Q�I\'A1��1��v�Jwg�|@�_"�Q��TcCBc�Ӫ�P�!�qa�1;>����P$$Lt܊�s�;�k!*dsrC���[
+��5-��õ���^��֯Tn��Ac�X�� 4�NS.��f-��(mZt���z����׷�]_}��Mo?�s���o��^��7�kP�llᛕn�kx�(I�[�ߨ�ݮ!F/[�m�6kKx�*�+�OdQ����C h�"IG.fx�F�%��8�$� �f(a�+�ʰR������(:�QN:��!��#Nf��^�n��ŋ����|���Ǐ_>�u����e��y�7?}���/����͓o�x�ǿ�����_�A�g��?{�������rt����:>vn�6hY ���8��Kt�P�)z #}}�(��zش����4�gޏ�\�Z�=�h�q랮���V�'�}q>��n!td[;���`>��'6�A��7)��8��Qsl��E�.!�]�Ȉ3�&ҹK�"V��C#�2��$�,l�߆m��8=Fm����D��@ԦSÌ��\����4��E2���_�ap!��!����6�|aнi���=��M$�djC�"���>��gV�$���+b
+!���LZI0�>�%��C���ې���f��v$03��N�)���H�]N��ћ�Fh�bL�1c�ܾbó�a�����el��Udƪ�'X@����c�0Bv�����b#�,P#^�����\u�5^�hj�R�ա���!bc�ZoF�+��x]p��r�@���������ζ9@�X �U�-݂���LD'-6��M�C����Q��$yk�Q�����
+��O-�өw���T:E�d��)�mV5�c��5}4Onb�G,г�欦���4E����9�d�*��G�d��E?Z=��Z�§>B�\P�+t�#�쏇0�;Zh��iAs���9�m�3���~�f�LU����P83&�p��V�j���=6NG���sM@2��k5e�LG���Z���A늀�}��Lu��j�-$��N�E�¢����_K���� �H��RFn�c�T~��S�t�1�m�,�k+���i�D.�L�0����>e_�3���)�i4[��*�l���=��\�5#4����x���T��I�ɥ�?$�̸�}$������Db�PC���@��[��T{�Dɵ+����W��x2�#Y0�ua.Ub�=!Xu�H�G�c���-��Ue�1rm�1��ά����G�xߒQDgZ�(�d��u{M'��tsWf���P9�ķ�ۅ�D.i\ �ִ珏w��Xey�`����\�^庢[��B�Z��AM1�P�FMj�X�[�f�qڷ�fԪbUW��֋mvx"���J��¯���+�4��Uv�/�9'�A��zA�J��?(yu�Rj��z�������V���C0��⪟�=��t�|o�Ƿ��ǫR�܈�e������w��<hԆ�z��(���a���Z�v���������>t�#����kZ�F5J^���ڥ�W�u�f�5�������W�ռv�  �� PK     ! ލk}�  �     word/settings.xml�YYo�~/p�����1I��dL��ڙbr[�)�LKt,DJ��-����'��"�b^b�|<��%��R��{m���WK��,��L^ԷW��oҕ�\���sU�Z_-Ϻ]���??�?mZ�u0�]����T����u�f�n���T��4�pol�:����Jٻc��Lը��eѝ׌��Ę���֛IĪ*2kZ��z����LO?3�}�ޑ%6ٱ�u7h\[]��nE��Ҫo��ar�O����yމ�W,�dl����z�ƚL�-�*g����%�A�;�=-q��ǖ��	`_	����6�$c�������9�űT~�1��y��$��~]���S�>dQ/Q��(� �\]|Ԗ�ɚ�\쬲cMN)Se�O���jW�9�:��b���N����2�{?,?@��Әjq�4�fP(�`Y�{ ��췝�@ĦmtY'+���ͭU�2��z��ew�v��40�^��\6��ʪ��vۨ�E��)�y����"�;�b�8�v{P��G���f���IS����/`�΋�`S䕂�eD:ט��foLW�N�j�}����y���W��W��<��b�0���2ڎ�XjUAD�4�k��> G[�>�z���TL�@�hl��>��ݹ�)�h[���:���vHZ����u�����s�S��#d�wR6$\Z�ua����J�)+�{mAA%u�XXs��Q�������?`2����.4]g���� ��w��s���pJɇ
+��A�<L%Q�C�-��B��E��D)� @�	7B��8	��RE"�%.-f�D���C�Tf�I]�H�Į�"�t#�4uB'�&]/EW��=�6Q�{�E�	\O�b�z�%LƸ���� ԝ����Cy��q�y��I=��+D�P�cĝ��� F�vBJ4�#R�F�sĨG�KQ��>^?��	AW*\�Bt=§��zb�I4
+"�@�+	�����|���Y%��Ĩ)h�+���)$�pi�t�:�!�)Z�2&��v
+���_@$����T��k�	"Е���q��8�2'A��hJQ�ݐCu�H,	���čS<�z<����x��j��򀡑�|�'(�S��F�Q_��>�@����h-���������GP$v${2D-�1�'pH���F=��WqDxI�"��H�!�G��&�1�ك">��Ї�B�C�q��K�
+c�$hՇ	p���xͅ�����(��3Rą���$~
+�<�K�N_>�E)�P$�ˠ��\4
+qH%C�'MPi	u`��ApG��@<CNR|�� �K 4�I �ZI��͐$��B㓤�1��IᰌWpJ\�~K)�j[
+g�� �< �w I�w�gH m�?ĭ�e���4)��!��T��ݯ�g���B��F�HU;[��u�2��g��]X�3��{c�cd{���j5m��2����6y�6����Z�ۋ�i�E����� ����'k�͈��jƋ�<"5qu���fz{�mg�Z��#�X����O��6\���g5\ ���^�����v�_��j�񎹻�W˲�=t��v�+{7|�nل�c#6|��_̞�i��93͹��L���i�B�3M��ùѶ,�;���Þ�7eiN:�x��"�N����=j�]��9vO��X?�y*�q�!TO��fK� ����s�����/����FY�;c�0�7��>A%�h�;AS>�*����� ���އ����ͬbd�Kġ��CV~�$+�zb��$�O�7�
+I���t�Ň�  �� PK     ! ��� �   !   ( customXml/item1.xml �$ (�                                  ��A�0E�Bz �.X���VM��rS� M�Ҏoo��	\N����S�V�;�h	���E�8hG�@���+E�` f��X�����J�hf�:� ��H�kNc�$��5�'s�,�EQ������2?�G���aP�p��kw�]y>�S��[pBg�5�x�G��X�]�/(E[�_��	  �� PK     ! �;�Q�   U   ( customXml/itemProps1.xml �$ (�                                  ��MK�0���!�=���m�4]�_�WQ�M�6�$%IE��)�֣��a�y����g�.�W�0x�%���Wfd���a
+�nz>[#���������`���Ql�X/���������Ïi��3����h�TOu~��߀���3���r$ċIj�wv�&�4�H�0(!+V-M i��X�^���-�����-n�V��k������2})�G���+�   �� PK     ! ��Rǖ  �5     word/numbering.xml�Zmo�6�>i�!�c��q��m�ZZ�NwӴu?�$��I�h��l�B J\T��/���O��s�`���;G�� ����V�H��~-�����n��(�p��0���������?��m;��tN�8�Q:�&��x�e�D�RoE(Noi�8�٭S-^,�hۘ�ԁ.�%,�H�r�)�68p�{74��-, ��0����15Ws�@P���&���҄W �Ľj �jHG&g�!�&���d4�5�F8�f��	��q3�3~˖��m��p�g�<��c�V	���M�#>�B�����h���K��n�fѤS��O��ťA�n��s5�iV�e]�ˇ?�ޚ�(��i����8JWARU��ƍ�d�F���e�m:�ک���/�������0���VS@T#��Pf�	��{�5{䂎ŧ� �#7��)04o��'�V%N�*'�:��Cg� R?�W�P`ɫ&���pZ�@$��2+���Q��\"���u�C>���+�[�Nz`	������{�^)�7yYF1��{��c�#|$W@|�@����v��#Qc��\V�y�1�e��v��c��3�6a�k2&s���{d��.%J�s&�6D6�h6ք���,�A6$|�HH�g�1g�������h�=̩z��p#��NM�$代�?��g�Y� },��|�3Z5��(.Ʊ^��Q�~�U�o^��E�7'2�"g���}�3�GI��D���:� F��V~���R
+^�*{謸��(KE� ʄ�̙�����T^ו\.XD�9��ӑ��|۔-|��{ކ�ݨ�-a?H��8��tX1t�Oin!�8	�A��gH�+�8:΁q�,W�Hp�V�y�Puo!�8$A�)�КT�Q m�� i���R�<	�m$Hso�/K�,��@k}��}:���5�`�#
+��Z��w�_�
+�Y6Y�� Jso�/K�,�`�EQ��I8�
+ZM�	�VA(DoAh��|��|z��Ѐ�V�UK�'�>C�v��"��}��d5q�����VmJN�̨OiPz��~L��p꧖F��w҅h�ڔ܃�pyʤ�3,��08�q�����j ���h Q�{k g�>u��Y�C!s:�=����Z���u�X:��pΣ]�1�U2��U2\%C9��d�J���d���d�̩�,��;�*��3E.|���bP��V)���H�$Z@�R�����<l`���A� dt+��)V��JY��U�}��P�?�{� Q;�뀙;�m���*S�4��,�qIG���������<�zp=���H����k�]ԉ��o��F���W�r~5�P��&q���CP�&�l����1LyP�p�� T肣��/��R�4@�]�1�4�|����UMP�""`��A�}������  �� PK     ! �5'��  k�     word/styles.xml�Ks�8��[������!���ƙ�#^�6N<�39C$daMZ������ �	�">�%�H��_@����/I��Y�xz6���4y��ǳ����w'� /H����l�J������ߞO��5�y  i~��g�eQ�N��<\҄�����b�g	)���q���i�z�dE
+6g1+^��{{ӑ�d}(|�`!���:�i�����������܇�̳h���t������L(aa�s�(ދ��)��쩿�x8��`��D3�B��Ǚ����<*�%��_�u,eIA�$_�D���Q�{M������1��ǂ$��
+,����?��.�0�(b!��]�u\��gv�����E<��<d�AtP��0���y����CI^�猴�\�?Z��yal�`�e�O4K��$>헛����K٩ƶ����6���>3;gl����F${7;W���Ә=�b��� )B�?��R���k˃�Z1����VۿT/W$d�SdQP�&&�=ك�ɬ�����m-�G�׍(@�����!rɬLib/]|���f��q6Rm���o�3�3���FT�b�&�EM��%��%M��4�l��Z��!��T�}p<U^�ѧ���d"{S"m�E
+���5�4���[�&�lm�KJd6&��}b_J��hۙ뭱��P�UC�o���[54}���ߪ���jHa~eC,��ġ��� �.�%�K��9�XBs,���X"ͱ8:�c�c4��N�C��~`��n��9�{Jp��ܸ��ww~w��N�n���ۍ�;Y��R+�a���l�y��r�;�FR�R%����h�e�0ef��`ZH������}>/d��E�`����q���1_рD��yfTe���tF4�iH}:�?���t��=��<zc�4򬾊�%)�-�����f|x�8�>�|��$$�X�1������kxm�0�K�^(������/i�'Mi�'�i�'����Ko��Io��Io�6\o��U�7W����.c./J�ǌ=���`�>gܓ�<fd��Y�v�9fl;<z|�i5�׺^��<����p�6h����y
+���)�j����d�@��S����5h�W��H�.�ã��=l �,˽�A;փ��YiN�o���۰���vV��=���˘�O~����f�,{L��q̟i�8+2^�����$�B�S�Z���Z���?�W�3wd5x@�1a��}z��V7w����e�T��/
+�xc�3���A�����sQ���F{�����]2�LI�'�Xf��y�C���u�I���g�������3���E���y�Y��!���dL��T^`�i�|=����/<�rf��P��RWI��_&4p×ʚbz���a����6p�{�<g�K��<_íx��;���<�l���)�z�`��B��4�9b��8`��=^�.�xN�)޿2y3�������2������y5��;t���t��{uJ��%���g^�OWy�/?S0_~�`��L�|���U@��7�H_>g �M4iA��H��	�)����	Ғv��|����M���u�q�]�|��{�d�엇3�$�9�tnm3�(��k��ԓ ��p��.y��2&����g�c��W��u��3{\�lY��71ӽ��U����`�Χ��/mbw4b��(|�bz�_XytC�p��f%ѐ<�)	ۜ�ܬ���=%a�'=%U�6$���dO��p��?u�gq��./��[��r�Z������*�yʫ�:�b�.�/x��(�S0�d��+;�+��џL�오�ګ� y_-�{e�?ּ<o߸�����[�pJs�r�_�jd�{�;�wޱ#z' ;�W&���R���;7������VpF�e+(��VP�%[A�K��
+�#z/�t�B:P��T�q�@�t�B:P!�p�T(�T(�������T�@*D�"Ё
+�@u\�[ŝRЁ
+�@�t����@��@��.�
+).�
+)�@�t�B:P!��T�@*w
+THA*D�"ЁZ>j��P�P�%P!�%P!��T�@*D�"Ё
+�@�N�
+)�@�t�B:P����
+�q�
+�]R\RЁ
+�@�t�B:P!��
+T ����T�@*Dt���Di��~�?�i�c���+ݩo��&�?�ꕝ��Y�Ο��T����1���岺�U�D�.|~��~�Ǥ|�~B]3�þ����a�˛���;��tS�:���)	��î��Ⲻ)ELG@�+���xW�6ġ��r�!5ܕ�A��|l29oK��Ӵ����� �	]n	mU�c}�f'�����׌vʞVްv��v���a�aM��v�Ԑ�dj�q75D9���L#�Ԑ�5�{r��L0(gSC����T�55$`M	XS���wSC
+```
+
+## Family `ilyagusev/gemma-2`
+
+- Representative repo: https://huggingface.co/IlyaGusev/gemma-2-2b-it-abliterated (980 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

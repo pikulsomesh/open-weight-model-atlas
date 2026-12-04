@@ -1,27 +1,10 @@
-# License batch 24 (2026-12-01)
+# License batch 24 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/segformer-b3-finetuned-ade-512-512`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-ade-512-512 (138,198 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `moonshotai/kimi-k2.6`
 
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.6 (137,509 downloads)
+- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.6 (137,949 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -62,74 +45,9 @@ display "Kimi K2.6" on the user interface of such product or service.
 
 ```
 
-## Family `jonathandinu/face-parsing`
+## Family `nvidia/segformer-b3-finetuned-ade-512-512`
 
-- Representative repo: https://huggingface.co/jonathandinu/face-parsing (135,759 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is licensed under terms compatible with **BOTH** the original [SegFormer research code](https://github.com/NVlabs/SegFormer) **AND** the source [CelebAMask-HQ training data](https://github.com/switchablenorms/CelebAMask-HQ) used to create it:
-
-> The use of this software is RESTRICTED to **non-commercial research and educational purposes**.
-
----
-
-If you use this model in academic work, please cite as:
-
-ʼʼʼ
-@article{dinu2022face,
-  title={Face parsing model},
-  author={Dinu, Jonathan},
-  journal={https://huggingface.co/jonathandinu/face-parsing},
-  year={2022}
-}
-ʼʼʼ
-```
-
-## Family `rizvandwiki/gender-classification-2`
-
-- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (132,563 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/mobilenet-v2-1.0-224`
-
-- Representative repo: https://huggingface.co/google/mobilenet_v2_1.0_224 (128,220 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `imvladikon/wav2vec2-xls-r`
-
-- Representative repo: https://huggingface.co/imvladikon/wav2vec2-xls-r-300m-hebrew (127,509 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/mit-b0`
-
-- Representative repo: https://huggingface.co/nvidia/mit-b0 (126,137 downloads)
+- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-ade-512-512 (137,414 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -144,20 +62,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
-## Family `litert-community/embeddinggemma`
+## Family `stern5497/sbert-legal-xlm-roberta`
 
-- Representative repo: https://huggingface.co/litert-community/embeddinggemma-300m (125,302 downloads)
+- Representative repo: https://huggingface.co/Stern5497/sbert-legal-xlm-roberta-base (129,845 downloads)
 - Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: yes
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-large-mapillary-vistas-panoptic`
+## Family `google/mobilenet-v2-1.0-224`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-panoptic (122,111 downloads)
+- Representative repo: https://huggingface.co/google/mobilenet_v2_1.0_224 (127,680 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -166,9 +84,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `rizvandwiki/gender-classification-2`
+
+- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (126,646 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `litert-community/embeddinggemma`
+
+- Representative repo: https://huggingface.co/litert-community/embeddinggemma-300m (124,699 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nousresearch/meta-llama-3`
 
-- Representative repo: https://huggingface.co/NousResearch/Meta-Llama-3-8B-Instruct (98,075 downloads)
+- Representative repo: https://huggingface.co/NousResearch/Meta-Llama-3-8B-Instruct (99,368 downloads)
 - Other repos: NousResearch/Meta-Llama-3-8B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -356,4 +296,43 @@ developers.facebook.com/llama_output_feedback
 ● Reporting violations of the Acceptable Use Policy or unlicensed uses of Meta Llama 3:
 LlamaUseReport@meta.com
 ```
+
+## Family `nvidia/mit-b0`
+
+- Representative repo: https://huggingface.co/nvidia/mit-b0 (117,438 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
+
+## Family `cyberdelia/cyberrealisticpony`
+
+- Representative repo: https://huggingface.co/cyberdelia/CyberRealisticPony (115,951 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lazarusnlp/all-indo-e5-small-v4`
+
+- Representative repo: https://huggingface.co/LazarusNLP/all-indo-e5-small-v4 (115,719 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
