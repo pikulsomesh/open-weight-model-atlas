@@ -36,9 +36,9 @@ handlers:
   kokoro: {pip: [kokoro, "misaki[en]"], apt: [espeak-ng], stay_online: true}
   speecht5: {pip: [sentencepiece, speechbrain], prefetch: [microsoft/speecht5_hifigan, speechbrain/spkrec-xvect-voxceleb], stay_online: true}
   kitten: {pip: [kittentts], apt: [espeak-ng], stay_online: true}
-  # parler pins transformers 4.46.1; its descript-audiotools dep pins protobuf<5, but the v1.1 prompt tokenizer needs
-  # protobuf>=5.26 (google.protobuf.runtime_version): resolving both in one pip call is impossible, so upgrade after
-  parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git"], pip_nodeps: ['protobuf>=5.26,<7'], stay_online: true}
+  # parler pins transformers 4.46.1; its descript-audiotools dep pins protobuf<5, but the v1.1 prompt tokenizer (gencode 7.36) needs
+  # protobuf>=7.36.1 (google.protobuf.runtime_version): resolving both in one pip call is impossible, so upgrade after
+  parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git"], pip_nodeps: ['protobuf>=7.36.1'], stay_online: true}
   f5tts: {pip: [f5-tts], prefetch: [charactr/vocos-mel-24khz], stay_online: true}
   xtts: {pip: [coqui-tts, six, 'transformers>=4.57,<5'], stay_online: true}   # XTTS GPT2 cache path breaks on transformers 5
   kittenml: {pip: [kittenml], apt: [espeak-ng], stay_online: true}             # KittenTTS 2 and 0.8 (successor of PyPI kittentts)
