@@ -1,21 +1,86 @@
-# License batch 50 (2026-12-01)
+# License batch 50 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `segmind/tiny-sd`
+## Family `google/shieldgemma-2`
 
-- Representative repo: https://huggingface.co/segmind/tiny-sd (12,720 downloads)
+- Representative repo: https://huggingface.co/google/shieldgemma-2-4b-it (12,356 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `litert-community/gemma3`
+
+- Representative repo: https://huggingface.co/litert-community/Gemma3-1B-IT (12,181 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `prs-eth/marigold-normals-v1-1`
+
+- Representative repo: https://huggingface.co/prs-eth/marigold-normals-v1-1 (12,029 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `inclusionai/duo-1.0-distill-quant`
+## Family `sd2-community/stable-diffusion-2-inpainting`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant (12,634 downloads)
+- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-inpainting (12,011 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `desert-ant-labs/uhm`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/uhm (12,003 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://license.desertant.com/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/uhm/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
+## Family `microsoft/trocr-small-stage1`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (11,976 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `inclusionai/duo-1.0-causal`
+
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (11,950 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -23,7 +88,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant/blob/main/LICENSE
+Source: https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/main/LICENSE
 
 ```text
 MiniMax H3 COMMUNITY LICENSE AGREEMENT
@@ -114,7 +179,7 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 ```
 
 ### `NOTICE` (verbatim)
-Source: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant/blob/main/NOTICE
+Source: https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/main/NOTICE
 
 ```text
 MiniMax H3 is licensed under the MiniMax H3 Community License Agreement,
@@ -128,106 +193,102 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
-## Family `sdadas/stella-pl-retrieval`
+## Family `nvidia/eagle2.5`
 
-- Representative repo: https://huggingface.co/sdadas/stella-pl-retrieval-8k (12,587 downloads)
+- Representative repo: https://huggingface.co/nvidia/Eagle2.5-8B (11,897 downloads)
 - Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openbmb/minicpm-llama3-v-2-5`
-
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-Llama3-V-2_5 (12,554 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-#### Model License
-* The code in this repo is released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License. 
-* The usage of MiniCPM-V series model weights must strictly follow [MiniCPM Model License.md](https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md).
-* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration, are also available for free commercial use.
-
-
-
-#### Statement
-* As an LLM, MiniCPM-Llama3-V 2.5 generates contents by learning a large mount of texts, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-Llama3-V 2.5 does not represent the views and positions of the model developers
-* We will not be liable for any problems arising from the use of the MinCPM-V open Source model, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
-```
-
-## Family `openchat/openchat-3.6`
-
-- Representative repo: https://huggingface.co/openchat/openchat-3.6-8b-20240522 (12,488 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepmount00/llama-3`
-
-- Representative repo: https://huggingface.co/DeepMount00/Llama-3-8b-Ita (12,453 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/shieldgemma-2`
-
-- Representative repo: https://huggingface.co/google/shieldgemma-2-4b-it (12,370 downloads)
-- Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-tiny-coco-panoptic`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-coco-panoptic (12,174 downloads)
+```text
+- The code is released under the Apache 2.0 license as found in the [LICENSE](https://www.apache.org/licenses/LICENSE-2.0) file.
+- The pretrained model weights are released under the NSCLv1 license, where user may use for academic or non-profit research purposes only.
+- The service is a research preview intended for non-commercial use only, and is subject to the following licenses and terms:
+  - Model License of Qwen2.5-7B-Instruct: [Apache-2.0](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE)
+  - Model License of siglip2-so400m-patch16-512: [Apache-2.0](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md)
+  - Models are improved using Qwen.
+  - Furthermore, users are reminded to ensure that their use of the dataset and checkpoints is in compliance with all applicable laws and regulations.
+```
+
+## Family `shakker-labs/flux.1-dev-controlnet-union-pro`
+
+- Representative repo: https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro (11,832 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bosonai/higgs-tts-2`
+
+- Representative repo: https://huggingface.co/bosonai/higgs-tts-2-3b-base (11,779 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/bosonai/higgs-tts-2-3b-base/blob/main/LICENSE
 
-## Family `sd2-community/stable-diffusion-2-inpainting`
+```text
+BOSON HIGGS AUDIO 2 COMMUNITY LICENSE AGREEMENT
 
-- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-inpainting (12,163 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
+Boson Higgs Audio 2 Version Release Date: June 20, 2025
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+This License Agreement (the “Agreement”) is entered into by and between Licensee (as defined below) and Boson AI USA, Inc. (“Boson”) and is based upon the Meta Llama 3 Community License Agreement as of April 18, 2024 (the “Meta License Agreement”), which can be found at https://llama.meta.com/llama3/license/. The terms and conditions of the Meta License Agreement are hereby incorporated herein by reference and Unless stated otherwise below, its terms apply. The Higgs Audio 2 model developed by Boson AI USA, Inc. (“Higgs Materials”) is an audio model derived from Meta Llama 3 software and algorithms. 
 
-## Family `microsoft/trocr-small-stage1`
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the Higgs Materials set forth herein and the Meta License Agreement.
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (12,162 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering into this Agreement on their behalf.
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+“Higgs Audio 2” means the foundational large audio language models and software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing developed by Boson AI distributed at https://github.com/boson-ai/boson-multimodal or otherwise.
+“Higgs Materials” means, collectively, Boson’s proprietary modification of Meta Llama 3 and Documentation (and any portion thereof) made available under this Agreement.
+
+“Boson” or “we” means Boson AI USA, Inc.
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Higgs Materials, you agree to be bound by this Agreement.
+
+1. License Rights and Redistribution.
+a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Boson’s intellectual property or other rights owned by Boson embodied in the Higgs Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Higgs Materials.
+b. Redistribution and Use.
+i. If you distribute or make available the Higgs Materials (or any derivative works thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide a copy of this Agreement and the of Meta License ’s Llama 3 agreement with any such Higgs Materials; and (B) prominently display “Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved". based on Meta Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you use the Higgs Materials to create, modify, enhance, train, fine tune, or otherwise improve an AI model or similar software, which is distributed or made available, you shall also include “Higgs Audio 2” at the beginning of any such AI model or software name.
+ii. Even if you receive Higgs Materials, or any modifications, enhancements or derivative works thereof, from a Licensee as part of an integrated end user product, then Section 2 of this Agreement will apply to you.
+iii. You must retain in all copies of the Llama Materials that you distribute and as set forth above, include the following attribution notice within a “Notice” text file distributed as a part of such copies: 
+“Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.”
+“Boson Higgs Audio 2 is licensed under the Boson Community License, Copyright © Boson AI USA, Inc. All Rights Reserved.”
+iv. Your use of the Higgs Materials must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by reference into this Agreement.
+v. You will not use the Higgs Materials or any output or results of the Higgs Materials to improve any other large language model (excluding Boson Higgs Audio 2 or derivative works thereof).
+vi. You hereby acknowledge that Boson is the owner of the Higgs Materials and under no circumstance shall you bring any legal action, claim, charge, demand challenging such ownership rights of Boson.
+
+2. Additional Commercial Terms. If the annual active users of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 100,000 annual active users in the preceding calendar year, you must request an expanded license from Boson AI, which Boson AI may grant to you in its sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or until Boson AI otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE Higgs Materials AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITH ALL FAULTS, WITHOUT WARRANTIES OF ANY KIND EXPRESS, IMPLIED, BASED UPON CUSTOM AND USAGE OR COURSE OF DEALING, AND BOSON AI DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE HIGGS MATERIALS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR USE OF THE HIGGS MATERIALS AND ANY OUTPUT AND RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL BOSON AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF BOSON, META  OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+a. No trademark licenses are granted under this Agreement, or in connection with the Higgs Materials.,  nNeither Boson nor Licensee may use any name or mark owned by, or associated with, the other party hereto or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Higgs Materials or as set forth in this Section 5(a). Boson hereby grants you a license to use “Higgs Audio 2” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. All goodwill arising out of your use of the Mark will inure to the benefit of Meta and Boson AI.
+b. Subject to Boson’s ownership of the Higgs Materials and derivatives made by or for Boson AI, with respect to any derivative works and modifications of the Higgs Materials that are made by you, as between you and Boson AI, you are and will be the owner of such derivative works and modifications.
+c. If you institute litigation or other proceedings against Boson AI, Meta or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Higgs Materials or Boson Higgs Audio 2 outputs or results, or any portion thereof any of the foregoing, constitutes infringement of the intellectual property or other rights owned or licensable by you, then any licenses granted to you hereunder this Agreement shall immediately terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Boson AI from and against any claim, charge, demand, cause of action by any third party arising out of or related to your use or distribution of the Higgs Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Higgs Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Boson AI may terminate this Agreement if you are in breach of any term or condition of this Agreement by providing you with written notice. Upon your receipt of written notice of termination of this Agreement, you shall delete the Higgs Materials from any computer, server or IT device and cease use of the Higgs Materials in all respects. Sections 1(b)(vi), 3, 4 and 7 shall survive the termination of this Agreement.
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of California without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The federal courts in the Northern District of California and the state courts in Santa Clara County, California shall have exclusive jurisdiction of any dispute arising out of this Agreement.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+See [LICENSE](./LICENSE)
+```
 

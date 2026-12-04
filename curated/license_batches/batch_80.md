@@ -1,14 +1,14 @@
-# License batch 80 (2026-12-01)
+# License batch 80 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/cuda-autocomplete`
+## Family `nvidia/minimax-m3-dspark`
 
-- Representative repo: https://huggingface.co/nvidia/CUDA-Autocomplete (2,576 downloads)
+- Representative repo: https://huggingface.co/nvidia/MiniMax-M3-DSpark (2,314 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -16,159 +16,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+Governing Terms: Use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
 
-Additional Information.For Qwen2.5-Coder-7B, [Apache License, Version 2.0](https://huggingface.co/Qwen/Qwen2.5-Coder-7B/blob/main/LICENSE).
+**ADDITIONAL INFORMATION** : [MiniMax Community License](https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE). **MiniMax-M3** .
 ```
 
-## Family `meta-llama/codellama`
+## Family `foduucom/stockmarket-pattern-detection-yolov8`
 
-- Representative repo: https://huggingface.co/meta-llama/CodeLlama-7b-Instruct-hf (2,571 downloads)
-- Other repos: none
-- HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/meta-llama/CodeLlama-7b-Instruct-hf/blob/main/LICENSE
-
-```text
-LLAMA 2 COMMUNITY LICENSE AGREEMENT	
-Llama 2 Version Release Date: July 18, 2023
-
-"Agreement" means the terms and conditions for use, reproduction, distribution and 
-modification of the Llama Materials set forth herein.
-
-"Documentation" means the specifications, manuals and documentation 
-accompanying Llama 2 distributed by Meta at ai.meta.com/resources/models-and-
-libraries/llama-downloads/.
-
-"Licensee" or "you" means you, or your employer or any other person or entity (if 
-you are entering into this Agreement on such person or entity's behalf), of the age 
-required under applicable laws, rules or regulations to provide legal consent and that 
-has legal authority to bind your employer or such other person or entity if you are 
-entering in this Agreement on their behalf.
-
-"Llama 2" means the foundational large language models and software and 
-algorithms, including machine-learning model code, trained model weights, 
-inference-enabling code, training-enabling code, fine-tuning enabling code and other 
-elements of the foregoing distributed by Meta at ai.meta.com/resources/models-and-
-libraries/llama-downloads/.
-
-"Llama Materials" means, collectively, Meta's proprietary Llama 2 and 
-Documentation (and any portion thereof) made available under this Agreement.
-
-"Meta" or "we" means Meta Platforms Ireland Limited (if you are located in or, if you 
-are an entity, your principal place of business is in the EEA or Switzerland) and Meta 
-Platforms, Inc. (if you are located outside of the EEA or Switzerland). 
-
-By clicking "I Accept" below or by using or distributing any portion or element of the 
-Llama Materials, you agree to be bound by this Agreement.
-
-1. License Rights and Redistribution. 
-
-      a. Grant of Rights. You are granted a non-exclusive, worldwide, non-
-transferable and royalty-free limited license under Meta's intellectual property or 
-other rights owned by Meta embodied in the Llama Materials to use, reproduce, 
-distribute, copy, create derivative works of, and make modifications to the Llama 
-Materials.  
-      
-      b. Redistribution and Use.  
-
-            i. If you distribute or make the Llama Materials, or any derivative works 
-thereof, available to a third party, you shall provide a copy of this Agreement to such 
-third party. 
-            ii.  If you receive Llama Materials, or any derivative works thereof, from 
-a Licensee as part of an integrated end user product, then Section 2 of this 
-Agreement will not apply to you. 
-
-            iii. You must retain in all copies of the Llama Materials that you 
-distribute the following attribution notice within a "Notice" text file distributed as a 
-part of such copies: "Llama 2 is licensed under the LLAMA 2 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved."
-
-            iv. Your use of the Llama Materials must comply with applicable laws 
-and regulations (including trade compliance laws and regulations) and adhere to the 
-Acceptable Use Policy for the Llama Materials (available at 
-https://ai.meta.com/llama/use-policy), which is hereby incorporated by reference into 
-this Agreement.
-
-            v. You will not use the Llama Materials or any output or results of the 
-Llama Materials to improve any other large language model (excluding Llama 2 or 
-derivative works thereof).  
-
-2. Additional Commercial Terms. If, on the Llama 2 version release date, the 
-monthly active users of the products or services made available by or for Licensee, 
-or Licensee's affiliates, is greater than 700 million monthly active users in the 
-preceding calendar month, you must request a license from Meta, which Meta may 
-grant to you in its sole discretion, and you are not authorized to exercise any of the 
-rights under this Agreement unless or until Meta otherwise expressly grants you 
-such rights.
-            
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE 
-LLAMA MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE 
-PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, 
-EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY 
-WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR 
-FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE 
-FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING 
-THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR 
-USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE 
-LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, 
-NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS 
-AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, 
-CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN 
-IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF 
-ANY OF THE FOREGOING.
- 
-5. Intellectual Property.
-
-      a. No trademark licenses are granted under this Agreement, and in 
-connection with the Llama Materials, neither Meta nor Licensee may use any name 
-or mark owned by or associated with the other or any of its affiliates, except as 
-required for reasonable and customary use in describing and redistributing the 
-Llama Materials.
-
-      b. Subject to Meta's ownership of Llama Materials and derivatives made by or 
-for Meta, with respect to any derivative works and modifications of the Llama 
-Materials that are made by you, as between you and Meta, you are and will be the 
-owner of such derivative works and modifications.
-
-      c. If you institute litigation or other proceedings against Meta or any entity 
-(including a cross-claim or counterclaim in a lawsuit) alleging that the Llama 
-Materials or Llama 2 outputs or results, or any portion of any of the foregoing, 
-constitutes infringement of intellectual property or other rights owned or licensable 
-by you, then any licenses granted to you under this Agreement shall terminate as of 
-the date such litigation or claim is filed or instituted. You will indemnify and hold 
-harmless Meta from and against any claim by any third party arising out of or related 
-to your use or distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your 
-acceptance of this Agreement or access to the Llama Materials and will continue in 
-full force and effect until terminated in accordance with the terms and conditions 
-herein. Meta may terminate this Agreement if you are in breach of any term or 
-condition of this Agreement. Upon termination of this Agreement, you shall delete 
-and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the 
-termination of this Agreement. 
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and 
-construed under the laws of the State of California without regard to choice of law 
-principles, and the UN Convention on Contracts for the International Sale of Goods 
-does not apply to this Agreement. The courts of California shall have exclusive 
-jurisdiction of any dispute arising out of this Agreement. 
-
-
-```
-
-### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
-Link: https://huggingface.co/meta-llama/CodeLlama-7b-Instruct-hf/blob/main/USE_POLICY.md
-
-## Family `somosnlp-hackathon-2022/paraphrase-spanish-distilroberta`
-
-- Representative repo: https://huggingface.co/somosnlp-hackathon-2022/paraphrase-spanish-distilroberta (2,525 downloads)
+- Representative repo: https://huggingface.co/foduucom/stockmarket-pattern-detection-yolov8 (2,309 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -177,17 +32,135 @@ Link: https://huggingface.co/meta-llama/CodeLlama-7b-Instruct-hf/blob/main/USE_P
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `royokong/e5-v`
+## Family `iapp/openthai2.1-asr-streaming-20261202`
 
-- Representative repo: https://huggingface.co/royokong/e5-v (2,494 downloads)
+- Representative repo: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202 (2,275 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/royokong/e5-v/blob/main/LICENSE
+Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202/blob/main/LICENSE
+
+```text
+# OpenThai Community License
+
+Version 1.0 — 2 December 2026
+
+Licensor: iApp Technology Co., Ltd., 80/359 Moo 3, Soi Klong Luang 26, Phahonyothin Road, Klong Nueng, Klong Luang, Pathum Thani 12120, Thailand ("iApp").
+
+## In short (this summary is not part of the License)
+
+- Anyone may use, copy, change and share the Model for research, teaching, personal use and testing, at no charge.
+- Individuals and organisations whose whole group earns **USD 10 million a year or less** may also use it commercially, at no charge.
+- An organisation whose whole group earns **more than USD 10 million a year** needs an Enterprise License from iApp before it uses the Model commercially.
+- Keep the notices, say what you changed, and pass the Model on under this same License.
+- No warranty.
+
+## 1. Definitions
+
+"License" means this document.
+
+"Model" means the model weights and parameters, configuration, tokenizer, code and documentation that iApp makes available under this License, in any format.
+
+"Derivative" means any model or other work that is based on the Model, including a fine-tuned, quantised, converted, pruned, merged or distilled version of it. A model trained mainly on Outputs in order to reproduce the Model's abilities is a Derivative.
+
+"Output" means text, timestamps and any other data produced by running the Model or a Derivative on an input. An Output is not a Derivative.
+
+"You" means the person or legal entity exercising rights under this License. If You act for an employer or another entity, "You" also means that entity, and You confirm that You may bind it.
+
+"Affiliate" means any entity that controls You, is controlled by You, or is under common control with You, where "control" means owning more than fifty percent of the voting interests or otherwise directing the entity's management.
+
+"Annual Revenue" means the total revenue from all sources of You and all Your Affiliates together during the twelve months before the day in question, converted to United States dollars at a published exchange rate. For a government body, a public institution, a non-profit organisation or any other organisation that is funded mainly by a budget rather than by revenue, Annual Revenue means its total budget or its total expenditure for those twelve months, whichever is larger.
+
+"Large Enterprise" means a person or entity whose Annual Revenue is more than ten million United States dollars (USD 10,000,000).
+
+"Commercial Use" means any use of the Model or a Derivative in or for a business, trade or other activity carried on for revenue or commercial advantage. It includes use inside any organisation's own operations, including those of a government body, a public institution or a non-profit organisation, and use in a product or service offered to others, whether or not a fee is charged for it. A use that is Non-Commercial Use is not Commercial Use.
+
+"Non-Commercial Use" means use for research, teaching, personal purposes, or evaluation and testing that does not serve production work. Evaluation and testing by a Large Enterprise is Non-Commercial Use for at most ninety (90) days from its first use of the Model.
+
+"Enterprise License" means a separate written agreement with iApp that permits use beyond this License.
+
+## 2. Copyright licence
+
+Subject to this License, iApp grants You a perpetual, worldwide, non-exclusive, no-charge, royalty-free licence to use, reproduce, modify, prepare Derivatives of, publicly display, publicly perform and distribute the Model and Derivatives. iApp may end this licence only as Section 10 provides.
+
+## 3. Patent licence
+
+Subject to this License, iApp grants You a perpetual, worldwide, non-exclusive, no-charge, royalty-free patent licence to make, use, offer to sell, sell, import and otherwise transfer the Model, limited to patent claims that iApp can license and that the Model necessarily infringes. If You start patent litigation against anyone (including a cross-claim or counterclaim) alleging that the Model infringes a patent, the patent licences granted to You for the Model end on the day the litigation is filed.
+
+## 4. Commercial use and the revenue threshold
+
+4.1 Non-Commercial Use is permitted to everyone.
+
+4.2 Commercial Use is permitted, at no charge, to any person or entity that is not a Large Enterprise.
+
+4.3 A Large Enterprise must hold an Enterprise License before any Commercial Use of the Model or a Derivative.
+
+4.4 If Your Annual Revenue rises above the threshold while You use the Model or a Derivative commercially, You must, within ninety (90) days, either obtain an Enterprise License or stop Commercial Use.
+
+4.5 Running the Model or a Derivative for one Large Enterprise, inside its systems or in a deployment dedicated to it, is Commercial Use by that Large Enterprise, whoever operates it. Offering Your own product or service to many customers is Your use, even when some customers are Large Enterprises.
+
+4.6 This License places no restriction on Outputs that were produced in compliance with it. iApp claims no rights in Outputs.
+
+4.7 Enterprise License enquiries: sale@iapp.co.th.
+
+## 5. Redistribution
+
+You may distribute the Model or Derivatives, changed or unchanged, in any format, if You meet all of these conditions:
+
+(a) You give every recipient a copy of this License.
+
+(b) Every recipient receives the Model or Derivative under this License. You may add terms for Your own additions, but they may not remove, weaken or contradict any part of this License, in particular Section 4.
+
+(c) You keep all copyright, patent, trademark, attribution and third-party notices that came with the Model, including the contents of any NOTICE file.
+
+(d) A Derivative carries a clear statement that You changed the Model, and its documentation says: "Built on [name of the Model] by iApp Technology, released under the OpenThai Community License 1.0."
+
+A person who only uses a service that You host does not receive the Model.
+
+## 6. Third-party materials
+
+The Model may contain or be built on materials from others, such as a base model. Those materials are named in the NOTICE file with their own licences. Those licences continue to govern the unmodified third-party materials, and nothing here limits rights they give You.
+
+## 7. Names and marks
+
+This License gives no right to use the names "OpenThai", "Chinda" or "iApp", or any logo of iApp, except to state the origin of the Model as Section 5(d) requires. You may not suggest that iApp endorses Your Derivative, product or service.
+
+## 8. Lawful use
+
+You are responsible for Your use of the Model and of Outputs, including compliance with the laws that apply to recording, transcribing and processing speech and personal data.
+
+## 9. No warranty; limitation of liability
+
+Unless the law requires otherwise or iApp has agreed in writing, the Model is provided "AS IS", WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, express or implied, including warranties of title, non-infringement, merchantability, accuracy and fitness for a particular purpose. You alone decide whether the Model is suitable for Your use and You bear the risks of using it.
+
+To the fullest extent the law allows, iApp and its contributors are not liable to You for any direct, indirect, special, incidental or consequential damages arising from this License or from the use of, or inability to use, the Model or Outputs, even if told that such damages were possible.
+
+## 10. Termination
+
+10.1 If You breach this License and do not cure the breach within thirty (30) days after iApp notifies You, Your rights under it end.
+
+10.2 When Your rights end, You must stop using and distributing the Model and Derivatives. Recipients who received them from You keep their rights as long as they comply with this License.
+
+10.3 Sections 1, 4.6, 6, 7, 8, 9, 10 and 11 survive termination.
+
+## 11. General
+
+11.1 iApp may publish new versions of this License. You may keep using the Model under the version it was released under.
+
+11.2 This License is governed by the laws of Thailand, and the courts of Thailand have jurisdiction over disputes arising from it.
+
+11.3 If any part of this License cannot be enforced, the rest remains in force. A failure by iApp to enforce a right is not a waiver of it.
+
+11.4 Nothing in this License stops You and iApp from making a separate agreement.
+
+```
+
+### `LICENSE-Apache-2.0` (verbatim)
+Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202/blob/main/LICENSE-Apache-2.0
 
 ```text
                                  Apache License
@@ -393,327 +366,426 @@ Source: https://huggingface.co/royokong/e5-v/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `mbzuai-paris/nile`
-
-- Representative repo: https://huggingface.co/MBZUAI-Paris/Nile-Chat-4B (2,493 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `notice.txt` (verbatim)
-Source: https://huggingface.co/MBZUAI-Paris/Nile-Chat-4B/blob/main/notice.txt
+### `LICENSE-OpenMDW-1.1` (verbatim)
+Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202/blob/main/LICENSE-OpenMDW-1.1
 
 ```text
-Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
-```
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
 
-## Family `apple/openelm`
+By exercising rights granted to you under this agreement, you accept and
+agree to its terms.
 
-- Representative repo: https://huggingface.co/apple/OpenELM-270M (2,488 downloads)
-- Other repos: none
-- HF license tags in family: apple-amlr
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
+As used in this agreement, "Model Materials" means the materials provided
+to you under this agreement, consisting of: (1) one or more machine
+learning models (including architecture and parameters); and (2) all
+related artifacts (including associated data, documentation and software)
+that are provided to you hereunder.
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/apple/OpenELM-270M/blob/main/LICENSE
+Subject to your compliance with this agreement, permission is hereby
+granted, free of charge, to deal in the Model Materials without
+restriction, including under all copyright, patent, database, and trade
+secret rights included or embodied therein.
 
-```text
-Disclaimer: IMPORTANT: This Apple Machine Learning Research Model is
-specifically developed and released by Apple Inc. ("Apple") for the sole purpose
-of scientific research of artificial intelligence and machine-learning
-technology. “Apple Machine Learning Research Model” means the model, including
-but not limited to algorithms, formulas, trained model weights, parameters,
-configurations, checkpoints, and any related materials (including
-documentation).
+If you distribute any portion of the Model Materials, you shall retain in
+your distribution (1) a copy of this agreement, and (2) all copyright
+notices and other notices of origin included in the Model Materials that
+are applicable to your distribution.
 
-This Apple Machine Learning Research Model is provided to You by
-Apple in consideration of your agreement to the following terms, and your use,
-modification, creation of Model Derivatives, and or redistribution of the Apple
-Machine Learning Research Model constitutes acceptance of this Agreement. If You
-do not agree with these terms, please do not use, modify, create Model
-Derivatives of, or distribute this Apple Machine Learning Research Model or
-Model Derivatives.
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
 
-* License Scope: In consideration of your agreement to abide by the following
-  terms, and subject to these terms, Apple hereby grants you a personal,
-  non-exclusive, worldwide, non-transferable, royalty-free, revocable, and
-  limited license, to use, copy, modify, distribute, and create Model
-  Derivatives (defined below) of the Apple Machine Learning Research Model
-  exclusively for Research Purposes. You agree that any Model Derivatives You
-  may create or that may be created for You will be limited to Research Purposes
-  as well. “Research Purposes” means non-commercial scientific research and
-  academic development activities, such as experimentation, analysis, testing
-  conducted by You with the sole intent to advance scientific knowledge and
-  research. “Research Purposes” does not include any commercial exploitation,
-  product development or use in any commercial product or service.
+This agreement does not impose any restrictions or obligations with
+respect to any use, modification, or sharing of any outputs generated by
+using the Model Materials.
 
-* Distribution of Apple Machine Learning Research Model and Model Derivatives:
-  If you choose to redistribute Apple Machine Learning Research Model or its
-  Model Derivatives, you must provide a copy of this Agreement to such third
-  party, and ensure that the following attribution notice be provided: “Apple
-  Machine Learning Research Model is licensed under the Apple Machine Learning
-  Research Model License Agreement.” Additionally, all Model Derivatives must
-  clearly be identified as such, including disclosure of modifications and
-  changes made to the Apple Machine Learning Research Model. The name,
-  trademarks, service marks or logos of Apple may not be used to endorse or
-  promote Model Derivatives or the relationship between You and Apple. “Model
-  Derivatives” means any models or any other artifacts created by modifications,
-  improvements, adaptations, alterations to the architecture, algorithm or
-  training processes of the Apple Machine Learning Research Model, or by any
-  retraining, fine-tuning of the Apple Machine Learning Research Model.
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT,
+ACCURACY, OR THE ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR
+NOT DISCOVERABLE, ALL TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE
+LAW.
 
-* No Other License: Except as expressly stated in this notice, no other rights
-  or licenses, express or implied, are granted by Apple herein, including but
-  not limited to any patent, trademark, and similar intellectual property rights
-  worldwide that may be infringed by the Apple Machine Learning Research Model,
-  the Model Derivatives or by other works in which the Apple Machine Learning
-  Research Model may be incorporated.
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT
+MAY APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT
+LIMITATION ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN
+THE MODEL MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR
+OTHER RIGHTS REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3)
+PERFORMING ANY DUE DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO
+THE MODEL MATERIALS OR ANYTHING INCORPORATED OR EMBODIED THEREIN.
 
-* Compliance with Laws: Your use of Apple Machine Learning Research Model must
-  be in compliance with all applicable laws and regulations.
-
-* Term and Termination: The term of this Agreement will begin upon your
-  acceptance of this Agreement or use of the Apple Machine Learning Research
-  Model and will continue until terminated in accordance with the following
-  terms. Apple may terminate this Agreement at any time if You are in breach of
-  any term or condition of this Agreement. Upon termination of this Agreement,
-  You must cease to use all Apple Machine Learning Research Models and Model
-  Derivatives and permanently delete any copy thereof. Sections 3, 6 and 7 will
-  survive termination.
-
-* Disclaimer and Limitation of Liability: This Apple Machine Learning Research
-  Model and any outputs generated by the Apple Machine Learning Research Model
-  are provided on an “AS IS” basis. APPLE MAKES NO WARRANTIES, EXPRESS OR
-  IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF
-  NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE,
-  REGARDING THE APPLE MACHINE LEARNING RESEARCH MODEL OR OUTPUTS GENERATED BY
-  THE APPLE MACHINE LEARNING RESEARCH MODEL. You are solely responsible for
-  determining the appropriateness of using or redistributing the Apple Machine
-  Learning Research Model and any outputs of the Apple Machine Learning Research
-  Model and assume any risks associated with Your use of the Apple Machine
-  Learning Research Model and any output and results. IN NO EVENT SHALL APPLE BE
-  LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
-  IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF
-  THE APPLE MACHINE LEARNING RESEARCH MODEL AND ANY OUTPUTS OF THE APPLE MACHINE
-  LEARNING RESEARCH MODEL, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
-  TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF APPLE HAS
-  BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-* Governing Law: This Agreement will be governed by and construed under the laws
-  of the State of California without regard to its choice of law principles. The
-  Convention on Contracts for the International Sale of Goods shall not apply to
-  the Agreement except that the arbitration clause and any arbitration hereunder
-  shall be governed by the Federal Arbitration Act, Chapters 1 and 2. 
-
-Copyright (C) 2025 Apple Inc. All Rights Reserved.
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL
+MATERIALS, THE USE THEREOF OR OTHER DEALINGS THEREIN.
 
 ```
 
-## Family `stabilityai/japanese-stablelm`
+## Family `nvidia/real-time-re-use`
 
-- Representative repo: https://huggingface.co/stabilityai/japanese-stablelm-base-beta-7b (856 downloads)
-- Other repos: stabilityai/japanese-stablelm-instruct-beta-7b, stabilityai/japanese-stablelm-instruct-ja_vocab-beta-7b
-- HF license tags in family: llama2
+- Representative repo: https://huggingface.co/nvidia/Real-time_RE-USE (2,255 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `antony66/whisper-large-v3-russian`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/antony66/whisper-large-v3-russian (2,466 downloads)
+```text
+This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
+```
+
+## Family `deepseek-community/deepseek-vl`
+
+- Representative repo: https://huggingface.co/deepseek-community/deepseek-vl-1.3b-chat (2,253 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/deepseek-community/deepseek-vl-1.3b-chat/blob/main/LICENSE
+
+```text
+DEEPSEEK LICENSE AGREEMENT
+
+Version 1.0, 23 October 2023
+
+Copyright (c) 2023 DeepSeek
+
+Section I: PREAMBLE
+
+Large generative models are being widely adopted and used, and have the potential to transform the way individuals conceive and benefit from AI or ML technologies.
+
+Notwithstanding the current and potential benefits that these artifacts can bring to society at large, there are also concerns about potential misuses of them, either due to their technical limitations or ethical considerations.
+
+In short, this license strives for both the open and responsible downstream use of the accompanying model. When it comes to the open character, we took inspiration from open source permissive licenses regarding the grant of IP rights. Referring to the downstream responsible use, we added use-based restrictions not permitting the use of the model in very specific scenarios, in order for the licensor to be able to enforce the license in case potential misuses of the Model may occur. At the same time, we strive to promote open and responsible research on generative models for content generation.
+
+Even though downstream derivative versions of the model could be released under different licensing terms, the latter will always have to include - at minimum - the same use-based restrictions as the ones in the original license (this license). We believe in the intersection between open and responsible AI development; thus, this agreement aims to strike a balance between both in order to enable responsible open-science in the field of AI.
+
+This License governs the use of the model (and its derivatives) and is informed by the model card associated with the model.
+
+NOW THEREFORE, You and DeepSeek agree as follows:
+
+1. Definitions
+"License" means the terms and conditions for use, reproduction, and Distribution as defined in this document.
+"Data" means a collection of information and/or content extracted from the dataset used with the Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under this License.
+"Output" means the results of operating a Model as embodied in informational content resulting therefrom.
+"Model" means any accompanying machine-learning based assemblies (including checkpoints), consisting of learnt weights, parameters (including optimizer states), corresponding to the model architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or in part on the Data, using the Complementary Material.
+"Derivatives of the Model" means all modifications to the Model, works based on the Model, or any other model which is created or initialized by transfer of patterns of the weights, parameters, activations or output of the Model, to the other model, in order to cause the other model to perform similarly to the Model, including - but not limited to - distillation methods entailing the use of intermediate data representations or methods based on the generation of synthetic data by the Model for training the other model.
+"Complementary Material" means the accompanying source code and scripts used to define, run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if any. This includes any accompanying documentation, tutorials, examples, etc, if any.
+"Distribution" means any transmission, reproduction, publication or other sharing of the Model or Derivatives of the Model to a third party, including providing the Model as a hosted service made available by electronic or other remote means - e.g. API-based or web access.
+"DeepSeek" (or "we") means Beijing DeepSeek Artificial Intelligence Fundamental Technology Research Co., Ltd., Hangzhou DeepSeek Artificial Intelligence Fundamental Technology Research Co., Ltd. and/or any of their affiliates.
+"You" (or "Your") means an individual or Legal Entity exercising permissions granted by this License and/or making use of the Model for whichever purpose and in any field of use, including usage of the Model in an end-use application - e.g. chatbot, translator, etc.
+"Third Parties" means individuals or legal entities that are not under common control with DeepSeek or You.
+
+Section II: INTELLECTUAL PROPERTY RIGHTS
+
+Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, DeepSeek hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the Complementary Material, the Model, and Derivatives of the Model.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License and where and as applicable, DeepSeek hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Model and the Complementary Material, where such license applies only to those patent claims licensable by DeepSeek that are necessarily infringed by its contribution(s). If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for the Model and/or works shall terminate as of the date such litigation is asserted or filed.
+
+
+Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
+
+4. Distribution and Redistribution. You may host for Third Party remote access purposes (e.g. software-as-a-service), reproduce and distribute copies of the Model or Derivatives of the Model thereof in any medium, with or without modifications, provided that You meet the following conditions:
+a. Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model or Derivatives of the Model are subject to paragraph 5. This provision does not apply to the use of Complementary Material.
+b. You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this License;
+c. You must cause any modified files to carry prominent notices stating that You changed the files;
+d. You must retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Model, Derivatives of the Model.
+e. You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions - respecting paragraph 4.a. – for use, reproduction, or Distribution of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use, reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
+
+5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses. You may use the Model subject to this License, including only for lawful purposes and in accordance with the License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or reparametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model to comply with the terms of this paragraph (paragraph 5).
+
+6. The Output You Generate. Except as set forth herein, DeepSeek claims no rights in the Output You generate using the Model. You are accountable for the Output you generate and its subsequent uses. No use of the output can contravene any provision as stated in the License.
+
+Section IV: OTHER PROVISIONS
+
+7. Updates and Runtime Restrictions. To the maximum extent permitted by law, DeepSeek reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License.
+
+8. Trademarks and related. Nothing in this License permits You to make use of DeepSeek’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by DeepSeek.
+
+9. Personal information, IP rights and related. This Model may contain personal information and works with IP rights. You commit to complying with applicable laws and regulations in the handling of personal information and the use of such works. Please note that DeepSeek's license granted to you to use the Model does not imply that you have obtained a legitimate basis for processing the related information or works. As an independent personal information processor and IP rights user, you need to ensure full compliance with relevant legal and regulatory requirements when handling personal information and works with IP rights that may be contained in the Model, and are willing to assume solely any risks and consequences that may arise from that.
+
+10. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, DeepSeek provides the Model and the Complementary Material on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Model, Derivatives of the Model, and the Complementary Material and assume any risks associated with Your exercise of permissions under this License.
+
+11. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall DeepSeek be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Model and the Complementary Material (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if DeepSeek has been advised of the possibility of such damages.
+
+12. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the Model and the Complementary Material thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of DeepSeek, and only if You agree to indemnify, defend, and hold DeepSeek harmless for any liability incurred by, or claims asserted against, DeepSeek by reason of your accepting any such warranty or additional liability.
+
+13. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+14. Governing Law and Jurisdiction. This agreement will be governed and construed under PRC laws without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this agreement. The courts located in the domicile of Hangzhou DeepSeek Artificial Intelligence Fundamental Technology Research Co., Ltd. shall have exclusive jurisdiction of any dispute arising out of this agreement.
+
+END OF TERMS AND CONDITIONS
+
+Attachment A
+
+Use Restrictions
+
+You agree not to use the Model or Derivatives of the Model:
+
+-	In any way that violates any applicable national or international law or regulation or infringes upon the lawful rights and interests of any third party;
+-	For military use in any way;
+-	For the purpose of exploiting, harming or attempting to exploit or harm minors in any way;
+-	To generate or disseminate verifiably false information and/or content with the purpose of harming others;
+-	To generate or disseminate inappropriate content subject to applicable regulatory requirements;
+-	To generate or disseminate personal identifiable information without due authorization or for unreasonable use;
+-	To defame, disparage or otherwise harass others;
+-	For fully automated decision making that adversely impacts an individual’s legal rights or otherwise creates or modifies a binding, enforceable obligation;
+-	For any use intended to or which has the effect of discriminating against or harming individuals or groups based on online or offline social behavior or known or predicted personal or personality characteristics;
+-	To exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person pertaining to that group in a manner that causes or is likely to cause that person or another person physical or psychological harm;
+-	For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories.
+
+```
+
+## Family `nvidia/nvidia-nemotronlabs-ai-for-media-sports-tennis`
+
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis (2,244 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-AI-for-Media-Sports-Tennis/blob/main/LICENSE
+
+```text
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
+
+As used in this agreement, "Model Materials" means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
+
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
+
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
+
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Governing Terms: Use of this model is governed by the [OpenMDW License Agreement v1.1 (OpenMDW-1.1)](https://openmdw.ai/license/1-1/)<br>
+```
+
+## Family `tiger-lab/mantis`
+
+- Representative repo: https://huggingface.co/TIGER-Lab/Mantis-8B-siglip-llama3 (1,657 downloads)
+- Other repos: TIGER-Lab/Mantis-8B-Idefics2, TIGER-Lab/Mantis-8B-Fuyu, TIGER-Lab/Mantis-8B-clip-llama3
+- HF license tags in family: apache-2.0, cc-by-nc-4.0, llama3
+- Current atlas tier (pre-audit): A, D, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/qwen2.5-vl`
+
+- Representative repo: https://huggingface.co/nvidia/Qwen2.5-VL-7B-Surg-CholecT50 (2,234 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/nvidia/Qwen2.5-VL-7B-Surg-CholecT50/resolve/main/License.docx
+- Gated: no
+
+### `License.docx` (verbatim)
+Source: https://huggingface.co/nvidia/Qwen2.5-VL-7B-Surg-CholecT50/blob/main/License.docx
+
+```text
+PK     ! �7�=�     [Content_Types].xml �(�                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ��]K�@���C�[i�z!"M�8GA��0ݝ����S���I�m�=�	$3��>;	��ś5��TyW��|,2t������t5:Y"p�wX�&q1=<�<����.bAΥLj�R�:��>Z ��s@��9ʓ��T*������_,ai(�|��ID�D��i��
+!�Jq]�8�)e�&�\��E�7�eB]�>����hb�1{�Hw`�K�����jiY�o���ӗe����n!z�)�̭ɻ���m���H�2��?E���D,�u�Ex���`�{AJ��y�mtֽ��@����038�Z�^�M���xo��ͶH�|�>$�l��ެ�Z=��Tm�t���{�뭨Q�4[-y�w|c�{�-h �70Cs�J������ Oe[4�G�(׿��;   �� PK     ! <]��/  s   _rels/.rels �(�                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ���J1���!供���Hw{#BAAd}�1��n2!I�}{�Ң+�ڋ^f���7'd6_��}��lɧY�ZIJ۶�o��䎳�*��b��������b1�N����%�bt�B١���C�:y1}+�hQy~+�o^<�B��/�g���)��4Z�ɥA\!p�*T�Ӽ�:m�j�-ƒ+�/�8�%k.��V�� ���q�g���3���拼jW��9Bc�����$��&�ȋ?��tlk=�c?��y�Ӧ���]�3���?�����T�   �� PK     ! ʀ��  ߝ     word/document.xml�]�r�ʒ��U�S|J�����Ʒ�[uf�7�Rci0��Vv�Oy��:�j�e%O��#	�;�''9�R�F�����_�����O�Y�xa�&4Z5�'t���m�z�{ө�$��K�0`okK���~������37ts�H��C伭��4:k6g��4i�='�p�6�p��S�a͇0v�bKh�oQ:,I�}�iR��9�����F�rә�8e��4�gQ��fg���B�CQ�%%=����V��_DZ�CIy�=�S_FIܥ�~%i�R�e�v�i�+�a��9�9M�2�k�i�i��M�[���%�l���^�"xjEa.�Ϧ�n�C���[P	��qp�?�f�<6�,{>�X=���^��6���O�����e���b�\k��>�A2�v���ܜD�b���/�=DS�1�ffð&xH���Y˟�(�M$�z�&l��h�$x�����\�@�Sw�;�X4:9�����H�;pZt�QA:ޚ�:p�1%��Y$D�h~��%Z�����+ƨ��Ҕ�h��4H�=��ʊ�r^�wt��&�E.�55�Q������3h哳�0�?֘�F�u�Ι}�1���E0���G �����}��8���]�Z�s�i�����n�g��bޖT��v�/+�b������ >�&tGok����������B�M��O񎪨�v��3�"K���[c�1N�>��잂M�<O� ��_k��:�47���8{4�A�@�8��%��Y�9�؂�{MR-����ě���(�� oδ ��������uB?��uE������b�(1�e��f����a�	A�8t�Q�p�t��fz�Ǎ^��_��g���m���ޝC%�X���,����,a�=���>� a�Ayٝ�07%I��Y�������	�y�O��s)�V�&�J���PD|/FTG4�#�����"���{ő��Lz��/���GH0���I�#$�P�r���_{,��V]鑣S�B��,�,�� �mI���4�c(]�g��o�Jb����̞�VUdKi�T��5�I���NA������x.��{x��~9-���F����G���/�"sF���`I"�&�0�^�$錦���4�n)4Ƀ߄���-)mUѶ��uT�e>�7T�xR�ħ@�j�v�~߿���c8���σt�eAIN�+a��y����SB�,�1�M��e��S���Y.�Au{�!|<
+%⟲���	�X����sf �K��� ��h��Y�K�|!��P&���糤^��s2�����'�-��C]7���4D�һ}q��;�8�V��I�P�����dA��@'cWbN+p�}��<Y8 �l�8G��
+/n��h�$Z�֊F[һ�g`k����� y���h�l�ƙ����'���c��]8����RG�yYɖs����{E�c�B-�6`�	�&(�{.ss�v�7�FK�g)�������,|`�,�gzq�
+d$Z�Q� ��I��J�J�b��J�%Ub�3��̨� LW�iV�%$f�G����4��G����K�{�'�
+�o=��%�<��SQ�<\.��A�B�c���;��,+֦b�,�e�*�[(�Ҵ���EAJ8�E���PU�*mv<��8TB�&C���/���a����-�JP�@T�T[�a>B�ȇ�e�<M�����~�n٩$�h%�n�*IB������{tf?gK���J�^�����w�ū����6 K���ޏ1����+ֿ<[p���"���o���T�B���hY�TU��ϕ���Ԯ��[ZG�e�u���A�XϦ����;R���$X1V�����������I�E1��A��W��Ӓ�"Ǩ3��
+��[R�e� �"bq�������υg�0x�>���x�p�K��7Ә�U)�v]��*IQ;z�Y�@>��ϲ^s ���c;!_��F�[���ґO��;�']'	/�R��j�U�J��嘡 ����b�m^�k �C\)�EV[�X�����l�����R���)�m�ʽv���V���W��%�5�����w�$t�V���k�E���45���nT�V/�?g�������h�2z�w]ث\��Aq�V#V· ���d̩^a��F)��0 X�M��Bk7$IX-��~�ߠ )��3�|BS-��\+z|ID��0��th^9�t�,���
+���CכBc�"wiV�68O4e|�1u��LH��|y9ϫA��Ke�i7�J��;]C��M� �x��#N���C�#6���e�#��
+�Tpe���\Bx�R	�$s�i�Y���A��Ly�IZ���K;汬�$����0]�Zۍ��ѫ�_~���&���_��z#�o��YS�6嫡�3�"5�,[��a�"W���uq�>g˙�9�-_��dJ_7�Aa�:������Vf�����u��P��"��-����J�\K��̺��L�&ߘj|�xi���!VY�LC�U��U�Y!ZW�ږ��nY�=�8+�|�V�m�5�uTqsoCU4M<b@B&�o�<�̀V{@���B�v˱����1��w�  zP�-A��4µ��7�N8�����/Od|�O�Ɠ❟�{C��8 ��)��B����S|�tQjG���7Ϯ���h	�l�0�#���Gϛpyz�N=ߣ){�|��W�'�� �����?�O[����D|�G����*e��4hL�e���%�_����q�1�Ief�ϨE��Ecg�O���,r�>u<����{�^��1-]�U1�cT[��S�[����2�֓�gΖ��ɬ��dȓ��So��~6_�#�1��!����ZCVH���3��Q/HRnrV�JK<� k�d����o�D�ΖC�r���m'\��,��a�>�,����0[&�/s���`���gw�/�z����_�r�?<� [���1I�hw��._�œ�H�(�g�Z��ۛ�˰�js����@Q.��D-C�t�SeC}�}��l(b{��r�P�b����+Z5���Cz�t�9��S��%�L��I�J��H��-�� ��@��p ,�!�2����$���R~�\R'~x&<�v����â�K�%�y��z� �"E�e�{��kxnn%��}�OK�(F��_a�?c��")������0�6Va�*�I�<���lwXu��B4"�fT{{NL2�=_UX�J�sb]KW����
+�Y1���R�e| �m�j#j�n��:���(��X�����X!7>�^�#�,�N?��'۲�sa�����A� 7Ⱥ�/V]�R��'Y�ٱ_�UI�:����?J�T��-E������M��.����@��K��\�~#��GW�m�21]DC	��ؓ˫�	��F#m0��1��j`��j W=�>���Y'ԶF���pd�yM�ݰo[p��k�\<I� ,�Ⱥ�Z��qm�jK�V?�P��;kd\��i�ݷ'�gO(�=7����6��ڈ�Gë�U'{ҷPW�7��79��Y�I�|��&��q����o(���M��P�Q�5cb���H�[P&T�6�����;{D�����~��g��#�-Q6:���iN��Xs��#? �s���q�||������q�|���u߿	��ؾsWMh�Up���e���{۪�eɖ(�O��Jɟ�9��aX�	�8��u{p\|1mh:���v�`�
+��B�a���օ�G�r5�ssiq<�'W�	y���o_X�z]G>��#��Gn�EƗZ���M�d��y;&W!�2�wڅ5.c||ȴG�� �6Z���yE�4 ���+��c�?�� ��hi���ꍬ���w�V�c��1Gp� �}X�V.N��:�\M��;�b�ڿB��G.����ӯ����������Ա��P%w`Lm�!����iv�zě�N���F�bO`
+�P���08�������}	��[pC3�Ð��B� �ul�����qY�4!�� �����p�oY
+�+��WLJ:'���5s��jb�>��l,�JbW�v&Ewc��Q��wi�f�]�ȹލ��Q$���8��F֗�a����uc.�f���D[��0�`�_�-R~��&1��ܝ�:�������k0WC/u�����6��󯷡��_���r��   �� PK     ! ��  9   word/_rels/document.xml.rels �(�                                                                                                                                                                                                                                                                 ���N�0��H���w�@A�N/�R��M6?"YG���c��PE=��c��籼Zu��@�C
+�(�����J�[��y�XS�[C�`@���j���f���w»�SP3�OR���N���H��4���G[�^��B��㥴SHO<ŶP`��-�l��oS�M��&�wH|&B~����圷նBV0#��<�CH����p�d�a���kbT���<�88�s�ː�!������Q���	�T��i�2�p����!O>|�  �� PK     ! _���  �     word/footnotes.xml��ێ�0��+���s�m��n�U�n� ^��� ۄ��kN]�X5������=�g�:'"U��xS8�a%���LV�Q������_�<��s͸&�1��\���!�
+Ǆ"5�	�\�bN!?L`�e}�s�;!9&J��;!J>��E���g�Hjrn�`����G�L���E�QhUu@�Q ��C��#�n1��wI�q��KZ�#u��p.3�.)��<B��{&&,�Nޒ4��t%�}�"�Uh&,!�I�����$K�I�o��W��R{��߲f�5$g�*]��>����8�(a���$5y�Lŉ��K3�q9�K����s��z�ڿZ�����r�hzU~��=v�"j�>�^�RB�	n��Vr��ͧ����/���*7�m9Iϲ�8�]���I�׳~�D� �T:�ź�X*�Q<W���H���h,�p^�.��oq�\Q}�<-�mߴ��~�`���n�sb^c$Lץ8���-5�L�9�Z�b�h����\��^ۛ(sl��և����"H�$�\c�G~�
+�9�������ś?��j^����?�j���ົo�rԦ9�,�ݙ��)��~���C�n`a3�(�J��(0g:aY�nx��{#���]{���tSؽ�Z��   �� PK     ! ��TI�  �     word/endnotes.xml���n�0�����xbM��M� E[D�$e�o_R��Fn )�=�|�g�����2�@����Ap��p,��k����d	<mOP&8Y���n���m�pa��,�븐xRcd��)aH�0���bgn�`P�vX����r&��Dk����A���~�D��:;��)C�-#��\vA���0��h0j��h:
+dUuH�q�+��Ǒ�.i1�uI�q��qb�.$���N(������!��ˉKd�+ͨ9Y�?�1����WC`Q2���L$$���"� W<��'������K�A�~���V�M�M������8g��2kP���Qp�R�t6�fo�5��Q,��+dг���ڶ�mh�}�W{ǲ�򏉁�c7���#��5k%̞�v�Q��Hnг�Ԁ��c��eQ3�ⶺ��,��s�ǡmb��=�@�B�Q��]��K'&I���=���"��#�a�܉]�[�?WTߕ�eK���=���p:XUq^6�91/)���2?�P�5��l�y�Z�r�h���Sr,�n��$�=׵���N�؜��h"�BF(`M��O��9i����l�����4���j߂�Y�Ϲ�o������>\L�ƴ%;�g�{�Gi����\P��Q7����Q�c%�ZXpCy^�^���_	g=������sU���s��  �� PK     ! ��g��  �      word/theme/theme1.xml�YK�G�����z��a�5�H�k�6޵���Rk���i��ڵ0�`�r	��C��B1��c�I���I3-�ď]�	��U?�������4s����:G��[=Wq��ؘ$aǽ}0,�\GH��e	�,܋;�v�����8�:n$��|�,F0��96�	�M���.�c��AoL˵J�Q�I\'A1��1��v�Jwg�|@�_"�Q��TcCBc�Ӫ�P�!�qa�1;>����P$$Lt܊�s�;�k!*dsrC���[
+��5-��õ���^��֯Tn��Ac�X�� 4�NS.��f-��(mZt���z����׷�]_}��Mo?�s���o��^��7�kP�llᛕn�kx�(I�[�ߨ�ݮ!F/[�m�6kKx�*�+�OdQ����C h�"IG.fx�F�%��8�$� �f(a�+�ʰR������(:�QN:��!��#Nf��^�n��ŋ����|���Ǐ_>�u����e��y�7?}���/����͓o�x�ǿ�����_�A�g��?{�������rt����:>vn�6hY ���8��Kt�P�)z #}}�(��zش����4�gޏ�\�Z�=�h�q랮���V�'�}q>��n!td[;���`>��'6�A��7)��8��Qsl��E�.!�]�Ȉ3�&ҹK�"V��C#�2��$�,l�߆m��8=Fm����D��@ԦSÌ��\����4��E2���_�ap!��!����6�|aнi���=��M$�djC�"���>��gV�$���+b
+!���LZI0�>�%��C���ې���f��v$03��N�)���H�]N��ћ�Fh�bL�1c�ܾbó�a�����el��Udƪ�'X@����c�0Bv�����b#�,P#^�����\u�5^�hj�R�ա���!bc�ZoF�+��x]p��r�@���������ζ9@�X �U�-݂���LD'-6��M�C����Q��$yk�Q�����
+��O-�өw���T:E�d��)�mV5�c��5}4Onb�G,г�欦���4E����9�d�*��G�d��E?Z=��Z�§>B�\P�+t�#�쏇0�;Zh��iAs���9�m�3���~�f�LU����P83&�p��V�j���=6NG���sM@2��k5e�LG���Z���A늀�}��Lu��j�-$��N�E�¢����_K���� �H��RFn�c�T~��S�t�1�m�,�k+���i�D.�L�0����>e_�3���)�i4[��*�l���=��\�5#4����x���T��I�ɥ�?$�̸�}$������Db�PC���@��[��T{�Dɵ+����W��x2�#Y0�ua.Ub�=!Xu�H�G�c���-��Ue�1rm�1��ά����G�xߒQDgZ�(�d��u{M'��tsWf���P9�ķ�ۅ�D.i\ �ִ珏w��Xey�`����\�^庢[��B�Z��AM1�P�FMj�X�[�f�qڷ�fԪbUW��֋mvx"���J��¯���+�4��Uv�/�9'�A��zA�J��?(yu�Rj��z�������V���C0��⪟�=��t�|o�Ƿ��ǫR�܈�e������w��<hԆ�z��(���a���Z�v���������>t�#����kZ�F5J^���ڥ�W�u�f�5�������W�ռv�  �� PK     ! ���  �     word/settings.xml�X�o�6�����K)�F�B�k�f�{�%:&"�E�q���;RRl'l���KLݏ�}G���C]M��h.��3���%on/�_n�Y8�t�6%�D�.��M�^��ۛ��cJ��n"�nY�ӭR�r>�-�iw!Z� ���
+>�����n��
+Q�T�5��:̑���A����d�D�j^Hщ��,K����?#�|�ޞ%Ůf�2�U`�h�-o�QZ��� ܎B���}]�����w�B��/1O3�R�� Au5ț�b�LУ��=�hD��թ��u�3~�^'#d́�T/_'��Ï�u�3�D@�{��v��~"�+U�}��1Gs�K���"�D�:ɣ�C}�wW��{�#_K*��ʯ.��o!�s�'PIc��	�?f�]�A/ :Wp�|���-��Y~0�k 
+^lV�*��ZVU�+*FA�~y+i��H1<J���3������d���]��h��rz�bK�G1�ji
+�()�q_)�*��MB���R���ei/��z#��&�����=�'��
+ۖ�5��@1:�6��F�����_`�n����~B��|��D�9us�؟��ժ����5���Ŀ%�9�I���&�.raU$�6��d7��V�P�r��_YԔv�� ќ�?a��`���	���в�Q��j�E�L��o���B�oJ�_��o6L�]v�ȥ؛8�c��!���u��g�w�;6J��ݡ�B�.�c-�F��t�^|�Ny����'$�-����<�|+�q���^��H��Y���^hEr�3�2��-s�x^��V<��p�=AR�K<+���V�����oG�8n�X�!Zĩ�1���G�Γ;!�F���"�f�'~X������Q[��Eȵ�  8�� ��(�z�>v��	]��܊ �vEe� �<����	��!����C���GHj���ba��"��Ft�:y`�4BhE<�$vd��Z�Q�<��%Q��yr�#�S�v����-&�[=�s/��s�&֊$J�U�88ͬ5�xN�[���$����D~Y-HR� ��I�l��4��Z�i� fG����1
+�UZ�ɭVg����,d)T��'Gߪ���(��'HJr��O��Yd�y�V/��TOg�J�A���Hh���N���u�w��]̛_3���)�ڭGp6끮�U�Å<��eɻFU�����=�vH+����t��R���K���͸��x�������֫�����	�k�O����x��`�ďԌf/kf_V}��J��H��i�����ֽ�V�v�\=L(�*��3�[4`�`���-�g�{Xih����F�w�ᑆ�42�ȑ�4_Ӷ0�Jx���4.5}#�J�Y��?#�A0��}��+z;u�Wczs{.A?`�ݤ�ٔ�[����P��C�>��.z�+��H���M	9b���R`e�ABr7F}���<���:!��&�+ld%=�aF0����h�b��p��1�Gy���C���=��  �� PK     ! ?�S�  �~     word/styles.xmlԝ]sۺ��;����U{�ز��d�s�V���8������$tH*����j	�n<ӛ�"���}� ŏ�~J��'�r!������(�i(#�ޟ���}z�f�K#˔���y>���_���㻼x�y(@��K��Ѳ(V��p����+����%�P����e�իP&+V���E�|ptxx:�0Y�\,D�?�p��0��Q��R�����Qf�*�!�s5�$.y	i�P"�L�rQ�V��zdP�||h�J�-�8�Ӑ?�o*Ɓ��9"�qNk��,�_g,@�F!�&�~�����ʣ"Z�p�h[V�%˗6��xR���$|w}�ʌ�cER�$X��|��3�'�]A���^�+���`�����6�>V���dZ���;��Bܩn������Hs1R{8ˋ�\�֝K�G�0/�͗"��b�_��'��GGǛ-S݃ƶ����m<}�}f���4W���^�.��A5��k���S���(�:0+ˑ���e���Y�v��uSj����L�L����۷��Oĕ�"�Z_L�"�?�<���h���O�lTB�N�ߓ�S�8�>>�|���ڛ2��/� ��^�m����l\���~ə���xa��Bi��m;s�3v�-TC��j���:y��N_����j��K5d0��!�F�P���f uǡF4�!64ǡ%4�!4ǡ4Ǒ�h�#��G�"8�]Yh%�đ�����?��C�w�������q��w?��r���_�����5�[N��k%������E*�i8���e��4<}��� 	0ee�ăi!3��g�����+�@.���_g<�q���\�E��3^�3�G|r:���4䔉M�Eʃt��	rs���X<��ݷ!��:�ٺXj���NX���]���>|�p_iHp��cN��B�b�5|m`0×3|e`0�V̨\Tш<UшVш�V�'��*��*��*�p�݉"6%ޞu������R��0�3q�25~��Ι�,c�[-}��k��Υ���;�cZM��כ��Q�t=ܡ��j��j��j�p�ݨi���]Ѭgf�y�*ZC�%����v��X1<ö�$��L�X�����:��o���۲��j�*�v�B�2��M�z^�L-��>�8��<�#ΊL��fK�Ȅ���?&�%˅Y+5���K��<�ۘ��&n_%L������sp'Wz��C��E!2fu&�o?���4�P����h�D��l*2%IFD$5�� 9��?��\�,���f�����D�KV夃@[�.>��C02��L��BT��#�Y����?<^�Ȁ����ua�?�������&4pç&����`����6pT���,υ�'To�p7<��_�U<�l�����yp$s���I�S���lx��%L�#8%gx��DD����Q����b``�~��~��~�N	#�X0�<#=���c���������������l�!�����b,$U�YH�MZ�d%3�=!?���� -i��\��BdZ^�M���c��v��
+�>'�fQ����(�c)�έm8Ʋy��>3s���.��,�KG<s��m��˳�����^�=?��e̖��~sz��r�`o��o���Gf7<�d�Qx3�餿����林��L�ay���y��r;KnX����m��iitڰ����=�&�YW��k<G�ueQm��lW"Ֆm)x֕E�a�-����}?��1*rS0rrSz�ʍ��7�S�#;�h���'@�7��^��,��7~p�S׵�8�9Z9��?\5��ۏ�ˍѻ���ѫ9�Q%�M�]�܈�Eʍ@W+xD�U+h��V�ާZA�O�0p#zO��P!-�37%T`�%THA"�B��P�'Th�*��*��R�B��P!-T�@"�B���;ͽ�
+)h�BZ����/*��	��R|�
+)h�BZ��*D��
+h�BJ���K���*D��
+h������
+�}�
+)>B��P!-T�@"�B��P!%T`�%THA"�B��P͏��
+�qB��>B��B
+Z��*D��
+h�BZ��*0�*���
+h�BDW~V?Q�.���z:�����Uթo���6j��镛��^�K)��'f��"汐���gu�k.�@���u�}��M�Х�^�)����T��R޶���L�-����ږ�0x�Ut�.7���0�*3���a�U�-s��mBwUf�:��[�'�.λ�'=�tZ__
+]�h�܄����ڔc(��As�F�M�F7O'X7
+a7�/�Pf�P��M���B0���(�PC�_�aaĆ���/�n�W��?��j��5<�aC	�PC6��N��!�;��j8�Æ���l�!�+� �j��5D����ѡ�l�!jH�
+5�����CQ]�6gQ�FE�2�M�,C��2�g��c�dY{��,��j	�js�j����7znB�0�	�x:1���Q��Q~�ƭ��B�/T7j�j�j�j�3Ը�Rg�q�%w�q���P�VKm��/�n�W�q���P�VK��ƭ�ܡƭ��B�[-���Zj����j�j�3ԸՒ;Ը�R[�q���P�VKm�ƭ���ƭ�:C�[-u��Zr��Zj5n��j�j�-ԸՒ3Ը�Rg�q���P�VK7�D<j����w��e��?��{��\�?y��3j����_i�y/��~�|���nݮ�O�����Q��*m�{T��6�W?ז-C�T�Tm�ճ�MUϠ�o�2O��m��Zӑmn�]�t��{ou���	��g#�N��qu�mU��P�g�ovS\��<V�+{=���Oy߰��r��j�E�w|hY��^>}�i��2�4;S~�����w�<���gJ�Z��ns1�PO��֐K�������N����]z����jm)�nO�k�"Snυ���xx|yzrrY~kU��0�������~��S�fquww9Xc�tu����|wȍ[��X��Cm7U�b�d�~z{y8�����D�f��<���o2a�j�� ��	s���X�"�q5I�_�Xn��gاb��\	���]5�z�+�֯;1i��]BF��:t��)�e�~,x��v�>M4}5�OΪ"��Ք�b�m_��آ}���㓣j��xO�ن�I�������;L�KK�~4�0�L�W=Twq*�<��%y�]m}qN3tEk;�:�VNW�FN�m���Z�w�T�/���aqEi�������r����o�w�~�"lǈFB�N�L�Y�P׎��<���E`���kg�۪�_(������6{(�����ιVe��F�q��|�o�W��   �� PK     ! �eQ  �i     word/webSettings.xml�]�n�6}/�0���3�l�@�آ@Q��(��LCR��~})_��F�ZEE�a8�)�D�!��#���/U9y�����)\��$_�>+�ӿ?���I�&�,)�"��>������?�[]����l&e�\U��t޶˫٬I�y�4�~�/��{_WI���*��y\^��Z&mqW�E�<C!�tS�����4����*_����:/�_4�b���V���|�-k��M�*7xUR,^`@�������o/��l�h��X������ L��a���r�Ȇ��"���o��=�@�����5��j�6����hֵM�d�4�}�|���窳w�^����urW�Ѓ&�L����`��.�_���-t�pc7a�e�S�=NVW�ӌ��Ypn}��g��瞒2�鬫�����Պ��O�ü���_����m����u�fuWj��Yb��7���s]a������҇�<�~Q�]ٰ�wW4�m��C���o�s�/��}(�u���N�����x���	N@���n !H(�����7��q�]�;�)a,wH���oz0*��q�	錄����M3�[`$@hlb'f�����BM�� ���LI�U������	V�f1xb`����Df�،d�Ek���g(P;����>f$�r�a�G���j�L� �>��-hKF�>~�wNk)���=���B2�{I^�0 NXҁ��r4�T�)�%�A#H��Mf�X��!i4QfF�HN
+!��]�cF:�G��$b��ωo��4)
+
+�z�Ь�ܠEڎ�tʃ`U	MVY����Y��H�h�G	�H�H�<1�#)%:В����6`�����cZ�dZX�7Ņ� ��q(-	β�����Hh�G��fB:JH��H������[��SM��� ����b`ۏ�9pFp��o{%�D�=�Ķ?j{I(���e�#��k�۳�����?H�0�?���+�B9ѯ��H�I���b�瞘��0��d�B��"�$�8����n!�?_��#����Kp����?���T$Q�x�!�5�!!?�|VF�a6�,g�B����^��NHB`Pf�K��@�>���bK��.ՂӀ#�Ԁ(9������O��7���b���%:	�m��#Zn<�e�?	$�1���mo�
+�'���"8� �<�0H��D��?���a&�|�� �~Qi�8�묄�\|1Z�)�B�R!�~�fJ:�GH 6��y��R�mQ_󏾾������_K�ү����M����t�/   �� PK     ! fSJ<0  �     word/fontTable.xmlܓ�n�0��'���	I�T��h��^L�8�k�A�	����@�u*��Es���s����ё˵�Q2�(b�ꂫC�~?�n�(�����X��̢���Ow�������H��ʹzǖVL;�5S�,�����9Ē�?M}C����{.�;�)�K�c�[(�,9e�6�)�c�����@k�Bk�)j�)�f���I���,�@�S��.���;
+((OpXI�Ȧ�+����4ƺg�P9��bgy��b���fF����H�C���G,[��������G*b�1�M0������t�㠴!{$��"�� �Wp�oa�N!�G�l����("��|oxH�Di����L����x����b��V�X�!�F܅K"�8Q�rk�D������{�R� ��=�����q�C]$��0D��}$��
+��>2�D����	�Iǡ�s��;W&��d6zbm�KK�^1��%����73�d��$#~�+#�u�.F�3qd�SV�� 7t����i2o`,�V�W�0�?��i����ʽzD����G�_��_   �� PK     ! �D  �   docProps/core.xml �(�                                                                                                                                                                                                                                                                 |��N�0E�H�C�}j'myDi�x���D�����4q,{ ���Iڔ��݌�Ӌ��>�:U��&��E%�^-�c~���!ג��i�����(&��{[�����]"̂�MB�k(��x���[eK���+j���И�Zrɑ���H�H)���E��B%ht4�Dt�E��;8�)������A�N�_Nƺ�'�����#���{�*�f%�d�	*, K����x}�����ZX�X��ƪM��^��L;��|M]Y�����6	NXe�?dxw�.�˾)��Mv	�Mp�ݱ��퀅O���l�9�6݆�o2��$}�;�izu�ߒ,f�4dQ�s�'���ˍ���r����Y�N��<�N��lL��|�4�  �� PK     ! ���  �   docProps/app.xml �(�                                                                                                                                                                                                                                                                 �S�n�0��?�ǔ�4��A�ȡmXI�je�H�d��_ߥT�r�St�����۷�Q;�b�I�
+�����V��rqÊ���`��;bd����	�cHcA6��>%��<�=�'tl�q��Da�q�4Z�S�-��gey��-������ ����^�ک�/>UGOzRT�z	����| D��J�(gD���c�z �]�������b�� *Q�����>"�g�V����V�Eפ�3[d��)�
+آz:e)�8_��Vn�y���Q^g�C$�
+��vـ�(�B�#�n@g���<�J.Q����X�s�V� A�M�O�S��N������1֗r�%8O���sw�����N�f;�Ց������]��R�����?⣯�]^��=<'Gs�i���h&���lFGbK,�4�a(!`����a}��� ��S�T��jR��-щ�Mސ�  �� PK     ! ��+  E   docProps/custom.xml �(�                                                                                                                                                                                                                                                                 ��]o�0��'�?D�7�GBt�	il����2�I���Qlhi��>�����eʕm��������SUgh�2z���H�&��n��0��k�K�a^��7ӏ�w���q
+l�%���G��QYq��ہk)LSq��Cd�B	Xq�@��b<���:S���\��7:���҈+�����^o:�-~	��)9	_�|�Hp��2�#��-�Y�"�aLo�|�ϖ? �&�0м��7����3?@��$#C8���W�d.� �)���l�_j~(A���nT֏�5�]s�q�>Gol�IɺRn��u2f8c�$(�)C1Ry@,������qW_54-�P�=�g%S��t�upL1��g�dG鈦#���a�������Z����*�@���vE��u�w����7J4ƚ���S�Z�V����@\��x�:{����c�������3���{�
+Ű I{��w��O���lW���Ѵ-�N�G�G!z�&�|�*���]��6G����'   �� PK     ! �k��   3     docMetadata/LabelInfo.xmlT�Mn� � �0v�X�����z��5?�!Q��w/�ݍ�4���t��<q�.řʓ��I����>��Jr�h���3��L��d������r!�y<n��Gγ�0@>g���ZN&����h�~;�W,`� ��gg�u�]7�A1Ѷ��Rtl���h�e�����Ǻ )	X�TǷ�һ��]��Ck����^�V�to5S\�j��j;��<���L����   �� PK-      ! �7�=�                     [Content_Types].xmlPK-      ! <]��/  s               �  _rels/.relsPK-      ! ʀ��  ߝ               1  word/document.xmlPK-      ! ��  9               #  word/_rels/document.xml.relsPK-      ! _���  �               r  word/footnotes.xmlPK-      ! ��TI�  �               N  word/endnotes.xmlPK-      ! ��g��  �                )   word/theme/theme1.xmlPK-      ! ���  �               .'  word/settings.xmlPK-      ! ?�S�  �~               I-  word/styles.xmlPK-      ! �eQ  �i               �:  word/webSettings.xmlPK-      ! fSJ<0  �               �?  word/fontTable.xmlPK-      ! �D  �               ;B  docProps/core.xmlPK-      ! ���  �               �D  docProps/app.xmlPK-      ! ��+  E               H  docProps/custom.xmlPK-      ! �k��   3               EK  docMetadata/LabelInfo.xmlPK      �  gL    
+```
+
+### Model card: License section (verbatim)
+
+```text
+Please see the [NSCLv1 license](./License.docx). <br>
+```
+
+## Family `declare-lab/tangoflux`
+
+- Representative repo: https://huggingface.co/declare-lab/TangoFlux (2,233 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/kernelllm`
-
-- Representative repo: https://huggingface.co/facebook/KernelLLM (2,460 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE.pdf` (verbatim, truncated)
-Source: https://huggingface.co/facebook/KernelLLM/blob/main/LICENSE.pdf
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/declare-lab/TangoFlux/blob/main/LICENSE.md
 
 ```text
-%PDF-1.4
-%����
-1 0 obj
-<</Title (KernelLLM License )
-/Producer (Skia/PDF m136 Google Docs Renderer)>>
-endobj
-3 0 obj
-<</ca 1
-/BM /Normal>>
-endobj
-8 0 obj
-<</CA 1
-/ca 1
-/LC 0
-/LJ 0
-/LW 1.33333337
-/ML 10
-/SA true
-/BM /Normal>>
-endobj
-9 0 obj
-<</Type /Annot
-/Subtype /Link
-/F 4
-/Border [0 0 0]
-/Rect [171.48747 583.03711 173.97252 596.46484]
-/A <</Type /Action
-/S /URI
-/URI (https://llama.meta.com/get-started/)>>
-/StructParent 100000>>
-endobj
-10 0 obj
-<</Type /Annot
-/Subtype /Link
-/F 4
-/Border [0 0 0]
-/Rect [452.1796 444.06006 454.66467 457.48779]
-/A <</Type /Action
-/S /URI
-/URI (https://llama.meta.com/llama-downloads)>>
-/StructParent 100001>>
-endobj
-11 0 obj
-<</Filter /FlateDecode
-/Length 11237>> stream
-x��}�,7r����'EF�
-h4:��0����{a{��>�~��]��dT�LV��hh�]]�{���b��g��L/��o����������/���?����?��_>��7��/��|�lx�Ƈ����O����(Dz��K�����O���O��o�o�W�����69e��K �B����X./d��|2��a�9��J9�%x�!>������]������X�x�,&3���������F�ۈ�K�]��������ۆ1�K����1ې�#k���=ù�p�����<��Y|�g<��O���GH�.)\��wq��{�~�G�j���pp���"-ѹpFxagY�S�������'�B�6^%�0^�v��f���uD���#1��-�=��۷�y��p68����<��ъ]˛��Z/�p�b7�l$�xv���1xj�r׀N6X����A�L|<�,�#��]"&�X��B�m�E�KXl`�'�x��!τW���'ƻ���=��Eo1�_��������R��@ֶ������?r����T3[�%ͬ�<�l#���q�=}<�*vr��̓y&hn���~%a�,]��j}<�p��D,��bG΁͵��r:��׸��BǇ�XgN��~!i� v�~��Ot"��EbZ�]����l��LޓI��,A�29����z��0�<z�}#%!��y�	5��xao�� ڊI�B�0u�$nw����1�p2<ޅ���2m���[Ly97H�A2�փ�)�XO����|��B�R^/^;�8$�Ib48��_�{�.�������8���q�����ɾ���∱
-Ʊ���_~�7�6T�����O��/?����>E�,�h�>p��hYd�ٽ����<�Q��������S>'�_?����n�Y? S�v^�v��߇v$@&d���K#E6��w���U����o0㒵l�v!�[���aOip����ۚ�sЃ`ۛP�t+ɴ�d���>�/o;��)6ђ�������h��[�s�R�f3�_���{�� �k�]�6).��(1�'`4���3�e.A��љ��4R�h������YCK�Y�ͫ�-�#�`7N_%��3�xh||Rq�,v���I�$�rf|�bʻ#c� ��mx�_��O"�/���+�s�b?xͽ�=ѥ-c�����X������~�o�o��B?���\d�O!�N۶��&X��WV�c���������ޘ��{��\�N�/Wfm)�ݤ���e��@����%�f#��_-�i !`�6��K7Bb���@��%��K�W~[���vs¿ҥ�"�"'.�i���I�B������per�����&ylZ��yh�<�E�@��*X�$�%k�k^_��7�ۜ����*�]qַ���,����@"/I�?��`\ӽS(�O��&+3�Lp���{����^�j	�=ދ�te��,���������m��|����4ʢue�k]vڪ��n�Vլ��_�'�N�B�<U�턵���٧���{i]�4����Ҽe1tؐCܞ���a0ZH�韙:ꂏ�ʞ�hF�ټ����Јf�R\�^qK����6�ش�p�rY�!�yw�<_�ē#Ѭ��y��Kss����<A� ���mW��d�`�[�X�ߚ�'V���Lٞ���Gp�pf	����t�n���Y��$�'CIN��y��9.6�T<�~f�~�=4x�w����[�N�2�[��bG�0؀�=l�Y��L^$9�5)m���1�0T�7�����v�tݩ�%�w�]�����(^~�;H4��3�T������<� Jc�P������ᗄ3�{�3t�\\:]l,��ۛ��A�t�a�S�|��g��l3�Q�`�Y�_C�a�r�n��=R���k��^� q���7�z�����9�P
-�"C������$���~���~�9^�9���m�O9�Q�^8��G���0H��}�y�ٰ�o�(a��7S!<lc/ʙ�g�>7+[�go L�B��?� ����)�*�5ޙ��$����?����f|�N�ۊ��T��R&o׭�T4�v�~�� -qJ1T�XI
-k��Z�O�Ry�5��S�ɚ�aX��7�5[A�f1�Kߩ΍g��t�E��.@�L	r<R~��l%Ʀ��+�$Z�7pv���=d���5�}$�:6�wڙ:����Ҧ"�BSETw�z��������f��������ޯ{ț�����(�ֲ}�o��Zɡ�n���֭}���u���A"���ty�`Y�F�Vۆ�[�c��)��ϛ�T�)tϔ�-�ޱz܍�bE������"c�<�vz�;���]�.e`K-.�"!I��jLA����p~�8��JtnD~����R7����n�{�I ��}p��|�P�	O�UP�@�	��H([��>������S6&���n���G~�δ/�y��xW-��=a�}��}�����czC�*|�%Z)%��6�n�x�.�7$�"�yWw�tQ
-R�J�+�ĥ��h��%�mC�q����Y2k�ɻ���?��"mˋ�L�BM��2
-���!�W�&��6V\����sC�3h�W�w�jx�dC��/�?�}!�N%�U���!��԰K�>���%�f�ǫ����S����x/�j ���Ϳ�R-��Sb�M�p��2TQ�[��]�r����R�*�z��e$��j�X]�)��Z���G����Z��<|���jID���!sQ�:���q|�w�J	��>�yR�鲭z���:�k��!���p�
+# LICENSE
 
-��3�nSOo����T�q�� ��x�)�|���\Ʀ�~RKv	�Ӗ�7 
-&r�G��ͤ$���P�	.�I�%ɡ1I�uR���r��<��u\�L~�R��]J��Xd���=�,��A���5SʘSYB��f��[U��mU��ڊ��{&_3�w���-��d&�(g(x�ϻ�,pM�:!�k��������ݱ'����/�dD�,�}�G}╺��ӓ�z����떠z.[m���*4#ClvJ�-ώbI ��8��"�x*����X���!7���c�x����AK�![�#�@���3v�.�w]�sQr�rQl����s���USk~;I��%d��g��9VҶ���v�ݹp�fzA���XE*��m�(��N�،�JP(����"��.���zR���f�+����e�5}jY�F����]v��}=��g�f���t��ig{���� +�x���ՙJn|�jp��E��$��I^x+A���"c5��[ߟ>`:�_�J�J��sgp����y~+=a[>����jKk"���J��.(P�FQ��l�7.��m>�C��M�O;(�H�>K�R�ԟyڏ87�6$�w�����Ii�,a���<ꔱ�c�7�f�⽱��\e�^�)F����+�IX�G˫w�.IL�A�_����rS+�jz)Eڥ&C�3vo�V�d���%܍A��}0����u���t}�c�x����4��V�bxNК�,��rOc��̉m�x���w�(ƈO���8)@�ǽ�R���H�ᘚ����ӳ�5���
+## 1. Model & License Summary
 
-�ގ�Ks�_�8��o*���7�6i����zΕK0�	>K+����c޴��
-���
-,E��v>�����ea�	x�l���Qrh3���ehZ殙Ʒ4��I�H�Y�I3�ȫ[~�.xI*X�e�vt�l�i�aQhŭR_�V��ެMzpR��!�W�}�X��Ӽ��'`��}
-�{BeȚ�-T������N�N��̮ɋ�j7��`� Eԟ��z͝�3sX��
-�Ie�-�kL��/�Ц�)�g}���G�W�L���l�D�H�Ŝ��R5���H�	��|�l��N�T�i�qk�x�6H�MT�8,�q���$,Dk*�}#��s�W�S��T�"}@��%9��U�[��T��t��pM}���Y�����r��}4���͂�j�Ik�$p.:�h[���h.�JU����*i��2�x	lk�B��Z�$%�����+5�DUH��T��0ې���]�I��[���U�	
-�⭷�>���v�kRO���K~�<��5��;g�ҍ5�P�7��1+i���&Γ�N��I�VM{���Y�6�NIC1���N�B����Y\�n�P'���v:�҆�`�V�n4����C�\.���!=��aM+��A/Xn�n�E6e��ҭ�ƙ|[%��6���wғ������f���Í�,�z��A����5��߰�������Ɔ�~����A�L�YۓD7�\9�ԯ^G�	�Jf�]`:�ŋ�P�&���Ń��y�b�����@Q�x����!�Ob֢�9@HT(^x�O1n�.�˪�,�:iG��f��<[S�H�Oi��[L���S��*�~���O��䍔���M�(Lɰ�b�sGkY�/��HԖ;�S=1��R�=k�ٮew5V<Y�b'��&��x�ݺ��Vő��tg�H�Y��T8J���Ж(W\�'l����;�8�-0I#��A;�Jj������!RhOS!�ED��#��`Â �.,��:
-��F�C�0�=�M�!�a�V��=����~��h*>�����uo�T(	�=Cږ΍�,ļ`3��^�'�*���7��@��f%��:�����\��0�m��B	�1Zߐ
-�
-R=1�7~�4��Yb � �%J����,Q��lr���S9�բLZq�L��� �_�JԻ�F���05�]�z�d/n!�2����L^u�q���q�b�E~�%�����d�z���l�ê�y��l$-��
-�{��v����Ͻ�C��o08&{�Ï>Nh��\X|4�	�|v�:�%��i��½պR��_��~c`9���H��5��G�7���Tť��}.�=9��0+��
-��U����(��V���-�.�h���0�݂�u��J~[��&8�~�k?@i���pa��at�Ҟ�yp���ay�
-�����55�O�r*���Y�ִ2uhy�B�?9�FA���lwV5:LVL�V�s���dR
-�Pu4�1��|f�%�+�"6:oj��ߐ��\����Zy��64��T鯪��R�U���|�pu5u�92Y�p�J��IYc�T��?�`�RR�R�w���U��K����0�Hr��Zn�8\,N�ҿ�� a/��4��58��R��m{�c�I���DUG��b�\aOׄ[iv�÷���GL�}γ)��QfR�[L<���(��L'��j�G3�jT���1�E-~�R�@ޓ��j���I�!t�i>�6��5ܸ�N=�뷄�3�Z�@mܣئ���m^��!|ݡh�1�w� 5ߌ�N����n���q@��!��U��J	[x}ɮ�����O±��v�qJ�B�pzd�"�B��v�=lR5ݺ-T��<!���5a����S��A;�Q��e�_��9������5�M��;�h�d��X݁��Y����O��6l�~�&�-�҃�H��κx��;	�Q*BiE��@w�9�"����G뜴�7��M�����G'��X���b�v�YH!��B�ЙZ�!�7��`G;��,Y�:&q���G��?�|�I�?�|����<ĥb_{O�G�z�{:�}4��d`�Ŕg�r��&��4|͒��1���:L|�}��x����q��5�j�#[�k�9&�k�mp(��t~L��R.��7[�.	�C���%�(�)H}`�Qk�D�UH4����:�/�S�Uor?ࢦT��S��-]o킘~3�V�?>Ϗ|�3��(��)ί����7ك�+�|�g>����_�	*��%���6�z�g���q�l#SE�4,T��Ӹ�,ōy0
-('?�z1�Q�{��IG/o���c)�g:��!x�9X�8�uч�,��DP�.�+�j��U�Hd,�x@Y�(fA]�僿�Y��Z���Me?#�#�7����_:��Hv���J�	H�/Hn�qZ/({�.0X��i~�եJ�/&�Gϻ�F�vS��(L�9H;�5Qi֪>���묿<�y�9'����d\�I�^좞D�~��~���:@鑕7�ߚd�04{�q�N>A-	*�/檨�4R^k=Ѯ�_�rϕd��jn�EV��oS��E��E�O륣my^�
-�:y�銹�&��&O�7����m���)[qVe~8ڙ6I��,�x��2�Uεb��w��#%��Y읃���Y%��dYdC�
-���<4rv����f�'��~!c\� ���cLGc��aaP��Iwn���..	FC�G�9�b
-�/9�)(��A�#o����.� 3�PҋQ% (8o�|�YlY�tݫ�%t�cA���b-D��$�䉨 �C�M����;)���D��6z(�x�����i��m{|�k57�IZq��]Ʋ��jh��!���Be��0d
-�7Q��u�Q�@{�4$�Œ��|����7&�^���v�yn�*����|]�2	0|.���1�^�=�v�0�<������E�z�e� ��5�̵:K�׿	S����V	qr���8[�<c���c�1���U0�T�;}��
-���,q/��Pf�$���ɀ�N������d=K;Rn+��o�H.�����#�HnG�M�cn��1��c	�̄�&����X�7�
-�7	��1N�i����}��$!�l�_i8_��4����<N�'�<x��� �P���zǧ�&���Nqó�����	Hu�W3r�"������X�Ŝ�7E��S}�ڬ���?��2Np+ y�`[?��Ⳣ�^g�D���i]��ͮ��\P�Rj��i(z��\��@����m��6Ġ[��V�x!� �ŀ�����=V���4�.�0[S��s�r+�]���4ؿ�P��B�����Uʏ�{j1G����X�L��^��'�ڷ���s�T߾} Ŵ)�&Oٔ��α	�b�^���AJ���H�P�Kc��2�;	∭1���n=�!=�Ư}�}�2�EDG�o�҅u��Ԃ��+���2p�+:6�>��mLaR(����Q���~�7�#rz�)���19��(��Q��[��Q&�f
-�U�-7�6U((�ha���*e�,�Ŋ;b���F�I��_B���k����Aj�V��h4J�R-�DͶn��u��z��=����hY�b���휃�drb� W��"����1�߶s
-����^/Ah.7/ȱ-�<g���p]�*�]H��<8ּ;����v�96P34��l̀�^/�>�0�o�2na�����=$�ܙ�j�bg,��u��;�a�_�ܷ�MY0�s���f��MT��FU�������)��2�Z&�U�U�e\�h�_Lv`"�C�bn�X<�Ma�֊�����d�V�b^�d*�{�7��s����<���2�{OA��u$��=L��"�y�",��+��}'��	�([��ח[���D	6��m�`�2��^����_�uC$�4��C��Sۡ�	hA�hXƖR~7zޓ�o�p�9�0��!���U�nQ#w�8gw�<���0�t�R�� 2��8�A086�P�jk�ޔ�z�$B��}�Cӕ���y.u��J����戏�N=2˚	�֞u��-P� ��	*����kHBL۩~D(v�=3T	7A��?�E�>�2tg(��:/��S<�$���!n�ڟ�Mva��/Up��_��!l����ĚbK�����\(��~� �Dj��V_������qg��8�ė��,-��`�m�m%fj�dLT���H� ��I�`��j�z�����fk)C�@ɀs�($!�7���Le,:wHiTG��ְo���Ǆ2�=oc��m����v�������O�A�W��{�������j�pu�H&S�C�z(��]��Τ�*�Ц"��>��6�������ʴ h�A#]㆟�9�$����e���=2���p��CR�s%E��ɾ�7'_=(gx�X�	�2%T�d�����A���z��8�A�Sv�ŵv�[�
-��Sꐂ�dR<�uSvy���|X#m���Ќy�Y���1����F'{'����������*\���Z�>bkxJҫ+�)���6�K�Y���}�, C��mʿ�����u߁�������1���%BIR�����o�'�vxP�܃0���wB�Tqӧd�?�9u��'�VG���,�*E�퍉A����o��M�8֚,Q�[�v�Q�d�6km��W��L^k�f�,X��.�z�qI�DXJqEԝ�,��z15��c70�=WB�����ޔ۳��x�?~�Btw��S�7�>Vmpu��ʊkm�?0�N�Hm�<�?���J/70�_��������������O_~����?��"|��/�uX)Ή����dK�b���_�s���l��~M=�d�kiȍ2o�-kĴ#7�ߓrx��2_�����v�pM�L�Q��P��F�;g�@*�v�����}�3��s�M^��b��T ���ՈGS���P����T�3"a�I8Q*��{
-�{��'�8$[=����
-��6.�WW݅��0]�n�K%�ܭ5qwZAE�o��<�UIB�)U�<��g����uf�1��[�t,(�|�Q�򐣱#�P:I���� �R�~'���7򗷃t��+��~�����y�MT)�i�ߜ����a�1d��I�k���S�N0*��J�txv��=?��Rl5�h������1��Ӻl'�qB'����Vϒ*`�
-�͛�S��=?,��
-�å3g%��A���6�9�
-���#��:�͕��?���/����4���օ2C��!_���0����75=��bA-�y�1r�7�0��FR�.�� ��=-̫*iA�����NR�����J�6����L����	�G��D����c�ݼr��R��s��}�)�8�NY�$�e��PWu��3���u.��1$5N��*���]q�ªj*aj��O�PI{���P�X9O�n�~����c���mv��}��ɋa�k�����۟�y�o�gK!7Ww�vf!ɞ�P*��<�&���2Z.�|荒SY���r�5D�(E�9xL-9��S�`(��1��<�c>fc�@�6�H���xg��5GGw��E]�"޵Mn��F��l؊2r5�N1a߲s��*e�1U�U=ռI��kq��fi(Ϳ���D������io��M��5W�p3	�"��6�'�?r��M�PmU{����Έ+��̮��s!�'�-���|�ء���ɣ�@����E�m����ʁ�ʐ.a>*{���i7��fzZ���%��=3�'"���I'�p��G��o��~8l�����c25�E�F�k��]*	��F��j��c��
-I��K˟,,`��%'�*Н#?�WU�X�}���K[�L?�`в5�?�C3۽_�5��\Wmj�@��5�*��JA}�ޣ�J�"Z��/-���q?ؙ�G����q/�$����yq^�0�?����=��8�C� |8�f؈�k�D�/%פ�੢%�5�/[}���a���K�S�6O��@yX�n>�cX�l��(�%��#�D���[�Pd	��^�M��UV����."
-h�*�[,�U�R������x���yI81�ב�p�c��]�Z�5�V��Z�;���E�?�Wfm�^�s�����I(+����u���&
-Õ�4��<?�n[�����Z>�����l�A��'J�A��R��G�"'�	�%ιߡ��<��v�F�kc�`�����M��J�5�<-�Ooy���!�����$xQW�n)��ތ��	��9|��L(}��b��;�}��݌]��k;�H1���a�����q<V�C�;��%Z�b^=X�������m?6�Ń�I\ޓ���$/��F��(Ф�Yz����lqʗm�_�� &T�
-��8؍�:��z�s�G���ls� 8���%D����	@%��@��S�L(�<�{�����(p��ڍ��kőI�?��&�2���Z��y�.���c��	Ʀ�G������t�CF��[1�6�&����ν����|I�R�B�
-[Rm�B�ot�����qCe�{J+<J��P��"�/�ɞ�+��V�����M�����n�ζ��e�x���}��h76{l`�=��� "�gM�Z��tg����7���Π}�.l����W�!�1�v�KWѡ@��Yd�����n+��s������@uh��z_�6�P���uu���&oMǹr�� ���N�J��H{d��{YZ�&���י�t=��l�*�)�~��n�XLȳg�ݝ�j�(}B�H?�%�p���2��M�dK-�~5��/��y�b��e�N���a+�m���(��qM:��Y��J1Ц'��d��Z���	k��	[�i	A0�w��6Wit��6�M|䝽�2��u��\���&�;����߅��}�5���O���I
-�v%s����d�;r��K��w���� ��2z�|��R=���AJ�WSvVg��wr,h��J���3��(�˖�V���'w�rkO
-�M�R=u*�V�m^Sk���5�NcQR�KP8zXԘ[�"M���7���Z'�eۺmL�!GK�3�����m�~8_��K}�'��C���h�cÐT�^-�9�M�������=��h��v�	��vҥc��O�����m�Χy����U������&�c��a����x'�A�;_��Z�C�M�x�	y�b���&�������o��;�LVQdk Y������z�[|A���E��S���!���	u{[��qA��:oӒ|�Y|����yb��ifW���9�V�f6��1��{i�W5�G�=�6ι�0W���F�:Κz�9��m�����c�u�r�
-��ѭtH���w�{_�s��AwN�ES#8 �|f^�f1J>r�P���f��^��(;]�Xl���}�-�B��_s��;N�P2-n~�Pj4メ8�T��WV�O���a��ӳ�C��.FZ�|��*j��&�
-�=Ͳ�*
->*+��y��U)�L �i�{�٪)ղU�-[�>W�e�P+��yu������ͬ���ǽ�'��6�dzy�3��h���	��'Mp
-endstream
-endobj
-14 0 obj
-<</Filter /FlateDecode
-/Length 13645>> stream
-x��}َ,7�廾���eq1�
-(-՘�f��ހ�az��c���pZ8Ig������{3"͝��v;�Y����R����?��?���O?�?t�����o����O������A>�.~s���������D!y���?��o������3~�/���6���7�M��Qi�d�\.�����O�c��1��⊏��y�z�sH��<��hS!��}��&x��N⻡@�(�^�!��^S6��0ޠ�0�-VF�(T��A%��D2�]�i��8��)�X��5�O��yJ.��R.l8�;�l�+��n��Κ���&�� ,t?�G3|-c}-9s�?O��hO/�q���9�s��N�.����O�$�xF��"0�_8g�1�k���1ʱ���#l0�gzM��DSu�
-aս�s��d�y\��pOd�y��ar�؆bqh�t!��S�6��:�r�lB9�>9Z(�
-� �v���u��woC�"����&�`n'9g^�\�%7��S�b���d�DP"{	�b���Ty\"��R���5��S��#[ߢ;0}�S0�w�"*�\�\+���
-E�Rq	�C7a����aH��Đ`�ЩJ��	zyց97�ϴ�x?���+���%�s��xɂc�%?�h������zt��< �.�VY��ץ~��%��?S	�y0���ܻm�y���Dan7�;����E��̲�^��M']
-&�R���c�jӀ�!��e�qs�*,�H,\j�C8զ���� 4S/�\L��F�{����8�N������q,�A��>qc*�v�(\��>� �=�P�O���_�������ۯ���{8�C,^�����B(��/��l������˯��}������J�~�x�F(�B9�6�.n�0���?���?�1۳�N_#������2�����v��p}�� t��%�Y.T�
-e#aj�f������lԜ3�������E�;N�\^FȰ$��Q�n�Ģ�){�᧷�2�����6q��u�b6��ru}I܂D;J1m��@"�b��r[�w�ӻ-��Ch���n�`��랳-O��b�{�Z���-V�s��^�;\ �y[����I�פ�]/�2����7��2�A��#E�),,��`C]X�r��|pt�=_��u����Ŏ˰|�OU]5�2��B&[��w-��U��O�P���*Ao�#�)�N����8�l�;;����
-�8��5�&��^�	~�?H�t��˲�4���k�"�s�V�njC2D�\�1�!������q����|�^�[��C˰��B{%��<W��g�����S�8vdNP�kD������)`�x���6=��I�Y; ^_<�䂭{
-�w��mI�3"�
-K��������X�sJ��jgCFn\9n����;q��CM���ɭ�*�,RbE-���/�	���WB�=��)0��b]N�B������T l���]�3����')X��!t�M���L�@)t����ە�I���&n�B1;�;�g2W�b��r�k��ҋ|�x�tT�铷�U 6!�u7����߃�(c	g�+��}�;2���Ώ߸&2��?0C�㲮n�aHR���'n�,��pk�
-fW��`��;&	���xG�790M9aBLox�da��x��ic����/�
-�/K���C.�9��U�:K��m�Ȍ����1��ë(�'�IHMG
-�*�۶H]3?���;b3��u��}.�r�#�!B	!�o��3��;n�&D=.^����>�Qy�����o�c�Ax��A�#$��O����yU�X)�Ҡ��S;]��9�b������5��]TF.����7�s�J�5(�a]�`4ֿ()I �0�a�$Ѷ�$�v�Q/F~�g/U��2�.�C�:�Z��,_KxUʨ�3�%9՗��P���8%$Aݢ�{Hk�>_�3����{q#9�ע\^��w� j1�˒S�0��0�WgjRjf�QI�>�g7$zS��*�w�첃-�uW�RjU���c����3[�$�4���r�K�A�ct�����<<��˦a{�$�i�pE#(̔wq(UE�W���$�,؀��&jT�>l(;�kWF�^�4Ql������A��r]�>65�8.�kR�������t�A_�W�!I��-������h��Cq0�b	��H5��jqrR"I���g!wpD���F@��D�b�i�J�la%I��H����ux�8�>�P��=Md����ۍ��$Q郰�H�"��$BԦ+!W��/Ť"��@����F9o�`��:O�$���^��U*���.��	�%ك�a�_>C$k;.�SXp���:�E�s���t<e��/�nUs��0���P�E��l�4(�Ͻ���|HJ�:k��wn�fA�^~�F�HM�r$Kh[ԓ��d�}�|-�f���2�����/��,�;w�Z��p�6B뗼�����b���.���"}�2\ h��n؅��O��q�ҧ�FItTG�Ju�n�R�cY�{|pM��,E!pv^�)�Coۋw=m//ZB:�^�+ц�^vxݫ�W7����	��2ҾRlx�A�K)A�}/�tL�/I3/�����*J�K)�
-H�_~��(����Mi�1\\D���;J�Y��Gd����!�^J�0�������,� ��t�q��&%������$���2�!��0K�#�t9��%�N�M�PNGco����bz��:w�X���/���.\��F�ޗ�YP4�u5�b�f+Z��~��^숚�Ԣ�i�r�A_�EoB7�,��\���#Gߊ����L��V��ۭ�������u_�uZ��n�[�M����"Y) �,�v��]��i4�x�B��!�YU+8%$)H8!p;�;D�p�K�a�����������`w2��.1x�2�T���#��Ƴ�s�J��w襤_UX�{ȁ�ˋl^7%�05�΋��m�D�go�����e����˘��>k����һU�W��:+:)}o��
-Q��l�1��`���G���U�\+�5��,����K���C]Ւ���:��ie��]s@e���^WB1��\��U��Y�8}����N)O�	~D��<��K1Z�'b�b�6�E�/iӋ)���� �_�K
-V����0�,���E�"F�Y�==o�����V�_w+TM~mSˆTV�u�d��:eg�,�z�A�-�C{������!�ޙB�j?��pi�e����q�����oZ�6��;�w_��[��,���^n6���(��>��_@�!�]}hÖ�d$	�wl��5�sK}�&)�%N�[k*�X�^`����!�ު�2�f�彘ȧ�CGJP�s�吷P*�����yJ�3�)�e0��c8�@?zOwy��̅b9{#�z�d6�\�6V]�d|���I��!F#,�<;d-5�H#�A]�J�<����1C�,��j&e\0)%�"8��2�Z�vJ�Jㄔ�Y�E�t^�$g�������g��9nCY��4��0J�9ߢx~�`YP�V��O�R�֟
-��_�*ل\(��jo%���2s��rD񷪟Ϲ[�K���Uk�0��t����L&�ٚ�
-�U�� u0M�����1���ꇩ���ᷔ�"�S�����;�W�A��JO���	�x�h���4�������n<D>Gì�D��|v�_i��IK���9�rןw��?�@ug��J�����R"��Qg����֍�w�*˼����~E�~��q�m�Cpej����^T���D<OyO�n;Bt��0*+��3��]z�r�t�d�+bwcW�L����u��pWo��>�p�݋��~Zє�ҎV���h��*�Ww�[�B���N����E��dܤܐ�1.�2�l�Yq�w=Zc����������3x��hl,�+��nJ�ncM����^���LU�3� .�aW���0��q�<�N�(E9yW]��i�=���^���[CN{�{��Y	9�du�0��Ћ!/����Z�(�&$[��!��\f_�F�a��pN��&:��l�P{>���������*� j�~�����[�G|����KY8*/8����o�17r�ZjNEUWC�u�c���5����m����gJ ��h�G�����˞�I��-��Q����0^c�)�]]Ϗ�I�J^�����5W�-��й՝t��
-)��y�@��
-;���`����1��4]5����}�8��t�����MZ�20�O���>_��D���ɷ���<�g�Vt�:�٤;��O-�P�I%�E�xWuu#��.n�a���EL�����)E�5t���6ζAϿ��7�]�5w��B9�� �&��$f#L�p1ֽz8n��b��cr;hի���ZxB�X?�� s���=��B-4�?f[/�[wdg�}�Qa6�{�����H +mUe�r�@0�H��v�߅G�ǀ(���!A�B��뾛 �#v�QE��	/�?|a�z����91�q�$՚�qpQ���dhJ�o��MM�����B�,М��9N`7A�nt/,x�qB̍��+Nh�ևc1ŰP]�����.��s�;UN�`h���a��Xf�+�Q+�����ͥn�*��'����p�`8�"�k��i3N2نs�-�ELvx��x�����kh��R��C%ܵ vd__���Ql�V1_Ax,8~z�;:�R5�j��Zr޼�ls����*9\K_E�s)a�=����J,g�&2���� �;F��I!� �6Rtѻ��`��V)�e��놧�hU0��Ңx�omh����@q�yiw��͚��rG[ljT�!���&��O�ꍒ��@���	dܲ����[��i�y6�����������)4���T��8J12Wy���� �Pr�գp��1�|�夅�c^�Zi�K�7���K�b�va�N�*�߳�4�2Χ �u��b��$gp�a��U��
-�5iWh�ep^/#a`���]c3�d[�j1�]�}�O��&J`�'�s��^�_�e�Y�#���c>�y�Ua.��4���v�9Ν�ԇ*F�e���	�.n�M&��p�� �C�r�\.-(��ͦ]�w�L�t �D�G[e��حH���s͢�_y�r��y̹��,�4��uӚ=("c7$�gz�D�,�@RD	}�ys�n�ŝ�]O|2����غhQ��Jl\���m �LFH�s1�(��O��b��L�V���`:P�(1�>���<0���~�Z���Z:
-��Q��R5�|�8):�Hz��WQ` SZv2��r�����t1�҉��]�y|.�6���2�
-�H�\�-~�4��[v�RzuN�������P�m`2��2�$\Ov��**�zNs�Nۄ�eK�ɕ�$�}��PUO�}��a/[E��zd��7(ZDMTs��oR*nWa���gz�б����$
-�A�%?w�&�VU���S�r��Sj��0>wD������QGo�n6��w�.rX�c��K'����5k�2r�kZ�8G?:!�����_�˺�\6��EK�,�H-�`'p]q�۴/��H��ݾM����~���g���Q���ͧ�[��b{~��D��[�pc�n�9>��Ww�b�D�@�I�MpS��5�7�̙�	��`�˙�2�r��׽Eq�~�h��d\EFz�x��$2!@u	.nAp9I����/z�bqK�m<?��JÓ���&�dB�i�,�
-LB� ��g?d����Uke����%�
-"ƼW؁�U!u�rl�(�@�W�Rw�Ld�봱��[����k�x�.��U"ǥ�ӶM��������x�F'iy��{-�՞��[�5ي"� "�L7��4X���=��ȤL�KP2�W�Z����sw���<E�o�E���rk���vy|#�}��9�:���Kæ��l�~l�C؞��4/8a�!����U�R�-�'�t�Bv�5:(@jy�5�u*I�r��%(F�6�\�n�'�g�Ά�x�,
-%$SE@��>A8̮�+���Sȅ�0�π�O���g2�ʫ��ݔD�����i�'�����|�*8���ȉS�a�����,{��t�L1��V ����,��p+{p&R���:����"���1��}�QZq����Ƅ��?��,\u�� T��������pʵ�z[��tL�V����T��r�ĩ{����=[�C�J`����73��@	v
-o��J���ZJ=:x.&!��(���_���*;��*��+��OH��px���ӰL�!c�q��3��UӐ:�뾵LPe�G���FI��410�@)�g��NEట���X�����R��/���d���f����41��?~Xl0W���M@<J���!I�K�q�Ip^<� m�8i!U�6U��K�$:��9~o�&)x�"�߆#̖����f�]����r/w�VC����*�jiDU4C��)�yj".�u��I�v2^�G���ɕl�ӭ��D�\e=���S�ؤ�;,�B6l��"������}�+�|R%�N5� �^R����(��G0�S�&��#��[8��C-����{/��ܢxn�v;��9���f�G��I����n��3�:(=���\�x֬y1�	��pQ��>I������v�)fOVF@�e[�d��y'�6\��m+)-�4�P�P�����g	�;�:eq?@�TJ�Y�m{�n8܊5;�3:h]�3U�$��6Y�24�%�������O=��N�ra,��`'!�x�� �B�r���'����l��K���������)N�NЕ���ٰ�+7֤Ƅ>�^!窊���xk<o�닖$��bq-��3Z�}޾�{L�%؎�Y�pU�\�Z,ѯ;�H�J(��o1� �+��J[���2�f�E{��>
-��2���Z8ȏ�TE��s�R#�]�b,Ǎ�8�\ٔ�i�����h9��eG`�;���a+WF����ػ"Ȝ�p�"ϙ$rJM��Y��e��&-O\�l�rC";�
-�uHQ�C�7	~�,��BZ��𭄓mQԋ#Uc�1t��)�����l��3��l>$2=L��ڬ�=���Dդ���T9H}�z8�	M��%�.�i��%_����m��2	<��.���3̩��I`����������@ �KK�����]l|�L�Zv!���+:3�\�n��UA'gJ���_Ji\�7��
-�y	�������)u���FH28�NVɥ5�aS�[�����D�*�=��>r���+4�OG�}2�Rp4v���l���M�~��G��r�FzI��l���}%-u��~F����N��3&Q�2�\h�w³���s�re_�����q{X-�H�<>	��k'���c��+N$9�Ҡ��	�-HK�g�Z�<���ү\��^�9�Мl��l���G{���ʑ�'Q�s.�u��^:��Q��W�o�,+n �z_�^i�����ʅ:���}�6n��v捴@]������EpD^p�Bh�r���^/�aK�o݁{F�I/�Qm�&�,MХ��ɐ�ɶ���"�a�X>��d(��aV{,���+�snÕ��F�^ˢ�����r�:��I[>*c�����H3�y��!;����5��N�#)՝W�k�
-R%�M3l�Rյ;����,��&�riQ�%���`ٲ�`�V!�dp ��S�j�q�pZ���%�#��ú#�2+-����	.^����΅��ׁ����/^΃0�Zx!�I��҂3���TdVG;�.#|����T�}V{�8˘��6�˝[��aYz�|K�W�~�Z&�^!�Iտsݠ!B�
-zĲ���9� nz�$�j�Y�d�K�ܺ51��%�Y_Fp�;�	�u�^ڜ�7I����z�/��d�)��X��,��ۼIȭ�F�=6��/��5�:.Tn�Ա6��&�~嘆�2����#(Bl�̝��+ЪŖ
-'�Fk��������x ��.o���x��pW7�'��ђ�?"�l�筜++p$bjR���\y�-[�sRk�x�j\���������`��H֠'��z�:]� �X�>8p���š_O��hc^��,��ŝa�I�(�Y�_#�s��敛ƞ�	�q�'}.�ͱ�.�+Bيˏ/?�Y2Q�����{��]oB�"%�"���I1��[��mP��ŭ[�L���GO�er�������3Xk����Wa\���Μ_��eX��w>��i'�sʵ��ڼ�b&�!׏���N$KS;N�u&�\l2��a`HUfj���Vز&8�S��Ğ�8K�_co����743�ئ�E�&���;IE,ZT�&Qq-��9f����_���j{�8���|�.8��[�Iq�֧�~�7٣U��r�םA���-v���@q����L#����l��X��P�5��!�[ q�r#�V� ��Uu���C���d}ժ�g?����sq�4��^0���`���UN�L-Q�b�ZI�cimS턄��S�f����n A=1��o����gY>���UN��
-eJ�%�;�zO�xoW?��\�M��։ ��A���N'D��!��:���ч��o��{�z�6r��d��7�.� D�M�*��Nђ��ER�	��@&7H�J9u���Q{xԜ�z�3��]?�P�T��3&bя�X�ˑ2\��.���47F�agc7'xdq��<���o�-�,����b�"��p�#����M��1�Oĸυ	�U�C�p?
-Ҫ^[]���60��ڭa��D�����pK;R��[x#�&n���
-x��q6Q�UЧ��#e���G9c�e�/(�}XI'_d~�̿����ޤ����L��#��~Ȅ��o���
-q~�4\@�z�-+��>�皒^󤢆t�ه4�)���~ZK��?\��#�0���?f��LtY�:}����V6��`4�u����^]���Q��ϙ�ÒN9u���!�r#k(�Xv����w�Wt��]��=7L�X��P*���bQ̿r]�4�3\����I7Y��z�F��Q��6���dv�hm5EQn2���~�@� ^Õy]�uɓE��-��a�C"��S�e�51_a�_7���/���+W��r��|L�J�ރ8	Fxe�O�G!x��sy?
-�-qءo��QvW��p�m�}����Ŭ�2O{���C���i=<�b��Q���uهe8���� ƺ�����f�Ҳ)&f*� ����3�8	s;�y����#R�1.�tDmNb�$�aݠ!;�I��S�$c��栗Fi`^�DR�њ�0�fU�,7���Cg$1��Tn*V��<�	ԓa(��`8>�2zw٬k��-��\
-u�\-m�lb5����2ɹ�m�jɤ�]� ���A�4a϶�׼߷Z擫��΢!.24��	���Q��Zŷ�1��6Q��a]s�դ�YA86.�C��;-�#@���֝��I��*q�L�~�(/f�qi+���t�DZkE�Q^uh��V&�.#��l�@(_���#�wي����ї���3A�X��Z����x ��Yw�a+uT`�R!(�ϡIPq!t�q|*c(^*�)b���<�e��@&����ů�Ē���"�e���@��������e��;8Q�B��(;�����<�B~'׍b��L�Q;���f�b�����͈-�JN�X��8DP��G��Ǽ!C+=ύ�
-���`\�W���� )5g�L�u2�%��NL���?ц�x��Sϕ��i��yv�I�f��JL�j���۠��a��:vg���E���fGo�4��u�a����%�.�|���%�`T���F*��lۅ��S��vi��y���S�c���2yk�9�c�$�@ȋO$	\�6i�D�l���'�5�ȇ?E������ �M�;1Ql���OT�9��՞M���Iʲw�$����	 �Q0��'u�õ���lns�-F�+;�Z?G/A��4���g���Q�m8�])c5V��'�(�e(�R��k�PY_�<�%�yB[�l�be�P�������"I��� �Y�����И���W+���ƅ��Bo���v�/5�X���.	�j�,��0��KCv�D�4�K����fB �S�̄�9b<^�A�lT�����F;��G�/�b^v�e�c�ַ$~�|�Bn�2bx��n)�Ek�Y:�[�ޫ��C�W���.�϶t�O����Z�!tѐ�D�-`�I|%�p^���e�������EP�2�J��Ź]x^��_Vu<�Ͻ-.�[�mRu�Eq�UيdcX���Q$��kQ��\ \hp�ݺ9F��Nl���H&���l��ҥ���U�F��Ic/�*[	Ȳ�R��$�~�4��.-0�>b�C]p�K���h�mp`�io��1�Dd�H,2�l`q�^�7v�����Y��R���(nR/d��@�/�*�q�w)�+8B�@%E�i�`]�aT�����g�
-����f��8�ल;�w��6[<�����٧��W58u�����;�}��E ܺ;o�#������N6�	���YJZ=����|�✾�X�ߕ
-u�eg!��e<���L�p]�L�a4+��RO��O �<S����a�İ��+��nd�s�P6�à�)���N��n<�d!)(�>C�~ڐ�,����"�bMi�FZ�P������Vz�Z�wP�H���Q)�z�J)Nm��i�0�&z��I	�Q̷IC}| �����
-�s��aB�4��L)yI\��}�62�H����+v?n��J�(}���x����mp�.U6���-s�3%:_S�7�P��2'έ�a�G��%� �����2���!����F'學�����SVZ���Ő�ͥ�<C?�Ъ��g�T��}�Q�+�aPU�%d`�4����e��G���U���V���O���(�xȖ����'��^�ki8I1W�64��z�s�TA�!�ޞ���VQ�@OO�LS���6>��.݊�L�(>����I�ѷ*n��_7�	L%q�K`��T#�Q�����hŰ;�	d*��+��E�uY>Vc��HGM������\�Z!zSQ�s����{�]2�R՜�1�s�9�����O���۩EPM �.��Վ�{��Z�Qr�)z�E�ՠx�ƭ�X�g:���TX�ZKe�/-�����9�S��A���4�Ւ���A�g;���7(�,��@_��7���R�9��N�ə���2�#��S�z�3{�QL�y���oI1�q��M�������z�^=�ɐ�댆�N�n>M	�`�Ɣ���E��4��A��8V.�K�&��uY�m[7��{0	�bCz�!�M1V6�X	RkH�/��!9�ĖXY{�`�B�l@��^='�[��+�Z��ΊEQf��&ԶޤmJ�&%��x���������@�n̚ ��"9�����h�g�ٛRZ�~_��[i�����6�4�����X�@/��i�j��/�}�m�!.ʲ]�q�Ѿ_2��Ù��=�ˆl���sc�8��X�)^'�Y�cln�.��Z���$a:g�:>�����5�)�6͹��y�vj��|�ꀇ���J��`~>�+@�W�����'Tp�z�z8��2L6��Ю��O�`<��$7������dCո��m��m����_8�l�!1Z�!#�(^ �y&��[	G�)���$���!��6����Z���YHz�Ϩ�(� ~��
-��孞xՖF�*�E�.{\�Iؓ�S�V�#�n��� 8~R'����u�ec��&�g�P[��(�A��]��iqMRާd`IKUʢ%e���*9\5�| ��زiR���� �Su�����=4�aW��������˸'H_%j�c����(�܍1����C��EVF)����
-)C�60�d��9��Y_�Y]����z�����<���:�~�"��&�K���D)��lmou�@�FT�:S�۔�[��}*zW����<��*��`��M#��=C�C]��"��9�?���<�a#ΒRl��N�Ѱm\���_���e��{�aW�S�Lԓt�rv��5x6q���TyO�ꕹ��2Yj5�1���ا]1�2�n�����2�.���h��$��؂�.�p����*�x���+���!�k��:�܎�j��@&T]�[Y���lc��'rR�;Q�Ƃ]y�����w�v.Z�g2��+���7�̽�T�'h��ZX>����)�]���g�6	ᒫ:�g�鶞Yv��;h�Tv�v�5D��ڊ����Ĺ�*ʯ��ƛY�P�q�����ުಠ:�XZ{�&��m\.o�^T˱���5/!��䂏�g�� ��Z.HΧN}�qayǸ��;�'��h���	�\ߋ�
-H�V��.�k%��m���`�
-&];��y���ƹ���<�xF�T�,Ӌ9撦�oPb:si��n�D\�� �K�Ď�3��]Sb�햷+.�k9��|>.�Z�ګ'1�8�FŃ77 ��Z0�v-�_�3d�����M	��JοGWuξ��U�K'��!����]7�d�!����u��=dga��V1+���)6Q#�X�Q�~���ݰw�K�ʙ	���_i.qyY�[3�e�R�)��3��en�'
-˺8�\1N�Ao�a �YI��v#ɖ���K�U�9$��V�Ň�ds��egJNE����-s�r�DZ,�t�E��qI`[7~U)�-�.�t2�б��4������>?=\ҹ�U�cm�Ǎ�GԸ�Y���I@���5���ښ{�8"%=[���L�1b�O-S�#BT&Z��?�V�Lu��Ӂ]s1�6���1���T�->���i����f��I5��ĐX�=(�F)O}6�v��gm�M"�]K����N�Z����̊�b��˚���UL'୒�ͱ
-�n�psU6�,-�b=��>�o�b�L�j$���ʒzj5���^��|L�0E�Rǿ�գL��VG���y�I�:jc���d�EZ1�_ذ%��[�w�E������m���Ԋ�Әٳ�,H6�$~�@]�hYR,���q��I��cg�2�ZS����5�bJ"�"�E���	$@9yYq�g�ۆ�}����r�9�����К�>� �	�E���AXX�~ݪb��0З�N7g}�-i���A��3��L�[�+�]�R����	l�v�W*��,�e�%(dx��V��:ܕ%QƼ�%�%0�Zo�U���2�9�����Z}:U�X��$�Z:�p��kK�/Vf�������GY���bj���e]�t����W�ɼ�;�]Ҏ��c���>��k+K���5�wRN3\�"���
-2�]�[��V��r�/Qq����(
-�F��P��0:��}k�Z!��ۈ�EK*2��c�dߕ'����y"���RXU���},�}]R��|��]�����d�K��hI��K1����r�����i8�
-endstream
-endobj
-18 0 obj
-<</Filter /FlateDecode
-/Length 12063>> stream
-x��}�e�n�?E��uEJ� \p�]A�Ѓ_ �=��@��7��>g���K���U��I���Tqi�8�#|���?�#W�������˴����������Oo��o��ß�&|�������@��ҧ���������Q���?��O��������姟>��e!�0~Bti��v�.F(�N����R�b�����+%�RO(;�X#��R��R*�t�1D�1�V�!��2�_8Ys�όW�H8V��wN��|5��%��AH�l�1���F��;_��t��/k������闚��������]��+4�'�w5g���Or�̈́1��E�j��`W�?e{�(��Rf~�ތ>��������a�м�Rx������kb,���n�^��%,��{�Ι�R�|����|�N��wpO� �Qei�C�|i�tY���N���m��ȅ�%hu��r���*|K�se��^�_1B~�C�'��/?������|����~��W6��6����x�<�Sp����oB�G�O���?{�O�����ɳHB�o��~�ů�u���Ԍ�U��>�P�/��Պԅ�563Xz�/6�:�	2K�py���0/��n'��c�����2K��]��#ߎ��.��.��^�%�ۉ���8�v��}޳��(�
+This repository contains **TangoFlux** (the “Model”) created for **non-commercial, research-only** purposes under the **UK data copyright exemption**. The Model is subject to:
+
+1. The **Stability AI Community License Agreement**, provided in the file ʼʼʼSTABILITY_AI_COMMUNITY_LICENSE.mdʼʼʼ.  
+2. The **WavCaps** license requirement: **only academic uses** are permitted for data sourced from WavCaps.  
+3. The **original licenses** of the datasets used in training.
+
+By using or distributing this Model, you **agree** to adhere to all applicable licenses and restrictions, as summarized below.
+
+---
+
+## 2. Stability AI Community License Requirements
+
+- You must comply with the **Stability AI Community License Agreement** (the “Agreement”) for any usage, distribution, or modification of this Model.
+- **Non-Commercial Use**: This Model is for research and academic purposes only. Any commercial usage requires registering with Stability AI or obtaining a separate commercial license.
+- **Attribution & Notice**:  
+  - Retain the notice:  
+    ʼʼʼ
+    This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved.
+    ʼʼʼ
+  - Clearly display “Powered by Stability AI” if you build upon or showcase this Model.
+- **Disclaimer & Liability**: This Model is provided **“AS IS”** with **no warranties**. Neither we nor Stability AI will be liable for any claim or damages related to Model use.
+
+See ʼʼʼSTABILITY_AI_COMMUNITY_LICENSE.mdʼʼʼ for the full text.
+
+---
+
+## 3. WavCaps & Dataset Usage
+
+- **Academic-Only for WavCaps**: By accessing any WavCaps-sourced data (including audio clips via provided links), you agree to use them **strictly for non-commercial, academic research** in accordance with WavCaps’ terms.
+- **WavCaps Audio**: Each WavCaps audio subset has its own license terms. **You** are responsible for reviewing and complying with those licenses, including attribution requirements on your end.
+
+---
+
+## 4. UK Data Copyright Exemption
+
+This Model was developed under the **UK data copyright exemption for non-commercial research**. Distribution or use outside these bounds must **not** violate that exemption or infringe on any underlying dataset’s license.
+
+---
+
+## 5. Further Information
+
+- **Stability AI License Terms**: <https://stability.ai/community-license>  
+- **WavCaps License**: <https://github.com/XinhaoMei/WavCaps?tab=readme-ov-file#license>
+
+---
+
+**End of License**.
+
 ```
 
-## Family `nitral-ai/hathor-stable-v0.2-l3`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/Nitral-AI/Hathor_Stable-v0.2-L3-8B (2,435 downloads)
+```text
+The TangoFlux checkpoints are for non-commercial research use only. They are subject to the [Stable Audio Open’s license](https://huggingface.co/stabilityai/stable-audio-open-1.0/blob/main/LICENSE.md), [WavCap’s license](https://github.com/XinhaoMei/WavCaps?tab=readme-ov-file#license), and the original licenses accompanying each training dataset.
+
+This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved
+```
+
+## Family `tiiuae/falcon-h1-tiny-tool-calling`
+
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-Tool-Calling-90M (2,213 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

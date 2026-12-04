@@ -1,72 +1,22 @@
-# License batch 15 (2026-12-01)
+# License batch 15 (2026-12-04)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `zai-org/glm-5.2`
+## Family `salesforce/blip-image-captioning`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (984,829 downloads)
-- Other repos: zai-org/GLM-5.2-FP8
-- HF license tags in family: mit
+- Representative repo: https://huggingface.co/Salesforce/blip-image-captioning-base (996,588 downloads)
+- Other repos: none
+- HF license tags in family: bsd-3-clause
 - Current atlas tier (pre-audit): A
 - Card license_link: none
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
-
-## Family `openbmb/voxcpm2`
-
-- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,020,428 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license, free for commercial use. For production deployments, we recommend thorough testing and safety evaluation tailored to your use case.
-```
-
-## Family `facebook/bart-large-cnn`
-
-- Representative repo: https://huggingface.co/facebook/bart-large-cnn (1,013,451 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentence-transformers/labse`
-
-- Representative repo: https://huggingface.co/sentence-transformers/LaBSE (1,011,862 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `zai-org/glm-4.7-flash`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-4.7-Flash (1,010,663 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tinyllama/tinyllama`
 
-- Representative repo: https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0 (925,440 downloads)
-- Other repos: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T, TinyLlama/TinyLlama-1.1B-step-50K-105b, TinyLlama/TinyLlama-1.1B-Chat-v0.3, TinyLlama/TinyLlama-1.1B-Chat-v0.1, TinyLlama/TinyLlama-1.1B-Chat-v0.4
+- Representative repo: https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0 (922,320 downloads)
+- Other repos: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T, TinyLlama/TinyLlama-1.1B-step-50K-105b, TinyLlama/TinyLlama-1.1B-Chat-v0.3
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -74,9 +24,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `comfy-org/ace-step-1.5`
+
+- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (985,827 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen2`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2-7B-Instruct (253,632 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2-7B-Instruct (253,512 downloads)
 - Other repos: Qwen/Qwen2-7B, Qwen/Qwen2-0.5B-Instruct, Qwen/Qwen2-0.5B, Qwen/Qwen2-1.5B, Qwen/Qwen2-1.5B-Instruct
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -85,9 +46,38 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen2-7B-Instruct/blob/main/LICENSE
 
-## Family `jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn`
+## Family `prism-ml/ternary-bonsai-2.5`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-chinese-zh-cn (978,556 downloads)
+- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (962,541 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/LICENSE
+
+### `NOTICE.txt` (verbatim)
+Source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/NOTICE.txt
+
+```text
+This software is copyright 2026-present Prism ML, Inc. It is available under the Apache 2.0 license.
+If you publicly deploy or redistribute this software, we would appreciate attribution such as: "Created using Bonsai by Prism ML."
+
+This software is built from Qwen3.8-27B, Copyright 2026 Alibaba Cloud, which is available under the Apache 2.0 License: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
+The MTP draft head (blk.64) starts from the Bonsai 2 27B MTP head, which was initialised from Qwen3.8-27B's MTP head using Unsloth's UD-Q4_K_M GGUF conversion (https://huggingface.co/unsloth/Qwen3.8-27B-GGUF, Apache 2.0), and was fine-tuned by Prism ML.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Released under [Apache 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for upstream attribution and the provenance of the draft head included in the MTP variants.
+```
+
+## Family `allenai/specter2`
+
+- Representative repo: https://huggingface.co/allenai/specter2_base (960,468 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -96,24 +86,46 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `qdrant/multilingual-e5-large-onnx`
+## Family `bvra/megadescriptor-t-224`
 
-- Representative repo: https://huggingface.co/Qdrant/multilingual-e5-large-onnx (975,180 downloads)
+- Representative repo: https://huggingface.co/BVRA/MegaDescriptor-T-224 (957,144 downloads)
 - Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `zai-org/glm-5.2`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (911,647 downloads)
+- Other repos: zai-org/GLM-5.2-FP8
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
+
 ## Family `zhengpeng7/birefnet`
 
-- Representative repo: https://huggingface.co/ZhengPeng7/BiRefNet (954,004 downloads)
+- Representative repo: https://huggingface.co/ZhengPeng7/BiRefNet (951,017 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sshleifer/tiny-gpt2`
+
+- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (948,994 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
