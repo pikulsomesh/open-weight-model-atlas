@@ -331,7 +331,10 @@
             "rtfx",
             "rtf",
             "s_per_image",
-            "s_per_video"
+            "s_per_video",
+            "pairs_s",
+            "texts_s",
+            "images_s"
           ],
           "description": "Defaults to the record's speed_unit."
         },
@@ -713,6 +716,9 @@
             "rtf",
             "s_per_image",
             "s_per_video",
+            "pairs_s",
+            "texts_s",
+            "images_s",
             null
           ]
         },

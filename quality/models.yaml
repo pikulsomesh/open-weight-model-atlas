@@ -85,6 +85,7 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: "facebook/mask2former-swin-tiny-coco-instance, facebook/mask2former-swin-large-mapillary-vistas-panoptic", reason: instance/panoptic label sets other than ADE20K; v1.1 (COCO mask AP)}
     - {model_id: CIDAS/clipseg-rd64-refined, reason: text-prompted; no comparable box-prompt or ADE protocol}
     - {model_id: "facebook/sam3, facebook/sam3.1", reason: gated repos (access not granted to the project token)}
+    - {model_id: jetjodh/sam3, reason: ungated re-upload of the gated SAM 3 weights; not scored to respect the original access terms}
 
 asr:
   - {id: whisper-tiny, model_id: openai/whisper-tiny, handler: hf_whisper, record_id: 'openai/whisper-tiny::f32', int8_record_id: 'openai/whisper-tiny::torch-int8-dynamic'}
