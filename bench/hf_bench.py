@@ -106,6 +106,8 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     cfg = AutoConfig.from_pretrained(model_id, trust_remote_code=True)
     arch = (cfg.architectures or [""])[0]
     cls = getattr(transformers, arch, None) or transformers.AutoModel
+    if arch.endswith("VideoModel"):  # SAM2 / EdgeTAM video wrappers need a tracking session: time the image model
+        cls = getattr(transformers, arch[: -len("VideoModel")] + "Model", None) or cls
     model = cls.from_pretrained(model_id, trust_remote_code=True).eval()
     if variant == "INT8-DYNAMIC":
         model = int8(model)
@@ -129,8 +131,19 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     elif isinstance(msz, (list, tuple)) and len(msz) == 2:
         h, w = msz
     x = torch.randn(1, 3, int(h), int(w))
+    test, note = f"{arch or 'model'}_{int(h)}x{int(w)}_b1", ""
     with torch.inference_mode():
         f = lambda: model(pixel_values=x)  # noqa: E731
+        if hasattr(model, "get_image_embeddings"):  # promptable segmenters (SAM family): the image encoder is the per-image cost
+            f = lambda: model.get_image_embeddings(x)  # noqa: E731
+            test, note = f"{arch or 'model'}_image_encoder_{int(h)}x{int(w)}_b1", "image encoder only (prompt decoder excluded)"
+        else:
+            try:
+                f()
+            except (TypeError, ValueError) as e:  # text-conditioned detectors/segmenters need a prompt
+                if not any(k in str(e) for k in ("input_ids", "task_inputs", "conditional", "text_embeds", "classes_")):
+                    raise
+                f, test, note = text_conditioned(model_id, model, int(h), int(w), arch)
         t = []
         for _ in range(5):
             f()
@@ -139,7 +152,38 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
             for _ in range(10):
                 f()
             t.append((time.perf_counter() - t0) / 10)
-    return [{"test": f"{arch or 'model'}_{int(h)}x{int(w)}_b1", "metric": "images_s", "vals": [1 / v for v in t]}]
+    row = {"test": test, "metric": "images_s", "vals": [1 / v for v in t]}
+    return [{**row, "note": note} if note else row]
+
+
+def text_conditioned(model_id: str, model, h: int, w: int, arch: str):
+    """Inputs for open-vocabulary detectors (OWL-ViT/OWLv2, Grounding DINO, OmDet) and prompted
+    segmenters (OneFormer, CLIPSeg): one fixed prompt on a random image, built by the model's processor."""
+    import numpy as np
+    from PIL import Image
+    from transformers import AutoProcessor
+
+    proc = AutoProcessor.from_pretrained(model_id, trust_remote_code=True)
+    img = Image.fromarray(np.random.default_rng(0).integers(0, 255, (h, w, 3), dtype=np.uint8))
+    tries = [
+        ("text-prompted: 'a photo of a cat'", dict(text=[["a photo of a cat"]], images=img)),       # OWL-ViT / OWLv2
+        ("text-prompted: 'a cat.'", dict(images=img, text="a cat.")),                               # Grounding DINO family
+        ("text-prompted: classes cat, dog", dict(images=img, text=["cat", "dog"], task="Detect cat, dog.")),  # OmDet
+        ("task input: semantic", dict(images=img, task_inputs=["semantic"])),                        # OneFormer
+        ("text-prompted: 'a cat'", dict(text=["a cat"], images=[img], padding=True)),               # CLIPSeg
+    ]
+    last = None
+    for note, kw in tries:
+        try:
+            inputs = proc(**kw, return_tensors="pt")
+            model(**inputs)
+        except Exception as e:  # noqa: BLE001 - try the next processor signature
+            last = e
+            continue
+        pv = inputs.get("pixel_values")
+        size = f"{pv.shape[-2]}x{pv.shape[-1]}" if pv is not None else f"{h}x{w}"
+        return (lambda: model(**inputs)), f"{arch or 'model'}_{size}_b1_prompted", note
+    raise RuntimeError(f"no processor signature worked for a text-conditioned model: {last}")
 
 
 def run_asr(model_id: str, variant: str, repeats: int, threads: int, audio: str, refs: str) -> list[dict]:
