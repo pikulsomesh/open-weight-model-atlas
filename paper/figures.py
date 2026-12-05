@@ -852,8 +852,8 @@ def draw_router_latency(ax, st, S):
     for i, (k, t, g) in enumerate(pts):
         big = "big" in k
         ax.plot(g, t, "s" if big else "o", ms=6, color=st.BLUE if big else st.RED)
-        ax.annotate(labels.get(k, k.replace("_", " ")), (g, t), xytext=(0, 7) if big else (6, -3),
-                    textcoords="offset points", fontsize=8, ha="center" if big else "left")
+        ax.annotate(labels.get(k, k.replace("_", " ")), (g, t), xytext=(4, -13) if big else ((6, 3) if k == "ondemand_warm" else (6, -3)),
+                    textcoords="offset points", fontsize=8, ha="left")
     ax.set_xlabel("Peak memory (GB)")
     ax.set_ylabel("First token (s)")
     ax.set_xlim(0, max(p[2] for p in pts) * 1.6)
