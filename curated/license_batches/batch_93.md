@@ -1,12 +1,23 @@
-# License batch 93 (2026-12-04)
+# License batch 93 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `internlm/internlm-xcomposer2-4khd`
+## Family `xenova/llama2.c-stories110m`
 
-- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2-4khd-7b (1,009 downloads)
+- Representative repo: https://huggingface.co/Xenova/llama2.c-stories110M (1,026 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `partai/tooka-sbert-v2-large`
+
+- Representative repo: https://huggingface.co/PartAI/Tooka-SBERT-V2-Large (1,017 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -196,17 +207,6 @@ You may distribute copies or make the Materials, or derivative works thereof, av
     b. We shall not be bound by any additional or different terms or conditions communicated by you unless expressly agreed.
 ```
 
-## Family `shitao/bge-m3`
-
-- Representative repo: https://huggingface.co/Shitao/bge-m3 (980 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `ninedaywang/polycoder`
 
 - Representative repo: https://huggingface.co/NinedayWang/PolyCoder-160M (969 downloads)
@@ -246,11 +246,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ilyagusev/gemma-2`
+## Family `davidau/llama-3.2`
 
-- Representative repo: https://huggingface.co/IlyaGusev/gemma-2-2b-it-abliterated (962 downloads)
+- Representative repo: https://huggingface.co/DavidAU/Llama-3.2-3B-Instruct-heretic-ablitered-uncensored (960 downloads)
 - Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

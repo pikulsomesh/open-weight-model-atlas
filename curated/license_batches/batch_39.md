@@ -1,4 +1,4 @@
-# License batch 39 (2026-12-04)
+# License batch 39 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -36,6 +36,17 @@ Please cite the author in any work or product based on this material:
 Qiao Jin, Won Kim, Qingyu Chen, Donald C Comeau, Lana Yeganova, John Wilbur, Zhiyong Lu.
 MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval
 ```
+
+## Family `internlm/internlm2-5`
+
+- Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,445 downloads)
+- Other repos: internlm/internlm2_5-7b, internlm/internlm2_5-20b-chat
+- HF license tags in family: (none), other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ckpt/anything-v3.0`
 
@@ -134,17 +145,6 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 
 ```
-
-## Family `internlm/internlm2-5`
-
-- Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,280 downloads)
-- Other repos: internlm/internlm2_5-7b, internlm/internlm2_5-20b-chat
-- HF license tags in family: (none), other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/lfm2-vl`
 

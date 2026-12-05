@@ -1,4 +1,4 @@
-# License batch 32 (2026-12-04)
+# License batch 32 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baichuan-inc/baichuan2`
 
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (56,369 downloads)
+- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (56,141 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cagliostrolab/animagine-xl-3.0`
 
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (55,584 downloads)
+- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (55,853 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E

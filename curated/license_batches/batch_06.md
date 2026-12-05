@@ -1,10 +1,10 @@
-# License batch 06 (2026-12-04)
+# License batch 06 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `openai/whisper-large-v3-turbo`
 
-- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,291,802 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,314,105 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -92,7 +92,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `meta-llama/llama-3.2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,412,466 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,460,458 downloads)
 - Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): B

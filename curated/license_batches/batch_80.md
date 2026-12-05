@@ -1,25 +1,6 @@
-# License batch 80 (2026-12-04)
+# License batch 80 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `nvidia/minimax-m3-dspark`
-
-- Representative repo: https://huggingface.co/nvidia/MiniMax-M3-DSpark (2,314 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
-
-**ADDITIONAL INFORMATION** : [MiniMax Community License](https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE). **MiniMax-M3** .
-```
 
 ## Family `foduucom/stockmarket-pattern-detection-yolov8`
 
@@ -423,6 +404,17 @@ MATERIALS, THE USE THEREOF OR OTHER DEALINGS THEREIN.
 
 ```
 
+## Family `llava-hf/llama3-llava-next`
+
+- Representative repo: https://huggingface.co/llava-hf/llama3-llava-next-8b-hf (2,268 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/real-time-re-use`
 
 - Representative repo: https://huggingface.co/nvidia/Real-time_RE-USE (2,255 downloads)
@@ -623,7 +615,7 @@ Governing Terms: Use of this model is governed by the [OpenMDW License Agreement
 
 ## Family `tiger-lab/mantis`
 
-- Representative repo: https://huggingface.co/TIGER-Lab/Mantis-8B-siglip-llama3 (1,657 downloads)
+- Representative repo: https://huggingface.co/TIGER-Lab/Mantis-8B-siglip-llama3 (1,660 downloads)
 - Other repos: TIGER-Lab/Mantis-8B-Idefics2, TIGER-Lab/Mantis-8B-Fuyu, TIGER-Lab/Mantis-8B-clip-llama3
 - HF license tags in family: apache-2.0, cc-by-nc-4.0, llama3
 - Current atlas tier (pre-audit): A, D, E

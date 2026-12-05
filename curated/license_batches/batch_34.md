@@ -1,6 +1,17 @@
-# License batch 34 (2026-12-04)
+# License batch 34 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `comfy-org/flux-1-krea-dev`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Krea-Dev (49,982 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `speech-arena-2025/df-arena`
 
@@ -87,28 +98,6 @@ END OF LICENSE
 ```text
 We use a non-commercial license which can be found [here](./LICENSE.txt)
 ```
-
-## Family `unsloth/gemma-2`
-
-- Representative repo: https://huggingface.co/unsloth/gemma-2-2b-it (15,786 downloads)
-- Other repos: unsloth/gemma-2-9b-it, unsloth/gemma-2-2b, unsloth/gemma-2-9b
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/deepseek-llm`
-
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-llm-7b-base (31,286 downloads)
-- Other repos: deepseek-ai/deepseek-llm-7b-chat, deepseek-ai/deepseek-llm-67b-chat
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `omlab/vlx-seek-1.5`
 
@@ -356,6 +345,17 @@ OmAI Model License v1.0
 - Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (48,701 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `unsloth/gemma-2`
+
+- Representative repo: https://huggingface.co/unsloth/gemma-2-2b-it (15,920 downloads)
+- Other repos: unsloth/gemma-2-9b-it, unsloth/gemma-2-2b, unsloth/gemma-2-9b
+- HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

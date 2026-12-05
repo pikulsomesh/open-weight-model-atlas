@@ -1,10 +1,21 @@
-# License batch 04 (2026-12-04)
+# License batch 04 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `qwen/qwen3-vl`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct (3,831,491 downloads)
+- Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-8B-Thinking, Qwen/Qwen3-VL-2B-Thinking, Qwen/Qwen3-VL-4B-Thinking
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `snowflake/snowflake-arctic-embed-l-v2.0`
 
-- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (6,982,741 downloads)
+- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (7,142,555 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -18,17 +29,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Arctic is licensed under the [Apache-2](https://www.apache.org/licenses/LICENSE-2.0). The released models can be used for commercial purposes free of charge.
 ```
-
-## Family `alibaba-nlp/gte-multilingual`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (6,808,346 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pyannote/speaker-diarization-3.1`
 

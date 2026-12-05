@@ -1,17 +1,6 @@
-# License batch 41 (2026-12-04)
+# License batch 41 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `google/gemma-3n-e2b`
-
-- Representative repo: https://huggingface.co/google/gemma-3n-E2B-it (26,351 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mihuai/turkish-stt`
 
@@ -116,25 +105,6 @@ under the mihu brand. "mihu" is a trademark of Hunters AI.
 ---
 ```
 
-## Family `huggingfacetb/smolvlm`
-
-- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct (16,984 downloads)
-- Other repos: HuggingFaceTB/SmolVLM-256M-Base, HuggingFaceTB/SmolVLM-500M-Base, HuggingFaceTB/SmolVLM-Base, HuggingFaceTB/SmolVLM-Instruct-DPO
-- HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-SmolVLM is built upon [the shape-optimized SigLIP](https://huggingface.co/google/siglip-so400m-patch14-384) as image encoder and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) for text decoder part.
-
-We release the SmolVLM checkpoints under the Apache 2.0 license.
-```
-
 ## Family `darknight9121/flux.2-klein`
 
 - Representative repo: https://huggingface.co/darknight9121/FLUX.2-klein-base-9B-bucket-uncensored (26,016 downloads)
@@ -204,6 +174,25 @@ By downloading, accessing, using, Distributing (as defined below), or creating a
 
 ```
 
+## Family `huggingfacetb/smolvlm`
+
+- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct (16,953 downloads)
+- Other repos: HuggingFaceTB/SmolVLM-256M-Base, HuggingFaceTB/SmolVLM-500M-Base, HuggingFaceTB/SmolVLM-Base, HuggingFaceTB/SmolVLM-Instruct-DPO
+- HF license tags in family: (none), apache-2.0
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+SmolVLM is built upon [the shape-optimized SigLIP](https://huggingface.co/google/siglip-so400m-patch14-384) as image encoder and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) for text decoder part.
+
+We release the SmolVLM checkpoints under the Apache 2.0 license.
+```
+
 ## Family `xenova/llama2.c-stories15m`
 
 - Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (25,533 downloads)
@@ -222,17 +211,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `funaudiollm/sensevoicesmall`
-
-- Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (25,266 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -259,11 +237,33 @@ Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo/blob/main/NOTICE
 - If you deploy this model, the license requires implementing content filters (§4.2), complying with the [Acceptable Use Policy](https://www.krea.ai/krea-2-use-policy), and disclosing AI-generated outputs where applicable (§4.3).
 ```
 
+## Family `funaudiollm/sensevoicesmall`
+
+- Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (25,201 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `lykon/anylora`
 
 - Representative repo: https://huggingface.co/Lykon/AnyLoRA (25,150 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `theimposterimposters/lustify-v2.0`
+
+- Representative repo: https://huggingface.co/TheImposterImposters/LUSTIFY-v2.0 (25,074 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

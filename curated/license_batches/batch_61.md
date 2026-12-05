@@ -1,17 +1,6 @@
-# License batch 61 (2026-12-04)
+# License batch 61 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `inclusionai/ui-venus-2`
-
-- Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (6,772 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/riva-translate`
 
@@ -41,11 +30,11 @@ GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License 
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ollieturnbull/p-iggen`
+## Family `internlm/internlm2-1`
 
-- Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (6,500 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm2-1_8b (6,516 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -60,17 +49,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Current atlas tier (pre-audit): E
 - Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
 - Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `internlm/internlm2-1`
-
-- Representative repo: https://huggingface.co/internlm/internlm2-1_8b (6,492 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
@@ -99,6 +77,17 @@ Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-earl
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/recurrentgemma`
+
+- Representative repo: https://huggingface.co/google/recurrentgemma-2b-it (2,994 downloads)
+- Other repos: google/recurrentgemma-9b, google/recurrentgemma-2b, google/recurrentgemma-9b-it
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
@@ -233,13 +222,24 @@ This Agreement states all the terms agreed between the parties and supersedes al
 Google will not be treated as having waived any rights by not exercising (or delaying the exercise of) any rights under this Agreement.
 ```
 
-## Family `deepseek-ai/deepseek-vl`
+## Family `google/shieldgemma`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (4,229 downloads)
-- Other repos: deepseek-ai/deepseek-vl-7b-chat
+- Representative repo: https://huggingface.co/google/shieldgemma-9b (4,000 downloads)
+- Other repos: google/shieldgemma-2b
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ai-coustics/rook-multi-speaker`
+
+- Representative repo: https://huggingface.co/ai-coustics/rook-multi-speaker (6,338 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Card license_link: https://ai-coustics.com/legal/model-license
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

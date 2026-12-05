@@ -1,4 +1,4 @@
-# License batch 28 (2026-12-04)
+# License batch 28 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -242,17 +242,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 **Governing Download Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://openmdw.ai/license/1-1/).
 ```
 
-## Family `laxhar/noobai-xl-1.0`
-
-- Representative repo: https://huggingface.co/Laxhar/noobai-XL-1.0 (81,219 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `shootstuff/lustify-v2.0`
 
 - Representative repo: https://huggingface.co/shootstuff/LUSTIFY-v2.0 (80,266 downloads)
@@ -294,17 +283,6 @@ GOVERNING TERMS: Your use of this model is governed by the [NVIDIA Open Model Li
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/deepseek-coder-v2-lite`
-
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct (78,460 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -435,4 +413,26 @@ which are licensed under different terms:
    Licensed under **Apache License 2.0**
    See: https://www.apache.org/licenses/LICENSE-2.0
 ```
+
+## Family `deepseek-ai/deepseek-coder-v2-lite`
+
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-Coder-V2-Lite-Instruct (78,118 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `keepitreal/vietnamese-sbert`
+
+- Representative repo: https://huggingface.co/keepitreal/vietnamese-sbert (77,983 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

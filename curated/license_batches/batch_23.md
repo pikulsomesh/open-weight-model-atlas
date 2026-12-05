@@ -1,55 +1,21 @@
-# License batch 23 (2026-12-04)
+# License batch 23 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `failspy/meta-llama-3`
+## Family `sg161222/realistic-vision-v6.0-b1-novae`
 
-- Representative repo: https://huggingface.co/failspy/Meta-Llama-3-8B-Instruct-abliterated-v3 (155,474 downloads)
+- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V6.0_B1_noVAE (157,419 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `minimaxai/minimax-m2.7`
-
-- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M2.7 (149,905 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/MiniMax-AI/MiniMax-M2.7/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/LICENSE
-
-```text
-NON-COMMERCIAL LICENSE
-Non-commercial use permitted based on MIT-style terms; commercial use requires prior written authorization.
-Copyright (c) 2026 MiniMax
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software for non-commercial purposes, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or provide copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-2. If the Software (or any derivative works thereof) is used for any Commercial Use, you shall prominently display "Built with MiniMax M2.7" on a related website, user interface, blogpost, about page or product documentation.
-3. Any Commercial Use of the Software or any derivative work thereof is prohibited without obtaining a separate, prior written authorization from MiniMax.  To request such authorization, please contact api@minimax.io with the subject line "M2.7 licensing".
-4. "Commercial Use" means any use of the Software or any derivative work thereof that is primarily intended for commercial advantage or monetary compensation, which includes, without limitation: (i) offering products or services to third parties for a fee, which utilize, incorporate, or rely on the Software or its derivatives, (ii) the commercial use of APIs provided by or for the Software or its derivatives, including to support or enable commercial products, services, or operations, whether in a cloud-based, hosted, or other similar environment, and (iii) the deployment or provision of the Software or its derivatives that have been subjected to post-training, fine-tuning, instruction-tuning, or any other form of modification, for any commercial purpose.
-5. Permitted Free Uses. The following uses are expressly permitted free of charge: (a) personal use, including self-hosted deployment for coding, development of applications, agents, tools, integrations, research, experimentation, or other personal purposes; (b) use by non-profit organizations, academic institutions, and researchers for non-commercial research or educational purposes; (c) modification of the Software solely for the uses described in (a) or (b) above.
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-Appendix: Prohibited Uses
-You agree you will not use, or allow others to use, the Software or any derivatives of the Software to:
-1. Generate or disseminate content prohibited by applicable laws or regulations.
-2. Assist with, engage in or otherwise support any military purpose.
-3. Exploit, harm, or attempt to exploit or harm minors.
-4. Generate or disseminate false or misleading information with the intent to cause harm.
-5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
-
-```
-
 ## Family `nousresearch/meta-llama-3.1`
 
-- Representative repo: https://huggingface.co/NousResearch/Meta-Llama-3.1-8B-Instruct (119,450 downloads)
+- Representative repo: https://huggingface.co/NousResearch/Meta-Llama-3.1-8B-Instruct (125,176 downloads)
 - Other repos: NousResearch/Meta-Llama-3.1-8B
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
@@ -233,16 +199,39 @@ of this Policy through one of the following means:
 * Reporting violations of the Acceptable Use Policy or unlicensed uses of Llama 3.1: LlamaUseReport@meta.com
 ```
 
-## Family `sg161222/realistic-vision-v6.0-b1-novae`
+## Family `minimaxai/minimax-m2.7`
 
-- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V6.0_B1_noVAE (148,716 downloads)
+- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M2.7 (149,905 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://github.com/MiniMax-AI/MiniMax-M2.7/blob/main/LICENSE
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/LICENSE
+
+```text
+NON-COMMERCIAL LICENSE
+Non-commercial use permitted based on MIT-style terms; commercial use requires prior written authorization.
+Copyright (c) 2026 MiniMax
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software for non-commercial purposes, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or provide copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+2. If the Software (or any derivative works thereof) is used for any Commercial Use, you shall prominently display "Built with MiniMax M2.7" on a related website, user interface, blogpost, about page or product documentation.
+3. Any Commercial Use of the Software or any derivative work thereof is prohibited without obtaining a separate, prior written authorization from MiniMax.  To request such authorization, please contact api@minimax.io with the subject line "M2.7 licensing".
+4. "Commercial Use" means any use of the Software or any derivative work thereof that is primarily intended for commercial advantage or monetary compensation, which includes, without limitation: (i) offering products or services to third parties for a fee, which utilize, incorporate, or rely on the Software or its derivatives, (ii) the commercial use of APIs provided by or for the Software or its derivatives, including to support or enable commercial products, services, or operations, whether in a cloud-based, hosted, or other similar environment, and (iii) the deployment or provision of the Software or its derivatives that have been subjected to post-training, fine-tuning, instruction-tuning, or any other form of modification, for any commercial purpose.
+5. Permitted Free Uses. The following uses are expressly permitted free of charge: (a) personal use, including self-hosted deployment for coding, development of applications, agents, tools, integrations, research, experimentation, or other personal purposes; (b) use by non-profit organizations, academic institutions, and researchers for non-commercial research or educational purposes; (c) modification of the Software solely for the uses described in (a) or (b) above.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Appendix: Prohibited Uses
+You agree you will not use, or allow others to use, the Software or any derivatives of the Software to:
+1. Generate or disseminate content prohibited by applicable laws or regulations.
+2. Assist with, engage in or otherwise support any military purpose.
+3. Exploit, harm, or attempt to exploit or harm minors.
+4. Generate or disseminate false or misleading information with the intent to cause harm.
+5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
+
+```
 
 ## Family `liquidai/lfm3`
 
@@ -449,9 +438,20 @@ By downloading, accessing, using, Distributing (as defined below), or creating a
 This model falls under the [FLUX.1 \[dev\] Non-Commercial License](https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev).
 ```
 
+## Family `sg161222/realvisxl-v4.0`
+
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V4.0 (139,621 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `deepseek-ai/deepseek-coder`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct (54,387 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct (54,440 downloads)
 - Other repos: deepseek-ai/deepseek-coder-1.3b-instruct, deepseek-ai/deepseek-coder-6.7b-base, deepseek-ai/deepseek-coder-7b-instruct-v1.5, deepseek-ai/deepseek-coder-7b-base-v1.5
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -556,14 +556,20 @@ You agree not to use the Model or Derivatives of the Model:
 
 ```
 
-## Family `sg161222/realvisxl-v4.0`
+## Family `nvidia/segformer-b3-finetuned-ade-512-512`
 
-- Representative repo: https://huggingface.co/SG161222/RealVisXL_V4.0 (137,352 downloads)
+- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-ade-512-512 (137,276 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 

@@ -1,82 +1,10 @@
-# License batch 58 (2026-12-04)
+# License batch 58 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `biodatlab/thonburiantts`
-
-- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (8,635 downloads)
-- Other repos: none
-- HF license tags in family: cc
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/sapiens2-matting`
-
-- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,626 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
-```
-
-## Family `nvidia/mistral-nemo-minitron`
-
-- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (8,626 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
-
-```text
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
-```
-
-## Family `tiiuae/falcon-h1-tiny`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (7,386 downloads)
-- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
-
-- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,588 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `zai-org/codegeex4-all`
 
-- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (8,559 downloads)
+- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (8,713 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -166,6 +94,67 @@ copyright, please contact us at license@zhipuai.cn.
 The model weights are licensed under the following [License](./LICENSE).
 ```
 
+## Family `facebook/maskformer-swin-tiny-coco`
+
+- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-coco (8,673 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `biodatlab/thonburiantts`
+
+- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (8,635 downloads)
+- Other repos: none
+- HF license tags in family: cc
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/sapiens2-matting`
+
+- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,626 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
+```
+
+## Family `tiiuae/falcon-h1-tiny`
+
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (7,386 downloads)
+- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
+
+- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,588 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/nemotron-3-content-safety`
 
 - Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (8,390 downloads)
@@ -212,24 +201,24 @@ The CreativeML OpenRAIL License specifies:
 [Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
 ```
 
-## Family `fancyfeast/big-asp-v2`
-
-- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (8,191 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `tiiuae/falcon-mamba`
 
-- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,489 downloads)
+- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,470 downloads)
 - Other repos: tiiuae/falcon-mamba-7b-instruct
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://falconllm.tii.ae/falcon-mamba-7b-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `fancyfeast/big-asp-v2`
+
+- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (8,208 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

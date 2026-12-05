@@ -1,4 +1,4 @@
-# License batch 26 (2026-12-04)
+# License batch 26 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -201,17 +201,6 @@ Please report any violation of this Policy, software “bug,” or other problem
 
 ```
 
-## Family `lykon/dreamshaper-xl-v2-turbo`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo (101,481 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `krea/krea-2-raw`
 
 - Representative repo: https://huggingface.co/krea/Krea-2-Raw (100,958 downloads)
@@ -237,6 +226,17 @@ Krea does not claim copyright or other intellectual property rights over content
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/dreamshaper-xl-v2-turbo`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-v2-turbo (100,752 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -731,9 +731,37 @@ For the license of other third party components, please refer to the following U
 https://github.com/NVIDIA/TensorRT-LLM/tree/v0.20.0/3rdparty
 ```
 
+## Family `microsoft/trocr-large-handwritten`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-large-handwritten (96,820 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-3-nano-omni`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 (96,539 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Governing Terms: Use of this model is governed by the  [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/)<br>
+```
+
 ## Family `qwen/qwen`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen-7B-Chat (62,183 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen-7B-Chat (61,786 downloads)
 - Other repos: Qwen/Qwen-7B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -1084,34 +1112,6 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-```
-
-## Family `microsoft/trocr-large-handwritten`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-large-handwritten (96,820 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-3-nano-omni`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 (96,539 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the  [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/)<br>
 ```
 
 ## Family `minimaxai/minimax-m2`

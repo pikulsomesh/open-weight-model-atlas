@@ -1,4 +1,4 @@
-# License batch 08 (2026-12-04)
+# License batch 08 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -34,7 +34,7 @@ The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/Pad
 
 ## Family `systran/faster-whisper-medium`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,490,239 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,513,199 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -67,7 +67,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `mahmoudashraf/mms`
 
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,436,973 downloads)
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,428,944 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D

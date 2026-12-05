@@ -1,4 +1,4 @@
-# License batch 03 (2026-12-04)
+# License batch 03 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge`
 
-- Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,651,750 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,635,668 downloads)
 - Other repos: BAAI/bge-base-en, BAAI/bge-base-zh-v1.5, BAAI/bge-base-zh
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -85,6 +85,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `systran/faster-whisper-small`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small (7,959,151 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `ibm-granite/granite-embedding-small-english-r2`
 
 - Representative repo: https://huggingface.co/ibm-granite/granite-embedding-small-english-r2 (7,835,087 downloads)
@@ -96,21 +107,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `systran/faster-whisper-small`
+## Family `alibaba-nlp/gte-multilingual`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small (7,806,570 downloads)
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (7,379,224 downloads)
 - Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `qwen/qwen3-vl`
-
-- Representative repo: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct (3,831,491 downloads)
-- Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-8B-Thinking, Qwen/Qwen3-VL-2B-Thinking, Qwen/Qwen3-VL-4B-Thinking
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0

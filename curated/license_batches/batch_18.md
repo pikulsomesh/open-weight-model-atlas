@@ -1,10 +1,10 @@
-# License batch 18 (2026-12-04)
+# License batch 18 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `qwen/qwen1.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (106,479 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (105,925 downloads)
 - Other repos: Qwen/Qwen1.5-7B, Qwen/Qwen1.5-0.5B-Chat, Qwen/Qwen1.5-0.5B, Qwen/Qwen1.5-1.8B, Qwen/Qwen1.5-4B-Chat, Qwen/Qwen1.5-7B-Chat, Qwen/Qwen1.5-4B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -145,7 +145,7 @@ GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Model License
 
 ## Family `nousresearch/hermes-3-llama-3.1`
 
-- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (324,557 downloads)
+- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (325,295 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -190,7 +190,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `opengvlab/internvl2-5`
 
 - Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,348 downloads)
-- Other repos: OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-78B-MPO
+- Other repos: OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-78B-MPO
 - HF license tags in family: mit, other
 - Current atlas tier (pre-audit): A, E
 - Card license_link: none

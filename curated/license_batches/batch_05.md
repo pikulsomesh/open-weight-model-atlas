@@ -1,4 +1,4 @@
-# License batch 05 (2026-12-04)
+# License batch 05 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `dphn/dolphin-2.9.1-yi-1.5`
 
-- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-yi-1.5-34b (4,835,819 downloads)
+- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-yi-1.5-34b (4,836,278 downloads)
 - Other repos: dphn/dolphin-2.9.1-yi-1.5-9b
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,8 +48,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `meta-llama/llama-3.1`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (3,705,693 downloads)
-- Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-70B-Instruct, meta-llama/Llama-3.1-70B
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (3,682,503 downloads)
+- Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-70B-Instruct
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): B
 - Card license_link: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE
@@ -180,7 +180,7 @@ Link: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/blob/main/USE_POLI
 
 ## Family `qwen/qwen2.5-coder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct (1,640,323 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct (1,631,591 downloads)
 - Other repos: Qwen/Qwen2.5-Coder-14B-Instruct, Qwen/Qwen2.5-Coder-32B-Instruct, Qwen/Qwen2.5-Coder-1.5B, Qwen/Qwen2.5-Coder-3B-Instruct, Qwen/Qwen2.5-Coder-7B, Qwen/Qwen2.5-Coder-1.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B, Qwen/Qwen2.5-Coder-3B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -484,7 +484,7 @@ To generate or disseminate information for the purpose to be used for administra
 
 ## Family `coqui/xtts-v2`
 
-- Representative repo: https://huggingface.co/coqui/XTTS-v2 (4,470,275 downloads)
+- Representative repo: https://huggingface.co/coqui/XTTS-v2 (4,458,669 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D

@@ -1,23 +1,6 @@
-# License batch 24 (2026-12-04)
+# License batch 24 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `nvidia/segformer-b3-finetuned-ade-512-512`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b3-finetuned-ade-512-512 (137,276 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
 
 ## Family `moonshotai/kimi-k2.6`
 
@@ -62,6 +45,17 @@ display "Kimi K2.6" on the user interface of such product or service.
 
 ```
 
+## Family `failspy/meta-llama-3`
+
+- Representative repo: https://huggingface.co/failspy/Meta-Llama-3-8B-Instruct-abliterated-v3 (134,725 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `google/mobilenet-v2-1.0-224`
 
 - Representative repo: https://huggingface.co/google/mobilenet_v2_1.0_224 (126,703 downloads)
@@ -73,42 +67,9 @@ display "Kimi K2.6" on the user interface of such product or service.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `stern5497/sbert-legal-xlm-roberta`
-
-- Representative repo: https://huggingface.co/Stern5497/sbert-legal-xlm-roberta-base (124,883 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `rizvandwiki/gender-classification-2`
-
-- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (124,151 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cyberdelia/cyberrealisticpony`
-
-- Representative repo: https://huggingface.co/cyberdelia/CyberRealisticPony (123,641 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `stabilityai/stable-diffusion-3.5-medium`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-diffusion-3.5-medium (118,767 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-diffusion-3.5-medium (126,133 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -179,6 +140,39 @@ V. DEFINITIONS
 - **For individuals and organizations with annual revenue above $1M**: please [contact us](https://stability.ai/enterprise) to get an Enterprise License.
 ```
 
+## Family `stern5497/sbert-legal-xlm-roberta`
+
+- Representative repo: https://huggingface.co/Stern5497/sbert-legal-xlm-roberta-base (124,883 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cyberdelia/cyberrealisticpony`
+
+- Representative repo: https://huggingface.co/cyberdelia/CyberRealisticPony (124,344 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `rizvandwiki/gender-classification-2`
+
+- Representative repo: https://huggingface.co/rizvandwiki/gender-classification-2 (124,151 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `zaakirio/kokoro-ru`
 
 - Representative repo: https://huggingface.co/zaakirio/kokoro-ru (118,723 downloads)
@@ -192,7 +186,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nousresearch/meta-llama-3`
 
-- Representative repo: https://huggingface.co/NousResearch/Meta-Llama-3-8B-Instruct (95,262 downloads)
+- Representative repo: https://huggingface.co/NousResearch/Meta-Llama-3-8B-Instruct (93,669 downloads)
 - Other repos: NousResearch/Meta-Llama-3-8B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -383,7 +377,7 @@ LlamaUseReport@meta.com
 
 ## Family `lazarusnlp/all-indo-e5-small-v4`
 
-- Representative repo: https://huggingface.co/LazarusNLP/all-indo-e5-small-v4 (115,741 downloads)
+- Representative repo: https://huggingface.co/LazarusNLP/all-indo-e5-small-v4 (115,769 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

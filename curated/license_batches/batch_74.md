@@ -1,4 +1,4 @@
-# License batch 74 (2026-12-04)
+# License batch 74 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -96,6 +96,17 @@ attribution details.
 ## Family `gsai-ml/llada-v`
 
 - Representative repo: https://huggingface.co/GSAI-ML/LLaDA-V (3,215 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `hf-audio/wav2vec2-bert-cv16-en`
+
+- Representative repo: https://huggingface.co/hf-audio/wav2vec2-bert-CV16-en (3,160 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -256,20 +267,9 @@ Please report any violation of this Policy or other problems that could lead to 
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `hf-audio/wav2vec2-bert-cv16-en`
-
-- Representative repo: https://huggingface.co/hf-audio/wav2vec2-bert-CV16-en (3,108 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `chendelong/directsam-1800px-0424`
 
-- Representative repo: https://huggingface.co/chendelong/DirectSAM-1800px-0424 (3,106 downloads)
+- Representative repo: https://huggingface.co/chendelong/DirectSAM-1800px-0424 (3,097 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

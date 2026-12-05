@@ -1,39 +1,6 @@
-# License batch 62 (2026-12-04)
+# License batch 62 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `google/recurrentgemma`
-
-- Representative repo: https://huggingface.co/google/recurrentgemma-2b-it (2,882 downloads)
-- Other repos: google/recurrentgemma-9b, google/recurrentgemma-2b, google/recurrentgemma-9b-it
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ai-coustics/rook-multi-speaker`
-
-- Representative repo: https://huggingface.co/ai-coustics/rook-multi-speaker (6,338 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://ai-coustics.com/legal/model-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `meina/meinamix-v11`
-
-- Representative repo: https://huggingface.co/Meina/MeinaMix_V11 (6,244 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `datalab-to/surya-layout2`
 
@@ -116,6 +83,17 @@ Released under the AI Pubs OpenRAIL-M license (see `LICENSE`) — the same
 license as the [surya-ocr-2](https://huggingface.co/datalab-to/surya-ocr-2)
 model weights.
 ```
+
+## Family `deepseek-ai/deepseek-vl`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (4,210 downloads)
+- Other repos: deepseek-ai/deepseek-vl-7b-chat
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `retro-diffusion/rd-flow-64`
 
@@ -255,6 +233,17 @@ license. For commercial use, generate with [Retro Diffusion](https://retrodiffus
 is MIT licensed.
 ```
 
+## Family `uminosachi/realisticvisionv51-v51vae-inpainting`
+
+- Representative repo: https://huggingface.co/Uminosachi/realisticVisionV51_v51VAE-inpainting (6,182 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `kyutai/hibiki-zero`
 
 - Representative repo: https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16 (6,172 downloads)
@@ -266,20 +255,9 @@ is MIT licensed.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `uminosachi/realisticvisionv51-v51vae-inpainting`
-
-- Representative repo: https://huggingface.co/Uminosachi/realisticVisionV51_v51VAE-inpainting (6,124 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/mambavision-t`
 
-- Representative repo: https://huggingface.co/nvidia/MambaVision-T-1K (6,124 downloads)
+- Representative repo: https://huggingface.co/nvidia/MambaVision-T-1K (6,151 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -362,11 +340,11 @@ HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 [NVIDIA Source Code License-NC](https://huggingface.co/nvidia/MambaVision-T-1K/blob/main/LICENSE)
 ```
 
-## Family `lykon/dreamshaper-xl-1-0`
+## Family `meina/meinamix-v11`
 
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-1-0 (6,030 downloads)
+- Representative repo: https://huggingface.co/Meina/MeinaMix_V11 (6,110 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -378,6 +356,28 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/Alissonerdx/flux.1-dev-SRPO-LoRas (6,015 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ollieturnbull/p-iggen`
+
+- Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (5,950 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/dreamshaper-xl-1-0`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-1-0 (5,935 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

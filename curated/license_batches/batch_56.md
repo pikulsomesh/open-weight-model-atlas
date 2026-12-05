@@ -1,12 +1,12 @@
-# License batch 56 (2026-12-04)
+# License batch 56 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `mlabonne/daredevil`
+## Family `abacusai/llama-3-smaug`
 
-- Representative repo: https://huggingface.co/mlabonne/Daredevil-8B-abliterated (9,478 downloads)
+- Representative repo: https://huggingface.co/abacusai/Llama-3-Smaug-8B (9,436 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -30,21 +30,21 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
-## Family `abacusai/llama-3-smaug`
+## Family `abacusai/smaug-llama-3`
 
-- Representative repo: https://huggingface.co/abacusai/Llama-3-Smaug-8B (9,409 downloads)
+- Representative repo: https://huggingface.co/abacusai/Smaug-Llama-3-70B-Instruct-32K (9,341 downloads)
 - Other repos: none
-- HF license tags in family: llama2
+- HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `huggingfacem4/idefics`
+## Family `weyaxi/einstein-v6.1-llama3`
 
-- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-80b-instruct (4,726 downloads)
-- Other repos: HuggingFaceM4/idefics-9b, HuggingFaceM4/idefics-9b-instruct
+- Representative repo: https://huggingface.co/Weyaxi/Einstein-v6.1-Llama3-8B (9,319 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -52,17 +52,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `quixiai/llama-3`
 
-```text
-The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
-
-The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
-```
-
-## Family `abacusai/smaug-llama-3`
-
-- Representative repo: https://huggingface.co/abacusai/Smaug-Llama-3-70B-Instruct-32K (9,308 downloads)
+- Representative repo: https://huggingface.co/QuixiAI/Llama-3-8B-Instruct-abliterated-v2 (9,309 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -137,31 +129,9 @@ Licensee has not been granted any trademark license as part of this License and 
 This License will be governed and construed under the laws of the People’s Republic of China without regard to conflicts of law provisions. The parties expressly agree that the United Nations Convention on Contracts for the International Sale of Goods will not apply. Any suit or proceeding arising out of or relating to this License will be brought in the courts, as applicable, in Shenzhen, Guangdong, and each party irrevocably submits to the jurisdiction and venue of such courts.
 ```
 
-## Family `weyaxi/einstein-v6.1-llama3`
-
-- Representative repo: https://huggingface.co/Weyaxi/Einstein-v6.1-Llama3-8B (9,286 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `quixiai/llama-3`
-
-- Representative repo: https://huggingface.co/QuixiAI/Llama-3-8B-Instruct-abliterated-v2 (9,281 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `princeton-nlp/llama-3`
 
-- Representative repo: https://huggingface.co/princeton-nlp/Llama-3-8B-ProLong-64k-Instruct (9,256 downloads)
+- Representative repo: https://huggingface.co/princeton-nlp/Llama-3-8B-ProLong-64k-Instruct (9,288 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -172,7 +142,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `migtissera/llama-3`
 
-- Representative repo: https://huggingface.co/migtissera/Llama-3-8B-Synthia-v3.5 (9,252 downloads)
+- Representative repo: https://huggingface.co/migtissera/Llama-3-8B-Synthia-v3.5 (9,279 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -180,4 +150,47 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jondurbin/bagel`
+
+- Representative repo: https://huggingface.co/jondurbin/bagel-8b-v1.0 (9,220 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/meta-llama/Meta-Llama-3-8B/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/llama-3.1-nemotron-safety-guard`
+
+- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (9,188 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
+
+**Model Developer:** NVIDIA
+
+**Model Dates:**
+
+Trained between Feb 2025 and July 2025
+
+### Deployment Geography: 
+Global
+
+### Use Case: 
+This model is intended for developers and researchers building LLMs 
+
+### Release Date: 
+10/28/2025
+```
 
