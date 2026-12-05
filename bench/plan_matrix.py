@@ -88,6 +88,12 @@ def main() -> int:
                                     min_params=float(f.get("min_b", 0)) * 1e9,
                                     areas=f.get("areas", ""), offset=int(f.get("offset", 0)),
                                     breadth=f.get("breadth", "") == "1", batch=int(f.get("batch", 1)), only=only)
+        if f.get("split_variants", "") == "1":
+            # one job per PyTorch variant (FP32, INT8-DYNAMIC) for single-model hf jobs: large ASR models
+            # ran 3 timed passes of a 600 s clip + 200 WER utterances per variant and overran 5 h with both
+            vs = ["FP32", "INT8-DYNAMIC"]
+            chunks = [[j | {"variants": v} for j in c for v in (vs if j["backend"] == "hf" and not j.get("items") else [""])]
+                      for c in chunks]
         skip = os.environ.get("SKIP_JOBS_FILE", "")
         if skip and Path(skip).exists():  # jobs that already succeeded in the run named by skip_run=
             done = {l.strip() for l in open(skip) if l.strip()}

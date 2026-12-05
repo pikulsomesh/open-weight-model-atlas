@@ -259,7 +259,7 @@ jobs:
   cat0:
     needs: plan
     if: needs.plan.outputs.has_cat0 == 'true'
-    name: cat0 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    name: cat0 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 300
     strategy:
@@ -282,6 +282,7 @@ jobs:
           LADDER: ${{ matrix.ladder }}
           DEPTHS: ${{ matrix.depths }}
           ITEMS: ${{ matrix.items }}
+          HF_VARIANTS: ${{ matrix.variants }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -294,7 +295,7 @@ jobs:
   cat1:
     needs: plan
     if: needs.plan.outputs.has_cat1 == 'true'
-    name: cat1 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    name: cat1 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 300
     strategy:
@@ -317,6 +318,7 @@ jobs:
           LADDER: ${{ matrix.ladder }}
           DEPTHS: ${{ matrix.depths }}
           ITEMS: ${{ matrix.items }}
+          HF_VARIANTS: ${{ matrix.variants }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -329,7 +331,7 @@ jobs:
   cat2:
     needs: plan
     if: needs.plan.outputs.has_cat2 == 'true'
-    name: cat2 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    name: cat2 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 300
     strategy:
@@ -352,6 +354,7 @@ jobs:
           LADDER: ${{ matrix.ladder }}
           DEPTHS: ${{ matrix.depths }}
           ITEMS: ${{ matrix.items }}
+          HF_VARIANTS: ${{ matrix.variants }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh
@@ -364,7 +367,7 @@ jobs:
   cat3:
     needs: plan
     if: needs.plan.outputs.has_cat3 == 'true'
-    name: cat3 ${{ matrix.task }} ${{ matrix.model_id }} (${{ matrix.runner }})
+    name: cat3 ${{ matrix.task }} ${{ matrix.model_id }} ${{ matrix.variants && format('[{0}] ', matrix.variants) || '' }}(${{ matrix.runner }})
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 300
     strategy:
@@ -387,6 +390,7 @@ jobs:
           LADDER: ${{ matrix.ladder }}
           DEPTHS: ${{ matrix.depths }}
           ITEMS: ${{ matrix.items }}
+          HF_VARIANTS: ${{ matrix.variants }}
           MACHINE_ID: ${{ matrix.machine_id }}
           RUNNER: ${{ matrix.runner }}
         run: bash bench/run_catalog.sh

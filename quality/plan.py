@@ -30,7 +30,8 @@ def data_kind(task: str, handler: str) -> str:
     return task
 
 
-def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", auto: str = "") -> dict:
+def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", auto: str = "",
+          split: bool = False) -> dict:
     sk = set(skip.split(",")) if skip else set()
     want = (lambda s: s not in sk) if models in ("", "all") else (lambda s: s in models.split(",") and s not in sk)
     hcfg, tpip = cfg["handlers"], cfg.get("task_pip", {})
@@ -61,9 +62,25 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", 
                 "pip_nodeps": " ".join(f"'{p}'" for p in h.get("pip_nodeps", [])),
                 "timeout": int(m.get("timeout") or cfg["defaults"]["timeout_minutes"][t]),
             })
+    if split:
+        eval_jobs = split_variants(eval_jobs)
     eval_jobs = batch(eval_jobs, cfg["defaults"].get("batch", {}), cfg["defaults"].get("max_timeout", 350))
     prep = sorted({j["kind"] for j in eval_jobs})
     return {"eval": eval_jobs, "prep": prep}
+
+
+def split_variants(jobs: list[dict]) -> list[dict]:
+    """"[quality split=1]": a model scored as original + INT8 becomes one job per variant, each with
+    the full timeout and never batched (FP32 and INT8 of one large model do not fit one 6 h job)."""
+    out = []
+    for j in jobs:
+        vs, rs = j["variants"].split(","), j["record_ids"].split(",")
+        if len(vs) < 2:
+            out.append(j | {"solo": True})
+            continue
+        for v, r in zip(vs, rs + [""] * (len(vs) - len(rs))):
+            out.append(j | {"id": f"{j['id']}-{v}", "variants": v, "record_ids": r, "solo": True})
+    return out
 
 
 LIST_KEYS = ("id", "model_id", "handler", "variants", "record_ids", "opts", "prefetch")
@@ -76,6 +93,9 @@ def batch(jobs: list[dict], sizes: dict, max_timeout: int) -> list[dict]:
     out, groups = [], {}
     for j in jobs:
         k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"], j.get("pip_nodeps", ""))
+        if j.pop("solo", False):  # split=1 jobs run alone, with the longest allowed timeout
+            out.append([j | {"timeout": max_timeout}])
+            continue
         n = int(sizes.get(j["handler"], sizes.get(j["task"], 1)))  # a handler size overrides the task size
         g = groups.get(k)
         if n <= 1 or g is None or len(g) >= n:
@@ -126,7 +146,8 @@ def main() -> int:
               f"{len(skipped)} skipped")
         for sk in skipped:
             print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
-    out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""), f.get("auto", ""))
+    out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""), f.get("auto", ""),
+                f.get("split", "") == "1")
     # GitHub caps a matrix at 256 jobs: "[quality shard=1/2]" splits a big plan deterministically.
     k, n = (int(x) for x in f.get("shard", "1/1").split("/"))
     out["eval"] = [j for i, j in enumerate(out["eval"]) if i % n == k - 1]
