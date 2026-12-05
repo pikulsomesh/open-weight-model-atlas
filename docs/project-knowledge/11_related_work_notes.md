@@ -210,3 +210,15 @@ Columns: **Modalities** (of the atlas's v1 areas), **Licence** (commercial-use t
 | **This atlas (planned)** | ✓ text, speech, image gen, VLM, embeddings, rerankers | ✓ tiers A–E, clause quoted, strict on ambiguity | ✓ tiers from edge to workstation; MEASURED on GitHub runners + a reference Mac, ESTIMATED elsewhere | ✓ per level incl. 2-bit and ternary, per sub-area | ✓ vs best open model per sub-area | ✓ monthly, versioned |
 
 **Reading of the matrix.** Every row covers at most three of the six columns fully. Leaderboards cover quality and refresh in one modality; hardware-fit tools cover local compute for text LLMs but not licences or quantization loss; quantization studies are one-off text evaluations on one or two machines; licence work does not touch performance. The one paper that combines a licence filter with speed and quality (Bafail & Miski 2026) is a single-modality snapshot. No row combines licence tiers × local compute × quantization retention across modalities, which is the atlas's claimed contribution.
+
+---
+
+## Routing among models (added 2026-12-05, read at abstract depth from arXiv)
+
+| Key | Work | What it claims (abstract) | Read depth |
+|---|---|---|---|
+| `ong2024routellm` | Ong et al., RouteLLM: Learning to Route LLMs with Preference Data (arXiv 2406.18665, 2024) | Lightweight routers trained on human preference data choose between a strong and a weak LLM per query; cost falls by over 2x in some cases without lower response quality, and routers transfer when the models change. | abstract |
+| `ding2024hybrid` | Ding et al., Hybrid LLM: Cost-Efficient and Quality-Aware Query Routing (ICLR 2024, arXiv 2404.14618) | A router sends each query to a small or a large model from predicted difficulty and a tunable quality target; up to 40% fewer large-model calls without lower quality. | abstract |
+| `chen2023frugalgpt` | Chen, Zaharia, Zou, FrugalGPT (arXiv 2305.05176, 2023) | An LLM cascade over API models of different prices reaches top-model accuracy at much lower cost. | abstract |
+
+All three route between general models of different sizes or prices; the atlas case study routes among small task specialists under a memory budget.

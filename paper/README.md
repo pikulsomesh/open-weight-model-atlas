@@ -9,6 +9,10 @@ Draft of the anonymized submission. Venue rules and dates: [`docs/venue_plan.md`
 3. **Anonymized.** No author names, no `pikulsomesh/...` URLs, no live-site link. Use `\anonurl` and `\anondata`.
 4. **ICML 2027 format.** 8-page body; references, appendix, Impact Statement and AI Disclosure Statement do not count. Style file: `https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip` (fetched by CI, not committed).
 
+## Compiled PDF
+
+`paper/pdf/atlas_icml2027_draft.pdf` is the latest compiled draft, built with the unmodified official ICML 2027 style (`icml2027.sty` SHA-256 `3a61b88d...`, `icml2027.bst` `0ec3d5eb...`). Black text is complete; red text is remaining work, listed in Appendix A (Draft status), which is removed before submission. Rebuild it after any change to `paper/` and commit it again.
+
 ## Build
 
 CI (`.github/workflows/paper.yml`) runs on pushes to `claude/**` that touch `paper/`, and on demand. It generates figures, fetches the ICML style, compiles, reports the page count in the run summary, and uploads `paper-pdf` as an artifact.
