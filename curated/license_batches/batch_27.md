@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lykon/dreamshaper-8`
 
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-8 (89,710 downloads)
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-8 (90,060 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -77,7 +77,7 @@ Krea does not claim copyright or other intellectual property rights over content
 
 ## Family `sg161222/realvisxl-v5.0-lightning`
 
-- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0_Lightning (87,827 downloads)
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0_Lightning (87,674 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -88,7 +88,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `rundiffusion/juggernaut-xl-lightning`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-Lightning (87,258 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-Lightning (87,088 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E

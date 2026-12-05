@@ -19,17 +19,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
-## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
-
-- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,962 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `salesforce/instructblip-vicuna`
 
 - Representative repo: https://huggingface.co/Salesforce/instructblip-vicuna-7b (7,907 downloads)
@@ -137,6 +126,34 @@ You agree not to use the Model or Derivatives of the Model:
 
 ```
 
+## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
+
+- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,830 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sayeed99/segformer-b3-fashion`
+
+- Representative repo: https://huggingface.co/sayeed99/segformer-b3-fashion (7,796 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
+
 ## Family `nvidia/multitalker-parakeet-streaming`
 
 - Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (7,707 downloads)
@@ -158,23 +175,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sayeed99/segformer-b3-fashion`
-
-- Representative repo: https://huggingface.co/sayeed99/segformer-b3-fashion (7,652 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
 
 ## Family `unsloth/nvidia-nemotron-3-nano`
 
@@ -221,7 +221,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `languagebind/video-llava`
 
-- Representative repo: https://huggingface.co/LanguageBind/Video-LLaVA-7B-hf (7,601 downloads)
+- Representative repo: https://huggingface.co/LanguageBind/Video-LLaVA-7B-hf (7,479 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

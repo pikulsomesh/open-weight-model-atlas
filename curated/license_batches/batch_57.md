@@ -2,63 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `jondurbin/bagel`
+## Family `orenguteng/llama-3.1`
 
-- Representative repo: https://huggingface.co/jondurbin/bagel-8b-v1.0 (9,196 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/meta-llama/Meta-Llama-3-8B/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/llama-3.1-nemotron-safety-guard`
-
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (9,188 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
-
-**Model Developer:** NVIDIA
-
-**Model Dates:**
-
-Trained between Feb 2025 and July 2025
-
-### Deployment Geography: 
-Global
-
-### Use Case: 
-This model is intended for developers and researchers building LLMs 
-
-### Release Date: 
-10/28/2025
-```
-
-## Family `ozzygt/realvisxl-v4.0-inpainting`
-
-- Representative repo: https://huggingface.co/OzzyGT/RealVisXL_V4.0_inpainting (9,142 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mlabonne/meta-llama-3.1`
-
-- Representative repo: https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated (8,927 downloads)
+- Representative repo: https://huggingface.co/Orenguteng/Llama-3.1-8B-Lexi-Uncensored-V2 (9,151 downloads)
 - Other repos: none
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
@@ -67,11 +13,63 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ebanlee/kobart-summary-v3`
+## Family `huggingfacem4/idefics`
 
-- Representative repo: https://huggingface.co/EbanLee/kobart-summary-v3 (8,856 downloads)
+- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-80b-instruct (4,480 downloads)
+- Other repos: HuggingFaceM4/idefics-9b, HuggingFaceM4/idefics-9b-instruct
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
+
+The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
+```
+
+## Family `ozzygt/realvisxl-v4.0-inpainting`
+
+- Representative repo: https://huggingface.co/OzzyGT/RealVisXL_V4.0_inpainting (9,086 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/mistral-nemo-minitron`
+
+- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (8,920 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
+
+```text
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
+```
+
+## Family `mlabonne/meta-llama-3.1`
+
+- Representative repo: https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated (8,889 downloads)
+- Other repos: none
+- HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -251,6 +249,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
 ```
+
+## Family `ebanlee/kobart-summary-v3`
+
+- Representative repo: https://huggingface.co/EbanLee/kobart-summary-v3 (8,832 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `kakaocorp/kanana-2`
 
@@ -458,15 +467,4 @@ KAKAO’s failure or delay in exercising any of its rights under this Agreement 
 ```text
 The model weights are released under the [KananaOpenLicense](https://huggingface.co/kakaocorp/kanana-2-3b-instruct/blob/main/LICENSE).
 ```
-
-## Family `facebook/maskformer-swin-tiny-coco`
-
-- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-coco (8,673 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

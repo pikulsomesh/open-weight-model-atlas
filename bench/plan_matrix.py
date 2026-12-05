@@ -78,11 +78,16 @@ def main() -> int:
     if catalog and "catalog" in tasks and Path(catalog).exists():
         from catalog_matrix import build, load
 
+        # queue=1 (or queue=<path>) keeps only the models in the coverage audit's gap queue
+        qpath = f.get("queue", "")
+        qpath = str(HERE / "queue" / "speed_gaps.txt") if qpath == "1" else qpath
+        only = {l.strip() for l in open(qpath) if l.strip()} if qpath else None
+
         chunks, unsupported = build(load(catalog), runners, want_runner, int(f.get("extra_top", a.extra_top)),
                                     max_params=float(f.get("max_b", 10)) * 1e9,
                                     min_params=float(f.get("min_b", 0)) * 1e9,
                                     areas=f.get("areas", ""), offset=int(f.get("offset", 0)),
-                                    breadth=f.get("breadth", "") == "1", batch=int(f.get("batch", 1)))
+                                    breadth=f.get("breadth", "") == "1", batch=int(f.get("batch", 1)), only=only)
         skip = os.environ.get("SKIP_JOBS_FILE", "")
         if skip and Path(skip).exists():  # jobs that already succeeded in the run named by skip_run=
             done = {l.strip() for l in open(skip) if l.strip()}

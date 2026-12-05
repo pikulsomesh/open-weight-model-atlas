@@ -145,6 +145,8 @@ def main() -> int:
               f"{len(skipped)} skipped")
         for sk in skipped:
             print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
+    if f.get("batch"):  # "[quality ... batch=1]": one model per job (slow models that hit the job time limit together)
+        cfg["defaults"]["batch"] = {t: int(f["batch"]) for t in cfg["defaults"].get("batch", {})}
     out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""), f.get("auto", ""))
     # GitHub caps a matrix at 256 jobs: "[quality shard=1/2]" splits a big plan deterministically.
     k, n = (int(x) for x in f.get("shard", "1/1").split("/"))

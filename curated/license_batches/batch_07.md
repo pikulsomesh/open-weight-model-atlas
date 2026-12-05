@@ -24,6 +24,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE
 
+## Family `systran/faster-whisper`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base (2,962,334 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openai/whisper-large-v3`
 
 - Representative repo: https://huggingface.co/openai/whisper-large-v3 (2,958,091 downloads)
@@ -42,17 +53,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `systran/faster-whisper`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base (2,916,846 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

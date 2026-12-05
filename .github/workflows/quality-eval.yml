@@ -2,7 +2,8 @@
 # segmentation, text-to-image), on GitHub-hosted runners only (public repo: never self-hosted).
 # Protocol: docs/project-knowledge/08_quality_protocol.md
 #
-# Triggers: manual dispatch, and pushes to claude/** branches whose head commit message
+# Triggers: manual dispatch, workflow_call from monthly-refresh.yml (new models only; the
+# merged CSVs are then uploaded as the "refresh-quality-results" artifact, not committed), and pushes to claude/** branches whose head commit message
 # contains "[quality ...]" (e.g. "[quality tasks=asr models=whisper-tiny limit=20]").
 # One job per model; per-job JSONs are merged into data/measured/quality/*.csv in the
 # pipeline's long benchmark format. Smoke runs (limit>0) are never committed. Full runs on a
@@ -16,6 +17,14 @@ on:
       tasks: {description: 'asr,rerank,tts,seg,t2i or "all"', default: all}
       models: {description: 'Model slugs from quality/models.yaml, comma-separated, or "all"', default: all}
       limit: {description: 'Smoke test: items per job (0 = full protocol)', default: '0'}
+  workflow_call:
+    inputs:
+      called: {type: boolean, default: true}
+      filters: {description: 'Plan filters, as inside "[quality ...]"', type: string, default: ''}
+      catalog_artifact: {description: 'Artifact of this run holding catalog.json (auto-expansion source)', type: string, default: ''}
+      tasks: {type: string, default: all}
+      models: {type: string, default: all}
+      limit: {type: string, default: '0'}
   push:
     branches: ['claude/**']
     paths: ['quality/**', '.github/workflows/quality-eval.yml']
@@ -32,7 +41,7 @@ env:
 
 jobs:
   plan:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[quality')
+    if: inputs.called || github.event_name != 'push' || contains(github.event.head_commit.message, '[quality')
     runs-on: ubuntu-24.04
     outputs:
       eval: ${{ steps.m.outputs.eval }}
@@ -45,8 +54,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q pyyaml huggingface_hub
+      - if: inputs.catalog_artifact != ''
+        uses: actions/download-artifact@v4
+        with: {name: '${{ inputs.catalog_artifact }}', path: catalog_in/}
       - name: Fetch the newest bench/catalog.json (auto-expansion source)
         run: |
+          if [ -f catalog_in/catalog.json ]; then cp catalog_in/catalog.json catalog.json; echo "catalog from artifact"; exit 0; fi
           # first ref that has the file wins: main, then the pipeline branch while its PR is open
           for ref in main claude/edge-16gb; do
             git fetch -q --depth=1 origin "$ref" 2>/dev/null && git show FETCH_HEAD:bench/catalog.json > catalog.json 2>/dev/null \
@@ -55,7 +68,7 @@ jobs:
           done
       - id: m
         env:
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_MSG: ${{ inputs.called && format('[quality {0}]', inputs.filters) || github.event.head_commit.message }}
         run: |
           python3 quality/plan.py --tasks "${{ inputs.tasks || 'all' }}" --models "${{ inputs.models || 'all' }}" \
             --limit "${{ inputs.limit || '0' }}" --commit-message "$COMMIT_MSG" --catalog catalog.json
@@ -162,8 +175,15 @@ jobs:
           python -m quality.merge parts --out-dir data/measured/quality --run-id "${{ github.run_id }}" $SMOKE
           cat summary.md >> "$GITHUB_STEP_SUMMARY"
           echo "=== ATLAS_QUALITY_BEGIN ==="; cat data/measured/quality/*_run${{ github.run_id }}.csv 2>/dev/null || true; echo "=== ATLAS_QUALITY_END ==="
+      - name: Hand the results to the calling workflow
+        if: inputs.called
+        uses: actions/upload-artifact@v4
+        with:
+          name: refresh-quality-results
+          path: data/measured/quality/*_run${{ github.run_id }}.csv
+          if-no-files-found: ignore
       - name: Commit results
-        if: needs.plan.outputs.limit == '0'
+        if: ${{ !inputs.called && needs.plan.outputs.limit == '0' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

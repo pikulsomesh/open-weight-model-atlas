@@ -161,6 +161,17 @@ c. If you institute litigation or other proceedings against Meta or any entity (
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct/blob/main/USE_POLICY.md
 
+## Family `onomaairesearch/illustrious-xl-early-release`
+
+- Representative repo: https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0 (214,565 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `tiiuae/falcon`
 
 - Representative repo: https://huggingface.co/tiiuae/falcon-7b (128,564 downloads)
@@ -177,17 +188,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Falcon-7B is made available under the Apache 2.0 license.
 ```
-
-## Family `onomaairesearch/illustrious-xl-early-release`
-
-- Representative repo: https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0 (211,058 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/lfm2.5-vl`
 
@@ -300,7 +300,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `briaai/rmbg-1.4`
 
-- Representative repo: https://huggingface.co/briaai/RMBG-1.4 (196,887 downloads)
+- Representative repo: https://huggingface.co/briaai/RMBG-1.4 (197,334 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

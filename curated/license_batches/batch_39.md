@@ -37,6 +37,17 @@ Qiao Jin, Won Kim, Qingyu Chen, Donald C Comeau, Lana Yeganova, John Wilbur, Zhi
 MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval
 ```
 
+## Family `internlm/internlm2-5`
+
+- Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,445 downloads)
+- Other repos: internlm/internlm2_5-7b, internlm/internlm2_5-20b-chat
+- HF license tags in family: (none), other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `ckpt/anything-v3.0`
 
 - Representative repo: https://huggingface.co/ckpt/anything-v3.0 (29,559 downloads)
@@ -134,17 +145,6 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 
 ```
-
-## Family `internlm/internlm2-5`
-
-- Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,280 downloads)
-- Other repos: internlm/internlm2_5-7b, internlm/internlm2_5-20b-chat
-- HF license tags in family: (none), other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/lfm2-vl`
 

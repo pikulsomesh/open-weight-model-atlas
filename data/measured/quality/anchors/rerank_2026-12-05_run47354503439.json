@@ -1,0 +1,16 @@
+[
+ {
+  "name": "bm25s_first_stage",
+  "metric": "rerank_ndcg10",
+  "value": 0.503796621912997,
+  "ci95": [
+   0.4762399597636723,
+   0.5312773997625971
+  ],
+  "per_dataset": {
+   "scifact": 0.6863002612489066,
+   "nfcorpus": 0.32129298257708727
+  },
+  "run_url": "https://github.com/pikulsomesh/open-weight-model-atlas/actions/runs/47354503439"
+ }
+]
