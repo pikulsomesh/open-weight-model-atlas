@@ -83,6 +83,9 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: kyutai/tts-1.6b-en_fr, reason: streaming moshi runtime; no batch CPU API in v1}
     - {model_id: k2-fsa/OmniVoice, reason: no documented Python inference API found; v1.1}
     - {model_id: nineninesix/gepard-1.0, reason: no documented Python inference API found; v1.1}
+    - {model_id: "neuphonic/neutts-air, neuphonic/neutts-nano", reason: "gated repos (access not granted to the project token); handler neutts kept in run_tts.py"}
+    - {model_id: parler-tts/parler-tts-large-v1, reason: "outputs noise on CPU with the model-card recipe (2026-12-04 run: UTMOS 1.33, WER >100%) while parler-mini-v1 is fine in the same environment; row withheld until the cause is found"}
+    - {model_id: nari-labs/Dia-1.6B-0626, reason: "2026-12-05 run gave WER 33-259% per shard and UTMOS ~2 with the model-card sampling (temp 1.8, cfg 3); likely long hallucinated tails on short single-speaker sentences; row withheld until the recipe is checked"}
   vision.segmentation:
     - {model_id: "syscv-community/sam-hq-vit-base, syscv-community/sam-hq-vit-large", reason: "first run gave mIoU ~0.07 (mask post-processing mismatch in our SamHQ path); rows withdrawn until fixed"}
     - {model_id: "ZhengPeng7/BiRefNet, briaai/RMBG-1.4, briaai/RMBG-2.0, PramaLLC/BEN2", reason: salient-object / background removal; needs a matting benchmark (v1.1)}
@@ -168,13 +171,11 @@ tts:
   - {id: voxcpm2, model_id: openbmb/VoxCPM2, handler: voxcpm, record_id: 'openbmb/VoxCPM2::bf16'}
   # --- added beyond the catalog
   - {id: parler-tts-mini-v1, model_id: parler-tts/parler-tts-mini-v1, handler: parler, record_id: ''}
-  - {id: parler-tts-large-v1, model_id: parler-tts/parler-tts-large-v1, handler: parler, record_id: ''}
   - {id: parler-tts-mini-v1-1, model_id: parler-tts/parler-tts-mini-v1.1, handler: parler, record_id: ''}
   - {id: bark-small, model_id: suno/bark-small, handler: bark, record_id: ''}
   - {id: bark, model_id: suno/bark, handler: bark, record_id: '', item_shards: 5}
   - {id: mms-tts-eng, model_id: facebook/mms-tts-eng, handler: vits, record_id: ''}
   - {id: chatterbox, model_id: ResembleAI/chatterbox, handler: chatterbox, record_id: ''}
-  - {id: dia-1-6b, model_id: nari-labs/Dia-1.6B-0626, handler: dia, record_id: '', item_shards: 5}
   # --- edge-sized additions (2026-12-04)
   - {id: kitten-tts-2-mini, model_id: KittenML/kitten-tts-2-mini, handler: kittenml, record_id: '', opts: {"backend": "torch", "device": "cpu"}}
   - {id: kitten-tts-2-nano, model_id: KittenML/kitten-tts-2-nano, handler: kittenml, record_id: '', opts: {"backend": "torch", "device": "cpu"}}
@@ -183,8 +184,6 @@ tts:
   - {id: kitten-tts-mini-0-8, model_id: KittenML/kitten-tts-mini-0.8, handler: kittenml, record_id: ''}
   - {id: kitten-tts-2, model_id: KittenML/kitten-tts-2, handler: kittenml, record_id: '', opts: {"device": "cpu", "voice": "Bruno"}}
   - {id: pocket-tts, model_id: kyutai/pocket-tts, handler: pocket_tts, record_id: '', opts: {"voice": "alba"}}
-  - {id: neutts-air, model_id: neuphonic/neutts-air, handler: neutts, record_id: ''}
-  - {id: neutts-nano, model_id: neuphonic/neutts-nano, handler: neutts, record_id: ''}
   - {id: soprano-1-1-80m, model_id: ekwek/Soprano-1.1-80M, handler: soprano, record_id: ''}
   - {id: e2-tts, model_id: SWivid/E2-TTS, handler: f5tts, record_id: '', opts: {"model": "E2TTS_Base"}, item_shards: 4}
   - {id: voxcpm1-5, model_id: openbmb/VoxCPM1.5, handler: voxcpm, record_id: ''}
