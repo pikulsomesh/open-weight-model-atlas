@@ -1,21 +1,10 @@
-# License batch 06 (2026-12-04)
+# License batch 06 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `openai/whisper-large-v3-turbo`
-
-- Representative repo: https://huggingface.co/openai/whisper-large-v3-turbo (4,314,105 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `openai/whisper-small`
 
-- Representative repo: https://huggingface.co/openai/whisper-small (4,279,424 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-small (4,282,072 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -24,9 +13,26 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `k2-fsa/omnivoice`
+
+- Representative repo: https://huggingface.co/k2-fsa/OmniVoice (4,280,671 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Our code is released under the Apache 2.0 License. The pre-trained model is licensed under the CC-BY-NC due to constraints from its training data (e.g., Emilia).
+```
+
 ## Family `thenlper/gte-small`
 
-- Representative repo: https://huggingface.co/thenlper/gte-small (4,261,238 downloads)
+- Representative repo: https://huggingface.co/thenlper/gte-small (4,226,385 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -37,7 +43,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `google/gemma-4-e4b`
 
-- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,782,915 downloads)
+- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,776,598 downloads)
 - Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-assistant, google/gemma-4-E4B-it-qat-q4_0-unquantized, google/gemma-4-E4B-it-qat-q4_0-unquantized-assistant
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,7 +54,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,148,282 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,138,918 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -59,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-reranker`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Reranker-4B (2,437,970 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Reranker-4B (2,392,335 downloads)
 - Other repos: Qwen/Qwen3-Reranker-0.6B, Qwen/Qwen3-Reranker-8B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -68,10 +74,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ornith-ai/ornith-1.5`
+## Family `resembleai/chatterbox`
 
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-9B (639,839 downloads)
-- Other repos: ornith-ai/Ornith-1.5-35B-A3B-FP8, ornith-ai/Ornith-1.5-122B-FP8, ornith-ai/Ornith-1.5-397B-FP8, ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B, ornith-ai/Ornith-1.5-122B
+- Representative repo: https://huggingface.co/ResembleAI/chatterbox (3,364,742 downloads)
+- Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
@@ -79,10 +85,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `resembleai/chatterbox`
+## Family `ornith-ai/ornith-1.5`
 
-- Representative repo: https://huggingface.co/ResembleAI/chatterbox (3,217,004 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-9B (628,291 downloads)
+- Other repos: ornith-ai/Ornith-1.5-35B-A3B-FP8, ornith-ai/Ornith-1.5-122B-FP8, ornith-ai/Ornith-1.5-397B-FP8, ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B, ornith-ai/Ornith-1.5-122B
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
@@ -92,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `meta-llama/llama-3.2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,460,458 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,479,449 downloads)
 - Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): B
@@ -221,8 +227,8 @@ Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLI
 
 ## Family `qwen/qwen3-tts-12hz`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-0.6B-Base (922,395 downloads)
-- Other repos: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
+- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (992,428 downloads)
+- Other repos: Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
