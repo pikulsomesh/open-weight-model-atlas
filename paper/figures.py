@@ -455,7 +455,17 @@ def retention_data(atlas, nums):
     pts += xm
     nums.set("retention.npoints", len(pts))
     nums.set("retention.nmodels", len({p["model"] for p in pts if p["level"] == "MEASURED"}))
+    nums.set("retention.text.nmodels", len({p["model"] for p in pts if p["area"] == "text" and p["level"] == "MEASURED"}))
     nums.set("retention.xmodal.npairs", len(xm))
+    # distinct models with any MEASURED quality score from our own harness (fp32 originals and variants)
+    mq = defaultdict(set)
+    for f in sorted((ROOT / "data/measured/quality").glob("*.csv")):
+        for r in csv.DictReader(f.open()):
+            if r.get("evidence_level") == "MEASURED" and r.get("value") not in (None, ""):
+                mq[f.name.split("_")[0]].add(r["source_model"])
+    nums.set("measured.quality.nmodels", len(set().union(*mq.values())) if mq else 0)
+    for kind, ms in mq.items():
+        nums.set(f"measured.quality.{kind}.nmodels", len(ms))
     nums.set("retention.xmodal.nmodels", len({p["model"] for p in xm}))
     at8 = [p for p in pts if 7.5 <= p["bits"] <= 9 and p["level"] == "MEASURED"]
     if at8:
@@ -544,6 +554,29 @@ def speed_data(path, nums):
     return rows
 
 
+def replica_noise(nums):
+    """Between-host spread of decode speed: the same model and file on fresh x64 runners (replica runs)."""
+    cvs, cpus, inrun = [], set(), []
+    for f in sorted((ROOT / "bench/results").glob("*x64-replicas.csv")):
+        g = defaultdict(list)
+        for r in csv.DictReader(f.open()):
+            if r.get("test") == "tg128" and r.get("status") == "ok" and r.get("context_depth") in ("0", ""):
+                g[(r["model_id"], r["quant"])].append(float(r["value_mean"]))
+                cpus.add(r["cpu_model"])
+                try:
+                    inrun.append(100 * float(r["value_std"]) / float(r["value_mean"]))
+                except (ValueError, ZeroDivisionError):
+                    pass
+        cvs += [100 * statistics.stdev(v) / statistics.mean(v) for v in g.values() if len(v) > 2]
+    if cvs:
+        nums.set("noise.x64.cvmin", min(cvs), "{:.1f}")
+        nums.set("noise.x64.cvmax", max(cvs), "{:.1f}")
+        nums.set("noise.x64.ncpu", len(cpus))
+        nums.set("noise.x64.nconfigs", len(cvs))
+    if inrun:
+        nums.set("noise.x64.inrun.cvmedian", statistics.median(inrun), "{:.1f}")
+
+
 def router_data(path, nums):
     S = json.loads(Path(path).read_text()) if path and Path(path).exists() else {}
     systems = S.get("systems") or {}
@@ -584,7 +617,11 @@ def draw_sizes(ax, st, seen):
         ax.hist(xs, bins=bins, histtype="step", linewidth=1.4, color=st.AREA_COLOR[area], ls=st.AREA_LS[area], zorder=3,
                 label=st.AREA_LABEL[area])
     ax.axvline(CORE_MAX_PARAMS, color=st.GREY, linewidth=0.8, linestyle=(0, (1, 1.5)), zorder=1)
-    st.cutoff(ax, EDGE_MAX_PARAMS, "9B")
+    ax.text(CORE_MAX_PARAMS, 1.0, "4B", transform=ax.get_xaxis_transform(), ha="right", va="bottom",
+            fontsize=st.TICK - 1, color=st.GREY)
+    ax.text(EDGE_MAX_PARAMS, 1.0, "9B", transform=ax.get_xaxis_transform(), ha="left", va="bottom",
+            fontsize=st.TICK - 1, color=st.GREY)
+    st.cutoff(ax, EDGE_MAX_PARAMS)
     ax.set_xscale("log")
     ax.set_xticks([1e7, 1e9, 1e11], ["10M", "1B", "100B"])
     ax.set_xlabel("Parameters (log scale)")
@@ -645,14 +682,11 @@ def draw_license(ax, st, by):
     ax.invert_yaxis()
     ax.set_xlim(0, 100)
     ax.set_xlabel("% of models")
-    # tier letters written into the first bar (direct labels instead of a legend that collides with (e))
-    tot, left = sum(by[areas[0]].values()), 0
-    for t in st.TIER_ORDER:
-        w = 100 * by[areas[0]][t] / tot
-        if w >= 7:
-            ax.text(left + w / 2, -0.62, t, ha="center", va="bottom", fontsize=st.TICK, color=st.INK)
-        left += w
-    ax.set_ylim(len(areas) - 0.5, -1.05)
+    # every tier gets a legend entry (thin tiers B/C cannot carry a direct label)
+    import matplotlib.patches as mp
+    ax.legend(handles=[mp.Patch(facecolor=st.TIER_COLOR[t], hatch=st.TIER_HATCH[t], edgecolor="white", label=t)
+                       for t in st.TIER_ORDER], loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=5,
+              handlelength=1.0, handletextpad=0.3, columnspacing=0.7, borderaxespad=0.1)
 
 
 def draw_retention(ax, st, pts):
@@ -733,7 +767,7 @@ def draw_speed(ax, st, rows):
     import matplotlib.lines as ml
     ax.legend(handles=[ml.Line2D([], [], marker=["o", "s", "^"][i], ls="", ms=4, color=cb[i],
                                  label=names.get(t, t.replace("_", " "))) for i, t in enumerate(groups)],
-              loc="lower right", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2, frameon=True,
+              loc="upper left", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2, frameon=True,
               framealpha=0.9, edgecolor="none", facecolor="white")
 
 
@@ -818,7 +852,7 @@ def draw_router_latency(ax, st, S):
     for i, (k, t, g) in enumerate(pts):
         big = "big" in k
         ax.plot(g, t, "s" if big else "o", ms=6, color=st.BLUE if big else st.RED)
-        ax.annotate(labels.get(k, k.replace("_", " ")), (g, t), xytext=(6, -11) if big else (6, -3),
+        ax.annotate(labels.get(k, k.replace("_", " ")), (g, t), xytext=(4, -13) if big else ((6, 3) if k == "ondemand_warm" else (6, -3)),
                     textcoords="offset points", fontsize=8, ha="left")
     ax.set_xlabel("Peak memory (GB)")
     ax.set_ylabel("First token (s)")
@@ -896,7 +930,8 @@ def draw_reach_tiers(ax, st, v1, grids, tier_ids):
             hi.append(vals[(3 * len(vals)) // 4])
         if xs:
             any_ = True
-            ax.fill_between(xs, lo, hi, color=color, alpha=0.15, linewidth=0)
+            if frontier == "overall":
+                ax.fill_between(xs, lo, hi, color=st.GRAY_BG, alpha=1.0, linewidth=0, zorder=0)
             ax.plot(xs, med, ls, color=color, marker="o", ms=3.5,
                     label="any license" if frontier == "overall" else "A/B only")
     if not any_:
@@ -906,25 +941,28 @@ def draw_reach_tiers(ax, st, v1, grids, tier_ids):
         if t == HOST_TIER:
             lab.set_fontweight("bold")
     ax.set_ylim(0, 103)
-    ax.set_ylabel("Best reachable (%)")
+    ax.set_ylabel("Reachable (%)")
     ax.set_xlabel("Compute tier (memory)")
     ax.legend(loc="lower right", handlelength=1.2)
 
 
 def draw_gap_by_area(ax, st, gaps, area_of):
-    """Per area: best A/B model as % of the best open model, one dot per sub-area metric."""
+    """Per area: points by which the best A/B model trails the best open model, one dot per sub-area metric.
+    Zero means the frontier model is itself A/B-licensed."""
     if not gaps:
         return empty_panel(ax, "Commercial frontier", "needs references[]")
     areas = [a for a in AREA_ORDER if any(area_of[g[0]] == a for g in gaps)]
+    hi = 1
     for i, a in enumerate(areas):
-        vals = [g[2] for g in gaps if area_of[g[0]] == a]
+        vals = [max(0.0, 100 - g[2]) for g in gaps if area_of[g[0]] == a]
+        hi = max(hi, max(vals))
         jit = [i + 0.12 * ((k % 5) - 2) / 2 for k in range(len(vals))]
         ax.scatter(vals, jit, s=14, color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], zorder=3, alpha=0.85)
         ax.plot([statistics.median(vals)] * 2, [i - 0.3, i + 0.3], color=st.INK, linewidth=1.2, zorder=4)
     ax.set_yticks(range(len(areas)), [st.AREA_LABEL[a] for a in areas])
     ax.invert_yaxis()
-    ax.set_xlim(0, 103)
-    ax.set_xlabel("Best A/B model (%)")
+    ax.set_xlim(-0.3, max(5, hi * 1.15))
+    ax.set_xlabel("A/B gap to best open (points)")
 
 
 # --------------------------------------------------------------------------- composite figures
@@ -945,7 +983,9 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     pts = retention_data(atlas, nums)
     gaps, area_of = gap_data(atlas, subs, nums)
     spd = speed_data(cal_path, nums)
+    replica_noise(nums)
     S = router_data(router_path, nums)
+    nums.set("areas.scored", len({r[0]["area"] for r in rows if r[3] is not None}))
     v1, grids = reach_data(atlas, subs, tier_ids, nums)
     _, grids_mp = reach_data(atlas, subs, tier_ids, nums, mode="mp")
     areas = [a for a in AREA_ORDER if any(x[0] == a for x in seen.values())] or AREA_ORDER[:5]
@@ -1152,6 +1192,13 @@ def sensitivity(atlas, subs, nums, out, prev=None):
     if allt:
         nums.set("sens.all.taumin", min(allt), "{:.2f}")
         nums.set("sens.all.taumedian", statistics.median(allt), "{:.2f}")
+        worst = min((r for r in rows if not math.isnan(r[3])), key=lambda r: r[3])
+        nums.set("sens.all.tauminsub", worst[0].replace("_", r"\_"))
+        nums.set("sens.all.tauminn", worst[2])
+        # the same summary without the text-to-speech proxy sub-area (10 models, protocol being re-run)
+        rest = [r[3] for r in rows if not math.isnan(r[3]) and r[0] != "speech.tts"]
+        if rest:
+            nums.set("sens.nottts.taumin", min(rest), "{:.2f}")
 
     def esc(x):
         return str(x).replace("_", r"\_")
