@@ -94,7 +94,12 @@ def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
         m = MxbaiRerankV2(model_id, device="cpu", torch_dtype=torch.float32, max_length=512)
 
         def run(q, docs):
-            r = m.rank(q, docs, return_documents=False, top_k=len(docs))
+            # small batches: the 1.5B model's full-vocabulary logits for 30 x 512-token pairs ran a
+            # 16 GB runner out of memory (exit 137, job 145591009079)
+            try:
+                r = m.rank(q, docs, return_documents=False, top_k=len(docs), batch_size=4)
+            except TypeError:  # older mxbai-rerank without batch_size
+                r = m.rank(q, docs, return_documents=False, top_k=len(docs))
             s = [0.0] * len(docs)
             for x in r:
                 s[x.index] = float(x.score)
