@@ -26,7 +26,6 @@ text.summarization,d0rj/rut5-base-summ,downloads,8,0.223,0,"retention/ (arc_chal
 text.summarization,facebook/bart-large-cnn,downloads,9,0.406,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,facebook/bart-large-xsum,downloads,10,0.813,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 speech.asr,pyannote/speaker-diarization-community-1,downloads,4,0.016,0,quality/ LibriSpeech WER
-speech.asr,jonatasgrosman/wav2vec2-large-xlsr-53-portuguese,downloads,7,0.631,0,quality/ LibriSpeech WER
 speech.tts,coqui/XTTS-v2,downloads,2,1.043,0,quality/ TTS WER + UTMOS
 speech.tts,k2-fsa/OmniVoice,downloads,3,0.613,0,quality/ TTS WER + UTMOS
 speech.tts,SWivid/F5-TTS,downloads,5,2.023,0,quality/ TTS WER + UTMOS

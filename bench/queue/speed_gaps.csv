@@ -476,8 +476,6 @@ SupersonicLabs/Julia-1.5,retrieval.reranking,rerank,0.144,166,failed: architectu
 SupersonicLabs/Julia-2-Nano,retrieval.reranking,rerank,0.007,0,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in SupersonicLabs/Julia-2-Nano. Should have a `model_type` key in its config.json.
 Systran/faster-whisper-small,speech.asr,asr,0.242,7959151,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-small. Should have a `model_type` key in its config.json.
 pyannote/speaker-diarization-community-1,speech.asr,asr,0.016,4790745,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/pyannote/speaker-diarization-community-1. 403 Client Er
-openai/whisper-small,speech.asr,asr,0.242,4279424,not run yet,ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-large-xlsr-53-portuguese,speech.asr,asr,0.631,4148282,not run yet,ASR speed re-runs (speed thread),0,
 Systran/faster-whisper-base,speech.asr,asr,0.073,2962334,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-base. Should have a `model_type` key in its config.json.
 openai/whisper-large-v3,speech.asr,asr,1.543,2958091,not run yet,ASR speed re-runs (speed thread),0,
 Systran/faster-whisper-medium,speech.asr,asr,0.764,2513199,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-medium. Should have a `model_type` key in its config.json.
@@ -487,42 +485,27 @@ Systran/faster-whisper-base.en,speech.asr,asr,0.073,1964689,failed: architecture
 Qwen/Qwen3-ASR-1.7B,speech.asr,asr,2.349,1931213,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 Systran/faster-whisper-large-v3,speech.asr,asr,1.544,1759601,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-large-v3. Should have a `model_type` key in its config.json.
 mistralai/Voxtral-Mini-4B-Realtime-2602,speech.asr,asr,4.43,1412409,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
-microsoft/VibeVoice-ASR,speech.asr,asr,8.674,685668,not run yet,ASR speed re-runs (speed thread),0,
-facebook/wav2vec2-large-960h-lv60-self,speech.asr,asr,0.631,670741,not run yet,ASR speed re-runs (speed thread),0,
-facebook/wav2vec2-lv-60-espeak-cv-ft,speech.asr,asr,0.632,638228,not run yet,ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-large-xlsr-53-arabic,speech.asr,asr,0.631,607348,not run yet,ASR speed re-runs (speed thread),0,
-Systran/faster-whisper-tiny.en,speech.asr,asr,0.038,595943,not run yet,ASR speed re-runs (speed thread),0,
+microsoft/VibeVoice-ASR,speech.asr,asr,8.674,685668,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
+Systran/faster-whisper-tiny.en,speech.asr,asr,0.038,595943,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-tiny.en. Should have a `model_type` key in its config.json.
 nvidia/parakeet-tdt-0.6b-v3,speech.asr,asr,0.627,552485,not run yet,ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-large-xlsr-53-dutch,speech.asr,asr,0.631,550688,not run yet,ASR speed re-runs (speed thread),0,
 nyralabs/CrisperWhisper,speech.asr,asr,1.61,499277,not run yet,ASR speed re-runs (speed thread),0,
-sarahai/uzbek-stt-3,speech.asr,asr,0.315,461498,not run yet,ASR speed re-runs (speed thread),0,
-facebook/seamless-m4t-v2-large,speech.asr,asr,2.309,437702,not run yet,ASR speed re-runs (speed thread),0,
-ai-sage/GigaAM-v3,speech.asr,asr,0.224,420681,not run yet,ASR speed re-runs (speed thread),0,
-Qwen/Qwen3-ForcedAligner-0.6B,speech.asr,asr,0.918,403603,not run yet,ASR speed re-runs (speed thread),0,
-airesearch/wav2vec2-large-xlsr-53-th,speech.asr,asr,0.631,402285,not run yet,ASR speed re-runs (speed thread),0,
+facebook/seamless-m4t-v2-large,speech.asr,asr,2.309,437702,failed: missing dependency,ASR speed re-runs (speed thread),0,ValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`. | cause ModuleNotFoundError: No module named 'tiktoken'
+ai-sage/GigaAM-v3,speech.asr,asr,0.224,420681,failed: missing dependency,ASR speed re-runs (speed thread),0,"ImportError: This modeling file requires the following packages that were not found in your environment: hydra, omegaconf, pyannote, sentencepiece, torchaudio. "
+Qwen/Qwen3-ForcedAligner-0.6B,speech.asr,asr,0.918,403603,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 Yehor/w2v-xls-r-uk,speech.asr,asr,0.315,392390,not run yet,ASR speed re-runs (speed thread),0,
-deepdml/faster-whisper-large-v3-turbo-ct2,speech.asr,asr,0.809,372138,not run yet,ASR speed re-runs (speed thread),0,
-Qwen/Qwen3-ASR-1.7B-hf,speech.asr,asr,2.038,344388,not run yet,ASR speed re-runs (speed thread),0,
-mpoyraz/wav2vec2-xls-r-300m-cv7-turkish,speech.asr,asr,0.879,344106,not run yet,ASR speed re-runs (speed thread),0,
-Qwen/Qwen3-ASR-0.6B-hf,speech.asr,asr,0.782,334649,not run yet,ASR speed re-runs (speed thread),0,
-facebook/mms-1b-all,speech.asr,asr,0.965,293728,not run yet,ASR speed re-runs (speed thread),0,
-indonesian-nlp/wav2vec2-indonesian-javanese-sundanese,speech.asr,asr,1.748,287200,not run yet,ASR speed re-runs (speed thread),0,
-Qwen/Qwen3-ASR-0.6B,speech.asr,asr,0.938,242841,not run yet,ASR speed re-runs (speed thread),0,
-openai/whisper-medium,speech.asr,asr,0.764,241143,not run yet,ASR speed re-runs (speed thread),0,
+deepdml/faster-whisper-large-v3-turbo-ct2,speech.asr,asr,0.809,372138,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in deepdml/faster-whisper-large-v3-turbo-ct2. Should have a `model_type` key in its config.json.
+Qwen/Qwen3-ASR-1.7B-hf,speech.asr,asr,2.038,344388,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
+Qwen/Qwen3-ASR-0.6B-hf,speech.asr,asr,0.782,334649,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
+Qwen/Qwen3-ASR-0.6B,speech.asr,asr,0.938,242841,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 Systran/faster-whisper-large-v2,speech.asr,asr,1.543,133712,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-large-v2. Should have a `model_type` key in its config.json.
 vasista22/whisper-tamil-small,speech.asr,asr,0.484,133636,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
-jonatasgrosman/wav2vec2-large-xlsr-53-german,speech.asr,asr,0.631,131628,not run yet,ASR speed re-runs (speed thread),0,
 ARTPARK-IISc/SraVaani-0.5-live,speech.asr,asr,0.0,124208,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/ARTPARK-IISc/SraVaani-0.5-live. 403 Client Error. (Requ
 ibm-granite/granite-4.0-1b-speech,speech.asr,asr,2.313,123630,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
-KBLab/wav2vec2-large-voxrex-swedish,speech.asr,asr,0.315,116114,not run yet,ASR speed re-runs (speed thread),0,
-CohereLabs/cohere-transcribe-arabic-07-2026,speech.asr,asr,2.066,115413,not run yet,ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-large-xlsr-53-hungarian,speech.asr,asr,0.631,109993,not run yet,ASR speed re-runs (speed thread),0,
-ibm-granite/granite-speech-5.0-470m-turboctc-nc,speech.asr,asr,0.473,104114,not run yet,ASR speed re-runs (speed thread),0,
+CohereLabs/cohere-transcribe-arabic-07-2026,speech.asr,asr,2.066,115413,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026. 403 Client
+ibm-granite/granite-speech-5.0-470m-turboctc-nc,speech.asr,asr,0.473,104114,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeech5FeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtim
 nyralabs/CrisperWhisper2.0_turbo,speech.asr,asr,0.809,98404,not run yet,ASR speed re-runs (speed thread),0,
 openai/whisper-large-v2,speech.asr,asr,1.543,91109,not run yet,ASR speed re-runs (speed thread),0,
-facebook/mms-1b-fl102,speech.asr,asr,0.965,90399,not run yet,ASR speed re-runs (speed thread),0,
 classla/wav2vec2-xls-r-parlaspeech-hr,speech.asr,asr,0.315,89356,not run yet,ASR speed re-runs (speed thread),0,
-bond005/wav2vec2-large-ru-golos,speech.asr,asr,0.631,88447,not run yet,ASR speed re-runs (speed thread),0,
 Cactus-Compute/whistle,speech.asr,asr,0.221,80200,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: The checkpoint you are trying to load has model type `whistle` but Transformers does not recognize this architecture. This could be because of an is
 CohereLabs/cohere-transcribe-03-2026,speech.asr,asr,2.066,78347,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/CohereLabs/cohere-transcribe-03-2026. 403 Client Error.
 obadx/muaalem-model-v3_2,speech.asr,asr,0.606,75156,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: The checkpoint you are trying to load has model type `multi_level_ctc` but Transformers does not recognize this architecture. This could be because 
@@ -544,160 +527,104 @@ netease-youdao/Confucius4-R2T2,speech.asr,asr,2.038,32702,failed: other failure,
 mohammedaly22/QwenCleo-ASR,speech.asr,asr,2.038,31640,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 Edge0/Audio8-ASR-0.1B,speech.asr,asr,0.324,31576,failed: other failure,ASR speed re-runs (speed thread),0,"ValueError: Could not load model Edge0/Audio8-ASR-0.1B with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModelForCTC'>, <cl"
 tarteel-ai/whisper-base-ar-quran,speech.asr,asr,0.145,29963,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
-jimregan/wav2vec2-large-xlsr-latvian-cv,speech.asr,asr,0.315,29135,not run yet,ASR speed re-runs (speed thread),0,
-openai/whisper-medium.en,speech.asr,asr,0.764,28698,not run yet,ASR speed re-runs (speed thread),0,
-litagin/anime-whisper,speech.asr,asr,0.756,28178,not run yet,ASR speed re-runs (speed thread),0,
+openai/whisper-medium.en,speech.asr,asr,0.764,28698,failed: other failure,ASR speed re-runs (speed thread),0,"ValueError: Cannot specify `task` or `language` for an English-only model. If the model is intended to be multilingual, pass `is_multilingual=True` to generate,"
 ai-sage/GigaAM-Multilingual-v2,speech.asr,asr,0.776,28055,not run yet,ASR speed re-runs (speed thread),0,
-nvidia/canary-qwen-2.5b,speech.asr,asr,2.559,27932,not run yet,ASR speed re-runs (speed thread),0,
-FluidInference/parakeet-ultra-coreml,speech.asr,asr,0.315,27296,not run yet,ASR speed re-runs (speed thread),0,
-nyralabs/CrisperWhisper2.0_large,speech.asr,asr,1.543,27261,not run yet,ASR speed re-runs (speed thread),0,
-KoelLabs/xlsr-english-01,speech.asr,asr,0.316,26475,not run yet,ASR speed re-runs (speed thread),0,
-distil-whisper/distil-medium.en,speech.asr,asr,0.394,25841,not run yet,ASR speed re-runs (speed thread),0,
-FunAudioLLM/SenseVoiceSmall,speech.asr,asr,0.468,25201,not run yet,ASR speed re-runs (speed thread),0,
-indonesian-nlp/wav2vec2-large-xlsr-indonesian,speech.asr,asr,0.631,24387,not run yet,ASR speed re-runs (speed thread),0,
-MediaTek-Research/Breeze-ASR-25,speech.asr,asr,1.543,23766,not run yet,ASR speed re-runs (speed thread),0,
-zai-org/GLM-ASR-Nano-2512,speech.asr,asr,2.258,22898,not run yet,ASR speed re-runs (speed thread),0,
-FluidInference/parakeet-tdt-0.6b-v2-coreml,speech.asr,asr,1.286,21650,not run yet,ASR speed re-runs (speed thread),0,
-bond005/wav2vec2-large-ru-golos-with-lm,speech.asr,asr,1.702,19640,not run yet,ASR speed re-runs (speed thread),0,
-facebook/wav2vec2-large-robust-ft-libri-960h,speech.asr,asr,0.315,19369,not run yet,ASR speed re-runs (speed thread),0,
-pyannote-community/speaker-diarization-community-1,speech.asr,asr,0.016,19148,not run yet,ASR speed re-runs (speed thread),0,
+nvidia/canary-qwen-2.5b,speech.asr,asr,2.559,27932,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in nvidia/canary-qwen-2.5b. Should have a `model_type` key in its config.json.
+FluidInference/parakeet-ultra-coreml,speech.asr,asr,0.315,27296,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FluidInference/parakeet-ultra-coreml. Should have a `model_type` key in its config.json.
+KoelLabs/xlsr-english-01,speech.asr,asr,0.316,26475,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/KoelLabs/xlsr-english-01. 403 Client Error. (Request ID
+distil-whisper/distil-medium.en,speech.asr,asr,0.394,25841,failed: other failure,ASR speed re-runs (speed thread),0,"ValueError: Cannot specify `task` or `language` for an English-only model. If the model is intended to be multilingual, pass `is_multilingual=True` to generate,"
+FunAudioLLM/SenseVoiceSmall,speech.asr,asr,0.468,25201,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FunAudioLLM/SenseVoiceSmall. Should have a `model_type` key in its config.json.
+zai-org/GLM-ASR-Nano-2512,speech.asr,asr,2.258,22898,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,KeyError: 'input_ids'
+FluidInference/parakeet-tdt-0.6b-v2-coreml,speech.asr,asr,1.286,21650,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FluidInference/parakeet-tdt-0.6b-v2-coreml. Should have a `model_type` key in its config.json.
+pyannote-community/speaker-diarization-community-1,speech.asr,asr,0.016,19148,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in pyannote-community/speaker-diarization-community-1. Should have a `model_type` key in its config.json.
 ibm-granite/granite-speech-3.3-2b,speech.asr,asr,3.009,19118,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 ai4bharat/indicwav2vec-hindi,speech.asr,asr,0.631,18607,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/ai4bharat/indicwav2vec-hindi. 403 Client Error. (Reques
-distil-whisper/distil-small.en,speech.asr,asr,0.166,18186,not run yet,ASR speed re-runs (speed thread),0,
-moonshine-ai/moonshine-tiny,speech.asr,asr,0.027,17410,not run yet,ASR speed re-runs (speed thread),0,
-kotoba-tech/kotoba-whisper-v2.0-faster,speech.asr,asr,0.756,16508,not run yet,ASR speed re-runs (speed thread),0,
-syvai/edda-v0.2-large-hurtig,speech.asr,asr,1.543,16441,not run yet,ASR speed re-runs (speed thread),0,
-FunAudioLLM/Fun-ASR-Nano-2512-vllm,speech.asr,asr,0.985,16372,not run yet,ASR speed re-runs (speed thread),0,
-moondream/parakeet-ultra,speech.asr,asr,0.627,16209,not run yet,ASR speed re-runs (speed thread),0,
-ibm-granite/granite-speech-5.0-2b,speech.asr,asr,2.313,15603,not run yet,ASR speed re-runs (speed thread),0,
-vinai/PhoWhisper-large,speech.asr,asr,3.087,15315,not run yet,ASR speed re-runs (speed thread),0,
+distil-whisper/distil-small.en,speech.asr,asr,0.166,18186,failed: other failure,ASR speed re-runs (speed thread),0,"ValueError: Cannot specify `task` or `language` for an English-only model. If the model is intended to be multilingual, pass `is_multilingual=True` to generate,"
+kotoba-tech/kotoba-whisper-v2.0-faster,speech.asr,asr,0.756,16508,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in kotoba-tech/kotoba-whisper-v2.0-faster. Should have a `model_type` key in its config.json.
+FunAudioLLM/Fun-ASR-Nano-2512-vllm,speech.asr,asr,0.985,16372,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model FunAudioLLM/Fun-ASR-Nano-2512-vllm with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModel
+moondream/parakeet-ultra,speech.asr,asr,0.627,16209,failed: other failure,ASR speed re-runs (speed thread),0,"OSError: Can't load feature extractor for 'moondream/parakeet-ultra'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't ha"
+ibm-granite/granite-speech-5.0-2b,speech.asr,asr,2.313,15603,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
+vinai/PhoWhisper-large,speech.asr,asr,3.087,15315,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 DocWolle/whisper_tflite_models,speech.asr,asr,0.001,15157,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in DocWolle/whisper_tflite_models. Should have a `model_type` key in its config.json.
 MediaTek-Research/Breeze-ASR-26,speech.asr,asr,1.543,14524,not run yet,ASR speed re-runs (speed thread),0,
-openai/whisper-large,speech.asr,asr,1.543,13760,not run yet,ASR speed re-runs (speed thread),0,
 microsoft/VibeVoice-ASR-Streaming-7B,speech.asr,asr,8.674,13576,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 IFM/Jais-ASR,speech.asr,asr,5.718,13555,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 espnet/owsm_ctc_v4_1B,speech.asr,asr,2.023,13152,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in espnet/owsm_ctc_v4_1B. Should have a `model_type` key in its config.json.
 vumichien/whisper-medium-jp,speech.asr,asr,2.295,12733,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
 neosophie/Qwen3-ASR-1.7B-JA,speech.asr,asr,2.038,11886,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 argmaxinc/whisperkit-pro,speech.asr,asr,4.365,11686,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
-inclusionAI/Ming-3.0-asr-tiny,speech.asr,asr,8.866,11505,not run yet,ASR speed re-runs (speed thread),0,
-ibm-granite/granite-speech-4.1-2b,speech.asr,asr,2.313,11464,not run yet,ASR speed re-runs (speed thread),0,
+inclusionAI/Ming-3.0-asr-tiny,speech.asr,asr,8.866,11505,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
+ibm-granite/granite-speech-4.1-2b,speech.asr,asr,2.313,11464,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
 typhoon-ai/typhoon-whisper-large-v3,speech.asr,asr,1.543,11448,not run yet,ASR speed re-runs (speed thread),0,
-rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final,speech.asr,asr,0.315,11167,not run yet,ASR speed re-runs (speed thread),0,
 argmaxinc/speakerkit-pro,speech.asr,asr,0.121,10904,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in argmaxinc/speakerkit-pro. Should have a `model_type` key in its config.json.
-FluidVoice-Labs/fluid-speech-pro,speech.asr,asr,0.627,10433,not run yet,ASR speed re-runs (speed thread),0,
-bosonai/higgs-audio-v3-stt,speech.asr,asr,2.676,10384,not run yet,ASR speed re-runs (speed thread),0,
-FunAudioLLM/Fun-ASR-MLT-Nano-2512,speech.asr,asr,0.986,10333,not run yet,ASR speed re-runs (speed thread),0,
-vinai/PhoWhisper-medium,speech.asr,asr,1.528,10095,not run yet,ASR speed re-runs (speed thread),0,
-vinai/PhoWhisper-small,speech.asr,asr,0.484,10012,not run yet,ASR speed re-runs (speed thread),0,
+bosonai/higgs-audio-v3-stt,speech.asr,asr,2.676,10384,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model bosonai/higgs-audio-v3-stt with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModelForCTC'>
+FunAudioLLM/Fun-ASR-MLT-Nano-2512,speech.asr,asr,0.986,10333,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FunAudioLLM/Fun-ASR-MLT-Nano-2512. Should have a `model_type` key in its config.json.
 prj-beatrice/japanese-hubert-base-phoneme-ctc-v2,speech.asr,asr,0.094,9995,not run yet,ASR speed re-runs (speed thread),0,
-bosonai/higgs-audio-v3-8b-stt,speech.asr,asr,8.906,9896,not run yet,ASR speed re-runs (speed thread),0,
-slplab/wav2vec2-xls-r-300m_phone-mfa_korean,speech.asr,asr,0.631,9772,not run yet,ASR speed re-runs (speed thread),0,
+bosonai/higgs-audio-v3-8b-stt,speech.asr,asr,8.906,9896,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 ai-sage/GigaAM-v4,speech.asr,asr,0.239,9270,failed: missing dependency,ASR speed re-runs (speed thread),0,"ImportError: This modeling file requires the following packages that were not found in your environment: omegaconf, sentencepiece, torchaudio. Run `pip install "
 OpenVINO/distil-whisper-large-v3-int8-ov,speech.asr,asr,0.384,8756,not run yet,ASR speed re-runs (speed thread),0,
-typhoon-ai/typhoon-whisper-turbo,speech.asr,asr,0.809,8703,not run yet,ASR speed re-runs (speed thread),0,
-m3hrdadfi/wav2vec2-large-xlsr-persian-v3,speech.asr,asr,0.631,8588,not run yet,ASR speed re-runs (speed thread),0,
 ARTPARK-IISc/whisper-large-v3-vaani-hindi,speech.asr,asr,1.543,8171,not run yet,ASR speed re-runs (speed thread),0,
-m3hrdadfi/wav2vec2-large-xlsr-turkish,speech.asr,asr,0.631,7977,not run yet,ASR speed re-runs (speed thread),0,
-agkphysics/wav2vec2-large-xlsr-53-amharic,speech.asr,asr,0.316,7807,not run yet,ASR speed re-runs (speed thread),0,
-nvidia/parakeet-rnnt-1.1b,speech.asr,asr,1.071,7455,not run yet,ASR speed re-runs (speed thread),0,
 ivrit-ai/whisper-large-v3-ct2,speech.asr,asr,1.544,7229,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in ivrit-ai/whisper-large-v3-ct2. Should have a `model_type` key in its config.json.
-kinit/whisper-large-v3-turbo-sk,speech.asr,asr,0.809,7160,not run yet,ASR speed re-runs (speed thread),0,
-ibm-granite/granite-speech-3.2-8b,speech.asr,asr,8.483,7072,not run yet,ASR speed re-runs (speed thread),0,
+ibm-granite/granite-speech-3.2-8b,speech.asr,asr,8.483,7072,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 bodhan-ai/indic-transcribe-core,speech.asr,asr,1.223,6964,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/bodhan-ai/indic-transcribe-core. 403 Client Error. (Req
 bodhan-ai/indic-transcribe-flex,speech.asr,asr,1.223,6582,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/bodhan-ai/indic-transcribe-flex. 403 Client Error. (Req
 google/medasr,speech.asr,asr,0.105,6499,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/google/medasr. 403 Client Error. (Request ID: Root=1-6b
-Trelis/tara,speech.asr,asr,1.544,6290,not run yet,ASR speed re-runs (speed thread),0,
-nvidia/canary-1b-flash,speech.asr,asr,0.811,6217,not run yet,ASR speed re-runs (speed thread),0,
-facebook/wav2vec2-large-robust-ft-swbd-300h,speech.asr,asr,0.631,6039,not run yet,ASR speed re-runs (speed thread),0,
-bofenghuang/asr-wav2vec2-ctc-french,speech.asr,asr,0.315,5980,not run yet,ASR speed re-runs (speed thread),0,
-Kkonjeong/wav2vec2-base-korean,speech.asr,asr,0.094,5854,not run yet,ASR speed re-runs (speed thread),0,
-ibm-granite/granite-speech-3.3-8b,speech.asr,asr,8.649,5737,not run yet,ASR speed re-runs (speed thread),0,
-distil-whisper/distil-large-v3.5,speech.asr,asr,0.756,5731,not run yet,ASR speed re-runs (speed thread),0,
+nvidia/canary-1b-flash,speech.asr,asr,0.811,6217,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: The checkpoint you are trying to load has model type `fastconformer` but Transformers does not recognize this architecture. This could be because of
+ibm-granite/granite-speech-3.3-8b,speech.asr,asr,8.649,5737,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 sweetcocoa/pop2piano,speech.asr,asr,0.239,5723,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in sweetcocoa/pop2piano. Should have a `model_type` key in its config.json.
-CoRal-project/roest-v3-wav2vec2-315m,speech.asr,asr,0.315,5578,not run yet,ASR speed re-runs (speed thread),0,
 ARTPARK-IISc/SraVaani-1.0,speech.asr,asr,0.0,5504,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/ARTPARK-IISc/SraVaani-1.0. 403 Client Error. (Request I
-TeamUNIVA/qwen3_asr_1.7b_ko,speech.asr,asr,2.349,5500,not run yet,ASR speed re-runs (speed thread),0,
+TeamUNIVA/qwen3_asr_1.7b_ko,speech.asr,asr,2.349,5500,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 ai4bharat/indic-seamless,speech.asr,asr,1.502,5313,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/ai4bharat/indic-seamless. 403 Client Error. (Request ID
 seanghay/Qwen3-ASR-0.6B-Khmer,speech.asr,asr,0.782,5284,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 atlasia/moulsot.v0.3,speech.asr,asr,2.038,5056,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 Reson8/Rumble-2-Flash,speech.asr,asr,0.509,5005,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
-distil-whisper/distil-large-v3.5-ct2,speech.asr,asr,0.756,4963,not run yet,ASR speed re-runs (speed thread),0,
+distil-whisper/distil-large-v3.5-ct2,speech.asr,asr,0.756,4963,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in distil-whisper/distil-large-v3.5-ct2. Should have a `model_type` key in its config.json.
 ekacare/parrotlet-a-2.5-pro,speech.asr,asr,4.937,4897,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-xls-r-1b-russian,speech.asr,asr,1.925,4733,not run yet,ASR speed re-runs (speed thread),0,
-OpenVINO/whisper-large-v3-turbo-int8-ov,speech.asr,asr,0.41,4643,not run yet,ASR speed re-runs (speed thread),0,
-biodatlab/whisper-th-medium-combined,speech.asr,asr,0.817,4606,not run yet,ASR speed re-runs (speed thread),0,
+OpenVINO/whisper-large-v3-turbo-int8-ov,speech.asr,asr,0.41,4643,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model OpenVINO/whisper-large-v3-turbo-int8-ov with any of the following classes: (<class 'transformers.models.auto.modeling_auto.Auto
 guillaumekln/faster-whisper-tiny,speech.asr,asr,0.038,4502,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-tiny. Should have a `model_type` key in its config.json.
-reazon-research/japanese-wav2vec2-base-rs35kh,speech.asr,asr,0.097,4394,not run yet,ASR speed re-runs (speed thread),0,
-nectec/Pathumma-whisper-th-large-v3,speech.asr,asr,1.543,4376,not run yet,ASR speed re-runs (speed thread),0,
 guillaumekln/faster-whisper-small,speech.asr,asr,0.242,4203,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-small. Should have a `model_type` key in its config.json.
-jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli,speech.asr,asr,0.631,4156,not run yet,ASR speed re-runs (speed thread),0,
+jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli,speech.asr,asr,0.631,4156,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
 kyutai/stt-2.6b-en-trfs,speech.asr,asr,2.696,4009,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: torchaudio is required to resample audio samples in AutomaticSpeechRecognitionPipeline. The torchaudio package can be installed through: `pip insta
-navai-uz/whisper-medium-uzbek,speech.asr,asr,0.764,3896,not run yet,ASR speed re-runs (speed thread),0,
 facebook/s2t-small-librispeech-asr,speech.asr,asr,0.03,3735,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized configuration class <class 'transformers.models.speech_to_text.configuration_speech_to_text.Speech2TextConfig'> to build an AutoTokeniz
 jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame,speech.asr,asr,2.038,3654,not run yet,ASR speed re-runs (speed thread),0,
-Cnam-LMSSC/wav2vec2-french-phonemizer,speech.asr,asr,0.094,3652,not run yet,ASR speed re-runs (speed thread),0,
-funasr/paraformer-zh,speech.asr,asr,0.44,3589,not run yet,ASR speed re-runs (speed thread),0,
-HeartMuLa/HeartTranscriptor-oss,speech.asr,asr,0.764,3518,not run yet,ASR speed re-runs (speed thread),0,
-guillaumekln/faster-whisper-base,speech.asr,asr,0.073,3464,not run yet,ASR speed re-runs (speed thread),0,
-FunAudioLLM/Fun-ASR-Nano-2512,speech.asr,asr,0.986,3276,not run yet,ASR speed re-runs (speed thread),0,
-wannaphong/wav2vec2-large-xlsr-53-th-cv8-newmm,speech.asr,asr,0.316,3199,not run yet,ASR speed re-runs (speed thread),0,
-hf-audio/wav2vec2-bert-CV16-en,speech.asr,asr,0.606,3160,not run yet,ASR speed re-runs (speed thread),0,
-wbbbbb/wav2vec2-large-chinese-zh-cn,speech.asr,asr,0.321,3149,not run yet,ASR speed re-runs (speed thread),0,
+funasr/paraformer-zh,speech.asr,asr,0.44,3589,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in funasr/paraformer-zh. Should have a `model_type` key in its config.json.
+guillaumekln/faster-whisper-base,speech.asr,asr,0.073,3464,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-base. Should have a `model_type` key in its config.json.
+FunAudioLLM/Fun-ASR-Nano-2512,speech.asr,asr,0.986,3276,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FunAudioLLM/Fun-ASR-Nano-2512. Should have a `model_type` key in its config.json.
 XiaomiMiMo/MiMo-V2.5-ASR,speech.asr,asr,7.623,3077,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
-aadel4/omniASR-CTC-1B-v2,speech.asr,asr,0.976,3076,not run yet,ASR speed re-runs (speed thread),0,
 kyutai/stt-1b-en_fr-trfs,speech.asr,asr,1.085,3038,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: torchaudio is required to resample audio samples in AutomaticSpeechRecognitionPipeline. The torchaudio package can be installed through: `pip insta
-vasista22/whisper-tamil-medium,speech.asr,asr,1.528,2981,not run yet,ASR speed re-runs (speed thread),0,
+vasista22/whisper-tamil-medium,speech.asr,asr,1.528,2981,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
 vasista22/whisper-telugu-large-v2,speech.asr,asr,3.087,2968,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 guillaumekln/faster-whisper-large-v2,speech.asr,asr,1.543,2952,not run yet,ASR speed re-runs (speed thread),0,
 biodatlab/whisper-th-large-v3-combined,speech.asr,asr,1.61,2934,not run yet,ASR speed re-runs (speed thread),0,
-distil-whisper/distil-large-v2,speech.asr,asr,0.756,2906,not run yet,ASR speed re-runs (speed thread),0,
 microsoft/speecht5_asr,speech.asr,asr,0.303,2747,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  SpeechT5Tokenizer requires the SentencePiece library but it was not found in your environment. Check out the instructions on the installation page
 r-f/wav2vec-english-speech-emotion-recognition,speech.asr,asr,0.633,2729,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
-marianbasti/whisper-large-v3-turbo-latam,speech.asr,asr,0.809,2660,not run yet,ASR speed re-runs (speed thread),0,
 CoRal-project/roest-v3-whisper-1.5b,speech.asr,asr,1.543,2657,not run yet,ASR speed re-runs (speed thread),0,
-mistralai/Voxtral-Mini-4B-Realtime-Arabic,speech.asr,asr,4.43,2599,not run yet,ASR speed re-runs (speed thread),0,
+mistralai/Voxtral-Mini-4B-Realtime-Arabic,speech.asr,asr,4.43,2599,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 antony66/whisper-large-v3-russian,speech.asr,asr,1.543,2588,not run yet,ASR speed re-runs (speed thread),0,
-changelinglab/PhoneticXeus,speech.asr,asr,0.575,2562,not run yet,ASR speed re-runs (speed thread),0,
+changelinglab/PhoneticXeus,speech.asr,asr,0.575,2562,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model changelinglab/PhoneticXeus with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModelForCTC'>
 thennal/whisper-medium-ml,speech.asr,asr,1.528,2550,not run yet,ASR speed re-runs (speed thread),0,
-Oriserve/Whisper-Hindi2Hinglish-Prime,speech.asr,asr,1.543,2520,not run yet,ASR speed re-runs (speed thread),0,
-jlvdoorn/whisper-large-v3-atco2-asr,speech.asr,asr,1.61,2446,not run yet,ASR speed re-runs (speed thread),0,
 tarteel-ai/whisper-tiny-ar-quran,speech.asr,asr,0.076,2417,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
-bangla-speech-processing/BanglaASR,speech.asr,asr,0.242,2414,not run yet,ASR speed re-runs (speed thread),0,
 slplab/wav2vec2-large-robust-L2-english-phoneme-recognition,speech.asr,asr,0.316,2395,not run yet,ASR speed re-runs (speed thread),0,
-Prahaladha/hima-asr,speech.asr,asr,0.46,2381,not run yet,ASR speed re-runs (speed thread),0,
+Prahaladha/hima-asr,speech.asr,asr,0.46,2381,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: This modeling file requires the following packages that were not found in your environment: torchaudio. Run `pip install torchaudio`
 bengaliAI/tugstugi_bengaliai-regional-asr_whisper-medium,speech.asr,asr,0.764,2374,not run yet,ASR speed re-runs (speed thread),0,
 primeline/whisper-large-v3-german,speech.asr,asr,1.543,2358,not run yet,ASR speed re-runs (speed thread),0,
-JacobLinCool/TEA-ASR-1.1,speech.asr,asr,2.038,2326,not run yet,ASR speed re-runs (speed thread),0,
-guillaumekln/faster-whisper-medium,speech.asr,asr,0.764,2279,not run yet,ASR speed re-runs (speed thread),0,
+JacobLinCool/TEA-ASR-1.1,speech.asr,asr,2.038,2326,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
+guillaumekln/faster-whisper-medium,speech.asr,asr,0.764,2279,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-medium. Should have a `model_type` key in its config.json.
 bofenghuang/whisper-large-v3-french,speech.asr,asr,1.61,2268,not run yet,ASR speed re-runs (speed thread),0,
-Trelis/tiron,speech.asr,asr,1.544,2241,not run yet,ASR speed re-runs (speed thread),0,
-mrrubino/wav2vec2-large-xlsr-53-l2-arctic-phoneme,speech.asr,asr,0.631,2240,not run yet,ASR speed re-runs (speed thread),0,
-microsoft/paza-Phi-4-multimodal-instruct,speech.asr,asr,5.574,2236,not run yet,ASR speed re-runs (speed thread),0,
-BuzzASR/korean,speech.asr,asr,1.543,2219,not run yet,ASR speed re-runs (speed thread),0,
-facebook/wav2vec2-conformer-rel-pos-large-960h-ft,speech.asr,asr,1.237,2167,not run yet,ASR speed re-runs (speed thread),0,
-drivendata/pasketti-phonetic,speech.asr,asr,0.316,2159,not run yet,ASR speed re-runs (speed thread),0,
-unsloth/whisper-large-v3-turbo,speech.asr,asr,0.809,2077,not run yet,ASR speed re-runs (speed thread),0,
+microsoft/paza-Phi-4-multimodal-instruct,speech.asr,asr,5.574,2236,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 khanhld/wav2vec2-base-vietnamese-160h,speech.asr,asr,0.189,2069,not run yet,ASR speed re-runs (speed thread),0,
-shyngys879/kazakh-whisper-large-v3-turbo,speech.asr,asr,0.809,2027,not run yet,ASR speed re-runs (speed thread),0,
-givia/whisper-large-v3-turbo-persian,speech.asr,asr,0.809,2005,not run yet,ASR speed re-runs (speed thread),0,
 jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf,speech.asr,asr,2.038,1913,not run yet,ASR speed re-runs (speed thread),0,
-microsoft/VibeVoice-ASR-Streaming-1.5B,speech.asr,asr,2.814,1909,not run yet,ASR speed re-runs (speed thread),0,
+microsoft/VibeVoice-ASR-Streaming-1.5B,speech.asr,asr,2.814,1909,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 vasista22/whisper-tamil-large-v2,speech.asr,asr,3.087,1903,not run yet,ASR speed re-runs (speed thread),0,
-obadx/recitation-segmenter-v2,speech.asr,asr,0.58,1895,not run yet,ASR speed re-runs (speed thread),0,
+obadx/recitation-segmenter-v2,speech.asr,asr,0.58,1895,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
 tencent/SongPrep-7B,speech.asr,asr,7.73,1858,not run yet,ASR speed re-runs (speed thread),0,
-TheirStory/whisper-medium-zulu,speech.asr,asr,0.764,1851,not run yet,ASR speed re-runs (speed thread),0,
 NCAIR1/Hausa-ASR,speech.asr,asr,1.451,1832,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/NCAIR1/Hausa-ASR. 403 Client Error. (Request ID: Root=1
 NCAIR1/Yoruba-ASR,speech.asr,asr,1.451,1820,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/NCAIR1/Yoruba-ASR. 403 Client Error. (Request ID: Root=
-SVECTOR-CORPORATION/SPTK-2,speech.asr,asr,0.809,1818,not run yet,ASR speed re-runs (speed thread),0,
-prj-beatrice/japanese-hubert-base-phoneme-ctc,speech.asr,asr,0.094,1778,not run yet,ASR speed re-runs (speed thread),0,
-Sunbird/SunflowerASR-51-african-languages,speech.asr,asr,1.543,1766,not run yet,ASR speed re-runs (speed thread),0,
-MostafaMaroof/wav2vec2-arabic-phoneme-asr,speech.asr,asr,0.316,1765,not run yet,ASR speed re-runs (speed thread),0,
+SVECTOR-CORPORATION/SPTK-2,speech.asr,asr,0.809,1818,failed: other failure,ASR speed re-runs (speed thread),0,OSError: It looks like the config file at '/home/runner/.cache/huggingface/hub/models--SVECTOR-CORPORATION--SPTK-2/snapshots/cd9f608a8bfffc11081b539f950a0fe5eea
+Sunbird/SunflowerASR-51-african-languages,speech.asr,asr,1.543,1766,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/Sunbird/SunflowerASR-51-african-languages. 403 Client E
 kristijonas/paprika-whisper-lt-v3,speech.asr,asr,0.809,1704,not run yet,ASR speed re-runs (speed thread),0,
 oddadmix/whisper-large-v3-turbo-arabic-dialectal-v2,speech.asr,asr,0.809,1695,not run yet,ASR speed re-runs (speed thread),0,
-NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn,speech.asr,asr,0.315,1662,not run yet,ASR speed re-runs (speed thread),0,
 w11wo/wav2vec2-xls-r-300m-korean,speech.asr,asr,0.317,1657,not run yet,ASR speed re-runs (speed thread),0,
-nyralabs/CrisperWhisper2.0_small,speech.asr,asr,0.242,1605,not run yet,ASR speed re-runs (speed thread),0,
 nvidia/bigvgan_v2_22khz_80band_256x,speech.s2s,,1.895,1930609,no runner for this sub-area,,0,
 nvidia/bigvgan_v2_44khz_128band_512x,speech.s2s,,2.015,1441780,no runner for this sub-area,,0,
 nvidia/personaplex-7b-v1,speech.s2s,,8.371,326298,no runner for this sub-area,,0,
