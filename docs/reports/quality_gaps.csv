@@ -4,7 +4,6 @@ text.chat,Qwen/Qwen2.5-7B-Instruct,downloads,3,7.616,1,"retention/ (arc_challeng
 text.chat,Qwen/Qwen3-8B,downloads,4,8.191,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,Qwen/Qwen2.5-1.5B-Instruct,downloads,5,1.544,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,Qwen/Qwen2.5-0.5B-Instruct,downloads,6,0.494,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,Qwen/Qwen3-4B,downloads,7,4.022,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,Qwen/Qwen2.5-3B-Instruct,downloads,9,3.086,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,Qwen/Qwen2.5-Coder-7B-Instruct,downloads,10,7.616,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,allenai/Llama-3.1-Tulu-3-8B,score,1,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
@@ -75,8 +74,8 @@ vision.ocr_document,microsoft/kosmos-2-patch14-224,score,2,1.664,1,none yet
 vision.classification_detection,google/vit-base-patch16-224,downloads,1,0.087,0,none yet
 vision.classification_detection,timm/tf_efficientnetv2_s.in21k_ft_in1k,downloads,2,0.022,1,none yet
 vision.classification_detection,timm/resnet18.a1_in1k,downloads,3,0.012,1,none yet
-vision.classification_detection,timm/resnet50.a1_in1k,downloads,4,0.026,1,none yet
-vision.classification_detection,IDEA-Research/grounding-dino-base,downloads,5,0.233,0,none yet
+vision.classification_detection,IDEA-Research/grounding-dino-base,downloads,4,0.233,0,none yet
+vision.classification_detection,timm/resnet50.a1_in1k,downloads,5,0.026,1,none yet
 vision.classification_detection,Falconsai/nsfw_image_detection,downloads,6,0.086,0,none yet
 vision.classification_detection,google/owlv2-base-patch16-ensemble,downloads,7,0.155,0,none yet
 vision.classification_detection,microsoft/table-transformer-structure-recognition,downloads,8,0.029,0,none yet
@@ -117,10 +116,8 @@ video.understanding,DAMO-NLP-SG/VideoLLaMA3-2B,downloads,3,1.96,0,none yet
 video.understanding,kkt94/Llama-V-JEPA-LM-Llama3.2-1B,downloads,4,1.548,0,none yet
 video.understanding,kkt94/Llama-V-JEPA-LM-Qwen3-1.7B,downloads,5,2.033,0,none yet
 video.understanding,MCG-NJU/TimeLens2-2B,downloads,6,2.439,0,none yet
-video.understanding,aurateam/AURA,downloads,7,0.001,0,none yet
-video.understanding,NemoStation/Marlin-2B,downloads,8,2.213,0,none yet
-video.understanding,UWGZQ/TRASER,downloads,9,0.001,0,none yet
-video.understanding,lunahr/Marlin-2B-ungated,downloads,10,2.213,0,none yet
+video.understanding,NemoStation/Marlin-2B,downloads,7,2.213,0,none yet
+video.understanding,lunahr/Marlin-2B-ungated,downloads,8,2.213,0,none yet
 multimodal.generalist,google/gemma-4-E4B-it,downloads,1,7.996,0,none yet
 multimodal.generalist,google/gemma-4-E2B-it,downloads,2,5.123,0,none yet
 multimodal.generalist,google/gemma-4-E4B,downloads,3,7.996,0,none yet
