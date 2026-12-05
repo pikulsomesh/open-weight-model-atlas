@@ -25,13 +25,21 @@ from lib.common import (BENCH_DIR, CsvSink, add_common_args, base_row, hf_downlo
 PROMPT = "Describe this image in detail."
 
 
-def find_mmproj(repo: str) -> tuple[str | None, int | None]:
-    cands = [f for f in repo_files(repo) if Path(f[0]).name.lower().startswith("mmproj")]
-    for pref in ("q8_0", "f16", "bf16", ""):
-        hit = [c for c in cands if pref in c[0].lower()]
-        if hit:
-            return hit[0]
-    return None, None
+def find_mmproj(repo: str) -> tuple[str | None, str | None, int | None]:
+    """(repo, file, size) of the vision projector. Names vary: "mmproj-model-f16.gguf" (ggml-org,
+    bartowski, unsloth) or "<model>.mmproj-Q8_0.gguf" (mradermacher). mradermacher's imatrix repos
+    ("-i1-GGUF") carry no projector: it lives in the static "-GGUF" sibling."""
+    for r in dict.fromkeys([repo, repo.replace("-i1-GGUF", "-GGUF")]):
+        try:
+            files = repo_files(r)
+        except Exception:  # noqa: BLE001
+            continue
+        cands = [f for f in files if "mmproj" in Path(f[0]).name.lower() and f[0].lower().endswith(".gguf")]
+        for pref in ("q8_0", "f16", "bf16", ""):
+            hit = [c for c in cands if pref in c[0].lower()]
+            if hit:
+                return r, hit[0][0], hit[0][1]
+    return None, None, None
 
 
 def _invoke(exe: str, model: Path, mmproj: Path, image: str, threads: int, ngl: int, n: int) -> tuple[str, float]:
@@ -93,18 +101,22 @@ def main() -> int:
     base = base_row(args, info, None) | {"task": "vlm", "backend": args.backend, "backend_version": args.backend_version,
                                          "threads": threads, "n_gpu_layers": args.ngl, "model_id": m["model_id"],
                                          "variant_repo": m["repo"], "params_b": m["params_b"], "context_depth": 0}
-    mm_name, mm_size = find_mmproj(m["repo"])
+    mm_repo, mm_name, mm_size = find_mmproj(m["repo"])
     for q in m["quants"]:
         fname, size = resolve_hf_file(m["repo"], q)
+        if fname and "mmproj" in fname.lower():  # "<model>.mmproj-Q8_0.gguf" also ends in -Q8_0.gguf
+            fname, size = None, None
         row = base | {"quant": q, "variant_file": f"{fname} + {mm_name}", "file_size_bytes": (size or 0) + (mm_size or 0)}
         if not fname or not mm_name:
-            print(f"skip {q}: model or mmproj not found in {m['repo']}")
+            why = "no " + " or ".join(x for x, ok in (("model GGUF", fname), ("mmproj", mm_name)) if not ok)
+            print(f"skip {q}: {why} in {m['repo']}")
+            sink.write(row | {"test": "all", "status": "skipped", "notes": f"{why} in {m['repo']}"})
             continue
         if args.max_file_gb and (size + (mm_size or 0)) / 1e9 > args.max_file_gb:
             sink.write(row | {"test": "all", "status": "skipped", "notes": f"files exceed {args.max_file_gb} GB here"})
             continue
         try:
-            model, mmproj = hf_download(m["repo"], fname), hf_download(m["repo"], mm_name)
+            model, mmproj = hf_download(m["repo"], fname), hf_download(mm_repo, mm_name)
             one_run(args.mtmd_cli, model, mmproj, args.image, threads, args.ngl)  # warm-up
             runs = [one_run(args.mtmd_cli, model, mmproj, args.image, threads, args.ngl) for _ in range(args.repeats)]
             wallm = runs[0]["method"] == "wall_difference"
