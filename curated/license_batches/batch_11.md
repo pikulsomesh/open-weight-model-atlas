@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-reranker`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-base (1,524,897 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-base (1,491,737 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -51,6 +51,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
+
+## Family `idea-research/grounding-dino`
+
+- Representative repo: https://huggingface.co/IDEA-Research/grounding-dino-base (1,487,108 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `timm/resnet50.a1-in1k`
 
@@ -76,7 +87,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/bigvgan-v2-44khz-128band-512x`
 
-- Representative repo: https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x (1,447,325 downloads)
+- Representative repo: https://huggingface.co/nvidia/bigvgan_v2_44khz_128band_512x (1,441,780 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -87,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `comfy-org/flux-1-dev`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Dev (1,444,106 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Dev (1,438,163 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -96,20 +107,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `idea-research/grounding-dino`
-
-- Representative repo: https://huggingface.co/IDEA-Research/grounding-dino-base (1,440,999 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `falconsai/nsfw-image-detection`
 
-- Representative repo: https://huggingface.co/Falconsai/nsfw_image_detection (1,432,794 downloads)
+- Representative repo: https://huggingface.co/Falconsai/nsfw_image_detection (1,427,605 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

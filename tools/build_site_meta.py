@@ -5,6 +5,7 @@ here. Run after editing config/taxonomy.yaml or config/compute_tiers.yaml:
     python tools/build_site_meta.py
 """
 import json
+import re
 from pathlib import Path
 
 import yaml
@@ -43,6 +44,42 @@ def main() -> None:
     path = ROOT / "site/data/meta.json"
     path.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {path.relative_to(ROOT)}: {sum(len(a['sub_areas']) for a in areas)} sub-areas, {len(tiers)} tiers")
+    write_licenses()
+
+
+# License ids that name no actual license text: never reuse a clause across families for these.
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.]+")
+NO_SHARED_TEXT = {"other", "unknown", "licenseref-unknown", "", None}
+
+
+def write_licenses() -> None:
+    """Write site/data/licenses.json: the quoted clauses and per-use verdicts from the license audit.
+
+    The site loads it lazily for the detail panel. Per audited family: license name and URL, tier,
+    quoted clauses, use-case verdicts and notes, strict-policy note. Per license id: the clauses of a
+    standard license text (MIT, Apache-2.0, CC-*), so an unaudited family under the same license
+    can still show the clause that sets its tier.
+    """
+    audit = yaml.safe_load((ROOT / "curated/license_audit.yaml").read_text())
+    keep = ["license_id", "license_name", "license_url", "tier", "use_cases", "use_case_notes",
+            "treatment_note", "gated_access", "source_url", "confidence", "reviewed_by", "last_checked"]
+    families, by_license = {}, {}
+    for f in audit["families"]:
+        # Email addresses inside a quoted clause are replaced: the site holds no contact details
+        # (tools/check_anonymity.py), and the license link carries the full text.
+        clauses = [{"type": c["type"], "clause": EMAIL.sub("[email address]", " ".join(str(c["clause"]).split()))}
+                   for c in f.get("conditions") or [] if c.get("clause")]
+        families[f["family"]] = {**{k: f[k] for k in keep if f.get(k) is not None}, "clauses": clauses}
+        lid = str(f.get("license_id") or "").lower()
+        if lid not in NO_SHARED_TEXT and not lid.startswith("licenseref-") and lid not in by_license:
+            by_license[lid] = {"license_name": f.get("license_name"), "license_url": f.get("license_url"),
+                               "clauses": clauses, "from_family": f["family"]}
+    out = {"version": audit.get("version"), "not_legal_advice": audit.get("not_legal_advice"),
+           "families": families, "by_license": by_license}
+    path = ROOT / "site/data/licenses.json"
+    path.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False) + "\n")
+    print(f"wrote {path.relative_to(ROOT)}: {len(families)} audited families, {len(by_license)} shared license texts, "
+          f"{path.stat().st_size / 1e3:.0f} kB")
 
 
 if __name__ == "__main__":

@@ -6,16 +6,15 @@ name: data-build
 #     inputs: build and commit the outputs back to that branch, so the PR shows the data
 #     diff. Branches that only picked those files up by merging main are skipped (the gate
 #     job), so unrelated PR branches never receive generated-data commits.
-#   - workflow_dispatch / monthly schedule on main: build on a fresh data-refresh/<date>
-#     branch and push it, so the refresh arrives as a reviewable branch/PR, never a
-#     direct commit to main.
+#   - workflow_dispatch on main: build on a fresh data-refresh/<date> branch and push it, so
+#     the build arrives as a reviewable branch/PR, never a direct commit to main.
+#   The monthly schedule lives in monthly-refresh.yml (catalog + new-model measurements +
+#   rebuild + PR in one run).
 on:
   push:
     branches: ["claude/**", "data/**"]
     paths: ["pipeline/**", "config/**", "curated/**", "data/measured/**", ".github/workflows/data-build.yml"]
   workflow_dispatch:
-  schedule:
-    - cron: "17 6 2 * *"   # 06:17 UTC on the 2nd of each month
 
 permissions:
   contents: write

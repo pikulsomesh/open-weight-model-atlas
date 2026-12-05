@@ -1,7 +1,8 @@
 # Speed benchmarks on GitHub-hosted runners only (public repo: never self-hosted).
 # Protocol: docs/project-knowledge/06_speed_protocol.md
 #
-# Triggers: manual (workflow_dispatch), monthly schedule, and pushes to claude/** branches
+# Triggers: manual (workflow_dispatch), workflow_call from monthly-refresh.yml (new models
+# only; that workflow owns the monthly schedule), and pushes to claude/** branches
 # whose head commit message contains "[bench ...]" (used to test harness changes before
 # merge; forks cannot push here, and there is deliberately no pull_request trigger).
 # Results: one CSV per job -> merged CSV artifact. Manual and scheduled runs on main
@@ -15,8 +16,15 @@ on:
       runners: {description: 'linux-x64,linux-arm64,macos-arm64 or "all"', default: all}
       tasks: {description: 'Any of catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image', default: 'catalog,llm,embed,rerank,ternary,asr,tts,vision,vlm,image'}
       llama_ref: {description: 'llama.cpp git ref (default: current master, pinned to its commit for the run)', default: master}
-  schedule:
-    - cron: '17 4 3 * *'   # 04:17 UTC on the 3rd of each month
+  workflow_call:
+    inputs:
+      called: {type: boolean, default: true}
+      filters: {description: 'Plan filters, as inside "[bench ...]"', type: string, default: ''}
+      catalog_artifact: {description: 'Artifact of this run holding catalog.json (replaces bench/catalog.json)', type: string, default: ''}
+      models: {type: string, default: all}
+      runners: {type: string, default: all}
+      tasks: {type: string, default: catalog}
+      llama_ref: {type: string, default: master}
   push:
     branches: ['claude/**']
     paths: ['bench/**', '.github/workflows/bench-cpu.yml', 'docs/project-knowledge/06_speed_protocol.md']
@@ -34,7 +42,7 @@ jobs:
   # max-parallel caps (12 in a catalog-only run, 8 in a curated-only run) leave room in the
   # account's 20 concurrent jobs for the other project workflows.
   plan:
-    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
+    if: inputs.called || github.event_name != 'push' || contains(github.event.head_commit.message, '[bench')
     runs-on: ubuntu-24.04
     outputs:
       llm: ${{ steps.m.outputs.llm }}
@@ -60,9 +68,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install pyyaml
+      - if: inputs.catalog_artifact != ''
+        uses: actions/download-artifact@v4
+        with: {name: '${{ inputs.catalog_artifact }}', path: catalog_in/}
+      - if: inputs.catalog_artifact != ''
+        run: cp catalog_in/catalog.json bench/catalog.json
       - name: Fetch the model catalog
         env:
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_MSG: ${{ inputs.called && format('[bench {0}]', inputs.filters) || github.event.head_commit.message }}
         run: |
           # bench/catalog.json comes from the data pipeline: the checked-in copy by default, or the copy on
           # another branch when the push message carries "[bench ... catalog_ref=<branch>]".
@@ -73,7 +86,7 @@ jobs:
           [ -f bench/catalog.json ] && echo "catalog: $(python3 -c 'import json,sys; d=json.load(open("bench/catalog.json")); print(len(d["models"] if isinstance(d,dict) else d))') models" || echo "no catalog; curated list only"
       - name: Jobs already done in an earlier run (skip_run=<run_id>)
         env:
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_MSG: ${{ inputs.called && format('[bench {0}]', inputs.filters) || github.event.head_commit.message }}
           GH_TOKEN: ${{ github.token }}
         run: |
           RID=$(printf '%s' "$COMMIT_MSG" | grep -o 'skip_run=[0-9]*' | head -1 | cut -d= -f2 || true)
@@ -86,7 +99,7 @@ jobs:
           echo "skip_run $RID: $(wc -l < bench/done_jobs.txt) successful jobs"
       - id: m
         env:
-          COMMIT_MSG: ${{ github.event.head_commit.message }}
+          COMMIT_MSG: ${{ inputs.called && format('[bench {0}]', inputs.filters) || github.event.head_commit.message }}
           SKIP_JOBS_FILE: bench/done_jobs.txt
         run: |
           python3 bench/plan_matrix.py --models "${{ inputs.models || 'all' }}" \
@@ -407,7 +420,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with: {name: 'results-merged', path: '${{ steps.merge.outputs.file }}'}
       - name: Open results PR
-        if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+        if: ${{ !inputs.called && github.event_name != 'push' && github.ref == 'refs/heads/main' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

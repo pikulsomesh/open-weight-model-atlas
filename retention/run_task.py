@@ -115,7 +115,7 @@ def cmd_eval(args) -> int:
     data = Path(args.data) / t["file"]
     if not data.exists():
         raise SystemExit(f"task data missing: {data}")
-    gguf = download(args.repo, args.file)
+    gguf = download(args.dl_repo or args.repo, args.file)
     exe = str(Path(args.bin) / "llama-perplexity")
     ctx = "2048" if args.task == "hellaswag" else "1024"
     cmd = [exe, "-m", str(gguf), "-f", str(data), t["flag"], t["count_flag"], str(n),
@@ -155,7 +155,7 @@ def cmd_kld(args) -> int:
     common = ["-c", str(k["ctx"]), "-b", str(k["ctx"]), "-t", str(os.cpu_count()), "-ngl", "0",
               "--chunks", str(args.chunks or k["chunks"])]
     base_logits = Path(args.work) / "base.kld"
-    ref = download(args.repo, args.ref_file)
+    ref = download(args.ref_repo or args.repo, args.ref_file)
     log, secs = run([exe, "-m", str(ref), "-f", str(data), "--kl-divergence-base", str(base_logits)] + common,
                     out_dir / "reference.log")
     m = PPL_FINAL.search(log)
@@ -193,6 +193,8 @@ def main() -> int:
         s.add_argument("--model-id", required=True)
     e = sub.choices["eval"]
     e.add_argument("--file", required=True)
+    e.add_argument("--dl-repo", default="", help="download from this repo (reference file from another "
+                   "publisher's conversion of the same weights); rows keep --repo as variant_repo_id")
     e.add_argument("--quant", required=True)
     e.add_argument("--task", required=True, choices=list(CFG["tasks"]))
     e.add_argument("--reference", type=lambda s: s.lower() == "true", default=False)
@@ -201,6 +203,7 @@ def main() -> int:
     e.add_argument("--keep", action="store_true")
     k = sub.choices["kld"]
     k.add_argument("--ref-file", required=True)
+    k.add_argument("--ref-repo", default="", help="repo of the reference file when it differs from --repo")
     k.add_argument("--ref-quant", required=True)
     k.add_argument("--quants", required=True, help="JSON {quant: file}")
     k.add_argument("--out-dir", required=True)

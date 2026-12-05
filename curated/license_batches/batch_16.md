@@ -301,7 +301,7 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 ## Family `rundiffusion/juggernaut-xl-v9`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (598,782 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (604,162 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E

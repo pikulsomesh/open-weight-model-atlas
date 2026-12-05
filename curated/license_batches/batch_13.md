@@ -24,26 +24,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `huggingfacetb/smollm2`
+## Family `qdrant/all-minilm-l6-v2-onnx`
 
-- Representative repo: https://huggingface.co/HuggingFaceTB/SmolLM2-135M (1,114,783 downloads)
-- Other repos: HuggingFaceTB/SmolLM2-360M, HuggingFaceTB/SmolLM2-1.7B, HuggingFaceTB/SmolLM2-1.7B-Instruct-16k
+- Representative repo: https://huggingface.co/Qdrant/all-MiniLM-L6-v2-onnx (1,311,599 downloads)
+- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
-
-```text
-[Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-```
-
 ## Family `qwen/qwen2-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (879,568 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (885,007 downloads)
 - Other repos: Qwen/Qwen2-VL-7B-Instruct, Qwen/Qwen2-VL-72B-Instruct, Qwen/Qwen2-VL-2B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A
@@ -258,27 +252,6 @@ Source: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `ista-daslab/qwen3.8`
-
-- Representative repo: https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF (1,289,041 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-These quantized weights inherit the license of the base model (**Qwen3.8-27B**). The GSQ-RCO tooling is released by the Deep Algorithms and Systems Lab under its repository license.
-
-<div align="center">
-<sub>Built with <b>GSQ</b> and <b>RCO</b> at the <a href="https://github.com/IST-DASLab">Deep Algorithms and Systems Lab</a> &middot; Institute of Science and Technology Austria</sub>
-</div>
-```
-
 ## Family `minimaxai/minimax-h3-image`
 
 - Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image (1,270,578 downloads)
@@ -389,7 +362,7 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 
 ## Family `sg161222/realvisxl-v5.0`
 
-- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0 (1,269,586 downloads)
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V5.0 (1,261,789 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): B
@@ -480,7 +453,7 @@ This project will download and install additional third-party open source softwa
 
 ## Family `jinaai/jina-embeddings-v3`
 
-- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (992,242 downloads)
+- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (998,993 downloads)
 - Other repos: jinaai/jina-embeddings-v3-hf
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -497,7 +470,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `opengvlab/internvl2`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-1B (1,041,020 downloads)
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-1B (1,068,281 downloads)
 - Other repos: OpenGVLab/InternVL2-2B, OpenGVLab/InternVL2-8B, OpenGVLab/InternVL2-4B, OpenGVLab/InternVL2-26B, OpenGVLab/InternVL2-40B, OpenGVLab/InternVL2-8B-MPO
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -511,4 +484,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 This project is released under the MIT License. This project uses the pre-trained Qwen2-0.5B-Instruct as a component, which is licensed under the Apache License 2.0.
 ```
+
+## Family `nomic-ai/nomic-embed-text-v1`
+
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,169,434 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

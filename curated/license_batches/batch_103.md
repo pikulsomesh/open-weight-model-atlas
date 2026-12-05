@@ -2,6 +2,53 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `seallms/seallms-audio`
+
+- Representative repo: https://huggingface.co/SeaLLMs/SeaLLMs-Audio-7B (230 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/SeaLLMs/SeaLLMs-Audio-7B/blob/main/LICENSE
+
+```text
+
+```
+
+## Family `epfl-vilab/4m-21-b`
+
+- Representative repo: https://huggingface.co/EPFL-VILAB/4M-21_B (219 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/EPFL-VILAB/4M-21_B/blob/main/LICENSE
+
+```text
+Sample Code License
+Version: 1.1
+ 
+IMPORTANT:  This software is supplied to you by École Polytechnique Fédérale de Lausanne (“EPFL”) and Apple Inc. ("Apple") in consideration of your agreement to the following terms, and your use, installation, modification or redistribution of this software constitutes acceptance of these terms.  If you do not agree with these terms, please do not use, install, modify or redistribute this software.
+ 
+In consideration of your agreement to abide by the following terms, and subject to these terms, EPFL and Apple (collectively, “Licensor”) grant you a personal, non-exclusive license, under Licensor’s copyrights in this original software (the " Software"), to use, reproduce, modify and redistribute the Software, with or without modifications, in source and/or binary forms for non-commercial use; provided that if you redistribute the Software in its entirety and without modifications, you must retain this notice and the following text and disclaimers in all such redistributions of the Software. Neither the name, trademarks, service marks or logos of Licensor may be used to endorse or promote products derived from the Software without specific prior written permission from Licensor.  Except as expressly stated in this notice, no other rights or licenses, express or implied, are granted by Licensor herein, including but not limited to any patent rights that may be infringed by your derivative works or by other works in which the Software may be incorporated.
+ 
+The Software is provided by Licensor on an "AS IS" basis.  LICENSOR MAKES NO WARRANTIES, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE, REGARDING THE SOFTWARE OR ITS USE AND OPERATION ALONE OR IN COMBINATION WITH YOUR PRODUCTS. IN NO EVENT SHALL LICENSOR BE LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) ARISING IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF THE SOFTWARE, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT, TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+ 
+Copyright (C) 2024. All Rights Reserved.
+```
+
+### Model card: License section (verbatim)
+
+```text
+The model weights in this repository are released under the Sample Code license as found in the [LICENSE](LICENSE) file.
+```
+
 ## Family `facebook/mobilellm-r2`
 
 - Representative repo: https://huggingface.co/facebook/MobileLLM-R2-2.5B (178 downloads)
@@ -175,7 +222,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lmms-lab/llava-next-video`
 
-- Representative repo: https://huggingface.co/lmms-lab/LLaVA-NeXT-Video-7B-DPO (151 downloads)
+- Representative repo: https://huggingface.co/lmms-lab/LLaVA-NeXT-Video-7B-DPO (149 downloads)
 - Other repos: none
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -245,76 +292,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `matthijs/mms-tts-eng`
-
-- Representative repo: https://huggingface.co/Matthijs/mms-tts-eng (115 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ihp-lab/qwen2-audio-pclm`
-
-- Representative repo: https://huggingface.co/IHP-Lab/Qwen2-Audio_PCLM_DPO (111 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/IHP-Lab/Qwen2-Audio_PCLM_DPO/blob/main/LICENSE
-
-```text
-USC Research License
-
-This software is Copyright © 2026 The University of Southern California.
-All Rights Reserved.
-
-Permission to use, copy, modify, and distribute this software and its
-documentation for educational, research and non-profit purposes, without fee,
-and without a written agreement is hereby granted, provided that the above
-copyright notice, this paragraph and the following three paragraphs appear in
-all copies.
-
-Permission to make commercial use of this software may be obtained by
-contacting:
-
-    USC Stevens Center for Innovation
-    University of Southern California
-    1150 S. Olive Street, Suite 2300
-    Los Angeles, CA 90115, USA
-    Email: accounting@stevens.usc.edu
-
-This software program and documentation are copyrighted by The University of
-Southern California. The software program and documentation are supplied "as
-is", without any accompanying services from USC. USC does not warrant that the
-operation of the program will be uninterrupted or error-free. The end-user
-understands that the program was developed for research purposes and is
-advised not to rely exclusively on the program for any reason.
-
-IN NO EVENT SHALL THE UNIVERSITY OF SOUTHERN CALIFORNIA BE LIABLE TO ANY PARTY
-FOR DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING
-LOST PROFITS, ARISING OUT OF THE USE OF THIS SOFTWARE AND ITS DOCUMENTATION,
-EVEN IF THE UNIVERSITY OF SOUTHERN CALIFORNIA HAS BEEN ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGE. THE UNIVERSITY OF SOUTHERN CALIFORNIA SPECIFICALLY
-DISCLAIMS ANY WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE
-SOFTWARE PROVIDED HEREUNDER IS ON AN "AS IS" BASIS, AND THE UNIVERSITY OF
-SOUTHERN CALIFORNIA HAS NO OBLIGATIONS TO PROVIDE MAINTENANCE, SUPPORT,
-UPDATES, ENHANCEMENTS, OR MODIFICATIONS.
-```
-
-### Model card: License section (verbatim)
-
-```text
-USC Research License (research / non-profit only). See [`LICENSE`](LICENSE).
-
-The base model (`Qwen/Qwen2-Audio-7B-Instruct`) carries its own Tongyi Qianwen license terms,
-which continue to apply to the inherited weights.
-```
 
