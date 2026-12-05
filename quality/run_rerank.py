@@ -53,6 +53,10 @@ def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
         from sentence_transformers import CrossEncoder
 
         ce = CrossEncoder(model_id, max_length=512, device="cpu", trust_remote_code=True)
+        # f16/bf16 checkpoints load in their stored dtype; half precision on a CPU without native
+        # support is ~10x slower (gte-multilingual timed out at 6 h), so score in FP32 like the others
+        if next(ce.model.parameters()).dtype != torch.float32:
+            ce.model.float()
         if int8:
             int8_dynamic(ce.model)
         return lambda q, docs: [float(x) for x in ce.predict([(q, d) for d in docs], batch_size=16,

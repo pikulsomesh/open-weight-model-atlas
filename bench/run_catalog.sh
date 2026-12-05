@@ -26,7 +26,7 @@ if [ -n "${ITEMS:-}" ]; then
 fi
 CACHE=${ATLAS_BENCH_CACHE:-$HOME/.cache/atlas-bench}
 SLUG=$(echo "$MODEL_ID" | tr '/' '_')
-OUT="out/cat_${TASK}_${SLUG}_${RUNNER}.csv"
+OUT="out/cat_${TASK}_${SLUG}_${RUNNER}${HF_VARIANTS:+_$HF_VARIANTS}.csv"
 COMMON=(--machine-id "$MACHINE_ID" --measured-by project --out "$OUT")
 MAC=0; [ "$RUNNER" = macos-arm64 ] && MAC=1
 python3 -m pip install -q pyyaml huggingface_hub numpy
@@ -70,6 +70,7 @@ print(prepare_quality_set(Path('$CACHE/asr_quality'), q['repo'], q['revision'], 
     EXTRA+=(--audio "$CLIP"); [ -n "$QREFS" ] && EXTRA+=(--quality-refs "$QREFS")
   fi
   VARIANTS="FP32,INT8-DYNAMIC"; [ "$TASK" = image ] && VARIANTS="FP32"
+  VARIANTS=${HF_VARIANTS:-$VARIANTS}  # "[bench ... split_variants=1]": one variant per job
   python3 "$HERE/hf_bench.py" --task "$TASK" --model-id "$MODEL_ID" --params-b "$PARAMS_B" \
     --variants "$VARIANTS" --quality "${EXTRA[@]}" "${COMMON[@]}"
 fi

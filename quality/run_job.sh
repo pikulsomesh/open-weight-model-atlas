@@ -17,6 +17,7 @@ python -m pip install -q -r quality/requirements/base.txt
 # packages whose pinned requirements cannot build on Python 3.12 (their real deps are in PIP)
 [ -n "${PIP_NODEPS:-}" ] && eval python -m pip install -q --no-deps $PIP_NODEPS
 python -m pip freeze > "$OUT/pip_freeze_${TASK}_${SLUG%%|*}.txt"
+prefetch_one() {
 # Prefetch every repo the job needs (model + fixed judges), then go offline.
 case "$TASK" in
   tts) EXTRA_REPOS="openai/whisper-large-v3-turbo ${PREFETCH:-}" ;;
@@ -28,6 +29,7 @@ REPOS="$EXTRA_REPOS"; case "$MODEL_ID" in _*) ;; *) REPOS="$MODEL_ID $REPOS" ;; 
 if [ -n "${REPOS// /}" ] && python -m quality.prefetch $REPOS && [ "${STAY_ONLINE:-0}" != 1 ]; then
   export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
 fi
+}
 run_one() {
 J="$OUT/${TASK}_${SLUG}.json"
 case "$TASK" in
@@ -65,6 +67,7 @@ for i in "${!_MIDS[@]}"; do
   RECORD_IDS=${_RS[$i]:-}; OPTS=${_OS[$i]:-'{}'}; PREFETCH=${_PS[$i]:-}
   unset HF_HUB_OFFLINE TRANSFORMERS_OFFLINE
   echo "::group::$TASK $MODEL_ID"
+  prefetch_one  # per model: a batched job used to pass the whole "a|b|c" list to the Hub
   run_one
   echo "::endgroup::"
   # free the HF cache between models so a batch fits the 14 GB disk
