@@ -135,6 +135,7 @@ jobs:
           PREFETCH_LIST: ${{ matrix.prefetch }}
           STAY_ONLINE: ${{ matrix.stay_online }}
           SLUG: ${{ matrix.id }}
+          ITEM_SHARD: ${{ matrix.item_shard }}
           LIMIT: ${{ needs.plan.outputs.limit }}
         run: bash quality/run_job.sh
       - if: always()

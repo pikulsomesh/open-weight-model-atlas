@@ -81,3 +81,46 @@ def test_result_and_merge(tmp_path, monkeypatch):
     assert not (tmp_path / "outs").exists()
     ex = json.loads(json.loads((tmp_path / "parts" / "a.json").read_text())["rows"][0]["extra"])
     assert ex["record_id"] == "o/w::f32" and ex["n"] == 500
+
+
+def test_item_shards_plan_and_join(tmp_path, monkeypatch):
+    """A slow model split into item shards gives exactly the rows (value, 95% CI) of one job."""
+    import random
+
+    from quality.common import Result
+    from quality.run_tts import item_shard, tts_row_args
+
+    cfg = {"defaults": {"timeout_minutes": {"tts": 10}}, "handlers": {"h": {}, "human": {}},
+           "tts": [{"id": "slow", "model_id": "o/slow", "handler": "h", "record_id": "", "item_shards": 3}]}
+    jobs = build(cfg, ["tts"], "slow", 0)["eval"]
+    assert [j["item_shard"] for j in jobs] == ["", "1/3", "2/3", "3/3"]  # _human anchor + 3 shards
+    assert [j["id"] for j in build(cfg, ["tts"], "slow", 8)["eval"]] == ["_human", "slow"]  # smoke stays one job
+    assert item_shard("") == (1, 1) and item_shard("2/3") == (2, 3)
+
+    rng = random.Random(1)
+    per = [{"id": f"u{i}", "idx": i, "errors": rng.randrange(4), "words": 10 + rng.randrange(5),
+            "hyp": "", "utmos": 3 + rng.random(), "dur_s": 2.0} for i in range(20)]
+    common = {"settings_wer": "w;fp32", "settings_mos": "m;fp32", "precision": "fp32"}
+    whole = tts_row_args(model_id="o/slow", record_id="o/slow::original", per_item=per, extra={}, **common)
+    for k in (1, 2, 3):
+        r = Result(tmp_path / "parts" / f"s{k}.json", "tts", "o/slow")
+        r.partial(model_id="o/slow", record_id="o/slow::original", shard=k, n_shards=3, n_total=20,
+                  per_item=[x for x in per if x["idx"] % 3 == k - 1], extra={"failed_sentences": 0, "synth_wall_s": 5},
+                  machine_id="m", run_url="u", measured_by="project", **common)
+        if k == 2:  # an incomplete set must not produce rows
+            monkeypatch.chdir(tmp_path)
+            monkeypatch.setattr("sys.argv", ["merge", "parts", "--out-dir", "o2", "--run-id", "1"])
+            merge_main()
+            assert not (tmp_path / "o2").exists() and "incomplete" in (tmp_path / "summary.md").read_text()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr("sys.argv", ["merge", "parts", "--out-dir", "o3", "--run-id", "2"])
+    merge_main()
+    import csv
+
+    rows = list(csv.DictReader(open(next((tmp_path / "o3").glob("tts_*_run2.csv")))))
+    got = {r["metric"]: (float(r["value"]), json.loads(r["extra"])) for r in rows}
+    for w in whole:
+        v, ex = got[w["metric"]]
+        assert math.isclose(v, round(w["value"], 6))
+        assert ex["ci95"] == [round(c, 6) for c in w["ci95"]] and ex["n"] == 20 and ex["item_shards"] == 3
+        assert ex["synth_wall_s"] == 15

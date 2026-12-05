@@ -1,72 +1,72 @@
 {
- "generated_at": "2026-12-04T19:16:20Z",
- "records": 13470,
- "cells": 51620,
- "edge_models": 3613,
- "reference_models": 924,
+ "generated_at": "2026-12-05T16:36:29Z",
+ "records": 13391,
+ "cells": 50850,
+ "edge_models": 3573,
+ "reference_models": 905,
  "edge_models_by_evidence": {
-  "cataloged": 3613,
-  "quality_ESTIMATED": 41,
-  "quality_MEASURED": 128,
-  "quality_PUBLISHED": 390,
-  "retention_ESTIMATED": 173,
+  "cataloged": 3573,
+  "quality_ESTIMATED": 42,
+  "quality_MEASURED": 145,
+  "quality_PUBLISHED": 391,
+  "retention_ESTIMATED": 174,
   "retention_MEASURED": 5,
-  "speed_ESTIMATED": 977,
-  "speed_MEASURED": 1074
+  "speed_ESTIMATED": 974,
+  "speed_MEASURED": 1172
  },
  "edge_sub_areas": 17,
  "models_by_area": {
-  "text": 1174,
-  "vision": 981,
-  "retrieval": 587,
-  "audio": 159,
-  "speech": 522,
-  "multimodal": 36,
-  "image_generation": 146,
+  "text": 1141,
+  "vision": 974,
+  "retrieval": 591,
+  "audio": 157,
+  "speech": 524,
+  "multimodal": 35,
+  "image_generation": 143,
   "video": 8
  },
  "reference_models_by_area": {
-  "vision": 190,
-  "image_generation": 118,
+  "vision": 189,
+  "image_generation": 121,
   "speech": 55,
   "audio": 64,
-  "text": 320,
-  "multimodal": 84,
-  "video": 77,
+  "text": 300,
+  "multimodal": 85,
+  "video": 75,
   "retrieval": 16
  },
  "license_tiers": {
-  "A": 2394,
-  "D": 233,
-  "E": 833,
-  "B": 104,
+  "A": 2368,
+  "D": 238,
+  "E": 816,
+  "B": 102,
   "C": 49
  },
  "size_bands": {
-  "4-10b": 654,
-  "1-2b": 416,
-  "lt1b": 2004,
-  "2-4b": 539
+  "4-10b": 641,
+  "1-2b": 400,
+  "lt1b": 2007,
+  "2-4b": 525
  },
- "params_estimated": 594,
+ "params_estimated": 590,
  "quant_methods": {
-  "none": 3606,
-  "gguf": 6652,
-  "torch_dynamic": 1615,
+  "none": 3567,
+  "gguf": 6620,
+  "torch_dynamic": 1614,
   "ternary": 7,
   "awq": 72,
-  "mlx": 470,
+  "mlx": 483,
   "gptq": 120,
   "binary": 1,
-  "fp8": 3
+  "fp8": 2
  },
  "sub_areas": {
   "audio.music_gen": {
-   "models": 55,
+   "models": 54,
    "scored": 0
   },
   "audio.understanding": {
-   "models": 104,
+   "models": 103,
    "scored": 0
   },
   "imagegen.editing": {
@@ -74,35 +74,35 @@
    "scored": 0
   },
   "imagegen.t2i": {
-   "models": 118,
+   "models": 115,
    "scored": 12
   },
   "multimodal.generalist": {
-   "models": 36,
+   "models": 35,
    "scored": 0
   },
   "retrieval.embeddings": {
-   "models": 494,
+   "models": 497,
    "scored": 93
   },
   "retrieval.reranking": {
-   "models": 93,
-   "scored": 14
+   "models": 94,
+   "scored": 17
   },
   "speech.asr": {
    "models": 292,
    "scored": 56
   },
   "speech.s2s": {
-   "models": 44,
+   "models": 45,
    "scored": 0
   },
   "speech.tts": {
-   "models": 186,
-   "scored": 9
+   "models": 187,
+   "scored": 23
   },
   "text.chat": {
-   "models": 1151,
+   "models": 1118,
    "scored": 138
   },
   "text.reasoning": {
@@ -110,7 +110,7 @@
    "scored": 4
   },
   "text.summarization": {
-   "models": 742,
+   "models": 717,
    "scored": 138
   },
   "video.understanding": {
@@ -118,49 +118,49 @@
    "scored": 0
   },
   "vision.classification_detection": {
-   "models": 375,
-   "scored": 100
+   "models": 377,
+   "scored": 101
   },
   "vision.ocr_document": {
-   "models": 472,
+   "models": 464,
    "scored": 56
   },
   "vision.reasoning": {
-   "models": 413,
+   "models": 407,
    "scored": 54
   },
   "vision.segmentation": {
-   "models": 134,
+   "models": 133,
    "scored": 37
   },
   "vision.vqa": {
-   "models": 413,
+   "models": 407,
    "scored": 54
   }
  },
  "targets": {
   "edge_models": [
-   3613,
+   3573,
    2500
   ],
   "text_models": [
-   1174,
+   1141,
    1200
   ],
   "retrieval_models": [
-   587,
+   591,
    300
   ],
   "speech_models": [
-   522,
+   524,
    300
   ],
   "vision_models": [
-   981,
+   974,
    500
   ],
   "image_generation_models": [
-   146,
+   143,
    100
   ],
   "video_models": [
@@ -168,11 +168,11 @@
    30
   ],
   "audio_models": [
-   159,
+   157,
    100
   ],
   "multimodal_models": [
-   36,
+   35,
    20
   ]
  }

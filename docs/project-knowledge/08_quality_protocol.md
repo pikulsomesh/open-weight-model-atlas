@@ -42,6 +42,8 @@ The settings string of a row is its canonical string (below) plus `;<precision>`
 ### 3.2 TTS: `tts_intel_wer` (lower is better) and `tts_utmos` (higher is better)
 
 - **Sentences:** 100 LibriSpeech test-clean transcripts of 6–20 words (seed 1). Their original recordings are the **human anchor**, scored by the same judges.
+- **Input text:** each transcript in ordinary sentence case with a final period (`a great saint saint francis xavier` becomes `A great saint saint francis xavier.`). LibriSpeech stores transcripts in upper case without punctuation, and character-level models (F5-TTS, E2-TTS, Parler-TTS, Bark, Dia) read that as shouting or letter strings: in the 2026-12-04 smoke run F5-TTS and Parler-TTS-large scored 99–100% WER on the upper-case text. Rows from this protocol carry `;input=sentence_case` in `settings`; the first TTS run (2026-12-02) fed upper case and is superseded.
+- **Long-running models:** a model too slow for one 6-hour job (`item_shards: n` in `models.yaml`) is split into n jobs that each synthesize every n-th sentence. `quality/merge.py` joins a complete set of shards in the original sentence order, so value and bootstrap CI are identical to a single job; an incomplete set writes no row.
 - **Voice:** each model's default English voice, named in `models.yaml`. Zero-shot cloning models get one fixed 6–12 s LibriSpeech reference clip from a speaker outside the sentence set, with its transcript.
 - **Intelligibility:** corpus WER of a fixed ASR judge, `openai/whisper-large-v3-turbo` (fp32, greedy, English), on the 16 kHz synthesis, against the input text, with the Whisper English normalizer.
 - **Naturalness proxy:** mean predicted MOS from UTMOS22-strong ([SpeechMOS](https://github.com/tarepan/SpeechMOS) v1.2.0) at 16 kHz.
