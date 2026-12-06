@@ -316,18 +316,23 @@ def edge_data(atlas, subs, nums):
     recs = atlas["records"]
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of") and not s.get("benchmark_gap")
           and s["id"] != "text.small_edge"]
-    edge_models = {r["model_id"] for r in recs if r.get("params_total") and r["params_total"] <= EDGE_MAX_PARAMS}
+    # edge = the pipeline's role (a published file fits the reference machine), as in the site and coverage audit
+    edge_models = {r["model_id"] for r in recs if r.get("role") == "edge"}
+    psize = defaultdict(float)
+    for r in recs:
+        psize[r["model_id"]] = max(psize[r["model_id"]], r.get("params_total") or 0)
+
     def ids(pred):
         return {r["model_id"] for r in recs if r["model_id"] in edge_models and pred(r)}
     nums.set("edge.models", len(edge_models), "{:,}")                       # cataloged
-    nums.set("edge.models.core", len(ids(lambda r: r["params_total"] <= CORE_MAX_PARAMS)), "{:,}")
-    nums.set("edge.models.mid", len(ids(lambda r: r["params_total"] > CORE_MAX_PARAMS)), "{:,}")
-    nums.set("edge.models.sub1b", len(ids(lambda r: r["params_total"] <= 1e9)), "{:,}")
-    nums.set("edge.models.b1to4", len(ids(lambda r: 1e9 < r["params_total"] <= CORE_MAX_PARAMS)), "{:,}")
-    sized = {r["model_id"] for r in recs if r.get("params_total")}
+    nums.set("edge.models.core", len(ids(lambda r: psize[r["model_id"]] <= CORE_MAX_PARAMS)), "{:,}")
+    nums.set("edge.models.mid", len(ids(lambda r: psize[r["model_id"]] > CORE_MAX_PARAMS)), "{:,}")
+    nums.set("edge.models.sub1b", len(ids(lambda r: psize[r["model_id"]] <= 1e9)), "{:,}")
+    nums.set("edge.models.b1to4", len(ids(lambda r: 1e9 < psize[r["model_id"]] <= CORE_MAX_PARAMS)), "{:,}")
+    nums.set("edge.models.maxparams", max(psize[m] for m in edge_models) / 1e9, "{:.1f}")
     allm = {r["model_id"] for r in recs}
-    nums.set("models.reference", len({m for m in sized if m not in edge_models}), "{:,}")
-    nums.set("models.unsized", len(allm - sized), "{:,}")
+    nums.set("models.reference", len(allm - edge_models), "{:,}")
+    nums.set("models.reference.small", len({m for m in allm - edge_models if 0 < psize[m] <= EDGE_MAX_PARAMS}), "{:,}")
     nums.set("edge.models.fit", len(ids(lambda r: (r.get("compute_fit") or {}).get(HOST_TIER) in FEASIBLE)), "{:,}")
     nums.set("edge.models.scored", len(ids(lambda r: any(
         (v or {}).get("evidence_level") in ("MEASURED", "PUBLISHED") and (v or {}).get("value") is not None
@@ -668,10 +673,9 @@ def retention_data(atlas, nums):
             if r.get("evidence_level") == "MEASURED" and r.get("value") not in (None, ""):
                 mq[f.name.split("_")[0]].add(r["source_model"])
     # counted inside the atlas build (edge models with a MEASURED quality score), so it nests in edge.models.scored
-    nums.set("measured.quality.nmodels", len({r["model_id"] for r in atlas["records"]
-                                              if (r.get("params_total") or 0) and r["params_total"] <= EDGE_MAX_PARAMS
+    nums.set("measured.quality.nmodels", len({r["model_id"] for r in atlas["records"] if r.get("role") == "edge"
                                               and any((v or {}).get("evidence_level") == "MEASURED"
-                                                      for v in (r.get("norm_score") or {}).values())}))
+                                                      for v in (r.get("raw_scores") or {}).values())}))
     nums.set("measured.quality.csv.nmodels", len(set().union(*mq.values())) if mq else 0)
     for kind, ms in mq.items():
         nums.set(f"measured.quality.{kind}.nmodels", len(ms))
