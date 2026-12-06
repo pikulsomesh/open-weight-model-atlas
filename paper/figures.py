@@ -178,7 +178,8 @@ def coverage_table(atlas, subs, nums, out):
         badge = r"\textsuperscript{\dag}" if s.get("benchmark_gap") else ""
         rows.append((AREA_LABEL[s["area"]], s["name"] + badge, metrics, len(models), len(mine), len(scored),
                      "/".join(f"{levels.get(l, 0)}" for l in ("MEASURED", "PUBLISHED", "ESTIMATED")),
-                     ", ".join(ref) or "--"))
+                     ((ref[0].split(".")[0] if "patch" in ref[0] else ref[0]) + (f" +{len(ref) - 1}" if len(ref) > 1 else ""))
+                     if ref else "--"))
         k = sid.replace(".", "")
         nums.set(f"models.{k}", len(models))
         nums.set(f"scored.{k}", len(scored))
@@ -323,13 +324,15 @@ def edge_data(atlas, subs, nums):
              "{:,}")
     nums.set("edge.variants", sum(1 for r in recs if r["model_id"] in edge_models), "{:,}")
 
+    fits = fitting_models(recs)
+
     def best(sid, cap, ab=False):
         vals = []
         for r in recs:
             p = r.get("params_total")
             if not p or p > cap or (ab and r.get("license_tier") not in ("A", "B")):
                 continue
-            if not any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS):
+            if r["model_id"] not in fits:
                 continue
             ns = (r.get("norm_score") or {}).get(sid) or {}
             if ns.get("evidence_level") in ("MEASURED", "PUBLISHED") and ns.get("value") is not None:
@@ -370,6 +373,13 @@ def edge_data(atlas, subs, nums):
     return [r for r in rows if any(v is not None for v in r[1:])]   # unscored sub-areas: Table 1 only
 
 
+def fitting_models(records):
+    """model_ids with at least one published file (original or quantized variant) that fits an edge tier.
+    A model's quality score is that of its original; what the fitting file keeps is measured in Sec. 5.3."""
+    return {r["model_id"] for r in records
+            if any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS)}
+
+
 def model_params(r):
     """params_total, else the size in the repo name (e.g. '-8B'), else None."""
     if r.get("params_total"):
@@ -398,6 +408,7 @@ def frontier_table(atlas, subs, rows, nums):
     best edge model; 'edge-wins' = larger models are scored on the metric but an edge model is best;
     'by-design' = no larger model is scored on the metric; 'no-edge' = no edge model is scored on it.
     Range = the best edge model's raw score rescaled between the lowest- and highest-scored model on the metric."""
+    fits = fitting_models(atlas["records"])
     recs = originals(atlas["records"])
     out, cls_n = [], Counter()
     for s in subs:
@@ -413,8 +424,8 @@ def frontier_table(atlas, subs, rows, nums):
                 v = (r.get("raw_scores") or {}).get(m["id"]) or {}
                 if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
                     continue
-                fit = any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS)
-                pts.append((v["value"], model_params(r), fit, r["model_id"].split("/")[-1], r.get("license_tier")))
+                pts.append((v["value"], model_params(r), r["model_id"] in fits, r["model_id"].split("/")[-1],
+                            v["evidence_level"]))
             if not pts:
                 continue
             key = (lambda x: x[0]) if hib else (lambda x: -x[0])
@@ -428,8 +439,9 @@ def frontier_table(atlas, subs, rows, nums):
                 ratio = per_metric_score(be[0], top[0], m.get("kind"), hib)
                 lo = min(x[0] for x in pts) if hib else max(x[0] for x in pts)
                 rn = 100.0 if top[0] == lo else max(0.0, 100 * (be[0] - lo) / (top[0] - lo))
-                cls = ("large" if top[1] and top[1] > EDGE_MAX_PARAMS and ratio < 99.95 else "edge-wins") if nbig \
-                    else "by-design"
+                harness_only = all(x[4] == "MEASURED" for x in pts)  # our harness runs edge models only
+                cls = ("large" if top[1] and top[1] > EDGE_MAX_PARAMS and ratio < 99.95 else "edge-wins") \
+                    if nbig and not harness_only else "by-design"
             cls_n[cls] += 1
             out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls))
     for c in ("large", "edge-wins", "by-design", "no-edge"):
@@ -437,6 +449,9 @@ def frontier_table(atlas, subs, rows, nums):
         sel = [o for o in out if o[8] == c]
         nums.set(f"frontier.{k}.n", len(sel))
         nums.set(f"frontier.{k}.subn", len({o[0]["id"] for o in sel}))
+    bes = [o[5][1] for o in out if o[5] and o[5][1]]
+    if bes:
+        nums.set("frontier.edge.maxparams", max(bes) / 1e9, "{:.1f}")
     lg = [o for o in out if o[8] == "large"]
     if lg:
         r = [o[6] for o in lg]
@@ -1188,7 +1203,7 @@ def draw_reach(ax, st, v1, g, tier_ids, title, show_y=True):
             else:
                 v = M[i, k]
                 ax.text(k, i, f"{v:.0f}", ha="center", va="center", fontsize=st.TICK - 1,
-                        color="white" if v >= 70 else st.INK)
+                        color="white" if v >= 35 else st.INK)
     ax.set_xticks(range(len(tier_ids)), [short_tier(t) for t in tier_ids], rotation=45, ha="right",
                   rotation_mode="anchor")
     ax.set_yticks(range(len(v1)), [f"{short_sub(s['id'])} ({st.AREA_LABEL[s['area']].lower()})" for s in v1]
