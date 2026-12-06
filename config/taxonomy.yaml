@@ -2,7 +2,8 @@
 # docs/project-knowledge/01_taxonomy.md). Signed off 2026-11-30 (v0.2.0); changes go
 # through the changelog in 01_taxonomy.md. v0.3.0 (2026-11-30): edge scope. v0.4.0 (2026-12-01):
 # edge redefined by hardware (16 GB / 4-core CPU, up to ~9B at 4-bit); video, audio and
-# multimodal understanding/generation sub-areas promoted to v1.
+# multimodal understanding/generation sub-areas promoted to v1. v0.5.0 (2026-12-06): text-to-video
+# and image-to-video promoted to v1 (owner decision: the first public release is complete).
 #
 # Conventions
 #   scope:             v1 = in the first release; v1.1 = defined now, populated later;
@@ -19,7 +20,7 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.4.0
+version: 0.5.0
 status: signed_off
 
 # Edge scope (owner decision 2026-11-30, taxonomy v0.3.0). The atlas is an atlas of
@@ -309,29 +310,34 @@ areas:
     sub_areas:
       - id: video.t2v
         name: Text-to-video
-        scope: v1.1
+        scope: v1
         definition: Generating a video clip from a text prompt.
         inclusion_rule: Models tagged text-to-video.
         hf_pipeline_tags: [text-to-video]
         primary_metrics:
           - {id: vbench_total, name: VBench total score, kind: composite, higher_is_better: true, weight: 1.0}
         sources:
-          - {name: VBench, url: "https://github.com/Vchitect/VBench", status: UNVERIFIED}
+          - {name: VBench leaderboard, url: "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard", status: VERIFIED}
         benchmark_gap: false
-        notes: Too heavy for GitHub-hosted runners; speed stays ESTIMATED or PUBLISHED.
+        notes: >
+          VBench total = the leaderboard's own formula (16 dimensions, min-max normalized, quality:semantic
+          4:1), recomputed from the published per-dimension results. Speed on the 4-core CPU tier is
+          MEASURED at a reduced protocol (06_speed_protocol.md); full-length clips are not run on CPU.
 
       - id: video.i2v
         name: Image-to-video
-        scope: v1.1
+        scope: v1
         definition: Animating an input image into a video clip.
         inclusion_rule: Models tagged image-to-video.
         hf_pipeline_tags: [image-to-video]
         primary_metrics:
           - {id: vbench_i2v, name: VBench-I2V total score, kind: composite, higher_is_better: true, weight: 1.0}
         sources:
-          - {name: VBench, url: "https://github.com/Vchitect/VBench", status: UNVERIFIED}
+          - {name: VBench leaderboard (I2V tab), url: "https://huggingface.co/spaces/Vchitect/VBench_Leaderboard", status: VERIFIED}
         benchmark_gap: false
-        notes: null
+        notes: >
+          VBench-I2V total = the leaderboard's formula (I2V and quality dimensions, 1:1), recomputed from the
+          published per-dimension results.
 
       - id: video.understanding
         name: Video understanding

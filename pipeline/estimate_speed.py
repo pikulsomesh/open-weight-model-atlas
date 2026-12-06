@@ -178,7 +178,8 @@ RECORDS = ROOT / "raw" / "records_base.json"
 SPEED_JSON = ROOT / "raw" / "speed.json"
 HEADLINE = {"llm": ("tg128", "gen_tok_s"), "embed": ("pp512|b32_128tok", None), "rerank": ("pp512|b32_pairs_256tok", None),
             "vlm": ("tg128", "gen_tok_s"), "asr": ("rtfx_600s_en", "rtfx"), "tts": (None, "rtf"),
-            "vision": (None, "images_s"), "image": ("512x512_1step|512x512_4step", "s_per_image")}
+            "vision": (None, "images_s"), "image": ("512x512_1step|512x512_4step", "s_per_image"),
+            "video": ("256x256x17f_4step", "s_per_video")}
 
 
 def quant_slug(row: dict) -> str:

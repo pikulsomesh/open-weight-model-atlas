@@ -29,6 +29,7 @@ PRIMARY_BY_TAG = {
     "automatic-speech-recognition": "speech.asr", "text-to-speech": "speech.tts",
     "audio-to-audio": "speech.s2s", "any-to-any": "multimodal.generalist",
     "video-text-to-text": "video.understanding",
+    "text-to-video": "video.t2v", "image-to-video": "video.i2v",
     "audio-text-to-text": "audio.understanding", "audio-classification": "audio.understanding",
     "text-to-audio": "audio.music_gen",
     "text-to-image": "imagegen.t2i", "image-to-image": "imagegen.editing",
@@ -192,6 +193,26 @@ def prune_mid_band(records: list[dict], orig_idx: int, fit_tiers: list[str], edg
                 notes="; ".join(x for x in (orig.get("notes"), DEMOTED_NOTE) if x))
 
 
+ENCODER_DIRS = ("text_encoder", "image_encoder", "tokenizer")
+
+
+def staged_video_mem(m, mem: dict) -> dict | None:
+    """Video generation pipelines (Diffusers) run their encoders once per prompt, before denoising,
+    and the speed harness loads them in two stages (encode, free, then denoiser + VAE). Peak memory is
+    then the larger stage, not the sum of all components. ESTIMATED like every min_mem_gb."""
+    raw = m.get("weights_bytes_components")
+    comp = json.loads(raw) if isinstance(raw, str) and raw else {}
+    if not comp:
+        return None
+    enc = sum(v for k, v in comp.items() if k.startswith(ENCODER_DIRS)) / 1e9
+    rest = sum(v for k, v in comp.items() if not k.startswith(ENCODER_DIRS)) / 1e9
+    oh = mem["overhead_gb"]
+    peak = max(enc + oh.get("video_encode", 0.5), rest + oh.get("video", 2.0))
+    return {"min_mem_gb": round(peak, 2),
+            "note": f"Memory ESTIMATED for staged loading: encoders {enc:.1f} GB, then denoiser + VAE {rest:.1f} GB; "
+                    "peak is the larger stage plus overhead."}
+
+
 def main() -> int:
     tax = sub_areas()
     v1 = {k for k, v in tax.items() if v["scope"] == "v1"}
@@ -330,6 +351,7 @@ def main() -> int:
 
         # original weights
         wgb = float(wbytes) / 1e9 if pd.notna(wbytes) and wbytes else None
+        staged = staged_video_mem(m, mem) if area == "video" else None
         st = json.loads(m["params_by_dtype"] or "{}")
         dom = max(st, key=st.get) if st else None
         bits = {"F32": 32, "F16": 16, "BF16": 16, "F8_E4M3": 8, "F8_E5M2": 8, "I8": 8, "U8": 8}.get(dom, 16)
@@ -341,7 +363,7 @@ def main() -> int:
         if not st:
             fmt = "pytorch_bin" if wgb else "safetensors"
         orig_slug = slug(qtype.replace(" (native)", "") if qtype else "original").replace("(", "").replace(")", "")
-        mgb = memory(wgb)
+        mgb = staged["min_mem_gb"] if staged else memory(wgb)
         records.append({**base_rec,
                         "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
                         "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
@@ -362,6 +384,7 @@ def main() -> int:
                             "Base (pretrained) checkpoint: listed, not scored for chat." if is_base_ckpt else None,
                             params_fix or ("Parameter count ESTIMATED from weight-file bytes at 2 bytes/parameter."
                                            if params_est else None),
+                            staged["note"] if staged else None,
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
         orig_idx = len(records) - 1

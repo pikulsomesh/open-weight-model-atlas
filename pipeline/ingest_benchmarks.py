@@ -347,6 +347,78 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------------ VBench (text-to-video, image-to-video)
+VB_LINK = re.compile(r"^\s*\[(.+?)\]\((.*?)\)\s*$")
+
+
+def _vb_num(v) -> float | None:
+    """Leaderboard cells are fractions or percent strings ("96.45%"); return a 0-1 fraction."""
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return None
+    s = str(v).strip()
+    if not s or s.lower() in ("nan", "-", "none"):
+        return None
+    pct = s.endswith("%")
+    try:
+        x = float(s.rstrip("%"))
+    except ValueError:
+        return None
+    return x / 100.0 if pct or x > 1.0 else x
+
+
+def vbench_total(dims: dict[str, float], cfg: dict) -> tuple[float, float, float] | None:
+    """The leaderboard's own score (Space app.py / constants.py): min-max normalize each dimension
+    with the published Min/Max, weight it, average inside each group, then blend the two groups."""
+    norm = cfg["normalize"]
+    w = cfg["dim_weight"]
+    def group(names: list[str]) -> float | None:
+        if any(dims.get(n) is None for n in names):
+            return None
+        s = sum((dims[n] - norm[n][0]) / (norm[n][1] - norm[n][0]) * w[n] for n in names)
+        return s / sum(w[n] for n in names)
+    a, b = group(cfg["group_a"]), group(cfg["group_b"])
+    if a is None or b is None:
+        return None
+    wa, wb = cfg["group_weights"]
+    return (a * wa + b * wb) / (wa + wb), a, b
+
+
+def adapter_vbench(http: Http, src: dict) -> list[dict]:
+    out = []
+    for feed in src["feeds"]:
+        body = http.get(feed["data_url"], max_age_s=20 * 3600)
+        if body is None:
+            log(f"benchmarks: vbench: could not fetch {feed['data_url']}")
+            continue
+        df = pd.read_csv(io.BytesIO(body))
+        cols = {c.strip().lower(): c for c in df.columns}
+        log(f"benchmarks: vbench/{feed['metric']}: {len(df)} rows, columns {list(df.columns)}")
+        cfg = src["formula"][feed["metric"]]
+        name_col = cols.get("model name (clickable)") or cols.get("model name") or df.columns[0]
+        n0 = len(out)
+        for _, r in df.iterrows():
+            raw = str(r[name_col])
+            mm = VB_LINK.match(raw)
+            name, link = (mm.group(1).strip(), mm.group(2).strip()) if mm else (raw.strip(), None)
+            dims = {n: _vb_num(r[cols[n.lower()]]) if n.lower() in cols else None
+                    for n in cfg["group_a"] + cfg["group_b"]}
+            tot = vbench_total(dims, cfg)
+            if tot is None:
+                continue
+            total, ga, gb = tot
+            meta = {k: (None if pd.isna(r[cols[k]]) else str(r[cols[k]])) for k in
+                    ("sampled by", "evaluated by", "accessibility", "date", "certification") if k in cols}
+            out.append(row(
+                source=src["id"], source_model=name, match_hint=link, metric=feed["metric"],
+                value=round(total * 100, 3), unit="percent", higher_is_better=True,
+                settings=src["canonical_settings"][feed["metric"]],
+                as_of=(meta.get("date") or today())[:10], url=src["url"],
+                extra={**meta, cfg["group_names"][0]: round(ga * 100, 3), cfg["group_names"][1]: round(gb * 100, 3),
+                       "dimensions": {k: v for k, v in dims.items() if v is not None}}))
+        log(f"benchmarks: vbench/{feed['metric']}: {len(out) - n0} rows with all dimensions")
+    return out
+
+
 MODEL_INDEX_MAP += [(r"imagenet", "imagenet_top1"), (r"coco", "coco_box_map"), (r"ade20k", "ade20k_miou")]
 
 ADAPTERS = {
@@ -359,6 +431,7 @@ ADAPTERS = {
     "openvlm": adapter_openvlm,
     "livecodebench": adapter_livecodebench,
     "model_index": adapter_model_index,
+    "vbench": adapter_vbench,
 }
 
 
