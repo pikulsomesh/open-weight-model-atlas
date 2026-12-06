@@ -1,5 +1,5 @@
 # Pipeline modelling knobs (Phase 3). Every number here is an ASSUMPTION that feeds
-# ESTIMATED fields only (min_mem_gb, compute_fit). They need owner sign-off and are
+# PREDICTED fields only (min_mem_gb, compute_fit). They need owner sign-off and are
 # reported in the paper's methodology. Values in config/compute_tiers.yaml win whenever
 # they are set there (e.g. a tier's usable_mem_gb.value).
 

@@ -132,7 +132,7 @@ def render(a) -> str:
     else:
         L.append("No change.")
     L += ["", "Scores are normalized against the best open model in each sub-area; evidence levels "
-          "(PUBLISHED, MEASURED, ESTIMATED) are kept separate in atlas.json and on the site.", ""]
+          "(PUBLISHED, MEASURED, PREDICTED) are kept separate in atlas.json and on the site.", ""]
     return "\n".join(L)
 
 

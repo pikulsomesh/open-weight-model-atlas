@@ -21,7 +21,7 @@
       ${item("speed_MEASURED", "with speed measured on a 4-core, 16 GB CPU runner", "MEASURED")}
       ${e.retention_MEASURED ? item("retention_MEASURED", "with quantization loss measured", "MEASURED") : ""}</ul>
       <p class="small muted">Edge models (run on a 4-core CPU with 16 GB of RAM), counted per evidence level, as of ${esc(String(cov.generated_at).slice(0, 10))}.
-      Speed on other hardware and quality at unmeasured quantization levels are ESTIMATED and marked so.${here ? "" : ' <a href="measured.html">See the measured results</a>.'}</p>`;
+      Speed on other hardware and quality at unmeasured quantization levels are PREDICTED and marked so.${here ? "" : ' <a href="measured.html">See the measured results</a>.'}</p>`;
     box.hidden = false;
   }).catch(() => {});
 })();

@@ -22,9 +22,9 @@
 |---|---|---|
 | `MEASURED` | We ran it with the `bench/` harness, or a community member did (`measured_by: project \| community`). Requires `hardware` and `backend` for speed. | tok/s on a GitHub-hosted runner |
 | `PUBLISHED` | Taken from a paper, model card, leaderboard or provider metadata (incl. HF API fields such as safetensors param counts and file sizes). | Open ASR Leaderboard WER; HF file size |
-| `ESTIMATED` | Computed by us from other quantities. | bandwidth-based tok/s; retention from `curated/quant_retention.csv`; `min_mem_gb` |
+| `PREDICTED` | Computed by us from other quantities. | bandwidth-based tok/s; retention from `curated/quant_retention.csv`; `min_mem_gb` |
 
-Rules: every score and speed entry carries its own `evidence_level`. Scalar fields that do not describe themselves carry one in the `evidence{}` map. A derived value (e.g. `norm_score`) takes the **weakest** level among its inputs, ordered ESTIMATED < PUBLISHED < MEASURED. Levels are never averaged or merged silently.
+Rules: every score and speed entry carries its own `evidence_level`. Scalar fields that do not describe themselves carry one in the `evidence{}` map. A derived value (e.g. `norm_score`) takes the **weakest** level among its inputs, ordered PREDICTED < PUBLISHED < MEASURED. Levels are never averaged or merged silently.
 
 ## Fields
 
@@ -40,7 +40,7 @@ Rules: every score and speed entry carries its own `evidence_level`. Scalar fiel
 | `sub_area` | string | ✓ | primary sub-area id from `taxonomy.yaml` | — |
 | `secondary_sub_areas` | string[] | | other sub-areas the model is scored in | — |
 | `release_date` | date\|null | | first public release of the weights | `evidence` |
-| `params_total` | number\|null | ✓ | parameter count (not billions). If the repo publishes none, ESTIMATED as weight-file bytes / 2 (fp16), noted in `notes` | `evidence` |
+| `params_total` | number\|null | ✓ | parameter count (not billions). If the repo publishes none, PREDICTED as weight-file bytes / 2 (fp16), noted in `notes` | `evidence` |
 | `role` | enum | ✓ | `edge` = benchmarked set (`params_total <= 4e9`, taxonomy `edge.max_params`); `reference` = larger model kept as a PUBLISHED-score ceiling only (no variants, speed or cells) | (derived) |
 | `size_band` | enum\|null |  | `lt1b`, `1-2b`, `2-4b` for edge records; null for reference | (derived) |
 | `params_active` | number\|null | ✓ | active params per token; = total for dense | `evidence` |
@@ -80,7 +80,7 @@ Rules: every score and speed entry carries its own `evidence_level`. Scalar fiel
 | Image generation | all pipeline components resident (text encoder(s), denoiser, VAE) at 1024×1024 |
 | Embeddings / rerankers | weights + activations at 512 tokens |
 
-KV-cache size depends on architecture (layers, KV heads, head dim) and cache precision, and runtime overhead depends on backend. Both formulas are set in Phase 3 and are tagged `ESTIMATED`; the overhead constant is calibrated against MEASURED runs in Phase 5.
+KV-cache size depends on architecture (layers, KV heads, head dim) and cache precision, and runtime overhead depends on backend. Both formulas are set in Phase 3 and are tagged `PREDICTED`; the overhead constant is calibrated against MEASURED runs in Phase 5.
 
 ## Matrix cells (`cells[]`)
 

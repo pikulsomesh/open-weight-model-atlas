@@ -1,7 +1,7 @@
 // Measured results page. Plain JS, no build step.
 // Reads data/atlas/measured.json (written by tools/split_atlas.py in the pages build). Without it
 // (local preview, sample data) the same rows are derived here from data/atlas.json or the sample.
-// Only MEASURED numbers are charted, except the optional ESTIMATED retention dots, which are
+// Only MEASURED numbers are charted, except the optional PREDICTED retention dots, which are
 // drawn hollow and labelled.
 (function () {
   "use strict";
@@ -161,10 +161,10 @@
     const metric = (meas[0] || est[0]).metric;
     const st = { est: !meas.length };
     root.innerHTML = `<p class="small">Each line is one model with every quantization level MEASURED: its score as a percentage of the same model at full precision
-        (${esc(metricText(metric) || "the task metric")}). ${models.length} model${models.length === 1 ? "" : "s"} measured so far; ${new Set(est.map((r) => r.model_id)).size} more have ESTIMATED values taken from a curated table by quantization type and model size, drawn as hollow points when shown.
+        (${esc(metricText(metric) || "the task metric")}). ${models.length} model${models.length === 1 ? "" : "s"} measured so far; ${new Set(est.map((r) => r.model_id)).size} more have PREDICTED values taken from a curated table by quantization type and model size, drawn as hollow points when shown.
         The evaluation samples are small, so the 95% intervals are wide (a median of about 35 points in the 2026-12 runs): read single dips as noise, and the drop below about 4 bits per weight as the signal.
         Values above 100% were capped at 100.</p>
-      <div class="chart-controls"><label><input type="checkbox" class="est"${st.est ? " checked" : ""}> Show ESTIMATED points</label></div>
+      <div class="chart-controls"><label><input type="checkbox" class="est"${st.est ? " checked" : ""}> Show PREDICTED points</label></div>
       <div class="viz-legend" aria-label="Models">${models.map((mid, i) => `<span class="small"><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" style="stroke:var(--series-${(i % 8) + 1})" stroke-width="2.5" stroke-dasharray="${DASH[i % 8]}"/></svg> ${esc(short(mid))}</span>`).join(" ")}</div>
       <div class="viz-wrap"><svg role="img" aria-label="Quality retained against bits per weight"></svg><div class="viz-tip" hidden></div></div>
       <details><summary class="small">Table view</summary><div class="table-wrap"><table class="small tbl"></table></div></details>`;

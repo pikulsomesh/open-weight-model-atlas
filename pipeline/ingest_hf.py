@@ -219,7 +219,7 @@ def repo_quant_label(repo_id: str, method: str) -> tuple[str | None, float | Non
         if re.search(rf"(?<!\d){bits}[-_]?bit", n) or re.search(rf"w{bits}a16", n):
             return f"{bits}bit", float(bits)
     if method in ("awq", "gptq"):
-        return "4bit", 4.0  # both are 4-bit by default; ESTIMATED label, noted in variant
+        return "4bit", 4.0  # both are 4-bit by default; PREDICTED label, noted in variant
     return None, None
 
 
