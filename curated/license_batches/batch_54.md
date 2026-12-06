@@ -1,10 +1,43 @@
-# License batch 54 (2026-12-05)
+# License batch 54 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `google/t5gemma-b-b-ul2`
+
+- Representative repo: https://huggingface.co/google/t5gemma-b-b-ul2 (10,550 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-small-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-ade-semantic (10,483 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `stablediffusionapi/anythingelse-v4`
+
+- Representative repo: https://huggingface.co/stablediffusionapi/anythingelse-v4 (10,433 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `kakaocorp/kanana-1.5-v`
 
-- Representative repo: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct (10,487 downloads)
+- Representative repo: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct (10,428 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -90,28 +123,17 @@ The term of this Agreement will commence upon your acceptance of this Agreement 
 KAKAO’s failure or delay in exercising any of its rights under this Agreement shall not constitute a waiver of such rights.
 ```
 
-## Family `google/t5gemma-b-b-ul2`
+## Family `argmaxinc/whisperkit-pro`
 
-- Representative repo: https://huggingface.co/google/t5gemma-b-b-ul2 (10,421 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `argmaxinc/speakerkit-pro`
-
-- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (10,409 downloads)
+- Representative repo: https://huggingface.co/argmaxinc/whisperkit-pro (10,371 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Card license_link: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
 - Gated: no
 
 ### `LICENSE_NOTICE.txt` (verbatim)
-Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+Source: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
 
 ```text
 Argmax proprietary and confidential. Under NDA.
@@ -124,31 +146,20 @@ Please contact Argmax for licensing information at info@argmaxinc.com.
 
 ```
 
-## Family `stablediffusionapi/anythingelse-v4`
+## Family `tiiuae/falcon-h1-tiny`
 
-- Representative repo: https://huggingface.co/stablediffusionapi/anythingelse-v4 (10,256 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/maskformer-swin-tiny-coco`
-
-- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-coco (10,209 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (8,974 downloads)
+- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `vaelico/wulver`
 
-- Representative repo: https://huggingface.co/Vaelico/Wulver (10,208 downloads)
+- Representative repo: https://huggingface.co/Vaelico/Wulver (10,290 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -404,9 +415,43 @@ Not affiliated with or endorsed by Krea.
 </div>
 ```
 
+## Family `argmaxinc/speakerkit-pro`
+
+- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (10,105 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Gated: no
+
+### `LICENSE_NOTICE.txt` (verbatim)
+Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+
+```text
+Argmax proprietary and confidential. Under NDA.
+
+Copyright 2024 Argmax, Inc. All rights reserved.
+
+Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
+
+Please contact Argmax for licensing information at info@argmaxinc.com.
+
+```
+
+## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
+
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,096 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/nvidia-nemotron-parse-v1.2`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2 (10,136 downloads)
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2 (10,082 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -420,152 +465,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Governing Terms: Your use of this model is governed by the: [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/). Use of the tokenizer included in this model is governed by the [CC-BY-4.0 license](https://creativecommons.org/licenses/by/4.0/).<br>
 ```
-
-## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
-
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,032 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `humeai/tada`
-
-- Representative repo: https://huggingface.co/HumeAI/tada-1b (5,565 downloads)
-- Other repos: HumeAI/tada-3b-ml
-- HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/HumeAI/tada-1b/blob/main/LICENSE
-
-```text
-LLAMA 3.2 COMMUNITY LICENSE AGREEMENT
-Llama 3.2 Version Release Date: September 25, 2024
-
-“Agreement” means the terms and conditions for use, reproduction, distribution 
-and modification of the Llama Materials set forth herein.
-
-“Documentation” means the specifications, manuals and documentation accompanying Llama 3.2
-distributed by Meta at https://llama.meta.com/doc/overview.
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are 
-entering into this Agreement on such person or entity’s behalf), of the age required under
-applicable laws, rules or regulations to provide legal consent and that has legal authority
-to bind your employer or such other person or entity if you are entering in this Agreement
-on their behalf.
-
-“Llama 3.2” means the foundational large language models and software and algorithms, including
-machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
-fine-tuning enabling code and other elements of the foregoing distributed by Meta at 
-https://www.llama.com/llama-downloads.
-
-“Llama Materials” means, collectively, Meta’s proprietary Llama 3.2 and Documentation (and 
-any portion thereof) made available under this Agreement.
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, 
-if you are an entity, your principal place of business is in the EEA or Switzerland) 
-and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland). 
-
-
-By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
-you agree to be bound by this Agreement.
-
-
-1. License Rights and Redistribution.
-
-    a. Grant of Rights. You are granted a non-exclusive, worldwide, 
-non-transferable and royalty-free limited license under Meta’s intellectual property or other rights 
-owned by Meta embodied in the Llama Materials to use, reproduce, distribute, copy, create derivative works 
-of, and make modifications to the Llama Materials.  
-
-    b. Redistribution and Use.  
-
-        i. If you distribute or make available the Llama Materials (or any derivative works thereof), 
-or a product or service (including another AI model) that contains any of them, you shall (A) provide
-a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Llama”
-on a related website, user interface, blogpost, about page, or product documentation. If you use the
-Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or
-otherwise improve an AI model, which is distributed or made available, you shall also include “Llama”
-at the beginning of any such AI model name.
-
-        ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part
-of an integrated end user product, then Section 2 of this Agreement will not apply to you. 
-
-        iii. You must retain in all copies of the Llama Materials that you distribute the 
-following attribution notice within a “Notice” text file distributed as a part of such copies: 
-“Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms,
-Inc. All Rights Reserved.”
-
-        iv. Your use of the Llama Materials must comply with applicable laws and regulations
-(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for
-the Llama Materials (available at https://www.llama.com/llama3_2/use-policy), which is hereby 
-incorporated by reference into this Agreement.
-  
-2. Additional Commercial Terms. If, on the Llama 3.2 version release date, the monthly active users
-of the products or services made available by or for Licensee, or Licensee’s affiliates, 
-is greater than 700 million monthly active users in the preceding calendar month, you must request 
-a license from Meta, which Meta may grant to you in its sole discretion, and you are not authorized to
-exercise any of the rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
-
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY OUTPUT AND 
-RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS
-ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES
-OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE
-FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED
-WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, 
-WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, 
-FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN 
-IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-
-5. Intellectual Property.
-
-    a. No trademark licenses are granted under this Agreement, and in connection with the Llama Materials, 
-neither Meta nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, 
-except as required for reasonable and customary use in describing and redistributing the Llama Materials or as 
-set forth in this Section 5(a). Meta hereby grants you a license to use “Llama” (the “Mark”) solely as required 
-to comply with the last sentence of Section 1.b.i. You will comply with Meta’s brand guidelines (currently accessible 
-at https://about.meta.com/brand/resources/meta/company-brand/). All goodwill arising out of your use of the Mark 
-will inure to the benefit of Meta.
-
-    b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with respect to any
-    derivative works and modifications of the Llama Materials that are made by you, as between you and Meta,
-    you are and will be the owner of such derivative works and modifications.
-
-    c. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or
-    counterclaim in a lawsuit) alleging that the Llama Materials or Llama 3.2 outputs or results, or any portion
-    of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable
-    by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or
-    claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third
-    party arising out of or related to your use or distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access
-to the Llama Materials and will continue in full force and effect until terminated in accordance with the terms
-and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this
-Agreement. Upon termination of this Agreement, you shall delete and cease use of the Llama Materials. Sections 3,
-4 and 7 shall survive the termination of this Agreement. 
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of 
-California without regard to choice of law principles, and the UN Convention on Contracts for the International
-Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of
-any dispute arising out of this Agreement.
-```
-
-## Family `botp/stable-diffusion-v1-5`
-
-- Representative repo: https://huggingface.co/botp/stable-diffusion-v1-5 (10,020 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
