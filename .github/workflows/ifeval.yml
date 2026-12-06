@@ -1,0 +1,131 @@
+# IFEval re-measurement of PUBLISHED IFEval scores, GitHub-hosted runners only.
+# Models and recipe: ifeval/models.yaml. Trigger: push to claude/** whose head commit message
+# contains "[ifeval ...]" (filters: models=, limit= (smoke, not committed), shards=), or dispatch.
+# The merged CSV is committed to docs/reports/ifeval_recheck_<run>.csv on the pushing branch and
+# printed in the merge log between IFEVAL_CSV_BEGIN/END.
+name: ifeval
+
+on:
+  workflow_dispatch:
+    inputs:
+      filters: {description: 'Filters as inside "[ifeval ...]"', type: string, default: ''}
+      llama_ref: {description: 'llama.cpp git ref (pinned to its commit for the run)', default: master}
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[ifeval')
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+      has_jobs: ${{ steps.m.outputs.has_jobs }}
+      smoke: ${{ steps.m.outputs.smoke }}
+      llama_sha: ${{ steps.refs.outputs.llama_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pyyaml huggingface_hub
+      - id: m
+        env:
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[ifeval {0}]', inputs.filters) }}
+        run: python3 ifeval/plan.py --commit-message "$MSG"
+      - id: refs
+        run: echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp '${{ inputs.llama_ref || 'master' }}' | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.has_jobs == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: llama-bin
+          key: llama-server-x64-portable-${{ needs.plan.outputs.llama_sha }}
+      - name: Build llama-server (portable, runtime CPU dispatch)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp src
+          git -C src checkout -q --detach ${{ needs.plan.outputs.llama_sha }}
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
+            -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          cmake --build build -j $(nproc) --target llama-server $CPU_TARGETS
+          mkdir -p llama-bin && cp -a build/bin/. llama-bin/
+          ls llama-bin
+      - uses: actions/upload-artifact@v4
+        with: {name: llama-bin, path: llama-bin, retention-days: 3}
+
+  eval:
+    needs: [plan, build]
+    name: ifeval ${{ matrix.model_id }} ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8   # share the 20-job account pool with bench-cpu / quality-eval
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -q -r ifeval/requirements.txt
+      - uses: actions/download-artifact@v4
+        with: {name: llama-bin, path: llama-bin}
+      - name: Generate and score
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUNNER_DESC: gh_ubuntu_x64_4c
+        run: |
+          chmod +x llama-bin/*
+          export LD_LIBRARY_PATH=$PWD/llama-bin
+          lscpu | grep -E 'Model name|^CPU\(s\)' || true
+          SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.shard }}" | tr '/' '_')
+          python3 ifeval/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
+            --model-id "${{ matrix.model_id }}" --shard "${{ matrix.shard }}" --chat ${{ matrix.chat }} \
+            --max-tokens ${{ matrix.max_tokens }} --limit ${{ matrix.limit }} --out "results/$SLUG.json"
+      - name: Server log tail
+        if: failure()
+        run: tail -50 results/*.server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: res-${{ strategy.job-index }}
+          path: results/*.json
+          if-no-files-found: ignore
+
+  merge:
+    needs: [plan, eval]
+    if: always() && needs.plan.outputs.has_jobs == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pyyaml
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'res-*', path: all-results, merge-multiple: true}
+      - name: Merge
+        run: python3 ifeval/merge.py all-results "docs/reports/ifeval_recheck_run${{ github.run_id }}.csv"
+      - name: Commit results
+        if: needs.plan.outputs.smoke != 'true' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/ifeval_recheck_run${{ github.run_id }}.csv
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "ifeval: re-measured IFEval from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done
