@@ -94,6 +94,10 @@ def main() -> int:
             vs = ["FP32", "INT8-DYNAMIC"]
             chunks = [[j | {"variants": v} for j in c for v in (vs if j["backend"] == "hf" and not j.get("items") else [""])]
                       for c in chunks]
+        if f.get("hf_variants", ""):
+            # e.g. hf_variants=W4-RTN: every PyTorch job (batched ones too) runs only these variants
+            chunks = [[j | {"variants": f["hf_variants"]} if j["backend"] == "hf" else j for j in c] for c in chunks]
+            chunks = [c for c in ([j for j in c if j["backend"] == "hf"] for c in chunks) if c]
         skip = os.environ.get("SKIP_JOBS_FILE", "")
         if skip and Path(skip).exists():  # jobs that already succeeded in the run named by skip_run=
             done = {l.strip() for l in open(skip) if l.strip()}
