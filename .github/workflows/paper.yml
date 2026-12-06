@@ -1,7 +1,7 @@
 name: paper
 
-# Builds the resource paper PDF: runs paper/figures.py, fetches the official ICML 2027
-# style, compiles with latexmk and checks the 8-page main-body limit.
+# Builds the resource paper PDF: runs paper/figures.py, compiles with latexmk against the
+# vendored, unmodified ICML 2027 style (paper/icml2027_style/) and checks the 8-page main-body limit.
 # If no real snapshot exists yet, it builds from synthetic demo inputs; every figure is
 # then watermarked FIXTURE and every number is printed as a red placeholder.
 
@@ -39,7 +39,7 @@ jobs:
         run: |
           pip install matplotlib numpy pyyaml seaborn
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends fonts-liberation
+          sudo apt-get install -y -qq --no-install-recommends fonts-liberation ghostscript
           rm -rf ~/.cache/matplotlib
           python -c "import sys; sys.path.insert(0, 'paper'); import style; print('figure font:', style.apply())"
 
@@ -69,17 +69,10 @@ jobs:
           sudo apt-get install -y -qq --no-install-recommends latexmk texlive-latex-recommended \
             texlive-latex-extra texlive-fonts-recommended texlive-science texlive-bibtex-extra poppler-utils
 
-      - name: Fetch ICML 2027 style
+      - name: Check the vendored ICML 2027 style (unmodified)
         run: |
-          set -euo pipefail
-          cd paper
-          if curl -fsSL -o /tmp/icml.zip https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip; then
-            unzip -q -o /tmp/icml.zip -d /tmp/icml
-            find /tmp/icml -type f \( -name '*.sty' -o -name '*.bst' -o -name '*.cls' \) -exec cp {} . \;
-            ls -1 *.sty *.bst
-          else
-            echo "::warning::Could not download the ICML 2027 style; building with the preview fallback layout."
-          fi
+          cd paper/icml2027_style
+          sha256sum -c SHA256SUMS
 
       - name: Compile
         run: |
@@ -93,18 +86,19 @@ jobs:
           pages=$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')
           end=""
           for p in $(seq 1 "$pages"); do
-            if pdftotext -f "$p" -l "$p" main.pdf - | grep -q "^Impact Statement"; then end=$p; break; fi
+            # the body ends at the first unnumbered end section (Software and Data, AI statement or Impact Statement)
+            if pdftotext -f "$p" -l "$p" main.pdf - | grep -qE "^(Software and Data|AI Disclosure Statement|AI Use Statement|Impact Statement)$"; then end=$p; break; fi
           done
           placeholders=$(pdftotext main.pdf - | grep -o '\[PENDING\|\[TODO' | wc -l)
           {
             echo "### Paper build"
             echo "- Total pages: $pages"
-            echo "- Impact Statement starts on page: ${end:-not found}"
+            echo "- First unnumbered end section starts on page: ${end:-not found} (body fits if this is 9 or less and the body text ends by page 8)"
             echo "- Open PENDING/TODO markers: $placeholders"
             echo "- Provenance: \`$(python -c 'import json;d=json.load(open("generated/provenance.json"));print(d["inputs"]["atlas"]["path"], "placeholder=", d["placeholder"])')\`"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$end" ] && [ "$end" -gt 9 ]; then
-            echo "::warning::Main body appears to run past 8 pages (Impact Statement starts on page $end)."
+            echo "::warning::Main body appears to run past 8 pages (first end section starts on page $end)."
           fi
 
       - uses: actions/upload-artifact@v4

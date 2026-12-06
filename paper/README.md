@@ -7,7 +7,7 @@ Draft of the anonymized submission. Venue rules and dates: [`docs/venue_plan.md`
 1. **No hand-typed results.** Figures, tables and in-text numbers come from `figures.py` (`\AV{key}` in the text). Missing values print as red `[key]`.
 2. **Placeholders are loud.** If the input is the schema fixture or the synthetic demo atlas, every figure is watermarked `FIXTURE DATA - NOT RESULTS` and every number is red.
 3. **Anonymized.** No author names, no `pikulsomesh/...` URLs, no live-site link. Use `\anonurl` and `\anondata`.
-4. **ICML 2027 format.** 8-page body; references, appendix, Impact Statement and AI Disclosure Statement do not count. Style file: `https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip` (fetched by CI, not committed).
+4. **ICML 2027 format.** 8-page body; references, appendix, Impact Statement and AI Disclosure Statement do not count. The official style package is vendored unmodified in `icml2027_style/` (checksums in `icml2027_style/SHA256SUMS`, verified by CI); `latexmkrc` puts it on the TeX path. Never edit those files.
 
 ## Compiled PDF
 
@@ -15,9 +15,9 @@ Draft of the anonymized submission. Venue rules and dates: [`docs/venue_plan.md`
 
 ## Build
 
-CI (`.github/workflows/paper.yml`) runs on pushes to `claude/**` that touch `paper/`, and on demand. It generates figures, fetches the ICML style, compiles, reports the page count in the run summary, and uploads `paper-pdf` as an artifact.
+CI (`.github/workflows/paper.yml`) runs on pushes to `claude/**` that touch `paper/`, and on demand. It generates figures, verifies the vendored ICML style checksums, compiles, reports the page count in the run summary, and uploads `paper-pdf` as an artifact.
 
-Locally (needs TeX Live; without `icml2027.sty` in `paper/` the preamble falls back to a plain two-column preview):
+Locally (needs TeX Live; run latexmk from `paper/` so `latexmkrc` finds the vendored style):
 
 ```bash
 pip install matplotlib numpy pyyaml seaborn

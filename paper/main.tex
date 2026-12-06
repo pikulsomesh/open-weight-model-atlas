@@ -1,7 +1,6 @@
 %% Open-Weight Model Atlas: resource paper, ICML 2027 submission draft (anonymized).
-%% Build: see paper/README.md. CI (.github/workflows/paper.yml) fetches the official
-%% ICML 2027 style, runs paper/figures.py and compiles. Without the style file the
-%% preamble falls back to a plain two-column layout for local previews only.
+%% Build: see paper/README.md. Formatting comes only from the official ICML 2027 style package,
+%% vendored unmodified in paper/icml2027_style/ (checksums in SHA256SUMS); latexmkrc adds it to the path.
 
 \documentclass{article}
 
@@ -9,34 +8,19 @@
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
-\usepackage{xcolor}
-\usepackage{amsmath,amssymb}
 \usepackage{hyperref}
+% Package order follows the official template (paper/icml2027_style/example_paper.tex):
+% hyperref before icml2027. The style files are vendored unmodified; latexmkrc puts them on the path.
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb}
 \usepackage{xspace}
 \usepackage{enumitem}
 \usepackage{tabularx}
+\usepackage{placeins} % \FloatBarrier in the appendix only
+\usepackage{capt-of}  % \captionof for one non-floating appendix table; does not change caption style
 \usepackage{longtable}
-
-%% ---- ICML style (fetched by CI into paper/), else preview fallback -------------
-\IfFileExists{icml2027.sty}{%
-  \usepackage{icml2027}%
-  \newcommand{\atlasbst}{icml2027}%
-}{%
-  \usepackage{times}%
-  \usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}%
-  \usepackage{natbib}%
-  \newcommand{\atlasbst}{plainnat}%
-  \newcommand{\icmltitlerunning}[1]{}%
-  \newcommand{\icmltitle}[1]{\twocolumn[\begin{center}\Large\bfseries ##1\end{center}\vspace{1em}]}%
-  \newenvironment{icmlauthorlist}{}{}%
-  \newcommand{\icmlauthor}[2]{}%
-  \newcommand{\icmlaffiliation}[2]{}%
-  \newcommand{\icmlcorrespondingauthor}[2]{}%
-  \newcommand{\icmlkeywords}[1]{}%
-  \newcommand{\printAffiliationsAndNotice}[1]{}%
-  \newcommand{\icmlEqualContribution}{}%
-  \AtBeginDocument{\twocolumn}%
-}
+\newcommand{\atlasbst}{icml2027}
 
 %% ---- generated numbers and placeholders -----------------------------------------
 %% \PH{x}: a value that is not a result yet (fixture data or still to be measured).
@@ -68,17 +52,17 @@
 
 \begin{document}
 
-\icmltitle{How Close Do Edge-Sized Open Models Come to the Frontier?\\
-An Atlas of Small Open-Weight Models Across Modalities, Licenses and Quantization}
-
-\begin{icmlauthorlist}
-\icmlauthor{Anonymous Authors}{anon}
-\end{icmlauthorlist}
-\icmlaffiliation{anon}{Anonymous Institution}
-\icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
-\icmlkeywords{open-weight models, small language models, edge inference, quantization, licensing, benchmark, dataset}
-
-\vskip 0.3in
+\twocolumn[
+  \icmltitle{How Close Do Edge-Sized Open Models Come to the Frontier?\\
+    An Atlas of Small Open-Weight Models Across Modalities, Licenses and Quantization}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+  \icmlkeywords{open-weight models, small language models, edge inference, quantization, licensing, benchmark, dataset}
+  \vskip 0.3in
+]
 \printAffiliationsAndNotice{}
 
 \input{sections/00_abstract}
