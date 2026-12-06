@@ -23,4 +23,4 @@ jobs:
       - name: LiveCodeBench
         run: python tools/audit/source_lookup.py lcb
       - name: Epoch
-        run: python tools/audit/source_lookup.py epoch
+        run: python tools/audit/source_lookup.py epoch Qwen3-30B-A3B glm-5.2

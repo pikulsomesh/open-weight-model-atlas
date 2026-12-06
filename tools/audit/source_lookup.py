@@ -9,13 +9,13 @@ which = sys.argv[1]
 if which == "openvlm":
     j = json.load(open("snap/OpenVLM.json"))
     notice(f"OpenVLM time={j.get('time')}")
-    wanted = ["llava-v1.5-7b", "qwen2.5-vl-7b", "janus-pro-7b", "xgen", "idefics3", "molmoe", "internvl2.5-26b", "internvl2_5-26b"]
+    wanted = ["qwen2.5-vl-7b"]
     for name, res in j["results"].items():
         meta = res.get("META", {})
         key = (name + " " + json.dumps(meta.get("Method"))).lower()
         if any(w in key for w in wanted):
             notice(f"{name} | Method={meta.get('Method')} | OpenSource={meta.get('OpenSource')} | "
-                   f"MathVista={res.get('MathVista')} | MMMU_VAL={res.get('MMMU_VAL')} | OCRBench={res.get('OCRBench')}")
+                   f"MMMU_VAL overall={(res.get('MMMU_VAL') or {}).get('Overall')}")
 elif which == "lcb":
     j = json.load(open("snap/performances_generation.json"))
     perf = pd.DataFrame(j["performances"])
@@ -30,15 +30,15 @@ elif which == "lcb":
 elif which == "epoch":
     z = zipfile.ZipFile("snap/epoch_benchmark_data.zip")
     names = z.namelist()
-    notice("files=" + ",".join(names))
-    targets = ["DeepSeek-R1-Distill-Qwen-1.5B", "DeepSeek-R1-Distill-Llama-70B", "glm-5.2", "gpt-oss-20b", "Qwen3-30B-A3B"]
+    
+    targets = sys.argv[2:]
     for f in names:
         fl = f.lower()
-        if not f.endswith(".csv") or not ("gpqa" in fl or "swe" in fl):
+        if f not in ("gpqa_diamond.csv", "swe_bench_verified.csv"):
             continue
         df = pd.read_csv(io.BytesIO(z.read(f)))
         txt = df.astype(str)
         for t in targets:
             hit = df[txt.apply(lambda c: c.str.contains(t, case=False, regex=False)).any(axis=1)]
             for _, r in hit.iterrows():
-                notice(f"{f} | " + " | ".join(f"{k}={v}" for k, v in r.items()))
+                notice(f"{f} | " + " | ".join(f"{k}={v}" for k, v in r.items() if k in ("Model version", "mean_score", "stderr", "Started at")))
