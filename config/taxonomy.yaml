@@ -19,7 +19,7 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.4.0
+version: 0.4.1
 status: signed_off
 
 # Edge scope (owner decision 2026-11-30, taxonomy v0.3.0). The atlas is an atlas of
@@ -88,13 +88,20 @@ areas:
         inclusion_rule: Text-generation models (general or code-specialized) with results on a primary metric.
         hf_pipeline_tags: [text-generation]
         primary_metrics:
-          - {id: livecodebench, name: LiveCodeBench pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
-          - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+          - {id: livecodebench, name: LiveCodeBench pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.34}
+          - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
+          - {id: bigcodebench_complete, name: BigCodeBench (Complete, full set) pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
+        min_coverage: 0.33   # three metrics; one is enough, as one of two is elsewhere
         sources:
           - {name: LiveCodeBench leaderboard, url: "https://livecodebench.github.io/leaderboard.html", status: UNVERIFIED}
           - {name: SWE-bench leaderboard, url: "https://www.swebench.com/", status: UNVERIFIED}
+          - {name: BigCodeBench leaderboard, url: "https://bigcode-bench.github.io/", status: UNVERIFIED}
         benchmark_gap: false
-        notes: SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.
+        notes: >
+          SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.
+          v0.4.1 (2026-12-06) - BigCodeBench added: the public LiveCodeBench file keeps only 28 recent
+          large models and SWE-bench Verified has no edge-sized entries, so no edge model had a coding
+          score; BigCodeBench's results set links ~200 open models (0.5B and up) to their HF repos.
 
       - id: text.summarization
         name: Summarization
@@ -118,8 +125,8 @@ areas:
           - {id: ruler_128k, name: RULER average accuracy at 128k, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
           - {id: longbench_v2, name: LongBench v2 accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 0.5}
         sources:
-          - {name: RULER, url: "https://github.com/NVIDIA/RULER", status: UNVERIFIED}
-          - {name: LongBench v2, url: "https://longbench2.github.io/", status: UNVERIFIED}
+          - {name: RULER (README results table), url: "https://github.com/NVIDIA/RULER", status: VERIFIED}
+          - {name: LongBench v2 leaderboard, url: "https://longbench2.github.io/#leaderboard", status: VERIFIED}
         benchmark_gap: false
         notes: min_mem_gb is defined at 4k context; long-context use needs far more KV-cache memory. The site must show this caveat.
 
@@ -342,7 +349,7 @@ areas:
         primary_metrics:
           - {id: videomme, name: Video-MME accuracy (without subtitles), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
         sources:
-          - {name: Video-MME, url: "https://video-mme.github.io/", status: UNVERIFIED}
+          - {name: Video-MME leaderboard, url: "https://video-mme.github.io/home_page.html#leaderboard", status: VERIFIED}
         benchmark_gap: false
         notes: null
 
@@ -414,8 +421,8 @@ areas:
         inclusion_rule: Models tagged audio-text-to-text or audio-classification.
         hf_pipeline_tags: [audio-text-to-text, audio-classification]
         primary_metrics:
-          - {id: mmau, name: MMAU accuracy, kind: accuracy, higher_is_better: true, weight: 1.0}
+          - {id: mmau, name: MMAU v1.5 test accuracy (average of sound, music, speech), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
         sources:
-          - {name: MMAU, url: "https://sakshi113.github.io/mmau_homepage/", status: UNVERIFIED}
+          - {name: MMAU leaderboard (v1.5), url: "https://sakshi113.github.io/mmau_homepage/#leaderboard-v15-parsed", status: VERIFIED}
         benchmark_gap: false
         notes: null
