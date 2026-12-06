@@ -94,7 +94,7 @@ def run_hf(a, docs: list, idx: list[int], process_results) -> int:
     torch.set_num_threads(os.cpu_count() or 4)
     tok = retry(lambda: AutoTokenizer.from_pretrained(a.repo, trust_remote_code=True))
     model = retry(lambda: AutoModelForCausalLM.from_pretrained(a.repo, trust_remote_code=True,
-                                                               torch_dtype=torch.float32)).eval()
+                                                               torch_dtype=getattr(torch, a.dtype))).eval()
     t0, rows = time.time(), []
     for j, i in enumerate(idx):
         p = docs[i]["prompt"]
@@ -115,8 +115,8 @@ def run_hf(a, docs: list, idx: list[int], process_results) -> int:
             ps = sum(x["prompt_strict"] for x in rows) / len(rows)
             print(f"[{j + 1}/{len(idx)}] prompt_strict={ps:.3f} tokens={len(new)} elapsed={time.time() - t0:.0f}s",
                   flush=True)
-    a.file = "original weights (transformers FP32)"
-    return write_out(a, rows, f"transformers {transformers.__version__}", t0, "FP32")
+    a.file = f"original weights (transformers {a.dtype})"
+    return write_out(a, rows, f"transformers {transformers.__version__}", t0, {"float32": "FP32", "bfloat16": "BF16"}.get(a.dtype, a.dtype))
 
 
 def main() -> int:
@@ -133,7 +133,8 @@ def main() -> int:
     ap.add_argument("--out", required=True)
     ap.add_argument("--convert", default="llama-bin/conv/convert_hf_to_gguf.py")
     ap.add_argument("--backend", default="llama", choices=["llama", "hf"],
-                    help="hf: transformers FP32 generate, for architectures llama.cpp cannot convert")
+                    help="hf: transformers generate, for models llama.cpp cannot convert")
+    ap.add_argument("--dtype", default="float32", help="hf backend weights/compute dtype")
     a = ap.parse_args()
 
     from datasets import load_dataset

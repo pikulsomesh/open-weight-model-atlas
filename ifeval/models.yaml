@@ -15,7 +15,7 @@ defaults: {max_tokens: 1280, chat: true}
 models:
   # self-reported (model card) IFEval, edge models in the atlas
   - {model_id: DeepMount00/Llama-3.1-8b-ITA, params_b: 8.03, published: 0.7917, source: model_card}
-  - {model_id: Polygl0t/Tucano2-qwen-3.7B-Instruct, params_b: 3.7, published: 0.4167, source: model_card}
+  - {model_id: Polygl0t/Tucano2-qwen-3.7B-Instruct, params_b: 3.7, published: 0.4167, source: model_card, backend: hf, dtype: bfloat16, shards: 10}  # custom BPE tokenizer: llama.cpp converter rejects it
   - {model_id: dphn/dolphin-2.9.3-mistral-7B-32k, params_b: 7.25, published: 0.4126, source: model_card}
   - {model_id: opencerebral/Boris-2-Instruct, params_b: 0.14, published: 0.1941, source: model_card, backend: hf}  # Boris2 arch: llama.cpp cannot convert
   - {model_id: opencerebral/Boris-2-Think-Instruct, params_b: 0.14, published: 0.1738, source: model_card, max_tokens: 4096, backend: hf}

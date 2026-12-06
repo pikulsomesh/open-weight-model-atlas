@@ -108,7 +108,7 @@ jobs:
           python3 ifeval/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --shard "${{ matrix.shard }}" --chat ${{ matrix.chat }} \
             --max-tokens ${{ matrix.max_tokens }} --limit ${{ matrix.limit }} --out "results/$SLUG.json" \
-            ${CONVERT:+--convert "$CONVERT"} --backend "${{ matrix.backend || 'llama' }}"
+            ${CONVERT:+--convert "$CONVERT"} --backend "${{ matrix.backend || 'llama' }}" --dtype "${{ matrix.dtype || 'float32' }}"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true

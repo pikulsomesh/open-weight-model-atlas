@@ -83,7 +83,7 @@ def main() -> int:
     for m in cfg["models"]:
         if want and m["model_id"] not in want:
             continue
-        g = (m["model_id"], "", int(m["params_b"] * 4e9)) if m.get("backend") == "hf" else \
+        g = (m["model_id"], "", int(m["params_b"] * (2e9 if m.get("dtype") == "bfloat16" else 4e9))) if m.get("backend") == "hf" else \
             find_gguf(api, m["model_id"], m.get("gguf"))
         if not g:  # convert the original weights to Q8_0 in the job (llama.cpp convert_hf_to_gguf.py)
             print(f"{m['model_id']}: no Q8_0 GGUF on the Hub; the job converts the original weights", file=sys.stderr)
@@ -98,7 +98,8 @@ def main() -> int:
         for k in range(n):
             jobs.append({"model_id": m["model_id"], "repo": repo, "file": file, "shard": f"{k}/{n}",
                          "max_tokens": mt, "chat": int(m.get("chat", cfg["defaults"]["chat"])),
-                         "limit": int(f.get("limit", 0)), "backend": m.get("backend", "llama")})
+                         "limit": int(f.get("limit", 0)), "backend": m.get("backend", "llama"),
+                         "dtype": m.get("dtype", "float32")})
     if len(jobs) > 256:
         print(f"::warning::{len(jobs)} jobs; only the first 256 run", file=sys.stderr)
         jobs = jobs[:256]
