@@ -1,51 +1,51 @@
-n,family,area,license_id,second_tier,second_asterisk,pipeline_tier,note
-1,qwen/qwen-image-2.1,image_generation,LicenseRef-qwen-research-2026,D,n,D,Qwen Research License: non-commercial only (s.2a)
-2,alibaba-nlp/gte-reranker-modernbert,retrieval,apache-2.0,A,n,A,apache-2.0: permissive
-3,minimaxai/minimax-music3,speech,LicenseRef-minimax-music3-community,B,n,B,"MiniMax-Music3 Community: commercial with display duty, >$20M revenue needs authorization, AUP"
-4,deepseek-ai/deepseek-r1,text,mit,A,n,A,mit: permissive
-5,timm/resnet34.a1-in1k,vision,apache-2.0,A,n,A,apache-2.0: permissive
-6,xinsir/controlnet-union-sdxl-1.0,image_generation,apache-2.0,A,n,A,apache-2.0: permissive
-7,sentence-transformers/labse,retrieval,apache-2.0,A,n,A,apache-2.0: permissive
-8,mistralai/voxtral-mini,speech,apache-2.0,A,n,A,apache-2.0: permissive
-9,microsoft/phi-3-mini,text,mit,A,n,A,mit: permissive
-10,timm/resnet50.a1-in1k,vision,apache-2.0,A,n,A,apache-2.0: permissive
-11,comfy-org/qwen-image-2.1,image_generation,LicenseRef-qwen-research-2026,D,n,D,Qwen Research License: non-commercial only
-12,sentence-transformers/all-distilroberta-v1,retrieval,apache-2.0,A,n,A,apache-2.0: permissive
-13,liquidai/lfm3-omni,speech,LicenseRef-lfm-open-1.0,B,n,B,LFM Open 1.0: commercial below $10M annual revenue
-14,lgai-exaone/exaone-3.5,text,LicenseRef-exaone-1.1-nc,D,n,D,EXAONE 1.1-NC s.3.1 prohibits commercial use
-15,pekingu/rtdetr-r50vd,vision,apache-2.0,A,n,A,apache-2.0: permissive
-16,comfy-org/krea-2,image_generation,LicenseRef-krea-2-community,B,y,B,Krea 2 Community: commercial only below $1M company revenue
-17,mixedbread-ai/deepset-mxbai-embed-de-large-v1,retrieval,apache-2.0,A,n,A,apache-2.0: permissive
-18,openbmb/voxcpm2,speech,apache-2.0,A,n,A,apache-2.0: permissive
-19,bigscience/bloomz,text,LicenseRef-bigscience-bloom-rail-1.0,B,n,B,"BigScience RAIL 1.0: royalty-free incl. hosting, use restrictions (Att. A)"
-20,qwen/qwen2.5-vl@3b,vision,LicenseRef-qwen-research,D,n,D,Qwen Research License: non-commercial only
-21,openmoss-team/moss-image,image_generation,apache-2.0,A,n,A,apache-2.0: permissive
-22,cross-encoder/ms-marco-tinybert-l2-v2,retrieval,apache-2.0,A,n,A,apache-2.0: permissive
-23,liquidai/lfm2.5-audio,speech,LicenseRef-lfm-open-1.0,B,n,B,LFM Open 1.0
-24,huggingfacetb/smollm2,text,apache-2.0,A,n,A,apache-2.0: permissive
-25,timm/efficientnetv2-rw-s.ra2-in1k,vision,apache-2.0,A,n,A,apache-2.0: permissive
-26,xinsir/controlnet-openpose-sdxl-1.0,image_generation,apache-2.0,A,n,A,apache-2.0: permissive
-27,qwen/qwen3-vl-embedding,retrieval,apache-2.0,A,n,A,apache-2.0: permissive
-28,liquidai/lfm3-audio,speech,LicenseRef-lfm-open-1.0,B,n,B,LFM Open 1.0
-29,ibm-granite/granite-4.1,text,apache-2.0,A,n,A,apache-2.0: permissive
-30,microsoft/florence-2-large,vision,mit,A,n,A,mit: permissive
-31,stabilityai/stable-diffusion-3.5-large,image_generation,LicenseRef-stability-community,B,n,B,"Stability Community: commercial below $1M revenue, registration, attribution"
-32,baai/bge-reranker-large,retrieval,mit,A,n,A,mit: permissive
-33,pyannote/speaker-diarization-community-1,speech,cc-by-4.0,A,n,B,"CC BY 4.0, attribution only"
-34,qwen/qwen3-coder,text,apache-2.0,A,n,A,apache-2.0: permissive
-35,thinkingmachines/inkling-2-mini,vision,apache-2.0,A,n,A,apache-2.0: permissive
-36,tencent-hunyuan/hunyuandit-v1.1-diffusers-distilled,image_generation,LicenseRef-tencent-hunyuan-community,B,n,B,"Hunyuan Community: royalty-free, >100M MAU needs license, AUP"
-37,jinaai/jina-reranker-v2,retrieval,cc-by-nc-4.0,D,n,D,CC BY-NC 4.0
-38,openai/whisper,speech,apache-2.0,A,n,A,apache-2.0: permissive
-39,supersoniclabs/julia-1,text,apache-2.0,A,n,A,apache-2.0: permissive
-40,facebook/detr-resnet-50,vision,apache-2.0,A,n,A,apache-2.0: permissive
-41,black-forest-labs/flux.1-schnell,image_generation,apache-2.0,A,n,A,apache-2.0: permissive
-42,mesolitica/llama2-embedding,retrieval,LicenseRef-unlicensed-card,E,y,E,no license on the card; llama2 derivative would inherit Llama 2 terms
-43,argmaxinc/whisperkit-coreml,speech,mit,A,n,A,mit: permissive
-44,coherelabs/c4ai-command-r7b-12-2024,text,LicenseRef-cohere-labs-cc-by-nc,D,n,D,CC BY-NC
-45,google/gemma-4,vision,apache-2.0,A,n,A,apache-2.0: permissive
-46,cagliostrolab/animagine-xl-3.1,image_generation,LicenseRef-openrail-pp-m,B,n,B,OpenRAIL++-M: commercial with use restrictions
-47,intfloat/e5,retrieval,mit,A,n,A,mit: permissive
-48,openai/whisper-small,speech,apache-2.0,A,n,A,apache-2.0: permissive
-49,deepseek-ai/deepseek-r1-0528-qwen3,text,mit,A,n,A,mit: permissive
-50,mistralai/mistral-small-3.2,vision,apache-2.0,A,n,A,apache-2.0: permissive
+n,family,area,license_id,second_tier,second_asterisk,pipeline_tier,note,author_approved
+1,qwen/qwen-image-2.1,image_generation,LicenseRef-qwen-research-2026,D,n,D,Qwen Research License: non-commercial only (s.2a),2026-12-06
+2,alibaba-nlp/gte-reranker-modernbert,retrieval,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+3,minimaxai/minimax-music3,speech,LicenseRef-minimax-music3-community,B,n,B,"MiniMax-Music3 Community: commercial with display duty, >$20M revenue needs authorization, AUP",2026-12-06
+4,deepseek-ai/deepseek-r1,text,mit,A,n,A,mit: permissive,2026-12-06
+5,timm/resnet34.a1-in1k,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+6,xinsir/controlnet-union-sdxl-1.0,image_generation,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+7,sentence-transformers/labse,retrieval,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+8,mistralai/voxtral-mini,speech,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+9,microsoft/phi-3-mini,text,mit,A,n,A,mit: permissive,2026-12-06
+10,timm/resnet50.a1-in1k,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+11,comfy-org/qwen-image-2.1,image_generation,LicenseRef-qwen-research-2026,D,n,D,Qwen Research License: non-commercial only,2026-12-06
+12,sentence-transformers/all-distilroberta-v1,retrieval,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+13,liquidai/lfm3-omni,speech,LicenseRef-lfm-open-1.0,B,n,B,LFM Open 1.0: commercial below $10M annual revenue,2026-12-06
+14,lgai-exaone/exaone-3.5,text,LicenseRef-exaone-1.1-nc,D,n,D,EXAONE 1.1-NC s.3.1 prohibits commercial use,2026-12-06
+15,pekingu/rtdetr-r50vd,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+16,comfy-org/krea-2,image_generation,LicenseRef-krea-2-community,B,y,B,Krea 2 Community: commercial only below $1M company revenue,2026-12-06
+17,mixedbread-ai/deepset-mxbai-embed-de-large-v1,retrieval,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+18,openbmb/voxcpm2,speech,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+19,bigscience/bloomz,text,LicenseRef-bigscience-bloom-rail-1.0,B,n,B,"BigScience RAIL 1.0: royalty-free incl. hosting, use restrictions (Att. A)",2026-12-06
+20,qwen/qwen2.5-vl@3b,vision,LicenseRef-qwen-research,D,n,D,Qwen Research License: non-commercial only,2026-12-06
+21,openmoss-team/moss-image,image_generation,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+22,cross-encoder/ms-marco-tinybert-l2-v2,retrieval,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+23,liquidai/lfm2.5-audio,speech,LicenseRef-lfm-open-1.0,B,n,B,LFM Open 1.0,2026-12-06
+24,huggingfacetb/smollm2,text,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+25,timm/efficientnetv2-rw-s.ra2-in1k,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+26,xinsir/controlnet-openpose-sdxl-1.0,image_generation,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+27,qwen/qwen3-vl-embedding,retrieval,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+28,liquidai/lfm3-audio,speech,LicenseRef-lfm-open-1.0,B,n,B,LFM Open 1.0,2026-12-06
+29,ibm-granite/granite-4.1,text,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+30,microsoft/florence-2-large,vision,mit,A,n,A,mit: permissive,2026-12-06
+31,stabilityai/stable-diffusion-3.5-large,image_generation,LicenseRef-stability-community,B,n,B,"Stability Community: commercial below $1M revenue, registration, attribution",2026-12-06
+32,baai/bge-reranker-large,retrieval,mit,A,n,A,mit: permissive,2026-12-06
+33,pyannote/speaker-diarization-community-1,speech,cc-by-4.0,A,n,B,"CC BY 4.0, attribution only",2026-12-06
+34,qwen/qwen3-coder,text,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+35,thinkingmachines/inkling-2-mini,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+36,tencent-hunyuan/hunyuandit-v1.1-diffusers-distilled,image_generation,LicenseRef-tencent-hunyuan-community,B,n,B,"Hunyuan Community: royalty-free, >100M MAU needs license, AUP",2026-12-06
+37,jinaai/jina-reranker-v2,retrieval,cc-by-nc-4.0,D,n,D,CC BY-NC 4.0,2026-12-06
+38,openai/whisper,speech,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+39,supersoniclabs/julia-1,text,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+40,facebook/detr-resnet-50,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+41,black-forest-labs/flux.1-schnell,image_generation,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+42,mesolitica/llama2-embedding,retrieval,LicenseRef-unlicensed-card,E,y,E,no license on the card; llama2 derivative would inherit Llama 2 terms,2026-12-06
+43,argmaxinc/whisperkit-coreml,speech,mit,A,n,A,mit: permissive,2026-12-06
+44,coherelabs/c4ai-command-r7b-12-2024,text,LicenseRef-cohere-labs-cc-by-nc,D,n,D,CC BY-NC,2026-12-06
+45,google/gemma-4,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+46,cagliostrolab/animagine-xl-3.1,image_generation,LicenseRef-openrail-pp-m,B,n,B,OpenRAIL++-M: commercial with use restrictions,2026-12-06
+47,intfloat/e5,retrieval,mit,A,n,A,mit: permissive,2026-12-06
+48,openai/whisper-small,speech,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
+49,deepseek-ai/deepseek-r1-0528-qwen3,text,mit,A,n,A,mit: permissive,2026-12-06
+50,mistralai/mistral-small-3.2,vision,apache-2.0,A,n,A,apache-2.0: permissive,2026-12-06
