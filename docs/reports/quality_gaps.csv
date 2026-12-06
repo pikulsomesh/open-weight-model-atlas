@@ -24,7 +24,6 @@ text.summarization,d0rj/rut5-base-summ,downloads,8,0.223,0,"retention/ (arc_chal
 text.summarization,facebook/bart-large-cnn,downloads,9,0.406,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,facebook/bart-large-xsum,downloads,10,0.813,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 speech.asr,pyannote/speaker-diarization-community-1,downloads,4,0.016,0,quality/ LibriSpeech WER
-speech.asr,jonatasgrosman/wav2vec2-large-xlsr-53-portuguese,downloads,7,0.631,0,quality/ LibriSpeech WER
 speech.tts,k2-fsa/OmniVoice,downloads,3,0.613,0,quality/ TTS WER + UTMOS
 speech.s2s,nvidia/bigvgan_v2_22khz_80band_256x,downloads,1,1.895,0,none yet
 speech.s2s,nvidia/bigvgan_v2_44khz_128band_512x,downloads,2,2.015,0,none yet
@@ -133,11 +132,8 @@ retrieval.embeddings,codefuse-ai/F2LLM-4B,score,7,4.022,1,bench embed nDCG@10
 retrieval.embeddings,codefuse-ai/F2LLM-v2-8B,score,8,7.568,1,bench embed nDCG@10
 retrieval.embeddings,codefuse-ai/F2LLM-v2-4B,score,9,4.022,1,bench embed nDCG@10
 retrieval.embeddings,codefuse-ai/F2LLM-1.7B,score,10,1.721,1,bench embed nDCG@10
-retrieval.reranking,hindsight-ai/hs-rerank-1,downloads,3,0.114,0,quality/ rerank nDCG@10
 retrieval.reranking,Qwen/Qwen3-Reranker-4B,downloads,4,4.022,0,quality/ rerank nDCG@10
-retrieval.reranking,Alibaba-NLP/gte-reranker-modernbert-base,downloads,6,0.15,0,quality/ rerank nDCG@10
 retrieval.reranking,Qwen/Qwen3-Reranker-0.6B,downloads,7,0.596,0,quality/ rerank nDCG@10
-retrieval.reranking,Alibaba-NLP/gte-multilingual-reranker-base,downloads,9,0.306,0,quality/ rerank nDCG@10
 retrieval.reranking,jinaai/jina-reranker-v3,downloads,10,0.597,0,quality/ rerank nDCG@10
 audio.music_gen,facebook/musicgen-small,downloads,1,0.591,0,none yet
 audio.music_gen,stabilityai/stable-audio-3-medium,downloads,2,2.305,0,none yet

@@ -141,6 +141,8 @@ rerank:
   - {id: jina-reranker-v2-base-multilingual, model_id: jinaai/jina-reranker-v2-base-multilingual, handler: crossencoder, pip: ['transformers<4.48', 'sentence-transformers<4'], record_id: 'jinaai/jina-reranker-v2-base-multilingual::bf16', int8_record_id: 'jinaai/jina-reranker-v2-base-multilingual::torch-int8-dynamic'}
   - {id: bge-reranker-v2-m3-ko, model_id: dragonkue/bge-reranker-v2-m3-ko, handler: crossencoder, record_id: 'dragonkue/bge-reranker-v2-m3-ko::f32', int8_record_id: 'dragonkue/bge-reranker-v2-m3-ko::torch-int8-dynamic'}
   - {id: mxbai-rerank-xsmall-v1, model_id: mixedbread-ai/mxbai-rerank-xsmall-v1, handler: crossencoder, record_id: 'mixedbread-ai/mxbai-rerank-xsmall-v1::f16', int8_record_id: 'mixedbread-ai/mxbai-rerank-xsmall-v1::torch-int8-dynamic'}
+  # Qwen3-Reranker-0.6B FP32 scores ~1 query/min on 4 vCPU (623 queries = ~10 h), the 4B and the
+  # Gemma reranker are slower still: all over the 6 h job limit until rerank gets query shards.
   - {id: qwen3-reranker-0-6b, model_id: Qwen/Qwen3-Reranker-0.6B, handler: qwen3_reranker, record_id: 'Qwen/Qwen3-Reranker-0.6B::bf16', int8_record_id: 'Qwen/Qwen3-Reranker-0.6B::torch-int8-dynamic'}
   - {id: mxbai-rerank-large-v2, model_id: mixedbread-ai/mxbai-rerank-large-v2, handler: mxbai_v2, record_id: 'mixedbread-ai/mxbai-rerank-large-v2::f16'}
   - {id: jina-reranker-v3, model_id: jinaai/jina-reranker-v3, handler: jina_listwise, record_id: 'jinaai/jina-reranker-v3::bf16'}

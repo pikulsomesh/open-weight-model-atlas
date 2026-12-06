@@ -128,7 +128,15 @@ def main() -> int:
 
     repos = m["repo"] if isinstance(m["repo"], list) else [m["repo"]]
     have_unquantized = False
-    for q in quants:
+    # Breadth ladders measure one or two common quants; a repo that ships neither (e.g. only Q8_0 for a
+    # 7B, or only Q4_K_S) used to get no row at all. Fall back to the first other quant it has.
+    fallback = [q for q in ("Q4_K_S", "IQ4_XS", "Q5_K_M", "Q4_0", "Q8_0", "Q6_K", "Q5_0") if q not in quants]
+    last_planned, found_any, in_fallback = quants[-1] if quants else None, False, False
+    quants = list(quants)
+    i = -1
+    while i + 1 < len(quants):
+        i += 1
+        q = quants[i]
         if q == "F16" and have_unquantized:
             continue  # BF16 already measured; one unquantized reference is enough
         fname = size = repo = None
@@ -139,7 +147,14 @@ def main() -> int:
         row = base | {"quant": q, "variant_repo": repo, "variant_file": fname or "", "file_size_bytes": size or ""}
         if not fname:
             print(f"skip {q}: not in {repos}")
+            if q == last_planned and not found_any and not in_fallback and args.ladder in ("breadth", "breadth9"):
+                in_fallback = True
+                quants += fallback
+                print(f"breadth fallback: trying {fallback}")
             continue
+        found_any = True
+        if in_fallback:
+            del quants[i + 1:]  # one fallback quant is enough for the breadth pass
         if args.max_file_gb and size and size / 1e9 > args.max_file_gb:
             sink.write(row | {"test": "all", "status": "skipped",
                               "notes": f"file {size/1e9:.1f} GB > {args.max_file_gb} GB limit on this machine"})
