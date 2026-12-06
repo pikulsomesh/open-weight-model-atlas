@@ -90,7 +90,7 @@ areas:
         primary_metrics:
           - {id: livecodebench, name: LiveCodeBench pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.34}
           - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
-          - {id: bigcodebench_complete, name: BigCodeBench (Complete, full set) pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
+          - {id: bigcodebench_complete, name: "BigCodeBench (Complete, full set) pass@1", kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
         min_coverage: 0.33   # three metrics; one is enough, as one of two is elsewhere
         sources:
           - {name: LiveCodeBench leaderboard, url: "https://livecodebench.github.io/leaderboard.html", status: UNVERIFIED}
@@ -309,7 +309,8 @@ areas:
         inclusion_rule: Models tagged image-to-image that document instruction-based editing.
         hf_pipeline_tags: [image-to-image]
         primary_metrics:
-          - {id: edit_arena, name: Image-edit arena score, kind: arena_elo, higher_is_better: true, weight: 1.0}
+          - {id: edit_arena, name: Image-edit arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
+          - {id: magicbrush_dino, name: DINO similarity to the MagicBrush target (32 dev edits; MEASURED), kind: similarity, higher_is_better: true, weight: 0.5}
         sources:
           - {name: LMArena image edit (link out), url: "https://lmarena.ai/leaderboard", status: UNVERIFIED}
         benchmark_gap: true
@@ -414,7 +415,8 @@ areas:
         inclusion_rule: Models tagged text-to-audio that generate music.
         hf_pipeline_tags: [text-to-audio]
         primary_metrics:
-          - {id: fad, name: Frechet Audio Distance on a fixed set, kind: distance, higher_is_better: false, weight: 1.0}
+          - {id: fad, name: Frechet Audio Distance on a fixed set, kind: distance, higher_is_better: false, weight: 0.5}
+          - {id: clap_musiccaps, name: "CLAP score (laion larger_clap_music) on 32 MusicCaps captions, 10 s clips (MEASURED)", kind: composite, higher_is_better: true, weight: 0.5}
         sources: []
         benchmark_gap: true
         notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.
@@ -426,7 +428,7 @@ areas:
         inclusion_rule: Models tagged audio-text-to-text or audio-classification.
         hf_pipeline_tags: [audio-text-to-text, audio-classification]
         primary_metrics:
-          - {id: mmau, name: MMAU v1.5 test accuracy (average of sound, music, speech), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
+          - {id: mmau, name: "MMAU v1.5 test accuracy (average of sound, music, speech)", kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
         sources:
           - {name: MMAU leaderboard (v1.5), url: "https://sakshi113.github.io/mmau_homepage/#leaderboard-v15-parsed", status: VERIFIED}
         benchmark_gap: false

@@ -22,6 +22,8 @@ prefetch_one() {
 case "$TASK" in
   tts) EXTRA_REPOS="openai/whisper-large-v3-turbo ${PREFETCH:-}" ;;
   clone) EXTRA_REPOS="openai/whisper-large-v3-turbo microsoft/wavlm-base-plus-sv ${PREFETCH:-}" ;;
+  music) EXTRA_REPOS="laion/larger_clap_music ${PREFETCH:-}" ;;
+  edit)  EXTRA_REPOS="facebook/dino-vits16 ${PREFETCH:-}" ;;
   t2i) EXTRA_REPOS="openai/clip-vit-large-patch14 ${PREFETCH:-}" ;;
   *)   EXTRA_REPOS="${PREFETCH:-}" ;;
 esac
@@ -44,6 +46,10 @@ case "$TASK" in
             --item-shard "${ITEM_SHARD:-}" ;;
   clone)  python -m quality.run_tts --mode clone --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --item-shard "${ITEM_SHARD:-}" ;;
+  music)  python -m quality.run_music --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
+            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" ;;
+  edit)   python -m quality.run_edit --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
+            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-images "$OUT/images_${SLUG}" ;;
   seg)    python -m quality.run_seg --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" $( [ "$TASK" = rerank ] && echo --opts "$OPTS" ) ;;
   t2i)    python -m quality.run_t2i --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \

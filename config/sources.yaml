@@ -472,6 +472,8 @@ sources:
       clipscore_parti: "partiprompts;n=32;seed=0;clipscore_vitl14"
       clone_wer: "librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
       speaker_sim: "librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k"
+      clap_musiccaps: "musiccaps_eval_captions;n=32;seed=0;10s;clap_larger_music"
+      magicbrush_dino: "magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target"
     notes: >
       Long-format CSVs written by the evaluation workflows (one row per model x metric):
       source_model and match_hint = HF repo id, settings = exact protocol string,

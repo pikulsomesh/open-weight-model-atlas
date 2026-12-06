@@ -83,6 +83,21 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Canonical:** `librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm` and `librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k`
 - **Caveat:** published cloning papers use WavLM-large SV embeddings, so absolute SIM values are not comparable with theirs; the reference is the best measured edge model.
 
+### 3.7 Text-to-music: `clap_musiccaps` (higher is better)
+
+- **Prompts:** 32 MusicCaps captions (CC BY-SA 4.0, AudioSet eval split, 8-60 words, seed 0), one 10 s clip each with a fixed seed.
+- **Generation:** MusicGen via `transformers` (sampling, top-k 250, guidance 3.0); Stable Audio Open via `diffusers` with the model card's steps and guidance (recorded in settings). CPU fp32.
+- **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/larger_clap_music` at 48 kHz, mean over captions; a failed clip scores 0.
+- **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_larger_music`
+- **Caveat:** CLAP measures caption match, not audio quality. FAD needs a reference audio set (MusicCaps audio lives on YouTube), so FAD stays a PUBLISHED-only metric.
+
+### 3.8 Image editing: `magicbrush_dino` (higher is better)
+
+- **Items:** 32 first-turn edits from the MagicBrush dev split (CC BY 4.0, seed 0): source photo, instruction, human-made target.
+- **Generation:** 512 px, fixed seed per item. InstructPix2Pix: Euler-ancestral, 20 steps, guidance 7.5, image guidance 1.5. Other editors: the model card's steps and guidance, recorded in settings.
+- **Metric:** cosine similarity of DINO ViT-S/16 CLS embeddings of the edited image and the target (the MagicBrush "DINO" metric), mean over items; a failed edit scores 0. The "copy the source" baseline is an anchor: an editor that does not beat it did not make the change.
+- **Canonical:** `magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target`
+
 ## 4. Output format
 
 `quality/merge.py` writes the pipeline's long benchmark format (`pipeline/ingest_benchmarks.py` `COLS`) to `data/measured/quality/<task>_<date>_run<id>.csv`, where data-build ingests it as the `atlas_measured` source:
@@ -119,3 +134,4 @@ TASK=asr MODEL_ID=openai/whisper-tiny HANDLER=hf_whisper bash quality/run_job.sh
 - 0.1.0 (2026-11-30): first draft. Five sub-areas, seven metrics, INT8-dynamic variants.
 - 0.1.1 (2026-12-01): scope to 9B (fits 4 vCPU / 16 GB); catalog auto-expansion; several models per job for cheap tasks; T2I 15 steps and a 768 px cap after the smoke run measured ~4 min per 512 px image.
 - 2026-12-06: §3.6 voice cloning (task `clone`, `run_tts.py --mode clone`).
+- 2026-12-06: §3.7 text-to-music CLAP score (task `music`) and §3.8 image editing DINO similarity (task `edit`).

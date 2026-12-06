@@ -11,12 +11,12 @@ version: 0.1.0
 
 defaults:
   runs_on: ubuntu-24.04          # 4 vCPU / 16 GB / 14 GB SSD, x64
-  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, clone: 1, t2i: 1, sam: 1, sam2: 1, samhq: 1}   # models per job (same environment only)
+  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, clone: 1, music: 1, edit: 1, t2i: 1, sam: 1, sam2: 1, samhq: 1}   # models per job (same environment only)
   max_timeout: 350
   # catalog auto-expansion per task (top by downloads); T2I is ~2-3 runner-hours per model on CPU
-  auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, clone: 0, t2i: 8}
+  auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, clone: 0, music: 0, edit: 0, t2i: 8}
   max_parallel: 6                # per run, of the account's 20 concurrent jobs; leaves room for bench-cpu
-  timeout_minutes: {asr: 240, rerank: 240, tts: 300, clone: 300, seg: 180, t2i: 345}
+  timeout_minutes: {asr: 240, rerank: 240, tts: 300, clone: 300, music: 300, edit: 300, seg: 180, t2i: 345}
 
 # pip packages per handler, on top of quality/requirements/base.txt (CPU torch wheels).
 handlers:
@@ -58,12 +58,18 @@ handlers:
   sam2: {pip: [transformers]}
   sam3_tracker: {pip: [transformers]}
   diffusers: {pip: [diffusers, transformers, accelerate]}
+  musicgen: {pip: [transformers, accelerate]}
+  stable_audio: {pip: [diffusers, transformers, accelerate, torchsde, einops]}
+  ip2p: {pip: [diffusers, transformers, accelerate]}
+  copy_source: {pip: []}
 
 # extra pip packages every job of a task needs
 task_pip:
   asr: [whisper-normalizer]
   tts: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
   clone: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
+  music: [transformers, librosa]
+  edit: [transformers]
   rerank: []
   seg: [pycocotools]
   t2i: []
@@ -201,6 +207,20 @@ clone:
   - {id: voxcpm2, model_id: openbmb/VoxCPM2, handler: voxcpm, record_id: 'openbmb/VoxCPM2::bf16'}
   - {id: voxcpm1-5, model_id: openbmb/VoxCPM1.5, handler: voxcpm, record_id: ''}
   - {id: chatterbox, model_id: ResembleAI/chatterbox, handler: chatterbox, record_id: ''}
+
+# Text-to-music (audio.music_gen): CLAP score on 32 MusicCaps captions, 10 s clips.
+music:
+  - {id: musicgen-small, model_id: facebook/musicgen-small, handler: musicgen, record_id: ''}
+  - {id: musicgen-stereo-small, model_id: facebook/musicgen-stereo-small, handler: musicgen, record_id: ''}
+  - {id: musicgen-melody, model_id: facebook/musicgen-melody, handler: musicgen, record_id: ''}
+  - {id: musicgen-medium, model_id: facebook/musicgen-medium, handler: musicgen, record_id: ''}
+  - {id: stable-audio-open-small, model_id: stabilityai/stable-audio-open-small, handler: stable_audio, record_id: '', opts: {"steps": 8, "guidance": 1.0}}
+  - {id: stable-audio-open-1-0, model_id: stabilityai/stable-audio-open-1.0, handler: stable_audio, record_id: '', opts: {"steps": 100, "guidance": 7.0}}
+
+# Instruction-based image editing (imagegen.editing): DINO similarity to the MagicBrush target.
+edit:
+  - {id: instruct-pix2pix, model_id: timbrooks/instruct-pix2pix, handler: ip2p, record_id: ''}
+  - {id: flux-2-klein-4b, model_id: black-forest-labs/FLUX.2-klein-4B, handler: diffusers, record_id: '', opts: {"steps": 4, "guidance": 1.0, "dtype": "bf16"}}
 
 seg:
   - {id: segformer-b0-finetuned-ade-512-512, model_id: nvidia/segformer-b0-finetuned-ade-512-512, handler: semantic, record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::f32', int8_record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::torch-int8-dynamic'}
