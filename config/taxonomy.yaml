@@ -88,10 +88,8 @@ areas:
         inclusion_rule: Text-generation models (general or code-specialized) with results on a primary metric.
         hf_pipeline_tags: [text-generation]
         primary_metrics:
-          - {id: livecodebench, name: LiveCodeBench pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.34}
-          - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
-          - {id: bigcodebench_complete, name: "BigCodeBench (Complete, full set) pass@1", kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.33}
-        min_coverage: 0.33   # three metrics; one is enough, as one of two is elsewhere
+          - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+          - {id: bigcodebench_complete, name: "BigCodeBench (Complete, full set) pass@1", kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
         sources:
           - {name: LiveCodeBench leaderboard, url: "https://livecodebench.github.io/leaderboard.html", status: UNVERIFIED}
           - {name: SWE-bench leaderboard, url: "https://www.swebench.com/", status: UNVERIFIED}
@@ -99,9 +97,10 @@ areas:
         benchmark_gap: false
         notes: >
           SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.
-          v0.4.1 (2026-12-06) - BigCodeBench added: the public LiveCodeBench file keeps only 28 recent
-          large models and SWE-bench Verified has no edge-sized entries, so no edge model had a coding
-          score; BigCodeBench's results set links ~200 open models (0.5B and up) to their HF repos.
+          v0.4.1 (2026-12-06) - BigCodeBench replaces LiveCodeBench as the function-level metric: the public
+          LiveCodeBench file keeps only 28 recent large models and SWE-bench Verified has no edge-sized
+          entries, so no edge model had a coding score; BigCodeBench's results set links ~200 open models
+          (0.5B and up) to their HF repos. LiveCodeBench rows stay as PUBLISHED context (not normalized).
 
       - id: text.summarization
         name: Summarization
@@ -182,10 +181,15 @@ areas:
         definition: End-to-end models that take speech in and return speech out (spoken assistants, speech translation).
         inclusion_rule: Models whose model card documents speech input and speech output in one model.
         hf_pipeline_tags: [audio-to-audio, any-to-any]
-        primary_metrics: []
-        sources: []
-        benchmark_gap: true
-        notes: No credible maintained open benchmark identified (UNVERIFIED). Listed, unscored in v1.
+        primary_metrics:
+          - {id: voicebench, name: VoiceBench overall score (spoken instructions in), kind: composite, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: VoiceBench leaderboard, url: "https://matthewcym.github.io/VoiceBench/", status: VERIFIED}
+        benchmark_gap: false
+        notes: >
+          Owner decision 2026-12-06 - scored by the VoiceBench overall score (spoken questions and instructions
+          as input; content of the answer scored, not the speech it is returned in). Audio codecs, vocoders and
+          speech enhancers that the audio-to-audio tag brings in stay listed, unscored.
 
       - id: speech.voice_cloning
         name: Voice cloning (zero-shot TTS)
@@ -369,10 +373,15 @@ areas:
         definition: Single models covering several input and output modalities.
         inclusion_rule: Models tagged any-to-any, or whose card documents at least two non-text output or input modalities.
         hf_pipeline_tags: [any-to-any]
-        primary_metrics: []
-        sources: []
-        benchmark_gap: true
-        notes: Proposal - no score of its own. A generalist gets one record per sub-area it is evaluated in (via secondary_sub_areas), plus a "generalist" tag.
+        primary_metrics:
+          - {id: omnibench, name: OmniBench accuracy (raw image + raw audio input), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
+        sources:
+          - {name: OmniBench leaderboard, url: "https://m-a-p.ai/OmniBench/#leaderboard", status: VERIFIED}
+        benchmark_gap: false
+        notes: >
+          Owner decision 2026-12-06 - scored by OmniBench accuracy with image and audio given together. Unified
+          image understanding + generation models without audio (Janus, Show-o) are listed, unscored here;
+          a generalist also keeps its scores in every other sub-area it is benchmarked in.
 
   - id: retrieval
     name: Retrieval

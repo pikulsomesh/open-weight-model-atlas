@@ -428,6 +428,60 @@ sources:
     matching: hf_id
     verified_on: 2026-12-06
 
+  - id: voicebench
+    name: VoiceBench leaderboard
+    url: https://matthewcym.github.io/VoiceBench/
+    data_url: https://raw.githubusercontent.com/MatthewCYM/VoiceBench/main/docs/index.html
+    access: github_raw
+    adapter: voicebench
+    refresh: irregular
+    feeds:
+      - {metric: voicebench, sub_areas: [speech.s2s]}
+    canonical_settings:
+      voicebench: "VoiceBench leaderboard, overall score (mean of subsets, GPT-scored subsets scaled to 0-100)"
+    aliases:
+      MiniCPM-o: openbmb/MiniCPM-o-2_6
+      Phi-4-multimodal: microsoft/Phi-4-multimodal-instruct
+      Kimi-Audio: moonshotai/Kimi-Audio-7B-Instruct
+      Qwen2-Audio: Qwen/Qwen2-Audio-7B-Instruct
+      Ultravox-v0.5-LLaMA-3.2-1B: fixie-ai/ultravox-v0_5-llama-3_2-1b
+      VITA-1.5: VITA-MLLM/VITA-1.5
+      Qwen3-Omni-30B-A3B-Instruct: Qwen/Qwen3-Omni-30B-A3B-Instruct
+      Qwen3-Omni-30B-A3B-Thinking: Qwen/Qwen3-Omni-30B-A3B-Thinking
+    notes: >
+      Cascaded (ASR + LLM) and closed rows are read but match no repo. Ultravox 8B/70B rows are not
+      aliased: their catalog parameter counts are the adapter only, so they would be misplaced as edge.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: omnibench
+    name: OmniBench leaderboard
+    url: https://m-a-p.ai/OmniBench/#leaderboard
+    data_url: https://raw.githubusercontent.com/multimodal-art-projection/OmniBench/gh-pages/leaderboard_data.json
+    access: github_raw
+    adapter: omnibench
+    refresh: irregular
+    feeds:
+      - {metric: omnibench, sub_areas: [multimodal.generalist]}
+    canonical_settings:
+      omnibench: "OmniBench leaderboard, overall accuracy, image + audio input"
+    aliases:
+      "MiniCPM-o 2.6 (7B)": openbmb/MiniCPM-o-2_6
+      "Qwen2.5-Omni (7B)": Qwen/Qwen2.5-Omni-7B
+      "VITA-1.5 (7B)": VITA-MLLM/VITA-1.5
+    notes: >
+      The page marks each row's score source (OmniBench run, third-party, self-reported); it is kept in settings.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
   - id: bigcodebench
     name: BigCodeBench leaderboard results
     url: https://bigcode-bench.github.io/

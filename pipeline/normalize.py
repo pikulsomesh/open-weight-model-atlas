@@ -277,11 +277,8 @@ def main() -> int:
                 w_av_c += w
         cov = w_av / total_w if total_w else 0.0
         cov_c = w_av_c / total_w if total_w else 0.0
-        # a sub-area with three equal-weight metrics sets min_coverage 0.33 so that one
-        # metric is enough, like one of two elsewhere (taxonomy.yaml)
-        min_cov = float(sa.get("min_coverage", MIN_COVERAGE))
-        val = round(sum_s / w_av, 2) if w_av and cov >= min_cov - 1e-9 else None
-        val_c = round(sum_c / w_av_c, 2) if w_av_c and cov_c >= min_cov - 1e-9 else None
+        val = round(sum_s / w_av, 2) if w_av and cov >= MIN_COVERAGE - 1e-9 else None
+        val_c = round(sum_c / w_av_c, 2) if w_av_c and cov_c >= MIN_COVERAGE - 1e-9 else None
         return {"value": val, "value_commercial": val_c, "evidence_level": weakest(levels),
                 "coverage": round(cov, 3), "method": METHOD + ("+retention" if retained else ""),
                 "components": comp, "_retention": retained}
