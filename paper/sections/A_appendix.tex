@@ -146,7 +146,7 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 \begin{figure}[!htb]
 \centering
 \genfig[0.92\textwidth]{fig_reach_measured}
-\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores of variants that fit. \textbf{A}~Against the overall open frontier. \textbf{B}~A/B-licensed models against the best A/B model. Hatched: no scored model has a file that fits that tier. Fit uses usable memory, not nominal memory: 4\,GB of an 8\,GB CPU laptop, 7\,GB of an 8\,GB single-board computer, two thirds of a Mac's unified memory, half of a phone's RAM, and phones run only GGUF or ONNX files (\texttt{config/pipeline.yaml}). This is why the phone tier is hatched for most sub-areas, why the 8\,GB CPU tier is hatched where the 8\,GB board is not, and why a 16\,GB Mac reaches less than a 16\,GB CPU machine; the usable shares are assumptions, \REMAIN{not yet verified on devices}. Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{estimated} quantized scores; it is not used for any number in this paper.}
+\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores; as in Table~\ref{tab:frontier} (upper bound), a model reaches a tier if any of its published files of at least 3.5 bits fits it and is scored by its original's score. \textbf{A}~Against the overall open frontier. \textbf{B}~A/B-licensed models against the best A/B model. Hatched: no scored model has a file that fits that tier. Fit uses usable memory, not nominal memory: 4\,GB of an 8\,GB CPU laptop, 7\,GB of an 8\,GB single-board computer, two thirds of a Mac's unified memory, half of a phone's RAM, and phones run only GGUF or ONNX files (\texttt{config/pipeline.yaml}). This is why the phone tier is hatched for most sub-areas, why the 8\,GB CPU tier is hatched where the 8\,GB board is not, and why a 16\,GB Mac reaches less than a 16\,GB CPU machine; the usable shares are assumptions, \REMAIN{not yet verified on devices}. Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{estimated} quantized scores; it is not used for any number in this paper.}
 \label{fig:reach}
 \end{figure}
 
@@ -154,6 +154,7 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 
 
 \FloatBarrier
+\needspace{0.45\textheight}
 \section{Sensitivity analyses}
 \label{app:sensitivity}
 \begin{center}

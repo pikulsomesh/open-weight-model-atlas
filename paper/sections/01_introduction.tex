@@ -12,7 +12,7 @@ The question has three parts that are usually answered separately: quality relat
 
 \begin{table}[t]
 \centering
-\caption{What existing resources cover, as stated on their own pages (read 2026-11-30). \checkmark\ yes, $\circ$ partly, -- no. For this work, modalities counts areas with a scored model out of areas defined, edge hardware counts compute tiers, and quantization loss is measured for \AV{retention.nmodels} models (text GGUF ladders, int8 elsewhere) and speed on three runner types, hence partly. Appendix Table~\ref{tab:prior} adds research studies.}
+\caption{What existing resources cover, as stated on their own pages (read 2026-11-30). \checkmark\ yes, $\circ$ partly, -- no. For this work, modalities counts areas with a scored model out of areas defined, edge hardware counts compute tiers, and quantization loss is measured for \AV{retention.nmodels} models (text GGUF ladders, int8 elsewhere) and speed on three runner types, hence partly. LLM-Perf: PyTorch on GPUs and a 32-vCPU server; LocalScore: crowd-sourced speed of a few fixed text models \citep{llmperf,localscore}. Appendix Table~\ref{tab:prior} adds research studies.}
 \label{tab:gap}
 \scriptsize
 \setlength{\tabcolsep}{1.3pt}
@@ -30,6 +30,8 @@ MTEB & embed. & -- & -- & -- & -- & \checkmark \\
 Open ASR Leaderboard & ASR & -- & -- & -- & 1 GPU & \checkmark \\
 Intel low-bit & text & -- & -- & \checkmark & -- & ? \\
 open-weight-models & text, VLM & $\circ$ & $\circ$ & -- & -- & manual \\
+LLM-Perf & text & -- & $\circ$ & -- & $\circ$ & ? \\
+LocalScore & text & -- & \checkmark & -- & \checkmark & crowd \\
 \midrule
 \textbf{This work} & \textbf{\AV{areas.scored}/\AV{areas.v1}} & \textbf{A--E} & \textbf{\AV{tiers.count}} & \textbf{$\circ$} & \textbf{$\circ$} & \textbf{monthly} \\
 \bottomrule

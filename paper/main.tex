@@ -4,6 +4,7 @@
 
 \documentclass{article}
 
+\usepackage[T1]{fontenc} % real underscore glyphs in model ids (text layer)
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -19,6 +20,7 @@
 \usepackage{tabularx}
 \usepackage{placeins} % \FloatBarrier in the appendix only
 \usepackage{capt-of}  % \captionof for one non-floating appendix table; does not change caption style
+\usepackage{needspace} % keeps the appendix K heading with its table
 \usepackage{longtable}
 \newcommand{\atlasbst}{icml2027}
 

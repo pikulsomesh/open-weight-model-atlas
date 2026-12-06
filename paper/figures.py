@@ -258,6 +258,16 @@ def reach_data(atlas, subs, tier_ids, nums, mode="all"):
     cells, recs = atlas.get("cells", []), atlas["records"]
     tier_of = {r["id"]: r["license_tier"] for r in recs}
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
+    # same fit rule as Table 3: a model reaches a tier if any of its published files fits it; it is scored by
+    # its original's score (what the fitting file keeps is the retention question of Sec. 5.3)
+    orig = originals(recs)
+    model_tiers = {}
+    for r in recs:
+        if (bits_of(r) or 16) < MIN_FIT_BITS:
+            continue
+        for t, f in (r.get("compute_fit") or {}).items():
+            if f in FEASIBLE:
+                model_tiers.setdefault(r["model_id"], set()).add(t)
     grids = {}
     for frontier in ("overall", "commercial"):
         g = {}
@@ -273,9 +283,9 @@ def reach_data(atlas, subs, tier_ids, nums, mode="all"):
                         elif tier_of.get(c.get("best_variant_id")) in ("A", "B"):
                             vals.append(c.get("norm_score_commercial"))
                 else:
-                    for r in recs:
+                    for r in orig:
                         ns = (r.get("norm_score") or {}).get(s["id"]) or {}
-                        if (r.get("compute_fit") or {}).get(t) not in FEASIBLE:
+                        if t not in model_tiers.get(r["model_id"], ()):
                             continue
                         if ns.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
                             continue
@@ -376,8 +386,13 @@ def edge_data(atlas, subs, nums):
 def fitting_models(records):
     """model_ids with at least one published file (original or quantized variant) that fits an edge tier.
     A model's quality score is that of its original; what the fitting file keeps is measured in Sec. 5.3."""
-    return {r["model_id"] for r in records
-            if any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS)}
+    return {r["model_id"] for r in records if (bits_of(r) or 16) >= MIN_FIT_BITS
+            and any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS)}
+
+
+# Files below the measured ~4-bit band (Sec. 5.3: text keeps ~99% at 3.5-5 bits, ~9% at 2 bits) do not count
+# toward fit, so the upper bound never credits a model with its original score through a 2-3-bit file.
+MIN_FIT_BITS = 3.5
 
 
 def model_params(r):
@@ -410,6 +425,9 @@ def frontier_table(atlas, subs, rows, nums):
     Range = the best edge model's raw score rescaled between the lowest- and highest-scored model on the metric."""
     fits = fitting_models(atlas["records"])
     recs = originals(atlas["records"])
+    # lower bound: only models whose original (unquantized) file fits an edge tier
+    fits_orig = {r["model_id"] for r in recs
+                 if any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS)}
     out, cls_n = [], Counter()
     for s in subs:
         if s["scope"] != "v1" or s.get("proxy_of") or s["id"] == "text.small_edge":
@@ -425,13 +443,16 @@ def frontier_table(atlas, subs, rows, nums):
                 if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
                     continue
                 pts.append((v["value"], model_params(r), r["model_id"] in fits, r["model_id"].split("/")[-1],
-                            v["evidence_level"]))
+                            v["evidence_level"], r["model_id"] in fits_orig))
             if not pts:
                 continue
             key = (lambda x: x[0]) if hib else (lambda x: -x[0])
             top = max(pts, key=lambda x: (key(x), -(x[1] or 1e15)))   # ties go to the smaller model
             edge = [x for x in pts if x[1] and x[1] <= EDGE_MAX_PARAMS and x[2]]
             nbig = sum(1 for x in pts if x[1] and x[1] > EDGE_MAX_PARAMS)
+            edge_lo = [x for x in edge if x[5]]
+            ratio_lo = (per_metric_score(max(edge_lo, key=key)[0], top[0], m.get("kind"), hib)
+                        if edge_lo else None)
             if not edge:
                 cls, ratio, rn, be = "no-edge", None, None, None
             else:
@@ -443,7 +464,7 @@ def frontier_table(atlas, subs, rows, nums):
                 cls = ("large" if top[1] and top[1] > EDGE_MAX_PARAMS and ratio < 99.95 else "edge-wins") \
                     if nbig and not harness_only else "by-design"
             cls_n[cls] += 1
-            out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls))
+            out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls, ratio_lo))
     for c in ("large", "edge-wins", "by-design", "no-edge"):
         k = c.replace("-", "")
         sel = [o for o in out if o[8] == c]
@@ -461,12 +482,21 @@ def frontier_table(atlas, subs, rows, nums):
         nums.set("frontier.large.rn.median", statistics.median(o[7] for o in lg))
         nums.set("frontier.large.rn.min", min(o[7] for o in lg))
         nums.set("frontier.large.rn.max", max(o[7] for o in lg))
+        lo = [o[9] if o[9] is not None else 0.0 for o in lg]   # no original-precision fit counts as 0
+        nums.set("frontier.large.lo.median", statistics.median(lo))
+        nums.set("frontier.large.lo.min", min(lo))
+        nums.set("frontier.large.lo.max", max(lo))
+        nums.set("frontier.large.lo.nnone", sum(1 for o in lg if o[9] is None))
+    eg = [o for o in out if o[8] == "edge-wins"]
+    nums.set("frontier.edgewins.lo.n100", sum(1 for o in eg if o[9] is not None and o[9] >= 99.95))
     nums.set("frontier.metrics.n", len(out))
     nums.set("frontier.subareas.n", len({o[0]["id"] for o in out}))
     nums.set("frontier.subareas.edge.n", len({o[0]["id"] for o in out if o[6] is not None}))
     for o in out:
         k = (o[0]["id"] + "." + o[1]["id"]).replace(".", "").replace("_", "")
         nums.set(f"frontier.m.{k}.nbig", o[3])
+        if o[9] is not None:
+            nums.set(f"frontier.m.{k}.lo", o[9])
         if o[6] is not None:
             nums.set(f"frontier.m.{k}.ratio", o[6])
             nums.set(f"frontier.m.{k}.rn", o[7])
@@ -479,18 +509,20 @@ def frontier_table(atlas, subs, rows, nums):
     order = {"large": 0, "edge-wins": 1, "by-design": 2, "no-edge": 3}
     labs = [short_sub(o[0]["id"]) for o in out]
     body = []
-    for s, m, n, nb, top, be, ratio, rn, cls in sorted(out, key=lambda o: (order[o[8]], -(o[6] or 0))):
+    for s, m, n, nb, top, be, ratio, rn, cls, rlo in sorted(out, key=lambda o: (order[o[8]], -(o[6] or 0))):
         l = short_sub(s["id"])
         if len({o[0]["id"] for o in out if short_sub(o[0]["id"]) == l}) > 1:
-            l = f"{l} ({AREA_LABEL[s['area']].lower()[:4]}.)"
+            l = f"{l.replace('reasoning', 'reas.')} ({AREA_LABEL[s['area']].lower()})"
         mname = esc(METRIC_SHORT.get(m["id"], m["name"].split(" (")[0]))
-        body.append(f"{esc(l)} & {mname} & {n} & {nb} & {size(top[1])} & "
-                    f"{size(be[1]) if be else '--'} & {'--' if ratio is None else f'{ratio:.0f}'} & "
+        nbs = "--" if cls == "by-design" else nb   # our harness runs only models that fit; no >9B model scored
+        body.append(f"{esc(l)} & {mname} & {n} & {nbs} & {size(top[1])} & "
+                    f"{size(be[1]) if be else '--'} & {'--' if rlo is None else f'{rlo:.0f}'} & "
+                    f"{'--' if ratio is None else f'{ratio:.0f}'} & "
                     f"{'--' if rn is None else f'{rn:.0f}'} & {CLS_SHORT[cls]} \\\\")
     (OUT_DIR_HOLDER[0] / "tab_frontier.tex").write_text("\n".join([
         "% Generated by paper/figures.py. Do not edit.",
-        r"\begin{tabular}{@{}llrrrrrrl@{}}", r"\toprule",
-        r"Sub-area & Metric & $n$ & $>$9B & Best & Edge & Ratio & Range & Class \\", r"\midrule",
+        r"\begin{tabular}{@{}llrrrrrrrl@{}}", r"\toprule",
+        r"Sub-area & Metric & $n$ & $>$9B & Best & Edge & Orig. & Ratio & Rng. & Class \\", r"\midrule",
         *body, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
@@ -1202,8 +1234,10 @@ def draw_reach(ax, st, v1, g, tier_ids, title, show_y=True):
                                           hatch="////", linewidth=0))
             else:
                 v = M[i, k]
+                r_, g_, b_, _ = cmap(v / 100)
+                lum = 0.2126 * r_ ** 2.2 + 0.7152 * g_ ** 2.2 + 0.0722 * b_ ** 2.2   # pick the higher-contrast ink
                 ax.text(k, i, f"{v:.0f}", ha="center", va="center", fontsize=st.TICK - 1,
-                        color="white" if v >= 35 else st.INK)
+                        color="white" if (1.05 / (lum + 0.05)) > ((lum + 0.05) / 0.05) else st.INK)
     ax.set_xticks(range(len(tier_ids)), [short_tier(t) for t in tier_ids], rotation=45, ha="right",
                   rotation_mode="anchor")
     ax.set_yticks(range(len(v1)), [f"{short_sub(s['id'])} ({st.AREA_LABEL[s['area']].lower()})" for s in v1]
@@ -1298,11 +1332,18 @@ def draw_gap_by_area(ax, st, gaps, area_of):
     for i, a in enumerate(areas):
         vals = [max(0.0, 100 - g[2]) for g in gaps if area_of[g[0]] == a]
         hi = max(hi, max(vals))
-        jit = [i + 0.12 * ((k % 5) - 2) / 2 for k in range(len(vals))]
-        ax.scatter(vals, jit, s=14, color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], zorder=3, alpha=0.85)
+        nz = [v for v in vals if v >= 0.05]
+        jit = [i + 0.12 * ((k % 5) - 2) / 2 for k in range(len(nz))]
+        ax.scatter(nz, jit, s=14, color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], zorder=3, alpha=0.85)
+        n0 = len(vals) - len(nz)
+        if n0:   # metrics where the frontier model is itself A/B: one marker plus a count, not a pile
+            ax.scatter([0], [i], s=14, color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], zorder=3)
+            ax.annotate(f"\u00d7{n0}", (0, i), xytext=(-4, 0), textcoords="offset points", va="center", ha="right",
+                        fontsize=st.TICK - 1.5, color=st.INK)
     ax.set_yticks(range(len(areas)), [st.AREA_LABEL[a] for a in areas])
     ax.invert_yaxis()
-    ax.set_xlim(-0.3, max(5, hi * 1.15))
+    ax.set_xlim(-0.55 * max(5, hi * 1.15), max(5, hi * 1.15))
+    ax.set_xticks([t for t in ax.get_xticks() if t >= 0])
     ax.set_xlabel("A/B gap to best open (points)")
 
 
