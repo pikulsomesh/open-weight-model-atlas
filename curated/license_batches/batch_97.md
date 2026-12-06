@@ -1,6 +1,17 @@
-# License batch 97 (2026-12-05)
+# License batch 97 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `maritaca-ai/sabia`
+
+- Representative repo: https://huggingface.co/maritaca-ai/sabia-7b (772 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/music-flamingo-think-2601`
 
@@ -107,17 +118,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/crumb/bloom-560m-RLHF-SD2-prompter-aesthetic (593 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `keremberke/yolov8m-hard-hat-detection`
-
-- Representative repo: https://huggingface.co/keremberke/yolov8m-hard-hat-detection (589 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -1,4 +1,4 @@
-# License batch 79 (2026-12-05)
+# License batch 79 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -225,17 +225,6 @@ The TangoFlux checkpoints are for non-commercial research use only. They are sub
 This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved
 ```
 
-## Family `iman1377/optimized-persian-llm`
-
-- Representative repo: https://huggingface.co/iman1377/Optimized-Persian-LLM (2,411 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/qwen2.5-vl`
 
 - Representative repo: https://huggingface.co/nvidia/Qwen2.5-VL-7B-Surg-CholecT50 (2,395 downloads)
@@ -307,4 +296,15 @@ l�%���G��QYq��ہk)LSq��Cd�B	Xq�@��b<���:S�
 ```text
 Please see the [NSCLv1 license](./License.docx). <br>
 ```
+
+## Family `drivendata/pasketti-phonetic`
+
+- Representative repo: https://huggingface.co/drivendata/pasketti-phonetic (2,377 downloads)
+- Other repos: none
+- HF license tags in family: bigcode-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

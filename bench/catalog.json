@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-05T16:36:30Z",
+ "generated_at": "2026-12-06T08:20:05Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -78592,27 +78592,6 @@
      "quant_method": "gguf",
      "disk_gb": 0.984,
      "min_mem_gb": 1.74
-    }
-   ]
-  },
-  {
-   "model_id": "iman1377/Optimized-Persian-LLM",
-   "sub_area": "text.chat",
-   "params_total": 946142848.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 2411,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "iman1377/Optimized-Persian-LLM::bf16",
-     "repo": "iman1377/Optimized-Persian-LLM",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 1.892,
-     "min_mem_gb": 2.5
     }
    ]
   },

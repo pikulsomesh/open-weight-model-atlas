@@ -44,7 +44,7 @@ facebook/audio-magnet-medium,audio.music_gen,music,1.957,141,failed: architectur
 Nekochu/stable-audio-open-1.0-Music,audio.music_gen,music,1.213,132,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Nekochu/stable-audio-open-1.0-Music. Should have a `model_type` key in its config.json.
 magenta-community/magenta-realtime-2-small,audio.music_gen,music,0.282,132,failed: other failure,,0,ValueError: Could not load model magenta-community/magenta-realtime-2-small with any of the following classes: (<class 'transformers.models.auto.modeling_auto.A
 2121-8/japanese-parler-tts-mini-bate,audio.music_gen,music,1.756,127,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `parler_tts` but Transformers does not recognize this architecture. This could be because of an
-JayLL13/VoxCPM-1.5-VN,audio.music_gen,music,0.802,105,not run yet,,1,
+JayLL13/VoxCPM-1.5-VN,audio.music_gen,music,0.802,105,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in JayLL13/VoxCPM-1.5-VN. Should have a `model_type` key in its config.json.
 laion/clap-htsat-fused,audio.understanding,,0.154,7914160,no runner for this sub-area,,0,
 audeering/wav2vec2-large-robust-24-ft-age-gender,audio.understanding,,0.318,2435975,no runner for this sub-area,,0,
 MIT/ast-finetuned-audioset-10-10-0.4593,audio.understanding,,0.087,1548582,no runner for this sub-area,,0,
@@ -171,17 +171,12 @@ TencentARC/t2i-adapter-openpose-sdxl-1.0,imagegen.editing,,0.079,4913,no runner 
 XLabs-AI/flux-ip-adapter-v2,imagegen.editing,,0.529,4444,no runner for this sub-area,,0,
 jasperai/Flux.1-dev-Controlnet-Upscaler,imagegen.editing,,1.792,4055,no runner for this sub-area,,0,
 alimama-creative/FLUX.1-dev-Controlnet-Inpainting-Beta,imagegen.editing,,2.141,3760,no runner for this sub-area,,0,
-wraps/FLUX.2-klein-9B-Blitz-ComfyUI,imagegen.editing,,0.084,3695,no runner for this sub-area,,0,
+wraps/FLUX.2-klein-9B-Blitz-ComfyUI,imagegen.editing,,0.084,3695,no runner for this sub-area,,0,ImportError: Loading or creating an SDNQ quantized model requires the sdnq library: `pip install -U 'sdnq>=0.2.2'`
 stanfordmimi/MedVAE,imagegen.editing,,1.484,3533,no runner for this sub-area,,0,
 ShinoharaHare/Waifu-Inpaint-XL,imagegen.editing,,2.567,3431,no runner for this sub-area,,0,
 Owen777/Kontext-Style-Loras,imagegen.editing,,3.946,2830,no runner for this sub-area,,0,
 openai/shap-e-img2img,imagegen.editing,,0.845,2691,no runner for this sub-area,,0,
-stabilityai/stable-diffusion-xl-base-1.0,imagegen.t2i,image,2.567,4694653,not run yet,,1,
-SG161222/RealVisXL_V5.0,imagegen.t2i,image,2.567,1271214,not run yet,,1,
-Lykon/dreamshaper-7,imagegen.t2i,image,0.86,897632,not run yet,,1,
-cagliostrolab/animagine-xl-4.0,imagegen.t2i,image,2.567,716732,not run yet,,1,
-RunDiffusion/Juggernaut-XL-v9,imagegen.t2i,image,3.469,599568,not run yet,,1,
-Laxhar/noobai-XL-1.1,imagegen.t2i,image,2.567,544518,not run yet,,1,
+RunDiffusion/Juggernaut-XL-v9,imagegen.t2i,image,3.469,599568,skipped: too large for the runner (FP32 or file size),,0,
 xinsir/controlnet-openpose-sdxl-1.0,imagegen.t2i,image,1.251,249372,failed: file not found,,0,OSError: xinsir/controlnet-openpose-sdxl-1.0 does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request
 h94/IP-Adapter-FaceID,imagegen.t2i,image,0.448,246371,failed: file not found,,0,OSError: h94/IP-Adapter-FaceID does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b
 xinsir/controlnet-union-sdxl-1.0,imagegen.t2i,image,1.256,241424,failed: file not found,,0,OSError: xinsir/controlnet-union-sdxl-1.0 does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID
@@ -206,51 +201,42 @@ toxicdog/MOSS-Image-SFT-Turbo-INT8-ConvRot,imagegen.t2i,image,2.707,16022,failed
 alimama-creative/FLUX.1-Turbo-Alpha,imagegen.t2i,image,0.347,15533,failed: file not found,,0,OSError: alimama-creative/FLUX.1-Turbo-Alpha does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request
 Johnny-Z/Anima-Light-Lavender,imagegen.t2i,image,3.509,14890,skipped: too large for the runner (FP32 or file size),,0,
 ostris/ostris_h3_image_vae,imagegen.t2i,image,0.584,14863,failed: file not found,,0,OSError: ostris/ostris_h3_image_vae does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root
-sd2-community/stable-diffusion-2-1-base,imagegen.t2i,image,0.866,13966,not run yet,,1,
 UnfilteredAI/NSFW-gen-v2,imagegen.t2i,image,3.469,12613,skipped: too large for the runner (FP32 or file size),,0,
 Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro,imagegen.t2i,image,3.302,11606,skipped: too large for the runner (FP32 or file size),,0,
 TencentARC/PhotoMaker,imagegen.t2i,image,0.467,10628,failed: file not found,,0,OSError: TencentARC/PhotoMaker does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b
 Comfy-Org/Flux-1-Redux-Dev,imagegen.t2i,image,0.065,10541,failed: file not found,,0,OSError: Comfy-Org/Flux-1-Redux-Dev does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root
 XLabs-AI/flux-ip-adapter,imagegen.t2i,image,0.491,9718,failed: file not found,,0,OSError: XLabs-AI/flux-ip-adapter does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1
 ProGamerGov/qwen-360-diffusion,imagegen.t2i,image,1.321,8893,failed: file not found,,0,OSError: ProGamerGov/qwen-360-diffusion does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: 
-Retro-Diffusion/rd-flow-64,imagegen.t2i,image,3.385,8256,not run yet,,1,
+Retro-Diffusion/rd-flow-64,imagegen.t2i,image,3.385,8256,skipped: too large for the runner (FP32 or file size),,0,
 Shitao/OmniGen-v1,imagegen.t2i,image,3.875,8169,skipped: too large for the runner (FP32 or file size),,0,
 PixArt-alpha/PixArt-Sigma-XL-2-1024-MS,imagegen.t2i,image,0.611,7722,failed: missing dependency,,0,ValueError: `tiktoken` is required to read a `tiktoken` file. Install it with `pip install tiktoken`. | cause ModuleNotFoundError: No module named 'tiktoken'
-sinkinai/hassaku-hentai,imagegen.t2i,image,2.741,5159,not run yet,,1,
-Lykon/dreamshaper-xl-turbo,imagegen.t2i,image,2.567,5070,not run yet,,1,
-cagliostrolab/animagine-xl-4.0-zero,imagegen.t2i,image,2.567,4976,not run yet,,1,
-Kotajiro/yayoi_mix,imagegen.t2i,image,1.066,4910,not run yet,,1,
-cosc/sketchstyle-cutesexyrobutts,imagegen.t2i,image,4.143,4799,not run yet,,1,
-IDEA-CCNL/Taiyi-Stable-Diffusion-1B-Chinese-v0.1,imagegen.t2i,image,2.699,4667,not run yet,,1,
-nota-ai/bk-sdm-tiny,imagegen.t2i,image,0.323,4515,not run yet,,1,
-hassanblend/HassanBlend1.5.1.2,imagegen.t2i,image,2.741,4398,not run yet,,1,
+Kotajiro/yayoi_mix,imagegen.t2i,image,1.066,4910,failed: file not found,,0,OSError: Kotajiro/yayoi_mix does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b146
+cosc/sketchstyle-cutesexyrobutts,imagegen.t2i,image,4.143,4799,skipped: too large for the runner (FP32 or file size),,0,
 HelpingAI/PixelGen,imagegen.t2i,image,3.469,4352,not run yet,,1,
-OFA-Sys/small-stable-diffusion-v0,imagegen.t2i,image,2.18,1130,not run yet,,1,
 google/gemma-4-E4B-it,multimodal.generalist,vlm,7.996,3776598,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc7f)[0x564dc3c57c7f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x564dc3c5023d] /li
 google/gemma-4-E2B-it,multimodal.generalist,vlm,5.123,2538834,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc7f)[0x563f46df5c7f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x563f46dee23d] /li
-google/gemma-4-E4B,multimodal.generalist,vlm,7.996,368315,not run yet,,1,
-google/gemma-4-26B-A4B-it-assistant,multimodal.generalist,vlm,0.42,252590,not run yet,,1,
-openbmb/MiniCPM-o-4_5,multimodal.generalist,vlm,9.372,176857,not run yet,,1,
-google/gemma-4-31B-it-assistant,multimodal.generalist,vlm,0.47,99068,not run yet,,1,
-google/gemma-4-E2B,multimodal.generalist,vlm,5.123,80133,not run yet,,1,
-google/gemma-4-12B-it-assistant,multimodal.generalist,vlm,0.423,78943,not run yet,,1,
-OneThink/OneThinker-8B,multimodal.generalist,vlm,8.767,61182,not run yet,,1,
+google/gemma-4-E4B,multimodal.generalist,vlm,7.996,368315,"tried, no speed row",,1,
+google/gemma-4-26B-A4B-it-assistant,multimodal.generalist,vlm,0.42,252590,"tried, no speed row",,1,
+openbmb/MiniCPM-o-4_5,multimodal.generalist,vlm,9.372,176857,"tried, no speed row",,1,
+google/gemma-4-31B-it-assistant,multimodal.generalist,vlm,0.47,99068,"tried, no speed row",,1,
+google/gemma-4-E2B,multimodal.generalist,vlm,5.123,80133,"tried, no speed row",,1,
+google/gemma-4-12B-it-assistant,multimodal.generalist,vlm,0.423,78943,"tried, no speed row",,1,
 LiquidAI/LFM3-Audio-2B,multimodal.generalist,vlm,2.002,17056,failed: other failure,,0,exit 1: <|im_end|> <|im_start|>assistant  0.00.778.951 I main: loading model: /home/runner/.cache/huggingface/hub/models--LiquidAI--LFM3-Audio-2B-GGUF/snapshots
-google/gemma-4-E4B-it-assistant,multimodal.generalist,vlm,0.079,12777,not run yet,,1,
+google/gemma-4-E4B-it-assistant,multimodal.generalist,vlm,0.079,12777,"tried, no speed row",,1,
 google/gemma-4-E4B-it-qat-q4_0-unquantized,multimodal.generalist,vlm,7.941,11665,failed: other failure,,0,exit 1:  is normal during memory fitting) 0.00.611.768 E cmn  common_init_: failed to create context with model '/home/runner/.cache/huggingface/hub/models--uns
 Lightricks/LTX-2.3-22b-IC-LoRA-DubIt,multimodal.generalist,vlm,1.233,10635,no GGUF build,,0,
 google/gemma-4-E2B-it-qat-q4_0-unquantized,multimodal.generalist,vlm,5.104,9832,failed: other failure,,0,exit 1:  is normal during memory fitting) 0.00.586.250 E cmn  common_init_: failed to create context with model '/home/runner/.cache/huggingface/hub/models--uns
-OmniGen2/OmniGen2,multimodal.generalist,vlm,3.967,5614,not run yet,,1,
-deepseek-community/Janus-Pro-1B,multimodal.generalist,vlm,2.077,4706,not run yet,,1,
-google/gemma-4-E2B-it-assistant,multimodal.generalist,vlm,0.078,4055,not run yet,,1,
+OmniGen2/OmniGen2,multimodal.generalist,vlm,3.967,5614,"tried, no speed row",,1,
+deepseek-community/Janus-Pro-1B,multimodal.generalist,vlm,2.077,4706,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x56324f516c6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x56324f50f23d] /li
+google/gemma-4-E2B-it-assistant,multimodal.generalist,vlm,0.078,4055,"tried, no speed row",,1,
 showlab/show-o2-1.5B,multimodal.generalist,vlm,2.831,3455,no GGUF build,,0,
 google/gemma-4-12B-it-qat-q4_0-unquantized-assistant,multimodal.generalist,vlm,0.423,3424,no GGUF build,,0,
-deepseek-ai/Janus-Pro-1B,multimodal.generalist,vlm,2.089,2916,not run yet,,1,
-coder3101/gemma-4-E2B-it-heretic,multimodal.generalist,vlm,5.123,1890,not run yet,,1,
-llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic,multimodal.generalist,vlm,7.996,1863,not run yet,,1,
+deepseek-ai/Janus-Pro-1B,multimodal.generalist,vlm,2.089,2916,"tried, no speed row",,1,
+coder3101/gemma-4-E2B-it-heretic,multimodal.generalist,vlm,5.123,1890,"tried, no speed row",,1,
+llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic,multimodal.generalist,vlm,7.996,1863,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x55d38a28cc6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x55d38a28523d] /li
 ByteDance-Seed/Tar-1.5B,multimodal.generalist,vlm,2.573,1794,no GGUF build,,0,
-coder3101/gemma-4-E4B-it-heretic,multimodal.generalist,vlm,7.996,1641,not run yet,,1,
-google/gemma-4-E4B-it-qat-q4_0-unquantized-assistant,multimodal.generalist,vlm,0.079,1514,not run yet,,1,
+coder3101/gemma-4-E4B-it-heretic,multimodal.generalist,vlm,7.996,1641,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x5582bee47c6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x5582bee4023d] /li
+google/gemma-4-E4B-it-qat-q4_0-unquantized-assistant,multimodal.generalist,vlm,0.079,1514,"tried, no speed row",,1,
 deepseek-ai/Janus-1.3B,multimodal.generalist,vlm,2.089,1453,no GGUF build,,0,
 showlab/show-o,multimodal.generalist,vlm,2.896,1091,no GGUF build,,0,
 ATH-MaaS/Ovis-U1-3B,multimodal.generalist,vlm,3.644,1051,no GGUF build,,0,
@@ -269,11 +255,8 @@ mesolitica/llama2-embedding-1b-8k,retrieval.embeddings,embed,0.947,448706,failed
 McGill-NLP/LLM2Vec-Meta-Llama-3-8B-Instruct-mntp,retrieval.embeddings,embed,0.084,416709,failed: missing dependency,,0,ImportError: Loading a PEFT model requires installing the `peft` package. You can install it via `pip install peft`.
 jinaai/jina-embeddings-v5-omni-small,retrieval.embeddings,embed,1.626,382698,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: peft. Run `pip install peft`
 jinaai/jina-embeddings-v2-base-en,retrieval.embeddings,embed,0.137,325506,failed: missing dependency,,0,ModuleNotFoundError: No module named 'transformers.onnx'
-MongoDB/voyage-4-nano,retrieval.embeddings,embed,0.346,260477,not run yet,,1,
 jinaai/jina-clip-v1,retrieval.embeddings,embed,0.223,252765,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: requests. Run `pip install requests`
-Octen/Octen-Embedding-4B,retrieval.embeddings,embed,4.022,233707,not run yet,,1,
-jinaai/jina-embeddings-v3-hf,retrieval.embeddings,embed,0.559,228001,not run yet,,1,
-imvladikon/sentence-transformers-alephbert,retrieval.embeddings,embed,0.252,224571,not run yet,,1,
+Octen/Octen-Embedding-4B,retrieval.embeddings,embed,4.022,233707,skipped: too large for the runner (FP32 or file size),,0,
 nvidia/NV-Embed-v2,retrieval.embeddings,embed,7.851,214647,skipped: too large for the runner (FP32 or file size),,0,
 nomic-ai/nomic-embed-code,retrieval.embeddings,embed,7.071,176797,skipped: too large for the runner (FP32 or file size),,0,
 Qwen/Qwen3-VL-Embedding-8B,retrieval.embeddings,embed,8.145,173226,skipped: too large for the runner (FP32 or file size),,0,
@@ -290,7 +273,6 @@ NovaSearch/stella_en_400M_v5,retrieval.embeddings,embed,0.435,68065,failed: othe
 jinaai/jina-embeddings-v5-text-small,retrieval.embeddings,embed,0.596,67560,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: peft. Run `pip install peft`
 BAAI/bge-multilingual-gemma2,retrieval.embeddings,embed,9.242,64279,skipped: too large for the runner (FP32 or file size),,0,
 intfloat/e5-mistral-7b-instruct,retrieval.embeddings,embed,7.111,47716,skipped: too large for the runner (FP32 or file size),,0,
-OPI-PIB/PolDense-1B,retrieval.embeddings,embed,1.028,44693,not run yet,,1,
 codefuse-ai/F2LLM-v2-4B,retrieval.embeddings,embed,4.022,43779,skipped: too large for the runner (FP32 or file size),,0,
 Snowflake/snowflake-arctic-embed-m-v2.0,retrieval.embeddings,embed,0.305,43310,failed: other failure,,0,IndexError: index 140716631813216 is out of bounds for dimension 0 with size 128
 pkshatech/GLuCoSE-base-ja,retrieval.embeddings,embed,0.266,36982,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in pkshatech/GLuCoSE-base-ja. Can't instantiate a processor, a tokenizer, an image processor, a video processor or a f"
@@ -306,12 +288,11 @@ Salesforce/SFR-Embedding-2_R,retrieval.embeddings,embed,7.111,18222,skipped: too
 infly/inf-retriever-v1-1.5b,retrieval.embeddings,embed,1.543,16802,failed: other failure,,0,AttributeError: 'Qwen2Config' object has no attribute 'rope_theta'
 jinaai/jina-embeddings-v2-base-zh,retrieval.embeddings,embed,0.161,14313,failed: missing dependency,,0,ModuleNotFoundError: No module named 'transformers.onnx'
 nvidia/llama-embed-nemotron-8b,retrieval.embeddings,embed,7.505,13161,skipped: too large for the runner (FP32 or file size),,0,
-opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte,retrieval.embeddings,embed,0.137,11822,failed: other failure,,0,IndexError: index 4288068769922838815 is out of bounds for dimension 0 with size 128
-codefuse-ai/F2LLM-v2-0.6B,retrieval.embeddings,embed,0.596,11742,not run yet,,1,
+opensearch-project/opensearch-neural-sparse-encoding-doc-v3-gte,retrieval.embeddings,embed,0.137,11822,failed: other failure,,0,IndexError: index -4823846363747966954 is out of bounds for dimension 0 with size 128
 sonoisa/sentence-luke-japanese-base-lite,retrieval.embeddings,embed,0.133,11158,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in sonoisa/sentence-luke-japanese-base-lite. Can't instantiate a processor, a tokenizer, an image processor, a video p"
 nvidia/llama-nemotron-embed-vl-1b-v2,retrieval.embeddings,embed,1.678,11112,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: requests. Run `pip install requests`
 sonoisa/sentence-bert-base-ja-mean-tokens,retrieval.embeddings,embed,0.111,10614,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in sonoisa/sentence-bert-base-ja-mean-tokens. Should have a `model_type` key in its config.json.
-NovaSearch/stella_en_1.5B_v5,retrieval.embeddings,embed,1.543,10574,not run yet,,1,
+NovaSearch/stella_en_1.5B_v5,retrieval.embeddings,embed,1.543,10574,failed: other failure,,0,AttributeError: 'Qwen2Config' object has no attribute 'rope_theta'
 McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp,retrieval.embeddings,embed,0.042,10198,failed: missing dependency,,0,ImportError: Loading a PEFT model requires installing the `peft` package. You can install it via `pip install peft`.
 tencent/WeMM-Embedding-2B,retrieval.embeddings,embed,2.721,9934,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: qwen_vl_utils. Run `pip install qwen_vl_utils`
 jinaai/jina-embeddings-v2-base-es,retrieval.embeddings,embed,0.161,9642,failed: missing dependency,,0,ModuleNotFoundError: No module named 'transformers.onnx'
@@ -319,34 +300,29 @@ Tochka-AI/ruRoPEBert-e5-base-2k,retrieval.embeddings,embed,0.139,9352,failed: mi
 VAGOsolutions/SauerkrautLM-Reason-EuroColBERT,retrieval.embeddings,embed,0.212,8258,failed: architecture not supported by runner,,0,KeyError: 'default'
 pkshatech/GLuCoSE-base-ja-v2,retrieval.embeddings,embed,0.133,7391,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in pkshatech/GLuCoSE-base-ja-v2. Can't instantiate a processor, a tokenizer, an image processor, a video processor or "
 Alibaba-NLP/gte-Qwen2-7B-instruct,retrieval.embeddings,embed,7.613,6947,skipped: too large for the runner (FP32 or file size),,0,
-mistralai/Mistral-Multimodal-Embed-1B,retrieval.embeddings,embed,1.242,6779,not run yet,,1,
-Salesforce/SFR-Embedding-Code-400M_R,retrieval.embeddings,embed,0.434,6543,failed: gated repo,,0,IndexError: index 9007448365072505 is out of bounds for dimension 0 with size 128
+mistralai/Mistral-Multimodal-Embed-1B,retrieval.embeddings,embed,1.242,6779,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: cv2. Run `pip install cv2`
+Salesforce/SFR-Embedding-Code-400M_R,retrieval.embeddings,embed,0.434,6543,failed: other failure,,0,IndexError: index 140509022540464 is out of bounds for dimension 0 with size 128
 Lajavaness/bilingual-embedding-large,retrieval.embeddings,embed,0.56,4817,failed: missing dependency,,0,ModuleNotFoundError: No module named 'transformers.onnx'
 AITeamVN/Vietnamese_Reranker,retrieval.embeddings,embed,0.568,4588,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in AITeamVN/Vietnamese_Reranker. Can't instantiate a processor, a tokenizer, an image processor, a video processor or "
 minishlab/blink-8M,retrieval.embeddings,embed,0.008,4570,failed: other failure,,0,TypeError: 'tokenizers.Tokenizer' object is not callable
 openbmb/MiniCPM-Embedding-Light,retrieval.embeddings,embed,0.434,4535,failed: missing dependency,,0,ImportError: cannot import name 'is_torch_fx_available' from 'transformers.utils.import_utils' (/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-pack
 Alibaba-NLP/gme-Qwen2-VL-2B-Instruct,retrieval.embeddings,embed,2.209,4479,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: requests. Run `pip install requests`
-openbmb/MiniCPM-Embedding,retrieval.embeddings,embed,2.725,3993,not run yet,,1,
-sentence-transformers/distilbert-multilingual-nli-stsb-quora-ranking,retrieval.embeddings,embed,0.135,3924,not run yet,,1,
+openbmb/MiniCPM-Embedding,retrieval.embeddings,embed,2.725,3993,failed: missing dependency,,0,ImportError: cannot import name 'is_torch_fx_available' from 'transformers.utils.import_utils' (/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-pack
 Qwen/Qwen3Guard-Stream-0.6B,retrieval.embeddings,embed,0.597,3749,failed: other failure,,0,AttributeError: 'Qwen3Config' object has no attribute 'pad_token_id'
-codefuse-ai/F2LLM-v2-1.7B,retrieval.embeddings,embed,1.721,3594,not run yet,,1,
 ai-sage/Giga-Embeddings-instruct,retrieval.embeddings,embed,3.45,3533,skipped: too large for the runner (FP32 or file size),,0,
-thenlper/gte-large-zh,retrieval.embeddings,embed,0.326,3322,not run yet,,1,
 zeroentropy/zembed-1-embedding,retrieval.embeddings,embed,4.022,3205,skipped: too large for the runner (FP32 or file size),,0,
 unsloth/Qwen3-Embedding-8B,retrieval.embeddings,embed,7.567,3199,skipped: too large for the runner (FP32 or file size),,0,
 BAAI/bge-code-v1,retrieval.embeddings,embed,1.543,3190,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in BAAI/bge-code-v1. Can't instantiate a processor, a tokenizer, an image processor, a video processor or a feature ex"
 Octen/Octen-Embedding-8B,retrieval.embeddings,embed,7.567,2837,skipped: too large for the runner (FP32 or file size),,0,
-inclusionAI/Skill-Venus-Embedding-0.6B,retrieval.embeddings,embed,0.596,2704,not run yet,,1,
 perplexity-ai/pplx-embed-v1-4b,retrieval.embeddings,embed,4.022,2615,skipped: too large for the runner (FP32 or file size),,0,
 Linkup-Platform/linkup-sparseup-embed-v1,retrieval.embeddings,embed,0.15,2537,failed: other failure,,0,IndexError: too many indices for tensor of dimension 2
-sentence-transformers/stsb-distilbert-base,retrieval.embeddings,embed,0.066,2481,not run yet,,1,
 tencent/WeMM-Embedding-9B,retrieval.embeddings,embed,9.408,2442,skipped: too large for the runner (FP32 or file size),,0,
 LiquidAI/LFM2-ColBERT-350M,retrieval.embeddings,embed,0.353,2329,failed: missing dependency,,0,ModuleNotFoundError: No module named 'pylate' | cause ModuleNotFoundError: No module named 'pylate'
 ai-sage/Giga-Embeddings-instruct-3B-0826,retrieval.embeddings,embed,3.151,2300,skipped: too large for the runner (FP32 or file size),,0,
 LCO-Embedding/LCO-Embedding-Omni-3B,retrieval.embeddings,embed,4.703,2276,skipped: too large for the runner (FP32 or file size),,0,
 jinaai/jina-embeddings-v5-omni-nano,retrieval.embeddings,embed,0.986,2228,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: peft. Run `pip install peft`
-tencent/OmniEVIE-4B,retrieval.embeddings,embed,4.545,2227,not run yet,,1,
-minishlab/blink-multilingual-64M,retrieval.embeddings,embed,0.064,2221,not run yet,,1,
+tencent/OmniEVIE-4B,retrieval.embeddings,embed,4.545,2227,skipped: too large for the runner (FP32 or file size),,0,
+minishlab/blink-multilingual-64M,retrieval.embeddings,embed,0.064,2221,failed: other failure,,0,TypeError: 'tokenizers.Tokenizer' object is not callable
 google/embeddinggemma-300m-qat-q8_0-unquantized,retrieval.embeddings,embed,0.303,2205,failed: gated repo,,0,GatedRepoError: 403 Client Error. (Request ID: Root=1-6b0f2010-6d3c75bc298aa7c87d20fb68;496f5eae-b890-4b65-b8e8-bb1dab97d9a5)  Cannot access gated repo for url 
 LCO-Embedding/LCO-Embedding-Omni-7B,retrieval.embeddings,embed,8.932,2180,skipped: too large for the runner (FP32 or file size),,0,
 Lajavaness/sentence-flaubert-base,retrieval.embeddings,embed,0.137,2069,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in Lajavaness/sentence-flaubert-base. Can't instantiate a processor, a tokenizer, an image processor, a video processo"
@@ -354,8 +330,6 @@ Linq-AI-Research/Linq-Embed-Mistral,retrieval.embeddings,embed,7.111,1985,skippe
 KaLM-Embedding/KaLM-embedding-multilingual-mini-instruct-v2.5,retrieval.embeddings,embed,0.494,1807,failed: other failure,,0,AttributeError: 'Qwen2Config' object has no attribute 'rope_theta'
 dangvantuan/french-document-embedding,retrieval.embeddings,embed,0.305,1783,failed: gated repo,,0,IndexError: index 17462044244570496 is out of bounds for dimension 0 with size 128
 royokong/e5-v,retrieval.embeddings,embed,8.355,1755,skipped: too large for the runner (FP32 or file size),,0,
-jinaai/jina-embedding-b-en-v1,retrieval.embeddings,embed,0.219,1694,not run yet,,1,
-lightonai/mDenseOn,retrieval.embeddings,embed,0.307,1688,not run yet,,1,
 manu/bge-fr-en,retrieval.embeddings,embed,0.568,1680,not run yet,,1,
 Kingsoft-LLM/QZhou-Embedding,retrieval.embeddings,embed,7.071,1561,skipped: too large for the runner (FP32 or file size),,0,
 helical-ai/helix-mRNA,retrieval.embeddings,embed,0.005,1519,not run yet,,1,
@@ -454,8 +428,6 @@ Qwen/Qwen3-Reranker-4B,retrieval.reranking,rerank,4.022,2392335,skipped: too lar
 cross-encoder/ms-marco-MiniLM-L12-v2,retrieval.reranking,rerank,0.033,907163,not run yet,,1,
 jinaai/jina-reranker-v3,retrieval.reranking,rerank,0.597,739346,failed: other failure,,0,ValueError: The chat template of jinaai/jina-reranker-v3 cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not reach the rendered 
 jinaai/jina-reranker-v2-base-multilingual,retrieval.reranking,rerank,0.278,425699,failed: missing dependency,,0,ImportError: cannot import name 'create_position_ids_from_input_ids' from 'transformers.models.xlm_roberta.modeling_xlm_roberta' (/opt/hostedtoolcache/Python/3.
-cross-encoder/ms-marco-TinyBERT-L2-v2,retrieval.reranking,rerank,0.004,250760,not run yet,,1,
-cross-encoder/ms-marco-electra-base,retrieval.reranking,rerank,0.109,238482,not run yet,,1,
 jinaai/jina-reranker-v3.5,retrieval.reranking,rerank,0.597,100312,failed: other failure,,0,ValueError: The chat template of jinaai/jina-reranker-v3.5 cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not reach the rendere
 Qwen/Qwen3-Reranker-8B,retrieval.reranking,rerank,8.189,57213,skipped: too large for the runner (FP32 or file size),,0,
 jinaai/jina-reranker-v1-turbo-en,retrieval.reranking,rerank,0.038,53986,failed: missing dependency,,0,ModuleNotFoundError: No module named 'transformers.onnx'
@@ -478,17 +450,14 @@ allenai/Llama-3.1-Tulu-3-8B-RM,retrieval.reranking,rerank,7.505,680,skipped: too
 cl-nagoya/ruri-reranker-base,retrieval.reranking,rerank,0.111,675,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in cl-nagoya/ruri-reranker-base. Can't instantiate a processor, a tokenizer, an image processor, a video processor or "
 jhu-clsp/rank1-7b,retrieval.reranking,rerank,7.616,668,skipped: too large for the runner (FP32 or file size),,0,
 opencompass/CompassJudger-2-7B-Instruct,retrieval.reranking,rerank,7.616,640,skipped: too large for the runner (FP32 or file size),,0,
-Yuanbao-Search/Yuanbao-Reranker-0.6B,retrieval.reranking,rerank,0.596,617,not run yet,,1,
 zeroentropy/zerank-1-reranker,retrieval.reranking,rerank,4.022,585,skipped: too large for the runner (FP32 or file size),,0,
-tencent/Tencent-Yuanbao-Reranker-v1.5-2B,retrieval.reranking,rerank,2.37,522,not run yet,,1,
+tencent/Tencent-Yuanbao-Reranker-v1.5-2B,retrieval.reranking,rerank,2.37,522,failed: other failure,,0,ValueError: The chat template of tencent/Tencent-Yuanbao-Reranker-v1.5-2B cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not re
 KaLM-Embedding/KaLM-Reranker-V1-Large-R2,retrieval.reranking,rerank,7.509,521,skipped: too large for the runner (FP32 or file size),,0,
 Querit/Querit,retrieval.reranking,rerank,4.92,483,failed: other failure,,0,harvested from ROW log lines (pre-CSV-echo run); values_raw not recoverable
-tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B,retrieval.reranking,rerank,0.41,477,not run yet,,1,
-cross-encoder/ettin-reranker-1b-v1,retrieval.reranking,rerank,1.028,452,not run yet,,1,
-AQ-MedAI/Diver-Retriever-4B-1020,retrieval.reranking,rerank,4.022,415,not run yet,,1,
-thebajajra/RexReranker-0.6B,retrieval.reranking,rerank,0.596,320,not run yet,,1,
-AQ-MedAI/Diver-Retriever-0.6B,retrieval.reranking,rerank,0.596,304,not run yet,,1,
-desert-ant-labs/clips,retrieval.reranking,rerank,0.144,300,not run yet,,1,
+tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B,retrieval.reranking,rerank,0.41,477,failed: other failure,,0,ValueError: The chat template of tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not 
+AQ-MedAI/Diver-Retriever-4B-1020,retrieval.reranking,rerank,4.022,415,skipped: too large for the runner (FP32 or file size),,0,
+thebajajra/RexReranker-0.6B,retrieval.reranking,rerank,0.596,320,failed: other failure,,0,ValueError: The chat template of thebajajra/RexReranker-0.6B cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not reach the rende
+desert-ant-labs/clips,retrieval.reranking,rerank,0.144,300,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in desert-ant-labs/clips. Should have a `model_type` key in its config.json.
 nvidia/llama-nemotron-rerank-vl-1b-v2-fp8,retrieval.reranking,rerank,1.678,291,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: requests. Run `pip install requests`
 naver/trecdl22-crossencoder-debertav3,retrieval.reranking,rerank,0.435,232,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in naver/trecdl22-crossencoder-debertav3. Can't instantiate a processor, a tokenizer, an image processor, a video proc"
 webis/monoelectra-base,retrieval.reranking,rerank,0.109,232,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `mono` but Transformers does not recognize this architecture. This could be because of an issue
@@ -496,8 +465,6 @@ SupersonicLabs/Julia-1.5,retrieval.reranking,rerank,0.144,159,failed: architectu
 SupersonicLabs/Julia-2-Nano,retrieval.reranking,rerank,0.007,0,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in SupersonicLabs/Julia-2-Nano. Should have a `model_type` key in its config.json.
 Systran/faster-whisper-small,speech.asr,asr,0.242,8061937,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-small. Should have a `model_type` key in its config.json.
 pyannote/speaker-diarization-community-1,speech.asr,asr,0.016,4800226,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/pyannote/speaker-diarization-community-1. 403 Client Er
-openai/whisper-small,speech.asr,asr,0.242,4282072,not run yet,ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-large-xlsr-53-portuguese,speech.asr,asr,0.631,4138918,not run yet,ASR speed re-runs (speed thread),0,
 Systran/faster-whisper-base,speech.asr,asr,0.073,2988738,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-base. Should have a `model_type` key in its config.json.
 openai/whisper-large-v3,speech.asr,asr,1.543,2937692,not run yet,ASR speed re-runs (speed thread),0,
 Systran/faster-whisper-medium,speech.asr,asr,0.764,2528427,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-medium. Should have a `model_type` key in its config.json.
@@ -523,7 +490,6 @@ ARTPARK-IISc/SraVaani-0.5-live,speech.asr,asr,0.0,124039,failed: gated repo,ASR 
 ibm-granite/granite-4.0-1b-speech,speech.asr,asr,2.313,122097,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
 CohereLabs/cohere-transcribe-arabic-07-2026,speech.asr,asr,2.066,115086,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026. 403 Client
 nyralabs/CrisperWhisper2.0_turbo,speech.asr,asr,0.809,106982,not run yet,ASR speed re-runs (speed thread),0,
-jonatasgrosman/wav2vec2-large-xlsr-53-hungarian,speech.asr,asr,0.631,106451,not run yet,ASR speed re-runs (speed thread),0,
 ibm-granite/granite-speech-5.0-470m-turboctc-nc,speech.asr,asr,0.473,104208,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeech5FeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtim
 openai/whisper-large-v2,speech.asr,asr,1.543,94346,not run yet,ASR speed re-runs (speed thread),0,
 classla/wav2vec2-xls-r-parlaspeech-hr,speech.asr,asr,0.315,84849,not run yet,ASR speed re-runs (speed thread),0,
@@ -553,20 +519,17 @@ openai/whisper-medium.en,speech.asr,asr,0.764,29490,failed: other failure,ASR sp
 nvidia/canary-qwen-2.5b,speech.asr,asr,2.559,28965,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in nvidia/canary-qwen-2.5b. Should have a `model_type` key in its config.json.
 KoelLabs/xlsr-english-01,speech.asr,asr,0.316,26336,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/KoelLabs/xlsr-english-01. 403 Client Error. (Request ID
 distil-whisper/distil-medium.en,speech.asr,asr,0.394,26017,failed: other failure,ASR speed re-runs (speed thread),0,"ValueError: Cannot specify `task` or `language` for an English-only model. If the model is intended to be multilingual, pass `is_multilingual=True` to generate,"
-indonesian-nlp/wav2vec2-large-xlsr-indonesian,speech.asr,asr,0.631,25327,not run yet,ASR speed re-runs (speed thread),0,
 FunAudioLLM/SenseVoiceSmall,speech.asr,asr,0.468,25263,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FunAudioLLM/SenseVoiceSmall. Should have a `model_type` key in its config.json.
-MediaTek-Research/Breeze-ASR-25,speech.asr,asr,1.543,23687,not run yet,ASR speed re-runs (speed thread),0,
 zai-org/GLM-ASR-Nano-2512,speech.asr,asr,2.258,23076,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,KeyError: 'input_ids'
 FluidInference/parakeet-tdt-0.6b-v2-coreml,speech.asr,asr,1.286,22093,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FluidInference/parakeet-tdt-0.6b-v2-coreml. Should have a `model_type` key in its config.json.
 ibm-granite/granite-speech-3.3-2b,speech.asr,asr,3.009,19825,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 tarteel-ai/whisper-base-ar-quran,speech.asr,asr,0.145,19179,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
 pyannote-community/speaker-diarization-community-1,speech.asr,asr,0.016,18714,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in pyannote-community/speaker-diarization-community-1. Should have a `model_type` key in its config.json.
-syvai/edda-v0.2-large-hurtig,speech.asr,asr,1.543,18670,not run yet,ASR speed re-runs (speed thread),0,
 distil-whisper/distil-small.en,speech.asr,asr,0.166,18586,failed: other failure,ASR speed re-runs (speed thread),0,"ValueError: Cannot specify `task` or `language` for an English-only model. If the model is intended to be multilingual, pass `is_multilingual=True` to generate,"
 ai4bharat/indicwav2vec-hindi,speech.asr,asr,0.631,18306,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/ai4bharat/indicwav2vec-hindi. 403 Client Error. (Reques
-ibm-granite/granite-speech-5.0-2b,speech.asr,asr,2.313,17217,not run yet,ASR speed re-runs (speed thread),0,
+ibm-granite/granite-speech-5.0-2b,speech.asr,asr,2.313,17217,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
 FunAudioLLM/Fun-ASR-Nano-2512-vllm,speech.asr,asr,0.985,16743,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model FunAudioLLM/Fun-ASR-Nano-2512-vllm with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModel
-kotoba-tech/kotoba-whisper-v2.0-faster,speech.asr,asr,0.756,16572,not run yet,ASR speed re-runs (speed thread),0,
+kotoba-tech/kotoba-whisper-v2.0-faster,speech.asr,asr,0.756,16572,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in kotoba-tech/kotoba-whisper-v2.0-faster. Should have a `model_type` key in its config.json.
 moondream/parakeet-ultra,speech.asr,asr,0.627,15932,failed: other failure,ASR speed re-runs (speed thread),0,"OSError: Can't load feature extractor for 'moondream/parakeet-ultra'. If you were trying to load it from 'https://huggingface.co/models', make sure you don't ha"
 vinai/PhoWhisper-large,speech.asr,asr,3.087,15188,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 DocWolle/whisper_tflite_models,speech.asr,asr,0.001,15063,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in DocWolle/whisper_tflite_models. Should have a `model_type` key in its config.json.
@@ -574,7 +537,6 @@ microsoft/VibeVoice-ASR-Streaming-7B,speech.asr,asr,8.674,13902,skipped: too lar
 MediaTek-Research/Breeze-ASR-26,speech.asr,asr,1.543,13756,not run yet,ASR speed re-runs (speed thread),0,
 IFM/Jais-ASR,speech.asr,asr,5.718,13161,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 espnet/owsm_ctc_v4_1B,speech.asr,asr,2.023,13106,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in espnet/owsm_ctc_v4_1B. Should have a `model_type` key in its config.json.
-openai/whisper-large,speech.asr,asr,1.543,13002,not run yet,ASR speed re-runs (speed thread),0,
 vumichien/whisper-medium-jp,speech.asr,asr,2.295,12334,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
 ibm-granite/granite-speech-4.1-2b,speech.asr,asr,2.313,11929,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
 inclusionAI/Ming-3.0-asr-tiny,speech.asr,asr,8.866,11890,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
@@ -606,7 +568,6 @@ distil-whisper/distil-large-v3.5-ct2,speech.asr,asr,0.756,5115,failed: architect
 ekacare/parrotlet-a-2.5-pro,speech.asr,asr,4.937,4862,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 OpenVINO/whisper-large-v3-turbo-int8-ov,speech.asr,asr,0.41,4683,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model OpenVINO/whisper-large-v3-turbo-int8-ov with any of the following classes: (<class 'transformers.models.auto.modeling_auto.Auto
 seanghay/Qwen3-ASR-0.6B-Khmer,speech.asr,asr,0.782,4656,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
-biodatlab/whisper-th-medium-combined,speech.asr,asr,0.817,4640,not run yet,ASR speed re-runs (speed thread),0,
 guillaumekln/faster-whisper-tiny,speech.asr,asr,0.038,4445,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-tiny. Should have a `model_type` key in its config.json.
 guillaumekln/faster-whisper-small,speech.asr,asr,0.242,4102,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-small. Should have a `model_type` key in its config.json.
 jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli,speech.asr,asr,0.631,4069,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
@@ -627,37 +588,26 @@ vasista22/whisper-tamil-medium,speech.asr,asr,1.528,2827,failed: other failure,A
 mistralai/Voxtral-Mini-4B-Realtime-Arabic,speech.asr,asr,4.43,2801,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 slplab/wav2vec2-large-robust-L2-english-phoneme-recognition,speech.asr,asr,0.316,2744,not run yet,ASR speed re-runs (speed thread),0,
 r-f/wav2vec-english-speech-emotion-recognition,speech.asr,asr,0.633,2700,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
-thennal/whisper-medium-ml,speech.asr,asr,1.528,2574,not run yet,ASR speed re-runs (speed thread),0,
-Oriserve/Whisper-Hindi2Hinglish-Prime,speech.asr,asr,1.543,2542,not run yet,ASR speed re-runs (speed thread),0,
 antony66/whisper-large-v3-russian,speech.asr,asr,1.543,2465,not run yet,ASR speed re-runs (speed thread),0,
 microsoft/speecht5_asr,speech.asr,asr,0.303,2418,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  SpeechT5Tokenizer requires the SentencePiece library but it was not found in your environment. Check out the instructions on the installation page
 microsoft/paza-Phi-4-multimodal-instruct,speech.asr,asr,5.574,2412,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 JacobLinCool/TEA-ASR-1.1,speech.asr,asr,2.038,2390,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 khanhld/wav2vec2-base-vietnamese-160h,speech.asr,asr,0.189,2390,not run yet,ASR speed re-runs (speed thread),0,
-drivendata/pasketti-phonetic,speech.asr,asr,0.316,2377,not run yet,ASR speed re-runs (speed thread),0,
 primeline/whisper-large-v3-german,speech.asr,asr,1.543,2375,not run yet,ASR speed re-runs (speed thread),0,
 tarteel-ai/whisper-tiny-ar-quran,speech.asr,asr,0.076,2304,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
-bofenghuang/whisper-large-v3-french,speech.asr,asr,1.61,2283,not run yet,ASR speed re-runs (speed thread),0,
 Prahaladha/hima-asr,speech.asr,asr,0.46,2280,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: This modeling file requires the following packages that were not found in your environment: torchaudio. Run `pip install torchaudio`
-guillaumekln/faster-whisper-medium,speech.asr,asr,0.764,2267,not run yet,ASR speed re-runs (speed thread),0,
-BuzzASR/korean,speech.asr,asr,1.543,2219,not run yet,ASR speed re-runs (speed thread),0,
-facebook/wav2vec2-conformer-rel-pos-large-960h-ft,speech.asr,asr,1.237,2134,not run yet,ASR speed re-runs (speed thread),0,
+guillaumekln/faster-whisper-medium,speech.asr,asr,0.764,2267,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-medium. Should have a `model_type` key in its config.json.
 facebook/data2vec-audio-large-960h,speech.asr,asr,0.627,2074,not run yet,ASR speed re-runs (speed thread),0,
-unsloth/whisper-large-v3-turbo,speech.asr,asr,0.809,2055,not run yet,ASR speed re-runs (speed thread),0,
 tencent/SongPrep-7B,speech.asr,asr,7.73,2031,not run yet,ASR speed re-runs (speed thread),0,
-givia/whisper-large-v3-turbo-persian,speech.asr,asr,0.809,2022,not run yet,ASR speed re-runs (speed thread),0,
-shyngys879/kazakh-whisper-large-v3-turbo,speech.asr,asr,0.809,1976,not run yet,ASR speed re-runs (speed thread),0,
 vasista22/whisper-tamil-large-v2,speech.asr,asr,3.087,1950,not run yet,ASR speed re-runs (speed thread),0,
 microsoft/VibeVoice-ASR-Streaming-1.5B,speech.asr,asr,2.814,1920,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf,speech.asr,asr,2.038,1881,not run yet,ASR speed re-runs (speed thread),0,
-obadx/recitation-segmenter-v2,speech.asr,asr,0.58,1877,not run yet,ASR speed re-runs (speed thread),0,
+obadx/recitation-segmenter-v2,speech.asr,asr,0.58,1877,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
 NCAIR1/Yoruba-ASR,speech.asr,asr,1.451,1832,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/NCAIR1/Yoruba-ASR. 403 Client Error. (Request ID: Root=
 oddadmix/whisper-large-v3-turbo-arabic-dialectal-v2,speech.asr,asr,0.809,1753,not run yet,ASR speed re-runs (speed thread),0,
-NextFire/mms-300m-ForcedAligner-karaoke-ja-Latn,speech.asr,asr,0.315,1729,not run yet,ASR speed re-runs (speed thread),0,
 Sunbird/SunflowerASR-51-african-languages,speech.asr,asr,1.543,1717,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/Sunbird/SunflowerASR-51-african-languages. 403 Client E
-MostafaMaroof/wav2vec2-arabic-phoneme-asr,speech.asr,asr,0.316,1697,not run yet,ASR speed re-runs (speed thread),0,
 w11wo/wav2vec2-xls-r-300m-korean,speech.asr,asr,0.317,1668,not run yet,ASR speed re-runs (speed thread),0,
-SVECTOR-CORPORATION/SPTK-2,speech.asr,asr,0.809,1644,not run yet,ASR speed re-runs (speed thread),0,
+SVECTOR-CORPORATION/SPTK-2,speech.asr,asr,0.809,1644,failed: other failure,ASR speed re-runs (speed thread),0,OSError: It looks like the config file at '/home/runner/.cache/huggingface/hub/models--SVECTOR-CORPORATION--SPTK-2/snapshots/cd9f608a8bfffc11081b539f950a0fe5eea
 t-tech/T-one,speech.asr,asr,0.072,1640,not run yet,ASR speed re-runs (speed thread),0,
 kristijonas/paprika-whisper-lt-v3,speech.asr,asr,0.809,1638,not run yet,ASR speed re-runs (speed thread),0,
 nvidia/bigvgan_v2_22khz_80band_256x,speech.s2s,,1.895,1922588,no runner for this sub-area,,0,
@@ -899,7 +849,6 @@ inclusionAI/Ling-3.0-tiny,text.chat,llm,7.893,10918,failed: other failure,,0,lla
 microsoft/Aion-1.0-Instruct-2.3B,text.chat,llm,2.289,10735,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'aion' llama_model_load_from_file_impl: failed to load model llama_bench:
 ByteDance/Ouro-2.6B,text.chat,llm,2.668,10688,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'ouro' llama_model_load_from_file_impl: failed to load model llama_bench:
 dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1,text.chat,llm,0.752,9335,no GGUF build,,0,
-unsloth/mistral-7b-instruct-v0.3,text.chat,llm,7.248,9256,not run yet,,1,
 PrimeIntellect/qwen3-moe-tiny,text.chat,llm,0.67,8426,no GGUF build,,0,
 lmms-lab/llava-onevision-qwen2-0.5b-ov,text.chat,llm,0.894,7383,no GGUF build,,0,
 openbmb/MiniCPM5-2B-SFT,text.chat,llm,2.517,7171,no GGUF build,,0,
@@ -927,38 +876,27 @@ kakaocorp/kanana-safeguard-siren-8b,text.chat,llm,8.03,2832,not run yet,,1,
 allenai/DR-Tulu2-4B,text.chat,llm,4.539,2792,not run yet,,1,
 AlmawaveLabs/Velvet-2B,text.chat,llm,2.223,2727,no GGUF build,,0,
 codelion/dhara-250m,text.chat,llm,0.249,2699,no GGUF build,,0,
-Remek/basal-2.0-mini,text.chat,llm,1.597,2663,not run yet,,1,
 microsoft/Phi-4-mini-flash-reasoning,text.chat,llm,3.853,2633,no GGUF build,,0,
 nvidia/Nemotron-Labs-Sigma-3B-instruct,text.chat,llm,3.834,2573,no GGUF build,,0,
 PrimeIntellect/GLM-0.5B,text.chat,llm,0.543,2556,no GGUF build,,0,
-iman1377/Optimized-Persian-LLM,text.chat,llm,0.946,2411,no GGUF build,,0,
 openbmb/MiniCPM4-8B-Eagle-FRSpec,text.chat,llm,0.571,2269,no GGUF build,,0,
 tiiuae/Falcon-H1-Tiny-R-0.6B-pre-GRPO,text.chat,llm,0.622,2255,no GGUF build,,0,
 Folx/qwen3-0.6b-pl-text-normalization,text.chat,llm,0.596,2211,no GGUF build,,0,
 jet-ai/Jet-Nemotron-2B,text.chat,llm,1.965,2081,no GGUF build,,0,
 eryk-mazus/polka-1.1b-chat,text.chat,llm,1.149,1942,failed: other failure,,0,"llama-bench exit 1: llama_model_load: error loading model: check_tensor_dims: tensor 'token_embd.weight' has wrong shape; expected   2048,  43884, got   2048,  "
 inference-optimization/Qwen3.8-1.0B-A0.6B,text.chat,llm,0.966,1935,no GGUF build,,0,
-dphn/dolphin-2.9.3-mistral-7B-32k,text.chat,llm,7.248,1929,not run yet,,1,
 DeepMount00/Alireo-400m-instruct-v0.1,text.chat,llm,0.404,1906,no GGUF build,,0,
-nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft,text.chat,llm,0.752,1896,not run yet,,1,
 z-lab/gemma-4-26B-A4B-it-DFlash,text.chat,llm,0.43,1891,failed: other failure,,0,llama-bench exit 1: llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting) 
 z-lab/gemma-4-31B-it-DFlash,text.chat,llm,1.536,1846,failed: other failure,,0,llama-bench exit 1: llama_init_from_model: failed to initialize the context: dflash requires ctx_other to be set (this warning is normal during memory fitting) 
 MinimaLabs/KLM-1.6-Chat,text.chat,llm,0.099,1829,no GGUF build,,0,
-lightonai/colgrep-agent-2B,text.chat,llm,2.517,1815,not run yet,,1,
 Polygl0t/Tucano2-qwen-3.7B-Instruct,text.chat,llm,3.759,1756,no GGUF build,,0,
-lmsys/longchat-7b-v1.5-32k,text.chat,llm,6.738,1756,not run yet,,1,
 kakaocorp/kanana-2-1.3b-instruct,text.chat,llm,1.291,1687,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'kanana2tiny' llama_model_load_from_file_impl: failed to load model llama
 DreamFast/Qwen3.5-4B-Uncensored-HauhauCS-Aggressive-Safetensor-Benchmark,text.chat,llm,4.539,1673,not run yet,,1,
 SmallDoge/Doge-320M,text.chat,llm,0.055,1643,no GGUF build,,0,
 JetLM/SDAR-1.7B-Chat,text.chat,llm,2.032,1642,no GGUF build,,0,
 ai-forever/OrbitLM-1.8B-Thinking,text.chat,llm,1.856,1623,no GGUF build,,0,
 webbrain-one/WebBrain-LingLoop-8B-A1.3B,text.chat,llm,7.906,1613,not run yet,,1,
-SeaLLMs/SeaLLMs-v3-1.5B-Chat,text.chat,llm,1.544,1608,not run yet,,1,
-llm-jp/llm-jp-3-1.8b-instruct,text.chat,llm,1.868,1556,not run yet,,1,
-kakaocorp/kanana-nano-2.1b-instruct,text.chat,llm,2.087,1518,not run yet,,1,
 facebook/MobileLLM-R1-950M,text.chat,llm,0.95,1498,failed: other failure,,0,llama-bench exit 1: llama_model_load: error loading model: llama4 model cannot have zero experts llama_model_load_from_file_impl: failed to load model llama_ben
-Qwen/Qwen2-Math-1.5B-Instruct,text.chat,llm,1.544,1495,not run yet,,1,
-inception42/jais-family-590m-chat,text.chat,llm,0.771,1468,not run yet,,1,
 ibm-granite/granite-3.0-3b-a800m-instruct,text.chat,llm,3.374,1463,not run yet,,1,
 ibm-granite/granite-3b-code-instruct-2k,text.chat,llm,3.483,1413,not run yet,,1,
 nvidia/Nemotron-Labs-Sigma-3B,text.chat,llm,3.834,1407,no GGUF build,,0,
@@ -1565,36 +1503,24 @@ NemoStation/Marlin-2B,video.understanding,,2.213,279,no runner for this sub-area
 lunahr/Marlin-2B-ungated,video.understanding,,2.213,111,no runner for this sub-area,,0,
 timm/efficientnetv2_rw_s.ra2_in1k,vision.classification_detection,vision,0.024,2313653,not run yet,,1,
 BVRA/MegaDescriptor-T-224,vision.classification_detection,vision,0.102,1073862,failed: other failure,,0,AttributeError: 'collections.OrderedDict' object has no attribute 'is_floating_point'
-Freepik/nsfw_image_detector,vision.classification_detection,vision,0.086,823042,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
 BVRA/MegaDescriptor-L-384,vision.classification_detection,vision,0.968,770884,failed: other failure,,0,AttributeError: 'collections.OrderedDict' object has no attribute 'is_floating_point'
-Marqo/nsfw-image-detection-384,vision.classification_detection,vision,0.006,701412,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (384).
 google/owlvit-base-patch32,vision.classification_detection,vision,0.153,129830,failed: other failure,,0,AttributeError: 'list' object has no attribute 'get'
 Ultralytics/YOLOv8,vision.classification_detection,vision,0.153,109368,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Ultralytics/YOLOv8. Should have a `model_type` key in its config.json.
 Anzhc/Race-Classification-FairFace-YOLOv8,vision.classification_detection,vision,0.064,105332,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Anzhc/Race-Classification-FairFace-YOLOv8. Should have a `model_type` key in its config.json.
-timm/convnextv2_tiny.fcmae_ft_in22k_in1k,vision.classification_detection,vision,0.029,88560,not run yet,,1,
-timm/eva_large_patch14_196.in22k_ft_in22k_in1k,vision.classification_detection,vision,0.304,80441,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (196).
 morsetechlab/yolov11-license-plate-detection,vision.classification_detection,vision,0.115,78697,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in morsetechlab/yolov11-license-plate-detection. Should have a `model_type` key in its config.json.
 Anzhc/Anzhcs_YOLOs,vision.classification_detection,vision,0.189,58995,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Anzhc/Anzhcs_YOLOs. Should have a `model_type` key in its config.json.
-timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k,vision.classification_detection,vision,0.305,58841,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
 Ultralytics/YOLO11,vision.classification_detection,vision,0.363,39781,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Ultralytics/YOLO11. Should have a `model_type` key in its config.json.
-timm/eva02_base_patch14_448.mim_in22k_ft_in22k_in1k,vision.classification_detection,vision,0.087,36333,not run yet,,1,
 Ultralytics/YOLO26,vision.classification_detection,vision,0.595,29172,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Ultralytics/YOLO26. Should have a `model_type` key in its config.json.
-facebook/deit-base-distilled-patch16-384,vision.classification_detection,vision,0.088,23921,not run yet,,1,
 Fuyucchi/yolov8_animeface,vision.classification_detection,vision,0.098,23387,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Fuyucchi/yolov8_animeface. Should have a `model_type` key in its config.json.
-timm/vit_base_r50_s16_384.orig_in21k_ft_in1k,vision.classification_detection,vision,0.099,23048,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,RuntimeError: The size of tensor a (197) must match the size of tensor b (577) at non-singleton dimension 1
 jameslahm/yoloe,vision.classification_detection,vision,0.645,20508,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in jameslahm/yoloe. Should have a `model_type` key in its config.json.
-timm/eva02_large_patch14_448.mim_in22k_ft_in22k_in1k,vision.classification_detection,vision,0.305,19716,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
 Enos-123/traffic-accident-detection-yolo11x,vision.classification_detection,vision,0.114,19396,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Enos-123/traffic-accident-detection-yolo11x. Should have a `model_type` key in its config.json.
 pixai-labs/pixai-tagger-v1.0,vision.classification_detection,vision,0.486,15712,failed: other failure,,0,TypeError: ViTDetCls.forward() got an unexpected keyword argument 'pixel_values'
 iitolstykh/YOLO-Face-Person-Detector,vision.classification_detection,vision,0.068,12956,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: ultralytics. Run `pip install ultralytics`
 Piero2411/YOLOV8s-Barcode-Detection,vision.classification_detection,vision,0.011,12209,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Piero2411/YOLOV8s-Barcode-Detection. Should have a `model_type` key in its config.json.
-timm/maxvit_large_tf_384.in21k_ft_in1k,vision.classification_detection,vision,0.212,10795,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: height (56) must be divisible by window (12)
 killuminati1/construction-ppe-yolov8,vision.classification_detection,vision,0.011,10229,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in killuminati1/construction-ppe-yolov8. Should have a `model_type` key in its config.json.
 keremberke/yolov5m-license-plate,vision.classification_detection,vision,0.021,8814,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in keremberke/yolov5m-license-plate. Should have a `model_type` key in its config.json.
 rabahdev/fire-smoke-yolov8n,vision.classification_detection,vision,0.006,7825,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in rabahdev/fire-smoke-yolov8n. Should have a `model_type` key in its config.json.
-timm/eva02_large_patch14_clip_336.merged2b_ft_inat21,vision.classification_detection,vision,0.314,7450,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
 google/owlvit-base-patch16,vision.classification_detection,vision,0.306,6767,failed: other failure,,0,AttributeError: 'list' object has no attribute 'get'
-timm/eva02_small_patch14_336.mim_in22k_ft_in1k,vision.classification_detection,vision,0.022,5981,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
 nvidia/MambaVision-T-1K,vision.classification_detection,vision,0.032,5960,failed: missing dependency,,0,"ImportError: This modeling file requires the following packages that were not found in your environment: einops, mamba_ssm. Run `pip install einops mamba_ssm`"
 datalab-to/surya_layout2,vision.classification_detection,vision,0.071,5284,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in datalab-to/surya_layout2. Should have a `model_type` key in its config.json.
 MidnightRunner/Ultralytics,vision.classification_detection,vision,0.478,4982,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in MidnightRunner/Ultralytics. Should have a `model_type` key in its config.json.
@@ -1603,15 +1529,11 @@ docling-project/ScreenParser,vision.classification_detection,vision,0.077,3789,f
 Pakaho-q1/yolo26-nsfw-labels,vision.classification_detection,vision,0.261,3542,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Pakaho-q1/yolo26-nsfw-labels. Should have a `model_type` key in its config.json.
 desert-ant-labs/shapes,vision.classification_detection,vision,0.0,3379,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in desert-ant-labs/shapes. Should have a `model_type` key in its config.json.
 Ultralytics/YOLOv5,vision.classification_detection,vision,0.208,3323,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Ultralytics/YOLOv5. Should have a `model_type` key in its config.json.
-timm/eva02_base_patch14_448.mim_in22k_ft_in1k,vision.classification_detection,vision,0.087,3234,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
 keremberke/yolov8m-table-extraction,vision.classification_detection,vision,0.026,3185,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
 google/owlvit-large-patch14,vision.classification_detection,vision,0.868,2893,failed: other failure,,0,AttributeError: 'list' object has no attribute 'get'
-timm/eva02_tiny_patch14_336.mim_in22k_ft_in1k,vision.classification_detection,vision,0.006,2847,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
 wesjos/YOLO-head-detection,vision.classification_detection,vision,0.083,2792,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in wesjos/YOLO-head-detection. Should have a `model_type` key in its config.json.
-timm/vit_large_patch14_clip_336.openai_ft_in12k_in1k,vision.classification_detection,vision,0.305,2711,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
 octopath-ai/KRK-Open,vision.classification_detection,vision,1.43,2666,failed: gated repo,,0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/octopath-ai/KRK-Open. 403 Client Error. (Request ID: Ro
 corzent/yolo11x_watermark_detection,vision.classification_detection,vision,0.057,2505,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in corzent/yolo11x_watermark_detection. Should have a `model_type` key in its config.json.
-NTQAI/pedestrian_age_recognition,vision.classification_detection,vision,0.086,2466,not run yet,,1,
 foduucom/stockmarket-pattern-detection-yolov8,vision.classification_detection,vision,0.044,2288,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
 yermandy/GenD_PE_L,vision.classification_detection,vision,0.316,2258,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `GenD` but Transformers does not recognize this architecture. This could be because of an issue
 edadaltocg/resnet18_cifar10,vision.classification_detection,vision,0.022,2204,failed: other failure,,0,"RuntimeError: You set `ignore_mismatched_sizes` to `False`, thus raising an error. For details look at the above report!"
@@ -1619,61 +1541,37 @@ nvidia/nemotron-table-structure-v1,vision.classification_detection,vision,0.434,
 keremberke/yolov5n-license-plate,vision.classification_detection,vision,0.002,1983,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in keremberke/yolov5n-license-plate. Should have a `model_type` key in its config.json.
 mosesb/best-comic-panel-detection,vision.classification_detection,vision,0.119,1813,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in mosesb/best-comic-panel-detection. Should have a `model_type` key in its config.json.
 leoxs22/manga-panel-detector-yolo26n,vision.classification_detection,vision,0.008,1709,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in leoxs22/manga-panel-detector-yolo26n. Should have a `model_type` key in its config.json.
-timm/maxvit_base_tf_512.in21k_ft_in1k,vision.classification_detection,vision,0.12,1696,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: height (56) must be divisible by window (16)
 racineai/UI-DETR-1,vision.classification_detection,vision,0.267,1658,failed: other failure,,0,OSError: It looks like the config file at '/home/runner/.cache/huggingface/hub/models--racineai--UI-DETR-1/snapshots/0f0dda5ec55a9a873f2937dd755863df6218ef80/co
-timm/beit_large_patch16_384.in22k_ft_in22k_in1k,vision.classification_detection,vision,0.313,1655,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (384).
 qihoo360/360LayoutAnalysis,vision.classification_detection,vision,0.022,1639,failed: other failure,,0,OSError: It looks like the config file at '/home/runner/.cache/huggingface/hub/models--qihoo360--360LayoutAnalysis/snapshots/cbe9019c1c4db9965e58234918834605eed
-timm/vit_base_patch16_clip_384.laion2b_ft_in12k_in1k,vision.classification_detection,vision,0.087,1558,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (384).
 fancyfeast/joytag,vision.classification_detection,vision,0.091,1530,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in fancyfeast/joytag. Should have a `model_type` key in its config.json.
-timm/beit_large_patch16_512.in22k_ft_in22k_in1k,vision.classification_detection,vision,0.331,1500,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (512).
-timm/eva_giant_patch14_560.m30m_ft_in22k_in1k,vision.classification_detection,vision,1.014,1403,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (560).
 desert-ant-labs/moderator,vision.classification_detection,vision,0.005,1370,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in desert-ant-labs/moderator. Should have a `model_type` key in its config.json.
-timm/vit_huge_patch14_clip_336.laion2b_ft_in12k_in1k,vision.classification_detection,vision,0.632,1301,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
 uisikdag/yolo-v8-football-players-detection,vision.classification_detection,vision,0.011,1285,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
-timm/vit_large_patch14_clip_336.laion2b_ft_in12k_in1k,vision.classification_detection,vision,0.305,1243,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
 desert-ant-labs/eye,vision.classification_detection,vision,0.023,1157,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in desert-ant-labs/eye. Should have a `model_type` key in its config.json.
 killjoyelite/anime-eye-yolov8,vision.classification_detection,vision,0.014,1117,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in killjoyelite/anime-eye-yolov8. Should have a `model_type` key in its config.json.
 ArgoSA/D-FINE-seg,vision.classification_detection,vision,1.024,1053,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in ArgoSA/D-FINE-seg. Should have a `model_type` key in its config.json.
 keremberke/yolov8n-hard-hat-detection,vision.classification_detection,vision,0.003,1048,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
 mehmetkeremturkcan/UrbanOmniDetect,vision.classification_detection,vision,1.169,1029,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in mehmetkeremturkcan/UrbanOmniDetect. Should have a `model_type` key in its config.json.
-facebook/convnext-base-224-22k-1k,vision.classification_detection,vision,0.089,957,not run yet,,1,
 sapoepsilon/yolov11s-drone-detector,vision.classification_detection,vision,0.01,955,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in sapoepsilon/yolov11s-drone-detector. Should have a `model_type` key in its config.json.
 Hexmon/vyra-yolo-ppe-detection,vision.classification_detection,vision,0.026,951,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Hexmon/vyra-yolo-ppe-detection. Should have a `model_type` key in its config.json.
 GreenMap/yolo11x-blueprint-layout-detector,vision.classification_detection,vision,0.057,924,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in GreenMap/yolo11x-blueprint-layout-detector. Should have a `model_type` key in its config.json.
 jaranohaal/vit-base-violence-detection,vision.classification_detection,vision,0.086,917,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in jaranohaal/vit-base-violence-detection. Should have a `model_type` key in its config.json.
 basant18/Smoking-detection-YOLO26s,vision.classification_detection,vision,0.362,915,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in basant18/Smoking-detection-YOLO26s. Should have a `model_type` key in its config.json.
-timm/eva02_large_patch14_448.mim_m38m_ft_in1k,vision.classification_detection,vision,0.305,880,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
 Hansung-Cho/yolov8-ppe-detection,vision.classification_detection,vision,0.003,874,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Hansung-Cho/yolov8-ppe-detection. Should have a `model_type` key in its config.json.
 prithivMLmods/Hand-Gesture-19,vision.classification_detection,vision,0.093,872,not run yet,,1,
-timm/eva_large_patch14_336.in22k_ft_in22k_in1k,vision.classification_detection,vision,0.305,844,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
-timm/vit_base_patch16_rope_reg1_gap_256.sbb_in1k,vision.classification_detection,vision,0.086,809,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (256).
-edadaltocg/vit_base_patch16_224_in21k_ft_cifar100,vision.classification_detection,vision,0.172,781,not run yet,,1,
+edadaltocg/vit_base_patch16_224_in21k_ft_cifar100,vision.classification_detection,vision,0.172,781,failed: other failure,,0,ValueError: Model name 'timm/vit_base_patch16_224.orig_in21k_ft_in1k' has no source prefix but looks like a Hugging Face Hub repo id or a local path. Use 'hf-hu
 Subh775/Threat-Detection-YOLOv8n,vision.classification_detection,vision,0.052,780,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Subh775/Threat-Detection-YOLOv8n. Should have a `model_type` key in its config.json.
-timm/eva02_large_patch14_448.mim_in22k_ft_in1k,vision.classification_detection,vision,0.305,778,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
-naver-ai/rdnet_tiny.nv_in1k,vision.classification_detection,vision,0.048,777,not run yet,,1,
-timm/maxvit_large_tf_512.in21k_ft_in1k,vision.classification_detection,vision,0.213,750,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: height (56) must be divisible by window (16)
+naver-ai/rdnet_tiny.nv_in1k,vision.classification_detection,vision,0.048,777,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in naver-ai/rdnet_tiny.nv_in1k. Should have a `model_type` key in its config.json.
 ayushgupta7777/safetyvision-yolov8,vision.classification_detection,vision,0.026,733,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in ayushgupta7777/safetyvision-yolov8. Should have a `model_type` key in its config.json.
-julien-c/hotdog-not-hotdog,vision.classification_detection,vision,0.343,713,not run yet,,1,
 jameslahm/yolov10n,vision.classification_detection,vision,0.003,685,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in jameslahm/yolov10n. Should have a `model_type` key in its config.json.
 Adit-jain/soccana,vision.classification_detection,vision,0.006,680,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Adit-jain/soccana. Should have a `model_type` key in its config.json.
 mshamrai/yolov8s-visdrone,vision.classification_detection,vision,0.011,678,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
-timm/vit_so400m_patch14_siglip_378.webli_ft_in1k,vision.classification_detection,vision,0.429,667,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (378).
 yasirfaizahmed/license-plate-object-detection,vision.classification_detection,vision,0.003,664,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in yasirfaizahmed/license-plate-object-detection. Should have a `model_type` key in its config.json.
 RoyRud1902/yolo11n-text,vision.classification_detection,vision,0.003,633,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `yolo11` but Transformers does not recognize this architecture. This could be because of an iss
-timm/eva_giant_patch14_336.m30m_ft_in22k_in1k,vision.classification_detection,vision,1.013,626,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
-timm/maxvit_xlarge_tf_512.in21k_ft_in1k,vision.classification_detection,vision,0.476,611,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: height (56) must be divisible by window (16)
 Salesforce/GPA-GUI-Detector,vision.classification_detection,vision,0.02,601,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Salesforce/GPA-GUI-Detector. Should have a `model_type` key in its config.json.
 constructelligence/construction-site-safety-hazards,vision.classification_detection,vision,0.011,593,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in constructelligence/construction-site-safety-hazards. Should have a `model_type` key in its config.json.
 keremberke/yolov8m-hard-hat-detection,vision.classification_detection,vision,0.026,589,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
 dronefreak/visdrone-yolo11x,vision.classification_detection,vision,0.057,548,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in dronefreak/visdrone-yolo11x. Should have a `model_type` key in its config.json.
 melihuzunoglu/human-fall-detection,vision.classification_detection,vision,0.003,522,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in melihuzunoglu/human-fall-detection. Should have a `model_type` key in its config.json.
-jadechoghari/RT-DETRv2,vision.classification_detection,vision,0.02,509,not run yet,,1,
-timm/maxvit_xlarge_tf_384.in21k_ft_in1k,vision.classification_detection,vision,0.476,405,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: height (56) must be divisible by window (12)
-timm/eva_large_patch14_196.in22k_ft_in1k,vision.classification_detection,vision,0.304,372,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (196).
-timm/eva_giant_patch14_336.clip_ft_in1k,vision.classification_detection,vision,1.013,272,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
-timm/vit_so400m_patch14_siglip_gap_378.webli_ft_in1k,vision.classification_detection,vision,0.414,240,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (378).
-timm/eva_large_patch14_336.in22k_ft_in1k,vision.classification_detection,vision,0.305,161,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (336).
-timm/vit_so150m2_patch16_reg1_gap_448.sbb_e200_in12k_ft_in1k,vision.classification_detection,vision,0.136,115,failed: input size mismatch (fixed: timm pretrained_cfg.input_size),,1,AssertionError: Input height (224) doesn't match model (448).
 zai-org/GLM-OCR,vision.ocr_document,vlm,1.325,2503450,no GGUF build,,0,
 Salesforce/blip-image-captioning-base,vision.ocr_document,vlm,0.495,978892,no GGUF build,,0,
 Salesforce/blip-image-captioning-large,vision.ocr_document,vlm,0.47,394608,no GGUF build,,0,
@@ -1749,33 +1647,25 @@ jetjodh/sam3,vision.segmentation,vision,0.86,14879,failed: other failure,,0,Type
 finegrain/finegrain-box-segmenter,vision.segmentation,vision,0.095,14794,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in finegrain/finegrain-box-segmenter. Should have a `model_type` key in its config.json.
 egeorcun/lucida,vision.segmentation,vision,0.221,13146,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.egeorcun.lucida.6cbedc9722652dc9a3df91dd871f0c4f3334e922.BiRefNet_config.BiRefNetConfi
 ZhengPeng7/BiRefNet-DIS5K,vision.segmentation,vision,0.221,10545,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.ZhengPeng7.BiRefNet_hyphen_DIS5K.343602b3219a0e905a86c5012935d5a4a0882390.BiRefNet_con
-openmmlab/upernet-convnext-base,vision.segmentation,vision,0.122,9833,not run yet,,1,
 mayocream/koharu-layout-highres,vision.segmentation,vision,0.047,9803,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in mayocream/koharu-layout-highres. Should have a `model_type` key in its config.json.
 VictorButoi/flexray,vision.segmentation,vision,1.014,8851,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in VictorButoi/flexray. Should have a `model_type` key in its config.json.
 ShadowB/Manga109-panel-balloon-text-yolov26-segmentation,vision.segmentation,vision,0.023,6657,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in ShadowB/Manga109-panel-balloon-text-yolov26-segmentation. Should have a `model_type` key in its config.json.
 facebook/sapiens2-seg-5b,vision.segmentation,vision,5.09,6125,skipped: too large for the runner (FP32 or file size),,0,
 apple/coreml-sam2.1-tiny,vision.segmentation,vision,0.04,5191,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in apple/coreml-sam2.1-tiny. Should have a `model_type` key in its config.json.
 tue-mps/ade20k_semantic_eomt_large_512,vision.segmentation,vision,0.316,5040,failed: other failure,,0,"TypeError: int() argument must be a string, a bytes-like object or a real number, not 'NoneType'"
-facebook/mask2former-swin-large-ade-panoptic,vision.segmentation,vision,0.216,4801,not run yet,,1,
-syscv-community/sam-hq-vit-base,vision.segmentation,vision,0.095,4250,not run yet,,1,
-nielsr/slimsam-50-uniform,vision.segmentation,vision,0.028,4221,not run yet,,1,
 cyberagent/layerd-birefnet,vision.segmentation,vision,0.221,3979,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.cyberagent.layerd_hyphen_birefnet.679f743cd001fb5d6360e59e8e1904678c5fa734.BiRefNet_co
 Eyened/vascx,vision.segmentation,vision,4.315,3843,skipped: too large for the runner (FP32 or file size),,0,
 tiiuae/Falcon-Perception,vision.segmentation,vision,0.632,3199,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.tiiuae.Falcon_hyphen_Perception.a3e21ada0abd533393776ffab8908a728f775509.configuration
-nielsr/slimsam-77-uniform,vision.segmentation,vision,0.01,2607,not run yet,,1,
 bwittmann/vesselFM,vision.segmentation,vision,0.189,2511,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in bwittmann/vesselFM. Should have a `model_type` key in its config.json.
 shi-labs/oneformer_ade20k_dinat_large,vision.segmentation,vision,0.928,2296,failed: missing dependency,,0,ImportError:  DinatBackbone requires the natten library but it was not found in your environment. You can install it by referring to: shi-labs.com/natten . You 
-facebook/maskformer-swin-base-coco,vision.segmentation,vision,0.102,2262,not run yet,,1,
-facebook/maskformer-swin-base-ade,vision.segmentation,vision,0.206,2187,not run yet,,1,
 ZhengPeng7/BiRefNet_lite-matting,vision.segmentation,vision,0.044,2121,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.ZhengPeng7.BiRefNet_lite_hyphen_matting.99c33412e3f58e1f33187abdc8c435c645243690.BiRef
 ZhengPeng7/BiRefNet_dynamic-matting,vision.segmentation,vision,0.221,2068,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.ZhengPeng7.BiRefNet_dynamic_hyphen_matting.074df545be87034e74a96bf71566ecbbc4c15f0a.Bi
 huyvux3005/manga109-segmentation-bubble,vision.segmentation,vision,0.012,1757,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in huyvux3005/manga109-segmentation-bubble. Should have a `model_type` key in its config.json.
 BVRA/TurtleDetector,vision.segmentation,vision,0.012,1725,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in BVRA/TurtleDetector. Should have a `model_type` key in its config.json.
-facebook/mask2former-swin-small-cityscapes-semantic,vision.segmentation,vision,0.069,1566,not run yet,,1,
 giswqs/whu-building-unetplusplus-efficientnet-b4,vision.segmentation,vision,0.042,1422,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `timm_segmentation` but Transformers does not recognize this architecture. This could be becaus
 qualcomm/Segment-Anything-Model,vision.segmentation,vision,0.187,1407,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in qualcomm/Segment-Anything-Model. Should have a `model_type` key in its config.json.
-PramaLLC/BEN3,vision.segmentation,vision,0.232,1085,not run yet,,1,
-nielsr/mobilesam,vision.segmentation,vision,0.01,1068,not run yet,,1,
+PramaLLC/BEN3,vision.segmentation,vision,0.232,1085,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `ben3` but Transformers does not recognize this architecture. This could be because of an issue
+nielsr/mobilesam,vision.segmentation,vision,0.01,1068,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in nielsr/mobilesam. Should have a `model_type` key in its config.json.
 apple/coreml-detr-semantic-segmentation,vision.segmentation,vision,0.246,897,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in apple/coreml-detr-semantic-segmentation. Should have a `model_type` key in its config.json.
 ZhengPeng7/BiRefNet_512x512,vision.segmentation,vision,0.221,827,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.ZhengPeng7.BiRefNet_512x512.678c37f9158280a2b3000b566ecd12bfbfd1a09c.BiRefNet_config.B
 briaai/RMBG-3.0,vision.segmentation,vision,8.127,812,skipped: too large for the runner (FP32 or file size),,0,
@@ -1786,97 +1676,60 @@ joelseytre/toonout,vision.segmentation,vision,0.443,623,failed: other failure,,0
 Yytsi/floorplan-to-3d-walls,vision.segmentation,vision,0.049,573,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in Yytsi/floorplan-to-3d-walls. Should have a `model_type` key in its config.json.
 keremberke/yolov8m-building-segmentation,vision.segmentation,vision,0.027,571,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `v8` but Transformers does not recognize this architecture. This could be because of an issue w
 pirocheto/schp-lip-20,vision.segmentation,vision,0.067,557,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.pirocheto.schp_hyphen_lip_hyphen_20.7c0028fe34dcd8bd534ffa291a9086cdc856e4a9.configura
-facebook/mask2former-swin-base-IN21k-ade-semantic,vision.segmentation,vision,0.216,452,not run yet,,1,
 microsoft/Florence-2-base,vision.vqa,vlm,0.232,20128768,no GGUF build,,0,
 baidu/Unlimited-OCR,vision.vqa,vlm,3.336,4828933,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc7f)[0x56075ec68c7f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x56075ec6123d] /li
 vikhyatk/moondream2,vision.vqa,vlm,1.927,2173648,no GGUF build,,0,
 deepseek-ai/DeepSeek-OCR,vision.vqa,vlm,3.336,1945423,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc7f)[0x55b46aefbc7f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x55b46aef423d] /li
 nvidia/NVIDIA-Nemotron-Parse-2.0,vision.vqa,vlm,0.903,1359243,no GGUF build,,0,
-OpenGVLab/InternVL2-1B,vision.vqa,vlm,0.938,1087248,not run yet,,1,
-datalab-to/chandra-ocr-2,vision.vqa,vlm,5.296,1076869,not run yet,,1,
 Infomaniak-AI/vllm-translategemma-4b-it,vision.vqa,vlm,4.3,939598,no GGUF build,,0,
-ATH-MaaS/OvisOCR3,vision.vqa,vlm,0.853,714237,not run yet,,1,
-Qwen/Qwen3.5-0.8B-Base,vision.vqa,vlm,0.873,669666,not run yet,,1,
-openbmb/MiniCPM-V-4.7-1B,vision.vqa,vlm,1.554,515977,not run yet,,1,
-MBZUAI/AIN,vision.vqa,vlm,8.291,509552,not run yet,,1,
-nanonets/Nanonets-OCR2-3B,vision.vqa,vlm,3.755,505063,not run yet,,1,
-openbmb/MiniCPM-OCR-1.0,vision.vqa,vlm,1.3,495120,not run yet,,1,
+Qwen/Qwen3.5-0.8B-Base,vision.vqa,vlm,0.873,669666,"tried, no speed row",,1,
+MBZUAI/AIN,vision.vqa,vlm,8.291,509552,"tried, no speed row",,1,
 baidu/Unlimited-OCR-2,vision.vqa,vlm,3.344,457545,failed: architecture not supported by runner,,0,exit 1: 029.510 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model 0.00.053.826 E llama_model_load
 Salesforce/blip-vqa-base,vision.vqa,vlm,0.385,423660,no GGUF build,,0,
-huihui-ai/Qwen2.5-VL-7B-Instruct-abliterated,vision.vqa,vlm,8.292,378722,not run yet,,1,
-Qwen/Qwen3.5-4B-Base,vision.vqa,vlm,4.66,331830,not run yet,,1,
-raxcore-dev/Rax-4.5,vision.vqa,vlm,2.274,325075,not run yet,,1,
-lightonai/LightOnOCR-2-1B,vision.vqa,vlm,1.006,320344,not run yet,,1,
-Qwen/Qwen3.5-2B-Base,vision.vqa,vlm,2.274,274785,not run yet,,1,
 microsoft/Phi-3.5-vision-instruct,vision.vqa,vlm,4.147,273619,no GGUF build,,0,
-datalab-to/surya-ocr-2,vision.vqa,vlm,0.686,260638,not run yet,,1,
 nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1,vision.vqa,vlm,8.722,253151,no GGUF build,,0,
-Qwen/Qwen3.5-9B-Base,vision.vqa,vlm,9.653,250812,not run yet,,1,
-OpenGVLab/InternVL2_5-4B-MPO,vision.vqa,vlm,3.713,244827,not run yet,,1,
 Salesforce/blip2-opt-2.7b,vision.vqa,vlm,3.745,243115,no GGUF build,,0,
 microsoft/Florence-2-large,vision.vqa,vlm,0.777,240402,no GGUF build,,0,
 microsoft/Florence-2-base-ft,vision.vqa,vlm,0.232,224315,no GGUF build,,0,
-ByteDance-Seed/UI-TARS-1.5-7B,vision.vqa,vlm,8.292,223496,not run yet,,1,
 Zyphra/ZAYA1-VL-8B,vision.vqa,vlm,9.722,223080,failed: architecture not supported by runner,,0,exit 1: ad model 0.00.093.045 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model 0.00.177.652 E ll
-NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct,vision.vqa,vlm,2.209,216399,not run yet,,1,
-datalab-to/surya-ocr-2.5,vision.vqa,vlm,0.689,203656,not run yet,,1,
 tiny-random/qwen3.5-moe,vision.vqa,vlm,0.005,201623,no GGUF build,,0,
-dots-studio/dots.ocr,vision.vqa,vlm,3.039,182654,not run yet,,1,
 stepfun-ai/GOT-OCR-2.0-hf,vision.vqa,vlm,0.561,158677,no GGUF build,,0,
 google/paligemma-3b-pt-224,vision.vqa,vlm,2.923,151895,no GGUF build,,0,
 google/paligemma-3b-ft-cococap-448,vision.vqa,vlm,2.924,147952,no GGUF build,,0,
-llamaindex/OCRia-1,vision.vqa,vlm,5.175,127988,not run yet,,1,
 openbmb/MiniCPM-OCR-Jev,vision.vqa,vlm,2.213,124554,failed: other failure,,0,exit -6: pu/bin/libllama-common.so.1(_Z21common_sampler_sampleP14common_samplerP13llama_contextib+0xfc7)[0x7f0e11d8d227] /home/runner/.cache/atlas-bench/llama-c
 florence-community/Florence-2-large,vision.vqa,vlm,0.777,122433,no GGUF build,,0,
-stepfun-ai/GOT-OCR2_0,vision.vqa,vlm,0.716,113869,not run yet,,1,
+stepfun-ai/GOT-OCR2_0,vision.vqa,vlm,0.716,113869,"tried, no speed row",,1,
 deepseek-ai/DeepSeek-OCR-2,vision.vqa,vlm,3.389,113311,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc7f)[0x560044a79c7f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x560044a7223d] /li
 Cactus-Compute/mirage,vision.vqa,vlm,0.108,111299,no GGUF build,,0,
-OpenGVLab/InternVL2-2B,vision.vqa,vlm,2.206,110141,not run yet,,1,
-PaddlePaddle/PaddleOCR-VL-1.6,vision.vqa,vlm,0.959,109062,not run yet,,1,
+PaddlePaddle/PaddleOCR-VL-1.6,vision.vqa,vlm,0.959,109062,"tried, no speed row",,1,
 llava-hf/llava-onevision-qwen2-0.5b-ov-hf,vision.vqa,vlm,0.894,104533,no GGUF build,,0,
 nvidia/NVIDIA-Nemotron-Parse-v1.1,vision.vqa,vlm,0.957,102155,no GGUF build,,0,
-opendatalab/MinerU2.5-2509-1.2B,vision.vqa,vlm,1.156,78606,not run yet,,1,
-liuhaotian/llava-v1.5-7b,vision.vqa,vlm,6.759,71865,not run yet,,1,
+liuhaotian/llava-v1.5-7b,vision.vqa,vlm,6.759,71865,failed: other failure,,0,exit 1: a.cpp was compiled without GPU support warning: consult docs/build.md for compilation instructions 0.00.943.690 I cmn          init: llama threadpool in
 google/paligemma-3b-mix-224,vision.vqa,vlm,2.923,70569,no GGUF build,,0,
 florence-community/Florence-2-base,vision.vqa,vlm,0.232,69868,no GGUF build,,0,
-allenai/Molmo2-8B,vision.vqa,vlm,8.662,64105,not run yet,,1,
-allenai/Molmo2-4B,vision.vqa,vlm,4.851,60339,not run yet,,1,
+allenai/Molmo2-8B,vision.vqa,vlm,8.662,64105,failed: other failure,,0,"exit 1: ly a bug in the model. its type will be overridden 0.00.509.327 I cmn          init: llama threadpool init, n_threads = 4 0.00.747.867 E mtmd_get_memory"
+allenai/Molmo2-4B,vision.vqa,vlm,4.851,60339,failed: other failure,,0,"exit 1: ly a bug in the model. its type will be overridden 0.02.181.630 I cmn          init: llama threadpool init, n_threads = 4 0.02.303.682 E mtmd_get_memory"
 OpenGVLab/InternVL3-1B-hf,vision.vqa,vlm,0.938,59054,no GGUF build,,0,
-xiaomi-research/Xiaomi-OCR-0,vision.vqa,vlm,0.873,55145,not run yet,,1,
-typhoon-ai/typhoon-ocr1.5-2b,vision.vqa,vlm,2.128,53981,not run yet,,1,
 llava-hf/llava-onevision-qwen2-7b-ov-hf,vision.vqa,vlm,8.031,50792,no GGUF build,,0,
 OpenGVLab/Mini-InternVL-Chat-2B-V1-5,vision.vqa,vlm,2.206,47676,no GGUF build,,0,
-OpenGVLab/InternVL3-1B,vision.vqa,vlm,0.938,46106,not run yet,,1,
-Alibaba-DAMO-Academy/RynnBrain1.1-2B,vision.vqa,vlm,2.213,44852,not run yet,,1,
-PaddlePaddle/PaddleOCR-VL,vision.vqa,vlm,0.959,44739,not run yet,,1,
-opendatalab/MinerU2.5-Pro-2604-1.2B,vision.vqa,vlm,1.156,43861,not run yet,,1,
+PaddlePaddle/PaddleOCR-VL,vision.vqa,vlm,0.959,44739,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x56044dc56c6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x56044dc4f23d] /li
 vikp/texify,vision.vqa,vlm,0.312,43279,no GGUF build,,0,
 OpenGVLab/InternVL3-2B-hf,vision.vqa,vlm,2.089,43097,no GGUF build,,0,
-ibm-granite/granite-vision-4.1-4b,vision.vqa,vlm,3.997,40595,not run yet,,1,
 dandelin/vilt-b32-finetuned-vqa,vision.vqa,vlm,0.235,39168,no GGUF build,,0,
-fancyfeast/llama-joycaption-beta-one-hf-llava,vision.vqa,vlm,8.48,37896,not run yet,,1,
-OpenGVLab/InternVL3-8B,vision.vqa,vlm,7.944,36049,not run yet,,1,
-zenosai/MonkeyOCRv2-B-Parsing,vision.vqa,vlm,0.878,35550,not run yet,,1,
-HuggingFaceM4/Idefics3-8B-Llama3,vision.vqa,vlm,8.462,35203,not run yet,,1,
+fancyfeast/llama-joycaption-beta-one-hf-llava,vision.vqa,vlm,8.48,37896,"tried, no speed row",,1,
+HuggingFaceM4/Idefics3-8B-Llama3,vision.vqa,vlm,8.462,35203,"tried, no speed row",,1,
 nvidia/Eagle2-2B,vision.vqa,vlm,2.214,33101,no GGUF build,,0,
 Cloudflare/clef-flash,vision.vqa,vlm,9.41,33041,failed: other failure,,0,exit -6: pu/bin/libllama-common.so.1(_Z21common_sampler_sampleP14common_samplerP13llama_contextib+0xfc7)[0x7fd2d3f8d227] /home/runner/.cache/atlas-bench/llama-c
-openbmb/MiniCPM-V-4.6-Thinking,vision.vqa,vlm,1.3,33030,not run yet,,1,
-opendatalab/MinerU2.5-Pro-2605-1.2B,vision.vqa,vlm,1.156,32776,not run yet,,1,
-tencent/WeVisOne-VL-4B,vision.vqa,vlm,4.831,32579,not run yet,,1,
-OpenGVLab/InternVL3-2B,vision.vqa,vlm,2.089,31978,not run yet,,1,
 google/deplot,vision.vqa,vlm,0.282,31703,no GGUF build,,0,
 microsoft/Florence-2-large-ft,vision.vqa,vlm,0.77,31491,no GGUF build,,0,
 q-future/Q-ReAlign-Mini-0.8B,vision.vqa,vlm,1.107,31137,no GGUF build,,0,
-Hcompany/Holo2-4B,vision.vqa,vlm,4.438,30468,not run yet,,1,
 google/t5gemma-2-1b-1b,vision.vqa,vlm,2.116,29882,no GGUF build,,0,
 deepseek-ai/deepseek-vl2-tiny,vision.vqa,vlm,3.371,27596,no GGUF build,,0,
-lightonai/LightOnOCR-3-4B,vision.vqa,vlm,4.539,24747,not run yet,,1,
-nvidia/LocateAnything-3B,vision.vqa,vlm,3.831,24540,not run yet,,1,
-h2oai/h2o-lightning-4b,vision.vqa,vlm,4.66,24340,not run yet,,1,
-baidu/Unlimited-SVG,vision.vqa,vlm,3.336,24016,not run yet,,1,
-huihui-ai/Huihui-Qwen3-VL-8B-Instruct-abliterated,vision.vqa,vlm,8.767,23604,not run yet,,1,
+nvidia/LocateAnything-3B,vision.vqa,vlm,3.831,24540,"tried, no speed row",,1,
+h2oai/h2o-lightning-4b,vision.vqa,vlm,4.66,24340,"tried, no speed row",,1,
+baidu/Unlimited-SVG,vision.vqa,vlm,3.336,24016,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x56492a7d7c6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x56492a7d023d] /li
 OpenGVLab/InternVL3-8B-hf,vision.vqa,vlm,7.944,23053,no GGUF build,,0,
-nvidia/Nemotron-3.5-Parse,vision.vqa,vlm,0.631,22885,not run yet,,1,
+nvidia/Nemotron-3.5-Parse,vision.vqa,vlm,0.631,22885,"tried, no speed row",,1,
 openbmb/MiniCPM-OCR-1.0-DSpark,vision.vqa,vlm,0.297,21128,no GGUF build,,0,
 OpenGVLab/InternVL3_5-8B-HF,vision.vqa,vlm,8.528,20596,no GGUF build,,0,
 llava-hf/llava-interleave-qwen-0.5b-hf,vision.vqa,vlm,0.864,20462,no GGUF build,,0,
@@ -1884,21 +1737,16 @@ PaddlePaddle/PaddleOCR-VL-1.5,vision.vqa,vlm,0.959,19538,failed: other failure,,
 OpenGVLab/InternVL2_5-8B,vision.vqa,vlm,8.075,18406,no GGUF build,,0,
 LiquidAI/d1-2B,vision.vqa,vlm,1.918,18239,failed: other failure,,0,"exit 1: Q4_K_M.gguf 0.01.413.395 W WARN: This is an experimental CLI for testing multimodal capability. 0.01.413.400 W       For normal use cases, please use th"
 CohereLabs/North-Micro-Vision-Instruct,vision.vqa,vlm,2.485,18074,no GGUF build,,0,
-Tongyi-MAI/MAI-UI-8B,vision.vqa,vlm,8.767,17098,not run yet,,1,
 OpenGVLab/InternVL2-8B,vision.vqa,vlm,8.075,17091,no GGUF build,,0,
 HuggingFaceTB/SmolVLM-Instruct,vision.vqa,vlm,2.246,17076,failed: other failure,,0,exit -6: /home/runner/.cache/atlas-bench/llama-cpu/bin/libmtmd.so.1(mtmd_helper_eval_chunk_single+0x30e)[0x7f8da4d9428e] /home/runner/.cache/atlas-bench/llama-c
 PaddlePaddle/PaddleOCR-VL-1.8,vision.vqa,vlm,0.959,17005,not run yet,,1,
-OpenGVLab/InternVL2_5-2B,vision.vqa,vlm,2.206,16685,not run yet,,1,
+OpenGVLab/InternVL2_5-2B,vision.vqa,vlm,2.206,16685,"tried, no speed row",,1,
 Salesforce/blip2-flan-t5-xl,vision.vqa,vlm,3.942,16671,no GGUF build,,0,
 google/paligemma2-3b-ft-docci-448,vision.vqa,vlm,3.033,16429,no GGUF build,,0,
 AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf,vision.vqa,vlm,8.031,16260,no GGUF build,,0,
-baidu/Qianfan-OCR,vision.vqa,vlm,4.741,16173,not run yet,,1,
-Hcompany/Holo-3.1-0.8B,vision.vqa,vlm,1.107,15881,not run yet,,1,
-lightonai/LightOnOCR-3-0.8B,vision.vqa,vlm,0.853,15437,not run yet,,1,
-llamaindex/vdr-2b-multi-v1,vision.vqa,vlm,2.209,15174,not run yet,,1,
-liuhaotian/llava-v1.6-vicuna-7b,vision.vqa,vlm,7.063,15014,not run yet,,1,
-internlm/Intern-S1-mini,vision.vqa,vlm,8.539,14948,not run yet,,1,
-XingChen-AGI/TeleOCR,vision.vqa,vlm,1.415,14903,not run yet,,1,
+liuhaotian/llava-v1.6-vicuna-7b,vision.vqa,vlm,7.063,15014,failed: other failure,,0,exit 1: a.cpp was compiled without GPU support warning: consult docs/build.md for compilation instructions 0.01.190.786 I cmn          init: llama threadpool in
+internlm/Intern-S1-mini,vision.vqa,vlm,8.539,14948,"tried, no speed row",,1,
+XingChen-AGI/TeleOCR,vision.vqa,vlm,1.415,14903,"tried, no speed row",,1,
 OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview,vision.vqa,vlm,0.392,14892,skipped: too large for the runner (FP32 or file size),,0,
 allenai/Molmo-7B-D-0924,vision.vqa,vlm,8.021,14575,no GGUF build,,0,
 OpenMed/Qwen3.5-2B-MedVL,vision.vqa,vlm,2.213,14433,no GGUF build,,0,
@@ -1908,111 +1756,72 @@ ATH-MaaS/Ovis2.5-2B,vision.vqa,vlm,2.57,12275,no GGUF build,,0,
 Salesforce/blip2-opt-6.7b,vision.vqa,vlm,7.753,10524,no GGUF build,,0,
 xlangai/OpenCUA-7B,vision.vqa,vlm,8.292,10507,no GGUF build,,0,
 kakaocorp/kanana-1.5-v-3b-instruct,vision.vqa,vlm,3.668,10487,no GGUF build,,0,
-tencent/WeVisOne-VL-2B,vision.vqa,vlm,2.442,10287,not run yet,,1,
 nvidia/NVIDIA-Nemotron-Parse-v1.2,vision.vqa,vlm,0.936,10136,no GGUF build,,0,
 OpenGVLab/InternVL3-9B,vision.vqa,vlm,9.139,9590,no GGUF build,,0,
-allenai/Molmo2-O-7B,vision.vqa,vlm,7.761,9568,not run yet,,1,
-huihui-ai/Huihui-Qwen3.5-9B-abliterated,vision.vqa,vlm,9.653,9537,not run yet,,1,
+allenai/Molmo2-O-7B,vision.vqa,vlm,7.761,9568,failed: other failure,,0,"exit 1: ult docs/build.md for compilation instructions 0.03.715.540 I cmn          init: llama threadpool init, n_threads = 4 0.03.923.929 E mtmd_get_memory_usa"
 Open-Bee/Bee-8B-RL,vision.vqa,vlm,8.675,9478,no GGUF build,,0,
 google/paligemma2-3b-mix-224,vision.vqa,vlm,3.032,9301,no GGUF build,,0,
 IDEA-Research/Rex-Omni,vision.vqa,vlm,4.066,9017,failed: other failure,,0,exit 1: E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model 0.00.009.118 E llama_model_load: error 
 ATH-MaaS/Ovis2-1B,vision.vqa,vlm,1.267,8559,no GGUF build,,0,
 ibm-granite/granite-docling-v2-500m,vision.vqa,vlm,0.577,8165,not run yet,,1,
-lingshu-medical-mllm/Lingshu-7B,vision.vqa,vlm,8.292,7789,not run yet,,1,
-nvidia/Nemotron-3-Content-Safety,vision.vqa,vlm,4.3,7689,not run yet,,1,
 ATH-MaaS/Ovis1.6-Llama3.2-3B,vision.vqa,vlm,4.144,7555,no GGUF build,,0,
 sensenova/SenseNova-Loop-9B,vision.vqa,vlm,9.656,7525,failed: architecture not supported by runner,,0,exit 1: 32 E common_fit_params: encountered an error while trying to fit params to free device memory: failed to load model 0.00.108.817 E llama_model_load: err
 PerceptronAI/Isaac-0.1,vision.vqa,vlm,2.567,7029,no GGUF build,,0,
 PerceptronAI/Isaac-0.2-2B-Preview,vision.vqa,vlm,2.567,6847,no GGUF build,,0,
-huihui-ai/Huihui-Qwen3-VL-4B-Instruct-abliterated,vision.vqa,vlm,4.438,6740,not run yet,,1,
-internlm/Intern-Decision-4B,vision.vqa,vlm,4.539,6646,not run yet,,1,
+internlm/Intern-Decision-4B,vision.vqa,vlm,4.539,6646,"tried, no speed row",,1,
 pfnet/plamo-2.1-2b-vl,vision.vqa,vlm,3.094,6624,no GGUF build,,0,
 meta-models/Muse-Glimmer-30B-assistant,vision.vqa,vlm,2.556,6558,no GGUF build,,0,
-Vchitect/ShotVL-3B,vision.vqa,vlm,3.755,6515,not run yet,,1,
 ByteDance/Sa2VA-Qwen3-VL-4B,vision.vqa,vlm,5.057,6353,no GGUF build,,0,
-google/paligemma2-3b-pt-448,vision.vqa,vlm,3.033,6208,not run yet,,1,
+google/paligemma2-3b-pt-448,vision.vqa,vlm,3.033,6208,"tried, no speed row",,1,
 fastino/GLiDE-2B,vision.vqa,vlm,1.882,6064,no GGUF build,,0,
-lightonai/LightOnOCR-3-1B,vision.vqa,vlm,1.006,5962,not run yet,,1,
-google/gemma-4-31B-it-qat-q4_0-unquantized-assistant,vision.vqa,vlm,0.47,5382,not run yet,,1,
+google/gemma-4-31B-it-qat-q4_0-unquantized-assistant,vision.vqa,vlm,0.47,5382,"tried, no speed row",,1,
 OpenGVLab/InternVL3_5-8B-Instruct,vision.vqa,vlm,8.528,5309,no GGUF build,,0,
-microsoft/Mage-VL,vision.vqa,vlm,4.742,5031,not run yet,,1,
-HuggingFaceTB/SmolVLM-256M-Base,vision.vqa,vlm,0.256,4954,not run yet,,1,
+microsoft/Mage-VL,vision.vqa,vlm,4.742,5031,failed: file not found,,0,"exit 1: s is probably a bug in the model. its type will be overridden 0.00.842.238 I cmn          init: llama threadpool init, n_threads = 4 0.01.046.725 E mtmd"
 ATH-MaaS/Ovis2.5-9B,vision.vqa,vlm,9.175,4770,no GGUF build,,0,
-LiquidAI/d1-omni-600M,vision.vqa,vlm,0.587,4732,not run yet,,1,
+LiquidAI/d1-omni-600M,vision.vqa,vlm,0.587,4732,failed: other failure,,0,exit 1: uired but some input tokens were not marked as outputs -> overriding 0.00.298.839 W init_audio: audio input is in experimental stage and may have reduce
 microsoft/llava-med-v1.5-mistral-7b,vision.vqa,vlm,7.566,4605,no GGUF build,,0,
 allenai/MolmoPoint-8B,vision.vqa,vlm,8.678,4535,no GGUF build,,0,
 MiaoshouAI/Florence-2-base-PromptGen,vision.vqa,vlm,0.271,4382,no GGUF build,,0,
-sensenova/SenseNova-Loop-9B-Preview,vision.vqa,vlm,9.656,4314,not run yet,,1,
-lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct,vision.vqa,vlm,8.527,4305,not run yet,,1,
+sensenova/SenseNova-Loop-9B-Preview,vision.vqa,vlm,9.656,4314,"tried, no speed row",,1,
+lmms-lab-encoder/LLaVA-OneVision-2-8B-Instruct,vision.vqa,vlm,8.527,4305,failed: other failure,,0,"exit 1: .114 I cmn          init: llama threadpool init, n_threads = 4 0.01.518.049 E mtmd_get_memory_usage: error: operator(): unable to find tensor v.patch_em"
 dh-unibe/trocr-kurrent,vision.vqa,vlm,0.334,4295,no GGUF build,,0,
 ibm-granite/granite-vision-3.2-2b,vision.vqa,vlm,2.975,4288,failed: other failure,,0,"exit 1: mtmd batch, n_chunks = 1 (done = 4, total = 9) 1.01.455.205 I mtmd batch encoding done in 3480 ms 1.20.406.917 I encoding mtmd batch, n_chunks = 1 (done"
 open-world-agents/Generalist-IDM-1B,vision.vqa,vlm,0.939,4246,no GGUF build,,0,
-huihui-ai/Huihui-Qwen3.5-2B-abliterated,vision.vqa,vlm,2.274,4238,not run yet,,1,
 google/paligemma2-3b-pt-224,vision.vqa,vlm,3.032,4225,no GGUF build,,0,
 deepseek-ai/deepseek-vl-1.3b-chat,vision.vqa,vlm,1.975,4170,no GGUF build,,0,
-infly/Infinity-Parser2-Flash,vision.vqa,vlm,2.213,3959,not run yet,,1,
 nvidia/NV-Reason-CT,vision.vqa,vlm,5.322,3909,no GGUF build,,0,
-inclusionAI/UI-Venus-1.5-2B,vision.vqa,vlm,2.439,3900,not run yet,,1,
-LumineResearch/Lumine2-EN,vision.vqa,vlm,9.653,3859,not run yet,,1,
 gokaygokay/Florence-2-Flux-Large,vision.vqa,vlm,0.823,3636,no GGUF build,,0,
 allenai/Molmo2-ER,vision.vqa,vlm,4.851,3579,no GGUF build,,0,
 AI4Chem/ChemVLM-8B,vision.vqa,vlm,8.075,3562,no GGUF build,,0,
-stanford-oval/churro-3B,vision.vqa,vlm,3.755,3560,not run yet,,1,
-ibm-granite/granite-4.0-3b-vision,vision.vqa,vlm,3.997,3558,not run yet,,1,
-OmniJev/OneJev1.6-0.8B,vision.vqa,vlm,0.853,3465,not run yet,,1,
-inclusionAI/SingVL_S1_4B,vision.vqa,vlm,4.539,3420,not run yet,,1,
 gokaygokay/Florence-2-SD3-Captioner,vision.vqa,vlm,0.271,3400,no GGUF build,,0,
-internlm/CapRL-Qwen3VL-4B,vision.vqa,vlm,4.438,3379,not run yet,,1,
 tinyllava/TinyLLaVA-Phi-2-SigLIP-3.1B,vision.vqa,vlm,3.217,3365,no GGUF build,,0,
 bczhou/tiny-llava-v1-hf,vision.vqa,vlm,1.41,3264,no GGUF build,,0,
-numind/NuExtract-2.0-2B,vision.vqa,vlm,2.209,3236,not run yet,,1,
 florence-community/Florence-2-large-ft,vision.vqa,vlm,0.77,3223,no GGUF build,,0,
-OmniJev/OneJev1.6-4B,vision.vqa,vlm,4.539,3176,not run yet,,1,
-typhoon-ai/typhoon-ocr2-2b,vision.vqa,vlm,2.213,3064,not run yet,,1,
 ibm-granite/granite-vision-3.3-2b-chart2csv-preview,vision.vqa,vlm,2.975,3040,no GGUF build,,0,
 llm-jp/llm-jp-4-vl-9b,vision.vqa,vlm,9.055,2980,failed: other failure,,0,"exit 1: moving '<|end|>' token from EOG list 0.01.405.698 I cmn          init: llama threadpool init, n_threads = 4 0.01.725.183 E mtmd_get_memory_usage: error:"
-HuggingFaceTB/SmolVLM-500M-Base,vision.vqa,vlm,0.507,2963,not run yet,,1,
 microsoft/udop-large,vision.vqa,vlm,0.742,2961,no GGUF build,,0,
-Vchitect/ShotVL-7B,vision.vqa,vlm,8.292,2948,not run yet,,1,
-THUSI-Lab/GameScaling-2B-S3,vision.vqa,vlm,2.722,2921,not run yet,,1,
-tencent/WeMM-Ecom-9B,vision.vqa,vlm,9.41,2889,not run yet,,1,
-HelloKKMe/GTA1-7B,vision.vqa,vlm,8.292,2833,not run yet,,1,
 HuggingFaceM4/Florence-2-DocVQA,vision.vqa,vlm,0.823,2819,no GGUF build,,0,
-THUSI-Lab/GameScaling-9B-S3,vision.vqa,vlm,9.41,2808,not run yet,,1,
-tencent/WeMM-Ecom-4B,vision.vqa,vlm,4.539,2775,not run yet,,1,
 ByteDance-Seed/UI-TARS-7B-DPO,vision.vqa,vlm,8.291,2728,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc7f)[0x559593056c7f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x55959304f23d] /li
 tencent/Youtu-Parsing-Omni,vision.vqa,vlm,5.334,2720,no GGUF build,,0,
 ibm-granite/granite-vision-3.1-2b-preview,vision.vqa,vlm,2.975,2703,failed: other failure,,0,"exit 1: mtmd batch, n_chunks = 1 (done = 4, total = 9) 1.01.551.055 I mtmd batch encoding done in 3448 ms 1.20.321.015 I encoding mtmd batch, n_chunks = 1 (done"
-Qwen/Qwen2-VL-2B,vision.vqa,vlm,2.209,2686,not run yet,,1,
-Cloudflare/clairic-flash,vision.vqa,vlm,9.653,2685,not run yet,,1,
-XiaomiMiMo/MiMo-Embodied-7B,vision.vqa,vlm,8.306,2676,not run yet,,1,
+Qwen/Qwen2-VL-2B,vision.vqa,vlm,2.209,2686,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x5566ee5dcc6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x5566ee5d523d] /li
+Cloudflare/clairic-flash,vision.vqa,vlm,9.653,2685,"tried, no speed row",,1,
 LumineResearch/Lumine2,vision.vqa,vlm,9.653,2641,not run yet,,1,
-datalab-to/lift,vision.vqa,vlm,9.653,2634,not run yet,,1,
-internlm/CapRL-Eval-3B,vision.vqa,vlm,3.755,2625,not run yet,,1,
-internlm/CapRL-3B,vision.vqa,vlm,3.755,2615,not run yet,,1,
-5CD-AI/Vintern-1B-v3_5,vision.vqa,vlm,0.938,2518,not run yet,,1,
+5CD-AI/Vintern-1B-v3_5,vision.vqa,vlm,0.938,2518,"tried, no speed row",,1,
 deepseek-community/DeepSeek-OCR-2,vision.vqa,vlm,3.389,2514,no GGUF build,,0,
-baichuan-inc/BaichuanMed-OCR-7B,vision.vqa,vlm,8.292,2504,not run yet,,1,
+baichuan-inc/BaichuanMed-OCR-7B,vision.vqa,vlm,8.292,2504,"tried, no speed row",,1,
 HuggingFaceTB/SmolVLM2-2.2B-Base,vision.vqa,vlm,2.246,2488,no GGUF build,,0,
 microsoft/kosmos-2.5,vision.vqa,vlm,1.375,2480,no GGUF build,,0,
-leloy/Anole-7b-v0.1-hf,vision.vqa,vlm,7.082,2437,not run yet,,1,
+leloy/Anole-7b-v0.1-hf,vision.vqa,vlm,7.082,2437,"tried, no speed row",,1,
 lightonai/LightOn-rerank-LW-2B,vision.vqa,vlm,2.213,2428,no GGUF build,,0,
 monkeyslikebananas/Qwen3-VL-8B-NSFW-Caption-V4.5,vision.vqa,vlm,8.767,2414,no GGUF build,,0,
-nvidia/Qwen2.5-VL-7B-Surg-CholecT50,vision.vqa,vlm,8.292,2395,not run yet,,1,
 Salesforce/blip-vqa-capfilt-large,vision.vqa,vlm,0.769,2386,no GGUF build,,0,
-FreedomIntelligence/HuatuoGPT-3-9B,vision.vqa,vlm,9.41,2384,not run yet,,1,
 inference-optimization/GLM-5.3-Flash-0.1B-A0.1B,vision.vqa,vlm,0.084,2379,no GGUF build,,0,
 allenai/MolmoMotion-4B-H3-F30,vision.vqa,vlm,4.851,2354,no GGUF build,,0,
 allenai/MolmoWeb-4B,vision.vqa,vlm,4.851,2353,no GGUF build,,0,
 ATH-MaaS/Ovis2-4B,vision.vqa,vlm,4.616,2276,no GGUF build,,0,
-microsoft/X-Reasoner-7B,vision.vqa,vlm,8.292,2261,not run yet,,1,
-tencent/WeMM-Ecom-2B,vision.vqa,vlm,2.213,2244,not run yet,,1,
 nvidia/EGM-8B,vision.vqa,vlm,8.767,2233,no GGUF build,,0,
-internlm/CapRL-InternVL3.5-8B,vision.vqa,vlm,8.528,2229,not run yet,,1,
 deepseek-community/deepseek-vl-1.3b-chat,vision.vqa,vlm,1.963,2228,no GGUF build,,0,
-inclusionAI/UI-Venus-Ground-7B,vision.vqa,vlm,8.292,2215,not run yet,,1,
-AminiTech/Soma-1X-lite,vision.vqa,vlm,2.213,2213,not run yet,,1,
-internlm/Spatial-SSRL-7B,vision.vqa,vlm,8.292,2195,not run yet,,1,
 Open-Bee/Bee-8B-SFT,vision.vqa,vlm,8.675,2192,no GGUF build,,0,
 lmms-lab/LLaVA-OneVision-1.5-8B-Instruct,vision.vqa,vlm,8.527,2191,no GGUF build,,0,
 PaddlePaddle/HPD-Parsing,vision.vqa,vlm,1.072,2188,no GGUF build,,0,
@@ -2021,57 +1830,38 @@ OpenGVLab/ScaleCUA-7B,vision.vqa,vlm,8.292,2085,no GGUF build,,0,
 dots-studio/dots.ocr.base,vision.vqa,vlm,3.039,2078,no GGUF build,,0,
 lightonai/LightOn-rerank-PW-2B,vision.vqa,vlm,2.213,2077,no GGUF build,,0,
 OpenGVLab/ScaleCUA-3B,vision.vqa,vlm,3.755,2073,no GGUF build,,0,
-typhoon-ai/typhoon-ocr-3b,vision.vqa,vlm,3.755,2073,not run yet,,1,
 internlm/JanusCoderV-8B,vision.vqa,vlm,8.528,2046,no GGUF build,,0,
-google/gemma-4-26B-A4B-it-qat-q4_0-unquantized-assistant,vision.vqa,vlm,0.42,2036,not run yet,,1,
+google/gemma-4-26B-A4B-it-qat-q4_0-unquantized-assistant,vision.vqa,vlm,0.42,2036,"tried, no speed row",,1,
 Kling-Keye-Official/Thyme-RL,vision.vqa,vlm,8.292,2029,no GGUF build,,0,
-inclusionAI/ViLaSR,vision.vqa,vlm,8.292,2010,not run yet,,1,
-inclusionAI/ZwZ-7B,vision.vqa,vlm,8.292,1996,not run yet,,1,
 google/paligemma2-3b-mix-448,vision.vqa,vlm,3.033,1981,no GGUF build,,0,
 qvac/VisionPsy-Nano-460M,vision.vqa,vlm,0.507,1972,not run yet,,1,
 tencent/POINTS-Reader,vision.vqa,vlm,4.11,1968,no GGUF build,,0,
 lightonai/LightOn-rerank-PW-4B,vision.vqa,vlm,4.539,1959,no GGUF build,,0,
 YannQi/R-4B,vision.vqa,vlm,4.819,1943,failed: other failure,,0,exit -6: /atlas-bench/llama-cpu/bin/libmtmd.so.1(_Z21mtmd_get_memory_usagePKc19mtmd_context_params+0x88)[0x7f3e466eef88] /home/runner/.cache/atlas-bench/llama-c
 allenai/Molmo3-4B,vision.vqa,vlm,4.876,1931,no GGUF build,,0,
-torchcast-ai/torchcast-decision-4b,vision.vqa,vlm,5.175,1931,not run yet,,1,
-inclusionAI/SingGuard-2b,vision.vqa,vlm,2.128,1927,not run yet,,1,
 TaichuAI/ZDTaichu5.0-9B,vision.vqa,vlm,9.794,1908,failed: other failure,,0,exit 1:  be ignored warning: one possible reason is that llama.cpp was compiled without GPU support warning: consult docs/build.md for compilation instructions 
-OpenGVLab/ZeroGUI-AndroidLab-7B,vision.vqa,vlm,8.291,1905,not run yet,,1,
-OpenGVLab/ZeroGUI-OSWorld-7B,vision.vqa,vlm,8.291,1905,not run yet,,1,
-typhoon-ai/typhoon-ocr-7b,vision.vqa,vlm,8.292,1874,not run yet,,1,
 inclusionAI/VISTA-9B,vision.vqa,vlm,9.41,1870,no GGUF build,,0,
-SalahALHaismawi/Nuqta-Arabic-OCR-4B,vision.vqa,vlm,4.754,1867,not run yet,,1,
 PerceptronAI/Isaac-0.2-1B,vision.vqa,vlm,1.268,1839,no GGUF build,,0,
 allenai/Molmo3-8B,vision.vqa,vlm,8.695,1831,no GGUF build,,0,
 berhaan/kumru2b-siglip2-vlm,vision.vqa,vlm,2.375,1820,no GGUF build,,0,
 inclusionAI/SingGuard-NSFA-0.8B,vision.vqa,vlm,1.107,1817,no GGUF build,,0,
-internlm/Spatial-SSRL-Qwen3VL-4B,vision.vqa,vlm,4.827,1816,not run yet,,1,
 ATH-MaaS/Ovis2-8B,vision.vqa,vlm,8.935,1814,no GGUF build,,0,
-SalahALHaismawi/Nuqta-Arabic-OCR-0.8B,vision.vqa,vlm,0.89,1808,not run yet,,1,
 ATH-MaaS/OvisOCR,vision.vqa,vlm,1.379,1800,no GGUF build,,0,
 inclusionAI/SingGuard-NSFA-4B,vision.vqa,vlm,5.174,1794,no GGUF build,,0,
-huihui-ai/Huihui-Qwen3.5-0.8B-abliterated,vision.vqa,vlm,0.873,1741,not run yet,,1,
-CraftJarvis/JarvisVLA-Qwen2-VL-7B,vision.vqa,vlm,8.291,1725,not run yet,,1,
 nvidia/Muse-Spark-Open-816B-A42B-DFlash2,vision.vqa,vlm,4.384,1692,no GGUF build,,0,
-inclusionAI/ZwZ-4B,vision.vqa,vlm,4.827,1675,not run yet,,1,
 ibm-granite/granite-vision-5.0-4b,vision.vqa,vlm,3.997,1674,not run yet,,1,
-sherif1313/Arabic-English-handwritten-OCR-v3,vision.vqa,vlm,3.755,1674,not run yet,,1,
-tencent/Youtu-VL-4B-Instruct,vision.vqa,vlm,5.341,1674,not run yet,,1,
-THUSI-Lab/GameScaling-0.8B-S3,vision.vqa,vlm,1.107,1653,not run yet,,1,
+tencent/Youtu-VL-4B-Instruct,vision.vqa,vlm,5.341,1674,failed: other failure,,0,exit -6: s-bench/llama-cpu/bin/llama-mtmd-cli(+0xcc6f)[0x55609dc4fc6f] /home/runner/.cache/atlas-bench/llama-cpu/bin/llama-mtmd-cli(+0x523d)[0x55609dc4823d] /li
 nvidia/Eagle2-1B,vision.vqa,vlm,1.063,1633,no GGUF build,,0,
-CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it,vision.vqa,vlm,4.3,1585,not run yet,,1,
 fastino/GLiDE-0.8B,vision.vqa,vlm,0.752,1573,no GGUF build,,0,
 xiaomi-research/xiaomi-lens-0,vision.vqa,vlm,4.622,1564,no GGUF build,,0,
 Salesforce/blip2-opt-6.7b-coco,vision.vqa,vlm,7.753,1548,no GGUF build,,0,
-HuggingFaceTB/SmolVLM-Base,vision.vqa,vlm,2.246,1546,not run yet,,1,
+HuggingFaceTB/SmolVLM-Base,vision.vqa,vlm,2.246,1546,"tried, no speed row",,1,
 OpenGVLab/InternVL3_5-4B-Instruct,vision.vqa,vlm,4.732,1545,no GGUF build,,0,
 ZJU-AI4H/Hulu-Med-7B,vision.vqa,vlm,8.045,1522,no GGUF build,,0,
 HemmingwayAI/Astrea-R8-Chat-9B,vision.vqa,vlm,9.41,1521,not run yet,,1,
 google/pix2struct-ai2d-base,vision.vqa,vlm,0.282,1514,no GGUF build,,0,
-StanfordAIMI/CheXOne,vision.vqa,vlm,3.755,1509,not run yet,,1,
 lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct,vision.vqa,vlm,5.253,1505,no GGUF build,,0,
 tencent/WePocketModel1.0-4B,vision.vqa,vlm,4.539,1501,not run yet,,1,
-ML-Intern-lab/Qwen3.5-0.8B-weight-space-programming,vision.vqa,vlm,0.873,1492,not run yet,,1,
 allenai/Molmo-7B-O-0924,vision.vqa,vlm,7.665,1491,no GGUF build,,0,
 ZJU-AI4H/Hulu-Med-4B,vision.vqa,vlm,4.833,1445,no GGUF build,,0,
 google/paligemma-3b-pt-448,vision.vqa,vlm,2.924,1380,no GGUF build,,0,

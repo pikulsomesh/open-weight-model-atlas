@@ -1,17 +1,6 @@
-# License batch 91 (2026-12-05)
+# License batch 91 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `gronlp/gpt2-medium-italian-embeddings`
-
-- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-italian-embeddings (1,141 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ofa-sys/small-stable-diffusion`
 
@@ -358,4 +347,15 @@ You agree not to use the Artifact or its Derivatives in any of the following way
 We release the LLäMmlein models under a research-only RAIL-M license. See [license.md](./license.md) for details.
 [Data Take Down](https://www.informatik.uni-wuerzburg.de/datascience/projects/nlp/llammlein/)
 ```
+
+## Family `xenova/llama2.c-stories110m`
+
+- Representative repo: https://huggingface.co/Xenova/llama2.c-stories110M (1,055 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

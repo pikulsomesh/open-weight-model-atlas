@@ -1,22 +1,22 @@
 {
- "generated_at": "2026-12-05T16:36:29Z",
- "records": 13391,
- "cells": 50850,
- "edge_models": 3573,
- "reference_models": 905,
+ "generated_at": "2026-12-06T08:20:04Z",
+ "records": 13407,
+ "cells": 50830,
+ "edge_models": 3572,
+ "reference_models": 911,
  "edge_models_by_evidence": {
-  "cataloged": 3573,
-  "quality_ESTIMATED": 42,
-  "quality_MEASURED": 145,
+  "cataloged": 3572,
+  "quality_ESTIMATED": 119,
+  "quality_MEASURED": 153,
   "quality_PUBLISHED": 391,
-  "retention_ESTIMATED": 174,
-  "retention_MEASURED": 5,
-  "speed_ESTIMATED": 974,
-  "speed_MEASURED": 1172
+  "retention_ESTIMATED": 435,
+  "retention_MEASURED": 9,
+  "speed_ESTIMATED": 975,
+  "speed_MEASURED": 1345
  },
  "edge_sub_areas": 17,
  "models_by_area": {
-  "text": 1141,
+  "text": 1140,
   "vision": 974,
   "retrieval": 591,
   "audio": 157,
@@ -26,11 +26,11 @@
   "video": 8
  },
  "reference_models_by_area": {
-  "vision": 189,
+  "vision": 190,
   "image_generation": 121,
   "speech": 55,
   "audio": 64,
-  "text": 300,
+  "text": 305,
   "multimodal": 85,
   "video": 75,
   "retrieval": 16
@@ -38,25 +38,25 @@
  "license_tiers": {
   "A": 2368,
   "D": 238,
-  "E": 816,
+  "E": 815,
   "B": 102,
   "C": 49
  },
  "size_bands": {
   "4-10b": 641,
   "1-2b": 400,
-  "lt1b": 2007,
+  "lt1b": 2006,
   "2-4b": 525
  },
  "params_estimated": 590,
  "quant_methods": {
-  "none": 3567,
-  "gguf": 6620,
+  "none": 3566,
+  "gguf": 6630,
   "torch_dynamic": 1614,
   "ternary": 7,
   "awq": 72,
   "mlx": 483,
-  "gptq": 120,
+  "gptq": 121,
   "binary": 1,
   "fp8": 2
  },
@@ -87,7 +87,7 @@
   },
   "retrieval.reranking": {
    "models": 94,
-   "scored": 17
+   "scored": 25
   },
   "speech.asr": {
    "models": 292,
@@ -102,7 +102,7 @@
    "scored": 23
   },
   "text.chat": {
-   "models": 1118,
+   "models": 1117,
    "scored": 138
   },
   "text.reasoning": {
@@ -110,7 +110,7 @@
    "scored": 4
   },
   "text.summarization": {
-   "models": 717,
+   "models": 716,
    "scored": 138
   },
   "video.understanding": {
@@ -140,11 +140,11 @@
  },
  "targets": {
   "edge_models": [
-   3573,
+   3572,
    2500
   ],
   "text_models": [
-   1141,
+   1140,
    1200
   ],
   "retrieval_models": [

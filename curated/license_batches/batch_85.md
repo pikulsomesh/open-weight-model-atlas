@@ -1,17 +1,6 @@
-# License batch 85 (2026-12-05)
+# License batch 85 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `timinar/baby-llama`
-
-- Representative repo: https://huggingface.co/timinar/baby-llama-58m (1,640 downloads)
-- Other repos: none
-- HF license tags in family: unknown
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `deepseek-ai/deepseek-math`
 
@@ -362,6 +351,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it (1,585 downloads)
 - Other repos: none
 - HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `fredzhang7/distilgpt2-stable-diffusion-v2`
+
+- Representative repo: https://huggingface.co/FredZhang7/distilgpt2-stable-diffusion-v2 (1,577 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -1,17 +1,6 @@
-# License batch 84 (2026-12-05)
+# License batch 84 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `human-centered-summarization/financial-summarization-pegasus`
-
-- Representative repo: https://huggingface.co/human-centered-summarization/financial-summarization-pegasus (1,750 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sbintuitions/sarashina-embedding-v2`
 
@@ -385,4 +374,15 @@ Website: [https://svector.co.in](https://svector.co.in)
 
 © 2025 SVECTOR Corporation. All Rights Reserved.
 ```
+
+## Family `timinar/baby-llama`
+
+- Representative repo: https://huggingface.co/timinar/baby-llama-58m (1,640 downloads)
+- Other repos: none
+- HF license tags in family: unknown
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

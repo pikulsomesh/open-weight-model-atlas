@@ -1,17 +1,6 @@
-# License batch 86 (2026-12-05)
+# License batch 86 (2026-12-06)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `fredzhang7/distilgpt2-stable-diffusion-v2`
-
-- Representative repo: https://huggingface.co/FredZhang7/distilgpt2-stable-diffusion-v2 (1,577 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/mask2former-swin-small-cityscapes-semantic`
 
@@ -289,6 +278,17 @@ Copyright (c) Meta Platforms, Inc. All Rights Reserved.
 - Representative repo: https://huggingface.co/bigscience/bloomz-1b1 (1,428 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `oddadmix/lahgtna-omnivoice-v2`
+
+- Representative repo: https://huggingface.co/oddadmix/lahgtna-omnivoice-v2 (1,424 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
