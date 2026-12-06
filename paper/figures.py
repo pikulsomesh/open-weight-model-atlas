@@ -856,6 +856,35 @@ AGREE_PAIRS = [  # pairs of independent signals on the same models, fixed before
     ("tts_intel_wer", "tts_utmos", "tts")]
 
 
+def license_kappa(nums):
+    """Second coding of a random, area-stratified sample of license families, coded blind to the pipeline's tiers
+    (curated/audit/license_second_coding.csv): agreement, Cohen's kappa and a bootstrap 95% CI over families."""
+    p = ROOT / "curated" / "audit" / "license_second_coding.csv"
+    if not p.exists():
+        return
+    import csv, random
+    rows = list(csv.DictReader(p.open()))
+    a, b = [r["pipeline_tier"] for r in rows], [r["second_tier"] for r in rows]
+
+    def kappa(x, y):
+        n = len(x)
+        po = sum(i == j for i, j in zip(x, y)) / n
+        cx, cy = Counter(x), Counter(y)
+        pe = sum(cx[t] * cy[t] for t in set(x) | set(y)) / n / n
+        return 1.0 if pe == 1 else (po - pe) / (1 - pe)
+    rng = random.Random(0)
+    boot = []
+    for _ in range(5000):
+        idx = [rng.randrange(len(a)) for _ in a]
+        boot.append(kappa([a[i] for i in idx], [b[i] for i in idx]))
+    boot.sort()
+    nums.set("license.kappa.n", len(rows))
+    nums.set("license.kappa.agree", sum(i == j for i, j in zip(a, b)))
+    nums.set("license.kappa", kappa(a, b), "{:.2f}")
+    nums.set("license.kappa.lo", boot[int(0.025 * len(boot))], "{:.2f}")
+    nums.set("license.kappa.hi", boot[int(0.975 * len(boot)) - 1], "{:.2f}")
+
+
 def spearman(x, y):
     def ranks(v):
         order = sorted(range(len(v)), key=lambda i: v[i])
@@ -1384,6 +1413,7 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     spd = speed_data(cal_path, nums)
     replica_noise(nums)
     agreement(atlas, nums)
+    license_kappa(nums)
     S = router_data(router_path, nums)
     nums.set("areas.scored", len({r[0]["area"] for r in rows if r[3] is not None}))
     v1, grids = reach_data(atlas, subs, tier_ids, nums)
