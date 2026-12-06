@@ -76,7 +76,7 @@ export function pickModel(route, catalog, { budgetMb, loaded, sizes, hasWebGPU }
   return { model: smallest, why: reasons.join("; ") };
 }
 
-// ESTIMATED weights size when the Hub API is unreachable:
+// PREDICTED weights size when the Hub API is unreachable:
 // ~0.6 bytes/param for 4-bit (incl. embeddings kept at higher precision), 1.1 for 8-bit.
 export function estimateMb(m, hasWebGPU) {
   const dt = m.dtype[hasWebGPU && m.prefer_device !== "wasm" ? "webgpu" : "wasm"];

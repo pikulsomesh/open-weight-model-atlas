@@ -43,7 +43,7 @@
     try {
       const ev = (await getJson("data/coverage.json")).edge_models_by_evidence || {};
       const n = (k) => (ev[k] ?? 0).toLocaleString("en-US");
-      if (ev.cataloged) evLine = `<p class="small">Edge set by evidence: ${n("cataloged")} cataloged, ${n("quality_PUBLISHED")} with a PUBLISHED quality score${ev.quality_MEASURED ? `, ${n("quality_MEASURED")} with a MEASURED quality score` : ""}, ${n("speed_MEASURED")} with MEASURED speed and ${n("speed_ESTIMATED")} with ESTIMATED speed.</p>`;
+      if (ev.cataloged) evLine = `<p class="small">Edge set by evidence: ${n("cataloged")} cataloged, ${n("quality_PUBLISHED")} with a PUBLISHED quality score${ev.quality_MEASURED ? `, ${n("quality_MEASURED")} with a MEASURED quality score` : ""}, ${n("speed_MEASURED")} with MEASURED speed and ${n("speed_PREDICTED")} with PREDICTED speed.</p>`;
     } catch { /* optional */ }
     root.innerHTML = evLine + `
       <p class="small">${total} models${sample ? " (fictitious sample data until the first snapshot)" : ""}, ${edgeCount} of them in the edge set${byFit ? " (runs on a 4-core CPU with 16 GB of RAM)" : ` (at or under ${fmt(EDGE)} parameters)`}.

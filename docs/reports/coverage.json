@@ -6,12 +6,12 @@
  "reference_models": 910,
  "edge_models_by_evidence": {
   "cataloged": 3573,
-  "quality_ESTIMATED": 119,
+  "quality_PREDICTED": 119,
   "quality_MEASURED": 154,
   "quality_PUBLISHED": 391,
-  "retention_ESTIMATED": 435,
+  "retention_PREDICTED": 435,
   "retention_MEASURED": 9,
-  "speed_ESTIMATED": 975,
+  "speed_PREDICTED": 975,
   "speed_MEASURED": 1361
  },
  "edge_sub_areas": 17,

@@ -19,7 +19,7 @@ from collections import Counter, defaultdict
 from pipeline.common import RAW, ROOT, SITE_DATA, edge_cfg, load_config, log, now_iso, today, write_json
 
 SCHEMA_VERSION = "0.4.0"
-EV_ORDER = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
+EV_ORDER = {"PREDICTED": 0, "PUBLISHED": 1, "MEASURED": 2}
 RECORD_KEYS = ["id", "model_id", "role", "size_band", "variant_repo_id", "variant_file", "family", "base_model", "area",
                "sub_area", "secondary_sub_areas", "release_date", "params_total", "params_active",
                "quant_method", "native_low_bit", "quant_type", "quant_bits", "bits_per_weight",
@@ -163,7 +163,7 @@ def main() -> int:
                                  src.get("accessed", today()), True)
             speed[tier] = sp
         ev = dict(r["evidence"])
-        ev["license_tier"] = "PUBLISHED" if r["license_decision"] == "curated" else "ESTIMATED"
+        ev["license_tier"] = "PUBLISHED" if r["license_decision"] == "curated" else "PREDICTED"
         rec = {**r, "raw_scores": raw_scores, "quality_retained_pct": qr, "speed": speed,
                "evidence": ev, "sources": S.items, "last_checked": acc}
         out_records.append({k: rec.get(k) for k in RECORD_KEYS})
@@ -215,7 +215,7 @@ def main() -> int:
                     "norm_score": bns.get("value"), "norm_score_commercial": bns.get("value_commercial"),
                     "speed": spd, "run": run_recipe(recipes, tier_class[tid], best),
                     "alternatives": [v["id"] for v in feas[1:]],
-                    "evidence_level": min(levels, key=lambda x: EV_ORDER[x]) if levels else None})
+                    "evidence_level": min(["PREDICTED" if x == "ESTIMATED" else x for x in levels], key=lambda x: EV_ORDER[x]) if levels else None})
 
     atlas = {"schema_version": SCHEMA_VERSION, "atlas_version": dt.date.today().strftime("%Y-%m"),
              "generated_at": now_iso(),
@@ -259,7 +259,7 @@ def main() -> int:
     edge_sa = {r["sub_area"] for r in edge}
     tiers_lic = Counter(r["license_tier"] for r in edge)
     bands = Counter(r["size_band"] for r in edge)
-    est = sum(1 for r in edge if (r["evidence"] or {}).get("params_total") == "ESTIMATED")
+    est = sum(1 for r in edge if (r["evidence"] or {}).get("params_total") == "PREDICTED")
     qm = Counter(r["quant_method"] for r in out_records if r["role"] == "edge")
     per_area = targets.get("edge_models_per_area", {})
     cov = {"generated_at": atlas["generated_at"], "records": len(out_records), "cells": len(cells),
@@ -281,7 +281,7 @@ def main() -> int:
              f"- Edge models by evidence level (each counted separately, never summed): "
              + ", ".join(f"{k} {v}" for k, v in by_evidence.items()) + f"; across {len(edge_sa)} sub-areas",
              f"- Records: {len(out_records)} (model x quant variant), matrix cells: {len(cells)}",
-             f"- Size bands (edge): {dict(sorted(bands.items(), key=lambda x: str(x[0])))}; params ESTIMATED from file size: {est}",
+             f"- Size bands (edge): {dict(sorted(bands.items(), key=lambda x: str(x[0])))}; params PREDICTED from file size: {est}",
              f"- License tiers (edge models): {dict(sorted(tiers_lic.items()))}",
              f"- Quant methods (edge records): {dict(qm)}", "",
              "| Area | Edge models | Target | Reference ceilings |", "|---|---|---|---|"]

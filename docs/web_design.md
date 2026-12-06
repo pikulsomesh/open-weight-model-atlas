@@ -26,7 +26,7 @@ links and focus rings light blue, score scale stepped dark-to-red.
 - **Score cells**: one-hue red sequential scale, `--score-1` (lightest) to `--score-5`, by
   normalized score (<40, 40–60, 60–75, 75–90, ≥90). Ink stays neutral.
 - **Evidence level**: glyph and border, never colour. MEASURED `●` solid border,
-  PUBLISHED `○` solid border, ESTIMATED `◌` dashed border.
+  PUBLISHED `○` solid border, PREDICTED `◌` dashed border.
 - **License tiers** (same mapping as the paper): A blue, B light blue, C light red, D red,
   E gray (dashed). Shown as chips: tinted fill, coloured border, neutral ink letter.
 - **Modalities** (categorical, same order as the paper): text red, speech blue, vision dark
@@ -74,7 +74,7 @@ advice" wherever license tiers appear.
 ## Measured results page (`site/measured.html`)
 
 - Shows only MEASURED numbers, from `data/atlas/measured.json` (written by `tools/split_atlas.py`
-  in the pages build; derived from `atlas.json` in local previews). ESTIMATED retention points
+  in the pages build; derived from `atlas.json` in local previews). PREDICTED retention points
   are off by default and drawn hollow with a dashed outline when switched on.
 - Speed: log-log scatter of speed against parameters, one point per model and quantization,
   whiskers = ± in-job std. The caption states the 17–27% between-runner spread of the x64 label

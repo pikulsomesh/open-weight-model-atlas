@@ -59,7 +59,7 @@ def _variant(r: dict) -> str:
 
 def measured_extract(atlas: dict) -> dict:
     """Compact rows for the Measured page: every MEASURED speed and quality number, and
-    every quantization-retention value (MEASURED and ESTIMATED, labelled).
+    every quantization-retention value (MEASURED and PREDICTED, labelled).
 
     Rows are positional lists to keep the file small; the column names travel with them.
     """

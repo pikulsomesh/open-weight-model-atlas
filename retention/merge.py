@@ -16,7 +16,7 @@ the mean because the ratio is meaningless there.
 In quant_retention.csv:
   * same-model rows (model_id set) are MEASURED comparisons of this repo's files;
   * bucket rows (no model_id) are the median over measured models in that size bucket and
-    are ESTIMATED when applied to other models. Buckets we did not measure get no row,
+    are PREDICTED when applied to other models. Buckets we did not measure get no row,
     so larger models get no retention-based score (never extrapolated upward).
 """
 from __future__ import annotations
@@ -215,7 +215,7 @@ def main() -> int:
         med = statistics.median(v for _, v in vals)
         out.append({"model_id": "", "quant_method": "gguf", "quant_type": q, "quant_bits": NOMINAL_BITS.get(q, ""),
                     "size_bucket": b, "area": "text", "metric": TASKS_LABEL, "retained_pct": round(med, 2),
-                    "evidence_level": "ESTIMATED", "source_url": REPO_FILE,
+                    "evidence_level": "PREDICTED", "source_url": REPO_FILE,
                     "notes": f"harness: median of {len(vals)} measured models in bucket {b} "
                              f"({', '.join(sorted(m for m, _ in vals))})"})
     with CURATED.open("w", newline="") as f:

@@ -138,7 +138,7 @@ try {
         ["t/llm-a", "Q8_0", "text.chat", 6e8, "A", 8.5, 100, "MEASURED", "t/llm-a::bf16", "m"],
         ["t/llm-a", "Q4_K_M", "text.chat", 6e8, "A", 4.9, 97, "MEASURED", "t/llm-a::bf16", "m"],
         ["t/llm-a", "Q2_K", "text.chat", 6e8, "A", 2.6, 40, "MEASURED", "t/llm-a::bf16", "m"],
-        ["t/llm-c", "Q4_K_M", "text.chat", 1e9, "A", 4.9, 95, "ESTIMATED", "t/llm-c::bf16", "m"]] },
+        ["t/llm-c", "Q4_K_M", "text.chat", 1e9, "A", 4.9, 95, "PREDICTED", "t/llm-c::bf16", "m"]] },
     };
     await mp.route(/\/data\/atlas\/measured\.json$/, (r) => r.fulfill({ json: fx }));
     await mp.goto(`http://localhost:${port}/measured.html`);
@@ -150,9 +150,9 @@ try {
     await mp.selectOption("#speed select.v", "*");
     if ((await mp.$$eval("#speed .viz-wrap svg .pt", (e) => e.length)) !== 3) fail("'All' quantizations should plot 3 points");
     if ((await mp.$$eval("#retention .viz-wrap svg path.rline", (e) => e.length)) !== 1) fail("retention chart should draw one MEASURED line");
-    if ((await mp.$$eval("#retention .viz-wrap svg .pt.e", (e) => e.length)) !== 0) fail("ESTIMATED points should be off by default");
+    if ((await mp.$$eval("#retention .viz-wrap svg .pt.e", (e) => e.length)) !== 0) fail("PREDICTED points should be off by default");
     await mp.check("#retention input.est");
-    if ((await mp.$$eval("#retention .viz-wrap svg .pt.e", (e) => e.length)) !== 1) fail("ESTIMATED toggle should add hollow points");
+    if ((await mp.$$eval("#retention .viz-wrap svg .pt.e", (e) => e.length)) !== 1) fail("PREDICTED toggle should add hollow points");
     const q = await mp.textContent("#quality");
     if (!/lower is better/.test(q) || !/t\/asr-a/.test(q)) fail("quality table should list ASR rows, lower-is-better");
     const firstRow = await mp.textContent("#quality tbody tr td:nth-child(2)");
