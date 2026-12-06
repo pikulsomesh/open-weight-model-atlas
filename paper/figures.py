@@ -333,6 +333,18 @@ def edge_data(atlas, subs, nums):
                                               and r["quality_retained_pct"].get("evidence_level") == "MEASURED")),
              "{:,}")
     nums.set("edge.variants", sum(1 for r in recs if r["model_id"] in edge_models), "{:,}")
+    nums.set("catalog.variants", len(recs), "{:,}")
+    # released in the 12 months before the snapshot was built, at most 9B parameters (original checkpoints)
+    import datetime as _dt
+    built = _dt.date.fromisoformat(str(atlas.get("generated_at", ""))[:10] or "2026-12-01")
+    first = {}
+    for r in recs:
+        first.setdefault(r["model_id"], r)
+    recent = [r for r in first.values() if r.get("release_date")
+              and (built - _dt.date.fromisoformat(r["release_date"][:10])).days <= 365]
+    nums.set("catalog.recent.n", len(recent), "{:,}")
+    nums.set("catalog.recent.edge", sum(1 for r in recent if r.get("params_total")
+                                        and r["params_total"] <= EDGE_MAX_PARAMS), "{:,}")
 
     fits = fitting_models(recs)
 
