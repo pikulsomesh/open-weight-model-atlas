@@ -57,6 +57,68 @@ def wait_ready(base: str, proc, limit: int = 900) -> None:
     raise TimeoutError("llama-server did not become ready")
 
 
+def score_row(doc: dict, i: int, text: str, fin: str, ntok: int, reasoning: str, secs: float, process_results) -> dict:
+    res = process_results(doc, [THINK.sub("", text).strip()])
+    return {"i": i, "key": doc["key"], "response": text, "reasoning_chars": len(reasoning), "finish": fin,
+            "tokens": ntok, "s": round(secs, 1), "prompt_strict": bool(res["prompt_level_strict_acc"]),
+            "inst_strict": [bool(x) for x in res["inst_level_strict_acc"]],
+            "prompt_loose": bool(res["prompt_level_loose_acc"]),
+            "inst_loose": [bool(x) for x in res["inst_level_loose_acc"]]}
+
+
+def write_out(a, rows: list[dict], build: str, t0: float, quant: str) -> int:
+    import lm_eval
+
+    out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": quant, "shard": a.shard,
+           "chat_template": bool(a.chat), "max_tokens": a.max_tokens, "limit": a.limit, "n_prompts": len(rows),
+           "llama_build": build, "lm_eval": getattr(lm_eval, "__version__", ""),
+           "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),
+           "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+           "wall_s": round(time.time() - t0, 1), "rows": rows}
+    Path(a.out).parent.mkdir(parents=True, exist_ok=True)
+    Path(a.out).write_text(json.dumps(out))
+    ps = sum(x["prompt_strict"] for x in rows) / max(1, len(rows))
+    print(f"done {a.model_id} shard {a.shard}: {len(rows)} prompts, prompt_strict={ps:.3f}", flush=True)
+    print("IFEVAL_JSON_BEGIN")
+    print(json.dumps({k: v for k, v in out.items() if k != "rows"} | {"prompt_strict": ps}))
+    print("IFEVAL_JSON_END")
+    return 0
+
+
+def run_hf(a, docs: list, idx: list[int], process_results) -> int:
+    """Greedy transformers generate in FP32 (small custom-architecture models only)."""
+    import torch
+    import transformers
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    torch.set_num_threads(os.cpu_count() or 4)
+    tok = retry(lambda: AutoTokenizer.from_pretrained(a.repo, trust_remote_code=True))
+    model = retry(lambda: AutoModelForCausalLM.from_pretrained(a.repo, trust_remote_code=True,
+                                                               torch_dtype=torch.float32)).eval()
+    t0, rows = time.time(), []
+    for j, i in enumerate(idx):
+        p = docs[i]["prompt"]
+        t1 = time.time()
+        if a.chat and tok.chat_template:
+            ids = tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True,
+                                          return_tensors="pt")
+        else:
+            ids = tok(p, return_tensors="pt").input_ids
+        with torch.inference_mode():
+            out = model.generate(ids, max_new_tokens=a.max_tokens, do_sample=False,
+                                 pad_token_id=tok.pad_token_id or tok.eos_token_id)
+        new = out[0, ids.shape[1]:]
+        text = tok.decode(new, skip_special_tokens=True)
+        fin = "length" if len(new) >= a.max_tokens else "stop"
+        rows.append(score_row(docs[i], i, text, fin, len(new), "", time.time() - t1, process_results))
+        if j % 20 == 0:
+            ps = sum(x["prompt_strict"] for x in rows) / len(rows)
+            print(f"[{j + 1}/{len(idx)}] prompt_strict={ps:.3f} tokens={len(new)} elapsed={time.time() - t0:.0f}s",
+                  flush=True)
+    a.file = "original weights (transformers FP32)"
+    return write_out(a, rows, f"transformers {transformers.__version__}", t0, "FP32")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--server", required=True)
@@ -70,6 +132,8 @@ def main() -> int:
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--out", required=True)
     ap.add_argument("--convert", default="llama-bin/conv/convert_hf_to_gguf.py")
+    ap.add_argument("--backend", default="llama", choices=["llama", "hf"],
+                    help="hf: transformers FP32 generate, for architectures llama.cpp cannot convert")
     a = ap.parse_args()
 
     from datasets import load_dataset
@@ -81,6 +145,8 @@ def main() -> int:
     idx = list(range(len(docs)))[k::n]
     if a.limit:
         idx = idx[: a.limit]
+    if a.backend == "hf":
+        return run_hf(a, docs, idx, process_results)
     if a.file:
         path = retry(lambda: hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None))
     else:  # no Q8_0 GGUF published: convert the original weights with llama.cpp's converter
