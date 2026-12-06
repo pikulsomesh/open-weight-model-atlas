@@ -4,7 +4,7 @@
 
 ## Family `nomic-ai/nomic-embed-text-v1`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,199,965 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,183,533 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `prism-ml/ternary-bonsai-2.5`
 
-- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (1,163,594 downloads)
+- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (1,100,607 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -42,59 +42,9 @@ The MTP draft head (blk.64) starts from the Bonsai 2 27B MTP head, which was ini
 Released under [Apache 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for upstream attribution and the provenance of the draft head included in the MTP variants.
 ```
 
-## Family `bvra/megadescriptor-t-224`
-
-- Representative repo: https://huggingface.co/BVRA/MegaDescriptor-T-224 (1,124,525 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-4.0
-- Current atlas tier (pre-audit): D
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openbmb/voxcpm2`
-
-- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,109,982 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license, free for commercial use. For production deployments, we recommend thorough testing and safety evaluation tailored to your use case.
-```
-
-## Family `openai/whisper-tiny`
-
-- Representative repo: https://huggingface.co/openai/whisper-tiny (1,093,645 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/table-transformer-structure-recognition`
-
-- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,093,555 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `unsloth/qwen-image-2.1`
 
-- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1 (549,285 downloads)
+- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1 (557,326 downloads)
 - Other repos: unsloth/Qwen-Image-2.1-FP8
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -169,20 +119,48 @@ Subject to Section 2 (Grant of Rights), you may distribute copies or make the Ma
 This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 ```
 
-## Family `comfy-org/ace-step-1.5`
+## Family `openbmb/voxcpm2`
 
-- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (1,070,469 downloads)
+- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,095,010 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license, free for commercial use. For production deployments, we recommend thorough testing and safety evaluation tailored to your use case.
+```
+
+## Family `microsoft/table-transformer-structure-recognition`
+
+- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,090,966 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openai/whisper-tiny`
+
+- Representative repo: https://huggingface.co/openai/whisper-tiny (1,079,886 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `datalab-to/chandra-ocr-2`
 
-- Representative repo: https://huggingface.co/datalab-to/chandra-ocr-2 (1,057,516 downloads)
+- Representative repo: https://huggingface.co/datalab-to/chandra-ocr-2 (1,076,869 downloads)
 - Other repos: none
 - HF license tags in family: openrail
 - Current atlas tier (pre-audit): B
@@ -254,9 +232,20 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
 ```
 
+## Family `bvra/megadescriptor-t-224`
+
+- Representative repo: https://huggingface.co/BVRA/MegaDescriptor-T-224 (1,073,862 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `zai-org/glm-5.2`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (1,012,893 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (1,015,335 downloads)
 - Other repos: zai-org/GLM-5.2-FP8
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -264,4 +253,15 @@ Commercial and broader use licenses may be available from Licensor at the follow
 - Gated: no
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
+
+## Family `comfy-org/ace-step-1.5`
+
+- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (1,043,743 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

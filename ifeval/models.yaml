@@ -1,0 +1,50 @@
+# IFEval re-measurement of PUBLISHED IFEval scores on GitHub-hosted runners (4 vCPU / 16 GB).
+# Purpose: check how far PUBLISHED numbers (Open LLM Leaderboard v2 = third-party harness;
+# model_card = self-reported by the publisher) are from what this project measures itself.
+#
+# Recipe (matches the leaderboard's lm-eval-harness leaderboard_ifeval task where it can):
+# google/IFEval (541 prompts), 0-shot, greedy, max 1280 new tokens, chat template on/off as the
+# leaderboard ran the model; llama.cpp llama-server with the model's Q8_0 GGUF (BF16 is the
+# leaderboard's precision; Q8_0 retains ~100% on the retention set); scored with lm-eval's own
+# IFEval checker (lm_eval.tasks.ifeval.utils). Thinking blocks are removed before scoring.
+#
+# `published` = the value in the atlas at selection time (fraction), `source` = leaderboard or
+# model_card. `gguf` = GGUF repo; empty = plan.py searches the Hub for one with a Q8_0 file.
+# Shards split the 541 prompts so one job stays well under the 5 h limit.
+defaults: {max_tokens: 1280, chat: true}
+models:
+  # self-reported (model card) IFEval, edge models in the atlas
+  - {model_id: DeepMount00/Llama-3.1-8b-ITA, params_b: 8.03, published: 0.7917, source: model_card}
+  - {model_id: Polygl0t/Tucano2-qwen-3.7B-Instruct, params_b: 3.7, published: 0.4167, source: model_card, backend: hf, dtype: bfloat16, shards: 10}  # custom BPE tokenizer: llama.cpp converter rejects it
+  - {model_id: dphn/dolphin-2.9.3-mistral-7B-32k, params_b: 7.25, published: 0.4126, source: model_card}
+  - {model_id: opencerebral/Boris-2-Instruct, params_b: 0.14, published: 0.1941, source: model_card, backend: hf}  # Boris2 arch: llama.cpp cannot convert
+  - {model_id: opencerebral/Boris-2-Think-Instruct, params_b: 0.14, published: 0.1738, source: model_card, max_tokens: 4096, backend: hf}
+  # Open LLM Leaderboard v2 (chat template on), most-downloaded edge chat models, by size
+  - {model_id: Qwen/Qwen2.5-0.5B-Instruct, params_b: 0.49, published: 0.307, source: leaderboard}
+  - {model_id: h2oai/h2o-danube3-500m-chat, params_b: 0.51, published: 0.221, source: leaderboard}
+  - {model_id: meta-llama/Llama-3.2-1B-Instruct, params_b: 1.24, published: 0.57, source: leaderboard}
+  - {model_id: ibm-granite/granite-3.1-1b-a400m-instruct, params_b: 1.33, published: 0.469, source: leaderboard}
+  - {model_id: Qwen/Qwen2.5-1.5B-Instruct, params_b: 1.54, published: 0.448, source: leaderboard}
+  - {model_id: Qwen/Qwen2-1.5B-Instruct, params_b: 1.54, published: 0.337, source: leaderboard}
+  - {model_id: tiiuae/Falcon3-1B-Instruct, params_b: 1.67, published: 0.556, source: leaderboard}
+  - {model_id: LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct, params_b: 2.41, published: 0.795, source: leaderboard}
+  - {model_id: google/gemma-2-2b-it, params_b: 2.61, published: 0.567, source: leaderboard}
+  - {model_id: Qwen/Qwen2.5-3B-Instruct, params_b: 3.09, published: 0.647, source: leaderboard}
+  - {model_id: meta-llama/Llama-3.2-3B-Instruct, params_b: 3.21, published: 0.739, source: leaderboard}
+  - {model_id: tiiuae/Falcon3-3B-Instruct, params_b: 3.23, published: 0.698, source: leaderboard}
+  - {model_id: microsoft/Phi-3.5-mini-instruct, params_b: 3.82, published: 0.577, source: leaderboard}
+  - {model_id: microsoft/Phi-4-mini-instruct, params_b: 3.84, published: 0.738, source: leaderboard}
+  - {model_id: nvidia/Nemotron-Mini-4B-Instruct, params_b: 4.19, published: 0.667, source: leaderboard}
+  - {model_id: mistralai/Mistral-7B-Instruct-v0.1, params_b: 7.24, published: 0.449, source: leaderboard}
+  - {model_id: HuggingFaceH4/zephyr-7b-beta, params_b: 7.24, published: 0.495, source: leaderboard}
+  - {model_id: allenai/OLMo-2-1124-7B-Instruct, params_b: 7.3, published: 0.724, source: leaderboard}
+  - {model_id: tiiuae/Falcon3-7B-Instruct, params_b: 7.46, published: 0.761, source: leaderboard}
+  - {model_id: Qwen/Qwen2.5-7B-Instruct, params_b: 7.62, published: 0.759, source: leaderboard}
+  - {model_id: LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct, params_b: 7.82, published: 0.814, source: leaderboard}
+  - {model_id: NousResearch/Hermes-3-Llama-3.1-8B, params_b: 8.03, published: 0.617, source: leaderboard}
+  - {model_id: DeepMount00/Llama-3-8b-Ita, params_b: 8.03, published: 0.753, source: leaderboard}
+  - {model_id: ibm-granite/granite-3.1-8b-instruct, params_b: 8.17, published: 0.721, source: leaderboard}
+  # added at the paper's request: the edge models that set the atlas's IFEval frontier
+  - {model_id: allenai/Llama-3.1-Tulu-3-8B, params_b: 8.03, published: 0.8267, source: leaderboard}
+  - {model_id: allenai/Llama-3.1-Tulu-3-8B-DPO, params_b: 8.03, published: 0.8029, source: leaderboard}
+  - {model_id: VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct, params_b: 8.03, published: 0.8017, source: leaderboard}

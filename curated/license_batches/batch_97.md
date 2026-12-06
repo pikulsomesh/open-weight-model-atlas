@@ -2,11 +2,111 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `maritaca-ai/sabia`
+
+- Representative repo: https://huggingface.co/maritaca-ai/sabia-7b (772 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/music-flamingo-think-2601`
+
+- Representative repo: https://huggingface.co/nvidia/music-flamingo-think-2601-hf (734 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
+```
+
+## Family `mo-thecreator/vit-facial-expression-recognition`
+
+- Representative repo: https://huggingface.co/mo-thecreator/vit-Facial-Expression-Recognition (728 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `julien-c/hotdog-not-hotdog`
+
+- Representative repo: https://huggingface.co/julien-c/hotdog-not-hotdog (713 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `tiantiaf/wavlm-large-age-sex`
 
-- Representative repo: https://huggingface.co/tiantiaf/wavlm-large-age-sex (648 downloads)
+- Representative repo: https://huggingface.co/tiantiaf/wavlm-large-age-sex (694 downloads)
 - Other repos: none
 - HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-labs-audio-visual-flamingo`
+
+- Representative repo: https://huggingface.co/nvidia/nemotron-labs-audio-visual-flamingo-hf (690 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Underlying datasets and components retain their original licenses and distribution terms. AVF uses Qwen2.5-7B as the base LLM and Apache 2.0 component, with AF-Whisper/OmniVinci-derived components under NVIDIA OneWay Noncommercial terms.
+```
+
+## Family `adit-jain/soccana`
+
+- Representative repo: https://huggingface.co/Adit-jain/soccana (680 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mshamrai/yolov8s-visdrone`
+
+- Representative repo: https://huggingface.co/mshamrai/yolov8s-visdrone (678 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sdadas/polish-gpt2-large`
+
+- Representative repo: https://huggingface.co/sdadas/polish-gpt2-large (652 downloads)
+- Other repos: none
+- HF license tags in family: lgpl
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -15,344 +115,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `crumb/bloom`
 
-- Representative repo: https://huggingface.co/crumb/bloom-560m-RLHF-SD2-prompter-aesthetic (595 downloads)
+- Representative repo: https://huggingface.co/crumb/bloom-560m-RLHF-SD2-prompter-aesthetic (593 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition`
-
-- Representative repo: https://huggingface.co/Bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition (586 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiantiaf/wavlm-large-msp-podcast-emotion-dim`
-
-- Representative repo: https://huggingface.co/tiantiaf/wavlm-large-msp-podcast-emotion-dim (573 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `keremberke/yolov8m-building-segmentation`
-
-- Representative repo: https://huggingface.co/keremberke/yolov8m-building-segmentation (568 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `declare-lab/jam-0.5`
-
-- Representative repo: https://huggingface.co/declare-lab/JAM-0.5 (566 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/declare-lab/JAM-0.5/blob/main/LICENSE.md
-
-```text
-# LICENSE
-
-## 1. Model & License Summary
-
-This repository contains **JAM** (the "Model"), the first open-sourced model released under **Project Jamify**, developed for facilitating academic research and creative exploration in AI-generated songs from lyrics. The Model is subject to:
-
-1. The **Project Jamify License**: Intended **solely for non-commercial, academic, and entertainment purposes**
-2. The **Stability AI Community License Agreement**, provided in the file ʼʼʼSTABILITY_AI_COMMUNITY_LICENSE.mdʼʼʼ.  
-
-By using or distributing this Model, you **agree** to adhere to all applicable licenses and restrictions, as summarized below.
-
----
-
-## 2. Project Jamify License Terms
-
-**JAM** is developed with the primary objective of facilitating academic research and creative exploration in AI-generated songs from lyrics. We emphasize the following:
-
-- **No copyrighted material** was used in a way that would intentionally infringe on intellectual property rights. JAM is not designed to reproduce or imitate any specific artist, label, or protected work.
-- Outputs generated by JAM must **not be used to create or disseminate content that violates copyright laws**.
-- The **commercial use of JAM or its outputs is strictly prohibited**.
-- Responsibility for the use of the model and its outputs lies entirely with the end user, who must ensure all uses comply with applicable legal and ethical standards.
-
----
-
-## 3. Stability AI Community License Requirements
-
-- You must comply with the **Stability AI Community License Agreement** (the "Agreement") for any usage, distribution, or modification of this Model.
-- **Non-Commercial Use**: This Model is for research and academic purposes only. Any commercial usage requires registering with Stability AI or obtaining a separate commercial license.
-- **Attribution & Notice**:  
-  - Retain the notice:  
-    ʼʼʼ
-    This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved.
-    ʼʼʼ
-  - Clearly display "Powered by Stability AI" if you build upon or showcase this Model.
-- **Disclaimer & Liability**: This Model is provided **"AS IS"** with **no warranties**. Neither we nor Stability AI will be liable for any claim or damages related to Model use.
-
-See ʼʼʼSTABILITY_AI_COMMUNITY_LICENSE.mdʼʼʼ for the full text.
-
----
-
-## 4. UK Data Copyright Exemption
-
-This Model was developed under the **UK data copyright exemption for non-commercial research**. Distribution or use outside these bounds must **not** violate that exemption or infringe on any underlying dataset's license.
-
----
-
-## 5. Further Information
-
-- **Stability AI License Terms**: <https://stability.ai/community-license>  
-
-For questions, concerns, or collaboration inquiries, please contact the Project Jamify team via the official repository or project website.
-
----
-
-**End of License**.
-```
-
-### Model card: License section (verbatim)
-
-```text
-**JAM** is the first open-sourced model released under **Project Jamify**, developed for facilitating academic research and creative exploration in AI-generated songs from lyrics. The model is subject to:
-
-1. **Project Jamify License**: Intended **solely for non-commercial, academic, and entertainment purposes**
-2. **Stability AI Community License Agreement**: Required due to use of Stability AI model components
-
-### Key Restrictions:
-- **No copyrighted material** was used in a way that would intentionally infringe on intellectual property rights
-- **JAM is not designed** to reproduce or imitate any specific artist, label, or protected work
-- Outputs generated by JAM must **not be used to create or disseminate content that violates copyright laws**
-- **Commercial use of JAM or its outputs is strictly prohibited**
-- **Attribution Required**: Must retain "This Stability AI Model is licensed under the Stability AI Community License, Copyright © Stability AI Ltd. All Rights Reserved."
-
-### Responsibility
-Responsibility for the use of the model and its outputs lies entirely with the end user, who must ensure all uses comply with applicable legal and ethical standards.
-
-For complete license terms, see [LICENSE.md](https://github.com/declare-lab/jamify/blob/main/LICENSE.md) and [STABILITY_AI_COMMUNITY_LICENSE.md](https://github.com/declare-lab/jamify/blob/main/STABILITY_AI_COMMUNITY_LICENSE.md).
-
-For questions, concerns, or collaboration inquiries, please contact the Project Jamify team via the official repository.
-```
-
-## Family `riverrider/motherlode-code-small-en-v0.1`
-
-- Representative repo: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1 (561 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/LICENSE
-
-```text
-Business Source License 1.1
-
-Parameters
-
-Licensor:             Sunstone North Lab LLC
-Licensed Work:        motherlode-code-small-en-v0.1: the model weights in every
-                      format in this repository (model.safetensors, onnx/ and
-                      gguf/), and the files fitted to those weights (centring/,
-                      engine/, heads/ and tower/). The configuration, tokenizer
-                      and sentence-transformers files are bge-small-en-v1.5's
-                      and remain under its MIT License; see NOTICE.
-                      The Licensed Work is (c) 2026 Sunstone North Lab LLC.
-Additional Use Grant: You may make production use of the Licensed Work and of
-                      derivative works of it for any internal purpose,
-                      including commercial development on your own or your
-                      employer's source code and data, with no limit on seats
-                      or users, provided that your use does not include:
-                      (a) offering the Licensed Work or a derivative work of it
-                          to third parties as a hosted or managed embedding,
-                          search or retrieval service; or
-                      (b) supplying the Licensed Work or a derivative work of
-                          it to third parties as part of a product or service,
-                          whether sold, licensed or given away.
-                      For clarity, the rights the Terms below grant everyone
-                      include evaluating and benchmarking the Licensed Work,
-                      publishing measurements of it, and fine-tuning,
-                      converting and redistributing it for non-production use
-                      under this License.
-Change Date:          September 15, 2030
-Change License:       Apache License, Version 2.0
-
-For a license to the uses the Additional Use Grant excludes, contact
-burton@sunstonenorth.com.
-
-Notice
-
-The Business Source License (this document, or the "License") is not an Open
-Source license. However, the Licensed Work will eventually be made available
-under an Open Source License, as stated in this License.
-
------------------------------------------------------------------------------
-
-Business Source License 1.1
-
-License text copyright © 2017 MariaDB Corporation Ab, All Rights Reserved.
-"Business Source License" is a trademark of MariaDB Corporation Ab.
-
-Terms
-
-The Licensor hereby grants you the right to copy, modify, create derivative
-works, redistribute, and make non-production use of the Licensed Work. The
-Licensor may make an Additional Use Grant, above, permitting limited
-production use.
-
-Effective on the Change Date, or the fourth anniversary of the first publicly
-available distribution of a specific version of the Licensed Work under this
-License, whichever comes first, the Licensor hereby grants you rights under
-the terms of the Change License, and the rights granted in the paragraph
-above terminate.
-
-If your use of the Licensed Work does not comply with the requirements
-currently in effect as described in this License, you must purchase a
-commercial license from the Licensor, its affiliated entities, or authorized
-resellers, or you must refrain from using the Licensed Work.
-
-All copies of the original and modified Licensed Work, and derivative works
-of the Licensed Work, are subject to this License. This License applies
-separately for each version of the Licensed Work and the Change Date may vary
-for each version of the Licensed Work released by Licensor.
-
-You must conspicuously display this License on each original or modified copy
-of the Licensed Work. If you receive the Licensed Work in original or
-modified form from a third party, the terms and conditions set forth in this
-License apply to your use of that work.
-
-Any use of the Licensed Work in violation of this License will automatically
-terminate your rights under this License for the current and all other
-versions of the Licensed Work.
-
-This License does not grant you any right in any trademark or logo of
-Licensor or its affiliates (provided that you may use a trademark or logo of
-Licensor as expressly required by this License).
-
-TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON
-AN “AS IS” BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS,
-EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND
-TITLE.
-
-MariaDB hereby grants you permission to use this License’s text to license
-your works, and to refer to it using the trademark “Business Source License”,
-as long as you comply with the Covenants of Licensor below.
-
-Covenants of Licensor
-
-In consideration of the right to use this License’s text and the “Business
-Source License” name and trademark, Licensor covenants to MariaDB, and to all
-other recipients of the licensed work to be provided by Licensor:
-
-1. To specify as the Change License the GPL Version 2.0 or any later version,
-   or a license that is compatible with GPL Version 2.0 or a later version,
-   where “compatible” means that software provided under the Change License can
-   be included in a program with software provided under GPL Version 2.0 or a
-   later version. Licensor may specify additional Change Licenses without
-   limitation.
-
-2. To either: (a) specify an additional grant of rights to use that does not
-   impose any additional restriction on the right granted in this License, as
-   the Additional Use Grant; or (b) insert the text “None”.
-
-3. To specify a Change Date.
-
-4. Not to modify this License in any other way.
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/NOTICE
-
-```text
-motherlode-code-small-en-v0.1 is derived from BAAI/bge-small-en-v1.5
-(https://huggingface.co/BAAI/bge-small-en-v1.5), released under the MIT License
-below, as stated in its card and in FlagEmbedding's LICENSE
-(https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE).
-
-These files are bge-small-en-v1.5's configuration, tokenizer and
-sentence-transformers layout, and remain under that MIT License: config.json,
-tokenizer.json, tokenizer_config.json, special_tokens_map.json, vocab.txt,
-modules.json, sentence_bert_config.json and 1_Pooling/config.json.
-The weights are a derivative work and are licensed as LICENSE states.
-
------------------------------------------------------------------------------
-
-MIT License
-
-Copyright (c) 2022 staoxiao
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-```
-
-## Family `jslin09/bloom`
-
-- Representative repo: https://huggingface.co/jslin09/bloom-560m-finetuned-fraud (556 downloads)
-- Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `opengvlab/internvl2-llama3`
-
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-Llama3-76B (552 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This project is released under the MIT License. This project uses the pre-trained Hermes-2-Theta-Llama-3-70B as a component, which is licensed under the Llama 3 Community License.
-```
-
-## Family `cahya/gpt2-large-indonesian`
-
-- Representative repo: https://huggingface.co/cahya/gpt2-large-indonesian-522M (524 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

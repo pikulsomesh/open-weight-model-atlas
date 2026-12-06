@@ -33,17 +33,26 @@ CHAT_SUFFIX = re.compile(r"[-_. ]?(instruct|chat|it|hf|sft|dpo|rlhf)$")
 QUANT_IN_NAME = re.compile(r"\b(fp8|nvfp4|fp4|int4|int8|awq|gptq|gguf|4bit|8bit|w4a16|w8a8)\b", re.I)
 HF_LINK = re.compile(r"huggingface\.co/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)")
 EFFORT = re.compile(r"\s*\((?:[^)]*)\)\s*")
+# A dated release tag is part of the model's identity, not an effort/mode note: LMArena's
+# "Qwen3-235B-A22B-Instruct (2507)" is the repo Qwen3-235B-A22B-Instruct-2507, and dropping the
+# tag joined its score to the base Qwen3-235B-A22B. Turn "(2507)", "(0528)", "(2025-07)" or
+# "(20250715)" into a "-<tag>" suffix before the other parentheticals are stripped.
+DATE_TAG = re.compile(r"\s*\(\s*(\d{4}(?:-\d{2}){0,2}|\d{8})\s*\)")
+
+
+def untag(name: str) -> str:
+    return EFFORT.sub(" ", DATE_TAG.sub(lambda m: "-" + m.group(1).replace("-", ""), name))
 CHAT_METRICS = {"lmarena_text", "ifeval"}
 NUM = re.compile(r"\d+(?:\.\d+)?")
 
 
 def numbers(name: str) -> tuple:
-    n = EFFORT.sub(" ", name).split("/")[-1].lower().replace("_", ".")
+    n = untag(name).split("/")[-1].lower().replace("_", ".")
     return tuple(sorted(NUM.findall(n)))
 
 
 def key(name: str) -> str:
-    n = EFFORT.sub(" ", name).strip().lower()
+    n = untag(name).strip().lower()
     n = n.split("/")[-1]
     return re.sub(r"[^a-z0-9.]+", "", n.replace("_", "-"))
 
@@ -111,7 +120,7 @@ def main() -> int:
         else:
             k = key(name)
             exact = [c for c in by_key.get(k, []) if ok_area(c)]
-            stripped = [c for c in by_stripped.get(key(strip_chat(EFFORT.sub(" ", name).strip())), [])
+            stripped = [c for c in by_stripped.get(key(strip_chat(untag(name).strip())), [])
                         if ok_area(c)]
             pool = list(dict.fromkeys(exact + stripped))
             if wants_chat:

@@ -50,6 +50,27 @@ def int8(model):
     return torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
 
 
+def w4_rtn(model, block: int = 32):
+    """Simulated 4-bit weights: every nn.Linear weight is rounded to nearest the way llama.cpp's Q4_0 does
+    (blocks of 32 along the input dimension, one scale per block, d = signed absmax / -8, q = 0..15) and
+    stored dequantized in FP32. A quality-retention probe only: compute stays FP32, so no speed rows."""
+    import torch
+
+    model.float()
+    with torch.no_grad():
+        for mod in model.modules():
+            if isinstance(mod, torch.nn.Linear):
+                w = mod.weight.data
+                o, i = w.shape
+                x = torch.nn.functional.pad(w, (0, (-i) % block)).view(o, -1, block)
+                amax = x.gather(-1, x.abs().argmax(-1, keepdim=True))
+                d = amax / -8
+                inv = torch.where(d != 0, 1 / d, torch.zeros_like(d))
+                q = (x * inv + 8.5).floor().clamp(0, 15)
+                mod.weight.data.copy_(((q - 8) * d).view(o, -1)[:, :i])
+    return model
+
+
 def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads: int) -> list[dict]:
     from sentence_transformers import SentenceTransformer
 
@@ -62,14 +83,12 @@ def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads:
                                 config_kwargs={"use_memory_efficient_attention": False, "unpad_inputs": False})
     if variant == "INT8-DYNAMIC":
         m = int8(m)
-    tok = m.tokenizer
-    ids = tok(TEXT * 20, add_special_tokens=False)["input_ids"][:126]
-    text = tok.decode(ids)
-    b32 = [text] * 32
-    t32 = timed(lambda: m.encode(b32, batch_size=32), repeats)
-    t1 = timed(lambda: m.encode([text], batch_size=1), repeats * 5, warmup=3)
-    rows = [{"test": "b32_128tok", "metric": "texts_s", "vals": [32 / t for t in t32]},
-            {"test": "b1_128tok_latency", "metric": "ms", "vals": [1000 * t for t in t1]}]
+    rows = []
+    if variant == "W4-RTN":
+        m = w4_rtn(m)
+        quality = True
+    else:
+        rows = timed_embed(m, repeats)
     if quality:  # a quality failure must not discard the speed rows above
         try:
             import yaml
@@ -83,10 +102,24 @@ def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads:
             q = m.encode([queries[x] for x in qids], batch_size=32, normalize_embeddings=True,
                          prompt_name="query" if "query" in (getattr(m, "prompts", {}) or {}) else None)
             rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
-                         "vals": [ndcg10(q, d, qids, dids, qrels)], "note": "quality row, not speed"})
+                         "vals": [ndcg10(q, d, qids, dids, qrels)], "note": "quality row, not speed"
+                         + ("; simulated Q4_0-style 4-bit weights (round-to-nearest, block 32), FP32 compute"
+                            if variant == "W4-RTN" else "")})
         except Exception as e:  # noqa: BLE001
             rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
                          "error": f"{type(e).__name__}: {str(e)[:250]}"})
+    return rows
+
+
+def timed_embed(m, repeats: int) -> list[dict]:
+    tok = m.tokenizer
+    ids = tok(TEXT * 20, add_special_tokens=False)["input_ids"][:126]
+    text = tok.decode(ids)
+    b32 = [text] * 32
+    t32 = timed(lambda: m.encode(b32, batch_size=32), repeats)
+    t1 = timed(lambda: m.encode([text], batch_size=1), repeats * 5, warmup=3)
+    rows = [{"test": "b32_128tok", "metric": "texts_s", "vals": [32 / t for t in t32]},
+            {"test": "b1_128tok_latency", "metric": "ms", "vals": [1000 * t for t in t1]}]
     return rows
 
 
@@ -201,17 +234,21 @@ def run_asr(model_id: str, variant: str, repeats: int, threads: int, audio: str,
                  chunk_length_s=30)
     if variant == "INT8-DYNAMIC":
         p.model = int8(p.model)
+    if variant == "W4-RTN":
+        p.model = w4_rtn(p.model)
     gen = {"language": "en", "task": "transcribe"} if "whisper" in p.model.config.model_type else {}
     kw = {"generate_kwargs": gen} if gen else {}
-    clip, sr = sf.read(audio, dtype="float32")
-    warm = clip[: sr * 30]
-    p({"raw": warm, "sampling_rate": sr}, **kw)
-    t = []
-    for _ in range(repeats):
-        t0 = time.perf_counter()
-        p({"raw": clip, "sampling_rate": sr}, **kw)
-        t.append(time.perf_counter() - t0)
-    rows = [{"test": "rtfx_600s_en", "metric": "rtfx", "vals": [len(clip) / sr / v for v in t]}]
+    rows = []
+    if variant != "W4-RTN":  # simulated 4-bit computes in FP32: WER only, no speed rows
+        clip, sr = sf.read(audio, dtype="float32")
+        warm = clip[: sr * 30]
+        p({"raw": warm, "sampling_rate": sr}, **kw)
+        t = []
+        for _ in range(repeats):
+            t0 = time.perf_counter()
+            p({"raw": clip, "sampling_rate": sr}, **kw)
+            t.append(time.perf_counter() - t0)
+        rows = [{"test": "rtfx_600s_en", "metric": "rtfx", "vals": [len(clip) / sr / v for v in t]}]
     if refs:
         from asr_bench import wer
 
@@ -222,7 +259,9 @@ def run_asr(model_id: str, variant: str, repeats: int, threads: int, audio: str,
             a, s = sf.read(rp.parent / f, dtype="float32")
             hyps.append(p({"raw": a, "sampling_rate": s}, **kw)["text"])
         rows.append({"test": f"wer_librispeech_test_clean_{len(items)}", "metric": "wer_pct",
-                     "vals": [wer([r for _, r in items], hyps)], "note": "quality row, not speed"})
+                     "vals": [wer([r for _, r in items], hyps)], "note": "quality row, not speed"
+                     + ("; simulated Q4_0-style 4-bit weights (round-to-nearest, block 32), FP32 compute"
+                        if variant == "W4-RTN" else "")})
     return rows
 
 

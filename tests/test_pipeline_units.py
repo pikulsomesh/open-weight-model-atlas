@@ -147,3 +147,11 @@ def test_name_params():
     assert name_params("HuggingFaceTB/SmolLM2-360M-Instruct") == 3.6e8
     assert name_params("mistralai/Mixtral-8x7B-v0.1") is None
     assert name_params("BAAI/bge-m3") is None
+
+
+def test_match_key_keeps_dated_release_tags():
+    from pipeline.match_models import key
+    assert key("Qwen3-235B-A22B-Instruct (2507)") == key("Qwen/Qwen3-235B-A22B-Instruct-2507")
+    assert key("Qwen3-235B-A22B-Instruct (2507)") != key("Qwen/Qwen3-235B-A22B-Instruct")
+    assert key("DeepSeek-R1 (0528)") == key("deepseek-ai/DeepSeek-R1-0528")
+    assert key("GLM-4.5 (high)") == key("zai-org/GLM-4.5")  # effort notes are still dropped
