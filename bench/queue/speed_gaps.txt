@@ -29,7 +29,6 @@ webbrain-one/WebBrain-LingLoop-8B-A1.3B
 togethercomputer/Tev1-0.8B-experimental
 ibm-granite/granite-3b-code-instruct-2k
 ibm-granite/granite-3.0-3b-a800m-instruct
-Akahsizrr/voltron-1.1-mini
 timm/efficientnetv2_rw_s.ra2_in1k
 prithivMLmods/Hand-Gesture-19
 PaddlePaddle/PP-DocLayoutV4_safetensors
