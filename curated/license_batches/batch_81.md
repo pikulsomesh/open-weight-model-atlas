@@ -752,10 +752,10 @@ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND 
 The code and weights in this repository is released in the [LICENSE](LICENSE)  file.
 ```
 
-## Family `inclusionai/vilasr`
+## Family `davidau/llama-3.2`
 
-- Representative repo: https://huggingface.co/inclusionAI/ViLaSR (2,037 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/DavidAU/Llama-3.2-8X3B-MOE-Dark-Champion-Instruct-uncensored-abliterated-18.4B (1,109 downloads)
+- Other repos: DavidAU/Llama-3.2-3B-Instruct-heretic-ablitered-uncensored
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none

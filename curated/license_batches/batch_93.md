@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `pretrainbench/gemini-4-neon-seed2-1123-192759-70e0`
+
+- Representative repo: https://huggingface.co/PreTrainBench/gemini-4-neon-seed2-1123-192759-70e0 (1,004 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `aubmindlab/aragpt2-medium`
 
 - Representative repo: https://huggingface.co/aubmindlab/aragpt2-medium (1,003 downloads)
@@ -261,17 +272,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `akahana/gpt2-indonesia`
 
 - Representative repo: https://huggingface.co/akahana/gpt2-indonesia (948 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `wvolf/vit-deepfake-detection`
-
-- Representative repo: https://huggingface.co/Wvolf/ViT_Deepfake_Detection (944 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-06T13:04:45Z",
+ "generated_at": "2026-12-06T19:57:05Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -85497,96 +85497,6 @@
      "quant_method": "none",
      "disk_gb": 3.982,
      "min_mem_gb": 4.68
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-q8_0",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-Q8_0.gguf",
-     "format": "gguf",
-     "quant_type": "Q8_0",
-     "quant_method": "gguf",
-     "disk_gb": 2.125,
-     "min_mem_gb": 2.83
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-q6_k",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-Q6_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q6_K",
-     "quant_method": "gguf",
-     "disk_gb": 1.731,
-     "min_mem_gb": 2.43
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-q5_k_m",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-Q5_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q5_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 1.533,
-     "min_mem_gb": 2.23
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-q4_k_m",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-Q4_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q4_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 1.298,
-     "min_mem_gb": 2.0
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-iq4_xs",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-IQ4_XS.gguf",
-     "format": "gguf",
-     "quant_type": "IQ4_XS",
-     "quant_method": "gguf",
-     "disk_gb": 1.171,
-     "min_mem_gb": 1.87
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::mlx-4bit",
-     "repo": "Indexing/voltron-1.1-mini-4bit-mlx",
-     "file": null,
-     "format": "mlx",
-     "quant_type": "4bit",
-     "quant_method": "mlx",
-     "disk_gb": 1.121,
-     "min_mem_gb": 1.82
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-q3_k_m",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-Q3_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q3_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 0.995,
-     "min_mem_gb": 1.7
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-iq2_m",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-IQ2_M.gguf",
-     "format": "gguf",
-     "quant_type": "IQ2_M",
-     "quant_method": "gguf",
-     "disk_gb": 0.799,
-     "min_mem_gb": 1.5
-    },
-    {
-     "record_id": "Akahsizrr/voltron-1.1-mini::gguf-q2_k",
-     "repo": "bartowski/Akahsizrr_voltron-1.1-mini-GGUF",
-     "file": "Akahsizrr_voltron-1.1-mini-Q2_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q2_K",
-     "quant_method": "gguf",
-     "disk_gb": 0.814,
-     "min_mem_gb": 1.52
     }
    ]
   },
@@ -88128,27 +88038,6 @@
      "quant_method": "none",
      "disk_gb": 1.503,
      "min_mem_gb": 2.47
-    }
-   ]
-  },
-  {
-   "model_id": "occ-ai/OCC-RAG-2B",
-   "sub_area": "text.chat",
-   "params_total": 2213241664.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "2-4b",
-   "hf_downloads": 603,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "occ-ai/OCC-RAG-2B::bf16",
-     "repo": "occ-ai/OCC-RAG-2B",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 4.427,
-     "min_mem_gb": 5.13
     }
    ]
   },
