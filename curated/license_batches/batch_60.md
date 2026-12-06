@@ -4,7 +4,7 @@
 
 ## Family `annawegmann/style-embedding`
 
-- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (7,701 downloads)
+- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (7,725 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,26 +13,9 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `sayeed99/segformer-b3-fashion`
-
-- Representative repo: https://huggingface.co/sayeed99/segformer-b3-fashion (7,663 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
 
-- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,643 downloads)
+- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,722 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -41,48 +24,9 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/riva-translate`
-
-- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,902 downloads)
-- Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
-- HF license tags in family: (none), other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-```
-
-## Family `kyutai/hibiki-zero`
-
-- Representative repo: https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16 (7,342 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `organika/sdxl-detector`
-
-- Representative repo: https://huggingface.co/Organika/sdxl-detector (7,321 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-3.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/nemotron-3-content-safety`
 
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (7,280 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (7,689 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -107,9 +51,69 @@ The Nemotron 3 Content Safety model is a content safety moderator designed for t
 March 16, 2026
 ```
 
+## Family `unsloth/nvidia-nemotron-3-nano`
+
+- Representative repo: https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B (7,667 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B/blob/main/LICENSE
+
+```text
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Governing Terms: Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
+
+### Deployment Geography: Global
+
+### Use Case
+
+NVIDIA-Nemotron-3-Nano-4B is an edge-ready small language model intended for Agentic AI in edge platforms (Jetson Thor, GeForce RTX, DGX Spark). It targets key-uses including AI gaming NPCs (teammates / companions), local voice assistants (for devices, apps, and games), and IoT automation. It is to be used in English and coding languages.
+
+### Release Date: 3/16/2026
+
+Huggingface 3/16/2026 via [https://huggingface.co/](https://huggingface.co/)
+```
+
+## Family `organika/sdxl-detector`
+
+- Representative repo: https://huggingface.co/Organika/sdxl-detector (7,318 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-3.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/riva-translate`
+
+- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,859 downloads)
+- Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
+- HF license tags in family: (none), other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+```
+
 ## Family `facebook/mobilellm-r1`
 
-- Representative repo: https://huggingface.co/facebook/MobileLLM-R1-360M (3,726 downloads)
+- Representative repo: https://huggingface.co/facebook/MobileLLM-R1-360M (3,728 downloads)
 - Other repos: facebook/MobileLLM-R1-360M-base, facebook/MobileLLM-R1-950M
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -255,7 +259,7 @@ MobileLLM-R1 is FAIR NC licensed as of now
 
 ## Family `zai-org/cogvlm2-llama3`
 
-- Representative repo: https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B (7,147 downloads)
+- Representative repo: https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B (7,112 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -349,13 +353,30 @@ For the CogVLM2 open source model based on the LLama3 series model as the base m
 This model is released under the CogVLM2 [LICENSE](LICENSE). For models built with Meta Llama 3, please also adhere to the [LLAMA3_LICENSE](LLAMA3_LICENSE).
 ```
 
-## Family `ai-coustics/rook-multi-speaker`
+## Family `bigcode/gpt-bigcode-santacoder`
 
-- Representative repo: https://huggingface.co/ai-coustics/rook-multi-speaker (7,061 downloads)
+- Representative repo: https://huggingface.co/bigcode/gpt_bigcode-santacoder (6,922 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
-- Card license_link: https://ai-coustics.com/legal/model-license
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is licenses under the CodeML Open RAIL-M v0.1 license. You can find the full license [here](https://huggingface.co/spaces/bigcode/license).
+```
+
+## Family `manojb/stable-diffusion-2`
+
+- Representative repo: https://huggingface.co/Manojb/stable-diffusion-2-base (6,912 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
