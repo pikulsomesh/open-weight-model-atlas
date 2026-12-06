@@ -9,7 +9,7 @@ segmentation, text-to-image). Protocol: [`docs/project-knowledge/08_quality_prot
 | `catalog_auto.py` | adds `bench/catalog.json` models by conservative name/metadata rules |
 | `plan.py` | builds the Actions matrix; reads `[quality ...]` filters from the commit message |
 | `prepare.py` | fixed, hashed evaluation subsets from official dataset URLs |
-| `run_asr.py`, `run_tts.py`, `run_rerank.py`, `run_seg.py`, `run_t2i.py` | score one model (and its INT8 variant) |
+| `run_asr.py`, `run_tts.py` (also `--mode clone`), `run_rerank.py`, `run_seg.py`, `run_t2i.py`, `run_music.py`, `run_edit.py` | score one model (and its INT8 variant) |
 | `prefetch.py` | Hub downloads with rate-limit retries; the eval then runs offline |
 | `merge.py` | per-job JSON → `data/measured/quality/*.csv` (pipeline long format) + anchors + per-item scores |
 | `run_job.sh` | one Actions job: install, prefetch, run each model of the batch |
