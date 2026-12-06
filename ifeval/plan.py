@@ -84,15 +84,15 @@ def main() -> int:
         if want and m["model_id"] not in want:
             continue
         g = find_gguf(api, m["model_id"], m.get("gguf"))
-        if not g:
-            print(f"::warning::no Q8_0 GGUF found for {m['model_id']}; skipped", file=sys.stderr)
-            continue
+        if not g:  # convert the original weights to Q8_0 in the job (llama.cpp convert_hf_to_gguf.py)
+            print(f"{m['model_id']}: no Q8_0 GGUF on the Hub; the job converts the original weights", file=sys.stderr)
+            g = (m["model_id"], "", int(m["params_b"] * 1.07e9))
         repo, file, size = g
         if size / 1e9 > a.max_gb:
             print(f"::warning::{m['model_id']}: {file} is {size / 1e9:.1f} GB; skipped", file=sys.stderr)
             continue
         mt = m.get("max_tokens", cfg["defaults"]["max_tokens"])
-        n = int(f.get("shards") or m.get("shards") or max(1, math.ceil(m["params_b"] / 2.2)) * (2 if mt > 1280 else 1))
+        n = int(f.get("shards") or m.get("shards") or max(1, math.ceil(m["params_b"] / 1.4)) * (2 if mt > 1280 else 1))
         print(f"{m['model_id']}: {repo}/{file} ({size / 1e9:.1f} GB), {n} shard(s)", file=sys.stderr)
         for k in range(n):
             jobs.append({"model_id": m["model_id"], "repo": repo, "file": file, "shard": f"{k}/{n}",

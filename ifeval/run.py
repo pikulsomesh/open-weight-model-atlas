@@ -56,6 +56,7 @@ def main() -> int:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--convert", default="llama-bin/conv/convert_hf_to_gguf.py")
     a = ap.parse_args()
 
     from datasets import load_dataset
@@ -67,7 +68,21 @@ def main() -> int:
     idx = list(range(len(docs)))[k::n]
     if a.limit:
         idx = idx[: a.limit]
-    path = hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None)
+    if a.file:
+        path = hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None)
+    else:  # no Q8_0 GGUF published: convert the original weights with llama.cpp's converter
+        from huggingface_hub import snapshot_download
+
+        work = Path(os.environ.get("IFEVAL_WORK", "work"))
+        src = snapshot_download(a.repo, local_dir=work / "hf", token=os.environ.get("HF_TOKEN") or None,
+                                allow_patterns=["*.json", "*.safetensors", "*.model", "*.tiktoken", "*.txt", "*.py",
+                                                "tokenizer*", "*.jinja"])
+        path = str(work / "model-q8_0.gguf")
+        subprocess.run([sys.executable, a.convert, src, "--outtype", "q8_0", "--outfile", path], check=True)
+        import shutil
+
+        shutil.rmtree(work / "hf", ignore_errors=True)
+        a.file = "converted from original weights: convert_hf_to_gguf.py --outtype q8_0"
     ctx = a.parallel * (a.max_tokens + 1024)
     port = 8089
     cmd = [a.server, "-m", path, "--host", "127.0.0.1", "--port", str(port), "-c", str(ctx), "-np", str(a.parallel),

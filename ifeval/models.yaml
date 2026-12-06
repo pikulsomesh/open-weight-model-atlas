@@ -44,3 +44,7 @@ models:
   - {model_id: NousResearch/Hermes-3-Llama-3.1-8B, params_b: 8.03, published: 0.617, source: leaderboard}
   - {model_id: DeepMount00/Llama-3-8b-Ita, params_b: 8.03, published: 0.753, source: leaderboard}
   - {model_id: ibm-granite/granite-3.1-8b-instruct, params_b: 8.17, published: 0.721, source: leaderboard}
+  # added at the paper's request: the edge models that set the atlas's IFEval frontier
+  - {model_id: allenai/Llama-3.1-Tulu-3-8B, params_b: 8.03, published: 0.8267, source: leaderboard}
+  - {model_id: allenai/Llama-3.1-Tulu-3-8B-DPO, params_b: 8.03, published: 0.8029, source: leaderboard}
+  - {model_id: VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct, params_b: 8.03, published: 0.8017, source: leaderboard}
