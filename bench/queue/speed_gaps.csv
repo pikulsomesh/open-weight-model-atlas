@@ -466,7 +466,6 @@ SupersonicLabs/Julia-2-Nano,retrieval.reranking,rerank,0.007,0,failed: architect
 Systran/faster-whisper-small,speech.asr,asr,0.242,8061937,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-small. Should have a `model_type` key in its config.json.
 pyannote/speaker-diarization-community-1,speech.asr,asr,0.016,4800226,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/pyannote/speaker-diarization-community-1. 403 Client Er
 Systran/faster-whisper-base,speech.asr,asr,0.073,2988738,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-base. Should have a `model_type` key in its config.json.
-openai/whisper-large-v3,speech.asr,asr,1.543,2937692,not run yet,ASR speed re-runs (speed thread),0,
 Systran/faster-whisper-medium,speech.asr,asr,0.764,2528427,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-medium. Should have a `model_type` key in its config.json.
 Systran/faster-whisper-tiny,speech.asr,asr,0.038,2120372,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-tiny. Should have a `model_type` key in its config.json.
 Systran/faster-whisper-small.en,speech.asr,asr,0.242,2025354,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-small.en. Should have a `model_type` key in its config.json.
@@ -489,10 +488,7 @@ Systran/faster-whisper-large-v2,speech.asr,asr,1.543,132899,failed: architecture
 ARTPARK-IISc/SraVaani-0.5-live,speech.asr,asr,0.0,124039,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/ARTPARK-IISc/SraVaani-0.5-live. 403 Client Error. (Requ
 ibm-granite/granite-4.0-1b-speech,speech.asr,asr,2.313,122097,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
 CohereLabs/cohere-transcribe-arabic-07-2026,speech.asr,asr,2.066,115086,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/CohereLabs/cohere-transcribe-arabic-07-2026. 403 Client
-nyralabs/CrisperWhisper2.0_turbo,speech.asr,asr,0.809,106982,not run yet,ASR speed re-runs (speed thread),0,
 ibm-granite/granite-speech-5.0-470m-turboctc-nc,speech.asr,asr,0.473,104208,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeech5FeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtim
-openai/whisper-large-v2,speech.asr,asr,1.543,94346,not run yet,ASR speed re-runs (speed thread),0,
-classla/wav2vec2-xls-r-parlaspeech-hr,speech.asr,asr,0.315,84849,not run yet,ASR speed re-runs (speed thread),0,
 Cactus-Compute/whistle,speech.asr,asr,0.221,80377,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: The checkpoint you are trying to load has model type `whistle` but Transformers does not recognize this architecture. This could be because of an is
 CohereLabs/cohere-transcribe-03-2026,speech.asr,asr,2.066,77016,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/CohereLabs/cohere-transcribe-03-2026. 403 Client Error.
 obadx/muaalem-model-v3_2,speech.asr,asr,0.606,76432,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: The checkpoint you are trying to load has model type `multi_level_ctc` but Transformers does not recognize this architecture. This could be because 
@@ -503,7 +499,7 @@ ivrit-ai/whisper-large-v3-turbo-ct2,speech.asr,asr,0.809,60280,failed: architect
 FluidInference/parakeet-realtime-eou-120m-coreml,speech.asr,asr,0.667,52412,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FluidInference/parakeet-realtime-eou-120m-coreml. Should have a `model_type` key in its config.json.
 nvidia/parakeet-ctc-1.1b,speech.asr,asr,1.063,45342,not run yet,ASR speed re-runs (speed thread),0,
 ibm-granite/granite-speech-5.0-470m-turboctc,speech.asr,asr,0.473,40306,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeech5FeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtim
-ai-sage/GigaAM-Multilingual-v2,speech.asr,asr,0.776,38158,not run yet,ASR speed re-runs (speed thread),0,
+ai-sage/GigaAM-Multilingual-v2,speech.asr,asr,0.776,38158,failed: missing dependency,ASR speed re-runs (speed thread),0,"ImportError: This modeling file requires the following packages that were not found in your environment: omegaconf, sentencepiece, torchaudio. Run `pip install "
 moonshine-ai/moonshine-streaming-medium,speech.asr,asr,0.266,36293,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: shape '[1, -1, 80]' is invalid for input of size 186321"
 ibm-granite/granite-speech-4.1-2b-plus,speech.asr,asr,2.112,36087,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  GraniteSpeechFeatureExtractor requires the torchaudio library but it was not found in your environment. Please install it and restart your runtime
 moonshine-ai/moonshine-streaming-tiny,speech.asr,asr,0.044,35622,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: shape '[1, -1, 80]' is invalid for input of size 186321"
@@ -544,7 +540,6 @@ typhoon-ai/typhoon-whisper-large-v3,speech.asr,asr,1.543,11797,not run yet,ASR s
 ai-sage/GigaAM-v4,speech.asr,asr,0.239,11777,failed: missing dependency,ASR speed re-runs (speed thread),0,"ImportError: This modeling file requires the following packages that were not found in your environment: omegaconf, sentencepiece, torchaudio. Run `pip install "
 neosophie/Qwen3-ASR-1.7B-JA,speech.asr,asr,2.038,11761,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 argmaxinc/whisperkit-pro,speech.asr,asr,4.365,11328,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
-prj-beatrice/japanese-hubert-base-phoneme-ctc-v2,speech.asr,asr,0.094,10654,not run yet,ASR speed re-runs (speed thread),0,
 bosonai/higgs-audio-v3-stt,speech.asr,asr,2.676,10586,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: Could not load model bosonai/higgs-audio-v3-stt with any of the following classes: (<class 'transformers.models.auto.modeling_auto.AutoModelForCTC'>
 FunAudioLLM/Fun-ASR-MLT-Nano-2512,speech.asr,asr,0.986,10474,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FunAudioLLM/Fun-ASR-MLT-Nano-2512. Should have a `model_type` key in its config.json.
 argmaxinc/speakerkit-pro,speech.asr,asr,0.121,10409,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in argmaxinc/speakerkit-pro. Should have a `model_type` key in its config.json.
@@ -578,7 +573,6 @@ funasr/paraformer-zh,speech.asr,asr,0.44,3695,failed: architecture not supported
 jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame,speech.asr,asr,2.038,3534,not run yet,ASR speed re-runs (speed thread),0,
 XiaomiMiMo/MiMo-V2.5-ASR,speech.asr,asr,7.623,3225,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 FunAudioLLM/Fun-ASR-Nano-2512,speech.asr,asr,0.986,3133,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in FunAudioLLM/Fun-ASR-Nano-2512. Should have a `model_type` key in its config.json.
-biodatlab/whisper-th-large-v3-combined,speech.asr,asr,1.61,3002,not run yet,ASR speed re-runs (speed thread),0,
 kyutai/stt-1b-en_fr-trfs,speech.asr,asr,1.085,3000,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: torchaudio is required to resample audio samples in AutomaticSpeechRecognitionPipeline. The torchaudio package can be installed through: `pip insta
 guillaumekln/faster-whisper-large-v2,speech.asr,asr,1.543,2945,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-large-v2. Should have a `model_type` key in its config.json.
 vasista22/whisper-telugu-large-v2,speech.asr,asr,3.087,2944,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
@@ -588,12 +582,10 @@ vasista22/whisper-tamil-medium,speech.asr,asr,1.528,2827,failed: other failure,A
 mistralai/Voxtral-Mini-4B-Realtime-Arabic,speech.asr,asr,4.43,2801,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 slplab/wav2vec2-large-robust-L2-english-phoneme-recognition,speech.asr,asr,0.316,2744,not run yet,ASR speed re-runs (speed thread),0,
 r-f/wav2vec-english-speech-emotion-recognition,speech.asr,asr,0.633,2700,failed: other failure,ASR speed re-runs (speed thread),0,"TypeError: expected str, bytes or os.PathLike object, not NoneType"
-antony66/whisper-large-v3-russian,speech.asr,asr,1.543,2465,not run yet,ASR speed re-runs (speed thread),0,
 microsoft/speecht5_asr,speech.asr,asr,0.303,2418,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError:  SpeechT5Tokenizer requires the SentencePiece library but it was not found in your environment. Check out the instructions on the installation page
 microsoft/paza-Phi-4-multimodal-instruct,speech.asr,asr,5.574,2412,skipped: too large for the runner (FP32 or file size),ASR speed re-runs (speed thread),0,
 JacobLinCool/TEA-ASR-1.1,speech.asr,asr,2.038,2390,failed: other failure,ASR speed re-runs (speed thread),0,"RuntimeError: The expanded size of the tensor (128) must match the existing size (3000) at non-singleton dimension 2.  Target sizes: [1, 5, 128].  Tensor sizes:"
 khanhld/wav2vec2-base-vietnamese-160h,speech.asr,asr,0.189,2390,not run yet,ASR speed re-runs (speed thread),0,
-primeline/whisper-large-v3-german,speech.asr,asr,1.543,2375,not run yet,ASR speed re-runs (speed thread),0,
 tarteel-ai/whisper-tiny-ar-quran,speech.asr,asr,0.076,2304,failed: other failure,ASR speed re-runs (speed thread),0,ValueError: The generation config is outdated and is thus not compatible with the `language` argument to `generate`. Please update the generation config as per 
 Prahaladha/hima-asr,speech.asr,asr,0.46,2280,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: This modeling file requires the following packages that were not found in your environment: torchaudio. Run `pip install torchaudio`
 guillaumekln/faster-whisper-medium,speech.asr,asr,0.764,2267,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-medium. Should have a `model_type` key in its config.json.
@@ -822,28 +814,25 @@ facebook/mms-tts-por,speech.tts,tts,0.036,1366,not run yet,TTS fixes (quality th
 IhorShevchuk/piper-voice-ur-fasih,speech.tts,tts,0.846,1346,not run yet,TTS fixes (quality thread),0,
 capleaf/viXTTS,speech.tts,tts,0.938,1343,not run yet,TTS fixes (quality thread),0,
 splendor1811/omnivoice-vietnamese,speech.tts,tts,0.613,1318,failed: architecture not supported by runner,TTS fixes (quality thread),0,ValueError: The checkpoint you are trying to load has model type `omnivoice` but Transformers does not recognize this architecture. This could be because of an 
-Qwen/Qwen3-8B-Base,text.chat,llm,8.191,970973,not run yet,,1,
-Qwen/Qwen2.5-Coder-7B,text.chat,llm,7.616,320361,not run yet,,1,
 microsoft/DialoGPT-medium,text.chat,llm,0.431,143317,failed: file not found,,0,llama-bench exit 1: llama_model_load: error loading model: check_tensor_dims: tensor 'blk.0.attn_qkv.bias' not found llama_model_load_from_file_impl: failed to 
 huggyllama/llama-7b,text.chat,llm,6.738,75100,not run yet,,1,
-OVHaiLLM/Olala-v1.0-mini-7A1B,text.chat,llm,6.773,67889,not run yet,,1,
+OVHaiLLM/Olala-v1.0-mini-7A1B,text.chat,llm,6.773,67889,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'olala' llama_model_load_from_file_impl: failed to load model llama_bench
 microsoft/Phi-tiny-MoE-instruct,text.chat,llm,3.755,55837,failed: other failure,,0,"llama-bench exit 1: llama_model_load: error loading model: check_tensor_dims: tensor 'blk.0.attn_q.weight' has wrong shape; expected   4096,   4096, got   4096,"
 Vxtzq/Crowd-v1,text.chat,llm,1.008,52097,no GGUF build,,0,
 microsoft/Phi-3-vision-128k-instruct,text.chat,llm,4.147,41334,no GGUF build,,0,
 ByteDance/Ouro-1.4B,text.chat,llm,1.435,29924,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'ouro' llama_model_load_from_file_impl: failed to load model llama_bench:
 h2oai/h2ovl-mississippi-800m,text.chat,llm,0.826,29703,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'internvl2' llama_model_load_from_file_impl: failed to load model llama_b
 LiquidAI/LFM2.5-230M-Base,text.chat,llm,0.23,25436,no GGUF build,,0,
-nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,text.chat,llm,7.996,25351,not run yet,,1,
+nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16,text.chat,llm,7.996,25351,failed: other failure,,0,"llama-bench exit 1: llama_model_load: error loading model: CLIP cannot be used as main model, use it with --mmproj instead llama_model_load_from_file_impl: fail"
 h2oai/h2ovl-mississippi-2b,text.chat,llm,2.152,24354,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'internvl2' llama_model_load_from_file_impl: failed to load model llama_b
 qnguyen3/nanoLLaVA,text.chat,llm,1.05,23471,no GGUF build,,0,
 tomg-group-umd/huginn-0125,text.chat,llm,3.911,23094,failed: other failure,,0,llama-bench exit 1: gguf_init_from_reader: tensor 'freqs_cis' has invalid number of dimensions: 5 > 4 gguf_init_from_reader: failed to read tensor info llama_mo
 apple/FastVLM-0.5B,text.chat,llm,0.759,21759,failed: other failure,,0,llama-bench exit 1: gguf_init_from_reader: tensor name 196 is too long: 85 >= 64 gguf_init_from_reader: failed to read tensor info llama_model_load: error loadi
 ByteDance/Ouro-1.4B-Thinking,text.chat,llm,1.435,21362,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'ouro' llama_model_load_from_file_impl: failed to load model llama_bench:
 nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16,text.chat,llm,3.975,12812,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'dory' llama_model_load_from_file_impl: failed to load model llama_bench:
-NousResearch/Hermes-2-Theta-Llama-3-8B,text.chat,llm,8.03,12765,not run yet,,1,
 ByteDance/Ouro-2.6B-Thinking,text.chat,llm,2.668,12415,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'ouro' llama_model_load_from_file_impl: failed to load model llama_bench:
 vilsonrodrigues/falcon-7b-instruct-sharded,text.chat,llm,6.922,12104,not run yet,,1,
-humarin/chatgpt_paraphraser_on_T5_base,text.chat,llm,0.223,11784,not run yet,,1,
+humarin/chatgpt_paraphraser_on_T5_base,text.chat,llm,0.223,11784,failed: other failure,,0,llama-bench exit -6: ph_result10set_inputsEPK12llama_ubatch+0x30)[0x7fe16f2ecb60] /home/runner/.cache/atlas-bench/llama-cpu/bin/libllama.so.1(_ZN13llama_context
 tiny-random/qwen3-next-moe,text.chat,llm,0.003,11327,no GGUF build,,0,
 inclusionAI/Ling-3.0-tiny,text.chat,llm,7.893,10918,failed: other failure,,0,llama-bench exit -6: /bin/libllama.so.1(_ZN13llama_context17resolve_fused_opsEPK22llama_memory_context_ij+0x2fa)[0x7f958f8a894a] /home/runner/.cache/atlas-bench
 microsoft/Aion-1.0-Instruct-2.3B,text.chat,llm,2.289,10735,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'aion' llama_model_load_from_file_impl: failed to load model llama_bench:
@@ -862,7 +851,6 @@ openbmb/MiniCPM5-2B-Midtrain,text.chat,llm,2.517,5094,no GGUF build,,0,
 microsoft/bitnet-b1.58-2B-4T-bf16,text.chat,llm,2.413,4399,not run yet,,1,
 ServiceNow-AI/Apriel-5B-Instruct,text.chat,llm,4.832,4108,no GGUF build,,0,
 facebook/MobileLLM-R1-360M,text.chat,llm,0.359,3728,failed: other failure,,0,llama-bench exit 1: llama_model_load: error loading model: llama4 model cannot have zero experts llama_model_load_from_file_impl: failed to load model llama_ben
-LiquidAI/LFM2.5-8B-A1B-Base,text.chat,llm,8.468,3575,not run yet,,1,
 project-numina/Kimina-Prover-Distill-1.7B,text.chat,llm,2.032,3243,no GGUF build,,0,
 InternScience/Agents-A1-4B,text.chat,llm,4.539,3127,not run yet,,1,
 manycore-research/SpatialLM1.1-Qwen-0.5B,text.chat,llm,0.604,3057,no GGUF build,,0,
@@ -871,7 +859,6 @@ google/recurrentgemma-2b-it,text.chat,llm,2.683,2985,no GGUF build,,0,
 KiteFishAI/NanoI1-155M-Instruct,text.chat,llm,0.155,2947,no GGUF build,,0,
 HuggingFaceTB/nanowhale-100m-base,text.chat,llm,0.11,2933,no GGUF build,,0,
 TIGER-Lab/VLM2Vec-Full,text.chat,llm,4.147,2885,no GGUF build,,0,
-nvidia/Riva-Translate-4B-Instruct-v2,text.chat,llm,4.18,2859,not run yet,,1,
 kakaocorp/kanana-safeguard-siren-8b,text.chat,llm,8.03,2832,not run yet,,1,
 allenai/DR-Tulu2-4B,text.chat,llm,4.539,2792,not run yet,,1,
 AlmawaveLabs/Velvet-2B,text.chat,llm,2.223,2727,no GGUF build,,0,
