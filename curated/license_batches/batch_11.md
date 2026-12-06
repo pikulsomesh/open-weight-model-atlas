@@ -2,9 +2,31 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `openbmb/minicpm-v-4.7`
+
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (808,478 downloads)
+- Other repos: openbmb/MiniCPM-V-4.7-1B, openbmb/MiniCPM-V-4.7-1B-DSpark, openbmb/MiniCPM-V-4.7-35B-A3B-DSpark
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `idea-research/grounding-dino`
+
+- Representative repo: https://huggingface.co/IDEA-Research/grounding-dino-base (1,533,913 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `mit/ast-finetuned-audioset-10-10-0.4593`
 
-- Representative repo: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 (1,548,582 downloads)
+- Representative repo: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 (1,530,987 downloads)
 - Other repos: none
 - HF license tags in family: bsd-3-clause
 - Current atlas tier (pre-audit): A
@@ -15,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/sam3`
 
-- Representative repo: https://huggingface.co/facebook/sam3 (1,539,027 downloads)
+- Representative repo: https://huggingface.co/facebook/sam3 (1,515,712 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): C
@@ -89,10 +111,10 @@ b. If you institute litigation or other proceedings against Meta or any entity (
 8. Modifications and Amendments. Meta may modify this Agreement from time to time; provided that they are similar in spirit to the current version of the Agreement, but may differ in detail to address new problems or concerns. All such changes will be effective immediately. Your continued use of the SAM Materials after any modification to this Agreement constitutes your agreement to such modification. Except as provided in this Agreement, no modification or addition to any provision of this Agreement will be binding unless it is in writing and signed by an authorized representative of both you and Meta.
 ```
 
-## Family `openbmb/minicpm-v-4.7`
+## Family `timm/resnet50.a1-in1k`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (811,261 downloads)
-- Other repos: openbmb/MiniCPM-V-4.7-1B, openbmb/MiniCPM-V-4.7-1B-DSpark, openbmb/MiniCPM-V-4.7-35B-A3B-DSpark
+- Representative repo: https://huggingface.co/timm/resnet50.a1_in1k (1,507,967 downloads)
+- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -102,7 +124,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `intfloat/e5`
 
-- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (935,825 downloads)
+- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (931,478 downloads)
 - Other repos: intfloat/e5-base
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -111,31 +133,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `idea-research/grounding-dino`
-
-- Representative repo: https://huggingface.co/IDEA-Research/grounding-dino-base (1,492,832 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `timm/resnet50.a1-in1k`
-
-- Representative repo: https://huggingface.co/timm/resnet50.a1_in1k (1,481,052 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `baai/bge-reranker`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-base (1,479,252 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-base (1,465,895 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -150,9 +150,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
 
+## Family `comfy-org/flux-2-dev`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Dev (1,448,397 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): D
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openai-community/gpt2-large`
 
-- Representative repo: https://huggingface.co/openai-community/gpt2-large (1,435,346 downloads)
+- Representative repo: https://huggingface.co/openai-community/gpt2-large (1,444,170 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -161,20 +172,9 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/wav2vec2`
-
-- Representative repo: https://huggingface.co/facebook/wav2vec2-base-960h (1,432,598 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `comfy-org/flux-1-dev`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Dev (1,432,410 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Dev (1,441,214 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D

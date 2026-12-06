@@ -2,48 +2,42 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `sg161222/realistic-vision-v4.0-novae`
+## Family `google/functiongemma`
 
-- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE (14,838 downloads)
+- Representative repo: https://huggingface.co/google/functiongemma-270m-it (15,121 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `aiml-tuda/llavaguard-v1.2`
+
+- Representative repo: https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf (15,025 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-large-coco-panoptic`
+## Family `johnny-z/anima-light-lavender`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (14,816 downloads)
+- Representative repo: https://huggingface.co/Johnny-Z/Anima-Light-Lavender (14,890 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://huggingface.co/circlestone-labs/Anima/resolve/main/LICENSE.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `allenai/wilddet3d`
-
-- Representative repo: https://huggingface.co/allenai/WildDet3D (14,653 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/facebookresearch/sam3/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model uses SAM 3 and LingBot-Depth weights, and is licensed under the [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE). This model is intended for research and educational use in accordance with Ai2's [Responsible Use Guidelines](https://allenai.org/responsible-use).
-```
 
 ## Family `inclusionai/duo-1.0-distill`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill (14,551 downloads)
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill (14,847 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -156,35 +150,13 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
-## Family `stablediffusionapi/majicmixrealistic`
+## Family `allenai/wilddet3d`
 
-- Representative repo: https://huggingface.co/stablediffusionapi/majicmixrealistic (14,527 downloads)
+- Representative repo: https://huggingface.co/allenai/WildDet3D (14,705 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pritamdeka/s-biobert-snli-multinli-stsb`
-
-- Representative repo: https://huggingface.co/pritamdeka/S-BioBert-snli-multinli-stsb (14,372 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nvidia-nemotron-labs-dory1.0`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16 (12,812 downloads)
-- Other repos: nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-MXFP8
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
+- Card license_link: https://github.com/facebookresearch/sam3/blob/main/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -192,29 +164,34 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-**Governing Download Terms:** Use of this model is governed by the [OpenMDW-1.1 model license](https://openmdw.ai/license/1-1/).
+This model uses SAM 3 and LingBot-Depth weights, and is licensed under the [SAM License](https://github.com/facebookresearch/sam3/blob/main/LICENSE). This model is intended for research and educational use in accordance with Ai2's [Responsible Use Guidelines](https://allenai.org/responsible-use).
 ```
 
-## Family `nvidia/llama3-chatqa-1.5`
+## Family `ricecake/krea-2-anime-tuned-raw`
 
-- Representative repo: https://huggingface.co/nvidia/Llama3-ChatQA-1.5-8B (14,073 downloads)
+- Representative repo: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Raw (14,334 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
+- Card license_link: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+- Gated: yes
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE.pdf`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Raw/blob/main/LICENSE.pdf
+
+### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Raw/blob/main/NOTICE
 
 ### Model card: License section (verbatim)
 
 ```text
-The use of this model is governed by the [META LLAMA 3 COMMUNITY LICENSE AGREEMENT](https://llama.meta.com/llama3/license/)
+- Distributed under the [Krea 2 Community License Agreement](https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf) (`LICENSE.pdf`; see `NOTICE`). This model is a modified derivative of the Krea Model and is neither an official Krea product nor endorsed by Krea.
+- If you deploy this model, the license requires implementing content filters (§4.2), complying with the [Acceptable Use Policy](https://www.krea.ai/krea-2-use-policy), and disclosing AI-generated outputs where applicable (§4.3).
 ```
 
 ## Family `inclusionai/duo-1.0-causal`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (13,956 downloads)
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (14,246 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -327,9 +304,30 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
+## Family `liuhaotian/llava-v1.6-vicuna`
+
+- Representative repo: https://huggingface.co/liuhaotian/llava-v1.6-vicuna-7b (14,211 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+
+**Where to send questions or comments about the model:**
+https://github.com/haotian-liu/LLaVA/issues
+```
+
 ## Family `ai-coustics/quail-multi-speaker`
 
-- Representative repo: https://huggingface.co/ai-coustics/quail-multi-speaker (13,871 downloads)
+- Representative repo: https://huggingface.co/ai-coustics/quail-multi-speaker (14,189 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -337,4 +335,21 @@ These weights were initialized from MiniMax H3 and subsequently trained by the D
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/llama3-chatqa-1.5`
+
+- Representative repo: https://huggingface.co/nvidia/Llama3-ChatQA-1.5-8B (14,099 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The use of this model is governed by the [META LLAMA 3 COMMUNITY LICENSE AGREEMENT](https://llama.meta.com/llama3/license/)
+```
 
