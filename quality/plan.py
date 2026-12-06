@@ -61,12 +61,28 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", 
                 "apt": " ".join(h.get("apt", [])),
                 "pip_nodeps": " ".join(f"'{p}'" for p in h.get("pip_nodeps", [])),
                 "timeout": int(m.get("timeout") or cfg["defaults"]["timeout_minutes"][t]),
+                "item_shards": int(m.get("item_shards") or 1), "item_shard": "",
             })
+    eval_jobs = split_items(eval_jobs, limit)
     if split:
         eval_jobs = split_variants(eval_jobs)
     eval_jobs = batch(eval_jobs, cfg["defaults"].get("batch", {}), cfg["defaults"].get("max_timeout", 350))
     prep = sorted({j["kind"] for j in eval_jobs})
     return {"eval": eval_jobs, "prep": prep}
+
+
+def split_items(jobs: list[dict], limit: int) -> list[dict]:
+    """A model with item_shards: n (too slow for one 6 h job) becomes n jobs that each score every
+    n-th sentence; quality/merge.py joins them. Smoke runs (limit>0) stay one job."""
+    out = []
+    for j in jobs:
+        n = j.pop("item_shards", 1)
+        if n <= 1 or limit:
+            out.append(j)
+            continue
+        for k in range(1, n + 1):
+            out.append(j | {"id": f"{j['id']}-s{k}of{n}", "item_shard": f"{k}/{n}"})
+    return out
 
 
 def split_variants(jobs: list[dict]) -> list[dict]:
@@ -95,6 +111,9 @@ def batch(jobs: list[dict], sizes: dict, max_timeout: int) -> list[dict]:
         k = (j["task"], j["kind"], j["pip"], j["apt"], j["stay_online"], j.get("pip_nodeps", ""))
         if j.pop("solo", False):  # split=1 jobs run alone, with the longest allowed timeout
             out.append([j | {"timeout": max_timeout}])
+            continue
+        if j.get("item_shard"):  # one item shard per job: never batched
+            out.append([j])
             continue
         n = int(sizes.get(j["handler"], sizes.get(j["task"], 1)))  # a handler size overrides the task size
         g = groups.get(k)
@@ -146,6 +165,8 @@ def main() -> int:
               f"{len(skipped)} skipped")
         for sk in skipped:
             print(f"#   skip {sk['task']} {sk['model_id']}: {sk['reason']}")
+    if f.get("batch"):  # "[quality ... batch=1]": one model per job (slow models that hit the job time limit together)
+        cfg["defaults"]["batch"] = {t: int(f["batch"]) for t in cfg["defaults"].get("batch", {})}
     out = build(cfg, tasks, f.get("models", a.models or "all"), limit, f.get("skip", ""), f.get("auto", ""),
                 f.get("split", "") == "1")
     # GitHub caps a matrix at 256 jobs: "[quality shard=1/2]" splits a big plan deterministically.

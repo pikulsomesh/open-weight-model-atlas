@@ -39,7 +39,8 @@ case "$TASK" in
   rerank) python -m quality.run_rerank --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" $( [ "$TASK" = rerank ] && echo --opts "$OPTS" ) ;;
   tts)    python -m quality.run_tts --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
-            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-audio "$OUT/audio_${SLUG}" ;;
+            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-audio "$OUT/audio_${SLUG}" \
+            --item-shard "${ITEM_SHARD:-}" ;;
   seg)    python -m quality.run_seg --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" $( [ "$TASK" = rerank ] && echo --opts "$OPTS" ) ;;
   t2i)    python -m quality.run_t2i --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \

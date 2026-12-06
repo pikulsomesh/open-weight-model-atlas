@@ -36,9 +36,15 @@ handlers:
   kokoro: {pip: [kokoro, "misaki[en]"], apt: [espeak-ng], stay_online: true}
   speecht5: {pip: [sentencepiece, speechbrain], prefetch: [microsoft/speecht5_hifigan, speechbrain/spkrec-xvect-voxceleb], stay_online: true}
   kitten: {pip: [kittentts], apt: [espeak-ng], stay_online: true}
-  parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git", 'protobuf>=5'], stay_online: true}
+  # parler pins transformers 4.46.1; its descript-audiotools dep pins protobuf<5, but the v1.1 prompt tokenizer (gencode 7.36) needs
+  # protobuf>=7.36.1 (google.protobuf.runtime_version): resolving both in one pip call is impossible, so upgrade after
+  parler: {pip: ["parler-tts @ git+https://github.com/huggingface/parler-tts.git"], pip_nodeps: ['protobuf>=7.36.1'], stay_online: true}
   f5tts: {pip: [f5-tts], prefetch: [charactr/vocos-mel-24khz], stay_online: true}
-  xtts: {pip: [coqui-tts, six], stay_online: true}
+  xtts: {pip: [coqui-tts, six, 'transformers>=4.57,<5'], stay_online: true}   # XTTS GPT2 cache path breaks on transformers 5
+  kittenml: {pip: [kittenml], apt: [espeak-ng], stay_online: true}             # KittenTTS 2 and 0.8 (successor of PyPI kittentts)
+  pocket_tts: {pip: [pocket-tts], stay_online: true}
+  neutts: {pip: [neutts], apt: [espeak-ng], stay_online: true}
+  soprano: {pip: [soprano-tts], stay_online: true}
   qwen3_tts: {pip: [qwen-tts], stay_online: true}
   voxcpm: {pip: [voxcpm], stay_online: true}
   chatterbox: {pip_nodeps: [chatterbox-tts], pip: [resemble-perth, conformer, s3tokenizer, diffusers, safetensors, omegaconf, pykakasi], stay_online: true}
@@ -72,12 +78,14 @@ excluded:   # catalog models not scored in v1, with the reason (kept visible on 
     - {model_id: cl-nagoya/ruri-v3-reranker-310m, reason: Japanese-only reranker; English suite does not apply}
     - {model_id: Qwen/Qwen3-VL-Reranker-2B, reason: multimodal reranker without a stable text-only CPU API yet; v1.1}
   speech.tts:
-    - {model_id: "KittenML/kitten-tts-nano-0.8-fp32, KittenML/kitten-tts-mini-0.8", reason: the PyPI kittentts (0.1.x) cannot load 0.8 checkpoints; retry when a matching release is published}
     - {model_id: ai4bharat/indic-parler-tts, reason: gated repo (access not granted to the project token)}
     - {model_id: microsoft/VibeVoice-1.5B, reason: inference code withdrawn by the publisher}
     - {model_id: kyutai/tts-1.6b-en_fr, reason: streaming moshi runtime; no batch CPU API in v1}
     - {model_id: k2-fsa/OmniVoice, reason: no documented Python inference API found; v1.1}
     - {model_id: nineninesix/gepard-1.0, reason: no documented Python inference API found; v1.1}
+    - {model_id: "neuphonic/neutts-air, neuphonic/neutts-nano", reason: "gated repos (access not granted to the project token); handler neutts kept in run_tts.py"}
+    - {model_id: parler-tts/parler-tts-large-v1, reason: "outputs noise on CPU with the model-card recipe (2026-12-04 run: UTMOS 1.33, WER >100%) while parler-mini-v1 is fine in the same environment; row withheld until the cause is found"}
+    - {model_id: nari-labs/Dia-1.6B-0626, reason: "2026-12-05 run gave WER 33-259% per shard and UTMOS ~2 with the model-card sampling (temp 1.8, cfg 3); likely long hallucinated tails on short single-speaker sentences; row withheld until the recipe is checked"}
   vision.segmentation:
     - {model_id: "syscv-community/sam-hq-vit-base, syscv-community/sam-hq-vit-large", reason: "first run gave mIoU ~0.07 (mask post-processing mismatch in our SamHQ path); rows withdrawn until fixed"}
     - {model_id: "ZhengPeng7/BiRefNet, briaai/RMBG-1.4, briaai/RMBG-2.0, PramaLLC/BEN2", reason: salient-object / background removal; needs a matting benchmark (v1.1)}
@@ -155,7 +163,8 @@ rerank:
 tts:
   - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, handler: kokoro, record_id: 'hexgrad/Kokoro-82M::original', opts: {"voice": "af_heart"}}
   - {id: speecht5-tts, model_id: microsoft/speecht5_tts, handler: speecht5, record_id: 'microsoft/speecht5_tts::original'}
-  - {id: f5-tts, model_id: SWivid/F5-TTS, handler: f5tts, record_id: 'SWivid/F5-TTS::original'}
+  # item_shards: ~4-6 min per sentence on 4 vCPU, so 100 sentences overrun one job; n jobs, joined in merge.py
+  - {id: f5-tts, model_id: SWivid/F5-TTS, handler: f5tts, record_id: 'SWivid/F5-TTS::original', item_shards: 4}
   - {id: xtts-v2, model_id: coqui/XTTS-v2, handler: xtts, record_id: 'coqui/XTTS-v2::original'}
   - {id: qwen3-tts-12hz-0-6b-customvoice, model_id: Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice, handler: qwen3_tts, record_id: 'Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice::bf16', opts: {"mode": "custom_voice", "speaker": "Ryan"}}
   - {id: qwen3-tts-12hz-1-7b-customvoice, model_id: Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice, handler: qwen3_tts, record_id: 'Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice::bf16', opts: {"mode": "custom_voice", "speaker": "Ryan"}}
@@ -164,13 +173,22 @@ tts:
   - {id: voxcpm2, model_id: openbmb/VoxCPM2, handler: voxcpm, record_id: 'openbmb/VoxCPM2::bf16'}
   # --- added beyond the catalog
   - {id: parler-tts-mini-v1, model_id: parler-tts/parler-tts-mini-v1, handler: parler, record_id: ''}
-  - {id: parler-tts-large-v1, model_id: parler-tts/parler-tts-large-v1, handler: parler, record_id: ''}
   - {id: parler-tts-mini-v1-1, model_id: parler-tts/parler-tts-mini-v1.1, handler: parler, record_id: ''}
   - {id: bark-small, model_id: suno/bark-small, handler: bark, record_id: ''}
-  - {id: bark, model_id: suno/bark, handler: bark, record_id: ''}
+  - {id: bark, model_id: suno/bark, handler: bark, record_id: '', item_shards: 5}
   - {id: mms-tts-eng, model_id: facebook/mms-tts-eng, handler: vits, record_id: ''}
   - {id: chatterbox, model_id: ResembleAI/chatterbox, handler: chatterbox, record_id: ''}
-  - {id: dia-1-6b, model_id: nari-labs/Dia-1.6B-0626, handler: dia, record_id: ''}
+  # --- edge-sized additions (2026-12-04)
+  - {id: kitten-tts-2-mini, model_id: KittenML/kitten-tts-2-mini, handler: kittenml, record_id: '', opts: {"backend": "torch", "device": "cpu"}}
+  - {id: kitten-tts-2-nano, model_id: KittenML/kitten-tts-2-nano, handler: kittenml, record_id: '', opts: {"backend": "torch", "device": "cpu"}}
+  - {id: kitten-tts-2-pico, model_id: KittenML/kitten-tts-2-pico, handler: kittenml, record_id: '', opts: {"backend": "torch", "device": "cpu"}}
+  - {id: kitten-tts-nano-0-8-fp32, model_id: KittenML/kitten-tts-nano-0.8-fp32, handler: kittenml, record_id: ''}
+  - {id: kitten-tts-mini-0-8, model_id: KittenML/kitten-tts-mini-0.8, handler: kittenml, record_id: ''}
+  - {id: kitten-tts-2, model_id: KittenML/kitten-tts-2, handler: kittenml, record_id: '', opts: {"device": "cpu", "voice": "Bruno"}}
+  - {id: pocket-tts, model_id: kyutai/pocket-tts, handler: pocket_tts, record_id: '', opts: {"voice": "alba"}}
+  - {id: soprano-1-1-80m, model_id: ekwek/Soprano-1.1-80M, handler: soprano, record_id: ''}
+  - {id: e2-tts, model_id: SWivid/E2-TTS, handler: f5tts, record_id: '', opts: {"model": "E2TTS_Base"}, item_shards: 4}
+  - {id: voxcpm1-5, model_id: openbmb/VoxCPM1.5, handler: voxcpm, record_id: ''}
 
 seg:
   - {id: segformer-b0-finetuned-ade-512-512, model_id: nvidia/segformer-b0-finetuned-ade-512-512, handler: semantic, record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::f32', int8_record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::torch-int8-dynamic'}
