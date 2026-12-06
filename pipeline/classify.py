@@ -276,6 +276,11 @@ def main() -> int:
             # ESTIMATED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
             # errs toward "reference" (not benchmarked), never toward a false edge claim.
             params, params_est = float(wbytes) / 2, True
+        if ov.get("params_total"):
+            # curated/model_overrides.yaml: a count taken from the model card (with its source)
+            # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
+            params, params_est = float(ov["params_total"]), False
+            params_fix = f"params_total from curated/model_overrides.yaml: {overrides[mid].get('reason', '')}"
         role = "edge" if params and params <= edge_max else "reference"
         # above the full-ladder bound a model is edge only through a variant that fits a
         # fit_tiers tier (decided after its variants are built, below)
