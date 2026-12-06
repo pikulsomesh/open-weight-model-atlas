@@ -94,14 +94,19 @@ jobs:
           lscpu | grep -E 'Model name|^CPU\(s\)' || true
           if [ -z "${{ matrix.file }}" ]; then
             # no published Q8_0 GGUF: convert in the job; the extra disk under /mnt holds the original weights
-            pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch ./llama-bin/conv/gguf-py transformers sentencepiece protobuf tiktoken
+            pip install -q --extra-index-url https://download.pytorch.org/whl/cpu torch transformers sentencepiece protobuf tiktoken
+            # the converter imports sibling modules (conversion/, gguf-py): use a checkout at the pinned commit
+            git clone -q --filter=blob:none https://github.com/ggml-org/llama.cpp llsrc && git -C llsrc checkout -q --detach ${{ needs.plan.outputs.llama_sha }}
+            pip install -q ./llsrc/gguf-py
+            export CONVERT=$PWD/llsrc/convert_hf_to_gguf.py
             sudo mkdir -p /mnt/ifeval && sudo chown "$USER" /mnt/ifeval && export IFEVAL_WORK=/mnt/ifeval
             df -h / /mnt || true
           fi
           SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.shard }}" | tr '/' '_')
           python3 ifeval/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --shard "${{ matrix.shard }}" --chat ${{ matrix.chat }} \
-            --max-tokens ${{ matrix.max_tokens }} --limit ${{ matrix.limit }} --out "results/$SLUG.json"
+            --max-tokens ${{ matrix.max_tokens }} --limit ${{ matrix.limit }} --out "results/$SLUG.json" \
+            ${CONVERT:+--convert "$CONVERT"}
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true
