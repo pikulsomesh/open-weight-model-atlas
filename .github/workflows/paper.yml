@@ -93,12 +93,12 @@ jobs:
           {
             echo "### Paper build"
             echo "- Total pages: $pages"
-            echo "- Main body ends on page: ${end:-not found}"
+            echo "- First unnumbered end section starts on page: ${end:-not found} (body fits if this is 9 or less and the body text ends by page 8)"
             echo "- Open PENDING/TODO markers: $placeholders"
             echo "- Provenance: \`$(python -c 'import json;d=json.load(open("generated/provenance.json"));print(d["inputs"]["atlas"]["path"], "placeholder=", d["placeholder"])')\`"
           } >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$end" ] && [ "$end" -gt 9 ]; then
-            echo "::warning::Main body appears to run past 8 pages (Impact Statement starts on page $end)."
+            echo "::warning::Main body appears to run past 8 pages (first end section starts on page $end)."
           fi
 
       - uses: actions/upload-artifact@v4
