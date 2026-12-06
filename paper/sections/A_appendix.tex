@@ -12,20 +12,20 @@ Item & Status \\
 \multicolumn{2}{@{}l}{\textbf{Complete}} \\
 Taxonomy, schema, compute tiers & \AV{subareas.v1} v1 sub-areas, \AV{tiers.count} compute tiers, schema 0.4.0 \\
 Edge catalog & \AV{edge.models} models, \AV{edge.variants} variants, snapshot \AV{atlas.version} \\
-Frontier-relative scores & \AV{edge.models.scored} edge models scored (\lev{measured}/\lev{published}) \\
+Frontier-relative scores & \AV{edge.models.scored} edge models scored (\lev{measured}/\lev{published}); per-metric frontier analysis with range-normalized companion (Table~\ref{tab:frontier}) \\
 License tiers & \AV{license.all.n} checkpoints tiered; \AV{license.curated.n} families audited by hand \\
-Measured speed & \AV{edge.models.measured} models; Eq.~\ref{eq:speed} calibrated, MAPE \AV{speed.mape.all}\% \\
+Measured speed & \AV{edge.models.measured} models; Eq.~\ref{eq:speed} calibrated, MAPE \AV{speed.mape.all}\% per machine; leave-one-hardware-out check \\
 Measured quality & \AV{measured.quality.nmodels} models (ASR, TTS under the sentence-case protocol, reranking, segmentation, text-to-image) \\
 Measured retention & text ladders for \AV{retention.text.nmodels} models, 0.6--8B (BF16 reference up to 4B, Q8\_0 reference at 7--8B); int8 for \AV{retention.xmodal.nmodels} speech, retrieval and vision models \\
 Router case study & text arm and two cross-modal pairs \\
 Validity & sensitivity S1, S3, S4, S5; agreement between independent signals (\AV{agree.npairs} pairs); between-host speed noise \\
-Formatting & official ICML 2027 style, vendored unmodified; Type-1 fonts only \\
+Formatting & official ICML 2027 style, vendored unmodified; all fonts Type 1 and embedded \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{\REMAIN{Remaining}}} \\
 \REMAIN{4-bit outside text} & \REMAIN{no 4-bit (GGUF/ONNX) retention yet for speech, retrieval or vision} \\
 \REMAIN{Text retention merge} & \REMAIN{gemma-3-4b-it ladder is in the retention CSV but not in the built atlas} \\
-\REMAIN{Reference machine} & \REMAIN{Apple M2 16\,GB speed runs by hand} \\
-\REMAIN{Validity} & \REMAIN{matching precision sample; license double coding ($\kappa$); S2 and S7; self-report bias re-run; second monthly snapshot} \\
+\REMAIN{Reference machine} & \REMAIN{Apple M2 16\,GB speed runs by hand; speed estimates for unmeasured tiers need per-tier measurement} \\
+\REMAIN{Validity} & \REMAIN{matching precision sample; license double coding ($\kappa$); chance floors for S2 on all bounded metrics; S7; self-report bias re-run; second monthly snapshot; retention on the sub-area's own metric for the fitting file} \\
 \REMAIN{Release} & \REMAIN{anonymous code mirror and dataset; Croissant validation with \texttt{mlcroissant}; pre-registration commit link} \\
 \REMAIN{References} & \REMAIN{full author lists in refs.bib; confirm every abstract-depth citation} \\
 \REMAIN{Author pass} & \REMAIN{all AUTHOR-REWRITE / STORY / DECIDE / VERIFY markers (see AUTHOR\_REVIEW.md)} \\
@@ -33,11 +33,12 @@ Formatting & official ICML 2027 style, vendored unmodified; Type-1 fonts only \\
 \end{tabularx}
 \end{center}
 
+\FloatBarrier
 \section{Full taxonomy}
 \label{app:taxonomy}
 Table~\ref{tab:taxonomy} lists all 25 sub-areas. v1.1 sub-areas are defined so the schema stays stable, and they are populated after v1. The table is generated from the frozen configuration file. Benchmark sources are listed with their access dates and reuse terms in the released \texttt{sources.yaml}.
 
-\begin{table}[h]
+\begin{table}[!htb]
 \centering
 \scriptsize
 \caption{Taxonomy (generated from \texttt{config/taxonomy.yaml}). $\uparrow$ higher is better; $\downarrow$ lower is better.}
@@ -45,6 +46,7 @@ Table~\ref{tab:taxonomy} lists all 25 sub-areas. v1.1 sub-areas are defined so t
 \gentab{tab_taxonomy}
 \end{table}
 
+\FloatBarrier
 \section{Record schema}
 \label{app:schema}
 \begin{center}
@@ -66,22 +68,24 @@ Provenance & \texttt{evidence} (level per scalar field), \texttt{sources} (URL, 
 \end{center}
 Matrix cells (one per sub-area, model and tier) hold the chosen variant, its scores against both frontiers, its speed, a run recipe, the remaining feasible variants, and the weakest evidence level of score and speed.
 
+\FloatBarrier
 \section{Compute tiers}
 \label{app:tiers}
-\begin{table}[h]
+\begin{table}[!htb]
 \centering
 \scriptsize
-\caption{Compute tiers (generated from \texttt{config/compute\_tiers.yaml}). Vendor bandwidth figures are UNVERIFIED until re-read against the cited spec page; DERIVED values are arithmetic from stated inputs; TO\_MEASURE values come from the STREAM-style triad in the benchmark job.}
+\caption{Compute tiers (generated from \texttt{config/compute\_tiers.yaml}). Peak bandwidth is the vendor figure; \REMAIN{values marked (unverified) are still to be re-read against the cited specification page}; derived values are arithmetic from stated inputs; to-measure values come from the STREAM-style triad in the benchmark job. Reference machine: hardware on which \lev{measured} rows can be produced; ``--'': none.}
 \label{tab:tiers}
 \gentab{tab_tiers}
 \end{table}
 Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable memory, \emph{tight} if at most 1.0$\times$, and \emph{no} otherwise. Usable memory subtracts an OS and runtime reserve (CPU, discrete GPU) or applies the default GPU working-set share for unified memory. Both are assumptions, listed per tier in \texttt{config/compute\_tiers.yaml}. \REMAIN{Calibrate them against measured peak memory on the runners and the reference machine.}
 
+\FloatBarrier
 \section{License decision procedure and edge cases}
 \label{app:license}
 Apply in order. The first rule that fires sets the tier. (1) \emph{Identifiable?} Exactly one governing text, with the license file, card metadata and card prose in agreement; otherwise E. (2) \emph{Non-commercial?} Any clause prohibiting commercial use or limiting use to research gives D. D outranks C. (3) \emph{Copyleft?} Derivatives of the weights must be released under the same terms, or source must be offered to network users: C, with the scope quoted. (4) \emph{Extra conditions?} Any of: user or revenue cap; naming requirement beyond notice retention; acceptable-use restrictions; hosting or model-as-a-service restriction; territorial exclusion; restriction on using outputs: B. (5) Otherwise A. If any step cannot be answered with confidence from the text, the tier is E and the open question is recorded. A quantized repackage or fine-tune inherits the most restrictive license in its lineage unless its own text validly says otherwise.
 
-\begin{table}[h]
+\begin{table}[!htb]
 \centering
 \small
 \caption{Edge cases resolved by the strict policy (marked $^*$ in \atlas).}
@@ -99,17 +103,19 @@ Gated download (accept terms or share contact details) & no tier change; flagged
 \end{table}
 \REMAIN{Add three worked examples from the merged audit (one family each in tiers B, D and E$^*$) with the quoted clause.}
 
+\FloatBarrier
 \section{Speed protocol}
 \label{app:speed}
 Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper.cpp commit for all jobs, builds them from source on the runner with native CPU flags, and never caches binaries across runs, because a binary built on one CPU model can fail on another. Every row records CPU model, logical and physical cores, RAM, CPU flags, runner image, backend commit and a STREAM-style triad bandwidth measured in the job.
 
 \textbf{LLMs} (\texttt{llama-bench}): prompt processing of 512 tokens and generation of 128 tokens at context depth 0 and 4,096; one warm-up, three timed repeats, raw samples stored. The breadth pass runs every supported edge model once on x64 at Q4\_K\_M and Q8\_0 (at most 4B) or Q4\_K\_M (4--9B); the depth pass runs full ladders and arm64 and macOS points for the top models per sub-area. Ternary paths: \texttt{bitnet.cpp} with the official 2B ternary model, and llama.cpp TQ1\_0/TQ2\_0 on a 0.7B reproduction. \textbf{Embeddings}: \texttt{llama-bench} in embedding mode, one 512-token sequence. \textbf{ASR}: real-time factor (RTFx) on a fixed clip after a 30\,s warm-up, three timed passes. \textbf{TTS}: real-time factor, model loading excluded. \textbf{Classic vision} (ONNX Runtime): 10 warm-up inferences, then three blocks of 20, fp32 and dynamic int8. \textbf{Text-to-image} (\texttt{stable-diffusion.cpp}): seconds per image; FLUX/SD3-class models and full-step SDXL at 1024$^2$ are not run on runners and stay \lev{published}. PyTorch models whose fp32 weights exceed 11\,GB receive a \texttt{skipped} row with the reason; failed and skipped rows are kept as data.
 
+\FloatBarrier
 \section{Retention protocol}
 \label{app:retention}
-\textbf{Text.} For each model, the BF16 GGUF file and its quantized siblings are run with llama.cpp's \texttt{llama-perplexity} task modes (commit logged per row) on the same items: HellaSwag (1,000 items), WinoGrande (1,267) and ARC-Challenge (210). If the publisher offers no BF16 file, an unquantized GGUF of the same weights from another publisher is the reference. Retention is chance-adjusted, $100\,(a_q - c)/(a_{\mathrm{ref}} - c)$ with $c = 0.25$ for HellaSwag and ARC-Challenge and $0.5$ for WinoGrande, so a variant at chance retains 0\%; a task whose reference accuracy is within 5 points of chance is dropped. The per-variant value is the mean over tasks. KL divergence to the reference, the rate of unchanged top-1 tokens and the perplexity ratio on WikiText-2 are stored alongside. Because imatrix calibration differs between publishers, a value belongs to the measured file. \textbf{Speech, retrieval, vision.} The same model runs in PyTorch at fp32 and after in-place PyTorch dynamic int8 quantization of all linear layers, on identical items: LibriSpeech test-clean for ASR (word accuracy $1-\mathrm{WER}$; a WER above 1 is clipped to zero retention), a fixed reranking suite for nDCG@10, and ADE20K or box-prompted COCO val2017 masks for mIoU. Runs that time out or exhaust memory are kept as failed rows and excluded from medians.
+\textbf{Text.} For each model of up to 4B, the BF16 (or F16) GGUF file and its quantized siblings are run with llama.cpp's \texttt{llama-perplexity} task modes (commit logged per row) on the same items: HellaSwag (1,000 items), WinoGrande (1,267) and ARC-Challenge (210). If the publisher offers no BF16 file, an unquantized GGUF of the same weights from another publisher is the reference. The 7--8B models do not fit 16\,GB at BF16, so their reference is their own Q8\_0 file; their values measure loss relative to 8 bits, are labelled with the reference precision in every table and figure, and never enter a median with BF16-referenced values. Retention is chance-adjusted, $100\,(a_q - c)/(a_{\mathrm{ref}} - c)$ with $c = 0.25$ for HellaSwag and ARC-Challenge and $0.5$ for WinoGrande, so a variant at chance retains 0\%; a task whose reference accuracy is within 5 points of chance is dropped. The per-variant value is the mean over tasks. KL divergence to the reference, the rate of unchanged top-1 tokens and the perplexity ratio on WikiText-2 are stored alongside. Because imatrix calibration differs between publishers, a value belongs to the measured file. \textbf{Speech, retrieval, vision.} The same model runs in PyTorch at fp32 and after in-place PyTorch dynamic int8 quantization of all linear layers, on identical items: LibriSpeech test-clean for ASR (word accuracy $1-\mathrm{WER}$; a WER above 1 is clipped to zero retention), a fixed reranking suite for nDCG@10, and ADE20K or box-prompted COCO val2017 masks for mIoU. Runs that time out or exhaust memory are kept as failed rows and excluded from medians.
 
-\begin{table}[h]
+\begin{table}[!htb]
 \centering
 \small
 \caption{Measured text retention (\%) per model and bit band (effective bits per weight), median over the files in each band. Chance-adjusted, relative to the reference file in column Ref.: BF16 or F16 up to 4B, the model's own Q8\_0 file at 7--8B, where BF16 does not fit 16\,GB. Rows with different references are not comparable. ``--'': no file measured in that band. Generated by \texttt{paper/figures.py}.}
@@ -117,50 +123,63 @@ Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper
 \gentab{tab_retention_models}
 \end{table}
 
+\FloatBarrier
 \section{Router study details}
 \label{app:router}
 \textbf{Models.} Qwen2.5-1.5B-Instruct and Qwen2.5-7B-Instruct (generalists), Qwen2.5-Math and Qwen2.5-Coder at 1.5B and 7B (specialists), and Qwen2.5-Omni-7B (any-to-any), all Q4\_K\_M GGUF and Apache-2.0. One family on purpose, so the comparison is specialization against size rather than family against family. \textbf{Runs.} Standard 4-vCPU, 16\,GB Linux runners, llama.cpp with the build tag logged, greedy decoding, 4k context, 4 threads. \textbf{Items.} The first 200 GSM8K test items (exact match on the final answer) and all 164 HumanEval items (unit tests executed in a subprocess). Every model runs on every item, so any routing can be scored afterwards. A misroute to a non-text sub-area counts as wrong. \textbf{Routers.} Oracle (true task label); a trained embedding router (22M-parameter sentence encoder with a logistic-regression head trained on GSM8K, MBPP and Dolly training splits); a zero-shot embedding nearest-neighbour router; keyword rules; a 144M-parameter reasoning model \citep{julia1} in flat, hierarchical and one-question-per-sub-area modes; and a 0.5B LLM with a constrained grammar. Each runs blind (prompt only) and with the area given. The 144M router's prompt wording was chosen on the 63 hand-written prompts only, never on evaluation items. The trained embedding router is in-distribution for GSM8K- and HumanEval-like text, so its accuracy there is an upper bound for real traffic. \textbf{Statistics.} 95\% Wilson intervals for accuracies; paired bootstrap with 10{,}000 resamples for differences against the 7B generalist. \textbf{Latency.} Per model, five repeats of cold load (page cache dropped), warm load, time to first token, decode speed and resident memory. A 12-request interleaved session (chat, reasoning, coding, summarization in rotation) served four ways: 7B resident, on-demand warm, on-demand cold, and keep-last-model (LRU-1), three repeats, at most 256 new tokens. \textbf{Cross-modal pairs.} Qwen3-ASR-0.6B against Qwen2.5-Omni-7B on 200 LibriSpeech test-clean utterances (corpus WER); InternVL3-2B and SmolVLM2-2.2B against Qwen2.5-Omni-7B on DocVQA validation (ANLS). The Omni-7B DocVQA job reached the 6-hour job limit before finishing all 200 items. \textbf{Threats.} The hand-written routing set is small and author-written; GSM8K and HumanEval are likely in the training data of all models, which affects them alike but inflates absolute numbers; one model family.
 
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_main_router}
+\caption{\textbf{Routing to small specialists beats a generalist of the same size but not a larger one, and the router sets how much of the gain survives.} \textbf{A}~Accuracy on pooled GSM8K and HumanEval items ($n=\AV{router.n}$) with 95\% intervals; blue: generalists; red: routed specialists (filled: oracle routing; open: trained embedding router without the task label); circles 1.5B, squares 7B. \textbf{B}~Routing accuracy of each router on 63 hand-written prompts with a flat label set, 95\% Wilson intervals; Julia-1 and the 0.5B LLM route zero-shot, ``embed + head'' is a classifier trained on embeddings. \textbf{C}~Median time to first token against peak resident memory in a mixed 12-request session, per loading strategy.}
+\label{fig:main-router}
+\end{figure}
+
+\FloatBarrier
 \section{Pre-registered analyses}
 \label{app:prereg}
 The analyses in \S\ref{sec:findings}--\ref{sec:validity} were fixed in the repository before the snapshot was frozen. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \REMAIN{Link the commit hash of the pre-registration once the snapshot is frozen.}
 
+\clearpage
 \section{Full compute-tier matrix}
 \label{app:reach}
-\begin{figure*}[h]
+\begin{figure}[!htb]
 \centering
-\genfig[0.92\textwidth]{fig_reach}
-\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), against the overall open frontier (left) and, for A/B-licensed models only, against the commercial frontier (right). Hatched: no scored variant fits. Scores mix \lev{published} originals and quantized variants whose scores are \lev{estimated} unless measured. The numbers in the text use the \lev{measured}/\lev{published}-only version (Figure~\ref{fig:reach-measured}).}
+\genfig[0.92\textwidth]{fig_reach_measured}
+\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores of variants that fit. \textbf{A}~Against the overall open frontier. \textbf{B}~A/B-licensed models against the best A/B model. Hatched: no scored variant fits that tier. Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{estimated} quantized scores; it is not used for any number in this paper.}
 \label{fig:reach}
-\end{figure*}
+\end{figure}
 
 
-\begin{figure}[h]
+\begin{figure}[!htb]
 \centering
 \genfig[0.62\textwidth]{fig_gap}
 \caption{Best A/B-licensed model as a percentage of the best open model, per sub-area and metric (Eq.~\ref{eq:norm}). ``Same model'': the overall frontier is A/B-licensed.}
 \label{fig:gap}
 \end{figure}
 
+\FloatBarrier
 \section{Sensitivity analyses}
 \label{app:sensitivity}
-{\small
-\gentab{tab_sensitivity}}
-
-
-\begin{figure}[h]
+\begin{table}[!htb]
 \centering
-\genfig[0.85\textwidth]{fig_reach_measured}
-\caption{Reachable frontier using only \lev{measured} or \lev{published} quantized scores.}
-\label{fig:reach-measured}
-\end{figure}
+\caption{Sensitivity of normalized scores to method choices (\S\ref{sec:validity}). A row is listed only where the alternative changes at least one score; $\tau$: Kendall's $\tau$ against the default ranking; top-5: overlap of the top five. Generated by \texttt{paper/figures.py}.}
+\label{tab:sensitivity}
+\scriptsize
+\setlength{\tabcolsep}{1.6pt}
+\gentab{tab_sensitivity}
+\end{table}
 
+
+
+
+\FloatBarrier
 \section{Closest prior work}
 \label{app:prior}
-\begin{table}[h]
+\begin{table}[!htb]
 \centering
-\small
-\caption{Closest prior work against the six dimensions of \atlas. \checkmark\ covered, $\circ$ partial, -- not covered, ? not verifiable from what we read.}
+\scriptsize
+\caption{Closest prior work against the six dimensions of \atlas. \checkmark\ covered, $\circ$ partial, -- not covered, ? not verifiable from what we read. The columns are broader than in Table~\ref{tab:gap}: \emph{License} counts any license information (Table~\ref{tab:gap}: a use tier), \emph{Local compute} any hardware-specific measurement or estimate (Table~\ref{tab:gap}: edge hardware), and \emph{Quant.} any handling of quantized variants (Table~\ref{tab:gap}: the measured quality loss), so a resource can be partial here and absent there.}
 \label{tab:prior}
 \begin{tabular}{@{}lllllll@{}}
 \toprule
@@ -183,11 +202,12 @@ HELM / VHELM \citep{liang2022helm,lee2024vhelm} & $\circ$ text, VLM & -- & ? & -
 \citet{bafail2026asr} & $\circ$ speech & \checkmark & $\circ$ & -- & \checkmark & -- \\
 Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\circ$ & -- & -- & $\circ$ & $\circ$ \\
 \midrule
-\textbf{\Atlas} & \checkmark\ 5 areas, v1 & \checkmark\ A--E & \checkmark\ 10 tiers & \checkmark\ to ternary & \checkmark & \checkmark\ monthly \\
+\textbf{\Atlas} & \checkmark\ \AV{areas.scored} of \AV{areas.v1} areas & \checkmark\ A--E & \checkmark\ \AV{tiers.count} tiers & \checkmark\ down to 1.6 bits & \checkmark & \checkmark\ monthly \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\FloatBarrier
 \section{Datasheet and Croissant record}
 \label{app:datasheet}
 The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers (motivation, composition, collection, preprocessing, uses, distribution, maintenance) from \texttt{paper/metadata/datasheet.md}.}
