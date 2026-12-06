@@ -198,8 +198,13 @@ areas:
           - {id: clone_wer, name: Intelligibility WER of cloned speech, kind: error_rate, higher_is_better: false, weight: 0.5}
         sources:
           - {name: Seed-TTS-eval protocol (published numbers in papers), url: "https://github.com/BytedanceSpeech/seed-tts-eval", status: UNVERIFIED}
+          - {name: Atlas cross-sentence cloning eval (MEASURED, quality/run_tts.py --mode clone), url: "https://github.com/pikulsomesh/open-weight-model-atlas/tree/main/quality", status: VERIFIED}
         benchmark_gap: true
-        notes: No maintained leaderboard; numbers are self-reported under differing protocols. Dual-use - see ethics section of the paper.
+        notes: >
+          No maintained leaderboard; published numbers are self-reported under differing protocols, so v1 scores
+          are MEASURED (reference = best measured edge model): 40 LibriSpeech test-clean sentences, each cloned
+          from a 3-8 s prompt by the same speaker; clone WER from the TTS judge, speaker similarity from
+          WavLM-base-plus-sv x-vectors. Dual-use - see ethics section of the paper.
 
   - id: vision
     name: Vision understanding

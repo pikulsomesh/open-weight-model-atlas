@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-TASKS = ["asr", "rerank", "tts", "seg", "t2i"]
+TASKS = ["asr", "rerank", "tts", "seg", "t2i", "clone"]
 
 
 def parse_commit_filters(msg: str) -> dict:
@@ -38,7 +38,7 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", 
     eval_jobs = []
     for t in tasks:
         entries = list(cfg.get(t) or [])
-        if t == "tts":  # human-recording anchor: scored by the same judge, once per run
+        if t in ("tts", "clone"):  # human-recording anchor: scored by the same judge, once per run
             entries.insert(0, {"id": "_human", "model_id": "_human/librispeech-test-clean", "handler": "human",
                                "record_id": ""})
         for m in entries:

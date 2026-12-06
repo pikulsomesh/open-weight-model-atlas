@@ -75,6 +75,14 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Canonical:** `partiprompts;n=32;seed=0;clipscore_vitl14`
 - **Caveat:** CLIPScore measures prompt alignment, not aesthetics, and saturates for strong models. With n = 32 the confidence intervals are wide; read differences smaller than the interval as ties.
 
+### 3.6 Voice cloning: `clone_wer` (lower is better) and `speaker_sim` (higher is better)
+
+- **Items:** 40 LibriSpeech test-clean sentences of 6-20 words (seeded order, seed 2), each paired with a 3-8 s prompt: the first (sorted) other utterance of the same speaker. This is the cross-sentence setup of the VALL-E and F5-TTS LibriSpeech test-clean evaluations, at a smaller n.
+- **Synthesis:** each zero-shot cloning model speaks the sentence (sentence case) given the prompt audio and its transcript, with the handler settings of §3.2.
+- **Metrics:** `clone_wer` = corpus WER of the §3.2 ASR judge on the cloned speech. `speaker_sim` = mean cosine similarity between x-vectors (`microsoft/wavlm-base-plus-sv`) of the cloned speech and of the prompt, both at 16 kHz; a failed synthesis scores 0. The human anchor scores the speaker's real recording of each sentence against the same prompt.
+- **Canonical:** `librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm` and `librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k`
+- **Caveat:** published cloning papers use WavLM-large SV embeddings, so absolute SIM values are not comparable with theirs; the reference is the best measured edge model.
+
 ## 4. Output format
 
 `quality/merge.py` writes the pipeline's long benchmark format (`pipeline/ingest_benchmarks.py` `COLS`) to `data/measured/quality/<task>_<date>_run<id>.csv`, where data-build ingests it as the `atlas_measured` source:
@@ -110,3 +118,4 @@ TASK=asr MODEL_ID=openai/whisper-tiny HANDLER=hf_whisper bash quality/run_job.sh
 
 - 0.1.0 (2026-11-30): first draft. Five sub-areas, seven metrics, INT8-dynamic variants.
 - 0.1.1 (2026-12-01): scope to 9B (fits 4 vCPU / 16 GB); catalog auto-expansion; several models per job for cheap tasks; T2I 15 steps and a 768 px cap after the smoke run measured ~4 min per 512 px image.
+- 2026-12-06: §3.6 voice cloning (task `clone`, `run_tts.py --mode clone`).

@@ -11,12 +11,12 @@ version: 0.1.0
 
 defaults:
   runs_on: ubuntu-24.04          # 4 vCPU / 16 GB / 14 GB SSD, x64
-  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, t2i: 1, sam: 1, sam2: 1, samhq: 1}   # models per job (same environment only)
+  batch: {asr: 3, rerank: 3, seg: 5, tts: 1, clone: 1, t2i: 1, sam: 1, sam2: 1, samhq: 1}   # models per job (same environment only)
   max_timeout: 350
   # catalog auto-expansion per task (top by downloads); T2I is ~2-3 runner-hours per model on CPU
-  auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, t2i: 8}
+  auto_cap: {asr: 120, rerank: 80, seg: 40, tts: 20, clone: 0, t2i: 8}
   max_parallel: 6                # per run, of the account's 20 concurrent jobs; leaves room for bench-cpu
-  timeout_minutes: {asr: 240, rerank: 240, tts: 300, seg: 180, t2i: 345}
+  timeout_minutes: {asr: 240, rerank: 240, tts: 300, clone: 300, seg: 180, t2i: 345}
 
 # pip packages per handler, on top of quality/requirements/base.txt (CPU torch wheels).
 handlers:
@@ -63,6 +63,7 @@ handlers:
 task_pip:
   asr: [whisper-normalizer]
   tts: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
+  clone: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
   rerank: []
   seg: [pycocotools]
   t2i: []
@@ -189,6 +190,17 @@ tts:
   - {id: soprano-1-1-80m, model_id: ekwek/Soprano-1.1-80M, handler: soprano, record_id: ''}
   - {id: e2-tts, model_id: SWivid/E2-TTS, handler: f5tts, record_id: '', opts: {"model": "E2TTS_Base"}, item_shards: 4}
   - {id: voxcpm1-5, model_id: openbmb/VoxCPM1.5, handler: voxcpm, record_id: ''}
+
+# Zero-shot voice cloning (speech.voice_cloning): models that take a reference recording.
+# 40 cross-sentence items (prepare.py clone); slow flow-matching models are split into item shards.
+clone:
+  - {id: f5-tts, model_id: SWivid/F5-TTS, handler: f5tts, record_id: 'SWivid/F5-TTS::original', item_shards: 2}
+  - {id: e2-tts, model_id: SWivid/E2-TTS, handler: f5tts, record_id: '', opts: {"model": "E2TTS_Base"}, item_shards: 2}
+  - {id: xtts-v2, model_id: coqui/XTTS-v2, handler: xtts, record_id: 'coqui/XTTS-v2::original'}
+  - {id: qwen3-tts-12hz-0-6b-base, model_id: Qwen/Qwen3-TTS-12Hz-0.6B-Base, handler: qwen3_tts, record_id: 'Qwen/Qwen3-TTS-12Hz-0.6B-Base::bf16', opts: {"mode": "voice_clone"}}
+  - {id: voxcpm2, model_id: openbmb/VoxCPM2, handler: voxcpm, record_id: 'openbmb/VoxCPM2::bf16'}
+  - {id: voxcpm1-5, model_id: openbmb/VoxCPM1.5, handler: voxcpm, record_id: ''}
+  - {id: chatterbox, model_id: ResembleAI/chatterbox, handler: chatterbox, record_id: ''}
 
 seg:
   - {id: segformer-b0-finetuned-ade-512-512, model_id: nvidia/segformer-b0-finetuned-ade-512-512, handler: semantic, record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::f32', int8_record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::torch-int8-dynamic'}

@@ -470,6 +470,8 @@ sources:
       ade20k_miou: "ade20k_val;n=500;seed=0;single_scale;processor_default"
       coco_box_miou: "coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask"
       clipscore_parti: "partiprompts;n=32;seed=0;clipscore_vitl14"
+      clone_wer: "librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+      speaker_sim: "librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k"
     notes: >
       Long-format CSVs written by the evaluation workflows (one row per model x metric):
       source_model and match_hint = HF repo id, settings = exact protocol string,

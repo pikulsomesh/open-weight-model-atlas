@@ -124,3 +124,20 @@ def test_item_shards_plan_and_join(tmp_path, monkeypatch):
         assert math.isclose(v, round(w["value"], 6))
         assert ex["ci95"] == [round(c, 6) for c in w["ci95"]] and ex["n"] == 20 and ex["item_shards"] == 3
         assert ex["synth_wall_s"] == 15
+
+
+def test_clone_rows_and_plan():
+    """Voice-cloning task: the human anchor job is planned, rows carry clone_wer and speaker_sim."""
+    from quality.run_tts import clone_row_args
+
+    cfg = {"defaults": {"timeout_minutes": {"clone": 10}}, "handlers": {"h": {}, "human": {}},
+           "clone": [{"id": "c", "model_id": "o/c", "handler": "h", "record_id": ""}]}
+    assert [j["id"] for j in build(cfg, ["clone"], "c", 0)["eval"]] == ["_human", "c"]
+    per = [{"id": f"u{i}", "idx": i, "errors": i % 2, "words": 10, "hyp": "", "sim": 0.5 + i / 100, "dur_s": 2.0}
+           for i in range(10)]
+    rows = clone_row_args(model_id="o/c", record_id="o/c::original", per_item=per, settings_wer="w",
+                          settings_mos="s", precision="fp32", extra={})
+    got = {r["metric"]: r for r in rows}
+    assert set(got) == {"clone_wer", "speaker_sim"}
+    assert math.isclose(got["clone_wer"]["value"], 0.05) and not got["clone_wer"]["higher_is_better"]
+    assert math.isclose(got["speaker_sim"]["value"], 0.545) and got["speaker_sim"]["settings"] == "s"
