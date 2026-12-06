@@ -885,6 +885,28 @@ def license_kappa(nums):
     nums.set("license.kappa.hi", boot[int(0.975 * len(boot)) - 1], "{:.2f}")
 
 
+def match_precision(nums):
+    """Hand-checked random sample of published-score joins, stratified by source (curated/audit/match_precision.csv):
+    share joined to the right checkpoint, with a Wilson 95% interval."""
+    p = ROOT / "curated" / "audit" / "match_precision.csv"
+    if not p.exists():
+        return
+    import csv
+    rows = list(csv.DictReader(p.open()))
+    n = len(rows)
+    k = sum(1 for r in rows if r["SAME_MODEL? (y/n/unsure)"].strip().lower() == "y")
+    z = 1.959964
+    ph = k / n
+    c = (ph + z * z / (2 * n)) / (1 + z * z / n)
+    h = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n)) / (1 + z * z / n)
+    nums.set("match.n", n)
+    nums.set("match.correct", k)
+    nums.set("match.nsources", len({r["source"] for r in rows}))
+    nums.set("match.pct", 100 * ph)
+    nums.set("match.lo", 100 * (c - h), "{:.1f}")
+    nums.set("match.hi", 100 * (c + h), "{:.1f}")
+
+
 def spearman(x, y):
     def ranks(v):
         order = sorted(range(len(v)), key=lambda i: v[i])
@@ -1414,6 +1436,7 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     replica_noise(nums)
     agreement(atlas, nums)
     license_kappa(nums)
+    match_precision(nums)
     S = router_data(router_path, nums)
     nums.set("areas.scored", len({r[0]["area"] for r in rows if r[3] is not None}))
     v1, grids = reach_data(atlas, subs, tier_ids, nums)
