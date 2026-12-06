@@ -2,21 +2,25 @@ name: audit-source-snapshot
 on:
   push:
     branches: [claude/project-thread-0ifnvs]
-    paths: [.github/workflows/audit-source-snapshot.yml]
+    paths: [.github/workflows/audit-source-snapshot.yml, tools/audit/**]
 permissions:
   contents: read
 jobs:
   fetch:
     runs-on: ubuntu-latest
     steps:
-      - name: Download source files used by the match-precision audit
+      - uses: actions/checkout@v4
+      - name: Download sources
         run: |
           mkdir snap && cd snap
           curl -sSL --retry 3 -o OpenVLM.json http://opencompass.openxlab.space/assets/OpenVLM.json || true
           curl -sSL --retry 3 -o performances_generation.json https://livecodebench.github.io/performances_generation.json || true
           curl -sSL --retry 3 -o epoch_benchmark_data.zip https://epoch.ai/data/benchmark_data.zip || true
-          ls -la; sha256sum *
-      - uses: actions/upload-artifact@v4
-        with:
-          name: audit-source-snapshot
-          path: snap/
+          sha256sum *
+      - run: pip install -q pandas
+      - name: OpenVLM
+        run: python tools/audit/source_lookup.py openvlm
+      - name: LiveCodeBench
+        run: python tools/audit/source_lookup.py lcb
+      - name: Epoch
+        run: python tools/audit/source_lookup.py epoch
