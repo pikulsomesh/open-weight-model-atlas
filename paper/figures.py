@@ -1711,6 +1711,8 @@ def main(argv=None):
     nums.set("atlas.version", str(atlas.get("atlas_version")))
     nums.set("atlas.date", str(atlas.get("generated_at", ""))[:10])
     nums.set("tiers.count", len(tier_ids))
+    nums.set("tiers.edge.n", sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16))
+    nums.set("tiers.ref.n", sum(1 for t in tier_ids if not (tier_mem(t) and tier_mem(t) <= 16)))
 
     config_tables(subs, out)
     coverage_table(atlas, subs, nums, out)
