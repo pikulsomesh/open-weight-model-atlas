@@ -46,15 +46,18 @@
 \newcommand{\AtlasSet}[2]{\expandafter\def\csname atlasv@#1\endcsname{#2}}
 \newcommand{\AV}[1]{\ifcsname atlasv@#1\endcsname\csname atlasv@#1\endcsname\else\PH{\texttt{\detokenize{#1}}}\fi}
 \newcommand{\PENDING}[1]{\textcolor{red!70!black}{\emph{[PENDING: #1]}}}
-\newcommand{\TODO}[1]{\textcolor{orange!80!black}{\textbf{[TODO: #1]}}}
+\newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
+%% \REMAIN{...}: work that is not done yet. Printed in red so the draft shows complete (black) vs remaining (red).
+\newcommand{\REMAIN}[1]{\textcolor{red}{#1}}
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run paper/figures.py}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\PH{#1.tex missing: run paper/figures.py}}}
 
 \newcommand{\atlas}{the Atlas\xspace}
 \newcommand{\Atlas}{The Atlas\xspace}
-\newcommand{\anonurl}{\url{https://anonymous.4open.science/r/atlas-XXXX}}  % TODO: create anonymous mirror
-\newcommand{\anondata}{\url{https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9}}  % TODO: anonymous HF account
+% Anonymous mirror and dataset do not exist yet: printed in red until created.
+\newcommand{\anonurl}{\REMAIN{\url{https://anonymous.4open.science/r/atlas-XXXX}}}
+\newcommand{\anondata}{\REMAIN{\url{https://huggingface.co/datasets/anonymous-atlas/atlas-v1}}}
 \newcommand{\lev}[1]{\textsc{#1}}
 
 % AUTHOR-REWRITE: title, running title and keywords. Read them aloud; they should sound like you.

@@ -138,3 +138,12 @@ def test_anonymize_repo_urls():
     from pipeline.build import REPO_URL, anonymize_repo_urls
     t = anonymize_repo_urls(f'["{REPO_URL}/actions/runs/1","{REPO_URL}","https://huggingface.co/x"]')
     assert t == '["repo:actions/runs/1","repo:","https://huggingface.co/x"]'
+
+
+def test_name_params():
+    from pipeline.classify import name_params
+    assert name_params("NousResearch/Hermes-4-14B") == 1.4e10
+    assert name_params("Qwen/Qwen3-30B-A3B") == 3.0e10       # active size ignored
+    assert name_params("HuggingFaceTB/SmolLM2-360M-Instruct") == 3.6e8
+    assert name_params("mistralai/Mixtral-8x7B-v0.1") is None
+    assert name_params("BAAI/bge-m3") is None

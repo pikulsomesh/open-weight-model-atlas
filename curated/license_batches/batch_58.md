@@ -1,12 +1,51 @@
-# License batch 58 (2026-12-04)
+# License batch 58 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `biodatlab/thonburiantts`
+## Family `moondream/moondream3.1`
 
-- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (8,635 downloads)
+- Representative repo: https://huggingface.co/moondream/moondream3.1-9B-A2B (8,907 downloads)
 - Other repos: none
-- HF license tags in family: cc
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://moondream.ai/licenses/model/1.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
+```
+
+## Family `mlabonne/meta-llama-3.1`
+
+- Representative repo: https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated (8,883 downloads)
+- Other repos: none
+- HF license tags in family: llama3.1
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `fancyfeast/big-asp-v2`
+
+- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (8,821 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `keremberke/yolov5m-license-plate`
+
+- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,814 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -15,7 +54,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/sapiens2-matting`
 
-- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,626 downloads)
+- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,812 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -30,42 +69,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
 ```
 
-## Family `nvidia/mistral-nemo-minitron`
+## Family `ebanlee/kobart-summary-v3`
 
-- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (8,626 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
-
-```text
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
-```
-
-## Family `tiiuae/falcon-h1-tiny`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (7,386 downloads)
-- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
-
-- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,588 downloads)
+- Representative repo: https://huggingface.co/EbanLee/kobart-summary-v3 (8,806 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -76,7 +82,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/codegeex4-all`
 
-- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (8,559 downloads)
+- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (8,786 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -166,36 +172,20 @@ copyright, please contact us at license@zhipuai.cn.
 The model weights are licensed under the following [License](./LICENSE).
 ```
 
-## Family `nvidia/nemotron-3-content-safety`
+## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
 
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (8,390 downloads)
+- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,524 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
-
-```text
-Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/), [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy).
-
-### Deployment Geography: Global
-
-### Use Case
-
-The Nemotron 3 Content Safety model is a content safety moderator designed for the specific purpose of determining whether inputs (prompt and optionally an image) and responses are safe or unsafe. Designed to be used for multimodal models that accept text and a single image, it works exactly the same way as the current Nemotron Content Safety 8B Content Safety model works for text-based LLMs.
-
-### Release Date:
-
-March 16, 2026
-```
-
 ## Family `emilianjr/epicrealism`
 
-- Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,329 downloads)
+- Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,354 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -212,20 +202,9 @@ The CreativeML OpenRAIL License specifies:
 [Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
 ```
 
-## Family `fancyfeast/big-asp-v2`
-
-- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (8,191 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `tiiuae/falcon-mamba`
 
-- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,489 downloads)
+- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,490 downloads)
 - Other repos: tiiuae/falcon-mamba-7b-instruct
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

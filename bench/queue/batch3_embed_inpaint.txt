@@ -1,0 +1,6 @@
+stable-diffusion-v1-5/stable-diffusion-inpainting
+diffusers/stable-diffusion-xl-1.0-inpainting-0.1
+andro-flock/LUSTIFY-SDXL-NSFW-checkpoint-v2-0-INPAINTING
+Uminosachi/realisticVisionV51_v51VAE-inpainting
+NovaSearch/stella_en_400M_v5
+Snowflake/snowflake-arctic-embed-m-v2.0

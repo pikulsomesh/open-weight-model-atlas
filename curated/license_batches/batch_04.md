@@ -1,10 +1,10 @@
-# License batch 04 (2026-12-04)
+# License batch 04 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `snowflake/snowflake-arctic-embed-l-v2.0`
 
-- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (6,982,741 downloads)
+- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (7,300,283 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -19,10 +19,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Arctic is licensed under the [Apache-2](https://www.apache.org/licenses/LICENSE-2.0). The released models can be used for commercial purposes free of charge.
 ```
 
-## Family `alibaba-nlp/gte-multilingual`
+## Family `qwen/qwen3-vl`
 
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (6,808,346 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/Qwen/Qwen3-VL-8B-Instruct (3,683,324 downloads)
+- Other repos: Qwen/Qwen3-VL-4B-Instruct, Qwen/Qwen3-VL-2B-Instruct, Qwen/Qwen3-VL-235B-A22B-Instruct, Qwen/Qwen3-VL-30B-A3B-Instruct, Qwen/Qwen3-VL-32B-Instruct, Qwen/Qwen3-VL-8B-Thinking, Qwen/Qwen3-VL-2B-Thinking, Qwen/Qwen3-VL-4B-Thinking
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -32,7 +32,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `pyannote/speaker-diarization-3.1`
 
-- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,735,088 downloads)
+- Representative repo: https://huggingface.co/pyannote/speaker-diarization-3.1 (5,709,323 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -43,7 +43,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/glm-5.3-flash`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (5,644,729 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (5,441,223 downloads)
 - Other repos: zai-org/GLM-5.3-Flash-BF16
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -52,20 +52,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
 
-## Family `qwen/qwen2.5-vl`
+## Family `openai/gpt-oss`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (3,632,602 downloads)
-- Other repos: Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-32B-Instruct
-- HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A, D
+- Representative repo: https://huggingface.co/openai/gpt-oss-20b (5,438,402 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE
 
 ## Family `facebook/opt`
 
-- Representative repo: https://huggingface.co/facebook/opt-125m (5,204,355 downloads)
+- Representative repo: https://huggingface.co/facebook/opt-125m (5,172,573 downloads)
 - Other repos: facebook/opt-350m, facebook/opt-1.3b
 - HF license tags in family: other
 - Current atlas tier (pre-audit): D
@@ -144,31 +144,9 @@ This License Agreement (as may be amended in accordance with this License Agreem
 
 ```
 
-## Family `openai/gpt-oss`
-
-- Representative repo: https://huggingface.co/openai/gpt-oss-20b (5,330,788 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/openai/gpt-oss-20b/blob/main/LICENSE
-
-## Family `openai/whisper`
-
-- Representative repo: https://huggingface.co/openai/whisper-base (5,192,451 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `comfy-org/krea-2`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Krea-2 (5,108,140 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Krea-2 (5,325,934 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): B
@@ -362,9 +340,31 @@ Xï¿½sï¿½oï¿½Bï¿½ï¿½=WGï¿½jï¿½ï¿½ï¿½-I@ï¿½ï¿½ï¿½jï¿½ï¿½ï¿½%ï¿½ï¿½Cï¿½&ï¿½7ï¿½ï¿
 ï¿½ï¿½ï¿½ï¿½Kï¿½ï¿½1ï¿½Oï¿½mï¿½Akï¿½^;ï¿½C\ï¿½ï¿½ï¿½qï¿½{ï¿½uaï¿½ï¿½ï¿½)ï¿½uï¿½ï¿½ï¿½ï¿½ï¿½aNï¿½ï¿½Z7Yï¿½ï¿½ï¿½ï¿½J$Ijï¿½ï¿½ï¿½ï¿½Vï¿½@Lï¿½-ï¿½ï¿½ï¿½Ò ï¿½\_ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ Y;[$ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Oï¿½ï¿½]Fnw*
 ```
 
+## Family `qwen/qwen2.5-vl`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct (3,415,909 downloads)
+- Other repos: Qwen/Qwen2.5-VL-3B-Instruct, Qwen/Qwen2.5-VL-32B-Instruct
+- HF license tags in family: (none), apache-2.0
+- Current atlas tier (pre-audit): A, D
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openai/whisper`
+
+- Representative repo: https://huggingface.co/openai/whisper-base (5,153,001 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen3.6`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.6-35B-A3B (2,994,542 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3.6-35B-A3B (3,038,608 downloads)
 - Other repos: Qwen/Qwen3.6-27B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

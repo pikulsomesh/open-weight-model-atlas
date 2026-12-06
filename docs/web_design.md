@@ -70,3 +70,15 @@ advice" wherever license tiers appear.
 - `tools/check_anonymity.py site`: no identifying strings outside `site/config.js`.
 - `tests/browser/*_offline.test.mjs`: layout at 375 px, filters, details, demo routing.
 - Before merging a visual change, screenshot light and dark mode and look at them.
+
+## Measured results page (`site/measured.html`)
+
+- Shows only MEASURED numbers, from `data/atlas/measured.json` (written by `tools/split_atlas.py`
+  in the pages build; derived from `atlas.json` in local previews). ESTIMATED retention points
+  are off by default and drawn hollow with a dashed outline when switched on.
+- Speed: log-log scatter of speed against parameters, one point per model and quantization,
+  whiskers = ± in-job std. The caption states the 17–27% between-runner spread of the x64 label
+  (06_speed_protocol.md) so small differences are not over-read.
+- Quality tables rank by "% of best measured" (reference_scope `measured_edge`), never "% of open SOTA".
+- Evidence counts (`site/evidence.js`, from `docs/reports/coverage.json`) list each level on its
+  own; no page calls an unmeasured model "evaluated".

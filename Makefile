@@ -1,12 +1,13 @@
 PY ?= python3
 
-.PHONY: help install ingest lit build license-batches data validate site test clean figures paper
+.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures paper
 
 help:
 	@echo "install   install the package and dev deps"
 	@echo "ingest    pull raw data (HF Hub, benchmarks, OpenAlex) into raw/"
 	@echo "lit       literature sweep (OpenAlex/arXiv/S2) -> data/lit, then triage"
 	@echo "build     classify, estimate, normalize, merge -> site/data/atlas.json"
+	@echo "coverage  audit every v1 sub-area by evidence level; write gap queues (tools/coverage_audit.py)"
 	@echo "license-batches  export license texts for the Phase 4 audit"
 	@echo "data      ingest + build + license-batches + validate (what CI runs)"
 	@echo "validate  check config files, fixtures and atlas.json against the schema"
@@ -32,6 +33,9 @@ build:
 	$(PY) -m pipeline.estimate_speed
 	$(PY) -m pipeline.normalize
 	$(PY) -m pipeline.build
+
+coverage:
+	$(PY) tools/coverage_audit.py
 
 license-batches:
 	$(PY) -m pipeline.export_license_batch

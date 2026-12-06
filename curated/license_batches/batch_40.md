@@ -1,28 +1,32 @@
-# License batch 40 (2026-12-04)
+# License batch 40 (2026-12-05)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `google/txgemma`
+## Family `radixark/qwen3.8`
 
-- Representative repo: https://huggingface.co/google/txgemma-2b-predict (27,906 downloads)
+- Representative repo: https://huggingface.co/RadixArk/Qwen3.8-27B-DSpark (28,829 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: yes
+- Card license_link: none
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `facebook/mask2former-swin-small-coco-instance`
 
-```text
-The use of TxGemma is governed by the [Health AI Developer Foundations terms of
-use](https://developers.google.com/health-ai-developer-foundations/terms).
-```
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-coco-instance (28,105 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
 
-## Family `bm-k/kosimcse-roberta-multitask`
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (27,833 downloads)
+## Family `cointegrated/labse-en-ru`
+
+- Representative repo: https://huggingface.co/cointegrated/LaBSE-en-ru (27,954 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -31,113 +35,48 @@ use](https://developers.google.com/health-ai-developer-foundations/terms).
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `apple/mobilevit-small`
+## Family `bm-k/kosimcse-roberta-multitask`
 
-- Representative repo: https://huggingface.co/apple/mobilevit-small (27,737 downloads)
+- Representative repo: https://huggingface.co/BM-K/KoSimCSE-roberta-multitask (27,778 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-vl2-tiny`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-tiny (27,596 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b4-finetuned-ade-512-512`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512 (27,372 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/apple/mobilevit-small/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-Disclaimer: IMPORTANT: This Apple Machine Learning Research Model is
-specifically developed and released by Apple Inc. ("Apple") for the sole purpose
-of scientific research of artificial intelligence and machine-learning
-technology. “Apple Machine Learning Research Model” means the model, including
-but not limited to algorithms, formulas, trained model weights, parameters,
-configurations, checkpoints, and any related materials (including
-documentation).
-
-This Apple Machine Learning Research Model is provided to You by
-Apple in consideration of your agreement to the following terms, and your use,
-modification, creation of Model Derivatives, and or redistribution of the Apple
-Machine Learning Research Model constitutes acceptance of this Agreement. If You
-do not agree with these terms, please do not use, modify, create Model
-Derivatives of, or distribute this Apple Machine Learning Research Model or
-Model Derivatives.
-
-* License Scope: In consideration of your agreement to abide by the following
-  terms, and subject to these terms, Apple hereby grants you a personal,
-  non-exclusive, worldwide, non-transferable, royalty-free, revocable, and
-  limited license, to use, copy, modify, distribute, and create Model
-  Derivatives (defined below) of the Apple Machine Learning Research Model
-  exclusively for Research Purposes. You agree that any Model Derivatives You
-  may create or that may be created for You will be limited to Research Purposes
-  as well. “Research Purposes” means non-commercial scientific research and
-  academic development activities, such as experimentation, analysis, testing
-  conducted by You with the sole intent to advance scientific knowledge and
-  research. “Research Purposes” does not include any commercial exploitation,
-  product development or use in any commercial product or service.
-
-* Distribution of Apple Machine Learning Research Model and Model Derivatives:
-  If you choose to redistribute Apple Machine Learning Research Model or its
-  Model Derivatives, you must provide a copy of this Agreement to such third
-  party, and ensure that the following attribution notice be provided: “Apple
-  Machine Learning Research Model is licensed under the Apple Machine Learning
-  Research Model License Agreement.” Additionally, all Model Derivatives must
-  clearly be identified as such, including disclosure of modifications and
-  changes made to the Apple Machine Learning Research Model. The name,
-  trademarks, service marks or logos of Apple may not be used to endorse or
-  promote Model Derivatives or the relationship between You and Apple. “Model
-  Derivatives” means any models or any other artifacts created by modifications,
-  improvements, adaptations, alterations to the architecture, algorithm or
-  training processes of the Apple Machine Learning Research Model, or by any
-  retraining, fine-tuning of the Apple Machine Learning Research Model.
-
-* No Other License: Except as expressly stated in this notice, no other rights
-  or licenses, express or implied, are granted by Apple herein, including but
-  not limited to any patent, trademark, and similar intellectual property rights
-  worldwide that may be infringed by the Apple Machine Learning Research Model,
-  the Model Derivatives or by other works in which the Apple Machine Learning
-  Research Model may be incorporated.
-
-* Compliance with Laws: Your use of Apple Machine Learning Research Model must
-  be in compliance with all applicable laws and regulations.
-
-* Term and Termination: The term of this Agreement will begin upon your
-  acceptance of this Agreement or use of the Apple Machine Learning Research
-  Model and will continue until terminated in accordance with the following
-  terms. Apple may terminate this Agreement at any time if You are in breach of
-  any term or condition of this Agreement. Upon termination of this Agreement,
-  You must cease to use all Apple Machine Learning Research Models and Model
-  Derivatives and permanently delete any copy thereof. Sections 3, 6 and 7 will
-  survive termination.
-
-* Disclaimer and Limitation of Liability: This Apple Machine Learning Research
-  Model and any outputs generated by the Apple Machine Learning Research Model
-  are provided on an “AS IS” basis. APPLE MAKES NO WARRANTIES, EXPRESS OR
-  IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF
-  NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE,
-  REGARDING THE APPLE MACHINE LEARNING RESEARCH MODEL OR OUTPUTS GENERATED BY
-  THE APPLE MACHINE LEARNING RESEARCH MODEL. You are solely responsible for
-  determining the appropriateness of using or redistributing the Apple Machine
-  Learning Research Model and any outputs of the Apple Machine Learning Research
-  Model and assume any risks associated with Your use of the Apple Machine
-  Learning Research Model and any output and results. IN NO EVENT SHALL APPLE BE
-  LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
-  IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF
-  THE APPLE MACHINE LEARNING RESEARCH MODEL AND ANY OUTPUTS OF THE APPLE MACHINE
-  LEARNING RESEARCH MODEL, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
-  TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF APPLE HAS
-  BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-* Governing Law: This Agreement will be governed by and construed under the laws
-  of the State of California without regard to its choice of law principles. The
-  Convention on Contracts for the International Sale of Goods shall not apply to
-  the Agreement except that the arbitration clause and any arbitration hereunder
-  shall be governed by the Federal Arbitration Act, Chapters 1 and 2. 
-
-Copyright (C) 2025 Apple Inc. All Rights Reserved.
-
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
 ## Family `nyralabs/crisperwhisper2.0-large`
 
-- Representative repo: https://huggingface.co/nyralabs/CrisperWhisper2.0_large (27,261 downloads)
+- Representative repo: https://huggingface.co/nyralabs/CrisperWhisper2.0_large (27,345 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -367,115 +306,140 @@ only. For commercial licensing of either,
 [contact Nyra](https://www.nyra-labs.com/crisperwhisper).
 ```
 
-## Family `comfy-org/hunyuan-image-2.1`
+## Family `sd2-community/stable-diffusion-2-1`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Hunyuan-Image-2.1 (27,200 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Tencent-Hunyuan/HunyuanImage-2.1/blob/master/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cointegrated/labse-en-ru`
-
-- Representative repo: https://huggingface.co/cointegrated/LaBSE-en-ru (27,146 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-1-base (13,966 downloads)
+- Other repos: sd2-community/stable-diffusion-2-1
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `deepseek-ai/deepseek-vl2-tiny`
+## Family `apple/mobilevit-small`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-tiny (26,977 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (26,840 downloads)
+- Representative repo: https://huggingface.co/apple/mobilevit-small (27,151 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
-## Family `radixark/qwen3.8`
-
-- Representative repo: https://huggingface.co/RadixArk/Qwen3.8-27B-DSpark (26,814 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `stabilityai/stable-diffusion-3-medium-diffusers`
-
-- Representative repo: https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers (26,753 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: yes
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers/blob/main/LICENSE
+Source: https://huggingface.co/apple/mobilevit-small/blob/main/LICENSE
 
 ```text
-STABILITY AI NON-COMMERCIAL RESEARCH COMMUNITY LICENSE AGREEMENT
-Dated: December 06, 2023
+Disclaimer: IMPORTANT: This Apple Machine Learning Research Model is
+specifically developed and released by Apple Inc. ("Apple") for the sole purpose
+of scientific research of artificial intelligence and machine-learning
+technology. “Apple Machine Learning Research Model” means the model, including
+but not limited to algorithms, formulas, trained model weights, parameters,
+configurations, checkpoints, and any related materials (including
+documentation).
 
-By using or distributing any portion or element of the Models, Software, Software Products or Derivative Works, you agree to be bound by this Agreement.
+This Apple Machine Learning Research Model is provided to You by
+Apple in consideration of your agreement to the following terms, and your use,
+modification, creation of Model Derivatives, and or redistribution of the Apple
+Machine Learning Research Model constitutes acceptance of this Agreement. If You
+do not agree with these terms, please do not use, modify, create Model
+Derivatives of, or distribute this Apple Machine Learning Research Model or
+Model Derivatives.
 
-"Agreement" means this Stable Non-Commercial Research Community License Agreement.
+* License Scope: In consideration of your agreement to abide by the following
+  terms, and subject to these terms, Apple hereby grants you a personal,
+  non-exclusive, worldwide, non-transferable, royalty-free, revocable, and
+  limited license, to use, copy, modify, distribute, and create Model
+  Derivatives (defined below) of the Apple Machine Learning Research Model
+  exclusively for Research Purposes. You agree that any Model Derivatives You
+  may create or that may be created for You will be limited to Research Purposes
+  as well. “Research Purposes” means non-commercial scientific research and
+  academic development activities, such as experimentation, analysis, testing
+  conducted by You with the sole intent to advance scientific knowledge and
+  research. “Research Purposes” does not include any commercial exploitation,
+  product development or use in any commercial product or service.
 
-“AUP” means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may be updated from time to time.
-"Derivative Work(s)” means (a) any derivative work of the Software Products as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model’s output. For clarity, Derivative Works do not include the output of any Model.
-“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software.
-"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-“Model(s)" means, collectively, Stability AI’s proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing, made available under this Agreement.
-“Non-Commercial Uses” means exercising any of the rights granted herein for the purpose of research or non-commercial purposes. Non-Commercial Uses does not include any production use of the Software Products or any Derivative Works.
-"Stability AI" or "we" means Stability AI Ltd. and its affiliates.
-"Software" means Stability AI’s proprietary software made available under this Agreement.
-“Software Products” means the Models, Software and Documentation, individually or in any combination.
-1. 	License Rights and Redistribution.
-a.  	Subject to your compliance with this Agreement, the AUP (which is hereby incorporated herein by reference), and the Documentation, Stability AI grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Stability AI’s intellectual property or other rights owned or controlled by Stability AI embodied in the Software Products to use, reproduce, distribute, and create Derivative Works of, the Software Products, in each case for Non-Commercial Uses only.
-b.   You may not use the Software Products or Derivative Works to enable third parties to use the Software Products or Derivative Works as part of your hosted service or via your APIs, whether you are adding substantial additional functionality thereto or not. Merely distributing the Software Products or Derivative Works for download online without offering any related service (ex. by distributing the Models on HuggingFace) is not a violation of this subsection. If you wish to use the Software Products or any Derivative Works for commercial or production use or you wish to make the Software Products or any Derivative Works available to third parties via your hosted service or your APIs, contact Stability AI at https://stability.ai/contact.
-c.	If you distribute or make the Software Products, or any Derivative Works thereof, available to a third party, the Software Products, Derivative Works, or any portion thereof, respectively, will remain subject to this Agreement and you must (i) provide a copy of this Agreement to such third party, and (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.” If you create a Derivative Work of a Software Product, you may add your own attribution notices to the Notice file included with the Software Product, provided that you clearly indicate which attributions apply to the Software Product and you must state in the NOTICE file that you changed the Software Product and how it was modified.
-2.	Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS  AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS, DERIVATIVE WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS.
-3.	Limitation of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-4.   	Intellectual Property.
-a. 	No trademark licenses are granted under this Agreement, and in connection with the Software Products or Derivative Works, neither Stability AI nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Software Products or Derivative Works.
-b.	Subject to Stability AI’s ownership of the Software Products and Derivative Works made by or for Stability AI, with respect to any Derivative Works that are made by you, as between you and Stability AI, you are and will be the owner of such Derivative Works
-c. 	If you institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products, Derivative Works or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to your use or distribution of the Software Products or Derivative Works in violation of this Agreement.
-5. 	Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Software Products and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of any Software Products or Derivative Works. Sections 2-4 shall survive the termination of this Agreement.
-6.	Governing Law. This Agreement will be governed by and construed in accordance with the laws of the United States and the State of California without regard to choice of law
-principles.
+* Distribution of Apple Machine Learning Research Model and Model Derivatives:
+  If you choose to redistribute Apple Machine Learning Research Model or its
+  Model Derivatives, you must provide a copy of this Agreement to such third
+  party, and ensure that the following attribution notice be provided: “Apple
+  Machine Learning Research Model is licensed under the Apple Machine Learning
+  Research Model License Agreement.” Additionally, all Model Derivatives must
+  clearly be identified as such, including disclosure of modifications and
+  changes made to the Apple Machine Learning Research Model. The name,
+  trademarks, service marks or logos of Apple may not be used to endorse or
+  promote Model Derivatives or the relationship between You and Apple. “Model
+  Derivatives” means any models or any other artifacts created by modifications,
+  improvements, adaptations, alterations to the architecture, algorithm or
+  training processes of the Apple Machine Learning Research Model, or by any
+  retraining, fine-tuning of the Apple Machine Learning Research Model.
+
+* No Other License: Except as expressly stated in this notice, no other rights
+  or licenses, express or implied, are granted by Apple herein, including but
+  not limited to any patent, trademark, and similar intellectual property rights
+  worldwide that may be infringed by the Apple Machine Learning Research Model,
+  the Model Derivatives or by other works in which the Apple Machine Learning
+  Research Model may be incorporated.
+
+* Compliance with Laws: Your use of Apple Machine Learning Research Model must
+  be in compliance with all applicable laws and regulations.
+
+* Term and Termination: The term of this Agreement will begin upon your
+  acceptance of this Agreement or use of the Apple Machine Learning Research
+  Model and will continue until terminated in accordance with the following
+  terms. Apple may terminate this Agreement at any time if You are in breach of
+  any term or condition of this Agreement. Upon termination of this Agreement,
+  You must cease to use all Apple Machine Learning Research Models and Model
+  Derivatives and permanently delete any copy thereof. Sections 3, 6 and 7 will
+  survive termination.
+
+* Disclaimer and Limitation of Liability: This Apple Machine Learning Research
+  Model and any outputs generated by the Apple Machine Learning Research Model
+  are provided on an “AS IS” basis. APPLE MAKES NO WARRANTIES, EXPRESS OR
+  IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF
+  NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE,
+  REGARDING THE APPLE MACHINE LEARNING RESEARCH MODEL OR OUTPUTS GENERATED BY
+  THE APPLE MACHINE LEARNING RESEARCH MODEL. You are solely responsible for
+  determining the appropriateness of using or redistributing the Apple Machine
+  Learning Research Model and any outputs of the Apple Machine Learning Research
+  Model and assume any risks associated with Your use of the Apple Machine
+  Learning Research Model and any output and results. IN NO EVENT SHALL APPLE BE
+  LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
+  IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF
+  THE APPLE MACHINE LEARNING RESEARCH MODEL AND ANY OUTPUTS OF THE APPLE MACHINE
+  LEARNING RESEARCH MODEL, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
+  TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF APPLE HAS
+  BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+* Governing Law: This Agreement will be governed by and construed under the laws
+  of the State of California without regard to its choice of law principles. The
+  Convention on Contracts for the International Sale of Goods shall not apply to
+  the Agreement except that the arbitration clause and any arbitration hereunder
+  shall be governed by the Federal Arbitration Act, Chapters 1 and 2. 
+
+Copyright (C) 2025 Apple Inc. All Rights Reserved.
+
 ```
+
+## Family `ricecake/krea-2-anime-tuned-turbo`
+
+- Representative repo: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo (27,063 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+- Gated: yes
+
+### `LICENSE.pdf`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo/blob/main/LICENSE.pdf
+
+### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo/blob/main/NOTICE
 
 ### Model card: License section (verbatim)
 
 ```text
-- **Non-commercial Use:** Stable Diffusion 3 Medium is released under the [Stability AI Non-Commercial Research Community License](https://huggingface.co/stabilityai/stable-diffusion-3-medium/blob/main/LICENSE). The model is free to use for non-commercial purposes such as academic research.
-- **Commercial Use**: This model is not available for commercial use without a separate commercial license from Stability. We encourage professional artists, designers, and creators to use our Creator License. Please visit https://stability.ai/license to learn more.
+- Distributed under the [Krea 2 Community License Agreement](https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf) (`LICENSE.pdf`; see `NOTICE`). This model is a modified derivative of the Krea Model and is neither an official Krea product nor endorsed by Krea.
+- If you deploy this model, the license requires implementing content filters (§4.2), complying with the [Acceptable Use Policy](https://www.krea.ai/krea-2-use-policy), and disclosing AI-generated outputs where applicable (§4.3).
 ```
 
