@@ -685,7 +685,14 @@
             },
             "vs": {
               "type": "string",
-              "description": "id of the unquantized record compared against."
+              "description": "id of the record compared against: the unquantized record, or the Q8_0 variant when the measured ladder used a Q8_0 reference (no unquantized GGUF fits the runner)."
+            },
+            "reference_quant": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Quant the measured retention is relative to (BF16, F16 or Q8_0); null for estimated rows."
             },
             "metric": {
               "type": [
