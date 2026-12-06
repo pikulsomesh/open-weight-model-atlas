@@ -29,6 +29,19 @@ def post(url: str, body: dict, timeout: int = 3600) -> dict:
         return json.loads(r.read())
 
 
+def retry(fn, tries: int = 8):
+    """The shared HF_TOKEN hits the Hub's rate limit when many jobs start together: back off and retry."""
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            if k == tries - 1:
+                raise
+            wait = min(300, 20 * 2 ** k)
+            print(f"retry in {wait}s after {type(e).__name__}: {str(e)[:160]}", flush=True)
+            time.sleep(wait)
+
+
 def wait_ready(base: str, proc, limit: int = 900) -> None:
     t0 = time.time()
     while time.time() - t0 < limit:
@@ -63,20 +76,20 @@ def main() -> int:
     from huggingface_hub import hf_hub_download
     from lm_eval.tasks.ifeval.utils import process_results
 
-    docs = list(load_dataset("google/IFEval", split="train"))
+    docs = retry(lambda: list(load_dataset("google/IFEval", split="train")))
     k, n = map(int, a.shard.split("/"))
     idx = list(range(len(docs)))[k::n]
     if a.limit:
         idx = idx[: a.limit]
     if a.file:
-        path = hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None)
+        path = retry(lambda: hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None))
     else:  # no Q8_0 GGUF published: convert the original weights with llama.cpp's converter
         from huggingface_hub import snapshot_download
 
         work = Path(os.environ.get("IFEVAL_WORK", "work"))
-        src = snapshot_download(a.repo, local_dir=work / "hf", token=os.environ.get("HF_TOKEN") or None,
+        src = retry(lambda: snapshot_download(a.repo, local_dir=work / "hf", token=os.environ.get("HF_TOKEN") or None,
                                 allow_patterns=["*.json", "*.safetensors", "*.model", "*.tiktoken", "*.txt", "*.py",
-                                                "tokenizer*", "*.jinja"])
+                                                "tokenizer*", "*.jinja"]))
         path = str(work / "model-q8_0.gguf")
         subprocess.run([sys.executable, a.convert, src, "--outtype", "q8_0", "--outfile", path], check=True)
         import shutil
