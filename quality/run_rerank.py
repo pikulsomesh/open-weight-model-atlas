@@ -53,6 +53,10 @@ def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
         from sentence_transformers import CrossEncoder
 
         ce = CrossEncoder(model_id, max_length=512, device="cpu", trust_remote_code=True)
+        # f16/bf16 checkpoints load in their stored dtype; half precision on a CPU without native
+        # support is ~10x slower (gte-multilingual timed out at 6 h), so score in FP32 like the others
+        if next(ce.model.parameters()).dtype != torch.float32:
+            ce.model.float()
         if int8:
             int8_dynamic(ce.model)
         return lambda q, docs: [float(x) for x in ce.predict([(q, d) for d in docs], batch_size=16,
@@ -90,7 +94,12 @@ def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
         m = MxbaiRerankV2(model_id, device="cpu", torch_dtype=torch.float32, max_length=512)
 
         def run(q, docs):
-            r = m.rank(q, docs, return_documents=False, top_k=len(docs))
+            # small batches: the 1.5B model's full-vocabulary logits for 30 x 512-token pairs ran a
+            # 16 GB runner out of memory (exit 137, job 145591009079)
+            try:
+                r = m.rank(q, docs, return_documents=False, top_k=len(docs), batch_size=4)
+            except TypeError:  # older mxbai-rerank without batch_size
+                r = m.rank(q, docs, return_documents=False, top_k=len(docs))
             s = [0.0] * len(docs)
             for x in r:
                 s[x.index] = float(x.score)

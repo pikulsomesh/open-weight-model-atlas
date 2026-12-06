@@ -67,6 +67,17 @@ def load_retention() -> list[dict]:
         return [r for r in csv.DictReader(f) if r.get("retained_pct")]
 
 
+def load_retention_refs() -> dict:
+    """(model_id, quant_type) -> the quant the measured retention was computed against (BF16, F16 or
+    a Q8_0 fallback when no unquantized GGUF fits the runner); from curated/quant_retention_measured.csv."""
+    p = CURATED / "quant_retention_measured.csv"
+    if not p.exists():
+        return {}
+    with p.open() as f:
+        return {(r["model_id"], (r.get("quant_type") or "").upper()): (r.get("reference_quant") or "").upper()
+                for r in csv.DictReader(f) if r.get("reference_quant")}
+
+
 def find_retention(rows: list[dict], rec: dict) -> dict | None:
     """Most specific match on (quant_method, quant_type, size_bucket, area); blanks are wildcards.
     A row with model_id applies only to that model (same-model comparison, wins over bucket rows)."""
@@ -200,6 +211,8 @@ def main() -> int:
     # ---- scores
     by_id = {r["id"]: r for r in recs}
     originals = {r["model_id"]: r for r in recs if not r["is_variant"]}
+    ret_refs = load_retention_refs()
+    rec_ids = {r["id"] for r in recs}
     report = defaultdict(lambda: {"members": 0, "scored": 0})
 
     def score_for(r: dict, sid: str) -> dict:
@@ -263,9 +276,14 @@ def main() -> int:
             ret = ns.pop("_retention", None)
             if ret and r["quality_retained_pct"] is None:
                 orig = originals.get(r["model_id"])
+                vs = orig["id"] if orig else r["model_id"]
+                ref_q = ret_refs.get((r["model_id"], str(r.get("quant_type") or "").upper()), "")
+                if ref_q and ref_q not in ("BF16", "F16", "F32"):  # e.g. 7-9B ladders measured against Q8_0
+                    vs = f"{r['model_id']}::gguf-{ref_q.lower()}"
+                    vs = vs if vs in rec_ids else f"{r['model_id']}::{ref_q.lower()}"
                 r["quality_retained_pct"] = {
                     "value": float(ret["retained_pct"]), "evidence_level": ret.get("evidence_level") or "ESTIMATED",
-                    "vs": orig["id"] if orig else r["model_id"], "metric": ret.get("metric") or None,
+                    "vs": vs, "reference_quant": ref_q or None, "metric": ret.get("metric") or None,
                     "_source": {"source_id": "quant_retention", "url": ret.get("source_url") or
                                 "https://github.com/pikulsomesh/open-weight-model-atlas/blob/main/curated/quant_retention.csv",
                                 "title": "Curated quantization retention table", "redistributable": True}}
