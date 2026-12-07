@@ -51,9 +51,9 @@
       "enum": [
         "MEASURED",
         "PUBLISHED",
-        "ESTIMATED"
+        "PREDICTED"
       ],
-      "description": "MEASURED = run by this project or a community submitter using the bench/ harness; PUBLISHED = paper, model card, leaderboard or provider metadata; ESTIMATED = computed by us from other quantities (bandwidth, size, retention tables)."
+      "description": "MEASURED = run by this project or a community submitter using the bench/ harness; PUBLISHED = paper, model card, leaderboard or provider metadata; PREDICTED = computed by us from other quantities (bandwidth, size, retention tables)."
     },
     "sub_area_id": {
       "type": "string",
@@ -275,7 +275,7 @@
         },
         "evidence_level": {
           "$ref": "#/$defs/evidence_level",
-          "description": "Weakest evidence level among inputs (ESTIMATED < PUBLISHED < MEASURED)."
+          "description": "Weakest evidence level among inputs (PREDICTED < PUBLISHED < MEASURED)."
         },
         "coverage": {
           "type": "number",

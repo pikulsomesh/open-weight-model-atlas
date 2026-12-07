@@ -48,7 +48,7 @@ Ground rules:
 - Every factual claim about a model, license, benchmark or score must cite a source file in
   project knowledge or a URL. If you are not sure, say "UNVERIFIED" — never guess numbers.
 - Distinguish evidence levels everywhere: MEASURED (we ran it), PUBLISHED (paper/leaderboard),
-  ESTIMATED (computed from bandwidth/size). Never mix them silently.
+  PREDICTED (computed from bandwidth/size). Never mix them silently.
 - Use the schema in `02_schema.md` and the taxonomy in `01_taxonomy.md` exactly. If something
   doesn't fit, propose a schema change explicitly rather than improvising fields.
 - License classification follows `03_license_tiers.md`. Quote the clause that drives each
@@ -331,7 +331,7 @@ Verify the terms of each source yourself before using it.
    ```
 2. `ingest_benchmarks.py` — one small adapter per source in `sources.yaml`, all writing a common long format: `model_id, source, benchmark, metric, value, higher_is_better, as_of, url`.
 3. `classify.py` — area/sub-area from pipeline tag + overrides; license tier from `license_rules.yaml` then `curated/license_audit.yaml` (curated always wins); compute fit per tier from `min_mem_gb`.
-4. `estimate_speed.py` — tok/s ≈ effective bandwidth ÷ bytes read per token (active params × bits/8), with a fudge factor per backend; ASR/TTS/image use published RTF or per-step timing where available. Tag `ESTIMATED`.
+4. `estimate_speed.py` — tok/s ≈ effective bandwidth ÷ bytes read per token (active params × bits/8), with a fudge factor per backend; ASR/TTS/image use published RTF or per-step timing where available. Tag `PREDICTED`.
 5. `normalize.py` — implements `05_normalization.md` exactly; writes reference model + date per sub-area.
 6. `build.py` + `validate.py` — merge, validate against JSON Schema, fail the build on: missing license tier, score > 100, speed without evidence level, duplicate ids.
 
@@ -386,7 +386,7 @@ text-to-image (seconds per 1024² image at fixed steps). Specify warmup, repeats
 **Code:** `bench/run_*.sh` + `.github/workflows/bench-cpu.yml` on **GitHub-hosted runners**, which are free for public repos. Conveniently, the standard Linux runner for public repos is a 4-vCPU / 16 GB machine (verify current specs in GitHub's docs) — almost exactly the atlas's "4-core CPU + 16 GB" tier. The arm64 macOS runner gives a small Apple Silicon data point.
 
 Constraints to design around:
-- Limited disk (roughly 14 GB free on Linux runners — verify): benchmark models up to ~7–8B at 4-bit; larger models stay ESTIMATED.
+- Limited disk (roughly 14 GB free on Linux runners — verify): benchmark models up to ~7–8B at 4-bit; larger models stay PREDICTED.
 - Each job has a time limit (6 hours); use a matrix of small jobs, one model per job, and cache downloads with `actions/cache` where it helps.
 - Runner hardware varies slightly between runs: log CPU model and core count from inside the job, and repeat each measurement 3×.
 - Trigger on `workflow_dispatch` (manual) and a monthly schedule — never on `pull_request` from forks.
@@ -395,7 +395,7 @@ Results are written as CSVs to `bench/results/` via a PR opened by the workflow,
 
 **Community submissions:** add `CONTRIBUTING.md` with the harness command and a results template; accept PRs that add CSVs from other hardware (GPUs, Apple Silicon, larger CPUs), tagged `MEASURED (community)`. Contributors run the harness on their own machines; only the CSV comes in through the PR, never code that runs on your infrastructure.
 
-**Done when:** ≥ 30 LLM quant variants (small models), ≥ 5 ASR, ≥ 3 TTS models measured on the 4-core tier; estimates vs measured compared in a calibration plot. GPU and larger-memory tiers stay ESTIMATED until community results arrive.
+**Done when:** ≥ 30 LLM quant variants (small models), ≥ 5 ASR, ≥ 3 TTS models measured on the 4-core tier; estimates vs measured compared in a calibration plot. GPU and larger-memory tiers stay PREDICTED until community results arrive.
 
 ---
 

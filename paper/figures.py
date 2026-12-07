@@ -58,7 +58,7 @@ AREA_ORDER = ["text", "speech", "vision", "image_generation", "retrieval",
 AREA_LABEL = {"text": "Text", "speech": "Speech", "vision": "Vision",
               "image_generation": "Image generation", "retrieval": "Retrieval",
               "video": "Video", "audio": "Audio", "multimodal": "Multimodal"}
-LEVEL_RANK = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
+LEVEL_RANK = {"PREDICTED": 0, "ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}  # ESTIMATED = pre-2026-12-06 name of PREDICTED
 FEASIBLE = {"fits", "tight"}
 
 

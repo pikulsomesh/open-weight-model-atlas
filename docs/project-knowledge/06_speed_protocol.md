@@ -33,7 +33,7 @@ The atlas measures open-weight models **≤ 4B parameters** (the Phase 1 small/e
 
 ## 2. Constraints
 
-- **Disk (14 GB):** models up to ~8B at ≤8-bit. Each GGUF is deleted right after it is measured. Larger models stay ESTIMATED.
+- **Disk (14 GB):** models up to ~8B at ≤8-bit. Each GGUF is deleted right after it is measured. Larger models stay PREDICTED.
 - **RAM:** 16 GB on Linux; 7 GB on macOS arm64, where files over 4.5 GB are skipped (`status=skipped` row).
 - **Time:** one job per (model, runner); the full quant ladder of a model runs sequentially inside that job.
 - **Triggers:** manual and monthly (3rd of the month, 04:17 UTC). For testing harness changes, pushes to `claude/**` branches run only when the head commit message contains `[bench ...]` (optionally `models=… runners=… tasks=…`). There is no `pull_request` trigger, so forks never run code on project infrastructure.
@@ -101,13 +101,13 @@ Cross-encoders through llama-bench in embedding mode: `pp512` = one 512-token qu
 ### 3.8 Text-to-video and image-to-video (diffusers, reduced protocol)
 
 - Catalog models of `video.t2v` and `video.i2v` (`bench/hf_bench.py --task video`, x64 runner only). Fixed prompt and seed 42; image-to-video models get a fixed 256×256 synthetic gradient image.
-- **Reduced protocol:** 256×256, 17 frames, 4 denoising steps, the pipeline's default scheduler and guidance. Metric `s_per_video` (test `256x256x17f_4step`) and `s_per_step`; one warm-up call at 1 step, then 3 timed repeats. Model load and prompt encoding are excluded (encoding time is logged in `notes`). These are not the models' native settings (typically 480p or more, 49–121 frames, 30–50 steps); the site and paper label the numbers with this protocol and never extrapolate them to full clips.
+- **Reduced protocol:** 256×256, 17 frames, 4 denoising steps, the pipeline's default scheduler and guidance. Metric `s_per_video` (test `256x256x17f_4step`) and `s_per_step`; one warm-up call at 2 steps, then 3 timed repeats. Model load and prompt encoding are excluded (encoding time is logged in `notes`). These are not the models' native settings (typically 480p or more, 49–121 frames, 30–50 steps); the site and paper label the numbers with this protocol and never extrapolate them to full clips.
 - **Staged loading:** encoders (`text_encoder*`, e.g. T5-XXL / umT5-XXL) load first, encode the prompt once and are freed; then the denoiser and VAE load. Each stage runs in FP32 when its FP32 weights fit 10 GB, else BF16 (row `quant` = the denoiser's precision). Pipelines without `encode_prompt` (e.g. Stable Video Diffusion) load in one stage. The runner's unused toolchains are deleted first to free disk.
-- Models that fail at this resolution or frame count, or exceed the job limit, are listed with the error; they keep PUBLISHED scores and ESTIMATED memory only.
+- Models that fail at this resolution or frame count, or exceed the job limit, are listed with the error; they keep PUBLISHED scores and PREDICTED memory only.
 
 ### 3.9 Not measured on runners
 
-- **GPU tiers:** no GPU runners are free for public repos, so GPU rows come from community CSVs or stay ESTIMATED.
+- **GPU tiers:** no GPU runners are free for public repos, so GPU rows come from community CSVs or stay PREDICTED.
 - **Summarization** uses the text-LLM speed rows (same models), so it has no separate benchmark.
 
 ### 3.10 Quality rows measured alongside speed (quant retention)
@@ -125,7 +125,7 @@ Each LLM/ASR job compiles `bench/tools/stream_triad.c` (STREAM-style triad, pthr
 
 ## 5. Estimates calibrated on measurements
 
-`pipeline/estimate_speed.py` fits, per backend, `efficiency = tok_s × file_bytes / (triad_bw × 1e9)` over all MEASURED `tg128` rows (median; leave-one-out MAPE reported), writes `bench/calibration/backend_efficiency.json` and `calibration_points.csv`, and estimates `gen_tok_s = tier_bandwidth × efficiency / weight_bytes` for unmeasured tiers. Estimates are tagged ESTIMATED; prompt processing is never estimated from bandwidth.
+`pipeline/estimate_speed.py` fits, per backend, `efficiency = tok_s × file_bytes / (triad_bw × 1e9)` over all MEASURED `tg128` rows (median; leave-one-out MAPE reported), writes `bench/calibration/backend_efficiency.json` and `calibration_points.csv`, and estimates `gen_tok_s = tier_bandwidth × efficiency / weight_bytes` for unmeasured tiers. Estimates are tagged PREDICTED; prompt processing is never estimated from bandwidth.
 
 **Fit used (v0.2.2, 2026-12-01):** one efficiency per (backend, machine, quant family), where the families are 16-bit (BF16/F16), k-quant (Q2_K to Q8_0, IQ3/IQ4) and low-bit (IQ1/IQ2, ternary). A single efficiency per backend gave a leave-one-model-out MAPE of 108% on 301 llama.cpp points. The arm64 triad (≈111 GB/s) overstates what 4 threads achieve during decoding, and 16-bit and low-bit weights are compute-bound on these CPUs. The per-family fit gives a MAPE of 31.3% and a median absolute error of 18.9%. That is the same order as the 17–27% spread between x64 hosts, so estimates carry about ±20–30%. `cpu_4c_16g` uses the measured x64 triad median, 36.2 GB/s (93 jobs).
 

@@ -34,7 +34,7 @@
       <li><strong>Quality kept after quantization.</strong> Scores per quantization level, down to 2-bit and ternary, instead of only the full-precision number.</li>
       <li><strong>License tiers a deployer can act on.</strong> Five tiers, from "Open, commercial use OK" to "Not yet reviewed", read from the license text with the clause quoted and debatable cases classified strictly (<a href="#licenses">tier guide</a>). Guidance, not legal advice.</li>
       <li><strong>Scores relative to the best open model per task.</strong> "64%" means 64% of the current best open-weight model on that task's metrics, so numbers are comparable within a task.</li>
-      <li><strong>Evidence level on every number.</strong> MEASURED (run by this project on GitHub-hosted runners or by a community submitter), PUBLISHED (paper, model card, leaderboard), or ESTIMATED (computed by us). They are never mixed silently.</li>
+      <li><strong>Evidence level on every number.</strong> MEASURED (run by this project on GitHub-hosted runners or by a community submitter), PUBLISHED (paper, model card, leaderboard), or PREDICTED (computed by us). They are never mixed silently.</li>
       <li><strong>Refreshed monthly and versioned</strong>, with the data under CC BY 4.0 and the code under MIT.</li>
     </ul>
 
@@ -84,7 +84,7 @@
     <!-- AUTHOR-STORY: a first-hand example of why you needed this (for example choosing models for your own 16 GB Mac) would make this section stronger. -->
     <ul>
       <li>Developers shipping on-device or offline features who need a model that fits a memory budget.</li>
-      <li>Teams that need a commercial-friendly license and want to see the trade-off against the best model.</li>
+      <li>Teams that need a commercially usable license (tier A or B) and want to see the trade-off against the best model.</li>
       <li>Researchers studying how small and quantized models compare with large ones, task by task.</li>
     </ul>
 
@@ -93,7 +93,7 @@
       <li>Normalized scores depend on which model is the reference and which metrics a task uses; both are published with each snapshot.</li>
       <li>License tiers are our reading of the license text, classified strictly where it is ambiguous. They are not legal advice.</li>
       <li>Published benchmark scores can be contaminated or use differing settings; the settings are recorded where known.</li>
-      <li>Measured speed comes from GitHub-hosted runners and a reference Mac; other hardware is estimated and labelled so.</li>
+      <li>Measured speed comes from GitHub-hosted runners and a reference Mac; other hardware is predicted and labelled so.</li>
     </ul>
   </main>
   <footer id="footer">
