@@ -14,3 +14,15 @@ overrides:
 #   set: {sub_area: text.coding, family: example}
 #   reason: "..."
 #   source: https://...
+  - model_id: tencent/HunyuanVideo-I2V
+    set: {params_total: 13000000000}
+    reason: "Model card: HunyuanVideo-I2V builds on the 13B HunyuanVideo transformer; the repo keeps its weights in .pt files outside the safetensors listing, so the file-size estimate gave 0.65B"
+    source: https://huggingface.co/tencent/HunyuanVideo-I2V
+  - model_id: Lightricks/LTX-Video
+    set: {sub_area: video.t2v}
+    reason: "Hub tag is image-to-video, but the repo's default Diffusers pipeline (model_index.json) is LTXPipeline (text-to-video) and its VBench result is on the text-to-video leaderboard"
+    source: https://huggingface.co/Lightricks/LTX-Video
+  - model_id: ali-vilab/i2vgen-xl
+    set: {sub_area: video.i2v}
+    reason: "Hub tag is text-to-video, but I2VGen-XL animates an input image (I2VGenXLPipeline takes image + prompt) and its VBench result is on the image-to-video leaderboard"
+    source: https://huggingface.co/ali-vilab/i2vgen-xl
