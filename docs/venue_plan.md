@@ -36,7 +36,7 @@ Frame the paper as an **evaluation and dataset resource**. Make **NeurIPS 2027 E
 
 ## 4. What changes in the project timeline
 
-- **Pull Phases 3–5 forward for all v1 areas to early January** (decision 2026-11-30). That covers the HF pipeline, the license audit and measured speed across text, speech, image generation, vision-language, embeddings, rerankers and classic vision. Video and music stay v1.1 with the mid-March target.
+- **Pull Phases 3–5 forward for all v1 areas to early January** (decision 2026-11-30). That covers the HF pipeline, the license audit and measured speed across text, speech, image generation, vision-language, embeddings, rerankers and classic vision. Superseded 2026-12-06: the first public release (v1) also covers video (text-to-video, image-to-video, video understanding) and music; nothing is deferred to v1.1.
 - **Snapshots must be frozen and citable.** Reviewers judge the version submitted. NeurIPS warns that later changes which "invalidate the original reviews" can get a paper removed. Tag `v0.9` (ICML) and `v1.0` (NeurIPS) on Hugging Face, each with a Croissant file, and keep the live site separate.
 - **Add Croissant and RAI metadata generation to the Phase 3 pipeline.** It is mandatory at NeurIPS E&D.
 - **Plan for anonymity.** The paper links only the anonymous HF dataset and code mirror, never `pikulsomesh/...` or the live GitHub Pages site. A public site is allowed in the same way a preprint is, but it is not to be referenced or promoted as a submission. Full plan and checklist: [anonymity.md](anonymity.md).
