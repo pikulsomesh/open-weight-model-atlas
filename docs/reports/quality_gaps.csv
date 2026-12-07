@@ -26,7 +26,7 @@ text.summarization,facebook/bart-large-xsum,downloads,10,0.813,0,"retention/ (ar
 speech.asr,pyannote/speaker-diarization-community-1,downloads,4,0.016,0,quality/ LibriSpeech WER
 speech.asr,microsoft/Phi-4-multimodal-instruct,score,5,5.574,1,quality/ LibriSpeech WER
 speech.tts,k2-fsa/OmniVoice,downloads,3,0.613,0,quality/ TTS WER + UTMOS
-speech.tts,moonshotai/Kimi-Audio-7B-Instruct,score,2,9.766,1,quality/ TTS WER + UTMOS
+speech.tts,moonshotai/Kimi-Audio-7B-Instruct,score,3,9.766,1,quality/ TTS WER + UTMOS
 speech.s2s,nvidia/bigvgan_v2_22khz_80band_256x,downloads,1,1.895,0,none yet
 speech.s2s,nvidia/bigvgan_v2_44khz_128band_512x,downloads,2,2.015,0,none yet
 speech.s2s,nvidia/personaplex-7b-v1,downloads,3,8.371,0,none yet

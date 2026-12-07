@@ -1,6 +1,6 @@
 {
  "audited": "2026-12-07",
- "atlas_generated_at": "2026-12-07T09:46:25Z",
+ "atlas_generated_at": "2026-12-07T11:49:55Z",
  "totals": {
   "cataloged": 3552,
   "published_scored": 500,
@@ -150,7 +150,7 @@
    "sub_area": "speech.voice_cloning",
    "name": "Voice cloning (zero-shot TTS)",
    "cataloged": 0,
-   "secondary_listings": 0,
+   "secondary_listings": 6,
    "in_bench_catalog": 0,
    "published_scored": 0,
    "measured_speed": 0,

@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-07T09:46:25Z",
- "records": 13343,
- "cells": 51180,
+ "generated_at": "2026-12-07T11:49:55Z",
+ "records": 13344,
+ "cells": 51240,
  "edge_models": 3552,
- "reference_models": 909,
+ "reference_models": 910,
  "edge_models_by_evidence": {
   "cataloged": 3552,
   "quality_ESTIMATED": 119,
@@ -30,7 +30,7 @@
   "image_generation": 121,
   "speech": 52,
   "audio": 64,
-  "text": 305,
+  "text": 306,
   "multimodal": 85,
   "video": 75,
   "retrieval": 16
@@ -100,6 +100,10 @@
   "speech.tts": {
    "models": 189,
    "scored": 24
+  },
+  "speech.voice_cloning": {
+   "models": 6,
+   "scored": 6
   },
   "text.chat": {
    "models": 1100,
