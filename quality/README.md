@@ -28,3 +28,5 @@ Trigger from a `claude/**` branch with a commit message containing, for example:
 `docs/reports/quality_gaps.csv` (from `tools/coverage_audit.py`) lists the top-10 models per sub-area, by downloads
 and by score, that have no measured quality yet, and names the harness that could measure them. Re-run the ones
 listed in `models.yaml` with `[quality tasks=<task> models=<slugs>]`.
+
+Voice cloning (task `clone`) passed its 2-item smoke test on 2026-12-07 for all seven models and the human anchor.
