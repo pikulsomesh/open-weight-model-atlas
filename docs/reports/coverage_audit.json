@@ -1,14 +1,14 @@
 {
  "audited": "2026-12-07",
- "atlas_generated_at": "2026-12-07T12:51:31Z",
+ "atlas_generated_at": "2026-12-07T16:08:52Z",
  "totals": {
   "cataloged": 3552,
   "published_scored": 500,
   "measured_speed": 1672,
-  "measured_quality": 598,
+  "measured_quality": 602,
   "speed_gaps": 1880,
   "speed_gaps_queued": 64,
-  "quality_gaps_top": 161
+  "quality_gaps_top": 158
  },
  "speed_gap_reasons": {
   "base checkpoint (not benchmarked)": 438,
@@ -259,11 +259,11 @@
    "in_bench_catalog": 27,
    "published_scored": 0,
    "measured_speed": 0,
-   "measured_quality": 0,
-   "top10_measured_quality": 0,
+   "measured_quality": 2,
+   "top10_measured_quality": 2,
    "speed_gaps": 27,
    "speed_gaps_queued": 0,
-   "quality_gaps_top": 10,
+   "quality_gaps_top": 8,
    "quality_harness": "quality/ DINO similarity to MagicBrush targets"
   },
   {
@@ -334,11 +334,11 @@
    "in_bench_catalog": 54,
    "published_scored": 0,
    "measured_speed": 8,
-   "measured_quality": 0,
-   "top10_measured_quality": 0,
+   "measured_quality": 2,
+   "top10_measured_quality": 1,
    "speed_gaps": 46,
    "speed_gaps_queued": 0,
-   "quality_gaps_top": 10,
+   "quality_gaps_top": 9,
    "quality_harness": "quality/ CLAP score (MusicCaps captions)"
   },
   {

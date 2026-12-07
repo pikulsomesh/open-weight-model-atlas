@@ -99,11 +99,9 @@ imagegen.t2i,RunDiffusion/Juggernaut-XL-v9,downloads,6,3.469,0,quality/ CLIPScor
 imagegen.t2i,Lykon/DreamShaper,downloads,10,2.741,0,quality/ CLIPScore (Parti)
 imagegen.editing,black-forest-labs/FLUX.2-klein-4b-fp8,downloads,1,2.035,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-klein-base-4B,downloads,2,3.876,0,quality/ DINO similarity to MagicBrush targets
-imagegen.editing,black-forest-labs/FLUX.2-klein-4B,downloads,3,3.876,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-small-decoder,downloads,4,0.062,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-klein-base-4b-fp8,downloads,5,2.045,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,stabilityai/stable-diffusion-xl-refiner-1.0,downloads,6,2.26,0,quality/ DINO similarity to MagicBrush targets
-imagegen.editing,timbrooks/instruct-pix2pix,downloads,7,0.86,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-klein-4b-nvfp4,downloads,8,1.23,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,caidas/swin2SR-classical-sr-x2-64,downloads,9,0.012,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,nvidia/Fixer,downloads,10,0.713,0,quality/ DINO similarity to MagicBrush targets
@@ -138,7 +136,6 @@ retrieval.embeddings,codefuse-ai/F2LLM-v2-4B,score,10,4.022,1,bench embed nDCG@1
 retrieval.reranking,Qwen/Qwen3-Reranker-4B,downloads,4,4.022,0,quality/ rerank nDCG@10
 retrieval.reranking,Qwen/Qwen3-Reranker-0.6B,downloads,7,0.596,0,quality/ rerank nDCG@10
 retrieval.reranking,jinaai/jina-reranker-v3,downloads,10,0.597,0,quality/ rerank nDCG@10
-audio.music_gen,facebook/musicgen-small,downloads,1,0.591,0,quality/ CLAP score (MusicCaps captions)
 audio.music_gen,stabilityai/stable-audio-3-medium,downloads,2,2.305,0,quality/ CLAP score (MusicCaps captions)
 audio.music_gen,Comfy-Org/ACE-Step,downloads,3,3.85,0,quality/ CLAP score (MusicCaps captions)
 audio.music_gen,ACE-Music/Ace-Step1.5,downloads,4,5.013,0,quality/ CLAP score (MusicCaps captions)
