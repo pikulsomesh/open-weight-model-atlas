@@ -216,7 +216,8 @@ music:
   - {id: musicgen-medium, model_id: facebook/musicgen-medium, handler: musicgen, record_id: ''}
   # no diffusers model_index.json (stable-audio-tools format only), so the stable_audio handler cannot load it:
   # - {id: stable-audio-open-small, model_id: stabilityai/stable-audio-open-small, handler: stable_audio, record_id: '', opts: {"steps": 8, "guidance": 1.0}}
-  - {id: stable-audio-open-1-0, model_id: stabilityai/stable-audio-open-1.0, handler: stable_audio, record_id: '', opts: {"steps": 100, "guidance": 7.0}}
+  # ~24 min per 10 s clip at 100 steps on the 4-core runner (12 of 32 clips in 5 h, run 47820914136); needs item shards:
+  # - {id: stable-audio-open-1-0, model_id: stabilityai/stable-audio-open-1.0, handler: stable_audio, record_id: '', opts: {"steps": 100, "guidance": 7.0}}
 
 # Instruction-based image editing (imagegen.editing): DINO similarity to the MagicBrush target.
 edit:

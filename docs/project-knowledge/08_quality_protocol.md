@@ -90,7 +90,7 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/clap-htsat-unfused` at 48 kHz, mean over captions; a failed clip scores 0.
 - **Sanity check:** each job logs a caption-retrieval check over its clips (mean matching cosine, mean non-matching cosine, R@1) in `extra.clap_check`; a row is withheld unless matching beats non-matching by at least 0.01 and R@1 beats chance. The first scorer, `laion/larger_clap_music`, failed this check under both transformers 4.57 and 5 (runs 47730903715 and 47776979114): its audio embeddings collapse (mean audio-audio cosine 0.99, text-text 0.9998), so every caption scored about 0.006. A 4-clip diagnostic (run 47805733577) gave R@1 1.0 for `laion/clap-htsat-unfused` (matching 0.45 vs 0.13) and 0.75 for `laion/larger_clap_general`, so the score uses `clap-htsat-unfused`. Those runs were discarded.
 - **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_htsat_unfused`
-- **Withheld (2026-12-07):** `musicgen-melody` failed the check (matching 0.187 vs non-matching 0.199, R@1 0.03). `stable-audio-open-small` has no diffusers weights and is not run.
+- **Withheld (2026-12-07):** `musicgen-melody` failed the check (matching 0.187 vs non-matching 0.199, R@1 0.03). `stable-audio-open-small` has no diffusers weights and is not run. `stable-audio-open-1.0` needs about 24 min per clip at 100 steps on CPU and hit the 5 h job limit after 12 clips (run 47820914136); it is not scored in v1.
 - **Caveat:** CLAP measures caption match, not audio quality. FAD needs a reference audio set (MusicCaps audio lives on YouTube), so FAD stays a PUBLISHED-only metric.
 
 ### 3.8 Image editing: `magicbrush_dino` (higher is better)
