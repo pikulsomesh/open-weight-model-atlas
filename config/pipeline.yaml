@@ -85,7 +85,7 @@ catalog:
     imagegen.t2i: 150
     imagegen.editing: 40
     video.understanding: 100
-    video.t2v: 60
+    video.t2v: 60          # speed: Diffusers pipelines only (bench/queue/video_2026-12-07*.txt), reduced protocol
     video.i2v: 40
     audio.understanding: 200
     audio.music_gen: 60
