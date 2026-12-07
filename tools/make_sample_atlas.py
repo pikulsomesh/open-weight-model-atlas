@@ -47,7 +47,7 @@ def main() -> None:
                      quality_retained_pct=None,
                      notes="FICTITIOUS SAMPLE for the site preview. None of these numbers describe a real model.")
             v = round(score * RETAIN[bits] / 100, 1)
-            r["norm_score"] = {sub: {"value": v, "evidence_level": "PUBLISHED" if bits == 16 else "ESTIMATED", "coverage": 0.5, "method": "ratio_v1", "components": {}}}
+            r["norm_score"] = {sub: {"value": v, "evidence_level": "PUBLISHED" if bits == 16 else "PREDICTED", "coverage": 0.5, "method": "ratio_v1", "components": {}}}
             r["raw_scores"] = {}
             r["compute_fit"] = {}
             for t in TIERS:
@@ -68,7 +68,7 @@ def main() -> None:
             measured = t == "cpu_4c_16g" and pb <= 8
             tok = round(rnd.uniform(0.7, 1.3) * (60 if t.startswith(("gpu", "dc", "node")) else 25 if t.startswith("apple") else 12) * 4 / max(r["disk_gb"], 0.3), 1)
             speed = {"value": min(tok, 400.0), "metric": "rtfx" if sub == "speech.asr" else "gen_tok_s",
-                     "evidence_level": "MEASURED" if measured else "ESTIMATED", "measured_by": "project" if measured else None,
+                     "evidence_level": "MEASURED" if measured else "PREDICTED", "measured_by": "project" if measured else None,
                      "backend": "llama.cpp (sample)" if measured else None, "context_tokens": 512,
                      "hardware": "sample 4 vCPU runner" if measured else None, "source": "S2",
                      "machine_id": "gh_ubuntu_x64_4c" if measured else None}
@@ -76,7 +76,7 @@ def main() -> None:
                           "best_variant_id": r["id"], "quant_label": r["quant_type"] or "bf16",
                           "norm_score": r["norm_score"][sub]["value"], "norm_score_commercial": None, "speed": speed,
                           "run": {"backend": "llama.cpp", "command": "llama-cli -m <file.gguf> -c 4096"},
-                          "alternatives": [x[0]["id"] for x in ok[1:]], "evidence_level": "ESTIMATED"})
+                          "alternatives": [x[0]["id"] for x in ok[1:]], "evidence_level": "PREDICTED"})
     for sub in sorted({m[1] for m in MODELS}):
         best = max((m for m in MODELS if m[1] == sub), key=lambda m: m[4])
         refs.append({"sub_area": sub, "metric": "sample", "model_id": best[0], "value": 1.0, "as_of": "2026-11-30", "previous_model_id": None, "frontier": "overall"})

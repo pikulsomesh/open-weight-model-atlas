@@ -12,7 +12,7 @@ Summary of the method (see the doc for the reasoning):
     Ties -> earliest release_date, then model_id.
   * aggregate: weighted mean over available metrics; coverage = available weight share;
     value null if coverage < 0.5. No imputation.
-  * quantized variants: own score if present, else original x retention (ESTIMATED) from
+  * quantized variants: own score if present, else original x retention (PREDICTED) from
     curated/quant_retention.csv; no retention row -> no score (never invented).
   * proxy sub-areas copy the proxied score with proxy_of set.
 """
@@ -28,12 +28,14 @@ import pandas as pd
 from pipeline.common import CURATED, RAW, SITE_DATA, load_config, log, none_nan, sub_areas, today, write_json
 
 METHOD = "ratio_v1"
-EV_ORDER = {"ESTIMATED": 0, "PUBLISHED": 1, "MEASURED": 2}
+EV_ORDER = {"PREDICTED": 0, "PUBLISHED": 1, "MEASURED": 2}
 MIN_COVERAGE = 0.5
 
 
 def weakest(levels: list[str]) -> str:
-    return min(levels, key=lambda x: EV_ORDER[x]) if levels else "ESTIMATED"
+    # "ESTIMATED" is the pre-2026-12-06 name of PREDICTED; inputs written before the rename map over.
+    levels = ["PREDICTED" if x == "ESTIMATED" else x for x in levels]
+    return min(levels, key=lambda x: EV_ORDER[x]) if levels else "PREDICTED"
 
 
 def canonical_ok(settings: str | None, canon: str | None) -> bool:
@@ -237,10 +239,10 @@ def main() -> int:
         sa = tax[sid]
         metrics = sa.get("primary_metrics") or []
         if r["is_base_checkpoint"] and sa["area"] == "text":
-            return {"value": None, "value_commercial": None, "evidence_level": "ESTIMATED",
+            return {"value": None, "value_commercial": None, "evidence_level": "PREDICTED",
                     "coverage": 0.0, "method": f"{METHOD}:not_scored_base_checkpoint", "components": {}}
         if not metrics:
-            return {"value": None, "value_commercial": None, "evidence_level": "ESTIMATED",
+            return {"value": None, "value_commercial": None, "evidence_level": "PREDICTED",
                     "coverage": 0.0, "method": f"{METHOD}:no_benchmark", "components": {}}
         total_w = sum(m.get("weight", 1.0) for m in metrics)
         comp, comp_c, w_av, w_av_c, levels = {}, {}, 0.0, 0.0, []
@@ -253,7 +255,7 @@ def main() -> int:
                 src_rec = originals.get(r["model_id"])
                 retained = find_retention(retention, r)
                 if not src_rec or not retained:
-                    return {"value": None, "value_commercial": None, "evidence_level": "ESTIMATED",
+                    return {"value": None, "value_commercial": None, "evidence_level": "PREDICTED",
                             "coverage": 0.0, "method": f"{METHOD}:no_retention_data", "components": {}}
         for m in metrics:
             sc = src_rec["raw_scores"].get(m["id"])
@@ -268,7 +270,7 @@ def main() -> int:
             w_av += w
             levels.append(sc["evidence_level"])
             if retained:
-                levels.append(retained.get("evidence_level") or "ESTIMATED")
+                levels.append(retained.get("evidence_level") or "PREDICTED")
             ref_c = refs.get((sid, m["id"], "commercial"))
             if ref_c is not None:
                 sc_c = per_metric(sc["value"], ref_c, m["kind"], m["higher_is_better"]) * factor
@@ -300,7 +302,7 @@ def main() -> int:
                     vs = f"{r['model_id']}::gguf-{ref_q.lower()}"
                     vs = vs if vs in rec_ids else f"{r['model_id']}::{ref_q.lower()}"
                 r["quality_retained_pct"] = {
-                    "value": float(ret["retained_pct"]), "evidence_level": ret.get("evidence_level") or "ESTIMATED",
+                    "value": float(ret["retained_pct"]), "evidence_level": ret.get("evidence_level") or "PREDICTED",
                     "vs": vs, "reference_quant": ref_q or None, "metric": ret.get("metric") or None,
                     "_source": {"source_id": "quant_retention", "url": ret.get("source_url") or
                                 "https://github.com/pikulsomesh/open-weight-model-atlas/blob/main/curated/quant_retention.csv",

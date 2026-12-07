@@ -33,7 +33,7 @@ API keys are read from environment variables only (see `.env.example`). Never co
 
 ## Evidence levels
 
-Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISHED** (paper, model card, leaderboard) or **ESTIMATED** (computed by us). They are never mixed silently.
+Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISHED** (paper, model card, leaderboard) or **PREDICTED** (computed by us). They are never mixed silently.
 
 ## How this is built
 

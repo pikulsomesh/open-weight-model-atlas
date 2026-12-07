@@ -85,7 +85,7 @@
         "cpu_16c_32g": {
           "value": 4.0,
           "metric": "gen_tok_s",
-          "evidence_level": "ESTIMATED",
+          "evidence_level": "PREDICTED",
           "measured_by": null,
           "backend": null,
           "context_tokens": 512,
@@ -104,8 +104,8 @@
       "evidence": {
         "params_total": "PUBLISHED",
         "disk_gb": "PUBLISHED",
-        "min_mem_gb": "ESTIMATED",
-        "license_tier": "ESTIMATED"
+        "min_mem_gb": "PREDICTED",
+        "license_tier": "PREDICTED"
       },
       "sources": [
         {
@@ -166,7 +166,7 @@
       "norm_score": {
         "text.chat": {
           "value": 77.6,
-          "evidence_level": "ESTIMATED",
+          "evidence_level": "PREDICTED",
           "coverage": 0.5,
           "method": "ratio_v1+retention",
           "components": {
@@ -177,7 +177,7 @@
       },
       "quality_retained_pct": {
         "value": 97.0,
-        "evidence_level": "ESTIMATED",
+        "evidence_level": "PREDICTED",
         "vs": "example-org/example-chat-7b::bf16",
         "metric": null,
         "source": "S1"
@@ -202,7 +202,7 @@
       },
       "evidence": {
         "disk_gb": "PUBLISHED",
-        "min_mem_gb": "ESTIMATED"
+        "min_mem_gb": "PREDICTED"
       },
       "sources": [
         {
@@ -250,7 +250,7 @@
         "command": "llama-cli -m <file.gguf> -t 4 -c 4096"
       },
       "alternatives": [],
-      "evidence_level": "ESTIMATED"
+      "evidence_level": "PREDICTED"
     },
     {
       "sub_area": "text.chat",
@@ -264,7 +264,7 @@
       "speed": {
         "value": 4.0,
         "metric": "gen_tok_s",
-        "evidence_level": "ESTIMATED",
+        "evidence_level": "PREDICTED",
         "measured_by": null,
         "backend": null,
         "context_tokens": 512,
@@ -276,7 +276,7 @@
         "command": null
       },
       "alternatives": [],
-      "evidence_level": "ESTIMATED"
+      "evidence_level": "PREDICTED"
     },
     {
       "sub_area": "text.chat",

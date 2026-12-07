@@ -67,7 +67,7 @@ Community rows are shown as **MEASURED (community)** and never mixed silently wi
 
 ## Code changes
 
-- Keep the evidence rules: every number is MEASURED, PUBLISHED or ESTIMATED, never mixed.
+- Keep the evidence rules: every number is MEASURED, PUBLISHED or PREDICTED, never mixed.
 - License classifications quote the clause they rely on and are **not legal advice**.
 - No API keys or tokens in code, configs or issues. Use environment variables (`.env.example`).
 - Run `make validate` before opening a PR.

@@ -28,7 +28,7 @@ Put these as LaTeX comments (or HTML comments on the site) on their own line, di
 ## 3. Numbers and evidence
 
 - Every number in the paper comes from `paper/figures.py` (`\AV{key}`), or it is cited to a source. No number is typed in by hand.
-- MEASURED, PUBLISHED and ESTIMATED are never mixed in one figure or sentence without saying so.
+- MEASURED, PUBLISHED and PREDICTED are never mixed in one figure or sentence without saying so.
 - A result that is not in yet is a red `\PH{}` or `\PENDING{}`, never a plausible-looking guess.
 - Cite only works listed in `docs/project-knowledge/11_related_work_notes.md`. State the claim at the depth we read it.
 

@@ -92,7 +92,7 @@ async function renderDevice() {
     rows.push(["Disk used by this site", `${fmtMb(est.usage || 0)} of ${fmtMb(est.quota || 0)} allowed (cached model files)`, "measured"]);
   }
   const loadedBytes = [...state.loaded.values()].reduce((a, l) => a + l.bytes, 0);
-  rows.push(["Model weights in memory", `${fmtMb(loadedBytes)} (${state.loaded.size} model${state.loaded.size === 1 ? "" : "s"}); runtime overhead comes on top`, "estimated"]);
+  rows.push(["Model weights in memory", `${fmtMb(loadedBytes)} (${state.loaded.size} model${state.loaded.size === 1 ? "" : "s"}); runtime overhead comes on top`, "predicted"]);
   if (performance.memory) rows.push(["Page JS heap", `${fmtMb(performance.memory.usedJSHeapSize)} (excludes the model worker and GPU memory)`, "measured"]);
   rows.push(["Runtime", `transformers.js ${esc(state.libVersion || state.runtime?.version || "")}`, "measured"]);
   $("device").innerHTML = rows.map(([k, v, e]) => `<dt>${k} ${ev(e)}</dt><dd>${v}</dd>`).join("");
@@ -125,7 +125,7 @@ async function fetchSize(m) {
     if (!bytes) throw new Error("no matching files");
     state.sizes[m.id] = { mb: bytes / 1048576, bytes, dtype, source: "published" };
   } catch {
-    state.sizes[m.id] = { mb: estimateMb(m, state.hasWebGPU), dtype, source: "estimated" };
+    state.sizes[m.id] = { mb: estimateMb(m, state.hasWebGPU), dtype, source: "predicted" };
   }
 }
 

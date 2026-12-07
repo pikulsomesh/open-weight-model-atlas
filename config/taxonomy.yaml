@@ -37,7 +37,7 @@ edge:
   max_params: 1.0e+10
   full_ladder_max_params: 4.0e+9
   fit_tiers: [cpu_4c_16g]
-  # When params_total is unknown, it is ESTIMATED from the weight files' bytes (see
+  # When params_total is unknown, it is PREDICTED from the weight files' bytes (see
   # 02_schema.md); a record with neither is treated as reference (not benchmarked).
   size_bands:
     - {id: lt1b, max_params: 1.0e+9, name: "Tiny (< 1B)"}
@@ -335,7 +335,7 @@ areas:
         sources:
           - {name: VBench, url: "https://github.com/Vchitect/VBench", status: UNVERIFIED}
         benchmark_gap: false
-        notes: Too heavy for GitHub-hosted runners; speed stays ESTIMATED or PUBLISHED.
+        notes: Too heavy for GitHub-hosted runners; speed stays PREDICTED or PUBLISHED.
 
       - id: video.i2v
         name: Image-to-video

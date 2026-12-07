@@ -39,11 +39,11 @@ Raw ratios (`retained_raw_pct`) are kept in the measured CSV for comparison with
 
 * Measured CSV rows are **MEASURED**.
 * `quant_retention.csv` rows with a `model_id` are same-model comparisons. Applied to that model's
-  variant (score = original score × factor), the variant's score is **ESTIMATED**, because the original
+  variant (score = original score × factor), the variant's score is **PREDICTED**, because the original
   score comes from a different benchmark than the retention tasks. Factors above 100 % are capped at
   100 % (noise); the uncapped value stays in the notes.
 * Bucket rows (no `model_id`) are the median over ≥2 measured models in one size bucket (`lt1b`,
-  `1-4b`) and quant type; ESTIMATED. Buckets with no measured model get no row, so larger models get
+  `1-4b`) and quant type; PREDICTED. Buckets with no measured model get no row, so larger models get
   no retention-based score (small-model retention is not extrapolated to other sizes).
 * Ternary/binary natively trained models are not quants and never get a factor (`05_normalization.md` §5.4).
 

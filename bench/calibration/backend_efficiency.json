@@ -24,7 +24,7 @@
           "n_points": 2
         }
       },
-      "evidence_level": "ESTIMATED (fitted on MEASURED rows)"
+      "evidence_level": "PREDICTED (fitted on MEASURED rows)"
     },
     "llama_cpp_cpu": {
       "efficiency": 0.735,
@@ -67,7 +67,7 @@
           "n_points": 768
         }
       },
-      "evidence_level": "ESTIMATED (fitted on MEASURED rows)"
+      "evidence_level": "PREDICTED (fitted on MEASURED rows)"
     }
   }
 }
