@@ -392,17 +392,19 @@ sources:
   - id: vbench
     name: VBench leaderboard (text-to-video and image-to-video tabs)
     url: https://huggingface.co/spaces/Vchitect/VBench_Leaderboard
-    access: hf_dataset
+    # The Space's public Gradio config carries each tab's table as displayed (probe run 47733469318,
+    # 2026-12-07). The submissions dataset it is built from (Vchitect/vbench_leaderboard_submission)
+    # returns 401, so it is not used.
+    data_url: https://vchitect-vbench-leaderboard.hf.space/config
+    access: static_json
     adapter: vbench
-    refresh: irregular (submissions; the Space reads the dataset Vchitect/vbench_leaderboard_submission)
+    refresh: irregular (submissions)
     feeds:
-      - {metric: vbench_total, sub_areas: [video.t2v],
-         data_url: "https://huggingface.co/datasets/Vchitect/vbench_leaderboard_submission/resolve/main/results.csv"}
-      - {metric: vbench_i2v, sub_areas: [video.i2v],
-         data_url: "https://huggingface.co/datasets/Vchitect/vbench_leaderboard_submission/resolve/main/i2v_results.csv"}
+      - {metric: vbench_total, sub_areas: [video.t2v], headers: [Total Score, Quality Score, Semantic Score]}
+      - {metric: vbench_i2v, sub_areas: [video.i2v], headers: [Total Score, I2V Score, Quality Score]}
     canonical_settings:
-      vbench_total: "VBench (1.0) standard prompt suite; leaderboard Total Score recomputed from the 16 published dimensions (Space constants.py NORMALIZE_DIC min-max, DIM_WEIGHT, quality:semantic 4:1)"
-      vbench_i2v: "VBench-I2V suite; leaderboard Total Score recomputed from the published dimensions (NORMALIZE_DIC_I2V min-max, DIM_WEIGHT_I2V, I2V:quality 1:1)"
+      vbench_total: "VBench (1.0) standard prompt suite; leaderboard Total Score (16 dimensions, quality:semantic 4:1)"
+      vbench_i2v: "VBench-I2V suite; leaderboard Total Score (I2V:quality 1:1)"
     # Copied from the Space's constants.py (read 2026-12-06). Each dimension: [Min, Max].
     formula:
       vbench_total:
@@ -438,9 +440,10 @@ sources:
                     Background Consistency: [0.2615, 1.0], Motion Smoothness: [0.706, 0.9975],
                     Dynamic Degree: [0.0, 1.0], Aesthetic Quality: [0.0, 1.0], Imaging Quality: [0.0, 1.0]}
     notes: >
-      The Space stores raw per-dimension results and computes Total Score in app.py; the adapter applies
-      the same formula, so the atlas value equals the number the leaderboard shows. Rows link the model
-      in "[name](url)" form; an HF link is used for exact matching. VBench-2.0 is a separate tab and is not used.
+      The value is the Total Score the leaderboard shows. The adapter also recomputes it from the shown
+      dimensions with the Space's formula (below) and logs disagreements (extra.recomputed_total). Rows link
+      the model in "[name](url)" form; an HF link (name or Accessibility column) is used for exact matching.
+      VBench-2.0, VBench-Long-only and trustworthiness tabs are not used.
     terms: "VBench code: Apache-2.0 (github.com/Vchitect/VBench LICENSE). No license found for the leaderboard data."
     terms_status: UNVERIFIED
     redistributable: null

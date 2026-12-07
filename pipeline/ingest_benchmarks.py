@@ -348,7 +348,7 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
 
 
 # ------------------------------------------------------------------ VBench (text-to-video, image-to-video)
-VB_LINK = re.compile(r"^\s*\[(.+?)\]\((.*?)\)\s*$")
+VB_LINK = re.compile(r"^\s*\[(.*?)\]\((.*?)\)\s*$")
 
 
 def _vb_num(v) -> float | None:
@@ -383,39 +383,63 @@ def vbench_total(dims: dict[str, float], cfg: dict) -> tuple[float, float, float
     return (a * wa + b * wb) / (wa + wb), a, b
 
 
+def _vb_tables(http: Http, src: dict) -> list[dict]:
+    """The leaderboard's dataframes as the public Space serves them (Gradio /config: the initial
+    value of every table component). The submissions dataset behind them is private (401)."""
+    j = http.get_json(src["data_url"], max_age_s=20 * 3600)
+    out = []
+    for c in (j or {}).get("components", []):
+        if c.get("type") == "dataframe":
+            v = (c.get("props") or {}).get("value") or {}
+            if v.get("headers") and v.get("data"):
+                out.append(v)
+    return out
+
+
 def adapter_vbench(http: Http, src: dict) -> list[dict]:
+    tables = _vb_tables(http, src)
+    if not tables:
+        log(f"benchmarks: vbench: no tables at {src['data_url']}")
+        return []
     out = []
     for feed in src["feeds"]:
-        body = http.get(feed["data_url"], max_age_s=20 * 3600)
-        if body is None:
-            log(f"benchmarks: vbench: could not fetch {feed['data_url']}")
-            continue
-        df = pd.read_csv(io.BytesIO(body))
-        cols = {c.strip().lower(): c for c in df.columns}
-        log(f"benchmarks: vbench/{feed['metric']}: {len(df)} rows, columns {list(df.columns)}")
         cfg = src["formula"][feed["metric"]]
-        name_col = cols.get("model name (clickable)") or cols.get("model name") or df.columns[0]
-        n0 = len(out)
-        for _, r in df.iterrows():
-            raw = str(r[name_col])
+        need = {h.lower() for h in feed["headers"]} | {n.lower() for n in cfg["group_a"] + cfg["group_b"]}
+        cands = [tb for tb in tables if need <= {h.strip().lower() for h in tb["headers"]}]
+        if not cands:
+            log(f"benchmarks: vbench/{feed['metric']}: no table with headers {sorted(need)}")
+            continue
+        tb = max(cands, key=lambda tb: len(tb["data"]))   # the main tab holds every submission
+        hdr = [h.strip().lower() for h in tb["headers"]]
+        n0, n_off = len(out), 0
+        for cells in tb["data"]:
+            r = dict(zip(hdr, cells))
+            raw = str(r.get("model name (clickable)") or r.get("model name") or "")
             mm = VB_LINK.match(raw)
             name, link = (mm.group(1).strip(), mm.group(2).strip()) if mm else (raw.strip(), None)
-            dims = {n: _vb_num(r[cols[n.lower()]]) if n.lower() in cols else None
-                    for n in cfg["group_a"] + cfg["group_b"]}
+            acc = str(r.get("accessibility") or "")
+            am = VB_LINK.match(acc)
+            acc_label, acc_link = (am.group(1).strip(), am.group(2).strip()) if am else (acc.strip(), None)
+            dims = {n: _vb_num(r.get(n.lower())) for n in cfg["group_a"] + cfg["group_b"]}
+            shown = _vb_num(r.get("total score"))
             tot = vbench_total(dims, cfg)
-            if tot is None:
+            if shown is None and tot is None:
                 continue
-            total, ga, gb = tot
-            meta = {k: (None if pd.isna(r[cols[k]]) else str(r[cols[k]])) for k in
-                    ("sampled by", "evaluated by", "accessibility", "date", "certification") if k in cols}
+            if shown is not None and tot is not None and abs(shown - tot[0]) > 0.0015:
+                n_off += 1
+            hint = next((u for u in (link, acc_link) if u and "huggingface.co/" in u), link or acc_link)
             out.append(row(
-                source=src["id"], source_model=name, match_hint=link, metric=feed["metric"],
-                value=round(total * 100, 3), unit="percent", higher_is_better=True,
-                settings=src["canonical_settings"][feed["metric"]],
-                as_of=(meta.get("date") or today())[:10], url=src["url"],
-                extra={**meta, cfg["group_names"][0]: round(ga * 100, 3), cfg["group_names"][1]: round(gb * 100, 3),
-                       "dimensions": {k: v for k, v in dims.items() if v is not None}}))
-        log(f"benchmarks: vbench/{feed['metric']}: {len(out) - n0} rows with all dimensions")
+                source=src["id"], source_model=name, match_hint=hint, metric=feed["metric"],
+                value=round((shown if shown is not None else tot[0]) * 100, 2), unit="percent",
+                higher_is_better=True, settings=src["canonical_settings"][feed["metric"]],
+                as_of=str(r.get("date") or today())[:10], url=src["url"],
+                extra={"sampled_by": r.get("sampled by"), "evaluated_by": r.get("evaluated by"),
+                       "accessibility": acc_label or None, "certification": (r.get("certification") or "").strip() or None,
+                       "recomputed_total": round(tot[0] * 100, 2) if tot else None,
+                       cfg["group_names"][0]: round(tot[1] * 100, 2) if tot else None,
+                       cfg["group_names"][1]: round(tot[2] * 100, 2) if tot else None}))
+        log(f"benchmarks: vbench/{feed['metric']}: {len(out) - n0} rows from a {len(tb['data'])}-row table; "
+            f"{n_off} rows where the shown total differs from the recomputed one by > 0.15 points")
     return out
 
 
