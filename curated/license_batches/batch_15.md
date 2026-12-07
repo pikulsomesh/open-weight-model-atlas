@@ -4,7 +4,7 @@
 
 ## Family `microsoft/table-transformer-structure-recognition`
 
-- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,093,555 downloads)
+- Representative repo: https://huggingface.co/microsoft/table-transformer-structure-recognition (1,102,116 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `unsloth/qwen-image-2.1`
 
-- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1 (549,285 downloads)
+- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1 (554,604 downloads)
 - Other repos: unsloth/Qwen-Image-2.1-FP8
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -92,7 +92,7 @@ This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 
 ## Family `comfy-org/ace-step-1.5`
 
-- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (1,070,469 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (1,082,685 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -101,9 +101,20 @@ This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `zai-org/glm-5.2`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (1,002,857 downloads)
+- Other repos: zai-org/GLM-5.2-FP8
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
+
 ## Family `datalab-to/chandra-ocr-2`
 
-- Representative repo: https://huggingface.co/datalab-to/chandra-ocr-2 (1,057,516 downloads)
+- Representative repo: https://huggingface.co/datalab-to/chandra-ocr-2 (1,041,262 downloads)
 - Other repos: none
 - HF license tags in family: openrail
 - Current atlas tier (pre-audit): B
@@ -175,20 +186,9 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
 ```
 
-## Family `zai-org/glm-5.2`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (1,012,893 downloads)
-- Other repos: zai-org/GLM-5.2-FP8
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
-
 ## Family `swivid/f5-tts`
 
-- Representative repo: https://huggingface.co/SWivid/F5-TTS (1,032,163 downloads)
+- Representative repo: https://huggingface.co/SWivid/F5-TTS (1,037,252 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -197,31 +197,9 @@ Commercial and broader use licenses may be available from Licensor at the follow
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/bart-large-cnn`
+## Family `pekingu/rtdetr-r101vd-coco-o365`
 
-- Representative repo: https://huggingface.co/facebook/bart-large-cnn (998,950 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `zai-org/glm-4.7-flash`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-4.7-Flash (988,716 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentence-transformers/labse`
-
-- Representative repo: https://huggingface.co/sentence-transformers/LaBSE (986,833 downloads)
+- Representative repo: https://huggingface.co/PekingU/rtdetr_r101vd_coco_o365 (1,020,948 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -230,13 +208,35 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `facebook/bart-large-cnn`
+
+- Representative repo: https://huggingface.co/facebook/bart-large-cnn (991,942 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `allenai/specter2`
 
-- Representative repo: https://huggingface.co/allenai/specter2_base (978,068 downloads)
+- Representative repo: https://huggingface.co/allenai/specter2_base (989,989 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/labse`
+
+- Representative repo: https://huggingface.co/sentence-transformers/LaBSE (978,023 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

@@ -2,56 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `moondream/moondream3.1`
-
-- Representative repo: https://huggingface.co/moondream/moondream3.1-9B-A2B (8,760 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://moondream.ai/licenses/model/1.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
-```
-
-## Family `biodatlab/thonburiantts`
-
-- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (8,693 downloads)
-- Other repos: none
-- HF license tags in family: cc
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `huggingfacem4/idefics`
-
-- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-80b-instruct (3,984 downloads)
-- Other repos: HuggingFaceM4/idefics-9b, HuggingFaceM4/idefics-9b-instruct
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
-
-The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
-```
-
 ## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
 
-- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,511 downloads)
+- Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,539 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -60,20 +13,26 @@ The two pre-trained models are connected to each other with newly initialized pa
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-tiny-ade-semantic`
+## Family `facebook/sapiens2-matting`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (8,412 downloads)
+- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,535 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+### Model card: License section (verbatim)
+
+```text
+Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
+```
+
 ## Family `kakaocorp/kanana-2`
 
-- Representative repo: https://huggingface.co/kakaocorp/kanana-2-3b-instruct (5,561 downloads)
+- Representative repo: https://huggingface.co/kakaocorp/kanana-2-3b-instruct (5,638 downloads)
 - Other repos: kakaocorp/kanana-2-1.3b-instruct, kakaocorp/kanana-2-3b-base
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -278,11 +237,11 @@ KAKAO’s failure or delay in exercising any of its rights under this Agreement 
 The model weights are released under the [KananaOpenLicense](https://huggingface.co/kakaocorp/kanana-2-3b-instruct/blob/main/LICENSE).
 ```
 
-## Family `minthy/rouwei-0.8`
+## Family `huggingfacem4/idefics`
 
-- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (8,394 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-80b-instruct (3,824 downloads)
+- Other repos: HuggingFaceM4/idefics-9b, HuggingFaceM4/idefics-9b-instruct
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -292,29 +251,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
-```
+The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
 
-## Family `facebook/sapiens2-matting`
-
-- Representative repo: https://huggingface.co/facebook/sapiens2-matting-1b (8,386 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
+The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
 ```
 
 ## Family `tiiuae/falcon-mamba`
 
-- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,556 downloads)
+- Representative repo: https://huggingface.co/tiiuae/falcon-mamba-7b (4,514 downloads)
 - Other repos: tiiuae/falcon-mamba-7b-instruct
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -323,11 +267,63 @@ Released under the [Sapiens2 License](https://github.com/facebookresearch/sapien
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
+## Family `languagebind/video-llava`
 
-- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (8,352 downloads)
+- Representative repo: https://huggingface.co/LanguageBind/Video-LLaVA-7B-hf (8,402 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
+
+- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (8,375 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `emilianjr/epicrealism`
+
+- Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,270 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is open access and available to all, with a CreativeML OpenRAIL-M license further specifying rights and usage.
+The CreativeML OpenRAIL License specifies: 
+[Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
+```
+
+## Family `tiiuae/falcon-h1-tiny-r`
+
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-R-0.6B (3,115 downloads)
+- Other repos: tiiuae/Falcon-H1-Tiny-R-90M, tiiuae/Falcon-H1-Tiny-R-0.6B-pre-GRPO
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-tiny-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (8,163 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

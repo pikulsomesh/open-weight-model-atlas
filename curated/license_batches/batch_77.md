@@ -2,31 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `google/pegasus-cnn-dailymail`
-
-- Representative repo: https://huggingface.co/google/pegasus-cnn_dailymail (3,505 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inclusionai/singvl-s1`
-
-- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (3,499 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/acereason-nemotron`
 
-- Representative repo: https://huggingface.co/nvidia/AceReason-Nemotron-7B (3,482 downloads)
+- Representative repo: https://huggingface.co/nvidia/AceReason-Nemotron-7B (3,517 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -41,9 +19,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
 ```
 
-## Family `bytedance-seed/cola2`
+## Family `aida-upm/star`
 
-- Representative repo: https://huggingface.co/ByteDance-Seed/Cola2 (3,469 downloads)
+- Representative repo: https://huggingface.co/AIDA-UPM/star (3,510 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -52,54 +30,20 @@ Your use of this model is governed by the [NVIDIA Open Model License](https://ww
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `memtensor/memt-1.0-pro`
 
-```text
-The repository code is licensed under the
-[Apache License 2.0](https://github.com/ByteDance-Seed/Cola2/blob/main/LICENSE).
-Model weights, tokenizer assets, benchmark datasets, and other third-party
-materials remain subject to their respective terms. See
-[`NOTICE`](https://github.com/ByteDance-Seed/Cola2/blob/main/NOTICE) for
-attribution details.
-```
-
-## Family `allenai/llama-3.1-tulu-3.1`
-
-- Representative repo: https://huggingface.co/allenai/Llama-3.1-Tulu-3.1-8B (3,460 downloads)
+- Representative repo: https://huggingface.co/MemTensor/MemT-1.0-Pro (3,501 downloads)
 - Other repos: none
-- HF license tags in family: llama3.1
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://openmdw.ai/license/1-1/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `google/pegasus-cnn-dailymail`
 
-```text
-All Llama 3.1 Tülu3 models are released under Meta's [Llama 3.1 Community License Agreement](https://www.llama.com/llama3_1/license/).
-Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc.
-Tülu3 is intended for research and educational use.
-For more information, please see our [Responsible Use Guidelines](https://allenai.org/responsible-use).
-
-The models have been fine-tuned using a dataset mix with outputs generated from third party models and are subject to additional terms: 
-[Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Qwen License Agreement](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE) (models were improved using Qwen 2.5).
-```
-
-## Family `vagosolutions/llama-3.1-sauerkrautlm`
-
-- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct (3,457 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepmount00/llama-3.1`
-
-- Representative repo: https://huggingface.co/DeepMount00/Llama-3.1-8b-ITA (3,449 downloads)
+- Representative repo: https://huggingface.co/google/pegasus-cnn_dailymail (3,497 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -108,31 +52,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `swap-uniba/llamantino-2`
+## Family `jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli`
 
-- Representative repo: https://huggingface.co/swap-uniba/LLaMAntino-2-7b-hf-ITA (3,439 downloads)
+- Representative repo: https://huggingface.co/jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli (3,484 downloads)
 - Other repos: none
-- HF license tags in family: llama2
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `shinoharahare/waifu-inpaint-xl`
-
-- Representative repo: https://huggingface.co/ShinoharaHare/Waifu-Inpaint-XL (3,420 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/glm-edge`
 
-- Representative repo: https://huggingface.co/zai-org/glm-edge-4b-chat (1,724 downloads)
+- Representative repo: https://huggingface.co/zai-org/glm-edge-4b-chat (1,776 downloads)
 - Other repos: zai-org/glm-edge-1.5b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -235,4 +168,48 @@ copyright, please contact us at license@zhipuai.cn.
 ```text
 The usage of this model’s weights is subject to the terms outlined in the [LICENSE](LICENSE).
 ```
+
+## Family `swap-uniba/llamantino-2`
+
+- Representative repo: https://huggingface.co/swap-uniba/LLaMAntino-2-7b-hf-ITA (3,473 downloads)
+- Other repos: none
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepmount00/llama-3.1`
+
+- Representative repo: https://huggingface.co/DeepMount00/Llama-3.1-8b-ITA (3,466 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `vagosolutions/llama-3.1-sauerkrautlm`
+
+- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct (3,461 downloads)
+- Other repos: none
+- HF license tags in family: llama3.1
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-vl2-small`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-small (3,449 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

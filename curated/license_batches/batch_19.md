@@ -2,11 +2,11 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nousresearch/hermes-3-llama-3.1`
+## Family `joe32140/modernbert`
 
-- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (326,963 downloads)
+- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (326,643 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `microsoft/trocr-small-handwritten`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (323,808 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (323,665 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `moonshotai/kimi-k2.7-code`
 
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.7-Code (318,980 downloads)
+- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.7-Code (316,676 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -69,7 +69,7 @@ display "Kimi K2.7 Code" on the user interface of such product or service.
 
 ## Family `roneneldan/tinystories`
 
-- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (307,294 downloads)
+- Representative repo: https://huggingface.co/roneneldan/TinyStories-1M (307,259 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -80,8 +80,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `opengvlab/internvl2-5`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,403 downloads)
-- Other repos: OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-78B-MPO
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2_5-4B-MPO (245,665 downloads)
+- Other repos: OpenGVLab/InternVL2_5-8B, OpenGVLab/InternVL2_5-2B, OpenGVLab/InternVL2_5-4B, OpenGVLab/InternVL2_5-1B, OpenGVLab/InternVL2_5-38B, OpenGVLab/InternVL2_5-8B-MPO, OpenGVLab/InternVL2_5-78B, OpenGVLab/InternVL2_5-26B, OpenGVLab/InternVL2_5-1B-MPO, OpenGVLab/InternVL2_5-26B-MPO, OpenGVLab/InternVL2_5-2B-MPO
 - HF license tags in family: mit, other
 - Current atlas tier (pre-audit): A, E
 - Card license_link: none
@@ -97,7 +97,7 @@ This project is released under the MIT License. This project uses the pre-traine
 
 ## Family `black-forest-labs/flux.2-dev`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev (302,495 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev (300,469 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -172,7 +172,7 @@ This model falls under the [FLUX Non-Commercial License](https://huggingface.co/
 
 ## Family `stabilityai/stable-video-diffusion-img2vid-xt`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt (300,027 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid-xt (299,245 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -245,7 +245,7 @@ g.  Governing Law.  This Agreement will be governed by and constructed in accord
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-dot-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-dot-v1 (297,835 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-dot-v1 (298,838 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -256,7 +256,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `bytedance/sdxl-lightning`
 
-- Representative repo: https://huggingface.co/ByteDance/SDXL-Lightning (297,528 downloads)
+- Representative repo: https://huggingface.co/ByteDance/SDXL-Lightning (297,137 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -333,7 +333,7 @@ To generate or disseminate information for the purpose to be used for administra
 
 ## Family `nateraw/vit-age-classifier`
 
-- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (285,978 downloads)
+- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (282,235 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

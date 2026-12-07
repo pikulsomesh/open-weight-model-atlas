@@ -2,31 +2,31 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `guoyww/animatediff-motion-adapter-v1-5-3`
+## Family `lykon/anylora`
 
-- Representative repo: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-3 (18,610 downloads)
+- Representative repo: https://huggingface.co/Lykon/AnyLoRA (18,304 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `mlabonne/chimerallama-3`
+## Family `lightricks/ltx-2.3-nvfp4`
 
-- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v3 (9,270 downloads)
-- Other repos: mlabonne/ChimeraLlama-3-8B-v2
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.3-nvfp4 (18,135 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `breezeblue/breeze-tts-2`
 
-- Representative repo: https://huggingface.co/BreezeBlue/Breeze-TTS-2 (18,479 downloads)
+- Representative repo: https://huggingface.co/BreezeBlue/Breeze-TTS-2 (18,087 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -476,42 +476,9 @@ You are responsible for complying with applicable laws and obtaining all necessa
 The code and Model Materials are provided "AS IS," without warranties or liability to the maximum extent permitted by law. Third-party components remain subject to their respective licenses.
 ```
 
-## Family `migtissera/tess-2.0-llama-3`
-
-- Representative repo: https://huggingface.co/migtissera/Tess-2.0-Llama-3-8B (18,429 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lightricks/ltx-2.3-nvfp4`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.3-nvfp4 (18,226 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-large-coco-instance`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (18,031 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `akhooli/arabic-sbert`
 
-- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (17,960 downloads)
+- Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (18,087 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -522,7 +489,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `inclusionai/duo-1.0-distill-quant`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant (17,950 downloads)
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill-quant (17,953 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -635,9 +602,37 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
+## Family `nvidia/diar-streaming-sortformer-4spk-v2.1`
+
+- Representative repo: https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1 (17,676 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/fixer`
+
+- Representative repo: https://huggingface.co/nvidia/Fixer (17,568 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Your use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
+
 ## Family `lightricks/ltx-video-iclora-detailer`
 
-- Representative repo: https://huggingface.co/Lightricks/LTX-Video-ICLoRA-detailer-13b-0.9.8 (17,657 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video-ICLoRA-detailer-13b-0.9.8 (17,557 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -652,9 +647,34 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 For licensing information, please refer to the [LTXV Open Weights License](LTX-Video-Open-Weights-License-0.X.txt).
 ```
 
-## Family `nvidia/fixer`
+## Family `openbmb/minicpm-v-2-6`
 
-- Representative repo: https://huggingface.co/nvidia/Fixer (17,550 downloads)
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2_6 (17,362 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+#### Model License
+* The code in this repo is released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License. 
+* The usage of MiniCPM-V series model weights must strictly follow [MiniCPM Model License.md](https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md).
+* The models and weights of MiniCPM are completely free for academic research. After filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration, MiniCPM-V 2.6 weights are also available for free commercial use.
+
+
+#### Statement
+* As an LMM, MiniCPM-V 2.6 generates contents by learning a large mount of multimodal corpora, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-V 2.6 does not represent the views and positions of the model developers
+* We will not be liable for any problems arising from the use of the MinCPM-V models, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
+```
+
+## Family `comfy-org/cosmos-predict2`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Cosmos-Predict2 (17,222 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -662,10 +682,4 @@ For licensing information, please refer to the [LTXV Open Weights License](LTX-V
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Your use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
-```
 

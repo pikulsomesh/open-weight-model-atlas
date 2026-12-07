@@ -4,7 +4,7 @@
 
 ## Family `internlm/internlm2`
 
-- Representative repo: https://huggingface.co/internlm/internlm2-chat-7b (57,188 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm2-chat-7b (57,478 downloads)
 - Other repos: internlm/internlm2-chat-1_8b
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -13,11 +13,40 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint`
+## Family `nvidia/nemotron-h`
 
-- Representative repo: https://huggingface.co/Manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint (62,359 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K (61,751 downloads)
+- Other repos: nvidia/Nemotron-H-4B-Instruct-128K
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Use of this model is governed by the [NVIDIA Internal Scientific Research and Development Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/).
+
+**Model Developer:** NVIDIA
+
+**Model Dates:**
+
+October 2024 - March 2025
+
+**Data Freshness:**
+
+September 2024
+
+The pretraining data has a cutoff date of September 2024.
+```
+
+## Family `pritamdeka/s-pubmedbert-ms-marco`
+
+- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (62,634 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: cc-by-nc-2.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -26,7 +55,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `instantx/flux.1-dev-ip-adapter`
 
-- Representative repo: https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter (62,001 downloads)
+- Representative repo: https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter (61,995 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -43,7 +72,7 @@ The model is released under [flux-1-dev-non-commercial-license](https://huggingf
 
 ## Family `gazingstars123/anima`
 
-- Representative repo: https://huggingface.co/Gazingstars123/Anima-2.9B (61,814 downloads)
+- Representative repo: https://huggingface.co/Gazingstars123/Anima-2.9B (61,916 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -116,20 +145,9 @@ IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 Model weights are released under the [CircleStone Labs Non-Commercial License](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md), falling under **derivative model** category.
 ```
 
-## Family `john6666/wai-nsfw-illustrious-v80-sdxl`
-
-- Representative repo: https://huggingface.co/John6666/wai-nsfw-illustrious-v80-sdxl (61,721 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `stabilityai/stable-video-diffusion-img2vid`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid (59,135 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid (61,085 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -200,9 +218,31 @@ g.  Governing Law.  This Agreement will be governed by and constructed in accord
 “Trade Control Laws” means any applicable U.S. and non-U.S. export control and trade sanctions laws and regulations.
 ```
 
+## Family `baichuan-inc/baichuan2`
+
+- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (59,944 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `baai/bge-multilingual-gemma2`
+
+- Representative repo: https://huggingface.co/BAAI/bge-multilingual-gemma2 (59,426 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `cagliostrolab/animagine-xl-3.0`
 
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (57,888 downloads)
+- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (58,858 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -226,20 +266,9 @@ To ensure full compatibility with the upstream SDXL ecosystem and standard usage
 Please refer to the [full license agreement](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for complete details.
 ```
 
-## Family `baichuan-inc/baichuan2`
-
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (57,627 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `tencent/hunyuanvideo`
 
-- Representative repo: https://huggingface.co/tencent/HunyuanVideo (57,514 downloads)
+- Representative repo: https://huggingface.co/tencent/HunyuanVideo (57,347 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -566,22 +595,5 @@ We may also use other third-party components:
 Copyright (c) llava-llama3 original author and authors
 
 URL: https://huggingface.co/xtuner/llava-llama-3-8b-v1_1-transformers#model
-```
-
-## Family `bigcode/tiny-starcoder-py`
-
-- Representative repo: https://huggingface.co/bigcode/tiny_starcoder_py (57,251 downloads)
-- Other repos: none
-- HF license tags in family: bigcode-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
 ```
 

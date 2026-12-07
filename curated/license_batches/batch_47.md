@@ -2,26 +2,20 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/segformer-b0-finetuned-cityscapes-1024-1024`
+## Family `dphn/dolphin-2.9.1-llama-3`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024 (19,477 downloads)
-- Other repos: none
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-llama-3-8b (9,720 downloads)
+- Other repos: dphn/dolphin-2.9.1-llama-3-70b
+- HF license tags in family: llama3, other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `nvidia/llama-nemotron-rerank`
 
-- Representative repo: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2 (19,393 downloads)
+- Representative repo: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2 (19,273 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -87,31 +81,9 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
 USE THEREOF OR OTHER DEALINGS THEREIN.
 ```
 
-## Family `black-forest-labs/flux.2-dev-nvfp4`
-
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (19,379 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lightblue/suzume-llama-3`
-
-- Representative repo: https://huggingface.co/lightblue/suzume-llama-3-8B-multilingual (10,024 downloads)
-- Other repos: lightblue/suzume-llama-3-8B-multilingual-orpo-borda-half
-- HF license tags in family: cc-by-nc-4.0, other
-- Current atlas tier (pre-audit): D, E
-- Card license_link: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/raw/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `silveroxides/flux.2-dev`
 
-- Representative repo: https://huggingface.co/silveroxides/FLUX.2-dev-fp8_scaled (19,257 downloads)
+- Representative repo: https://huggingface.co/silveroxides/FLUX.2-dev-fp8_scaled (19,236 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -181,20 +153,9 @@ IN NO EVENT SHALL BLACK FOREST LABS INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTH
 
 ```
 
-## Family `dphn/dolphin-2.9.1-llama-3`
-
-- Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-llama-3-8b (9,658 downloads)
-- Other repos: dphn/dolphin-2.9.1-llama-3-70b
-- HF license tags in family: llama3, other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `lovis93/testllm`
 
-- Representative repo: https://huggingface.co/lovis93/testllm (18,983 downloads)
+- Representative repo: https://huggingface.co/lovis93/testllm (19,066 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -298,7 +259,7 @@ This model falls under the [`FLUX.1 [dev]` Non-Commercial License](https://huggi
 
 ## Family `abacusai/smaug`
 
-- Representative repo: https://huggingface.co/abacusai/Smaug-72B-v0.1 (9,422 downloads)
+- Representative repo: https://huggingface.co/abacusai/Smaug-72B-v0.1 (9,455 downloads)
 - Other repos: abacusai/Smaug-34B-v0.1
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, E
@@ -309,7 +270,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `seallms/seallm`
 
-- Representative repo: https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5 (9,438 downloads)
+- Representative repo: https://huggingface.co/SeaLLMs/SeaLLM-7B-v2.5 (9,493 downloads)
 - Other repos: SeaLLMs/SeaLLM-7B-v2
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -318,13 +279,46 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/diar-streaming-sortformer-4spk-v2.1`
+## Family `guoyww/animatediff-motion-adapter-v1-5-3`
 
-- Representative repo: https://huggingface.co/nvidia/diar_streaming_sortformer_4spk-v2.1 (18,634 downloads)
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-3 (18,751 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mlabonne/chimerallama-3`
+
+- Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v3 (9,304 downloads)
+- Other repos: mlabonne/ChimeraLlama-3-8B-v2
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `migtissera/tess-2.0-llama-3`
+
+- Representative repo: https://huggingface.co/migtissera/Tess-2.0-Llama-3-8B (18,540 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-coco-instance`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (18,483 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

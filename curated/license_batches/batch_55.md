@@ -2,42 +2,31 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `microsoft/trocr-small-stage1`
+## Family `sdadas/stella-pl-retrieval`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (11,920 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/contriever-msmarco`
-
-- Representative repo: https://huggingface.co/facebook/contriever-msmarco (11,702 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/shieldgemma-2`
-
-- Representative repo: https://huggingface.co/google/shieldgemma-2-4b-it (11,589 downloads)
+- Representative repo: https://huggingface.co/sdadas/stella-pl-retrieval-8k (11,681 downloads)
 - Other repos: none
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: yes
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `john6666/autismmix-sdxl-autismmix-pony-sdxl`
+
+- Representative repo: https://huggingface.co/John6666/autismmix-sdxl-autismmix-pony-sdxl (11,556 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tiny-random/qwen3-next-moe`
 
-- Representative repo: https://huggingface.co/tiny-random/qwen3-next-moe (11,383 downloads)
+- Representative repo: https://huggingface.co/tiny-random/qwen3-next-moe (11,444 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -46,11 +35,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lykon/absolutereality`
+## Family `naufalihsan/indonesian-sbert-large`
 
-- Representative repo: https://huggingface.co/Lykon/AbsoluteReality (11,364 downloads)
+- Representative repo: https://huggingface.co/naufalihsan/indonesian-sbert-large (11,391 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -59,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `woovee/minimax-h3-image-lowvram`
 
-- Representative repo: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM (11,250 downloads)
+- Representative repo: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM (11,343 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -178,42 +167,9 @@ Read the included **MiniMax-H3-Image Community License Agreement**, which differ
 The original model, architecture and license belong to MiniMax; Comfy-Org produced these repackaged quantized files. See `LICENSE` and `NOTICE`.
 ```
 
-## Family `john6666/autismmix-sdxl-autismmix-pony-sdxl`
-
-- Representative repo: https://huggingface.co/John6666/autismmix-sdxl-autismmix-pony-sdxl (11,161 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `naufalihsan/indonesian-sbert-large`
-
-- Representative repo: https://huggingface.co/naufalihsan/indonesian-sbert-large (11,159 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cyberdelia/cyberillustrious`
-
-- Representative repo: https://huggingface.co/cyberdelia/CyberIllustrious (11,122 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `tokyotech-llm/llama-3.1-swallow`
 
-- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.5 (6,762 downloads)
+- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.5 (6,836 downloads)
 - Other repos: tokyotech-llm/Llama-3.1-Swallow-8B-Instruct-v0.3
 - HF license tags in family: llama3.1, llama3.3
 - Current atlas tier (pre-audit): E
@@ -432,4 +388,48 @@ Please report any violation of this Policy, software “bug,” or other problem
 ```text
 [META LLAMA 3.1 COMMUNITY LICENSE](https://www.llama.com/llama3_1/license/) and [Gemma Terms of Use](https://ai.google.dev/gemma/terms)
 ```
+
+## Family `lykon/absolutereality`
+
+- Representative repo: https://huggingface.co/Lykon/AbsoluteReality (11,314 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/t5gemma-b-b-ul2`
+
+- Representative repo: https://huggingface.co/google/t5gemma-b-b-ul2 (11,250 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cyberdelia/cyberillustrious`
+
+- Representative repo: https://huggingface.co/cyberdelia/CyberIllustrious (11,217 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `vagosolutions/llama-3-sauerkrautlm`
+
+- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct (11,122 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
