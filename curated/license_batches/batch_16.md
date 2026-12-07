@@ -1,10 +1,10 @@
-# License batch 16 (2026-12-06)
+# License batch 16 (2026-12-07)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `deepseek-ai/deepseek-v3`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (904,153 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3 (906,611 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -137,7 +137,7 @@ You agree not to use the Model or Derivatives of the Model:
 
 ## Family `sshleifer/tiny-gpt2`
 
-- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (890,088 downloads)
+- Representative repo: https://huggingface.co/sshleifer/tiny-gpt2 (882,910 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -148,7 +148,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `black-forest-labs/flux-3-image-klein-comfy`
 
-- Representative repo: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy (845,117 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy (848,983 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -256,7 +256,7 @@ The Qwen3-VL-4B-Instruct text encoder is under [Apache-2.0](https://huggingface.
 
 ## Family `sentence-transformers/multi-qa-minilm-l6-cos-v1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (762,285 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-MiniLM-L6-cos-v1 (758,277 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -267,7 +267,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/glm-5.3`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.3 (637,152 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-5.3 (634,292 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -312,7 +312,7 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 ## Family `rundiffusion/juggernaut-xl-v9`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (599,568 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v9 (601,144 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -321,9 +321,31 @@ For any questions regarding this license, please contact glmlicense@z.ai.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `lightricks/ltx-2`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-2 (576,736 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/msmarco-bert`
+
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (520,826 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/nvidia-nemotron-3-ultra`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 (524,560 downloads)
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 (506,308 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -399,52 +421,14 @@ NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16 is a frontier-scale general purpose reaso
 Hugging Face - 06/04/2026 via [Hugging Face](https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16)
 ```
 
-## Family `sentence-transformers/msmarco-bert`
+## Family `comfyicu/ltx-2.5`
 
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (522,926 downloads)
+- Representative repo: https://huggingface.co/comfyicu/LTX-2.5 (497,633 downloads)
 - Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nanonets/nanonets-ocr2`
-
-- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (505,063 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/cosmos-reason2`
-
-- Representative repo: https://huggingface.co/nvidia/Cosmos-Reason2-2B (410,636 downloads)
-- Other repos: nvidia/Cosmos-Reason2-32B, nvidia/Cosmos-Reason2-8B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
-- Gated: yes
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE.md
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is released under the  [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license). Additional Information: [Apache License 2.0](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md).
-
-For a custom license, please contact [cosmos-license@nvidia.com](mailto:cosmos-license@nvidia.com).
-
-Under the NVIDIA Open Model License, NVIDIA confirms:
-
-* Models are commercially usable.
-* You are free to create and distribute Derivative Models.
-* NVIDIA does not claim ownership to any outputs generated using the Models or Derivative Models.
-
-**Important Note**: If You bypass, disable, reduce the efficacy of, or circumvent any technical limitation, safety guardrail or associated safety guardrail hyperparameter, encryption, security, digital rights management, or authentication mechanism (collectively “Guardrail”) contained in the Model without a substantially similar Guardrail appropriate for your use case, your rights under this Agreement [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license) will automatically terminate.
-```
 

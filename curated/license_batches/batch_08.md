@@ -1,10 +1,54 @@
-# License batch 08 (2026-12-06)
+# License batch 08 (2026-12-07)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `timm/efficientnetv2-rw-s.ra2-in1k`
+
+- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (2,669,722 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/gemma-4-e2b`
+
+- Representative repo: https://huggingface.co/google/gemma-4-E2B-it (2,567,929 downloads)
+- Other repos: google/gemma-4-E2B, google/gemma-4-E2B-it-qat-q4_0-unquantized, google/gemma-4-E2B-it-assistant, google/gemma-4-E2B-it-qat-q4_0-unquantized-assistant
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/flux-2-klein`
+
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (1,783,946 downloads)
+- Other repos: Comfy-Org/Flux-2-Klein-9B
+- HF license tags in family: apache-2.0, other
+- Current atlas tier (pre-audit): A, D
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper-medium`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,547,799 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `ista-daslab/deepseek-v4.1-flash-1017-gsq-rco`
 
-- Representative repo: https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF (2,581,021 downloads)
+- Representative repo: https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF (2,496,593 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -23,31 +67,9 @@ These quantized weights inherit the license of the base model (**DeepSeek-V4.1-F
 </div>
 ```
 
-## Family `comfy-org/flux-2-klein`
-
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-2-Klein-4B (1,777,281 downloads)
-- Other repos: Comfy-Org/Flux-2-Klein-9B
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, D
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `systran/faster-whisper-medium`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,528,427 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `zai-org/glm-ocr`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,503,450 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,480,971 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -66,7 +88,7 @@ The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/Pad
 
 ## Family `ornith-ai/ornith-1.0`
 
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,172,955 downloads)
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,173,730 downloads)
 - Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -75,9 +97,20 @@ The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/Pad
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `eleutherai/pythia`
+
+- Representative repo: https://huggingface.co/EleutherAI/pythia-160m (1,024,839 downloads)
+- Other repos: EleutherAI/pythia-70m-deduped, EleutherAI/pythia-14m, EleutherAI/pythia-410m, EleutherAI/pythia-1.4b, EleutherAI/pythia-160m-deduped, EleutherAI/pythia-1b, EleutherAI/pythia-2.8b, EleutherAI/pythia-410m-deduped, EleutherAI/pythia-6.9b, EleutherAI/pythia-1.4b-deduped, EleutherAI/pythia-1b-deduped
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `audeering/wav2vec2-large-robust-24-ft-age-gender`
 
-- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,435,975 downloads)
+- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,459,419 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-sa-4.0
 - Current atlas tier (pre-audit): D
@@ -531,44 +564,11 @@ Creative Commons may be contacted at creativecommons.org.
 
 ## Family `mahmoudashraf/mms`
 
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,401,147 downloads)
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,348,635 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
 - Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `timm/efficientnetv2-rw-s.ra2-in1k`
-
-- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (2,313,653 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `intfloat/e5-small-v2`
-
-- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,299,857 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alibaba-nlp/gte-large-en-v1.5`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (2,254,387 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
