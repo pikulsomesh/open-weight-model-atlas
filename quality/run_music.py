@@ -11,6 +11,7 @@ taxonomy's FAD needs a reference audio set the atlas cannot redistribute, so it 
 from __future__ import annotations
 
 import argparse
+import os
 import json
 import time
 from pathlib import Path
@@ -109,25 +110,45 @@ def main() -> int:
     from transformers import ClapModel, ClapProcessor
 
     gc.collect()
-    cm, cp = ClapModel.from_pretrained(CLAP).eval(), ClapProcessor.from_pretrained(CLAP)
+    ids = [it["id"] for it in items if it["id"] in clips]
+    prompts = {it["id"]: it["prompt"] for it in items}
+    w48s = {}
+    for i in ids:
+        w, sr = clips[i]
+        w = np.asarray(w, dtype="float32").reshape(-1)
+        w48s[i] = librosa.resample(w, orig_sr=sr, target_sr=48000)
+        print("clip", i, json.dumps({"sr": sr, "len_s": round(len(w) / sr, 2), "rms": round(float(np.sqrt(np.mean(w ** 2))), 4),
+                                    "peak": round(float(np.abs(w).max()), 4), "nan": bool(np.isnan(w).any())}), flush=True)
 
     def unit(x):  # get_*_features returns a tensor (transformers 4) or an output object (5)
         x = x if torch.is_tensor(x) else getattr(x, "pooler_output", None)
-        return torch.nn.functional.normalize(x, dim=-1)
+        return torch.nn.functional.normalize(x.float(), dim=-1)
 
-    ids = [it["id"] for it in items if it["id"] in clips]
-    with torch.inference_mode():
-        tok = cp.tokenizer([it["prompt"] for it in items if it["id"] in clips], padding=True,
-                           return_tensors="pt")
-        t_emb = unit(cm.get_text_features(**tok))
-        a_emb = []
-        for i in ids:
-            w, sr = clips[i]
-            w48 = librosa.resample(np.asarray(w, dtype="float32"), orig_sr=sr, target_sr=48000)
-            fe = cp.feature_extractor([w48], sampling_rate=48000, return_tensors="pt")
-            a_emb.append(unit(cm.get_audio_features(**fe)))
-        a_emb = torch.cat(a_emb) if a_emb else torch.zeros(0, t_emb.shape[-1])
-    sim = (a_emb @ t_emb.T).numpy() if ids else np.zeros((0, 0))
+    def clap_sim(clap_id):
+        cm, cp = ClapModel.from_pretrained(clap_id).eval(), ClapProcessor.from_pretrained(clap_id)
+        with torch.inference_mode():
+            tok = cp.tokenizer([prompts[i] for i in ids], padding=True, return_tensors="pt")
+            t_emb = unit(cm.get_text_features(**tok))
+            a_emb = torch.cat([unit(cm.get_audio_features(**cp.feature_extractor(
+                [w48s[i]], sampling_rate=48000, return_tensors="pt"))) for i in ids])
+        aa = (a_emb @ a_emb.T).numpy()
+        tt = (t_emb @ t_emb.T).numpy()
+        n = len(ids)
+        off = lambda m: float((m.sum() - np.trace(m)) / max(n * n - n, 1))  # noqa: E731
+        print("CLAP embeds", clap_id, json.dumps({"audio_audio_offdiag": round(off(aa), 4),
+                                                   "text_text_offdiag": round(off(tt), 4)}), flush=True)
+        return (a_emb @ t_emb.T).numpy()
+
+    if a.limit and os.environ.get("CLAP_ALT"):  # smoke-only diagnostic with a second scorer
+        for alt in os.environ["CLAP_ALT"].split(","):
+            try:
+                m2 = clap_sim(alt)
+                print("CLAP alt", alt, json.dumps({"diag": round(float(np.mean(np.diag(m2))), 4),
+                                                   "offdiag": round(float((m2.sum() - np.trace(m2)) / max(m2.size - len(m2), 1)), 4),
+                                                   "r_at_1": round(float(np.mean(m2.argmax(1) == np.arange(len(m2)))), 4)}), flush=True)
+            except Exception as e:  # noqa: BLE001
+                print("CLAP alt failed", alt, e, flush=True)
+    sim = clap_sim(CLAP) if ids else np.zeros((0, 0))
     cos = {i: float(sim[k, k]) for k, i in enumerate(ids)}
     # Sanity check: a working scorer ranks the matching caption above the other captions.
     # Random weights give diagonal ~ off-diagonal and R@1 ~ 1/n.
@@ -137,7 +158,7 @@ def main() -> int:
     r1 = float(np.mean(sim.argmax(axis=1) == np.arange(n_ok))) if n_ok else 0.0
     check = {"diag_mean": round(diag, 4), "offdiag_mean": round(off, 4), "r_at_1": round(r1, 4), "n": n_ok}
     print("CLAP check", json.dumps(check), flush=True)
-    if n_ok > 1 and diag <= off:
+    if n_ok > 1 and (diag - off < 0.01 or r1 <= 1.0 / n_ok):
         res.error("clap_check", RuntimeError(f"matching captions score no higher than others: {check}"))
         return 1
     scores, per = [], []
