@@ -221,7 +221,7 @@ music:
 # Instruction-based image editing (imagegen.editing): DINO similarity to the MagicBrush target.
 edit:
   - {id: instruct-pix2pix, model_id: timbrooks/instruct-pix2pix, handler: ip2p, record_id: ''}
-  - {id: flux-2-klein-4b, model_id: black-forest-labs/FLUX.2-klein-4B, handler: diffusers, record_id: '', opts: {"steps": 4, "guidance": 1.0, "dtype": "bf16"}}
+  - {id: flux-2-klein-4b, model_id: black-forest-labs/FLUX.2-klein-4B, handler: diffusers, record_id: '', opts: {"steps": 4, "guidance": 1.0, "dtype": "bf16", "encode_first": true}}
 
 seg:
   - {id: segformer-b0-finetuned-ade-512-512, model_id: nvidia/segformer-b0-finetuned-ade-512-512, handler: semantic, record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::f32', int8_record_id: 'nvidia/segformer-b0-finetuned-ade-512-512::torch-int8-dynamic'}

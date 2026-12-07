@@ -22,7 +22,7 @@ DINO = "facebook/dino-vits16"
 CANON = "magicbrush_dev_turn1;n={n};seed={seed};512px;dino_vits16_to_target"
 
 
-def editor(handler: str, model_id: str, opts: dict):
+def editor(handler: str, model_id: str, opts: dict, prompts: list[str] | None = None):
     torch = torch_setup()
     dtype = torch.bfloat16 if opts.get("dtype") == "bf16" else torch.float32
     if handler == "ip2p":
@@ -44,12 +44,26 @@ def editor(handler: str, model_id: str, opts: dict):
 
         pipe = DiffusionPipeline.from_pretrained(model_id, torch_dtype=dtype)
         pipe.set_progress_bar_config(disable=True)
+        embeds = {}
+        if opts.get("encode_first") and prompts:
+            # Text encoder and transformer together exceed 16 GB in bf16 (FLUX.2 klein: Qwen3-4B +
+            # 4B transformer) and the runner swaps (3.4 h for one edit in run 47756859666). Encode
+            # every instruction first, then drop the text encoder before denoising.
+            import gc
+
+            with torch.inference_mode():
+                for p in dict.fromkeys(prompts):
+                    embeds[p] = pipe.encode_prompt(prompt=p)[0]
+            pipe.text_encoder = None
+            gc.collect()
 
         def run(src, instr, seed):
             g = torch.Generator("cpu").manual_seed(seed)
+            kw = {"prompt_embeds": embeds[instr]} if instr in embeds else {"prompt": instr}
             with torch.inference_mode():
-                return pipe(prompt=instr, image=src, num_inference_steps=opts.get("steps", 4),
-                            guidance_scale=opts.get("guidance", 1.0), height=512, width=512, generator=g).images[0]
+                return pipe(image=src, num_inference_steps=opts.get("steps", 4),
+                            guidance_scale=opts.get("guidance", 1.0), height=512, width=512, generator=g,
+                            **kw).images[0]
         return run
     raise ValueError(f"unknown handler {handler}")
 
@@ -82,7 +96,7 @@ def main() -> int:
     outs, t0 = {}, time.time()
     copy_baseline = a.handler == "copy_source"
     try:
-        fn = None if copy_baseline else editor(a.handler, a.model_id, opts)
+        fn = None if copy_baseline else editor(a.handler, a.model_id, opts, [it["instruction"] for it in items])
         for k, it in enumerate(items):
             src = load(it["source"])
             try:
