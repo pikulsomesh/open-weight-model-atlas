@@ -22,8 +22,8 @@ prefetch_one() {
 case "$TASK" in
   tts) EXTRA_REPOS="openai/whisper-large-v3-turbo ${PREFETCH:-}" ;;
   clone) EXTRA_REPOS="openai/whisper-large-v3-turbo microsoft/wavlm-base-plus-sv ${PREFETCH:-}" ;;
-  music) export CLAP_ALT="${CLAP_ALT:-laion/clap-htsat-unfused,laion/larger_clap_general}" ;;&
-  music) EXTRA_REPOS="laion/larger_clap_music ${CLAP_ALT//,/ } ${PREFETCH:-}" ;;
+  music) export CLAP_ALT="${CLAP_ALT:-}"   # e.g. laion/larger_clap_general: smoke-only scorer comparison ;;&
+  music) EXTRA_REPOS="laion/clap-htsat-unfused ${CLAP_ALT//,/ } ${PREFETCH:-}" ;;
   edit)  EXTRA_REPOS="facebook/dino-vits16 ${PREFETCH:-}" ;;
   t2i) EXTRA_REPOS="openai/clip-vit-large-patch14 ${PREFETCH:-}" ;;
   *)   EXTRA_REPOS="${PREFETCH:-}" ;;

@@ -4,7 +4,7 @@ Generation: one 10 s clip per caption with a fixed per-caption seed, CPU fp32.
   musicgen      transformers MusicgenForConditionalGeneration, sampling (top-k 250, the model-card
                 default), guidance 3.0, 50 audio tokens per second.
   stable_audio  diffusers StableAudioPipeline, the model card's steps / guidance (models.yaml opts).
-Score: CLAP score = 100 * max(cos(audio, text), 0) with laion/larger_clap_music (48 kHz input),
+Score: CLAP score = 100 * max(cos(audio, text), 0) with laion/clap-htsat-unfused (48 kHz input),
 mean over captions. It measures how well the clip matches the caption, not audio quality; the
 taxonomy's FAD needs a reference audio set the atlas cannot redistribute, so it stays PUBLISHED-only.
 """
@@ -18,8 +18,8 @@ from pathlib import Path
 
 from quality.common import Result, env_versions, load_manifest, mean_ci, torch_setup
 
-CLAP = "laion/larger_clap_music"
-CANON = "musiccaps_eval_captions;n={n};seed={seed};{seconds}s;clap_larger_music"
+CLAP = "laion/clap-htsat-unfused"
+CANON = "musiccaps_eval_captions;n={n};seed={seed};{seconds}s;clap_htsat_unfused"
 
 
 def generator(handler: str, model_id: str, opts: dict, seconds: float):

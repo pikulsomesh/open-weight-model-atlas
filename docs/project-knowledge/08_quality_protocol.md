@@ -87,9 +87,9 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 
 - **Prompts:** 32 MusicCaps captions (CC BY-SA 4.0, AudioSet eval split, 8-60 words, seed 0), one 10 s clip each with a fixed seed.
 - **Generation:** MusicGen via `transformers` (sampling, top-k 250, guidance 3.0); Stable Audio Open via `diffusers` with the model card's steps and guidance (recorded in settings). CPU fp32.
-- **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/larger_clap_music` at 48 kHz, mean over captions; a failed clip scores 0.
-- **Sanity check:** each job logs the caption-retrieval check (mean matching cosine, mean non-matching cosine, R@1 over the 32 clips) in `extra.clap_check`. A row whose matching mean does not exceed the non-matching mean is withheld. The first full run (47730903715, transformers 5) gave cosines near 0 and was discarded; scoring now pins transformers 4.57+ below 5.
-- **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_larger_music`
+- **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/clap-htsat-unfused` at 48 kHz, mean over captions; a failed clip scores 0.
+- **Sanity check:** each job logs a caption-retrieval check over its clips (mean matching cosine, mean non-matching cosine, R@1) in `extra.clap_check`; a row is withheld unless matching beats non-matching by at least 0.01 and R@1 beats chance. The first scorer, `laion/larger_clap_music`, failed this check under both transformers 4.57 and 5 (runs 47730903715 and 47776979114): its audio embeddings collapse (mean audio-audio cosine 0.99, text-text 0.9998), so every caption scored about 0.006. A 4-clip diagnostic (run 47805733577) gave R@1 1.0 for `laion/clap-htsat-unfused` (matching 0.45 vs 0.13) and 0.75 for `laion/larger_clap_general`, so the score uses `clap-htsat-unfused`. Those runs were discarded.
+- **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_htsat_unfused`
 - **Caveat:** CLAP measures caption match, not audio quality. FAD needs a reference audio set (MusicCaps audio lives on YouTube), so FAD stays a PUBLISHED-only metric.
 
 ### 3.8 Image editing: `magicbrush_dino` (higher is better)

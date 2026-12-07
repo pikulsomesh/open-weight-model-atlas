@@ -425,7 +425,7 @@ areas:
         hf_pipeline_tags: [text-to-audio]
         primary_metrics:
           - {id: fad, name: Frechet Audio Distance on a fixed set, kind: distance, higher_is_better: false, weight: 0.5}
-          - {id: clap_musiccaps, name: "CLAP score (laion larger_clap_music) on 32 MusicCaps captions, 10 s clips (MEASURED)", kind: composite, higher_is_better: true, weight: 0.5}
+          - {id: clap_musiccaps, name: "CLAP score (laion clap-htsat-unfused) on 32 MusicCaps captions, 10 s clips (MEASURED)", kind: composite, higher_is_better: true, weight: 0.5}
         sources: []
         benchmark_gap: true
         notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.
