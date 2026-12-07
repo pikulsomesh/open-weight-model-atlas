@@ -308,12 +308,13 @@ openvlm	mPLUG-Owl2
 openvlm	valley2_dpo
 vbench	AccVideo
 vbench	Animate-Anything
-vbench	AnimateDiff-V1
-vbench	AnimateDiff-V2
 vbench	CausVid
 vbench	CausVid(2025-01-02 5s)
 vbench	CogVideo
 vbench	CogVideoSFT
+vbench	CogVideoX-2B (SAT prompt-optimized)
+vbench	CogVideoX-5B (SAT prompt-optimized)
+vbench	CogVideoX1.5-5B (5s SAT prompt-optimized)
 vbench	ConsistI2V
 vbench	DreamX-World-1.0
 vbench	DynamiCrafter-1024
@@ -328,7 +329,6 @@ vbench	Gen-4-I2V
 vbench	HiDream-O1-Video
 vbench	HiGen
 vbench	Hunyuan Video (2025-05-22)
-vbench	I2VGen-XL
 vbench	I2VGen-XL(trim-last-two-frames)
 vbench	IPOC
 vbench	IPOC (2025-04-14)
@@ -341,7 +341,6 @@ vbench	Kling (2024-07 high-performance mode)
 vbench	Kling 1.6
 vbench	LTX-2 (Diffusers) (w/o prompt-optimized)
 vbench	LTX-2-I2V (w/o prompt-optimized)
-vbench	LTX-Video (5s 768×512)
 vbench	LaVie
 vbench	LaVie-Interpolation
 vbench	LakeMeow
@@ -355,9 +354,7 @@ vbench	MiniMax-Video-01
 vbench	Mira
 vbench	MiracleVision V5
 vbench	Mochi-1
-vbench	ModelScope
 vbench	Open-Sora
-vbench	Open-Sora-2.0
 vbench	Open-Sora-2.0 (2025-03-18)
 vbench	OpenSora V1.1
 vbench	OpenSora V1.2 (8s)
@@ -391,4 +388,5 @@ vbench	Vidu Q1 (2025-04-17)
 vbench	Vivy-R-Vision-3B
 vbench	Wan2.1
 vbench	Wan2.1 (2025-02-24)
+vbench	Wan2.2-T2V-A14B (Qwen prompt-optimized)
 vbench	Wan2.2-TI2V-5B (Qwen prompt-optimized)

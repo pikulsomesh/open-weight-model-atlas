@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T05:28:30Z",
+ "generated_at": "2026-12-07T07:15:05Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -88414,27 +88414,6 @@
    ]
   },
   {
-   "model_id": "Lightricks/LTX-Video",
-   "sub_area": "video.i2v",
-   "params_total": 1923385472.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "1-2b",
-   "hf_downloads": 1680730,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "Lightricks/LTX-Video::f32",
-     "repo": "Lightricks/LTX-Video",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 28.42,
-     "min_mem_gb": 19.55
-    }
-   ]
-  },
-  {
    "model_id": "stabilityai/stable-video-diffusion-img2vid-xt",
    "sub_area": "video.i2v",
    "params_total": 1524623082.0,
@@ -88792,27 +88771,6 @@
    ]
   },
   {
-   "model_id": "tencent/HunyuanVideo-I2V",
-   "sub_area": "video.i2v",
-   "params_total": 653273658.0,
-   "params_evidence": "ESTIMATED",
-   "size_band": "lt1b",
-   "hf_downloads": 1748,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "tencent/HunyuanVideo-I2V::original",
-     "repo": "tencent/HunyuanVideo-I2V",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 1.307,
-     "min_mem_gb": 3.31
-    }
-   ]
-  },
-  {
    "model_id": "nvidia/Cosmos-H-Surgical-Simulator",
    "sub_area": "video.i2v",
    "params_total": 2129232822.5,
@@ -88872,6 +88830,27 @@
      "quant_method": "none",
      "disk_gb": 2.838,
      "min_mem_gb": 4.84
+    }
+   ]
+  },
+  {
+   "model_id": "ali-vilab/i2vgen-xl",
+   "sub_area": "video.i2v",
+   "params_total": 1420469224.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 1472,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "ali-vilab/i2vgen-xl::f32",
+     "repo": "ali-vilab/i2vgen-xl",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 4.979,
+     "min_mem_gb": 5.01
     }
    ]
   },
@@ -89061,6 +89040,27 @@
      "quant_method": "none",
      "disk_gb": 0.614,
      "min_mem_gb": 2.61
+    }
+   ]
+  },
+  {
+   "model_id": "Lightricks/LTX-Video",
+   "sub_area": "video.t2v",
+   "params_total": 1923385472.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 1680730,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "Lightricks/LTX-Video::f32",
+     "repo": "Lightricks/LTX-Video",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 28.42,
+     "min_mem_gb": 19.55
     }
    ]
   },
@@ -89670,27 +89670,6 @@
      "quant_method": "none",
      "disk_gb": 0.02,
      "min_mem_gb": 2.02
-    }
-   ]
-  },
-  {
-   "model_id": "ali-vilab/i2vgen-xl",
-   "sub_area": "video.t2v",
-   "params_total": 1420469224.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "1-2b",
-   "hf_downloads": 1472,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "ali-vilab/i2vgen-xl::f32",
-     "repo": "ali-vilab/i2vgen-xl",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 4.979,
-     "min_mem_gb": 5.01
     }
    ]
   },

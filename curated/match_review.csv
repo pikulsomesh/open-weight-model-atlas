@@ -5,6 +5,7 @@ epoch_benchmarks,Gemma 3 1B,google/gemma-3-1b-it,0.7,name_ambiguous,"2 candidate
 epoch_benchmarks,Llama 3.1-8B,meta-llama/Llama-3.1-8B-Instruct,0.7,name_ambiguous,"2 candidates: meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-8B-Instruct",,,
 epoch_benchmarks,Gemma 2 27B,google/gemma-2-27b-it,0.7,name_ambiguous,"2 candidates: google/gemma-2-27b, google/gemma-2-27b-it",,,
 epoch_benchmarks,Gemma 2 9B,google/gemma-2-9b-it,0.7,name_ambiguous,"4 candidates: google/gemma-2-9b, unsloth/gemma-2-9b, google/gemma-2-9b-it, unsloth/gemma-2-9b-it",,,
+epoch_benchmarks,Llama 3.1-70B,meta-llama/Llama-3.1-70B-Instruct,0.7,name_ambiguous,"2 candidates: meta-llama/Llama-3.1-70B, meta-llama/Llama-3.1-70B-Instruct",,,
 epoch_benchmarks,Llama 3-8B,unsloth/llama-3-8b-Instruct,0.7,name_ambiguous,"2 candidates: unsloth/llama-3-8b, unsloth/llama-3-8b-Instruct",,,
 epoch_benchmarks,Llama 3-70B,meta-llama/Meta-Llama-3-70B,0.57,fuzzy,"fuzzy ratio 0.82, same version/size numbers",,,
 epoch_benchmarks,DeepSeek V4.1 Flash 1017,ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF,0.56,fuzzy,"fuzzy ratio 0.81, same version/size numbers",,,
@@ -32,6 +33,7 @@ lmarena,Llama 3 70B Instruct,meta-llama/Meta-Llama-3-70B-Instruct,0.64,fuzzy,"fu
 lmarena,Qwen2-72B-Instruct,abacusai/Smaug-Qwen2-72B-Instruct,0.61,fuzzy,"fuzzy ratio 0.86, same version/size numbers",,,
 lmarena,Kimi K2 Thinking Turbo,moonshotai/Kimi-K2-Thinking,0.6,fuzzy,"fuzzy ratio 0.85, same version/size numbers",,,
 lmarena,FLUX.1 [dev] (FP8),black-forest-labs/FLUX.1-dev,0.6,name_exact,quantized build named on leaderboard,,,
+lmarena,Phi-3 Medium 4K Instruct,microsoft/Phi-3-mini-4k-instruct,0.59,fuzzy,"fuzzy ratio 0.84, same version/size numbers",,,
 lmarena,Qwen3.5-122B-A10B,z-lab/Qwen3.5-122B-A10B-DFlash,0.58,fuzzy,"fuzzy ratio 0.83, same version/size numbers",,,
 lmarena,Llama 3.1 Nemotron 70B Instruct,meta-llama/Llama-3.1-70B-Instruct,0.58,fuzzy,"fuzzy ratio 0.83, same version/size numbers",,,
 lmarena,Qwen3.5-35B-A3B,z-lab/Qwen3.5-35B-A3B-DFlash,0.56,fuzzy,"fuzzy ratio 0.81, same version/size numbers",,,
@@ -42,13 +44,13 @@ openvlm,SmolVLM-256M,HuggingFaceTB/SmolVLM-256M-Base,0.6,fuzzy,"fuzzy ratio 0.85
 openvlm,SmolVLM-500M,HuggingFaceTB/SmolVLM-500M-Base,0.6,fuzzy,"fuzzy ratio 0.85, same version/size numbers",,,
 openvlm,DeepSeek-VL2,deepseek-ai/deepseek-vl2-tiny,0.6,fuzzy,"fuzzy ratio 0.85, same version/size numbers",,,
 openvlm,InstructBLIP-7B,Salesforce/instructblip-vicuna-7b,0.57,fuzzy,"fuzzy ratio 0.82, same version/size numbers",,,
-vbench,LTX-Video (5s 768×512),,,human,,FIX,Lightricks/LTX-Video,video v1 review 2026-12-07: row links github.com/Lightricks/LTX-Video; HF release of the same 2B model
-vbench,ModelScope,,,human,,FIX,ali-vilab/text-to-video-ms-1.7b,video v1 review 2026-12-07: row links damo-vilab/modelscope-damo-text-to-video-synthesis (not in inventory); ali-vilab/text-to-video-ms-1.7b is the Diffusers release of the same weights
-vbench,AnimateDiff-V2,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5-2,video v1 review 2026-12-07: Diffusers conversion of mm_sd_v15_v2 (AnimateDiff v2 motion module)
-vbench,AnimateDiff-V1,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5,video v1 review 2026-12-07: Diffusers conversion of mm_sd_v15 (AnimateDiff v1 motion module)
-vbench,Open-Sora-2.0,,,human,,FIX,hpcai-tech/Open-Sora-v2,video v1 review 2026-12-07: row links hpcaitech.github.io/Open-Sora; HF weights hpcai-tech/Open-Sora-v2; the dated (2025-03-18) row is a later resubmission and stays unmatched
-vbench,I2VGen-XL,,,human,,FIX,ali-vilab/i2vgen-xl,video v1 review 2026-12-07: official HF release; the trim-last-two-frames row is a variant protocol and stays unmatched
 vbench,Wan2.2-T2V-A14B (Qwen prompt-optimized),,,human,,REJECT,,video v1 review 2026-12-07: prompt rewriting by an extra LLM; the w/o prompt-optimized row of the same model is used
 vbench,CogVideoX1.5-5B (5s SAT prompt-optimized),,,human,,REJECT,,video v1 review 2026-12-07: prompt-optimized SAT run; the plain CogVideoX1.5-5B row is used
+vbench,Open-Sora-2.0,,,human,,FIX,hpcai-tech/Open-Sora-v2,video v1 review 2026-12-07: row links hpcaitech.github.io/Open-Sora; HF weights hpcai-tech/Open-Sora-v2; the dated (2025-03-18) row is a later resubmission and stays unmatched
 vbench,CogVideoX-5B (SAT prompt-optimized),,,human,,REJECT,,video v1 review 2026-12-07: prompt-optimized SAT run; the CogVideoX-5B (Diffusers) row is used
 vbench,CogVideoX-2B (SAT prompt-optimized),,,human,,REJECT,,video v1 review 2026-12-07: prompt-optimized SAT run; the CogVideoX-2B (Diffusers) row is used
+vbench,AnimateDiff-V2,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5-2,video v1 review 2026-12-07: Diffusers conversion of mm_sd_v15_v2 (AnimateDiff v2 motion module)
+vbench,LTX-Video (5s 768×512),,,human,,FIX,Lightricks/LTX-Video,video v1 review 2026-12-07: row links github.com/Lightricks/LTX-Video; HF release of the same 2B model
+vbench,AnimateDiff-V1,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5,video v1 review 2026-12-07: Diffusers conversion of mm_sd_v15 (AnimateDiff v1 motion module)
+vbench,ModelScope,,,human,,FIX,ali-vilab/text-to-video-ms-1.7b,video v1 review 2026-12-07: row links damo-vilab/modelscope-damo-text-to-video-synthesis (not in inventory); ali-vilab/text-to-video-ms-1.7b is the Diffusers release of the same weights
+vbench,I2VGen-XL,,,human,,FIX,ali-vilab/i2vgen-xl,video v1 review 2026-12-07: official HF release; the trim-last-two-frames row is a variant protocol and stays unmatched

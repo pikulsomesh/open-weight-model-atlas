@@ -29,7 +29,6 @@ webbrain-one/WebBrain-LingLoop-8B-A1.3B
 togethercomputer/Tev1-0.8B-experimental
 ibm-granite/granite-3b-code-instruct-2k
 ibm-granite/granite-3.0-3b-a800m-instruct
-Lightricks/LTX-Video
 stabilityai/stable-video-diffusion-img2vid-xt
 Wan-AI/Wan2.1-VACE-1.3B
 stabilityai/stable-video-diffusion-img2vid
@@ -47,10 +46,10 @@ nvidia/Cosmos-H-Dreams
 kandinskylab/Kandinsky-6.0-Lite-distill-5s-Diffusers
 naver-ai/seoul-world-model
 stabilityai/stable-video-diffusion-img2vid-xt-1-1
-tencent/HunyuanVideo-I2V
 nvidia/Cosmos-H-Surgical-Simulator
 jdh-algo/JoyHallo-v1
 MUG-V/MUG-V-inference
+ali-vilab/i2vgen-xl
 MochunniaN1/One-to-All-1.3b_1
 weights/stable-video-diffusion-img2vid-xt-1-1
 ampixa/talkinghead
@@ -60,6 +59,7 @@ ali-vilab/VACE-Wan2.1-1.3B-Preview
 lucidml/gta
 kandinskylab/Kandinsky-6.0-Lite-5s-Diffusers
 Video-Reason/VBVR-Wan2.2-diffsynth
+Lightricks/LTX-Video
 Wan-AI/Wan2.1-T2V-1.3B-Diffusers
 Wan-AI/Wan2.1-T2V-1.3B
 ByteDance/AnimateDiff-Lightning
@@ -89,7 +89,6 @@ htdong/Wan-Alpha_ComfyUI
 guoyww/animatediff-sparsectrl-rgb
 alibaba-pai/Wan2.1-Fun-1.3B-Control
 zheyangqin/VADER_VideoCrafter_PickScore
-ali-vilab/i2vgen-xl
 Lightricks/LTX-Video-ICLoRA-pose-13b-0.9.7
 guoyww/animatediff-motion-lora-zoom-in
 Lightricks/LTX-Video-ICLoRA-depth-13b-0.9.7
