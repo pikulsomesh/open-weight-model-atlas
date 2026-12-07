@@ -112,7 +112,10 @@ def main() -> int:
             continue
         w, sr = clips[it["id"]]
         w48 = librosa.resample(np.asarray(w, dtype="float32"), orig_sr=sr, target_sr=48000)
-        inp = cp(text=[it["prompt"]], audios=[w48], sampling_rate=48000, return_tensors="pt", padding=True)
+        try:  # transformers >= 4.5x renamed the processor argument audios -> audio
+            inp = cp(text=[it["prompt"]], audio=[w48], sampling_rate=48000, return_tensors="pt", padding=True)
+        except (TypeError, ValueError):
+            inp = cp(text=[it["prompt"]], audios=[w48], sampling_rate=48000, return_tensors="pt", padding=True)
         with torch.inference_mode():
             o = cm(**inp)
         cos = torch.nn.functional.cosine_similarity(o.audio_embeds, o.text_embeds).item()
