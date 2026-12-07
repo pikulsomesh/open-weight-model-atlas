@@ -428,7 +428,7 @@ areas:
           - {id: clap_musiccaps, name: "CLAP score (laion clap-htsat-unfused) on 32 MusicCaps captions, 10 s clips (MEASURED)", kind: composite, higher_is_better: true, weight: 0.5}
         sources: []
         benchmark_gap: true
-        notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.
+        notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings. The atlas measures clap_musiccaps itself (protocol 3.7); a model's row is withheld when its clips fail the caption-retrieval check (musicgen-melody, 2026-12-07). stable-audio-open-small ships only stable-audio-tools weights (no diffusers format) and is not run.
 
       - id: audio.understanding
         name: Audio understanding

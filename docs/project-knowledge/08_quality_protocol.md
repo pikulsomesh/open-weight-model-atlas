@@ -90,13 +90,14 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/clap-htsat-unfused` at 48 kHz, mean over captions; a failed clip scores 0.
 - **Sanity check:** each job logs a caption-retrieval check over its clips (mean matching cosine, mean non-matching cosine, R@1) in `extra.clap_check`; a row is withheld unless matching beats non-matching by at least 0.01 and R@1 beats chance. The first scorer, `laion/larger_clap_music`, failed this check under both transformers 4.57 and 5 (runs 47730903715 and 47776979114): its audio embeddings collapse (mean audio-audio cosine 0.99, text-text 0.9998), so every caption scored about 0.006. A 4-clip diagnostic (run 47805733577) gave R@1 1.0 for `laion/clap-htsat-unfused` (matching 0.45 vs 0.13) and 0.75 for `laion/larger_clap_general`, so the score uses `clap-htsat-unfused`. Those runs were discarded.
 - **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_htsat_unfused`
+- **Withheld (2026-12-07):** `musicgen-melody` failed the check (matching 0.187 vs non-matching 0.199, R@1 0.03). `stable-audio-open-small` has no diffusers weights and is not run.
 - **Caveat:** CLAP measures caption match, not audio quality. FAD needs a reference audio set (MusicCaps audio lives on YouTube), so FAD stays a PUBLISHED-only metric.
 
 ### 3.8 Image editing: `magicbrush_dino` (higher is better)
 
 - **Items:** 32 first-turn edits from the MagicBrush dev split (CC BY 4.0, seed 0): source photo, instruction, human-made target.
 - **Generation:** 512 px, fixed seed per item. InstructPix2Pix: Euler-ancestral, 20 steps, guidance 7.5, image guidance 1.5. Other editors: the model card's steps and guidance, recorded in settings.
-- **Metric:** cosine similarity of DINO ViT-S/16 CLS embeddings of the edited image and the target (the MagicBrush "DINO" metric), mean over items; a failed edit scores 0. The "copy the source" baseline is an anchor: an editor that does not beat it did not make the change.
+- **Metric:** cosine similarity of DINO ViT-S/16 CLS embeddings of the edited image and the target (the MagicBrush "DINO" metric), mean over items; a failed edit scores 0. The "copy the source" baseline is reported as an anchor. MagicBrush edits are local, so the unedited source is already close to the target: in the full run (47756859666) copy-source scored 0.910, above FLUX.2 klein 4B (0.877, run 47817765330) and InstructPix2Pix (0.761). DINO-to-target therefore rewards preserving the source as much as making the edit; it ranks editors but does not show on its own that an edit was made, and the paper must say so next to any editing score.
 - **Canonical:** `magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target`
 
 ## 4. Output format
