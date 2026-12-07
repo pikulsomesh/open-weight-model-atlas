@@ -383,6 +383,22 @@ def _bytes_per_param(model_id: str, comp: str) -> float:
 
 
 def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[dict]:
+    """Staged first; if the pipeline cannot be driven from precomputed embeddings (encode_prompt
+    needs call-time state, or __call__ rejects the embeddings), retry in one stage."""
+    import gc
+
+    try:
+        return _run_video(model_id, variant, repeats, threads, staged_ok=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"video: staged run failed ({type(e).__name__}: {str(e)[:200]}); retrying in one stage", flush=True)
+        gc.collect()
+        rows = _run_video(model_id, variant, repeats, threads, staged_ok=False)
+        for r in rows:
+            r["note"] += f"; staged run failed ({type(e).__name__})"
+        return rows
+
+
+def _run_video(model_id: str, variant: str, repeats: int, threads: int, staged_ok: bool) -> list[dict]:
     """Diffusers video pipelines on CPU in two stages, so a 16 GB machine can hold models whose text
     encoder (e.g. T5-XXL / umT5-XXL) and denoiser do not fit together: (1) load only the encoders,
     encode the prompt once, free them; (2) load denoiser + VAE and time the generation from the
@@ -414,7 +430,7 @@ def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[d
     notes = [f"encoders {sum(gb.get(c, 0) for c in enc):.1f} GB on disk, denoiser+VAE {sum(gb.get(c, 0) for c in den):.1f} GB"]
 
     kw_embeds, t_enc, staged = {}, None, False
-    if enc:
+    if enc and staged_ok:
         p1 = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=enc_dt, **{c: None for c in den}))
         sig = inspect.signature(p1.encode_prompt).parameters if hasattr(p1, "encode_prompt") else {}
         if sig:
@@ -440,6 +456,8 @@ def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[d
             raise RuntimeError(f"pipeline {type(p).__name__} does not take {sorted(kw_embeds)}")
         kw_embeds = {k: v.to(den_dt) if v.is_floating_point() else v for k, v in kw_embeds.items()}
         kw = dict(kw_embeds)
+        # some pipelines default negative_prompt to "" and refuse it next to negative_prompt_embeds
+        kw |= {k: None for k in ("prompt", "negative_prompt") if k in call}
         notes.append(f"staged: encode {t_enc:.1f} s ({str(enc_dt).split('.')[-1]}), not in s/video")
     else:
         dt = torch.float32 if fp32_gb(comps) <= FP32_BUDGET_GB else torch.bfloat16
@@ -461,7 +479,8 @@ def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[d
                 setattr(p, name, int8(getattr(p, name)))
     prec = "FP32" if den_dt == torch.float32 else "BF16"
     with torch.no_grad():
-        p(**(kw | {"num_inference_steps": 1}), generator=gen())  # warm-up at 1 step (protocol: warm-up + timed repeats)
+        # warm-up at 2 steps (1 step leaves some flow-matching schedulers with an empty sigma list)
+        p(**(kw | {"num_inference_steps": 2}), generator=gen())
         t = timed(lambda: p(**kw, generator=gen()), repeats, warmup=0)
     test = f"{VIDEO_H}x{VIDEO_W}x{VIDEO_FRAMES}f_{VIDEO_STEPS}step"
     note = "; ".join(notes + [f"denoiser+VAE {prec}"])
