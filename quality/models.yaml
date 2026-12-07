@@ -214,8 +214,9 @@ music:
   - {id: musicgen-stereo-small, model_id: facebook/musicgen-stereo-small, handler: musicgen, record_id: ''}
   - {id: musicgen-melody, model_id: facebook/musicgen-melody, handler: musicgen, record_id: ''}
   - {id: musicgen-medium, model_id: facebook/musicgen-medium, handler: musicgen, record_id: ''}
-  - {id: stable-audio-open-small, model_id: stabilityai/stable-audio-open-small, handler: stable_audio, record_id: '', opts: {"steps": 8, "guidance": 1.0}}
-  - {id: stable-audio-open-1-0, model_id: stabilityai/stable-audio-open-1.0, handler: stable_audio, record_id: '', opts: {"steps": 100, "guidance": 7.0}}
+  # gated on the Hub (403 for the Actions token until the owner accepts the Stability AI terms):
+  # - {id: stable-audio-open-small, model_id: stabilityai/stable-audio-open-small, handler: stable_audio, record_id: '', opts: {"steps": 8, "guidance": 1.0}}
+  # - {id: stable-audio-open-1-0, model_id: stabilityai/stable-audio-open-1.0, handler: stable_audio, record_id: '', opts: {"steps": 100, "guidance": 7.0}}
 
 # Instruction-based image editing (imagegen.editing): DINO similarity to the MagicBrush target.
 edit:
