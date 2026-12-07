@@ -1,62 +1,62 @@
 {
- "generated_at": "2026-12-06T19:01:29Z",
- "records": 13407,
- "cells": 50840,
- "edge_models": 3573,
+ "generated_at": "2026-12-07T01:31:22Z",
+ "records": 13344,
+ "cells": 51180,
+ "edge_models": 3552,
  "reference_models": 910,
  "edge_models_by_evidence": {
-  "cataloged": 3573,
+  "cataloged": 3552,
   "quality_ESTIMATED": 119,
-  "quality_MEASURED": 154,
-  "quality_PUBLISHED": 391,
-  "retention_ESTIMATED": 435,
+  "quality_MEASURED": 155,
+  "quality_PUBLISHED": 411,
+  "retention_ESTIMATED": 429,
   "retention_MEASURED": 9,
-  "speed_ESTIMATED": 975,
-  "speed_MEASURED": 1361
+  "speed_ESTIMATED": 968,
+  "speed_MEASURED": 1352
  },
  "edge_sub_areas": 17,
  "models_by_area": {
-  "text": 1140,
-  "vision": 974,
-  "retrieval": 591,
-  "audio": 157,
-  "speech": 525,
+  "text": 1119,
+  "vision": 970,
+  "retrieval": 593,
+  "audio": 158,
+  "speech": 527,
   "multimodal": 35,
   "image_generation": 143,
-  "video": 8
+  "video": 7
  },
  "reference_models_by_area": {
-  "vision": 190,
+  "vision": 191,
   "image_generation": 121,
-  "speech": 54,
+  "speech": 52,
   "audio": 64,
-  "text": 305,
+  "text": 306,
   "multimodal": 85,
   "video": 75,
   "retrieval": 16
  },
  "license_tiers": {
-  "A": 2369,
-  "D": 238,
-  "E": 815,
-  "B": 102,
-  "C": 49
+  "A": 2365,
+  "D": 235,
+  "E": 805,
+  "B": 101,
+  "C": 46
  },
  "size_bands": {
   "4-10b": 641,
-  "1-2b": 400,
-  "lt1b": 2007,
-  "2-4b": 525
+  "1-2b": 394,
+  "lt1b": 2002,
+  "2-4b": 515
  },
- "params_estimated": 589,
+ "params_estimated": 591,
  "quant_methods": {
-  "none": 3567,
-  "gguf": 6630,
-  "torch_dynamic": 1614,
+  "none": 3546,
+  "gguf": 6593,
+  "torch_dynamic": 1610,
   "ternary": 7,
-  "awq": 72,
-  "mlx": 483,
-  "gptq": 121,
+  "awq": 71,
+  "mlx": 484,
+  "gptq": 120,
   "binary": 1,
   "fp8": 2
  },
@@ -66,97 +66,105 @@
    "scored": 0
   },
   "audio.understanding": {
-   "models": 103,
-   "scored": 0
+   "models": 106,
+   "scored": 3
   },
   "imagegen.editing": {
-   "models": 28,
+   "models": 27,
    "scored": 0
   },
   "imagegen.t2i": {
-   "models": 115,
+   "models": 116,
    "scored": 12
   },
   "multimodal.generalist": {
    "models": 35,
-   "scored": 0
+   "scored": 1
   },
   "retrieval.embeddings": {
-   "models": 497,
-   "scored": 93
+   "models": 499,
+   "scored": 94
   },
   "retrieval.reranking": {
-   "models": 94,
-   "scored": 25
+   "models": 96,
+   "scored": 26
   },
   "speech.asr": {
-   "models": 292,
+   "models": 293,
    "scored": 56
   },
   "speech.s2s": {
-   "models": 45,
-   "scored": 0
+   "models": 49,
+   "scored": 4
   },
   "speech.tts": {
-   "models": 188,
+   "models": 189,
    "scored": 24
   },
   "text.chat": {
-   "models": 1117,
-   "scored": 138
+   "models": 1100,
+   "scored": 139
+  },
+  "text.coding": {
+   "models": 24,
+   "scored": 24
+  },
+  "text.long_context": {
+   "models": 8,
+   "scored": 8
   },
   "text.reasoning": {
    "models": 4,
    "scored": 4
   },
   "text.summarization": {
-   "models": 716,
-   "scored": 138
+   "models": 702,
+   "scored": 136
   },
   "video.understanding": {
    "models": 8,
-   "scored": 0
+   "scored": 1
   },
   "vision.classification_detection": {
-   "models": 377,
+   "models": 375,
    "scored": 101
   },
   "vision.ocr_document": {
-   "models": 464,
-   "scored": 56
+   "models": 470,
+   "scored": 64
   },
   "vision.reasoning": {
-   "models": 407,
-   "scored": 54
+   "models": 415,
+   "scored": 64
   },
   "vision.segmentation": {
    "models": 133,
    "scored": 37
   },
   "vision.vqa": {
-   "models": 407,
-   "scored": 54
+   "models": 415,
+   "scored": 64
   }
  },
  "targets": {
   "edge_models": [
-   3573,
+   3552,
    2500
   ],
   "text_models": [
-   1140,
+   1119,
    1200
   ],
   "retrieval_models": [
-   591,
+   593,
    300
   ],
   "speech_models": [
-   525,
+   527,
    300
   ],
   "vision_models": [
-   974,
+   970,
    500
   ],
   "image_generation_models": [
@@ -164,11 +172,11 @@
    100
   ],
   "video_models": [
-   8,
+   7,
    30
   ],
   "audio_models": [
-   157,
+   158,
    100
   ],
   "multimodal_models": [

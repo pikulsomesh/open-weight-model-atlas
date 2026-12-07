@@ -1,10 +1,21 @@
-# License batch 55 (2026-12-06)
+# License batch 55 (2026-12-07)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `botp/stable-diffusion-v1-5`
+
+- Representative repo: https://huggingface.co/botp/stable-diffusion-v1-5 (10,052 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `gradientai/llama-3`
 
-- Representative repo: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k (10,018 downloads)
+- Representative repo: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k (10,026 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -134,20 +145,31 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `google/translategemma`
+## Family `nvidia/mistral-nemo-minitron`
 
-- Representative repo: https://huggingface.co/google/translategemma-4b-it (9,837 downloads)
+- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (9,892 downloads)
 - Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
+- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+- Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
+
+```text
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
+```
 
 ## Family `lykon/dreamshaper-8-inpainting`
 
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,767 downloads)
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,830 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -156,37 +178,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `tiiuae/falcon-h1-tiny`
+## Family `google/translategemma`
 
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (8,401 downloads)
-- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xlabs-ai/flux-ip-adapter`
-
-- Representative repo: https://huggingface.co/XLabs-AI/flux-ip-adapter (9,718 downloads)
+- Representative repo: https://huggingface.co/google/translategemma-4b-it (9,811 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.
-- Gated: no
+- Card license_link: none
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Our weights fall under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License<br/>
-```
 
 ## Family `typhoon-ai/llama-3-typhoon-v1.5`
 
-- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,693 downloads)
+- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,744 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -318,7 +323,7 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 
 ## Family `shenzhi-wang/llama3`
 
-- Representative repo: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat (9,603 downloads)
+- Representative repo: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat (9,647 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -448,9 +453,26 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `elyza/llama-3-elyza-jp`
+## Family `xlabs-ai/flux-ip-adapter`
 
-- Representative repo: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B (9,602 downloads)
+- Representative repo: https://huggingface.co/XLabs-AI/flux-ip-adapter (9,591 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Our weights fall under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License<br/>
+```
+
+## Family `tokyotech-llm/llama-3-swallow`
+
+- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1 (9,568 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -458,7 +480,7 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/LICENSE
+Source: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1/blob/main/LICENSE
 
 ```text
 META LLAMA 3 COMMUNITY LICENSE AGREEMENT
@@ -581,15 +603,14 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
 ### `Notice` (verbatim)
-Source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/Notice
+Source: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1/blob/main/Notice
 
 ```text
 Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.
-
 ```
 
 ### `USE_POLICY.md` (verbatim)
-Source: https://huggingface.co/elyza/Llama-3-ELYZA-JP-8B/blob/main/USE_POLICY.md
+Source: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1/blob/main/USE_POLICY.md
 
 ```text
 # Meta Llama 3 Acceptable Use Policy
@@ -650,23 +671,12 @@ LlamaUseReport@meta.com
 ### Model card: License section (verbatim)
 
 ```text
-[Meta Llama 3 Community License](https://llama.meta.com/llama3/license/)
+[META LLAMA 3 COMMUNITY LICENSE](https://llama.meta.com/llama3/license/)
 ```
-
-## Family `onnx-models/all-minilm-l6-v2-onnx`
-
-- Representative repo: https://huggingface.co/onnx-models/all-MiniLM-L6-v2-onnx (9,575 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `l0wgear/manga-ocr-2025-onnx`
 
-- Representative repo: https://huggingface.co/l0wgear/manga-ocr-2025-onnx (9,563 downloads)
+- Representative repo: https://huggingface.co/l0wgear/manga-ocr-2025-onnx (9,558 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

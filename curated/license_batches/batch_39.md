@@ -1,27 +1,21 @@
-# License batch 39 (2026-12-06)
+# License batch 39 (2026-12-07)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `facebook/sapiens2-seg`
+## Family `shakker-labs/flux.1-dev-controlnet-union-pro-2.0`
 
-- Representative repo: https://huggingface.co/facebook/sapiens2-seg-0.4b (13,385 downloads)
-- Other repos: facebook/sapiens2-seg-1b, facebook/sapiens2-seg-5b, facebook/sapiens2-seg-0.8b
+- Representative repo: https://huggingface.co/Shakker-Labs/FLUX.1-dev-ControlNet-Union-Pro-2.0 (30,962 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
-
-```text
-Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
-```
-
 ## Family `indexteam/indextts-2.5`
 
-- Representative repo: https://huggingface.co/IndexTeam/IndexTTS-2.5 (31,006 downloads)
+- Representative repo: https://huggingface.co/IndexTeam/IndexTTS-2.5 (30,612 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -91,20 +85,31 @@ We may release new versions of the AI Model Use License Agreement. Any new versi
 In the event of any discrepancy or conflict between the English-language version set forth above and the Chinese-language version of this bilibili Model Use License Agreement, the Chinese-language version shall prevail for all purposes and shall govern the rights and obligations of the parties.
 ```
 
-## Family `comfy-org/hunyuan-image-2.1`
+## Family `ricecake/krea-2-anime-tuned-turbo`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Hunyuan-Image-2.1 (30,783 downloads)
+- Representative repo: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo (30,483 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Tencent-Hunyuan/HunyuanImage-2.1/blob/master/LICENSE
-- Gated: no
+- Card license_link: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+- Gated: yes
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE.pdf`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo/blob/main/LICENSE.pdf
+
+### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
+Link: https://huggingface.co/ricecake/Krea-2-Anime-tuned-Turbo/blob/main/NOTICE
+
+### Model card: License section (verbatim)
+
+```text
+- Distributed under the [Krea 2 Community License Agreement](https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf) (`LICENSE.pdf`; see `NOTICE`). This model is a modified derivative of the Krea Model and is neither an official Krea product nor endorsed by Krea.
+- If you deploy this model, the license requires implementing content filters (§4.2), complying with the [Acceptable Use Policy](https://www.krea.ai/krea-2-use-policy), and disclosing AI-generated outputs where applicable (§4.3).
+```
 
 ## Family `ncbi/medcpt-query-encoder`
 
-- Representative repo: https://huggingface.co/ncbi/MedCPT-Query-Encoder (30,773 downloads)
+- Representative repo: https://huggingface.co/ncbi/MedCPT-Query-Encoder (30,458 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -137,9 +142,20 @@ Qiao Jin, Won Kim, Qingyu Chen, Donald C Comeau, Lana Yeganova, John Wilbur, Zhi
 MedCPT: Contrastive Pre-trained Transformers with Large-scale PubMed Search Logs for Zero-shot Biomedical Information Retrieval
 ```
 
+## Family `radixark/kimi-k3-dspark`
+
+- Representative repo: https://huggingface.co/RadixArk/Kimi-K3-DSpark (30,112 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `liquidai/d1`
 
-- Representative repo: https://huggingface.co/LiquidAI/d1-2B (18,239 downloads)
+- Representative repo: https://huggingface.co/LiquidAI/d1-2B (18,097 downloads)
 - Other repos: LiquidAI/d1-3B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -225,7 +241,7 @@ END OF TERMS AND CONDITIONS
 
 ## Family `internlm/internlm2-5`
 
-- Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,638 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,659 downloads)
 - Other repos: internlm/internlm2_5-7b, internlm/internlm2_5-20b-chat
 - HF license tags in family: (none), other
 - Current atlas tier (pre-audit): E
@@ -236,7 +252,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/lfm3-vl`
 
-- Representative repo: https://huggingface.co/LiquidAI/LFM3-VL-2B (29,588 downloads)
+- Representative repo: https://huggingface.co/LiquidAI/LFM3-VL-2B (29,669 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -321,9 +337,20 @@ END OF TERMS AND CONDITIONS
 
 ```
 
+## Family `ckpt/anything-v3.0`
+
+- Representative repo: https://huggingface.co/ckpt/anything-v3.0 (29,534 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `liquidai/lfm2-vl`
 
-- Representative repo: https://huggingface.co/LiquidAI/LFM2-VL-450M (17,344 downloads)
+- Representative repo: https://huggingface.co/LiquidAI/LFM2-VL-450M (17,166 downloads)
 - Other repos: LiquidAI/LFM2-VL-1.6B, LiquidAI/LFM2-VL-3B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -406,58 +433,4 @@ You may add Your own copyright statement to Your modifications and may provide a
 
 END OF TERMS AND CONDITIONS
 ```
-
-## Family `moondream/moondream3`
-
-- Representative repo: https://huggingface.co/moondream/moondream3-preview (29,320 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/moondream/moondream3-preview/blob/main/LICENSE.md
-
-```text
-| License | Business Source License (BSL 1.1) |
-| --- | --- |
-| Licensor | M87 Labs, Inc. |
-| Licensed Work | “Moondream 3 (Preview)” including Model Weights and any Derivatives (“Derivatives” include fine-tunes, merges, quantizations, weight deltas, and other weight-level modifications or conversions.) |
-| Additional Use Grant | You may make production use of the Licensed Work, provided Your use does not include offering the Licensed Work to third parties on a hosted or embedded basis in order to compete with M87 Labs’s paid version(s) of the Licensed Work. For purposes of this license:<br><br>A “competitive offering” is a Product that is offered to third parties on a paid basis, including through paid support arrangements, that significantly overlaps with the capabilities of M87 Labs’s paid version(s) of the Licensed Work. If Your Product is not a competitive offering when You first make it generally available, it will not become a competitive offering later due to M87 Labs releasing a new version of the Licensed Work with additional capabilities. In addition, Products that are not provided on a paid basis are not competitive.<br><br>“Product” means software that is offered to end users to manage in their own environments or offered as a service on a hosted basis.<br><br>“Embedded” means including the source code or executable code from the Licensed Work in a competitive offering. “Embedded” also means packaging the competitive offering in such a way that the Licensed Work must be accessed or downloaded for the competitive offering to operate.<br><br>Hosting or using the Licensed Work(s) for internal purposes within an organization is not considered a competitive offering. M87 Labs considers your organization to include all of your affiliates under common control. |
-| Change Date | Two years after the first public release of this version of the Licensed Work |
-| Change License | Apache License, Version 2.0 |
-
-For information about alternative licensing arrangements for the Licensed Work, please contact [contact@m87.ai](mailto:contact@m87.ai).
-
-The text of the Business Source License 1.1 follows. License text copyright (c) 2020 MariaDB Corporation Ab, All Rights Reserved. “Business Source License” is a trademark of MariaDB Corporation Ab.
-
-## Terms
-
-The Licensor hereby grants you the right to copy, modify, create derivative works, redistribute, and make non-production use of the Licensed Work. The Licensor may make an Additional Use Grant, above, permitting limited production use.
-
-Effective on the Change Date, or the fourth anniversary of the first publicly available distribution of a specific version of the Licensed Work under this License, whichever comes first, the Licensor hereby grants you rights under the terms of the Change License, and the rights granted in the paragraph above terminate.
-
-If your use of the Licensed Work does not comply with the requirements currently in effect as described in this License, you must purchase a commercial license from the Licensor, its affiliated entities, or authorized resellers, or you must refrain from using the Licensed Work.
-
-All copies of the original and modified Licensed Work, and derivative works of the Licensed Work, are subject to this License. This License applies separately for each version of the Licensed Work and the Change Date may vary for each version of the Licensed Work released by Licensor.
-
-You must conspicuously display this License on each original or modified copy of the Licensed Work. If you receive the Licensed Work in original or modified form from a third party, the terms and conditions set forth in this License apply to your use of that work.
-
-Any use of the Licensed Work in violation of this License will automatically terminate your rights under this License for the current and all other versions of the Licensed Work.
-
-This License does not grant you any right in any trademark or logo of Licensor or its affiliates (provided that you may use a trademark or logo of Licensor as expressly required by this License).TO THE EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSED WORK IS PROVIDED ON AN “AS IS” BASIS. LICENSOR HEREBY DISCLAIMS ALL WARRANTIES AND CONDITIONS, EXPRESS OR IMPLIED, INCLUDING (WITHOUT LIMITATION) WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, AND TITLE.
-
-```
-
-## Family `ckpt/anything-v3.0`
-
-- Representative repo: https://huggingface.co/ckpt/anything-v3.0 (29,157 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

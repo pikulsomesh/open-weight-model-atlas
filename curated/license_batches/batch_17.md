@@ -1,27 +1,21 @@
-# License batch 17 (2026-12-06)
+# License batch 17 (2026-12-07)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `mattmdjaga/segformer-b2-clothes`
+## Family `nanonets/nanonets-ocr2`
 
-- Representative repo: https://huggingface.co/mattmdjaga/segformer_b2_clothes (449,196 downloads)
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR2-3B (467,246 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `mesolitica/llama2-embedding`
 
-- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (448,706 downloads)
+- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (438,313 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -32,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `fremycompany/biolord-2023`
 
-- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (412,899 downloads)
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023 (416,000 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -50,7 +44,7 @@ However, given the data used to train this model originates from UMLS and Snomed
 
 ## Family `microsoft/trocr`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (278,118 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (275,913 downloads)
 - Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
 - HF license tags in family: (none), mit
 - Current atlas tier (pre-audit): E
@@ -61,7 +55,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `meta-llama/llama-2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-2-7b-hf (163,100 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-2-7b-hf (160,776 downloads)
 - Other repos: meta-llama/Llama-2-13b-chat-hf, meta-llama/Llama-2-7b-chat-hf
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -204,9 +198,20 @@ jurisdiction of any dispute arising out of this Agreement.
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-2-7b-hf/blob/main/USE_POLICY.md
 
+## Family `google/paligemma`
+
+- Representative repo: https://huggingface.co/google/paligemma-3b-ft-cococap-448 (157,766 downloads)
+- Other repos: google/paligemma-3b-pt-224, google/paligemma-3b-mix-224, google/paligemma-3b-pt-448, google/paligemma-3b-pt-896, google/paligemma-3b-mix-448
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `minimaxai/minimax-m3`
 
-- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M3 (377,017 downloads)
+- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M3 (376,964 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -236,31 +241,9 @@ You agree you will not use, or allow others to use, the Software or any derivati
 5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
 ```
 
-## Family `google/paligemma`
-
-- Representative repo: https://huggingface.co/google/paligemma-3b-pt-224 (151,895 downloads)
-- Other repos: google/paligemma-3b-ft-cococap-448, google/paligemma-3b-mix-224, google/paligemma-3b-pt-448, google/paligemma-3b-pt-896, google/paligemma-3b-mix-448
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-large-ade-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (374,005 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `unsloth/qwen-image-2.1-turbo`
 
-- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-FP8 (367,648 downloads)
+- Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-FP8 (374,662 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -343,9 +326,20 @@ Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) 2026 H
 This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 ```
 
+## Family `facebook/mask2former-swin-large-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (368,867 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/llama-nemotron-embed`
 
-- Representative repo: https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2 (353,966 downloads)
+- Representative repo: https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2 (354,242 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
