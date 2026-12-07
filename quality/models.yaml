@@ -58,7 +58,7 @@ handlers:
   sam2: {pip: [transformers]}
   sam3_tracker: {pip: [transformers]}
   diffusers: {pip: [diffusers, transformers, accelerate]}
-  musicgen: {pip: [transformers, accelerate]}
+  musicgen: {pip: ['transformers>=4.57,<5', accelerate]}   # CLAP scores were near zero under transformers 5 (run 47730903715)
   stable_audio: {pip: [diffusers, transformers, accelerate, torchsde, einops]}
   ip2p: {pip: [diffusers, transformers, accelerate]}
   copy_source: {pip: []}
@@ -68,7 +68,7 @@ task_pip:
   asr: [whisper-normalizer]
   tts: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
   clone: [transformers, accelerate, librosa, whisper-normalizer, torchcodec]
-  music: [transformers, librosa]
+  music: ['transformers>=4.57,<5', librosa]
   edit: [transformers]
   rerank: []
   seg: [pycocotools]

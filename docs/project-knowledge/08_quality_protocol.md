@@ -88,6 +88,7 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Prompts:** 32 MusicCaps captions (CC BY-SA 4.0, AudioSet eval split, 8-60 words, seed 0), one 10 s clip each with a fixed seed.
 - **Generation:** MusicGen via `transformers` (sampling, top-k 250, guidance 3.0); Stable Audio Open via `diffusers` with the model card's steps and guidance (recorded in settings). CPU fp32.
 - **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/larger_clap_music` at 48 kHz, mean over captions; a failed clip scores 0.
+- **Sanity check:** each job logs the caption-retrieval check (mean matching cosine, mean non-matching cosine, R@1 over the 32 clips) in `extra.clap_check`. A row whose matching mean does not exceed the non-matching mean is withheld. The first full run (47730903715, transformers 5) gave cosines near 0 and was discarded; scoring now pins transformers 4.57+ below 5.
 - **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_larger_music`
 - **Caveat:** CLAP measures caption match, not audio quality. FAD needs a reference audio set (MusicCaps audio lives on YouTube), so FAD stays a PUBLISHED-only metric.
 

@@ -27,10 +27,16 @@ def generator(handler: str, model_id: str, opts: dict, seconds: float):
 
     torch = torch_setup()
     if handler == "musicgen":
-        from transformers import AutoProcessor, MusicgenForConditionalGeneration
+        from transformers import (AutoConfig, AutoProcessor, MusicgenForConditionalGeneration,
+                                  MusicgenMelodyForConditionalGeneration)
 
         proc = AutoProcessor.from_pretrained(model_id)
-        m = MusicgenForConditionalGeneration.from_pretrained(model_id).eval()
+        # musicgen-melody is its own architecture: loading it into the plain MusicGen class
+        # leaves weights uninitialized and the output is noise (seen in run 47730903715).
+        cls = (MusicgenMelodyForConditionalGeneration
+               if AutoConfig.from_pretrained(model_id).model_type == "musicgen_melody"
+               else MusicgenForConditionalGeneration)
+        m = cls.from_pretrained(model_id).eval()
         sr = m.config.audio_encoder.sampling_rate
         tokens = int(seconds * m.config.audio_encoder.frame_rate)
 
@@ -104,22 +110,43 @@ def main() -> int:
 
     gc.collect()
     cm, cp = ClapModel.from_pretrained(CLAP).eval(), ClapProcessor.from_pretrained(CLAP)
+
+    def unit(x):  # get_*_features returns a tensor (transformers 4) or an output object (5)
+        x = x if torch.is_tensor(x) else getattr(x, "pooler_output", None)
+        return torch.nn.functional.normalize(x, dim=-1)
+
+    ids = [it["id"] for it in items if it["id"] in clips]
+    with torch.inference_mode():
+        tok = cp.tokenizer([it["prompt"] for it in items if it["id"] in clips], padding=True,
+                           return_tensors="pt")
+        t_emb = unit(cm.get_text_features(**tok))
+        a_emb = []
+        for i in ids:
+            w, sr = clips[i]
+            w48 = librosa.resample(np.asarray(w, dtype="float32"), orig_sr=sr, target_sr=48000)
+            fe = cp.feature_extractor([w48], sampling_rate=48000, return_tensors="pt")
+            a_emb.append(unit(cm.get_audio_features(**fe)))
+        a_emb = torch.cat(a_emb) if a_emb else torch.zeros(0, t_emb.shape[-1])
+    sim = (a_emb @ t_emb.T).numpy() if ids else np.zeros((0, 0))
+    cos = {i: float(sim[k, k]) for k, i in enumerate(ids)}
+    # Sanity check: a working scorer ranks the matching caption above the other captions.
+    # Random weights give diagonal ~ off-diagonal and R@1 ~ 1/n.
+    n_ok = len(ids)
+    diag = float(np.mean(np.diag(sim))) if n_ok else 0.0
+    off = float((sim.sum() - np.trace(sim)) / max(n_ok * n_ok - n_ok, 1)) if n_ok > 1 else 0.0
+    r1 = float(np.mean(sim.argmax(axis=1) == np.arange(n_ok))) if n_ok else 0.0
+    check = {"diag_mean": round(diag, 4), "offdiag_mean": round(off, 4), "r_at_1": round(r1, 4), "n": n_ok}
+    print("CLAP check", json.dumps(check), flush=True)
+    if n_ok > 1 and diag <= off:
+        res.error("clap_check", RuntimeError(f"matching captions score no higher than others: {check}"))
+        return 1
     scores, per = [], []
     for it in items:
-        if it["id"] not in clips:
+        if it["id"] not in cos:
             scores.append(0.0)  # a failed generation scores 0
             per.append({"id": it["id"], "clap": 0.0, "missing": True})
             continue
-        w, sr = clips[it["id"]]
-        w48 = librosa.resample(np.asarray(w, dtype="float32"), orig_sr=sr, target_sr=48000)
-        try:  # transformers >= 4.5x renamed the processor argument audios -> audio
-            inp = cp(text=[it["prompt"]], audio=[w48], sampling_rate=48000, return_tensors="pt", padding=True)
-        except (TypeError, ValueError):
-            inp = cp(text=[it["prompt"]], audios=[w48], sampling_rate=48000, return_tensors="pt", padding=True)
-        with torch.inference_mode():
-            o = cm(**inp)
-        cos = torch.nn.functional.cosine_similarity(o.audio_embeds, o.text_embeds).item()
-        scores.append(100.0 * max(cos, 0.0))
+        scores.append(100.0 * max(cos[it["id"]], 0.0))
         per.append({"id": it["id"], "clap": round(scores[-1], 3)})
     m, ci = mean_ci(scores)
     lim = f";limit={a.limit}" if a.limit else ""
@@ -128,7 +155,7 @@ def main() -> int:
             settings=CANON.format(**spec) + (f";{gen_tag}" if gen_tag else "") + ";fp32" + lim,
             n=len(scores), ci95=ci, record_id=rid, precision="fp32",
             extra={"handler": a.handler, "opts": opts, "missing": len(items) - len(clips),
-                   "gen_wall_s": round(gen_s, 1)}, items=per)
+                   "gen_wall_s": round(gen_s, 1), "clap_check": check}, items=per)
     return 0
 
 
