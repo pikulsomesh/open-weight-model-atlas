@@ -234,9 +234,10 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
     measured = measured_entries(load_rows(globs))
     cfg = yaml.safe_load(open(TIERS))
     base_ids = {}
-    for rec in records:  # base record = original safetensors weights of each model
-        if rec.get("format") == "safetensors" and rec.get("quant_method") in (None, "none") and not rec.get("is_variant"):
-            base_ids.setdefault(rec["model_id"], rec["id"])
+    for fmt in ("safetensors", "pytorch_bin"):  # base record = original weights (safetensors first)
+        for rec in records:
+            if rec.get("format") == fmt and rec.get("quant_method") in (None, "none") and not rec.get("is_variant"):
+                base_ids.setdefault(rec["model_id"], rec["id"])
     for rid in [k for k in measured if k.endswith("::__base__")]:
         mid = rid.split("::")[0]
         if mid in base_ids:

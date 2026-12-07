@@ -18,6 +18,7 @@ memory_model:
     retrieval: 0.3                 # 512-token batch-1 activations
     video: 2.0                     # denoiser stage: video latents + attention activations (default resolution)
     video_encode: 0.5              # encoder stage (text / image encoder, run once per prompt)
+  video_fp32_budget_gb: 10.0       # video stages with larger FP32 weights run in BF16 (bench/hf_bench.py FP32_BUDGET_GB)
   # When config.json is missing or has no layer/head counts, KV is unknown and
   # min_mem_gb is null -> compute_fit "unknown". We do not guess.
 

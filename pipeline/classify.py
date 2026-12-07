@@ -199,18 +199,34 @@ ENCODER_DIRS = ("text_encoder", "image_encoder", "tokenizer")
 def staged_video_mem(m, mem: dict) -> dict | None:
     """Video generation pipelines (Diffusers) run their encoders once per prompt, before denoising,
     and the speed harness loads them in two stages (encode, free, then denoiser + VAE). Peak memory is
-    then the larger stage, not the sum of all components. PREDICTED like every min_mem_gb."""
+    then the larger stage, not the sum of all components. PREDICTED like every min_mem_gb.
+
+    The harness keeps a stage in FP32 only if its FP32 weights fit video_fp32_budget_gb and runs it
+    in BF16 otherwise (bench/hf_bench.py FP32_BUDGET_GB). A stage stored in FP32 above that budget is
+    therefore counted at half its bytes. Encoders that large on edge repos are T5-XXL / umT5-XXL
+    checkpoints stored in FP32; the denoiser stage is halved only if its bytes per parameter say FP32."""
     raw = m.get("weights_bytes_components")
     comp = json.loads(raw) if isinstance(raw, str) and raw else {}
     if not comp:
         return None
     enc = sum(v for k, v in comp.items() if k.startswith(ENCODER_DIRS)) / 1e9
     rest = sum(v for k, v in comp.items() if not k.startswith(ENCODER_DIRS)) / 1e9
+    budget = float(mem.get("video_fp32_budget_gb", 10.0))
+    params_b = float(m.get("params_total") or 0) / 1e9
+    cast = []
+    if enc > budget:
+        enc /= 2
+        cast.append("encoders")
+    if rest > budget and params_b and rest / params_b >= 3.5:
+        rest /= 2
+        cast.append("denoiser + VAE")
     oh = mem["overhead_gb"]
     peak = max(enc + oh.get("video_encode", 0.5), rest + oh.get("video", 2.0))
-    return {"min_mem_gb": round(peak, 2),
-            "note": f"Memory PREDICTED for staged loading: encoders {enc:.1f} GB, then denoiser + VAE {rest:.1f} GB; "
-                    "peak is the larger stage plus overhead."}
+    note = (f"Memory PREDICTED for staged loading: encoders {enc:.1f} GB, then denoiser + VAE {rest:.1f} GB; "
+            "peak is the larger stage plus overhead.")
+    if cast:
+        note += f" {' and '.join(cast).capitalize()} counted in BF16 (FP32 weights above {budget:g} GB, as the speed harness runs them)."
+    return {"min_mem_gb": round(peak, 2), "note": note}
 
 
 def main() -> int:
