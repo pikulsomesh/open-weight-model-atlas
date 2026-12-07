@@ -106,15 +106,17 @@ imagegen.editing,black-forest-labs/FLUX.2-klein-4b-nvfp4,downloads,8,1.23,0,none
 imagegen.editing,caidas/swin2SR-classical-sr-x2-64,downloads,9,0.012,0,none yet
 imagegen.editing,nvidia/Fixer,downloads,10,0.713,0,none yet
 video.t2v,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,downloads,1,1.419,0,none yet
-video.t2v,Wan-AI/Wan2.1-T2V-1.3B,downloads,2,1.419,0,none yet
+video.t2v,Wan-AI/Wan2.1-T2V-1.3B,downloads,2,1.419,1,none yet
 video.t2v,ByteDance/AnimateDiff-Lightning,downloads,3,3.633,0,none yet
 video.t2v,alibaba-pai/MiniMax-H3-Fun-Controlnet-Union,downloads,4,3.403,0,none yet
 video.t2v,guoyww/animatediff-motion-adapter-v1-5-2,downloads,5,0.454,0,none yet
 video.t2v,alibaba-pai/MiniMax-H3-Acc-LoRAs,downloads,6,1.372,0,none yet
 video.t2v,Veda-Sparse/Minimax-H3-R2VA-Veda-Preview,downloads,7,0.138,0,none yet
 video.t2v,alibaba-pai/Wan2.2-Fun-Reward-LoRAs,downloads,8,1.717,0,none yet
-video.t2v,wangfuyun/AnimateLCM,downloads,9,0.454,0,none yet
+video.t2v,wangfuyun/AnimateLCM,downloads,9,0.454,1,none yet
 video.t2v,guoyww/animatediff-motion-adapter-v1-5-3,downloads,10,0.418,0,none yet
+video.t2v,zai-org/CogVideoX-2b,score,2,1.694,1,none yet
+video.t2v,maxin-cn/Latte-1,score,4,1.058,1,none yet
 video.i2v,Lightricks/LTX-Video,downloads,1,1.923,0,none yet
 video.i2v,stabilityai/stable-video-diffusion-img2vid-xt,downloads,2,1.525,0,none yet
 video.i2v,Wan-AI/Wan2.1-VACE-1.3B,downloads,3,2.154,0,none yet
@@ -125,6 +127,7 @@ video.i2v,nvidia/Cosmos-Predict2-2B-Video2World,downloads,7,7.075,0,none yet
 video.i2v,Wan-AI/Wan2.1-VACE-1.3B-diffusers,downloads,8,2.154,0,none yet
 video.i2v,stabilityai/stable-virtual-camera,downloads,9,1.264,0,none yet
 video.i2v,vdo/stable-video-diffusion-img2vid-xt-1-1,downloads,10,1.525,0,none yet
+video.i2v,tencent/HunyuanVideo-I2V,score,1,0.653,1,none yet
 video.understanding,OpenGVLab/VideoChat-Flash-Qwen2_5-2B_res448,downloads,1,2.072,0,none yet
 video.understanding,tencent/WeMM-Video-2B,downloads,2,3.284,0,none yet
 video.understanding,DAMO-NLP-SG/VideoLLaMA3-2B,downloads,3,1.96,0,none yet

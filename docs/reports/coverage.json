@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T01:30:58Z",
+ "generated_at": "2026-12-07T05:28:28Z",
  "records": 13608,
  "cells": 51440,
  "edge_models": 3650,
@@ -8,7 +8,7 @@
   "cataloged": 3650,
   "quality_ESTIMATED": 117,
   "quality_MEASURED": 154,
-  "quality_PUBLISHED": 389,
+  "quality_PUBLISHED": 394,
   "retention_ESTIMATED": 429,
   "retention_MEASURED": 9,
   "speed_ESTIMATED": 968,
@@ -115,11 +115,11 @@
   },
   "video.i2v": {
    "models": 31,
-   "scored": 0
+   "scored": 1
   },
   "video.t2v": {
    "models": 67,
-   "scored": 0
+   "scored": 4
   },
   "video.understanding": {
    "models": 7,

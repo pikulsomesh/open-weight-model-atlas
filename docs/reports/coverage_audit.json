@@ -1,14 +1,14 @@
 {
  "audited": "2026-12-07",
- "atlas_generated_at": "2026-12-07T01:30:58Z",
+ "atlas_generated_at": "2026-12-07T05:28:28Z",
  "totals": {
   "cataloged": 3650,
-  "published_scored": 486,
+  "published_scored": 491,
   "measured_speed": 1672,
   "measured_quality": 598,
   "speed_gaps": 1978,
   "speed_gaps_queued": 155,
-  "quality_gaps_top": 176
+  "quality_gaps_top": 179
  },
  "speed_gap_reasons": {
   "base checkpoint (not benchmarked)": 438,
@@ -272,13 +272,13 @@
    "cataloged": 67,
    "secondary_listings": 0,
    "in_bench_catalog": 60,
-   "published_scored": 0,
+   "published_scored": 4,
    "measured_speed": 0,
    "measured_quality": 0,
    "top10_measured_quality": 0,
    "speed_gaps": 67,
    "speed_gaps_queued": 60,
-   "quality_gaps_top": 10,
+   "quality_gaps_top": 12,
    "quality_harness": "none yet"
   },
   {
@@ -287,13 +287,13 @@
    "cataloged": 31,
    "secondary_listings": 0,
    "in_bench_catalog": 31,
-   "published_scored": 0,
+   "published_scored": 1,
    "measured_speed": 0,
    "measured_quality": 0,
    "top10_measured_quality": 0,
    "speed_gaps": 31,
    "speed_gaps_queued": 31,
-   "quality_gaps_top": 10,
+   "quality_gaps_top": 11,
    "quality_harness": "none yet"
   },
   {
