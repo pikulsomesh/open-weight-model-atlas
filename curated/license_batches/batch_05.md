@@ -27,7 +27,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `meta-llama/llama-3.1`
 
 - Representative repo: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (3,738,384 downloads)
-- Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-70B-Instruct
+- Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-70B-Instruct, meta-llama/Llama-3.1-70B
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): B
 - Card license_link: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE
