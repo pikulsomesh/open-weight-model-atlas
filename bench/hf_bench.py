@@ -340,12 +340,24 @@ VIDEO_PROMPT = "a red bicycle leaning against a stone wall, leaves blowing in th
 FP32_BUDGET_GB = 10.0      # 16 GB runner: FP32 weights of one stage must stay under this
 
 
+def _retry(fn, tries: int = 5, base: float = 30.0):
+    """Hub calls with backoff: the shared token hits the 1000 requests / 5 min limit under load."""
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            if k == tries - 1 or not any(s in msg for s in ("429", "Too Many Requests", "503", "502", "timed out", "Connection")):
+                raise
+            time.sleep(base * 2 ** k)
+
+
 def _component_gb(model_id: str) -> tuple[dict, dict[str, float]]:
     """model_index.json and the safetensors bytes per pipeline component (one serialization)."""
     from huggingface_hub import HfApi, hf_hub_download
 
-    idx = json.load(open(hf_hub_download(model_id, "model_index.json")))
-    info = HfApi().model_info(model_id, files_metadata=True)
+    idx = json.load(open(_retry(lambda: hf_hub_download(model_id, "model_index.json"))))
+    info = _retry(lambda: HfApi().model_info(model_id, files_metadata=True))
     by: dict[str, list[tuple[str, int]]] = {}
     for s in info.siblings or []:
         f = s.rfilename
@@ -403,7 +415,7 @@ def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[d
 
     kw_embeds, t_enc, staged = {}, None, False
     if enc:
-        p1 = DiffusionPipeline.from_pretrained(model_id, torch_dtype=enc_dt, **{c: None for c in den})
+        p1 = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=enc_dt, **{c: None for c in den}))
         sig = inspect.signature(p1.encode_prompt).parameters if hasattr(p1, "encode_prompt") else {}
         if sig:
             args = {"prompt": VIDEO_PROMPT, "negative_prompt": "", "do_classifier_free_guidance": True,
@@ -422,7 +434,7 @@ def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[d
         del p1
         gc.collect()
     if staged:
-        p = DiffusionPipeline.from_pretrained(model_id, torch_dtype=den_dt, **{c: None for c in enc})
+        p = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=den_dt, **{c: None for c in enc}))
         call = inspect.signature(p.__call__).parameters
         if not all(k in call for k in kw_embeds):
             raise RuntimeError(f"pipeline {type(p).__name__} does not take {sorted(kw_embeds)}")
@@ -432,7 +444,7 @@ def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[d
     else:
         dt = torch.float32 if fp32_gb(comps) <= FP32_BUDGET_GB else torch.bfloat16
         enc_dt = den_dt = dt
-        p = DiffusionPipeline.from_pretrained(model_id, torch_dtype=dt)
+        p = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=dt))
         call = inspect.signature(p.__call__).parameters
         kw = {"prompt": VIDEO_PROMPT} if "prompt" in call else {}
         notes.append("one stage")
