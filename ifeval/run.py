@@ -23,7 +23,7 @@ from pathlib import Path
 THINK = re.compile(r"<think>.*?(</think>|$)", re.S)
 
 
-def post(url: str, body: dict, timeout: int = 3600) -> dict:
+def post(url: str, body: dict, timeout: int = 7200) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())
