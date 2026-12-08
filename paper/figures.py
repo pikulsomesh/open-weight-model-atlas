@@ -1458,7 +1458,7 @@ SUB_SHORT = {"ocr_document": "OCR/doc.", "classification_detection": "classif./d
 def short_sub(sid):
     """text.long_context -> 'long ctx.' so tick labels stay inside their panel."""
     full = {"video.understanding": "video underst.", "audio.understanding": "audio underst.",
-            "multimodal.generalist": "omni (generalist)", "speech.s2s": "speech-to-speech"}
+            "multimodal.generalist": "any-to-any", "speech.s2s": "speech-to-speech"}
     if sid in full:
         return full[sid]
     tail = sid.split(".", 1)[-1]
