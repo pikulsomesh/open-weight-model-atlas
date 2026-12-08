@@ -1268,6 +1268,208 @@ def draw_real_vs_sim(axes, st, out):
         ax.set_aspect("equal", adjustable="box")
     return axes
 
+
+# --------------------------------------------------------------------------- E11 sensitivity of the headline
+
+def frontier_points(atlas, subs):
+    """Per v1 primary metric: every scored original with the attributes the variants below need."""
+    from figures import EDGE_MAX_PARAMS, EDGE_TIERS, FEASIBLE, fitting_models, model_params, originals
+    fits = fitting_models(atlas["records"])
+    recs = originals(atlas["records"])
+    fits_orig = {r["model_id"] for r in recs if any((r.get("compute_fit") or {}).get(t) in FEASIBLE for t in EDGE_TIERS)}
+    out = []
+    for s in subs:
+        if s["scope"] != "v1" or s.get("proxy_of") or s["id"] == "text.small_edge":
+            continue
+        sid = s["id"]
+        pool = [r for r in recs if (((r.get("norm_score") or {}).get(sid) or {}).get("evidence_level") in ("MEASURED", "PUBLISHED"))]
+        for m in s.get("primary_metrics") or []:
+            pts = []
+            for r in pool:
+                v = (r.get("raw_scores") or {}).get(m["id"]) or {}
+                if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                    continue
+                p = model_params(r)
+                pts.append(dict(y=v["value"], params=p, fit=r["model_id"] in fits, fit_orig=r["model_id"] in fits_orig,
+                                edge=bool(p and p <= EDGE_MAX_PARAMS), ev=v["evidence_level"], model=r["model_id"],
+                                rel=(r.get("release_date") or "")[:10], lic=r.get("license_tier"),
+                                asof=(v.get("as_of") or "")[:10]))
+            if pts:
+                out.append(dict(sub=sid, metric=m["id"], kind=m.get("kind"), hib=m.get("higher_is_better", True), pts=pts))
+    return out
+
+
+def headline_ratio(f, *, edge_ok=None, ref_ok=None, drop_top=0, top_rank=1):
+    """Best fitting edge model as % of the reference model on one metric, or None."""
+    from figures import per_metric_score
+    hib = f["hib"]
+    key = (lambda x: x["y"]) if hib else (lambda x: -x["y"])
+    pts = sorted(f["pts"], key=key, reverse=True)
+    refs = [x for x in pts if (ref_ok or (lambda x: True))(x)]
+    big = [x for x in refs if not x["edge"]]
+    if drop_top:
+        gone = {x["model"] for x in big[:drop_top]}
+        refs = [x for x in refs if x["model"] not in gone]
+    if len(refs) < top_rank:
+        return None
+    ref = refs[top_rank - 1]
+    edge = [x for x in pts if x["edge"] and x["fit"] and (edge_ok or (lambda x: True))(x)]
+    if not edge:
+        return None
+    be = max(edge, key=key)
+    return per_metric_score(be["y"], ref["y"], f["kind"], hib)
+
+
+def gap_metrics(fr, min_n=20, min_big=5):
+    sel = []
+    for f in fr:
+        pts = f["pts"]
+        nbig = sum(1 for x in pts if x["params"] and not x["edge"])
+        harness_only = all(x["ev"] == "MEASURED" for x in pts)
+        r = headline_ratio(f)
+        if nbig and not harness_only and r is not None and r < 99.95 and len(pts) >= min_n and nbig >= min_big:
+            sel.append(f)
+    return sel
+
+
+def sensitivity(atlas, subs, nums, path):
+    fr = frontier_points(atlas, subs)
+    base = gap_metrics(fr)
+    allgap = gap_metrics(fr, 1, 1)
+    med = lambda v: float(np.median(v)) if v else None  # noqa: E731
+
+    def row(label, fs, **kw):
+        v = [headline_ratio(f, **kw) for f in fs]
+        v = [x for x in v if x is not None]
+        return (label, len(v), med(v), min(v) if v else None, max(v) if v else None)
+
+    R = []
+    R.append(("Inclusion thresholds", None))
+    for n_, b_ in ((1, 1), (10, 3), (20, 3), (20, 5), (30, 5), (20, 8)):
+        lab = "all gap metrics" if n_ == 1 else f"$n\\geq{n_}$, $\\geq{b_}$ above 9B"
+        R.append(row(lab + (" (headline)" if (n_, b_) == (20, 5) else ""), gap_metrics(fr, n_, b_)))
+    R.append(("Reference model (robust set)", None))
+    R.append(row("best open model (headline)", base))
+    R.append(row("second-best open model", base, top_rank=2))
+    R.append(row("best, after dropping the top large model", base, drop_top=1))
+    R.append(row("best, after dropping the top 3 large models", base, drop_top=3))
+    R.append(row("best commercially usable model", base, ref_ok=lambda x: x["lic"] in ("A", "B")))
+    R.append(("Edge model (robust set)", None))
+    R.append(row("only the unquantized file fits (lower bound)", base, edge_ok=lambda x: x["fit_orig"]))
+    R.append(row("at most 4B parameters", base, edge_ok=lambda x: (x["params"] or 0) <= 4e9))
+    R.append(row("at most 2B parameters", base, edge_ok=lambda x: (x["params"] or 0) <= 2e9))
+    R.append(row("commercially usable only", base, edge_ok=lambda x: x["lic"] in ("A", "B")))
+    R.append(row("commercially usable, against commercial reference", base, edge_ok=lambda x: x["lic"] in ("A", "B"),
+                 ref_ok=lambda x: x["lic"] in ("A", "B")))
+    R.append(("Evidence (robust set)", None))
+    R.append(row("leaderboard (published) scores only", base, edge_ok=lambda x: x["ev"] == "PUBLISHED",
+                 ref_ok=lambda x: x["ev"] == "PUBLISHED"))
+    R.append(("Date (robust set; models released by the date)", None))
+    for d in ("2025-06-30", "2025-12-31", "2026-06-30"):
+        ok = lambda x, d=d: bool(x["rel"]) and x["rel"] <= d  # noqa: E731
+        R.append(row(f"as of {d[:7]}", base, edge_ok=ok, ref_ok=ok))
+    L = [r"\begin{tabular}{@{}lrrl@{}}", r"\toprule", r"Variant & Metrics & Median \% & Range \\", r"\midrule"]
+    for r in R:
+        if r[1] is None:
+            L.append(f"\\multicolumn{{4}}{{@{{}}l}}{{\\emph{{{r[0]}}}}} \\\\")
+            continue
+        L.append(f"\\quad {r[0]} & {r[1]} & {r[2]:.0f} & {r[3]:.0f}--{r[4]:.0f} \\\\" if r[2] is not None
+                 else f"\\quad {r[0]} & 0 & -- & -- \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    keymap = {"best open model (headline)": "base", "second-best open model": "second",
+              "best, after dropping the top large model": "drop1", "best, after dropping the top 3 large models": "drop3",
+              "best commercially usable model": "comref", "only the unquantized file fits (lower bound)": "lower",
+              "at most 4B parameters": "le4b", "at most 2B parameters": "le2b", "commercially usable only": "comedge",
+              "commercially usable, against commercial reference": "comboth", "all gap metrics": "allgap",
+              "leaderboard (published) scores only": "pub"}
+    for r in R:
+        if r[1] is None:
+            continue
+        k = keymap.get(r[0]) or ("as" + r[0][6:].replace("-", "") if r[0].startswith("as of") else None)
+        if k and r[2] is not None:
+            nums.set(f"x.sens.{k}.median", r[2], "{:.0f}")
+            nums.set(f"x.sens.{k}.n", r[1])
+    allv = [r for r in R if r[1] is not None and r[2] is not None and not r[0].startswith("all gap")]
+    nums.set("x.sens.min", min(r[2] for r in allv), "{:.0f}")
+    nums.set("x.sens.max", max(r[2] for r in allv), "{:.0f}")
+    nums.set("x.sens.allgap.n", len(allgap))
+    return R
+
+
+SENS_TIERS = ["sbc_4g", "sbc_8g", "phone_8g", "cpu_4c_8g", "apple_8g", "cpu_4c_16g", "apple_16g"]
+
+
+def tier_fits(atlas, tier):
+    from figures import FEASIBLE, bits_of
+    from figures import MIN_FIT_BITS as MB
+    return {r["model_id"] for r in atlas["records"] if (bits_of(r) or 16) >= MB
+            and (r.get("compute_fit") or {}).get(tier) in FEASIBLE}
+
+
+def sens_curves(atlas, subs, nums):
+    fr = frontier_points(atlas, subs)
+    base = gap_metrics(fr)
+    caps = [0.5e9, 1e9, 2e9, 4e9, 9e9]
+    by_cap = {f["metric"]: [headline_ratio(f, edge_ok=lambda x, c=c: (x["params"] or 0) <= c) for c in caps] for f in base}
+    by_tier = {}
+    for t in SENS_TIERS:
+        ok = tier_fits(atlas, t)
+        for f in base:
+            # within the edge set, a tier only changes which files fit
+            by_tier.setdefault(f["metric"], []).append(headline_ratio(f, edge_ok=lambda x, ok=ok: x["model"] in ok))
+    dates = [f"{y}-{m:02d}-28" for y in (2024, 2025, 2026) for m in (3, 6, 9, 12)][:-1]
+    by_date = {}
+    for f in base:
+        by_date[f["metric"]] = [headline_ratio(f, edge_ok=lambda x, d=d: bool(x["rel"]) and x["rel"] <= d,
+                                               ref_ok=lambda x, d=d: bool(x["rel"]) and x["rel"] <= d) for d in dates]
+    def medcol(d, i):
+        v = [vals[i] for vals in d.values() if vals[i] is not None]
+        return float(np.median(v)) if v else None
+    for i, c in enumerate(caps):
+        m = medcol(by_cap, i)
+        if m is not None:
+            nums.set("x.sens.cap" + f"{c / 1e9:g}".replace(".", "p") + ".median", m, "{:.0f}")
+    for i, t in enumerate(SENS_TIERS):
+        m = medcol(by_tier, i)
+        if m is not None:
+            nums.set(f"x.sens.tier.{t.replace('_', '')}.median", m, "{:.0f}")
+    return dict(caps=caps, by_cap=by_cap, tiers=SENS_TIERS, by_tier=by_tier, dates=dates, by_date=by_date,
+                med=medcol)
+
+
+def draw_sens(axes, st, c):
+    import matplotlib.dates as mdates
+    from datetime import date as _d
+    names = sorted(c["by_cap"])
+    sty = dict(zip(names, ["o", "s", "^", "D", "v", "P"]))
+    lab = lambda m: LABEL.get(m, m)  # noqa: E731
+    for ax, key, xs, xl in ((axes[0], "by_cap", [x / 1e9 for x in c["caps"]], "Parameter cap (B, log scale)"),
+                            (axes[1], "by_tier", list(range(len(c["tiers"]))), "Device tier"),
+                            (axes[2], "by_date", [_d.fromisoformat(d) for d in c["dates"]], "Models released by")):
+        d = c[key]
+        for m in names:
+            ys = d[m]
+            pts = [(x, y) for x, y in zip(xs, ys) if y is not None]
+            if pts:
+                ax.plot(*zip(*pts), color=st.GRAY_LIGHT, linewidth=0.8, marker=sty[m], markersize=3,
+                        markerfacecolor="white", markeredgecolor=st.GRAY, label=lab(m))
+        med = [(x, c["med"](d, i)) for i, x in enumerate(xs) if c["med"](d, i) is not None]
+        ax.plot(*zip(*med), color=st.RED, linewidth=1.8, marker="o", markersize=4, label="Median", zorder=4)
+        ax.set_ylim(0, 102)
+        ax.set_xlabel(xl)
+        if ax is axes[0]:
+            ax.set_ylabel("Best that fits (% of best)", fontsize=9)
+    axes[0].set_xscale("log")
+    axes[0].set_xticks([0.5, 1, 2, 4, 9])
+    axes[0].set_xticklabels(["0.5", "1", "2", "4", "9"])
+    from figures import short_tier
+    axes[1].set_xticks(range(len(c["tiers"])))
+    axes[1].set_xticklabels([short_tier(t) for t in c["tiers"]], rotation=45, ha="right", fontsize=8)
+    axes[2].xaxis.set_major_locator(mdates.YearLocator())
+    axes[2].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+    return axes
+
 # --------------------------------------------------------------------------- entry point
 
 def plain_log(fig):
@@ -1348,6 +1550,14 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     st.panel_labels(axes)
     save(fig, "fig_x_ecosystem")
 
+    sensitivity(atlas, subs, nums, out / "tab_x_sens.tex")
+    sc_ = sens_curves(atlas, subs, nums)
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.6), layout="constrained")
+    draw_sens(axes, st, sc_)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="outside lower center", ncol=len(l), fontsize=8, frameon=False)
+    st.panel_labels(axes)
+    save(fig, "fig_x_sens")
     rvs = real_vs_sim(root, nums)
     if len(rvs) >= 3:
         fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")

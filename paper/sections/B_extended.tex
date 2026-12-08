@@ -2,6 +2,31 @@
 %% No new runs: inputs are the snapshot, curated/quant_retention_measured.csv and MEASURED speed rows.
 
 \FloatBarrier
+\section{Extended analyses: how robust is the headline?}
+\label{app:x-robust}
+
+The headline of \S\ref{sec:f-reach} (the best model that fits reaches a median of \AV{frontier.large.robust.ratio.median}\% of the best open model on the \AV{frontier.large.robust.n} well-populated gap metrics) rests on choices a reader could make differently: which metrics count, which model is the reference, which model counts as fitting, and when the comparison is made. Table~\ref{tab:x-sens} recomputes it under each alternative, one change at a time, on the same frozen snapshot.
+
+\textbf{Inclusion.} Relaxing or tightening the thresholds moves the median between \AV{x.sens.min} and \AV{x.sens.max}\%; with all \AV{x.sens.allgap.n} gap metrics it is \AV{x.sens.allgap.median}\%. \textbf{Reference.} A single strong large model does not drive the result: against the second-best open model the median is \AV{x.sens.second.median}\%, after removing the top large model \AV{x.sens.drop1.median}\% and after removing the top three \AV{x.sens.drop3.median}\%. Against the best commercially usable model it is \AV{x.sens.comref.median}\%. \textbf{Edge model.} The edge side matters more. If only the unquantized file may fit, the median drops to \AV{x.sens.lower.median}\%; restricting the edge to models of at most 4B parameters gives \AV{x.sens.le4b.median}\% and at most 2B \AV{x.sens.le2b.median}\%. Restricting either side to commercially usable models leaves it at \AV{x.sens.comboth.median}\%. \textbf{Evidence and date.} Using leaderboard scores only gives \AV{x.sens.pub.median}\%. Re-running the comparison with only the models released by mid-2025, end of 2025 and mid-2026 gives \AV{x.sens.as202506.median}, \AV{x.sens.as202512.median} and \AV{x.sens.as202606.median}\%: the median has held while the frontier moved, although single metrics moved more: the text-arena ratio fell during 2025 as large mixture-of-experts models arrived and recovered only partly in 2026 (Figure~\ref{fig:x-sens}C).
+
+For a reader the strongest lever is the device (Figure~\ref{fig:x-sens}). The median rises from \AV{x.sens.cap0p5.median}\% with models of at most 0.5B parameters to \AV{x.sens.cap2.median}\% at 2B, \AV{x.sens.cap4.median}\% at 4B and \AV{x.sens.cap9.median}\% at 9B. By device tier, 4\,GB single-board computers, 8\,GB phones and 8\,GB CPU laptops reach \AV{x.sens.tier.sbc4g.median}\%, while 8\,GB Apple laptops and every 16\,GB tier reach \AV{x.sens.tier.cpu4c16g.median}\%. These medians are over five metrics, so a single metric can move them by several points; the per-metric lines in the figure show the spread.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{The headline median moves by a few points under alternative choices of metrics, reference and date; the size of the edge model moves it most.} Each row changes one choice from the headline (marked) and recomputes the median over the metrics that qualify. Robust set: gap metrics with at least 20 scored models, 5 of them above 9B. Range: smallest and largest per-metric ratio. Date rows use only models released by that date on both sides.}
+\label{tab:x-sens}
+\gentab{tab_x_sens}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_sens}
+\caption{\textbf{What a small device gives up depends mostly on how large a model it can hold.} Best model that fits as \% of the best open model, per robust gap metric (gray) and their median (red). \textbf{A}~By parameter cap on the edge model. \textbf{B}~By device tier (a file of at least 3.5 bits that fits the tier). \textbf{C}~Using only models released by each date, on both sides.}
+\label{fig:x-sens}
+\end{figure}
+
+\FloatBarrier
 \section{Extended analyses: how the edge frontier moves}
 \label{app:x-time}
 The main text compares models at one date. Release dates let the same records answer two further questions a reader choosing a model asks: does a newer small model score like an older, larger one, and how long after the open frontier moves does a model that fits 16\,GB follow? \textbf{Release date} is the creation date of the Hugging Face repository (\lev{published} hub metadata), which can trail a model's announcement by days and, for re-uploads, by more. We use leaderboard and harness scores only; the seven self-reported model-card values in the snapshot measure other variants of their benchmark (\S\ref{sec:validity}) and are left out. A metric is analysed if at least 12 models with a size and a date carry a score (time series: 6).
