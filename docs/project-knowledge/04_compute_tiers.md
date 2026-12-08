@@ -77,7 +77,7 @@ Every MEASURED speed entry names its `machine_id` and logs the actual CPU model,
 
 `run_recipes` in the YAML map (tier class × format) to a backend and a command template, e.g. GGUF on CPU → llama.cpp; MLX on Apple → mlx-lm; GGUF on Apple → llama.cpp (Metal); safetensors on datacenter GPUs → vLLM. Ternary/binary variants run through llama.cpp's ternary types or bitnet.cpp where the model supports it (support per model UNVERIFIED). Templates are illustrative; exact flags and pinned versions come with the Phase 5 protocol.
 
-## Speed estimation (ESTIMATED rows)
+## Speed estimation (PREDICTED rows)
 
 For batch-1 LLM decoding, which is limited by memory bandwidth:
 

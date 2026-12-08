@@ -56,6 +56,9 @@ QUALITY_HARNESS = [
     ("speech.tts", "quality/ TTS WER + UTMOS"),
     ("vision.segmentation", "quality/ ADE20K mIoU, COCO box-prompted mIoU"),
     ("imagegen.t2i", "quality/ CLIPScore (Parti)"),
+    ("speech.voice_cloning", "quality/ cross-sentence clone WER + speaker similarity"),
+    ("audio.music_gen", "quality/ CLAP score (MusicCaps captions)"),
+    ("imagegen.editing", "quality/ DINO similarity to MagicBrush targets"),
 ]
 
 # Tasks other threads already own (coordinator, 2026-12-04): their gaps are listed but not queued here.

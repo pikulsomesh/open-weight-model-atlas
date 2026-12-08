@@ -10,12 +10,12 @@ for every MEASURED tg128 row at context depth 0 that has an in-job STREAM triad
 bandwidth, efficiency = tok_s * file_bytes / (triad_gbps * 1e9). The fitted value is
 the median across rows; its error is reported by leave-one-out MAPE.
 
-Every output of `estimate()` is ESTIMATED evidence. With no calibration for a backend,
+Every output of `estimate()` is PREDICTED evidence. With no calibration for a backend,
 no estimate is produced (no guessed fudge factor).
 
 `python -m pipeline.estimate_speed` (no subcommand, as `make build` runs it) calibrates
 and, if raw/records_base.json exists, writes raw/speed.json = {record_id: {tier_id: entry}}:
-MEASURED entries from bench CSVs (matched by model_id + quant slug), ESTIMATED entries for
+MEASURED entries from bench CSVs (matched by model_id + quant slug), PREDICTED entries for
 the remaining tiers where compute_fit is not "no".
 
 CLI:
@@ -116,7 +116,7 @@ def calibrate(globs: list[str]) -> dict:
             "by_machine": {m: {"efficiency": round(statistics.median([x["eff"] for x in v]), 3),
                                "triad_bw_gbps": round(statistics.median([x["bw_gbps"] for x in v]), 1),
                                "n_points": len(v)} for m, v in sorted(per_machine.items())},
-            "evidence_level": "ESTIMATED (fitted on MEASURED rows)",
+            "evidence_level": "PREDICTED (fitted on MEASURED rows)",
         }
     CALIB_DIR.mkdir(parents=True, exist_ok=True)
     CALIB_JSON.write_text(json.dumps(out, indent=2) + "\n")
@@ -157,7 +157,7 @@ def efficiency_for(backend: str, quant: str = "") -> float | None:
 
 
 def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu", quant: str = "") -> dict | None:
-    """ESTIMATED gen tok/s for a model whose weights are `size_gb` GB, on `tier_id`. None if
+    """PREDICTED gen tok/s for a model whose weights are `size_gb` GB, on `tier_id`. None if
     the tier has no bandwidth or the backend has no calibration."""
     cfg = yaml.safe_load(open(TIERS))
     tier = next((t for t in cfg["tiers"] if t["id"] == tier_id), None)
@@ -167,7 +167,7 @@ def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu", quant
     eff = efficiency_for(backend, quant)
     if not bw or eff is None or size_gb <= 0:
         return None
-    return {"value": round(bw * eff / size_gb, 2), "metric": "gen_tok_s", "evidence_level": "ESTIMATED",
+    return {"value": round(bw * eff / size_gb, 2), "metric": "gen_tok_s", "evidence_level": "PREDICTED",
             "backend": backend, "context_tokens": 0,
             "source": f"bandwidth {bw} GB/s x efficiency {eff} / {size_gb:.2f} GB"}
 

@@ -8,6 +8,9 @@ directories, so every model in a run sees byte-identical inputs (sha256 in the m
   python -m quality.prepare seg_ade  --out qdata   # ADE20K (SceneParsing) val, 500 images
   python -m quality.prepare seg_coco --out qdata   # COCO val2017, 500 instances (GT box + mask)
   python -m quality.prepare t2i      --out qdata   # PartiPrompts, 32 prompts stratified by category
+  python -m quality.prepare clone    --out qdata   # 40 LibriSpeech test-clean targets + same-speaker prompts
+  python -m quality.prepare music    --out qdata   # 32 MusicCaps captions (AudioSet eval split)
+  python -m quality.prepare edit     --out qdata   # 32 MagicBrush dev first-turn edits (source, instruction, target)
 
 Sizes (n) and seeds are part of the protocol (docs/project-knowledge/08_quality_protocol.md);
 changing them changes the canonical settings string, so old and new rows are never mixed.
@@ -39,6 +42,11 @@ SPEC = {
     "seg_ade": {"n": 500, "seed": 0},
     "seg_coco": {"n": 500, "seed": 0, "min_area": 32 * 32},
     "t2i": {"n": 32, "seed": 0, "min_words": 5},
+    # voice cloning (cross-sentence, as in the VALL-E / F5-TTS LibriSpeech test-clean protocol):
+    # each target sentence is spoken in the voice of a 3-8 s prompt by the same speaker
+    "music": {"n": 32, "seed": 0, "min_words": 8, "max_words": 60, "seconds": 10},
+    "edit": {"n": 32, "seed": 0},
+    "clone": {"n": 40, "seed": 2, "min_words": 6, "max_words": 20, "prompt_s": [3.0, 8.0]},
 }
 
 LIBRISPEECH = ["https://www.openslr.org/resources/12/test-clean.tar.gz",
@@ -256,7 +264,96 @@ def prep_t2i(out: Path) -> None:
                               "population": len(rows), "items": items})
 
 
-PREP = {"asr": prep_asr, "tts": prep_tts, "rerank": prep_rerank, "seg_ade": prep_seg_ade,
+def prep_clone(out: Path) -> None:
+    import soundfile as sf
+
+    s = SPEC["clone"]
+    tf, idx = librispeech_index()
+    d = out / "clone"
+    (d / "prompt").mkdir(parents=True, exist_ok=True)
+    (d / "human").mkdir(parents=True, exist_ok=True)
+    by_spk = defaultdict(list)
+    for u in sorted(idx):
+        by_spk[u.split("-")[0]].append(u)
+    ok = [u for u, (_, t) in idx.items() if s["min_words"] <= len(t.split()) <= s["max_words"]]
+    lo, hi = s["prompt_s"]
+    items = []
+    order = sorted(ok)
+    random.Random(s["seed"]).shuffle(order)
+    for uid in order:  # seeded order; keep the first n targets that have a prompt
+        if len(items) == s["n"]:
+            break
+        prompt = None
+        for p in by_spk[uid.split("-")[0]]:  # first (sorted) other utterance of the speaker in range
+            if p == uid:
+                continue
+            data, sr = sf.read(io.BytesIO(tf.extractfile(idx[p][0]).read()))
+            if lo <= len(data) / sr <= hi:
+                prompt = p
+                sf.write(d / "prompt" / f"{p}.wav", data, sr)
+                break
+        if not prompt:
+            continue
+        m, text = idx[uid]
+        (d / "human" / f"{uid}.flac").write_bytes(tf.extractfile(m).read())
+        items.append({"id": uid, "text": text, "speaker": uid.split("-")[0], "human_audio": f"human/{uid}.flac",
+                      "prompt_id": prompt, "prompt_audio": f"prompt/{prompt}.wav", "prompt_text": idx[prompt][1]})
+    items.sort(key=lambda x: x["id"])
+    write_manifest(d, "clone", {"dataset": "LibriSpeech test-clean: target sentences and same-speaker prompts",
+                                "license": "CC BY 4.0", "source_url": LIBRISPEECH[0], "items": items})
+
+
+def _hf_file(repo: str, filename: str) -> Path:
+    from huggingface_hub import hf_hub_download
+
+    return Path(hf_hub_download(repo_id=repo, filename=filename, repo_type="dataset"))
+
+
+def prep_music(out: Path) -> None:
+    """Captions only (the MusicCaps audio is on YouTube); generated clips are scored against the text."""
+    s = SPEC["music"]
+    rows = list(csv.DictReader(open(_hf_file("google/MusicCaps", "musiccaps-public.csv"), encoding="utf-8")))
+    ok = {r["ytid"]: r for r in rows if r.get("is_audioset_eval") in ("True", "true", "1")
+          and s["min_words"] <= len(r["caption"].split()) <= s["max_words"]}
+    pick = seeded_sample(list(ok), s["n"], s["seed"])
+    d = out / "music"
+    d.mkdir(parents=True, exist_ok=True)
+    items = [{"id": y, "prompt": ok[y]["caption"].strip(), "seed": 1000 + k} for k, y in enumerate(pick)]
+    write_manifest(d, "music", {"dataset": "MusicCaps captions (AudioSet eval split)", "license": "CC BY-SA 4.0",
+                                "source_url": "https://huggingface.co/datasets/google/MusicCaps",
+                                "population": len(ok), "items": items})
+
+
+def prep_edit(out: Path) -> None:
+    """MagicBrush dev split, first turn of each session: source image, instruction, ground-truth target."""
+    import pandas as pd
+    from huggingface_hub import HfFileSystem
+
+    s = SPEC["edit"]
+    fs = HfFileSystem()
+    files = sorted(f for f in fs.glob("datasets/osunlp/MagicBrush/**/*.parquet") if "dev" in f.rsplit("/", 1)[-1])
+    if not files:
+        raise RuntimeError("MagicBrush dev parquet not found")
+    df = pd.concat([pd.read_parquet(fs.open(f, "rb")) for f in files], ignore_index=True)
+    df = df[df["turn_index"].astype(int) == 1]
+    keys = {f"{r.img_id}": i for i, r in enumerate(df.itertuples())}
+    pick = seeded_sample(list(keys), s["n"], s["seed"])
+    d = out / "edit"
+    (d / "img").mkdir(parents=True, exist_ok=True)
+    items = []
+    for k in pick:
+        r = df.iloc[keys[k]]
+        for col, name in (("source_img", "src"), ("target_img", "tgt")):
+            v = r[col]
+            (d / "img" / f"{k}_{name}.png").write_bytes(v["bytes"] if isinstance(v, dict) else v)
+        items.append({"id": k, "instruction": str(r["instruction"]).strip(), "source": f"img/{k}_src.png",
+                      "target": f"img/{k}_tgt.png"})
+    write_manifest(d, "edit", {"dataset": "MagicBrush dev (turn 1)", "license": "CC BY 4.0",
+                               "source_url": "https://huggingface.co/datasets/osunlp/MagicBrush",
+                               "population": len(keys), "items": items})
+
+
+PREP = {"music": prep_music, "edit": prep_edit, "clone": prep_clone, "asr": prep_asr, "tts": prep_tts, "rerank": prep_rerank, "seg_ade": prep_seg_ade,
         "seg_coco": prep_seg_coco, "t2i": prep_t2i}
 
 

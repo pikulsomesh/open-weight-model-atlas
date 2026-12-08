@@ -7,7 +7,7 @@ Output : raw/records_base.json (one dict per model x variant, not yet scored)
 License precedence (03_license_tiers.md): curated/license_audit.yaml (by family, always
 wins) > config/license_rules.yaml > defaults (tier E). Strict policy edge cases add a
 license_treatment_note (shown as an asterisk on the site).
-Memory (02_schema.md) is ESTIMATED; fit uses compute_tiers.yaml usable_mem_gb when set,
+Memory (02_schema.md) is PREDICTED; fit uses compute_tiers.yaml usable_mem_gb when set,
 else the ASSUMPTION fallback in config/pipeline.yaml.
 """
 from __future__ import annotations
@@ -264,18 +264,23 @@ def main() -> int:
             # several checkpoints or bundled encoders stay well below 1000), or, without file
             # sizes, when the name states a size > 100x larger. Names alone are not trusted
             # otherwise: drafts, adapters and distills carry their base model's size.
-            # Then the count is ESTIMATED from the files (bytes / 2) or from the name.
+            # Then the count is PREDICTED from the files (bytes / 2) or from the name.
             nb = name_params(mid)
             wb = float(wbytes) if pd.notna(wbytes) and wbytes else None
             if (wb and wb / params > 1000) or (not wb and nb and nb > 100 * params):
                 params_fix = f"Hub metadata reported {params:,.0f} parameters (implausible); "
                 params = wb / 2 if wb else nb
                 params_est = True
-                params_fix += ("ESTIMATED from weight-file bytes." if wb else "ESTIMATED from the size in the model name.")
+                params_fix += ("PREDICTED from weight-file bytes." if wb else "PREDICTED from the size in the model name.")
         if not params and pd.notna(wbytes) and wbytes:
-            # ESTIMATED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
+            # PREDICTED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
             # errs toward "reference" (not benchmarked), never toward a false edge claim.
             params, params_est = float(wbytes) / 2, True
+        if ov.get("params_total"):
+            # curated/model_overrides.yaml: a count taken from the model card (with its source)
+            # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
+            params, params_est = float(ov["params_total"]), False
+            params_fix = f"params_total from curated/model_overrides.yaml: {overrides[mid].get('reason', '')}"
         role = "edge" if params and params <= edge_max else "reference"
         # above the full-ladder bound a model is edge only through a variant that fits a
         # fit_tiers tier (decided after its variants are built, below)
@@ -345,17 +350,17 @@ def main() -> int:
                         "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
                         "compute_fit": fit_for(area, mgb, fmt, qm),
                         "evidence": {k: v for k, v in {
-                            "params_total": ("ESTIMATED" if params_est else "PUBLISHED") if params else None,
-                            "params_active": ("ESTIMATED" if mm or params_est else "PUBLISHED") if act else None,
+                            "params_total": ("PREDICTED" if params_est else "PUBLISHED") if params else None,
+                            "params_active": ("PREDICTED" if mm or params_est else "PUBLISHED") if act else None,
                             "disk_gb": "PUBLISHED" if wgb else None,
-                            "min_mem_gb": "ESTIMATED" if mgb else None,
+                            "min_mem_gb": "PREDICTED" if mgb else None,
                             "context_length": "PUBLISHED" if kv.get("context_length") else None,
                             "release_date": "PUBLISHED" if m["created_at"] else None,
                             "license_tier": "PUBLISHED"}.items() if v},
                         "is_variant": False, "variant_license": None,
                         "notes": "; ".join(x for x in (
                             "Base (pretrained) checkpoint: listed, not scored for chat." if is_base_ckpt else None,
-                            params_fix or ("Parameter count ESTIMATED from weight-file bytes at 2 bytes/parameter."
+                            params_fix or ("Parameter count PREDICTED from weight-file bytes at 2 bytes/parameter."
                                            if params_est else None),
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
@@ -364,13 +369,13 @@ def main() -> int:
             continue   # larger models: original weights only
         if area in INT8_DYNAMIC_AREAS and fmt == "safetensors" and qm == "none" and params:
             # PyTorch dynamic INT8 (applied at load time; measured by the speed harness).
-            igb = params / 1e9  # 1 byte per weight (linear layers; ESTIMATED upper bound for the rest)
+            igb = params / 1e9  # 1 byte per weight (linear layers; PREDICTED upper bound for the rest)
             im = memory(igb)
             records.append({**records[-1], "id": f"{mid}::torch-int8-dynamic", "quant_method": "torch_dynamic",
                             "quant_type": "INT8", "quant_bits": 8, "bits_per_weight": None,
                             "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": im,
                             "compute_fit": fit_for(area, im, "safetensors", "torch_dynamic"),
-                            "evidence": {**records[-1]["evidence"], "min_mem_gb": "ESTIMATED"},
+                            "evidence": {**records[-1]["evidence"], "min_mem_gb": "PREDICTED"},
                             "is_variant": True, "variant_license": None,
                             "notes": "PyTorch dynamic INT8 quantization of the original weights at load time "
                                      "(torch.ao.quantization.quantize_dynamic); no separate repo."})
@@ -408,9 +413,9 @@ def main() -> int:
                             "compute_fit": fit_for(area, vm, vfmt, qm_v),
                             "evidence": {k: val for k, val in {
                                 "params_total": "PUBLISHED" if params else None,
-                                "params_active": ("ESTIMATED" if mm else "PUBLISHED") if act else None,
+                                "params_active": ("PREDICTED" if mm else "PUBLISHED") if act else None,
                                 "disk_gb": "PUBLISHED" if vgb else None,
-                                "min_mem_gb": "ESTIMATED" if vm else None,
+                                "min_mem_gb": "PREDICTED" if vm else None,
                                 "context_length": "PUBLISHED" if kv.get("context_length") else None,
                                 "release_date": "PUBLISHED" if m["created_at"] else None,
                                 "license_tier": "PUBLISHED"}.items() if val},

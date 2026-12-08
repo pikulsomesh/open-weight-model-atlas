@@ -207,7 +207,7 @@ Columns: **Modalities** (of the atlas's v1 areas), **Licence** (commercial-use t
 | Yang et al. 2026 (energy) | ◐ text, open-weight only | ✗ | ✓ 6 platforms | ◐ FP8 | ✗ Pareto analysis | ✗ |
 | Bafail & Miski 2026 | ◐ speech | ✓ licence-eligible filter | ◐ RTFx, size | ✗ | ✓ MCDM ranking | ✗ one snapshot |
 | MOF / Liesenfeld & Dingemanse / AA Openness | ✓ (as licence frameworks) | ◐ openness, not deployer use rights | ✗ | ✗ | ◐ openness score | ◐ |
-| **This atlas (planned)** | ✓ text, speech, image gen, VLM, embeddings, rerankers | ✓ tiers A–E, clause quoted, strict on ambiguity | ✓ tiers from edge to workstation; MEASURED on GitHub runners + a reference Mac, ESTIMATED elsewhere | ✓ per level incl. 2-bit and ternary, per sub-area | ✓ vs best open model per sub-area | ✓ monthly, versioned |
+| **This atlas (planned)** | ✓ text, speech, image gen, VLM, embeddings, rerankers | ✓ tiers A–E, clause quoted, strict on ambiguity | ✓ tiers from edge to workstation; MEASURED on GitHub runners + a reference Mac, PREDICTED elsewhere | ✓ per level incl. 2-bit and ternary, per sub-area | ✓ vs best open model per sub-area | ✓ monthly, versioned |
 
 **Reading of the matrix.** Every row covers at most three of the six columns fully. Leaderboards cover quality and refresh in one modality; hardware-fit tools cover local compute for text LLMs but not licences or quantization loss; quantization studies are one-off text evaluations on one or two machines; licence work does not touch performance. The one paper that combines a licence filter with speed and quality (Bafail & Miski 2026) is a single-modality snapshot. No row combines licence tiers × local compute × quantization retention across modalities, which is the atlas's claimed contribution.
 

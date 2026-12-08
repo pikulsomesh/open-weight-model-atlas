@@ -1,0 +1,4 @@
+lm_eval[ifeval]
+datasets
+huggingface_hub
+pyyaml

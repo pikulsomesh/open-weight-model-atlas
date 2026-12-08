@@ -9,7 +9,7 @@
   const EV_HELP = {
     MEASURED: "Run by this project (or a community submitter) with the bench harness",
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
-    ESTIMATED: "Computed by this project from other quantities",
+    PREDICTED: "Computed by this project from other quantities",
   };
   // Plain-language tier names, badges and the license card live in license.js (window.ATLAS_LIC).
   const LIC = window.ATLAS_LIC;
@@ -182,7 +182,7 @@
       <p>${esc(sm.definition || "")}</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
-      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best you can use commercially (${LIC.TIERS.A.short} or ${LIC.TIERS.B.short.toLowerCase()}): ${esc(commercial.model_id)}` : ""}.</p>` : ""}
+      ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best commercially usable model (license tier A or B): <strong>${esc(commercial.model_id)}</strong>` : ""}.</p>` : ""}
       ${edgeRef ? `<p class="small">Best edge model (runs on the edge hardware set): <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
 
@@ -253,7 +253,7 @@
     $("matrix").innerHTML = head + "<tbody>" + body + "</tbody>";
     $("more").hidden = models.length <= st.limit;
     $("more").textContent = `Show more (${models.length - shown.length} left)`;
-    $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("ESTIMATED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
+    $("legend").innerHTML = `Rows: models, best score first. Columns: hardware. Cell: best quantization that fits · score as % of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model · speed. ${ev("MEASURED")} ${ev("PUBLISHED")} ${ev("PREDICTED")} mark where each number comes from; a cell shows its weakest. <span class="fit-tight-key">Dashed</span> = fits only tightly. Click a cell for details.`;
   }
 
   // Shortlist: top five edge models for the chosen device, as cards. Ranking = the device's
@@ -347,7 +347,7 @@
           ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.run.command)}</pre>` : ""}` : ""}</div>
         <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : "No score"} ${ev(ns?.evidence_level)}
           ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}</p>
-          ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercial-friendly model.</p>` : ""}
+          ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercially usable model (license tier A or B).</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}
           ${raw ? `<table class="small"><thead><tr><th>Metric</th><th>Value</th><th></th><th>Source</th></tr></thead><tbody>${raw}</tbody></table>` : ""}</div>
         <div><h3>Speed</h3>${c.speed ? `<p>${esc(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}${c.speed.n_repeats ? ` <span class="small muted">(mean ± std of ${esc(c.speed.n_repeats)} runs in one job)</span>` : ""}${c.speed.measured_by ? ` <span class="small muted">by ${esc(c.speed.measured_by)}</span>` : ""}</p>
@@ -426,7 +426,7 @@
         g += `<text class="tick" x="${xb(sp.value + (sp.std || 0)) + 4}" y="${y + 4}">${fmtNum(sp.value)}</text>`;
       }
     });
-    const key = [anyRet ? "● MEASURED · ○ ESTIMATED. Dashed line = 100% of the reference." : "", anySp ? "Whiskers = ± std." : ""].join(" ");
+    const key = [anyRet ? "● MEASURED · ○ PREDICTED. Dashed line = 100% of the reference." : "", anySp ? "Whiskers = ± std." : ""].join(" ");
     return `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Quality retained and measured speed per quantization variant">${g}</svg>
       <p class="small muted">${key}</p>`;
   }

@@ -119,6 +119,7 @@ mispeech/dasheng-0.6B,audio.understanding,,0.63,1749,no runner for this sub-area
 AbijahKaj/whisper-telephony-amd,audio.understanding,,0.008,1727,no runner for this sub-area,,0,
 dima806/music_genres_classification,audio.understanding,,0.095,1719,no runner for this sub-area,,0,
 mtg-upf/discogs-maest-30s-pw-73e-ts,audio.understanding,,0.087,1492,no runner for this sub-area,,0,
+FunAudioLLM/Qwen-Audio-3.1-Jev-Tiny,audio.understanding,,0.927,1394,no runner for this sub-area,,0,
 AntResearch/AntSpeaker,audio.understanding,,0.131,1393,no runner for this sub-area,,0,
 somosnlp-hackathon-2022/wav2vec2-base-finetuned-sentiment-classification-MESD,audio.understanding,,0.095,1248,no runner for this sub-area,,0,
 bookbot/wav2vec2-adult-child-cls,audio.understanding,,0.095,1194,no runner for this sub-area,,0,
@@ -701,6 +702,7 @@ myshell-ai/MeloTTS-Spanish,speech.tts,tts,0.104,16075,failed: architecture not s
 parler-tts/parler-tts-mini-multilingual-v1.1,speech.tts,tts,0.938,14383,failed: architecture not supported by runner,TTS fixes (quality thread),0,ValueError: The checkpoint you are trying to load has model type `parler_tts` but Transformers does not recognize this architecture. This could be because of an
 KittenML/kitten-tts-2-nano,speech.tts,tts,0.273,14159,failed: architecture not supported by runner,TTS fixes (quality thread),0,ValueError: Unrecognized model in KittenML/kitten-tts-2-nano. Should have a `model_type` key in its config.json.
 FunAudioLLM/CosyVoice2-0.5B,speech.tts,tts,0.494,13303,failed: architecture not supported by runner,TTS fixes (quality thread),0,ValueError: Unrecognized model in FunAudioLLM/CosyVoice2-0.5B. Should have a `model_type` key in its config.json.
+suno/bark,speech.tts,tts,0.9,12506,not run yet,TTS fixes (quality thread),0,
 cloud0day3/antalia-mini,speech.tts,tts,0.008,12071,failed: architecture not supported by runner,TTS fixes (quality thread),0,ValueError: The checkpoint you are trying to load has model type `antalia-mini` but Transformers does not recognize this architecture. This could be because of 
 bosonai/higgs-tts-2-3b-base,speech.tts,tts,5.771,11946,skipped: too large for the runner (FP32 or file size),TTS fixes (quality thread),0,
 OpenMOSS-Team/MOSS-TTSD-v1.0,speech.tts,tts,8.355,11088,skipped: too large for the runner (FP32 or file size),TTS fixes (quality thread),0,

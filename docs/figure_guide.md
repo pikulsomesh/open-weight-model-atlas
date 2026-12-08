@@ -24,7 +24,7 @@ Add the drawing code to `paper/figures.py` so the figure regenerates from a snap
 | Width | designed at print size: 3.25 in (one column) or 6.75 in (full width). Never scaled in LaTeX. |
 | Layout | every main-paper figure has at least 3 panels: 1×3, 2×3, or 2 large + 3 small via `subplot_mosaic`; `layout="constrained"`; one shared legend |
 | Colour | fixed per area (`AREA_COLOR`) and per license tier (`TIER_COLOR`) in every figure. Colour is never the only channel: areas also get a marker (`AREA_MARKER`) and line style (`AREA_LS`), tiers D and E a hatch (`TIER_HATCH`), and series get direct labels where they fit. |
-| Evidence level | marker fill: MEASURED filled, PUBLISHED open. ESTIMATED never appears in a main figure. |
+| Evidence level | marker fill: MEASURED filled, PUBLISHED open. PREDICTED never appears in a main figure. |
 | Thresholds | 4B edge cut-off and reference ceilings: thin grey dashed line (`cutoff()`), labelled once |
 | Variance | error bars or bands from repeats; the caption says what they are (e.g. 95% bootstrap CI, n=3) |
 | Axes | labels carry units; log scales say "log scale" |

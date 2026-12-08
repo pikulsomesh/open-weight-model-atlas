@@ -393,7 +393,7 @@
      "name": "Text-to-video",
      "scope": "v1.1",
      "definition": "Generating a video clip from a text prompt.",
-     "notes": "Too heavy for GitHub-hosted runners; speed stays ESTIMATED or PUBLISHED.",
+     "notes": "Too heavy for GitHub-hosted runners; speed stays PREDICTED or PUBLISHED.",
      "benchmark_gap": false,
      "proxy_of": null,
      "metrics": [
