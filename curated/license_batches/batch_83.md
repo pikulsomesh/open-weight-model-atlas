@@ -1,95 +1,18 @@
-# License batch 83 (2026-12-07)
+# License batch 83 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-<<<<<<< HEAD
 ## Family `drivendata/pasketti-phonetic`
 
 - Representative repo: https://huggingface.co/drivendata/pasketti-phonetic (2,714 downloads)
 - Other repos: none
 - HF license tags in family: bigcode-openrail-m
 - Current atlas tier (pre-audit): E
-=======
-## Family `modal-labs/kimi-k3-dflash`
-
-- Representative repo: https://huggingface.co/modal-labs/Kimi-K3-DFlash (1,873 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/modal-labs/Kimi-K3-DFlash/blob/main/LICENSE
-
-```text
-Kimi K3 License
-
-Copyright (c) 2026 Moonshot AI
-
-Permission is hereby granted, free of charge, to any person (the "Licensee")
-obtaining a copy of this software — including the model weights, parameters,
-configuration files, inference and training code, and associated documentation
-(collectively, the "Software") — to deal in the Software without restriction.
-This includes, without limitation, the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of the Software; to run,
-deploy, fine-tune, or otherwise modify the Software and create derivative works
-from it; and to permit persons to whom the Software is furnished to do so, in
-each case subject to the following conditions:
-
-1. The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software. Licensee's use of the
-Software must comply with applicable laws and regulations.
-
-2. "Model as a Service" means giving a third party access to language model
-inference or fine-tuning (e.g., via API) in a manner that allows such third
-party to exercise meaningful control over the inputs, parameters, or training
-data. This does not include (a) end-user products with model capabilities solely
-embedded within specific features or harnesses, or (b) mere relaying of requests
-to models hosted by others.
-
-If the Licensee or any of its affiliates operates a Model as a Service business,
-and the aggregate revenue of the Licensee and its affiliates exceeds 20 million
-US dollars (or the equivalent in other currencies) in total over any consecutive
-12 months, the Licensee must enter into a separate agreement with Moonshot AI
-before using the Software or its derivative works for any commercial purpose. 
-
-3. If the Software (or any derivative works thereof) is used for any of the
-Licensee's commercial products or services that have more than 100 million
-monthly active users, or more than 20 million US dollars (or equivalent in other
-currencies) in monthly revenue, "Kimi K3" must be prominently displayed on the
-user interface of such product or service.
-
-4. The requirements set forth in Sections 2 and 3 do not apply to: (a) internal
-use of the Software, defined as any use that does not make the Software, its
-outputs, or its underlying capabilities available to third parties; or (b) any
-use of the Software accessed through Moonshot AI's official products or
-certified inference partners.
-
-5. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS”
-BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
-AND NONINFRINGEMENT. IN NO EVENT SHALL MOONSHOT AI OR ITS AFFILIATES OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-For any questions regarding this license, please contact <license@moonshot.ai>.
-```
-
-## Family `davidau/gemma-3`
-
-- Representative repo: https://huggingface.co/DavidAU/gemma-3-1b-it-heretic-extreme-uncensored-abliterated (958 downloads)
-- Other repos: DavidAU/Gemma-3-1B-it-GLM-4.7-Flash-Heretic-Uncensored-Thinking
-- HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A, E
->>>>>>> origin/main
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-<<<<<<< HEAD
 ## Family `skywork/skyreels-v1-hunyuan-i2v`
 
 - Representative repo: https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-I2V (2,682 downloads)
@@ -98,166 +21,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
-=======
-## Family `ncair1/yoruba-asr`
-
-- Representative repo: https://huggingface.co/NCAIR1/Yoruba-ASR (1,858 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**Effective Date:** September 2025  
-**Version:** 1.0  
-
----
-
-## 1. Introduction & Scope  
-Awarri Technologies, in partnership with the Federal Government of Nigeria, hereby releases **Yoruba-ASR**, an Automatic Speech Recognition (ASR) model for the Yoruba language, based on the Whisper Small architecture.   
-
-Yoruba-ASR is released under an Open-Source Research and Innovation License inspired by permissive licenses such as Apache 2.0 and MIT, but with additional restrictions tailored for responsible use in Nigeria and globally.  
-
-The model is intended to support:  
-
-- Research and academic study  
-- Education and capacity development  
-- Civic technology and accessibility initiatives  
-- Linguistic and cultural preservation, and community projects  
-
-⚠️ Yoruba-ASR is *not* an enterprise-grade or commercial system. Commercial or large-scale enterprise use requires a separate licensing agreement (see Section 3).  
-
----
-
-## 2. License Grant  
-Subject to compliance with these Terms, users are granted a worldwide, royalty-free, non-exclusive, non-transferable license to:  
-
-- Download, use, and run Yoruba-ASR for permitted purposes  
-- Modify, adapt, and create derivative works of Yoruba-ASR  
-- Redistribute Yoruba-ASR and derivative works under these same Terms  
-
-**Conditions:**  
-1. Attribution must be given to:  
-   > “Awarri Technologies and the Federal Government of Nigeria, developers of N-ATLaS (Yoruba-ASR).”  
-
-2. Derivative works must be released under the same license, ensuring consistency and traceability.  
-3. If Yoruba-ASR or its derivatives are renamed, they must carry the suffix: **“Powered by Awarri.”**  
-
----
-
-## 3. User License Cap (1000 Users)  
-Use of Yoruba-ASR is limited to organizations, institutions, or projects with no more than **1000 active end-users**.  
-
-- An *active end-user* is an individual who directly interacts with Yoruba-ASR outputs (e.g., via an app, website, or integrated service) within a rolling 30-day period.  
-- Organizations exceeding the 1000-user cap must obtain a **commercial license** directly from Awarri Technologies in partnership with the Federal Ministry of Communications, Innovation, and Digital Economy.  
-
----
-
-## 4. Acceptable Use  
-
-### ✅ Permitted Use Cases include (but are not limited to):  
-- Academic and non-profit research  
-- Accessibility for persons with disabilities  
-- Language and cultural preservation projects  
-- Civic technology and public benefit applications  
-- Education, training, and community innovation  
-
-### ❌ Prohibited Use Cases include (but are not limited to):  
-- Surveillance or unlawful monitoring  
-- Discriminatory profiling or exclusionary practices  
-- Disinformation, impersonation, or synthetic fraud  
-- Military, intelligence, or weaponized deployment  
-- Exploitative, harmful, or unlawful applications  
-
----
-
-## 5. Limitations & Disclaimer  
-- Yoruba-ASR is released **“as-is”**, without warranties of any kind, express or implied.  
-
-**Known limitations include:**  
-- Dialectal coverage: Some regional dialects of Yoruba may have varying accuracy levels  
-- Code-switching: Reduced performance when mixing Yoruba with English or other languages  
-- Audio quality: Performance degrades with poor audio or excessive background noise  
-- Children’s speech: Limited training data for younger speakers  
-
-Neither Awarri Technologies nor the Federal Government of Nigeria shall be liable for damages arising from the use of Yoruba-ASR.  
-
----
-
-## 6. Ethical & Cultural Considerations  
-Users must:  
-
-- Respect Nigeria’s cultural and linguistic diversity, particularly within Yoruba speaking communities  
-- Ensure transparent reporting of accuracy, bias, and limitations  
-- Uphold human rights and privacy standards in all deployments  
-
----
-
-## 7. Data & Privacy  
-- All training data used in Yoruba-ASR was either publicly available or government-approved for use.  
-- Users are strictly prohibited from using Yoruba-ASR for unauthorized personal data scraping, collection, or profiling.  
-
----
-
-## 8. Governance & Updates  
-- Governance and oversight are led by the Federal Ministry of Communications, Innovation, and Digital Economy, in collaboration with the National Centre for Artificial Intelligence & Robotics (NCAIR).  
-- Awarri Technologies shall act as the technical maintainer and custodian of Yoruba-ASR.  
-- Updates, improvements, and community contributions will be published periodically.  
-- Users must comply with the specific Terms attached to each version release.  
-
----
-
-## 9. Legal & Jurisdiction  
-- These Terms are governed by the laws of the Federal Republic of Nigeria.  
-- In the event of a dispute, parties agree to seek resolution first through mediation under the auspices of the Federal Ministry of Justice, before pursuing litigation in Nigerian courts.  
-
----
-
-## 10. Termination  
-The Federal Government of Nigeria and Awarri Technologies reserve the right to revoke, suspend, or terminate usage rights if these Terms are violated.  
-
-Termination may apply to individual users, institutions, or organizations found in breach.  
-
----
-
-## 11. Contact & Attribution  
-
-For licensing, inquiries, and commercial partnerships regarding Yoruba-ASR, contact:  
-
-**Awarri Technologies**  
-- Email: [datasupport@awarri.com](mailto:datasupport@awarri.com)  
-- Website: [awarri.com](https://awarri.com)  
-
-**Federal Ministry of Communications, Innovation, and Digital Economy**  
-- Email: [ncair@nitda.gov.ng](mailto:ncair@nitda.gov.ng)  
-- Website: [NCAIR](https://ncair.nitda.gov.ng/)  
-
-**Required attribution in all public use:**  
-> “Yoruba-ASR is developed by Awarri Technologies in partnership with the Federal Government of Nigeria.”  
-
-If renamed, the model must carry the suffix:  
-> **“Powered by Awarri.”**  
-
-
----
-
-*This model contributes to digital inclusion, cultural preservation, and the advancement of indigenous language technologies in Nigeria.*
-```
-
-## Family `meta-llama/llamaguard`
-
-- Representative repo: https://huggingface.co/meta-llama/LlamaGuard-7b (1,829 downloads)
-- Other repos: none
-- HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
->>>>>>> origin/main
 
 ### `LICENSE.txt` (verbatim)
 Source: https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-I2V/blob/main/LICENSE.txt
@@ -306,21 +69,11 @@ The community usage of Skywork model requires [Skywork Community License](https:
 
 ## Family `nvidia/nv-reason-cxr`
 
-<<<<<<< HEAD
 - Representative repo: https://huggingface.co/nvidia/NV-Reason-CXR-3B (2,662 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
-=======
-## Family `internlm/internlm2-5-1`
-
-- Representative repo: https://huggingface.co/internlm/internlm2_5-1_8b-chat (1,814 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
->>>>>>> origin/main
 - Gated: no
 
 ### `LICENSE` (verbatim)
@@ -370,7 +123,6 @@ EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, W
 “Built with Qwen”. Notice: Qwen is licensed under the Qwen RESEARCH LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved. https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE
 ```
 
-<<<<<<< HEAD
 ### Model card: License section (verbatim)
 
 ```text
@@ -380,11 +132,6 @@ NVIDIA OneWay Non-Commercial License for academic research purposes
 ## Family `iapp/openthai2.1-asr-streaming-20261202`
 
 - Representative repo: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202 (2,657 downloads)
-=======
-## Family `royokong/e5-v`
-
-- Representative repo: https://huggingface.co/royokong/e5-v (1,771 downloads)
->>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -719,7 +466,6 @@ Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202/blob/main
 ### `LICENSE-OpenMDW-1.1` (verbatim)
 Source: https://huggingface.co/iapp/OpenThai2.1-ASR-Streaming-20261202/blob/main/LICENSE-OpenMDW-1.1
 
-<<<<<<< HEAD
 ```text
 OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
 
@@ -777,9 +523,6 @@ MATERIALS, THE USE THEREOF OR OTHER DEALINGS THEREIN.
 ## Family `somosnlp-hackathon-2022/paraphrase-spanish-distilroberta`
 
 - Representative repo: https://huggingface.co/somosnlp-hackathon-2022/paraphrase-spanish-distilroberta (2,657 downloads)
-=======
-- Representative repo: https://huggingface.co/human-centered-summarization/financial-summarization-pegasus (1,761 downloads)
->>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -788,7 +531,6 @@ MATERIALS, THE USE THEREOF OR OTHER DEALINGS THEREIN.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-<<<<<<< HEAD
 ## Family `tiiuae/falcon-h1-tiny-multilingual`
 
 - Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-Multilingual-100M-Instruct (2,645 downloads)
@@ -796,20 +538,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-=======
-## Family `nvidia/nemotron-content-safety`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B (1,760 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
->>>>>>> origin/main
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-<<<<<<< HEAD
 ## Family `baichuan-inc/baichuanmed-ocr`
 
 - Representative repo: https://huggingface.co/baichuan-inc/BaichuanMed-OCR-7B (2,618 downloads)
@@ -973,28 +705,6 @@ This Stability AI Model is licensed under the Stability AI Community License, Co
 ## Family `huggingfacem4/florence-2-docvqa`
 
 - Representative repo: https://huggingface.co/HuggingFaceM4/Florence-2-DocVQA (2,575 downloads)
-=======
-### Model card: License section (verbatim)
-
-```text
-Use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/), [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy).
-```
-
-## Family `nvidia/nemotron-flash`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Flash-1B (1,704 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `webbrain-one/webbrain-lingloop`
-
-- Representative repo: https://huggingface.co/webbrain-one/WebBrain-LingLoop-8B-A1.3B (1,694 downloads)
->>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -1,8 +1,7 @@
-# License batch 28 (2026-12-07)
+# License batch 28 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-<<<<<<< HEAD
 ## Family `rundiffusion/juggernaut-xl-lightning`
 
 - Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-Lightning (90,148 downloads)
@@ -17,20 +16,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `google/pegasus-xsum`
 
 - Representative repo: https://huggingface.co/google/pegasus-xsum (89,521 downloads)
-=======
-## Family `laxhar/noobai-xl-vpred-1.0`
-
-- Representative repo: https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0 (85,962 downloads)
->>>>>>> origin/main
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-<<<<<<< HEAD
 ## Family `laxhar/noobai-xl-vpred-1.0`
 
 - Representative repo: https://huggingface.co/Laxhar/noobai-XL-Vpred-1.0 (88,927 downloads)
@@ -92,11 +85,6 @@ Krea does not claim copyright or other intellectual property rights over content
 ## Family `stabilityai/stable-audio-3-small-sfx`
 
 - Representative repo: https://huggingface.co/stabilityai/stable-audio-3-small-sfx (81,772 downloads)
-=======
-## Family `stabilityai/stable-audio-3-small-sfx`
-
-- Representative repo: https://huggingface.co/stabilityai/stable-audio-3-small-sfx (81,281 downloads)
->>>>>>> origin/main
 - Other repos: stabilityai/stable-audio-3-small-sfx-base
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -173,7 +161,6 @@ Link: https://huggingface.co/stabilityai/stable-audio-3-small-sfx/blob/main/LICE
 ### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/stabilityai/stable-audio-3-small-sfx/blob/main/NOTICE
 
-<<<<<<< HEAD
 ## Family `was/minimax-h3-singularity-v2-pruned`
 
 - Representative repo: https://huggingface.co/WAS/Minimax-h3_Singularity_v2_pruned (83,694 downloads)
@@ -181,76 +168,6 @@ Link: https://huggingface.co/stabilityai/stable-audio-3-small-sfx/blob/main/NOTI
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
-=======
-## Family `classla/wav2vec2-xls-r-parlaspeech-hr`
-
-- Representative repo: https://huggingface.co/classla/wav2vec2-xls-r-parlaspeech-hr (83,716 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `gsdf/counterfeit-v2.5`
-
-- Representative repo: https://huggingface.co/gsdf/Counterfeit-V2.5 (82,977 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiiuae/falcon3`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon3-1B-Instruct (33,309 downloads)
-- Other repos: tiiuae/Falcon3-7B-Instruct, tiiuae/Falcon3-3B-Instruct, tiiuae/Falcon3-10B-Instruct, tiiuae/Falcon3-7B-Base, tiiuae/Falcon3-1B-Base, tiiuae/Falcon3-10B-Base, tiiuae/Falcon3-3B-Base
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-3-nano-omni`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16 (80,416 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Use of this model is governed by the  [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/)<br>
-```
-
-## Family `onethink/onethinker`
-
-- Representative repo: https://huggingface.co/OneThink/OneThinker-8B (63,973 downloads)
-- Other repos: OneThink/OneThinker-SFT-Qwen3-8B
-- HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `supertone/supertonic-3`
-
-- Representative repo: https://huggingface.co/Supertone/supertonic-3 (79,526 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
->>>>>>> origin/main
 - Gated: no
 
 ### `LICENSE` (verbatim)
@@ -358,38 +275,9 @@ MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyrig
 MiniMax H3 Community License Agreement. See [LICENSE](LICENSE) and [NOTICE](NOTICE).
 ```
 
-<<<<<<< HEAD
 ## Family `classla/wav2vec2-xls-r-parlaspeech-hr`
 
 - Representative repo: https://huggingface.co/classla/wav2vec2-xls-r-parlaspeech-hr (83,575 downloads)
-=======
-## Family `nvidia/llama-3-3-nemotron-super`
-
-- Representative repo: https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1_5-FP8 (78,824 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Your use of this model is governed by the [NVIDIA Open Model License.](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) Additional Information: [Llama 3.3 Community License Agreement](https://www.llama.com/llama3_3/license/). Built with Llama.
-
-**Model Developer:** NVIDIA
-
-**Model Dates:** Trained between November 2024 and July 2025
-
-**Data Freshness:**  The pretraining data has a cutoff of 2023 per Meta Llama 3.3 70B
-```
-
-## Family `jhgan/ko-sbert-sts`
-
-- Representative repo: https://huggingface.co/jhgan/ko-sbert-sts (78,434 downloads)
->>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T23:39:33Z",
+ "generated_at": "2026-12-08T02:46:11Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -30,6 +30,27 @@
   }
  },
  "models": [
+  {
+   "model_id": "facebook/musicgen-medium",
+   "sub_area": "audio.music_gen",
+   "params_total": 1500000000.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 1997111,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "facebook/musicgen-medium::original",
+     "repo": "facebook/musicgen-medium",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 11.956,
+     "min_mem_gb": 12.46
+    }
+   ]
+  },
   {
    "model_id": "facebook/musicgen-small",
    "sub_area": "audio.music_gen",
@@ -489,6 +510,27 @@
      "quant_method": "none",
      "disk_gb": 15.752,
      "min_mem_gb": 16.25
+    }
+   ]
+  },
+  {
+   "model_id": "facebook/musicgen-large",
+   "sub_area": "audio.music_gen",
+   "params_total": 3300000000.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 3082,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "facebook/musicgen-large::original",
+     "repo": "facebook/musicgen-large",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 13.719,
+     "min_mem_gb": 14.22
     }
    ]
   },
@@ -85703,76 +85745,6 @@
      "quant_method": "none",
      "disk_gb": 9.32,
      "min_mem_gb": 10.36
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q8_0",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q8_0.gguf",
-     "format": "gguf",
-     "quant_type": "Q8_0",
-     "quant_method": "gguf",
-     "disk_gb": 4.611,
-     "min_mem_gb": 5.65
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q6_k",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q6_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q6_K",
-     "quant_method": "gguf",
-     "disk_gb": 3.563,
-     "min_mem_gb": 4.6
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q5_k_m",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q5_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q5_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 3.161,
-     "min_mem_gb": 4.2
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q4_k_m",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q4_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q4_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 2.783,
-     "min_mem_gb": 3.82
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-iq4_xs",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.IQ4_XS.gguf",
-     "format": "gguf",
-     "quant_type": "IQ4_XS",
-     "quant_method": "gguf",
-     "disk_gb": 2.594,
-     "min_mem_gb": 3.63
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q3_k_m",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q3_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q3_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 2.319,
-     "min_mem_gb": 3.36
-    },
-    {
-     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q2_k",
-     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
-     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q2_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q2_K",
-     "quant_method": "gguf",
-     "disk_gb": 1.959,
-     "min_mem_gb": 3.0
     }
    ]
   },
@@ -88439,7 +88411,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 19.016,
-     "min_mem_gb": 11.86
+     "min_mem_gb": 9.65
     }
    ]
   },
@@ -88607,7 +88579,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 26.644,
-     "min_mem_gb": 17.58
+     "min_mem_gb": 11.57
     }
    ]
   },
@@ -88901,7 +88873,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 27.739,
-     "min_mem_gb": 17.58
+     "min_mem_gb": 12.66
     }
    ]
   },
@@ -88943,7 +88915,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 28.42,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 11.37
     }
    ]
   },
@@ -88964,7 +88936,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 28.907,
-     "min_mem_gb": 23.22
+     "min_mem_gb": 11.86
     }
    ]
   },
@@ -89237,7 +89209,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 25.39,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 10.02
     }
    ]
   },
@@ -89447,7 +89419,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 14.825,
-     "min_mem_gb": 13.55
+     "min_mem_gb": 7.78
     }
    ]
   },
@@ -89720,7 +89692,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 24.766,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 10.02
     }
    ]
   },
@@ -89762,7 +89734,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 25.339,
-     "min_mem_gb": 16.96
+     "min_mem_gb": 10.88
     }
    ]
   },
@@ -89846,7 +89818,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 29.191,
-     "min_mem_gb": 23.22
+     "min_mem_gb": 11.86
     }
    ]
   },
@@ -89972,7 +89944,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 25.293,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 10.02
     }
    ]
   },
@@ -90014,7 +89986,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 24.766,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 10.02
     }
    ]
   },
@@ -90077,7 +90049,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 24.006,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 10.02
     }
    ]
   },
@@ -90140,7 +90112,7 @@
      "quant_type": "bf16",
      "quant_method": "none",
      "disk_gb": 26.075,
-     "min_mem_gb": 23.22
+     "min_mem_gb": 11.86
     }
    ]
   },
@@ -90182,7 +90154,7 @@
      "quant_type": "f32",
      "quant_method": "none",
      "disk_gb": 28.42,
-     "min_mem_gb": 19.55
+     "min_mem_gb": 11.37
     }
    ]
   },

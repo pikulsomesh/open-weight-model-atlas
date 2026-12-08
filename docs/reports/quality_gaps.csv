@@ -4,15 +4,15 @@ text.chat,Qwen/Qwen2.5-1.5B-Instruct,downloads,5,1.544,1,"retention/ (arc_challe
 text.chat,Qwen/Qwen2.5-0.5B-Instruct,downloads,6,0.494,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,Qwen/Qwen2.5-3B-Instruct,downloads,9,3.086,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.chat,Qwen/Qwen2.5-Coder-7B-Instruct,downloads,10,7.616,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,allenai/Llama-3.1-Tulu-3-8B,score,1,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct,score,2,7.818,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,allenai/Llama-3.1-Tulu-3-8B-DPO,score,3,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct,score,4,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct,score,5,2.405,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,Orenguteng/Llama-3.1-8B-Lexi-Uncensored-V2,score,6,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,tiiuae/Falcon3-7B-Instruct,score,7,7.456,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,huihui-ai/Qwen2.5-7B-Instruct-abliterated-v2,score,8,7.616,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.chat,DeepMount00/Llama-3-8b-Ita,score,10,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,Qwen/Qwen2.5-7B-Instruct-1M,score,1,7.616,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,allenai/Llama-3.1-Tulu-3-8B,score,2,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct,score,3,7.818,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,allenai/Llama-3.1-Tulu-3-8B-DPO,score,4,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct,score,5,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct,score,6,2.405,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,GritLM/GritLM-7B,score,7,7.242,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,Orenguteng/Llama-3.1-8B-Lexi-Uncensored-V2,score,8,8.03,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.chat,h2oai/h2ovl-mississippi-2b,score,10,2.152,1,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,EbanLee/kobart-summary-v3,downloads,1,0.124,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,Falconsai/text_summarization,downloads,2,0.061,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,IlyaGusev/rut5_base_sum_gazeta,downloads,3,0.489,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
@@ -24,7 +24,9 @@ text.summarization,d0rj/rut5-base-summ,downloads,8,0.223,0,"retention/ (arc_chal
 text.summarization,facebook/bart-large-cnn,downloads,9,0.406,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,facebook/bart-large-xsum,downloads,10,0.813,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 speech.asr,pyannote/speaker-diarization-community-1,downloads,4,0.016,0,quality/ LibriSpeech WER
+speech.asr,microsoft/Phi-4-multimodal-instruct,score,5,5.574,1,quality/ LibriSpeech WER
 speech.tts,k2-fsa/OmniVoice,downloads,3,0.613,0,quality/ TTS WER + UTMOS
+speech.tts,moonshotai/Kimi-Audio-7B-Instruct,score,3,9.766,1,quality/ TTS WER + UTMOS
 speech.s2s,nvidia/bigvgan_v2_22khz_80band_256x,downloads,1,1.895,0,none yet
 speech.s2s,nvidia/bigvgan_v2_44khz_128band_512x,downloads,2,2.015,0,none yet
 speech.s2s,nvidia/personaplex-7b-v1,downloads,3,8.371,0,none yet
@@ -95,16 +97,14 @@ imagegen.t2i,Lykon/dreamshaper-7,downloads,4,0.86,0,quality/ CLIPScore (Parti)
 imagegen.t2i,cagliostrolab/animagine-xl-4.0,downloads,5,2.567,0,quality/ CLIPScore (Parti)
 imagegen.t2i,RunDiffusion/Juggernaut-XL-v9,downloads,6,3.469,0,quality/ CLIPScore (Parti)
 imagegen.t2i,Lykon/DreamShaper,downloads,10,2.741,0,quality/ CLIPScore (Parti)
-imagegen.editing,black-forest-labs/FLUX.2-klein-4b-fp8,downloads,1,2.035,0,none yet
-imagegen.editing,black-forest-labs/FLUX.2-klein-base-4B,downloads,2,3.876,0,none yet
-imagegen.editing,black-forest-labs/FLUX.2-klein-4B,downloads,3,3.876,0,none yet
-imagegen.editing,black-forest-labs/FLUX.2-small-decoder,downloads,4,0.062,0,none yet
-imagegen.editing,black-forest-labs/FLUX.2-klein-base-4b-fp8,downloads,5,2.045,0,none yet
-imagegen.editing,stabilityai/stable-diffusion-xl-refiner-1.0,downloads,6,2.26,0,none yet
-imagegen.editing,timbrooks/instruct-pix2pix,downloads,7,0.86,0,none yet
-imagegen.editing,black-forest-labs/FLUX.2-klein-4b-nvfp4,downloads,8,1.23,0,none yet
-imagegen.editing,nvidia/Fixer,downloads,9,0.713,0,none yet
-imagegen.editing,caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr,downloads,10,0.024,0,none yet
+imagegen.editing,black-forest-labs/FLUX.2-klein-4b-fp8,downloads,1,2.035,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,black-forest-labs/FLUX.2-klein-base-4B,downloads,2,3.876,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,black-forest-labs/FLUX.2-small-decoder,downloads,4,0.062,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,black-forest-labs/FLUX.2-klein-base-4b-fp8,downloads,5,2.045,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,stabilityai/stable-diffusion-xl-refiner-1.0,downloads,6,2.26,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,black-forest-labs/FLUX.2-klein-4b-nvfp4,downloads,8,1.23,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,nvidia/Fixer,downloads,9,0.713,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr,downloads,10,0.024,0,quality/ DINO similarity to MagicBrush targets
 video.t2v,Lightricks/LTX-Video,downloads,1,1.923,1,none yet
 video.t2v,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,downloads,2,1.419,0,none yet
 video.t2v,Wan-AI/Wan2.1-T2V-1.3B,downloads,3,1.419,1,none yet
@@ -148,29 +148,28 @@ multimodal.generalist,google/gemma-4-31B-it-assistant,downloads,7,0.47,0,none ye
 multimodal.generalist,google/gemma-4-12B-it-assistant,downloads,8,0.423,0,none yet
 multimodal.generalist,google/gemma-4-E2B,downloads,9,5.123,0,none yet
 multimodal.generalist,OneThink/OneThinker-8B,downloads,10,8.767,0,none yet
+multimodal.generalist,openbmb/MiniCPM-o-2_6,score,1,8.675,1,none yet
+multimodal.generalist,deepseek-ai/Janus-1.3B,score,2,2.089,1,none yet
 retrieval.embeddings,Kingsoft-LLM/QZhou-Embedding,score,1,7.071,1,bench embed nDCG@10
 retrieval.embeddings,Qwen/Qwen3-Embedding-8B,score,2,7.567,1,bench embed nDCG@10
 retrieval.embeddings,infgrad/Jasper-Token-Compression-600M,score,3,0.607,1,bench embed nDCG@10
 retrieval.embeddings,Qwen/Qwen3-Embedding-4B,score,4,4.022,1,bench embed nDCG@10
 retrieval.embeddings,annamodels/LGAI-Embedding-Preview,score,5,7.111,1,bench embed nDCG@10
-retrieval.embeddings,opensearch-project/opensearch-neural-embed-v1,score,6,0.596,1,bench embed nDCG@10
-retrieval.embeddings,codefuse-ai/F2LLM-4B,score,7,4.022,1,bench embed nDCG@10
-retrieval.embeddings,codefuse-ai/F2LLM-v2-8B,score,8,7.568,1,bench embed nDCG@10
-retrieval.embeddings,codefuse-ai/F2LLM-v2-4B,score,9,4.022,1,bench embed nDCG@10
-retrieval.embeddings,codefuse-ai/F2LLM-1.7B,score,10,1.721,1,bench embed nDCG@10
+retrieval.embeddings,opensearch-project/opensearch-neural-embed-v1,score,7,0.596,1,bench embed nDCG@10
+retrieval.embeddings,codefuse-ai/F2LLM-4B,score,8,4.022,1,bench embed nDCG@10
+retrieval.embeddings,codefuse-ai/F2LLM-v2-8B,score,9,7.568,1,bench embed nDCG@10
+retrieval.embeddings,codefuse-ai/F2LLM-v2-4B,score,10,4.022,1,bench embed nDCG@10
 retrieval.reranking,Qwen/Qwen3-Reranker-4B,downloads,4,4.022,0,quality/ rerank nDCG@10
 retrieval.reranking,Qwen/Qwen3-Reranker-0.6B,downloads,7,0.596,0,quality/ rerank nDCG@10
 retrieval.reranking,jinaai/jina-reranker-v3,downloads,10,0.597,0,quality/ rerank nDCG@10
-audio.music_gen,facebook/musicgen-small,downloads,1,0.591,0,none yet
-audio.music_gen,stabilityai/stable-audio-3-medium,downloads,2,2.305,0,none yet
-audio.music_gen,Comfy-Org/ACE-Step,downloads,3,3.85,0,none yet
-audio.music_gen,ACE-Music/Ace-Step1.5,downloads,4,5.013,0,none yet
-audio.music_gen,stabilityai/stable-audio-3-small-sfx,downloads,5,0.568,0,none yet
-audio.music_gen,stabilityai/stable-audio-3-small-music,downloads,6,0.568,0,none yet
-audio.music_gen,stabilityai/stable-audio-open-1.0,downloads,7,1.213,0,none yet
-audio.music_gen,ACE-Music/acestep-5Hz-lm-0.6B,downloads,8,0.663,0,none yet
-audio.music_gen,m-a-p/YuE2-3B,downloads,9,3.631,0,none yet
-audio.music_gen,ACE-Music/acestep-5Hz-lm-4B,downloads,10,4.19,0,none yet
+audio.music_gen,stabilityai/stable-audio-3-medium,downloads,3,2.305,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,Comfy-Org/ACE-Step,downloads,4,3.85,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,ACE-Music/Ace-Step1.5,downloads,5,5.013,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,stabilityai/stable-audio-3-small-sfx,downloads,6,0.568,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,stabilityai/stable-audio-3-small-music,downloads,7,0.568,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,stabilityai/stable-audio-open-1.0,downloads,8,1.213,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,ACE-Music/acestep-5Hz-lm-0.6B,downloads,9,0.663,0,quality/ CLAP score (MusicCaps captions)
+audio.music_gen,m-a-p/YuE2-3B,downloads,10,3.631,0,quality/ CLAP score (MusicCaps captions)
 audio.understanding,laion/clap-htsat-fused,downloads,1,0.154,0,none yet
 audio.understanding,audeering/wav2vec2-large-robust-24-ft-age-gender,downloads,2,0.318,0,none yet
 audio.understanding,MIT/ast-finetuned-audioset-10-10-0.4593,downloads,3,0.087,0,none yet
@@ -181,3 +180,5 @@ audio.understanding,OpenMuQ/MuQ-large-msd-iter,downloads,7,0.333,0,none yet
 audio.understanding,xbgoose/hubert-large-speech-emotion-recognition-russian-dusha-finetuned,downloads,8,0.316,0,none yet
 audio.understanding,prithivMLmods/Common-Voice-Gender-Detection,downloads,9,0.095,0,none yet
 audio.understanding,onecxi/open-vakgyata,downloads,10,0.059,0,none yet
+audio.understanding,DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B,score,1,0.132,1,none yet
+audio.understanding,fixie-ai/ultravox-v0_5-llama-3_2-1b,score,2,0.683,1,none yet

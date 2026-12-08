@@ -1,4 +1,5 @@
 model_id,sub_area,task,params_b,hf_downloads,reason,owned_by,queued,last_error
+facebook/musicgen-medium,audio.music_gen,music,1.5,1997111,not run yet,,1,
 stabilityai/stable-audio-3-medium,audio.music_gen,music,2.305,131252,failed: gated repo,,0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/stabilityai/stable-audio-3-medium. 403 Client Error. (R
 Comfy-Org/ACE-Step,audio.music_gen,music,3.85,123275,skipped: too large for the runner (FP32 or file size),,0,
 ACE-Music/Ace-Step1.5,audio.music_gen,music,5.013,113109,skipped: too large for the runner (FP32 or file size),,0,
@@ -18,6 +19,7 @@ stabilityai/stable-audio-3-small-music-base,audio.music_gen,music,0.568,6764,fai
 MiniMaxAI/MiniMax-Music3,audio.music_gen,music,2.432,5360,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `minimax_music3` but Transformers does not recognize this architecture. This could be because o
 slseanwu/MIDI-LLM_Llama-3.2-1B,audio.music_gen,music,1.724,4827,failed: other failure,,0,TypeError: unsupported operand type(s) for /: 'int' and 'NoneType'
 HeartMuLa/HeartMuLa-oss-3B-happy-new-year,audio.music_gen,music,3.938,3469,skipped: too large for the runner (FP32 or file size),,0,
+facebook/musicgen-large,audio.music_gen,music,3.3,3082,not run yet,,1,
 stabilityai/stable-audio-3-small-sfx-base,audio.music_gen,music,0.568,2843,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in stabilityai/stable-audio-3-small-sfx-base. Should have a `model_type` key in its config.json.
 declare-lab/TangoFlux,audio.music_gen,music,2.031,2586,failed: architecture not supported by runner,,0,ValueError: Unrecognized model in declare-lab/TangoFlux. Should have a `model_type` key in its config.json.
 facebook/musicgen-stereo-large,audio.music_gen,music,3.463,2311,skipped: too large for the runner (FP32 or file size),,0,

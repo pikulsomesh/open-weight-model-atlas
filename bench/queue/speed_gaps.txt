@@ -1,3 +1,5 @@
+facebook/musicgen-medium
+facebook/musicgen-large
 PublicPrompts/All-In-One-Pixel-Model
 KBlueLeaf/Kohaku-XL-Zeta
 HelpingAI/PixelGen

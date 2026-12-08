@@ -1,8 +1,7 @@
-# License batch 41 (2026-12-07)
+# License batch 41 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-<<<<<<< HEAD
 ## Family `nvidia/nvidia-nemotronlabs-re-use`
 
 - Representative repo: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE (30,539 downloads)
@@ -102,13 +101,6 @@ This project is currently not accepting contributions.
 - Representative repo: https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B (10,276 downloads)
 - Other repos: allenai/Llama-3.1-Tulu-3-8B-SFT, allenai/Llama-3.1-Tulu-3-8B-DPO, allenai/Llama-3.1-Tulu-3-70B, allenai/Llama-3.1-Tulu-3-70B-DPO, allenai/Llama-3.1-Tulu-3-70B-SFT, allenai/Llama-3.1-Tulu-3-8B-RM
 - HF license tags in family: llama3.1
-=======
-## Family `stabilityai/stable-audio-open-1.0`
-
-- Representative repo: https://huggingface.co/stabilityai/stable-audio-open-1.0 (26,992 downloads)
-- Other repos: none
-- HF license tags in family: other
->>>>>>> origin/main
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -120,7 +112,6 @@ Source: https://huggingface.co/allenai/Llama-3.1-Tulu-3-8B/blob/main/notice.txt
 Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved. Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms. Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved.
 ```
 
-<<<<<<< HEAD
 ### Model card: License section (verbatim)
 
 ```text
@@ -138,18 +129,10 @@ The models have been fine-tuned using a dataset mix with outputs generated from 
 - Representative repo: https://huggingface.co/llamaindex/OCRia-nano (30,184 downloads)
 - Other repos: none
 - HF license tags in family: other
-=======
-## Family `sd2-community/stable-diffusion-2-1`
-
-- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-1-base (14,070 downloads)
-- Other repos: sd2-community/stable-diffusion-2-1
-- HF license tags in family: openrail++
->>>>>>> origin/main
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
-<<<<<<< HEAD
 ### `LICENSE` (verbatim)
 Source: https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE
 
@@ -248,23 +231,13 @@ You own your outputs. [LiteParse](https://github.com/run-llama/liteparse), which
 the Apache License 2.0 and is not covered by this license; ONNX Runtime (MIT), which LiteParse downloads to run them,
 keeps its own license. See Attachment B of the license.
 ```
-=======
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
->>>>>>> origin/main
 
 ## Family `internlm/internlm2-5`
 
-<<<<<<< HEAD
 - Representative repo: https://huggingface.co/internlm/internlm2_5-7b-chat (23,624 downloads)
 - Other repos: internlm/internlm2_5-7b, internlm/internlm2_5-20b-chat
 - HF license tags in family: (none), other
 - Current atlas tier (pre-audit): E
-=======
-- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM-Instruct (16,961 downloads)
-- Other repos: HuggingFaceTB/SmolVLM-256M-Base, HuggingFaceTB/SmolVLM-500M-Base, HuggingFaceTB/SmolVLM-Base, HuggingFaceTB/SmolVLM-Instruct-DPO
-- HF license tags in family: (none), apache-2.0
-- Current atlas tier (pre-audit): A, E
->>>>>>> origin/main
 - Card license_link: none
 - Gated: no
 
@@ -272,119 +245,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/lfm3-vl`
 
-<<<<<<< HEAD
 - Representative repo: https://huggingface.co/LiquidAI/LFM3-VL-2B (29,734 downloads)
-=======
-```text
-SmolVLM is built upon [the shape-optimized SigLIP](https://huggingface.co/google/siglip-so400m-patch14-384) as image encoder and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-1.7B-Instruct) for text decoder part.
-
-We release the SmolVLM checkpoints under the Apache 2.0 license.
-```
-
-## Family `nvidia/segformer-b4-finetuned-ade-512-512`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-ade-512-512 (26,565 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
-## Family `xenova/llama2.c-stories15m`
-
-- Representative repo: https://huggingface.co/Xenova/llama2.c-stories15M (26,405 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `amazon-fmr/ergo`
-
-- Representative repo: https://huggingface.co/Amazon-FMR/Ergo (22,534 downloads)
-- Other repos: Amazon-FMR/Ergo-bf16
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
-
-```text
-# Amazon Ergo Open-Weights License
-
-Amazon hereby grants permission, free of charge, to any person (the “Licensee”) accessing or obtaining a copy of this model and associated documentation, including the model weights and configuration files (the “Model”), to use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell copies of the Model, and permit persons to whom the Model is furnished to do the same, subject to the following conditions:
-
-1. Licensee shall include this license in all copies or substantial portions of the Model.
-
-2. Licensee's use of the Model must comply with all applicable laws, rules, and regulations and adhere to the Acceptable Use Policy attached as Exhibit A.
-
-3. If Licensee or any of its affiliates operates a Model as a Service business (defined below), and the aggregate gross revenue of Licensee and its affiliates exceeds US$20,000,000 (or the equivalent in other currencies) during any consecutive 12 month period, Licensee must enter into a separate written agreement with Amazon before offering the Model or any customized versions as part of that Model as a Service business. **“Model as a Service business”** means providing third parties with access to artificial intelligence models for inference or fine-tuning, via API or hosted endpoint, where the third parties control the inputs and/or training data provided to, and receive the outputs of, such models. This Section 3 does not apply to (a) Licensee's internal use, research, or any commercial activity that is not part of a Model as a Service business, or (b) Licensee's use of the Model as a component to power features of the Licensee's own product or service that is not part of a Model as a Service business.
-
-4. Licensee must not use, or facilitate others to use, Amazon Ergo to attempt to reverse engineer or reconstruct the data used to train Amazon Ergo
-
-5. To the maximum extent permitted by applicable law, the Model and any outputs are provided on an "as is" basis, without warranty of any kind, express of implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. Licensee is solely responsible for determining the appropriateness of using or redistributing the Model and any outputs and assumes any risks associated with its use of the same.
-
-6. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, will Amazon or its affiliates be liable to Licensee for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this license or out of the use or inability to use the Model (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Licensee has been advised of the possibility of such damages.
-
-“Amazon” means Amazon Media EU S.à r.l. if Licensee is located in the EEA, Switzerland, or United Kingdom, and Amazon.com Services LLC if Licensee is located anywhere else.
-
-## EXHIBIT A - Acceptable Use Policy
-
-Dated: December 1, 2026
-
-This Policy applies to Licensee's use of Amazon Ergo including any customized versions.
-
-### Prohibitions.
-
-Licensee may not use, or facilitate or allow others to use, Amazon Ergo:
-
-- for any illegal or fraudulent activity;
-- for intentional disinformation or deception;
-- to violate the rights or privacy of others, including by unlawful tracking, monitoring, and identification;
-- to threaten, incite, promote, facilitate, or actively encourage violence, terrorism, suicide, self-harm, or other serious harm;
-- for harm or abuse of a minor, including grooming and child sexual exploitation or the creation of any content that promotes or facilitates the same;
-- to harass, harm, abuse, or encourage the harm of individuals or specific groups;
-- to violate the security, integrity, or availability of any user, network, computer or communications system, software application, or network or computing device;
-- to infringe or misappropriate the intellectual property rights of others;
-- to distribute, publish, send, or facilitate the sending of unsolicited mass email or other messages, promotions, advertising, or solicitations (or “spam”);
-- to intentionally circumvent safety measures or model alignment to enable model functionality disabled by Amazon or that otherwise violates this Policy.
-
-### Responsible AI Requirements
-
-It is Licensee's obligation to ensure that Amazon Ergo is used and deployed in a safe and responsible manner with appropriate additional guardrails for its use case. Amazon Ergo is not intended for individuals under the age of 18. It is Licensee's duty to disclose the risks associated with its use of Amazon Ergo to end users.
-
-Licensee and its end users are responsible for all decisions made, advice given, actions taken, and failures to take action based on use of Amazon Ergo. Output generated by a machine learning model is probabilistic, and generative AI may produce inaccurate or inappropriate content. Outputs should be evaluated for accuracy and appropriateness for each use case.
-
-Amazon Ergo is not intended to be used for any prohibited practices under the EU AI Act or other applicable laws, and is not intended, designed, or validated for any use classified as high-risk under Article 6 of the EU AI Act.
-
-If Licensee or its end users use Amazon Ergo to make consequential decisions, Licensee must evaluate the potential risks of its use case and implement appropriate human oversight, testing, and other use case-specific safeguards to mitigate such risks. Consequential decisions include those impacting a person’s fundamental rights, health, or safety (e.g., medical diagnosis, judicial proceedings, access to critical benefits like housing or government benefits, opportunities like education, decisions to hire or terminate employees, or access to lending/credit, and providing legal, financial, or medical advice).
-
-It’s Licensee's responsibility to ensure compliance with any laws, rules, and regulations applicable to its use of Amazon Ergo including by providing any legally adequate notices and obtaining any necessary consents.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Ergo's weights are available under the [Amazon Ergo Open-Weights License](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md). The license is free of charge. You can run, fine-tune, modify, and redistribute Ergo, and build it into commercial products, as long as you follow the acceptable use policy.
-```
-
-## Family `google/txgemma`
-
-- Representative repo: https://huggingface.co/google/txgemma-2b-predict (25,957 downloads)
->>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -469,24 +330,17 @@ END OF TERMS AND CONDITIONS
 
 ```
 
-<<<<<<< HEAD
 ## Family `ckpt/anything-v3.0`
 
 - Representative repo: https://huggingface.co/ckpt/anything-v3.0 (29,541 downloads)
-=======
-## Family `funaudiollm/sensevoicesmall`
-
-- Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (25,508 downloads)
->>>>>>> origin/main
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-<<<<<<< HEAD
 ## Family `liquidai/lfm2-vl`
 
 - Representative repo: https://huggingface.co/LiquidAI/LFM2-VL-450M (16,948 downloads)
@@ -587,18 +441,12 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `radixark/kimi-k3-dspark`
 
 - Representative repo: https://huggingface.co/RadixArk/Kimi-K3-DSpark (29,281 downloads)
-=======
-## Family `apple/mobilevit-small`
-
-- Representative repo: https://huggingface.co/apple/mobilevit-small (25,380 downloads)
->>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-<<<<<<< HEAD
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `alibaba-pai/minimax-h3-acc-loras`
@@ -608,110 +456,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
-=======
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/apple/mobilevit-small/blob/main/LICENSE
-
-```text
-Disclaimer: IMPORTANT: This Apple Machine Learning Research Model is
-specifically developed and released by Apple Inc. ("Apple") for the sole purpose
-of scientific research of artificial intelligence and machine-learning
-technology. “Apple Machine Learning Research Model” means the model, including
-but not limited to algorithms, formulas, trained model weights, parameters,
-configurations, checkpoints, and any related materials (including
-documentation).
-
-This Apple Machine Learning Research Model is provided to You by
-Apple in consideration of your agreement to the following terms, and your use,
-modification, creation of Model Derivatives, and or redistribution of the Apple
-Machine Learning Research Model constitutes acceptance of this Agreement. If You
-do not agree with these terms, please do not use, modify, create Model
-Derivatives of, or distribute this Apple Machine Learning Research Model or
-Model Derivatives.
-
-* License Scope: In consideration of your agreement to abide by the following
-  terms, and subject to these terms, Apple hereby grants you a personal,
-  non-exclusive, worldwide, non-transferable, royalty-free, revocable, and
-  limited license, to use, copy, modify, distribute, and create Model
-  Derivatives (defined below) of the Apple Machine Learning Research Model
-  exclusively for Research Purposes. You agree that any Model Derivatives You
-  may create or that may be created for You will be limited to Research Purposes
-  as well. “Research Purposes” means non-commercial scientific research and
-  academic development activities, such as experimentation, analysis, testing
-  conducted by You with the sole intent to advance scientific knowledge and
-  research. “Research Purposes” does not include any commercial exploitation,
-  product development or use in any commercial product or service.
-
-* Distribution of Apple Machine Learning Research Model and Model Derivatives:
-  If you choose to redistribute Apple Machine Learning Research Model or its
-  Model Derivatives, you must provide a copy of this Agreement to such third
-  party, and ensure that the following attribution notice be provided: “Apple
-  Machine Learning Research Model is licensed under the Apple Machine Learning
-  Research Model License Agreement.” Additionally, all Model Derivatives must
-  clearly be identified as such, including disclosure of modifications and
-  changes made to the Apple Machine Learning Research Model. The name,
-  trademarks, service marks or logos of Apple may not be used to endorse or
-  promote Model Derivatives or the relationship between You and Apple. “Model
-  Derivatives” means any models or any other artifacts created by modifications,
-  improvements, adaptations, alterations to the architecture, algorithm or
-  training processes of the Apple Machine Learning Research Model, or by any
-  retraining, fine-tuning of the Apple Machine Learning Research Model.
-
-* No Other License: Except as expressly stated in this notice, no other rights
-  or licenses, express or implied, are granted by Apple herein, including but
-  not limited to any patent, trademark, and similar intellectual property rights
-  worldwide that may be infringed by the Apple Machine Learning Research Model,
-  the Model Derivatives or by other works in which the Apple Machine Learning
-  Research Model may be incorporated.
-
-* Compliance with Laws: Your use of Apple Machine Learning Research Model must
-  be in compliance with all applicable laws and regulations.
-
-* Term and Termination: The term of this Agreement will begin upon your
-  acceptance of this Agreement or use of the Apple Machine Learning Research
-  Model and will continue until terminated in accordance with the following
-  terms. Apple may terminate this Agreement at any time if You are in breach of
-  any term or condition of this Agreement. Upon termination of this Agreement,
-  You must cease to use all Apple Machine Learning Research Models and Model
-  Derivatives and permanently delete any copy thereof. Sections 3, 6 and 7 will
-  survive termination.
-
-* Disclaimer and Limitation of Liability: This Apple Machine Learning Research
-  Model and any outputs generated by the Apple Machine Learning Research Model
-  are provided on an “AS IS” basis. APPLE MAKES NO WARRANTIES, EXPRESS OR
-  IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF
-  NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE,
-  REGARDING THE APPLE MACHINE LEARNING RESEARCH MODEL OR OUTPUTS GENERATED BY
-  THE APPLE MACHINE LEARNING RESEARCH MODEL. You are solely responsible for
-  determining the appropriateness of using or redistributing the Apple Machine
-  Learning Research Model and any outputs of the Apple Machine Learning Research
-  Model and assume any risks associated with Your use of the Apple Machine
-  Learning Research Model and any output and results. IN NO EVENT SHALL APPLE BE
-  LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
-  IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF
-  THE APPLE MACHINE LEARNING RESEARCH MODEL AND ANY OUTPUTS OF THE APPLE MACHINE
-  LEARNING RESEARCH MODEL, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
-  TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF APPLE HAS
-  BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-* Governing Law: This Agreement will be governed by and construed under the laws
-  of the State of California without regard to its choice of law principles. The
-  Convention on Contracts for the International Sale of Goods shall not apply to
-  the Agreement except that the arbitration clause and any arbitration hereunder
-  shall be governed by the Federal Arbitration Act, Chapters 1 and 2. 
-
-Copyright (C) 2025 Apple Inc. All Rights Reserved.
-
-```
-
-## Family `lykon/anylora`
-
-- Representative repo: https://huggingface.co/Lykon/AnyLoRA (24,707 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
->>>>>>> origin/main
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
