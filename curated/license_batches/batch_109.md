@@ -2,6 +2,27 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `desert-ant-labs/clips`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/clips (316 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://license.desertant.com/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clips/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
 ## Family `sarvamai/shuka-1`
 
 - Representative repo: https://huggingface.co/sarvamai/shuka-1 (316 downloads)
@@ -172,17 +193,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `guoyww/animatediff-sparsectrl-scribble`
 
 - Representative repo: https://huggingface.co/guoyww/animatediff-sparsectrl-scribble (233 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `a-r-r-o-w/ltx-video-0.9.1-diffusers`
-
-- Representative repo: https://huggingface.co/a-r-r-o-w/LTX-Video-0.9.1-diffusers (223 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

@@ -22,7 +22,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 ## Family `openbmb/minicpm5`
 
 - Representative repo: https://huggingface.co/openbmb/MiniCPM5-2B (1,100,508 downloads)
-- Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-15B-A2.5B, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-1B-Base, openbmb/MiniCPM5-15B-A2.5B-DSpark, openbmb/MiniCPM5-15B-A2.5B-SFT, openbmb/MiniCPM5-15B-A2.5B-Base
+- Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-15B-A2.5B, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-1B-Base, openbmb/MiniCPM5-15B-A2.5B-DSpark, openbmb/MiniCPM5-15B-A2.5B-SFT, openbmb/MiniCPM5-15B-A2.5B-LiteRT
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0

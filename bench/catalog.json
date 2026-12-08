@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T02:46:11Z",
+ "generated_at": "2026-12-08T04:35:54Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -3617,6 +3617,27 @@
    ]
   },
   {
+   "model_id": "huggingworld/onnx-image-models",
+   "sub_area": "imagegen.editing",
+   "params_total": 4697966.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 78638,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "huggingworld/onnx-image-models::original",
+     "repo": "huggingworld/onnx-image-models",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.009,
+     "min_mem_gb": 1.51
+    }
+   ]
+  },
+  {
    "model_id": "timbrooks/instruct-pix2pix",
    "sub_area": "imagegen.editing",
    "params_total": 859532484.0,
@@ -4033,27 +4054,6 @@
      "quant_method": "none",
      "disk_gb": 6.938,
      "min_mem_gb": 8.44
-    }
-   ]
-  },
-  {
-   "model_id": "openai/shap-e-img2img",
-   "sub_area": "imagegen.editing",
-   "params_total": 845485797.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 2644,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "openai/shap-e-img2img::original",
-     "repo": "openai/shap-e-img2img",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 1.691,
-     "min_mem_gb": 3.19
     }
    ]
   },
@@ -63836,6 +63836,117 @@
    ]
   },
   {
+   "model_id": "project-numina/NuminaMath-7B-TIR",
+   "sub_area": "text.chat",
+   "params_total": 6910365696.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 7015,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-q6_k",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 5.673,
+     "min_mem_gb": 8.19
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-q5_k_m",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.926,
+     "min_mem_gb": 7.44
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-q4_k_m",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.223,
+     "min_mem_gb": 6.74
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-iq4_xs",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 3.797,
+     "min_mem_gb": 6.31
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-q3_k_m",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.461,
+     "min_mem_gb": 5.97
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-iq2_m",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.543,
+     "min_mem_gb": 5.06
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-q2_k",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.718,
+     "min_mem_gb": 5.23
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-iq2_xxs",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-IQ2_XXS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_XXS",
+     "quant_method": "gguf",
+     "disk_gb": 2.041,
+     "min_mem_gb": 4.55
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-iq1_m",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-IQ1_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.849,
+     "min_mem_gb": 4.36
+    },
+    {
+     "record_id": "project-numina/NuminaMath-7B-TIR::gguf-iq1_s",
+     "repo": "mradermacher/NuminaMath-7B-TIR-i1-GGUF",
+     "file": "NuminaMath-7B-TIR.i1-IQ1_S.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_S",
+     "quant_method": "gguf",
+     "disk_gb": 1.733,
+     "min_mem_gb": 4.25
+    }
+   ]
+  },
+  {
    "model_id": "taobao-mnn/MNN-Pocket-0.3B",
    "sub_area": "text.chat",
    "params_total": 361551232.0,
@@ -85745,6 +85856,76 @@
      "quant_method": "none",
      "disk_gb": 9.32,
      "min_mem_gb": 10.36
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q8_0",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.611,
+     "min_mem_gb": 5.65
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q6_k",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.563,
+     "min_mem_gb": 4.6
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q5_k_m",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.161,
+     "min_mem_gb": 4.2
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q4_k_m",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.783,
+     "min_mem_gb": 3.82
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-iq4_xs",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 2.594,
+     "min_mem_gb": 3.63
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q3_k_m",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.319,
+     "min_mem_gb": 3.36
+    },
+    {
+     "record_id": "Jackrong/DeepSeek-V4-Pro-Qwen3.5-4B::gguf-q2_k",
+     "repo": "mradermacher/DeepSeek-V4-Pro-Qwen3.5-4B-GGUF",
+     "file": "DeepSeek-V4-Pro-Qwen3.5-4B.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.959,
+     "min_mem_gb": 3.0
     }
    ]
   },

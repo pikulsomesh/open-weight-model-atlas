@@ -157,6 +157,7 @@ black-forest-labs/FLUX.2-klein-4B,imagegen.editing,,3.876,468248,no runner for t
 black-forest-labs/FLUX.2-small-decoder,imagegen.editing,,0.062,176424,no runner for this sub-area,,0,
 black-forest-labs/FLUX.2-klein-base-4b-fp8,imagegen.editing,,2.045,133323,no runner for this sub-area,,0,
 stabilityai/stable-diffusion-xl-refiner-1.0,imagegen.editing,,2.26,115908,no runner for this sub-area,,0,
+huggingworld/onnx-image-models,imagegen.editing,,0.005,78638,no runner for this sub-area,,0,
 timbrooks/instruct-pix2pix,imagegen.editing,,0.86,49513,no runner for this sub-area,,0,
 black-forest-labs/FLUX.2-klein-4b-nvfp4,imagegen.editing,,1.23,23120,no runner for this sub-area,,0,
 nvidia/Fixer,imagegen.editing,,0.713,17568,no runner for this sub-area,,0,
@@ -177,7 +178,6 @@ wraps/FLUX.2-klein-9B-Blitz-ComfyUI,imagegen.editing,,0.084,3944,no runner for t
 alimama-creative/FLUX.1-dev-Controlnet-Inpainting-Beta,imagegen.editing,,2.141,3658,no runner for this sub-area,,0,
 stanfordmimi/MedVAE,imagegen.editing,,1.484,3485,no runner for this sub-area,,0,
 ShinoharaHare/Waifu-Inpaint-XL,imagegen.editing,,2.567,3440,no runner for this sub-area,,0,
-openai/shap-e-img2img,imagegen.editing,,0.845,2644,no runner for this sub-area,,0,
 RunDiffusion/Juggernaut-XL-v9,imagegen.t2i,image,3.469,592664,skipped: too large for the runner (FP32 or file size),,0,
 h94/IP-Adapter-FaceID,imagegen.t2i,image,0.448,251517,failed: file not found,,0,OSError: h94/IP-Adapter-FaceID does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request ID: Root=1-6b
 xinsir/controlnet-openpose-sdxl-1.0,imagegen.t2i,image,1.251,246872,failed: file not found,,0,OSError: xinsir/controlnet-openpose-sdxl-1.0 does not appear to have a file named model_index.json. | cause RemoteEntryNotFoundError: 404 Client Error. (Request
@@ -379,7 +379,6 @@ antoinelouis/biencoder-camembert-base-mmarcoFR,retrieval.embeddings,embed,0.111,
 argot-labs/artha-embed-indianfs-v1,retrieval.embeddings,embed,0.271,0,not in bench catalog,,0,
 basel/ATTACK-BERT,retrieval.embeddings,embed,0.219,0,not in bench catalog,,0,
 clips/mfaq,retrieval.embeddings,embed,0.556,0,not in bench catalog,,0,
-cnmoro/static-nomic-384-pten-v2,retrieval.embeddings,embed,0.013,0,not in bench catalog,,0,
 cnmoro/static-nomic-384-pten-v2-st,retrieval.embeddings,embed,0.106,0,not in bench catalog,,0,
 codefuse-ai/F2LLM-0.6B,retrieval.embeddings,embed,0.596,0,not in bench catalog,,0,
 codefuse-ai/F2LLM-1.7B,retrieval.embeddings,embed,1.721,0,not in bench catalog,,0,
@@ -852,6 +851,7 @@ dllm-hub/Qwen3-0.6B-diffusion-mdlm-v0.1,text.chat,llm,0.752,9930,no GGUF build,,
 PrimeIntellect/qwen3-moe-tiny,text.chat,llm,0.67,8695,no GGUF build,,0,
 lmms-lab/llava-onevision-qwen2-0.5b-ov,text.chat,llm,0.894,7417,no GGUF build,,0,
 openbmb/MiniCPM5-2B-SFT,text.chat,llm,2.517,7275,no GGUF build,,0,
+project-numina/NuminaMath-7B-TIR,text.chat,llm,6.91,7015,not run yet,,1,
 KRAFTON/Raon-1-nano,text.chat,llm,3.53,6369,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'raon1nano' llama_model_load_from_file_impl: failed to load model llama_b
 StanfordAIMI/CheXagent-2-3b,text.chat,llm,3.141,6136,no GGUF build,,0,
 Zyphra/Zamba2-1.2B-instruct,text.chat,llm,1.215,5947,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'zamba2' llama_model_load_from_file_impl: failed to load model llama_benc
