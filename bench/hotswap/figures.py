@@ -59,7 +59,7 @@ def main():
     plans = json.loads((a.plans or a.results / "plans_mnms.json").read_text()) \
         if (a.plans or a.results / "plans_mnms.json").exists() else None
 
-    fig, axd = plt.subplot_mosaic("ABC;DEF", figsize=(style.FULL, 4.6), constrained_layout=True)
+    fig, axd = plt.subplot_mosaic("ABC;DEF", figsize=(style.FULL, 5.4), constrained_layout=True)
     used = []
 
     # A: swap cost per model
@@ -80,7 +80,7 @@ def main():
         ax.invert_yaxis()
         ax.set_xscale("log")
         ax.set_xlabel("Load time (s, log scale)")
-        ax.legend(loc="lower right", fontsize=style.TICK - 1)
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=1, frameon=False, fontsize=style.TICK - 1)
         used.append(ax)
     else:
         ax.remove()
@@ -99,7 +99,8 @@ def main():
                         fillstyle="none")
         ax.set_xlabel("RAM budget (GB)")
         ax.set_ylabel("Mean session time (s)")
-        ax.legend(fontsize=style.TICK - 2, loc="upper right")
+        ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.30), ncol=2, frameon=False, fontsize=style.TICK - 2,
+                  handlelength=2.6, columnspacing=0.8)
         used.append(ax)
     else:
         ax.remove()
@@ -158,7 +159,8 @@ def main():
                for n in names]
         ax.set_xticks(x, lab, rotation=30, ha="right", fontsize=style.TICK - 1)
         ax.set_ylabel("Mean time per turn (s)")
-        ax.legend(fontsize=style.TICK - 2)
+        ax.set_ylim(0, max(tot) * 1.35)
+        ax.legend(fontsize=style.TICK - 2, loc="upper left", frameon=False)
         used.append(ax)
     else:
         ax.remove()
@@ -167,7 +169,7 @@ def main():
     ax = axd["F"]
     if plans:
         names = [p for p in ("rules", "embed", "llm") if p in plans["planners"]]
-        lab = {"rules": "Rules", "embed": "Rules + MiniLM", "llm": "Qwen2.5-1.5B (JSON)"}
+        lab = {"rules": "Rules", "embed": "Rules +\nMiniLM", "llm": "LLM\n1.5B"}
         x = np.arange(len(names))
         f1 = [plans["planners"][n]["tool_f1"] for n in names]
         ex = [plans["planners"][n]["exact_seq"] for n in names]
@@ -176,7 +178,7 @@ def main():
         ax.bar(x + 0.2, ex, 0.38, color=style.BLUE_LIGHT, hatch="////", edgecolor=style.GRAY_DARK, linewidth=0.5,
                yerr=[[e - c[0] for e, c in zip(ex, exci)], [c[1] - e for e, c in zip(ex, exci)]], capsize=2,
                label="Exact plan")
-        ax.set_xticks(x, [lab[n] for n in names], rotation=20, ha="right")
+        ax.set_xticks(x, [lab[n] for n in names], fontsize=style.TICK - 1)
         ax.set_ylim(0, 1)
         ax.set_ylabel(f"m&m's (n={plans['n']})")
         ax.legend(fontsize=style.TICK - 2)
