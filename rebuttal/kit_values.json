@@ -1,6 +1,6 @@
 {
- "generated_at": "2026-12-08T22:59:28+00:00",
- "paper_commit": "6fda214",
+ "generated_at": "2026-12-08T23:12:25+00:00",
+ "paper_commit": "38f0d00",
  "atlas_sha256": "997266af59d12f95676d2e4e0a843472e21f3214ad7d6785d771d09c5e75912f",
  "atlas_generated_at": "2026-12-08T04:35:52Z",
  "headline": {
@@ -367,6 +367,6 @@
  ],
  "croissant": [
   "passes",
-  "ok open-weight-model-atlas\nWARNING:absl:WARNING: The JSON-LD `@context` is not standard. Refer to the official @context (e.g., from the example datasets in https://github.com/mlcommons/croissant/tree/main/datasets/1.0). The different keys are: {'equivalentProperty', 'samplingRate'}"
+  "ok open-weight-model-atlas\nWARNING:absl:WARNING: The JSON-LD `@context` is not standard. Refer to the official @context (e.g., from the example datasets in https://github.com/mlcommons/croissant/tree/main/datasets/1.0). The different keys are: {'samplingRate', 'equivalentProperty'}"
  ]
 }
