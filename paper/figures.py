@@ -1171,6 +1171,9 @@ def draw_sizes(ax, st, seen):
     ax.set_xlabel("Parameters (log scale)")
 
 
+UNDER_REVIEW = {"video.t2v"}   # frontier match disputed (Section 5.1); kept visible but faint
+
+
 def draw_edge(ax, st, rows):
     if not any(r[3] is not None for r in rows):
         return empty_panel(ax, "Best edge model vs. frontier", "needs scores for models that fit 16 GB")
@@ -1181,6 +1184,8 @@ def draw_edge(ax, st, rows):
             fontsize=st.TICK - 2.5, color=st.GREY)
     A = 0.75   # transparency so markers that sit together near 100% stay visible
     for i, (s, b1, b4, b9, b9ab) in enumerate(rows):
+        # rows whose frontier match is under review are drawn faint (caption marks them with *)
+        A = 0.25 if s["id"] in UNDER_REVIEW else 0.75
         xs = [v for v in (b1, b4, b9, b9ab) if v is not None]
         if xs:
             ax.plot([min(xs), 100], [i, i], color=st.GRAY_BG, linewidth=1.2, zorder=1)
@@ -1196,12 +1201,13 @@ def draw_edge(ax, st, rows):
         # left column (empty part of the axis): smallest size class within 5% of the best open model
         smallest = next((lab for lab, v in (("1B", b1), ("4B", b4), ("9B", b9)) if v is not None and v >= 95), None)
         ax.text(1.04, i, smallest if smallest else "none", transform=ax.get_yaxis_transform(),
-                ha="left", va="center", clip_on=False, fontsize=st.TICK - 2, color=st.RED_DARK if smallest is None else st.GREY,
+                ha="left", va="center", clip_on=False, fontsize=st.TICK - 2, color=st.INK if smallest is None else st.GREY,
                 fontweight="bold" if smallest is None else "normal")
     ax.axvline(100, color=st.GREY, linewidth=0.9)
     labs = [short_sub(r[0]["id"]) for r in rows]
     dup = {l for l in labs if labs.count(l) > 1}
     labs = [f"{l} ({st.AREA_LABEL[r[0]['area']].lower()})" if l in dup else l for l, r in zip(labs, rows)]
+    labs = [l + "*" if r[0]["id"] in UNDER_REVIEW else l for l, r in zip(labs, rows)]
     ax.set_yticks(range(len(rows)), labs)
     # area brackets: colour strip at the left edge so area identity is not text-colour alone
     for i, r in enumerate(rows):

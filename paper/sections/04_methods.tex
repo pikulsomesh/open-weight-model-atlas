@@ -20,7 +20,7 @@ A pinned harness runs on GitHub-hosted runners: 4-vCPU, 16\,GB Linux machines on
 
 Batch-1 decoding is bound by memory bandwidth, because each token streams the weights once. We estimate
 \begin{equation}
-\widehat{\text{tok/s}} = \eta_b \, BW_T / W,
+\hat{r} = \eta_b \, BW_T / W,
 \label{eq:speed}
 \end{equation}
-where $BW_T$ is the bandwidth of tier $T$ (the in-job triad on runner tiers, the cited peak elsewhere), $W$ is the weight-file size scaled by the active share of parameters for mixture-of-experts models \citep{qiu2026gguf}, and $\eta_b$ is an efficiency fitted on \lev{measured} runs per runner type and quantization family (16-bit, k-quant, 1--2-bit), evaluated by leave-one-model-out. Compute-bound workloads (prompt processing, ASR, image generation) are never predicted from bandwidth, and GPU tiers show \lev{published} speeds where a source exists and none otherwise.
+where $\hat{r}$ is the predicted decode speed in tokens per second, $BW_T$ is the bandwidth of tier $T$ (the in-job triad on runner tiers, the cited peak elsewhere), $W$ is the weight-file size scaled by the active share of parameters for mixture-of-experts models \citep{qiu2026gguf}, and $\eta_b$ is an efficiency fitted on \lev{measured} runs per runner type and quantization family (16-bit, k-quant, 1--2-bit), evaluated by leave-one-model-out. Compute-bound workloads (prompt processing, ASR, image generation) are never predicted from bandwidth, and GPU tiers show \lev{published} speeds where a source exists and none otherwise.

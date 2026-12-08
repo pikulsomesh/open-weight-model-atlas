@@ -144,15 +144,8 @@ Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper
 \label{app:prereg}
 The analyses below were fixed in the repository before the snapshot was frozen. Analyses added later are listed as post hoc in \S\ref{sec:findings} and are not covered by this section. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \REMAIN{Link the commit hash of the pre-registration once the snapshot is frozen.}
 
-\section{Full compute-tier matrix}
-\label{app:reach}
-\begin{figure}[!htb]
-\centering
-\genfig[0.92\textwidth]{fig_reach_measured}
-\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores; as in Table~\ref{tab:frontier} (upper bound), a model reaches a tier if any of its published files of at least 3.5 bits fits it and is scored by its original's score. \textbf{A}~Against the overall open frontier. \textbf{B}~Commercially usable models (tier A or B) against the best such model. Hatched: no scored model has a file that fits that tier. Fit uses usable memory, not nominal memory: 4\,GB of an 8\,GB CPU laptop, 7\,GB of an 8\,GB single-board computer, two thirds of a Mac's unified memory, half of a phone's RAM, and phones run only GGUF or ONNX files (\texttt{config/pipeline.yaml}). This is why the phone tier is hatched for most sub-areas, why the 8\,GB CPU tier is hatched where the 8\,GB board is not, and why a 16\,GB Mac reaches less than a 16\,GB CPU machine; the usable shares are assumptions, \REMAIN{not yet verified on devices}. Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{predicted} quantized scores; it is not used for any number in this paper.}
-\label{fig:reach}
-\end{figure}
-
+\section{Frontier on harness-only metrics}
+\label{app:frontier-design}
 \begin{table}[!htb]
 \centering
 \small
@@ -160,6 +153,18 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 \label{tab:frontier-design}
 \gentab{tab_frontier_design}
 \end{table}
+
+\clearpage
+\section{Full compute-tier matrix}
+\label{app:reach}
+\begin{figure}[!htb]
+\centering
+\genfig[0.84\textwidth]{fig_reach_measured}
+\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores; as in Table~\ref{tab:frontier} (upper bound), a model reaches a tier if any of its published files of at least 3.5 bits fits it and is scored by its original's score. \textbf{A}~Against the overall open frontier. \textbf{B}~Commercially usable models (tier A or B) against the best such model. Hatched: no scored model has a file that fits that tier. Fit uses usable memory, not nominal memory: 4\,GB of an 8\,GB CPU laptop, 7\,GB of an 8\,GB single-board computer, two thirds of a Mac's unified memory, half of a phone's RAM, and phones run only GGUF or ONNX files (\texttt{config/pipeline.yaml}). This is why the phone tier is hatched for most sub-areas, why the 8\,GB CPU tier is hatched where the 8\,GB board is not, and why a 16\,GB Mac reaches less than a 16\,GB CPU machine; the usable shares are assumptions, \REMAIN{not yet verified on devices}. Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{predicted} quantized scores; it is not used for any number in this paper.}
+\label{fig:reach}
+\end{figure}
+
+
 
 
 
@@ -216,4 +221,4 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 \FloatBarrier
 \section{Datasheet and Croissant record}
 \label{app:datasheet}
-The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers (motivation, composition, collection, preprocessing, uses, distribution, maintenance) from \texttt{paper/metadata/datasheet.md}.}
+The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers from \texttt{paper/metadata/datasheet.md}.}
