@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 import io
+import json
 import os
 import time
 from pathlib import Path
@@ -40,10 +41,18 @@ class LlamaWorker:
         self.was_warm = None
 
     def resolve(self) -> tuple[Path, list[str]]:
-        from router.serve import resolve_gguf, server_args
+        """GGUF (+ projector) path. Uses the map written by bench/hotswap/fetch_models.py
+        (<models dir>/resolved.json) when present, so runs work with HF_HUB_OFFLINE=1."""
+        from router.serve import MODELS_DIR, resolve_gguf, server_args
 
-        path = resolve_gguf(self.spec.gguf, self.token)
-        extra = server_args(self.spec.gguf, self.token)
+        m = MODELS_DIR / "resolved.json"
+        hit = json.loads(m.read_text()).get(self.spec.key) if m.exists() else None
+        if hit and Path(hit["model"]).exists():
+            path = Path(hit["model"])
+            extra = ["--mmproj", hit["mmproj"]] if hit.get("mmproj") else []
+        else:
+            path = resolve_gguf(self.spec.gguf, self.token)
+            extra = server_args(self.spec.gguf, self.token)
         self._paths = [str(path)] + [extra[1]] if extra else [str(path)]
         return path, extra
 
@@ -74,7 +83,8 @@ class LlamaWorker:
         if parts:
             msgs[-1] = {"role": "user", "content": parts + [{"type": "text", "text": msgs[-1]["content"]}]}
         t0 = time.perf_counter()
-        out = self.srv.chat(msgs, max_tokens=req.get("max_tokens", 384), stream=req.get("stream", True))
+        out = self.srv.chat(msgs, max_tokens=req.get("max_tokens", 384), stream=req.get("stream", True),
+                            timeout=float(os.environ.get("HOTSWAP_STEP_TIMEOUT", 1800)))
         return {"text": out["text"], "ttft_s": out.get("ttft_s"), "run_s": time.perf_counter() - t0,
                 "n_tokens": out.get("n_tokens")}
 

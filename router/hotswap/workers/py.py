@@ -96,7 +96,7 @@ class PyWorker:
         import requests
 
         t0 = time.perf_counter()
-        r = requests.post(self.url + "/run", json=req, timeout=3 * 3600)
+        r = requests.post(self.url + "/run", json=req, timeout=float(os.environ.get("HOTSWAP_STEP_TIMEOUT", 1800)))
         if r.status_code != 200:
             raise RuntimeError(f"{self.spec.key}: {r.text[-1500:]}")
         out = r.json()

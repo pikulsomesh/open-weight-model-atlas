@@ -31,14 +31,19 @@ def main():
     kit = load_kit(a.kit)
     tok = os.environ.get("HF_TOKEN")
     overrides = {}
+    from router.serve import MODELS_DIR
+    resolved_path = MODELS_DIR / "resolved.json"
+    resolved = json.loads(resolved_path.read_text()) if resolved_path.exists() else {}
     for key, m in kit.models.items():
         if key in a.skip:
             continue
         t0 = time.time()
         if m.runtime == "llama":
             p = resolve_gguf(m.gguf, tok)
-            if m.gguf.get("mmproj"):
-                resolve_gguf(m.gguf, tok, mmproj=True)
+            mm = resolve_gguf(m.gguf, tok, mmproj=True) if m.gguf.get("mmproj") else None
+            resolved[key] = {"model": str(p), "mmproj": str(mm) if mm else None}
+            resolved_path.parent.mkdir(parents=True, exist_ok=True)
+            resolved_path.write_text(json.dumps(resolved, indent=1))
             print(f"{key}: {p} ({p.stat().st_size / 1e9:.2f} GB) in {time.time() - t0:.0f} s", flush=True)
             continue
         if m.kind in ("video_encode", "video_generate"):

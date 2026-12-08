@@ -250,6 +250,9 @@ class Engine:
                 r.error = f"{type(e).__name__}: {str(e)[:400]}"
                 self.log(f"step {st.id} {st.route} failed: {r.error}")
                 out = {}
+                for k in stage_keys:          # a failed or timed-out worker may be stuck: restart it next time
+                    if k in self.slots.slots and k not in self.slots.pinned:
+                        self.slots._evict(k)
             pos += len(stage_keys)
             outputs[st.id] = out
             self.slots.after_step(stage_keys[-1], st.route)
