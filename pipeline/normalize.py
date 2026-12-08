@@ -150,6 +150,7 @@ def main() -> int:
         for m in sa.get("primary_metrics") or []:
             metric_owner[m["id"]].add(sid)
 
+    added_sec: dict[str, list[str]] = defaultdict(list)  # model_id -> sub-areas joined by evidence
     for r in recs:
         r["raw_scores"] = dict(by_model.get(r["id"], {})) if r["is_variant"] else dict(by_model.get(r["model_id"], {}))
         if r["area"] == "text" and not r["is_base_checkpoint"]:
@@ -158,6 +159,23 @@ def main() -> int:
                     if tax[sid]["area"] == "text" and sid != r["sub_area"] \
                             and tax[sid]["scope"] == "v1" and sid not in r["secondary_sub_areas"]:
                         r["secondary_sub_areas"].append(sid)
+        # Any area: a canonical PUBLISHED/MEASURED score on another v1 sub-area's primary metric
+        # makes the model a member there too (an omni model on MMAU joins audio.understanding,
+        # a VLM on Video-MME joins video.understanding). Self-reported card values never do.
+        if not r["is_variant"] and not r["is_base_checkpoint"]:
+            for metric, sc in r["raw_scores"].items():
+                if not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
+                    continue
+                for sid in metric_owner[metric]:
+                    if sid != r["sub_area"] and tax[sid]["scope"] == "v1" \
+                            and sid not in r["secondary_sub_areas"]:
+                        r["secondary_sub_areas"].append(sid)
+                        added_sec[r["model_id"]].append(sid)
+    for r in recs:  # quantized variants follow their original's evidence-based memberships
+        if r["is_variant"]:
+            for sid in added_sec.get(r["model_id"], []):
+                if sid != r["sub_area"] and sid not in r["secondary_sub_areas"]:
+                    r["secondary_sub_areas"].append(sid)
 
     # ---- references
     prev_refs = {}

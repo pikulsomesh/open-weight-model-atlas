@@ -75,6 +75,31 @@ Semantic and promptable segmenters do different jobs, so each gets the benchmark
 - **Canonical:** `partiprompts;n=32;seed=0;clipscore_vitl14`
 - **Caveat:** CLIPScore measures prompt alignment, not aesthetics, and saturates for strong models. With n = 32 the confidence intervals are wide; read differences smaller than the interval as ties.
 
+### 3.6 Voice cloning: `clone_wer` (lower is better) and `speaker_sim` (higher is better)
+
+- **Items:** 40 LibriSpeech test-clean sentences of 6-20 words (seeded order, seed 2), each paired with a 3-8 s prompt: the first (sorted) other utterance of the same speaker. This is the cross-sentence setup of the VALL-E and F5-TTS LibriSpeech test-clean evaluations, at a smaller n.
+- **Synthesis:** each zero-shot cloning model speaks the sentence (sentence case) given the prompt audio and its transcript, with the handler settings of §3.2.
+- **Metrics:** `clone_wer` = corpus WER of the §3.2 ASR judge on the cloned speech. `speaker_sim` = mean cosine similarity between x-vectors (`microsoft/wavlm-base-plus-sv`) of the cloned speech and of the prompt, both at 16 kHz; a failed synthesis scores 0. The human anchor scores the speaker's real recording of each sentence against the same prompt.
+- **Canonical:** `librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm` and `librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k`
+- **Caveat:** published cloning papers use WavLM-large SV embeddings, so absolute SIM values are not comparable with theirs; the reference is the best measured edge model.
+
+### 3.7 Text-to-music: `clap_musiccaps` (higher is better)
+
+- **Prompts:** 32 MusicCaps captions (CC BY-SA 4.0, AudioSet eval split, 8-60 words, seed 0), one 10 s clip each with a fixed seed.
+- **Generation:** MusicGen via `transformers` (sampling, top-k 250, guidance 3.0); Stable Audio Open via `diffusers` with the model card's steps and guidance (recorded in settings). CPU fp32.
+- **Metric:** CLAP score = 100 × max(cos(audio, text), 0) with `laion/clap-htsat-unfused` at 48 kHz, mean over captions; a failed clip scores 0.
+- **Sanity check:** each job logs a caption-retrieval check over its clips (mean matching cosine, mean non-matching cosine, R@1) in `extra.clap_check`; a row is withheld unless matching beats non-matching by at least 0.01 and R@1 beats chance. The first scorer, `laion/larger_clap_music`, failed this check under both transformers 4.57 and 5 (runs 47730903715 and 47776979114): its audio embeddings collapse (mean audio-audio cosine 0.99, text-text 0.9998), so every caption scored about 0.006. A 4-clip diagnostic (run 47805733577) gave R@1 1.0 for `laion/clap-htsat-unfused` (matching 0.45 vs 0.13) and 0.75 for `laion/larger_clap_general`, so the score uses `clap-htsat-unfused`. Those runs were discarded.
+- **Canonical:** `musiccaps_eval_captions;n=32;seed=0;10s;clap_htsat_unfused`
+- **Withheld (2026-12-07):** `musicgen-melody` failed the check (matching 0.187 vs non-matching 0.199, R@1 0.03). `stable-audio-open-small` has no diffusers weights and is not run. `stable-audio-open-1.0` needs about 24 min per clip at 100 steps on CPU and hit the 5 h job limit after 12 clips (run 47820914136); it is not scored in v1.
+- **Caveat:** CLAP measures caption match, not audio quality. FAD needs a reference audio set (MusicCaps audio lives on YouTube), so FAD stays a PUBLISHED-only metric.
+
+### 3.8 Image editing: `magicbrush_dino` (higher is better)
+
+- **Items:** 32 first-turn edits from the MagicBrush dev split (CC BY 4.0, seed 0): source photo, instruction, human-made target.
+- **Generation:** 512 px, fixed seed per item. InstructPix2Pix: Euler-ancestral, 20 steps, guidance 7.5, image guidance 1.5. Other editors: the model card's steps and guidance, recorded in settings.
+- **Metric:** cosine similarity of DINO ViT-S/16 CLS embeddings of the edited image and the target (the MagicBrush "DINO" metric), mean over items; a failed edit scores 0. The "copy the source" baseline is reported as an anchor. MagicBrush edits are local, so the unedited source is already close to the target: in the full run (47756859666) copy-source scored 0.910, above FLUX.2 klein 4B (0.877, run 47817765330) and InstructPix2Pix (0.761). DINO-to-target therefore rewards preserving the source as much as making the edit; it ranks editors but does not show on its own that an edit was made, and the paper must say so next to any editing score.
+- **Canonical:** `magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target`
+
 ## 4. Output format
 
 `quality/merge.py` writes the pipeline's long benchmark format (`pipeline/ingest_benchmarks.py` `COLS`) to `data/measured/quality/<task>_<date>_run<id>.csv`, where data-build ingests it as the `atlas_measured` source:
@@ -110,3 +135,5 @@ TASK=asr MODEL_ID=openai/whisper-tiny HANDLER=hf_whisper bash quality/run_job.sh
 
 - 0.1.0 (2026-11-30): first draft. Five sub-areas, seven metrics, INT8-dynamic variants.
 - 0.1.1 (2026-12-01): scope to 9B (fits 4 vCPU / 16 GB); catalog auto-expansion; several models per job for cheap tasks; T2I 15 steps and a 768 px cap after the smoke run measured ~4 min per 512 px image.
+- 2026-12-06: §3.6 voice cloning (task `clone`, `run_tts.py --mode clone`).
+- 2026-12-06: §3.7 text-to-music CLAP score (task `music`) and §3.8 image editing DINO similarity (task `edit`).

@@ -1,134 +1,10 @@
-# License batch 42 (2026-12-06)
+# License batch 42 (2026-12-07)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `funaudiollm/sensevoicesmall`
-
-- Representative repo: https://huggingface.co/FunAudioLLM/SenseVoiceSmall (25,263 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/modelscope/FunASR/blob/main/MODEL_LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lykon/anylora`
-
-- Representative repo: https://huggingface.co/Lykon/AnyLoRA (25,176 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/locateanything`
-
-- Representative repo: https://huggingface.co/nvidia/LocateAnything-3B (24,540 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/nvidia/LocateAnything-3B/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/LocateAnything-3B/blob/main/LICENSE
-
-```text
-                                   NVIDIA License
-
-1. Definitions
-
-“Licensor” means any person or entity that distributes its Work.
-
-“Work” means (a) the original work of authorship made available under this license, 
-which may include software, documentation, or other files, and (b) any additions to or 
-derivative works  thereof  that are made available under this license.
-
-The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the 
-meaning as provided under U.S. copyright law; provided, however, that for the purposes 
-of this license, derivative works shall not include works that remain separable from, or 
-merely link (or bind by name) to the interfaces of, the Work.
-
-Works are “made available” under this license by including in or with the Work either 
-(a) a copyright notice referencing the applicability of this license to the Work, or 
-(b) a copy of this license.
-
-2. License Grant
-
-2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor 
-grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to 
-use, reproduce, prepare derivative works of, publicly display, publicly perform, 
-sublicense and distribute its Work and any resulting derivative works in any form.
-
-3. Limitations
-
-3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under 
-this license, (b) you include a complete copy of this license with your distribution, 
-and (c) you retain without modification any copyright, patent, trademark, or attribution 
-notices that are present in the Work.
-
-3.2 Derivative Works. You may specify that additional or different terms apply to the 
-use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) 
-only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your 
-derivative works, and (b) you identify the specific derivative works that are subject 
-to Your Terms. Notwithstanding Your Terms, this license (including the redistribution 
-requirements in Section 3.1) will continue to apply to the Work itself.
-
-3.3 Use Limitation. The Work and any derivative works thereof only may be used or 
-intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation 
-and its affiliates may use the Work and any derivative works commercially. As used 
-herein, “non-commercially” means for research or evaluation purposes only.
-
-3.4 Patent Claims. If you bring or threaten to bring a patent claim against any 
-Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any 
-patents that you allege are infringed by any Work, then your rights under this license 
-from such Licensor (including the grant in Section 2.1) will terminate immediately.
-
-3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its 
-affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices 
-described in this license.
-
-3.6 Termination. If you violate any term of this license, then your rights under this 
-license (including the grant in Section 2.1) will terminate immediately.
-
-4. Disclaimer of Warranty.
-
-THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER 
-EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR 
-A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY 
-ACTIVITIES UNDER THIS LICENSE. 
-
-5. Limitation of Liability.
-
-EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER 
-IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO 
-YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL 
-DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK 
-(INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR 
-DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE 
-LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-This model is released under the [NVIDIA License](https://huggingface.co/nvidia/LocateAnything-3B/blob/main/LICENSE) for non-commercial use, which permits use, reproduction, and modification for **academic and non-profit research purposes only**. Commercial use is **not permitted**, except by NVIDIA and its affiliates. Redistribution must retain the license and all applicable copyright and attribution notices. The model is provided **“as is” without warranty of any kind**, and users assume all associated risks.
-
-This model is built using components from third-party models with their respective licenses:
-- Language model: [Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) (Qwen Research License)
-- Vision encoder: [MoonViT-SO-400M](https://huggingface.co/moonshotai/MoonViT-SO-400M) (MIT License)
-
-Models are improved using Qwen.
-```
-
 ## Family `inclusionai/duo-1.2-causal`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.2-causal-base (24,364 downloads)
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.2-causal-base (24,654 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -241,81 +117,156 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
-## Family `amazon-fmr/ergo`
+## Family `nvidia/segformer-b1-finetuned-ade-512-512`
 
-- Representative repo: https://huggingface.co/Amazon-FMR/Ergo (20,274 downloads)
-- Other repos: Amazon-FMR/Ergo-bf16
+- Representative repo: https://huggingface.co/nvidia/segformer-b1-finetuned-ade-512-512 (24,472 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
+- Card license_link: none
 - Gated: no
 
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (24,339 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-# Amazon Ergo Open-Weights License
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
-Amazon hereby grants permission, free of charge, to any person (the “Licensee”) accessing or obtaining a copy of this model and associated documentation, including the model weights and configuration files (the “Model”), to use, run, deploy, copy, fine-tune or otherwise modify, merge, publish, distribute, sublicense, and/or sell copies of the Model, and permit persons to whom the Model is furnished to do the same, subject to the following conditions:
+## Family `nvidia/nvidia-nemotron-3.5-bolt-e4b`
 
-1. Licensee shall include this license in all copies or substantial portions of the Model.
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (24,272 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
 
-2. Licensee's use of the Model must comply with all applicable laws, rules, and regulations and adhere to the Acceptable Use Policy attached as Exhibit A.
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-3. If Licensee or any of its affiliates operates a Model as a Service business (defined below), and the aggregate gross revenue of Licensee and its affiliates exceeds US$20,000,000 (or the equivalent in other currencies) during any consecutive 12 month period, Licensee must enter into a separate written agreement with Amazon before offering the Model or any customized versions as part of that Model as a Service business. **“Model as a Service business”** means providing third parties with access to artificial intelligence models for inference or fine-tuning, via API or hosted endpoint, where the third parties control the inputs and/or training data provided to, and receive the outputs of, such models. This Section 3 does not apply to (a) Licensee's internal use, research, or any commercial activity that is not part of a Model as a Service business, or (b) Licensee's use of the Model as a component to power features of the Licensee's own product or service that is not part of a Model as a Service business.
+### Model card: License section (verbatim)
 
-4. Licensee must not use, or facilitate others to use, Amazon Ergo to attempt to reverse engineer or reconstruct the data used to train Amazon Ergo
+```text
+**Governing Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This model has been post-trained on the Google Gemma 4 model, and use of the Google Gemma 4 model is governed by [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+```
 
-5. To the maximum extent permitted by applicable law, the Model and any outputs are provided on an "as is" basis, without warranty of any kind, express of implied, including but not limited to the warranties of merchantability, fitness for a particular purpose, and noninfringement. Licensee is solely responsible for determining the appropriateness of using or redistributing the Model and any outputs and assumes any risks associated with its use of the same.
+## Family `nvidia/locateanything`
 
-6. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, will Amazon or its affiliates be liable to Licensee for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this license or out of the use or inability to use the Model (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Licensee has been advised of the possibility of such damages.
+- Representative repo: https://huggingface.co/nvidia/LocateAnything-3B (24,005 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/nvidia/LocateAnything-3B/blob/main/LICENSE
+- Gated: no
 
-“Amazon” means Amazon Media EU S.à r.l. if Licensee is located in the EEA, Switzerland, or United Kingdom, and Amazon.com Services LLC if Licensee is located anywhere else.
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/LocateAnything-3B/blob/main/LICENSE
 
-## EXHIBIT A - Acceptable Use Policy
+```text
+                                   NVIDIA License
 
-Dated: December 1, 2026
+1. Definitions
 
-This Policy applies to Licensee's use of Amazon Ergo including any customized versions.
+“Licensor” means any person or entity that distributes its Work.
 
-### Prohibitions.
+“Work” means (a) the original work of authorship made available under this license, 
+which may include software, documentation, or other files, and (b) any additions to or 
+derivative works  thereof  that are made available under this license.
 
-Licensee may not use, or facilitate or allow others to use, Amazon Ergo:
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the 
+meaning as provided under U.S. copyright law; provided, however, that for the purposes 
+of this license, derivative works shall not include works that remain separable from, or 
+merely link (or bind by name) to the interfaces of, the Work.
 
-- for any illegal or fraudulent activity;
-- for intentional disinformation or deception;
-- to violate the rights or privacy of others, including by unlawful tracking, monitoring, and identification;
-- to threaten, incite, promote, facilitate, or actively encourage violence, terrorism, suicide, self-harm, or other serious harm;
-- for harm or abuse of a minor, including grooming and child sexual exploitation or the creation of any content that promotes or facilitates the same;
-- to harass, harm, abuse, or encourage the harm of individuals or specific groups;
-- to violate the security, integrity, or availability of any user, network, computer or communications system, software application, or network or computing device;
-- to infringe or misappropriate the intellectual property rights of others;
-- to distribute, publish, send, or facilitate the sending of unsolicited mass email or other messages, promotions, advertising, or solicitations (or “spam”);
-- to intentionally circumvent safety measures or model alignment to enable model functionality disabled by Amazon or that otherwise violates this Policy.
+Works are “made available” under this license by including in or with the Work either 
+(a) a copyright notice referencing the applicability of this license to the Work, or 
+(b) a copy of this license.
 
-### Responsible AI Requirements
+2. License Grant
 
-It is Licensee's obligation to ensure that Amazon Ergo is used and deployed in a safe and responsible manner with appropriate additional guardrails for its use case. Amazon Ergo is not intended for individuals under the age of 18. It is Licensee's duty to disclose the risks associated with its use of Amazon Ergo to end users.
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor 
+grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to 
+use, reproduce, prepare derivative works of, publicly display, publicly perform, 
+sublicense and distribute its Work and any resulting derivative works in any form.
 
-Licensee and its end users are responsible for all decisions made, advice given, actions taken, and failures to take action based on use of Amazon Ergo. Output generated by a machine learning model is probabilistic, and generative AI may produce inaccurate or inappropriate content. Outputs should be evaluated for accuracy and appropriateness for each use case.
+3. Limitations
 
-Amazon Ergo is not intended to be used for any prohibited practices under the EU AI Act or other applicable laws, and is not intended, designed, or validated for any use classified as high-risk under Article 6 of the EU AI Act.
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under 
+this license, (b) you include a complete copy of this license with your distribution, 
+and (c) you retain without modification any copyright, patent, trademark, or attribution 
+notices that are present in the Work.
 
-If Licensee or its end users use Amazon Ergo to make consequential decisions, Licensee must evaluate the potential risks of its use case and implement appropriate human oversight, testing, and other use case-specific safeguards to mitigate such risks. Consequential decisions include those impacting a person’s fundamental rights, health, or safety (e.g., medical diagnosis, judicial proceedings, access to critical benefits like housing or government benefits, opportunities like education, decisions to hire or terminate employees, or access to lending/credit, and providing legal, financial, or medical advice).
+3.2 Derivative Works. You may specify that additional or different terms apply to the 
+use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) 
+only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your 
+derivative works, and (b) you identify the specific derivative works that are subject 
+to Your Terms. Notwithstanding Your Terms, this license (including the redistribution 
+requirements in Section 3.1) will continue to apply to the Work itself.
 
-It’s Licensee's responsibility to ensure compliance with any laws, rules, and regulations applicable to its use of Amazon Ergo including by providing any legally adequate notices and obtaining any necessary consents.
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or 
+intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation 
+and its affiliates may use the Work and any derivative works commercially. As used 
+herein, “non-commercially” means for research or evaluation purposes only.
+
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any 
+Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any 
+patents that you allege are infringed by any Work, then your rights under this license 
+from such Licensor (including the grant in Section 2.1) will terminate immediately.
+
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its 
+affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices 
+described in this license.
+
+3.6 Termination. If you violate any term of this license, then your rights under this 
+license (including the grant in Section 2.1) will terminate immediately.
+
+4. Disclaimer of Warranty.
+
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER 
+EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR 
+A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY 
+ACTIVITIES UNDER THIS LICENSE. 
+
+5. Limitation of Liability.
+
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER 
+IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO 
+YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL 
+DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK 
+(INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR 
+DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE 
+LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
 
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-Ergo's weights are available under the [Amazon Ergo Open-Weights License](https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md). The license is free of charge. You can run, fine-tune, modify, and redistribute Ergo, and build it into commercial products, as long as you follow the acceptable use policy.
+This model is released under the [NVIDIA License](https://huggingface.co/nvidia/LocateAnything-3B/blob/main/LICENSE) for non-commercial use, which permits use, reproduction, and modification for **academic and non-profit research purposes only**. Commercial use is **not permitted**, except by NVIDIA and its affiliates. Redistribution must retain the license and all applicable copyright and attribution notices. The model is provided **“as is” without warranty of any kind**, and users assume all associated risks.
+
+This model is built using components from third-party models with their respective licenses:
+- Language model: [Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) (Qwen Research License)
+- Vision encoder: [MoonViT-SO-400M](https://huggingface.co/moonshotai/MoonViT-SO-400M) (MIT License)
+
+Models are improved using Qwen.
 ```
 
 ## Family `jimmycarter/krea2-turbo-bbox`
 
-- Representative repo: https://huggingface.co/jimmycarter/krea2-turbo-bbox (23,660 downloads)
+- Representative repo: https://huggingface.co/jimmycarter/krea2-turbo-bbox (23,621 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -434,9 +385,31 @@ For the avoidance of doubt, Krea has no obligation to indemnify, defend, or hold
 
 ```
 
+## Family `llava-hf/llava-next-video`
+
+- Representative repo: https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf (22,574 downloads)
+- Other repos: llava-hf/LLaVA-NeXT-Video-7B-DPO-hf, llava-hf/LLaVA-NeXT-Video-34B-hf
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `manojb/stable-diffusion-2-1`
+
+- Representative repo: https://huggingface.co/Manojb/stable-diffusion-2-1-base (23,533 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `lolirimuru/moefussion`
 
-- Representative repo: https://huggingface.co/LoliRimuru/moeFussion (23,658 downloads)
+- Representative repo: https://huggingface.co/LoliRimuru/moeFussion (23,434 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -445,112 +418,9 @@ For the avoidance of doubt, Krea has no obligation to indemnify, defend, or hold
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `mihuai/turkish-stt`
-
-- Representative repo: https://huggingface.co/mihuai/turkish-stt-66m-v2 (23,602 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/mihuai/turkish-stt-66m-v2/blob/main/LICENSE
-
-```text
-mihu Community License
-Version 1.0
-
-These terms govern all use of the turkish-stt and turkish-stt-66m-v2 materials released by mihu
-("mihu", "Licensor"). By downloading, accessing, or otherwise using the Materials, you
-("Licensee") accept and agree to be bound by this License.
-
-1. DEFINITIONS
-   1.1 "Materials" — the turkish-stt and turkish-stt-66m-v2 model weights, model card, and any
-       accompanying code, documentation, or related artifacts released under this License.
-   1.2 "Outputs" — anything produced by running the Materials.
-   1.3 "Derivative" — any work created from, adapted from, or built upon the Materials.
-   1.4 "Annual Revenue" — the combined worldwide gross revenue of Licensee together with
-       its affiliates over the preceding twelve months.
-
-2. COMMUNITY GRANT
-   Provided Licensee's Annual Revenue stays below USD 500,000, and subject to every term
-   below, Licensor grants Licensee a worldwide, non-exclusive, non-transferable,
-   royalty-free, no-cost right to use, reproduce, and make Derivatives of the Materials.
-   This covers, without limitation:
-     (a) research and academic work;
-     (b) personal and other non-commercial use;
-     (c) commercial use within the revenue limit above, once any commercial-use
-         registration that Licensor requires has been completed.
-
-3. ABOVE THE THRESHOLD
-   Once Licensee's Annual Revenue reaches USD 500,000 or more, no use is permitted under
-   the Community Grant. Licensee must first secure a separate commercial agreement from
-   mihu. Write to support@mihu.ai to arrange terms.
-
-4. ATTRIBUTION
-   Licensee shall (a) keep this License intact, together with any copyright or attribution
-   notices, in a "NOTICE" file shipped alongside the Materials or any Derivative, and
-   (b) show "Powered by mihu" clearly in any product, service, interface, or documentation
-   that builds on the Materials or their Outputs.
-
-5. RESTRICTIONS
-   Licensee shall not:
-     (a) use the Materials or Outputs to train, build, or refine any competing speech,
-         foundational, or general-purpose AI model;
-     (b) strip, hide, or modify any attribution or proprietary notice;
-     (c) use the mihu name, logo, or marks beyond the attribution required in Section 4
-         (no trademark rights are granted here);
-     (d) use the Materials unlawfully or contrary to any Acceptable Use Policy that
-         Licensor may publish;
-     (e) sublicense, sell, or redistribute the Materials except where this License
-         expressly allows it.
-
-6. OWNERSHIP
-   Between the parties, Licensor keeps all right, title, and interest in the Materials.
-   Licensee holds the Derivatives it lawfully makes and the Outputs it generates, always
-   subject to Licensor's rights in the underlying Materials. Nothing beyond the rights
-   stated here is granted, by implication or otherwise.
-
-7. NO WARRANTY
-   THE MATERIALS ARE SUPPLIED "AS IS", WITH NO WARRANTY OF ANY KIND, WHETHER EXPRESS OR
-   IMPLIED, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-   PURPOSE, OR NON-INFRINGEMENT.
-
-8. LIMITATION OF LIABILITY
-   TO THE FULLEST EXTENT THE LAW ALLOWS, LICENSOR IS NOT LIABLE FOR ANY INDIRECT,
-   INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES CONNECTED TO THE MATERIALS OR
-   THIS LICENSE.
-
-9. TERMINATION
-   This License ends automatically if (a) Licensee's Annual Revenue reaches or passes
-   USD 500,000 without a commercial agreement in place, (b) Licensee breaches any term, or
-   (c) Licensee brings litigation or a patent claim against Licensor over the Materials.
-   On termination, Licensee must stop all use and delete every copy of the Materials. To
-   keep using them, arrange a commercial agreement via support@mihu.ai.
-
-10. GENERAL
-   This License is the complete agreement covering the Materials. It is governed by the
-   laws of Licensor's principal place of business, disregarding conflict-of-law rules.
-
-© mihu. All rights reserved.
-
-turkish-stt, turkish-stt-66m-v2 and the mihu Community License are provided by Hunters AI, operating
-under the mihu brand. "mihu" is a trademark of Hunters AI.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-**mihu Community License** — see [`LICENSE`](LICENSE) for full terms.
-
----
-```
-
 ## Family `liquidai/lfm2.5-embedding`
 
-- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M (23,383 downloads)
+- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-Embedding-350M (23,395 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -633,15 +503,4 @@ You may add Your own copyright statement to Your modifications and may provide a
 
 END OF TERMS AND CONDITIONS
 ```
-
-## Family `llava-hf/llava-next-video`
-
-- Representative repo: https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf (22,264 downloads)
-- Other repos: llava-hf/LLaVA-NeXT-Video-7B-DPO-hf, llava-hf/LLaVA-NeXT-Video-34B-hf
-- HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

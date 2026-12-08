@@ -30,9 +30,9 @@ def join_shards(task: str, rid: str, n: int, shards: dict) -> tuple[list[dict], 
     missing = sorted(set(range(1, n + 1)) - set(shards))
     if missing:
         return [], [], f"incomplete: shard(s) {missing} of {n} have no result yet"
-    if task != "tts":
+    if task not in ("tts", "clone"):
         return [], [], f"item shards are not supported for task {task}"
-    from quality.run_tts import tts_row_args
+    from quality.run_tts import clone_row_args, tts_row_args
 
     parts = [shards[k] for k in range(1, n + 1)]
     per_item = sorted((x for p in parts for x in p["per_item"]), key=lambda x: x["idx"])
@@ -45,8 +45,9 @@ def join_shards(task: str, rid: str, n: int, shards: dict) -> tuple[list[dict], 
                  audio_s=round(sum(p["extra"].get("audio_s", 0) for p in parts), 1),
                  item_shards=n, shard_runs=sorted({p["run_url"] for p in parts}))
     rows = []
-    for kw in tts_row_args(model_id=p0["model_id"], record_id=rid, per_item=per_item, settings_wer=p0["settings_wer"],
-                           settings_mos=p0["settings_mos"], precision=p0["precision"], extra=extra):
+    row_args = clone_row_args if task == "clone" else tts_row_args
+    for kw in row_args(model_id=p0["model_id"], record_id=rid, per_item=per_item, settings_wer=p0["settings_wer"],
+                       settings_mos=p0["settings_mos"], precision=p0["precision"], extra=extra):
         row = make_row(**kw, machine=p0["machine_id"], url=p0["run_url"], measured_by=p0.get("measured_by"))
         rows.append(row | {"_updated": max(p["_updated"] for p in parts)})
     return rows, per_item, ""

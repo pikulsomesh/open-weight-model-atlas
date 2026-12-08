@@ -19,7 +19,7 @@
 #   benchmark_gap:     true when no credible, maintained, open benchmark covers
 #                      open-weight models for this sub-area.
 
-version: 0.4.0
+version: 0.4.1
 status: signed_off
 
 # Edge scope (owner decision 2026-11-30, taxonomy v0.3.0). The atlas is an atlas of
@@ -88,13 +88,19 @@ areas:
         inclusion_rule: Text-generation models (general or code-specialized) with results on a primary metric.
         hf_pipeline_tags: [text-generation]
         primary_metrics:
-          - {id: livecodebench, name: LiveCodeBench pass@1, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
           - {id: swebench_verified, name: SWE-bench Verified resolved rate, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
+          - {id: bigcodebench_complete, name: "BigCodeBench (Complete, full set) pass@1", kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
         sources:
           - {name: LiveCodeBench leaderboard, url: "https://livecodebench.github.io/leaderboard.html", status: UNVERIFIED}
           - {name: SWE-bench leaderboard, url: "https://www.swebench.com/", status: UNVERIFIED}
+          - {name: BigCodeBench leaderboard, url: "https://bigcode-bench.github.io/", status: UNVERIFIED}
         benchmark_gap: false
-        notes: SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.
+        notes: >
+          SWE-bench scores depend heavily on the agent scaffold; record the scaffold and only compare like with like.
+          v0.4.1 (2026-12-06) - BigCodeBench replaces LiveCodeBench as the function-level metric: the public
+          LiveCodeBench file keeps only 28 recent large models and SWE-bench Verified has no edge-sized
+          entries, so no edge model had a coding score; BigCodeBench's results set links ~200 open models
+          (0.5B and up) to their HF repos. LiveCodeBench rows stay as PUBLISHED context (not normalized).
 
       - id: text.summarization
         name: Summarization
@@ -118,8 +124,8 @@ areas:
           - {id: ruler_128k, name: RULER average accuracy at 128k, kind: accuracy, higher_is_better: true, chance_floor: 0.0, weight: 0.5}
           - {id: longbench_v2, name: LongBench v2 accuracy, kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 0.5}
         sources:
-          - {name: RULER, url: "https://github.com/NVIDIA/RULER", status: UNVERIFIED}
-          - {name: LongBench v2, url: "https://longbench2.github.io/", status: UNVERIFIED}
+          - {name: RULER (README results table), url: "https://github.com/NVIDIA/RULER", status: VERIFIED}
+          - {name: LongBench v2 leaderboard, url: "https://longbench2.github.io/#leaderboard", status: VERIFIED}
         benchmark_gap: false
         notes: min_mem_gb is defined at 4k context; long-context use needs far more KV-cache memory. The site must show this caveat.
 
@@ -175,10 +181,15 @@ areas:
         definition: End-to-end models that take speech in and return speech out (spoken assistants, speech translation).
         inclusion_rule: Models whose model card documents speech input and speech output in one model.
         hf_pipeline_tags: [audio-to-audio, any-to-any]
-        primary_metrics: []
-        sources: []
-        benchmark_gap: true
-        notes: No credible maintained open benchmark identified (UNVERIFIED). Listed, unscored in v1.
+        primary_metrics:
+          - {id: voicebench, name: VoiceBench overall score (spoken instructions in), kind: composite, higher_is_better: true, weight: 1.0}
+        sources:
+          - {name: VoiceBench leaderboard, url: "https://matthewcym.github.io/VoiceBench/", status: VERIFIED}
+        benchmark_gap: false
+        notes: >
+          Owner decision 2026-12-06 - scored by the VoiceBench overall score (spoken questions and instructions
+          as input; content of the answer scored, not the speech it is returned in). Audio codecs, vocoders and
+          speech enhancers that the audio-to-audio tag brings in stay listed, unscored.
 
       - id: speech.voice_cloning
         name: Voice cloning (zero-shot TTS)
@@ -191,8 +202,13 @@ areas:
           - {id: clone_wer, name: Intelligibility WER of cloned speech, kind: error_rate, higher_is_better: false, weight: 0.5}
         sources:
           - {name: Seed-TTS-eval protocol (published numbers in papers), url: "https://github.com/BytedanceSpeech/seed-tts-eval", status: UNVERIFIED}
+          - {name: Atlas cross-sentence cloning eval (MEASURED, quality/run_tts.py --mode clone), url: "https://github.com/pikulsomesh/open-weight-model-atlas/tree/main/quality", status: VERIFIED}
         benchmark_gap: true
-        notes: No maintained leaderboard; numbers are self-reported under differing protocols. Dual-use - see ethics section of the paper.
+        notes: >
+          No maintained leaderboard; published numbers are self-reported under differing protocols, so v1 scores
+          are MEASURED (reference = best measured edge model): 40 LibriSpeech test-clean sentences, each cloned
+          from a 3-8 s prompt by the same speaker; clone WER from the TTS judge, speaker similarity from
+          WavLM-base-plus-sv x-vectors. Dual-use - see ethics section of the paper.
 
   - id: vision
     name: Vision understanding
@@ -297,7 +313,8 @@ areas:
         inclusion_rule: Models tagged image-to-image that document instruction-based editing.
         hf_pipeline_tags: [image-to-image]
         primary_metrics:
-          - {id: edit_arena, name: Image-edit arena score, kind: arena_elo, higher_is_better: true, weight: 1.0}
+          - {id: edit_arena, name: Image-edit arena score, kind: arena_elo, higher_is_better: true, weight: 0.5}
+          - {id: magicbrush_dino, name: DINO similarity to the MagicBrush target (32 dev edits; MEASURED), kind: similarity, higher_is_better: true, weight: 0.5}
         sources:
           - {name: LMArena image edit (link out), url: "https://lmarena.ai/leaderboard", status: UNVERIFIED}
         benchmark_gap: true
@@ -342,7 +359,7 @@ areas:
         primary_metrics:
           - {id: videomme, name: Video-MME accuracy (without subtitles), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
         sources:
-          - {name: Video-MME, url: "https://video-mme.github.io/", status: UNVERIFIED}
+          - {name: Video-MME leaderboard, url: "https://video-mme.github.io/home_page.html#leaderboard", status: VERIFIED}
         benchmark_gap: false
         notes: null
 
@@ -356,10 +373,15 @@ areas:
         definition: Single models covering several input and output modalities.
         inclusion_rule: Models tagged any-to-any, or whose card documents at least two non-text output or input modalities.
         hf_pipeline_tags: [any-to-any]
-        primary_metrics: []
-        sources: []
-        benchmark_gap: true
-        notes: Proposal - no score of its own. A generalist gets one record per sub-area it is evaluated in (via secondary_sub_areas), plus a "generalist" tag.
+        primary_metrics:
+          - {id: omnibench, name: OmniBench accuracy (raw image + raw audio input), kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
+        sources:
+          - {name: OmniBench leaderboard, url: "https://m-a-p.ai/OmniBench/#leaderboard", status: VERIFIED}
+        benchmark_gap: false
+        notes: >
+          Owner decision 2026-12-06 - scored by OmniBench accuracy with image and audio given together. Unified
+          image understanding + generation models without audio (Janus, Show-o) are listed, unscored here;
+          a generalist also keeps its scores in every other sub-area it is benchmarked in.
 
   - id: retrieval
     name: Retrieval
@@ -402,10 +424,11 @@ areas:
         inclusion_rule: Models tagged text-to-audio that generate music.
         hf_pipeline_tags: [text-to-audio]
         primary_metrics:
-          - {id: fad, name: Frechet Audio Distance on a fixed set, kind: distance, higher_is_better: false, weight: 1.0}
+          - {id: fad, name: Frechet Audio Distance on a fixed set, kind: distance, higher_is_better: false, weight: 0.5}
+          - {id: clap_musiccaps, name: "CLAP score (laion clap-htsat-unfused) on 32 MusicCaps captions, 10 s clips (MEASURED)", kind: composite, higher_is_better: true, weight: 0.5}
         sources: []
         benchmark_gap: true
-        notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings.
+        notes: No maintained open leaderboard identified (UNVERIFIED); FAD is self-reported with differing embeddings. The atlas measures clap_musiccaps itself (protocol 3.7); a model's row is withheld when its clips fail the caption-retrieval check (musicgen-melody, 2026-12-07). stable-audio-open-small ships only stable-audio-tools weights (no diffusers format) and is not run.
 
       - id: audio.understanding
         name: Audio understanding
@@ -414,8 +437,8 @@ areas:
         inclusion_rule: Models tagged audio-text-to-text or audio-classification.
         hf_pipeline_tags: [audio-text-to-text, audio-classification]
         primary_metrics:
-          - {id: mmau, name: MMAU accuracy, kind: accuracy, higher_is_better: true, weight: 1.0}
+          - {id: mmau, name: "MMAU v1.5 test accuracy (average of sound, music, speech)", kind: accuracy, higher_is_better: true, chance_floor: 0.25, weight: 1.0}
         sources:
-          - {name: MMAU, url: "https://sakshi113.github.io/mmau_homepage/", status: UNVERIFIED}
+          - {name: MMAU leaderboard (v1.5), url: "https://sakshi113.github.io/mmau_homepage/#leaderboard-v15-parsed", status: VERIFIED}
         benchmark_gap: false
         notes: null
