@@ -16,13 +16,13 @@ text.chat,h2oai/h2ovl-mississippi-2b,score,10,2.152,1,"retention/ (arc_challenge
 text.summarization,EbanLee/kobart-summary-v3,downloads,1,0.124,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,Falconsai/text_summarization,downloads,2,0.061,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 text.summarization,IlyaGusev/rut5_base_sum_gazeta,downloads,3,0.489,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,Sachin21112004/distilbart-news-summarizer,downloads,4,0.306,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,cnicu/t5-small-booksum,downloads,5,0.121,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,csebuetnlp/mT5_multilingual_XLSum,downloads,6,1.165,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,d0rj/rut5-base-summ,downloads,7,0.223,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,facebook/bart-large-cnn,downloads,8,0.406,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,facebook/bart-large-xsum,downloads,9,0.813,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
-text.summarization,google/bigbird-pegasus-large-arxiv,downloads,10,1.154,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,RussianNLP/FRED-T5-Summarizer,downloads,4,1.74,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,Sachin21112004/distilbart-news-summarizer,downloads,5,0.306,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,cnicu/t5-small-booksum,downloads,6,0.121,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,csebuetnlp/mT5_multilingual_XLSum,downloads,7,1.165,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,d0rj/rut5-base-summ,downloads,8,0.223,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,facebook/bart-large-cnn,downloads,9,0.406,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
+text.summarization,facebook/bart-large-xsum,downloads,10,0.813,0,"retention/ (arc_challenge, hellaswag accuracy via llama.cpp)"
 speech.asr,pyannote/speaker-diarization-community-1,downloads,4,0.016,0,quality/ LibriSpeech WER
 speech.asr,microsoft/Phi-4-multimodal-instruct,score,5,5.574,1,quality/ LibriSpeech WER
 speech.tts,k2-fsa/OmniVoice,downloads,3,0.613,0,quality/ TTS WER + UTMOS
@@ -33,8 +33,8 @@ speech.s2s,nvidia/personaplex-7b-v1,downloads,3,8.371,0,none yet
 speech.s2s,Aratako/MioCodec-25Hz-44.1kHz-v2,downloads,4,0.132,0,none yet
 speech.s2s,neuphonic/neucodec,downloads,5,0.63,0,none yet
 speech.s2s,inworld/voice-isolator,downloads,6,0.245,0,none yet
-speech.s2s,JusperLee/TIGER-DnR,downloads,7,0.004,0,none yet
-speech.s2s,Qwen/Qwen3-TTS-Tokenizer-12Hz,downloads,8,0.171,0,none yet
+speech.s2s,Qwen/Qwen3-TTS-Tokenizer-12Hz,downloads,7,0.171,0,none yet
+speech.s2s,JusperLee/TIGER-DnR,downloads,8,0.004,0,none yet
 speech.s2s,nvidia/bigvgan_v2_24khz_100band_256x,downloads,9,1.898,0,none yet
 speech.s2s,nvidia/NVIDIA-NemotronLabs-RE-USE,downloads,10,0.01,0,none yet
 vision.vqa,microsoft/Florence-2-base,downloads,1,0.232,0,none yet
@@ -96,6 +96,7 @@ vision.segmentation,CIDAS/clipseg-rd64-refined,downloads,9,0.151,0,"quality/ ADE
 imagegen.t2i,Lykon/dreamshaper-7,downloads,4,0.86,0,quality/ CLIPScore (Parti)
 imagegen.t2i,cagliostrolab/animagine-xl-4.0,downloads,5,2.567,0,quality/ CLIPScore (Parti)
 imagegen.t2i,RunDiffusion/Juggernaut-XL-v9,downloads,6,3.469,0,quality/ CLIPScore (Parti)
+imagegen.t2i,Lykon/DreamShaper,downloads,10,2.741,0,quality/ CLIPScore (Parti)
 imagegen.editing,black-forest-labs/FLUX.2-klein-4b-fp8,downloads,1,2.035,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-klein-base-4B,downloads,2,3.876,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-small-decoder,downloads,4,0.062,0,quality/ DINO similarity to MagicBrush targets
@@ -119,8 +120,8 @@ video.t2v,guoyww/animatediff-motion-adapter-v1-5,score,6,0.418,1,none yet
 video.t2v,maxin-cn/Latte-1,score,7,1.058,1,none yet
 video.t2v,ali-vilab/text-to-video-ms-1.7b,score,8,1.411,1,none yet
 video.i2v,stabilityai/stable-video-diffusion-img2vid-xt,downloads,1,1.525,0,none yet
-video.i2v,stabilityai/stable-video-diffusion-img2vid,downloads,2,1.525,0,none yet
-video.i2v,Wan-AI/Wan2.1-VACE-1.3B,downloads,3,2.154,0,none yet
+video.i2v,Wan-AI/Wan2.1-VACE-1.3B,downloads,2,2.154,0,none yet
+video.i2v,stabilityai/stable-video-diffusion-img2vid,downloads,3,1.525,0,none yet
 video.i2v,speach1sdef178/MiniMax-H3-X2-Detail-VAE,downloads,4,4.041,0,none yet
 video.i2v,KlingTeam/LivePortrait,downloads,5,1.0,0,none yet
 video.i2v,nvidia/Cosmos-Predict2-2B-Video2World,downloads,6,7.075,0,none yet
@@ -144,8 +145,8 @@ multimodal.generalist,google/gemma-4-26B-A4B-it-assistant,downloads,4,0.42,0,non
 multimodal.generalist,openbmb/MiniCPM-o-4_5,downloads,5,9.372,0,none yet
 multimodal.generalist,Qwen/Qwen2.5-Omni-3B,downloads,6,5.537,0,none yet
 multimodal.generalist,google/gemma-4-31B-it-assistant,downloads,7,0.47,0,none yet
-multimodal.generalist,google/gemma-4-E2B,downloads,8,5.123,0,none yet
-multimodal.generalist,google/gemma-4-12B-it-assistant,downloads,9,0.423,0,none yet
+multimodal.generalist,google/gemma-4-12B-it-assistant,downloads,8,0.423,0,none yet
+multimodal.generalist,google/gemma-4-E2B,downloads,9,5.123,0,none yet
 multimodal.generalist,OneThink/OneThinker-8B,downloads,10,8.767,0,none yet
 multimodal.generalist,openbmb/MiniCPM-o-2_6,score,1,8.675,1,none yet
 multimodal.generalist,deepseek-ai/Janus-1.3B,score,2,2.089,1,none yet

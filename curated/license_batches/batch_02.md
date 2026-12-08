@@ -4,8 +4,8 @@
 
 ## Family `qwen/qwen3.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (4,844,639 downloads)
-- Other repos: Qwen/Qwen3.5-2B, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-122B-A10B, Qwen/Qwen3.5-397B-A17B
+- Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (4,970,764 downloads)
+- Other repos: Qwen/Qwen3.5-2B, Qwen/Qwen3.5-4B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-122B-A10B, Qwen/Qwen3.5-397B-A17B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -15,7 +15,7 @@
 
 ## Family `sentence-transformers/all-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,383,049 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (17,379,125 downloads)
 - Other repos: sentence-transformers/all-mpnet-base-v1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-japanese`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (16,015,869 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (16,051,550 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-large-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (15,624,312 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (15,406,570 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -54,7 +54,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `deepseek-ai/deepseek-v3.2`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3.2 (14,314,978 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3.2 (14,286,890 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -71,7 +71,7 @@ This repository and the model weights are licensed under the [MIT License](LICEN
 
 ## Family `hexgrad/kokoro`
 
-- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,691,867 downloads)
+- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,733,951 downloads)
 - Other repos: hexgrad/Kokoro-82M-v1.1-zh
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -82,7 +82,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-reranker-v2-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (13,415,536 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (13,581,006 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -93,7 +93,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `comfy-org/wan-2.2`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (12,494,783 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (12,361,370 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -102,24 +102,24 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ai-coustics/quail-voice-focus`
+## Family `google/gemma-4`
 
-- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (11,045,942 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://ai-coustics.com/legal/model-license
+- Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,229,720 downloads)
+- Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-12B, google/gemma-4-26B-A4B, google/gemma-4-31B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-31B-it-qat-q4_0-unquantized-assistant, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `google/gemma-4`
+## Family `ai-coustics/quail-voice-focus`
 
-- Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,217,082 downloads)
-- Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-12B, google/gemma-4-31B, google/gemma-4-26B-A4B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-31B-it-qat-q4_0-unquantized-assistant, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (10,690,388 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://ai-coustics.com/legal/model-license
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

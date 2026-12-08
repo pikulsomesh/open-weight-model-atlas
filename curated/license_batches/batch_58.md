@@ -2,9 +2,90 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `argmaxinc/speakerkit-pro`
+
+- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (10,095 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Gated: no
+
+### `LICENSE_NOTICE.txt` (verbatim)
+Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+
+```text
+Argmax proprietary and confidential. Under NDA.
+
+Copyright 2024 Argmax, Inc. All rights reserved.
+
+Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
+
+Please contact Argmax for licensing information at info@argmaxinc.com.
+
+```
+
+## Family `vdo/stable-video-diffusion-img2vid-xt-1-1`
+
+- Representative repo: https://huggingface.co/vdo/stable-video-diffusion-img2vid-xt-1-1 (10,053 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/vdo/stable-video-diffusion-img2vid-xt-1-1/blob/main/LICENSE
+
+```text
+STABILITY AI NON-COMMERCIAL RESEARCH COMMUNITY LICENSE AGREEMENT	
+Dated: February 2, 2024
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Models, Software, Software Products or Derivative Works, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to use the Software Products or Derivative Works through this License, and you must immediately cease using the Software Products or Derivative Works. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to Stability AI that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the Software Products or Derivative Works on behalf of your employer or other entity.
+
+"Agreement" means this Stable Non-Commercial Research Community License Agreement.
+
+“AUP” means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may be updated from time to time.
+
+"Derivative Work(s)” means (a) any derivative work of the Software Products as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model’s output. For clarity, Derivative Works do not include the output of any Model.
+
+“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software.
+
+"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+
+“Model(s)" means, collectively, Stability AI’s proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing, made available under this Agreement.
+
+“Non-Commercial Uses” means exercising any of the rights granted herein for the purpose of research or non-commercial purposes. Non-Commercial Uses does not include any production use of the Software Products or any Derivative Works. 
+
+"Stability AI" or "we" means Stability AI Ltd. and its affiliates.
+
+
+"Software" means Stability AI’s proprietary software made available under this Agreement. 
+
+“Software Products” means the Models, Software and Documentation, individually or in any combination. 
+
+
+
+1. 	License Rights and Redistribution. 
+a.  	Subject to your compliance with this Agreement, the AUP (which is hereby incorporated herein by reference), and the Documentation, Stability AI grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Stability AI’s intellectual property or other rights owned or controlled by Stability AI embodied in the Software Products to use, reproduce, distribute, and create Derivative Works of, the Software Products, in each case for Non-Commercial Uses only. 
+b.   You may not use the Software Products or Derivative Works to enable third parties to use the Software Products or Derivative Works as part of your hosted service or via your APIs, whether you are adding substantial additional functionality thereto or not. Merely distributing the Software Products or Derivative Works for download online without offering any related service (ex. by distributing the Models on HuggingFace) is not a violation of this subsection. If you wish to use the Software Products or any Derivative Works for commercial or production use or you wish to make the Software Products or any Derivative Works available to third parties via your hosted service or your APIs, contact Stability AI at https://stability.ai/contact.    
+c.	If you distribute or make the Software Products, or any Derivative Works thereof, available to a third party, the Software Products, Derivative Works, or any portion thereof, respectively, will remain subject to this Agreement and you must (i) provide a copy of this Agreement to such third party, and (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.” If you create a Derivative Work of a Software Product, you may add your own attribution notices to the Notice file included with the Software Product, provided that you clearly indicate which attributions apply to the Software Product and you must state in the NOTICE file that you changed the Software Product and how it was modified.
+2.	Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS  AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS, DERIVATIVE WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS. 
+3.	Limitation of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. 
+4.   	Intellectual Property.
+a. 	No trademark licenses are granted under this Agreement, and in connection with the Software Products or Derivative Works, neither Stability AI nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Software Products or Derivative Works. 
+b.	Subject to Stability AI’s ownership of the Software Products and Derivative Works made by or for Stability AI, with respect to any Derivative Works that are made by you, as between you and Stability AI, you are and will be the owner of such Derivative Works 
+c. 	If you institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products, Derivative Works or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to your use or distribution of the Software Products or Derivative Works in violation of this Agreement. 
+5. 	Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Software Products and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of any Software Products or Derivative Works. Sections 2-4 shall survive the termination of this Agreement. 
+
+6.	Governing Law. This Agreement will be governed by and construed in accordance with the laws of the United States and the State of California without regard to choice of law 
+principles. 
+
+```
+
 ## Family `nvidia/nvidia-nemotron-parse-v1.2`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2 (10,308 downloads)
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2 (10,050 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -19,31 +100,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Governing Terms: Your use of this model is governed by the: [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/). Use of the tokenizer included in this model is governed by the [CC-BY-4.0 license](https://creativecommons.org/licenses/by/4.0/).<br>
 ```
 
-## Family `google/shieldgemma-2`
+## Family `nvidia/mistral-nemo-minitron`
 
-- Representative repo: https://huggingface.co/google/shieldgemma-2-4b-it (10,247 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-small-ade-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-ade-semantic (10,245 downloads)
+- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (10,012 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
+
+```text
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
+```
 
 ## Family `vaelico/wulver`
 
-- Representative repo: https://huggingface.co/Vaelico/Wulver (10,241 downloads)
+- Representative repo: https://huggingface.co/Vaelico/Wulver (9,962 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -299,40 +380,177 @@ Not affiliated with or endorsed by Krea.
 </div>
 ```
 
-## Family `argmaxinc/speakerkit-pro`
+## Family `lykon/dreamshaper-8-inpainting`
 
-- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (10,183 downloads)
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,881 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `retro-diffusion/rd-flow-64`
+
+- Representative repo: https://huggingface.co/Retro-Diffusion/rd-flow-64 (9,871 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Card license_link: LICENSE.md
 - Gated: no
 
-### `LICENSE_NOTICE.txt` (verbatim)
-Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/Retro-Diffusion/rd-flow-64/blob/main/LICENSE.md
 
 ```text
-Argmax proprietary and confidential. Under NDA.
+# RD Flow 64 Model License
 
-Copyright 2024 Argmax, Inc. All rights reserved.
+Version 1.0, November 25, 2026
+Copyright (c) 2026 Astropulse, LLC (Retro Diffusion)
 
-Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
+This license covers the RD Flow 64 model. In short: the model is free for non-commercial use, and the images you make
+with it are yours, to use however you like, commercially included. The model itself, access to it, and anything made
+from it may not be sold or used commercially, and the images may not be used to train other models. For commercial
+use, generate with [Retro Diffusion](https://retrodiffusion.ai).
 
-Please contact Argmax for licensing information at info@argmaxinc.com.
+By downloading, using, copying, modifying or distributing the Model, you agree to this license.
+
+## 1. Definitions
+
+- **"Model"** means the RD Flow 64 model weights, configuration and any other files Astropulse publishes with them
+  (including on Hugging Face at Retro-Diffusion/rd-flow-64), except the prompt reader described in section 8.
+- **"Derivative"** means any model or set of weights created from, based on or including any part of the Model:
+  fine-tunes, merges, adapters and LoRAs trained on or for it, quantized or converted copies, and models distilled
+  from it.
+- **"Outputs"** means the images you generate with the Model or a Derivative.
+- **"Commercial Use"** means any use intended for, or directed toward, commercial advantage or monetary compensation,
+  directly or indirectly, including the uses listed in section 3.
+- **"You"** means the person or organization exercising rights under this license.
+
+## 2. What you may do
+
+Astropulse grants you a worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable license to use,
+copy, modify, create Derivatives of, and distribute the Model and Derivatives, for non-commercial purposes only, under
+the terms of this license. Personal projects, hobby use, education and research are non-commercial uses.
+
+## 3. What you may not do with the Model, access to it, or Derivatives
+
+You may not, without a separate written license from Astropulse:
+
+1. Sell, rent, lease, license, sublicense, trade or otherwise transfer the Model or a Derivative for any payment or
+   other consideration.
+2. Provide access to the Model or a Derivative to others in exchange for payment, a subscription, advertising revenue
+   or any other consideration, for example through a website, an app, a bot or an API.
+3. Include, embed or bundle the Model or a Derivative in any commercial product or service, or have a commercial
+   product or service call the Model or a Derivative, for example a game that ships the Model or generates images with
+   it while it runs.
+4. Use the Model or a Derivative to provide services to others for payment, for example a paid image-generation or
+   commission service, or an advertising or marketing service that produces material for clients.
+5. Use the Model or a Derivative in any other Commercial Use.
+
+These limits apply to the Model and Derivatives. They do not limit what you do with your Outputs, except as stated in
+section 4.
+
+## 4. No training on Outputs
+
+You may not use Outputs, in whole or in part, to train, fine-tune, distill or otherwise create or improve any machine
+learning model, including a Derivative, and you may not allow or help anyone else to do so.
+
+## 5. Your Outputs are yours
+
+As between you and Astropulse, you own the Outputs you generate. Astropulse claims no ownership of, and no rights in,
+your Outputs. Subject only to section 4 and applicable law, you may use your Outputs for any purpose, commercial uses
+included. For example, you may:
+
+- generate images in advance and include them in a game, app or other product as assets;
+- use them on your website, in your publications and in advertising for your own products and services;
+- sell them directly, or sell products that include them.
+
+You are responsible for your Outputs and for how you use them. Whether an Output can be protected by copyright depends
+on the law where you are, and Astropulse makes no promise about it.
+
+## 6. Redistribution and attribution
+
+If you distribute the Model or a Derivative, you must:
+
+1. include a copy of this license, and distribute the Model or Derivative under this same license only;
+2. keep the copyright notice above, and state any changes you made;
+3. credit the Model as "RD Flow 64 by Retro Diffusion" with a link to https://retrodiffusion.ai.
+
+## 7. Acceptable use
+
+You may not use the Model, a Derivative or Outputs to break any law, or to create sexual content involving minors,
+content that harasses or threatens real people, or content that infringes the rights of others.
+
+## 8. The prompt reader
+
+The prompt reader in the `text_encoder/` folder is part of Qwen3-VL-4B-Instruct by the Qwen team. It is licensed by
+its authors under the Apache License 2.0 (see `text_encoder/LICENSE` and `text_encoder/NOTICE`), and this license does
+not change its terms.
+
+## 9. Termination
+
+Your rights under this license end automatically if you break any of its terms. When they end, you must stop using
+and distributing the Model and all Derivatives. Sections 4, 5, 10 and 11 continue to apply.
+
+## 10. No warranty
+
+THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT OUTPUTS WILL BE FREE OF THIRD
+PARTY RIGHTS.
+
+## 11. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ASTROPULSE, LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL, DERIVATIVES OR OUTPUTS,
+OR THEIR USE.
+
+## 12. Commercial licensing
+
+For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai).
 
 ```
 
-## Family `gradientai/llama-3`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k (10,183 downloads)
+```text
+The RD Flow 64 weights are licensed under the [RD Flow 64 Model License](LICENSE.md). In short:
+
+- **The model is non-commercial.** The model, access to it and anything made from it (fine-tunes, merges, LoRAs,
+  distillations) may not be sold, traded or used commercially: no games that ship it or call it, no paid or
+  ad-supported sites, apps or APIs offering it, no paid services built on it.
+- **Your images are yours.** You own the images you make and can use them for anything, commercially included:
+  assets in a game, images on your website or in your ads, or selling them directly.
+- **No training on outputs.** Images made with RD Flow 64 may not be used to train or improve any AI model.
+
+The prompt reader in `text_encoder/` is part of Qwen3-VL-4B-Instruct by the Qwen team and stays under the Apache 2.0
+license. For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai). The inference code on GitHub
+is MIT licensed.
+```
+
+## Family `google/translategemma`
+
+- Representative repo: https://huggingface.co/google/translategemma-4b-it (9,860 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `typhoon-ai/llama-3-typhoon-v1.5`
+
+- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,832 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `License` (verbatim)
-Source: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k/blob/main/License
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct/blob/main/LICENSE
 
 ```text
 META LLAMA 3 COMMUNITY LICENSE AGREEMENT
@@ -454,58 +672,20 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `botp/stable-diffusion-v1-5`
+## Family `nvidia/mit-b1`
 
-- Representative repo: https://huggingface.co/botp/stable-diffusion-v1-5 (10,127 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
-
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,109 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/mistral-nemo-minitron`
-
-- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (10,061 downloads)
+- Representative repo: https://huggingface.co/nvidia/mit-b1 (9,730 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+- Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
-
-```text
-
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
-
-## Family `google/translategemma`
-
-- Representative repo: https://huggingface.co/google/translategemma-4b-it (9,918 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
