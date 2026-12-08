@@ -1,0 +1,372 @@
+{
+ "generated_at": "2026-12-08T23:12:25+00:00",
+ "paper_commit": "38f0d00",
+ "atlas_sha256": "997266af59d12f95676d2e4e0a843472e21f3214ad7d6785d771d09c5e75912f",
+ "atlas_generated_at": "2026-12-08T04:35:52Z",
+ "headline": {
+  "gap_n": 13,
+  "robust_n": 5,
+  "loo": {
+   "loo_min": 73.13485010072284,
+   "loo_max": 88.17976570032133,
+   "base": 84.48275862068967
+  }
+ },
+ "match_by_source": {
+  "OpenVLM": [
+   7,
+   7
+  ],
+  "Open LLM LB v2": [
+   7,
+   7
+  ],
+  "timm ImageNet": [
+   7,
+   7
+  ],
+  "MTEB": [
+   7,
+   7
+  ],
+  "LMArena": [
+   6,
+   7
+  ],
+  "Epoch AI": [
+   6,
+   6
+  ],
+  "Model cards": [
+   6,
+   6
+  ],
+  "LiveCodeBench": [
+   3,
+   3
+  ]
+ },
+ "license_confusion": [
+  [
+   33,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   1,
+   9,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   6,
+   0
+  ],
+  [
+   0,
+   0,
+   0,
+   0,
+   1
+  ]
+ ],
+ "license_diff": [
+  {
+   "n": "33",
+   "family": "pyannote/speaker-diarization-community-1",
+   "area": "speech",
+   "license_id": "cc-by-4.0",
+   "second_tier": "A",
+   "second_asterisk": "n",
+   "pipeline_tier": "B",
+   "note": "CC BY 4.0, attribution only",
+   "author_approved": "2026-12-06"
+  }
+ ],
+ "ifeval": {
+  "n": 24,
+  "inside": 21,
+  "outside": [
+   [
+    "google/gemma-2-2b-it",
+    4.8
+   ],
+   [
+    "h2oai/h2o-danube3-500m-chat",
+    -3.2
+   ],
+   [
+    "nvidia/Nemotron-Mini-4B-Instruct",
+    -9.3
+   ]
+  ]
+ },
+ "realsim_worst": [
+  {
+   "model": "sentence-transformers/bert-base-nli-mean-tokens",
+   "q40": 99.60227272727272,
+   "q4km": 95.2840909090909,
+   "q80": 100.28409090909089,
+   "sim": 103.2544378698225,
+   "int8": 71.14092543956798
+  },
+  {
+   "model": "shibing624/text2vec-base-chinese",
+   "q40": 94.47852760736197,
+   "q4km": 94.18792379722312,
+   "q80": 99.06360994510817,
+   "sim": 95.40227927602675,
+   "int8": 14.62660336101253
+  },
+  {
+   "model": "Qwen/Qwen3-Embedding-0.6B",
+   "q40": 100.61320187567632,
+   "q4km": 100.27654202236383,
+   "q80": 99.89178790429241,
+   "sim": 99.83729010544667,
+   "int8": 86.92291860873355
+  }
+ ],
+ "speed_points": {
+  "macOS Arm64 (M-series)": 54,
+  "Arm64, 4 vCPU": 65,
+  "x64, 4 vCPU": 768
+ },
+ "build_stability": {
+  "builds": [
+   [
+    "2026-12-01",
+    "f5480fc",
+    4633
+   ],
+   [
+    "2026-12-04",
+    "d32c26c",
+    4537
+   ],
+   [
+    "2026-12-05",
+    "2c72a3d",
+    4478
+   ],
+   [
+    "2026-12-06",
+    "4dc96a2",
+    4483
+   ],
+   [
+    "2026-12-07",
+    "60db95f",
+    4675
+   ],
+   [
+    "2026-12-08",
+    "e09e545",
+    4673
+   ]
+  ],
+  "robust": [
+   "lmarena_text",
+   "ifeval",
+   "gpqa_diamond",
+   "bigcodebench_complete",
+   "mmmu_val"
+  ],
+  "medians": [
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449,
+   84.48275862068967
+  ],
+  "medians_common": [
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449,
+   76.83185718035449
+  ],
+  "common": [
+   "lmarena_text",
+   "ifeval",
+   "gpqa_diamond",
+   "mmmu_val"
+  ],
+  "same_best": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ]
+ },
+ "vbench": [
+  [
+   "Wan-AI/Wan2.1-T2V-1.3B",
+   "1.4B",
+   "84.26",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "Wan-AI/Wan2.1-T2V-14B",
+   "14B",
+   "83.69",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "tencent/HunyuanVideo",
+   "20B",
+   "83.24",
+   "PUBLISHED",
+   "S3"
+  ],
+  [
+   "Wan-AI/Wan2.2-T2V-A14B",
+   "27B",
+   "82.61",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "zai-org/CogVideoX1.5-5B",
+   "5.6B",
+   "82.01",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "zai-org/CogVideoX-5b",
+   "5.6B",
+   "81.91",
+   "PUBLISHED",
+   "S3"
+  ],
+  [
+   "stepfun-ai/stepvideo-t2v",
+   "29B",
+   "81.83",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "hpcai-tech/Open-Sora-v2",
+   "25B",
+   "81.71",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "zai-org/CogVideoX-2b",
+   "1.7B",
+   "81.55",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "guoyww/animatediff-motion-adapter-v1-5-2",
+   "0.5B",
+   "80.27",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "Lightricks/LTX-Video",
+   "1.9B",
+   "80.00",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "wangfuyun/AnimateLCM",
+   "0.5B",
+   "79.42",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "guoyww/animatediff-motion-adapter-v1-5",
+   "0.4B",
+   "77.46",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "maxin-cn/Latte-1",
+   "1.1B",
+   "77.29",
+   "PUBLISHED",
+   "S2"
+  ],
+  [
+   "ali-vilab/text-to-video-ms-1.7b",
+   "1.4B",
+   "75.75",
+   "PUBLISHED",
+   "S2"
+  ]
+ ],
+ "worked": [
+  [
+   "16 GB laptop, 4-core CPU",
+   "Speech recognition",
+   "Qwen3-ASR-1.7B",
+   "bf16",
+   "100",
+   "A (Apache-2.0)",
+   "5.0",
+   "--"
+  ],
+  [
+   "16 GB laptop, 4-core CPU",
+   "Chat",
+   "Qwen2.5-7B-Instruct",
+   "IQ4_XS",
+   "88",
+   "A (Apache-2.0)",
+   "5.0",
+   "4.88 gen_tok_s (measured)"
+  ],
+  [
+   "16 GB Apple M-series",
+   "Speech recognition",
+   "Qwen3-ASR-1.7B",
+   "bf16",
+   "100",
+   "A (Apache-2.0)",
+   "5.0",
+   "--"
+  ],
+  [
+   "16 GB Apple M-series",
+   "Chat",
+   "Qwen2.5-7B-Instruct",
+   "IQ4_XS",
+   "88",
+   "A (Apache-2.0)",
+   "5.0",
+   "18.1 gen_tok_s (predicted)"
+  ]
+ ],
+ "croissant": [
+  "passes",
+  "ok open-weight-model-atlas\nWARNING:absl:WARNING: The JSON-LD `@context` is not standard. Refer to the official @context (e.g., from the example datasets in https://github.com/mlcommons/croissant/tree/main/datasets/1.0). The different keys are: {'samplingRate', 'equivalentProperty'}"
+ ]
+}
