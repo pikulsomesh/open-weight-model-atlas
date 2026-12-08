@@ -98,7 +98,7 @@ def score_rows(atlas):
                 continue
             if (s.get("settings") or "").lower().startswith("self-reported"):
                 continue  # model-card numbers use other variants of the benchmark (Sec. 6); leaderboard and harness rows only
-            rows.append(dict(model=r["model_id"], role=r["role"], sub=r["sub_area"], area=r["area"], metric=m,
+            rows.append(dict(active=r.get("params_active"), model=r["model_id"], role=r["role"], sub=r["sub_area"], area=r["area"], metric=m,
                              val=float(s["value"]) * (100 if s.get("unit") == "fraction" else 1), hib=s.get("higher_is_better", True),
                              ev=s["evidence_level"], params=r.get("params_total"), rel=r.get("release_date"),
                              tier=r.get("license_tier"), family=r.get("family")))
@@ -119,8 +119,33 @@ def per_model(rows, metric):
 
 # --------------------------------------------------------------------------- E1 size vs release date
 
+def quick_equiv(d, size, agg_rows=None):
+    """Point estimate of 10^(beta_t/beta_s) for a sensitivity variant, or None."""
+    d = [x for x in d if size(x)]
+    if len(d) < 12:
+        return None
+    X = np.column_stack([[math.log10(size(x)) for x in d], [years(x["rel"]) for x in d]])
+    b, se, _ = ols(X, np.array([x["y"] for x in d]))
+    return 10 ** (b[2] / b[1]) if (b[1] > 4 * se[1] and b[2] > 1.96 * se[2]) else None
+
+
+def per_model_mean(rows, metric):
+    acc = defaultdict(list)
+    meta = {}
+    for x in rows:
+        if x["metric"] != metric or not x["params"] or not x["rel"]:
+            continue
+        acc[x["model"]].append(x["val"] if x["hib"] else -x["val"])
+        meta[x["model"]] = x
+    return [dict(meta[m], y=float(np.mean(v))) for m, v in acc.items()]
+
+
 def scaling(rows, nums):
     out = []
+    active = {}
+    for x in rows:
+        if x.get("active"):
+            active[x["model"]] = x["active"]
     for m in SCALING_METRICS:
         d = per_model(rows, m)
         if len(d) < 12:
@@ -147,7 +172,9 @@ def scaling(rows, nums):
                 if b_[1] > 0:
                     bb.append(b_[2] / b_[1])
             eq_ci = (10 ** np.percentile(bb, 2.5), 10 ** np.percentile(bb, 97.5))
-        o = dict(metric=m, nfam=len({(x["family"] or x["model"]).split("/")[0].lower() for x in d}), n=len(d), bs=bs, ss=ss, bt=bt, st=stt, r2=r2, equiv=equiv, eq_ci=eq_ci, sig_s=sig_s, sig_t=sig_t,
+        sens_active = quick_equiv(d, lambda x: active.get(x["model"]))
+        sens_mean = quick_equiv(per_model_mean(rows, m), lambda x: x["params"])
+        o = dict(sens_active=sens_active, sens_mean=sens_mean, metric=m, nfam=len({(x["family"] or x["model"]).split("/")[0].lower() for x in d}), n=len(d), bs=bs, ss=ss, bt=bt, st=stt, r2=r2, equiv=equiv, eq_ci=eq_ci, sig_s=sig_s, sig_t=sig_t,
                  span=(min(x["params"] for x in d), max(x["params"] for x in d)),
                  dates=(min(x["rel"] for x in d), max(x["rel"] for x in d)), d=d)
         out.append(o)
@@ -156,6 +183,8 @@ def scaling(rows, nums):
         nums.set(k + ".size", bs, "{:+.1f}")
         nums.set(k + ".year", bt, "{:+.1f}")
         nums.set(k + ".r2", r2, "{:.2f}")
+        if sens_active:
+            nums.set(k + ".active", sens_active, "{:.0f}" if sens_active >= 10 else "{:.1f}")
         if equiv:
             f = lambda v: "{:.0f}" if v >= 10 else "{:.1f}"
             nums.set(k + ".equiv", equiv, f(equiv))
@@ -174,8 +203,8 @@ def scaling(rows, nums):
 
 
 def scaling_table(out, path):
-    L = [r"\begin{tabular}{@{}lrrrrrl@{}}", r"\toprule",
-         r"Metric (unit) & $n$ & Params & Per decade & Per year & $R^2$ & 1 yr $\approx$ params (95\% CI) \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}lrrrrrlrr@{}}", r"\toprule",
+         r"Metric (unit) & $n$ & Params & Per decade & Per year & $R^2$ & 1 yr $\approx$ (95\% CI) & Active & Mean \\", r"\midrule"]
     for o in out:
         u = UNIT.get(o["metric"], "pts")
         sign = "" if o["metric"] != "librispeech_clean_wer" else r"$^-$"
@@ -187,8 +216,10 @@ def scaling_table(out, path):
         eq = ("--" if not o["equiv"] else
               f"{fm(o['equiv'])}$\\times$ ({fm(o['eq_ci'][0])}--{fm(o['eq_ci'][1])})" if o["eq_ci"][1] / o["eq_ci"][0] < 1000 else
               f"{fm(o['equiv'])}$\\times$ ($>${fm(o['eq_ci'][0])})")
+        sa = f"{fm(o['sens_active'])}$\\times$" if o["sens_active"] else "--"
+        sm = f"{fm(o['sens_mean'])}$\\times$" if o["sens_mean"] else "--"
         L.append(f"{LABEL[o['metric']]}{sign} ({u}) & {o['n']} & {span} & {cell(o['bs'], o['ss'], o['sig_s'])} & "
-                 f"{cell(o['bt'], o['st'], o['sig_t'])} & {o['r2']:.2f} & {eq} \\\\")
+                 f"{cell(o['bt'], o['st'], o['sig_t'])} & {o['r2']:.2f} & {eq} & {sa} & {sm} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
 
@@ -227,21 +258,58 @@ def draw_scaling(fig, st, out, cmap):
 
 # --------------------------------------------------------------------------- E2 edge lag
 
-def lag_of(d, is_small):
-    """Median months from each frontier step set by a non-small model to the first small model that matches it."""
+def kaplan_meier(times, events):
+    """Product-limit estimate. times in months; events 1 = matched, 0 = censored. Returns step function [(t, S)]."""
+    pts = sorted(zip(times, events), key=lambda z: (z[0], -z[1]))
+    n, S, out = len(pts), 1.0, [(0.0, 1.0)]
+    i = 0
+    while i < len(pts):
+        t = pts[i][0]
+        d = sum(1 for z in pts if z[0] == t and z[1] == 1)
+        c = sum(1 for z in pts if z[0] == t)
+        if d:
+            S *= 1 - d / n
+            out.append((t, S))
+        n -= c
+        i += c
+    return out
+
+
+def km_median(curve):
+    for t, S in curve:
+        if S <= 0.5:
+            return t
+    return None
+
+
+def km_at(curve, t0):
+    """Share matched within t0 months: 1 - S(t0)."""
+    S = 1.0
+    for t, s_ in curve:
+        if t <= t0:
+            S = s_
+    return 1 - S
+
+
+def lag_steps(d, is_small):
+    """Frontier steps set by a non-small model: (step, months to first small match or to the metric's data end, matched?).
+    Unmatched steps are censored at the metric's own data end (last release date with a score), not the snapshot date."""
     small = [x for x in d if is_small(x)]
-    best, out, un = -1e18, [], 0
+    end = max(to_date(x["rel"]) for x in d)
+    best, out, by_small = -1e18, [], 0
     for x in d:
         if x["y"] > best:
             best = x["y"]
             if is_small(x):
+                by_small += 1
                 continue
             hit = [e for e in small if e["y"] >= x["y"]]
             if hit:
-                out.append(max((to_date(min(hit, key=lambda e: e["rel"])["rel"]) - to_date(x["rel"])).days / 30.44, 0.0))
+                t = max((to_date(min(hit, key=lambda e: e["rel"])["rel"]) - to_date(x["rel"])).days / 30.44, 0.0)
+                out.append((x, t, 1))
             else:
-                un += 1
-    return out, un
+                out.append((x, max((end - to_date(x["rel"])).days / 30.44, 0.0), 0))
+    return out, by_small, end
 
 
 def edge_lag(rows, nums):
@@ -250,57 +318,44 @@ def edge_lag(rows, nums):
         d = sorted(per_model(rows, m), key=lambda x: x["rel"])
         if len(d) < 6:
             continue
-        l4, u4 = lag_of(d, lambda x: x["params"] <= 4e9)
         edge = [x for x in d if x["role"] == EDGE_ROLE]
-        steps, lags, unmatched, best = [], [], [], -1e18
-        for x in d:
-            if x["y"] > best:
-                best = x["y"]
-                if x["role"] == EDGE_ROLE:
-                    lags.append(0.0)
-                    steps.append((x, 0.0))
-                    continue
-                hit = [e for e in edge if e["y"] >= x["y"]]
-                if hit:
-                    first = min(hit, key=lambda e: e["rel"])
-                    lag = max((to_date(first["rel"]) - to_date(x["rel"])).days / 30.44, 0.0)
-                    lags.append(lag)
-                    steps.append((x, lag))
-                else:
-                    # censored: not matched as of the snapshot
-                    unmatched.append(x)
-                    steps.append((x, None))
-        nonzero = [l for l in lags if l > 0]
-        cur_all = max(x["y"] for x in d)
-        cur_edge = max((x["y"] for x in edge), default=None)
-        res[m] = dict(l4=l4, u4=u4, d=d, edge=edge, steps=steps, lags=lags, unmatched=unmatched, cur_all=cur_all, cur_edge=cur_edge)
+        st_, by_edge, end = lag_steps(d, lambda x: x["role"] == EDGE_ROLE)
+        km = kaplan_meier([t for _, t, e in st_], [e for _, t, e in st_]) if st_ else [(0, 1.0)]
+        s4, _, _ = lag_steps(d, lambda x: x["params"] <= 4e9)
+        km4 = kaplan_meier([t for _, t, e in s4], [e for _, t, e in s4]) if s4 else [(0, 1.0)]
+        matched = [t for _, t, e in st_ if e]
+        unmatched = [x for x, t, e in st_ if not e]
+        res[m] = dict(d=d, edge=edge, st=st_, by_edge=by_edge, end=end, km=km, km4=km4, n4=len(s4),
+                      u4=sum(1 for _, _, e in s4 if not e), matched=matched, unmatched=unmatched)
         k = f"x.lag.{m.replace('_', '')}"
-        nums.set(k + ".steps", len(steps))
-        nums.set(k + ".matched", len(lags))
+        nums.set(k + ".steps", len(st_) + by_edge)
+        nums.set(k + ".nlarge", len(st_))
+        nums.set(k + ".byedge", by_edge)
+        nums.set(k + ".matched", len(matched))
         nums.set(k + ".unmatched", len(unmatched))
-        nums.set(k + ".nlarge", sum(1 for s in steps if s[0]["role"] != EDGE_ROLE))
-        if nonzero:
-            nums.set(k + ".median", float(np.median(nonzero)), "{:.0f}")
-            nums.set(k + ".min", min(nonzero), "{:.0f}")
-            nums.set(k + ".max", max(nonzero), "{:.0f}")
+        nums.set(k + ".end", end.isoformat()[:7])
+        if st_:
+            med = km_median(km)
+            nums.set(k + ".median", med if med is not None else "not reached", "{:.0f}")
+            nums.set(k + ".w6", 100 * km_at(km, 6), "{:.0f}")
+            nums.set(k + ".w12", 100 * km_at(km, 12), "{:.0f}")
         if unmatched:
-            oldest = min(unmatched, key=lambda x: x["rel"])
-            nums.set(k + ".oldest", oldest["rel"][:7])
-            nums.set(k + ".censored", (to_date("2026-12-08") - to_date(oldest["rel"])).days / 30.44, "{:.0f}")
+            nums.set(k + ".oldest", min(x["rel"] for x in unmatched)[:7])
     return res
 
 
 def lag_table(res, path):
-    L = [r"\begin{tabular}{@{}lrrrrlr@{}}", r"\toprule",
-         r"Metric & Steps & Set by edge & Matched later & Lag, months & Not matched & $\leq$4B lag \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}llrrrrrrl@{}}", r"\toprule",
+         r"Metric & Data end & Steps & By edge & By larger & Matched & KM median & $\leq$6 / $\leq$12 mo & $\leq$4B: KM median \\",
+         r"\midrule"]
+    fmt = lambda v: "n.r." if v is None else f"{v:.0f}"
     for m, r in res.items():
-        by_edge = sum(1 for s in r["steps"] if s[0]["role"] == EDGE_ROLE)
-        later = [s[1] for s in r["steps"] if s[0]["role"] != EDGE_ROLE and s[1] is not None]
-        lagtxt = f"{np.median(later):.0f} ({min(later):.0f}--{max(later):.0f})" if later else "--"
-        un = r["unmatched"]
-        untxt = f"{len(un)}, since {min(x['rel'] for x in un)[:7]}" if un else "--"
-        l4 = (f"{np.median(r['l4']):.0f}" if r["l4"] else "--") + (f" ({r['u4']} open)" if r["u4"] else "")
-        L.append(f"{LABEL.get(m, esc(m))} & {len(r['steps'])} & {by_edge} & {len(later)} & {lagtxt} & {untxt} & {l4} \\\\")
+        nl = len(r["st"])
+        med = km_median(r["km"]) if nl else None
+        w = f"{100 * km_at(r['km'], 6):.0f}\\% / {100 * km_at(r['km'], 12):.0f}\\%" if nl else "--"
+        m4 = fmt(km_median(r["km4"])) if r["n4"] else "--"
+        L.append(f"{LABEL.get(m, esc(m))} & {r['end'].isoformat()[:7]} & {nl + r['by_edge']} & {r['by_edge']} & {nl} & "
+                 f"{len(r['matched'])} & {fmt(med) if nl else '--'} & {w} & {m4} ({r['u4']} open) \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
 
@@ -322,7 +377,7 @@ def draw_lag(axes, st, res):
                     xs.append(to_date(x["rel"]))
                     ys.append(best * sign)
             if xs:
-                xs.append(date(2026, 12, 8))
+                xs.append(r["end"])
                 ys.append(ys[-1])
                 ax.step(xs, ys, where="post", color=color, linestyle=ls, linewidth=1.4, label=lab)
         e = [x for x in r["d"] if x["role"] == EDGE_ROLE]
@@ -331,9 +386,10 @@ def draw_lag(axes, st, res):
                    edgecolor=st.BLUE_LIGHT, linewidth=0.5, zorder=1)
         ax.scatter([to_date(x["rel"]) for x in e], [x["y"] for x in e], s=6, marker="o", facecolor="none",
                    edgecolor=st.RED_LIGHT, linewidth=0.5, zorder=1)
-        later = [s[1] for s in r["steps"] if s[0]["role"] != EDGE_ROLE and s[1] is not None]
-        txt = (f"median lag {np.median(later):.0f} mo" if later else "no lag measured") + \
-              (f"; {len(r['unmatched'])} unmatched" if r["unmatched"] else "")
+        med = km_median(r["km"]) if r["st"] else None
+        txt = ("all steps set by edge models" if not r["st"] else
+               (f"KM median lag {med:.0f} mo" if med is not None else "KM median not reached") +
+               f"; {len(r['matched'])}/{len(r['st'])} matched")
         ax.text(0.97, 0.04, txt, transform=ax.transAxes, fontsize=7.5, va="bottom", ha="right",
                 bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
         ax.set_title(LABEL[m], fontsize=9)
@@ -370,9 +426,10 @@ def memory_points(ret, atlas):
     for x in ret:
         if x["task"] == "mean" or not x.get("acc_quant"):
             continue
-        a = (float(x["acc_quant"]) - CHANCE[x["task"]]) / (1 - CHANCE[x["task"]])
+        pa, c, nt = float(x["acc_quant"]), CHANCE[x["task"]], int(x["n_tasks"])
+        a = (pa - c) / (1 - c)
         key = (x["model_id"], x["quant_type"])
-        acc[key][x["task"]] = a
+        acc[key][x["task"]] = (a, math.sqrt(pa * (1 - pa) / nt) / (1 - c))
         meta[key] = x
     pts = []
     for key, tasks in acc.items():
@@ -388,7 +445,8 @@ def memory_points(ret, atlas):
                 continue
             g = p * NOMINAL_BPW[q] / 8 / 1e9
             src = "nominal"
-        pts.append(dict(model=m, quant=q, acc=100 * float(np.mean(list(tasks.values()))), gb=float(g), params=p,
+        pts.append(dict(model=m, quant=q, acc=100 * float(np.mean([v[0] for v in tasks.values()])),
+                        se=100 * math.sqrt(sum(v[1] ** 2 for v in tasks.values())) / 3, gb=float(g), params=p,
                         bpw=NOMINAL_BPW.get(q), src=src, family=m.split("/")[0]))
     # Pareto front: no other point with smaller-or-equal size and higher accuracy
     pts.sort(key=lambda z: (z["gb"], -z["acc"]))
@@ -441,10 +499,12 @@ def memory_budget(pts, nums):
                         continue
                     c = max(cand, key=lambda z: z["acc"])
                     diff = c["acc"] - h["acc"]
-                    pairs.append((fam, small, h["quant"], big, c["quant"], h["gb"], c["gb"], diff))
-                    if diff > 1:
+                    # binomial SE per file (items treated as independent between files: conservative, the items are shared)
+                    thr = 1.96 * math.sqrt(c["se"] ** 2 + h["se"] ** 2)
+                    pairs.append((fam, small, h["quant"], big, c["quant"], h["gb"], c["gb"], diff, thr))
+                    if diff > thr:
                         wins += 1
-                    elif diff < -1:
+                    elif diff < -thr:
                         losses += 1
                     else:
                         ties += 1
@@ -453,8 +513,16 @@ def memory_budget(pts, nums):
     nums.set("x.mem.ties", ties)
     nums.set("x.mem.losses", losses)
     if pairs:
-        nums.set("x.mem.gain.median", float(np.median([p[-1] for p in pairs])), "{:+.1f}")
-        nums.set("x.mem.lowbits.min", min(NOMINAL_BPW.get(p[4], 16) for p in pairs if p[-1] > 1) if wins else None, "{:.1f}")
+        nums.set("x.mem.gain.median", float(np.median([p[7] for p in pairs])), "{:+.1f}")
+        nums.set("x.mem.thr.median", float(np.median([p[8] for p in pairs])), "{:.1f}")
+        wb = [NOMINAL_BPW.get(p[4], 16) for p in pairs if p[7] > p[8]]
+        if wb:
+            nums.set("x.mem.win.bits.min", min(wb), "{:.1f}")
+            nums.set("x.mem.win.bits.max", max(wb), "{:.1f}")
+        nums.set("x.mem.pairs.models", len({p[1] for p in pairs} | {p[3] for p in pairs}))
+        nums.set("x.mem.pairs.qwen3", sum(1 for p in pairs if "Qwen3" in p[1]))
+        nums.set("x.mem.pairs.nominal", sum(1 for p in pairs if any(z["src"] == "nominal" for z in by_model[p[1]] + by_model[p[3]]
+                                                                         if z["quant"] in (p[2], p[4]))))
     return pairs
 
 
@@ -480,7 +548,6 @@ def draw_memory(axes, st, pts, pairs):
     ax.set_ylabel("Chance-adj. accuracy (%)")
     for f in fams:
         ax.scatter([], [], color=fam_color[f], marker=fam_marker[f], s=12, label=ORG_LABEL.get(f, f))
-    ax.legend(fontsize=7, frameon=False, loc="lower right", handletextpad=0.2, borderaxespad=0.1)
     # B: bits of Pareto files
     ax = axes[1]
     bits = [z["bpw"] or 16 for z in pts]
@@ -492,20 +559,19 @@ def draw_memory(axes, st, pts, pairs):
     lab = ["1.5-2.5", "2.5-3.5", "3.5-4.5", "4.5-5.5", "5.5-7", "7-9", "16"]
     xx = np.arange(len(lab))
     ax.barh(xx, allc, color=st.GRAY_LIGHT, label="all files", height=0.7)
-    ax.barh(xx, parc, color=st.RED, label="Pareto front", height=0.7)
+    ax.barh(xx, parc, color=st.RED, label="files on the front", height=0.7)
     ax.set_yticks(xx, lab, fontsize=8)
     ax.invert_yaxis()
     ax.set_ylabel("Bits per weight")
     ax.set_xlabel("Files")
-    ax.legend(fontsize=7, frameon=False, loc="lower right")
     # C: within-family pairs
     ax = axes[2]
     if pairs:
-        diffs = sorted(pairs, key=lambda p: p[-1])
-        ax.barh(range(len(diffs)), [p[-1] for p in diffs],
-                color=[st.RED if p[-1] > 1 else (st.BLUE if p[-1] < -1 else st.GRAY) for p in diffs], height=0.7)
+        diffs = sorted(pairs, key=lambda p: p[7])
+        ax.barh(range(len(diffs)), [p[7] for p in diffs], xerr=[p[8] for p in diffs], error_kw=dict(elinewidth=0.7, capsize=1.5),
+                color=[st.RED if p[7] > p[8] else (st.BLUE if p[7] < -p[8] else st.GRAY) for p in diffs], height=0.7)
         ax.set_yticks(range(len(diffs)), [f"{p[3].split('/')[1].replace('-Instruct', '').replace('-it', '')} {p[4]} vs {p[1].split('/')[1].replace('-Instruct', '').replace('-it', '')} {p[2]}"
-                                          for p in diffs], fontsize=7)
+                                          for p in diffs], fontsize=8)
         ax.axvline(0, color=st.GREY, linewidth=0.8)
         ax.set_xlabel("Larger sibling minus smaller (pts)")
     return axes
@@ -611,30 +677,39 @@ def license_analysis(atlas, rows, nums):
         nums.set(f"x.lic.y{y}.ab", 100 * (c["A"] + c["B"]) / n, "{:.0f}")
         nums.set(f"x.lic.y{y}.n", n, "{:,}")
     # matched-size, matched-date effect of a commercially usable license, per metric (z-scored)
-    eff = []
-    for m in ["ifeval", "lmarena_text", "bigcodebench_complete", "mmmu_val", "mathvista", "ocrbench", "mteb_mean", "imagenet_top1"]:
-        d = per_model(rows, m)
-        if len(d) < 30:
-            continue
-        com = np.array([x["tier"] in ("A", "B") for x in d], dtype=float)
-        if com.sum() < 5 or (1 - com).sum() < 5:
-            continue
-        y = np.array([x["y"] for x in d])
-        y = (y - y.mean()) / y.std()
-        X = np.column_stack([[math.log10(x["params"]) for x in d], [years(x["rel"]) for x in d], com])
-        b, se, _ = ols(X, y)
-        eff.append(dict(metric=m, n=len(d), ncom=int(com.sum()), b=b[3], lo=b[3] - 1.96 * se[3], hi=b[3] + 1.96 * se[3]))
-    nums.set("x.lic.eff.n", len(eff))
-    nums.set("x.lic.eff.neg", sum(1 for e in eff if e["hi"] < 0))
-    nums.set("x.lic.eff.pos", sum(1 for e in eff if e["lo"] > 0))
-    nums.set("x.lic.eff.null", sum(1 for e in eff if e["lo"] <= 0 <= e["hi"]))
-    if eff:
-        nums.set("x.lic.eff.min", min(e["b"] for e in eff), "{:+.2f}")
-        nums.set("x.lic.eff.max", max(e["b"] for e in eff), "{:+.2f}")
-    return by_year, eff
+    def effects(contrast):
+        out = []
+        for m in ["ifeval", "lmarena_text", "bigcodebench_complete", "mmmu_val", "mathvista", "ocrbench", "mteb_mean", "imagenet_top1"]:
+            d = per_model(rows, m)
+            if contrast == "D":   # commercially usable (A/B) against explicitly non-commercial (D); C and E left out
+                d = [x for x in d if x["tier"] in ("A", "B", "D")]
+            if len(d) < 30:
+                continue
+            com = np.array([x["tier"] in ("A", "B") for x in d], dtype=float)
+            if com.sum() < 5 or (1 - com).sum() < 5:
+                continue
+            y = np.array([x["y"] for x in d])
+            y = (y - y.mean()) / y.std()
+            X = np.column_stack([[math.log10(x["params"]) for x in d], [years(x["rel"]) for x in d], com])
+            b, se, _ = ols(X, y)
+            out.append(dict(metric=m, n=len(d), ncom=int(com.sum()), b=b[3], lo=b[3] - 1.96 * se[3], hi=b[3] + 1.96 * se[3]))
+        return out
+
+    eff, effd = effects("other"), effects("D")
+    for key, E in (("x.lic.eff", eff), ("x.lic.effd", effd)):
+        nums.set(key + ".n", len(E))
+        nums.set(key + ".neg", sum(1 for e in E if e["hi"] < 0))
+        nums.set(key + ".pos", sum(1 for e in E if e["lo"] > 0))
+        nums.set(key + ".null", sum(1 for e in E if e["lo"] <= 0 <= e["hi"]))
+        if E:
+            nums.set(key + ".min", min(e["b"] for e in E), "{:+.2f}")
+            nums.set(key + ".max", max(e["b"] for e in E), "{:+.2f}")
+            # largest penalty still compatible with the data: the most negative lower bound
+            nums.set(key + ".bound", -min(e["lo"] for e in E), "{:.2f}")
+    return by_year, eff, effd
 
 
-def draw_license(axes, st, by_year, eff, atlas):
+def draw_license(axes, st, by_year, eff, atlas, effd=()):
     ax = axes[0]
     ys = sorted(y for y in by_year if 2022 <= y <= 2026)
     bottom = np.zeros(len(ys))
@@ -645,7 +720,7 @@ def draw_license(axes, st, by_year, eff, atlas):
         bottom += v
     ax.set_ylabel("Share of models (%)")
     ax.set_xlabel("Release year")
-    ax.tick_params(axis="x", labelsize=8)
+    ax.set_xticks(range(len(ys)), [f"'{str(y)[2:]}" for y in ys], fontsize=8)
     # B: tier by size band (edge vs reference)
     ax = axes[1]
     bands = ["<1B", "1-4B", "4-10B", ">10B"]
@@ -669,8 +744,17 @@ def draw_license(axes, st, by_year, eff, atlas):
     # C: effect of commercial license
     ax = axes[2]
     e = sorted(eff, key=lambda x: x["b"])
-    ax.errorbar([x["b"] for x in e], range(len(e)), xerr=[[x["b"] - x["lo"] for x in e], [x["hi"] - x["b"] for x in e]],
-                fmt="o", color=st.RED, ecolor=st.INK, elinewidth=0.8, capsize=2, markersize=4)
+    pos = {x["metric"]: i for i, x in enumerate(e)}
+    ax.errorbar([x["b"] for x in e], [i - 0.15 for i in range(len(e))], xerr=[[x["b"] - x["lo"] for x in e], [x["hi"] - x["b"] for x in e]],
+                fmt="o", color=st.RED, ecolor=st.RED, elinewidth=0.8, capsize=2, markersize=4, label="vs. all other")
+    dd = [x for x in effd if x["metric"] in pos]
+    if dd:
+        ax.errorbar([x["b"] for x in dd], [pos[x["metric"]] + 0.15 for x in dd],
+                    xerr=[[x["b"] - x["lo"] for x in dd], [x["hi"] - x["b"] for x in dd]],
+                    fmt="s", mfc="none", color=st.BLUE, ecolor=st.BLUE, elinewidth=0.8, capsize=2, markersize=4,
+                    label="vs. non-comm. (D)")
+        ax.legend(fontsize=7, frameon=False, loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=2, handletextpad=0.2,
+                  borderaxespad=0.0, columnspacing=0.8)
     ax.set_yticks(range(len(e)), [f"{LABEL.get(x['metric'], x['metric'])} ({x['ncom']}/{x['n']})" for x in e], fontsize=8)
     ax.axvline(0, color=st.GREY, linewidth=0.8, linestyle=(0, (4, 2)))
     ax.set_xlabel("Commercial minus other (s.d.)")
@@ -804,10 +888,10 @@ def ecosystem(atlas, nums):
     edge = [r for r in orig.values() if r["role"] == EDGE_ROLE]
     by_q = defaultdict(Counter)
     for r in orig.values():
-        if r.get("release_date") and r.get("params_total"):
+        if r.get("release_date"):
             y = r["release_date"][:4]
-            p = r["params_total"] / 1e9
-            b = "<1B" if p < 1 else "1-4B" if p < 4 else "4-10B" if p < 10 else ">10B"
+            p = (r.get("params_total") or 0) / 1e9
+            b = "n/a" if not p else "<1B" if p < 1 else "1-4B" if p < 4 else "4-10B" if p < 10 else ">10B"
             by_q[y][b] += 1
     nums.set("x.eco.edge.gguf.pct", 100 * sum(1 for r in edge if "gguf" in fmts[r["model_id"]]) / max(len(edge), 1), "{:.0f}")
     nums.set("x.eco.edge.onnx.pct", 100 * sum(1 for r in edge if "onnx" in fmts[r["model_id"]]) / max(len(edge), 1), "{:.0f}")
@@ -846,8 +930,8 @@ def ecosystem(atlas, nums):
 def draw_ecosystem(axes, st, by_q, nvar, edge, sc, band, fmts):
     ax = axes[0]
     ys = [y for y in sorted(by_q) if "2020" <= y <= "2026"]
-    bands = ["<1B", "1-4B", "4-10B", ">10B"]
-    cols = [st.RED_DARK, st.RED, st.RED_LIGHT, st.BLUE]
+    bands = ["<1B", "1-4B", "4-10B", ">10B", "n/a"]
+    cols = [st.RED_DARK, st.RED, st.RED_LIGHT, st.BLUE, st.GRAY_LIGHT]
     bottom = np.zeros(len(ys))
     for b, c in zip(bands, cols):
         v = np.array([by_q[y][b] for y in ys], dtype=float)
@@ -961,7 +1045,9 @@ def toolkit(atlas, subs, nums, path):
         if best:
             rows.append((sid, best))
     rows = [(sid, (b[1], b[1], b[2], b[3])) for sid, b in rows]
-    tot = sum(b[3]["disk_gb"] for _, b in rows)
+    distinct = {b[3]["id"]: b[3] for _, b in rows}          # a model serving two sub-areas is stored once
+    tot = sum(f["disk_gb"] for f in distinct.values())
+    nums.set("x.kit.nfiles", len(distinct))
     have = {sid for sid, _ in rows}
     nums.set("x.kit.missing", ", ".join(s["name"] if "name" in s else s["id"] for s in subs if s["id"] not in have))
     peak = max((b[3].get("min_mem_gb") or 0) for _, b in rows) if rows else 0
@@ -977,10 +1063,14 @@ def toolkit(atlas, subs, nums, path):
          r"Sub-area & Model & Params & File & GB & Mem. & Score \\", r"\midrule"]
     for sid, (sc, so, o, f) in rows:
         fl = f.get("quant_type") or f.get("format")
-        L.append(f"\\texttt{{{esc(sid)}}} & {esc(o['model_id'].split('/')[-1][:30])} & "
-                 f"{(o.get('params_total') or 0) / 1e9:.2g}B & {esc(str(fl))} & {f['disk_gb']:.1f} & "
-                 f"{(f.get('min_mem_gb') or 0):.1f} & {sc:.0f} \\\\")
-    L += [r"\midrule", f"Total & & & & {tot:.1f} & & \\\\", r"\bottomrule", r"\end{tabular}"]
+        pp = o.get("params_total") or 0
+        ptxt = f"{pp / 1e9:.2g}B" if pp >= 1e8 else f"{pp / 1e6:.2g}M"
+        g = f["disk_gb"]
+        L.append(f"\\texttt{{{esc(sid)}}} & {esc(o['model_id'].split('/')[-1][:36])} & "
+                 f"{ptxt} & {esc(str(fl))} & {g:.1f} & " if g >= 0.1 else
+                 f"\\texttt{{{esc(sid)}}} & {esc(o['model_id'].split('/')[-1][:36])} & {ptxt} & {esc(str(fl))} & {g:.2g} & ")
+        L[-1] += f"{(f.get('min_mem_gb') or 0):.1f} & {sc:.0f} \\\\"
+    L += [r"\midrule", f"Total, {len(distinct)} distinct files & & & & {tot:.1f} & & \\\\", r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
     return rows
 
@@ -1012,7 +1102,9 @@ def worked_queries(atlas, nums, path):
         c = max(cells, key=lambda c: c[key])
         r = rec.get(c["best_variant_id"]) or {}
         sp = c.get("speed") or {}
-        spt = f"{sp['value']:.3g} {esc(sp.get('metric', ''))}" if sp.get("value") is not None else "--"
+        units = {"gen_tok_s": "tok/s", "s_per_image": "s/image", "rtfx": "x real time", "texts_s": "texts/s",
+                 "images_s": "images/s", "pairs_s": "pairs/s", "s_per_video": "s/clip", "rtf": "RTF"}
+        spt = f"{sp['value']:.3g} {units.get(sp.get('metric'), esc(sp.get('metric', '')))}" if sp.get("value") is not None else "--"
         ev = (sp.get("evidence_level") or "none").lower()
         L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & "
                  f"{r.get('license_tier', '?')} & {c[key]:.0f} & {spt} & "
@@ -1067,8 +1159,12 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     pts = memory_points(ret, atlas)
     pairs = memory_budget(pts, nums)
     if pts:
-        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.7), layout="constrained", gridspec_kw={"width_ratios": [1.2, 0.8, 1.1]})
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 3.0), layout="constrained", gridspec_kw={"width_ratios": [1.2, 0.8, 1.1]})
         draw_memory(axes, st, pts, pairs)
+        h0, l0 = axes[0].get_legend_handles_labels()
+        h1, l1 = axes[1].get_legend_handles_labels()
+        fig.legend(h0 + h1, l0 + l1, loc="outside lower center", ncol=8, fontsize=7.5, frameon=False,
+                   handletextpad=0.3, columnspacing=0.9)
         st.panel_labels(axes)
         save(fig, "fig_x_memory")
 
@@ -1079,9 +1175,9 @@ def run(atlas, subs, nums, out, plt, st, save, root):
         st.panel_labels(axes)
         save(fig, "fig_x_predictors")
 
-    by_year, eff = license_analysis(atlas, rows, nums)
+    by_year, eff, effd = license_analysis(atlas, rows, nums)
     fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained", gridspec_kw={"width_ratios": [1, 0.9, 1.2]})
-    h, l = draw_license(axes, st, by_year, eff, atlas)
+    h, l = draw_license(axes, st, by_year, eff, atlas, effd)
     fig.legend(h, l, loc="outside lower center", ncol=5, fontsize=8, frameon=False)
     st.panel_labels(axes)
     save(fig, "fig_x_license")
