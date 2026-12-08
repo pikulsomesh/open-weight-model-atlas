@@ -1,0 +1,5 @@
+# Local kit (kit/atlas-local). The hot-swap engine (router/hotswap) and the profile builder.
+huggingface_hub>=0.26
+psutil>=5.9
+requests>=2.31
+pyyaml>=6.0
