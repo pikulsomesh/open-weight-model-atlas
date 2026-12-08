@@ -1,0 +1,1104 @@
+"""Extended analyses of the frozen snapshot (paper Appendix "Extended analyses").
+
+Every number here is computed from data already in the repository: the atlas snapshot,
+curated/quant_retention_measured.csv and the MEASURED speed rows attached to records. Nothing is run
+on new hardware. Called from figures.py (build_figures) after the main figures, so it shares the
+Numbers object, the style module and the save() helper. Keys are prefixed "x.".
+
+Evidence rules (paper Sec. 3.2): PUBLISHED and MEASURED scores are used, never PREDICTED; quantized
+variants inherit their original's score only where a section says so (upper bound) and the caption
+states it. Release date = Hugging Face repository creation date (PUBLISHED hub metadata), which can
+post-date the model's announcement.
+"""
+from __future__ import annotations
+
+import math
+from collections import Counter, defaultdict
+from datetime import date
+
+import numpy as np
+
+HOST = "cpu_4c_16g"
+X64 = "gh_ubuntu_x64_4c"
+EDGE_ROLE = "edge"
+MIN_FIT_BITS = 3.5
+CHANCE = {"hellaswag": 0.25, "arc_challenge": 0.25, "winogrande": 0.5}
+# Nominal llama.cpp bits per weight (llama.cpp quantize table), used only when the snapshot has no file size
+NOMINAL_BPW = {"BF16": 16, "F16": 16, "Q8_0": 8.5, "Q6_K": 6.56, "Q5_K_M": 5.69, "Q4_K_M": 4.89, "Q4_0": 4.55,
+               "IQ4_XS": 4.25, "Q3_K_M": 3.91, "IQ3_M": 3.66, "IQ3_XXS": 3.06, "Q2_K": 3.35, "IQ2_M": 2.7,
+               "IQ2_XXS": 2.06, "IQ1_M": 1.75, "IQ1_S": 1.56}
+LABEL = {"lmarena_text": "LMArena text", "ifeval": "IFEval", "gpqa_diamond": "GPQA Diamond", "mmmu_val": "MMMU",
+         "mathvista": "MathVista", "ocrbench": "OCRBench", "mteb_mean": "MTEB mean",
+         "bigcodebench_complete": "BigCodeBench", "librispeech_clean_wer": "LibriSpeech WER",
+         "imagenet_top1": "ImageNet top-1", "vbench_total": "VBench", "longbench_v2": "LongBench v2",
+         "videomme": "Video-MME", "rerank_ndcg10": "Rerank nDCG@10", "ruler_128k": "RULER 128k"}
+UNIT = {"lmarena_text": "Elo", "ocrbench": "pts /1000", "mmmu_val": "pts", "mathvista": "pts", "gpqa_diamond": "pts",
+        "ifeval": "pts", "mteb_mean": "pts", "bigcodebench_complete": "pts", "librispeech_clean_wer": "WER pts",
+        "imagenet_top1": "pts", "vbench_total": "pts", "videomme": "pts", "longbench_v2": "pts"}
+# Values are put on one scale per metric through the record's unit field: fractions x100, percent as is
+# (one metric can mix both, e.g. model-card IFEval in percent and leaderboard IFEval as a fraction).
+SCALING_METRICS = ["lmarena_text", "mmmu_val", "mathvista", "ocrbench", "gpqa_diamond", "ifeval", "bigcodebench_complete",
+                   "mteb_mean", "librispeech_clean_wer", "imagenet_top1", "vbench_total"]
+LAG_METRICS = ["lmarena_text", "gpqa_diamond", "bigcodebench_complete", "mmmu_val", "mathvista", "ocrbench",
+               "ifeval", "mteb_mean", "vbench_total", "videomme", "longbench_v2"]
+LAG_PANELS = ["lmarena_text", "gpqa_diamond", "mmmu_val", "mathvista", "ocrbench", "mteb_mean"]
+
+
+def esc(s):
+    return str(s).replace("_", r"\_").replace("&", r"\&").replace("%", r"\%")
+
+
+def years(d):
+    y, m, dd = (int(x) for x in d[:10].split("-"))
+    return (date(y, m, dd) - date(2024, 1, 1)).days / 365.25
+
+
+def to_date(d):
+    y, m, dd = (int(x) for x in d[:10].split("-"))
+    return date(y, m, dd)
+
+
+def ols(X, y):
+    """Least squares with classical standard errors. X without intercept; returns (beta, se, r2)."""
+    X = np.column_stack([np.ones(len(y)), X])
+    beta, *_ = np.linalg.lstsq(X, y, rcond=None)
+    res = y - X @ beta
+    dof = max(len(y) - X.shape[1], 1)
+    s2 = res @ res / dof
+    cov = s2 * np.linalg.pinv(X.T @ X)
+    r2 = 1 - (res @ res) / max(((y - y.mean()) ** 2).sum(), 1e-12)
+    return beta, np.sqrt(np.diag(cov)), r2
+
+
+def spearman(x, y):
+    """Spearman's rho via figures.spearman (no scipy dependency in CI). Returns (rho, None)."""
+    from figures import spearman as sp
+    return float(sp(list(map(float, x)), list(map(float, y)))), None
+
+
+def boot_ci(x, stat=np.median, iters=2000, seed=0):
+    rng = np.random.default_rng(seed)
+    x = np.asarray(x)
+    if len(x) < 2:
+        return None, None
+    v = [stat(rng.choice(x, len(x))) for _ in range(iters)]
+    return float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))
+
+
+# --------------------------------------------------------------------------- shared tables
+
+def score_rows(atlas):
+    """One row per (original model, metric) with a PUBLISHED or MEASURED raw score."""
+    rows = []
+    for r in atlas["records"]:
+        if r.get("quant_method") != "none":
+            continue
+        for m, s in (r.get("raw_scores") or {}).items():
+            if s.get("value") is None or s.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                continue
+            if (s.get("settings") or "").lower().startswith("self-reported"):
+                continue  # model-card numbers use other variants of the benchmark (Sec. 6); leaderboard and harness rows only
+            rows.append(dict(model=r["model_id"], role=r["role"], sub=r["sub_area"], area=r["area"], metric=m,
+                             val=float(s["value"]) * (100 if s.get("unit") == "fraction" else 1), hib=s.get("higher_is_better", True),
+                             ev=s["evidence_level"], params=r.get("params_total"), rel=r.get("release_date"),
+                             tier=r.get("license_tier"), family=r.get("family")))
+    return rows
+
+
+def per_model(rows, metric):
+    """Best value per model for one metric (models with params and release date)."""
+    best = {}
+    for x in rows:
+        if x["metric"] != metric or not x["params"] or not x["rel"]:
+            continue
+        v = x["val"] if x["hib"] else -x["val"]
+        if x["model"] not in best or v > best[x["model"]]["y"]:
+            best[x["model"]] = dict(x, y=v)
+    return list(best.values())
+
+
+# --------------------------------------------------------------------------- E1 size vs release date
+
+def scaling(rows, nums):
+    out = []
+    for m in SCALING_METRICS:
+        d = per_model(rows, m)
+        if len(d) < 12:
+            continue
+        lp = np.array([math.log10(x["params"]) for x in d])
+        t = np.array([years(x["rel"]) for x in d])
+        y = np.array([x["y"] for x in d])
+        b, se, r2 = ols(np.column_stack([lp, t]), y)
+        bs, bt, ss, stt = b[1], b[2], se[1], se[2]
+        sig_s, sig_t = abs(bs) > 1.96 * ss, abs(bt) > 1.96 * stt
+        # one year of release date expressed as a parameter multiple; only where the size slope is well determined
+        equiv = 10 ** (bt / bs) if (bs > 0 and bt > 0 and bs > 4 * ss and sig_t) else None
+        eq_ci = None
+        if equiv:
+            # bootstrap over model families (models of one family share data and recipes, so they are not independent)
+            rng = np.random.default_rng(0)
+            X = np.column_stack([lp, t])
+            fam = np.array([(x["family"] or x["model"]).split("/")[0].lower() for x in d])
+            groups = [np.where(fam == f)[0] for f in np.unique(fam)]
+            bb = []
+            for _ in range(1000):
+                i = np.concatenate([groups[j] for j in rng.integers(0, len(groups), len(groups))])
+                b_, _, _ = ols(X[i], y[i])
+                if b_[1] > 0:
+                    bb.append(b_[2] / b_[1])
+            eq_ci = (10 ** np.percentile(bb, 2.5), 10 ** np.percentile(bb, 97.5))
+        o = dict(metric=m, nfam=len({(x["family"] or x["model"]).split("/")[0].lower() for x in d}), n=len(d), bs=bs, ss=ss, bt=bt, st=stt, r2=r2, equiv=equiv, eq_ci=eq_ci, sig_s=sig_s, sig_t=sig_t,
+                 span=(min(x["params"] for x in d), max(x["params"] for x in d)),
+                 dates=(min(x["rel"] for x in d), max(x["rel"] for x in d)), d=d)
+        out.append(o)
+        k = f"x.scal.{m.replace('_', '')}"
+        nums.set(k + ".n", len(d))
+        nums.set(k + ".size", bs, "{:+.1f}")
+        nums.set(k + ".year", bt, "{:+.1f}")
+        nums.set(k + ".r2", r2, "{:.2f}")
+        if equiv:
+            f = lambda v: "{:.0f}" if v >= 10 else "{:.1f}"
+            nums.set(k + ".equiv", equiv, f(equiv))
+            nums.set(k + ".equiv.lo", eq_ci[0], f(eq_ci[0]))
+            nums.set(k + ".equiv.hi", eq_ci[1], f(eq_ci[1]))
+    eq = [o["equiv"] for o in out if o["equiv"]]
+    nums.set("x.scal.nmetrics", len(out))
+    nums.set("x.scal.nequiv", len(eq))
+    if eq:
+        nums.set("x.scal.equiv.min", min(eq), "{:.0f}" if min(eq) >= 10 else "{:.1f}")
+        nums.set("x.scal.equiv.max", max(eq), "{:.0f}")
+    nums.set("x.scal.nsize", sum(o["sig_s"] and o["bs"] > 0 for o in out))
+    nums.set("x.scal.nyear", sum(o["sig_t"] and o["bt"] > 0 for o in out))
+    nums.set("x.scal.nonly.size", ", ".join(LABEL[o["metric"]] for o in out if o["sig_s"] and o["bs"] > 0 and not (o["sig_t"] and o["bt"] > 0)))
+    return out
+
+
+def scaling_table(out, path):
+    L = [r"\begin{tabular}{@{}lrrrrrl@{}}", r"\toprule",
+         r"Metric (unit) & $n$ & Params & Per decade & Per year & $R^2$ & 1 yr $\approx$ params (95\% CI) \\", r"\midrule"]
+    for o in out:
+        u = UNIT.get(o["metric"], "pts")
+        sign = "" if o["metric"] != "librispeech_clean_wer" else r"$^-$"
+        span = f"{o['span'][0] / 1e9:.2g}--{o['span'][1] / 1e9:.0f}B"
+        def cell(b, s, sig):
+            t = f"{b:+.1f}$\\pm${1.96 * s:.1f}"
+            return f"\\textbf{{{t}}}" if sig else t
+        fm = lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}"
+        eq = ("--" if not o["equiv"] else
+              f"{fm(o['equiv'])}$\\times$ ({fm(o['eq_ci'][0])}--{fm(o['eq_ci'][1])})" if o["eq_ci"][1] / o["eq_ci"][0] < 1000 else
+              f"{fm(o['equiv'])}$\\times$ ($>${fm(o['eq_ci'][0])})")
+        L.append(f"{LABEL[o['metric']]}{sign} ({u}) & {o['n']} & {span} & {cell(o['bs'], o['ss'], o['sig_s'])} & "
+                 f"{cell(o['bt'], o['st'], o['sig_t'])} & {o['r2']:.2f} & {eq} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def draw_scaling(fig, st, out, cmap):
+    from matplotlib.colors import Normalize
+    pick = [o for o in out if o["metric"] in ("lmarena_text", "mmmu_val", "mathvista", "gpqa_diamond", "mteb_mean", "bigcodebench_complete")]
+    axes = fig.subplots(2, 3)
+    all_t = [years(x["rel"]) for o in pick for x in o["d"]]
+    norm = Normalize(min(all_t), max(all_t))
+    for ax, o in zip(axes.flat, pick):
+        d = o["d"]
+        p = np.array([x["params"] / 1e9 for x in d])
+        y = np.array([x["y"] for x in d]) * (1 if o["metric"] != "librispeech_clean_wer" else -1)
+        t = np.array([years(x["rel"]) for x in d])
+        edge = np.array([x["role"] == EDGE_ROLE for x in d])
+        ax.scatter(p[edge], y[edge], c=t[edge], cmap=cmap, norm=norm, s=14, marker="o", edgecolor=st.INK, linewidth=0.3, zorder=3)
+        ax.scatter(p[~edge], y[~edge], c=t[~edge], cmap=cmap, norm=norm, s=16, marker="s", edgecolor=st.BLUE, linewidth=0.6, zorder=3)
+        ax.set_xscale("log")
+        ax.axvline(9.8, color=st.GREY, linewidth=0.8, linestyle=(0, (4, 2)), zorder=1)
+        ax.set_ylabel(UNIT.get(o["metric"], "pts"), fontsize=9)
+        fm = lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}"
+        eq = ("release year adds nothing" if not o["equiv"] else
+              f"1 yr ~ {fm(o['equiv'])}x params ({fm(o['eq_ci'][0])}-{fm(o['eq_ci'][1])}x)")
+        ax.set_title(f"{LABEL[o['metric']]}\n{eq}", fontsize=8.5, loc="center", linespacing=1.1)
+    for ax in axes[-1]:
+        ax.set_xlabel("Parameters (B, log scale)")
+    sm = __import__("matplotlib.cm", fromlist=["ScalarMappable"]).ScalarMappable(norm=norm, cmap=cmap)
+    cb = fig.colorbar(sm, ax=axes, shrink=0.6, pad=0.01)
+    ticks = [y for y in range(-2, 4) if norm.vmin <= y <= norm.vmax]
+    cb.set_ticks(ticks)
+    cb.set_ticklabels([str(2024 + y) for y in ticks])
+    cb.set_label("Release (hub creation date)", fontsize=9)
+    return list(axes.flat)
+
+
+# --------------------------------------------------------------------------- E2 edge lag
+
+def lag_of(d, is_small):
+    """Median months from each frontier step set by a non-small model to the first small model that matches it."""
+    small = [x for x in d if is_small(x)]
+    best, out, un = -1e18, [], 0
+    for x in d:
+        if x["y"] > best:
+            best = x["y"]
+            if is_small(x):
+                continue
+            hit = [e for e in small if e["y"] >= x["y"]]
+            if hit:
+                out.append(max((to_date(min(hit, key=lambda e: e["rel"])["rel"]) - to_date(x["rel"])).days / 30.44, 0.0))
+            else:
+                un += 1
+    return out, un
+
+
+def edge_lag(rows, nums):
+    res = {}
+    for m in LAG_METRICS:
+        d = sorted(per_model(rows, m), key=lambda x: x["rel"])
+        if len(d) < 6:
+            continue
+        l4, u4 = lag_of(d, lambda x: x["params"] <= 4e9)
+        edge = [x for x in d if x["role"] == EDGE_ROLE]
+        steps, lags, unmatched, best = [], [], [], -1e18
+        for x in d:
+            if x["y"] > best:
+                best = x["y"]
+                if x["role"] == EDGE_ROLE:
+                    lags.append(0.0)
+                    steps.append((x, 0.0))
+                    continue
+                hit = [e for e in edge if e["y"] >= x["y"]]
+                if hit:
+                    first = min(hit, key=lambda e: e["rel"])
+                    lag = max((to_date(first["rel"]) - to_date(x["rel"])).days / 30.44, 0.0)
+                    lags.append(lag)
+                    steps.append((x, lag))
+                else:
+                    # censored: not matched as of the snapshot
+                    unmatched.append(x)
+                    steps.append((x, None))
+        nonzero = [l for l in lags if l > 0]
+        cur_all = max(x["y"] for x in d)
+        cur_edge = max((x["y"] for x in edge), default=None)
+        res[m] = dict(l4=l4, u4=u4, d=d, edge=edge, steps=steps, lags=lags, unmatched=unmatched, cur_all=cur_all, cur_edge=cur_edge)
+        k = f"x.lag.{m.replace('_', '')}"
+        nums.set(k + ".steps", len(steps))
+        nums.set(k + ".matched", len(lags))
+        nums.set(k + ".unmatched", len(unmatched))
+        nums.set(k + ".nlarge", sum(1 for s in steps if s[0]["role"] != EDGE_ROLE))
+        if nonzero:
+            nums.set(k + ".median", float(np.median(nonzero)), "{:.0f}")
+            nums.set(k + ".min", min(nonzero), "{:.0f}")
+            nums.set(k + ".max", max(nonzero), "{:.0f}")
+        if unmatched:
+            oldest = min(unmatched, key=lambda x: x["rel"])
+            nums.set(k + ".oldest", oldest["rel"][:7])
+            nums.set(k + ".censored", (to_date("2026-12-08") - to_date(oldest["rel"])).days / 30.44, "{:.0f}")
+    return res
+
+
+def lag_table(res, path):
+    L = [r"\begin{tabular}{@{}lrrrrlr@{}}", r"\toprule",
+         r"Metric & Steps & Set by edge & Matched later & Lag, months & Not matched & $\leq$4B lag \\", r"\midrule"]
+    for m, r in res.items():
+        by_edge = sum(1 for s in r["steps"] if s[0]["role"] == EDGE_ROLE)
+        later = [s[1] for s in r["steps"] if s[0]["role"] != EDGE_ROLE and s[1] is not None]
+        lagtxt = f"{np.median(later):.0f} ({min(later):.0f}--{max(later):.0f})" if later else "--"
+        un = r["unmatched"]
+        untxt = f"{len(un)}, since {min(x['rel'] for x in un)[:7]}" if un else "--"
+        l4 = (f"{np.median(r['l4']):.0f}" if r["l4"] else "--") + (f" ({r['u4']} open)" if r["u4"] else "")
+        L.append(f"{LABEL.get(m, esc(m))} & {len(r['steps'])} & {by_edge} & {len(later)} & {lagtxt} & {untxt} & {l4} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def draw_lag(axes, st, res):
+    import matplotlib.dates as mdates
+    for ax, m in zip(axes, LAG_PANELS):
+        r = res.get(m)
+        if not r:
+            ax.set_visible(False)
+            continue
+        sign = 1
+        for group, color, ls, lab in ((r["d"], st.BLUE, "-", "Best open model, any size"),
+                                      (r["edge"], st.RED, "--", "Best edge model (fits 16 GB)")):
+            xs, ys, best = [], [], -1e18
+            for x in group:
+                if x["y"] > best:
+                    best = x["y"]
+                    xs.append(to_date(x["rel"]))
+                    ys.append(best * sign)
+            if xs:
+                xs.append(date(2026, 12, 8))
+                ys.append(ys[-1])
+                ax.step(xs, ys, where="post", color=color, linestyle=ls, linewidth=1.4, label=lab)
+        e = [x for x in r["d"] if x["role"] == EDGE_ROLE]
+        g = [x for x in r["d"] if x["role"] != EDGE_ROLE]
+        ax.scatter([to_date(x["rel"]) for x in g], [x["y"] for x in g], s=6, marker="s", facecolor="none",
+                   edgecolor=st.BLUE_LIGHT, linewidth=0.5, zorder=1)
+        ax.scatter([to_date(x["rel"]) for x in e], [x["y"] for x in e], s=6, marker="o", facecolor="none",
+                   edgecolor=st.RED_LIGHT, linewidth=0.5, zorder=1)
+        later = [s[1] for s in r["steps"] if s[0]["role"] != EDGE_ROLE and s[1] is not None]
+        txt = (f"median lag {np.median(later):.0f} mo" if later else "no lag measured") + \
+              (f"; {len(r['unmatched'])} unmatched" if r["unmatched"] else "")
+        ax.text(0.97, 0.04, txt, transform=ax.transAxes, fontsize=7.5, va="bottom", ha="right",
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
+        ax.set_title(LABEL[m], fontsize=9)
+        ax.set_ylabel(UNIT.get(m, "pts"), fontsize=9)
+        ax.xaxis.set_major_locator(mdates.YearLocator())
+        ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
+        ax.tick_params(axis="x", labelsize=8)
+    return axes
+
+
+# --------------------------------------------------------------------------- E3 fixed memory budget (MEASURED)
+
+def load_retention(root):
+    import csv
+    p = root / "curated" / "quant_retention_measured.csv"
+    return list(csv.DictReader(p.open())) if p.exists() else []
+
+
+ORG_LABEL = {"Qwen": "Qwen", "google": "Gemma 3", "meta-llama": "Llama", "microsoft": "Phi-4-mini",
+             "mistralai": "Mistral", "HuggingFaceTB": "SmolLM2"}
+
+
+def memory_points(ret, atlas):
+    """Chance-adjusted accuracy (mean of 3 tasks, same items for every model) vs. file size."""
+    disk = {(r["variant_repo_id"], r.get("variant_file")): r.get("disk_gb") for r in atlas["records"]}
+    from figures import model_params  # noqa: F401 (also used below)
+    par = {}
+    for r in atlas["records"]:
+        p = model_params(r)
+        if p:
+            par.setdefault(r["model_id"], p)
+    acc = defaultdict(dict)
+    meta = {}
+    for x in ret:
+        if x["task"] == "mean" or not x.get("acc_quant"):
+            continue
+        a = (float(x["acc_quant"]) - CHANCE[x["task"]]) / (1 - CHANCE[x["task"]])
+        key = (x["model_id"], x["quant_type"])
+        acc[key][x["task"]] = a
+        meta[key] = x
+    pts = []
+    for key, tasks in acc.items():
+        if len(tasks) != 3:
+            continue
+        x = meta[key]
+        m, q = key
+        g = disk.get((x["variant_repo_id"], x.get("variant_file") or None))
+        p = par.get(m) or model_params({"model_id": m})
+        src = "file"
+        if not g:
+            if not p or q not in NOMINAL_BPW:
+                continue
+            g = p * NOMINAL_BPW[q] / 8 / 1e9
+            src = "nominal"
+        pts.append(dict(model=m, quant=q, acc=100 * float(np.mean(list(tasks.values()))), gb=float(g), params=p,
+                        bpw=NOMINAL_BPW.get(q), src=src, family=m.split("/")[0]))
+    # Pareto front: no other point with smaller-or-equal size and higher accuracy
+    pts.sort(key=lambda z: (z["gb"], -z["acc"]))
+    best = -1e9
+    for z in pts:
+        z["pareto"] = z["acc"] > best
+        best = max(best, z["acc"])
+    return pts
+
+
+def family_key(m):
+    """Qwen/Qwen3-4B -> Qwen/Qwen3; google/gemma-3-1b-it -> google/gemma-3; Llama-3.2-1B and 3B share a generation,
+    Llama-3.1-8B does not."""
+    import re
+    org, name = m.split("/")
+    name = re.sub(r"-(\d+(\.\d+)?)[bB](-.*)?$", "", name)
+    return org + "/" + name
+
+
+def memory_budget(pts, nums):
+    if not pts:
+        return
+    P = [z for z in pts if z["pareto"]]
+    nums.set("x.mem.npoints", len(pts))
+    nums.set("x.mem.nmodels", len({z["model"] for z in pts}))
+    nums.set("x.mem.npareto", len(P))
+    nums.set("x.mem.pareto.lowbits", sum(1 for z in P if (z["bpw"] or 16) < 6))
+    nums.set("x.mem.pareto.16bit", sum(1 for z in P if (z["bpw"] or 0) >= 16))
+    nums.set("x.mem.nominal", sum(1 for z in pts if z["src"] == "nominal"))
+    # within-family: at matched memory, larger sibling at low bits vs smaller sibling at 8/16 bits
+    wins, ties, losses, pairs = 0, 0, 0, []
+    by_model = defaultdict(list)
+    for z in pts:
+        by_model[z["model"]].append(z)
+    fams = defaultdict(list)
+    for m in by_model:
+        fams[family_key(m)].append(m)
+    for fam, ms in fams.items():
+        if len(ms) < 2:
+            continue
+        for small in ms:
+            for big in ms:
+                if by_model[big][0]["params"] <= by_model[small][0]["params"]:
+                    continue
+                hi = [z for z in by_model[small] if (z["bpw"] or 16) >= 8]
+                for h in hi:
+                    # the larger sibling's best file no bigger than the smaller sibling's 8/16-bit file
+                    cand = [z for z in by_model[big] if z["gb"] <= h["gb"] * 1.05]
+                    if not cand:
+                        continue
+                    c = max(cand, key=lambda z: z["acc"])
+                    diff = c["acc"] - h["acc"]
+                    pairs.append((fam, small, h["quant"], big, c["quant"], h["gb"], c["gb"], diff))
+                    if diff > 1:
+                        wins += 1
+                    elif diff < -1:
+                        losses += 1
+                    else:
+                        ties += 1
+    nums.set("x.mem.pairs", len(pairs))
+    nums.set("x.mem.wins", wins)
+    nums.set("x.mem.ties", ties)
+    nums.set("x.mem.losses", losses)
+    if pairs:
+        nums.set("x.mem.gain.median", float(np.median([p[-1] for p in pairs])), "{:+.1f}")
+        nums.set("x.mem.lowbits.min", min(NOMINAL_BPW.get(p[4], 16) for p in pairs if p[-1] > 1) if wins else None, "{:.1f}")
+    return pairs
+
+
+def draw_memory(axes, st, pts, pairs):
+    fams = sorted({z["family"] for z in pts})
+    fam_color = dict(zip(fams, st.palette()))
+    fam_marker = dict(zip(fams, ["o", "s", "^", "D", "v", "P", "X"]))
+    ax = axes[0]
+    by = defaultdict(list)
+    for z in pts:
+        by[z["model"]].append(z)
+    for m, zs in by.items():
+        zs.sort(key=lambda z: z["gb"])
+        f = zs[0]["family"]
+        ax.plot([z["gb"] for z in zs], [z["acc"] for z in zs], color=fam_color[f], linewidth=0.7, alpha=0.7)
+        ax.scatter([z["gb"] for z in zs], [z["acc"] for z in zs], color=fam_color[f], marker=fam_marker[f], s=9, zorder=3,
+                   linewidth=0)
+    P = sorted([z for z in pts if z["pareto"]], key=lambda z: z["gb"])
+    ax.step([z["gb"] for z in P], [z["acc"] for z in P], where="post", color=st.INK, linewidth=1.0, linestyle="--",
+            label="Pareto front")
+    ax.set_xscale("log")
+    ax.set_xlabel("File size (GB, log scale)")
+    ax.set_ylabel("Chance-adj. accuracy (%)")
+    for f in fams:
+        ax.scatter([], [], color=fam_color[f], marker=fam_marker[f], s=12, label=ORG_LABEL.get(f, f))
+    ax.legend(fontsize=7, frameon=False, loc="lower right", handletextpad=0.2, borderaxespad=0.1)
+    # B: bits of Pareto files
+    ax = axes[1]
+    bits = [z["bpw"] or 16 for z in pts]
+    pb = [z["bpw"] or 16 for z in P]
+    bins = [1.5, 2.5, 3.5, 4.5, 5.5, 7, 9, 17]
+    lab = ["<2.5", "<3.5", "<4.5", "<5.5", "<7", "~8", "16"]
+    allc = np.histogram(bits, bins)[0]
+    parc = np.histogram(pb, bins)[0]
+    lab = ["1.5-2.5", "2.5-3.5", "3.5-4.5", "4.5-5.5", "5.5-7", "7-9", "16"]
+    xx = np.arange(len(lab))
+    ax.barh(xx, allc, color=st.GRAY_LIGHT, label="all files", height=0.7)
+    ax.barh(xx, parc, color=st.RED, label="Pareto front", height=0.7)
+    ax.set_yticks(xx, lab, fontsize=8)
+    ax.invert_yaxis()
+    ax.set_ylabel("Bits per weight")
+    ax.set_xlabel("Files")
+    ax.legend(fontsize=7, frameon=False, loc="lower right")
+    # C: within-family pairs
+    ax = axes[2]
+    if pairs:
+        diffs = sorted(pairs, key=lambda p: p[-1])
+        ax.barh(range(len(diffs)), [p[-1] for p in diffs],
+                color=[st.RED if p[-1] > 1 else (st.BLUE if p[-1] < -1 else st.GRAY) for p in diffs], height=0.7)
+        ax.set_yticks(range(len(diffs)), [f"{p[3].split('/')[1].replace('-Instruct', '').replace('-it', '')} {p[4]} vs {p[1].split('/')[1].replace('-Instruct', '').replace('-it', '')} {p[2]}"
+                                          for p in diffs], fontsize=7)
+        ax.axvline(0, color=st.GREY, linewidth=0.8)
+        ax.set_xlabel("Larger sibling minus smaller (pts)")
+    return axes
+
+
+# --------------------------------------------------------------------------- E4 retention predictors
+
+def retention_predictors(ret, nums):
+    rows = [x for x in ret if x["task"] == "mean" and x.get("retained_adj_pct") and x.get("kld_mean")
+            and x["quant_type"] != x.get("reference_quant")]
+    if len(rows) < 10:
+        return None
+    y = np.array([float(x["retained_adj_pct"]) for x in rows])
+    out = {}
+    for c in ("kld_mean", "kld_p99", "same_top_p_pct", "ppl_ratio"):
+        v = np.array([float(x[c]) for x in rows])
+        rho, p = spearman(v, y)
+        out[c] = rho
+        nums.set(f"x.pred.{c.replace('_', '')}.rho", rho, "{:+.2f}")
+    nums.set("x.pred.n", len(rows))
+    nums.set("x.pred.nmodels", len({x["model_id"] for x in rows}))
+    # noise floor: per-task CI width of retained_adj at >= 6 bits
+    tasks = defaultdict(list)
+    for x in ret:
+        if x["task"] in CHANCE and x.get("ci95_lo") and x.get("ci95_hi") and x["quant_type"] != x.get("reference_quant"):
+            tasks[x["task"]].append(float(x["ci95_hi"]) - float(x["ci95_lo"]))
+    for t, w in tasks.items():
+        nums.set(f"x.pred.ciw.{t.replace('_', '')}", float(np.median(w)), "{:.0f}")
+    # files with KLD <= 0.01 that still read below 95%
+    lo = [x for x in rows if float(x["kld_mean"]) <= 0.01]
+    nums.set("x.pred.lowkld.n", len(lo))
+    nums.set("x.pred.lowkld.below95", sum(1 for x in lo if float(x["retained_adj_pct"]) < 95))
+    # bits explain how much? log KLD vs bits per weight
+    return rows
+
+
+def draw_predictors(axes, st, rows, ret):
+    if not rows:
+        return
+    y = np.array([float(x["retained_adj_pct"]) for x in rows])
+    ref8 = np.array([x.get("reference_quant") == "Q8_0" for x in rows])
+    for ax, c, lab, log in ((axes[0], "kld_mean", "Mean KL divergence (log scale)", True),
+                            (axes[1], "same_top_p_pct", "Same top token (%)", False)):
+        v = np.array([float(x[c]) for x in rows])
+        ax.scatter(v[~ref8], y[~ref8], s=10, color=st.RED, marker="o", linewidth=0, label="vs. BF16/F16")
+        ax.scatter(v[ref8], y[ref8], s=12, facecolor="none", edgecolor=st.BLUE, marker="s", linewidth=0.7, label="vs. Q8_0")
+        if log:
+            ax.set_xscale("log")
+        ax.axhline(95, color=st.GREY, linewidth=0.8, linestyle=(0, (4, 2)))
+        ax.set_xlabel(lab)
+        ax.set_ylabel("Accuracy retained (%)")
+        ax.set_ylim(-10, 115)
+        rho, _ = spearman(v, y)
+        ax.text(0.03, 0.45, f"Spearman\nrho = {rho:+.2f}", transform=ax.transAxes, fontsize=8, ha="left")
+    axes[0].legend(fontsize=7, frameon=False, loc="lower left", handletextpad=0.2)
+    ax = axes[2]
+    tasks = [t for t in ("hellaswag", "winogrande", "arc_challenge")]
+    data = []
+    for t in tasks:
+        w = [float(x["ci95_hi"]) - float(x["ci95_lo"]) for x in ret if x["task"] == t and x.get("ci95_lo")
+             and x["quant_type"] != x.get("reference_quant")]
+        data.append(w)
+    bp = ax.boxplot(data, widths=0.5, patch_artist=True, showfliers=False)
+    for b in bp["boxes"]:
+        b.set_facecolor(st.GRAY_BG)
+        b.set_edgecolor(st.INK)
+    for med in bp["medians"]:
+        med.set_color(st.RED)
+    n = {"hellaswag": 1000, "winogrande": 1267, "arc_challenge": 210}
+    ax.set_xticks([1, 2, 3], [f"HS\n{n['hellaswag']:,}", f"WG\n{n['winogrande']:,}", f"ARC\n{n['arc_challenge']}"], fontsize=8)
+    ax.set_xlabel("Task, items")
+    ax.set_ylabel("Retention CI width (pts)")
+
+
+# --------------------------------------------------------------------------- E5 license
+
+def license_analysis(atlas, rows, nums):
+    orig = {}
+    for r in atlas["records"]:
+        if r.get("quant_method") == "none" and r["model_id"] not in orig:
+            orig[r["model_id"]] = r
+    by_year = defaultdict(Counter)
+    for r in orig.values():
+        if r.get("release_date"):
+            by_year[int(r["release_date"][:4])][r.get("license_tier") or "E"] += 1
+    # variant drift: quantized repackages whose tier differs from the original's
+    diff = tot = 0
+    for r in atlas["records"]:
+        if r.get("quant_method") == "none" or r["variant_repo_id"] == r["model_id"]:
+            continue
+        o = orig.get(r["model_id"])
+        if not o:
+            continue
+        tot += 1
+        diff += (r.get("license_tier") != o.get("license_tier"))
+    nums.set("x.lic.variants", tot, "{:,}")
+    nums.set("x.lic.drift.n", diff)
+    nums.set("x.lic.drift.pct", 100 * diff / max(tot, 1), "{:.1f}")
+    ys = sorted(y for y in by_year if y >= 2022)
+    for y in ys:
+        c = by_year[y]
+        n = sum(c.values())
+        nums.set(f"x.lic.y{y}.ab", 100 * (c["A"] + c["B"]) / n, "{:.0f}")
+        nums.set(f"x.lic.y{y}.n", n, "{:,}")
+    # matched-size, matched-date effect of a commercially usable license, per metric (z-scored)
+    eff = []
+    for m in ["ifeval", "lmarena_text", "bigcodebench_complete", "mmmu_val", "mathvista", "ocrbench", "mteb_mean", "imagenet_top1"]:
+        d = per_model(rows, m)
+        if len(d) < 30:
+            continue
+        com = np.array([x["tier"] in ("A", "B") for x in d], dtype=float)
+        if com.sum() < 5 or (1 - com).sum() < 5:
+            continue
+        y = np.array([x["y"] for x in d])
+        y = (y - y.mean()) / y.std()
+        X = np.column_stack([[math.log10(x["params"]) for x in d], [years(x["rel"]) for x in d], com])
+        b, se, _ = ols(X, y)
+        eff.append(dict(metric=m, n=len(d), ncom=int(com.sum()), b=b[3], lo=b[3] - 1.96 * se[3], hi=b[3] + 1.96 * se[3]))
+    nums.set("x.lic.eff.n", len(eff))
+    nums.set("x.lic.eff.neg", sum(1 for e in eff if e["hi"] < 0))
+    nums.set("x.lic.eff.pos", sum(1 for e in eff if e["lo"] > 0))
+    nums.set("x.lic.eff.null", sum(1 for e in eff if e["lo"] <= 0 <= e["hi"]))
+    if eff:
+        nums.set("x.lic.eff.min", min(e["b"] for e in eff), "{:+.2f}")
+        nums.set("x.lic.eff.max", max(e["b"] for e in eff), "{:+.2f}")
+    return by_year, eff
+
+
+def draw_license(axes, st, by_year, eff, atlas):
+    ax = axes[0]
+    ys = sorted(y for y in by_year if 2022 <= y <= 2026)
+    bottom = np.zeros(len(ys))
+    for t in ["A", "B", "C", "D", "E"]:
+        v = np.array([by_year[y][t] / max(sum(by_year[y].values()), 1) * 100 for y in ys])
+        ax.bar([str(y) for y in ys], v, bottom=bottom, color=st.TIER_COLOR[t], hatch=st.TIER_HATCH[t],
+               edgecolor="white", linewidth=0.4, label=st.TIER_LABEL[t])
+        bottom += v
+    ax.set_ylabel("Share of models (%)")
+    ax.set_xlabel("Release year")
+    ax.tick_params(axis="x", labelsize=8)
+    # B: tier by size band (edge vs reference)
+    ax = axes[1]
+    bands = ["<1B", "1-4B", "4-10B", ">10B"]
+    cnt = {b: Counter() for b in bands}
+    seen = set()
+    for r in atlas["records"]:
+        if r.get("quant_method") != "none" or r["model_id"] in seen or not r.get("params_total"):
+            continue
+        seen.add(r["model_id"])
+        p = r["params_total"] / 1e9
+        b = "<1B" if p < 1 else "1-4B" if p < 4 else "4-10B" if p < 10 else ">10B"
+        cnt[b][r.get("license_tier") or "E"] += 1
+    left = np.zeros(len(bands))
+    for t in ["A", "B", "C", "D", "E"]:
+        v = np.array([cnt[b][t] / max(sum(cnt[b].values()), 1) * 100 for b in bands])
+        ax.barh(bands, v, left=left, color=st.TIER_COLOR[t], hatch=st.TIER_HATCH[t], edgecolor="white", linewidth=0.4)
+        left += v
+    ax.invert_yaxis()
+    ax.set_xlabel("Share of models (%)")
+    ax.set_ylabel("Parameters")
+    # C: effect of commercial license
+    ax = axes[2]
+    e = sorted(eff, key=lambda x: x["b"])
+    ax.errorbar([x["b"] for x in e], range(len(e)), xerr=[[x["b"] - x["lo"] for x in e], [x["hi"] - x["b"] for x in e]],
+                fmt="o", color=st.RED, ecolor=st.INK, elinewidth=0.8, capsize=2, markersize=4)
+    ax.set_yticks(range(len(e)), [f"{LABEL.get(x['metric'], x['metric'])} ({x['ncom']}/{x['n']})" for x in e], fontsize=8)
+    ax.axvline(0, color=st.GREY, linewidth=0.8, linestyle=(0, (4, 2)))
+    ax.set_xlabel("Commercial minus other (s.d.)")
+    h, l = axes[0].get_legend_handles_labels()
+    return h, l
+
+
+# --------------------------------------------------------------------------- E6 speed-constrained choice
+
+TEXT_SPEED = (1, 2, 5, 10, 20, 40)
+
+
+def speed_choice(atlas, rows, nums):
+    """Best IFEval / LMArena original score among models with a >=3.5-bit file that runs at >= v tok/s,
+    MEASURED on the 4-core x64 runner. The file inherits its original's score (upper bound, as Table 3)."""
+    fast = defaultdict(float)
+    for r in atlas["records"]:
+        if (r.get("bits_per_weight") or 16) < MIN_FIT_BITS:
+            continue
+        s = (r.get("speed") or {}).get(HOST)
+        if s and s.get("evidence_level") == "MEASURED" and s.get("metric") == "gen_tok_s" and s.get("machine_id") == X64:
+            fast[r["model_id"]] = max(fast[r["model_id"]], float(s["value"]))
+    out = {}
+    for m in ("ifeval", "lmarena_text", "bigcodebench_complete"):
+        d = [x for x in per_model(rows, m) if x["model"] in fast]
+        if not d:
+            continue
+        best_all = max(x["y"] for x in per_model(rows, m))
+        curve = []
+        for v in TEXT_SPEED:
+            c = [x for x in d if fast[x["model"]] >= v]
+            curve.append((v, max((x["y"] for x in c), default=None), len(c)))
+        out[m] = dict(d=d, curve=curve, best_all=best_all, fast=fast)
+        k = f"x.speed.{m.replace('_', '')}"
+        nums.set(k + ".n", len(d))
+        for v, b, n in curve:
+            if b is not None:
+                nums.set(f"{k}.at{v}", b, "{:.0f}")
+                nums.set(f"{k}.at{v}.n", n)
+    nums.set("x.speed.nfast", len(fast))
+    nums.set("x.speed.n10", sum(1 for v in fast.values() if v >= 10))
+    return out
+
+
+def other_speed(atlas, nums):
+    """Share of scored edge originals in non-text areas whose MEASURED host-tier throughput meets a usability bar."""
+    bars = {"rtfx": ("speech.asr", 1.0, ">="), "texts_s": ("retrieval.embeddings", 10.0, ">="),
+            "s_per_image": ("imagegen.t2i", 60.0, "<="), "pairs_s": ("retrieval.reranking", 10.0, ">="),
+            "images_s": ("vision.classification_detection", 1.0, ">=")}
+    out = {}
+    best = defaultdict(dict)
+    for r in atlas["records"]:
+        s = (r.get("speed") or {}).get(HOST)
+        if not s or s.get("evidence_level") != "MEASURED" or s.get("metric") not in bars:
+            continue
+        sub, bar, op = bars[s["metric"]]
+        if r["sub_area"] != sub:
+            continue
+        v = float(s["value"])
+        prev = best[s["metric"]].get(r["model_id"])
+        better = (prev is None) or (v > prev if op == ">=" else v < prev)
+        if better:
+            best[s["metric"]][r["model_id"]] = v
+    for met, (sub, bar, op) in bars.items():
+        vals = list(best[met].values())
+        if not vals:
+            continue
+        ok = sum(1 for v in vals if (v >= bar if op == ">=" else v <= bar))
+        out[met] = (sub, bar, op, len(vals), ok, vals)
+        nums.set(f"x.speed.{met.replace('_', '')}.n", len(vals))
+        nums.set(f"x.speed.{met.replace('_', '')}.ok", ok)
+        nums.set(f"x.speed.{met.replace('_', '')}.pct", 100 * ok / len(vals), "{:.0f}")
+    return out
+
+
+def draw_speed(axes, st, sc, other):
+    ax = axes[0]
+    for m, color, ls, mk in (("ifeval", st.RED, "-", "o"), ("bigcodebench_complete", st.BLUE, "--", "s")):
+        if m not in sc:
+            continue
+        c = sc[m]["curve"]
+        ax.plot([v for v, b, n in c if b is not None], [100 * b / sc[m]["best_all"] for v, b, n in c if b is not None],
+                color=color, linestyle=ls, marker=mk, markersize=4, label=LABEL[m])
+    ax.set_xscale("log")
+    ax.set_xticks(TEXT_SPEED, [str(v) for v in TEXT_SPEED])
+    ax.set_xlabel("Min. decode speed (tok/s)")
+    ax.set_ylabel("% of open best")
+    ax.legend(fontsize=7, frameon=False, loc="lower left")
+    ax = axes[1]
+    if "ifeval" in sc:
+        d = sc["ifeval"]["d"]
+        f = sc["ifeval"]["fast"]
+        x = np.array([f[z["model"]] for z in d])
+        y = np.array([z["y"] for z in d])
+        p = np.array([z["params"] / 1e9 for z in d])
+        ax.scatter(x, y, s=8 + 4 * p, color=st.RED, alpha=0.55, linewidth=0)
+        order = np.argsort(-x)
+        bx, by, best = [], [], -1
+        for i in order:
+            if y[i] > best:
+                best = y[i]
+                bx.append(x[i])
+                by.append(y[i])
+        ax.step(bx, by, where="pre", color=st.INK, linestyle="--", linewidth=0.9)
+        ax.set_xscale("log")
+        ax.set_xlabel("Decode speed (tok/s)")
+        ax.set_ylabel("IFEval (pts)")
+    ax = axes[2]
+    names = {"rtfx": "ASR: real time", "texts_s": "Embed: 10 texts/s", "pairs_s": "Rerank: 10 pairs/s",
+             "s_per_image": "T2I: 1 image/min", "images_s": "Classif.: 1 image/s"}
+    items = [(names[k], v[4] / v[3] * 100, v[3]) for k, v in other.items()]
+    items.sort(key=lambda z: z[1])
+    ax.barh(range(len(items)), [z[1] for z in items], color=st.RED, height=0.6)
+    ax.set_yticks(range(len(items)), [f"{z[0]} (n={z[2]})" for z in items], fontsize=8)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Models meeting the bar (%)")
+
+
+# --------------------------------------------------------------------------- E7 ecosystem and coverage
+
+def ecosystem(atlas, nums):
+    orig = {}
+    nvar = Counter()
+    fmts = defaultdict(set)
+    for r in atlas["records"]:
+        if r.get("quant_method") == "none":
+            orig.setdefault(r["model_id"], r)
+        else:
+            nvar[r["model_id"]] += 1
+        fmts[r["model_id"]].add((r.get("format") or "").lower())
+    edge = [r for r in orig.values() if r["role"] == EDGE_ROLE]
+    by_q = defaultdict(Counter)
+    for r in orig.values():
+        if r.get("release_date") and r.get("params_total"):
+            y = r["release_date"][:4]
+            p = r["params_total"] / 1e9
+            b = "<1B" if p < 1 else "1-4B" if p < 4 else "4-10B" if p < 10 else ">10B"
+            by_q[y][b] += 1
+    nums.set("x.eco.edge.gguf.pct", 100 * sum(1 for r in edge if "gguf" in fmts[r["model_id"]]) / max(len(edge), 1), "{:.0f}")
+    nums.set("x.eco.edge.onnx.pct", 100 * sum(1 for r in edge if "onnx" in fmts[r["model_id"]]) / max(len(edge), 1), "{:.0f}")
+    nums.set("x.eco.edge.anyquant.pct", 100 * sum(1 for r in edge if nvar[r["model_id"]] > 0) / max(len(edge), 1), "{:.0f}")
+    nv = [nvar[r["model_id"]] for r in edge if nvar[r["model_id"]] > 0]
+    if nv:
+        nums.set("x.eco.var.median", float(np.median(nv)), "{:.0f}")
+        nums.set("x.eco.var.max", max(nv))
+    # scored share by area and by size band (who reports benchmarks)
+    sc = defaultdict(lambda: [0, 0])
+    for r in edge:
+        ns = [v for v in (r.get("norm_score") or {}).values() if v.get("value") is not None and v.get("evidence_level") != "PREDICTED"]
+        sc[r["area"]][0] += 1
+        sc[r["area"]][1] += bool(ns)
+    band = defaultdict(lambda: [0, 0])
+    for r in edge:
+        p = (r.get("params_total") or 0) / 1e9
+        b = "<1B" if p < 1 else "1-4B" if p < 4 else "4-10B"
+        ns = [v for v in (r.get("norm_score") or {}).values() if v.get("value") is not None and v.get("evidence_level") != "PREDICTED"]
+        band[b][0] += 1
+        band[b][1] += bool(ns)
+    for b, (n, k) in band.items():
+        nums.set(f"x.eco.scored.{b.replace('<', 'lt').replace('-', 'to')}.pct", 100 * k / max(n, 1), "{:.0f}")
+    fp = lambda r: r.get("base_model") is None or r["base_model"].split("/")[0] == r["model_id"].split("/")[0]
+    scored = lambda r: any(v.get("value") is not None and v.get("evidence_level") != "PREDICTED"
+                           for v in (r.get("norm_score") or {}).values())
+    s1 = [r for r in edge if scored(r)]
+    s0 = [r for r in edge if not scored(r)]
+    nums.set("x.eco.scored.firstparty.pct", 100 * sum(map(fp, s1)) / max(len(s1), 1), "{:.0f}")
+    nums.set("x.eco.unscored.firstparty.pct", 100 * sum(map(fp, s0)) / max(len(s0), 1), "{:.0f}")
+    y26 = sum(by_q["2026"].values())
+    nums.set("x.eco.rel2026", y26, "{:,}")
+    return by_q, nvar, edge, sc, band, fmts
+
+
+def draw_ecosystem(axes, st, by_q, nvar, edge, sc, band, fmts):
+    ax = axes[0]
+    ys = [y for y in sorted(by_q) if "2020" <= y <= "2026"]
+    bands = ["<1B", "1-4B", "4-10B", ">10B"]
+    cols = [st.RED_DARK, st.RED, st.RED_LIGHT, st.BLUE]
+    bottom = np.zeros(len(ys))
+    for b, c in zip(bands, cols):
+        v = np.array([by_q[y][b] for y in ys], dtype=float)
+        ax.bar(ys, v, bottom=bottom, color=c, label=b, edgecolor="white", linewidth=0.4,
+               hatch="////" if b == ">10B" else "")
+        bottom += v
+    ax.set_ylabel("Cataloged models")
+    ax.set_xlabel("Release year (hub creation)")
+    ax.legend(fontsize=7, frameon=False, title="Params", title_fontsize=7)
+    ax.tick_params(axis="x", labelsize=8)
+    ax = axes[1]
+    data, labs = [], []
+    for b in ["<1B", "1-4B", "4-10B"]:
+        v = [nvar[r["model_id"]] for r in edge if nvar[r["model_id"]] > 0 and
+             ("<1B" if (r.get("params_total") or 0) < 1e9 else "1-4B" if (r.get("params_total") or 0) < 4e9 else "4-10B") == b]
+        if v:
+            data.append(v)
+            labs.append(f"{b}\n{len(v)}")
+    bp = ax.boxplot(data, widths=0.5, patch_artist=True, showfliers=True, flierprops=dict(markersize=2, markeredgecolor=st.GRAY))
+    for bx in bp["boxes"]:
+        bx.set_facecolor(st.GRAY_BG)
+    for med in bp["medians"]:
+        med.set_color(st.RED)
+    ax.set_yscale("log")
+    ax.set_xticks(range(1, len(labs) + 1), labs, fontsize=8)
+    ax.set_ylabel("Quantized files per model")
+    ax = axes[2]
+    from figures import AREA_LABEL as AL
+    items = sorted(((AL.get(a, a), k / n * 100, n) for a, (n, k) in sc.items() if n >= 10), key=lambda z: z[1])
+    ax.barh(range(len(items)), [z[1] for z in items], color=st.RED, height=0.6)
+    ax.set_yticks(range(len(items)), [f"{z[0]} ({z[2]})" for z in items], fontsize=8)
+    ax.set_xlabel("Edge models scored (%)")
+
+
+# --------------------------------------------------------------------------- E8 saturation / concentration
+
+def saturation(rows, nums, path):
+    L = [r"\begin{tabular}{@{}lrrrl@{}}", r"\toprule",
+         r"Metric & $n$ & Within 5\% & Top-10 families & Best fitting model \\", r"\midrule"]
+    keep = []
+    for m in ["ifeval", "lmarena_text", "gpqa_diamond", "bigcodebench_complete", "mmmu_val", "mathvista", "ocrbench",
+              "mteb_mean", "librispeech_clean_wer", "imagenet_top1", "rerank_ndcg10", "vbench_total"]:
+        d = per_model(rows, m) if m != "rerank_ndcg10" else None
+        if d is None:
+            d = {}
+            for x in rows:
+                if x["metric"] == m and x["params"]:
+                    v = x["val"] if x["hib"] else -x["val"]
+                    if x["model"] not in d or v > d[x["model"]]["y"]:
+                        d[x["model"]] = dict(x, y=v)
+            d = list(d.values())
+        if len(d) < 10:
+            continue
+        hib = d[0]["hib"]
+        best = max(x["y"] for x in d)
+        vals = [abs(x["y"]) for x in d]
+        b = abs(best)
+        within = sum(1 for v in vals if (v >= 0.95 * b if hib else v <= b / 0.95))
+        top = sorted(d, key=lambda x: -x["y"])[:10]
+        fam = len({(x["family"] or x["model"]).split("/")[0] for x in top})
+        e = [x for x in d if x["role"] == EDGE_ROLE]
+        be = max(e, key=lambda x: x["y"]) if e else None
+        keep.append((m, len(d), within, fam))
+        L.append(f"{LABEL.get(m, esc(m))} & {len(d)} & {within} & {fam} & "
+                 f"{esc(be['model'].split('/')[-1]) if be else '--'} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    sat = [k for k in keep if k[2] / k[1] >= 0.25]
+    nums.set("x.sat.n", len(keep))
+    nums.set("x.sat.saturated", len(sat))
+    nums.set("x.sat.saturated.names", ", ".join(LABEL.get(k[0], k[0]) for k in sat))
+    return keep
+
+
+# --------------------------------------------------------------------------- E9 toolkit and worked queries
+
+TOOLKIT_SKIP = set()
+
+
+def toolkit(atlas, subs, nums, path):
+    """For each v1 sub-area: the best-scoring commercially usable edge model with a >=3.5-bit file that fits the host
+    tier, and its smallest such file. Score = the original's (upper bound)."""
+    from figures import FEASIBLE
+    rec_by_model = defaultdict(list)
+    for r in atlas["records"]:
+        rec_by_model[r["model_id"]].append(r)
+    rows = []
+    subs = [s for s in subs if s.get("scope") == "v1"]
+    for s in subs:
+        sid = s["id"]
+        best = None
+        for m, rs in rec_by_model.items():
+            o = next((r for r in rs if r.get("quant_method") == "none"), None)
+            if not o or o["role"] != EDGE_ROLE or o.get("license_tier") not in ("A", "B"):
+                continue
+            ns = (o.get("norm_score") or {}).get(sid)
+            if not ns or ns.get("value") is None or ns.get("evidence_level") == "PREDICTED":
+                continue
+            files = [r for r in rs if (r.get("bits_per_weight") or 16) >= MIN_FIT_BITS
+                     and (r.get("compute_fit") or {}).get(HOST) in FEASIBLE and r.get("disk_gb")]
+            if not files:
+                continue
+            # the file a user would pick: closest to ~4.8 bits (Q4_K_M) among files of >=3.5 bits that fit
+            f = min(files, key=lambda r: (abs((r.get("bits_per_weight") or 16) - 4.85), r["disk_gb"]))
+            sc = ns.get("value_commercial") or ns["value"]
+            # ties: prefer an original release over a derivative (fine-tune, merge), then the smaller file
+            first_party = o.get("base_model") is None or o["base_model"].split("/")[0] == o["model_id"].split("/")[0]
+            key = (round(sc), first_party, -f["disk_gb"])
+            if best is None or key > best[0]:
+                best = (key, sc, o, f)
+        if best:
+            rows.append((sid, best))
+    rows = [(sid, (b[1], b[1], b[2], b[3])) for sid, b in rows]
+    tot = sum(b[3]["disk_gb"] for _, b in rows)
+    have = {sid for sid, _ in rows}
+    nums.set("x.kit.missing", ", ".join(s["name"] if "name" in s else s["id"] for s in subs if s["id"] not in have))
+    peak = max((b[3].get("min_mem_gb") or 0) for _, b in rows) if rows else 0
+    mem = sorted((b[3].get("min_mem_gb") or 0) for _, b in rows)
+    nums.set("x.kit.n", len(rows))
+    nums.set("x.kit.nsub", len(subs))
+    nums.set("x.kit.disk", tot, "{:.0f}")
+    nums.set("x.kit.peak", peak, "{:.1f}")
+    nums.set("x.kit.mem.median", float(np.median(mem)) if mem else None, "{:.1f}")
+    nums.set("x.kit.under2", sum(1 for v in mem if v <= 2))
+    nums.set("x.kit.top3", sum(mem[-3:]) if mem else None, "{:.1f}")
+    L = [r"\begin{tabular}{@{}llrlrrr@{}}", r"\toprule",
+         r"Sub-area & Model & Params & File & GB & Mem. & Score \\", r"\midrule"]
+    for sid, (sc, so, o, f) in rows:
+        fl = f.get("quant_type") or f.get("format")
+        L.append(f"\\texttt{{{esc(sid)}}} & {esc(o['model_id'].split('/')[-1][:30])} & "
+                 f"{(o.get('params_total') or 0) / 1e9:.2g}B & {esc(str(fl))} & {f['disk_gb']:.1f} & "
+                 f"{(f.get('min_mem_gb') or 0):.1f} & {sc:.0f} \\\\")
+    L += [r"\midrule", f"Total & & & & {tot:.1f} & & \\\\", r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    return rows
+
+
+QUERIES = [  # (label, sub_area, tier, commercial only)
+    ("Chat assistant on an 8\\,GB laptop, commercial use", "text.chat", "apple_8g", True),
+    ("Speech recognition on a 4\\,GB Raspberry Pi 5", "speech.asr", "sbc_4g", False),
+    ("Document OCR on an 8\\,GB phone", "vision.ocr_document", "phone_8g", False),
+    ("Semantic search on a 16\\,GB 4-core CPU, commercial use", "retrieval.embeddings", "cpu_4c_16g", True),
+    ("Text-to-image on a 16\\,GB 4-core CPU", "imagegen.t2i", "cpu_4c_16g", False),
+    ("Voice cloning on a 16\\,GB Mac, commercial use", "speech.voice_cloning", "apple_16g", True),
+]
+
+
+def worked_queries(atlas, nums, path):
+    rec = {r["id"]: r for r in atlas["records"]}
+    L = [r"\begin{tabular}{@{}p{2.3cm}p{2.6cm}lrp{2.1cm}l@{}}", r"\toprule",
+         r"Query & Answer (file) & Lic. & Score & Speed & Evidence \\", r"\midrule"]
+    for i, (lab, sub, tier, com) in enumerate(QUERIES):
+        cells = [c for c in atlas["cells"] if c["sub_area"] == sub and c["compute_tier"] == tier
+                 and c.get("feasibility") in ("fits", "tight")]
+        key = "norm_score_commercial" if com else "norm_score"
+        cells = [c for c in cells if c.get(key) is not None]
+        if com:
+            cells = [c for c in cells if (rec.get(c["best_variant_id"]) or {}).get("license_tier") in ("A", "B")]
+        if not cells:
+            L.append(f"{lab} & none scored & & & & \\\\")
+            continue
+        c = max(cells, key=lambda c: c[key])
+        r = rec.get(c["best_variant_id"]) or {}
+        sp = c.get("speed") or {}
+        spt = f"{sp['value']:.3g} {esc(sp.get('metric', ''))}" if sp.get("value") is not None else "--"
+        ev = (sp.get("evidence_level") or "none").lower()
+        L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & "
+                 f"{r.get('license_tier', '?')} & {c[key]:.0f} & {spt} & "
+                 f"score: {esc((c.get('evidence_level') or '').lower())}; speed: {ev} \\\\")
+        nums.set(f"x.q{i}.model", c["model_id"].split("/")[-1])
+        nums.set(f"x.q{i}.score", c[key], "{:.0f}")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+# --------------------------------------------------------------------------- entry point
+
+def plain_log(fig):
+    """Log axes print 1, 10, 100 instead of mathtext powers, so figures keep the core Type-1 font only."""
+    import matplotlib.ticker as mt
+    for ax in fig.axes:
+        for axis, sc in ((ax.xaxis, ax.get_xscale()), (ax.yaxis, ax.get_yscale())):
+            if sc == "log":
+                axis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}"))
+                axis.set_minor_formatter(mt.NullFormatter())
+
+
+def run(atlas, subs, nums, out, plt, st, save, root):
+    _save = save
+
+    def save(fig, name):
+        plain_log(fig)
+        _save(fig, name)
+
+    import matplotlib as mpl
+    mpl.rcParams["axes.unicode_minus"] = False   # core-14 Helvetica has no U+2212
+    rows = score_rows(atlas)
+    cmap = st.seq_cmap()
+
+    sc = scaling(rows, nums)
+    scaling_table(sc, out / "tab_x_scaling.tex")
+    fig = plt.figure(figsize=(st.FULL, 4.0), layout="constrained")
+    axes = draw_scaling(fig, st, sc, cmap)
+    st.panel_labels(axes)
+    save(fig, "fig_x_scaling")
+
+    lag = edge_lag(rows, nums)
+    lag_table(lag, out / "tab_x_lag.tex")
+    fig, axes = plt.subplots(2, 3, figsize=(st.FULL, 4.0), layout="constrained")
+    draw_lag(list(axes.flat), st, lag)
+    h, l = axes.flat[0].get_legend_handles_labels()
+    fig.legend(h[:2], l[:2], loc="outside lower center", ncol=2, fontsize=8, frameon=False)
+    st.panel_labels(list(axes.flat))
+    save(fig, "fig_x_lag")
+
+    ret = load_retention(root)
+    pts = memory_points(ret, atlas)
+    pairs = memory_budget(pts, nums)
+    if pts:
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.7), layout="constrained", gridspec_kw={"width_ratios": [1.2, 0.8, 1.1]})
+        draw_memory(axes, st, pts, pairs)
+        st.panel_labels(axes)
+        save(fig, "fig_x_memory")
+
+    pr = retention_predictors(ret, nums)
+    if pr:
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.4), layout="constrained")
+        draw_predictors(axes, st, pr, ret)
+        st.panel_labels(axes)
+        save(fig, "fig_x_predictors")
+
+    by_year, eff = license_analysis(atlas, rows, nums)
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained", gridspec_kw={"width_ratios": [1, 0.9, 1.2]})
+    h, l = draw_license(axes, st, by_year, eff, atlas)
+    fig.legend(h, l, loc="outside lower center", ncol=5, fontsize=8, frameon=False)
+    st.panel_labels(axes)
+    save(fig, "fig_x_license")
+
+    spd = speed_choice(atlas, rows, nums)
+    oth = other_speed(atlas, nums)
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.4), layout="constrained", gridspec_kw={"width_ratios": [1, 1, 1.15]})
+    draw_speed(axes, st, spd, oth)
+    st.panel_labels(axes)
+    save(fig, "fig_x_speed")
+
+    eco = ecosystem(atlas, nums)
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained", gridspec_kw={"width_ratios": [1.1, 0.9, 1.0]})
+    draw_ecosystem(axes, st, *eco)
+    st.panel_labels(axes)
+    save(fig, "fig_x_ecosystem")
+
+    saturation(rows, nums, out / "tab_x_saturation.tex")
+    toolkit(atlas, subs, nums, out / "tab_x_toolkit.tex")
+    worked_queries(atlas, nums, out / "tab_x_queries.tex")

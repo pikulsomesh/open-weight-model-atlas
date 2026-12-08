@@ -18,6 +18,7 @@ Measured speed & \AV{edge.models.measured} models; Eq.~\ref{eq:speed} calibrated
 Measured quality & \AV{measured.quality.nmodels} models (ASR, TTS under the sentence-case protocol, reranking, segmentation, text-to-image) \\
 Measured retention & text ladders for \AV{retention.text.nmodels} models, 0.6--8B (BF16 reference up to 4B, Q8\_0 reference at 7--8B); int8 for \AV{retention.xmodal.nmodels} speech, retrieval and vision models; simulated 4-bit for \AV{w4.embed.n} embedding and \AV{w4.asr.n} ASR models \\
 Router case study & text arm and two cross-modal pairs \\
+Extended analyses & size vs.\ release date, edge lag, fixed-memory choice, retention predictors, license effect, speed-constrained choice, catalog, worked queries and toolkit (Appendices \ref{app:x-time}--\ref{app:x-user}; \texttt{paper/analyses.py}) \\
 Validity & sensitivity S1, S3, S4, S5; agreement between independent signals (\AV{agree.npairs} pairs); IFEval re-run of \AV{ifeval.lb.n} published scores; between-host speed noise \\
 Formatting & official ICML 2027 style, vendored unmodified; all fonts Type 1 and embedded \\
 \midrule
@@ -28,6 +29,45 @@ Formatting & official ICML 2027 style, vendored unmodified; all fonts Type 1 and
 \REMAIN{Release} & \REMAIN{anonymous code mirror and dataset; Croissant validation with \texttt{mlcroissant}; pre-registration commit link} \\
 \REMAIN{References} & \REMAIN{full author lists in refs.bib; confirm every abstract-depth citation} \\
 \REMAIN{Author pass} & \REMAIN{all AUTHOR-REWRITE / STORY / DECIDE / VERIFY markers (see AUTHOR\_REVIEW.md)} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\FloatBarrier
+\section{Guide to the appendix}
+\label{app:guide}
+Each appendix answers one question a reviewer or a reader of the atlas may ask. Sections \ref{app:taxonomy}--\ref{app:prereg} document how the atlas is built; \ref{app:frontier-design}--\ref{app:prior} extend the main-text results; \ref{app:x-time}--\ref{app:x-user} are further analyses of the same snapshot that need no new runs.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Section & Question it answers \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{How the atlas is built}} \\
+\ref{app:taxonomy} Taxonomy & What belongs in each sub-area, and which benchmarks score it? \\
+\ref{app:schema} Record schema & What does one record store, and how is each \lev{predicted} value computed? \\
+\ref{app:tiers} Compute tiers & Which devices are modelled, with what memory and bandwidth? \\
+\ref{app:license} License procedure & How is a license tier assigned, and how are hard cases decided? \\
+\ref{app:speed} Speed protocol & How is speed measured on the runners? \\
+\ref{app:retention} Retention protocol & How is quality kept after quantization measured? \\
+\ref{app:router} Router study & Do routed small specialists beat one generalist? \\
+\ref{app:prereg} Pre-registered analyses & Which analyses were fixed before the snapshot? \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Main-text results in full}} \\
+\ref{app:frontier-design} Harness-only metrics & How do edge models compare where only our harness scores them? \\
+\ref{app:reach} Compute-tier matrix & What is the best score reachable on every device, per sub-area? \\
+\ref{app:sensitivity} Sensitivity & Do rankings change under other normalizations? \\
+\ref{app:prior} Prior work & How does the atlas differ from the closest research studies? \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Further analyses of the same snapshot}} \\
+\ref{app:x-time} Edge frontier over time & Is a newer small model worth more than an older large one, and how long until a model that fits catches up? \\
+\ref{app:x-quant} Quantization choices & With fixed memory, more parameters or more bits? Can retention be predicted without a benchmark? \\
+\ref{app:x-license} Licenses & Do commercially usable models score lower? Do repackages change the license? \\
+\ref{app:x-speed} Speed-constrained choice & What quality is left once the model must also be fast on a 4-core CPU? \\
+\ref{app:x-catalog} The catalog & What is released, repackaged and scored, and which benchmarks are saturated? \\
+\ref{app:x-user} Using the atlas & What does a reader get for a concrete request, and what does a full local toolkit cost? \\
+\ref{app:datasheet} Datasheet & Datasheet and Croissant record. \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -217,6 +257,9 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 \bottomrule
 \end{tabular}
 \end{table}
+
+\FloatBarrier
+\input{sections/B_extended}
 
 \FloatBarrier
 \section{Datasheet and Croissant record}

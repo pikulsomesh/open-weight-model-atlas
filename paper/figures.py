@@ -1717,6 +1717,10 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     fig, ax = plt.subplots(figsize=(st.FULL * 0.62, 0.2 * max(len(gaps), 3) + 0.7), layout="constrained")
     draw_gap(ax, st, gaps, area_of)
     save(fig, "fig_gap")
+
+    # Appendix: extended analyses of the same snapshot (paper/analyses.py)
+    import analyses
+    analyses.run(atlas, subs, nums, out, plt, st, save, ROOT)
     return st.FONT_USED
 
 
