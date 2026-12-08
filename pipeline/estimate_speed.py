@@ -184,8 +184,8 @@ HEADLINE = {"llm": ("tg128", "gen_tok_s"), "embed": ("pp512|b32_128tok", None), 
 
 def quant_slug(row: dict) -> str:
     """Record-id suffix for a bench row (agreed with the data pipeline):
-    GGUF quants -> gguf-<quant>; ternary -> ternary-<type>; PyTorch FP32 -> the model's base
-    record (resolved later, marker "__base__"); torch dynamic INT8 -> torch-int8-dynamic."""
+    GGUF quants -> gguf-<quant>; ternary -> ternary-<type>; PyTorch FP32/BF16 -> the model's base
+    record (resolved later, marker "__base__": original safetensors weights, else pytorch_bin); torch dynamic INT8 -> torch-int8-dynamic."""
     q = row["quant"].lower()
     if row.get("backend", "").startswith("pytorch_cpu"):
         return "torch-int8-dynamic" if q == "int8-dynamic" else "__base__"
