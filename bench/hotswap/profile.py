@@ -66,6 +66,7 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
+    a.out.parent.mkdir(parents=True, exist_ok=True)
     kit = load_kit()
     assets = json.loads((a.assets / "assets.json").read_text()) if (a.assets / "assets.json").exists() else {}
     launch = make_launcher("real")
