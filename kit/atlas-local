@@ -1,0 +1,101 @@
+#!/usr/bin/env bash
+# atlas-local: run the atlas router and on-demand models on this machine.
+#
+#   ./kit/atlas-local up        set up (first run only) and start on http://127.0.0.1:8765
+#   ./kit/atlas-local doctor    check Python, llama.cpp, memory and disk
+#   ./kit/atlas-local profile   rebuild the model profile from the atlas for this machine
+#   ./kit/atlas-local pull ID   download one profile model ahead of time
+#   ./kit/atlas-local status    what is in memory now (asks the running server)
+#   ./kit/atlas-local mock      start with mock workers (no model downloads; for trying the UI)
+#
+# Everything stays local: models live in ~/.cache/atlas-local, the server listens on 127.0.0.1.
+set -euo pipefail
+
+KIT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(cd "$KIT_DIR/.." && pwd)"
+HOME_DIR="${ATLAS_LOCAL_HOME:-$HOME/.cache/atlas-local}"
+VENV="$KIT_DIR/.venv"
+PORT="${ATLAS_LOCAL_PORT:-8765}"
+HOST="127.0.0.1"
+PY="${PYTHON:-python3}"
+
+say() { printf '\033[1m%s\033[0m\n' "$*"; }
+die() { printf 'atlas-local: %s\n' "$*" >&2; exit 1; }
+
+total_gb() {
+  if [[ "$(uname)" == "Darwin" ]]; then echo $(( $(sysctl -n hw.memsize) / 1073741824 ));
+  else awk '/MemTotal/ {printf "%d", $2/1048576}' /proc/meminfo; fi
+}
+# Budget for loaded models: total RAM minus 3 GB for the OS, router and browser, capped at 16.
+budget_gb() { local t; t=$(total_gb); local b=$(( t - 3 )); (( b > 16 )) && b=16; (( b < 2 )) && b=2; echo "$b"; }
+tier() { # atlas compute tier for this machine
+  local t; t=$(total_gb)
+  if [[ "$(uname)" == "Darwin" && "$(uname -m)" == "arm64" ]]; then (( t >= 16 )) && echo apple_16g || echo apple_8g
+  else (( t >= 16 )) && echo cpu_4c_16g || echo cpu_4c_8g; fi
+}
+profile_path() { echo "${ATLAS_LOCAL_PROFILE:-$KIT_DIR/profiles/$( [[ $(tier) == *16g ]] && echo edge-16gb || echo laptop-8gb ).yaml}"; }
+
+setup() {
+  "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)' || die "needs Python 3.10 or newer"
+  if [[ ! -x "$VENV/bin/python" ]]; then
+    say "Creating $VENV"
+    "$PY" -m venv "$VENV"
+  fi
+  if [[ ! -f "$VENV/.installed" || "$KIT_DIR/requirements.txt" -nt "$VENV/.installed" ]]; then
+    say "Installing Python packages (first run only)"
+    "$VENV/bin/pip" install --quiet --upgrade pip
+    "$VENV/bin/pip" install --quiet -r "$KIT_DIR/requirements.txt"
+    touch "$VENV/.installed"
+  fi
+  mkdir -p "$HOME_DIR/models" "$HOME_DIR/bin" "$HOME_DIR/sessions"
+  llama_server >/dev/null || "$VENV/bin/python" "$KIT_DIR/install_llama.py" --dest "$HOME_DIR/bin"
+}
+
+llama_server() {
+  if command -v llama-server >/dev/null; then command -v llama-server; return; fi
+  [[ -x "$HOME_DIR/bin/llama-server" ]] && { echo "$HOME_DIR/bin/llama-server"; return; }
+  return 1
+}
+
+engine_present() { [[ -f "$ROOT/router/hotswap/server.py" ]]; }
+
+run_server() {
+  local mock="${1:-}"
+  engine_present || die "the hot-swap engine (router/hotswap) is not in this checkout yet. Pull the latest main and try again."
+  local budget; budget=$(budget_gb)
+  say "Starting on http://$HOST:$PORT/demo/#backend=kit  (budget ${budget} GB, profile $(basename "$(profile_path)"))"
+  say "Only the router loads now; other models download and load when a request needs them. Ctrl-C to stop."
+  ( sleep 2; if command -v open >/dev/null; then open "http://$HOST:$PORT/demo/#backend=kit"; elif command -v xdg-open >/dev/null; then xdg-open "http://$HOST:$PORT/demo/#backend=kit" >/dev/null 2>&1; fi ) &
+  cd "$ROOT"
+  local args=(--host "$HOST" --port "$PORT" --budget-gb "$budget" --profile "$(profile_path)"
+              --models-dir "$HOME_DIR/models" --static "$ROOT/site")
+  local ls; if ls=$(llama_server); then args+=(--llama-server "$ls"); fi
+  [[ -n "$mock" ]] && args+=(--mock)
+  exec "$VENV/bin/python" -m router.hotswap.server "${args[@]}"
+}
+
+doctor() {
+  local ok=1
+  printf 'OS            %s %s\n' "$(uname -s)" "$(uname -m)"
+  printf 'Memory        %s GB total, model budget %s GB, atlas tier %s\n' "$(total_gb)" "$(budget_gb)" "$(tier)"
+  printf 'Disk free     %s\n' "$(df -h "$HOME" | awk 'NR==2 {print $4}') in $HOME"
+  if "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 10) else 1)'; then printf 'Python        %s\n' "$("$PY" --version)"; else printf 'Python        TOO OLD (needs 3.10+)\n'; ok=0; fi
+  if ls=$(llama_server); then printf 'llama.cpp     %s\n' "$ls"; else printf 'llama.cpp     not found (setup downloads it; on macOS you can also run: brew install llama.cpp)\n'; fi
+  printf 'Profile       %s\n' "$(profile_path)"
+  if engine_present; then printf 'Engine        router/hotswap present\n'; else printf 'Engine        router/hotswap MISSING (pull the latest main)\n'; ok=0; fi
+  printf 'Models dir    %s (%s)\n' "$HOME_DIR/models" "$(du -sh "$HOME_DIR/models" 2>/dev/null | cut -f1 || echo empty)"
+  (( ok )) && say "Ready." || say "Not ready yet, see above."
+}
+
+cmd="${1:-up}"; shift || true
+case "$cmd" in
+  up) setup; run_server ;;
+  mock) setup; run_server mock ;;
+  setup) setup; say "Done." ;;
+  doctor) doctor ;;
+  profile) setup; "$VENV/bin/python" "$KIT_DIR/profile_from_atlas.py" --tier "$(tier)" -o "$KIT_DIR/profiles/auto.yaml" "$@"; say "Use it with: ATLAS_LOCAL_PROFILE=$KIT_DIR/profiles/auto.yaml ./kit/atlas-local up" ;;
+  pull) setup; [[ $# -ge 1 ]] || die "usage: atlas-local pull <atlas_model_id>"; "$VENV/bin/python" "$KIT_DIR/pull.py" --profile "$(profile_path)" --models-dir "$HOME_DIR/models" "$1" ;;
+  status) curl -fsS "http://$HOST:$PORT/atlas/status" || die "no server on $HOST:$PORT (start it with: ./kit/atlas-local up)" ;;
+  -h|--help|help) sed -n '2,11p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command '$cmd' (try: up, mock, doctor, profile, pull, status)" ;;
+esac
