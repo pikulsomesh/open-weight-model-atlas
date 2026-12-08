@@ -522,6 +522,7 @@ def frontier_table(atlas, subs, rows, nums):
         rb = [o for o in lg if o[2] >= 20 and o[3] >= 5]
         if rb:
             nums.set("frontier.large.robust.n", len(rb))
+            nums.set("frontier.large.robust.names", ", ".join(o[1]["id"] for o in rb))
             nums.set("frontier.large.robust.ratio.median", statistics.median(o[6] for o in rb))
             nums.set("frontier.large.robust.rn.median", statistics.median(o[7] for o in rb))
             rbl = [o[9] for o in rb if o[9] is not None]
