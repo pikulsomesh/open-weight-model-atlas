@@ -139,3 +139,15 @@ details.glossary summary { cursor: pointer; color: var(--link); }
 details.glossary dl { margin: 6px 0; }
 details.glossary dt { font-weight: 600; margin-top: 6px; }
 details.glossary dd { margin: 2px 0 0 0; }
+/* Quick finder (finder.js) */
+.quick-finder { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 8px 14px 4px; margin: 14px 0 18px; }
+.quick-finder h2 { font-size: 1.15em; margin: 6px 0 8px; }
+.qf-controls { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; }
+.qf-controls label { display: flex; flex-direction: column; gap: 2px; font-size: 0.9em; color: var(--muted); max-width: 100%; }
+.qf-controls select { max-width: 100%; color: var(--fg); }
+.qf-note { margin: 8px 0 0; }
+.qf-empty { margin: 10px 0; }
+.qf-links { margin: 4px 0 8px; }
+@media (max-width: 600px) { .qf-controls label, .qf-controls select { width: 100%; } }
+.quick-finder ol.picks { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.quick-finder .pick-facts dd { overflow-wrap: anywhere; }
