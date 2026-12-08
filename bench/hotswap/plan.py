@@ -5,6 +5,7 @@
   [hotswap set=policies shards=3]           cold, lru1, cost (no prefetch), cost+preload (packet memory)
   [hotswap set=planner shards=3]            LLM planner end to end (packet, cost+warm)
   [hotswap set=memory,policies,profile]     several sets; `profile` = per-model swap cost (3 repeats)
+  [hotswap set=plans]                       held-out planner test on m&m's (rules, embed, LLM planner)
   extra: limit=N (sessions per shard), only=T1,T2 (templates)
 """
 from __future__ import annotations
@@ -47,7 +48,7 @@ def main():
     out = {"matrix": json.dumps({"include": inc}), "has_runs": "true" if inc else "false",
            "profile": "true" if ("profile" in sets or smoke) else "false",
            "repeats": "1" if smoke else "3", "limit": limit, "only": only,
-           "per_template": "1" if smoke else "0"}
+           "per_template": "1" if smoke else "0", "plans": "true" if ("plans" in sets or smoke) else "false"}
     with open(os.environ.get("GITHUB_OUTPUT", "/dev/stdout"), "a") as f:
         for k, v in out.items():
             f.write(f"{k}={v}\n")

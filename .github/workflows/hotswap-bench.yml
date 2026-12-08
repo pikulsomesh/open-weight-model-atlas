@@ -39,6 +39,7 @@ jobs:
       limit: ${{ steps.p.outputs.limit }}
       only: ${{ steps.p.outputs.only }}
       per_template: ${{ steps.p.outputs.per_template }}
+      plans: ${{ steps.p.outputs.plans }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -81,6 +82,24 @@ jobs:
         if: always()
         with: {name: hotswap-profile, path: out/}
 
+  plans:
+    needs: plan
+    if: needs.plan.outputs.plans == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: |
+          pip install -q torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -q pyyaml psutil requests "datasets>=3" huggingface_hub sentence-transformers
+          bash bench/router/setup_ci.sh llama
+      - run: python -m bench.hotswap.plan_eval --planners rules embed llm --out out/plans_mnms.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: hotswap-plans, path: out/}
+
   run:
     needs: [plan, assets]
     if: needs.plan.outputs.has_runs == 'true'
@@ -112,7 +131,7 @@ jobs:
         with: {name: "hotswap-run-${{ matrix.tag }}", path: runs/}
 
   score:
-    needs: [plan, run, profile]
+    needs: [plan, run, profile, plans]
     if: always() && needs.plan.result == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 240
@@ -139,6 +158,7 @@ jobs:
             for d in dl/*/; do n=$(basename "$d"); mkdir -p "$R/meta"; cp "$d/meta.json" "$R/meta/$n.json"; done
           fi
           if [ -f dl/profile.json ]; then cp dl/profile.json dl/measured_profile.json "$R/"; fi
+          if [ -f dl/plans_mnms.json ]; then cp dl/plans_mnms.json "$R/"; python -c "import json;d=json.load(open('dl/plans_mnms.json'));print({k:{m:v[m] for m in ('tool_f1','exact_seq','median_ms')} for k,v in d['planners'].items()}, d['n'])"; fi
           cp xsb_assets/sessions.jsonl "$R/" 2>/dev/null || true
           { echo "## hotswap-bench run ${{ github.run_id }}"; cat "$R/report.md" 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
           echo "HOTSWAP_REPORT_BEGIN"; cat "$R/report.md" 2>/dev/null; cat "$R/measured_profile.json" 2>/dev/null; echo "HOTSWAP_REPORT_END"

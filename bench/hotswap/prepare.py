@@ -111,8 +111,12 @@ def main():
     assets["licenses"] = {"coco": "annotations CC BY 4.0; images under Flickr terms, evaluation only, not redistributed",
                           "audio": "LibriSpeech CC BY 4.0", "docs": "DocVQA (lmms-lab mirror), evaluation only"}
     (a.out / "assets.json").write_text(json.dumps(assets, indent=1))
-    print({k: len(v) for k, v in assets.items() if isinstance(v, list)})
+    print({k: len(v) for k, v in assets.items() if isinstance(v, list)}, flush=True)
 
 
 if __name__ == "__main__":
+    import os
+    import sys
     main()
+    sys.stdout.flush()
+    os._exit(0)   # streaming datasets leaves a thread that aborts at interpreter shutdown (seen on the runner)
