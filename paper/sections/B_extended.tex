@@ -169,6 +169,16 @@ Outside text we count measured models that meet a usability bar on the same runn
 
 \textbf{Saturation.} Table~\ref{tab:x-saturation} counts, per metric, how many models score within 5\% of the best and how many organizations hold the top ten. \AV{x.sat.saturated} metrics (\AV{x.sat.saturated.names}) have at least a quarter of their models within 5\% of the best, so they no longer separate good models from the best; frontier ratios there say little and the reader should choose on size, speed or license. VBench is also under review for its text-to-video match (\S\ref{sec:f-reach}).
 
+\textbf{Freshness.} A score describes a model as evaluated at one date. Table~\ref{tab:x-fresh} gives the age of each score at the snapshot, from the date the source attaches to it. Our harness scores are new by construction. Of the \AV{x.fresh.pub.n} leaderboard scores, the median is \AV{x.fresh.pub.median} months old; \AV{x.fresh.pub.gt12}\% are older than a year and \AV{x.fresh.pub.gt24}\% older than two. Most of the old text scores come from the archived Open LLM Leaderboard (evaluations from 2024) and the vision scores from the single VLMEvalKit release of September 2025. Old scores do not make a model's value wrong, but they leave out newer models (the reason \S\ref{sec:f-reach} sets the vision rows aside) and older harness versions. A refresh of the snapshot updates the dates; the atlas shows the date of every score.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Harness scores are new; most leaderboard scores for text, vision and video are more than a year old.} Age at the snapshot of each \lev{measured} or \lev{published} score on an original model, from the date its source attaches (evaluation date or leaderboard release); areas with at least ten scores.}
+\label{tab:x-fresh}
+\gentab{tab_x_fresh}
+\end{table}
+
 \begin{figure}[!htb]
 \centering
 \genfig[\textwidth]{fig_x_ecosystem}

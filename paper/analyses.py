@@ -1568,6 +1568,46 @@ def popularity(atlas, root, nums, path):
     nums.set("x.pop.newer", newer)
     return rhos
 
+
+# --------------------------------------------------------------------------- E14 score freshness
+
+def freshness(atlas, nums, path, snap="2026-12-01"):
+    """Age of every leaderboard or harness score at the snapshot, per area (as_of of the score record)."""
+    from datetime import date as _d
+    s0 = _d.fromisoformat(snap)
+    by = defaultdict(list)
+    for r in atlas["records"]:
+        if r.get("quant_method") != "none":
+            continue
+        for m, v in (r.get("raw_scores") or {}).items():
+            if v.get("evidence_level") not in ("MEASURED", "PUBLISHED") or not v.get("as_of"):
+                continue
+            if str(v.get("settings", "")).startswith("self"):
+                continue
+            try:
+                age = (s0 - _d.fromisoformat(str(v["as_of"])[:10])).days / 30.44
+            except ValueError:
+                continue
+            by[(r.get("area") or "other", v["evidence_level"])].append(max(age, 0.0))
+    L = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule",
+         r"Area & Evidence & Scores & Median age (mo) & $>$12 mo & $>$24 mo \\", r"\midrule"]
+    allp = []
+    for (a, ev), ages in sorted(by.items()):
+        if len(ages) < 10:
+            continue
+        if ev == "PUBLISHED":
+            allp += ages
+        L.append(f"{esc(a)} & {ev.lower()} & {len(ages)} & {np.median(ages):.0f} & "
+                 f"{100 * np.mean([x > 12 for x in ages]):.0f}\\% & {100 * np.mean([x > 24 for x in ages]):.0f}\\% \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    if allp:
+        nums.set("x.fresh.pub.n", len(allp))
+        nums.set("x.fresh.pub.median", float(np.median(allp)), "{:.0f}")
+        nums.set("x.fresh.pub.gt12", 100 * float(np.mean([x > 12 for x in allp])), "{:.0f}")
+        nums.set("x.fresh.pub.gt24", 100 * float(np.mean([x > 24 for x in allp])), "{:.0f}")
+    return by
+
 # --------------------------------------------------------------------------- entry point
 
 def plain_log(fig):
@@ -1658,6 +1698,7 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     save(fig, "fig_x_sens")
     failures(atlas, root, nums, out / "tab_x_fail.tex")
     popularity(atlas, root, nums, out / "tab_x_pop.tex")
+    freshness(atlas, nums, out / "tab_x_fresh.tex")
     rvs = real_vs_sim(root, nums)
     if len(rvs) >= 3:
         fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")
