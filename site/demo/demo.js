@@ -576,7 +576,13 @@ async function init() {
     $("kit-more").insertAdjacentHTML("beforeend", ` <a href="${esc(CFG.repoUrl)}/tree/main/kit">Kit instructions</a>.`);
     $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(CFG.repoUrl)}">Source code</a>.`);
   }
-  const want = new URLSearchParams(location.hash.slice(1)).get("model");
+  const hashArgs = new URLSearchParams(location.hash.slice(1));
+  // Served by the local kit (or #backend=kit): drive the kit from the start.
+  if (hashArgs.get("backend") === "kit") {
+    if (location.hostname === "127.0.0.1" || location.hostname === "localhost") $("kit-url").value = location.origin;
+    const r = document.querySelector('input[name="backend"][value="kit"]'); r.checked = true; r.dispatchEvent(new Event("change"));
+  }
+  const want = hashArgs.get("model");
   const pre = want && state.catalog.find((m) => m.atlas_model_id === want || m.id === want);
   if (pre) { $("route-mode").value = pre.id; $("prompt").value = EXAMPLES[pre.route]?.[0] || ""; }
   setInterval(renderDevice, 5000);

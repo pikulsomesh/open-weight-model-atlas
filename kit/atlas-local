@@ -28,10 +28,10 @@ total_gb() {
 }
 # Budget for loaded models: total RAM minus 3 GB for the OS, router and browser, capped at 16.
 budget_gb() { local t; t=$(total_gb); local b=$(( t - 3 )); (( b > 16 )) && b=16; (( b < 2 )) && b=2; echo "$b"; }
-tier() { # atlas compute tier for this machine
+tier() { # atlas compute tier for this machine (a "16 GB" machine reports ~15 GB usable on Linux)
   local t; t=$(total_gb)
-  if [[ "$(uname)" == "Darwin" && "$(uname -m)" == "arm64" ]]; then (( t >= 16 )) && echo apple_16g || echo apple_8g
-  else (( t >= 16 )) && echo cpu_4c_16g || echo cpu_4c_8g; fi
+  if [[ "$(uname)" == "Darwin" && "$(uname -m)" == "arm64" ]]; then (( t >= 15 )) && echo apple_16g || echo apple_8g
+  else (( t >= 15 )) && echo cpu_4c_16g || echo cpu_4c_8g; fi
 }
 profile_path() { echo "${ATLAS_LOCAL_PROFILE:-$KIT_DIR/profiles/$( [[ $(tier) == *16g ]] && echo edge-16gb || echo laptop-8gb ).yaml}"; }
 
