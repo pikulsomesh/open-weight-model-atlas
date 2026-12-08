@@ -26,6 +26,16 @@ For a reader the strongest lever is the device (Figure~\ref{fig:x-sens}). The me
 \label{fig:x-sens}
 \end{figure}
 
+\paragraph{Does the catalog miss a stronger model?} Leaderboards list models by display name, and the atlas joins a score only when the name matches a cataloged repository. A large model that the join misses could be a stronger reference than the one we use, which would make the edge look better than it is. We kept every leaderboard row that did not match and recomputed each robust metric (Table~\ref{tab:x-recall}). Recall is complete on IFEval and BigCodeBench, whose leaderboards key models by repository, but only \AV{x.recall.lmarenatext.recall}\% on the text arena and \AV{x.recall.gpqadiamond.recall}\% on GPQA Diamond, where the unmatched rows are open-weight models listed under display names the join does not resolve, or released after the snapshot. Of the \AV{x.recall.unmatched.total} unmatched rows, \AV{x.recall.above.total} score above our reference. Treating each of them as the new reference (the pessimistic case) lowers the text-arena ratio to \AV{x.recall.lmarenatext.adj}\% and GPQA Diamond to \AV{x.recall.gpqadiamond.adj}\%; the median over the five metrics stays at \AV{x.recall.adj.median}\%. An unmatched row can also be a missed small model: one unmatched GPQA row names a 9B model that would raise that metric to \AV{x.recall.gpqadiamond.eadj}\%. This edge adjustment reads the size from the model name, a heuristic we did not check against the weights, so we report the pessimistic column as the bound.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Leaderboard rows the catalog misses rarely beat the reference, and the headline median does not move.} Matched and unmatched rows per robust metric, unmatched rows scoring above our reference, and the best-fitting ratio (\%) as reported, with those rows as reference (Adj.), and additionally counting unmatched rows whose name gives at most 9B parameters as edge models (Edge adj.).}
+\label{tab:x-recall}
+\gentab{tab_x_recall}
+\end{table}
+
 \FloatBarrier
 \section{Extended analyses: how the edge frontier moves}
 \label{app:x-time}

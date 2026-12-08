@@ -1608,6 +1608,69 @@ def freshness(atlas, nums, path, snap="2026-12-01"):
         nums.set("x.fresh.pub.gt24", 100 * float(np.mean([x > 24 for x in allp])), "{:.0f}")
     return by
 
+
+# --------------------------------------------------------------------------- E15 recall of leaderboard entries
+
+def name_size_b(name):
+    import re
+    m = re.findall(r"(\d+(?:\.\d+)?)\s*[Bb]\b", name.replace("x", " x "))
+    return max(float(x) for x in m) if m else None
+
+
+def recall_check(atlas, subs, root, nums, path):
+    """Leaderboard entries on the robust gap metrics that the name matcher could not join to a cataloged model
+    (docs/reports/unmatched_scored.tsv, written by the pipeline). Recall = matched / (matched + unmatched);
+    the headline is recomputed with any unmatched entry that beats the reference as the new reference (frontier
+    side, pessimistic) and, separately, with unmatched entries whose name gives <= 9B as edge candidates."""
+    import csv
+    from figures import per_metric_score
+    p = root / "docs" / "reports" / "unmatched_scored.tsv"
+    if not p.exists():
+        return None
+    un = defaultdict(list)
+    for r in csv.DictReader(open(p), delimiter="\t"):
+        try:
+            v = float(r["value"])
+        except (TypeError, ValueError):
+            continue
+        un[r["metric"]].append(dict(y=v, name=r["source_model"], lic=r.get("license_hint", ""), unit=r.get("unit")))
+    fr = gap_metrics(frontier_points(atlas, subs))
+    L = [r"\begin{tabular}{@{}lrrrlrrr@{}}", r"\toprule",
+         r"Metric & Matched & Unmatched & Recall & Unmatched above reference & Ratio & Adj. & Edge adj. \\", r"\midrule"]
+    base, adj, eadj = [], [], []
+    for f in fr:
+        m, hib = f["metric"], f["hib"]
+        key = (lambda x: x["y"]) if hib else (lambda x: -x["y"])
+        top = max(f["pts"], key=key)
+        edge = [x for x in f["pts"] if x["edge"] and x["fit"]]
+        be = max(edge, key=key)
+        u = un.get(m, [])
+        above = sorted([x for x in u if key(x) > key(top)], key=key, reverse=True)
+        ref2 = above[0]["y"] if above else top["y"]
+        small = [x for x in u if (name_size_b(x["name"]) or 1e9) <= 9 and key(x) > key(be)]
+        be2 = max([be["y"]] + [x["y"] for x in small], key=lambda v: v if hib else -v)
+        r0 = per_metric_score(be["y"], top["y"], f["kind"], hib)
+        r1 = per_metric_score(be["y"], ref2, f["kind"], hib)
+        r2 = per_metric_score(be2, ref2, f["kind"], hib)
+        base.append(r0); adj.append(r1); eadj.append(r2)
+        n0, n1 = len(f["pts"]), len(u)
+        rec = 100 * n0 / (n0 + n1)
+        k = "x.recall." + m.replace("_", "")
+        nums.set(k + ".matched", n0); nums.set(k + ".unmatched", n1); nums.set(k + ".recall", rec, "{:.0f}")
+        nums.set(k + ".above", len(above)); nums.set(k + ".adj", r1, "{:.0f}"); nums.set(k + ".eadj", r2, "{:.0f}")
+        nums.set(k + ".small", len(small))
+        ab = ", ".join(esc(x["name"]) for x in above[:3]) or "none"
+        L.append(f"{LABEL.get(m, esc(m))} & {n0} & {n1} & {rec:.0f}\\% & {ab} & {r0:.0f} & {r1:.0f} & {r2:.0f} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    nums.set("x.recall.base.median", float(np.median(base)), "{:.0f}")
+    nums.set("x.recall.adj.median", float(np.median(adj)), "{:.0f}")
+    nums.set("x.recall.eadj.median", float(np.median(eadj)), "{:.0f}")
+    nums.set("x.recall.unmatched.total", sum(len(un.get(f["metric"], [])) for f in fr))
+    nums.set("x.recall.above.total", sum(1 for f in fr for x in un.get(f["metric"], [])
+                                         if (x["y"] > max(p_["y"] for p_ in f["pts"]) if f["hib"] else x["y"] < min(p_["y"] for p_ in f["pts"]))))
+    return base, adj, eadj
+
 # --------------------------------------------------------------------------- entry point
 
 def plain_log(fig):
@@ -1689,6 +1752,7 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     save(fig, "fig_x_ecosystem")
 
     sensitivity(atlas, subs, nums, out / "tab_x_sens.tex")
+    recall_check(atlas, subs, root, nums, out / "tab_x_recall.tex")
     sc_ = sens_curves(atlas, subs, nums)
     fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.6), layout="constrained")
     draw_sens(axes, st, sc_)
