@@ -426,7 +426,7 @@ def model_params(r):
     return float(m.group(1)) * 1e9 if m else None
 
 
-CLS_SHORT = {"large": "large", "edge-wins": "edge", "by-design": "design", "no-edge": "none"}
+CLS_SHORT = {"large": "gap", "edge-wins": "edge", "by-design": "design", "no-edge": "none"}
 METRIC_SHORT = {"lmarena_text": "LMArena text", "ifeval": "IFEval", "gpqa_diamond": "GPQA Diamond",
                 "mmmu_val": "MMMU", "mathvista": "MathVista", "ocrbench": "OCRBench", "mteb_mean": "MTEB mean",
                 "rerank_ndcg10": "nDCG@10$^\\ast$", "librispeech_clean_wer": "LibriSpeech WER$^\\ast$",
@@ -490,8 +490,8 @@ def frontier_table(atlas, subs, rows, nums):
                 lo = min(x[0] for x in pts) if hib else max(x[0] for x in pts)
                 rn = 100.0 if top[0] == lo else max(0.0, 100 * (be[0] - lo) / (top[0] - lo))
                 harness_only = all(x[4] == "MEASURED" for x in pts)  # our harness runs edge models only
-                cls = ("large" if top[1] and top[1] > EDGE_MAX_PARAMS and ratio < 99.95 else "edge-wins") \
-                    if nbig and not harness_only else "by-design"
+                # 'large' (shown as 'gap'): the best model does not fit, whatever its size; 'edge-wins': it fits
+                cls = ("large" if ratio < 99.95 else "edge-wins") if nbig and not harness_only else "by-design"
             cls_n[cls] += 1
             out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls, ratio_lo))
     for c in ("large", "edge-wins", "by-design", "no-edge"):
@@ -518,6 +518,18 @@ def frontier_table(atlas, subs, rows, nums):
         nums.set("frontier.large.lo.min", min(lo))
         nums.set("frontier.large.lo.max", max(lo))
         nums.set("frontier.large.lo.nnone", sum(1 for o in lg if o[9] is None))
+        # robustness: well-populated metrics only (n >= 20 scored models, >= 5 of them above 9B)
+        rb = [o for o in lg if o[2] >= 20 and o[3] >= 5]
+        if rb:
+            nums.set("frontier.large.robust.n", len(rb))
+            nums.set("frontier.large.robust.ratio.median", statistics.median(o[6] for o in rb))
+            nums.set("frontier.large.robust.rn.median", statistics.median(o[7] for o in rb))
+            rbl = [o[9] for o in rb if o[9] is not None]
+            if rbl:
+                nums.set("frontier.large.robust.lo.median", statistics.median(rbl))
+        cm = [o for o in lg if o[9] is not None]   # metrics where both bounds exist
+        if cm:
+            nums.set("frontier.large.common.ratio.median", statistics.median(o[6] for o in cm))
     eg = [o for o in out if o[8] == "edge-wins"]
     nums.set("frontier.edgewins.lo.n100", sum(1 for o in eg if o[9] is not None and o[9] >= 99.95))
     nums.set("frontier.metrics.n", len(out))
@@ -546,6 +558,8 @@ def frontier_table(atlas, subs, rows, nums):
             l = f"{l.replace('reasoning', 'reas.')} ({AREA_LABEL[s['area']].lower()})"
         mname = esc(METRIC_SHORT.get(m["id"], m["name"].split(" (")[0]))
         nbs = "--" if cls == "by-design" else nb   # our harness runs only models that fit; no >9B model scored
+        if n < 20 and cls != "by-design":
+            mname += "$^\\dagger$"
         (body_design if cls == "by-design" else body).append(f"{esc(l)} & {mname} & {n} & {nbs} & {size(top[1])} & "
                     f"{size(be[1]) if be else '--'} & {'--' if rlo is None else f'{rlo:.0f}'} & "
                     f"{'--' if ratio is None else f'{ratio:.0f}'} & "
@@ -799,7 +813,13 @@ def gap_data(atlas, subs, nums):
         gaps.append((sid, mid, s, "same" if co[0]["model_id"] == ov[0]["model_id"] else "diff"))
     nums.set("gap.nmetrics", len(gaps))
     nums.set("gap.nsame", sum(1 for g in gaps if g[3] == "same"))
-    real = [g[2] for g in gaps if g[3] == "diff"]
+    nums.set("gap.nzero", sum(1 for g in gaps if g[3] != "none" and 100 - g[2] < 0.05))
+    nums.set("gap.npos", sum(1 for g in gaps if g[3] != "none" and 100 - g[2] >= 0.05))
+    nums.set("gap.nnone", sum(1 for g in gaps if g[3] == "none"))
+    nums.set("gap.nonenames", ", ".join(sorted({short_sub(g[0]) for g in gaps if g[3] == "none"})))
+    real = [g[2] for g in gaps if g[3] != "none" and 100 - g[2] >= 0.05]
+    # (median and max over metrics with a positive gap, as drawn in Figure 1E)
+    real = real or [100.0]
     if real:
         nums.set("gap.median", 100 - statistics.median(real), "{:.1f}")
         nums.set("gap.max", 100 - min(real), "{:.1f}")
@@ -1156,7 +1176,7 @@ def draw_edge(ax, st, rows):
         return empty_panel(ax, "Best edge model vs. frontier", "needs scores for models that fit 16 GB")
     cb = st.palette()
     # band: within 5% of the best open model ("no practical loss")
-    ax.axvspan(95, 100, color=st.GRAY_BG, alpha=0.9, zorder=0, linewidth=0)
+    ax.axvspan(95, 100, color=st.GRAY_LIGHT, alpha=1.0, zorder=0, linewidth=0)
     ax.text(1.02, 1.0, "smallest\nsize\nwithin 5%", transform=ax.transAxes, ha="left", va="bottom",
             fontsize=st.TICK - 2.5, color=st.GREY)
     A = 0.75   # transparency so markers that sit together near 100% stay visible
@@ -1580,14 +1600,10 @@ def draw_gap_by_area(ax, st, gaps, area_of):
     n0 = len(gaps) - len(pos) - len(nonec)
     ax.set_yticks(range(len(pos)), labs)
     ax.set_ylim(len(pos) - 0.5 + 1.6, -0.6)
-    note = f"No gap in the other\n{n0} of {len(gaps)} metrics"
-    if nonec:
-        note += "\nNo commercial model:\n" + ", ".join(sorted({short_sub(g[0]) for g in nonec}))
-    ax.text(0.04, 0.02, note,
-            transform=ax.transAxes, ha="left", va="bottom", fontsize=st.TICK - 2, color=st.GREY)
+
     hi = max([100 - g[2] for g in pos] + [5])
     ax.set_xlim(0, hi * 1.9)
-    ax.set_ylim(len(pos) - 0.5 + (3.4 if nonec else 2.0), -0.6)
+    ax.set_ylim(len(pos) - 0.5, -0.6)
     ax.set_xlabel("Points lost, commercial only")
 
 
@@ -1860,6 +1876,10 @@ def sensitivity(atlas, subs, nums, out, prev=None):
         rest = [r[3] for r in rows if not math.isnan(r[3]) and r[0] != "speech.tts"]
         if rest:
             nums.set("sens.nottts.taumin", min(rest), "{:.2f}")
+            w2 = min((r for r in rows if not math.isnan(r[3]) and r[0] != "speech.tts"), key=lambda r: r[3])
+            nums.set("sens.nottts.tauminsub", w2[0].replace("_", r"\_"))
+            nums.set("sens.nottts.tauminalt", str(w2[1]).replace("_", r"\_"))
+            nums.set("sens.nottts.tauminn", w2[2])
 
     def esc(x):
         return str(x).replace("_", r"\_")
