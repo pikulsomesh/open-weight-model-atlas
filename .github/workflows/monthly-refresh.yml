@@ -212,6 +212,7 @@ jobs:
           make validate
           python tools/build_site_meta.py
           python tools/annotate_demo_models.py
+          python tools/build_kits.py
       - name: Changelog
         run: |
           python tools/refresh_changelog.py --date "${{ steps.add.outputs.date }}" \

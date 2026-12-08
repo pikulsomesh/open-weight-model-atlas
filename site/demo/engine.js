@@ -225,11 +225,11 @@ export class KitEngine {
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
   }
-  async chat({ sessionId, messages, attachments = [], route = null, onToken }) {
-    const body = { model: route ? `route:${route}` : "auto", messages, stream: !!onToken, atlas: { session_id: sessionId, attachments } };
+  async chat({ sessionId, messages, attachments = [], model = "auto", onToken, onEvent }) {
+    const body = { model, messages, stream: !!(onToken || onEvent), atlas: { session_id: sessionId, attachments } };
     const r = await fetch(`${this.base}/v1/chat/completions`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     if (!r.ok) throw new Error(`local kit: HTTP ${r.status} ${await r.text()}`);
-    if (!onToken) return r.json();
+    if (!body.stream) return r.json();
     // Server-sent events: data: {choices:[{delta:{content}}], atlas?}
     const reader = r.body.getReader(); const dec = new TextDecoder();
     let buf = ""; let text = ""; let atlas = null;
@@ -242,8 +242,8 @@ export class KitEngine {
         if (!line || line === "[DONE]") continue;
         try {
           const j = JSON.parse(line);
-          const d = j.choices?.[0]?.delta?.content; if (d) { text += d; onToken(d); }
-          if (j.atlas) atlas = j.atlas;
+          const d = j.choices?.[0]?.delta?.content; if (d) { text += d; onToken?.(d); }
+          if (j.atlas?.event) onEvent?.(j.atlas.event); else if (j.atlas) atlas = j.atlas;
         } catch { /* keep-alive or partial */ }
       }
     }

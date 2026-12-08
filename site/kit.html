@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What your device can run · Open-Weight Model Atlas</title>
+  <meta name="description" content="For each device, the best open-weight model for every task that fits it, and how close that gets to the best open model.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="kit.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="kit.html" aria-current="page">What your device can run</a> <a href="measured.html">Measured results</a> <a href="demo/">Try it live</a> <a href="about.html">About and license guide</a></nav>
+  </header>
+  <main class="prose wide">
+    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
+    <h1>What can your device run?</h1>
+    <p class="lede">
+      Pick a device. For every task in the atlas, this page shows the best open-weight model that fits it
+      and how its score compares with the best open model of any size. Together they make a kit of focused
+      small models: keep one router in memory and load each specialist only when you need it.
+    </p>
+    <form class="kit-controls" id="controls">
+      <label>Device <select id="tier"></select></label>
+      <label>License
+        <select id="lic">
+          <option value="commercial">Commercial use allowed (license tier A or B)</option>
+          <option value="any">Any license, including non-commercial</option>
+        </select>
+      </label>
+    </form>
+    <p class="muted small" id="tier-note"></p>
+    <section class="tiles" id="tiles" aria-label="Summary"></section>
+    <section id="kit-tables"></section>
+    <section class="panel-ish" id="missing"></section>
+    <h2>Run this kit on your own machine</h2>
+    <p>The local kit builds the same list from the atlas and loads models on demand within your memory:</p>
+    <pre class="cmd" id="cmd"></pre>
+    <p class="small"><button type="button" id="download">Download this kit as JSON</button>
+      <span class="muted">The selection rule: atlas says the model fits this device, at 4 bits or more, ordered by its normalized score. Scores are copied from the atlas with their evidence level. Up to three per task, best first; the next one is the fallback when memory is short.</span></p>
+  </main>
+  <footer id="footer">
+    License information is guidance, not legal advice.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="kit.js"></script>
+</body>
+</html>

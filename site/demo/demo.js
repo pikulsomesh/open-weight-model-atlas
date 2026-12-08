@@ -62,6 +62,7 @@ async function renderDevice() {
 // ---------- engine side panels ----------
 const label = (m) => m.label + (m.custom ? " (added by you)" : "");
 function renderEngine() {
+  if (state.backend === "kit" && state.kitStatus) return renderKitEngine();
   const res = [...engine.res.values()].sort((a, b) => (b.pinned - a.pinned) || (b.lastUsed - a.lastUsed));
   const loadingIds = [...engine.loading.keys()];
   $("resident").innerHTML = res.map((r) => `<li class="${r.pinned ? "pinned" : ""}">
@@ -80,6 +81,19 @@ function renderEngine() {
   $("swaplog").innerHTML = engine.log.slice().reverse().slice(0, 14).map((e) => `<li><span class="act act-${e.action.split(" ")[0]}">${esc(e.action)}</span> ${esc(e.model)}${e.ms ? ` <span class="muted">${fmtMs(e.ms)}</span>` : ""}${e.detail ? `<br><span class="muted">${esc(e.detail)}</span>` : ""}</li>`).join("") || '<li class="muted">No swaps yet.</li>';
   renderSession();
   renderCatalog();
+}
+
+// Kit mode: the side panel shows the kit's memory, polled from /atlas/status.
+function renderKitEngine() {
+  const k = state.kitStatus;
+  $("resident").innerHTML = (k.resident || []).map((r) => `<li class="${r.pinned ? "pinned" : ""}"><span class="grp">on your machine</span>
+      <strong>${esc(r.name || r.key)}</strong><span class="small muted">${r.mem_gb != null ? r.mem_gb.toFixed(1) + " GB" : ""}${r.last_used_s_ago != null ? ` · used ${Math.round(r.last_used_s_ago)} s ago` : ""}</span></li>`).join("") || '<li class="muted">Only the router is loaded.</li>';
+  const used = k.used_gb || 0, budget = k.usable_gb || k.budget_gb || 1;
+  $("budget-bar").style.width = Math.min(100, (100 * used) / budget) + "%";
+  $("budget-text").innerHTML = `${used.toFixed(1)} GB of ${budget.toFixed(1)} GB usable on the kit ${ev("measured")} <span class="muted">(policy ${esc(k.policy || "?")}, prefetch ${esc(k.prefetch || "?")})</span>`;
+  $("ondisk").innerHTML = '<li class="muted">Managed by the kit (~/.cache/atlas-local/models).</li>';
+  $("swaplog").innerHTML = '<li class="muted">Each answer lists its loads and unloads.</li>';
+  renderSession();
 }
 
 function renderSession() {
@@ -433,6 +447,7 @@ async function checkKit() {
   kit = new KitEngine($("kit-url").value);
   try {
     const s = await kit.status();
+    state.kitStatus = s;
     const resident = (s.resident || []).map((r) => r.model || r.key || r).join(", ");
     $("kit-status").innerHTML = `${ev("measured")} Connected. Budget ${s.budget_gb ?? "?"} GB, in memory: ${esc(resident || "router only")}.`;
     return true;
@@ -442,30 +457,51 @@ async function checkKit() {
   }
 }
 
+// Sub-area id (engine) -> route label (this page).
+function kitRouteName(sub) {
+  const r = Object.entries(state.subToRoute).find(([, v]) => v === sub)?.[0];
+  return state.routesInfo[r] || sub;
+}
+
 async function sendKit(text, attach) {
   const attachments = [];
   if (attach) attachments.push({ kind: attach.kind, name: attach.name, data_url: await new Promise((r) => { const f = new FileReader(); f.onload = () => r(f.result); f.readAsDataURL(attach.blob); }) });
+  // The kit keeps its own session memory (same schema); the page mirrors it for display.
   session.addUser(text, attach ? [attach] : []);
-  const packet = session.buildPacket({ route: "chat", instruction: text || "(see attachment)", ctxTokens: 8192, reserveOut: 1024, k: +$("k-turns").value });
-  const card = stepCard({ route: "auto" }, 0, 1);
-  card.q(".model").textContent = "· local kit";
-  showPacket(card, packet);
-  let buf = "";
+  const live = addEl('<div class="who">Local kit</div><p class="swap small">Planning…</p>', "msg bot");
   const t0 = performance.now();
-  const r = await kit.chat({ sessionId: session.id, messages: packet.messages, attachments, onToken: (t) => { buf += t; showText(card, buf); } });
-  const content = r.choices?.[0]?.message?.content ?? buf;
-  showText(card, content, true);
+  const r = await kit.chat({
+    sessionId: session.id, messages: [{ role: "user", content: text || "(see attachment)" }], attachments,
+    onEvent: (e) => {
+      const p = live.querySelector(".swap");
+      if (e.event === "plan") p.textContent = "Plan: " + e.plan.map((s) => kitRouteName(s.route)).join(" → ");
+      else if (e.event === "step_start") p.textContent += ` · ${kitRouteName(e.route)}: loading ${e.model || "a model"}…`;
+      else if (e.event === "step_done") p.textContent += e.error ? " failed" : " done";
+    },
+  });
+  live.remove();
   const a = r.atlas || {};
-  if (a.plan?.length) card.q(".swap").innerHTML = `Plan on the kit: ${a.plan.map((s) => esc(`${s.route} → ${s.model || "?"}`)).join(" · ")}`;
-  card.q(".who .route").textContent = state.routesInfo[a.route] || a.route || "Local kit";
-  card.q(".model").textContent = a.model ? `· ${a.model}` : "· local kit";
-  for (const art of a.artifacts || []) {
-    const url = kit.artifactUrl(a.session_id || session.id, art.id);
-    card.q(".out").insertAdjacentHTML("beforeend", art.kind === "image" ? `<img class="gen" src="${esc(url)}" alt="${esc(art.surrogate_text || "image")}">` : art.kind === "audio" ? `<audio controls src="${esc(url)}"></audio>` : art.kind === "video" ? `<video controls src="${esc(url)}"></video>` : "");
-  }
+  const steps = a.steps?.length ? a.steps : [{ route: a.route, model: a.model, text: r.choices?.[0]?.message?.content || "" }];
+  if (steps.length > 1) addEl(`<div class="who">Plan (local kit)</div><ol class="plan">${steps.map((s) => `<li><span class="route">${esc(kitRouteName(s.route))}</span> <span class="muted small">${esc(s.model || "no model")}${s.error ? " · failed" : ""}</span></li>`).join("")}</ol>`, "msg plan-card");
+  steps.forEach((s, i) => {
+    const card = stepCard({ route: "auto" }, i, steps.length);
+    card.q(".who .route").textContent = kitRouteName(s.route);
+    card.q(".why").hidden = true;
+    card.q(".model").textContent = s.model ? `· ${s.model}` : "";
+    card.q(".swap").innerHTML = s.model ? `${ev("measured")} on your machine: ${s.hits?.[0] ? "already in memory" : `loaded in ${fmtMs(1000 * (s.load_s || 0))}`}${s.evicted?.length ? `; unloaded ${esc(s.evicted.join(", "))}` : ""}${s.prefetched?.length ? `; prefetched ${esc(s.prefetched.join(", "))}` : ""}` : "";
+    if (s.error) card.q(".out").innerHTML = `<p class="error">${esc(s.error)}</p>`;
+    else showText(card, s.text || "", true);
+    const art = s.artifact;
+    if (art) {
+      const url = kit.artifactUrl(a.session_id || session.id, art.id);
+      card.q(".out").insertAdjacentHTML("beforeend", art.kind === "image" ? `<img class="gen" src="${esc(url)}" alt="${esc(art.surrogate_text || "image")}">` : art.kind === "audio" ? `<audio controls src="${esc(url)}"></audio>` : art.kind === "video" ? `<video controls src="${esc(url)}"></video>` : "");
+    }
+    card.q(".stats").innerHTML = `${ev("measured")} ${[s.run_s != null && `run ${fmtMs(1000 * s.run_s)}`, s.ttft_s != null && `first token ${fmtMs(1000 * s.ttft_s)}`].filter(Boolean).join(" · ")}`;
+    if (s.packet_tokens) { const d = card.q(".saw"); d.hidden = false; d.querySelector("summary").textContent = "What the model saw (tokens per part)"; d.querySelector(".saw-body").innerHTML = `<table class="packet">${Object.entries(s.packet_tokens).map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v}</td></tr>`).join("")}</table>`; }
+    session.addAssistant({ step: s.step || `p${i + 1}`, route: s.route, model: s.model || "local-kit", text: s.text || "", artifacts: art ? [{ ...art, ref: "kit" }] : [] });
+  });
   const t = a.timings || {};
-  card.q(".stats").innerHTML = `${ev("measured")} on your machine: ${[t.swap_ms != null && `swap ${fmtMs(t.swap_ms)}`, t.ttft_ms != null && `first token ${fmtMs(t.ttft_ms)}`, `total ${fmtMs(t.total_ms ?? performance.now() - t0)}`, a.peak_rss_gb && `peak memory ${a.peak_rss_gb} GB`].filter(Boolean).join(" · ")}${a.evicted?.length ? ` · unloaded ${esc(a.evicted.join(", "))}` : ""}`;
-  session.addAssistant({ step: "p1", route: a.route || "chat", model: a.model || "local-kit", text: content, artifacts: (a.artifacts || []).map((x) => ({ ...x, ref: "kit" })), packet });
+  addEl(`<p class="small muted">${ev("measured")} Local kit turn: ${[t.route_ms != null && `plan ${fmtMs(t.route_ms)}`, t.swap_ms != null && `swaps ${fmtMs(t.swap_ms)}`, `total ${fmtMs(t.total_ms ?? performance.now() - t0)}`, a.peak_rss_gb && `peak memory ${a.peak_rss_gb} GB`].filter(Boolean).join(" · ")}. In memory now: ${esc((a.resident || []).map((x) => x.model || x.key || x).join(", ") || "router only")}.</p>`, "msg note");
 }
 
 // ---------- attachments ----------
@@ -510,7 +546,7 @@ function addCustom(e) {
 // ---------- init ----------
 async function init() {
   const data = await (await fetch("../data/demo_models.json")).json();
-  state.catalog = [...data.models, ...customModels()]; state.runtime = data.runtime; state.routesInfo = data.routes; state.groups = data.groups || {}; state.kitOnly = data.kit_only || {};
+  state.catalog = [...data.models, ...customModels()]; state.runtime = data.runtime; state.routesInfo = data.routes; state.groups = data.groups || {}; state.kitOnly = data.kit_only || {}; state.subToRoute = data.route_sub_area || {};
   state.routerModel = state.catalog.find((m) => m.role === "router");
   const budget = await detectDevice();
   engine = new BrowserEngine({ cdn: data.runtime.cdn, onEvent: () => renderEngine(), onProgress: engineProgress });
@@ -529,7 +565,9 @@ async function init() {
 
   // Sizes first for the router so it can load right away; the rest in parallel.
   await engine.fetchSize(state.routerModel, estimateMb);
-  const routerP = loadRouter();
+  // Served by the local kit (or #backend=kit): the router runs in the kit, not in this tab.
+  const kitMode = new URLSearchParams(location.hash.slice(1)).get("backend") === "kit";
+  const routerP = kitMode ? Promise.resolve($("router-status").textContent = "The router runs in the local kit on this computer.") : loadRouter();
   await Promise.all(state.catalog.filter((m) => m !== state.routerModel).map((m) => engine.fetchSize(m, estimateMb)));
   renderChoices(); renderEngine();
 
@@ -569,6 +607,8 @@ async function init() {
     state.backend = e.target.value;
     if (state.backend === "kit" && !(await checkKit())) { state.backend = "browser"; document.querySelector('input[name="backend"][value="browser"]').checked = true; }
     $("backend-label").textContent = state.backend === "kit" ? `Running on the local kit (${kit.base})` : "Running in this browser";
+    if (state.backend !== "kit") state.kitStatus = null;
+    renderEngine();
   }));
   // Kit instructions: the repository link comes from config.js only (anonymous builds hide it).
   if (CFG.repoUrl) {
@@ -586,6 +626,7 @@ async function init() {
   const pre = want && state.catalog.find((m) => m.atlas_model_id === want || m.id === want);
   if (pre) { $("route-mode").value = pre.id; $("prompt").value = EXAMPLES[pre.route]?.[0] || ""; }
   setInterval(renderDevice, 5000);
+  setInterval(async () => { if (state.backend === "kit" && kit) { try { state.kitStatus = await kit.status(); renderEngine(); } catch { /* kit stopped */ } } }, 3000);
   await routerP;
 }
 
