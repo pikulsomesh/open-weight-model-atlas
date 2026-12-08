@@ -1,0 +1,2145 @@
+{
+ "dataset": "zixianma/mms",
+ "split": "test_human_verified_filtered",
+ "half": "all",
+ "n": 101,
+ "planners": {
+  "rules": {
+   "tool_f1": 0.588495992456388,
+   "tool_f1_ci95": [
+    0.5314474304573314,
+    0.645921735030646
+   ],
+   "exact_set": 0.13861386138613863,
+   "exact_seq": 0.13861386138613863,
+   "exact_seq_ci95": [
+    0.08439911478812395,
+    0.21931238904241657
+   ],
+   "median_ms": 0.22024499999417912,
+   "fallbacks": 0,
+   "by_len": {
+    "1": 0.4375,
+    "2": 0.3,
+    "3": 0.015384615384615385
+   },
+   "wall_s": 0.045584678649902344,
+   "examples_wrong": [
+    {
+     "id": 31,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.18673600000340684,
+     "fallback": false,
+     "request": "\"I'm writing a novel and am trying to paint a detailed picture of the scene for my audience. Can you provide an image of a room with a table, chair, a TV monitor and a stand? This will help me deliver a better immersive experience for my readers.\""
+    },
+    {
+     "id": 32,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.15509900001120513,
+     "fallback": false,
+     "request": "\"I'm working on a project about aviation and I need a unique depiction. Could you generate an illustration based on the description 'A silver jet is flying high in the sky above the clouds' and send it to me?\""
+    },
+    {
+     "id": 34,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.1462759999952823,
+     "fallback": false,
+     "request": "I'm trying to visualize a scene for my upcoming book. Could you show me what 'A girl in a brown jacket staring at a whole pizza' would look like? "
+    },
+    {
+     "id": 47,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.06546699999887551,
+     "fallback": false,
+     "request": "\"For the photo titled 2349496.jpg, generate a descriptive text summary.\""
+    },
+    {
+     "id": 50,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.14048800001376094,
+     "fallback": false,
+     "request": "\"Could you identify and extract the graffiti text from the image 'COCO_train2014_000000028742.jpg'? I would appreciate it if you could directly translate the words written there.\""
+    },
+    {
+     "id": 56,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.12673700000220833,
+     "fallback": false,
+     "request": "\"I have an image COCO_train2014_000000256855.jpg. The image seems to have some text on it. Could you help me find out what the text says?\" "
+    },
+    {
+     "id": 59,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.0755919999875232,
+     "fallback": false,
+     "request": "\"I'd like to know the description of the text in the COCO_train2014_000000134502.jpg?\""
+    },
+    {
+     "id": 106,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.0828219999959856,
+     "fallback": false,
+     "request": "\"I have this audio file named '237-134500-0000.flac'. Can you provide a transcription for this audio?\""
+    },
+    {
+     "id": 113,
+     "pred": [
+      "speech.tts"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.20044600000801438,
+     "fallback": false,
+     "request": "\"I'm writing a detailed descriptive narrative for a storytelling project. I'm using various images for inspiration and I've come upon picture 2346651.jpg featuring a person standing in a forest with his cell phone. Could you identify what this individual is wearing for me?\""
+    },
+    {
+     "id": 212,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.16168799999149996,
+     "fallback": false,
+     "request": "\"I've been curious about this for a while - \"What Really Happens When You Flush on an Airplane?\" Could you research that and give me a thorough explanation but summarize it down so it's easily digestible?\""
+    },
+    {
+     "id": 273,
+     "pred": [
+      "text.chat",
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.5452740000038148,
+     "fallback": false,
+     "request": "\"I'm curious to know about the inaugural Doctor Who audio release. Here's a text that might help: 'The earliest Doctor Who-related audio release was a 21-minute narrated abridgement of the First Doctor television story The Chase released in 1966. Ten years later, the first original Doctor Who audio was released on LP record; Doctor Who and the Pescatons featuring the Fourth Doctor. The first commercially available audiobook was an abridged reading of the Fourth Doctor story State of Decay in 1981. In 1988, during a hiatus in the television show, Slipback, the first radio drama, was transmitted.' Can you deduce what story the first audio release was based on from this text? And after you've done that, could you help me visualize the story with a generated image?\""
+    },
+    {
+     "id": 307,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.2617960000037556,
+     "fallback": false,
+     "request": "I'm creating a presentation slide on gender equality at workplaces. I require an image depicting a \"Women worker looking at rear view mirror smiling\". Once the image is ready, I need an accurate and succinct description of the image that would make the presentation more informative and easily understandable to the audience."
+    },
+    {
+     "id": 380,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "speech.asr"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.18114699999216555,
+     "fallback": false,
+     "request": "\"Hey, I need to create an invitation card for my friend. It should feature an image of a woman playing with a video game controller. Once you've got that, could you please transcribe the text from the generated image to help me build the message for the invitation?\""
+    },
+    {
+     "id": 388,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.18511300000056963,
+     "fallback": false,
+     "request": "\"I need to know what the sign on a bus would say if there was a group of people standing outside of it. Could you generate such a scenario for me and tell me what the resulting text on the bus reads?\""
+    },
+    {
+     "id": 650,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.12441399999829628,
+     "fallback": false,
+     "request": "I have an audio file titled '237-134500-0000.flac'. Could you transcribe the audio and then generate a story that could naturally follow this conversation? "
+    },
+    {
+     "id": 651,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.12094900000647613,
+     "fallback": false,
+     "request": "Utilizing the contents of the '237-134500-0000.flac', can you help me generate a text that forms a likely continuation of Frank's conversation?"
+    },
+    {
+     "id": 680,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.18603499999869655,
+     "fallback": false,
+     "request": "\"I have an audio file named '1284-1180-0003.flac' that mentions a person wanting to explore the land of Oz. Can you tell me, who wanted to explore the land of Oz based on the content in the audio file?\""
+    },
+    {
+     "id": 681,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.12071799999091581,
+     "fallback": false,
+     "request": "\"Using the information from the audio file '1284-1180-0003.flac', can you answer this: what place did the person from the audio wish to explore?\""
+    },
+    {
+     "id": 682,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.14639600000521114,
+     "fallback": false,
+     "request": "\"I just listened to an audio '8455-210777-0002.flac' which mentions a situation at a residence. Could you help me understand who found the salon filled with a brilliant company?\""
+    },
+    {
+     "id": 683,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.13511899999230081,
+     "fallback": false,
+     "request": "\"I have an audio file '8455-210777-0002.flac' and it seems to describe an event. Can you tell me where did this event take place based on the content?\""
+    },
+    {
+     "id": 686,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.2047619999956396,
+     "fallback": false,
+     "request": "I have this audio file, '2300-131720-0000.flac' with content mentioning something about a 'Paris plant' and a 'Crystal Palace.' Could you help me understand what is the relationship between the Paris plant and the Crystal Palace based on the content of the audio file?"
+    },
+    {
+     "id": 687,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.22653400000649526,
+     "fallback": false,
+     "request": "I recently recorded an audio file, '2300-131720-0000.flac.' It contains some information about a Paris plant and a place called the Crystal Palace. Can you tell me if the content of the audio file suggests that the Paris plant and the Crystal Palace are the same or different things?"
+    },
+    {
+     "id": 694,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.1968499999946971,
+     "fallback": false,
+     "request": "\"I have an audio file named '1284-1180-0003.flac' in which an author is describing his dream of exploring the beautiful land of oz. Could you help me visualize that dream and provide me with an image that represents this exploration?\""
+    },
+    {
+     "id": 1061,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.4375259999989112,
+     "fallback": false,
+     "request": "In my role as a film studies lecturer, I'm looking for a creative composition about the expected first look of Thor's Frost Giants. It would also be great if it's followed by a concise synopsis for my brief lecture notes. Additionally, I'd appreciate a generated image to visually convey this to my students."
+    },
+    {
+     "id": 1062,
+     "pred": [
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.2260239999998248,
+     "fallback": false,
+     "request": "Imagine you're organizing a \"Dirty Harry\" themed marketing campaign and you need some creative content based on one of the most iconic lines from the film, \"You've got to ask yourself one question: Do I feel lucky?\" Can you generate a narrative further expanding on this quote, condense it into a catchy, brief summary, and create a visual that adequately captures the essence of this concept for a social media post?"
+    },
+    {
+     "id": 1075,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.3606120000085866,
+     "fallback": false,
+     "request": "I'd like to better visualize the steps for baking something under the conditions of 'Bake 375 for 10 minutes then turn down to 350 degrees for 45 minutes.' Can you generate a step-by-step guide or tips for doing this to ensure it's done correctly? Based on that guide, can you answer this question: What is the total baking time? Finally, could you also provide a visual representation of the procedure based on the generated guide?"
+    },
+    {
+     "id": 1076,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.2846699999992097,
+     "fallback": false,
+     "request": "I need help understanding a procedure of 'Bake 375 for 10 minutes then turn down to 350 degrees for 45 minutes.' Can you create a detailed explanation to make it more understandable? After getting that generated text, can you tell me what temperature do I need to initially set the oven? It would also be great to see a generated image of this baking process, based on the detailed explanation."
+    },
+    {
+     "id": 1103,
+     "pred": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.3908170000102018,
+     "fallback": false,
+     "request": "Let's say you're preparing a presentation on the impacts of policies implemented by the Bank of Canada. You could ask: \"Can you generate a hypothetical scenario of what might occur following a substantial monetary policy shift, such as a hike in July from the Bank of Canada? Once that text is ready, could an accompanying image be created to visually bring out the ramifications of this event? After that, I will need a synthesized summary of what the image represents.\""
+    },
+    {
+     "id": 1104,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.34074200000588917,
+     "fallback": false,
+     "request": "Imagine you are a journalist writing an article on the Canadian economy. You might inquire: \"Could you foresee the possible consequences and the reaction of the public and market if there happens to be a sudden hike in July from the Bank of Canada? Can this prediction be visualized into a representational image? Moreover, I would need a caption that succinctly portrays the sentiment of the image to engage my audience.\""
+    },
+    {
+     "id": 1105,
+     "pred": [
+      "speech.tts",
+      "vision.understand"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.26148599999942235,
+     "fallback": false,
+     "request": "You write a narrative of a news report following the statement, \"Britain has a new tallest mountain.\" In your narrative, vividly describe how this new peak surpasses the height of Ben Nevis, the current tallest mountain in the British Isles. Afterwards, create a visual representation or an image based on your description. Finally, describe the image you've created for an audience who's unable to view it, ensuring they can capture the majesty of this new peak from your words alone."
+    },
+    {
+     "id": 1187,
+     "pred": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.35827800000731713,
+     "fallback": false,
+     "request": "\"I need to understand which venue in Louisiana was among the three considered for Super Bowl 50, based on the information that 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium' Then I need to elaborate on why this venue was seen as a suitable choice, and afterwards provide me with a concise summary of all the information.\""
+    },
+    {
+     "id": 1188,
+     "pred": [
+      "text.chat",
+      "speech.tts",
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.3333333333333333,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.2934230000022353,
+     "fallback": false,
+     "request": "\"Given our knowledge that 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium', I need to know the venue from Louisiana that was shortlisted for Super Bowl 50. Using that information, I need to create a related narrative concerning the venue selection process. Once everything is done, can you condense that narrative into a brief overview?\""
+    },
+    {
+     "id": 1212,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.5955789999916306,
+     "fallback": false,
+     "request": "\"I have a piece of text about chloroplasts and plastids here: 'These chloroplasts, which can be traced back directly to a cyanobacterial ancestor, are known as primary plastids (\"plastid\" in this context means almost the same thing as chloroplast). All primary chloroplasts belong to one of three chloroplast lineages\u2014the glaucophyte chloroplast lineage, the rhodophyte, or red algal chloroplast lineage, or the chloroplastidan, or green chloroplast lineage. The second two are the largest, and the green chloroplast lineage is the one that contains the land plants.' Based on this, can you tell me what 'plastid' means, expand on what that could look like in green plants as part of a short story, and then turn it into an illustrative image?\""
+    },
+    {
+     "id": 1309,
+     "pred": [
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.5591649999985293,
+     "fallback": false,
+     "request": "\"I have been going back through the history of Doctor Who and found that the earliest Doctor Who-related audio release was a 21-minute narrated abridgement of the First Doctor television story The Chase released in 1966. Ten years later, the first original Doctor Who audio was released on LP record; Doctor Who and the Pescatons featuring the Fourth Doctor. The first commercially available audiobook was an abridged reading of the Fourth Doctor story State of Decay in 1981. In 1988, during a hiatus in the television show, Slipback, the first radio drama, was transmitted. I'm unsure though, which story was the first Doctor Who audio release based on? Could you figure that out for me and then generate a visual depiction of a scene from that story? Also, could you read any words that appear in that scene?\""
+    },
+    {
+     "id": 1313,
+     "pred": [
+      "text.chat",
+      "vision.ocr_document"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.5924340000120765,
+     "fallback": false,
+     "request": "\"In an article, I found this - 'These chloroplasts, which can be traced back directly to a cyanobacterial ancestor, are known as primary plastids (\"plastid\" in this context means almost the same thing as chloroplast). All primary chloroplasts belong to one of three chloroplast lineages\u2014the glaucophyte chloroplast lineage, the rhodophyte, or red algal chloroplast lineage, or the chloroplastidan, or green chloroplast lineage. The second two are the largest, and the green chloroplast lineage is the one that contains the land plants.' It uses the term 'plastid', can you help understand what it is? Thereafter, can you depict this information in the form of a picture? Also, I would like you to find any text within the picture and give the words to me.\""
+    },
+    {
+     "id": 1426,
+     "pred": [
+      "text.chat",
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.3222559999898067,
+     "fallback": false,
+     "request": "As a language teacher, I'm creating a learning material for my students. I'd need a visual depiction of the phrase 'herd of sheep standing on roadway in rural area' to aid their understanding. Could you also provide a written description of this image for reading comprehension practice? Following this, could you generate a paragraph that naturally continues from the given scenario, suitable for a comprehension exercise?"
+    },
+    {
+     "id": 1427,
+     "pred": [
+      "text.chat",
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.23261300000854135,
+     "fallback": false,
+     "request": "\"I've always wondered what my pet is up to when I'm not home. Could you show me how a scene with a dog laying on a bed near a laptop might look like and describe it in detail? After that, could you generate a hypothetical scenario or story as a follow-up to that scene?\""
+    },
+    {
+     "id": 1430,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.24926700000094115,
+     "fallback": false,
+     "request": "I'm planning to post a blog about traffic rules and road safety. I need a picture illustrating 'cars and a bus stopped for a train at a crossing' Can you create an image for this scenario, and then give me a description of the image? I'd also appreciate if you could help me craft a following paragraph for added context."
+    },
+    {
+     "id": 1431,
+     "pred": [
+      "text.chat",
+      "speech.tts"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.21476700000278015,
+     "fallback": false,
+     "request": "I have a children's book production request. We need to visualize a scene where a child is eating from a very large bowl. Once completed, can we produce a narrative description of that scene? Next, I'd like to develop a short story about what happens next in the scene."
+    },
+    {
+     "id": 1433,
+     "pred": [
+      "text.chat",
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.summarization"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.3277429999997139,
+     "fallback": false,
+     "request": "I am working on a children's story about two young friends who bravely decide to venture into a restaurant by themselves for a meal. I wrote a text description- 'Two small children sit and dine at a table, inside a restaurant'. Can you help me understand how a scene like this might look and then describe the image visually? Also, could you please provide a short, concise description of that scene?"
+    }
+   ]
+  },
+  "embed": {
+   "tool_f1": 0.5822489391796318,
+   "tool_f1_ci95": [
+    0.5345906019173345,
+    0.6288936036460788
+   ],
+   "exact_set": 0.07920792079207921,
+   "exact_seq": 0.07920792079207921,
+   "exact_seq_ci95": [
+    0.04068048623667316,
+    0.14857263466190143
+   ],
+   "median_ms": 17.30615700000726,
+   "fallbacks": 0,
+   "by_len": {
+    "1": 0.0625,
+    "2": 0.2,
+    "3": 0.046153846153846156
+   },
+   "wall_s": 1.9424164295196533,
+   "examples_wrong": [
+    {
+     "id": 24,
+     "pred": [
+      "speech.tts",
+      "text.chat",
+      "video.i2v"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 32.05440000000692,
+     "fallback": false,
+     "request": "\"I was reading up on the history of the Canary Islands and learned that Bethencourt claimed the title of King of the Canary Islands, subject to Henry III of Castile. In 1418, his relative Maciot de Bethencourt sold the rights to the islands to an individual named Enrique P\u00e9rez de Guzm\u00e1n, who was the 2nd Count de Niebla. Could you verify who exactly became the King of the Canary Islands?\""
+    },
+    {
+     "id": 26,
+     "pred": [
+      "speech.tts",
+      "text.coding",
+      "speech.tts",
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 35.16882399999588,
+     "fallback": false,
+     "request": "\"I recently read that on 7 January 1900, Tesla left Colorado Springs. His lab was torn down in 1904, and its contents were sold two years later to satisfy a debt. Can you confirm when exactly Tesla left Colorado Springs based on these details?\""
+    },
+    {
+     "id": 28,
+     "pred": [
+      "text.coding",
+      "imagegen.t2i",
+      "text.chat",
+      "text.coding"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 57.052232000003755,
+     "fallback": false,
+     "request": "\"I am currently studying plant biology and came across a passage that mentions different types of chloroplasts and something called a 'plastid.' The passage reads: 'These chloroplasts, which can be traced back directly to a cyanobacterial ancestor, are known as primary plastids (\"plastid\" in this context means almost the same thing as chloroplast). All primary chloroplasts belong to one of three chloroplast lineages\u2014the glaucophyte chloroplast lineage, the rhodophyte, or red algal chloroplast lineage, or the chloroplastidan, or green chloroplast lineage. The second two are the largest, and the green chloroplast lineage is the one that contains the land plants.' Can you help out and tell me 'What does 'plastid' mean?' based on this passage?\""
+    },
+    {
+     "id": 31,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.615652999997337,
+     "fallback": false,
+     "request": "\"I'm writing a novel and am trying to paint a detailed picture of the scene for my audience. Can you provide an image of a room with a table, chair, a TV monitor and a stand? This will help me deliver a better immersive experience for my readers.\""
+    },
+    {
+     "id": 32,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.349690999997051,
+     "fallback": false,
+     "request": "\"I'm working on a project about aviation and I need a unique depiction. Could you generate an illustration based on the description 'A silver jet is flying high in the sky above the clouds' and send it to me?\""
+    },
+    {
+     "id": 34,
+     "pred": [
+      "imagegen.t2i",
+      "video.t2v"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 19.229864000010366,
+     "fallback": false,
+     "request": "I'm trying to visualize a scene for my upcoming book. Could you show me what 'A girl in a brown jacket staring at a whole pizza' would look like? "
+    },
+    {
+     "id": 47,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.08919100000071012,
+     "fallback": false,
+     "request": "\"For the photo titled 2349496.jpg, generate a descriptive text summary.\""
+    },
+    {
+     "id": 48,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.898040000010155,
+     "fallback": false,
+     "request": "\"Can you help me describe the scenario presented in image 2377004.jpg? I want to use this explanation for my blog post covering the annual zombie march.\""
+    },
+    {
+     "id": 50,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.70740799999703,
+     "fallback": false,
+     "request": "\"Could you identify and extract the graffiti text from the image 'COCO_train2014_000000028742.jpg'? I would appreciate it if you could directly translate the words written there.\""
+    },
+    {
+     "id": 56,
+     "pred": [
+      "vision.understand",
+      "vision.understand",
+      "text.summarization"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 17.30615700000726,
+     "fallback": false,
+     "request": "\"I have an image COCO_train2014_000000256855.jpg. The image seems to have some text on it. Could you help me find out what the text says?\" "
+    },
+    {
+     "id": 59,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.09722300001158146,
+     "fallback": false,
+     "request": "\"I'd like to know the description of the text in the COCO_train2014_000000134502.jpg?\""
+    },
+    {
+     "id": 102,
+     "pred": [
+      "speech.asr",
+      "text.summarization"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.706516999997916,
+     "fallback": false,
+     "request": "\"I have an audio file named '1284-1180-0003.flac'. Can you help me convert this content into written words so that I can analyze it better?\""
+    },
+    {
+     "id": 106,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.10942099999056154,
+     "fallback": false,
+     "request": "\"I have this audio file named '237-134500-0000.flac'. Can you provide a transcription for this audio?\""
+    },
+    {
+     "id": 113,
+     "pred": [
+      "speech.tts",
+      "vision.understand",
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 19.745214000010947,
+     "fallback": false,
+     "request": "\"I'm writing a detailed descriptive narrative for a storytelling project. I'm using various images for inspiration and I've come upon picture 2346651.jpg featuring a person standing in a forest with his cell phone. Could you identify what this individual is wearing for me?\""
+    },
+    {
+     "id": 114,
+     "pred": [
+      "vision.understand",
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 10.020460000006892,
+     "fallback": false,
+     "request": "\"I have an image 2345745.jpg, where a family is having lunch in their backyard in the rain. Could you help me identify who is holding the umbrella in the top part of the photo?\""
+    },
+    {
+     "id": 212,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.18853800000329102,
+     "fallback": false,
+     "request": "\"I've been curious about this for a while - \"What Really Happens When You Flush on an Airplane?\" Could you research that and give me a thorough explanation but summarize it down so it's easily digestible?\""
+    },
+    {
+     "id": 273,
+     "pred": [
+      "speech.tts",
+      "speech.tts",
+      "speech.tts",
+      "video.t2v",
+      "speech.tts",
+      "video.t2v",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.22222222222222224,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 58.864424000006466,
+     "fallback": false,
+     "request": "\"I'm curious to know about the inaugural Doctor Who audio release. Here's a text that might help: 'The earliest Doctor Who-related audio release was a 21-minute narrated abridgement of the First Doctor television story The Chase released in 1966. Ten years later, the first original Doctor Who audio was released on LP record; Doctor Who and the Pescatons featuring the Fourth Doctor. The first commercially available audiobook was an abridged reading of the Fourth Doctor story State of Decay in 1981. In 1988, during a hiatus in the television show, Slipback, the first radio drama, was transmitted.' Can you deduce what story the first audio release was based on from this text? And after you've done that, could you help me visualize the story with a generated image?\""
+    },
+    {
+     "id": 276,
+     "pred": [
+      "text.summarization",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 34.07219599999678,
+     "fallback": false,
+     "request": "\"Hello, I've been learning about Super Bowl 50 and I came across some text about the venues that were considered for it. The text says 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium.' - now, could you tell me which Louisiana venue was indicated among these options and also sketch an image of the same venue for me?\""
+    },
+    {
+     "id": 277,
+     "pred": [
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 25.968634000008706,
+     "fallback": false,
+     "request": "\"I've been digging into the history of the Super Bowl and found this piece of information which says, 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium.' From this text, can you clarify which venue in Louisiana was in the running for Super Bowl 50 and afterwards, it would be helpful if you generate a representative image of this venue.\""
+    },
+    {
+     "id": 307,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 30.25432500000136,
+     "fallback": false,
+     "request": "I'm creating a presentation slide on gender equality at workplaces. I require an image depicting a \"Women worker looking at rear view mirror smiling\". Once the image is ready, I need an accurate and succinct description of the image that would make the presentation more informative and easily understandable to the audience."
+    },
+    {
+     "id": 380,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i",
+      "speech.asr"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.192720000001486,
+     "fallback": false,
+     "request": "\"Hey, I need to create an invitation card for my friend. It should feature an image of a woman playing with a video game controller. Once you've got that, could you please transcribe the text from the generated image to help me build the message for the invitation?\""
+    },
+    {
+     "id": 388,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 20.590230999999903,
+     "fallback": false,
+     "request": "\"I need to know what the sign on a bus would say if there was a group of people standing outside of it. Could you generate such a scenario for me and tell me what the resulting text on the bus reads?\""
+    },
+    {
+     "id": 650,
+     "pred": [
+      "speech.asr",
+      "speech.asr",
+      "text.chat"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8.679482000005123,
+     "fallback": false,
+     "request": "I have an audio file titled '237-134500-0000.flac'. Could you transcribe the audio and then generate a story that could naturally follow this conversation? "
+    },
+    {
+     "id": 651,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.1471070000036434,
+     "fallback": false,
+     "request": "Utilizing the contents of the '237-134500-0000.flac', can you help me generate a text that forms a likely continuation of Frank's conversation?"
+    },
+    {
+     "id": 680,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 10.431857000000377,
+     "fallback": false,
+     "request": "\"I have an audio file named '1284-1180-0003.flac' that mentions a person wanting to explore the land of Oz. Can you tell me, who wanted to explore the land of Oz based on the content in the audio file?\""
+    },
+    {
+     "id": 681,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.14793799999779367,
+     "fallback": false,
+     "request": "\"Using the information from the audio file '1284-1180-0003.flac', can you answer this: what place did the person from the audio wish to explore?\""
+    },
+    {
+     "id": 682,
+     "pred": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.088985999994748,
+     "fallback": false,
+     "request": "\"I just listened to an audio '8455-210777-0002.flac' which mentions a situation at a residence. Could you help me understand who found the salon filled with a brilliant company?\""
+    },
+    {
+     "id": 683,
+     "pred": [
+      "speech.asr",
+      "vision.understand"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.490688999989061,
+     "fallback": false,
+     "request": "\"I have an audio file '8455-210777-0002.flac' and it seems to describe an event. Can you tell me where did this event take place based on the content?\""
+    },
+    {
+     "id": 686,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.23531700000489764,
+     "fallback": false,
+     "request": "I have this audio file, '2300-131720-0000.flac' with content mentioning something about a 'Paris plant' and a 'Crystal Palace.' Could you help me understand what is the relationship between the Paris plant and the Crystal Palace based on the content of the audio file?"
+    },
+    {
+     "id": 687,
+     "pred": [
+      "speech.asr",
+      "speech.tts"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 11.317292999990514,
+     "fallback": false,
+     "request": "I recently recorded an audio file, '2300-131720-0000.flac.' It contains some information about a Paris plant and a place called the Crystal Palace. Can you tell me if the content of the audio file suggests that the Paris plant and the Crystal Palace are the same or different things?"
+    },
+    {
+     "id": 694,
+     "pred": [
+      "speech.asr",
+      "vision.understand"
+     ],
+     "gold": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 10.07975800000338,
+     "fallback": false,
+     "request": "\"I have an audio file named '1284-1180-0003.flac' in which an author is describing his dream of exploring the beautiful land of oz. Could you help me visualize that dream and provide me with an image that represents this exploration?\""
+    },
+    {
+     "id": 1054,
+     "pred": [
+      "imagegen.t2i",
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.8571428571428571,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 17.117317999989723,
+     "fallback": false,
+     "request": "I recently discovered that Britain has a new tallest mountain. Can you provide me an extended piece of information about it, then give me a brief summary of those details? Following the summary, could you supply an illustrative image based on the provided information?"
+    },
+    {
+     "id": 1061,
+     "pred": [
+      "imagegen.t2i",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 29.929416000001652,
+     "fallback": false,
+     "request": "In my role as a film studies lecturer, I'm looking for a creative composition about the expected first look of Thor's Frost Giants. It would also be great if it's followed by a concise synopsis for my brief lecture notes. Additionally, I'd appreciate a generated image to visually convey this to my students."
+    },
+    {
+     "id": 1062,
+     "pred": [
+      "speech.tts",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.919189999990863,
+     "fallback": false,
+     "request": "Imagine you're organizing a \"Dirty Harry\" themed marketing campaign and you need some creative content based on one of the most iconic lines from the film, \"You've got to ask yourself one question: Do I feel lucky?\" Can you generate a narrative further expanding on this quote, condense it into a catchy, brief summary, and create a visual that adequately captures the essence of this concept for a social media post?"
+    },
+    {
+     "id": 1075,
+     "pred": [
+      "imagegen.t2i",
+      "text.coding",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5714285714285715,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 41.016959000003794,
+     "fallback": false,
+     "request": "I'd like to better visualize the steps for baking something under the conditions of 'Bake 375 for 10 minutes then turn down to 350 degrees for 45 minutes.' Can you generate a step-by-step guide or tips for doing this to ensure it's done correctly? Based on that guide, can you answer this question: What is the total baking time? Finally, could you also provide a visual representation of the procedure based on the generated guide?"
+    },
+    {
+     "id": 1076,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5714285714285715,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 18.999873999987926,
+     "fallback": false,
+     "request": "I need help understanding a procedure of 'Bake 375 for 10 minutes then turn down to 350 degrees for 45 minutes.' Can you create a detailed explanation to make it more understandable? After getting that generated text, can you tell me what temperature do I need to initially set the oven? It would also be great to see a generated image of this baking process, based on the detailed explanation."
+    },
+    {
+     "id": 1103,
+     "pred": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i",
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.5714285714285715,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 31.680268000002343,
+     "fallback": false,
+     "request": "Let's say you're preparing a presentation on the impacts of policies implemented by the Bank of Canada. You could ask: \"Can you generate a hypothetical scenario of what might occur following a substantial monetary policy shift, such as a hike in July from the Bank of Canada? Once that text is ready, could an accompanying image be created to visually bring out the ramifications of this event? After that, I will need a synthesized summary of what the image represents.\""
+    },
+    {
+     "id": 1104,
+     "pred": [
+      "text.summarization",
+      "text.chat",
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.5714285714285715,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 39.96949399999039,
+     "fallback": false,
+     "request": "Imagine you are a journalist writing an article on the Canadian economy. You might inquire: \"Could you foresee the possible consequences and the reaction of the public and market if there happens to be a sudden hike in July from the Bank of Canada? Can this prediction be visualized into a representational image? Moreover, I would need a caption that succinctly portrays the sentiment of the image to engage my audience.\""
+    },
+    {
+     "id": 1105,
+     "pred": [
+      "speech.tts",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8.951113000009059,
+     "fallback": false,
+     "request": "You write a narrative of a news report following the statement, \"Britain has a new tallest mountain.\" In your narrative, vividly describe how this new peak surpasses the height of Ben Nevis, the current tallest mountain in the British Isles. Afterwards, create a visual representation or an image based on your description. Finally, describe the image you've created for an audience who's unable to view it, ensuring they can capture the majesty of this new peak from your words alone."
+    },
+    {
+     "id": 1187,
+     "pred": [
+      "text.summarization",
+      "text.chat",
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 32.47112500000071,
+     "fallback": false,
+     "request": "\"I need to understand which venue in Louisiana was among the three considered for Super Bowl 50, based on the information that 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium' Then I need to elaborate on why this venue was seen as a suitable choice, and afterwards provide me with a concise summary of all the information.\""
+    }
+   ]
+  },
+  "llm": {
+   "tool_f1": 0.7173974540311165,
+   "tool_f1_ci95": [
+    0.6655822725129655,
+    0.765959453088166
+   ],
+   "exact_set": 0.25742574257425743,
+   "exact_seq": 0.25742574257425743,
+   "exact_seq_ci95": [
+    0.18215123164243846,
+    0.3504770380520339
+   ],
+   "median_ms": 8551.793668000073,
+   "fallbacks": 1,
+   "by_len": {
+    "1": 0.625,
+    "2": 0.5,
+    "3": 0.09230769230769231
+   },
+   "wall_s": 886.8771948814392,
+   "examples_wrong": [
+    {
+     "id": 24,
+     "pred": [
+      "text.chat",
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9106.953146000009,
+     "fallback": false,
+     "request": "\"I was reading up on the history of the Canary Islands and learned that Bethencourt claimed the title of King of the Canary Islands, subject to Henry III of Castile. In 1418, his relative Maciot de Bethencourt sold the rights to the islands to an individual named Enrique P\u00e9rez de Guzm\u00e1n, who was the 2nd Count de Niebla. Could you verify who exactly became the King of the Canary Islands?\""
+    },
+    {
+     "id": 34,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6770.8744110000225,
+     "fallback": false,
+     "request": "I'm trying to visualize a scene for my upcoming book. Could you show me what 'A girl in a brown jacket staring at a whole pizza' would look like? "
+    },
+    {
+     "id": 47,
+     "pred": [
+      "vision.ocr_document",
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7095.085478000015,
+     "fallback": false,
+     "request": "\"For the photo titled 2349496.jpg, generate a descriptive text summary.\""
+    },
+    {
+     "id": 48,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7740.410570000023,
+     "fallback": false,
+     "request": "\"Can you help me describe the scenario presented in image 2377004.jpg? I want to use this explanation for my blog post covering the annual zombie march.\""
+    },
+    {
+     "id": 56,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6806.7036469999775,
+     "fallback": false,
+     "request": "\"I have an image COCO_train2014_000000256855.jpg. The image seems to have some text on it. Could you help me find out what the text says?\" "
+    },
+    {
+     "id": 59,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7214.018268000018,
+     "fallback": false,
+     "request": "\"I'd like to know the description of the text in the COCO_train2014_000000134502.jpg?\""
+    },
+    {
+     "id": 212,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6678.923776000005,
+     "fallback": false,
+     "request": "\"I've been curious about this for a while - \"What Really Happens When You Flush on an Airplane?\" Could you research that and give me a thorough explanation but summarize it down so it's easily digestible?\""
+    },
+    {
+     "id": 219,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8195.585150999988,
+     "fallback": false,
+     "request": "Based on the phrase \"You've got to ask yourself one question: Do I feel lucky?\" could you generate a possible dialogue or continuation that could come naturally after this? And then, could you give me a short summary of what the generated text primarily conveys?"
+    },
+    {
+     "id": 276,
+     "pred": [
+      "vision.understand",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8274.09610799998,
+     "fallback": false,
+     "request": "\"Hello, I've been learning about Super Bowl 50 and I came across some text about the venues that were considered for it. The text says 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium.' - now, could you tell me which Louisiana venue was indicated among these options and also sketch an image of the same venue for me?\""
+    },
+    {
+     "id": 277,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8597.874696000019,
+     "fallback": false,
+     "request": "\"I've been digging into the history of the Super Bowl and found this piece of information which says, 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium.' From this text, can you clarify which venue in Louisiana was in the running for Super Bowl 50 and afterwards, it would be helpful if you generate a representative image of this venue.\""
+    },
+    {
+     "id": 307,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8188.115553999978,
+     "fallback": false,
+     "request": "I'm creating a presentation slide on gender equality at workplaces. I require an image depicting a \"Women worker looking at rear view mirror smiling\". Once the image is ready, I need an accurate and succinct description of the image that would make the presentation more informative and easily understandable to the audience."
+    },
+    {
+     "id": 380,
+     "pred": [
+      "vision.understand",
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9381.727848000026,
+     "fallback": false,
+     "request": "\"Hey, I need to create an invitation card for my friend. It should feature an image of a woman playing with a video game controller. Once you've got that, could you please transcribe the text from the generated image to help me build the message for the invitation?\""
+    },
+    {
+     "id": 388,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8041.044585000009,
+     "fallback": false,
+     "request": "\"I need to know what the sign on a bus would say if there was a group of people standing outside of it. Could you generate such a scenario for me and tell me what the resulting text on the bus reads?\""
+    },
+    {
+     "id": 683,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7277.901272999998,
+     "fallback": false,
+     "request": "\"I have an audio file '8455-210777-0002.flac' and it seems to describe an event. Can you tell me where did this event take place based on the content?\""
+    },
+    {
+     "id": 694,
+     "pred": [
+      "speech.asr",
+      "vision.understand",
+      "speech.tts"
+     ],
+     "gold": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8491.745598000023,
+     "fallback": false,
+     "request": "\"I have an audio file named '1284-1180-0003.flac' in which an author is describing his dream of exploring the beautiful land of oz. Could you help me visualize that dream and provide me with an image that represents this exploration?\""
+    },
+    {
+     "id": 695,
+     "pred": [
+      "speech.asr",
+      "vision.understand",
+      "speech.tts"
+     ],
+     "gold": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8084.619333000035,
+     "fallback": false,
+     "request": "\"There's this audio clip I have, called '1284-1180-0003.flac.' In it, someone shares their long-held desire to wander around the beautiful land of Oz. Would it be possible to create a picture that captures the feeling and setting of this expressed desire?\""
+    },
+    {
+     "id": 1054,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9271.551023999962,
+     "fallback": false,
+     "request": "I recently discovered that Britain has a new tallest mountain. Can you provide me an extended piece of information about it, then give me a brief summary of those details? Following the summary, could you supply an illustrative image based on the provided information?"
+    },
+    {
+     "id": 1061,
+     "pred": [
+      "vision.understand",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9323.245692,
+     "fallback": false,
+     "request": "In my role as a film studies lecturer, I'm looking for a creative composition about the expected first look of Thor's Frost Giants. It would also be great if it's followed by a concise synopsis for my brief lecture notes. Additionally, I'd appreciate a generated image to visually convey this to my students."
+    },
+    {
+     "id": 1062,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 10602.614484000014,
+     "fallback": false,
+     "request": "Imagine you're organizing a \"Dirty Harry\" themed marketing campaign and you need some creative content based on one of the most iconic lines from the film, \"You've got to ask yourself one question: Do I feel lucky?\" Can you generate a narrative further expanding on this quote, condense it into a catchy, brief summary, and create a visual that adequately captures the essence of this concept for a social media post?"
+    },
+    {
+     "id": 1075,
+     "pred": [
+      "text.chat",
+      "vision.understand"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 11964.914376000024,
+     "fallback": false,
+     "request": "I'd like to better visualize the steps for baking something under the conditions of 'Bake 375 for 10 minutes then turn down to 350 degrees for 45 minutes.' Can you generate a step-by-step guide or tips for doing this to ensure it's done correctly? Based on that guide, can you answer this question: What is the total baking time? Finally, could you also provide a visual representation of the procedure based on the generated guide?"
+    },
+    {
+     "id": 1076,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8927.18607200004,
+     "fallback": false,
+     "request": "I need help understanding a procedure of 'Bake 375 for 10 minutes then turn down to 350 degrees for 45 minutes.' Can you create a detailed explanation to make it more understandable? After getting that generated text, can you tell me what temperature do I need to initially set the oven? It would also be great to see a generated image of this baking process, based on the detailed explanation."
+    },
+    {
+     "id": 1103,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9324.19790900002,
+     "fallback": false,
+     "request": "Let's say you're preparing a presentation on the impacts of policies implemented by the Bank of Canada. You could ask: \"Can you generate a hypothetical scenario of what might occur following a substantial monetary policy shift, such as a hike in July from the Bank of Canada? Once that text is ready, could an accompanying image be created to visually bring out the ramifications of this event? After that, I will need a synthesized summary of what the image represents.\""
+    },
+    {
+     "id": 1104,
+     "pred": [
+      "vision.understand",
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 11208.581879999998,
+     "fallback": false,
+     "request": "Imagine you are a journalist writing an article on the Canadian economy. You might inquire: \"Could you foresee the possible consequences and the reaction of the public and market if there happens to be a sudden hike in July from the Bank of Canada? Can this prediction be visualized into a representational image? Moreover, I would need a caption that succinctly portrays the sentiment of the image to engage my audience.\""
+    },
+    {
+     "id": 1105,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9727.699556000005,
+     "fallback": false,
+     "request": "You write a narrative of a news report following the statement, \"Britain has a new tallest mountain.\" In your narrative, vividly describe how this new peak surpasses the height of Ben Nevis, the current tallest mountain in the British Isles. Afterwards, create a visual representation or an image based on your description. Finally, describe the image you've created for an audience who's unable to view it, ensuring they can capture the majesty of this new peak from your words alone."
+    },
+    {
+     "id": 1187,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 11864.902536999978,
+     "fallback": false,
+     "request": "\"I need to understand which venue in Louisiana was among the three considered for Super Bowl 50, based on the information that 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium' Then I need to elaborate on why this venue was seen as a suitable choice, and afterwards provide me with a concise summary of all the information.\""
+    },
+    {
+     "id": 1188,
+     "pred": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9318.041514000015,
+     "fallback": false,
+     "request": "\"Given our knowledge that 'The league eventually narrowed the bids to three sites: New Orleans' Mercedes-Benz Superdome, Miami's Sun Life Stadium, and the San Francisco Bay Area's Levi's Stadium', I need to know the venue from Louisiana that was shortlisted for Super Bowl 50. Using that information, I need to create a related narrative concerning the venue selection process. Once everything is done, can you condense that narrative into a brief overview?\""
+    },
+    {
+     "id": 1212,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "gold": [
+      "text.chat",
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 10803.257997000002,
+     "fallback": false,
+     "request": "\"I have a piece of text about chloroplasts and plastids here: 'These chloroplasts, which can be traced back directly to a cyanobacterial ancestor, are known as primary plastids (\"plastid\" in this context means almost the same thing as chloroplast). All primary chloroplasts belong to one of three chloroplast lineages\u2014the glaucophyte chloroplast lineage, the rhodophyte, or red algal chloroplast lineage, or the chloroplastidan, or green chloroplast lineage. The second two are the largest, and the green chloroplast lineage is the one that contains the land plants.' Based on this, can you tell me what 'plastid' means, expand on what that could look like in green plants as part of a short story, and then turn it into an illustrative image?\""
+    },
+    {
+     "id": 1309,
+     "pred": [
+      "speech.tts",
+      "speech.tts",
+      "video.t2v",
+      "speech.tts",
+      "video.i2v",
+      "speech.tts",
+      "text.chat",
+      "imagegen.t2i",
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.3333333333333333,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 15350.284563000003,
+     "fallback": true,
+     "request": "\"I have been going back through the history of Doctor Who and found that the earliest Doctor Who-related audio release was a 21-minute narrated abridgement of the First Doctor television story The Chase released in 1966. Ten years later, the first original Doctor Who audio was released on LP record; Doctor Who and the Pescatons featuring the Fourth Doctor. The first commercially available audiobook was an abridged reading of the Fourth Doctor story State of Decay in 1981. In 1988, during a hiatus in the television show, Slipback, the first radio drama, was transmitted. I'm unsure though, which story was the first Doctor Who audio release based on? Could you figure that out for me and then generate a visual depiction of a scene from that story? Also, could you read any words that appear in that scene?\""
+    },
+    {
+     "id": 1313,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 13371.427547999929,
+     "fallback": false,
+     "request": "\"In an article, I found this - 'These chloroplasts, which can be traced back directly to a cyanobacterial ancestor, are known as primary plastids (\"plastid\" in this context means almost the same thing as chloroplast). All primary chloroplasts belong to one of three chloroplast lineages\u2014the glaucophyte chloroplast lineage, the rhodophyte, or red algal chloroplast lineage, or the chloroplastidan, or green chloroplast lineage. The second two are the largest, and the green chloroplast lineage is the one that contains the land plants.' It uses the term 'plastid', can you help understand what it is? Thereafter, can you depict this information in the form of a picture? Also, I would like you to find any text within the picture and give the words to me.\""
+    },
+    {
+     "id": 1426,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 11162.625129000047,
+     "fallback": false,
+     "request": "As a language teacher, I'm creating a learning material for my students. I'd need a visual depiction of the phrase 'herd of sheep standing on roadway in rural area' to aid their understanding. Could you also provide a written description of this image for reading comprehension practice? Following this, could you generate a paragraph that naturally continues from the given scenario, suitable for a comprehension exercise?"
+    },
+    {
+     "id": 1427,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8657.69363000004,
+     "fallback": false,
+     "request": "\"I've always wondered what my pet is up to when I'm not home. Could you show me how a scene with a dog laying on a bed near a laptop might look like and describe it in detail? After that, could you generate a hypothetical scenario or story as a follow-up to that scene?\""
+    },
+    {
+     "id": 1430,
+     "pred": [
+      "imagegen.t2i",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8880.992678999974,
+     "fallback": false,
+     "request": "I'm planning to post a blog about traffic rules and road safety. I need a picture illustrating 'cars and a bus stopped for a train at a crossing' Can you create an image for this scenario, and then give me a description of the image? I'd also appreciate if you could help me craft a following paragraph for added context."
+    },
+    {
+     "id": 1431,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8387.28868999999,
+     "fallback": false,
+     "request": "I have a children's book production request. We need to visualize a scene where a child is eating from a very large bowl. Once completed, can we produce a narrative description of that scene? Next, I'd like to develop a short story about what happens next in the scene."
+    },
+    {
+     "id": 1433,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.summarization"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8877.86892600002,
+     "fallback": false,
+     "request": "I am working on a children's story about two young friends who bravely decide to venture into a restaurant by themselves for a meal. I wrote a text description- 'Two small children sit and dine at a table, inside a restaurant'. Can you help me understand how a scene like this might look and then describe the image visually? Also, could you please provide a short, concise description of that scene?"
+    },
+    {
+     "id": 1435,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.summarization"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8155.095168000003,
+     "fallback": false,
+     "request": "\"I need help with my blogging work. I have this description - 'A large blue lit bridge spanning over a lake.' I'm looking to have an image created based on this description that perfectly represents the scene. Afterward, can you describe the generated image in your own words to give it a unique touch? Once this is done, could you condense the description into a short yet impactful sentence or two that could serve as a great photo caption?\""
+    },
+    {
+     "id": 1440,
+     "pred": [
+      "vision.understand",
+      "text.chat",
+      "text.summarization"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9578.855690999944,
+     "fallback": false,
+     "request": "I'm planning to create a storyboard for an upcoming short film. One of the scenes is described as \"The city street is quiet during this time of night.\" Could you help me by creating a visual of this scene, providing a detailed caption to outline the elements, and summarizing this into a snappy setting description that can be included in the script?"
+    },
+    {
+     "id": 1453,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7020.89674299998,
+     "fallback": false,
+     "request": "I'm trying to visualize a scene for my novel, but I'm having a hard time. I need to make sure I'm getting the details right. Can you imagine some people who are placing luggage on a runway? I would love to know what exactly is happening in that scene you imagined? What exactly are the people doing on the runway?"
+    },
+    {
+     "id": 1456,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9692.413504,
+     "fallback": false,
+     "request": "I am creating a presentation about hiking and I'm currently picturing a scenario where two men are standing in some sand walking up a hill. After creating a visual representation of this using AI, I would like to have this image described to me. Additionally, I'd like to understand - from the image - if it's clear how prepared the hikers are for their journey. Please answer the question: Do the men in the image appear to be equipped for their hike?."
+    },
+    {
+     "id": 1457,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand",
+      "text.chat"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 8022.146367999994,
+     "fallback": false,
+     "request": "I've been trying to visualize what a scene where 'Those elephants seem to be roaming in the wild' looks like. Can you help me understand it better? Could you then describe the scene to me and then, based on the description, answer the question - What activities are the elephants engaging in? "
+    },
+    {
+     "id": 1761,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document",
+      "text.chat"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9075.396447999992,
+     "fallback": false,
+     "request": "\"I have written a kids' story and I need some illustrations. For the scene where 'There is a baseball player who swung for the ball', could you generate an appropriate image for it? Afterwards, please extract whatever letters or numbers might exist within the image as text. I'd then wish to have a follow-up story context based on this detected text to continue the narrative.\""
+    }
+   ]
+  }
+ }
+}
