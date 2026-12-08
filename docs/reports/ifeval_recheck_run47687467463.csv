@@ -1,1 +1,0 @@
-model_id,source,published,measured,ci95_lo,ci95_hi,delta_pts,prompt_strict,inst_strict,prompt_loose,inst_loose,n_prompts,truncated_pct,mean_tokens,variant_repo,variant_file,quant,chat_template,max_tokens,llama_build,machine_id,date_utc,run_url,evidence_level,settings

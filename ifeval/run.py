@@ -23,7 +23,7 @@ from pathlib import Path
 THINK = re.compile(r"<think>.*?(</think>|$)", re.S)
 
 
-def post(url: str, body: dict, timeout: int = 3600) -> dict:
+def post(url: str, body: dict, timeout: int = 7200) -> dict:
     req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return json.loads(r.read())
@@ -101,7 +101,7 @@ def run_hf(a, docs: list, idx: list[int], process_results) -> int:
         t1 = time.time()
         if a.chat and tok.chat_template:
             ids = tok.apply_chat_template([{"role": "user", "content": p}], add_generation_prompt=True,
-                                          return_tensors="pt")
+                                          return_tensors="pt", return_dict=True)["input_ids"]
         else:
             ids = tok(p, return_tensors="pt").input_ids
         with torch.inference_mode():

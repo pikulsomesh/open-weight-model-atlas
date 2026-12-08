@@ -1,0 +1,14 @@
+BuzzASR/korean
+CoRal-project/roest-v3-whisper-1.5b
+HeartMuLa/HeartTranscriptor-oss
+MediaTek-Research/Breeze-ASR-25
+Trelis/tara
+Trelis/tiron
+antony66/whisper-large-v3-russian
+bofenghuang/whisper-large-v3-french
+distil-whisper/distil-large-v3
+facebook/mms-1b-all
+jlvdoorn/whisper-large-v3-atco2-asr
+microsoft/unispeech-sat-base-100h-libri-ft
+nvidia/parakeet-ctc-0.6b
+nyralabs/CrisperWhisper2.0_small
