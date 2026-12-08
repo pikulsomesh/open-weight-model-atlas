@@ -107,6 +107,18 @@ The simulation tracks the real file closely (Figure~\ref{fig:x-realsim}). The me
 \label{fig:x-realsim}
 \end{figure}
 
+\subsection{Where does quantization fail outside text?}
+\label{app:x-fail}
+Medians hide the models a reader should not quantize. Table~\ref{tab:x-fail} lists, per area and precision, how many measured models keep less than 95\% and the three that keep least. At int8, \AV{x.fail.int8.below} of \AV{x.fail.int8.n} speech, retrieval and vision models fall below 95\%; the measured int8 set is mostly small (\AV{x.fail.int8.sizes}). The failures are specific models rather than a modality: a bilingual Whisper fine-tune whose transcripts collapse at int8, the smallest Whisper model (tiny), a 4-layer TinyBERT cross-encoder and a BEiT segmentation model (Table~\ref{tab:x-fail}); larger Whisper models stay above 95\%. Under simulated Q4\_0, the embedding models that lose most are style and author embeddings, whose training objective is not retrieval and whose FP32 SciFact scores are already low, so small absolute changes are large relative ones. For a reader, a per-model check is still needed for distilled or very small encoders and for fine-tunes whose original was not measured.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{A few specific models, not whole modalities, lose more than 5\% when quantized.} \lev{measured} retention against FP32 on the same items: int8 = PyTorch dynamic int8 (speech WER as word accuracy kept, retrieval nDCG@10 or reranking, vision task metric); sim.\ Q4\_0 = simulated 4-bit weights (embedding nDCG@10). Areas with at least five models.}
+\label{tab:x-fail}
+\gentab{tab_x_fail}
+\end{table}
+
 \subsection{Cheap predictors of retention}
 \label{app:x-predictors}
 Accuracy retention needs labeled items and many runs; the KL divergence (KLD) between a quantized file's and its reference's next-token distributions needs neither. Over \AV{x.pred.n} quantized files of \AV{x.pred.nmodels} models, mean KLD ranks retention with Spearman $\rho=\AV{x.pred.kldmean.rho}$, the share of positions with the same top token with $\rho=\AV{x.pred.sametopppct.rho}$ and the perplexity ratio with $\rho=\AV{x.pred.pplratio.rho}$ (Figure~\ref{fig:x-predictors}A,B). The agreement is weaker above 4 bits because the accuracy side is noisy there: the median 95\% interval of a file's retention is \AV{x.pred.ciw.hellaswag} points on HellaSwag, \AV{x.pred.ciw.winogrande} on WinoGrande and \AV{x.pred.ciw.arcchallenge} on the 210-item ARC-Challenge (Figure~\ref{fig:x-predictors}C), and \AV{x.pred.lowkld.below95} of the \AV{x.pred.lowkld.n} files with mean KLD at most 0.01 read below 95\% retention. Per-file differences of a few points above 4 bits in Figure~\ref{fig:main-quant}A are within this noise, which is why the main text reports medians over models. For a reader checking a new quantized file, KLD against the original on a few thousand tokens is a cheaper first test than a benchmark run.

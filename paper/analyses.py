@@ -1470,6 +1470,55 @@ def draw_sens(axes, st, c):
     axes[2].xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
     return axes
 
+
+# --------------------------------------------------------------------------- E12 where quantization fails
+
+def failures(atlas, root, nums, path):
+    """Worst MEASURED retention outside text: int8 (fp32 reference, data/measured/quality) and simulated Q4_0
+    (bench rows), with the share of models below 95% per area and size band."""
+    import csv
+    import glob
+    from figures import model_params, xmodal_retention
+    pts = [p for p in xmodal_retention(atlas) if p["bits"] == 8]
+    rows = []
+    for p in pts:
+        rows.append(dict(area=p["area"], model=p["model"], prec="int8", ret=p["ret"], size=p["size"]))
+    pt = defaultdict(dict)
+    for f in sorted(glob.glob(str(root / "bench" / "results" / "*.csv"))):
+        for r in csv.DictReader(open(f)):
+            if r.get("status") == "ok" and r.get("value_mean") and r.get("test") == "ndcg10_scifact_subset" \
+                    and (r.get("backend") or "").startswith("pytorch"):
+                pt[r["model_id"]][r["quant"]] = float(r["value_mean"])
+    for m, v in pt.items():
+        if "FP32" in v and "W4-RTN" in v and v["FP32"] > 0:
+            rows.append(dict(area="retrieval (embed)", model=m, prec="sim. Q4\\_0", ret=min(105.0, 100 * v["W4-RTN"] / v["FP32"]),
+                             size=None))
+    by = defaultdict(list)
+    for r in rows:
+        by[(r["area"], r["prec"])].append(r)
+    L = [r"\begin{tabular}{@{}llrrl@{}}", r"\toprule",
+         r"Area & Precision & Models & Below 95\% & Worst three (kept \%) \\", r"\midrule"]
+    nb = 0
+    for (a, pr), rs in sorted(by.items()):
+        if len(rs) < 5:
+            continue
+        rs.sort(key=lambda r: r["ret"])
+        below = sum(1 for r in rs if r["ret"] < 95)
+        nb += below
+        worst = "; ".join(f"{esc(r['model'].split('/')[-1][:24])} ({r['ret']:.0f})" for r in rs[:3])
+        L.append(f"{esc(a)} & {pr} & {len(rs)} & {below} & {worst} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    i8 = [r for r in rows if r["prec"] == "int8"]
+    nums.set("x.fail.int8.n", len(i8))
+    nums.set("x.fail.int8.below", sum(1 for r in i8 if r["ret"] < 95))
+    small = [r for r in i8 if r["size"] in ("<1B", "sub1b", "<0.5B", "0.5-1B")]
+    sz = Counter(r["size"] for r in i8)
+    nums.set("x.fail.int8.sizes", ", ".join(f"{k}: {v}" for k, v in sz.most_common()))
+    lo = [r for r in i8 if r["ret"] < 95]
+    nums.set("x.fail.int8.below.small", sum(1 for r in lo if r["size"] == sorted(sz)[0]) if lo else 0)
+    return rows
+
 # --------------------------------------------------------------------------- entry point
 
 def plain_log(fig):
@@ -1558,6 +1607,7 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     fig.legend(h, l, loc="outside lower center", ncol=len(l), fontsize=8, frameon=False)
     st.panel_labels(axes)
     save(fig, "fig_x_sens")
+    failures(atlas, root, nums, out / "tab_x_fail.tex")
     rvs = real_vs_sim(root, nums)
     if len(rvs) >= 3:
         fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")
