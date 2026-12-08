@@ -4,7 +4,7 @@
 
 ## Family `meta-llama/llama-3.2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,516,696 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,522,450 downloads)
 - Other repos: meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): B
@@ -131,9 +131,20 @@ any dispute arising out of this Agreement.
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLICY.md
 
+## Family `timm/efficientnetv2-rw-s.ra2-in1k`
+
+- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (3,245,172 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen3-tts-12hz`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (1,082,136 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (1,114,098 downloads)
 - Other repos: Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -144,7 +155,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lightricks/ltx-2.5`
 
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,164,041 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,132,479 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -153,20 +164,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `systran/faster-whisper`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,068,960 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-russian`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-russian (3,046,253 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-russian (3,103,530 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -175,9 +175,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `timm/efficientnetv2-rw-s.ra2-in1k`
+## Family `systran/faster-whisper`
 
-- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (3,001,556 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,099,209 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openai/whisper-large-v3`
+
+- Representative repo: https://huggingface.co/openai/whisper-large-v3 (2,942,962 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -188,7 +199,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-coder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct (1,829,813 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct (1,802,331 downloads)
 - Other repos: Qwen/Qwen3-Coder-30B-A3B-Instruct-FP8, Qwen/Qwen3-Coder-480B-A35B-Instruct-FP8, Qwen/Qwen3-Coder-480B-A35B-Instruct
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -197,20 +208,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3-Coder-30B-A3B-Instruct/blob/main/LICENSE
 
-## Family `openai/whisper-large-v3`
-
-- Representative repo: https://huggingface.co/openai/whisper-large-v3 (2,910,238 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `qwen/qwen3-asr`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-ASR-1.7B (1,961,195 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-ASR-1.7B (1,940,473 downloads)
 - Other repos: Qwen/Qwen3-ASR-1.7B-hf, Qwen/Qwen3-ASR-0.6B-hf, Qwen/Qwen3-ASR-0.6B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -221,7 +221,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/distiluse`
 
-- Representative repo: https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v1 (1,756,045 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/distiluse-base-multilingual-cased-v1 (1,749,589 downloads)
 - Other repos: sentence-transformers/distiluse-base-multilingual-cased-v2, sentence-transformers/distiluse-base-multilingual-cased
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
