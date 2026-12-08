@@ -7,8 +7,7 @@ Every number below comes from `paper/generated/numbers.tex` or from data in the 
 The kit stops with an error if a number it recomputes differs from the paper's.
 
 How to use it: copy the **Answer** paragraph into the reply, attach the named figure or table if the venue
-allows it, and keep the **If pushed** line for a second round. Answers marked **Author decision** need
-the author's call before use. Section names refer to the r6c draft; check them against the final PDF.
+allows it, and keep the **If pushed** line for a second round. Section names refer to the r6c draft; check them against the final PDF.
 
 ## Opening statement (for the general response)
 
@@ -28,7 +27,7 @@ and below.
 
 | # | Likely ask | Status | Evidence in this kit | Paper location |
 |---|---|---|---|---|
-| 1 | Who did the second license coding and the match audit? | **Author decision** | R2, `curated/audit/` | §4.1, §6 |
+| 1 | Who did the second license coding and the match audit? | Ready (wording decided) | R2, `curated/audit/` | §4.1, §6 |
 | 2 | Speed on consumer hardware (Apple M2, Raspberry Pi) | Ready; a new run needs the author's machine | R5 | §4.3, §5.4, App. speed protocol |
 | 3 | A second snapshot | Ready (build-to-build check); January rebuild planned | R6 | §6, App. sensitivity |
 | 4 | Retention of 7-9B files on their own metric | Ready (3 tasks); IFEval at Q4_K_M not run | T4 | §5.3 |
@@ -45,7 +44,7 @@ and below.
 
 ---
 
-## 1. Who did the second license coding and the match audit? (Author decision)
+## 1. Who did the second license coding and the match audit?
 
 **Data.** Match audit: a random sample of {{match.n}} published-score joins across {{match.nsources}} sources; {{match.correct}}/{{match.n}}
 joined the right checkpoint ({{match.pct}}%, Wilson 95% CI {{match.lo}}-{{match.hi}}%). The one error joins an LMArena
@@ -55,13 +54,10 @@ stratified by area and coded blind to the pipeline's tiers; {{license.kappa.agre
 `pyannote/speaker-diarization-community-1` (CC BY 4.0): the second coding says A (permissive), the pipeline says
 B (conditions). The pipeline is the stricter of the two, which matches the paper's rule for ambiguous cases.
 
-**Answer (current wording, keeps the paper as is).** Both samples were drawn at random by script, coded
+**Answer.** Both samples were drawn at random by script, coded
 blind to the pipeline's output, and every row was checked and approved by an author. The coded sheets ship
 with the data (`curated/audit/`), so any reader can re-check them. Figure R2 shows precision by source and the
 license confusion matrix.
-
-**Author decision.** Whether to say more about who produced the second coding is the author's call and is
-kept out of this file; the current wording above is the default.
 
 **If pushed.** Offer a third, fully independent human coding of the same 50 license families during the
 discussion period (about 2 hours of reading; the sheet and answer key already exist).
