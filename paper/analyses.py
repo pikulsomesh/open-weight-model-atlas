@@ -33,7 +33,9 @@ LABEL = {"lmarena_text": "LMArena text", "ifeval": "IFEval", "gpqa_diamond": "GP
          "mathvista": "MathVista", "ocrbench": "OCRBench", "mteb_mean": "MTEB mean",
          "bigcodebench_complete": "BigCodeBench", "librispeech_clean_wer": "LibriSpeech WER",
          "imagenet_top1": "ImageNet top-1", "vbench_total": "VBench", "longbench_v2": "LongBench v2",
-         "videomme": "Video-MME", "rerank_ndcg10": "Rerank nDCG@10", "ruler_128k": "RULER 128k"}
+         "videomme": "Video-MME", "rerank_ndcg10": "Rerank nDCG@10", "ruler_128k": "RULER 128k",
+         "tts_utmos": "UTMOS", "tts_intel_wer": "Intelligibility WER", "speaker_sim": "Speaker similarity",
+         "clone_wer": "Clone WER", "ade20k_miou": "ADE20K mIoU", "coco_box_miou": "COCO box-prompt mIoU", "clipscore_parti": "CLIPScore (Parti)"}
 UNIT = {"lmarena_text": "Elo", "ocrbench": "pts /1000", "mmmu_val": "pts", "mathvista": "pts", "gpqa_diamond": "pts",
         "ifeval": "pts", "mteb_mean": "pts", "bigcodebench_complete": "pts", "librispeech_clean_wer": "WER pts",
         "imagenet_top1": "pts", "vbench_total": "pts", "videomme": "pts", "longbench_v2": "pts"}
@@ -1673,6 +1675,473 @@ def recall_check(atlas, subs, root, nums, path):
 
 # --------------------------------------------------------------------------- entry point
 
+
+# --------------------------------------------------------------------------- E8 Pareto frontiers: quality vs speed vs memory
+
+SPEED_DIR = {"gen_tok_s": 1, "images_s": 1, "texts_s": 1, "rtfx": 1, "pairs_s": 1, "s_per_image": -1, "rtf": -1, "s_per_video": -1}
+SPEED_NAME = {"gen_tok_s": "tok/s", "images_s": "images/s", "texts_s": "texts/s", "rtfx": "x real time", "pairs_s": "pairs/s",
+              "s_per_image": "s/image", "rtf": "real-time factor", "s_per_video": "s/clip"}
+PARETO_MIN = 10
+NEAR = 95.0
+
+
+def measured_files(atlas):
+    """Per model: every >=3.5-bit file that fits the 16 GB CPU host with a MEASURED x64 speed and a known size."""
+    from figures import FEASIBLE
+    files = defaultdict(list)
+    for r in atlas["records"]:
+        if (r.get("bits_per_weight") or 16) < MIN_FIT_BITS or not r.get("disk_gb"):
+            continue
+        s = (r.get("speed") or {}).get(HOST)
+        if not s or s.get("evidence_level") != "MEASURED" or s.get("machine_id") != X64 or s.get("metric") not in SPEED_DIR:
+            continue
+        if (r.get("compute_fit") or {}).get(HOST) not in FEASIBLE:
+            continue
+        files[r["model_id"]].append(dict(sub=r["sub_area"], metric=s["metric"], v=float(s["value"]), gb=float(r["disk_gb"]),
+                                         q=r.get("quant_type") or "orig", bits=r.get("bits_per_weight") or 16))
+    return files
+
+
+def _front(pts, ix):
+    keep = []
+    for x in pts:
+        if not any(all(y[i] >= x[i] for i in ix) and any(y[i] > x[i] for i in ix) for y in pts):
+            keep.append(x)
+    return keep
+
+
+def pareto(atlas, rows, nums, path):
+    """Per primary metric: scored edge models with a measured, fitting file. A file inherits its original's score
+    (>=3.5 bits; Sec. 5.3 measures what that costs). A model is on a frontier if any of its files is."""
+    from figures import per_metric_score
+    files = measured_files(atlas)
+    edge_rows = [x for x in rows if x["role"] == EDGE_ROLE]
+    subs_of = defaultdict(set)
+    for x in edge_rows:
+        subs_of[x["metric"]].add(x["sub"])
+    out = []
+    for m in sorted(subs_of):
+        best = {}
+        for x in edge_rows:
+            if x["metric"] != m:
+                continue
+            v = x["val"] if x["hib"] else -x["val"]
+            if x["model"] not in best or v > best[x["model"]][0]:
+                best[x["model"]] = (v, x)
+        pts = []
+        for mid, (q, x) in best.items():
+            for f in files.get(mid, []):
+                if f["sub"] != x["sub"]:
+                    continue
+                pts.append(dict(model=mid, q=q, s=SPEED_DIR[f["metric"]] * f["v"], m=-f["gb"], f=f, x=x))
+        models = {p["model"] for p in pts}
+        if len(models) < PARETO_MIN:
+            continue
+        units = {p["f"]["metric"] for p in pts}
+        if len(units) > 1:  # one speed unit per comparison
+            u = Counter(p["f"]["metric"] for p in pts).most_common(1)[0][0]
+            pts = [p for p in pts if p["f"]["metric"] == u]
+            models = {p["model"] for p in pts}
+        u = pts[0]["f"]["metric"]
+        tup = [(p["model"], p["q"], p["s"], p["m"], p) for p in pts]
+        fs = {t[0] for t in _front(tup, (1, 2))}
+        fm = {t[0] for t in _front(tup, (1, 3))}
+        f3 = {t[0] for t in _front(tup, (1, 2, 3))}
+        hib = pts[0]["x"]["hib"]
+        top = max(pts, key=lambda p: (p["q"], p["s"]))
+        kind = "arena_elo" if m == "lmarena_text" else None
+        rel = lambda p: per_metric_score(abs(p["q"]) if hib else -p["q"], abs(top["q"]) if hib else -top["q"], kind, hib)
+        near = [p for p in pts if (rel(p) or 0) >= NEAR]
+        top_fast = max((p for p in pts if p["model"] == top["model"]), key=lambda p: p["s"])
+        top_small = max((p for p in pts if p["model"] == top["model"]), key=lambda p: p["m"])
+        fast = max(near, key=lambda p: p["s"])
+        small = max(near, key=lambda p: p["m"])
+        sd = SPEED_DIR[u]
+        speedup = (fast["s"] / top_fast["s"]) if sd > 0 else (top_fast["s"] / fast["s"])
+        memsave = top_small["m"] / small["m"]
+        med_par = np.median([best[p][1]["params"] or np.nan for p in f3]) / 1e9 if f3 else None
+        med_all = np.median([best[p][1]["params"] or np.nan for p in models]) / 1e9
+        d = dict(metric=m, sub=sorted(subs_of[m])[0], unit=u, n=len(models), nf=len(pts), fs=len(fs), fm=len(fm), f3=len(f3),
+                 dom=len(models) - len(f3), speedup=speedup, memsave=memsave, top=top, fast=fast, small=small,
+                 pts=pts, front3=f3, fronts=fs, frontm=fm, med_par=med_par, med_all=med_all, hib=hib)
+        out.append(d)
+        k = f"x.par.{m.replace('_', '')}"
+        nums.set(k + ".n", d["n"])
+        nums.set(k + ".f3", d["f3"])
+        nums.set(k + ".dom", d["dom"])
+        nums.set(k + ".dompct", 100 * d["dom"] / d["n"], "{:.0f}")
+        nums.set(k + ".speedup", speedup, "{:.1f}")
+        nums.set(k + ".memsave", memsave, "{:.1f}")
+        nums.set(k + ".top", short_id(top["model"]))
+        nums.set(k + ".fast", short_id(fast["model"]))
+    if out:
+        tot = sum(d["n"] for d in out)
+        dom = sum(d["dom"] for d in out)
+        nums.set("x.par.metrics", len(out))
+        nums.set("x.par.models", tot)
+        nums.set("x.par.dom", dom)
+        nums.set("x.par.dompct", 100 * dom / tot, "{:.0f}")
+        nums.set("x.par.dompct.median", np.median([100 * d["dom"] / d["n"] for d in out]), "{:.0f}")
+        nums.set("x.par.speedup.median", np.median([d["speedup"] for d in out]), "{:.1f}")
+        nums.set("x.par.speedup.min", min(d["speedup"] for d in out), "{:.1f}")
+        nums.set("x.par.speedup.max", max(d["speedup"] for d in out), "{:.1f}")
+        nums.set("x.par.memsave.median", np.median([d["memsave"] for d in out]), "{:.1f}")
+        nums.set("x.par.memsave.max", max(d["memsave"] for d in out), "{:.1f}")
+        nums.set("x.par.near", NEAR, "{:.0f}")
+        nums.set("x.par.min", PARETO_MIN)
+        lines = [r"\begin{tabular}{@{}lrrrrrrl@{}}", r"\toprule",
+                 r"Metric (speed unit) & Models & Speed & Memory & Joint front & Speed-up & Mem.\ saving & Fastest file within 95\% \\",
+                 r"\midrule"]
+        trunc = lambda t, n=26: t if len(t) <= n else t[:n - 1] + "~"  # noqa: E731
+        for d in sorted(out, key=lambda d: -d["n"]):
+            lines.append(f"{esc(LABEL.get(d['metric'], d['metric']))} ({esc(SPEED_NAME[d['unit']])}) & {d['n']} & {d['fs']} & {d['fm']} & "
+                         f"{d['f3']} ({100 * d['f3'] / d['n']:.0f}\\%) & {d['speedup']:.1f}$\\times$ & {d['memsave']:.1f}$\\times$ & "
+                         f"{esc(trunc(short_id(d['fast']['model'])))} {esc(d['fast']['f']['q'])} \\\\".replace("~ ", r"\ldots{} "))
+        lines += [r"\bottomrule", r"\end{tabular}"]
+        Path(path).write_text("\n".join(lines) + "\n")
+    return out
+
+
+def draw_pareto(axes, st, par):
+    by = {d["metric"]: d for d in par}
+    for ax, m, ylab in ((axes[0], "ifeval", "IFEval (pts)"), (axes[1], "imagenet_top1", "ImageNet top-1 (%)")):
+        d = by.get(m)
+        if not d:
+            ax.set_visible(False)
+            continue
+        pts = d["pts"]
+        sd = SPEED_DIR[d["unit"]]
+        on = d["front3"]
+        for p in pts:
+            x = abs(p["s"])
+            y = p["q"] if d["hib"] else -p["q"]
+            ax.scatter(x, y, s=10, color=st.RED if p["model"] in on else st.GRAY_LIGHT,
+                       alpha=0.85 if p["model"] in on else 0.6, linewidth=0, zorder=3 if p["model"] in on else 2)
+        tup = sorted(((abs(p["s"]), p["q"]) for p in pts), key=lambda t: -t[0] * sd)
+        bx, by_, b = [], [], -1e9
+        for x, q in tup:
+            if q > b:
+                b = q
+                bx.append(x)
+                by_.append(q if d["hib"] else -q)
+        ax.step(bx, by_, where="post", color=st.INK, linestyle="--", linewidth=0.9)
+        ax.set_xscale("log")
+        ax.set_xlabel(f"Speed ({SPEED_NAME[d['unit']]}, log)")
+        ax.set_ylabel(ylab)
+    ax = axes[2]
+    items = sorted(par, key=lambda d: d["f3"] / d["n"])
+    y = range(len(items))
+    ax.barh(y, [100 * d["dom"] / d["n"] for d in items], color=st.GRAY_LIGHT, height=0.6, label="dominated")
+    ax.barh(y, [100 * d["f3"] / d["n"] for d in items], left=[100 * d["dom"] / d["n"] for d in items], color=st.RED, height=0.6,
+            label="on the joint frontier")
+    ax.set_yticks(list(y), [f"{LABEL.get(d['metric'], d['metric'])} (n={d['n']})" for d in items], fontsize=7.5)
+    ax.set_xlim(0, 100)
+    ax.set_xlabel("Scored edge models (%)")
+    ax.legend(fontsize=7, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, handlelength=1.0)
+
+
+
+# --------------------------------------------------------------------------- E9 family effects on quantization loss
+
+DECODER_RE = r"qwen|gemma|llama|mistral|phi-|lfm|smollm|nemotron|f2llm|e5-mistral|sfr-embedding|nv-embed|kalm|octen|linq"
+ASR_ARCH = [("Whisper", r"whisper|distil-large|crisper"), ("NeMo (Parakeet, Canary)", r"parakeet|canary|fastconformer|stt_"),
+            ("Moonshine", r"moonshine"), ("Self-supervised CTC", r"wav2vec|hubert|mms|data2vec|wavlm|xls-r|xlsr|seamless")]
+FAM_QUANTS = ("Q6_K", "Q4_K_M", "IQ4_XS", "Q3_K_M")
+CLIP_WER = 5.0
+
+
+def _w4_rows(root):
+    """PyTorch FP32 / INT8-dynamic / W4-RTN quality rows per (test, model)."""
+    import csv
+    import glob
+    pt = defaultdict(dict)
+    for f in sorted(glob.glob(str(root / "bench" / "results" / "*.csv"))):
+        for r in csv.DictReader(open(f)):
+            if r.get("status") != "ok" or not r.get("value_mean") or not (r.get("backend") or "").startswith("pytorch"):
+                continue
+            if r.get("test") not in ("ndcg10_scifact_subset", "wer_librispeech_test_clean_200"):
+                continue
+            pt[(r["test"], r["model_id"])][r["quant"]] = float(r["value_mean"])
+    return pt
+
+
+def family_effects(ret, atlas, root, nums, path):
+    """Does the model family change what quantization costs, at a similar size? Text: KLD to the 16-bit model per family and
+    size (BF16/F16 references only; Q8_0-referenced 7-8B rows kept apart). Embeddings: decoder-LLM backbone vs encoder.
+    Speech: architecture family. All MEASURED."""
+    import re
+    from figures import spearman
+    params = {r["model_id"]: r.get("params_total") for r in atlas["records"] if r.get("quant_method") == "none"}
+    base = {r["model_id"]: (r.get("base_model") or "") for r in atlas["records"] if r.get("quant_method") == "none"}
+    text = defaultdict(dict)
+    for r in ret:
+        if r.get("task") != "mean" or not r.get("kld_mean") or r["quant_type"] not in FAM_QUANTS:
+            continue
+        org = r["model_id"].split("/")[0]
+        text[r["model_id"]][r["quant_type"]] = dict(kld=float(r["kld_mean"]), ret=float(r["retained_adj_pct"]) if r.get("retained_adj_pct") else None,
+                                                    ref=r["reference_quant"], fam=ORG_LABEL.get(org, org),
+                                                    p=(params.get(r["model_id"]) or 0) / 1e9 or name_size_b(r["model_id"]) or 0)
+    out = dict(text=text)
+    q = "Q4_K_M"
+    bf = {m: v[q] for m, v in text.items() if q in v and v[q]["ref"] in ("BF16", "F16")}
+    if bf:
+        lo = min(bf.items(), key=lambda kv: kv[1]["kld"])
+        hi = max(bf.items(), key=lambda kv: kv[1]["kld"])
+        nums.set("x.fam.text.n", len(bf))
+        nums.set("x.fam.text.lo", short_id(lo[0]))
+        nums.set("x.fam.text.lo.kld", lo[1]["kld"], "{:.3f}")
+        nums.set("x.fam.text.hi", short_id(hi[0]))
+        nums.set("x.fam.text.hi.kld", hi[1]["kld"], "{:.3f}")
+        nums.set("x.fam.text.ratio", hi[1]["kld"] / lo[1]["kld"], "{:.1f}")
+        nums.set("x.fam.text.rho", spearman([v["p"] for v in bf.values()], [v["kld"] for v in bf.values()]), "{:+.2f}")
+        for m in ("Qwen/Qwen3-0.6B", "Qwen/Qwen3-4B", "google/gemma-3-1b-it", "google/gemma-3-4b-it",
+                  "meta-llama/Llama-3.2-1B-Instruct", "meta-llama/Llama-3.2-3B-Instruct", "microsoft/Phi-4-mini-instruct"):
+            if m in bf:
+                nums.set(f"x.fam.kld.{short_id(m).replace('.', 'p').replace('-', '').lower()}", bf[m]["kld"], "{:.3f}")
+    pt = _w4_rows(root)
+    emb = []
+    for (t, m), v in pt.items():
+        if t != "ndcg10_scifact_subset" or "FP32" not in v or v["FP32"] <= 0 or "W4-RTN" not in v:
+            continue
+        dec = bool(re.search(DECODER_RE, (m + " " + base.get(m, "")).lower()))
+        emb.append(dict(model=m, dec=dec, w4=100 * v["W4-RTN"] / v["FP32"],
+                        i8=100 * v["INT8-DYNAMIC"] / v["FP32"] if "INT8-DYNAMIC" in v else None, p=(params.get(m) or 0) / 1e9))
+    out["emb"] = emb
+    for lab, sel in (("dec", lambda e: e["dec"]), ("enc", lambda e: not e["dec"])):
+        e = [x for x in emb if sel(x)]
+        if not e:
+            continue
+        i8 = [x["i8"] for x in e if x["i8"] is not None]
+        nums.set(f"x.fam.emb.{lab}.n", len(e))
+        nums.set(f"x.fam.emb.{lab}.w4", float(np.median([x["w4"] for x in e])), "{:.1f}")
+        nums.set(f"x.fam.emb.{lab}.i8", float(np.median(i8)), "{:.1f}")
+        nums.set(f"x.fam.emb.{lab}.i8.n", len(i8))
+        nums.set(f"x.fam.emb.{lab}.i8.below95", sum(1 for v in i8 if v < 95))
+        nums.set(f"x.fam.emb.{lab}.w4.below95", sum(1 for x in e if x["w4"] < 95))
+        sized = [x for x in e if 0.1 <= x["p"] <= 1.0 and x["i8"] is not None]
+        if sized:
+            nums.set(f"x.fam.emb.{lab}.mid.n", len(sized))
+            nums.set(f"x.fam.emb.{lab}.mid.i8", float(np.median([x["i8"] for x in sized])), "{:.1f}")
+    asr = []
+    for (t, m), v in pt.items():
+        if t != "wer_librispeech_test_clean_200" or "FP32" not in v or "W4-RTN" not in v:
+            continue
+        fam = next((k for k, pat in ASR_ARCH if re.search(pat, m.lower())), "Other")
+        asr.append(dict(model=m, fam=fam, w4=v["W4-RTN"] - v["FP32"], i8=(v["INT8-DYNAMIC"] - v["FP32"]) if "INT8-DYNAMIC" in v else None,
+                        p=(params.get(m) or 0) / 1e9, fp=v["FP32"]))
+    out["asr"] = asr
+    # weights-only 4-bit vs dynamic INT8 (weights and activations): which loses more, per model
+    e2 = [x for x in emb if x["i8"] is not None]
+    a2 = [x for x in asr if x["i8"] is not None]
+    nums.set("x.fam.wo.emb.n", len(e2))
+    nums.set("x.fam.wo.emb.i8worse", sum(1 for x in e2 if x["i8"] < x["w4"]))
+    nums.set("x.fam.wo.asr.n", len(a2))
+    nums.set("x.fam.wo.asr.i8worse", sum(1 for x in a2 if x["i8"] > x["w4"]))
+    nums.set("x.fam.wo.asr.i8break", sum(1 for x in a2 if x["i8"] > 10))
+    nums.set("x.fam.wo.asr.w4break", sum(1 for x in a2 if x["w4"] > 10))
+    nonen = [x for x in asr if x["w4"] > 1.0]
+    nums.set("x.fam.asr.w4gt1", len(nonen))
+    rows = []
+    for k, _ in ASR_ARCH + [("Other", None)]:
+        a = [x for x in asr if x["fam"] == k]
+        if not a:
+            continue
+        i8 = [x["i8"] for x in a if x["i8"] is not None]
+        key = re.sub(r"[^a-z]", "", k.lower())[:8]
+        nums.set(f"x.fam.asr.{key}.n", len(a))
+        nums.set(f"x.fam.asr.{key}.w4", float(np.median([x["w4"] for x in a])), "{:+.2f}")
+        nums.set(f"x.fam.asr.{key}.w4max", float(np.max([x["w4"] for x in a])), "{:+.2f}")
+        rows.append((k, len(a), float(np.median([x["w4"] for x in a])), float(np.max([x["w4"] for x in a])),
+                     float(np.median(i8)) if i8 else None, float(np.max(i8)) if i8 else None))
+    # table: text per family x quant, then embeddings, then speech
+    L = [r"\begin{tabular}{@{}llrrrr@{}}", r"\toprule",
+         r"\multicolumn{6}{@{}l}{\textit{Text LLMs: KL divergence to the 16-bit model (lower is better), mean over 3 tasks}} \\",
+         r"Family & Model (params) & Q6\_K & Q4\_K\_M & IQ4\_XS & Q3\_K\_M \\", r"\midrule"]
+    order = sorted(text.items(), key=lambda kv: (list(kv[1].values())[0]["ref"] != "BF16" and list(kv[1].values())[0]["ref"] != "F16",
+                                                  list(kv[1].values())[0]["fam"], list(kv[1].values())[0]["p"]))
+    for m, v in order:
+        any_ = list(v.values())[0]
+        star = "" if any_["ref"] in ("BF16", "F16") else r"$^\ddagger$"
+        cells = [f"{v[qq]['kld']:.3f}" if qq in v else "--" for qq in FAM_QUANTS]
+        L.append(f"{esc(any_['fam'])} & {esc(short_id(m))}{star} ({any_['p']:.1f}B) & " + " & ".join(cells) + r" \\")
+    L += [r"\midrule", r"\multicolumn{6}{@{}l}{\textit{Embeddings: \% of FP32 nDCG@10 (median; models below 95\%)}} \\",
+          r"Backbone & Models & Simulated Q4\_0 & & INT8 dynamic & \\", r"\midrule"]
+    for lab, name in (("dec", "Decoder LLM"), ("enc", "Encoder (BERT-style)")):
+        e = [x for x in emb if x["dec"] == (lab == "dec")]
+        if not e:
+            continue
+        i8 = [x["i8"] for x in e if x["i8"] is not None]
+        L.append(f"{name} & {len(e)} & {np.median([x['w4'] for x in e]):.1f} ({sum(1 for x in e if x['w4'] < 95)}) & & "
+                 f"{np.median(i8):.1f} ({sum(1 for v in i8 if v < 95)}) & \\\\")
+    L += [r"\midrule", r"\multicolumn{6}{@{}l}{\textit{Speech recognition: change in LibriSpeech WER, points (median / worst)}} \\",
+          r"Architecture & Models & Simulated Q4\_0 & & INT8 dynamic & \\", r"\midrule"]
+    for k, n, med, mx, i8m, i8x in rows:
+        i8s = f"{i8m:+.2f} / {i8x:+.2f}" if i8m is not None else "--"
+        L.append(f"{esc(k)} & {n} & {med:+.2f} / {mx:+.2f} & & {i8s} & \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    Path(path).write_text("\n".join(L) + "\n")
+    return out
+
+
+def draw_family(axes, st, fe):
+    ax = axes[0]
+    cols = {"Qwen": st.RED, "Gemma 3": st.BLUE, "Llama": st.GRAY_DARK, "Phi-4-mini": st.RED_LIGHT, "SmolLM2": st.BLUE_LIGHT,
+            "Mistral": st.GRAY}
+    marks = {"Qwen": "o", "Gemma 3": "s", "Llama": "^", "Phi-4-mini": "D", "SmolLM2": "v", "Mistral": "P"}
+    by = defaultdict(list)
+    for m, v in fe["text"].items():
+        if "Q4_K_M" in v:
+            by[v["Q4_K_M"]["fam"]].append((v["Q4_K_M"]["p"], v["Q4_K_M"]["kld"], v["Q4_K_M"]["ref"] in ("BF16", "F16"), m))
+    for fam, pts in by.items():
+        pts.sort()
+        ser = defaultdict(list)
+        for p, k, bfref, m in pts:
+            ser["Qwen2.5" if "Qwen2.5" in m else ("Llama-3.1" if "3.1" in m else "main")].append((p, k, bfref))
+        for name, pp in ser.items():
+            ax.plot([x[0] for x in pp], [x[1] for x in pp], color=cols.get(fam, st.GRAY), marker=marks.get(fam, "o"), markersize=4,
+                    linewidth=1.0, label=fam if name == "main" else None, linestyle="-")
+            for x in pp:
+                if not x[2]:
+                    ax.scatter([x[0]], [x[1]], s=28, facecolor="white", edgecolor=cols.get(fam, st.GRAY), zorder=4,
+                               marker=marks.get(fam, "o"), linewidth=1.0)
+    ax.set_xscale("log")
+    ax.set_xticks([0.5, 1, 2, 4, 8], ["0.5", "1", "2", "4", "8"])
+    ax.set_xlabel("Parameters (B, log)")
+    ax.set_ylabel("KLD at Q4_K_M")
+    ax.set_ylim(0, 0.135)
+    ax.legend(fontsize=6.5, frameon=False, loc="upper left", ncol=3, handlelength=1.0, labelspacing=0.2, columnspacing=0.6,
+              handletextpad=0.3)
+    ax = axes[1]
+    emb = fe["emb"]
+    data, labs = [], []
+    for dec, name in ((False, "Enc."), (True, "Dec.")):
+        for k, q in (("w4", "4-bit"), ("i8", "INT8")):
+            v = [x[k] for x in emb if x["dec"] == dec and x[k] is not None]
+            data.append(np.clip(v, 70, 105))
+            labs.append(f"{name}\n{q}")
+    bp = ax.boxplot(data, vert=True, widths=0.55, showfliers=True, patch_artist=True,
+                    flierprops=dict(marker=".", markersize=3, markeredgecolor=st.GRAY), medianprops=dict(color=st.INK))
+    for i, b in enumerate(bp["boxes"]):
+        b.set_facecolor(st.RED_LIGHT if i % 2 == 0 else st.BLUE_LIGHT)
+        b.set_edgecolor(st.GRAY_DARK)
+    ax.set_xticks(range(1, len(labs) + 1), labs, fontsize=7)
+    ax.axhline(95, color=st.GRAY, linestyle="--", linewidth=0.8)
+    ax.set_ylabel("% of FP32 nDCG@10")
+    ax = axes[2]
+    asr = fe["asr"]
+    fams = [k for k, _ in ASR_ARCH if any(x["fam"] == k for x in asr)]
+    short = {"Whisper": "Whisper", "NeMo (Parakeet, Canary)": "NeMo", "Moonshine": "Moonshine", "Self-supervised CTC": "SSL CTC"}
+    for i, k in enumerate(fams):
+        a = [x for x in asr if x["fam"] == k]
+        y = [i + (j % 5 - 2) * 0.06 for j in range(len(a))]
+        ax.scatter([min(x["w4"], CLIP_WER) for x in a], y, s=10, color=st.RED, alpha=0.7, linewidth=0, label="4-bit" if i == 0 else None)
+        b = [x for x in a if x["i8"] is not None]
+        ax.scatter([min(x["i8"], CLIP_WER) for x in b], [i + 0.3 for _ in b], s=10, color=st.BLUE, marker="s", alpha=0.6, linewidth=0,
+                   label="INT8" if i == 0 else None)
+    ax.set_yticks(range(len(fams)), [f"{short[k]} (n={sum(1 for x in asr if x['fam'] == k)})" for k in fams], fontsize=7.5)
+    ax.axvline(0, color=st.GRAY, linewidth=0.8)
+    ax.set_xlim(-1, CLIP_WER + 0.4)
+    ax.set_ylim(-0.5, len(fams) - 0.1)
+    ax.set_xlabel(f"WER change (pts, capped at {CLIP_WER:.0f})")
+    ax.legend(fontsize=7, frameon=False, loc="lower left", bbox_to_anchor=(0, 1.0), ncol=2, handletextpad=0.2)
+
+
+
+# --------------------------------------------------------------------------- E10 derivatives and the sub-1B models
+
+TUNED_RE = r"instruct|chat|-it\b|-it-|sft|dpo|rlhf"
+
+
+def derivatives(atlas, rows, nums, path):
+    """Edge model vs its declared parent (HF base_model) on the same metric, both scored. Two kinds: instruction tuning of a
+    pretrained base (IFEval only, where the parent is untuned) and a further fine-tune of an already tuned or task model."""
+    import re
+    val, role = defaultdict(dict), {}
+    for x in rows:
+        v = x["val"] if x["hib"] else -x["val"]
+        val[x["metric"]][x["model"]] = max(v, val[x["metric"]].get(x["model"], -1e18))
+        role[x["model"]] = x["role"]
+    base = {}
+    for r in atlas["records"]:
+        if r.get("quant_method") == "none":
+            b = r.get("base_model")
+            base[r["model_id"]] = (b[0] if b else None) if isinstance(b, list) else b
+    out = []
+    for m in SCALING_METRICS + ["rerank_ndcg10"]:
+        vs = val.get(m, {})
+        tun, ft = [], []
+        for mid, v in vs.items():
+            b = base.get(mid)
+            if not b or b == mid or b not in vs or role.get(mid) != EDGE_ROLE:
+                continue
+            d = v - vs[b]
+            (tun if (m == "ifeval" and not re.search(TUNED_RE, b, re.I)) else ft).append((d, mid, b))
+        for kind, l in (("tune", tun), ("ft", ft)):
+            if l:
+                out.append(dict(metric=m, kind=kind, n=len(l), wins=sum(1 for d in l if d[0] > 0),
+                                med=float(np.median([d[0] for d in l])), pairs=l))
+    tot = [o for o in out if o["kind"] == "ft"]
+    nums.set("x.der.ft.n", sum(o["n"] for o in tot))
+    nums.set("x.der.ft.wins", sum(o["wins"] for o in tot))
+    for o in out:
+        k = f"x.der.{o['kind']}.{o['metric'].replace('_', '')}"
+        nums.set(k + ".n", o["n"])
+        nums.set(k + ".wins", o["wins"])
+        nums.set(k + ".med", -o["med"] if o["metric"] == "librispeech_clean_wer" else o["med"], "{:+.1f}")
+    L = [r"\begin{tabular}{@{}llrrr@{}}", r"\toprule",
+         r"Metric & Parent & Pairs & Child better & Median change \\", r"\midrule"]
+    for o in sorted(out, key=lambda o: (o["kind"], -o["n"])):
+        unit = UNIT.get(o["metric"], "pts")
+        med = -o["med"] if o["metric"] == "librispeech_clean_wer" else o["med"]  # report WER as a WER change
+        med = 0.0 if abs(med) < 0.05 else med
+        L.append(f"{esc(LABEL.get(o['metric'], o['metric']))} & {'pretrained base' if o['kind'] == 'tune' else 'tuned model'} & "
+                 f"{o['n']} & {o['wins']} & {med:+.1f} {esc(unit)} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    Path(path).write_text("\n".join(L) + "\n")
+    return out
+
+
+def sub1b(fr, nums, path, cap=1e9):
+    """Per primary metric with a scored model <=1B: best <=1B model that fits as % of the best fitting edge model."""
+    from figures import per_metric_score
+    rows = []
+    for f in fr:
+        e = [x for x in f["pts"] if x["edge"] and x["fit"] and x["params"]]
+        small = [x for x in e if x["params"] <= cap]
+        if not small or len(e) < 5:
+            continue
+        key = (lambda x: x["y"]) if f["hib"] else (lambda x: -x["y"])
+        be, bs = max(e, key=key), max(small, key=key)
+        r = per_metric_score(bs["y"], be["y"], f["kind"], f["hib"])
+        if r is None:
+            continue
+        rows.append(dict(metric=f["metric"], sub=f["sub"], r=r, n=len(small), ne=len(e), best=bs["model"], bp=bs["params"] / 1e9,
+                         ep=be["params"] / 1e9))
+    if not rows:
+        return rows
+    rows.sort(key=lambda d: -d["r"])
+    nums.set("x.sub1b.metrics", len(rows))
+    nums.set("x.sub1b.ge95", sum(1 for d in rows if d["r"] >= 95))
+    nums.set("x.sub1b.ge80", sum(1 for d in rows if d["r"] >= 80))
+    nums.set("x.sub1b.median", float(np.median([d["r"] for d in rows])), "{:.0f}")
+    text = [d for d in rows if d["sub"].startswith("text.")]
+    if text:
+        nums.set("x.sub1b.text.median", float(np.median([d["r"] for d in text])), "{:.0f}")
+        nums.set("x.sub1b.text.n", len(text))
+    nt = [d for d in rows if not d["sub"].startswith("text.")]
+    if nt:
+        nums.set("x.sub1b.nontext.median", float(np.median([d["r"] for d in nt])), "{:.0f}")
+        nums.set("x.sub1b.nontext.n", len(nt))
+    L = [r"\begin{tabular}{@{}llrrlr@{}}", r"\toprule",
+         r"Sub-area & Metric & $\leq$1B scored & \% of best edge & Best $\leq$1B model (B) & Best edge (B) \\", r"\midrule"]
+    for d in rows:
+        L.append(f"{esc(d['sub'])} & {esc(LABEL.get(d['metric'], d['metric']))} & {d['n']} & {d['r']:.0f} & "
+                 f"{esc(short_id(d['best']))} ({d['bp']:.2f}) & {d['ep']:.1f} \\\\".replace("(0.00)", "($<$0.01)"))
+    L += [r"\bottomrule", r"\end{tabular}"]
+    Path(path).write_text("\n".join(L) + "\n")
+    return rows
+
+
 def plain_log(fig):
     """Log axes print 1, 10, 100 instead of mathtext powers, so figures keep the core Type-1 font only."""
     import matplotlib.ticker as mt
@@ -1770,6 +2239,20 @@ def run(atlas, subs, nums, out, plt, st, save, root):
         st.panel_labels(axes)
         save(fig, "fig_x_realsim")
 
+    par = pareto(atlas, rows, nums, out / "tab_x_pareto.tex")
+    if par:
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.6), layout="constrained", gridspec_kw={"width_ratios": [1, 1, 1.15]})
+        draw_pareto(axes, st, par)
+        st.panel_labels(axes)
+        save(fig, "fig_x_pareto")
+    fe = family_effects(ret, atlas, root, nums, out / "tab_x_family.tex")
+    if fe["text"]:
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.6), layout="constrained", gridspec_kw={"width_ratios": [1, 1.1, 1]})
+        draw_family(axes, st, fe)
+        st.panel_labels(axes)
+        save(fig, "fig_x_family")
+    derivatives(atlas, rows, nums, out / "tab_x_deriv.tex")
+    sub1b(frontier_points(atlas, subs), nums, out / "tab_x_sub1b.tex")
     saturation(rows, nums, out / "tab_x_saturation.tex")
     toolkit(atlas, subs, nums, out / "tab_x_toolkit.tex")
     worked_queries(atlas, nums, out / "tab_x_queries.tex")
