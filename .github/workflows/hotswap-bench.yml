@@ -1,0 +1,152 @@
+# Hot-swap router benchmark (docs/hotswap_design.md §5-6): cross-modal sessions (XSB) through the
+# engine on GitHub-hosted runners, per-model swap-cost profile, scoring in a separate job, and the
+# summary committed back to the branch under bench/hotswap/results/run<id>/.
+# Trigger: push to claude/** with "[hotswap set=<smoke|memory|policies|planner|profile>[,..] shards=N limit=N only=T1,..]"
+# in the head commit message, or workflow_dispatch.
+name: hotswap-bench
+
+on:
+  push:
+    branches: ["claude/**"]
+  workflow_dispatch:
+    inputs:
+      set: {description: "smoke | memory | policies | planner | profile (comma list)", default: smoke}
+      shards: {description: "shards per config", default: "3"}
+      only: {description: "templates (e.g. T1,T2); empty = all", default: ""}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: hotswap-bench-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  GH_TOKEN: ${{ github.token }}
+  PYTHONUNBUFFERED: "1"
+  HF_HUB_DISABLE_PROGRESS_BARS: "1"
+
+jobs:
+  plan:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[hotswap')
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.p.outputs.matrix }}
+      has_runs: ${{ steps.p.outputs.has_runs }}
+      profile: ${{ steps.p.outputs.profile }}
+      repeats: ${{ steps.p.outputs.repeats }}
+      limit: ${{ steps.p.outputs.limit }}
+      only: ${{ steps.p.outputs.only }}
+      per_template: ${{ steps.p.outputs.per_template }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+          IN_SET: ${{ inputs.set }}
+          IN_SHARDS: ${{ inputs.shards }}
+          IN_ONLY: ${{ inputs.only }}
+        run: python bench/hotswap/plan.py
+
+  assets:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pyyaml requests numpy soundfile pillow "datasets>=3" huggingface_hub
+      - run: python -m bench.hotswap.prepare --out xsb_assets && python -m bench.hotswap.sessions --assets xsb_assets
+      - uses: actions/upload-artifact@v4
+        with: {name: xsb-assets, path: xsb_assets/, retention-days: 14}
+
+  profile:
+    needs: [plan, assets]
+    if: needs.plan.outputs.profile == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: xsb-assets, path: xsb_assets}
+      - run: bash bench/hotswap/setup_ci.sh engine
+      - run: python -m bench.hotswap.fetch_models
+      - run: python -m bench.hotswap.profile --assets xsb_assets --repeats ${{ needs.plan.outputs.repeats }} --out out/profile.json
+        env: {HF_HUB_OFFLINE: "1"}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: hotswap-profile, path: out/}
+
+  run:
+    needs: [plan, assets]
+    if: needs.plan.outputs.has_runs == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: xsb-assets, path: xsb_assets}
+      - run: bash bench/hotswap/setup_ci.sh engine
+      - run: python -m bench.hotswap.fetch_models
+      - name: Sessions
+        env: {HF_HUB_OFFLINE: "1"}
+        run: |
+          python -m bench.hotswap.run --assets xsb_assets --shard "${{ matrix.shard }}" \
+            --policy ${{ matrix.policy }} --prefetch ${{ matrix.prefetch }} --memory ${{ matrix.memory }} \
+            --planner ${{ matrix.planner }} --limit ${{ needs.plan.outputs.limit }} \
+            --per-template ${{ needs.plan.outputs.per_template }} \
+            ${{ needs.plan.outputs.only && format('--only {0}', needs.plan.outputs.only) || '' }} \
+            --out "runs/${{ matrix.tag }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: "hotswap-run-${{ matrix.tag }}", path: runs/}
+
+  score:
+    needs: [plan, run, profile]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: xsb-assets, path: xsb_assets}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hotswap-*", path: dl, merge-multiple: true}
+      - run: bash bench/hotswap/setup_ci.sh score
+      - name: Score and summarize
+        run: |
+          ls dl || true
+          R=bench/hotswap/results/run${{ github.run_id }}
+          mkdir -p "$R"
+          if ls -d dl/*/ >/dev/null 2>&1 && ls dl/*/traces.jsonl >/dev/null 2>&1; then
+            python -m bench.hotswap.score --runs dl/*/ --assets xsb_assets --out scored
+            python -m bench.hotswap.aggregate --scores scored/scores.jsonl --out "$R"
+            cp scored/scores.jsonl "$R/"
+            for d in dl/*/; do n=$(basename "$d"); mkdir -p "$R/meta"; cp "$d/meta.json" "$R/meta/$n.json"; done
+          fi
+          if [ -f dl/profile.json ]; then cp dl/profile.json dl/measured_profile.json "$R/"; fi
+          cp xsb_assets/sessions.jsonl "$R/" 2>/dev/null || true
+          { echo "## hotswap-bench run ${{ github.run_id }}"; cat "$R/report.md" 2>/dev/null; } >> "$GITHUB_STEP_SUMMARY"
+          echo "HOTSWAP_REPORT_BEGIN"; cat "$R/report.md" 2>/dev/null; cat "$R/measured_profile.json" 2>/dev/null; echo "HOTSWAP_REPORT_END"
+      - name: Commit results to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bench/hotswap/results/
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "hotswap-bench: results from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

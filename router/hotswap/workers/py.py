@@ -54,8 +54,15 @@ class PyWorker:
     def url(self) -> str:
         return f"http://127.0.0.1:{self.port}"
 
+    @property
+    def hf(self) -> str:
+        """Model repo id, or a local prepared copy (ROUTER_HF_OVERRIDES = JSON {repo: dir})."""
+        return json.loads(os.environ.get("ROUTER_HF_OVERRIDES") or "{}").get(self.spec.hf, self.spec.hf)
+
     def files(self) -> list[str]:
         from huggingface_hub import snapshot_download
+        if Path(self.hf).is_dir():
+            return [str(p) for p in Path(self.hf).rglob("*") if p.suffix in (".safetensors", ".bin")]
         try:
             d = Path(snapshot_download(self.spec.hf, local_files_only=True, allow_patterns=_patterns(self.spec.kind)))
         except Exception:  # noqa: BLE001 - not downloaded yet
@@ -66,7 +73,7 @@ class PyWorker:
         import requests
 
         self.port = _free_port()
-        cmd = [sys.executable, "-m", "router.hotswap.workers.py", "--kind", self.spec.kind, "--hf", self.spec.hf,
+        cmd = [sys.executable, "-m", "router.hotswap.workers.py", "--kind", self.spec.kind, "--hf", self.hf,
                "--opts", json.dumps(self.spec.opts), "--port", str(self.port), "--threads", str(self.threads)]
         self.log_path = self.log_dir / f"pyworker-{self.spec.key}-{self.port}.log"
         self._log = open(self.log_path, "w")
