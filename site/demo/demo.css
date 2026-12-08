@@ -106,3 +106,4 @@ table.sims th { font-weight: 500; max-width: 260px; }
 .lic-A { background: var(--lic-a-bg); border-color: var(--lic-a-bd); } .lic-B { background: var(--lic-b-bg); border-color: var(--lic-b-bd); }
 .lic-C { background: var(--lic-c-bg); border-color: var(--lic-c-bd); } .lic-D { background: var(--lic-d-bg); border-color: var(--lic-d-bd); }
 .lic-E { background: var(--lic-e-bg); border-color: var(--lic-e-bd); border-style: dashed; }
+.msg.note { border: 0; background: none; padding: 0 4px; }
