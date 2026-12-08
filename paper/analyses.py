@@ -15,6 +15,7 @@ from __future__ import annotations
 import math
 from collections import Counter, defaultdict
 from datetime import date
+from pathlib import Path
 
 import numpy as np
 
@@ -244,7 +245,9 @@ def draw_scaling(fig, st, out, cmap):
         fm = lambda v: f"{v:.0f}" if v >= 10 else f"{v:.1f}"
         eq = ("release year adds nothing" if not o["equiv"] else
               f"1 yr ~ {fm(o['equiv'])}x params ({fm(o['eq_ci'][0])}-{fm(o['eq_ci'][1])}x)")
-        ax.set_title(f"{LABEL[o['metric']]}\n{eq}", fontsize=8.5, loc="center", linespacing=1.1)
+        ax.set_title(LABEL[o["metric"]], fontsize=9, loc="center")
+        ax.text(0.97, 0.04, eq, transform=ax.transAxes, fontsize=7, ha="right", va="bottom", color=st.INK,
+                bbox=dict(facecolor="white", edgecolor="none", pad=0.4, alpha=0.85), zorder=5)
     for ax in axes[-1]:
         ax.set_xlabel("Parameters (B, log scale)")
     sm = __import__("matplotlib.cm", fromlist=["ScalarMappable"]).ScalarMappable(norm=norm, cmap=cmap)
@@ -289,6 +292,14 @@ def km_at(curve, t0):
         if t <= t0:
             S = s_
     return 1 - S
+
+
+def at_risk(steps, t0):
+    """Steps still under observation just before t0 (event or censoring time >= t0)."""
+    return sum(1 for _, t, _ in steps if t >= t0)
+
+
+MIN_AT_RISK = 3  # below this a Kaplan-Meier median is reported as not well determined
 
 
 def lag_steps(d, is_small):
@@ -337,6 +348,8 @@ def edge_lag(rows, nums):
         if st_:
             med = km_median(km)
             nums.set(k + ".median", med if med is not None else "not reached", "{:.0f}")
+            if med is not None:
+                nums.set(k + ".atrisk", at_risk(st_, med))
             nums.set(k + ".w6", 100 * km_at(km, 6), "{:.0f}")
             nums.set(k + ".w12", 100 * km_at(km, 12), "{:.0f}")
         if unmatched:
@@ -346,7 +359,7 @@ def edge_lag(rows, nums):
 
 def lag_table(res, path):
     L = [r"\begin{tabular}{@{}llrrrrrrl@{}}", r"\toprule",
-         r"Metric & Data end & Steps & By edge & By larger & Matched & KM median & $\leq$6 / $\leq$12 mo & $\leq$4B: KM median \\",
+         r"Metric & Data end & Steps & By edge & By larger & Matched & KM median (at risk) & $\leq$6 / $\leq$12 mo & $\leq$4B: KM median \\",
          r"\midrule"]
     fmt = lambda v: "n.r." if v is None else f"{v:.0f}"
     for m, r in res.items():
@@ -354,8 +367,15 @@ def lag_table(res, path):
         med = km_median(r["km"]) if nl else None
         w = f"{100 * km_at(r['km'], 6):.0f}\\% / {100 * km_at(r['km'], 12):.0f}\\%" if nl else "--"
         m4 = fmt(km_median(r["km4"])) if r["n4"] else "--"
+        if not nl:
+            mc = "--"
+        elif med is None:
+            mc = "n.r."
+        else:
+            ar = at_risk(r["st"], med)
+            mc = f"{med:.0f} ({ar})" + (r"$^\ast$" if ar < MIN_AT_RISK else "")
         L.append(f"{LABEL.get(m, esc(m))} & {r['end'].isoformat()[:7]} & {nl + r['by_edge']} & {r['by_edge']} & {nl} & "
-                 f"{len(r['matched'])} & {fmt(med) if nl else '--'} & {w} & {m4} ({r['u4']} open) \\\\")
+                 f"{len(r['matched'])} & {mc} & {w} & {m4} ({r['u4']} open) \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
 
@@ -388,13 +408,13 @@ def draw_lag(axes, st, res):
                    edgecolor=st.RED_LIGHT, linewidth=0.5, zorder=1)
         med = km_median(r["km"]) if r["st"] else None
         txt = ("all steps set by edge models" if not r["st"] else
-               (f"KM median lag {med:.0f} mo" if med is not None else "KM median not reached") +
+               (f"KM median {med:.0f} mo" if med is not None else "KM median n.r.") +
                f"; {len(r['matched'])}/{len(r['st'])} matched")
-        ax.text(0.97, 0.04, txt, transform=ax.transAxes, fontsize=7.5, va="bottom", ha="right",
-                bbox=dict(facecolor="white", edgecolor="none", pad=0.5))
+        ax.set_xlabel(txt, fontsize=7.5, labelpad=2)
         ax.set_title(LABEL[m], fontsize=9)
         ax.set_ylabel(UNIT.get(m, "pts"), fontsize=9)
-        ax.xaxis.set_major_locator(mdates.YearLocator())
+        span = (r["end"] - to_date(r["d"][0]["rel"])).days / 365.25
+        ax.xaxis.set_major_locator(mdates.YearLocator(2 if span > 3.5 else 1))
         ax.xaxis.set_major_formatter(mdates.DateFormatter("%Y"))
         ax.tick_params(axis="x", labelsize=8)
     return axes
@@ -412,9 +432,28 @@ ORG_LABEL = {"Qwen": "Qwen", "google": "Gemma 3", "meta-llama": "Llama", "micros
              "mistralai": "Mistral", "HuggingFaceTB": "SmolLM2"}
 
 
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+
 def memory_points(ret, atlas):
     """Chance-adjusted accuracy (mean of 3 tasks, same items for every model) vs. file size."""
     disk = {(r["variant_repo_id"], r.get("variant_file")): r.get("disk_gb") for r in atlas["records"]}
+    # exact byte sizes of the same files, recorded by the speed runs (MEASURED on the runner)
+    import csv
+    import glob
+    bench = {}
+    for f in glob.glob(str(ROOT_DIR / "bench" / "results" / "*.csv")):
+        for r in csv.DictReader(open(f)):
+            try:
+                if r.get("variant_file") and r.get("file_size_bytes"):
+                    bench[(r["variant_repo"], r["variant_file"])] = int(float(r["file_size_bytes"])) / 1e9
+            except ValueError:
+                pass
+    # same model, same llama.cpp quant type, another uploader (hub metadata): a close proxy for the size
+    same_q = {}
+    for r in atlas["records"]:
+        if r.get("disk_gb") and r.get("quant_type"):
+            same_q.setdefault((r["model_id"], r["quant_type"].upper()), r["disk_gb"])
     from figures import model_params  # noqa: F401 (also used below)
     par = {}
     for r in atlas["records"]:
@@ -437,9 +476,11 @@ def memory_points(ret, atlas):
             continue
         x = meta[key]
         m, q = key
-        g = disk.get((x["variant_repo_id"], x.get("variant_file") or None))
+        g = disk.get((x["variant_repo_id"], x.get("variant_file") or None)) or bench.get((x["variant_repo_id"], x.get("variant_file")))
         p = par.get(m) or model_params({"model_id": m})
         src = "file"
+        if not g and not q.upper().startswith("UD-") and same_q.get((m, q.upper())):
+            g, src = same_q[(m, q.upper())], "sibling"
         if not g:
             if not p or q not in NOMINAL_BPW:
                 continue
@@ -466,6 +507,9 @@ def family_key(m):
     return org + "/" + name
 
 
+MIN_PAIR_BITS = 2.5  # below this the larger sibling's file is a 1-2 bit file
+
+
 def memory_budget(pts, nums):
     if not pts:
         return
@@ -476,6 +520,8 @@ def memory_budget(pts, nums):
     nums.set("x.mem.pareto.lowbits", sum(1 for z in P if (z["bpw"] or 16) < 6))
     nums.set("x.mem.pareto.16bit", sum(1 for z in P if (z["bpw"] or 0) >= 16))
     nums.set("x.mem.nominal", sum(1 for z in pts if z["src"] == "nominal"))
+    nums.set("x.mem.sibling", sum(1 for z in pts if z["src"] == "sibling"))
+    nums.set("x.mem.exact", sum(1 for z in pts if z["src"] == "file"))
     # within-family: at matched memory, larger sibling at low bits vs smaller sibling at 8/16 bits
     wins, ties, losses, pairs = 0, 0, 0, []
     by_model = defaultdict(list)
@@ -501,7 +547,7 @@ def memory_budget(pts, nums):
                     diff = c["acc"] - h["acc"]
                     # binomial SE per file (items treated as independent between files: conservative, the items are shared)
                     thr = 1.96 * math.sqrt(c["se"] ** 2 + h["se"] ** 2)
-                    pairs.append((fam, small, h["quant"], big, c["quant"], h["gb"], c["gb"], diff, thr))
+                    pairs.append((fam, small, h["quant"], big, c["quant"], h["gb"], c["gb"], diff, thr, h["src"], c["src"]))
                     if diff > thr:
                         wins += 1
                     elif diff < -thr:
@@ -521,8 +567,24 @@ def memory_budget(pts, nums):
             nums.set("x.mem.win.bits.max", max(wb), "{:.1f}")
         nums.set("x.mem.pairs.models", len({p[1] for p in pairs} | {p[3] for p in pairs}))
         nums.set("x.mem.pairs.qwen3", sum(1 for p in pairs if "Qwen3" in p[1]))
-        nums.set("x.mem.pairs.nominal", sum(1 for p in pairs if any(z["src"] == "nominal" for z in by_model[p[1]] + by_model[p[3]]
-                                                                         if z["quant"] in (p[2], p[4]))))
+        nums.set("x.mem.pairs.nominal", sum(1 for p in pairs if "nominal" in (p[9], p[10])))
+        nums.set("x.mem.pairs.sibling", sum(1 for p in pairs if "sibling" in (p[9], p[10]) and "nominal" not in (p[9], p[10])))
+        for tag, sel in (("ge", lambda p: NOMINAL_BPW.get(p[4], 16) >= MIN_PAIR_BITS),
+                         ("lt", lambda p: NOMINAL_BPW.get(p[4], 16) < MIN_PAIR_BITS)):
+            ps = [p for p in pairs if sel(p)]
+            nums.set(f"x.mem.{tag}.pairs", len(ps))
+            nums.set(f"x.mem.{tag}.wins", sum(1 for p in ps if p[7] > p[8]))
+            nums.set(f"x.mem.{tag}.ties", sum(1 for p in ps if abs(p[7]) <= p[8]))
+            nums.set(f"x.mem.{tag}.losses", sum(1 for p in ps if p[7] < -p[8]))
+            pe = [p for p in ps if p[9] == "file" and p[10] == "file"]
+            nums.set(f"x.mem.{tag}.exact.pairs", len(pe))
+            nums.set(f"x.mem.{tag}.exact.wins", sum(1 for p in pe if p[7] > p[8]))
+        nums.set("x.mem.minbits", MIN_PAIR_BITS, "{:.1f}")
+        ex = [p for p in pairs if p[9] == "file" and p[10] == "file"]
+        nums.set("x.mem.exact.pairs", len(ex))
+        nums.set("x.mem.exact.wins", sum(1 for p in ex if p[7] > p[8]))
+        nums.set("x.mem.exact.losses", sum(1 for p in ex if p[7] < -p[8]))
+        nums.set("x.mem.exact.ties", sum(1 for p in ex if abs(p[7]) <= p[8]))
     return pairs
 
 
@@ -968,6 +1030,16 @@ def draw_ecosystem(axes, st, by_q, nvar, edge, sc, band, fmts):
 
 # --------------------------------------------------------------------------- E8 saturation / concentration
 
+def short_id(model_id):
+    """Last path part; for timm ids (name.pretraining_tag, tag without '-') drop the tag."""
+    n = model_id.split("/")[-1]
+    head, _, tail = n.partition(".")
+    return head if tail and "-" not in tail and "_" in tail else n
+
+
+UNDER_REVIEW_METRICS = {"vbench_total"}  # text-to-video frontier match under review (Section 5.1)
+
+
 def saturation(rows, nums, path):
     L = [r"\begin{tabular}{@{}lrrrl@{}}", r"\toprule",
          r"Metric & $n$ & Within 5\% & Top-10 families & Best fitting model \\", r"\midrule"]
@@ -995,8 +1067,10 @@ def saturation(rows, nums, path):
         e = [x for x in d if x["role"] == EDGE_ROLE]
         be = max(e, key=lambda x: x["y"]) if e else None
         keep.append((m, len(d), within, fam))
-        L.append(f"{LABEL.get(m, esc(m))} & {len(d)} & {within} & {fam} & "
-                 f"{esc(be['model'].split('/')[-1]) if be else '--'} \\\\")
+        nm = short_id(be["model"]) if be else None
+        flag = r"$^\ast$" if m in UNDER_REVIEW_METRICS else ""
+        L.append(f"{LABEL.get(m, esc(m))}{flag} & {len(d)} & {within} & {fam} & "
+                 f"{esc(nm) if nm else '--'} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
     sat = [k for k in keep if k[2] / k[1] >= 0.25]
@@ -1009,6 +1083,7 @@ def saturation(rows, nums, path):
 # --------------------------------------------------------------------------- E9 toolkit and worked queries
 
 TOOLKIT_SKIP = set()
+STREAM_GB = 12.0  # a 16-bit file this large, quantized at load on a 16 GB host, needs layer-by-layer (streamed) loading
 
 
 def toolkit(atlas, subs, nums, path):
@@ -1052,6 +1127,11 @@ def toolkit(atlas, subs, nums, path):
     nums.set("x.kit.missing", ", ".join(s["name"] if "name" in s else s["id"] for s in subs if s["id"] not in have))
     peak = max((b[3].get("min_mem_gb") or 0) for _, b in rows) if rows else 0
     mem = sorted((b[3].get("min_mem_gb") or 0) for _, b in rows)
+    stream = {b[3]["id"]: b[2]["model_id"] for _, b in rows
+              if str(b[3].get("quant_type") or b[3].get("format")).upper() == "INT8" and b[3]["disk_gb"] > STREAM_GB}
+    nums.set("x.kit.stream.n", len(stream))
+    nums.set("x.kit.stream.names", ", ".join(sorted({esc(v.split("/")[-1]) for v in stream.values()})))
+    nums.set("x.kit.stream.gb", STREAM_GB, "{:.0f}")
     nums.set("x.kit.n", len(rows))
     nums.set("x.kit.nsub", len(subs))
     nums.set("x.kit.disk", tot, "{:.0f}")
@@ -1066,29 +1146,30 @@ def toolkit(atlas, subs, nums, path):
         pp = o.get("params_total") or 0
         ptxt = f"{pp / 1e9:.2g}B" if pp >= 1e8 else f"{pp / 1e6:.2g}M"
         g = f["disk_gb"]
-        L.append(f"\\texttt{{{esc(sid)}}} & {esc(o['model_id'].split('/')[-1][:36])} & "
+        L.append(f"\\texttt{{{esc(sid)}}} & {esc(short_id(o['model_id'])[:36])} & "
                  f"{ptxt} & {esc(str(fl))} & {g:.1f} & " if g >= 0.1 else
-                 f"\\texttt{{{esc(sid)}}} & {esc(o['model_id'].split('/')[-1][:36])} & {ptxt} & {esc(str(fl))} & {g:.2g} & ")
-        L[-1] += f"{(f.get('min_mem_gb') or 0):.1f} & {sc:.0f} \\\\"
+                 f"\\texttt{{{esc(sid)}}} & {esc(short_id(o['model_id'])[:36])} & {ptxt} & {esc(str(fl))} & {g:.2g} & ")
+        flag = r"$^\dagger$" if str(fl).upper() == "INT8" and g > STREAM_GB else ""
+        L[-1] += f"{(f.get('min_mem_gb') or 0):.1f}{flag} & {sc:.0f} \\\\"
     L += [r"\midrule", f"Total, {len(distinct)} distinct files & & & & {tot:.1f} & & \\\\", r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
     return rows
 
 
 QUERIES = [  # (label, sub_area, tier, commercial only)
-    ("Chat assistant on an 8\\,GB laptop, commercial use", "text.chat", "apple_8g", True),
-    ("Speech recognition on a 4\\,GB Raspberry Pi 5", "speech.asr", "sbc_4g", False),
-    ("Document OCR on an 8\\,GB phone", "vision.ocr_document", "phone_8g", False),
-    ("Semantic search on a 16\\,GB 4-core CPU, commercial use", "retrieval.embeddings", "cpu_4c_16g", True),
-    ("Text-to-image on a 16\\,GB 4-core CPU", "imagegen.t2i", "cpu_4c_16g", False),
-    ("Voice cloning on a 16\\,GB Mac, commercial use", "speech.voice_cloning", "apple_16g", True),
+    ("Chat, 8\\,GB laptop, commercial", "text.chat", "apple_8g", True),
+    ("Speech recognition, 4\\,GB Pi 5", "speech.asr", "sbc_4g", False),
+    ("Document OCR, 8\\,GB phone", "vision.ocr_document", "phone_8g", False),
+    ("Embeddings, 16\\,GB CPU, commercial", "retrieval.embeddings", "cpu_4c_16g", True),
+    ("Text-to-image, 16\\,GB CPU", "imagegen.t2i", "cpu_4c_16g", False),
+    ("Voice cloning, 16\\,GB Mac, commercial", "speech.voice_cloning", "apple_16g", True),
 ]
 
 
 def worked_queries(atlas, nums, path):
     rec = {r["id"]: r for r in atlas["records"]}
-    L = [r"\begin{tabular}{@{}p{2.3cm}p{2.6cm}lrp{2.1cm}l@{}}", r"\toprule",
-         r"Query & Answer (file) & Lic. & Score & Speed & Evidence \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}p{4.0cm}p{4.4cm}lrll@{}}", r"\toprule",
+         r"Query & Answer (file) & Lic. & Score & Speed & Evidence (score / speed) \\", r"\midrule"]
     for i, (lab, sub, tier, com) in enumerate(QUERIES):
         cells = [c for c in atlas["cells"] if c["sub_area"] == sub and c["compute_tier"] == tier
                  and c.get("feasibility") in ("fits", "tight")]
@@ -1108,7 +1189,7 @@ def worked_queries(atlas, nums, path):
         ev = (sp.get("evidence_level") or "none").lower()
         L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & "
                  f"{r.get('license_tier', '?')} & {c[key]:.0f} & {spt} & "
-                 f"score: {esc((c.get('evidence_level') or '').lower())}; speed: {ev} \\\\")
+                 f"{esc((c.get('evidence_level') or '').lower())} / {ev} \\\\")
         nums.set(f"x.q{i}.model", c["model_id"].split("/")[-1])
         nums.set(f"x.q{i}.score", c[key], "{:.0f}")
     L += [r"\bottomrule", r"\end{tabular}"]
