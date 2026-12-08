@@ -800,7 +800,7 @@ def render(N, K, sha):
         "robust_names": ", ".join(rob_names[:-1]) + " and " + rob_names[-1],
         "w_chat_speed": chat[7].replace("gen_tok_s", "tokens/s"), "kit_missing": N["x.kit.missing"].lower(), "w_asr": asr[2], "w_asr_score": asr[4], "w_chat": chat[2], "w_chat_file": chat[3], "w_chat_score": chat[4],
         "croissant": {"passes": "it loads without errors, with one warning"}.get(cro, cro),
-        "croissant_warn": warn[0] if warn else "none reported",
+        "croissant_warn": ", ".join(sorted(w.strip() for w in warn[0].split(","))) if warn else "none reported",
     }
     t = (HERE / "answers_template.md").read_text()
 
