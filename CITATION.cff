@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use the Open-Weight Model Atlas code or data, please cite it as below."
+type: software
+title: "Open-Weight Model Atlas"
+abstract: >-
+  A license-, compute- and quantization-aware atlas of open-weight AI models across
+  24 sub-areas of text, speech, vision, image generation, video, multimodal, retrieval
+  and audio. Every model gets a score normalized against the best open-weight model in
+  its sub-area, quality retained at each quantization level, and measured or predicted
+  speed per compute tier, with each number tagged MEASURED, PUBLISHED or PREDICTED.
+authors:
+  - given-names: Somesh
+    family-names: Mohapatra
+version: 1.0.0
+date-released: "2026-12-09"
+license:
+  - MIT
+  - CC-BY-4.0
+repository-code: "https://github.com/pikulsomesh/open-weight-model-atlas"
+url: "https://pikulsomesh.github.io/open-weight-model-atlas/"
+keywords:
+  - open-weight models
+  - edge AI
+  - quantization
+  - benchmarks
+  - model selection
+  - model licenses

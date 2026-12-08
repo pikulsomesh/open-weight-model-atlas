@@ -1,0 +1,24 @@
+{
+  "title": "Open-Weight Model Atlas",
+  "upload_type": "software",
+  "version": "1.0.0",
+  "creators": [
+    {"name": "Mohapatra, Somesh"}
+  ],
+  "description": "<p>A license-, compute- and quantization-aware atlas of open-weight AI models across 24 sub-areas of text, speech, vision, image generation, video, multimodal, retrieval and audio. Every model gets a score normalized against the best open-weight model in its sub-area, quality retained at each quantization level, and measured or predicted speed per compute tier, with each number tagged MEASURED, PUBLISHED or PREDICTED.</p><p>This archive holds the pipeline code, benchmark harnesses, curated data and the built atlas (<code>site/data/atlas.json</code>). Code is MIT-licensed; the atlas data (<code>site/data/atlas.json</code>, <code>snapshots/</code>, <code>curated/</code>) is CC BY 4.0. Benchmark results from third-party sources remain under those sources' terms. License tiers are guidance, not legal advice.</p>",
+  "license": "MIT",
+  "access_right": "open",
+  "keywords": [
+    "open-weight models",
+    "edge AI",
+    "quantization",
+    "benchmarks",
+    "model selection",
+    "model licenses"
+  ],
+  "related_identifiers": [
+    {"identifier": "https://github.com/pikulsomesh/open-weight-model-atlas", "relation": "isSupplementTo", "resource_type": "software", "scheme": "url"},
+    {"identifier": "https://pikulsomesh.github.io/open-weight-model-atlas/", "relation": "isDocumentedBy", "scheme": "url"}
+  ],
+  "notes": "Released together with the v1.0.0 tag of the GitHub repository. Data license: CC BY 4.0 (see DATA_LICENSE)."
+}
