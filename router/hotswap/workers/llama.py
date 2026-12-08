@@ -1,0 +1,87 @@
+"""llama.cpp worker (text, vision and speech-in models): one llama-server process per model."""
+from __future__ import annotations
+
+import base64
+import io
+import os
+import time
+from pathlib import Path
+
+from ..kit import ModelSpec
+
+
+def _data_url(path: str) -> str:
+    ext = Path(path).suffix.lower().lstrip(".") or "png"
+    mime = {"jpg": "jpeg"}.get(ext, ext)
+    return f"data:image/{mime};base64," + base64.b64encode(Path(path).read_bytes()).decode()
+
+
+def _wav16k_b64(path: str) -> str:
+    import numpy as np
+    import soundfile as sf
+
+    x, sr = sf.read(path, dtype="float32", always_2d=False)
+    if x.ndim > 1:
+        x = x.mean(axis=1)
+    if sr != 16000:
+        n = int(len(x) * 16000 / sr)
+        x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x).astype("float32")
+    buf = io.BytesIO()
+    sf.write(buf, x, 16000, format="WAV", subtype="PCM_16")
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+class LlamaWorker:
+    def __init__(self, spec: ModelSpec, threads: int | None = None, token: str | None = None, **_):
+        self.spec, self.threads = spec, threads or os.cpu_count()
+        self.token = token or os.environ.get("HF_TOKEN")
+        self.srv = None
+        self._paths: list[str] = []
+        self.was_warm = None
+
+    def resolve(self) -> tuple[Path, list[str]]:
+        from router.serve import resolve_gguf, server_args
+
+        path = resolve_gguf(self.spec.gguf, self.token)
+        extra = server_args(self.spec.gguf, self.token)
+        self._paths = [str(path)] + [extra[1]] if extra else [str(path)]
+        return path, extra
+
+    def files(self) -> list[str]:
+        if not self._paths:
+            self.resolve()
+        return self._paths
+
+    def start(self) -> float:
+        from router.serve import LlamaServer
+
+        path, extra = self.resolve()             # downloads on first use (not timed as load)
+        self.srv = LlamaServer(path, ctx=self.spec.ctx, threads=self.threads, extra=extra + self.spec.extra_args)
+        return self.srv.start()
+
+    def chat(self, messages: list[dict], max_tokens: int = 512, stream: bool = False, **kw) -> dict:
+        return self.srv.chat(messages, max_tokens=max_tokens, stream=stream, **kw)
+
+    def run(self, req: dict) -> dict:
+        """req: {messages, max_tokens, image?: path, audio?: path}. Media are attached to the
+        last user message (OpenAI content parts, as llama-server's multimodal API expects)."""
+        msgs = [dict(m) for m in req["messages"]]
+        parts = []
+        if req.get("image"):
+            parts.append({"type": "image_url", "image_url": {"url": _data_url(req["image"])}})
+        if req.get("audio"):
+            parts.append({"type": "input_audio", "input_audio": {"data": _wav16k_b64(req["audio"]), "format": "wav"}})
+        if parts:
+            msgs[-1] = {"role": "user", "content": parts + [{"type": "text", "text": msgs[-1]["content"]}]}
+        t0 = time.perf_counter()
+        out = self.srv.chat(msgs, max_tokens=req.get("max_tokens", 384), stream=req.get("stream", True))
+        return {"text": out["text"], "ttft_s": out.get("ttft_s"), "run_s": time.perf_counter() - t0,
+                "n_tokens": out.get("n_tokens")}
+
+    def stop(self) -> None:
+        if self.srv:
+            self.srv.stop()
+            self.srv = None
+
+    def rss_gb(self) -> float | None:
+        return self.srv.rss_gb() if self.srv else None
