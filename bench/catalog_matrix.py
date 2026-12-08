@@ -28,6 +28,8 @@ ROUTES = [
     ("vision.ocr_document", "vlm", "gguf"),
     ("multimodal.", "vlm", "gguf"),
     ("imagegen.t2i", "image", "hf"),
+    ("video.t2v", "video", "hf"),
+    ("video.i2v", "video", "hf"),
     ("audio.music_gen", "music", "hf"),
 ]
 GGUF_PREF = ["bartowski", "unsloth", "ggml-org", "lmstudio-community"]

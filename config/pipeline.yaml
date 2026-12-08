@@ -16,6 +16,9 @@ memory_model:
     speech: 0.3                    # 30 s chunk
     image_generation: 1.5          # 1024x1024 latents + VAE decode activations
     retrieval: 0.3                 # 512-token batch-1 activations
+    video: 2.0                     # denoiser stage: video latents + attention activations (default resolution)
+    video_encode: 0.5              # encoder stage (text / image encoder, run once per prompt)
+  video_fp32_budget_gb: 10.0       # video stages with larger FP32 weights run in BF16 (bench/hf_bench.py FP32_BUDGET_GB)
   # When config.json is missing or has no layer/head counts, KV is unknown and
   # min_mem_gb is null -> compute_fit "unknown". We do not guess.
 
@@ -59,7 +62,7 @@ coverage_targets:       # taxonomy v0.4.0 (16 GB / 4-core scope): counts of role
     speech: 300
     vision: 500
     image_generation: 100
-    video: 30
+    video: 40
     audio: 100
     multimodal: 20
 # Benchmark catalog (bench/catalog.json) for the speed and quality harnesses: top edge
@@ -83,6 +86,8 @@ catalog:
     imagegen.t2i: 150
     imagegen.editing: 40
     video.understanding: 100
+    video.t2v: 60          # speed: Diffusers pipelines only (bench/queue/video_2026-12-07*.txt), reduced protocol
+    video.i2v: 40
     audio.understanding: 200
     audio.music_gen: 60
     multimodal.generalist: 80

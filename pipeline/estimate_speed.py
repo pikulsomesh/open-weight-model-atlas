@@ -178,13 +178,14 @@ RECORDS = ROOT / "raw" / "records_base.json"
 SPEED_JSON = ROOT / "raw" / "speed.json"
 HEADLINE = {"llm": ("tg128", "gen_tok_s"), "embed": ("pp512|b32_128tok", None), "rerank": ("pp512|b32_pairs_256tok", None),
             "vlm": ("tg128", "gen_tok_s"), "asr": ("rtfx_600s_en", "rtfx"), "tts": (None, "rtf"),
-            "vision": (None, "images_s"), "image": ("512x512_1step|512x512_4step", "s_per_image")}
+            "vision": (None, "images_s"), "image": ("512x512_1step|512x512_4step", "s_per_image"),
+            "video": ("256x256x17f_4step", "s_per_video")}
 
 
 def quant_slug(row: dict) -> str:
     """Record-id suffix for a bench row (agreed with the data pipeline):
-    GGUF quants -> gguf-<quant>; ternary -> ternary-<type>; PyTorch FP32 -> the model's base
-    record (resolved later, marker "__base__"); torch dynamic INT8 -> torch-int8-dynamic."""
+    GGUF quants -> gguf-<quant>; ternary -> ternary-<type>; PyTorch FP32/BF16 -> the model's base
+    record (resolved later, marker "__base__": original safetensors weights, else pytorch_bin); torch dynamic INT8 -> torch-int8-dynamic."""
     q = row["quant"].lower()
     if row.get("backend", "").startswith("pytorch_cpu"):
         return "torch-int8-dynamic" if q == "int8-dynamic" else "__base__"
@@ -233,9 +234,10 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
     measured = measured_entries(load_rows(globs))
     cfg = yaml.safe_load(open(TIERS))
     base_ids = {}
-    for rec in records:  # base record = original safetensors weights of each model
-        if rec.get("format") == "safetensors" and not rec.get("quant_method"):
-            base_ids.setdefault(rec["model_id"], rec["id"])
+    for fmt in ("safetensors", "pytorch_bin"):  # base record = original weights (safetensors first)
+        for rec in records:
+            if rec.get("format") == fmt and rec.get("quant_method") in (None, "none") and not rec.get("is_variant"):
+                base_ids.setdefault(rec["model_id"], rec["id"])
     for rid in [k for k in measured if k.endswith("::__base__")]:
         mid = rid.split("::")[0]
         if mid in base_ids:

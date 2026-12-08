@@ -347,6 +347,102 @@ def adapter_atlas_measured(http: Http, src: dict) -> list[dict]:
     return out
 
 
+# ------------------------------------------------------------------ VBench (text-to-video, image-to-video)
+VB_LINK = re.compile(r"^\s*\[(.*?)\]\((.*?)\)\s*$")
+
+
+def _vb_num(v) -> float | None:
+    """Leaderboard cells are fractions or percent strings ("96.45%"); return a 0-1 fraction."""
+    if v is None or (isinstance(v, float) and pd.isna(v)):
+        return None
+    s = str(v).strip()
+    if not s or s.lower() in ("nan", "-", "none"):
+        return None
+    pct = s.endswith("%")
+    try:
+        x = float(s.rstrip("%"))
+    except ValueError:
+        return None
+    return x / 100.0 if pct or x > 1.0 else x
+
+
+def vbench_total(dims: dict[str, float], cfg: dict) -> tuple[float, float, float] | None:
+    """The leaderboard's own score (Space app.py / constants.py): min-max normalize each dimension
+    with the published Min/Max, weight it, average inside each group, then blend the two groups."""
+    norm = cfg["normalize"]
+    w = cfg["dim_weight"]
+    def group(names: list[str]) -> float | None:
+        if any(dims.get(n) is None for n in names):
+            return None
+        s = sum((dims[n] - norm[n][0]) / (norm[n][1] - norm[n][0]) * w[n] for n in names)
+        return s / sum(w[n] for n in names)
+    a, b = group(cfg["group_a"]), group(cfg["group_b"])
+    if a is None or b is None:
+        return None
+    wa, wb = cfg["group_weights"]
+    return (a * wa + b * wb) / (wa + wb), a, b
+
+
+def _vb_tables(http: Http, src: dict) -> list[dict]:
+    """The leaderboard's dataframes as the public Space serves them (Gradio /config: the initial
+    value of every table component). The submissions dataset behind them is private (401)."""
+    j = http.get_json(src["data_url"], max_age_s=20 * 3600)
+    out = []
+    for c in (j or {}).get("components", []):
+        if c.get("type") == "dataframe":
+            v = (c.get("props") or {}).get("value") or {}
+            if v.get("headers") and v.get("data"):
+                out.append(v)
+    return out
+
+
+def adapter_vbench(http: Http, src: dict) -> list[dict]:
+    tables = _vb_tables(http, src)
+    if not tables:
+        log(f"benchmarks: vbench: no tables at {src['data_url']}")
+        return []
+    out = []
+    for feed in src["feeds"]:
+        cfg = src["formula"][feed["metric"]]
+        need = {h.lower() for h in feed["headers"]} | {n.lower() for n in cfg["group_a"] + cfg["group_b"]}
+        cands = [tb for tb in tables if need <= {h.strip().lower() for h in tb["headers"]}]
+        if not cands:
+            log(f"benchmarks: vbench/{feed['metric']}: no table with headers {sorted(need)}")
+            continue
+        tb = max(cands, key=lambda tb: len(tb["data"]))   # the main tab holds every submission
+        hdr = [h.strip().lower() for h in tb["headers"]]
+        n0, n_off = len(out), 0
+        for cells in tb["data"]:
+            r = dict(zip(hdr, cells))
+            raw = str(r.get("model name (clickable)") or r.get("model name") or "")
+            mm = VB_LINK.match(raw)
+            name, link = (mm.group(1).strip(), mm.group(2).strip()) if mm else (raw.strip(), None)
+            acc = str(r.get("accessibility") or "")
+            am = VB_LINK.match(acc)
+            acc_label, acc_link = (am.group(1).strip(), am.group(2).strip()) if am else (acc.strip(), None)
+            dims = {n: _vb_num(r.get(n.lower())) for n in cfg["group_a"] + cfg["group_b"]}
+            shown = _vb_num(r.get("total score"))
+            tot = vbench_total(dims, cfg)
+            if shown is None and tot is None:
+                continue
+            if shown is not None and tot is not None and abs(shown - tot[0]) > 0.0015:
+                n_off += 1
+            hint = next((u for u in (link, acc_link) if u and "huggingface.co/" in u), link or acc_link)
+            out.append(row(
+                source=src["id"], source_model=name, match_hint=hint, metric=feed["metric"],
+                value=round((shown if shown is not None else tot[0]) * 100, 2), unit="percent",
+                higher_is_better=True, settings=src["canonical_settings"][feed["metric"]],
+                as_of=str(r.get("date") or today())[:10], url=src["url"],
+                extra={"sampled_by": r.get("sampled by"), "evaluated_by": r.get("evaluated by"),
+                       "accessibility": acc_label or None, "certification": (r.get("certification") or "").strip() or None,
+                       "recomputed_total": round(tot[0] * 100, 2) if tot else None,
+                       cfg["group_names"][0]: round(tot[1] * 100, 2) if tot else None,
+                       cfg["group_names"][1]: round(tot[2] * 100, 2) if tot else None}))
+        log(f"benchmarks: vbench/{feed['metric']}: {len(out) - n0} rows from a {len(tb['data'])}-row table; "
+            f"{n_off} rows where the shown total differs from the recomputed one by > 0.15 points")
+    return out
+
+
 # ------------------------------------------------------------------ leaderboard pages (v1 gap sub-areas)
 # These leaderboards publish no HF ids (or old ones), so each source carries an `aliases`
 # map in sources.yaml: leaderboard name (or linked repo id) -> inventory repo id, checked by
@@ -595,6 +691,7 @@ ADAPTERS = {
     "openvlm": adapter_openvlm,
     "livecodebench": adapter_livecodebench,
     "model_index": adapter_model_index,
+    "vbench": adapter_vbench,
     "ruler": adapter_ruler,
     "longbench_v2": adapter_longbench_v2,
     "videomme": adapter_videomme,

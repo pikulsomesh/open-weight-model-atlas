@@ -1,10 +1,10 @@
-# License batch 54 (2026-12-07)
+# License batch 54 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `google/t5gemma-b-b-ul2`
+## Family `litert-community/gemma3`
 
-- Representative repo: https://huggingface.co/google/t5gemma-b-b-ul2 (10,550 downloads)
+- Representative repo: https://huggingface.co/litert-community/Gemma3-1B-IT (12,284 downloads)
 - Other repos: none
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
@@ -13,434 +13,293 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `facebook/mask2former-swin-small-ade-semantic`
+## Family `stabilityai/stable-audio-open-small`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-ade-semantic (10,483 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-audio-open-small (12,195 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
+- Card license_link: LICENSE
+- Gated: yes
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/stabilityai/stable-audio-open-small/blob/main/LICENSE
 
-## Family `stablediffusionapi/anythingelse-v4`
+```text
+STABILITY AI COMMUNITY LICENSE AGREEMENT
+	
+Last Updated: July 5, 2024
 
-- Representative repo: https://huggingface.co/stablediffusionapi/anythingelse-v4 (10,433 downloads)
+1. INTRODUCTION
+
+This Agreement applies to any individual person or entity (“You”, “Your” or “Licensee”) that uses or distributes any portion or element of the Stability AI Materials  or Derivative Works thereof for any Research & Non-Commercial or Commercial purpose. Capitalized terms not otherwise defined herein are defined in Section V below.
+
+This Agreement is intended to allow research, non-commercial, and limited commercial uses of the Models free of charge. In order to ensure that certain limited commercial uses of the Models continue to be allowed, this Agreement  preserves free access to the Models for people or organizations  generating annual revenue of less than US $1,000,000 (or local currency equivalent).  
+
+By clicking “I Accept”  or by using or distributing or using any portion or element of the Stability Materials or Derivative Works, You agree that You have read, understood and are bound by the terms of this Agreement. If You are acting on behalf of a company, organization or other entity, then “You” includes you and that entity, and You agree that You: (i) are an authorized representative of such entity with the authority to bind such entity to this Agreement, and (ii) You agree to the terms of this Agreement on that entity’s behalf. 
+
+2. RESEARCH & NON-COMMERCIAL USE LICENSE
+
+Subject to the terms of this Agreement, Stability AI grants You a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable and royalty-free limited license under Stability AI’s intellectual property or other rights owned by Stability AI embodied in the Stability AI Materials to use, reproduce, distribute, and create Derivative Works of, and make modifications to, the Stability AI Materials for any Research or Non-Commercial Purpose. “Research Purpose” means academic or scientific advancement, and in each case, is not primarily intended for commercial advantage or monetary compensation to You or others. “Non-Commercial Purpose” means any purpose other than a Research Purpose that is not primarily intended for commercial advantage or monetary compensation to You or others, such as personal use (i.e., hobbyist) or evaluation and testing.  
+
+3. COMMERCIAL USE LICENSE
+
+Subject to the terms of this Agreement (including the remainder of this Section III), Stability AI grants You a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable and royalty-free limited license under Stability AI’s intellectual property or other rights owned by Stability AI embodied in the Stability AI Materials to use, reproduce, distribute, and create Derivative Works of, and make modifications to, the Stability AI Materials for any Commercial Purpose. “Commercial Purpose” means any purpose other than a Research Purpose or Non-Commercial Purpose that is primarily intended for commercial advantage or monetary compensation to You or others, including but not limited to, (i) creating, modifying, or distributing Your product or service, including via a hosted service or application programming interface, and (ii) for Your business’s or organization’s internal operations. 
+If You are using or distributing the Stability AI Materials for a Commercial Purpose, You must register with Stability AI at (https://stability.ai/community-license). If at any time You or Your Affiliate(s), either individually or in aggregate, generate more than USD $1,000,000 in annual revenue (or the equivalent thereof in Your local currency), regardless of whether that revenue is generated directly or indirectly from the Stability AI Materials or Derivative Works, any licenses granted to You under this Agreement shall terminate as of such date. You must request a license from Stability AI at (https://stability.ai/enterprise) , which Stability AI may grant to You in its sole discretion. If you receive Stability AI Materials, or any Derivative Works thereof, from a Licensee as part of an integrated end user product, then Section III of this Agreement will not apply to you.
+
+4. GENERAL TERMS
+
+Your Research, Non-Commercial, and Commercial License(s) under this Agreement are subject to the following terms.
+a.  Distribution & Attribution. If You distribute or make available the Stability AI Materials or a Derivative Work to a third party, or a product or service that uses any portion of them, You shall: (i) provide a copy of this Agreement to that third party, (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "This Stability AI Model is licensed under the Stability AI Community License, Copyright ©  Stability AI Ltd. All Rights Reserved”, and (iii) prominently display “Powered by Stability AI” on a related website, user interface, blogpost, about page, or product documentation.  If You create a Derivative Work, You may add your own attribution notice(s) to the “Notice” text file included with that Derivative Work, provided that You clearly indicate which attributions apply to the Stability AI Materials and state in the “Notice” text file that You changed the Stability AI Materials and how it was modified.
+b.  Use Restrictions. Your use of the Stability AI Materials and Derivative Works, including any output or results of the Stability AI Materials or Derivative Works, must comply with applicable laws and regulations (including Trade Control Laws and equivalent regulations) and adhere to the Documentation and Stability AI’s AUP, which is hereby incorporated by reference. Furthermore, You will not use the Stability AI Materials or Derivative Works, or any output or results of the Stability AI Materials or Derivative Works, to create or improve any foundational generative AI model (excluding the Models or Derivative Works). 
+c.  Intellectual Property. 
+(i) Trademark License.  No trademark licenses are granted under this Agreement, and in connection with the Stability AI Materials or Derivative Works, You may not use any name or mark owned by or associated with Stability AI or any of its Affiliates, except as required under Section IV(a) herein.
+(ii)  Ownership of Derivative Works.  As between You and Stability AI, You are the owner of Derivative Works You create, subject to Stability AI’s ownership of the Stability AI Materials and any Derivative Works made by or for Stability AI.
+(iii)  Ownership of Outputs. As between You and Stability AI, You own any outputs generated from the Models or Derivative Works to the extent permitted by applicable law. 
+(iv)  Disputes.  If You or Your Affiliate(s) institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Stability AI Materials, Derivative Works or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to Your use or distribution of the Stability AI Materials or Derivative Works in violation of this Agreement.
+(v)  Feedback.  From time to time, You may provide Stability AI with verbal and/or written suggestions, comments or other feedback related to Stability AI’s existing or prospective technology, products or services (collectively, “Feedback”). You are not obligated to provide Stability AI with Feedback, but to the extent that You do, You hereby grant Stability AI a perpetual, irrevocable, royalty-free, fully-paid, sub-licensable, transferable, non-exclusive, worldwide right and license to exploit the Feedback in any manner without restriction. Your Feedback is provided “AS IS” and You make no warranties whatsoever about any Feedback.
+d.  Disclaimer Of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE STABILITY AI MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OR LAWFULNESS OF USING OR REDISTRIBUTING THE STABILITY AI MATERIALS, DERIVATIVE WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE STABILITY AI MATERIALS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS.
+e.  Limitation Of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+f.  Term And Termination. The term of this Agreement will commence upon Your acceptance of this Agreement or access to the Stability AI Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if You are in breach of any term or condition of this Agreement. Upon termination of this Agreement, You shall delete and cease use of any Stability AI Materials or Derivative Works. Section IV(d), (e), and (g) shall survive the termination of this Agreement.
+g.  Governing Law.  This Agreement will be governed by and constructed in accordance with the laws of the United States and the State of California without regard to choice of law principles, and the UN Convention on Contracts for International Sale of Goods does not apply to this Agreement.
+
+5. DEFINITIONS 
+
+“Affiliate(s)” means any entity that directly or indirectly controls, is controlled by, or is under common control with the subject entity; for purposes of this definition, “control” means direct or indirect ownership or control of more than 50% of the voting interests of the subject entity.
+
+"Agreement" means this Stability AI Community License Agreement.
+
+“AUP” means the Stability AI Acceptable Use Policy available at (https://stability.ai/use-policy), as may be updated from time to time.
+
+"Derivative Work(s)” means (a) any derivative work of the Stability AI Materials as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model’s output, including “fine tune” and “low-rank adaptation” models derived from a Model or a Model’s output, but do not include the output of any Model.
+
+“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software or Models.
+
+“Model(s)" means, collectively, Stability AI’s proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing listed on Stability’s Core Models Webpage available at (https://stability.ai/core-models), as may be updated from time to time.
+
+"Stability AI" or "we" means Stability AI Ltd. and its Affiliates.
+
+"Software" means Stability AI’s proprietary software made available under this Agreement now or in the future.
+
+“Stability AI Materials” means, collectively, Stability’s proprietary Models, Software and Documentation (and any portion or combination thereof) made available under this Agreement. 
+
+“Trade Control Laws” means any applicable U.S. and non-U.S. export control and trade sanctions laws and regulations.
+```
+
+## Family `desert-ant-labs/uhm`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/uhm (12,171 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://license.desertant.com/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `kakaocorp/kanana-1.5-v`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct (10,428 downloads)
-- Other repos: none
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/uhm/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
+## Family `liquidai/d1-omni`
+
+- Representative repo: https://huggingface.co/LiquidAI/d1-Omni-2B (7,530 downloads)
+- Other repos: LiquidAI/d1-omni-600M
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct/blob/main/LICENSE
+Source: https://huggingface.co/LiquidAI/d1-Omni-2B/blob/main/LICENSE
 
 ```text
-KANANA LICENSE AGREEMENT
+LFM Open License v1.0 
 
-Kanana Release Date: July 17, 2025
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 
-This KANANA LICENSE AGREEMENT (this “Agreement”) is made by and between you and Kakao Corp. (“KAKAO”) that governs your use of Kanana Materials that KAKAO provides to you.
-By using, copying, modifying, distributing, performing, or displaying all or part of Kanana Materials, or otherwise accepting the terms and conditions of this Agreement, you agree to be bound by this Agreement. You hereby represent and warrant that (i) you are legally authorized to enter into this Agreement, and (ii) if you are entering into this Agreement on behalf of a legal entity, you have the authority to legally and validly bind such entity.
+1. Definitions.
 
-1. Definition
-    1.1 “Agreement” means the terms and conditions for use, copying, distribution and modification of Kanana Materials as set forth herein.
-    1.2 “KAKAO” means Kakao Corp.
-    1.3 “You” means an individual or legal entity that enters into this Agreement with KAKAO and exercises its rights hereunder or uses Kanana Materials for any purpose. If you enter into this Agreement on behalf of a legal entity, “you” shall include such entity.
-    1.4 “Kanana” means the basic large-scale language model, software, and algorithms distributed by KAKAO under this Agreement, including parameters (such as Model Weights and optimizer status), machine learning model codes, inference/learning/fine-tuning codes, and other related elements.
-    1.5 “Documentation” means the specifications, manuals, and other documentation accompanying Kanana distributed by KAKAO.
-    1.6 “Kanana Materials” means, collectively, Kanana and Documentation, including any portions or components thereof.
-    1.7 “Outputs” means information content generated by operating or otherwise using Kanana Materials.
-    1.8 “Derivative Works” means (i) any modifications to Kanana, (ii) any work of authorship based on Kanana, or (iii) any other designed machine learning models that either directly use the patterns of Model Weights, parameters, operations, and/or outputs or incorporate a substantial part of Kanana’s performance or functional characteristics through methods including, but not limited to, transfer learning, fine-tuning, or knowledge distillation. This includes distillation methods using Kanana’s intermediate data representations or a method based on the synthetic data outputs generated by Kanana; provided, however, that Outputs shall not be deemed to be Derivative Works.
-    1.9 “Model Weights” means a set of numerical parameter values generated during Kanana’s learning process, representing the result of substantial investment and effort by KAKAO.
+"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by this document.
 
-2. Grant of License and Use Policy
-    2.1 Grant of License. Subject to the terms and conditions of this Agreement, you are granted a non-exclusive, worldwide, non-transferrable, royalty-free limited license under KAKAO’s intellectual property or other rights owned by KAKAO that enables you to access, download, install, copy, use, reproduce, distribute, create Derivative Works of, and make modifications to Kanana Materials.
-    2.2 Policy on Prohibited Use. Your use of Kanana Materials and Derivative Works must comply with applicable laws and regulations and adhere to KAKAO’s Guidelines For Responsible AI (https://www.kakaocorp.com/page/responsible/detail/guidelinesForResponsibleAI), which is hereby incorporated into this Agreement.
-    2.3 This Agreement applies solely to Kanana-*** and shall not apply to any other models distributed by KAKAO under separate licenses. Licenses applicable to such other models shall not apply to Kanana-***.
-    2.4 The license terms applicable to a specific version of Kanana applies exclusively to that version and shall not extend to any other versions. Each version shall be deemed as an independent and separate work of authorship.
-    2.5 You may use each version of Kanana only in accordance with the license terms expressly specified for that version, and you shall not claim that the license terms applicable to one version apply to any other version.
-    2.6 You shall not combine different versions of Kanana versions that are subject to different license terms in order to circumvent any applicable license terms.
+"Licensor" shall mean Liquid AI, Inc.
 
-3. Redistribution
-    3.1 You may copy, distribute or disclose Kanana, Derivative Works, or any products or services that contain Kanana or Derivative Works; provided, however, that you shall:
-        (i) incorporate the compliance obligation set forth in the Policy on Prohibited Use provision of Section 2.2 in any agreement for use and distribution and notify subsequent users that such use restrictions apply;
-        (ii) provide any recipients of Kanana Materials or Derivative Works a copy of this Agreement;
-        (iii) expressly indicate in any files you have modified that it has been modified by you;
-        (iv) include a “Notice” text file that includes the following notice:
-            “Kanana is licensed in accordance with the Kanana License Agreement. Copyright © KAKAO Corp. All Rights Reserved.”; and
-        (v) clearly display the phrase “Powered by Kanana” on related websites, user interfaces, blog posts, introduction pages, or product documentation in a manner that is easily recognizable to users. In addition, if you use Kanana Materials or their outputs to create, train, improve, or enhance other AI models and distribute them, you must include ‘Kanana’ as a prefix to the name of such AI models.
-    3.2 You may add your own copyright statement to your modifications of Kanana Materials and may provide additional or different license terms and conditions; provided, however, that such additional or different license terms and conditions shall not violate or conflict with any provisions of this Agreement.
+"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
 
-4. Additional Commercial Terms
-    4.1 If you wish to engage in any of the following activities using Kanana Materials or any Derivative Works, you must obtain a separate commercial license expressly granted by KAKAO:
-        (i) Offering or (re)selling to third parties access to Kanana Materials or any Derivative Works through API, cloud platforms, or other remote access services;
-        (ii) Offering or (re)selling to third parties Kanana Materials or any Derivative Works in whole or in part, as part of a system integration (SI) or on-premise deployment solution; or
-        (iii) Offering or (re)selling to third parties Kanana Materials or any Derivative Works embedded in an on-device domains.
-    4.2 If, as of Kanana Release Date, the number of monthly active users of the products or services provided by you and/or your affiliates, is greater than 10 million in the preceding calendar month, you must obtain a separate commercial license expressly granted by KAKAO.
-    4.3 For clarity, unless your activities or conditions fall within those specified in Sections 4.1 and 4.2 above, you may use Kanana Materials or any Derivative Works for the development and operation of your own services without obtaining a commercial license from KAKAO.
-    4.4	The grant of any commercial license under Sections 4.1 and 4.2 shall be at KAKAO’s sole discretion
+"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
 
-5. Outputs
-KAKAO will not claim any rights to Outputs you generate using Kanana Materials. You shall be solely responsible for Outputs and the use thereof.
+"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
 
-6. Disclaimer of Warranty
-Unless required by law, Kanana Materials are provided on an “AS IS” basis, and KAKAO disclaims all warranties of any kind, both express and implied, including, without limitation, any warranties of title, non-infringement, merchantability, or fitness for a particular purpose.
+"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
 
-7. Limitation on Liability
-Unless required by law, in no event shall KAKAO be liable to you for damages, including any direct, indirect, special, consequential, incidental, and punitive damages of any character arising out of the use or inability to use Kanana Materials, Derivative Works, or Outputs, even if KAKAO has been advised of the possibility of such damages.
+"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work.
 
-8. Indemnification
-You shall indemnify and hold KAKAO harmless from and against any and all claims that may be filed by a third party as a result of your infringement of any third party’s rights or violation of any applicable law, to the extent caused by your use or distribution of Kanana Materials, Derivative Works, or Outputs; provided, however, that the foregoing shall not apply to claims resulting from KAKAO’s willful or gross negligence.
+"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
 
-9. Intellectual Property
-    9.1 This Agreement does not grant you any rights to use KAKAO’s trademarks, service marks, or product names. However, on a limited basis and solely for the purpose of complying with Section 3.1(v), KAKAO authorizes you to use the Kanana trademark, provided that KAKAO may require you to discontinue such use at any time if you impair the value of the Kanana trademark.
-    9.2 KAKAO retains ownership of Kanana Materials and Derivative Works created by KAKAO, but you will retain ownership of any Derivative Works and modifications made by you.
-    9.3 If you bring any legal action or proceeding against KAKAO or a third party alleging that the Kanana Materials, Derivative Works, or Outputs infringe your intellectual property rights, your rights under this Agreement shall automatically terminate as of the date such action is filed.
-    9.4 You acknowledge that Model Weights are a valuable asset of KAKAO. You shall not extract, copy, distribute, modify Model Weights or use them to train new models, except as expressly permitted under this Agreement.
-    9.5 The protections under this Agreement apply to all components of Kanana Materials (irrespective of whether it is recognized as a work of authorship), including, but not limited to, Model Weights, parameters, algorithms, or structures. You may exercise your rights in these components only to the extent expressly permitted under this Agreement.
+"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
 
-10. Term and Termination
-The term of this Agreement will commence upon your acceptance of this Agreement or access to Kanana Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. KAKAO may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of Kanana Materials and Derivative Works. Sections 5, 6, 7, 8, 10 and 11 shall survive the termination of this Agreement.
+"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
 
-11. Governing Law and Arbitration
-    11.1 This Agreement will be governed and construed under the laws of the Republic of Korea, without regard to its conflicts of laws principles.
-    11.2 Any disputes arising out of or in connection with this Agreement shall be finally settled by arbitration in accordance with the International Arbitration Rules of the Korean Commercial Arbitration Board. The number of arbitrators shall be one. The seat, or legal place, of arbitral proceedings shall be Seoul, Republic of Korea. The language to be used in the arbitral proceedings shall be English. Either party may seek interim or provisional relief from a court of competent jurisdiction, which shall not be considered a waiver of any provision in this Section. The arbitral tribunal also has the authority to issue orders for interim or provisional relief.
+"Commercial Use" shall mean any use of the Work for direct or indirect commercial advantage or monetary compensation.
 
-12. No Waiver
-KAKAO’s failure or delay in exercising any of its rights under this Agreement shall not constitute a waiver of such rights.
+"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized and operated exclusively for religious, charitable, scientific, testing for public safety, literary, or educational purposes, and which is exempt from federal income tax under Section 501(c)(3) of the United States Internal Revenue Code of 1986, as amended, or any equivalent non-profit or charitable organization in a foreign jurisdiction.
+
+"Non-Commercial or Research Purposes" shall mean purposes that do not involve any use of the Work or a Derivative Work for Commercial Use.
+
+"Threshold" shall mean annual revenue of 10 million United States dollars ($10,000,000) or more.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
+
+(a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+
+(b) You must cause any modified files to carry prominent notices stating that You changed the files; and
+
+(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
+
+(d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
+
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
+
+5. Commercial Use Limitation.
+
+(a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal Entity not exceeding the Threshold.
+
+(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that exceeds the Threshold is not licensed under this Agreement.
+
+(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use of the Work or a Derivative Work for Non-Commercial or Research Purposes.
+
+6. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
+
+7. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except for the reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
+
+8. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
+
+9. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+10. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+
+11. Termination. This License will terminate automatically and immediately if You fail to comply with any of its terms and conditions. Upon termination, You must cease all use of the Work and any Derivative Works and delete all copies in Your possession.
+
+END OF TERMS AND CONDITIONS
 ```
 
-## Family `argmaxinc/whisperkit-pro`
+## Family `facebook/mask2former-swin-large-cityscapes-semantic`
 
-- Representative repo: https://huggingface.co/argmaxinc/whisperkit-pro (10,371 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-semantic (12,125 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
-- Gated: no
-
-### `LICENSE_NOTICE.txt` (verbatim)
-Source: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
-
-```text
-Argmax proprietary and confidential. Under NDA.
-
-Copyright 2024 Argmax, Inc. All rights reserved.
-
-Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
-
-Please contact Argmax for licensing information at info@argmaxinc.com.
-
-```
-
-## Family `tiiuae/falcon-h1-tiny`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (8,974 downloads)
-- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `vaelico/wulver`
+## Family `bosonai/higgs-tts-2`
 
-- Representative repo: https://huggingface.co/Vaelico/Wulver (10,290 downloads)
+- Representative repo: https://huggingface.co/bosonai/higgs-tts-2-3b-base (12,120 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://krea.ai/krea-2-licensing
+- Card license_link: none
 - Gated: no
 
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/Vaelico/Wulver/blob/main/LICENSE.md
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/bosonai/higgs-tts-2-3b-base/blob/main/LICENSE
 
 ```text
-# Krea 2 Community License Agreement
+BOSON HIGGS AUDIO 2 COMMUNITY LICENSE AGREEMENT
 
-Source: https://www.krea.ai/krea-2-licensing (captured 2026-09-03; verbatim text of the Agreement)
+Boson Higgs Audio 2 Version Release Date: June 20, 2025
 
-This Krea 2 Community License Agreement (this "Agreement") is a legal agreement between you,
- whether an individual or an entity ("You" or "you"), and Krea.ai, Inc., a Delaware
- corporation ("Krea"), governing Your use of the Krea 2 model, which is made available in two
- downloadable variants: "Krea 2 Raw" and "Krea 2 Turbo." This includes the model weights,
- parameters, architecture, documentation, and any associated materials made available by Krea
- under this Agreement (collectively, the "Krea Model").
- By downloading, accessing, copying, using, or distributing Krea 2 Raw Model, Krea 2 Turbo
- Model, or any Derivative thereof, you acknowledge that you have read, understood, and agree
- to be bound by the terms and conditions of this Agreement. If you do not agree to these
- terms, you may not use the Krea Model.
- 1. DEFINITIONS
- "Commercial Use" means any use of the Krea Model, Derivatives, or Outputs in connection
- with any business, trade, or commercial activity, including but not limited to the sale,
- licensing, or distribution of products or services, or the generation of revenue, whether
- directly or indirectly.
- "Content Filters" means technical and organizational safeguards designed to prevent
- prohibited uses and prohibited Outputs, including but not limited to prompt filtering,
- output filtering, abuse detection, user reporting, moderation workflows, and human review.
- "Derivative" or "Derivative Model" means any (a) modified version of the Krea Model,
- including any fine-tuned, distilled, or merged version, (b) work based on the Krea Model,
- or (c) otherwise modifying the Krea Model or any portion thereof.
- "Enterprise License" means a separate commercial license agreement between you and Krea
- for use of the Krea Model beyond the scope permitted under this Agreement.
- "Output" means any content, data, images, or other materials generated by the Krea Model
- or any Derivative Model in response to an input or prompt. For the avoidance of doubt,
- Outputs do not include any components of the Krea Model, such as fine-tuned versions,
- weights, or parameters.
- "You", "Your", "you" or "your" means the individual or entity entering into this
- Agreement. If you are entering into this Agreement on behalf of your employer or another
- person or entity, "you" and "your" also mean that person or entity, and you represent and
- warrant that (a) you have reached the age of legal consent under applicable law and (b)
- you have the legal authority to bind that person or entity to this Agreement.
+This License Agreement (the “Agreement”) is entered into by and between Licensee (as defined below) and Boson AI USA, Inc. (“Boson”) and is based upon the Meta Llama 3 Community License Agreement as of April 18, 2024 (the “Meta License Agreement”), which can be found at https://llama.meta.com/llama3/license/. The terms and conditions of the Meta License Agreement are hereby incorporated herein by reference and Unless stated otherwise below, its terms apply. The Higgs Audio 2 model developed by Boson AI USA, Inc. (“Higgs Materials”) is an audio model derived from Meta Llama 3 software and algorithms. 
 
- 2. LICENSE GRANT AND COMMERCIAL USE TERMS
- 2.1 Grant of Rights. Subject to this Agreement, Krea grants you a limited,
- non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free license
- to use, reproduce, distribute, copy, create Derivatives of, make modifications to, and generate
- Outputs from the Krea Model. Commercial Use of the Krea Model is permitted under this Agreement
- only if you satisfy the requirements of Section 2.3. Any Commercial Use that does not satisfy
- Section 2.3 requires an Enterprise License from Krea prior to such use.
- 2.2 Reservation of Rights. Krea reserves all rights not expressly granted.
- No other licenses are granted, whether by waiver, estoppel, implication, or otherwise.
- 2.3 Revenue Threshold for Commercial Use. Commercial Use under this
- Agreement of the Krea Model, Derivatives, or Outputs is permitted only if you (including
- all affiliated entities under common ownership or control) have total company-wide annual
- revenue of less than one million United States dollars ($1,000,000 USD), calculated on a
- trailing twelve-month basis and including all revenue from all sources. If you meet or
- exceed this threshold, you must obtain a separate enterprise license from Krea prior to
- any Commercial Use. If your revenue meets or exceeds this threshold at any time during
- your use of the Krea Model under this Agreement, you must immediately cease Commercial Use
- and contact Krea. You can obtain a commercial license to run Krea models on your own infrastructure, or direct enterprise license inquiries to [email protected] .
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the Higgs Materials set forth herein and the Meta License Agreement.
 
- 3. DISTRIBUTION REQUIREMENTS
- 3.1 Distribution Requirements. If you distribute or make available the Krea
- Model (or any Derivative thereof), or a product or service (including another AI model) that
- contains any of them, you shall (a) provide a copy of this Agreement and require each recipient
- to be bound by the Terms of this Agreement; (b) include "Krea" at the beginning of any such
- AI model name (e.g., "Krea 2 [Your Model Name]"); and (c) retain the following attribution
- notice within a "Notice" text file distributed as part of such copies: "Krea 2 is licensed
- under the Krea 2 Community License Agreement. For more information, visit https://krea.ai/krea-2-licensing."
- 3.2 Derivative Distribution Requirements. In the case of distribution of Derivatives
- made by you: (a) your attribution notice must state that you have modified the Krea Model;
- (b) any terms you impose on recipients of your Derivatives must not conflict with this Agreement,
- must not restrict their rights to use the Krea Model under this Agreement, and must include
- warranty and liability protections for Krea that are at least as strong as those in this Agreement;
- and (c) you must not represent that your Derivatives are official Krea products or endorsed
- by Krea, unless Krea authorizes you to do so in writing.
- 3.3 No Removal of Notices. You shall not remove, alter, or obscure any copyright
- notices, license terms, attribution notices, or other proprietary markings contained in or
- accompanying the Krea Model.
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering into this Agreement on their behalf.
 
- 4. RESTRICTIONS AND PROHIBITED USES
- 4.1 General Restrictions. You shall not, and shall not permit any third party
- to:
- (a) Use the Krea Model, any Derivative, or any Output in violation of applicable law,
- regulation, this Agreement, or the Acceptable Use Policy ;
+“Higgs Audio 2” means the foundational large audio language models and software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing developed by Boson AI distributed at https://github.com/boson-ai/boson-multimodal or otherwise.
+“Higgs Materials” means, collectively, Boson’s proprietary modification of Meta Llama 3 and Documentation (and any portion thereof) made available under this Agreement.
 
- (b) Sublicense, sell, lease, or otherwise transfer the Krea Model or any rights therein,
- except as expressly permitted under Section 3 (Distribution Requirements);
+“Boson” or “we” means Boson AI USA, Inc.
 
- (c) Circumvent or remove any security, usage restrictions, content provenance, or
- watermarking mechanisms in the Krea Model; or
+By clicking “I Accept” below or by using or distributing any portion or element of the Higgs Materials, you agree to be bound by this Agreement.
 
- (d) Use or distribute the Krea Model in any manner that does not comply with applicable
- trade compliance laws and regulations, including United States export control and
- sanctions laws.
+1. License Rights and Redistribution.
+a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Boson’s intellectual property or other rights owned by Boson embodied in the Higgs Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Higgs Materials.
+b. Redistribution and Use.
+i. If you distribute or make available the Higgs Materials (or any derivative works thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide a copy of this Agreement and the of Meta License ’s Llama 3 agreement with any such Higgs Materials; and (B) prominently display “Built with Higgs Materials licensed from Boson AI USA, Inc., Copyright Boson AI USA, Inc., All Rights Reserved and Meta Llama 3 licensed under the Meta Llama 3 Community License, Copyright Meta Platforms, Inc., All Right Reserved". based on Meta Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you use the Higgs Materials to create, modify, enhance, train, fine tune, or otherwise improve an AI model or similar software, which is distributed or made available, you shall also include “Higgs Audio 2” at the beginning of any such AI model or software name.
+ii. Even if you receive Higgs Materials, or any modifications, enhancements or derivative works thereof, from a Licensee as part of an integrated end user product, then Section 2 of this Agreement will apply to you.
+iii. You must retain in all copies of the Llama Materials that you distribute and as set forth above, include the following attribution notice within a “Notice” text file distributed as a part of such copies: 
+“Meta Llama 3 is licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved.”
+“Boson Higgs Audio 2 is licensed under the Boson Community License, Copyright © Boson AI USA, Inc. All Rights Reserved.”
+iv. Your use of the Higgs Materials must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by reference into this Agreement.
+v. You will not use the Higgs Materials or any output or results of the Higgs Materials to improve any other large language model (excluding Boson Higgs Audio 2 or derivative works thereof).
+vi. You hereby acknowledge that Boson is the owner of the Higgs Materials and under no circumstance shall you bring any legal action, claim, charge, demand challenging such ownership rights of Boson.
 
- 4.2 Content Filtering Requirement. You must implement reasonable and appropriate
- Content Filter measures to detect, prevent, and mitigate the generation or distribution of
- prohibited, harmful, or unlawful content through your deployment of the Krea Model or any Derivative.
- Such measures may include, but are not limited to: (a) open-source content classifiers, such
- as Falconsai/nsfw_image_detection, NudeNet, or CompVis safety checker; (b) commercial content
- moderation APIs, such as Hive Moderation or Microsoft Azure AI Content Safety; (c) manual human
- review processes; and/or (d) any combination of the foregoing or other technically appropriate
- measures.
- The foregoing Content Filters are provided as examples only and do not constitute an
- endorsement, recommendation, or warranty by Krea. Krea is not responsible for the
- accuracy, availability, licensing terms, or performance of any third-party Content
- Filters. You are solely responsible for evaluating and selecting Content Filters
- appropriate to your use case and applicable legal requirements.
- 4.3 Content Provenance and AI Disclosure. Where required by applicable law,
- regulation, or platform policy, you must clearly disclose that Outputs were generated using
- artificial intelligence. You are solely responsible for compliance with all applicable content
- provenance, labeling, and disclosure requirements.
- 4.4 Acceptable Use Policy Compliance. You must comply with the Acceptable Use Policy , which is incorporated herein by
- reference.
+2. Additional Commercial Terms. If the annual active users of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 100,000 annual active users in the preceding calendar year, you must request an expanded license from Boson AI, which Boson AI may grant to you in its sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or until Boson AI otherwise expressly grants you such rights.
 
- 5. INTELLECTUAL PROPERTY
- 5.1 Krea's Ownership. As between you and Krea, Krea retains all right, title,
- and interest in and to the Krea Model, including all intellectual property rights therein.
- Nothing in this Agreement transfers or assigns to you any ownership interest in the Krea Model.
- 5.2 Ownership of Derivatives. Subject to Krea's ownership of the underlying
- Krea Model, you own all right, title, and interest in and to any Derivatives that you create,
- including any original contributions, modifications, or improvements made by you. Such ownership
- is subject to and does not limit Krea's rights in the underlying Krea Model or your obligations
- under this Agreement.
- 5.3 Outputs. You own all Outputs you generate, subject to your compliance
- with this Agreement. Krea claims no ownership of Outputs. You are solely and exclusively responsible
- for all Outputs, including their content, accuracy, legality, and any and all consequences
- of their use or distribution.
- 5.4 Trademarks and Implied Licenses. You may use the Krea name only as set
- forth in Section 3 (Distribution Requirements). No other license or right in any Krea intellectual
- property is granted or implied.
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE Higgs Materials AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITH ALL FAULTS, WITHOUT WARRANTIES OF ANY KIND EXPRESS, IMPLIED, BASED UPON CUSTOM AND USAGE OR COURSE OF DEALING, AND BOSON AI DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE HIGGS MATERIALS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR USE OF THE HIGGS MATERIALS AND ANY OUTPUT AND RESULTS.
 
- 6. DISCLAIMER OF WARRANTIES
- Unless required by applicable law, the Krea Model is provided "as is" and "with all
- faults" without warranty of any kind, express or implied, including but not limited to the
- warranties of merchantability, fitness for a particular purpose, title, non-infringement,
- or accuracy. Krea does not warrant that the Krea Model will meet your requirements, that
- the operation of the Krea Model will be uninterrupted or error-free, or that defects in
- the Krea Model will be corrected.
- Krea makes no representations or warranties regarding the accuracy, reliability,
- completeness, or quality of any Outputs generated by the Krea Model. You acknowledge that
- Outputs may contain errors, inaccuracies, biases, content that infringes or
- misappropriates third-party intellectual property or other rights, or objectionable
- content, and you assume all risk associated with your use of any Outputs. You are solely
- responsible for determining the appropriateness of using the Krea Model and assume all
- risks associated with your use of the Krea Model and any Outputs.
+4. Limitation of Liability. IN NO EVENT WILL BOSON AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF BOSON, META  OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
 
- 7. LIMITATION OF LIABILITY
- To the maximum extent permitted by applicable law, in no event shall Krea, its affiliates,
- officers, directors, employees, agents, licensors, or suppliers be liable for any
- indirect, incidental, special, consequential, punitive, or exemplary damages, including
- but not limited to damages for loss of profits, goodwill, use, data, or other intangible
- losses, arising out of or in connection with this Agreement or your use of or inability to
- use the Krea Model, regardless of the theory of liability (contract, tort, products
- liability, strict liability, warranty or otherwise) and even if Krea has been advised of
- the possibility of such damages. The limitations of liability set forth in this section
- shall apply notwithstanding any failure of essential purpose of any limited remedy.
+5. Intellectual Property.
+a. No trademark licenses are granted under this Agreement, or in connection with the Higgs Materials.,  nNeither Boson nor Licensee may use any name or mark owned by, or associated with, the other party hereto or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Higgs Materials or as set forth in this Section 5(a). Boson hereby grants you a license to use “Higgs Audio 2” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. All goodwill arising out of your use of the Mark will inure to the benefit of Meta and Boson AI.
+b. Subject to Boson’s ownership of the Higgs Materials and derivatives made by or for Boson AI, with respect to any derivative works and modifications of the Higgs Materials that are made by you, as between you and Boson AI, you are and will be the owner of such derivative works and modifications.
+c. If you institute litigation or other proceedings against Boson AI, Meta or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Higgs Materials or Boson Higgs Audio 2 outputs or results, or any portion thereof any of the foregoing, constitutes infringement of the intellectual property or other rights owned or licensable by you, then any licenses granted to you hereunder this Agreement shall immediately terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Boson AI from and against any claim, charge, demand, cause of action by any third party arising out of or related to your use or distribution of the Higgs Materials.
 
- 8. INDEMNIFICATION
- You will indemnify, defend, and hold harmless Krea and its affiliates, officers,
- directors, employees, agents, licensors, and suppliers from and against any and all
- claims, demands, actions, suits, proceedings, losses, damages, liabilities, costs, and
- expenses (including reasonable attorneys' fees and court costs) arising out of or in
- connection with: (a) your access to, use, deployment, or distribution of the Krea Model,
- any Derivative, or any Output; (b) any Derivative created by you or any Output generated
- by you, including any claim arising from the content, accuracy, or legality of such
- Output; (c) your breach of this Agreement, including your failure to implement content
- filters where required (d) your violation of any applicable law, regulation, or
- third-party right; and (e) any claim that your use of the Krea Model, any Derivative, or
- any Output infringes, misappropriates, or otherwise violates any intellectual property,
- privacy, publicity, or other right of any third party.
- Krea reserves the right, at your expense, to assume the exclusive defense and control of
- any matter subject to indemnification by you, and you agree to cooperate with Krea's
- defense of such claims. You shall not settle any claim without Krea's prior written
- consent.
- For the avoidance of doubt, Krea has no obligation to indemnify, defend, or hold harmless
- you or any third party for any claim, loss, or liability arising from or related to the
- Krea Model, any Derivative, any Output, or this Agreement. All indemnification obligations
- under this Agreement run solely from you to Krea.
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Higgs Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Boson AI may terminate this Agreement if you are in breach of any term or condition of this Agreement by providing you with written notice. Upon your receipt of written notice of termination of this Agreement, you shall delete the Higgs Materials from any computer, server or IT device and cease use of the Higgs Materials in all respects. Sections 1(b)(vi), 3, 4 and 7 shall survive the termination of this Agreement.
 
- 9. TERMINATION
- 9.1 Termination for Breach. This Agreement and all rights granted hereunder
- will terminate automatically and immediately upon any breach by you of any term or condition
- of this Agreement.
- 9.2 Termination for Convenience. Krea may terminate this Agreement or any
- rights granted to you under this Agreement for any reason upon thirty (30) days' prior written
- or electronic notice to you.
- 9.3 Litigation Termination. If you bring any legal claim or initiate any legal
- proceeding (including any cross-claim or counterclaim) against Krea or any other person or
- entity arising out of or relating to the Krea Model, any Derivative, any Output, or this Agreement,
- all licenses granted to you under this Agreement will automatically terminate as of the date
- such claim or proceeding is filed.
- 9.4 Effect of Termination. Upon termination of this Agreement for any reason,
- you must immediately cease all use of the Krea Model and any Derivatives, and destroy all copies
- of the Krea Model and any Derivatives in your possession or control. Termination shall not
- relieve you of any obligations accrued prior to termination, including indemnification obligations.
- 9.5 Survival. Sections 1, 4, 5, 6, 7, 8, 9.4, 9.5, and 10 shall survive any
- termination or expiration of this Agreement.
-
- 10. GENERAL
- 10.1 Governing Law. This Agreement shall be governed by and construed in accordance
- with the laws of the State of Delaware, United States of America, without regard to its conflict
- of laws principles.
- 10.2 Entire Agreement. This Agreement, together with the Acceptable Use Policy
- incorporated herein by reference, constitutes the entire agreement between you and Krea with
- respect to the subject matter hereof and supersedes all prior or contemporaneous communications,
- representations, or agreements, whether oral or written.
- 10.3 Severability and Waiver. If any provision of this Agreement is held invalid
- or unenforceable, the remaining provisions continue in full force and effect. Krea's failure
- to exercise or enforce any right or provision of this Agreement will not operate as a waiver
- of such right or provision.
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/Vaelico/Wulver/blob/main/NOTICE
-
-```text
-Krea 2 - Wulver (v0.5; the v0.1 beta files are also in this repository)
-
-This model is a modified version (full fine-tune / Derivative) of the Krea 2 model by Krea.
-
-Krea 2 is licensed under the Krea 2 Community License Agreement. For more information, visit https://krea.ai/krea-2-licensing.
-
-Modifications (v0.5): full-parameter fine-tune of Krea 2 Raw on a curated anthro/furry/kemono/anime dataset with multi-format captions and artist tokens (13 epochs at 512 px, the last one with a learning-rate anneal, followed by an artist pass at 512 px and a final curated pass at 1024 px). The Turbo files merge the official Krea 2 Turbo LoRA by Krea into these weights at strength 1.0. The fp8, int8 ConvRot and W4A8 ConvRot files are format conversions of the same weights.
-
-Modifications (v0.1): full-parameter fine-tune of Krea 2 Raw on a curated anthro/furry/kemono/anime dataset with multi-format captions; the Turbo files merge the official Krea 2 Turbo LoRA at a tuned strength.
-
-Weights, text encoder and VAE architecture unchanged.
-
-This Derivative is distributed under the same Krea 2 Community License Agreement (see LICENSE.md), including its Acceptable Use Policy (https://www.krea.ai/krea-2-use-policy). Recipients are bound by that Agreement. Not affiliated with or endorsed by Krea.
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of California without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The federal courts in the Northern District of California and the state courts in Santa Clara County, California shall have exclusive jurisdiction of any dispute arising out of this Agreement.
 
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-This is a modified version of the **Krea 2** model by Krea.
-Krea 2 is licensed under the [Krea 2 Community License Agreement](https://krea.ai/krea-2-licensing) —
-by using this model you agree to its terms (including the [Acceptable Use Policy](https://www.krea.ai/krea-2-use-policy)).
-The full license text is included as `LICENSE.md` and the attribution notice as `NOTICE` in this repository.
-Not affiliated with or endorsed by Krea.
-
-<div align="center">
-  <img src="assets/vaelico-logo.png" width="40" alt="Vaelico"><br>
-  <em>by Vaelico — generate online shortly at <a href="https://vaelico.ai">vaelico.ai</a></em>
-</div>
+See [LICENSE](./LICENSE)
 ```
 
-## Family `argmaxinc/speakerkit-pro`
+## Family `humarin/chatgpt-paraphraser-on-t5`
 
-- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (10,105 downloads)
+- Representative repo: https://huggingface.co/humarin/chatgpt_paraphraser_on_T5_base (11,842 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/re-use`
+
+- Representative repo: https://huggingface.co/nvidia/RE-USE (11,816 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Card license_link: none
 - Gated: no
 
-### `LICENSE_NOTICE.txt` (verbatim)
-Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-Argmax proprietary and confidential. Under NDA.
-
-Copyright 2024 Argmax, Inc. All rights reserved.
-
-Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
-
-Please contact Argmax for licensing information at info@argmaxinc.com.
-
+This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
 ```
 
-## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
+## Family `microsoft/trocr-small-stage1`
 
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,096 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (11,783 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -449,20 +308,14 @@ Please contact Argmax for licensing information at info@argmaxinc.com.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/nvidia-nemotron-parse-v1.2`
+## Family `facebook/contriever-msmarco`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2 (10,082 downloads)
+- Representative repo: https://huggingface.co/facebook/contriever-msmarco (11,735 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Your use of this model is governed by the: [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/). Use of the tokenizer included in this model is governed by the [CC-BY-4.0 license](https://creativecommons.org/licenses/by/4.0/).<br>
-```
 

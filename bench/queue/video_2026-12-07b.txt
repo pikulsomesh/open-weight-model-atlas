@@ -1,0 +1,6 @@
+Lightricks/LTX-Video
+a-r-r-o-w/LTX-Video-0.9.1-diffusers
+maxin-cn/Latte-1
+rhymes-ai/Allegro
+Motif-Technologies/Motif-Video-2B
+ali-vilab/i2vgen-xl

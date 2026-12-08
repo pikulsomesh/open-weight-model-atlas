@@ -56,6 +56,10 @@ hf_inventory:
     audio-text-to-text: {max_keep: 100, min_likes: 3, min_downloads: 100}
     audio-classification: {max_keep: 250, min_likes: 3, min_downloads: 500}
     text-to-audio: {max_keep: 120, min_likes: 5, min_downloads: 100}
+    # promoted to v1 in taxonomy v0.5.0 (2026-12-06). Few video repos pass the default bars, and
+    # LoRAs / GGUF re-uploads are filtered as adapters / quantized repos anyway.
+    text-to-video: {max_keep: 150, min_likes: 5, min_downloads: 100}
+    image-to-video: {max_keep: 120, min_likes: 5, min_downloads: 100}
   # Always included regardless of thresholds (known families, rerankers tagged
   # text-classification, natively low-bit models).
   allowlist:
@@ -73,6 +77,28 @@ hf_inventory:
     - SupersonicLabs/Julia-2
     - SupersonicLabs/Julia-2-Flash
     - SupersonicLabs/Julia-2-Nano
+    # Open video generators on the VBench leaderboard (taxonomy v0.5.0), so the leaderboard rows
+    # have an inventory record to join to even when monthly downloads are low.
+    - THUDM/CogVideoX-2b
+    - THUDM/CogVideoX-5b
+    - THUDM/CogVideoX-5b-I2V
+    - zai-org/CogVideoX-2b
+    - zai-org/CogVideoX-5b
+    - Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+    - Wan-AI/Wan2.1-T2V-14B-Diffusers
+    - Wan-AI/Wan2.1-I2V-14B-480P-Diffusers
+    - Wan-AI/Wan2.2-TI2V-5B-Diffusers
+    - Lightricks/LTX-Video
+    - genmo/mochi-1-preview
+    - hunyuanvideo-community/HunyuanVideo
+    - stabilityai/stable-video-diffusion-img2vid
+    - stabilityai/stable-video-diffusion-img2vid-xt
+    - ali-vilab/text-to-video-ms-1.7b
+    - damo-vilab/text-to-video-ms-1.7b
+    - cerspense/zeroscope_v2_576w
+    - rhymes-ai/Allegro
+    - rain1011/pyramid-flow-sd3
+    - Skywork/SkyReels-V2-T2V-14B-540P-Diffusers
   denylist: []
   # Models evaluated by id-keyed leaderboards are added even below the download
   # thresholds (cap per source), so the reference/frontier model is in the inventory.
@@ -556,6 +582,69 @@ sources:
     covers_open_weight: true
     matching: hf_id
     verified_on: 2026-11-30
+
+  - id: vbench
+    name: VBench leaderboard (text-to-video and image-to-video tabs)
+    url: https://huggingface.co/spaces/Vchitect/VBench_Leaderboard
+    # The Space's public Gradio config carries each tab's table as displayed (probe run 47733469318,
+    # 2026-12-07). The submissions dataset it is built from (Vchitect/vbench_leaderboard_submission)
+    # returns 401, so it is not used.
+    data_url: https://vchitect-vbench-leaderboard.hf.space/config
+    access: static_json
+    adapter: vbench
+    refresh: irregular (submissions)
+    feeds:
+      - {metric: vbench_total, sub_areas: [video.t2v], headers: [Total Score, Quality Score, Semantic Score]}
+      - {metric: vbench_i2v, sub_areas: [video.i2v], headers: [Total Score, I2V Score, Quality Score]}
+    canonical_settings:
+      vbench_total: "VBench (1.0) standard prompt suite; leaderboard Total Score (16 dimensions, quality:semantic 4:1)"
+      vbench_i2v: "VBench-I2V suite; leaderboard Total Score (I2V:quality 1:1)"
+    # Copied from the Space's constants.py (read 2026-12-06). Each dimension: [Min, Max].
+    formula:
+      vbench_total:
+        group_names: [quality_score, semantic_score]
+        group_weights: [4, 1]
+        group_a: [subject consistency, background consistency, temporal flickering, motion smoothness,
+                  aesthetic quality, imaging quality, dynamic degree]
+        group_b: [object class, multiple objects, human action, color, spatial relationship, scene,
+                  appearance style, temporal style, overall consistency]
+        dim_weight: {subject consistency: 1, background consistency: 1, temporal flickering: 1,
+                     motion smoothness: 1, aesthetic quality: 1, imaging quality: 1, dynamic degree: 0.5,
+                     object class: 1, multiple objects: 1, human action: 1, color: 1,
+                     spatial relationship: 1, scene: 1, appearance style: 1, temporal style: 1,
+                     overall consistency: 1}
+        normalize: {subject consistency: [0.1462, 1.0], background consistency: [0.2615, 1.0],
+                    temporal flickering: [0.6293, 1.0], motion smoothness: [0.706, 0.9975],
+                    dynamic degree: [0.0, 1.0], aesthetic quality: [0.0, 1.0], imaging quality: [0.0, 1.0],
+                    object class: [0.0, 1.0], multiple objects: [0.0, 1.0], human action: [0.0, 1.0],
+                    color: [0.0, 1.0], spatial relationship: [0.0, 1.0], scene: [0.0, 0.8222],
+                    appearance style: [0.0009, 0.2855], temporal style: [0.0, 0.364],
+                    overall consistency: [0.0, 0.364]}
+      vbench_i2v:
+        group_names: [i2v_score, quality_score]
+        group_weights: [1, 1]
+        group_a: [Video-Text Camera Motion, Video-Image Subject Consistency, Video-Image Background Consistency]
+        group_b: [Subject Consistency, Background Consistency, Motion Smoothness, Dynamic Degree,
+                  Aesthetic Quality, Imaging Quality]
+        dim_weight: {Video-Text Camera Motion: 0.1, Video-Image Subject Consistency: 1,
+                     Video-Image Background Consistency: 1, Subject Consistency: 1, Background Consistency: 1,
+                     Motion Smoothness: 1, Dynamic Degree: 0.5, Aesthetic Quality: 1, Imaging Quality: 1}
+        normalize: {Video-Text Camera Motion: [0.0, 1.0], Video-Image Subject Consistency: [0.1462, 1.0],
+                    Video-Image Background Consistency: [0.2615, 1.0], Subject Consistency: [0.1462, 1.0],
+                    Background Consistency: [0.2615, 1.0], Motion Smoothness: [0.706, 0.9975],
+                    Dynamic Degree: [0.0, 1.0], Aesthetic Quality: [0.0, 1.0], Imaging Quality: [0.0, 1.0]}
+    notes: >
+      The value is the Total Score the leaderboard shows. The adapter also recomputes it from the shown
+      dimensions with the Space's formula (below) and logs disagreements (extra.recomputed_total). Rows link
+      the model in "[name](url)" form; an HF link (name or Accessibility column) is used for exact matching.
+      VBench-2.0, VBench-Long-only and trustworthiness tabs are not used.
+    terms: "VBench code: Apache-2.0 (github.com/Vchitect/VBench LICENSE). No license found for the leaderboard data."
+    terms_status: UNVERIFIED
+    redistributable: null
+    attribution: "Huang et al., VBench: Comprehensive Benchmark Suite for Video Generative Models, CVPR 2024; VBench leaderboard (Vchitect)."
+    covers_open_weight: true
+    matching: name
+    verified_on: 2026-12-06
 
   - id: hf_model_index
     name: Model-card evaluation results (model-index)

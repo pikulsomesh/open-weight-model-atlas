@@ -306,3 +306,87 @@ openvlm	WeThink-Qwen2.5VL-7B
 openvlm	XVERSE-V-13B
 openvlm	mPLUG-Owl2
 openvlm	valley2_dpo
+vbench	AccVideo
+vbench	Animate-Anything
+vbench	CausVid
+vbench	CausVid(2025-01-02 5s)
+vbench	CogVideo
+vbench	CogVideoSFT
+vbench	CogVideoX-2B (SAT prompt-optimized)
+vbench	CogVideoX-5B (SAT prompt-optimized)
+vbench	CogVideoX1.5-5B (5s SAT prompt-optimized)
+vbench	ConsistI2V
+vbench	DreamX-World-1.0
+vbench	DynamiCrafter-1024
+vbench	DynamiCrafter-256
+vbench	DynamiCrafter-512
+vbench	DynamiCrafter-CIL-512
+vbench	Dynamic-I2V-5B
+vbench	EasyAnimateV5.1
+vbench	Gen-2 (2023-12)
+vbench	Gen-3 (2024-07)
+vbench	Gen-4-I2V
+vbench	HiDream-O1-Video
+vbench	HiGen
+vbench	Hunyuan Video (2025-05-22)
+vbench	I2VGen-XL(trim-last-two-frames)
+vbench	IPOC
+vbench	IPOC (2025-04-14)
+vbench	IPOW
+vbench	InstructVideo (ModelScope)
+vbench	JT-CV
+vbench	JT3.5
+vbench	Jimeng
+vbench	Kling (2024-07 high-performance mode)
+vbench	Kling 1.6
+vbench	LTX-2 (Diffusers) (w/o prompt-optimized)
+vbench	LTX-2-I2V (w/o prompt-optimized)
+vbench	LaVie
+vbench	LaVie-Interpolation
+vbench	LakeMeow
+vbench	LanDiff
+vbench	Luma
+vbench	MAGI-T2V-24B-distill
+vbench	MAGI-T2V-4.5B-distill
+vbench	MUG-V
+vbench	Magi-1
+vbench	MiniMax-Video-01
+vbench	Mira
+vbench	MiracleVision V5
+vbench	Mochi-1
+vbench	Open-Sora
+vbench	Open-Sora-2.0 (2025-03-18)
+vbench	OpenSora V1.1
+vbench	OpenSora V1.2 (8s)
+vbench	OpenSoraPlan V1.1
+vbench	OpenSoraPlan V1.2
+vbench	OpenSoraPlan V1.3
+vbench	Pi
+vbench	Pika Beta (2023-12)
+vbench	Pika-1.0 (2024-06)
+vbench	Pusa-V1.0
+vbench	RepVideo
+vbench	SEINE-512x320
+vbench	SEINE-512x512
+vbench	STIV (Apple)
+vbench	Show-1
+vbench	Sora
+vbench	Steamer-I2V
+vbench	Step-Video-TI2V
+vbench	TF-T2V
+vbench	ToMoviee-2.0
+vbench	VISTA
+vbench	Vchitect-2.0 (VEnhancer)
+vbench	Vchitect-2.0-2B
+vbench	Veo 3
+vbench	VideoCrafter-0.9
+vbench	VideoCrafter-1.0
+vbench	VideoCrafter-2.0
+vbench	VideoCrafter-I2V
+vbench	Vidu
+vbench	Vidu Q1 (2025-04-17)
+vbench	Vivy-R-Vision-3B
+vbench	Wan2.1
+vbench	Wan2.1 (2025-02-24)
+vbench	Wan2.2-T2V-A14B (Qwen prompt-optimized)
+vbench	Wan2.2-TI2V-5B (Qwen prompt-optimized)

@@ -1,10 +1,32 @@
-# License batch 09 (2026-12-07)
+# License batch 09 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `intfloat/e5-small-v2`
+
+- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,301,926 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mahmoudashraf/mms`
+
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,299,071 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `black-forest-labs/flux.2-klein`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (730,298 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (738,817 downloads)
 - Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -196,7 +218,7 @@ END OF TERMS AND CONDITIONS
 
 ## Family `vikhyatk/moondream2`
 
-- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,156,928 downloads)
+- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,153,514 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -207,7 +229,18 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-tiny`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,136,228 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,150,223 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper-base.en`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,090,833 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -218,7 +251,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-small.en`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,060,689 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,087,833 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -229,7 +262,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,044,320 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,029,876 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -238,31 +271,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `systran/faster-whisper-base.en`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,036,236 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/gemma-3`
-
-- Representative repo: https://huggingface.co/google/gemma-3-4b-it (987,317 downloads)
-- Other repos: google/gemma-3-12b-it, google/gemma-3-1b-it, google/gemma-3-27b-it, google/gemma-3-4b-pt, google/gemma-3-270m, google/gemma-3-1b-pt, google/gemma-3-270m-it, google/gemma-3-1b-it-qat-q4_0-unquantized
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): B
-- Card license_link: https://ai.google.dev/gemma/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `facebook/musicgen-medium`
 
-- Representative repo: https://huggingface.co/facebook/musicgen-medium (1,988,358 downloads)
+- Representative repo: https://huggingface.co/facebook/musicgen-medium (1,997,111 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -271,25 +282,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `deepseek-ai/deepseek-r1`
+## Family `google/gemma-3`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (1,951,408 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
+- Representative repo: https://huggingface.co/google/gemma-3-4b-it (975,409 downloads)
+- Other repos: google/gemma-3-12b-it, google/gemma-3-1b-it, google/gemma-3-27b-it, google/gemma-3-4b-pt, google/gemma-3-270m, google/gemma-3-1b-pt, google/gemma-3-270m-it, google/gemma-3-1b-it-qat-q4_0-unquantized
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): B
+- Card license_link: https://ai.google.dev/gemma/terms
+- Gated: yes
 
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/LICENSE
-
-## Family `deepseek-ai/deepseek-ocr`
-
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (1,950,787 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-OCR/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
