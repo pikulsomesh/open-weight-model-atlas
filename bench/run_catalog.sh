@@ -45,6 +45,19 @@ if [ "$BACKEND" = gguf ]; then
     --repo "$REPO" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --task "$TASK" --max-file-gb "$MAXGB" \
     --ladder "${LADDER:-catalog}" ${DEPTHS:+--depths "$DEPTHS"} \
     --quality "${COMMON[@]}"
+elif [ "${HF_VARIANTS:-}" = GGUF-CONV ]; then
+  # "[bench ... hf_variants=GGUF-CONV]": real llama.cpp files converted in the job (embeddings only),
+  # to set real 4-bit retention beside the simulated W4-RTN rows. Quality rows only.
+  [ "$TASK" = embed ] || { echo "GGUF-CONV is for task embed only; skipping $TASK $MODEL_ID"; exit 0; }
+  REF=${LLAMA_REF:-master}
+  "$HERE/tools/build_llama.sh" "$REF" "$CACHE/llama-cpu" cpu
+  SRC=${LLAMA_SRC:-$CACHE/llama.cpp-src}
+  export PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
+  python3 -m pip install -q -r "$SRC/requirements/requirements-convert_hf_to_gguf.txt" || \
+    python3 -m pip install -q torch transformers sentencepiece protobuf safetensors "$SRC/gguf-py"
+  python3 -m pip install -q "$SRC/gguf-py"
+  python3 "$HERE/gguf_conv_embed.py" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --llama-src "$SRC" \
+    --llama-bin "$CACHE/llama-cpu/bin" "${COMMON[@]}"
 else
   # torch and torchvision from the same CPU index: otherwise timm/transformers pull a PyPI torchvision
   # built against another torch, and every vision model fails at import time. PIP_EXTRA_INDEX_URL keeps
