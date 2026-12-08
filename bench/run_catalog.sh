@@ -57,6 +57,12 @@ else
     asr) python3 -m pip install -q transformers soundfile pyarrow jiwer librosa ;;
     tts|music) python3 -m pip install -q transformers soundfile sentencepiece phonemizer ;;
     image) python3 -m pip install -q diffusers transformers accelerate ;;
+    video)
+      # Video pipelines (T5/umT5 encoders + denoiser) need more than the 14 GB free disk: drop unused
+      # runner toolchains first (~25 GB).
+      sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL 2>/dev/null || true
+      df -h / | tail -1
+      python3 -m pip install -q diffusers transformers accelerate sentencepiece protobuf ftfy imageio pillow ;;
   esac
   EXTRA=()
   if [ "$TASK" = asr ]; then
@@ -69,7 +75,7 @@ print(prepare_quality_set(Path('$CACHE/asr_quality'), q['repo'], q['revision'], 
 " 2>/dev/null | tail -1 || true)
     EXTRA+=(--audio "$CLIP"); [ -n "$QREFS" ] && EXTRA+=(--quality-refs "$QREFS")
   fi
-  VARIANTS="FP32,INT8-DYNAMIC"; [ "$TASK" = image ] && VARIANTS="FP32"
+  VARIANTS="FP32,INT8-DYNAMIC"; { [ "$TASK" = image ] || [ "$TASK" = video ]; } && VARIANTS="FP32"
   VARIANTS=${HF_VARIANTS:-$VARIANTS}  # "[bench ... split_variants=1]": one variant per job
   python3 "$HERE/hf_bench.py" --task "$TASK" --model-id "$MODEL_ID" --params-b "$PARAMS_B" \
     --variants "$VARIANTS" --quality "${EXTRA[@]}" "${COMMON[@]}"

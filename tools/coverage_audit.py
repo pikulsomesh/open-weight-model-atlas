@@ -43,7 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "bench"))
 from catalog_matrix import pick_gguf, route  # noqa: E402
 
-SPEED_METRICS = {"tok_s", "texts_s", "images_s", "s_per_image", "s_per_step", "rtf", "rtfx", "pairs_s", "s", "ms"}
+SPEED_METRICS = {"tok_s", "texts_s", "images_s", "s_per_image", "s_per_video", "s_per_step", "rtf", "rtfx", "pairs_s", "s", "ms"}
 QUALITY_METRICS = {"wer_pct", "ndcg10"}
 TOP_N = 10
 

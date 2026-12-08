@@ -113,10 +113,17 @@ def is_reupload(m: dict) -> bool:
 
 
 def weight_bytes(siblings: list[dict]) -> int | None:
+    comp = weight_bytes_by_component(siblings)
+    return sum(comp.values()) or None if comp else None
+
+
+def weight_bytes_by_component(siblings: list[dict]) -> dict[str, int]:
+    """Weight bytes per top-level folder (a Diffusers pipeline's components: text_encoder,
+    transformer/unet, vae, ...); "" for files at the repo root."""
     files = [(s["rfilename"], s.get("size") or 0) for s in siblings
              if s["rfilename"].lower().endswith(WEIGHT_EXT)]
     if not files:
-        return None
+        return {}
     names = {f for f, _ in files}
     diffusers = any(s["rfilename"] == "model_index.json" for s in siblings)
     if diffusers:
@@ -135,16 +142,17 @@ def weight_bytes(siblings: list[dict]) -> int | None:
     by_dir: dict[str, list[tuple[str, int]]] = defaultdict(list)
     for f, sz in keep:
         by_dir[f.rsplit("/", 1)[0] if "/" in f else ""].append((f, sz))
-    total = 0
-    for _, fl in by_dir.items():
+    out: dict[str, int] = {}
+    for d, fl in by_dir.items():
         fp16 = [x for x in fl if ".fp16." in x[0]]
         chosen = fp16 or [x for x in fl if ".fp32." not in x[0]] or fl
         # Exclude duplicate "consolidated" and non-ema single files when shards exist.
         if any("-of-" in f for f, _ in chosen):
             chosen = [x for x in chosen if "-of-" in x[0] or "index" in x[0]]
-        total += sum(sz for _, sz in chosen)
+        top = d.split("/")[0] if d else ""
+        out[top] = out.get(top, 0) + sum(sz for _, sz in chosen)
     _ = names
-    return total or None
+    return {k: v for k, v in out.items() if v}
 
 
 def lic_tag(m: dict) -> str | None:
@@ -375,6 +383,9 @@ def main() -> int:
             "params_total": params_total,
             "params_by_dtype": json.dumps(params_by_dtype),
             "weights_bytes_files": weight_bytes(siblings),
+            # per Diffusers component (text_encoder, transformer, vae, ...): video memory is staged
+            "weights_bytes_components": json.dumps(weight_bytes_by_component(siblings))
+            if any(s["rfilename"] == "model_index.json" for s in siblings) else None,
             "weights_bytes_dtype": dtype_bytes,
             "base_model_card": json.dumps(card.get("base_model")) if card.get("base_model") else None,
             "base_models": json.dumps(base_models(d)),

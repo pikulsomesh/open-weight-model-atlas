@@ -13,6 +13,8 @@ number follows the warm-up + 3 timed repeats rule of 06_speed_protocol.md.
   --task tts      transformers text-to-speech pipeline: RTF on the fixed paragraph
   --task image    diffusers text-to-image: s/image at 512x512 and 4 steps (and s/step)
   --task music    transformers text-to-audio (e.g. MusicGen): RTF for ~10 s of audio
+  --task video    diffusers text-to-video / image-to-video: s/video at 256x256, 17 frames, 4 steps
+                  (and s/step); encoders run first and are freed (staged loading), see run_video
 """
 from __future__ import annotations
 
@@ -331,10 +333,166 @@ def run_image(model_id: str, variant: str, repeats: int, threads: int) -> list[d
             {"test": "512x512_per_step", "metric": "s_per_step", "vals": [v / steps for v in t]}]
 
 
+VIDEO_H = VIDEO_W = 256
+VIDEO_FRAMES = 17          # 4k+1 and 8k+1: valid for Wan, CogVideoX, LTX-Video; SVD/ModelScope take any count
+VIDEO_STEPS = 4
+VIDEO_PROMPT = "a red bicycle leaning against a stone wall, leaves blowing in the wind, morning light"
+FP32_BUDGET_GB = 10.0      # 16 GB runner: FP32 weights of one stage must stay under this
+
+
+def _retry(fn, tries: int = 5, base: float = 30.0):
+    """Hub calls with backoff: the shared token hits the 1000 requests / 5 min limit under load."""
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            msg = str(e)
+            if k == tries - 1 or not any(s in msg for s in ("429", "Too Many Requests", "503", "502", "timed out", "Connection")):
+                raise
+            time.sleep(base * 2 ** k)
+
+
+def _component_gb(model_id: str) -> tuple[dict, dict[str, float]]:
+    """model_index.json and the safetensors bytes per pipeline component (one serialization)."""
+    from huggingface_hub import HfApi, hf_hub_download
+
+    idx = json.load(open(_retry(lambda: hf_hub_download(model_id, "model_index.json"))))
+    info = _retry(lambda: HfApi().model_info(model_id, files_metadata=True))
+    by: dict[str, list[tuple[str, int]]] = {}
+    for s in info.siblings or []:
+        f = s.rfilename
+        if "/" in f and f.endswith((".safetensors", ".bin")):
+            by.setdefault(f.split("/")[0], []).append((f, s.size or 0))
+    out = {}
+    for comp, fl in by.items():
+        st = [x for x in fl if x[0].endswith(".safetensors")] or fl
+        plain = [x for x in st if ".fp16." not in x[0] and ".fp32." not in x[0] and ".bf16." not in x[0]] or st
+        out[comp] = sum(sz for _, sz in plain) / 1e9
+    return idx, out
+
+
+def _bytes_per_param(model_id: str, comp: str) -> float:
+    """2 for half-precision checkpoints, 4 for FP32 (from the component's config torch_dtype if any)."""
+    from huggingface_hub import hf_hub_download
+
+    try:
+        cfg = json.load(open(hf_hub_download(model_id, f"{comp}/config.json")))
+        return 4.0 if str(cfg.get("torch_dtype", "")).lower() in ("float32", "fp32") else 2.0
+    except Exception:  # noqa: BLE001
+        return 2.0
+
+
+def run_video(model_id: str, variant: str, repeats: int, threads: int) -> list[dict]:
+    """Staged first; if the pipeline cannot be driven from precomputed embeddings (encode_prompt
+    needs call-time state, or __call__ rejects the embeddings), retry in one stage."""
+    import gc
+
+    try:
+        return _run_video(model_id, variant, repeats, threads, staged_ok=True)
+    except Exception as e:  # noqa: BLE001
+        print(f"video: staged run failed ({type(e).__name__}: {str(e)[:200]}); retrying in one stage", flush=True)
+        gc.collect()
+        rows = _run_video(model_id, variant, repeats, threads, staged_ok=False)
+        for r in rows:
+            r["note"] += f"; staged run failed ({type(e).__name__})"
+        return rows
+
+
+def _run_video(model_id: str, variant: str, repeats: int, threads: int, staged_ok: bool) -> list[dict]:
+    """Diffusers video pipelines on CPU in two stages, so a 16 GB machine can hold models whose text
+    encoder (e.g. T5-XXL / umT5-XXL) and denoiser do not fit together: (1) load only the encoders,
+    encode the prompt once, free them; (2) load denoiser + VAE and time the generation from the
+    embeddings. Precision per stage: FP32 when the stage's FP32 weights fit FP32_BUDGET_GB, else
+    BF16 (recorded in the row). Pipelines without encode_prompt (e.g. Stable Video Diffusion,
+    which encodes the input image inside __call__) load in one stage."""
+    import gc
+    import inspect
+
+    import torch
+    from diffusers import DiffusionPipeline
+    from PIL import Image
+
+    idx, gb = _component_gb(model_id)
+    comps = [k for k, v in idx.items() if isinstance(v, list) and len(v) == 2 and v[0] is not None]
+    enc = [k for k in comps if k.startswith(("text_encoder", "tokenizer"))]
+    den = [k for k in comps if k not in enc]
+
+    def fp32_gb(names):
+        return sum(gb.get(c, 0) * 4 / _bytes_per_param(model_id, c) for c in names if c in gb)
+
+    def dtype_for(names):
+        return torch.float32 if fp32_gb(names) <= FP32_BUDGET_GB else torch.bfloat16
+
+    enc_dt, den_dt = dtype_for(enc), dtype_for(den)
+    gen = lambda: torch.Generator().manual_seed(42)  # noqa: E731
+    image = Image.new("RGB", (VIDEO_W, VIDEO_H))
+    image.putdata([(x % 256, (x // VIDEO_W) % 256, 128) for x in range(VIDEO_W * VIDEO_H)])
+    notes = [f"encoders {sum(gb.get(c, 0) for c in enc):.1f} GB on disk, denoiser+VAE {sum(gb.get(c, 0) for c in den):.1f} GB"]
+
+    kw_embeds, t_enc, staged = {}, None, False
+    if enc and staged_ok:
+        p1 = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=enc_dt, **{c: None for c in den}))
+        sig = inspect.signature(p1.encode_prompt).parameters if hasattr(p1, "encode_prompt") else {}
+        if sig:
+            args = {"prompt": VIDEO_PROMPT, "negative_prompt": "", "do_classifier_free_guidance": True,
+                    "device": torch.device("cpu"), "num_videos_per_prompt": 1, "num_images_per_prompt": 1}
+            args = {k: v for k, v in args.items() if k in sig}
+            t0 = time.perf_counter()
+            with torch.no_grad():
+                out = p1.encode_prompt(**args)
+            t_enc = time.perf_counter() - t0
+            out = out if isinstance(out, tuple) else (out,)
+            names = (["prompt_embeds", "negative_prompt_embeds"] if len(out) == 2 else
+                     ["prompt_embeds", "prompt_attention_mask", "negative_prompt_embeds",
+                      "negative_prompt_attention_mask"] if len(out) == 4 else [])
+            kw_embeds = {n: o for n, o in zip(names, out) if o is not None}
+            staged = bool(kw_embeds)
+        del p1
+        gc.collect()
+    if staged:
+        p = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=den_dt, **{c: None for c in enc}))
+        call = inspect.signature(p.__call__).parameters
+        if not all(k in call for k in kw_embeds):
+            raise RuntimeError(f"pipeline {type(p).__name__} does not take {sorted(kw_embeds)}")
+        kw_embeds = {k: v.to(den_dt) if v.is_floating_point() else v for k, v in kw_embeds.items()}
+        kw = dict(kw_embeds)
+        # some pipelines default negative_prompt to "" and refuse it next to negative_prompt_embeds
+        kw |= {k: None for k in ("prompt", "negative_prompt") if k in call}
+        notes.append(f"staged: encode {t_enc:.1f} s ({str(enc_dt).split('.')[-1]}), not in s/video")
+    else:
+        dt = torch.float32 if fp32_gb(comps) <= FP32_BUDGET_GB else torch.bfloat16
+        enc_dt = den_dt = dt
+        p = _retry(lambda: DiffusionPipeline.from_pretrained(model_id, torch_dtype=dt))
+        call = inspect.signature(p.__call__).parameters
+        kw = {"prompt": VIDEO_PROMPT} if "prompt" in call else {}
+        notes.append("one stage")
+    p.set_progress_bar_config(disable=True)
+    if "image" in call:
+        kw["image"] = image
+    kw |= {k: v for k, v in dict(height=VIDEO_H, width=VIDEO_W, num_frames=VIDEO_FRAMES,
+                                  num_inference_steps=VIDEO_STEPS, output_type="np").items() if k in call}
+    if "decode_chunk_size" in call:
+        kw["decode_chunk_size"] = 4
+    if variant == "INT8-DYNAMIC":
+        for name in ("unet", "transformer"):
+            if getattr(p, name, None) is not None:
+                setattr(p, name, int8(getattr(p, name)))
+    prec = "FP32" if den_dt == torch.float32 else "BF16"
+    with torch.no_grad():
+        # warm-up at 2 steps (1 step leaves some flow-matching schedulers with an empty sigma list)
+        p(**(kw | {"num_inference_steps": 2}), generator=gen())
+        t = timed(lambda: p(**kw, generator=gen()), repeats, warmup=0)
+    test = f"{VIDEO_H}x{VIDEO_W}x{VIDEO_FRAMES}f_{VIDEO_STEPS}step"
+    note = "; ".join(notes + [f"denoiser+VAE {prec}"])
+    return [{"test": test, "metric": "s_per_video", "vals": t, "note": note, "quant": prec},
+            {"test": f"{VIDEO_H}x{VIDEO_W}x{VIDEO_FRAMES}f_per_step", "metric": "s_per_step",
+             "vals": [v / VIDEO_STEPS for v in t], "note": note, "quant": prec}]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     add_common_args(ap)
-    ap.add_argument("--task", required=True, choices=["embed", "rerank", "vision", "asr", "tts", "image", "music"])
+    ap.add_argument("--task", required=True, choices=["embed", "rerank", "vision", "asr", "tts", "image", "music", "video"])
     ap.add_argument("--model-id", required=True, help="HF repo of the original weights")
     ap.add_argument("--variants", default="FP32,INT8-DYNAMIC")
     ap.add_argument("--quality", action="store_true")
@@ -350,7 +508,7 @@ def main() -> int:
     torch.set_num_threads(threads)
     info = sysinfo()
     print("sysinfo", json.dumps(info), flush=True)
-    lib = {"embed": "sentence-transformers", "rerank": "sentence-transformers", "image": "diffusers"}.get(a.task, "transformers")
+    lib = {"embed": "sentence-transformers", "rerank": "sentence-transformers", "image": "diffusers", "video": "diffusers"}.get(a.task, "transformers")
     sink = CsvSink(a.out)
     base = base_row(a, info, None) | {
         "task": a.task, "backend": f"pytorch_cpu ({lib})",
@@ -359,7 +517,7 @@ def main() -> int:
         "variant_file": "", "params_b": a.params_b, "context_depth": ""}
     for v in a.variants.split(","):
         row = base | {"quant": v}
-        if a.params_b * 4 > 11:  # FP32 weights (INT8-dynamic also loads FP32 first) vs 16 GB RAM / 14 GB disk
+        if a.task != "video" and a.params_b * 4 > 11:  # video: run_video picks precision per loading stage; FP32 weights (INT8-dynamic also loads FP32 first) vs 16 GB RAM / 14 GB disk
             sink.write(row | {"test": "all", "status": "skipped",
                               "notes": f"{a.params_b} B params = {a.params_b * 4:.0f} GB in FP32, over the 11 GB budget of a 16 GB runner"})
             continue
@@ -376,6 +534,8 @@ def main() -> int:
                 rows = run_tts(a.model_id, v, a.repeats, threads)
             elif a.task == "music":
                 rows = run_music(a.model_id, v, a.repeats, threads)
+            elif a.task == "video":
+                rows = run_video(a.model_id, v, a.repeats, threads)
             else:
                 rows = run_image(a.model_id, v, a.repeats, threads)
             for r in rows:
@@ -384,7 +544,7 @@ def main() -> int:
                                       "notes": r["error"].replace("\n", " ")})
                     continue
                 mean, std = stats(r["vals"])
-                sink.write(row | {"test": r["test"], "metric": r["metric"], "value_mean": round(mean, 4),
+                sink.write(row | ({"quant": r["quant"]} if r.get("quant") else {}) | {"test": r["test"], "metric": r["metric"], "value_mean": round(mean, 4),
                                   "value_std": round(std, 4), "n_repeats": len(r["vals"]),
                                   "values_raw": ";".join(f"{x:.4f}" for x in r["vals"]), "status": "ok",
                                   "notes": r.get("note", "")})

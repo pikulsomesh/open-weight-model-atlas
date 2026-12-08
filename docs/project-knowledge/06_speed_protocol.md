@@ -98,13 +98,19 @@ Cross-encoders through llama-bench in embedding mode: `pp512` = one 512-token qu
 - SD-Turbo at 512² (1 and 4 steps), SDXL-Turbo at 512² and 1024² (1 step, Linux only: the 7 GB macOS VM is skipped above 512²), SD 1.5 at 512² (20 steps).
 - **Not measured on runners:** FLUX/SD3-class models and 20–50-step SDXL base at 1024². They need more memory and hours per image on 4 vCPUs; they stay PUBLISHED or community-MEASURED.
 
-### 3.8 Not measured on runners
+### 3.8 Text-to-video and image-to-video (diffusers, reduced protocol)
 
-- **Video generation:** out of scope for v1 (too heavy); future work.
+- Catalog models of `video.t2v` and `video.i2v` (`bench/hf_bench.py --task video`, x64 runner only). Fixed prompt and seed 42; image-to-video models get a fixed 256×256 synthetic gradient image.
+- **Reduced protocol:** 256×256, 17 frames, 4 denoising steps, the pipeline's default scheduler and guidance. Metric `s_per_video` (test `256x256x17f_4step`) and `s_per_step`; one warm-up call at 2 steps, then 3 timed repeats. Model load and prompt encoding are excluded (encoding time is logged in `notes`). These are not the models' native settings (typically 480p or more, 49–121 frames, 30–50 steps); the site and paper label the numbers with this protocol and never extrapolate them to full clips.
+- **Staged loading:** encoders (`text_encoder*`, e.g. T5-XXL / umT5-XXL) load first, encode the prompt once and are freed; then the denoiser and VAE load. Each stage runs in FP32 when its FP32 weights fit 10 GB, else BF16 (row `quant` = the denoiser's precision). Pipelines without `encode_prompt` (e.g. Stable Video Diffusion) load in one stage. The runner's unused toolchains are deleted first to free disk.
+- Models that fail at this resolution or frame count, or exceed the job limit, are listed with the error; they keep PUBLISHED scores and PREDICTED memory only.
+
+### 3.9 Not measured on runners
+
 - **GPU tiers:** no GPU runners are free for public repos, so GPU rows come from community CSVs or stay PREDICTED.
 - **Summarization** uses the text-LLM speed rows (same models), so it has no separate benchmark.
 
-### 3.9 Quality rows measured alongside speed (quant retention)
+### 3.10 Quality rows measured alongside speed (quant retention)
 
 So that quality retained per quant is MEASURED for non-text modalities too, some jobs add one quality row per variant (`metric` names the score; these rows are never used as speed):
 
@@ -151,3 +157,4 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 - 2026-11-30 · v0.2.0 · Full v1 modality set: rerankers, VLMs, classic vision, text-to-image added.
 - 2026-12-01 · v0.2.1 · Variance: x64 runner pool mixes CPU SKUs, `replicas=` option, Metal-in-VM caveat; catalog waves (`areas=`, `offset=`, `min_b=`, `max_b=`). faster-whisper decodes audio with soundfile (PyAV <15 no longer has wheels on PyPI), `asr_backends=` filter. Breadth pass: `breadth=1`, `batch=N`, FP32 size guard.
 - 2026-12-01 · v0.2.2 · Calibration per machine and quant family; measured x64 triad bandwidth in `config/compute_tiers.yaml`.
+- 2026-12-06 · v0.3.0 · Text-to-video and image-to-video (§3.8): diffusers, staged loading, reduced 256×256 / 17-frame / 4-step protocol.

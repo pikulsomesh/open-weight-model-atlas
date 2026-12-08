@@ -1,0 +1,16 @@
+name: vbench-probe
+# One-off probe (video v1): where can the VBench leaderboard numbers be read anonymously? Logs only.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/vbench-probe.yml", "tools/probe_vbench.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests && python tools/probe_vbench.py

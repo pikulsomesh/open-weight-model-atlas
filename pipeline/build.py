@@ -155,8 +155,15 @@ def main() -> int:
             qr["source"] = S.ref(src["url"], "derived", src["title"], today(), True)
         speed = {}
         for tier, sp in (speeds.get(r["id"]) or {}).items():
-            if r["compute_fit"].get(tier) == "no" or r.get("role") != "edge" or tier not in tier_class:
+            if r.get("role") != "edge" or tier not in tier_class:
                 continue
+            if r["compute_fit"].get(tier) == "no":
+                if sp.get("evidence_level") != "MEASURED":
+                    continue
+                # A measured run beats the PREDICTED memory rule: it ran on this tier's machine.
+                r["compute_fit"] = {**r["compute_fit"], tier: "tight"}
+                r["notes"] = "; ".join(x for x in [r.get("notes"), f"Fit on {tier} set to tight: measured run "
+                                                   "completed although PREDICTED memory exceeds the tier"] if x)
             src = sp.pop("_source", None) or {"url": "https://github.com/pikulsomesh/open-weight-model-atlas/tree/main/bench",
                                              "kind": "derived", "title": "Speed estimate"}
             sp["source"] = S.ref(src["url"], src.get("kind", "derived"), src.get("title", "speed"),
