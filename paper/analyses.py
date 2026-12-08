@@ -12,6 +12,7 @@ post-date the model's announcement.
 """
 from __future__ import annotations
 
+import json
 import math
 from collections import Counter, defaultdict
 from datetime import date
@@ -1519,6 +1520,54 @@ def failures(atlas, root, nums, path):
     nums.set("x.fail.int8.below.small", sum(1 for r in lo if r["size"] == sorted(sz)[0]) if lo else 0)
     return rows
 
+
+# --------------------------------------------------------------------------- E13 popularity vs quality
+
+def popularity(atlas, root, nums, path):
+    """Do readers already download the best small model? Hub downloads (catalog, last 30 days at harvest) against
+    the frontier-relative score of edge models with a fitting file, per sub-area with >= 5 such models."""
+    from figures import fitting_models, spearman
+    cat = root / "bench" / "catalog.json"
+    if not cat.exists():
+        return None
+    dl = {m["model_id"]: m.get("hf_downloads") for m in json.loads(cat.read_text())["models"]}
+    fits = fitting_models(atlas["records"])
+    rel = {}
+    by = defaultdict(list)
+    for r in atlas["records"]:
+        if r.get("quant_method") != "none" or r["role"] != EDGE_ROLE or not dl.get(r["model_id"]) or r["model_id"] not in fits:
+            continue
+        rel[r["model_id"]] = (r.get("release_date") or "")[:7]
+        for sid, ns in (r.get("norm_score") or {}).items():
+            if ns.get("value") is not None and ns.get("evidence_level") in ("MEASURED", "PUBLISHED"):
+                by[sid].append((dl[r["model_id"]], ns["value"], r["model_id"]))
+    L = [r"\begin{tabular}{@{}lrrlrlr@{}}", r"\toprule",
+         r"Sub-area & $n$ & $\rho$ & Most downloaded & Score & Best scored & Score \\", r"\midrule"]
+    rhos, gaps, within, newer = [], [], 0, 0
+    for sid in sorted(by):
+        v = by[sid]
+        if len(v) < 5:
+            continue
+        top = max(v, key=lambda x: x[0])
+        best = max(v, key=lambda x: (x[1], x[0]))
+        rho = spearman([x[0] for x in v], [x[1] for x in v])
+        rhos.append(rho)
+        gaps.append(best[1] - top[1])
+        within += best[1] - top[1] <= 5
+        newer += rel.get(best[2], "") > rel.get(top[2], "")
+        nm = lambda m: esc(short_id(m)[:26])  # noqa: E731
+        L.append(f"\\texttt{{{esc(sid)}}} & {len(v)} & {rho:+.2f} & {nm(top[2])} & {top[1]:.0f} & {nm(best[2])} & {best[1]:.0f} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    nums.set("x.pop.nsub", len(rhos))
+    nums.set("x.pop.rho.median", float(np.median(rhos)), "{:+.2f}")
+    nums.set("x.pop.rho.min", min(rhos), "{:+.2f}")
+    nums.set("x.pop.rho.max", max(rhos), "{:+.2f}")
+    nums.set("x.pop.gap.median", float(np.median(gaps)), "{:.0f}")
+    nums.set("x.pop.within5", within)
+    nums.set("x.pop.newer", newer)
+    return rhos
+
 # --------------------------------------------------------------------------- entry point
 
 def plain_log(fig):
@@ -1608,6 +1657,7 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     st.panel_labels(axes)
     save(fig, "fig_x_sens")
     failures(atlas, root, nums, out / "tab_x_fail.tex")
+    popularity(atlas, root, nums, out / "tab_x_pop.tex")
     rvs = real_vs_sim(root, nums)
     if len(rvs) >= 3:
         fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")

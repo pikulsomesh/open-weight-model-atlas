@@ -18,7 +18,7 @@ Measured speed & \AV{edge.models.measured} models; Eq.~\ref{eq:speed} calibrated
 Measured quality & \AV{measured.quality.nmodels} models (ASR, TTS under the sentence-case protocol, reranking, segmentation, text-to-image) \\
 Measured retention & text ladders for \AV{retention.text.nmodels} models, 0.6--8B (BF16 reference up to 4B, Q8\_0 reference at 7--8B); int8 for \AV{retention.xmodal.nmodels} speech, retrieval and vision models; simulated 4-bit for \AV{w4.embed.n} embedding and \AV{w4.asr.n} ASR models \\
 Router case study & text arm and two cross-modal pairs \\
-Extended analyses & size vs.\ release date, edge lag, fixed-memory choice, retention predictors, license effect, speed-constrained choice, catalog, worked queries and toolkit (Appendices \ref{app:x-time}--\ref{app:x-user}; \texttt{paper/analyses.py}) \\
+Extended analyses & size vs.\ release date, edge lag, fixed-memory choice, retention predictors, license effect, speed-constrained choice, catalog, robustness, real vs.\ simulated 4-bit, quantization failures, popularity vs.\ quality, worked queries and toolkit (Appendices \ref{app:x-time}--\ref{app:x-user}; \texttt{paper/analyses.py}) \\
 Validity & sensitivity S1, S3, S4, S5; agreement between independent signals (\AV{agree.npairs} pairs); IFEval re-run of \AV{ifeval.lb.n} published scores; between-host speed noise \\
 Formatting & official ICML 2027 style, vendored unmodified; all fonts Type 1 and embedded \\
 \midrule
@@ -67,7 +67,7 @@ Section & Question it answers \\
 \ref{app:x-license} Licenses & Do commercially usable models score lower? Do repackages change the license? \\
 \ref{app:x-speed} Speed-constrained choice & What quality is left once the model must also be fast on a 4-core CPU? \\
 \ref{app:x-catalog} The catalog & What is released, repackaged and scored, and which benchmarks are saturated? \\
-\ref{app:x-user} Using the atlas & What does a reader get for a concrete request, and what does a full local toolkit cost? \\
+\ref{app:x-user} Using the atlas & What does a reader get for a concrete request, do downloads point to the best model, and what does a full local toolkit cost? \\
 \ref{app:datasheet} Datasheet & Datasheet and Croissant record. \\
 \bottomrule
 \end{tabularx}
