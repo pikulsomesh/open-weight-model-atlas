@@ -94,3 +94,13 @@ advice" wherever license tiers appear.
 - Default device = `edge.fit_tiers[0]` from meta.json. Empty state names the smallest device that
   has a pick. "Compare every model" sets the atlas hash (`task`, `hw`, `lic=AB`) below.
 - Shareable preselection: `index.html#q=<tier>,<task>,<commercial|any>`.
+
+## Findings page (`site/findings.html`)
+
+- Results beyond the shortlist, one section each. First section: edge catch-up (paper "How fast does
+  the edge catch up?"), from `data/catchup.json`, written by `tools/build_catchup.py`, which imports
+  `paper/analyses.py` so the page and paper share one implementation. The page says which atlas
+  snapshot it used; paper numbers come from the frozen snapshot and may differ.
+- Charts: blue solid step = best open model of any size, red dashed step = best edge model; points
+  hollow squares (larger) and hollow circles (edge). Every chart has a table of its frontier steps.
+- Kaplan–Meier medians with fewer than `min_at_risk` steps at risk get an asterisk.
