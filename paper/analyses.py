@@ -1196,6 +1196,78 @@ def worked_queries(atlas, nums, path):
     path.write_text("\n".join(L) + "\n")
 
 
+
+# --------------------------------------------------------------------------- E10 real vs simulated 4-bit (embeddings)
+
+PIPE_TOL = 2.0  # converted F16 GGUF must score within this many nDCG points of FP32 PyTorch (same model, same test)
+
+
+def real_vs_sim(root, nums):
+    """Real llama.cpp files converted in-job (gguf_conv_embed.py) against simulated Q4_0 (hf_bench W4-RTN).
+    Real retention = file / converted F16 file; simulated = W4-RTN / FP32 PyTorch. Same SciFact subset."""
+    import csv
+    import glob
+    real, pt, attempted = defaultdict(dict), defaultdict(dict), set()
+    for f in sorted(glob.glob(str(root / "bench" / "results" / "*.csv"))):
+        for r in csv.DictReader(open(f)):
+            if (r.get("variant_file") or "").startswith("converted:"):
+                attempted.add(r["model_id"])
+            if r.get("test") != "ndcg10_scifact_subset" or r.get("status") != "ok" or not r.get("value_mean"):
+                continue
+            v = float(r["value_mean"])
+            if (r.get("variant_file") or "").startswith("converted:"):
+                real[r["model_id"]][r["quant"]] = v
+            elif (r.get("backend") or "").startswith("pytorch"):
+                pt[r["model_id"]][r["quant"]] = v
+    tried = len(real)
+    out = []
+    for m, v in real.items():
+        p = pt.get(m, {})
+        if not all(k in v for k in ("F16", "Q8_0", "Q4_0", "Q4_K_M")) or not all(k in p for k in ("FP32", "W4-RTN")):
+            continue
+        if abs(v["F16"] - p["FP32"]) > PIPE_TOL:
+            continue
+        out.append(dict(model=m, q40=100 * v["Q4_0"] / v["F16"], q4km=100 * v["Q4_K_M"] / v["F16"],
+                        q80=100 * v["Q8_0"] / v["F16"], sim=100 * p["W4-RTN"] / p["FP32"],
+                        int8=100 * p["INT8-DYNAMIC"] / p["FP32"] if "INT8-DYNAMIC" in p else None))
+    nums.set("x.rvs.converted", tried)
+    nums.set("x.rvs.attempted", len(attempted))
+    nums.set("x.rvs.n", len(out))
+    nums.set("x.rvs.tol", PIPE_TOL, "{:.0f}")
+    if len(out) < 3:
+        return out
+    med = lambda k: float(np.median([o[k] for o in out]))  # noqa: E731
+    for k in ("q40", "q4km", "q80", "sim"):
+        nums.set(f"x.rvs.{k}.median", med(k), "{:.1f}")
+        nums.set(f"x.rvs.{k}.min", min(o[k] for o in out), "{:.1f}")
+    d = [o["q40"] - o["sim"] for o in out]
+    nums.set("x.rvs.diff.mad", float(np.median(np.abs(d))), "{:.2f}")
+    nums.set("x.rvs.diff.max", float(np.max(np.abs(d))), "{:.1f}")
+    nums.set("x.rvs.diff.within1", sum(1 for x in d if abs(x) <= 1.0))
+    from figures import spearman
+    nums.set("x.rvs.rho", spearman([o["sim"] for o in out], [o["q40"] for o in out]), "{:.2f}")
+    nums.set("x.rvs.q80.within", sum(1 for o in out if abs(o["q80"] - 100) <= 0.5))
+    nums.set("x.rvs.q4km.ge.q40", sum(1 for o in out if o["q4km"] >= o["q40"]))
+    return out
+
+
+def draw_real_vs_sim(axes, st, out):
+    lo = min(min(o[k] for o in out) for k in ("q40", "q4km", "q80", "sim")) - 0.8
+    hi = max(max(o[k] for o in out) for k in ("q40", "q4km", "q80", "sim")) + 0.8
+    spec = [(axes[0], "q40", "Real Q4_0 file (% of F16 file)", st.RED, "o"),
+            (axes[1], "q4km", "Real Q4_K_M file (% of F16 file)", st.RED_DARK, "s"),
+            (axes[2], "q80", "Real Q8_0 file (% of F16 file)", st.GRAY_DARK, "^")]
+    for ax, k, lab, c, mk in spec:
+        ax.plot([lo, hi], [lo, hi], color=st.GREY, linewidth=0.8, linestyle=(0, (4, 2)), zorder=1)
+        ax.scatter([o["sim"] for o in out], [o[k] for o in out], s=16, color=c, marker=mk, edgecolor="white",
+                   linewidth=0.4, zorder=3)
+        ax.set_xlim(lo, hi)
+        ax.set_ylim(lo, hi)
+        ax.set_xlabel("Simulated Q4_0 (% of FP32)")
+        ax.set_ylabel(lab, fontsize=9)
+        ax.set_aspect("equal", adjustable="box")
+    return axes
+
 # --------------------------------------------------------------------------- entry point
 
 def plain_log(fig):
@@ -1275,6 +1347,13 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     draw_ecosystem(axes, st, *eco)
     st.panel_labels(axes)
     save(fig, "fig_x_ecosystem")
+
+    rvs = real_vs_sim(root, nums)
+    if len(rvs) >= 3:
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")
+        draw_real_vs_sim(axes, st, rvs)
+        st.panel_labels(axes)
+        save(fig, "fig_x_realsim")
 
     saturation(rows, nums, out / "tab_x_saturation.tex")
     toolkit(atlas, subs, nums, out / "tab_x_toolkit.tex")
