@@ -93,13 +93,22 @@ class Judges:
         m, p = self.clip()
         with self.torch.no_grad():
             f = m.get_image_features(**p(images=images, return_tensors="pt"))
+        f = self._proj(f, "image_embeds")
         return f / f.norm(dim=-1, keepdim=True)
 
     def txt_feats(self, texts):
         m, p = self.clip()
         with self.torch.no_grad():
             f = m.get_text_features(**p(text=texts, return_tensors="pt", padding=True, truncation=True))
+        f = self._proj(f, "text_embeds")
         return f / f.norm(dim=-1, keepdim=True)
+
+    def _proj(self, f, key):
+        """transformers 5 returns a model output whose pooler_output is already projected."""
+        if isinstance(f, self.torch.Tensor):
+            return f
+        e = getattr(f, key, None)
+        return e if e is not None else f.pooler_output
 
     def clipscore(self, image, text) -> float:
         """CLIPScore (Hessel et al. 2021): 100 * max(cos, 0), the atlas t2i harness convention."""
@@ -113,7 +122,15 @@ class Judges:
         if self._asr is None:
             from transformers import pipeline
             self._asr = pipeline("automatic-speech-recognition", model=ASR_JUDGE, device="cpu")
-        return self._asr(path, generate_kwargs={"language": "en", "task": "transcribe"})["text"]
+        import numpy as np
+        import soundfile as sf
+        audio, sr = sf.read(path, dtype="float32", always_2d=True)
+        audio = audio.mean(axis=1)
+        if sr != 16000:  # linear resample, avoids an ffmpeg dependency
+            n = int(round(len(audio) * 16000 / sr))
+            audio = np.interp(np.linspace(0, len(audio) - 1, n), np.arange(len(audio)), audio).astype("float32")
+        return self._asr({"raw": audio, "sampling_rate": 16000},
+                         generate_kwargs={"language": "en", "task": "transcribe"})["text"]
 
 
 def score_turn(rec: dict, run_dir: Path, assets_dir: Path, by_id: dict, J: Judges, prev_image: dict) -> dict:

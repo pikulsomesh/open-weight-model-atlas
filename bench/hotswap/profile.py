@@ -106,8 +106,12 @@ def main():
         def med(state, f):
             v = [r[f] for r in ok if r["state"] == state and r.get(f) is not None]
             return stx.median(v) if v else None
-        res["models"][key] = {"rows": rows, "load_cold_s": med("cold", "load_s"), "load_warm_s": med("warm", "load_s"),
-                              "run_s": med("warm", "run_s"),
+        lc, lw, rc, rw = med("cold", "load_s"), med("warm", "load_s"), med("cold", "run_s"), med("warm", "run_s")
+        # Python workers memory-map weights lazily: part of the disk read lands in the first request.
+        # Swap cost = load + the extra time of the first request after a cold load.
+        eff_cold = lc + max(0.0, rc - rw) if None not in (lc, rc, rw) else lc
+        res["models"][key] = {"rows": rows, "load_cold_s": eff_cold, "load_warm_s": lw, "run_s": rw,
+                              "load_cold_raw_s": lc, "run_cold_s": rc,
                               "mem_gb": max((r["peak_rss_gb"] for r in ok), default=None)}
         a.out.write_text(json.dumps(res, indent=1))
     prof = {k: {f: v[f] for f in ("load_cold_s", "load_warm_s", "run_s", "mem_gb") if v[f] is not None}

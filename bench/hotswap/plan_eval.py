@@ -83,13 +83,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--planners", nargs="+", default=["rules", "embed"])
     ap.add_argument("--split")
+    ap.add_argument("--half", default="all", choices=["all", "dev", "test"],
+                    help="dev = even task ids (look at errors here), test = odd ids (report only)")
     ap.add_argument("--out", type=Path, required=True)
     a = ap.parse_args()
     from bench.hotswap.aggregate import boot, wilson
     from router.hotswap.planner import EmbedPlanner, LLMPlanner, RulePlanner
     tasks, split = load_tasks(a.split)
+    if a.half != "all":
+        par = 0 if a.half == "dev" else 1
+        tasks = [t for i, t in enumerate(sorted(tasks, key=lambda t: str(t["id"]))) if i % 2 == par]
     print(f"{len(tasks)} tasks with only kit-mappable tools; gold lengths {Counter(len(t['gold']) for t in tasks)}")
-    res = {"dataset": "zixianma/mms", "split": split, "n": len(tasks), "planners": {}}
+    res = {"dataset": "zixianma/mms", "split": split, "half": a.half, "n": len(tasks), "planners": {}}
     embed = None
     srv = None
     for name in a.planners:
@@ -127,8 +132,12 @@ def main():
             "median_ms": sorted(r["ms"] for r in rows)[n // 2], "fallbacks": sum(r["fallback"] for r in rows),
             "by_len": {str(k): sum(r["exact_seq"] for r in rows if len(r["gold"]) == k) /
                        max(1, sum(1 for r in rows if len(r["gold"]) == k)) for k in (1, 2, 3)},
-            "wall_s": time.time() - t0, "examples_wrong": [r for r in rows if not r["exact_seq"]][:15]}
+            "wall_s": time.time() - t0, "examples_wrong": [{**r, "request": next(t["request"] for t in tasks if t["id"] == r["id"])}
+                               for r in rows if not r["exact_seq"]][:40]}
         print(name, json.dumps({k: v for k, v in res["planners"][name].items() if k != "examples_wrong"}), flush=True)
+        if a.half != "test":
+            for r in res["planners"][name]["examples_wrong"][:25]:
+                print(f"  WRONG {name}: {r['request'][:160]!r} pred={r['pred']} gold={r['gold']}", flush=True)
     a.out.parent.mkdir(parents=True, exist_ok=True)
     a.out.write_text(json.dumps(res, indent=1))
 

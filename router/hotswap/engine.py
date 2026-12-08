@@ -167,7 +167,7 @@ class Engine:
             return o.get("text"), o.get("path")
         if src == "user":
             a = this_turn.get(what)
-            return None, (a.ref if a else None)
+            return None, (self.store.dir(s.session_id) / a.ref if a else None)
         if src == "last" and self.memory != "none":
             if what == "text":
                 return s.last_assistant_text() or None, None

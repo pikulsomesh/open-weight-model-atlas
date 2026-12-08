@@ -100,7 +100,7 @@ def test_preload_in_virtual_time():
     sm.prefetch_next("kokoro_82m")
     t0 = sm.clock()
     _, info = sm.ensure("kokoro_82m")
-    assert info.hit and sm.clock() - t0 <= sm.kit.models["kokoro_82m"].load_cold_s
+    assert info.hit and sm.clock() - t0 <= sm.kit.models["kokoro_82m"].load_cold_s + 1e-9
 
 
 def test_engine_sim_session(tmp_path):

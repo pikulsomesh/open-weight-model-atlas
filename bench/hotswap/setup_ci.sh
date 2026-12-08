@@ -10,6 +10,9 @@ python -m pip install --quiet --upgrade pip
 python -m pip install --quiet torch --index-url https://download.pytorch.org/whl/cpu
 python -m pip install --quiet "huggingface_hub>=0.24" pyyaml psutil requests numpy soundfile pillow "datasets>=3" \
   "transformers>=4.48" "diffusers>=0.33" accelerate sentencepiece protobuf sentence-transformers
+if [ "$what" = "score" ]; then
+  sudo apt-get install -y -qq ffmpeg >/dev/null || true
+fi
 if [ "$what" = "engine" ]; then
   sudo apt-get install -y -qq espeak-ng >/dev/null
   python -m pip install --quiet kokoro "misaki[en]"
