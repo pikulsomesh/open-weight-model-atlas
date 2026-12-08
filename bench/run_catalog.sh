@@ -55,7 +55,7 @@ elif [ "${HF_VARIANTS:-}" = GGUF-CONV ]; then
   export PIP_EXTRA_INDEX_URL=https://download.pytorch.org/whl/cpu
   python3 -m pip install -q -r "$SRC/requirements/requirements-convert_hf_to_gguf.txt" || \
     python3 -m pip install -q torch transformers sentencepiece protobuf safetensors "$SRC/gguf-py"
-  python3 -m pip install -q "$SRC/gguf-py"
+  python3 -m pip install -q "$SRC/gguf-py" protobuf sentencepiece
   python3 "$HERE/gguf_conv_embed.py" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --llama-src "$SRC" \
     --llama-bin "$CACHE/llama-cpu/bin" "${COMMON[@]}"
 else

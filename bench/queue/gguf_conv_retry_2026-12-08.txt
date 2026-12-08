@@ -1,0 +1,11 @@
+ibm-granite/granite-embedding-278m-multilingual
+OrdalieTech/Solon-embeddings-large-0.1
+mixedbread-ai/deepset-mxbai-embed-de-large-v1
+deepvk/USER-bge-m3
+nlpai-lab/KURE-v1
+intfloat/multilingual-e5-base
+sentence-transformers/paraphrase-multilingual-mpnet-base-v2
+intfloat/multilingual-e5-large
+Snowflake/snowflake-arctic-embed-l-v2.0
+intfloat/multilingual-e5-large-instruct
+BAAI/bge-reranker-large
