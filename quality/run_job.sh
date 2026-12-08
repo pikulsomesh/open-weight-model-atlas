@@ -7,7 +7,7 @@ set -uo pipefail
 VARIANTS=${VARIANTS:-original}; RECORD_IDS=${RECORD_IDS:-}; OPTS=${OPTS:-'{}'}; LIMIT=${LIMIT:-0}
 SLUG=${SLUG:-$(echo "$MODEL_ID" | tr '/.' '__')}; OUT=${OUT:-out}; DATA=${DATA:-qdata}
 mkdir -p "$OUT"
-[ "$TASK" = tts ] && APT="${APT:-} ffmpeg"
+case "$TASK" in tts|clone) APT="${APT:-} ffmpeg" ;; esac
 if [ -n "${APT:-}" ]; then sudo apt-get update -qq && sudo apt-get install -y -qq $APT >/dev/null; fi
 python -m pip install -q --upgrade pip
 python -m pip install -q torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cpu
@@ -21,6 +21,10 @@ prefetch_one() {
 # Prefetch every repo the job needs (model + fixed judges), then go offline.
 case "$TASK" in
   tts) EXTRA_REPOS="openai/whisper-large-v3-turbo ${PREFETCH:-}" ;;
+  clone) EXTRA_REPOS="openai/whisper-large-v3-turbo microsoft/wavlm-base-plus-sv ${PREFETCH:-}" ;;
+  music) export CLAP_ALT="${CLAP_ALT:-}" ;;&   # CLAP_ALT=laion/larger_clap_general etc.: smoke-only scorer comparison
+  music) EXTRA_REPOS="laion/clap-htsat-unfused ${CLAP_ALT//,/ } ${PREFETCH:-}" ;;
+  edit)  EXTRA_REPOS="facebook/dino-vits16 ${PREFETCH:-}" ;;
   t2i) EXTRA_REPOS="openai/clip-vit-large-patch14 ${PREFETCH:-}" ;;
   *)   EXTRA_REPOS="${PREFETCH:-}" ;;
 esac
@@ -41,6 +45,12 @@ case "$TASK" in
   tts)    python -m quality.run_tts --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-audio "$OUT/audio_${SLUG}" \
             --item-shard "${ITEM_SHARD:-}" ;;
+  clone)  python -m quality.run_tts --mode clone --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
+            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --item-shard "${ITEM_SHARD:-}" ;;
+  music)  python -m quality.run_music --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
+            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" ;;
+  edit)   python -m quality.run_edit --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
+            --record-ids "$RECORD_IDS" --opts "$OPTS" --limit "$LIMIT" --keep-images "$OUT/images_${SLUG}" ;;
   seg)    python -m quality.run_seg --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \
             --variants "$VARIANTS" --record-ids "$RECORD_IDS" --limit "$LIMIT" $( [ "$TASK" = rerank ] && echo --opts "$OPTS" ) ;;
   t2i)    python -m quality.run_t2i --model-id "$MODEL_ID" --handler "$HANDLER" --data "$DATA" --out "$J" \

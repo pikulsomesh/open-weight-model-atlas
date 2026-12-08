@@ -339,6 +339,196 @@ sources:
     matching: link   # the file links many models to their HF repo
     verified_on: null
 
+  # ---- v1 gap sub-areas (2026-12-06). Static leaderboard pages are read from their GitHub
+  # Pages repos (raw.githubusercontent.com) so the build does not depend on page rendering.
+  # matching: hf_id + aliases -> a row is used only if its repo id (link or alias, checked
+  # by hand against the inventory) is in the inventory; nothing is name-matched.
+  - id: ruler
+    name: RULER (NVIDIA) results table
+    url: https://github.com/NVIDIA/RULER
+    data_url: https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md
+    access: github_raw
+    adapter: ruler
+    refresh: irregular (README table)
+    feeds:
+      - {metric: ruler_128k, sub_areas: [text.long_context]}
+    canonical_settings:
+      ruler_128k: "RULER README table, 13-task average accuracy at 128K"
+    aliases:
+      meta-llama/Meta-Llama-3.1-8B-Instruct: meta-llama/Llama-3.1-8B-Instruct
+      meta-llama/Meta-Llama-3.1-70B-Instruct: meta-llama/Llama-3.1-70B-Instruct
+    notes: >
+      Rows marked * in the README are numbers reported by the model's authors (Qwen3, Qwen2.5-1M,
+      EXAONE 4.0, Jamba-1.5-large, FILM); they keep the canonical setting plus a suffix saying so.
+    terms: "Repository license: Apache License 2.0."
+    terms_status: VERIFIED
+    redistributable: true
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: longbench_v2
+    name: LongBench v2 leaderboard
+    url: https://longbench2.github.io/#leaderboard
+    data_url: https://raw.githubusercontent.com/longbench2/longbench2.github.io/main/index.html
+    access: github_raw
+    adapter: longbench_v2
+    refresh: irregular
+    feeds:
+      - {metric: longbench_v2, sub_areas: [text.long_context]}
+    canonical_settings:
+      longbench_v2: "LongBench v2 leaderboard, overall accuracy (503 questions)"
+    aliases:
+      THUDM/glm-4-9b-chat: zai-org/glm-4-9b-chat-hf
+    notes: >
+      The best of the two published runs (without / with CoT) is used and named in settings;
+      reasoning models only report the CoT run. Model names link to their HF repos.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: videomme
+    name: Video-MME leaderboard
+    url: https://video-mme.github.io/home_page.html#leaderboard
+    data_url: https://raw.githubusercontent.com/video-mme/video-mme.github.io/main/home_page.html
+    access: github_raw
+    adapter: videomme
+    refresh: irregular (last row 2026-11-19 when checked)
+    feeds:
+      - {metric: videomme, sub_areas: [video.understanding]}
+    canonical_settings:
+      videomme: "Video-MME leaderboard, overall accuracy without subtitles"
+    aliases:
+      "MiniCPM-o 2.6 (8B)": openbmb/MiniCPM-o-2_6
+      "MiniCPM-V 2.6 (8B)": openbmb/MiniCPM-V-2_6
+      "VideoLLaMA 3 (7B)": DAMO-NLP-SG/VideoLLaMA3-7B
+      "VideoChat-Flash (7B)": OpenGVLab/VideoChat-Flash-Qwen2-7B_res448
+      "Keye-VL-1.5 (8B)": Kling-Keye-Official/Keye-VL-1_5-8B
+      "VITA 1.5 (7B)": VITA-MLLM/VITA-1.5
+      "Qwen2-VL (72B)": Qwen/Qwen2-VL-72B-Instruct
+      "InternVL2.5 (72B)": OpenGVLab/InternVL2_5-78B
+      "InternVL2 (34B)": OpenGVLab/InternVL2-40B
+      "Video-LLaVA (7B)": LanguageBind/Video-LLaVA-7B-hf
+    notes: >
+      Submitter-run results compiled by the benchmark authors; the frame budget differs by model
+      and is kept in settings. Sizes in the label are the LLM parameter counts the page lists.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: mmau
+    name: MMAU leaderboard (v1.5)
+    url: https://sakshi113.github.io/mmau_homepage/#leaderboard-v15-parsed
+    data_url: https://raw.githubusercontent.com/Sakshi113/mmau_homepage/main/leaderboard_data_v15_parsed.json
+    access: github_raw
+    adapter: mmau
+    refresh: irregular
+    feeds:
+      - {metric: mmau, sub_areas: [audio.understanding]}
+    canonical_settings:
+      mmau: "MMAU v1.5 leaderboard, test split, average accuracy (sound, music, speech)"
+    aliases:
+      "Audio Flamingo 3 (8.2B)": nvidia/audio-flamingo-3
+      "Step-Audio-2-mini (8.3B)": stepfun-ai/Step-Audio-2-mini
+      "DeSTA2.5-Audio (8B)": DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B
+      "Kimi-Audio (8.2B)": moonshotai/Kimi-Audio-7B-Instruct
+      "Qwen2-Audio-Instruct (7B)": Qwen/Qwen2-Audio-7B-Instruct
+      "Phi-4-multimodal (5.5B)": microsoft/Phi-4-multimodal-instruct
+      "Qwen2.5-Omni (8.2B)": Qwen/Qwen2.5-Omni-7B
+      "Gemma 3n (2B)": google/gemma-3n-E2B-it
+      "Gemma 3n (4B)": google/gemma-3n-E4B-it
+      "MiMo-Audio (7B)": XiaomiMiMo/MiMo-Audio-7B-Instruct
+    notes: >
+      v1.5 fixed answer-key errors of v1; the v1.5 "parsed" table is the page's current default.
+      Test split (9k items); the test-mini value is kept in extra.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: voicebench
+    name: VoiceBench leaderboard
+    url: https://matthewcym.github.io/VoiceBench/
+    data_url: https://raw.githubusercontent.com/MatthewCYM/VoiceBench/main/docs/index.html
+    access: github_raw
+    adapter: voicebench
+    refresh: irregular
+    feeds:
+      - {metric: voicebench, sub_areas: [speech.s2s]}
+    canonical_settings:
+      voicebench: "VoiceBench leaderboard, overall score (mean of subsets, GPT-scored subsets scaled to 0-100)"
+    aliases:
+      MiniCPM-o: openbmb/MiniCPM-o-2_6
+      Phi-4-multimodal: microsoft/Phi-4-multimodal-instruct
+      Kimi-Audio: moonshotai/Kimi-Audio-7B-Instruct
+      Qwen2-Audio: Qwen/Qwen2-Audio-7B-Instruct
+      Ultravox-v0.5-LLaMA-3.2-1B: fixie-ai/ultravox-v0_5-llama-3_2-1b
+      VITA-1.5: VITA-MLLM/VITA-1.5
+      Qwen3-Omni-30B-A3B-Instruct: Qwen/Qwen3-Omni-30B-A3B-Instruct
+      Qwen3-Omni-30B-A3B-Thinking: Qwen/Qwen3-Omni-30B-A3B-Thinking
+    notes: >
+      Cascaded (ASR + LLM) and closed rows are read but match no repo. Ultravox 8B/70B rows are not
+      aliased: their catalog parameter counts are the adapter only, so they would be misplaced as edge.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: omnibench
+    name: OmniBench leaderboard
+    url: https://m-a-p.ai/OmniBench/#leaderboard
+    data_url: https://raw.githubusercontent.com/multimodal-art-projection/OmniBench/gh-pages/leaderboard_data.json
+    access: github_raw
+    adapter: omnibench
+    refresh: irregular
+    feeds:
+      - {metric: omnibench, sub_areas: [multimodal.generalist]}
+    canonical_settings:
+      omnibench: "OmniBench leaderboard, overall accuracy, image + audio input"
+    aliases:
+      "MiniCPM-o 2.6 (7B)": openbmb/MiniCPM-o-2_6
+      "Qwen2.5-Omni (7B)": Qwen/Qwen2.5-Omni-7B
+      "VITA-1.5 (7B)": VITA-MLLM/VITA-1.5
+    notes: >
+      The page marks each row's score source (OmniBench run, third-party, self-reported); it is kept in settings.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: bigcodebench
+    name: BigCodeBench leaderboard results
+    url: https://bigcode-bench.github.io/
+    data_url: https://huggingface.co/datasets/bigcode/bigcodebench-results
+    access: hf_dataset
+    adapter: bigcodebench
+    refresh: irregular (last result dated 2025-04 when checked)
+    feeds:
+      - {metric: bigcodebench_complete, sub_areas: [text.coding]}
+    canonical_settings:
+      bigcodebench_complete: "BigCodeBench leaderboard, Complete split (full, 1,140 tasks), greedy pass@1"
+    notes: >
+      One harness for every listed model; the link column gives the HF repo of open models.
+      Rows that needed prefilling are marked in settings.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
   - id: atlas_measured
     name: Atlas quality evaluations on GitHub-hosted runners (MEASURED)
     url: https://github.com/pikulsomesh/open-weight-model-atlas/tree/main/data/measured/quality
@@ -360,6 +550,10 @@ sources:
       ade20k_miou: "ade20k_val;n=500;seed=0;single_scale;processor_default"
       coco_box_miou: "coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask"
       clipscore_parti: "partiprompts;n=32;seed=0;clipscore_vitl14"
+      clone_wer: "librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+      speaker_sim: "librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k"
+      clap_musiccaps: "musiccaps_eval_captions;n=32;seed=0;10s;clap_htsat_unfused"
+      magicbrush_dino: "magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target"
     notes: >
       Long-format CSVs written by the evaluation workflows (one row per model x metric):
       source_model and match_hint = HF repo id, settings = exact protocol string,

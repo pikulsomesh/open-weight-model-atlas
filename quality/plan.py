@@ -16,7 +16,7 @@ from pathlib import Path
 import yaml
 
 HERE = Path(__file__).resolve().parent
-TASKS = ["asr", "rerank", "tts", "seg", "t2i"]
+TASKS = ["asr", "rerank", "tts", "seg", "t2i", "clone", "music", "edit"]
 
 
 def parse_commit_filters(msg: str) -> dict:
@@ -38,13 +38,17 @@ def build(cfg: dict, tasks: list[str], models: str, limit: int, skip: str = "", 
     eval_jobs = []
     for t in tasks:
         entries = list(cfg.get(t) or [])
-        if t == "tts":  # human-recording anchor: scored by the same judge, once per run
+        if t in ("tts", "clone"):  # human-recording anchor: scored by the same judge, once per run
             entries.insert(0, {"id": "_human", "model_id": "_human/librispeech-test-clean", "handler": "human",
+                               "record_id": ""})
+        if t == "edit":  # "copy the source image" baseline: an anchor, not an atlas row
+            entries.insert(0, {"id": "_copy_source", "model_id": "_copy_source/magicbrush", "handler": "copy_source",
                                "record_id": ""})
         for m in entries:
             if auto == "only" and not m.get("auto"):
                 continue
-            if not (want(m["id"]) or (m["id"] == "_human" and any(want(x["id"]) for x in cfg.get(t) or []))):
+            if not (want(m["id"]) or (m["id"] in ("_human", "_copy_source")
+                                      and any(want(x["id"]) for x in cfg.get(t) or []))):
                 continue
             h = hcfg[m["handler"]]
             variants, rids = ["original"], [m["record_id"]]

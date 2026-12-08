@@ -2,6 +2,7 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+<<<<<<< HEAD
 ## Family `m3hrdadfi/wav2vec2-large-xlsr-persian-v3`
 
 - Representative repo: https://huggingface.co/m3hrdadfi/wav2vec2-large-xlsr-persian-v3 (8,539 downloads)
@@ -241,6 +242,12 @@ The model weights are released under the [KananaOpenLicense](https://huggingface
 
 - Representative repo: https://huggingface.co/HuggingFaceM4/idefics-80b-instruct (3,824 downloads)
 - Other repos: HuggingFaceM4/idefics-9b, HuggingFaceM4/idefics-9b-instruct
+=======
+## Family `facebook/mask2former-swin-tiny-cityscapes-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (6,421 downloads)
+- Other repos: none
+>>>>>>> origin/main
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -250,6 +257,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
+<<<<<<< HEAD
 ```text
 The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
 
@@ -292,8 +300,35 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `emilianjr/epicrealism`
 
 - Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,270 downloads)
+=======
+- Representative repo: https://huggingface.co/Uminosachi/realisticVisionV51_v51VAE-inpainting (6,187 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+<<<<<<< HEAD
+=======
+## Family `google/shieldgemma`
+
+- Representative repo: https://huggingface.co/google/shieldgemma-9b (3,845 downloads)
+- Other repos: google/shieldgemma-2b
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/qwen3.5`
+
+- Representative repo: https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft (4,072 downloads)
+- Other repos: nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -303,11 +338,72 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
+**GOVERNING DOWNLOAD TERMS:** Use of this model is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/).
+
+**ADDITIONAL INFORMATION** : The Qwen3.5-4B draft base is governed by the [Apache 2.0 License](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE). **Qwen3.5-4B**. The Qwen3.8-27B target model is governed by the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). **Qwen3.8-27B**.
+```
+
+## Family `nvidia/nemotron-orchestrator`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Orchestrator-8B (5,978 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Nemotron-Orchestrator-8B/blob/main/LICENSE
+
+```text
+NVIDIA License
+
+1. Definitions
+
+“Licensor” means any person or entity that distributes its Work.
+“Work” means (a) the original work of authorship made available under this license, which may include software, documentation, or other files, and (b) any additions to or derivative works  thereof  that are made available under this license.
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the meaning as provided under U.S. copyright law; provided, however, that for the purposes of this license, derivative works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work.
+Works are “made available” under this license by including in or with the Work either (a) a copyright notice referencing the applicability of this license to the Work, or (b) a copy of this license.
+
+2. License Grant
+
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to use, reproduce, prepare derivative works of, publicly display, publicly perform, sublicense and distribute its Work and any resulting derivative works in any form.
+
+3. Limitations
+
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under this license, (b) you include a complete copy of this license with your distribution, and (c) you retain without modification any copyright, patent, trademark, or attribution notices that are present in the Work.
+
+3.2 Derivative Works. You may specify that additional or different terms apply to the use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your derivative works, and (b) you identify the specific derivative works that are subject to Your Terms. Notwithstanding Your Terms, this license (including the redistribution requirements in Section 3.1) will continue to apply to the Work itself.
+
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation and its affiliates may use the Work and any derivative works commercially. As used herein, “non-commercially” means for non-commercial research activities or non-commercial research publications only.
+
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any patents that you allege are infringed by any Work, then your rights under this license from such Licensor (including the grant in Section 2.1) will terminate immediately.
+
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices described in this license.
+
+3.6 Termination. If you violate any term of this license, then your rights under this license (including the grant in Section 2.1) will terminate immediately.
+
+4. Disclaimer of Warranty.
+
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY ACTIVITIES UNDER THIS LICENSE. 
+
+5. Limitation of Liability.
+
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK (INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+```
+
+>>>>>>> origin/main
+### Model card: License section (verbatim)
+
+```text
 This model is open access and available to all, with a CreativeML OpenRAIL-M license further specifying rights and usage.
 The CreativeML OpenRAIL License specifies: 
 [Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
 ```
 
+<<<<<<< HEAD
 ## Family `tiiuae/falcon-h1-tiny-r`
 
 - Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-R-0.6B (3,115 downloads)
@@ -315,15 +411,65 @@ The CreativeML OpenRAIL License specifies:
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+=======
+## Family `kkonjeong/wav2vec2`
+
+- Representative repo: https://huggingface.co/Kkonjeong/wav2vec2-base-korean (5,955 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+>>>>>>> origin/main
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
 ## Family `facebook/mask2former-swin-tiny-ade-semantic`
 
 - Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (8,163 downloads)
 - Other repos: none
 - HF license tags in family: other
+=======
+## Family `rundiffusion/juggernaut-xl-v8`
+
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-XL-v8 (5,905 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+>>>>>>> origin/main
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sweetcocoa/pop2piano`
+
+- Representative repo: https://huggingface.co/sweetcocoa/pop2piano (5,897 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-vl`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (4,181 downloads)
+- Other repos: deepseek-ai/deepseek-vl-7b-chat
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/dreamshaper-xl-1-0`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-1-0 (5,814 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -2,6 +2,7 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+<<<<<<< HEAD
 ## Family `minimaxai/minimax-m3`
 
 - Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M3 (376,483 downloads)
@@ -307,6 +308,11 @@ Version Release Date: October 24, 2025
 ## Family `nvidia/segformer-b2-finetuned-ade-512-512`
 
 - Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (353,814 downloads)
+=======
+## Family `nvidia/segformer-b2-finetuned-ade-512-512`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (348,740 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -315,6 +321,7 @@ Version Release Date: October 24, 2025
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
 ## Family `google/t5gemma`
 
 - Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (349,984 downloads)
@@ -329,6 +336,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `lykon/dreamshaper`
 
 - Representative repo: https://huggingface.co/Lykon/DreamShaper (343,085 downloads)
+=======
+## Family `lykon/dreamshaper`
+
+- Representative repo: https://huggingface.co/Lykon/DreamShaper (344,678 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -337,9 +349,24 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `google/t5gemma`
+
+- Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (340,260 downloads)
+- Other repos: google/t5gemma-2b-2b-ul2
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/personaplex`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/nvidia/personaplex-7b-v1 (338,819 downloads)
+=======
+- Representative repo: https://huggingface.co/nvidia/personaplex-7b-v1 (339,895 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -354,9 +381,24 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 GOVERNING TERMS: Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). ADDITIONAL INFORMATION: [CC-BY-4.0](https://huggingface.co/kyutai/moshiko-pytorch-bf16).
 ```
 
+## Family `joe32140/modernbert`
+
+- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (333,226 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `qwen/qwen1.5`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (103,840 downloads)
+=======
+- Representative repo: https://huggingface.co/Qwen/Qwen1.5-1.8B-Chat (104,023 downloads)
+>>>>>>> origin/main
 - Other repos: Qwen/Qwen1.5-7B, Qwen/Qwen1.5-0.5B-Chat, Qwen/Qwen1.5-0.5B, Qwen/Qwen1.5-4B-Chat, Qwen/Qwen1.5-1.8B, Qwen/Qwen1.5-7B-Chat, Qwen/Qwen1.5-4B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -426,7 +468,11 @@ You may reproduce and distribute copies of the Materials or derivative works the
 
 ## Family `qwen/qwen3-omni`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (296,072 downloads)
+=======
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (294,719 downloads)
+>>>>>>> origin/main
 - Other repos: Qwen/Qwen3-Omni-30B-A3B-Thinking, Qwen/Qwen3-Omni-30B-A3B-Captioner
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -437,7 +483,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nousresearch/hermes-3-llama-3.1`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (328,212 downloads)
+=======
+- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (326,963 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -446,3 +496,60 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
+=======
+## Family `microsoft/trocr-small-handwritten`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-small-handwritten (323,808 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `moonshotai/kimi-k2.7-code`
+
+- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.7-Code (318,980 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/moonshotai/Kimi-K2.7-Code/blob/main/LICENSE
+
+```text
+Modified MIT License
+
+Copyright (c) 2026 Moonshot AI
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Our only modification part is that, if the Software (or any derivative works
+thereof) is used for any of your commercial products or services that have
+more than 100 million monthly active users, or more than 20 million US dollars
+(or equivalent in other currencies) in monthly revenue, you shall prominently
+display "Kimi K2.7 Code" on the user interface of such product or service.
+
+```
+
+>>>>>>> origin/main

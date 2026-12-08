@@ -2,6 +2,7 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+<<<<<<< HEAD
 ## Family `kazars24/trocr`
 
 - Representative repo: https://huggingface.co/kazars24/trocr-base-handwritten-ru (2,134 downloads)
@@ -145,6 +146,11 @@ Governing Terms: Use of this model is governed by the [OpenMDW License Agreement
 ## Family `keremberke/yolov5n-license-plate`
 
 - Representative repo: https://huggingface.co/keremberke/yolov5n-license-plate (2,129 downloads)
+=======
+## Family `nvidia/audio-flamingo-next-captioner`
+
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf (1,403 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -155,11 +161,47 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tencent/hunyuanvideo-1.5`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/tencent/HunyuanVideo-1.5 (2,127 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://github.com/Tencent-Hunyuan/HunyuanVideo-1.5/blob/master/LICENSE
+=======
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
+```
+
+## Family `bodhan-ai/indic-ocr`
+
+- Representative repo: https://huggingface.co/bodhan-ai/indic-ocr (1,402 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `akahsizrr/voltron-1.1-mini`
+
+- Representative repo: https://huggingface.co/Akahsizrr/voltron-1.1-mini (1,398 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tencent/hunyuanvideo-foley`
+
+- Representative repo: https://huggingface.co/tencent/HunyuanVideo-Foley (1,390 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/tencent/HunyuanVideo-Foley/blob/main/LICENSE
+>>>>>>> origin/main
 - Gated: no
 
 ### `LICENSE` (verbatim)
@@ -407,6 +449,7 @@ Tencent endeavors to promote safe and fair use of its tools and features, includ
 18.	To intentionally exploit any 
 ```
 
+<<<<<<< HEAD
 ## Family `inclusionai/vilasr`
 
 - Representative repo: https://huggingface.co/inclusionAI/ViLaSR (2,117 downloads)
@@ -507,6 +550,34 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `openvdn/vdn-minimax-h3`
 
 - Representative repo: https://huggingface.co/OpenVDN/vdn-minimax-h3 (2,043 downloads)
+=======
+## Family `pfnet/plamo-3`
+
+- Representative repo: https://huggingface.co/pfnet/plamo-3-0.8b-fin-instruct (1,388 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+PLaMo-3-0.8B-Fin-Instruct is released under the PLaMo Community License.
+
+- (EN) https://plamo.preferredai.jp/info/plamo-community-license-en
+- (JA) https://plamo.preferredai.jp/info/plamo-community-license-ja
+
+Please review the PLaMo Community License and contact us via this form for commercial use:
+https://forms.gle/mTL8tBLrMYXKNZD56
+```
+
+## Family `nvidia/omni-embed-nemotron`
+
+- Representative repo: https://huggingface.co/nvidia/omni-embed-nemotron-3b (1,384 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -614,14 +685,152 @@ The agreement grants rights only in its applicable territory, defined as worldwi
 The agreement also contains redistribution requirements and an Acceptable Use Policy. Among other requirements, a distribution must include the agreement, modified files must carry notices of their modification, and distributions to third parties other than through hosted services must include the `NOTICE` file supplied with the code repository. Please read the agreement in full before using or distributing VDN-H3. This note is not a substitute for the license text or for legal advice.
 ```
 
+<<<<<<< HEAD
 ## Family `cornlogic/10eros-1.4-int8-convrot`
 
 - Representative repo: https://huggingface.co/CornLogic/10EROS_1.4_Int8_ConvRot (2,028 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+=======
+## Family `google/vaultgemma`
+
+- Representative repo: https://huggingface.co/google/vaultgemma-1b (1,382 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nineninesix/kani-tts`
+
+- Representative repo: https://huggingface.co/nineninesix/kani-tts-400m-ky (1,382 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.liquid.ai/lfm-license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `insait-institute/mamaylm-gemma-3`
+
+- Representative repo: https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-4B-IT-v1.0 (1,380 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+>>>>>>> origin/main
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
+=======
+## Family `capleaf/vixtts`
+
+- Representative repo: https://huggingface.co/capleaf/viXTTS (1,372 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://coqui.ai/cpml
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/capleaf/viXTTS/blob/main/LICENSE.txt
+
+```text
+# Coqui Public Model License 1.0.0
+https://coqui.ai/cpml.txt
+
+
+This license allows only non-commercial use of a machine learning model and its outputs.
+
+
+## Acceptance
+
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+
+## Licenses
+
+
+The licensor grants you a copyright license to do everything you might do with the model that would otherwise infringe the licensor's copyright in it, for any non-commercial purpose. The licensor grants you a patent license that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the model in the form provided by 
+the licensor, for any non-commercial purpose.
+
+
+## Non-commercial Purpose
+
+
+Non-commercial purposes include any of the following uses of the model or its output, but only so far as you do not receive any direct or indirect payment arising from the use of the model or its output.
+
+
+### Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious
+observance. 
+
+
+### Use by commercial or for-profit entities for testing, evaluation, or non-commercial research and development. Use of the model to train other models for commercial use is not a non-commercial purpose. 
+
+
+### Use by any charitable organization for charitable purposes, or for testing or evaluation. Use for revenue-generating activity, including projects directly funded by government grants, is not a non-commercial purpose.
+
+
+## Notices
+
+
+You must ensure that anyone who gets a copy of any part of the model, or any modification of the model, or their output, from you also gets a copy of these terms or the URL for them above.
+
+
+## No Other Rights
+
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply
+any other licenses.
+
+
+## Patent Defense
+
+
+If you make any written claim that the model infringes or contributes to infringement of any patent, your licenses for the model granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+
+## Violations
+
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the model or its output that is not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 30 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+
+## No Liability
+
+
+***As far as the law allows, the model and its output come as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the model or its output, under any kind of legal claim. If this provision is not enforceable in your jurisdiction, your licenses are void.***
+
+
+## Definitions
+
+
+The **licensor** is the individual or entity offering these terms, and the **model** is the model the licensor makes available under these terms, including any documentation or similar information about the model.
+
+
+**You** refers to the individual or entity agreeing to these terms.
+
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+
+**Your licenses** are all the licenses granted to you under these terms.
+
+
+**Use** means anything you do with the model or its output requiring one of your licenses.
+```
+
+### Model card: License section (verbatim)
+
+```text
+This model is licensed under [Coqui Public Model License](https://coqui.ai/cpml).
+```
+
+>>>>>>> origin/main

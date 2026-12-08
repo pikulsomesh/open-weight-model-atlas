@@ -188,7 +188,11 @@ Commercial and broader use licenses may be available from Licensor at the follow
 
 ## Family `swivid/f5-tts`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/SWivid/F5-TTS (1,037,252 downloads)
+=======
+- Representative repo: https://huggingface.co/SWivid/F5-TTS (1,032,163 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -210,7 +214,11 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/bart-large-cnn`
 
+<<<<<<< HEAD
 - Representative repo: https://huggingface.co/facebook/bart-large-cnn (991,942 downloads)
+=======
+- Representative repo: https://huggingface.co/facebook/bart-large-cnn (998,950 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -219,9 +227,36 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
 ## Family `allenai/specter2`
 
 - Representative repo: https://huggingface.co/allenai/specter2_base (989,989 downloads)
+=======
+## Family `zai-org/glm-4.7-flash`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-4.7-Flash (988,716 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/labse`
+
+- Representative repo: https://huggingface.co/sentence-transformers/LaBSE (986,833 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `allenai/specter2`
+
+- Representative repo: https://huggingface.co/allenai/specter2_base (978,068 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -230,9 +265,60 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `salesforce/blip-image-captioning`
+
+- Representative repo: https://huggingface.co/Salesforce/blip-image-captioning-base (965,716 downloads)
+- Other repos: none
+- HF license tags in family: bsd-3-clause
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tinyllama/tinyllama`
+
+- Representative repo: https://huggingface.co/TinyLlama/TinyLlama-1.1B-Chat-v1.0 (888,907 downloads)
+- Other repos: TinyLlama/TinyLlama-1.1B-intermediate-step-1431k-3T, TinyLlama/TinyLlama-1.1B-step-50K-105b, TinyLlama/TinyLlama-1.1B-Chat-v0.3
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `infomaniak-ai/vllm-translategemma`
+
+- Representative repo: https://huggingface.co/Infomaniak-AI/vllm-translategemma-4b-it (952,345 downloads)
+>>>>>>> origin/main
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): B
+- Card license_link: https://ai.google.dev/gemma/terms
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+<<<<<<< HEAD
 ## Family `sentence-transformers/labse`
 
 - Representative repo: https://huggingface.co/sentence-transformers/LaBSE (978,023 downloads)
+=======
+## Family `pekingu/rtdetr-r101vd-coco-o365`
+
+- Representative repo: https://huggingface.co/PekingU/rtdetr_r101vd_coco_o365 (948,899 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `kresnik/wav2vec2-large-xlsr-korean`
+
+- Representative repo: https://huggingface.co/kresnik/wav2vec2-large-xlsr-korean (944,827 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

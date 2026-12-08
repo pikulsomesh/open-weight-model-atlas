@@ -2,6 +2,7 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+<<<<<<< HEAD
 ## Family `lastepisode/minimax-h3-fl-singularity-experimental`
 
 - Representative repo: https://huggingface.co/LastEpisode/MiniMax-H3-FL-Singularity-Experimental (6,874 downloads)
@@ -117,6 +118,28 @@ Model sources: MiniMaxAI/MiniMax-H3, Comfy-Org/MiniMax-H3, WarmBloodAban/Minimax
 ## Family `inclusionai/ui-venus-2`
 
 - Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (6,830 downloads)
+=======
+## Family `nvidia/nemotron-labs-sigma`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Labs-Sigma-3B-instruct (3,264 downloads)
+- Other repos: nvidia/Nemotron-Labs-Sigma-3B
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/).
+```
+
+## Family `facebook/mask2former-swin-large-ade-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-panoptic (5,265 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -148,6 +171,7 @@ The model is licenses under the CodeML Open RAIL-M v0.1 license. You can find th
 - Other repos: facebook/MobileLLM-R1-360M-base, facebook/MobileLLM-R1-950M
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
+<<<<<<< HEAD
 - Card license_link: none
 - Gated: yes
 
@@ -305,25 +329,353 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
+=======
+>>>>>>> origin/main
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
 ## Family `sao10k/l3`
 
 - Representative repo: https://huggingface.co/Sao10K/L3-8B-Stheno-v3.2 (3,709 downloads)
 - Other repos: Sao10K/L3-8B-Lunaris-v1
 - HF license tags in family: cc-by-nc-4.0, llama3
 - Current atlas tier (pre-audit): D, E
+=======
+## Family `stanfordaimi/green-radllama2`
+
+- Representative repo: https://huggingface.co/StanfordAIMI/GREEN-RadLlama2-7b (5,252 downloads)
+- Other repos: none
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+>>>>>>> origin/main
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
 ## Family `ollieturnbull/p-iggen`
 
 - Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (6,496 downloads)
+=======
+## Family `teraspace/terattsv2`
+
+- Representative repo: https://huggingface.co/TeraSpace/TeraTTSv2 (5,226 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/TeraSpace/TeraTTSv2/blob/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/TeraSpace/TeraTTSv2/blob/main/LICENSE
+
+```text
+TeraTTSv2 Model License
+Open RAIL-M with Commercial Attribution, version 1.0
+
+Copyright 2026 TeraSpace, for the TeraTTSv2 contributions.
+
+1. Scope and upstream terms
+
+This license applies to the TeraTTSv2 model weights distributed in this repository,
+including the teacher and distilled student models and their ONNX representations
+(the "Model"). "Derivatives of the Model" has the meaning given in the accompanying
+BigScience Open RAIL-M License.
+
+The Model incorporates components derived from Supertone's Supertonic model:
+https://huggingface.co/Supertone/supertonic
+
+The BigScience Open RAIL-M License dated August 18, 2022, reproduced in full in
+LICENSE-OPENRAIL, is incorporated into this license and continues to apply to the
+Model and its derivatives. All of its conditions, including its use-based
+restrictions, redistribution requirements, and notice requirements, must be
+preserved and followed. Nothing in these additional terms removes or relaxes any
+upstream requirement or changes the license of independently licensed upstream
+material.
+
+Under section 4(d) of the upstream license, TeraSpace makes the TeraTTSv2
+contributions available under those upstream terms with the additional commercial
+attribution condition below. Subject to these terms, permission is granted to use,
+copy, modify, fine-tune, convert, distill, host, and redistribute the Model and its
+derivatives, including for commercial purposes, without any license fee or royalty
+payable to TeraSpace. Donations are voluntary and are not a condition of use.
+
+2. Additional commercial attribution condition
+
+If you incorporate TeraTTSv2, or a modified, fine-tuned, quantized, converted, or
+distilled version of it, into a commercial product or service, you must clearly
+acknowledge TeraTTSv2 by TeraSpace in that product's publicly accessible description,
+such as its official product page or app-store listing. Include a link to
+https://huggingface.co/TeraSpace/TeraTTSv2 wherever hyperlinks are supported.
+
+For this condition, a commercial product or service is one offered or operated
+primarily for commercial advantage or monetary compensation, including paid,
+subscription-based, and advertising-supported products or services. This condition
+applies whether the Model runs locally, is embedded in an application, or is used
+on a backend to provide the product's functionality.
+
+An acceptable acknowledgement for an unmodified Model is:
+"Text-to-speech powered by TeraTTSv2 by TeraSpace."
+
+An acceptable acknowledgement for a derivative is:
+"Text-to-speech based on TeraTTSv2 by TeraSpace."
+
+The acknowledgement must be reasonably visible and readable in the public product
+description. A credit present only in source code, a bundled license file, or a
+third-party notices page does not by itself satisfy this additional condition.
+Equivalent wording is permitted if it clearly identifies TeraTTSv2 and TeraSpace
+and includes the link wherever hyperlinks are supported.
+
+Redistributors of the Model or its derivatives must include both this LICENSE and
+LICENSE-OPENRAIL and preserve this additional condition for the TeraTTSv2
+contributions in the terms supplied to downstream recipients.
+
+This additional condition does not require disclosure of a commercial
+application's source code. It applies to products and services incorporating the
+Model or its derivatives; distributing generated audio alone does not trigger
+this additional attribution condition. The upstream provisions concerning
+generated output remain applicable.
+
+3. Independently licensed components
+
+This model license does not replace any existing separate license for application
+source code, dependencies, or other third-party components. In particular,
+RUAccent-derived code and assets remain subject to their MIT license and the
+notices in RUACCENT_NOTICE.txt.
+
+4. No endorsement; warranty and liability
+
+Attribution does not imply endorsement by TeraSpace or any upstream contributor.
+No trademark permission is granted beyond the identification needed to provide
+the required credit. The warranty disclaimers and limitations of liability in
+LICENSE-OPENRAIL apply to the Model and the TeraTTSv2 contributions.
+
+```
+
+### `LICENSE-OPENRAIL` (verbatim)
+Source: https://huggingface.co/TeraSpace/TeraTTSv2/blob/main/LICENSE-OPENRAIL
+
+```text
+BigScience Open RAIL-M License
+dated August 18, 2022
+
+Section I: PREAMBLE
+
+This Open RAIL-M License was created by BigScience, a collaborative open innovation project aimed at
+the responsible development and use of large multilingual datasets and Large Language Models
+(“LLMs”). While a similar license was originally designed for the BLOOM model, we decided to adapt it
+and create this license in order to propose a general open and responsible license applicable to other
+machine learning based AI models (e.g. multimodal generative models).
+In short, this license strives for both the open and responsible downstream use of the accompanying
+model. When it comes to the open character, we took inspiration from open source permissive licenses
+regarding the grant of IP rights. Referring to the downstream responsible use, we added use-based
+restrictions not permitting the use of the Model in very specific scenarios, in order for the licensor to be
+able to enforce the license in case potential misuses of the Model may occur. Even though downstream
+derivative versions of the model could be released under different licensing terms, the latter will always
+have to include - at minimum - the same use-based restrictions as the ones in the original license (this
+license).
+The development and use of artificial intelligence (“AI”), does not come without concerns. The world has
+witnessed how AI techniques may, in some instances, become risky for the public in general. These risks
+come in many forms, from racial discrimination to the misuse of sensitive information.
+BigScience believes in the intersection between open and responsible AI development; thus, this License
+aims to strike a balance between both in order to enable responsible open-science in the field of AI.
+This License governs the use of the model (and its derivatives) and is informed by the model card
+associated with the model.
+
+NOW THEREFORE, You and Licensor agree as follows:
+
+1. Definitions
+(a) "License" means the terms and conditions for use, reproduction, and Distribution as defined in
+this document.
+(b) “Data” means a collection of information and/or content extracted from the dataset used with the
+Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under
+this License.
+(c)“Output” means the results of operating a Model as embodied in informational content resulting
+therefrom.
+(d)“Model” means any accompanying machine-learning based assemblies (including checkpoints),
+consisting of learnt weights, parameters (including optimizer states), corresponding to the model
+architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or
+in part on the Data, using the Complementary Material.
+(e) “Derivatives of the Model” means all modifications to the Model, works based on the Model, or any
+other model which is created or initialized by transfer of patterns of the weights, parameters,
+activations or output of the Model, to the other model, in order to cause the other model to perform
+similarly to the Model, including - but not limited to - distillation methods entailing the use of
+intermediate data representations or methods based on the generation of synthetic data by the Model
+for training the other model.
+(f)“Complementary Material” means the accompanying source code and scripts used to define,
+run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if
+any. This includes any accompanying documentation, tutorials, examples, etc, if any.
+(g) “Distribution” means any transmission, reproduction, publication or other sharing of the Model or
+Derivatives of the Model to a third party, including providing the Model as a hosted service made
+available by electronic or other remote means - e.g. API-based or web access.
+(h) “Licensor” means the copyright owner or entity authorized by the copyright owner that is
+granting the License, including the persons or entities that may have rights in the Model and/or
+distributing the Model.
+(i) "You" (or "Your") means an individual or Legal Entity exercising permissions granted by this
+License and/or making use of the Model for whichever purpose and in any field of use, including
+usage of the Model in an end-use application - e.g. chatbot, translator, image generator.
+(j) “Third Parties” means individuals or legal entities that are not under common control with
+Licensor or You.
+(k) "Contribution" means any work of authorship, including the original version of the Model and
+any modifications or additions to that Model or Derivatives of the Model thereof, that is
+intentionally submitted to Licensor for inclusion in the Model by the copyright owner or by an
+individual or Legal Entity authorized to submit on behalf of the copyright owner. For the
+purposes of this definition,
+“submitted” means any form of electronic, verbal, or written
+communication sent to the Licensor or its representatives, including but not limited to
+communication on electronic mailing lists, source code control systems, and issue tracking
+systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and
+improving the Model, but excluding communication that is conspicuously marked or otherwise
+designated in writing by the copyright owner as "Not a Contribution."
+(l) "Contributor" means Licensor and any individual or Legal Entity on behalf of whom a
+Contribution has been received by Licensor and subsequently incorporated within the Model.
+
+
+Section II: INTELLECTUAL PROPERTY RIGHTS
+
+Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary
+Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III.
+
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor
+hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the
+Complementary Material, the Model, and Derivatives of the Model.
+
+3. Grant of Patent License. Subject to the terms and conditions of this License and where and as
+applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge,
+royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer
+to sell, sell, import, and otherwise transfer the Model and the Complementary Material, where such
+license applies only to those patent claims licensable by such Contributor that are necessarily infringed by
+their Contribution(s) alone or by combination of their Contribution(s) with the Model to which such
+Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim
+or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material or a Contribution
+incorporated within the Model and/or Complementary Material constitutes direct or contributory patent
+infringement, then any patent licenses granted to You under this License for the Model and/or Work shall
+terminate as of the date such litigation is asserted or filed.
+Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
+
+4. Distribution and Redistribution. You may host for Third Party remote access purposes (e.g.
+software-as-a-service), reproduce and distribute copies of the Model or Derivatives of the Model thereof
+in any medium, with or without modifications, provided that You meet the following conditions:
+
+a. Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision
+by You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the
+Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to,
+that the Model or Derivatives of the Model are subject to paragraph 5. This provision does not apply
+to the use of Complementary Material.
+
+b. You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this
+License;
+
+c. You must cause any modified files to carry prominent notices stating that You changed the files;
+
+d. You must retain all copyright, patent, trademark, and attribution notices excluding those notices
+that do not pertain to any part of the Model, Derivatives of the Model.
+You may add Your own copyright statement to Your modifications and may provide additional or
+different license terms and conditions - respecting paragraph 4.a.
+- for use, reproduction, or Distribution
+of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use,
+reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
+
+5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions.
+Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses. You
+may use the Model subject to this License, including only for lawful purposes and in accordance with the
+License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or
+reparametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model
+to comply with the terms of this paragraph (paragraph 5).
+
+6. The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You
+generate using the Model. You are accountable for the Output you generate and its subsequent uses. No
+use of the output can contravene any provision as stated in the License.
+
+Section IV: OTHER PROVISIONS
+
+7. Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the
+right to restrict (remotely or otherwise) usage of the Model in violation of this License, update the Model
+through electronic means, or modify the Output of the Model based on updates. You shall undertake
+reasonable efforts to use the latest version of the Model.
+
+8. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks,
+trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the
+parties; and any rights not expressly granted herein are reserved by the Licensors.
+
+9. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides
+the Model and the Complementary Material (and each Contributor provides its Contributions) on an "AS
+IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied,
+including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY , or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for
+determining the appropriateness of using or redistributing the Model, Derivatives of the Model, and the
+Complementary Material and assume any risks associated with Your exercise of permissions under this
+License.
+
+10. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence),
+contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or
+agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect,
+special, incidental, or consequential damages of any character arising as a result of this License or out of
+the use or inability to use the Model and the Complementary Material (including but not limited to
+damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other
+commercial damages or losses), even if such Contributor has been advised of the possibility of such
+damages.
+
+11. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the
+Model and the Complementary Material thereof, You may choose to offer, and charge a fee for, acceptance
+of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License.
+However, in accepting such obligations, You may act only on Your own behalf and on Your sole
+responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and
+hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor
+by reason of your accepting any such warranty or additional liability.
+
+12. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining
+provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+END OF TERMS AND CONDITIONS
+
+Attachment A
+
+Use Restrictions
+
+You agree not to use the Model or Derivatives of the Model:
+(a) In any way that violates any applicable national, federal, state, local or international law
+or regulation;
+(b) For the purpose of exploiting, harming or attempting to exploit or harm minors in any
+way;
+(c) To generate or disseminate verifiably false information and/or content with the purpose of
+harming others;
+(d) To generate or disseminate personal identifiable information that can be used to harm an
+individual;
+(e) To generate or disseminate information and/or content (e.g. images, code, posts, articles),
+and place the information and/or content in any context (e.g. bot generating tweets)
+without expressly and intelligibly disclaiming that the information and/or content is
+machine generated;
+(f) To defame, disparage or otherwise harass others;
+(g) To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
+(h) For fully automated decision making that adversely impacts an individual’s legal rights or
+otherwise creates or modifies a binding, enforceable obligation;
+(i) For any use intended to or which has the effect of discriminating against or harming
+individuals or groups based on online or offline social behavior or known or predicted
+personal or personality characteristics;
+(j) To exploit any of the vulnerabilities of a specific group of persons based on their age,
+social, physical or mental characteristics, in order to materially distort the behavior of a
+person pertaining to that group in a manner that causes or is likely to cause that person or
+another person physical or psychological harm;
+(k) For any use intended to or which has the effect of discriminating against individuals or
+groups based on legally protected characteristics or categories;
+(l) To provide medical advice and medical results interpretation;
+(m) To generate or disseminate information for the purpose to be used for administration of
+justice, law enforcement, immigration or asylum processes, such as predicting an
+individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal
+relationships between assertions made in documents, indiscriminate and
+arbitrarily-targeted use).
+
+```
+
+## Family `sinkinai/hassaku-hentai`
+
+- Representative repo: https://huggingface.co/sinkinai/hassaku-hentai (5,203 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -332,9 +684,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
 ## Family `bodhan-ai/indic-transcribe-flex`
 
 - Representative repo: https://huggingface.co/bodhan-ai/indic-transcribe-flex (6,464 downloads)
+=======
+## Family `kblueleaf/kohaku-xl-epsilon`
+
+- Representative repo: https://huggingface.co/KBlueLeaf/Kohaku-XL-Epsilon (5,136 downloads)
+>>>>>>> origin/main
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -354,3 +712,112 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+<<<<<<< HEAD
+=======
+### Model card: License section (verbatim)
+
+```text
+**This model is licensed under "Fair-AI public license 1.0-SD", please refer to the original License for more information: https://freedevproject.org/faipl-1.0-sd/**
+```
+
+## Family `lykon/dreamshaper-xl-turbo`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-xl-turbo (5,132 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mukaj/fin-mpnet`
+
+- Representative repo: https://huggingface.co/mukaj/fin-mpnet-base (5,114 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `rufimelo/legal-bertimbau-sts-large-ma-v3`
+
+- Representative repo: https://huggingface.co/rufimelo/Legal-BERTimbau-sts-large-ma-v3 (5,095 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `inferact/kimi-k3-dspark`
+
+- Representative repo: https://huggingface.co/Inferact/Kimi-K3-DSpark (5,069 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/Inferact/Kimi-K3-DSpark/blob/main/LICENSE
+
+```text
+Kimi K3 License
+
+Copyright (c) 2026 Moonshot AI
+
+Permission is hereby granted, free of charge, to any person (the "Licensee")
+obtaining a copy of this software — including the model weights, parameters,
+configuration files, inference and training code, and associated documentation
+(collectively, the "Software") — to deal in the Software without restriction.
+This includes, without limitation, the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software; to run,
+deploy, fine-tune, or otherwise modify the Software and create derivative works
+from it; and to permit persons to whom the Software is furnished to do so, in
+each case subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software. Licensee's use of the
+Software must comply with applicable laws and regulations.
+
+2. "Model as a Service" means giving a third party access to language model
+inference or fine-tuning (e.g., via API) in a manner that allows such third
+party to exercise meaningful control over the inputs, parameters, or training
+data. This does not include (a) end-user products with model capabilities solely
+embedded within specific features or harnesses, or (b) mere relaying of requests
+to models hosted by others.
+
+If the Licensee or any of its affiliates operates a Model as a Service business,
+and the aggregate revenue of the Licensee and its affiliates exceeds 20 million
+US dollars (or the equivalent in other currencies) in total over any consecutive
+12 months, the Licensee must enter into a separate agreement with Moonshot AI
+before using the Software or its derivative works for any commercial purpose. 
+
+3. If the Software (or any derivative works thereof) is used for any of the
+Licensee's commercial products or services that have more than 100 million
+monthly active users, or more than 20 million US dollars (or equivalent in other
+currencies) in monthly revenue, "Kimi K3" must be prominently displayed on the
+user interface of such product or service.
+
+4. The requirements set forth in Sections 2 and 3 do not apply to: (a) internal
+use of the Software, defined as any use that does not make the Software, its
+outputs, or its underlying capabilities available to third parties; or (b) any
+use of the Software accessed through Moonshot AI's official products or
+certified inference partners.
+
+5. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS”
+BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. IN NO EVENT SHALL MOONSHOT AI OR ITS AFFILIATES OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For any questions regarding this license, please contact <license@moonshot.ai>.
+```
+
+>>>>>>> origin/main
