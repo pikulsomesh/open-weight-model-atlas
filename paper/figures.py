@@ -564,7 +564,9 @@ def frontier_table(atlas, subs, rows, nums):
         r"\bottomrule", r"\end{tabular}"]) + "\n")
     names = lambda c: sorted({short_sub(o[0]["id"]) for o in out if o[8] == c})
     nums.set("frontier.edgewins.names", ", ".join(esc(METRIC_SHORT.get(o[1]['id'], o[1]['id'])) for o in sorted(out, key=lambda o: -o[3]) if o[8] == "edge-wins"))
-    nums.set("frontier.noedge.names", ", ".join(f"{esc(short_sub(o[0]['id']))} ({esc(METRIC_SHORT.get(o[1]['id'], o[1]['id']))})" for o in out if o[8] == "no-edge"))
+    LONGM = {"swebench_verified": "SWE-bench Verified", "t2i_arena": "the text-to-image arena", "edit_arena": "the image-edit arena"}
+    nn = [esc(LONGM.get(o[1]["id"], METRIC_SHORT.get(o[1]["id"], o[1]["id"]))) for o in out if o[8] == "no-edge"]
+    nums.set("frontier.noedge.names", ", ".join(nn[:-1]) + (" and " if len(nn) > 1 else "") + nn[-1] if nn else "none")
 
 
 def size_data(atlas, nums):
