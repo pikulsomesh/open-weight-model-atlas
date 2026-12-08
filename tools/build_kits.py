@@ -23,9 +23,17 @@ _spec.loader.exec_module(pfa)
 ROUTABLE_SKIP = {"multimodal.generalist"}  # a model type, not a task
 
 
-def slim(c: dict) -> dict:
+def speed_of(cell: dict | None) -> dict | None:
+    """Speed on this tier from the atlas cell, with its own quant label and evidence level."""
+    sp = (cell or {}).get("speed") or {}
+    if sp.get("value") is None:
+        return None
+    return {"v": sp["value"], "u": sp.get("metric"), "ev": sp.get("evidence_level"), "q": (cell or {}).get("quant_label")}
+
+
+def slim(c: dict, cell: dict | None = None) -> dict:
     r = c["run"]
-    return {"m": c["atlas_model_id"], "s": c["norm_score"], "ev": c["evidence"], "lic": c["license_tier"],
+    return {"sp": speed_of(cell), "m": c["atlas_model_id"], "s": c["norm_score"], "ev": c["evidence"], "lic": c["license_tier"],
             "p": c["params_b"], "q": r.get("quant"), "mem": r.get("min_mem_gb"), "disk": r.get("disk_gb"),
             "run": r["runner"], "repo": r["repo"], "file": r.get("file")}
 
@@ -37,20 +45,23 @@ def main(argv: list[str]) -> int:
     atlas, meta = json.loads(atlas_p.read_text()), json.loads(meta_p.read_text())
     subs = [s["id"] for a in meta["areas"] for s in a["sub_areas"] if s.get("scope") == "v1" and s["id"] not in ROUTABLE_SKIP]
     pfa.SUB_AREAS = subs
+    cells = {(c["sub_area"], c["model_id"], c["compute_tier"]): c for c in atlas.get("cells", [])}
     kits = {}
     for t in meta["tiers"]:
         for lic in ("commercial", "any"):
             prof = pfa.build(atlas, t["id"], lic, 3)
-            routes = {k: [slim(c) for c in v] for k, v in prof["routes"].items()}
+            routes = {k: [slim(c, cells.get((k, c["atlas_model_id"], t["id"]))) for c in v]
+                      for k, v in prof["routes"].items()}
             best = [v[0]["s"] for v in routes.values()]
             kits[f"{t['id']}|{lic}"] = {
                 "covered": len(routes), "of": len(subs),
                 "median_best": round(statistics.median(best), 1) if best else None,
                 "routes": routes,
             }
-    out = {"schema": "atlas-kits/0.1", "atlas_snapshot": atlas.get("generated_at", "")[:10], "sub_areas": subs,
+    out = {"schema": "atlas-kits/0.2", "atlas_snapshot": atlas.get("generated_at", "")[:10], "sub_areas": subs,
            "note": "Best models per task that fit each compute tier (atlas compute_fit), at 4 bits or more. "
-                   "Scores are atlas normalized scores (% of the best open model in the sub-area). Not legal advice.",
+                   "Scores are atlas normalized scores (% of the best open model in the sub-area). "
+                   "sp = speed on that tier from the atlas cell (its own quant and evidence level), when known. Not legal advice.",
            "kits": kits}
     out_p.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False))
     print(f"wrote {out_p} ({out_p.stat().st_size / 1024:.0f} KB): {len(kits)} kits over {len(subs)} tasks")

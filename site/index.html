@@ -7,6 +7,7 @@
   <meta name="description" content="Which open-weight model to use for your task, hardware and license: compute tier by model matrices with quantization, speed and license tiers.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="kit.css">
 </head>
 <body>
   <header class="top">
@@ -24,6 +25,19 @@
       ranked by quality, with speed on that device and the license in plain words. The focus is models that
       run on a 4-core CPU with 16 GB of RAM (up to <span class="edge-max">4B parameters</span>).
     </p>
+    <!-- AUTHOR-REWRITE: quick finder heading and labels are a draft. -->
+    <section id="quick-finder" class="quick-finder" aria-labelledby="qf-h">
+      <h2 id="qf-h">Quick pick: the best model for my device</h2>
+      <form class="qf-controls" onsubmit="return false">
+        <label>My device <select id="qf-tier"></select></label>
+        <label>I want to <select id="qf-task"></select></label>
+        <label>License <select id="qf-lic">
+          <option value="commercial">Commercial use allowed (license tier A or B)</option>
+          <option value="any">Any license, including non-commercial</option>
+        </select></label>
+      </form>
+      <div id="qf-out" aria-live="polite"></div>
+    </section>
     <section id="evidence" class="evidence" hidden></section>
 
     <section class="controls" aria-label="Filters">
@@ -90,6 +104,7 @@
   <script src="evidence.js"></script>
   <script src="license.js"></script>
   <script src="families.js"></script>
+  <script src="finder.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

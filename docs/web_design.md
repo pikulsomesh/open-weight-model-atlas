@@ -82,3 +82,15 @@ advice" wherever license tiers appear.
 - Quality tables rank by "% of best measured" (reference_scope `measured_edge`), never "% of open SOTA".
 - Evidence counts (`site/evidence.js`, from `docs/reports/coverage.json`) list each level on its
   own; no page calls an unmeasured model "evaluated".
+
+## Quick finder (home page, `site/finder.js`)
+
+- Device, task and license need in, top three picks out. Picks come from `data/kits.json`
+  (`tools/build_kits.py`, the same selection rule as the local kit and the "What your device can
+  run" page), so the three views never disagree.
+- Each pick shows score (% of best open) and speed on that device with their own evidence badges;
+  speed carries its own quant label because the atlas cell may time a different quant than the file
+  offered. Missing speed says so; it is never filled in.
+- Default device = `edge.fit_tiers[0]` from meta.json. Empty state names the smallest device that
+  has a pick. "Compare every model" sets the atlas hash (`task`, `hw`, `lic=AB`) below.
+- Shareable preselection: `index.html#q=<tier>,<task>,<commercial|any>`.
