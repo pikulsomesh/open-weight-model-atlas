@@ -35,6 +35,8 @@ jobs:
           pip install --quiet pyyaml && python3 tools/build_site_meta.py && cp site/data/meta.json site/data/licenses.json _site/data/
           # Per-device kits and atlas scores on the Try it live catalog.
           if [ -f site/data/atlas.json ]; then python3 tools/build_kits.py site/data/atlas.json site/data/meta.json _site/data/kits.json; fi
+          # Edge catch-up results for the Findings page (same code as the paper; needs numpy).
+          if [ -f site/data/atlas.json ] && [ -f paper/analyses.py ]; then pip install --quiet numpy && python3 tools/build_catchup.py site/data/atlas.json _site/data/catchup.json; fi
           if [ -f site/data/atlas.json ]; then python3 tools/annotate_demo_models.py site/data/atlas.json _site/data/demo_models.json; fi
           # Per-task data files so a visitor downloads one task, not the whole snapshot.
           if [ -f site/data/atlas.json ]; then python3 tools/split_atlas.py site/data/atlas.json _site/data/atlas && rm _site/data/atlas.json; fi
