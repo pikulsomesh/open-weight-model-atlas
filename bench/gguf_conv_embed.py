@@ -74,7 +74,7 @@ def main() -> int:
              "--outfile", str(f16)])
     except Exception as e:  # noqa: BLE001 - unsupported architecture, missing safetensors, ...
         sink.write(base | {"quant": "F16", "variant_file": "converted:F16", "status": "failed",
-                           "notes": ("conversion failed: " + str(e))[:300].replace("\n", " ")})
+                           "notes": ("conversion failed: " + str(e)[-280:]).replace("\n", " ")})
         return 0
     for q in QUANTS:
         g = f16 if q == "F16" else work / f"model-{q}.gguf"

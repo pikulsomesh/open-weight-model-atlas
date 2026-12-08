@@ -56,6 +56,8 @@ elif [ "${HF_VARIANTS:-}" = GGUF-CONV ]; then
   python3 -m pip install -q -r "$SRC/requirements/requirements-convert_hf_to_gguf.txt" || \
     python3 -m pip install -q torch transformers sentencepiece protobuf safetensors "$SRC/gguf-py"
   python3 -m pip install -q "$SRC/gguf-py" protobuf sentencepiece
+  # sentencepiece's bundled sentencepiece_model_pb2 predates protobuf 4: use the pure-Python protobuf backend
+  export PROTOCOL_BUFFERS_PYTHON_IMPLEMENTATION=python
   python3 "$HERE/gguf_conv_embed.py" --model-id "$MODEL_ID" --params-b "$PARAMS_B" --llama-src "$SRC" \
     --llama-bin "$CACHE/llama-cpu/bin" "${COMMON[@]}"
 else
