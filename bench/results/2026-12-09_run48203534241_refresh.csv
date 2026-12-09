@@ -1,1 +1,0 @@
-run_id,date_utc,evidence_level,measured_by,machine_id,tier_id,os,arch,cpu_model,cores_logical,cores_physical,ram_gb,mem_bw_gbps,cpu_flags,accelerator,task,backend,backend_version,threads,n_gpu_layers,model_id,variant_repo,variant_file,quant,file_size_bytes,params_b,test,context_depth,metric,value_mean,value_std,n_repeats,values_raw,status,notes

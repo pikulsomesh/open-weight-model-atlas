@@ -1,32 +1,10 @@
-# License batch 63 (2026-12-09)
+# License batch 63 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `tiiuae/falcon-h1-tiny-r`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-R-0.6B (3,077 downloads)
-- Other repos: tiiuae/Falcon-H1-Tiny-R-90M, tiiuae/Falcon-H1-Tiny-R-0.6B-pre-GRPO
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-tiny-ade-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (8,137 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/omni-dreams-models`
 
-- Representative repo: https://huggingface.co/nvidia/omni-dreams-models (8,104 downloads)
+- Representative repo: https://huggingface.co/nvidia/omni-dreams-models (8,025 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -111,30 +89,11 @@ Version Release Date: October 24, 2025
 Governing Download Terms: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
 ```
 
-## Family `huggingfacem4/idefics`
+## Family `salesforce/instructblip-vicuna`
 
-- Representative repo: https://huggingface.co/HuggingFaceM4/idefics-80b-instruct (3,442 downloads)
-- Other repos: HuggingFaceM4/idefics-9b, HuggingFaceM4/idefics-9b-instruct
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is built on top of two pre-trained models: [laion/CLIP-ViT-H-14-laion2B-s32B-b79K](https://huggingface.co/laion/CLIP-ViT-H-14-laion2B-s32B-b79K) and [huggyllama/llama-65b](https://huggingface.co/huggyllama/llama-65b). The first was released under an MIT license, while the second was released under a specific non-commercial license focused on research purposes. As such, users should comply with that license by applying directly to [Meta's form](https://docs.google.com/forms/d/e/1FAIpQLSfqNECQnMkycAp2jP4Z9TFX0cGR4uf7b_fBxjY_OjhJILlKGA/viewform).
-
-The two pre-trained models are connected to each other with newly initialized parameters that we train. These are not based on any of the two base frozen models forming the composite model. We release the additional weights we trained under an MIT license.
-```
-
-## Family `ozzygt/realvisxl-v4.0-inpainting`
-
-- Representative repo: https://huggingface.co/OzzyGT/RealVisXL_V4.0_inpainting (8,016 downloads)
+- Representative repo: https://huggingface.co/Salesforce/instructblip-vicuna-7b (7,951 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -143,7 +102,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `unsloth/nvidia-nemotron-3-nano`
 
-- Representative repo: https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B (7,989 downloads)
+- Representative repo: https://huggingface.co/unsloth/NVIDIA-Nemotron-3-Nano-4B (7,917 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -173,28 +132,20 @@ NVIDIA-Nemotron-3-Nano-4B is an edge-ready small language model intended for Age
 Huggingface 3/16/2026 via [https://huggingface.co/](https://huggingface.co/)
 ```
 
-## Family `emilianjr/epicrealism`
+## Family `ozzygt/realvisxl-v4.0-inpainting`
 
-- Representative repo: https://huggingface.co/emilianJR/epiCRealism (7,975 downloads)
+- Representative repo: https://huggingface.co/OzzyGT/RealVisXL_V4.0_inpainting (7,914 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
-
-```text
-This model is open access and available to all, with a CreativeML OpenRAIL-M license further specifying rights and usage.
-The CreativeML OpenRAIL License specifies: 
-[Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
-```
-
 ## Family `nvidia/multitalker-parakeet-streaming`
 
-- Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (7,807 downloads)
+- Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (7,796 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -205,7 +156,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sayeed99/segformer-b3-fashion`
 
-- Representative repo: https://huggingface.co/sayeed99/segformer-b3-fashion (7,805 downloads)
+- Representative repo: https://huggingface.co/sayeed99/segformer-b3-fashion (7,777 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -220,20 +171,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
-## Family `google/medgemma-2`
-
-- Representative repo: https://huggingface.co/google/medgemma-2-26B-A4B-it (7,729 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `ibyteohdear/lightricks-ltx-2`
 
-- Representative repo: https://huggingface.co/google/medgemma-2-26B-A4B-it (7,729 downloads)
+- Representative repo: https://huggingface.co/ibyteohdear/Lightricks-LTX-2 (7,632 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -264,6 +204,17 @@ GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License 
 - Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,582 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `annawegmann/style-embedding`
+
+- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (7,525 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

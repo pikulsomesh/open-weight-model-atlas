@@ -6,8 +6,6 @@ epoch_benchmarks	DeepSeek V4 Pro 0813
 epoch_benchmarks	DeepSeek V4.1 Flash
 epoch_benchmarks	DeepSeek-V4-Pro
 epoch_benchmarks	Eurus-2-7B-PRIME
-epoch_benchmarks	Flint
-epoch_benchmarks	Flint (Q4_1 GGUF)
 epoch_benchmarks	GLM-5.3-Flash
 epoch_benchmarks	Gemma 3 12B
 epoch_benchmarks	Gemma 3 27B

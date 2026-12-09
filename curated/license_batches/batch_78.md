@@ -1,21 +1,10 @@
-# License batch 78 (2026-12-09)
+# License batch 78 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `deepseek-ai/deepseek-vl2-small`
-
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-small (3,449 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `nvidia/nvidia-nemotronlabs-re-use-laughter`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE-laughter (3,373 downloads)
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE-laughter (3,446 downloads)
 - Other repos: none
 - HF license tags in family: openmdw-1.1
 - Current atlas tier (pre-audit): E
@@ -107,9 +96,52 @@ mamba_ssm: Apache License 2.0
 This project is currently not accepting contributions.
 ```
 
-## Family `aida-upm/star`
+## Family `shinoharahare/waifu-inpaint-xl`
 
-- Representative repo: https://huggingface.co/AIDA-UPM/star (3,372 downloads)
+- Representative repo: https://huggingface.co/ShinoharaHare/Waifu-Inpaint-XL (3,440 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `desert-ant-labs/shapes`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/shapes (3,439 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://license.desertant.com/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/shapes/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
+## Family `5cd-ai/vintern`
+
+- Representative repo: https://huggingface.co/5CD-AI/Vintern-1B-v3_5 (2,561 downloads)
+- Other repos: 5CD-AI/Vintern-3B-beta, 5CD-AI/Vintern-1B-v2
+- HF license tags in family: cc-by-nc-4.0, other
+- Current atlas tier (pre-audit): D, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/pegasus-large`
+
+- Representative repo: https://huggingface.co/google/pegasus-large (3,402 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -118,31 +150,9 @@ This project is currently not accepting contributions.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `vagosolutions/llama-3.1-sauerkrautlm`
+## Family `vsevolod/company-names-similarity-sentence-transformer`
 
-- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct (3,368 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli`
-
-- Representative repo: https://huggingface.co/jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli (3,360 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/pegasus-cnn-dailymail`
-
-- Representative repo: https://huggingface.co/google/pegasus-cnn_dailymail (3,338 downloads)
+- Representative repo: https://huggingface.co/Vsevolod/company-names-similarity-sentence-transformer (3,388 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -153,7 +163,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `stanford-oval/churro`
 
-- Representative repo: https://huggingface.co/stanford-oval/churro-3B (3,331 downloads)
+- Representative repo: https://huggingface.co/stanford-oval/churro-3B (3,363 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -220,13 +230,35 @@ You may distribute copies or make the Materials, or derivative works thereof, av
     b. We shall not be bound by any additional or different terms or conditions communicated by you unless expressly agreed.
 ```
 
-## Family `vsevolod/company-names-similarity-sentence-transformer`
+## Family `pmczip/minimaxh3-refmod`
 
-- Representative repo: https://huggingface.co/Vsevolod/company-names-similarity-sentence-transformer (3,322 downloads)
+- Representative repo: https://huggingface.co/pmczip/MiniMaxH3_RefMod (3,362 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://multimodal.art/civitai-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openbmb/minicpm-embedding-light`
+
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-Embedding-Light (3,317 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openchat/openchat-3.5-0106-gemma`
+
+- Representative repo: https://huggingface.co/openchat/openchat-3.5-0106-gemma (3,315 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://ai.google.dev/gemma/terms
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
