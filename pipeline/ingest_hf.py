@@ -264,6 +264,19 @@ def repo_quant_label(repo_id: str, method: str) -> tuple[str | None, float | Non
     return None, None
 
 
+def previous_atlas() -> dict:
+    """Model ids and GGUF repos of the published atlas (site/data/atlas.json in the checkout)."""
+    path = ROOT / "site" / "data" / "atlas.json"
+    out = {"models": set(), "gguf_repo": {}}
+    if not path.exists():
+        return out
+    for r in json.loads(path.read_text()).get("records", []):
+        out["models"].add(r["model_id"])
+        if r.get("quant_method") == "gguf" and r.get("variant_repo_id"):
+            out["gguf_repo"].setdefault(r["model_id"], r["variant_repo_id"])
+    return out
+
+
 def benchmark_extras(cfg: dict) -> list[str]:
     """HF ids that leaderboards keyed by repo id (or linking the repo) evaluated, so scored
     models are not lost to download thresholds. Per-source caps live in sources.yaml."""
@@ -356,6 +369,14 @@ def main() -> int:
         log(f"ingest_hf: {label}: listed {len(rows)}, kept {kept}")
     for mid in allow - set(picked):
         picked[mid] = {"listing": {"id": mid}, "tags_from": ["allowlist"]}
+    # sticky catalog: a model the published atlas already lists stays in, even when its downloads
+    # dip under a listing bar or the Hub listing order shifts (a rebuild on 2026-12-09 otherwise dropped
+    # 133 cataloged models, some with MEASURED rows). It leaves only if the Hub detail call fails
+    # (deleted, renamed, private) or a filter rule now rejects it.
+    prev = previous_atlas()
+    for mid in sorted(prev["models"] - set(picked)):
+        if not excluded(mid):
+            picked[mid] = {"listing": {"id": mid}, "tags_from": ["previous_atlas"]}
     if args.extras_from_benchmarks and (RAW / "benchmarks.parquet").exists():
         for mid in benchmark_extras(cfg.get("benchmark_extras", {})):
             if mid not in picked and not excluded(mid):
@@ -461,7 +482,7 @@ def main() -> int:
     # allowlisted models first (leaderboard-scored 7-9B models with few downloads need a fitting
     # GGUF to stay edge; recall sweep 2026-12-09), then by downloads
     targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"]) & (est <= edge_max)] \
-        .assign(_allow=lambda x: x["model_id"].isin(allow)) \
+        .assign(_allow=lambda x: x["model_id"].isin(allow) | x["model_id"].isin(list(prev["gguf_repo"]))) \
         .sort_values(["_allow", "downloads"], ascending=[False, False])
     prefer = [a.lower() for a in vcfg.get("gguf_preferred_authors", [])]
     n_targets = args.max_variants_models or vcfg["max_models"]
@@ -482,7 +503,8 @@ def main() -> int:
         gg = sorted(gg, key=lambda k: (prefer.index(k["id"].split("/")[0].lower())
                                        if k["id"].split("/")[0].lower() in prefer else len(prefer),
                                        -(k.get("downloads") or 0)))
-        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid)
+        # explicit pin, else the GGUF repo the published atlas used (its MEASURED rows join on it)
+        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid) or prev["gguf_repo"].get(mid)
         if mid in (vcfg.get("gguf_exclude") or {}):   # GGUF exists but loses the model's main ability
             gg = []
         elif pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
