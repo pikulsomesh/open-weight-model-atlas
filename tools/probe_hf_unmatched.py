@@ -9,7 +9,7 @@ api = HfApi(token=os.environ.get("HF_TOKEN") or None)
 for q in QUERIES:
     print(f"=== query {q}")
     try:
-        ms = list(api.list_models(search=q, sort="downloads", direction=-1, limit=8))
+        ms = list(api.list_models(search=q, sort="downloads", limit=8))
     except Exception as e:  # noqa: BLE001
         print("  search failed:", e)
         continue
