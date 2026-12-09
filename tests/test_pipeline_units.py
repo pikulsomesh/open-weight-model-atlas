@@ -155,3 +155,13 @@ def test_match_key_keeps_dated_release_tags():
     assert key("Qwen3-235B-A22B-Instruct (2507)") != key("Qwen/Qwen3-235B-A22B-Instruct")
     assert key("DeepSeek-R1 (0528)") == key("deepseek-ai/DeepSeek-R1-0528")
     assert key("GLM-4.5 (high)") == key("zai-org/GLM-4.5")  # effort notes are still dropped
+
+
+def test_text_metrics_match_multimodal_llms():
+    # Qwen3.5-9B / Gemma 3 4B are tagged image-text-to-text on the Hub but scored on text boards
+    from pipeline.match_models import area_tags, key
+    assert "image-text-to-text" in area_tags({"text-generation"})
+    assert area_tags({"text-to-image"}) == {"text-to-image"}
+    assert area_tags(None) is None
+    assert key("Gemma 3 4B IT") == key("google/gemma-3-4b-it")
+    assert key("Qwen3.5-9B") == key("Qwen/Qwen3.5-9B")
