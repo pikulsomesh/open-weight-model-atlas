@@ -45,7 +45,7 @@ on:
       reuse_run: {description: 'Skip the ingest: reuse raw data from this earlier monthly-refresh run id', default: ''}
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/monthly-refresh.yml", "tools/refresh_*.py"]
+    paths: [".github/workflows/monthly-refresh.yml", "tools/refresh_*.py", "tools/live_*.py", "tools/watch_releases.py"]
 
 permissions:
   contents: write
