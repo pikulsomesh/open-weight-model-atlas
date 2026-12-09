@@ -87,8 +87,11 @@ models and sub-areas. On the {{k.ncommon}} robust metrics present in every build
 open model and the best fitting model were identical in all {{k.nbuilds}} builds (median {{k.med_common}}%). The
 paper's 5-metric median ({{frontier.large.robust.ratio.median}}%) appears once BigCodeBench enters the set in the last
 build; it changed because a metric was added, not because scores drifted. The paper also recomputes the headline as of mid-2025, end of 2025 and mid-2026 using release dates: it is
-{{x.sens.as202506.median}}%, {{x.sens.as202512.median}}% and {{x.sens.as202606.median}}%. A one-week window of builds is not a monthly snapshot,
-and we say so. The first scheduled monthly rebuild (January) will be reported with rank
+{{x.sens.as202506.median}}%, {{x.sens.as202512.median}}% and {{x.sens.as202606.median}}%. The paper also replays the
+snapshot at every month end from December 2024 to December 2026 (release dates only): the median gap-metric ratio
+is {{x.retro.gap.202412.median}}% in December 2024 ({{x.retro.gap.202412.n}} metrics scored then) and {{x.retro.gap.202612.median}}% in December 2026 ({{x.retro.gap.202612.n}} metrics). The flat
+2026 stretch mostly reflects that recent releases are not yet scored. A one-week window of builds is not a
+monthly snapshot, and we say so. The first scheduled monthly rebuild (January) will be reported with rank
 stability against this snapshot. Figure R6.
 
 **If pushed.** Rebuild from the January sources and report Kendall's tau per sub-area against this snapshot
