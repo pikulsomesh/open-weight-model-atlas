@@ -448,6 +448,7 @@ METRIC_SHORT = {"lmarena_text": "LMArena text", "ifeval": "IFEval", "gpqa_diamon
 
 
 HARNESS_ONLY = set()
+CHANCE_FLOOR = {"gpqa_diamond": 25.0}   # % points; four-option multiple choice
 FRONTIER_ROWS = []   # per metric with a model above 9B: (sub, metric, b1, b4, b9, b9ab, nbig, n), filled by frontier_table
 
 
@@ -506,6 +507,14 @@ def frontier_table(atlas, subs, rows, nums):
                 cls = ("large" if ratio < 99.95 else "edge-wins") if nbig and not harness_only else "by-design"
             cls_n[cls] += 1
             out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls, ratio_lo, pts, hib))
+    # chance-adjusted ratio where the chance floor is exact (GPQA Diamond: four options)
+    for o in out:
+        if o[1]["id"] in CHANCE_FLOOR and o[5] is not None:
+            f = CHANCE_FLOOR[o[1]["id"]]
+            b, t = o[5][0] * o[5][6], o[4][0] * o[4][6]
+            k = (o[0]["id"] + "." + o[1]["id"]).replace(".", "").replace("_", "")
+            if t > f:
+                nums.set(f"frontier.m.{k}.chance", max(0.0, 100 * (b - f) / (t - f)))
     lic = {r["model_id"]: r.get("license_tier") for r in recs}
     FRONTIER_ROWS.clear()
     for o in out:
@@ -518,7 +527,7 @@ def frontier_table(atlas, subs, rows, nums):
             c = [x for x in pts if x[1] and x[1] <= cap and x[2] and (not ab or lic.get(x[8]) in ("A", "B"))]
             return per_metric_score(max(c, key=key)[0], top[0], m.get("kind"), hib) if c else None
         FRONTIER_ROWS.append((o[0], m, best(1e9), best(CORE_MAX_PARAMS), best(EDGE_MAX_PARAMS),
-                              best(EDGE_MAX_PARAMS, True), o[3], o[2]))
+                              best(EDGE_MAX_PARAMS, True), o[3], o[2], o[8]))
     for c in ("large", "edge-wins", "by-design", "no-edge"):
         k = c.replace("-", "")
         sel = [o for o in out if o[8] == c]
@@ -654,6 +663,10 @@ def license_data(atlas, nums):
     nums.set("license.all.n", n, "{:,}")
     nums.set("license.strict.n", sum(1 for r in seen.values() if r.get("license_treatment_note")))
     nums.set("license.curated.n", sum(1 for r in seen.values() if r.get("license_decision") == "curated"))
+    nums.set("license.families.n", len({r.get("family") for r in seen.values() if r.get("family")}), "{:,}")
+    nums.set("license.rule.n", sum(1 for r in seen.values() if r.get("license_decision") == "rule"), "{:,}")
+    nums.set("license.default.n", sum(1 for r in seen.values() if r.get("license_decision") == "default_e"), "{:,}")
+    license_method(nums)
     return by
 
 
@@ -700,6 +713,38 @@ def xmodal_retention(atlas):
 
 
 OUT_DIR_HOLDER = [Path(".")]
+
+
+def license_method(nums):
+    """Hand audit vs rule engine: for every audited entry (family, or size-specific entry such as Qwen2.5-3B), the tier the
+    rule engine alone would give from the entry's Hub license tag (config/license_rules.yaml; no tag or an unknown tag -> E)
+    against the hand-audited tier."""
+    import yaml
+    fa, fr = ROOT / "curated/license_audit.yaml", ROOT / "config/license_rules.yaml"
+    if not (fa.exists() and fr.exists()):
+        return
+    ents = (yaml.safe_load(fa.read_text()) or {}).get("families") or []
+    lr = yaml.safe_load(fr.read_text())
+    rules = {r["id"].lower(): r for r in lr["rules"]}
+    order = "ABCDE"
+    agree = up = down = 0
+    for f in ents:
+        tags = [t for t in (f.get("hf_license_tags") or []) if t]
+        tag = tags[0].lower() if tags else None
+        t = rules[tag]["tier"] if tag in rules else lr["defaults"]["missing" if not tag else "unknown"]["tier"]
+        if t == f["tier"]:
+            agree += 1
+        elif order.index(f["tier"]) < order.index(t):
+            up += 1
+        else:
+            down += 1
+    nums.set("license.audit.entries", len(ents))
+    nums.set("license.audit.sizespecific", sum(1 for f in ents if f.get("repo_id_patterns")))
+    nums.set("license.audit.agree", agree)
+    nums.set("license.audit.agree.pct", 100 * agree / max(1, len(ents)))
+    nums.set("license.audit.up", up)
+    nums.set("license.audit.down", down)
+    nums.set("license.audit.territory", sum(1 for f in ents if "territory" in json.dumps(f.get("conditions") or [])))
 
 
 def retention_refs():
@@ -1326,6 +1371,7 @@ def draw_sizes(ax, st, seen):
     ax.set_xlabel("Parameters (log scale)")
 
 
+WEAK_METRIC = {"imagegen.editing"}   # MagicBrush-DINO: copying the input scores higher than any editor
 UNDER_REVIEW = {"video.t2v"}   # frontier match disputed (Section 5.1); kept visible but faint
 
 
@@ -1398,7 +1444,7 @@ def draw_edge_metric(ax, st, rows):
     ax.axvspan(95, 100, color=st.GRAY_LIGHT, alpha=1.0, zorder=0, linewidth=0)
     ax.text(1.02, 1.0, "smallest\nsize\nwithin 5%", transform=ax.transAxes, ha="left", va="bottom",
             fontsize=st.TICK - 2.5, color=st.GREY)
-    for i, (sub, m, b1, b4, b9, b9ab, nbig, n) in enumerate(rows):
+    for i, (sub, m, b1, b4, b9, b9ab, nbig, n, *_) in enumerate(rows):
         A = 0.25 if sub["id"] in UNDER_REVIEW else 0.75
         xs = [v for v in (b1, b4, b9, b9ab) if v is not None]
         if xs:
@@ -1674,7 +1720,8 @@ def draw_reach(ax, st, v1, g, tier_ids, title, show_y=True):
                         color="white" if (1.05 / (lum + 0.05)) > ((lum + 0.05) / 0.05) else st.INK)
     ax.set_xticks(range(len(tier_ids)), [short_tier(t) for t in tier_ids], rotation=45, ha="right",
                   rotation_mode="anchor")
-    ax.set_yticks(range(len(v1)), [f"{short_sub(s['id'])} ({st.AREA_LABEL[s['area']].lower()})" for s in v1]
+    flag = lambda sid: ("\u00b0" if sid in HARNESS_ONLY else "") + ("*" if sid in UNDER_REVIEW or sid in WEAK_METRIC else "")
+    ax.set_yticks(range(len(v1)), [f"{short_sub(s['id'])} ({st.AREA_LABEL[s['area']].lower()}){flag(s['id'])}" for s in v1]
                   if show_y else [""] * len(v1))
     ax.tick_params(length=0)
     for sp in ax.spines.values():
@@ -2042,6 +2089,7 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     nums.set("fig1.rows", len(counted))
     nums.set("fig1.near", len(near))
     nums.set("fig1.thin", sum(1 for r in counted if r[6] < 5))
+    nums.set("fig1.near.edgewins", sum(1 for r in near if r[8] == "edge-wins"))
     nums.set("fig1.text.rows", sum(1 for r in counted if r[0]["area"] == "text"))
     nums.set("fig1.text.near", sum(1 for r in near if r[0]["area"] == "text"))
     nums.set("fig1.near.names", ", ".join(f"{short_sub(r[0]['id'])} ({SHORT_METRIC.get(r[1]['id'], r[1]['id'])})" for r in near))
@@ -2100,6 +2148,7 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
 
     # Appendix: extended analyses of the same snapshot (paper/analyses.py)
     import analyses
+    analyses.HARNESS_ONLY = set(HARNESS_ONLY)
     analyses.run(atlas, subs, nums, out, plt, st, save, ROOT)
     import decision_gain
     decision_gain.run(atlas, subs, nums, out, plt, st, save, ROOT)

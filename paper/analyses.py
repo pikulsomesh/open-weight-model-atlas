@@ -1169,6 +1169,10 @@ QUERIES = [  # (label, sub_area, tier, commercial only)
 ]
 
 
+DEG = r"$^\circ$"
+HARNESS_ONLY = set()   # set by figures.py: sub-areas with no scored model above 9B (scores read 100 by construction)
+
+
 def worked_queries(atlas, nums, path):
     rec = {r["id"]: r for r in atlas["records"]}
     L = [r"\begin{tabular}{@{}p{4.0cm}p{4.4cm}lrll@{}}", r"\toprule",
@@ -1191,7 +1195,7 @@ def worked_queries(atlas, nums, path):
         spt = f"{sp['value']:.3g} {units.get(sp.get('metric'), esc(sp.get('metric', '')))}" if sp.get("value") is not None else "--"
         ev = (sp.get("evidence_level") or "none").lower()
         L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & "
-                 f"{r.get('license_tier', '?')} & {c[key]:.0f} & {spt} & "
+                 f"{r.get('license_tier', '?')} & {c[key]:.0f}{DEG if sub in HARNESS_ONLY else ''} & {spt} & "
                  f"{esc((c.get('evidence_level') or '').lower())} / {ev} \\\\")
         nums.set(f"x.q{i}.model", c["model_id"].split("/")[-1])
         nums.set(f"x.q{i}.score", c[key], "{:.0f}")
@@ -1393,7 +1397,23 @@ def sensitivity(atlas, subs, nums, path):
         if k and r[2] is not None:
             nums.set(f"x.sens.{k}.median", r[2], "{:.0f}")
             nums.set(f"x.sens.{k}.n", r[1])
+            if r[3] is not None:
+                nums.set(f"x.sens.{k}.min", r[3], "{:.0f}")
     allv = [r for r in R if r[1] is not None and r[2] is not None and not r[0].startswith("all gap")]
+    dmin = [r[3] for r in R if r[1] is not None and r[0].startswith("as of") and r[3] is not None]
+    if dmin:
+        nums.set("x.sens.date.lowmin", min(dmin), "{:.0f}")
+        nums.set("x.sens.date.lowmax", max(dmin), "{:.0f}")
+    incl, on = [], False
+    for r in R:
+        if r[1] is None:
+            on = r[0] == "Inclusion thresholds"
+            continue
+        if on and r[2] is not None and not r[0].startswith("all gap"):
+            incl.append(r[2])
+    if incl:
+        nums.set("x.sens.incl.min", min(incl), "{:.0f}")
+        nums.set("x.sens.incl.max", max(incl), "{:.0f}")
     nums.set("x.sens.min", min(r[2] for r in allv), "{:.0f}")
     nums.set("x.sens.max", max(r[2] for r in allv), "{:.0f}")
     nums.set("x.sens.allgap.n", len(allgap))
