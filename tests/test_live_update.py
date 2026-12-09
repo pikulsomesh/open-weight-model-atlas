@@ -88,3 +88,13 @@ def test_locality():
     res2 = ll.check(old, new2, {"n"})
     assert not res2["local"] and res2["changed_outside"] == {"records": 1}
     assert "NOT LOCAL" in ll.render(res2)
+
+
+def test_locality_ignores_build_stamps():
+    old = atlas([{**rec("b", "speech.asr"), "sources": [{"id": "S3", "accessed": "2026-12-08"}]}],
+                refs=[{"sub_area": "speech.asr", "metric": "wer", "reference_scope": "open_sota", "frontier": "overall",
+                       "model_id": "b", "as_of": "2026-12-08", "previous_model_id": None}])
+    new = atlas([{**rec("b", "speech.asr"), "sources": [{"id": "S3", "accessed": "2026-12-09"}]}, rec("n", "text.chat")],
+                refs=[{"sub_area": "speech.asr", "metric": "wer", "reference_scope": "open_sota", "frontier": "overall",
+                       "model_id": "b", "as_of": "2026-12-09", "previous_model_id": "b"}])
+    assert ll.check(old, new, {"n"})["local"]

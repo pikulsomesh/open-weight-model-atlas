@@ -6,7 +6,9 @@
 Affected sub-areas = the sub-areas (primary and secondary) of every record whose model_id is a
 new model. A new model can move the frontier of its sub-area, which renormalizes every score in
 that sub-area, so those sub-areas are rebuilt whole. Every record, cell and frontier reference
-outside them must be byte-identical (generated_at ignored). If they are, the update is LOCAL and
+outside them must be identical, apart from build-date stamps (generated_at, "accessed" and
+"as_of" fields, and a frontier's previous_model_id, which names the frontier of whichever
+atlas.json the build started from). If they are, the update is LOCAL and
 may be merged unattended; if not (e.g. the raw snapshot drifted from what main was built from),
 the PR waits for review. Prints a markdown summary; writes the details as JSON.
 """
@@ -19,16 +21,36 @@ from collections import Counter
 from pathlib import Path
 
 
+# Build-date stamps: every build writes today's date into derived sources ("accessed") and into
+# the as_of of scores it derives itself, so they differ between any two builds of the same data.
+VOLATILE = ("accessed", "as_of")
+
+
+def stable(x):
+    """x without build-date stamps (dict keys in VOLATILE, at any depth)."""
+    if isinstance(x, dict):
+        return {k: stable(v) for k, v in x.items() if k not in VOLATILE}
+    if isinstance(x, list):
+        return [stable(v) for v in x]
+    return x
+
+
 def _key_records(atlas: dict) -> dict[str, dict]:
-    return {r["id"]: r for r in atlas.get("records", [])}
+    return {r["id"]: stable(r) for r in atlas.get("records", [])}
 
 
 def _key_cells(atlas: dict) -> dict[tuple, dict]:
-    return {(c.get("sub_area"), c.get("model_id"), c.get("compute_tier")): c for c in atlas.get("cells", [])}
+    return {(c.get("sub_area"), c.get("model_id"), c.get("compute_tier")): stable(c) for c in atlas.get("cells", [])}
+
+
+def _ref(r: dict) -> dict:
+    # previous_model_id is the frontier of whatever atlas.json the build found on disk, i.e. a
+    # build-to-build note rather than data; it differs between two builds of the same data
+    return {k: v for k, v in stable(r).items() if k != "previous_model_id"}
 
 
 def _key_refs(atlas: dict) -> dict[tuple, dict]:
-    return {(r.get("sub_area"), r.get("metric"), r.get("reference_scope"), r.get("frontier")): r
+    return {(r.get("sub_area"), r.get("metric"), r.get("reference_scope"), r.get("frontier")): _ref(r)
             for r in atlas.get("references", [])}
 
 
