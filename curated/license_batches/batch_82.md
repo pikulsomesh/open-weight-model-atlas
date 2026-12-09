@@ -1,138 +1,17 @@
-# License batch 82 (2026-12-08)
+# License batch 82 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `dphn/dolphin-2.9-llama3`
+## Family `reaperdoesntknow/symbiotic`
 
-- Representative repo: https://huggingface.co/dphn/dolphin-2.9-llama3-8b (2,835 downloads)
+- Representative repo: https://huggingface.co/reaperdoesntknow/Symbiotic-1B (2,845 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: afl-3.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/dphn/dolphin-2.9-llama3-8b/blob/main/LICENSE
-
-```text
-META LLAMA 3 COMMUNITY LICENSE AGREEMENT
-Meta Llama 3 Version Release Date: April 18, 2024
-
-“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
-Llama Materials set forth herein.
-
-“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
-distributed by Meta at https://llama.meta.com/get-started/.
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
-this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
-regulations to provide legal consent and that has legal authority to bind your employer or such other
-person or entity if you are entering in this Agreement on their behalf.
-
-“Meta Llama 3” means the foundational large language models and software and algorithms, including
-machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
-fine-tuning enabling code and other elements of the foregoing distributed by Meta at
-https://llama.meta.com/llama-downloads.
-
-“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
-portion thereof) made available under this Agreement.
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
-principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
-outside of the EEA or Switzerland).
-
-By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
-you agree to be bound by this Agreement.
-
-1. License Rights and Redistribution.
-
-  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
-limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
-Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
-Llama Materials.
-
-  b. Redistribution and Use.
-
-      i. If you distribute or make available the Llama Materials (or any derivative works
-thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
-a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
-Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
-use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
-distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
-name.
-
-      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
-of an integrated end user product, then Section 2 of this Agreement will not apply to you.
-
-      iii. You must retain in all copies of the Llama Materials that you distribute the following
-attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
-licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
-Reserved.”
-
-      iv. Your use of the Llama Materials must comply with applicable laws and regulations
-(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
-Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
-reference into this Agreement.
-
-      v. You will not use the Llama Materials or any output or results of the Llama Materials to
-improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
-
-2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
-of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
-million monthly active users in the preceding calendar month, you must request a license from Meta,
-which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
-rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
-
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
-OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
-ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
-INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
-MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
-DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
-ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
-RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
-OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
-INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
-OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-
-5. Intellectual Property.
-
-  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
-Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
-or any of its affiliates, except as required for reasonable and customary use in describing and
-redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
-use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
-comply with Meta’s brand guidelines (currently accessible at
-https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
-of the Mark will inure to the benefit of Meta.
-
-  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
-respect to any derivative works and modifications of the Llama Materials that are made by you, as
-between you and Meta, you are and will be the owner of such derivative works and modifications.
-
-  c. If you institute litigation or other proceedings against Meta or any entity (including a
-cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
-results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
-rights owned or licensable by you, then any licenses granted to you under this Agreement shall
-terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
-harmless Meta from and against any claim by any third party arising out of or related to your use or
-distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
-Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
-accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
-breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
-and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
-Agreement.
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
-the State of California without regard to choice of law principles, and the UN Convention on Contracts
-for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
-exclusive jurisdiction of any dispute arising out of this Agreement.
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `chendelong/directsam-1800px-0424`
 
@@ -145,20 +24,9 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `reaperdoesntknow/symbiotic`
+## Family `muinez/ltxvideo`
 
-- Representative repo: https://huggingface.co/reaperdoesntknow/Symbiotic-1B (2,825 downloads)
-- Other repos: none
-- HF license tags in family: afl-3.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pritamdeka/pubmedbert-mnli-snli-scinli-scitail-mednli-stsb`
-
-- Representative repo: https://huggingface.co/pritamdeka/PubMedBERT-mnli-snli-scinli-scitail-mednli-stsb (2,822 downloads)
+- Representative repo: https://huggingface.co/Muinez/ltxvideo-2b-nsfw (2,817 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -169,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `naver-hyperclovax/hyperclovax-seed-vision`
 
-- Representative repo: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B (2,821 downloads)
+- Representative repo: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Vision-Instruct-3B (2,817 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -244,9 +112,20 @@ By using, reproducing, modifying, distributing, performing or displaying any por
 13.	No Waiver. NAVER will not be treated as having waived any rights by not exercising (or delaying the exercise of) any rights under this Agreement.
 ```
 
+## Family `pritamdeka/pubmedbert-mnli-snli-scinli-scitail-mednli-stsb`
+
+- Representative repo: https://huggingface.co/pritamdeka/PubMedBERT-mnli-snli-scinli-scitail-mednli-stsb (2,813 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `ibrahimsalah/arabic-f5-tts-v2`
 
-- Representative repo: https://huggingface.co/IbrahimSalah/Arabic-F5-TTS-v2 (2,793 downloads)
+- Representative repo: https://huggingface.co/IbrahimSalah/Arabic-F5-TTS-v2 (2,805 downloads)
 - Other repos: none
 - HF license tags in family: fair-noncommercial-research-license
 - Current atlas tier (pre-audit): E
@@ -267,7 +146,7 @@ This model is released under a **Non-Commercial License**.
 
 ## Family `tencent/youtu-parsing-omni`
 
-- Representative repo: https://huggingface.co/tencent/Youtu-Parsing-Omni (2,762 downloads)
+- Representative repo: https://huggingface.co/tencent/Youtu-Parsing-Omni (2,769 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -483,7 +362,7 @@ End of the Attribution Notice of this project.
 
 ## Family `shrijanagain/speed2`
 
-- Representative repo: https://huggingface.co/Shrijanagain/SPEED2-V0-0B7-CPT-SFT-fp8cpt (2,739 downloads)
+- Representative repo: https://huggingface.co/Shrijanagain/SPEED2-V0-0B7-CPT-SFT-fp8cpt (2,715 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -492,33 +371,189 @@ End of the Attribution Notice of this project.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `mbzuai/swiftformer-xs`
+## Family `dphn/dolphin-2.9-llama3`
 
-- Representative repo: https://huggingface.co/MBZUAI/swiftformer-xs (2,732 downloads)
+- Representative repo: https://huggingface.co/dphn/dolphin-2.9-llama3-8b (2,712 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/minimax-m3-dspark`
-
-- Representative repo: https://huggingface.co/nvidia/MiniMax-M3-DSpark (2,730 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/dphn/dolphin-2.9-llama3-8b/blob/main/LICENSE
 
 ```text
-Governing Terms: Use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+META LLAMA 3 COMMUNITY LICENSE AGREEMENT
+Meta Llama 3 Version Release Date: April 18, 2024
 
-**ADDITIONAL INFORMATION** : [MiniMax Community License](https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE). **MiniMax-M3** .
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
+Llama Materials set forth herein.
+
+“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
+distributed by Meta at https://llama.meta.com/get-started/.
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
+this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
+regulations to provide legal consent and that has legal authority to bind your employer or such other
+person or entity if you are entering in this Agreement on their behalf.
+
+“Meta Llama 3” means the foundational large language models and software and algorithms, including
+machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
+fine-tuning enabling code and other elements of the foregoing distributed by Meta at
+https://llama.meta.com/llama-downloads.
+
+“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
+portion thereof) made available under this Agreement.
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
+principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
+outside of the EEA or Switzerland).
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
+you agree to be bound by this Agreement.
+
+1. License Rights and Redistribution.
+
+  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
+limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
+Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
+Llama Materials.
+
+  b. Redistribution and Use.
+
+      i. If you distribute or make available the Llama Materials (or any derivative works
+thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
+a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
+Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
+use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
+name.
+
+      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
+of an integrated end user product, then Section 2 of this Agreement will not apply to you.
+
+      iii. You must retain in all copies of the Llama Materials that you distribute the following
+attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
+licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
+Reserved.”
+
+      iv. Your use of the Llama Materials must comply with applicable laws and regulations
+(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
+Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
+reference into this Agreement.
+
+      v. You will not use the Llama Materials or any output or results of the Llama Materials to
+improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
+
+2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
+of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
+million monthly active users in the preceding calendar month, you must request a license from Meta,
+which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
+rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
+OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
+ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
+INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
+DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
+ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
+RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
+OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
+INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
+OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+
+  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
+Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
+or any of its affiliates, except as required for reasonable and customary use in describing and
+redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
+use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
+comply with Meta’s brand guidelines (currently accessible at
+https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
+of the Mark will inure to the benefit of Meta.
+
+  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
+respect to any derivative works and modifications of the Llama Materials that are made by you, as
+between you and Meta, you are and will be the owner of such derivative works and modifications.
+
+  c. If you institute litigation or other proceedings against Meta or any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
+results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
+rights owned or licensable by you, then any licenses granted to you under this Agreement shall
+terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
+harmless Meta from and against any claim by any third party arising out of or related to your use or
+distribution of the Llama Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
+Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
+accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
+breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
+and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
+Agreement.
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
+the State of California without regard to choice of law principles, and the UN Convention on Contracts
+for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
+exclusive jurisdiction of any dispute arising out of this Agreement.
+```
+
+## Family `skywork/skyreels-v1-hunyuan-i2v`
+
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-I2V (2,695 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/Skywork/SkyReels-V1-Hunyuan-I2V/blob/main/LICENSE.txt
+
+```text
+---
+language:
+  - en
+  - zh
+license: other
+tasks:
+  - text-generation
+
+---
+
+<!-- markdownlint-disable first-line-h1 -->
+<!-- markdownlint-disable html -->
+
+# <span id="Terms">声明与协议/Terms and Conditions</span>
+
+## 声明
+
+我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
+
+我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
+
+We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
+
+We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
+
+## 协议
+
+社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
+
+
+The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
+
+  
+
+[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
+
+
+[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
+
 ```
 

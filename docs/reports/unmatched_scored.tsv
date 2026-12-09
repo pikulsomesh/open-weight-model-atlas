@@ -431,29 +431,29 @@ openvlm	QTuneVL1.5-2B	ocrbench	858.0	points_0_1000	2025-09-17		"{""parameters"":
 openvlm	QTuneVL1.5-3B	mmmu_val	53.4	percent	2025-09-17		"{""parameters"": ""3.75B"", ""org"": ""Reconova AI Lab & BDAA-Lab ""}"
 openvlm	QTuneVL1.5-3B	mathvista	64.4	percent	2025-09-17		"{""parameters"": ""3.75B"", ""org"": ""Reconova AI Lab & BDAA-Lab ""}"
 openvlm	QTuneVL1.5-3B	ocrbench	839.0	points_0_1000	2025-09-17		"{""parameters"": ""3.75B"", ""org"": ""Reconova AI Lab & BDAA-Lab ""}"
-livecodebench	Claude-3-Haiku	livecodebench	0.23901098901098902	fraction	2026-12-08		{}
-livecodebench	Claude-3.5-Sonnet-20241022	livecodebench	0.34835164835164834	fraction	2026-12-08		{}
-livecodebench	Claude-Opus-4	livecodebench	0.3846153846153846	fraction	2026-12-08		{}
-livecodebench	Claude-Opus-4 (Thinking)	livecodebench	0.5109890109890111	fraction	2026-12-08		{}
-livecodebench	Claude-Sonnet-4	livecodebench	0.4065934065934066	fraction	2026-12-08		{}
-livecodebench	Claude-Sonnet-4 (Thinking)	livecodebench	0.489010989010989	fraction	2026-12-08		{}
-livecodebench	EXAONE-4.0-32B	livecodebench	0.6662087912087913	fraction	2026-12-08		{}
-livecodebench	GPT-4-Turbo-2024-04-09	livecodebench	0.27912087912087913	fraction	2026-12-08		{}
-livecodebench	GPT-4O-2024-08-06	livecodebench	0.2835164835164835	fraction	2026-12-08		{}
-livecodebench	GPT-4O-mini-2024-07-18	livecodebench	0.26703296703296703	fraction	2026-12-08		{}
-livecodebench	Gemini-2.5-Flash-04-17	livecodebench	0.5659340659340659	fraction	2026-12-08		{}
-livecodebench	Gemini-2.5-Flash-05-20	livecodebench	0.5934065934065934	fraction	2026-12-08		{}
-livecodebench	Gemini-2.5-Pro-05-06	livecodebench	0.6813186813186813	fraction	2026-12-08		{}
-livecodebench	Gemini-2.5-Pro-06-05	livecodebench	0.7417582417582418	fraction	2026-12-08		{}
-livecodebench	Grok-3-Mini (High)	livecodebench	0.6263736263736264	fraction	2026-12-08		{}
-livecodebench	O3 (High)	livecodebench	0.7197802197802197	fraction	2026-12-08		{}
-livecodebench	O3-Mini-2025-01-31 (High)	livecodebench	0.6538461538461539	fraction	2026-12-08		{}
-livecodebench	O3-Mini-2025-01-31 (Low)	livecodebench	0.5109890109890111	fraction	2026-12-08		{}
-livecodebench	O3-Mini-2025-01-31 (Med)	livecodebench	0.5659340659340659	fraction	2026-12-08		{}
-livecodebench	O4-Mini (High)	livecodebench	0.7582417582417582	fraction	2026-12-08		{}
-livecodebench	O4-Mini (Low)	livecodebench	0.6373626373626373	fraction	2026-12-08		{}
-livecodebench	O4-Mini (Medium)	livecodebench	0.7197802197802197	fraction	2026-12-08		{}
-livecodebench	XBai-o4-medium	livecodebench	0.6043956043956044	fraction	2026-12-08		{}
+livecodebench	Claude-3-Haiku	livecodebench	0.23901098901098902	fraction	2026-12-09		{}
+livecodebench	Claude-3.5-Sonnet-20241022	livecodebench	0.34835164835164834	fraction	2026-12-09		{}
+livecodebench	Claude-Opus-4	livecodebench	0.3846153846153846	fraction	2026-12-09		{}
+livecodebench	Claude-Opus-4 (Thinking)	livecodebench	0.5109890109890111	fraction	2026-12-09		{}
+livecodebench	Claude-Sonnet-4	livecodebench	0.4065934065934066	fraction	2026-12-09		{}
+livecodebench	Claude-Sonnet-4 (Thinking)	livecodebench	0.489010989010989	fraction	2026-12-09		{}
+livecodebench	EXAONE-4.0-32B	livecodebench	0.6662087912087913	fraction	2026-12-09		{}
+livecodebench	GPT-4-Turbo-2024-04-09	livecodebench	0.27912087912087913	fraction	2026-12-09		{}
+livecodebench	GPT-4O-2024-08-06	livecodebench	0.2835164835164835	fraction	2026-12-09		{}
+livecodebench	GPT-4O-mini-2024-07-18	livecodebench	0.26703296703296703	fraction	2026-12-09		{}
+livecodebench	Gemini-2.5-Flash-04-17	livecodebench	0.5659340659340659	fraction	2026-12-09		{}
+livecodebench	Gemini-2.5-Flash-05-20	livecodebench	0.5934065934065934	fraction	2026-12-09		{}
+livecodebench	Gemini-2.5-Pro-05-06	livecodebench	0.6813186813186813	fraction	2026-12-09		{}
+livecodebench	Gemini-2.5-Pro-06-05	livecodebench	0.7417582417582418	fraction	2026-12-09		{}
+livecodebench	Grok-3-Mini (High)	livecodebench	0.6263736263736264	fraction	2026-12-09		{}
+livecodebench	O3 (High)	livecodebench	0.7197802197802197	fraction	2026-12-09		{}
+livecodebench	O3-Mini-2025-01-31 (High)	livecodebench	0.6538461538461539	fraction	2026-12-09		{}
+livecodebench	O3-Mini-2025-01-31 (Low)	livecodebench	0.5109890109890111	fraction	2026-12-09		{}
+livecodebench	O3-Mini-2025-01-31 (Med)	livecodebench	0.5659340659340659	fraction	2026-12-09		{}
+livecodebench	O4-Mini (High)	livecodebench	0.7582417582417582	fraction	2026-12-09		{}
+livecodebench	O4-Mini (Low)	livecodebench	0.6373626373626373	fraction	2026-12-09		{}
+livecodebench	O4-Mini (Medium)	livecodebench	0.7197802197802197	fraction	2026-12-09		{}
+livecodebench	XBai-o4-medium	livecodebench	0.6043956043956044	fraction	2026-12-09		{}
 vbench	HiDream-O1-Video	vbench_total	89.74	percent	2026-08-07		"{""sampled_by"": ""HiDream.ai"", ""evaluated_by"": ""VBench Team"", ""accessibility"": null, ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.73, ""quality_score"": 89.42, ""semantic_score"": 90.99}"
 vbench	LakeMeow	vbench_total	89.71	percent	2026-12-02		"{""sampled_by"": ""User Upload"", ""evaluated_by"": ""VBench Team"", ""accessibility"": null, ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.71, ""quality_score"": 89.42, ""semantic_score"": 90.88}"
 vbench	Vivy-R-Vision-3B	vbench_total	89.69	percent	2026-10-19		"{""sampled_by"": ""User Upload"", ""evaluated_by"": ""VBench Team"", ""accessibility"": ""Open Source"", ""certification"": ""\ud83e\udd48 Silver"", ""recomputed_total"": 89.69, ""quality_score"": 89.37, ""semantic_score"": 90.98}"
