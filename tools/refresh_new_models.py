@@ -90,6 +90,8 @@ def main(argv: list[str] | None = None) -> int:
     a = ap.parse_args(argv)
 
     old, new = load_catalog(a.old), load_catalog(a.new)
+    old_ids = {m["model_id"] for m in old.get("models", [])}
+    new_ids = {m["model_id"] for m in new.get("models", [])}
     if a.only_ids:
         only = {x.strip() for x in Path(a.only_ids).read_text().splitlines() if x.strip()}
         new = {**new, "models": [m for m in new.get("models", []) if m["model_id"] in only]}
@@ -106,8 +108,6 @@ def main(argv: list[str] | None = None) -> int:
         curated = {e.get("model_id") for v in cfg.values() if isinstance(v, list) for e in v if isinstance(e, dict)}
     quality, quality_left = pick(new, old, quality_done | curated, a.backfill, a.max_quality, QUALITY_SUBS)
 
-    old_ids = {m["model_id"] for m in old.get("models", [])}
-    new_ids = {m["model_id"] for m in new.get("models", [])}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     base = {k: v for k, v in new.items() if k != "models"}

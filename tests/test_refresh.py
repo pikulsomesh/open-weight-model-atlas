@@ -65,3 +65,4 @@ def test_only_ids(tmp_path, monkeypatch):
     assert rn.main(["--old", "old.json", "--new", "new.json", "--out", "o", "--only-ids", "ids.txt"]) == 0
     s = json.loads((tmp_path / "o/new_models.json").read_text())
     assert s["speed"] == ["z"] and s["quality"] == ["z"]
+    assert s["added"] == ["y", "z"] and s["removed"] == [] and s["catalog_new"] == 3
