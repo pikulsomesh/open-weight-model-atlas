@@ -1986,6 +1986,21 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     analyses.run(atlas, subs, nums, out, plt, st, save, ROOT)
     import decision_gain
     decision_gain.run(atlas, subs, nums, out, plt, st, save, ROOT)
+    # lower fit bound (reviewer B): only files of >= 16 bits count as fitting; summary numbers only
+    _scratch, _bits0 = Numbers(False), decision_gain.MIN_FIT_BITS
+    decision_gain.MIN_FIT_BITS = 16
+    try:
+        _m, _mt = decision_gain.load(atlas, subs, ROOT)
+        _U = decision_gain.users(_m, _mt)
+        for _sg in decision_gain.SIGMAS:
+            decision_gain.noisy_atlas(_U, _sg)
+        decision_gain.summarize(_U, decision_gain.held_out(_m, _mt),
+                                decision_gain.naive_pool(_m, _mt, {s["id"] for s in subs if s.get("scope") == "v1"}), _scratch)
+    finally:
+        decision_gain.MIN_FIT_BITS = _bits0
+    for k in ("x.dg.users", "x.dg.gain.downloads", "x.dg.gain.downloads.lo", "x.dg.gain.downloads.hi", "x.dg.gain.biggest"):
+        if k in _scratch.vals:
+            nums.vals[k.replace("x.dg.", "x.dg.lofit.")] = _scratch.vals[k]
     import robustness
     robustness.run(atlas, subs, nums, out, plt, st, save, ROOT)
     return st.FONT_USED

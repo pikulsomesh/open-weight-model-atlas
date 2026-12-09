@@ -488,6 +488,57 @@ def draw(fig, st, U, R):
     return list(ax)
 
 
+def independent_judge(models, root, iters=BOOT, seed=0):
+    """Pick by the published leaderboard IFEval score, judge on our own IFEval re-run of the same models
+    (docs/reports/ifeval_recheck_run*.csv, leaderboard rows only). The judge never saw the scores the pick
+    was made on, so this is an out-of-sample check that the atlas pick beats the naive picks."""
+    import csv
+    f = sorted((Path(root) / "docs" / "reports").glob("ifeval_recheck_run*.csv"))
+    if not f:
+        return None
+    rows = [r for r in csv.DictReader(open(f[-1])) if r["source"] == "leaderboard" and r["model_id"] in models
+            and r.get("measured")]
+    pub = {r["model_id"]: float(r["published"]) for r in rows}
+    mea = {r["model_id"]: float(r["measured"]) for r in rows}
+
+    def cells(ids):
+        best = max(mea[m] for m in ids)
+        q = {m: 100 * mea[m] / best for m in ids}
+        out = []
+        for t in TIERS:
+            for lic, ok in LICENSES.items():
+                c = [models[m] for m in ids if t in models[m]["fits"] and (ok is None or models[m]["lic"] in ok)]
+                if len(c) < 3:
+                    continue
+                sel = max(c, key=lambda x: (pub[x["model"]], x["model"]))
+                row = {"tier": t, "lic": lic, "n": len(c), "atlas": q[sel["model"]],
+                           "oracle": max(q[x["model"]] for x in c)}
+                for p in BASELINES:
+                    row[p] = pick(p, c, q)
+                out.append(row)
+        return out
+
+    ids = sorted(pub)
+    U = cells(ids)
+    if not U:
+        return None
+    gain = lambda R, p: float(np.mean([r["atlas"] - r[p] for r in R if r[p] is not None]))
+    res = {"models": len(ids), "users": len(U), "atlas": float(np.mean([r["atlas"] for r in U])),
+           "oracle_gap": float(np.mean([r["oracle"] - r["atlas"] for r in U])),
+           "agree": 100 * float(np.mean([abs(r["oracle"] - r["atlas"]) < 1e-9 for r in U]))}
+    rng = np.random.default_rng(seed)
+    for p in BASELINES:
+        res[p] = gain(U, p)
+        bs = []
+        for _ in range(iters):           # resample models: the unit that carries the noise
+            s = sorted(set(rng.choice(ids, len(ids), replace=True)))
+            R = cells(s) if len(s) >= 3 else []
+            if R:
+                bs.append(gain(R, p))
+        res[p + ".lo"], res[p + ".hi"] = (float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))) if bs else (None, None)
+    return res
+
+
 def run(atlas, subs, nums, out, plt, st, save, root):
     models, metrics = load(atlas, subs, root)
     U = users(models, metrics)
@@ -497,6 +548,15 @@ def run(atlas, subs, nums, out, plt, st, save, root):
     v1 = {s["id"] for s in subs if s.get("scope") == "v1"}
     P = naive_pool(models, metrics, v1)
     R = summarize(U, H, P, nums)
+    J = independent_judge(models, root)
+    if J:
+        nums.set("x.dg.ij.models", J["models"]); nums.set("x.dg.ij.users", J["users"])
+        nums.set("x.dg.ij.atlas", f"{J['atlas']:.1f}"); nums.set("x.dg.ij.oracle", f"{J['oracle_gap']:.1f}")
+        nums.set("x.dg.ij.agree", f"{J['agree']:.0f}")
+        for p in BASELINES:
+            for k in ("", ".lo", ".hi"):
+                if J.get(p + k) is not None:
+                    nums.set(f"x.dg.ij.{p}{k}", f"{J[p + k]:.1f}")
     out = Path(out)
     table(R, out / "tab_x_decision.tex")
     (out / "decision_gain_users.json").write_text(json.dumps({"users": U, "held_out": H, "pool": P}, indent=1, default=str) + "\n")
