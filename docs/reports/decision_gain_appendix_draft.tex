@@ -1,0 +1,46 @@
+% Draft for paper/sections/B_extended.tex (decision-gain thread, 2026-12-09). Numbers via \AV{x.dg.*}
+% from paper/decision_gain.py; wire with one call in figures.py after analyses.run:
+%     import decision_gain; decision_gain.run(atlas, subs, nums, out, plt, st, save, ROOT)
+% Outputs: fig_x_decision.pdf, tab_x_decision.tex, decision_gain_users.json (per-user rows, for the rebuttal kit).
+
+% ---- one sentence for the main body (Sec. 5, after the worked queries or at the end of 5.5):
+% Choosing with the atlas instead of a naive rule pays off: across \AV{x.dg.users} simulated users
+% (device $\times$ task metric $\times$ license need), the atlas pick reaches \AV{x.dg.q.atlas}\% of the best
+% open model against \AV{x.dg.q.downloads}\% for the most downloaded model that fits, a gain of
+% \AV{x.dg.gain.downloads} points (95\% CI \AV{x.dg.gain.downloads.lo}--\AV{x.dg.gain.downloads.hi};
+% Appendix~\ref{app:x-decision}).
+
+\section{Extended analyses: does the atlas change the pick?}
+\label{app:x-decision}
+\begin{insection}
+\item How much quality does a user gain by picking with the atlas instead of a rule that needs no benchmark?
+\item Does the gain hold on every device, for commercial users, and when the scores are noisy?
+\item What does the atlas pick cost in speed, and what happens to a user who ignores hardware or license?
+\end{insection}
+
+\paragraph{Simulated users.} A user is a device tier (the \AV{x.dg.tiers} tiers of at most 16\,GB, from a 4\,GB Raspberry Pi~5 to a 16\,GB laptop), a task (a primary metric of a v1 sub-area) and a license need (any license, or commercially usable: license tier A or B). Their candidates are the edge models with a file of at least 3.5 bits that fits the tier, a license that meets the need, and a \lev{published} or \lev{measured} score on the metric. Every combination with at least two candidates is one user type: \AV{x.dg.users} types over \AV{x.dg.metrics} metrics in \AV{x.dg.subs} sub-areas, with a median of \AV{x.dg.cands.median} candidates. Quality is the per-metric score against the best open model of any size (\S\ref{sec:methods}), and a model is credited with its original's score through its fitting file, as in Table~\ref{tab:frontier}. Four rules stand in for a user without the atlas; none looks at a benchmark: the \emph{most downloaded} candidate (Hugging Face downloads over 30 days at harvest), the \emph{newest} (repository creation date), the \emph{biggest that fits} (parameters), and a \emph{random} candidate (its expected quality). The atlas pick is the highest-scoring candidate, which is what the site shows for that cell. We average over user types with equal weight and report 95\% intervals from a bootstrap that resamples metrics, because user types that share a metric share its scores.
+
+\paragraph{Gain.} The atlas pick reaches \AV{x.dg.q.atlas}\% of the best open model (CI \AV{x.dg.q.atlas.lo}--\AV{x.dg.q.atlas.hi}); the most downloaded candidate \AV{x.dg.q.downloads}\%, the newest \AV{x.dg.q.newest}\%, the biggest that fits \AV{x.dg.q.biggest}\% and a random one \AV{x.dg.q.random}\% (Table~\ref{tab:x-decision}, Figure~\ref{fig:x-decision}A). The mean gain over the most downloaded pick is \AV{x.dg.gain.downloads} points (CI \AV{x.dg.gain.downloads.lo}--\AV{x.dg.gain.downloads.hi}); the median is \AV{x.dg.gain.downloads.median}, because the gain is skewed: the naive pick is within 5 points of the atlas pick for \AV{x.dg.good.downloads}\% of users (newest \AV{x.dg.good.newest}\%, biggest \AV{x.dg.good.biggest}\%) and far below it for the rest. A few metrics where the popular model is a poor choice drive the mean: speech recognition (LibriSpeech WER), text-to-speech and voice-clone intelligibility, and chat (LMArena) (per-user rows in \texttt{decision\_gain\_users.json}). The gain is similar on every device tier (most downloaded: \AV{x.dg.tier.sbc4g.downloads} points on a 4\,GB Pi~5, \AV{x.dg.tier.cpu4c16g.downloads} on a 16\,GB laptop; Figure~\ref{fig:x-decision}B) and for commercial users (\AV{x.dg.lic.commercial.downloads} against \AV{x.dg.lic.any.downloads} for any license).
+
+\paragraph{Robustness.} The atlas pick is judged on the same scores it is chosen by, so part of its lead could be noise that favours the winner. When the atlas ranks scores with added Gaussian noise of 2 or 5 points and is judged on the snapshot score, the gain over the most downloaded pick is \AV{x.dg.rob.s2} and \AV{x.dg.rob.s5} points. Restricting to users with at least five candidates raises it to \AV{x.dg.rob.min5} (\AV{x.dg.rob.min5.n} user types); weighting sub-areas equally gives \AV{x.dg.rob.subw}. Where a sub-area has two primary metrics that measure different things, one pick does not serve both. Over the \AV{x.dg.ho.pairs} ordered metric pairs with shared candidates (text-to-speech naturalness and intelligibility, voice-clone similarity and WER, LMArena and IFEval), picking by one metric and scoring on the other reaches \AV{x.dg.ho.atlas}\%, \AV{x.dg.ho.oracle} points below the best candidate on the second metric (\AV{x.dg.ho.users} user types). The site therefore ranks per metric, and the user has to say which one matters.
+
+\paragraph{Speed.} On the 16\,GB CPU tier, where file speed is \lev{measured}, the naive picks are not systematically faster than the atlas pick: the median speed ratio is \AV{x.dg.speed.downloads}$\times$ for the most downloaded, \AV{x.dg.speed.newest}$\times$ for the newest and \AV{x.dg.speed.biggest}$\times$ for the biggest (\AV{x.dg.speed.downloads.n} user types with measured files on both sides; Figure~\ref{fig:x-decision}C). The atlas also lets a user trade quality for speed: the fastest candidate within 5 points of the atlas pick runs a median \AV{x.dg.speed.atlasfast}$\times$ faster and gives up \AV{x.dg.speed.atlasfastq} points on average.
+
+\paragraph{Users who skip the checks.} Three failures do not show in the quality gap because the analysis above already restricts the naive user to scored models that fit and are licensed correctly. Choosing among every fitting edge model in the sub-area, scored or not (\AV{x.dg.pool.users} user types), the most downloaded one has no score on any primary metric for \AV{x.dg.pool.unscoreddownloads}\% of user types, the biggest for \AV{x.dg.pool.unscoredbiggest}\% and the newest for \AV{x.dg.pool.unscorednewest}\%: the newest small models are the least evaluated (Appendix~\ref{app:x-retro}). A user who takes the most downloaded model in the sub-area without checking memory gets one that does not fit their device in \AV{x.dg.pool.nofitdownloads}\% of user types, and a commercial user who does not check the license gets a non-commercial (tier C--E) model in \AV{x.dg.pool.badlicdownloads}\% of them.
+
+\paragraph{Limits.} The users are a uniform grid, not a sample of real users; no published distribution of user tasks and devices exists to weight them. Download counts are a 30-day window at harvest. The quality of a fitting file is its original's (upper bound; \S\ref{sec:f-retention} measures what $\geq$3.5-bit files keep), which favours no picker in particular. A user who could see the best of the three naive rules in hindsight would close most of the gap (\AV{x.dg.gain.bestnaive} points), but which rule is best differs by task, and knowing it requires the scores the atlas provides.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Picking with the atlas beats every benchmark-free rule.} \AV{x.dg.users} simulated user types (device tier $\times$ task metric $\times$ license need). Quality: mean over user types, \% of the best open model on the metric. Gain: atlas pick minus the rule's pick, points. Within 5 pts: share of user types where the rule's pick (for random: a random candidate) is within 5 points of the atlas pick. Brackets: 95\% cluster bootstrap over metrics.}
+\label{tab:x-decision}
+\gentab{tab_x_decision}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_decision}
+\caption{\textbf{The atlas pick beats popularity, recency and size on every device, at about the same speed.} \textbf{A}~Quality of each rule's pick; gray: user types; marker and bar: mean and 95\% cluster-bootstrap CI. \textbf{B}~Gain of the atlas pick over each naive pick per device tier (mean, 95\% CI); dashed: no gain. \textbf{C}~Speed of the naive pick relative to the atlas pick on the 16\,GB CPU tier (\lev{measured} files on both sides, log scale); last row: fastest candidate within 5 points of the atlas pick. Black bars: medians.}
+\label{fig:x-decision}
+\end{figure}
