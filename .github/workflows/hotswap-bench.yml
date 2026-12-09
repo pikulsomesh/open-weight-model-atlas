@@ -40,6 +40,8 @@ jobs:
       only: ${{ steps.p.outputs.only }}
       per_template: ${{ steps.p.outputs.per_template }}
       plans: ${{ steps.p.outputs.plans }}
+      rescore: ${{ steps.p.outputs.rescore }}
+      parts: ${{ steps.p.outputs.parts }}
     steps:
       - uses: actions/checkout@v4
       - id: p
@@ -52,6 +54,7 @@ jobs:
 
   assets:
     needs: plan
+    if: needs.plan.outputs.rescore == ''
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -132,7 +135,7 @@ jobs:
 
   score:
     needs: [plan, run, profile, plans]
-    if: always() && needs.plan.result == 'success'
+    if: always() && needs.plan.result == 'success' && needs.plan.outputs.rescore == ''
     runs-on: ubuntu-latest
     timeout-minutes: 240
     permissions:
@@ -169,4 +172,79 @@ jobs:
           git add bench/hotswap/results/
           if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
           git commit -m "hotswap-bench: results from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done
+
+  # [hotswap rescore=<run_id> parts=N]: score an earlier run's session artifacts in N parallel jobs,
+  # then aggregate and commit to bench/hotswap/results/run<run_id>/ (no new sessions are run).
+  rescore:
+    needs: plan
+    if: needs.plan.outputs.rescore != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    permissions:
+      contents: read
+      actions: read
+    strategy:
+      fail-fast: false
+      max-parallel: 9
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.parts) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/download-artifact@v4
+        with: {name: xsb-assets, path: xsb_assets, run-id: "${{ needs.plan.outputs.rescore }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hotswap-run-*", path: dl, merge-multiple: true, run-id: "${{ needs.plan.outputs.rescore }}", github-token: "${{ github.token }}"}
+      - run: bash bench/hotswap/setup_ci.sh score
+      - name: Score part
+        run: |
+          ls dl
+          python -m bench.hotswap.score --runs dl/*/ --assets xsb_assets --out scored --part "${{ matrix.part }}"
+          echo "PART=$(echo '${{ matrix.part }}' | sed 's|/|of|')" >> "$GITHUB_ENV"
+      - uses: actions/upload-artifact@v4
+        with: {name: "hotswap-scored-${{ env.PART }}", path: scored/}
+
+  rescore-merge:
+    needs: [plan, rescore]
+    if: always() && needs.plan.outputs.rescore != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hotswap-scored-*", path: parts}
+      - uses: actions/download-artifact@v4
+        with: {pattern: "hotswap-run-*", path: dl, merge-multiple: true, run-id: "${{ needs.plan.outputs.rescore }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with: {pattern: "hotswap-p*", path: extra, merge-multiple: true, run-id: "${{ needs.plan.outputs.rescore }}", github-token: "${{ github.token }}"}
+      - uses: actions/download-artifact@v4
+        with: {name: xsb-assets, path: xsb_assets, run-id: "${{ needs.plan.outputs.rescore }}", github-token: "${{ github.token }}"}
+      - name: Aggregate
+        run: |
+          R=bench/hotswap/results/run${{ needs.plan.outputs.rescore }}
+          mkdir -p "$R/meta"
+          cat parts/*/scores.jsonl > "$R/scores.jsonl"
+          wc -l "$R/scores.jsonl"
+          python -m bench.hotswap.aggregate --scores "$R/scores.jsonl" --out "$R"
+          for d in dl/*/; do cp "$d/meta.json" "$R/meta/$(basename "$d").json"; done
+          for f in profile.json measured_profile.json plans_mnms.json; do [ -f "extra/$f" ] && cp "extra/$f" "$R/"; done
+          cp xsb_assets/sessions.jsonl "$R/" 2>/dev/null || true
+          { echo "## hotswap-bench rescore of run ${{ needs.plan.outputs.rescore }}"; cat "$R/report.md"; } >> "$GITHUB_STEP_SUMMARY"
+          echo "HOTSWAP_REPORT_BEGIN"; cat "$R/report.md"; echo "HOTSWAP_REPORT_END"
+      - name: Commit results to the branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add bench/hotswap/results/
+          if git diff --cached --quiet; then echo "nothing to commit"; exit 0; fi
+          git commit -m "hotswap-bench: rescored results of run ${{ needs.plan.outputs.rescore }}"
           for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

@@ -6,6 +6,7 @@
   [hotswap set=planner shards=3]            LLM planner end to end (packet, cost+warm)
   [hotswap set=memory,policies,profile]     several sets; `profile` = per-model swap cost (3 repeats)
   [hotswap set=plans]                       held-out planner test on m&m's (rules, embed, LLM planner)
+  [hotswap rescore=<run_id> parts=9]       re-score that run's session artifacts in parallel parts (no new runs)
   extra: limit=N (sessions per shard), only=T1,T2 (templates)
 """
 from __future__ import annotations
@@ -45,10 +46,16 @@ def main():
             for k in range(1, shards + 1):
                 inc.append({"policy": c[0], "prefetch": c[1], "memory": c[2], "planner": c[3],
                             "shard": f"{k}/{shards}", "tag": f"{c[0]}-{c[1]}-{c[2]}-{c[3]}-s{k}of{shards}"})
-    out = {"matrix": json.dumps({"include": inc}), "has_runs": "true" if inc else "false",
-           "profile": "true" if ("profile" in sets or smoke) else "false",
+    rescore = opts.get("rescore", "")
+    if rescore:
+        inc = []
+        sets = []
+    parts = int(opts.get("parts", 9))
+    out = {"rescore": rescore, "parts": json.dumps([f"{k}/{parts}" for k in range(1, parts + 1)]),
+           "matrix": json.dumps({"include": inc}), "has_runs": "true" if inc else "false",
+           "profile": "true" if ("profile" in sets or (smoke and not rescore)) else "false",
            "repeats": "1" if smoke else "3", "limit": limit, "only": only,
-           "per_template": "1" if smoke else "0", "plans": "true" if ("plans" in sets or smoke) else "false"}
+           "per_template": "1" if smoke else "0", "plans": "true" if ("plans" in sets or (smoke and not rescore)) else "false"}
     with open(os.environ.get("GITHUB_OUTPUT", "/dev/stdout"), "a") as f:
         for k, v in out.items():
             f.write(f"{k}={v}\n")

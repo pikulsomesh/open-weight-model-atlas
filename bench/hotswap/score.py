@@ -245,7 +245,10 @@ def main():
     ap.add_argument("--runs", nargs="+", type=Path, required=True)
     ap.add_argument("--assets", type=Path, default=Path("xsb_assets"))
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--part", default="1/1", help="k/n: score every n-th run dir starting at k (parallel scoring)")
     a = ap.parse_args()
+    k, n_parts = map(int, a.part.split("/"))
+    a.runs = sorted(a.runs)[k - 1::n_parts]
     a.out.mkdir(parents=True, exist_ok=True)
     assets = json.loads((a.assets / "assets.json").read_text())
     by_id = {it["id"]: it for k in ("coco", "audio", "docs") for it in assets.get(k, [])}
