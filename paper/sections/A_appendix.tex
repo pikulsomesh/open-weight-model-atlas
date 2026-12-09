@@ -1,3 +1,4 @@
+\ifdefined\ATLASSUBMISSION\else
 \section{Draft status}
 \label{app:status}
 % Remove this section before submission (it is a working checklist, not part of the paper).
@@ -34,6 +35,7 @@ Formatting & official ICML 2027 style, vendored unmodified; all fonts Type 1 and
 \end{center}
 
 \FloatBarrier
+\fi
 \section{Guide to the appendix}
 \label{app:guide}
 Each appendix answers one question a reviewer or a reader of the atlas may ask. Sections \ref{app:taxonomy}--\ref{app:prereg} document how the atlas is built; \ref{app:frontier-design}--\ref{app:prior} extend the main-text results; \ref{app:x-time}--\ref{app:x-user} are further analyses of the same snapshot that need no new runs.
@@ -128,11 +130,11 @@ Matrix cells (one per sub-area, model and tier) hold the chosen variant, its sco
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{Compute tiers (generated from \texttt{config/compute\_tiers.yaml}). Peak bandwidth is the vendor figure; \REMAIN{values marked (unverified) are still to be re-read against the cited specification page}; derived values are arithmetic from stated inputs; to-measure values come from the STREAM-style triad in the benchmark job. Reference machine: hardware on which \lev{measured} rows can be produced; ``--'': none.}
+\caption{Compute tiers (generated from \texttt{config/compute\_tiers.yaml}). Peak bandwidth is the vendor figure; \REMAIN{values marked (unverified) have not yet been re-read against the cited specification page}; derived values are arithmetic from stated inputs; to-measure values come from the STREAM-style triad in the benchmark job. Reference machine: hardware on which \lev{measured} rows can be produced; ``--'': none.}
 \label{tab:tiers}
 \gentab{tab_tiers}
 \end{table}
-Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable memory, \emph{tight} if at most 1.0$\times$, and \emph{no} otherwise. Usable memory subtracts an OS and runtime reserve (CPU, discrete GPU) or applies the default GPU working-set share for unified memory. Both are assumptions, listed per tier in \texttt{config/compute\_tiers.yaml}. \REMAIN{Calibrate them against measured peak memory on the runners and the reference machine.}
+Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable memory, \emph{tight} if at most 1.0$\times$, and \emph{no} otherwise. Usable memory subtracts an OS and runtime reserve (CPU, discrete GPU) or applies the default GPU working-set share for unified memory. Both are assumptions, listed per tier in \texttt{config/compute\_tiers.yaml}. \REMAIN{They are not yet calibrated against measured peak memory.}
 
 \FloatBarrier
 \section{License decision procedure and edge cases}
@@ -155,7 +157,7 @@ Gated download (accept terms or share contact details) & no tier change; flagged
 \bottomrule
 \end{tabular}
 \end{table}
-\REMAIN{Add three worked examples from the merged audit (one family each in tiers B, D and E$^*$) with the quoted clause.}
+\AUTHORNOTE{Add three worked examples from the merged audit (one family each in tiers B, D and E$^*$) with the quoted clause.}
 
 \FloatBarrier
 \section{Speed protocol}
@@ -282,6 +284,18 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 \FloatBarrier
 \section{Datasheet, Croissant record and maintenance}
 \label{app:datasheet}
-\paragraph{Maintenance and updates.} \REMAIN{(The monthly workflow is merged; confirm the daily update when it merges.)} Two scheduled GitHub Actions jobs, on GitHub-hosted runners only, keep \atlas current. A \emph{monthly full refresh} re-reads the Hub catalog and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a reviewed pull request whose merge is the versioned monthly snapshot. A \emph{daily update} polls the Hub for new releases: the newest and trending repositories of each listing, plus the newest repositories of the publishers already in the atlas. It admits at most 25 new original models a day that are at most 45 days old, carry a v1 task tag, are not quantizations, adapters or re-uploads, and pass the monthly popularity bar. Only those models are fetched, rebuilt, measured and renormalized, together with their own sub-areas (a new model can become the reference); a check that nothing else changed lets the update merge and redeploy the site automatically, and any other difference waits for review. A new model therefore appears within about a day of crossing the bar, with its model-card (\lev{published}) and own \lev{measured} results; leaderboard scores refresh with the monthly snapshot. We poll rather than react to events, because Hub webhooks watch only named repositories, users or organizations, are capped at 1,000 triggers a day and need a public endpoint outside GitHub Actions \citep{hfwebhooks}. The paper analyses the frozen monthly snapshot only.
+\paragraph{Maintenance and updates.} \AUTHORNOTE{(The monthly workflow is merged; confirm the daily update when it merges.)} Two scheduled GitHub Actions jobs, on GitHub-hosted runners only, keep \atlas current. A \emph{monthly full refresh} re-reads the Hub catalog and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a reviewed pull request whose merge is the versioned monthly snapshot. A \emph{daily update} polls the Hub for new releases: the newest and trending repositories of each listing, plus the newest repositories of the publishers already in the atlas. It admits at most 25 new original models a day that are at most 45 days old, carry a v1 task tag, are not quantizations, adapters or re-uploads, and pass the monthly popularity bar. Only those models are fetched, rebuilt, measured and renormalized, together with their own sub-areas (a new model can become the reference); a check that nothing else changed lets the update merge and redeploy the site automatically, and any other difference waits for review. A new model therefore appears within about a day of crossing the bar, with its model-card (\lev{published}) and own \lev{measured} results; leaderboard scores refresh with the monthly snapshot. We poll rather than react to events, because Hub webhooks watch only named repositories, users or organizations, are capped at 1,000 triggers a day and need a public endpoint outside GitHub Actions \citep{hfwebhooks}. The paper analyses the frozen monthly snapshot only.
 
-The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers from \texttt{paper/metadata/datasheet.md}.}
+The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. Its answers, in brief (question list of \citet{gebru2021datasheets}):
+\begin{description}[nosep,leftmargin=1em,font=\normalfont\itshape]
+\item[Motivation.] To answer, across modalities, which open-weight model to use for a task on given hardware under a given license. No external funding; compute is free GitHub-hosted runners.
+\item[Composition.] Snapshot \AV{atlas.version}: \AV{models.total} models (\AV{edge.models} edge, \AV{models.reference} reference) and \AV{catalog.variants} quantized variants in \AV{subareas.v1} sub-areas. Three record types in one JSON file: one record per model and file (originals carry \texttt{quant\_method: none}), one cell per sub-area, tier and model (the best file that fits), and one reference per sub-area, metric and frontier (overall, commercially usable). Every value carries an evidence level (\lev{measured}, \lev{published}, \lev{predicted}) and its source, setting and date. Not a sample of a population and not a training set: no splits.
+\item[Selection.] Every Hub model with a pipeline tag mapped to a v1 sub-area that appears in a benchmark source or ranks among the most downloaded of its sub-area (thresholds in \texttt{config/pipeline.yaml}). This favours popular, documented models; Appendix Table~\ref{tab:x-recall} measures what the matcher misses.
+\item[Labels.] License tiers are the only annotation: rule engine plus hand audit of \AV{license.curated.n} families, second coding of 50 ($\kappa=\AV{license.kappa}$). Benchmark-to-repository matching is checked on a sample of 50 (\AV{match.pct}\% correct).
+\item[Errors and noise.] Arena ratings carry sampling bias; runner CPUs vary (logged per row); matching can err (low-confidence matches are flagged for review). Missing scores are left out, not imputed.
+\item[Personal or sensitive data.] None: public model metadata and benchmark results only. No human subjects.
+\item[Collection.] Hub API and public benchmark repositories, read by \texttt{pipeline/} in a scheduled GitHub Actions job; speed and quality measured by \texttt{bench/} and \texttt{quality/} on GitHub-hosted runners (x64 and arm64 Linux, arm64 macOS).
+\item[Uses.] Intended: choosing a model for a task, device and license need; research on quantization retention, the commercial frontier gap and speed estimation. Not intended: ranking models across sub-areas, legal decisions (tiers are not legal advice), or marketing claims.
+\item[Distribution and license.] Anonymous mirror during review, then a public repository and an archived DOI per snapshot. Data CC BY 4.0, code MIT; third-party values keep their sources' terms, recorded per source.
+\item[Maintenance.] Monthly snapshots are immutable; corrections land in the next snapshot and its changelog; older snapshots stay available. Corrections by pull request (license corrections quote the clause).
+\end{description}

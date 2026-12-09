@@ -35,6 +35,14 @@
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 %% \REMAIN{...}: work that is not done yet. Printed in red so the draft shows complete (black) vs remaining (red).
 \newcommand{\REMAIN}[1]{\textcolor{red}{#1}}
+%% \AUTHORNOTE{...}: a to-do for the authors; dropped from the submission build.
+\newcommand{\AUTHORNOTE}[1]{\textcolor{red}{#1}}
+%% Submission build: latexmk -pdf -jobname=main_submission -pdflatex='pdflatex %O "\def\ATLASSUBMISSION{}\input{%S}"' main.tex
+%% Red text turns black, author to-dos and the draft-status appendix are dropped.
+\ifdefined\ATLASSUBMISSION
+  \renewcommand{\REMAIN}[1]{#1}
+  \renewcommand{\AUTHORNOTE}[1]{}
+\fi
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run paper/figures.py}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\PH{#1.tex missing: run paper/figures.py}}}
