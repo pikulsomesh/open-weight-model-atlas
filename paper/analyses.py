@@ -2142,6 +2142,188 @@ def sub1b(fr, nums, path, cap=1e9):
     return rows
 
 
+
+# --------------------------------------------------------------------------- E11 month-by-month retrospective
+
+RETRO_MIN = 3  # scored edge models that fit, per metric
+
+
+def month_ends(first="2024-12", last="2026-11"):
+    import calendar
+    y, m = map(int, first.split("-"))
+    out = []
+    while f"{y}-{m:02d}" <= last:
+        out.append(f"{y}-{m:02d}-{calendar.monthrange(y, m)[1]:02d}")
+        m += 1
+        if m > 12:
+            y, m = y + 1, 1
+    out.append("2026-12-01")  # snapshot
+    return out
+
+
+def _best(f, d, edge):
+    key = (lambda x: x["y"]) if f["hib"] else (lambda x: -x["y"])
+    c = [x for x in f["pts"] if x["rel"] and x["rel"] <= d and (not edge or (x["edge"] and x["fit"]))]
+    return max(c, key=key) if c else None
+
+
+def retrospective(atlas, subs, nums, path):
+    """Replays the snapshot by release date: at each month end of the last two years, the best scored model that fits
+    16 GB and the best open model released by then, per v1 sub-area (its most-scored primary metric). Scores are the
+    snapshot's, attached at release date: a retrospective of what existed, not of what a reader could see then."""
+    from figures import per_metric_score
+    months = month_ends()
+    fr = frontier_points(atlas, subs)
+    sel = []
+    for f in fr:
+        n = sum(1 for x in f["pts"] if x["edge"] and x["fit"])
+        if n >= RETRO_MIN:
+            sel.append((f["sub"], f["metric"], n, f))
+    nums.set("x.retro.min", RETRO_MIN)
+    nums.set("x.retro.nsub", len({x[0] for x in sel}))
+    rows = []
+    for sub, _, n, f in sorted(sel, key=lambda t: (t[0], t[1])):
+        ser = []
+        for d in months:
+            e, o = _best(f, d, True), _best(f, d, False)
+            ser.append(dict(d=d, e=e, o=o, r=per_metric_score(e["y"], o["y"], f["kind"], f["hib"]) if e and o else None))
+        fin = ser[-1]["e"]
+        prog = [per_metric_score(x["e"]["y"], fin["y"], f["kind"], f["hib"]) if x["e"] and fin else None for x in ser]
+        changes = [k for k in range(1, len(ser)) if ser[k]["e"] and (ser[k - 1]["e"] is None or ser[k]["e"]["model"] != ser[k - 1]["e"]["model"])]
+        fchanges = [k for k in range(1, len(ser)) if ser[k]["o"] and (ser[k - 1]["o"] is None or ser[k]["o"]["model"] != ser[k - 1]["o"]["model"])]
+        rows.append(dict(sub=sub, metric=f["metric"], n=n, ser=ser, prog=prog, changes=changes, fchanges=fchanges,
+                         under=f["metric"] in UNDER_REVIEW_METRICS, big=any(not x["edge"] and x["params"] for x in f["pts"])))
+    idx = {d: k for k, d in enumerate(months)}
+    marks = ["2024-12-31", "2025-06-30", "2025-12-31", "2026-06-30", "2026-12-01"]
+    nums.set("x.retro.months", len(months))
+    nums.set("x.retro.subs", len(rows))
+    gap = [r for r in rows if r["big"] and not r["under"]]
+    nums.set("x.retro.gap.n", len(gap))
+    for d in marks:
+        v = [r["ser"][idx[d]]["r"] for r in gap if r["ser"][idx[d]]["r"] is not None]
+        if v:
+            nums.set(f"x.retro.gap.{d[:7].replace('-', '')}.median", float(np.median(v)), "{:.0f}")
+            nums.set(f"x.retro.gap.{d[:7].replace('-', '')}.n", len(v))
+        p = [r["prog"][idx[d]] for r in rows if r["prog"][idx[d]] is not None]
+        if p:
+            nums.set(f"x.retro.prog.{d[:7].replace('-', '')}.median", float(np.median(p)), "{:.0f}")
+            nums.set(f"x.retro.prog.{d[:7].replace('-', '')}.n", len(p))
+    yr1 = [r for r in rows if any(months[k] > "2025-12-31" for k in r["changes"])]
+    yr0 = [r for r in rows if any("2024-12-31" < months[k] <= "2025-12-31" for k in r["changes"])]
+    nums.set("x.retro.improved.2026", len(yr1))
+    nums.set("x.retro.improved.2025", len(yr0))
+    nums.set("x.retro.changes.total", sum(len(r["changes"]) for r in rows))
+    nums.set("x.retro.fchanges.total", sum(len(r["fchanges"]) for r in rows))
+    since = [len(months) - 1 - max(r["changes"]) if r["changes"] else None for r in rows]
+    nums.set("x.retro.stale12", sum(1 for x in since if x is None or x >= 12))
+    for r in rows:
+        k = f"x.retro.{r['metric'].replace('_', '')}"
+        for d in ("2024-12-31", "2025-06-30", "2025-12-31", "2026-06-30", "2026-12-01"):
+            if r["ser"][idx[d]]["r"] is not None:
+                nums.set(f"{k}.{d[:7].replace('-', '')}", r["ser"][idx[d]]["r"], "{:.0f}")
+        nums.set(k + ".changes", len(r["changes"]))
+    # releases per month (edge originals) and how many carry a score
+    from figures import originals
+    rel, sc = Counter(), Counter()
+    for x in originals(atlas["records"]):
+        d = (x.get("release_date") or "")[:10]
+        if x.get("role") != EDGE_ROLE or not d or not ("2024-12-31" < d <= "2026-12-01"):
+            continue
+        m = next(k for k, e in enumerate(months) if d <= e)
+        rel[m] += 1
+        if any(((x.get("norm_score") or {}).get(k) or {}).get("evidence_level") in ("MEASURED", "PUBLISHED") for k in (x.get("norm_score") or {})):
+            sc[m] += 1
+    nums.set("x.retro.releases", sum(rel.values()))
+    nums.set("x.retro.scored", sum(sc.values()))
+    nums.set("x.retro.releases.2026", sum(v for m, v in rel.items() if months[m] > "2025-12-31"))
+    nums.set("x.retro.scored.2026", sum(v for m, v in sc.items() if months[m] > "2025-12-31"))
+    L = [r"\begin{tabular}{@{}llrrrrrrr@{}}", r"\toprule",
+         r"& & \multicolumn{5}{c}{\% of the best open model released by then} & \multicolumn{2}{c}{New best that fits} \\",
+         r"\cmidrule(lr){3-7}\cmidrule(l){8-9}",
+         r"Sub-area & Metric & Dec 24 & Jun 25 & Dec 25 & Jun 26 & Dec 26 & 2025 & 2026 \\", r"\midrule"]
+    for r in rows:
+        cells = [f"{r['ser'][idx[d]]['r']:.0f}" if r["ser"][idx[d]]["r"] is not None else "--" for d in marks]
+        c25 = sum(1 for k in r["changes"] if "2024-12-31" < months[k] <= "2025-12-31")
+        c26 = sum(1 for k in r["changes"] if months[k] > "2025-12-31")
+        name = esc(LABEL.get(r["metric"], r["metric"])) + (r"$^\ast$" if r["under"] else "") + ("" if r["big"] else r"$^\circ$")
+        L.append(f"{esc(r['sub'])} & {name} & " + " & ".join(cells) + f" & {c25} & {c26} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    Path(path).write_text("\n".join(L) + "\n")
+    return dict(rows=rows, months=months, rel=rel, sc=sc)
+
+
+def draw_retro(axes, st, rt):
+    months, rows = rt["months"], rt["rows"]
+    x = np.arange(len(months))
+    ticks = [k for k, d in enumerate(months) if d[5:7] in ("01", "07") or k == len(months) - 1]
+    tl = [("Dec 26" if months[k] == "2026-12-01" else ("Jan " if months[k][5:7] == "01" else "Jul ") + months[k][2:4]) for k in ticks]
+    ax = axes[0]
+    gap = [r for r in rows if r["big"] and not r["under"]]
+    for r in gap:
+        ax.step(x, [v["r"] if v["r"] is not None else np.nan for v in r["ser"]], where="post", color=st.GRAY_LIGHT, linewidth=0.8)
+    med = [np.nanmedian([r["ser"][k]["r"] if r["ser"][k]["r"] is not None else np.nan for r in gap]) for k in x]
+    ax.step(x, med, where="post", color=st.RED, linewidth=1.8, label="median")
+    ax.set_ylim(0, 104)
+    ax.set_ylabel("% of open best")
+    ax.legend(fontsize=7, frameon=False, loc="lower left")
+    ax = axes[1]
+    ne = np.zeros(len(x))
+    no = np.zeros(len(x))
+    for r in rows:
+        for k in r["changes"]:
+            ne[k] += 1
+        for k in r["fchanges"]:
+            no[k] += 1
+    ax.bar(x - 0.2, ne, width=0.4, color=st.RED, label="new best that fits")
+    ax.bar(x + 0.2, no, width=0.4, color=st.BLUE, label="new best open")
+    ax.set_ylabel("Metrics")
+    ax.legend(fontsize=7, frameon=False, loc="upper right")
+    ax = axes[2]
+    ax.bar(x, [rt["rel"].get(k, 0) for k in x], color=st.GRAY_LIGHT, width=0.8, label="edge releases")
+    ax.bar(x, [rt["sc"].get(k, 0) for k in x], color=st.RED, width=0.8, label="with a score")
+    ax.set_ylabel("Models")
+    ax.legend(fontsize=7, frameon=False, loc="upper left")
+    for ax in axes:
+        ax.set_xticks(ticks, tl, fontsize=7, rotation=0)
+
+
+def draw_retro_grid(fig, st, rt):
+    """Small multiples: running best model that fits (red) and running best open model (blue), raw metric values."""
+    months, rows = rt["months"], rt["rows"]
+    n = len(rows)
+    nc = 5
+    nr = int(math.ceil(n / nc))
+    axes = fig.subplots(nr, nc, sharex=True)
+    x = np.arange(len(months))
+    flat = list(np.array(axes).flat)
+    for ax, r in zip(flat, rows):
+        sgn = 1 if r["ser"][-1]["o"] is None or r["ser"][0] is None else 1
+        e = np.array([x_["e"]["y"] if x_["e"] else np.nan for x_ in r["ser"]], dtype=float)
+        o = np.array([x_["o"]["y"] if x_["o"] else np.nan for x_ in r["ser"]], dtype=float)
+        hib = r["ser"][-1]["o"] is None or True
+        ax.step(x, e, where="post", color=st.RED, linewidth=1.6)
+        ax.step(x, o, where="post", color=st.BLUE, linewidth=1.0, linestyle=(0, (3, 1.5)))
+        ax.fill_between(x, e, o, step="post", color=st.GRAY_BG, linewidth=0)
+        t = f"{r['sub'].split('.')[1].replace('_', ' ')}"
+        from matplotlib.ticker import MaxNLocator
+        ax.yaxis.set_major_locator(MaxNLocator(3))
+        ax.set_title(t, fontsize=7.5, pad=2)
+        ax.text(0.02, 0.04, LABEL.get(r["metric"], r["metric"]) + ("*" if r["under"] else ""), transform=ax.transAxes,
+                fontsize=6, color=st.GRAY_DARK, va="bottom")
+        ax.tick_params(labelsize=6)
+        if r["metric"] in ("librispeech_clean_wer", "tts_intel_wer", "clone_wer"):
+            ax.invert_yaxis()
+    for ax in flat[n:]:
+        ax.set_visible(False)
+    ticks = [k for k, d in enumerate(months) if d[5:7] == "01" or k == len(months) - 1]
+    for ax in flat[:n]:
+        ax.set_xticks(ticks, [("Dec 26" if months[k] == "2026-12-01" else "Jan " + months[k][2:4]) for k in ticks])
+    from matplotlib.lines import Line2D
+    fig.legend([Line2D([], [], color=st.RED, linewidth=1.6), Line2D([], [], color=st.BLUE, linewidth=1.0, linestyle=(0, (3, 1.5)))],
+               ["best model that fits 16 GB", "best open model"], loc="outside lower center", ncol=2, fontsize=8, frameon=False)
+    return flat[:n]
+
+
 def plain_log(fig):
     """Log axes print 1, 10, 100 instead of mathtext powers, so figures keep the core Type-1 font only."""
     import matplotlib.ticker as mt
@@ -2253,6 +2435,15 @@ def run(atlas, subs, nums, out, plt, st, save, root):
         save(fig, "fig_x_family")
     derivatives(atlas, rows, nums, out / "tab_x_deriv.tex")
     sub1b(frontier_points(atlas, subs), nums, out / "tab_x_sub1b.tex")
+    rt = retrospective(atlas, subs, nums, out / "tab_x_retro.tex")
+    if rt["rows"]:
+        fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.4), layout="constrained")
+        draw_retro(axes, st, rt)
+        st.panel_labels(axes)
+        save(fig, "fig_x_retro")
+        fig = plt.figure(figsize=(st.FULL, 1.45 * math.ceil(len(rt["rows"]) / 5) + 0.4), layout="constrained")
+        draw_retro_grid(fig, st, rt)
+        save(fig, "fig_x_retro_grid")
     saturation(rows, nums, out / "tab_x_saturation.tex")
     toolkit(atlas, subs, nums, out / "tab_x_toolkit.tex")
     worked_queries(atlas, nums, out / "tab_x_queries.tex")

@@ -96,6 +96,43 @@ For comparison, \citet{cottier2024open} estimate that open models trailed closed
 \end{figure}
 
 \FloatBarrier
+\section{Extended analyses: two years, month by month}
+\label{app:x-retro}
+\begin{insection}
+\item How close was the best model that fits 16\,GB to the best open model at each month end of the last two years? Figures~\ref{fig:x-retro-grid} and \ref{fig:x-retro}A, Table~\ref{tab:x-retro}.
+\item How often did each side move? Figure~\ref{fig:x-retro}B.
+\item Why do the 2026 curves look flat? Most 2026 releases carry no score yet (Figure~\ref{fig:x-retro}C).
+\end{insection}
+
+We replay the snapshot by release date. At each of \AV{x.retro.months} month ends from December 2024 to the snapshot (1 December 2026), we take every scored model released by then and record the best model with a file of at least 3.5 bits that fits 16\,GB and the best open model of any size. This covers the \AV{x.retro.subs} primary metrics in \AV{x.retro.nsub} sub-areas with at least \AV{x.retro.min} scored models that fit; the other sub-areas have too few dated scores. Scores are the snapshot's, attached at the model's release date, so the replay shows what existed at each month, not what a reader could have known then.
+
+\textbf{The gap held overall and moved per metric.} Over the \AV{x.retro.gap.n} metrics where a model above 9B is scored, the median best-fitting model stood at \AV{x.retro.gap.202412.median}\% of the open best in December 2024, \AV{x.retro.gap.202512.median}\% in December 2025 and \AV{x.retro.gap.202612.median}\% at the snapshot (Figure~\ref{fig:x-retro}A). Single metrics moved in both directions. On the text arena the large open frontier pulled away during 2025 (\AV{x.retro.lmarenatext.202412}\% in December 2024, \AV{x.retro.lmarenatext.202512}\% a year later) and models that fit recovered part of it in 2026 (\AV{x.retro.lmarenatext.202612}\%). On GPQA Diamond the frontier kept rising while the best fitting model has not changed since mid-2025, so the ratio fell from \AV{x.retro.gpqadiamond.202506}\% to \AV{x.retro.gpqadiamond.202612}\%. On MMMU models that fit closed the gap during 2025 (\AV{x.retro.mmmuval.202412}\% to \AV{x.retro.mmmuval.202512}\%). In speech, retrieval, image generation and classic vision the best open model is itself one that fits, so the two lines coincide (Figure~\ref{fig:x-retro-grid}) and progress shows as the red line rising: new text-to-speech, voice-cloning and speech recognition models set new bests in 2026. Across all metrics a model that fits set a new best \AV{x.retro.changes.total} times and the open frontier \AV{x.retro.fchanges.total} times (Figure~\ref{fig:x-retro}B); \AV{x.retro.improved.2025} metrics saw a new best that fits in 2025 and \AV{x.retro.improved.2026} in 2026.
+
+\textbf{2026 is under-scored, not stagnant.} Of the \AV{x.retro.releases.2026} edge models released in 2026, \AV{x.retro.scored.2026} carry a score (Figure~\ref{fig:x-retro}C), because the largest sources are frozen or old: the archived Open LLM Leaderboard, one VLMEvalKit release from September 2025 (\S\ref{app:x-catalog}). Flat lines in 2026 therefore mostly reflect when benchmarks were last run; the same lag censors the catch-up times of \S\ref{app:x-lag}. The same replay on monthly snapshots with the atlas's own harness scores will separate the two; the release pipeline is built to produce one snapshot a month.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_retro_grid}
+\caption{\textbf{Month by month, the best model that fits 16\,GB tracks the best open model in most areas; in text the frontier moves away and models that fit follow with a lag.} Running best score among models released by each month end, from December 2024 to the snapshot; red: best model with a file of $\geq$3.5 bits that fits 16\,GB (score of the original, upper bound); blue dashed: best open model of any size; gray: the gap. Where the lines coincide, the best open model fits. One panel per primary metric with at least \AV{x.retro.min} scored models that fit; WER axes are inverted so up is better. Raw metric units. $^\ast$VBench match under review.}
+\label{fig:x-retro-grid}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_retro}
+\caption{\textbf{The median gap was stable over two years, new bests arrive on both sides every few months, and most 2026 releases are not yet scored.} \textbf{A}~Best model that fits as \% of the best open model released by each month end, per metric where a model above 9B is scored (gray) and their median (red). \textbf{B}~Metrics with a new best model that fits (red) and a new best open model (blue), per month. \textbf{C}~Edge models released per month (gray) and those with a \lev{measured} or \lev{published} score (red).}
+\label{fig:x-retro}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Two years of the edge gap at six-month steps.} Best model that fits 16\,GB as \% of the best open model released by each date (Eq.~\ref{eq:norm}); last two columns: months in which a new best model that fits appeared. $^\circ$No model above 9B is scored, so 100 means the best scored model fits. $^\ast$VBench match under review.}
+\label{tab:x-retro}
+\gentab{tab_x_retro}
+\end{table}
+
+\FloatBarrier
 \section{Extended analyses: quantization choices}
 \label{app:x-quant}
 \begin{insection}
