@@ -93,7 +93,7 @@ The fits are descriptive, not causal. Newer models are also more often trained o
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{\textbf{At the same size, a newer model scores as if it had several times the parameters on instruction following, embeddings, the text arena and vision-language benchmarks; on speech recognition, classification and code the date adds nothing at matched size.} OLS of score on $\log_{10}$ parameters and release year, one row per model (best score if several). Slopes with 95\% intervals ($\pm1.96$ SE); bold: interval excludes 0. 1 yr $\approx$: one year of release date as a parameter multiple, $10^{\beta_t/\beta_s}$, with a 95\% interval from 1,000 bootstrap resamples of organizations; shown only where both slopes are positive and $\beta_s > 4$\,SE. Active: the same with active instead of total parameters; Mean: each model's mean instead of best score. LibriSpeech WER$^-$: sign flipped so that positive is better. Fractions are reported as points (0--100); OCRBench is out of 1,000. VBench: frontier match under review (\S\ref{sec:f-reach}). $n$ counts every cataloged model scored on the metric, in any sub-area, so it exceeds Table~\ref{tab:frontier}'s per-sub-area $n$.}
+\caption{\textbf{At the same size, a newer model scores as if it had several times the parameters on instruction following, embeddings, the text arena and vision-language benchmarks; on speech recognition, classification and code the date adds nothing at matched size.} OLS of score on $\log_{10}$ parameters and release year, one row per model (best score if several). Slopes with 95\% intervals ($\pm1.96$ SE); bold: interval excludes 0. 1 yr $\approx$: one year of release date as a parameter multiple, $10^{\beta_t/\beta_s}$, with a 95\% interval from 1,000 bootstrap resamples of organizations; shown only where both slopes are positive and $\beta_s > 4$\,SE. Active: the same with active instead of total parameters; Mean: each model's mean instead of best score. LibriSpeech WER$^-$: sign flipped so that positive is better. Fractions are reported as points (0--100); OCRBench is out of 1,000. VBench: frontier match under review (\S\ref{sec:f-reach}). $n$ counts every cataloged model scored on the metric, in any sub-area and base checkpoints included, so it exceeds Table~\ref{tab:frontier}'s $n$, which counts only models scored in the sub-area.}
 \label{tab:x-scaling}
 \gentab{tab_x_scaling}
 \end{table}
@@ -152,6 +152,13 @@ We replay the snapshot by release date. At each of \AV{x.retro.months} month end
 \label{fig:x-retro}
 \end{figure}
 
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_retro_grid}
+\caption{\textbf{Month by month, the best model that fits 16\,GB tracks the best open model in most areas; in text the frontier moves away and models that fit follow with a lag.} Running best score among models released by each month end, from December 2024 to the snapshot, as \% of the best open model at the snapshot (Eq.~\ref{eq:norm}); red: best model with a file of $\geq$3.5 bits that fits 16\,GB (score of the original, upper bound); blue dashed: best open model of any size; gray: the gap. Where the lines coincide, the best open model fits. The \AV{x.retro.panels} panels are the metrics where the two differ at some month or the best model that fits changed; the others are flat and listed in Table~\ref{tab:x-retro}. $^\ast$VBench match under review.}
+\label{fig:x-retro-grid}
+\end{figure}
+
 \begin{table}[!htb]
 \centering
 \scriptsize
@@ -159,13 +166,6 @@ We replay the snapshot by release date. At each of \AV{x.retro.months} month end
 \label{tab:x-retro}
 \gentab{tab_x_retro}
 \end{table}
-
-\begin{figure}[!htb]
-\centering
-\genfig[\textwidth]{fig_x_retro_grid}
-\caption{\textbf{Month by month, the best model that fits 16\,GB tracks the best open model in most areas; in text the frontier moves away and models that fit follow with a lag.} Running best score among models released by each month end, from December 2024 to the snapshot, as \% of the best open model at the snapshot (Eq.~\ref{eq:norm}); red: best model with a file of $\geq$3.5 bits that fits 16\,GB (score of the original, upper bound); blue dashed: best open model of any size; gray: the gap. Where the lines coincide, the best open model fits. The \AV{x.retro.panels} panels are the metrics where the two differ at some month or the best model that fits changed; the others are flat and listed in Table~\ref{tab:x-retro}. $^\ast$VBench match under review.}
-\label{fig:x-retro-grid}
-\end{figure}
 
 \FloatBarrier
 \Needspace{14\baselineskip}
@@ -382,7 +382,7 @@ Hub metadata names a parent (\texttt{base\_model}) for many models. Where both a
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{\textbf{Three metrics are saturated: a quarter or more of models score within 5\% of the best.} $n$: models with a score; Within 5\%: models within 5\% of the best (ratio for higher-is-better metrics, inverse for WER); Top-10 families: distinct organizations among the ten best; Best fitting model: the best model with a file that fits 16\,GB. $^\ast$VBench: the text-to-video frontier match is under review (\S\ref{sec:f-reach}).}
+\caption{\textbf{Three metrics are saturated: a quarter or more of models score within 5\% of the best.} $n$: models with a score, base checkpoints included (Table~\ref{tab:frontier} counts only models scored in the sub-area, so its $n$ is smaller); Within 5\%: models within 5\% of the best (ratio for higher-is-better metrics, inverse for WER); Top-10 families: distinct organizations among the ten best; Best fitting model: the best model with a file that fits 16\,GB. $^\ast$VBench: the text-to-video frontier match is under review (\S\ref{sec:f-reach}).}
 \label{tab:x-saturation}
 \gentab{tab_x_saturation}
 \end{table}
@@ -408,7 +408,7 @@ Hub metadata names a parent (\texttt{base\_model}) for many models. Where both a
 
 \textbf{Worked queries.} Table~\ref{tab:x-queries} shows what the atlas returns for six questions a reader might bring, read from the released cells (one per sub-area, hardware tier and model) exactly as the website shows them. Each answer is the highest-scoring file that fits the device, with the license tier and the evidence level of both score and speed, so the reader can see when an answer rests on a \lev{predicted} retention or a \lev{predicted} speed. The first and third answers are quantized files whose scores come from the curated retention prior, not from a run; the website marks them the same way.
 
-\textbf{A local toolkit.} The end use that motivates the atlas is a set of small focused models kept on disk and loaded on demand (Appendix~\ref{app:router}). Table~\ref{tab:x-toolkit} picks, for each v1 sub-area, the best-scoring commercially usable edge model with a file of at least 3.5 bits that fits the 16\,GB host tier, and the file nearest 4.8 bits per weight (Q4\_K\_M where one exists). \AV{x.kit.n} of the \AV{x.kit.nsub} sub-areas have such a model. Together their \AV{x.kit.nfiles} distinct files take \AV{x.kit.disk}\,GB of disk, but each needs at most \AV{x.kit.peak}\,GB of memory and half need \AV{x.kit.mem.median}\,GB or less. The kit fits easily on a laptop's disk but not in its memory at once, so serving it locally means loading models on demand, which makes load time and the choice of which models stay resident the costs to measure. The scores are the originals' (upper bound), the speech-to-speech and audio-understanding picks are the same 9.8B model with PyTorch dynamic int8 (quantized at load, so the download is the 16-bit file and disk exceeds memory; at 22.6\,GB it fits a 16\,GB host only with streamed loading, not yet measured, as for QZhou-Embedding), and one sub-area (\AV{x.kit.missing}) has no commercially usable scored model that fits.
+\textbf{A local toolkit.} The end use that motivates the atlas is a set of small focused models kept on disk and loaded on demand (Appendix~\ref{app:router}). Table~\ref{tab:x-toolkit} picks, for each v1 sub-area, the best-scoring commercially usable edge model with a file of at least 3.5 bits that fits the 16\,GB host tier, and the file nearest 4.8 bits per weight (Q4\_K\_M where one exists). \AV{x.kit.n} of the \AV{x.kit.nsub} sub-areas have such a model. Together their \AV{x.kit.nfiles} distinct files take \AV{x.kit.disk}\,GB of disk, but each needs at most \AV{x.kit.peak}\,GB of memory and half need \AV{x.kit.mem.median}\,GB or less. The kit fits easily on a laptop's disk but not in its memory at once, so serving it locally means loading models on demand, which makes load time and the choice of which models stay resident the costs to measure. The scores are the originals' (upper bound). Files quantized only at load (PyTorch dynamic int8) count only where their 16-bit original fits (Appendix~\ref{app:tiers}), and \AV{x.kit.missing} have no commercially usable scored model that fits.
 
 \begin{table}[!htb]
 \centering
@@ -421,7 +421,7 @@ Hub metadata names a parent (\texttt{base\_model}) for many models. Where both a
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{\textbf{A kit of the best commercially usable model per sub-area takes about \AV{x.kit.disk}\,GB of disk, but no single model needs more than \AV{x.kit.peak}\,GB of memory.} Per v1 sub-area: best-scoring edge model under license tier A or B with a file of $\geq$3.5 bits that fits the 16\,GB host tier; File: the fitting file nearest 4.8 bits per weight; GB: file size; Mem.: predicted minimum memory at inference ($^\dagger$: a 16-bit file of more than \AV{x.kit.stream.gb}\,GB quantized at load, \AV{x.kit.stream.names}; it fits a 16\,GB host only with layer-by-layer (streamed) loading, which we have not measured); Score: frontier-relative score of the original against the best commercially usable model (upper bound). Ties within one point go to the first-party release. INT8: PyTorch dynamic int8 applied at load time; the file on disk is the 16-bit original. Parameters as listed in hub metadata. A model serving two sub-areas is counted once in the total.}
+\caption{\textbf{A kit of the best commercially usable model per sub-area takes about \AV{x.kit.disk}\,GB of disk, but no single model needs more than \AV{x.kit.peak}\,GB of memory.} Per v1 sub-area: best-scoring edge model under license tier A or B with a file of $\geq$3.5 bits that fits the 16\,GB host tier; File: the fitting file nearest 4.8 bits per weight; GB: file size; Mem.: predicted minimum memory at inference; Score: frontier-relative score of the original against the best commercially usable model (upper bound). Ties within one point go to the first-party release. INT8: PyTorch dynamic int8 applied at load time; the file on disk is the 16-bit original. Parameters as listed in hub metadata. A model serving two sub-areas is counted once in the total.}
 \label{tab:x-toolkit}
 \gentab{tab_x_toolkit}
 \end{table}
@@ -461,33 +461,37 @@ We perturb each ranking in one way at a time and compare it with the unperturbed
 \label{fig:x-ranks2}
 \end{figure*}
 
-\begin{center}
-\captionof{table}{Rank stability under item resampling (top: MEASURED harness metrics with item outputs; bottom: PUBLISHED leaderboard metrics, parametric). Top-1: share of draws with the same first model; top-3: mean overlap of the top-three sets.}
+\begin{table}[!htb]
+\centering
+\caption{Rank stability under item resampling (top: MEASURED harness metrics with item outputs; bottom: PUBLISHED leaderboard metrics, parametric). Files: edge models only, base checkpoints included. Top-1: share of draws with the same first model; top-3: mean overlap of the top-three sets.}
 \label{tab:x-ranks-items}
 \small\setlength{\tabcolsep}{3pt}
 \gentab{tab_rob_items}
-\end{center}
+\end{table}
 
-\begin{center}
-\captionof{table}{Rank stability of speed (and of two quality metrics measured on several machines) under repeats and runner hardware. Files: model files ranked; RTFx: real-time factor, seconds of audio transcribed per second of compute.}
+\begin{table}[!htb]
+\centering
+\caption{Rank stability of speed (and of two quality metrics measured on several machines) under repeats and runner hardware. Files: model files ranked; RTFx: real-time factor, seconds of audio transcribed per second of compute.}
 \label{tab:x-ranks-hw}
 \scriptsize\setlength{\tabcolsep}{2pt}
 \gentab{tab_rob_hw}
-\end{center}
+\end{table}
 
-\begin{center}
-\captionof{table}{Composite sub-area rankings of fitting edge models, and the order of gap metrics, under alternative reference models; $\tau_b$ against the best-open reference.}
+\begin{table}[!htb]
+\centering
+\caption{Composite sub-area rankings of fitting edge models, and the order of gap metrics, under alternative reference models; $\tau_b$ against the best-open reference.}
 \label{tab:x-ranks-ref}
 \small\setlength{\tabcolsep}{3pt}
 \gentab{tab_rob_ref}
-\end{center}
+\end{table}
 
-\begin{center}
-\captionof{table}{Agreement between two metrics on the same edge models, 95\% bootstrap interval over models.}
+\begin{table}[!htb]
+\centering
+\caption{Agreement between two metrics on the same edge models, 95\% bootstrap interval over models.}
 \label{tab:x-ranks-metric}
 \small\setlength{\tabcolsep}{3pt}
 \gentab{tab_rob_metric}
-\end{center}
+\end{table}
 
 \FloatBarrier
 \Needspace{14\baselineskip}

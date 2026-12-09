@@ -374,6 +374,11 @@ def edge_data(atlas, subs, nums):
     rows = [(s, best(s["id"], 1e9), best(s["id"], CORE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS),
              best(s["id"], EDGE_MAX_PARAMS, ab=True)) for s in v1]
     frontier_table(atlas, subs, rows, nums)
+    for r in atlas.get("references", []):  # reference model names quoted in the text (e.g. the frozen arena reference)
+        if r.get("frontier", "overall") == "overall" and r.get("model_id"):
+            k = (r["sub_area"] + "." + r["metric"]).replace(".", "").replace("_", "")
+            nums.set(f"ref.{k}.name", r["model_id"].split("/")[-1])
+            nums.set(f"ref.{k}.asof", r.get("as_of") or "")
     for s, b1, b4, b9, _ in rows:
         k = s["id"].replace(".", "")
         nums.set(f"edge.best9b.{k}", b9)
@@ -622,6 +627,11 @@ def frontier_table(atlas, subs, rows, nums):
         if o[6] is not None:
             nums.set(f"frontier.m.{k}.ratio", o[6])
             nums.set(f"frontier.m.{k}.rn", o[7])
+        if o[1]["id"] == "lmarena_text":  # Eq. 1 arena case = twice the expected win rate; report the win rate itself
+            if o[9] is not None:
+                nums.set(f"frontier.m.{k}.win.lo", o[9] / 2)
+            if o[6] is not None:
+                nums.set(f"frontier.m.{k}.win", o[6] / 2)
 
     def esc(x):
         return str(x).replace("_", r"\_")
@@ -859,6 +869,8 @@ def retention_data(atlas, nums):
     if at8:
         r8 = [p["ret"] for p in at8]
         nums.set("retention.8bit.n", len(at8))
+        nums.set("retention.8bit.text.n", sum(1 for p in at8 if p["area"] == "text"))
+        nums.set("retention.8bit.other.n", sum(1 for p in at8 if p["area"] != "text"))
         nums.set("retention.8bit.median", statistics.median(r8), "{:.1f}")
         nums.set("retention.8bit.n95", sum(1 for x in r8 if x >= 95))
         worst = min(at8, key=lambda p: p["ret"])
@@ -1073,6 +1085,8 @@ def speed_data(path, nums):
                 except (ValueError, KeyError):
                     continue
     nums.set("speed.npairs", len(rows))
+    nums.set("speed.nmodels", len({r["record_id"].split("::")[0] for r in rows}))
+    nums.set("speed.nfiles", len({r["record_id"] for r in rows}))
     by_tier = defaultdict(list)
     for r in rows:
         by_tier[r["compute_tier"]].append(abs(r["estimated"] - r["measured"]) / r["measured"] * 100)
