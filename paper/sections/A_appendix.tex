@@ -11,7 +11,7 @@ Item & Status \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{Complete}} \\
 Taxonomy, schema, compute tiers & \AV{subareas.v1} v1 sub-areas, \AV{tiers.count} compute tiers, schema 0.4.0 \\
-Edge catalog & \AV{edge.models} models, \AV{edge.variants} variants, snapshot \AV{atlas.version} \\
+Edge catalog & \AV{edge.models} models, \AV{edge.variants} edge variants (\AV{catalog.variants} including reference models), snapshot \AV{atlas.version} \\
 Frontier-relative scores & \AV{edge.models.scored} edge models scored (\lev{measured}/\lev{published}); per-metric frontier analysis with range-normalized companion (Table~\ref{tab:frontier}) \\
 License tiers & \AV{license.all.n} checkpoints tiered; \AV{license.curated.n} families audited by hand \\
 Measured speed & \AV{edge.models.measured} models; Eq.~\ref{eq:speed} calibrated, MAPE \AV{speed.mape.all}\% per machine; leave-one-hardware-out check \\
@@ -64,6 +64,8 @@ Section & Question it answers \\
 \ref{app:x-robust} Robustness of the headline & Does the 80--84\% depend on thresholds, the reference model, the edge definition, evidence, date or leaderboard rows the catalog misses? \\
 \ref{app:x-time} Edge frontier over time & Does a newer small model score like an older, larger one, and how long until a model that fits catches up? \\
 \ref{app:x-retro} Two years, month by month & How close was the best model that fits to the open frontier at every month end since December 2024, and what improved? \\
+\ref{app:x-ranks} Robustness of rankings & Do model rankings survive item resampling, runner hardware, the reference model and the choice of metric? \\
+\ref{app:x-decision} Does the atlas change the pick? & How much quality does a user gain by picking with the atlas instead of the most downloaded, newest or biggest model that fits? \\
 \ref{app:x-quant} Quantization choices & With fixed memory, more parameters or more bits? Does simulated 4-bit match a real file? Which models fail? Does the family matter? Can retention be predicted without a benchmark? \\
 \ref{app:x-license} Licenses & Do commercially usable models score lower? Do repackages change the license? \\
 \ref{app:x-speed} Speed-constrained choice & What quality is left once the model must also be fast on a 4-core CPU? \\
@@ -192,7 +194,7 @@ Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper
 \FloatBarrier
 \section{Pre-registered analyses}
 \label{app:prereg}
-The analyses below were fixed in the repository before the snapshot was frozen. Analyses added later are listed as post hoc in \S\ref{sec:findings} and are not covered by this section. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \REMAIN{Link the commit hash of the pre-registration once the snapshot is frozen.}
+The analyses below were written into the repository's analysis outline (\texttt{paper/OUTLINE.md}, commit \texttt{9dec488}, 2026-11-30) before the first snapshot was built; the commit history shows the date. Analyses added later are listed as post hoc in \S\ref{sec:findings} and are not covered by this section. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \REMAIN{Link the commit hash of the pre-registration once the snapshot is frozen.}
 
 \section{Frontier on harness-only metrics}
 \label{app:frontier-design}
@@ -223,6 +225,8 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 \needspace{0.45\textheight}
 \section{Sensitivity analyses}
 \label{app:sensitivity}
+\paragraph{Agreement with independent signals.} Scores inherit their benchmarks' validity \citep{singh2025illusion,jung2026best}. Independent signals on the same checkpoints agree on coarse ordering, not fine ranks (Spearman's $\rho$): arena rating and IFEval $\rho=\AV{agree.chat.rho}$ (95\% CI \AV{agree.chat.ci}, $n=\AV{agree.chat.n}$); MMMU (college-level multimodal questions) and MathVista (visual math) \AV{agree.vqa.rho} ($n=\AV{agree.vqa.n}$); our TTS intelligibility and predicted MOS \AV{agree.tts.rho} ($n=\AV{agree.tts.n}$). 
+
 \begin{center}
 \captionof{table}{Sensitivity of normalized scores to method choices (\S\ref{sec:validity}). A row is listed only where the alternative changes at least one score; $\tau$: Kendall's $\tau$ against the default ranking; top-5: overlap of the top five. Generated by \texttt{paper/figures.py}.}
 \label{tab:sensitivity}
@@ -270,7 +274,7 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 
 \paragraph{Speed prediction and measurement rules.} Roofline models predict llama.cpp throughput from file metadata \citep{qiu2026gguf}, and MLPerf sets rules for comparable inference measurement \citep{reddi2020mlperf}. Our PREDICTED speeds follow the roofline idea (Eq.~\ref{eq:speed}), and our measurement protocol (Appendix~\ref{app:speed}) follows MLPerf in fixing the workload, the warm-up and the number of repeats.
 
-\paragraph{Routing.} Routers choose between a strong and a weak model per query to save cost at fixed quality, trained on preference data \citep{ong2024routellm}, on predicted query difficulty \citep{ding2024hybrid}, or as a cascade over API models \citep{chen2023frugalgpt}. Our case study (\S\ref{sec:f-router}, Appendix~\ref{app:router}) instead routes among small task specialists under a memory budget.
+\paragraph{Routing.} Routers choose between a strong and a weak model per query to save cost at fixed quality, trained on preference data \citep{ong2024routellm}, on predicted query difficulty \citep{ding2024hybrid}, or as a cascade over API models \citep{chen2023frugalgpt}. Our case study (Appendix~\ref{app:router}) instead routes among small task specialists under a memory budget.
 
 \FloatBarrier
 \input{sections/B_extended}
@@ -278,6 +282,6 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 \FloatBarrier
 \section{Datasheet, Croissant record and maintenance}
 \label{app:datasheet}
-\paragraph{Maintenance and updates.} \REMAIN{(Confirm when the update workflow is merged.)} Two scheduled GitHub Actions jobs, on GitHub-hosted runners only, keep \atlas current. A \emph{monthly full refresh} re-reads the Hub catalog and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a reviewed pull request whose merge is the versioned monthly snapshot. A \emph{daily update} polls the Hub for new releases: the newest and trending repositories of each listing, plus the newest repositories of the publishers already in the atlas. It admits at most 25 new original models a day that are at most 45 days old, carry a v1 task tag, are not quantizations, adapters or re-uploads, and pass the monthly popularity bar. Only those models are fetched, rebuilt, measured and renormalized, together with their own sub-areas (a new model can become the reference); a check that nothing else changed lets the update merge and redeploy the site automatically, and any other difference waits for review. A new model therefore appears within about a day of crossing the bar, with its model-card (\lev{published}) and own \lev{measured} results; leaderboard scores refresh with the monthly snapshot. We poll rather than react to events, because Hub webhooks watch only named repositories, users or organizations, are capped at 1,000 triggers a day and need a public endpoint outside GitHub Actions \citep{hfwebhooks}. The paper analyses the frozen monthly snapshot only.
+\paragraph{Maintenance and updates.} \REMAIN{(The monthly workflow is merged; confirm the daily update when it merges.)} Two scheduled GitHub Actions jobs, on GitHub-hosted runners only, keep \atlas current. A \emph{monthly full refresh} re-reads the Hub catalog and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a reviewed pull request whose merge is the versioned monthly snapshot. A \emph{daily update} polls the Hub for new releases: the newest and trending repositories of each listing, plus the newest repositories of the publishers already in the atlas. It admits at most 25 new original models a day that are at most 45 days old, carry a v1 task tag, are not quantizations, adapters or re-uploads, and pass the monthly popularity bar. Only those models are fetched, rebuilt, measured and renormalized, together with their own sub-areas (a new model can become the reference); a check that nothing else changed lets the update merge and redeploy the site automatically, and any other difference waits for review. A new model therefore appears within about a day of crossing the bar, with its model-card (\lev{published}) and own \lev{measured} results; leaderboard scores refresh with the monthly snapshot. We poll rather than react to events, because Hub webhooks watch only named repositories, users or organizations, are capped at 1,000 triggers a day and need a public endpoint outside GitHub Actions \citep{hfwebhooks}. The paper analyses the frozen monthly snapshot only.
 
 The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers from \texttt{paper/metadata/datasheet.md}.}

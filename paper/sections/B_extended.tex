@@ -7,6 +7,7 @@
 \label{app:x-robust}
 \begin{insection}
 \item Does the headline move under other metric, reference, edge or date choices? A few points; the edge model's size moves it most (Table~\ref{tab:x-sens}, Figure~\ref{fig:x-sens}).
+\item How old are the references, and what happens against the newest large models? Three of five are about two years old; against the newest published large-model scores the median is \AV{cur.ratio.median}\% (Table~\ref{tab:ref-age}).
 \item Does the catalog miss a stronger model on the leaderboards? \AV{x.recall.above.total} unmatched rows beat a reference; the median stays at \AV{x.recall.adj.median}\% (Table~\ref{tab:x-recall}).
 \end{insection}
 
@@ -40,6 +41,16 @@ For a reader the strongest lever is the device (Figure~\ref{fig:x-sens}). The me
 \label{tab:x-recall}
 \gentab{tab_x_recall}
 \end{table}
+
+\paragraph{How old are the references?} A reference is the best open model on the metric's source at the snapshot, so it is only as fresh as the source. The text arena and GPQA Diamond references are \AV{cur.lmarenatext.age} months old; the IFEval (Open LLM Leaderboard, archived), BigCodeBench and MMMU (one VLMEvalKit run) references are \AV{cur.mmmuval.age}--\AV{cur.ifeval.age} months old (Table~\ref{tab:ref-age}). Newer large open models rarely appear on these sources, but many report IFEval and MMMU in their model cards or technical reports. We collected these for current large open models (\texttt{curated/current\_frontier\_refs.csv}, with source links, accessed 2026-12-09) and used the strongest as the reference wherever it beats the snapshot's. The strongest is Qwen3.5-397B-A17B (February 2026) on both, at 92.6 on IFEval and 85.0 on MMMU; its card does not name the MMMU split. The five-metric median then falls from \AV{frontier.large.robust.ratio.median}\% to \AV{cur.ratio.median}\% (lower bound \AV{frontier.large.robust.lo.median}\% to \AV{cur.lo.median}\%). This is a pessimistic bound. The new references are self-reported and use the developer's own prompt and scoring variant, while the edge scores come from the leaderboards. We found no large model released after the BigCodeBench leaderboard's last update that reports the Complete split. Self-reporting does not drive the headline: none of the \AV{sr.total} scores in the five pools comes from a model card.
+
+\begin{table*}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Three of the five references are about two years old; against the newest published large-model scores, the best fitting model's share falls on IFEval and MMMU.} Snapshot reference: best open model on the metric's source, its release month, age at the snapshot (\AV{atlas.date}) and the best fitting model's ratio (upper bound). Current reference: the strongest large open model's own published score, where it beats the snapshot reference (model card or technical report, self-reported; \texttt{curated/current\_frontier\_refs.csv}), and the ratio against it. --: no newer published score.}
+\label{tab:ref-age}
+\gentab{tab_ref_age}
+\end{table*}
 
 \FloatBarrier
 \Needspace{14\baselineskip}
@@ -377,7 +388,7 @@ Hub metadata names a parent (\texttt{base\_model}) for many models. Where both a
 
 \textbf{Worked queries.} Table~\ref{tab:x-queries} shows what the atlas returns for six questions a reader might bring, read from the released cells (one per sub-area, hardware tier and model) exactly as the website shows them. Each answer is the highest-scoring file that fits the device, with the license tier and the evidence level of both score and speed, so the reader can see when an answer rests on a \lev{predicted} retention or a \lev{predicted} speed. The first and third answers are quantized files whose scores come from the curated retention prior, not from a run; the website marks them the same way.
 
-\textbf{A local toolkit.} The end use that motivates the atlas is a set of small focused models kept on disk and loaded on demand (\S\ref{sec:f-router}). Table~\ref{tab:x-toolkit} picks, for each v1 sub-area, the best-scoring commercially usable edge model with a file of at least 3.5 bits that fits the 16\,GB host tier, and the file nearest 4.8 bits per weight (Q4\_K\_M where one exists). \AV{x.kit.n} of the \AV{x.kit.nsub} sub-areas have such a model. Together their \AV{x.kit.nfiles} distinct files take \AV{x.kit.disk}\,GB of disk, but each needs at most \AV{x.kit.peak}\,GB of memory and half need \AV{x.kit.mem.median}\,GB or less. The kit fits easily on a laptop's disk but not in its memory at once, so serving it locally means loading models on demand, which makes load time and the choice of which models stay resident the costs to measure. The scores are the originals' (upper bound), the speech-to-speech and audio-understanding picks are the same 9.8B model with PyTorch dynamic int8 (quantized at load, so the download is the 16-bit file and disk exceeds memory; at 22.6\,GB it fits a 16\,GB host only with streamed loading, not yet measured, as for QZhou-Embedding), and one sub-area (\AV{x.kit.missing}) has no commercially usable scored model that fits.
+\textbf{A local toolkit.} The end use that motivates the atlas is a set of small focused models kept on disk and loaded on demand (Appendix~\ref{app:router}). Table~\ref{tab:x-toolkit} picks, for each v1 sub-area, the best-scoring commercially usable edge model with a file of at least 3.5 bits that fits the 16\,GB host tier, and the file nearest 4.8 bits per weight (Q4\_K\_M where one exists). \AV{x.kit.n} of the \AV{x.kit.nsub} sub-areas have such a model. Together their \AV{x.kit.nfiles} distinct files take \AV{x.kit.disk}\,GB of disk, but each needs at most \AV{x.kit.peak}\,GB of memory and half need \AV{x.kit.mem.median}\,GB or less. The kit fits easily on a laptop's disk but not in its memory at once, so serving it locally means loading models on demand, which makes load time and the choice of which models stay resident the costs to measure. The scores are the originals' (upper bound), the speech-to-speech and audio-understanding picks are the same 9.8B model with PyTorch dynamic int8 (quantized at load, so the download is the 16-bit file and disk exceeds memory; at 22.6\,GB it fits a 16\,GB host only with streamed loading, not yet measured, as for QZhou-Embedding), and one sub-area (\AV{x.kit.missing}) has no commercially usable scored model that fits.
 
 \begin{table}[!htb]
 \centering
@@ -394,3 +405,103 @@ Hub metadata names a parent (\texttt{base\_model}) for many models. Where both a
 \label{tab:x-toolkit}
 \gentab{tab_x_toolkit}
 \end{table}
+
+\FloatBarrier
+\section{Robustness of rankings}
+\label{app:x-ranks}
+\begin{insection}
+\item Do the atlas's model rankings survive resampling the benchmark items?
+\item How much of a speed ranking is run-to-run noise, and how much is the runner's hardware?
+\item Does the choice of reference model, or of metric, reorder models?
+\end{insection}
+
+We perturb each ranking in one way at a time and compare it with the unperturbed ranking using Kendall's $\tau_b$, the share of draws in which the same model ranks first (top-1), and the mean overlap of the top-three sets (top-3). Intervals are 95\% percentile intervals over 1{,}000 draws, or a bootstrap over models where two fixed rankings are compared. Rankings are over edge models (\S\ref{sec:design}). No new runs were made; all inputs are in the repository.
+
+\paragraph{Benchmark items.} For the \AV{rob.items.nmetrics} harness metrics with per-item outputs we resample items with replacement, paired across models (stratified by dataset for reranking). For six leaderboard metrics we have no item outputs, so we redraw each score from a binomial with the benchmark's item count, or from a normal with the published 95\% interval for LMArena; this assumes independent items and is a lower bound on the noise. Item resampling leaves rankings largely intact: harness $\tau_b$ has a median of \AV{rob.items.tau.median} (range \AV{rob.items.tau.min}--\AV{rob.items.tau.max}) and leaderboard $\tau_b$ \AV{rob.pub.tau.min}--\AV{rob.pub.tau.max} (Figure~\ref{fig:x-ranks}A, Table~\ref{tab:x-ranks-items}). The first place is less secure. On the harness metrics the top model keeps first place in a median of \AV{rob.items.top1.median}\% of resamples (\AV{rob.items.top1.min}--\AV{rob.items.top1.max}\%), while the top-three set is stable (median overlap \AV{rob.items.top3.median}\%). On LibriSpeech, for example, the rank intervals of the leading models overlap, which means several models are statistically tied for the top (Figure~\ref{fig:x-ranks2}A). A ``best'' pick should therefore be read together with its interval. ADE20K item files store per-image IoU, so we resample the mean per-image IoU rather than the dataset-level mIoU; the two rank the \AV{rob.ade.proxy.n} models with $\tau_b=\AV{rob.ade.proxy.tau}$.
+
+\paragraph{Repeated runs.} Drawing one of the three in-job repetitions per file barely changes speed rankings ($\tau_b$ \AV{rob.rep.tau.min}--\AV{rob.rep.tau.max}; median coefficient of variation \AV{rob.rep.cv.median}\%). Files that were measured again in a later job on the same CPU model give $\tau_b$ \AV{rob.skurerun.tau.min}--\AV{rob.skurerun.tau.max} with a median speed difference of \AV{rob.skurerun.diff.median}\%. For quality, only four genuine re-runs exist in the data: two rerankers differ by less than $10^{-4}$ nDCG@10, and two TTS models reproduce the same intelligibility WER.
+
+\paragraph{Runner hardware.} The x64 runner label mixes CPU models, and each speed row was measured on whichever host the job received. For files measured on at least two CPU models, picking one host at random per file (what a single atlas run does) gives $\tau_b$ \AV{rob.host.tau.min}--\AV{rob.host.tau.max} against the median over hosts. The fastest and slowest host differ by a median of \AV{rob.host.spread.median}\% per file (Figure~\ref{fig:x-ranks}B). Across architectures, LLM decode rankings on x64 and arm64 Linux agree at $\tau_b=\AV{rob.arch.llmdecodetg128.arm.tau}$ [\AV{rob.arch.llmdecodetg128.arm.lo}, \AV{rob.arch.llmdecodetg128.arm.hi}] and on x64 and macOS arm64 at \AV{rob.arch.llmdecodetg128.mac.tau}. Quality measured on several machines is much more stable: ASR WER ranks agree at $\tau_b=\AV{rob.arch.asrwer200utt.arm.tau}$ between x64 and arm64 (median difference \AV{rob.arch.asrwer200utt.arm.mad} WER points). Host choice, not run-to-run noise, is the main source of speed-rank change. This supports reporting x64 speed with its between-host spread rather than as a single number.
+
+\paragraph{Reference model.} A normalized score divides by one reference per metric, so within a metric no reference can reverse two models. In \AV{rob.ref.ninv} metric--reference combinations we find \AV{rob.ref.reversals} reversals; only ties appear, where models above a lower reference are capped at 100. Composite sub-area scores combine metrics and could reorder. Under four alternative references (second-best open model, best commercially usable (license tier A or B) model, mean of the top three, best edge model), composite rankings in the \AV{rob.ref.comp.nsub} sub-areas with two metrics keep $\tau_b\ge\AV{rob.ref.comp.tau.min}$ (Figure~\ref{fig:x-ranks}C, Table~\ref{tab:x-ranks-ref}). The low end is segmentation under the commercial reference, whose two metrics cover disjoint models. The order of the \AV{rob.ref.order.second.n} gap metrics by the best fitting edge model's share does not change under any alternative ($\tau_b=\AV{rob.ref.order.second.tau}$), and their median share moves from \AV{rob.ref.order.base.gap}\% to \AV{rob.ref.order.second.gap}\%.
+
+\paragraph{Metric choice.} Two metrics measured on the same edge models agree only moderately: $\tau_b$ \AV{rob.metric.tau.min}--\AV{rob.metric.tau.max} over \AV{rob.metric.npairs} pairs (Figure~\ref{fig:x-ranks}D, Table~\ref{tab:x-ranks-metric}). For example, MathVista and MMMU give $\tau_b=\AV{rob.metric.mathvista.mmmuval.tau}$ over \AV{rob.metric.mathvista.mmmuval.n} VLMs. The first-ranked model differs in five of the six pairs. Of the choices we examined, metric choice changes rankings the most, more than item noise, hardware or reference. This supports showing each primary metric on its own rather than leading with a composite.
+
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_rob}
+\caption{Speed rankings depend mostly on which x64 host ran the job, and quality rankings mostly on which metric is used; item noise and the reference model matter less. Each point is Kendall's $\tau_b$ between a perturbed and the unperturbed ranking of edge models, with a 95\% interval. \textbf{A} benchmark items resampled: harness metrics with item outputs (filled, MEASURED) and leaderboard metrics redrawn from their item counts or published intervals (hollow, PUBLISHED); models in parentheses. \textbf{B} speed under four perturbations: one of three in-job repeats, a later re-run on the same CPU model, a random x64 host, x64 vs.\ arm64 Linux. \textbf{C} composite sub-area scores under four alternative references, and the order of gap metrics by edge share. \textbf{D} agreement between two metrics on the same models (circles: same sub-area; squares: same area). Snapshot \AV{atlas.date}.}
+\label{fig:x-ranks}
+\end{figure*}
+
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_rob_ranks}
+\caption{Leading models are often statistically tied. Rank (dot) and 95\% rank interval over 1{,}000 item resamples for the top 15 edge models on three MEASURED harness metrics: \textbf{A} LibriSpeech test-clean WER, \textbf{B} reranking nDCG@10 (SciFact + NFCorpus), \textbf{C} ADE20K (mean per-image IoU).}
+\label{fig:x-ranks2}
+\end{figure*}
+
+\begin{center}
+\captionof{table}{Rank stability under item resampling (top: MEASURED harness metrics with item outputs; bottom: PUBLISHED leaderboard metrics, parametric). Top-1: share of draws with the same first model; top-3: mean overlap of the top-three sets.}
+\label{tab:x-ranks-items}
+\small\setlength{\tabcolsep}{3pt}
+\gentab{tab_rob_items}
+\end{center}
+
+\begin{center}
+\captionof{table}{Rank stability of speed (and of two quality metrics measured on several machines) under repeats and runner hardware. Files: model files ranked.}
+\label{tab:x-ranks-hw}
+\scriptsize\setlength{\tabcolsep}{2pt}
+\gentab{tab_rob_hw}
+\end{center}
+
+\begin{center}
+\captionof{table}{Composite sub-area rankings of fitting edge models, and the order of gap metrics, under alternative reference models; $\tau_b$ against the best-open reference.}
+\label{tab:x-ranks-ref}
+\small\setlength{\tabcolsep}{3pt}
+\gentab{tab_rob_ref}
+\end{center}
+
+\begin{center}
+\captionof{table}{Agreement between two metrics on the same edge models, 95\% bootstrap interval over models.}
+\label{tab:x-ranks-metric}
+\small\setlength{\tabcolsep}{3pt}
+\gentab{tab_rob_metric}
+\end{center}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: does the atlas change the pick?}
+\label{app:x-decision}
+\begin{insection}
+\item How much quality does a user gain by picking with the atlas instead of a rule that needs no benchmark?
+\item Does the gain hold on every device, for commercial users, and when the scores are noisy?
+\item What does the atlas pick cost in speed, and what happens to a user who ignores hardware or license?
+\end{insection}
+
+\paragraph{Simulated users.} A user is a device tier (the \AV{x.dg.tiers} tiers of at most 16\,GB, from a 4\,GB Raspberry Pi~5 to a 16\,GB laptop), a task (a primary metric of a v1 sub-area) and a license need (any license, or commercially usable: license tier A or B). Their candidates are the edge models with a file of at least 3.5 bits that fits the tier, a license that meets the need, and a \lev{published} or \lev{measured} score on the metric. Every combination with at least two candidates is one user type: \AV{x.dg.users} types over \AV{x.dg.metrics} metrics in \AV{x.dg.subs} sub-areas, with a median of \AV{x.dg.cands.median} candidates. Quality is the per-metric score against the best open model of any size (\S\ref{sec:design}), and a model is credited with its original's score through its fitting file, as in Table~\ref{tab:frontier}. Four rules stand in for a user without the atlas; none looks at a benchmark: the \emph{most downloaded} candidate (Hugging Face downloads over 30 days at harvest), the \emph{newest} (repository creation date), the \emph{biggest that fits} (parameters), and a \emph{random} candidate (its expected quality). The atlas pick is the highest-scoring candidate, which is what the site shows for that cell. We average over user types with equal weight and report 95\% intervals from a bootstrap that resamples metrics, because user types that share a metric share its scores.
+
+\paragraph{Gain.} The atlas pick reaches \AV{x.dg.q.atlas}\% of the best open model (CI \AV{x.dg.q.atlas.lo}--\AV{x.dg.q.atlas.hi}); the most downloaded candidate \AV{x.dg.q.downloads}\%, the newest \AV{x.dg.q.newest}\%, the biggest that fits \AV{x.dg.q.biggest}\% and a random one \AV{x.dg.q.random}\% (Table~\ref{tab:x-decision}, Figure~\ref{fig:x-decision}A). The mean gain over the most downloaded pick is \AV{x.dg.gain.downloads} points (CI \AV{x.dg.gain.downloads.lo}--\AV{x.dg.gain.downloads.hi}); the median is \AV{x.dg.gain.downloads.median}, because the gain is skewed: the naive pick is within 5 points of the atlas pick for \AV{x.dg.good.downloads}\% of users (newest \AV{x.dg.good.newest}\%, biggest \AV{x.dg.good.biggest}\%) and far below it for the rest. A few metrics where the popular model is a poor choice drive the mean: speech recognition (LibriSpeech WER), text-to-speech and voice-clone intelligibility, and chat (LMArena) (per-user rows in \texttt{decision\_gain\_users.json}). The gain is similar on every device tier (most downloaded: \AV{x.dg.tier.sbc4g.downloads} points on a 4\,GB Pi~5, \AV{x.dg.tier.cpu4c16g.downloads} on a 16\,GB laptop; Figure~\ref{fig:x-decision}B) and for commercial users (\AV{x.dg.lic.commercial.downloads} against \AV{x.dg.lic.any.downloads} for any license).
+
+\paragraph{Robustness.} The atlas pick is judged on the same scores it is chosen by, so part of its lead could be noise that favours the winner. When the atlas ranks scores with added Gaussian noise of 2 or 5 points and is judged on the snapshot score, the gain over the most downloaded pick is \AV{x.dg.rob.s2} and \AV{x.dg.rob.s5} points. Restricting to users with at least five candidates raises it to \AV{x.dg.rob.min5} (\AV{x.dg.rob.min5.n} user types); weighting sub-areas equally gives \AV{x.dg.rob.subw}. Where a sub-area has two primary metrics that measure different things, one pick does not serve both. Over the \AV{x.dg.ho.pairs} ordered metric pairs with shared candidates (text-to-speech naturalness and intelligibility, voice-clone similarity and WER, LMArena and IFEval), picking by one metric and scoring on the other reaches \AV{x.dg.ho.atlas}\%, \AV{x.dg.ho.oracle} points below the best candidate on the second metric (\AV{x.dg.ho.users} user types). The site therefore ranks per metric, and the user has to say which one matters.
+
+\paragraph{Speed.} On the 16\,GB CPU tier, where file speed is \lev{measured}, the naive picks are not systematically faster than the atlas pick: the median speed ratio is \AV{x.dg.speed.downloads}$\times$ for the most downloaded, \AV{x.dg.speed.newest}$\times$ for the newest and \AV{x.dg.speed.biggest}$\times$ for the biggest (\AV{x.dg.speed.downloads.n} user types with measured files on both sides; Figure~\ref{fig:x-decision}C). The atlas also lets a user trade quality for speed: the fastest candidate within 5 points of the atlas pick runs a median \AV{x.dg.speed.atlasfast}$\times$ faster and gives up \AV{x.dg.speed.atlasfastq} points on average.
+
+\paragraph{Users who skip the checks.} Three failures do not show in the quality gap because the analysis above already restricts the naive user to scored models that fit and are licensed correctly. Choosing among every fitting edge model in the sub-area, scored or not (\AV{x.dg.pool.users} user types), the most downloaded one has no score on any primary metric for \AV{x.dg.pool.unscoreddownloads}\% of user types, the biggest for \AV{x.dg.pool.unscoredbiggest}\% and the newest for \AV{x.dg.pool.unscorednewest}\%: the newest small models are the least evaluated (Appendix~\ref{app:x-retro}). A user who takes the most downloaded model in the sub-area without checking memory gets one that does not fit their device in \AV{x.dg.pool.nofitdownloads}\% of user types, and a commercial user who does not check the license gets a non-commercial (tier C--E) model in \AV{x.dg.pool.badlicdownloads}\% of them.
+
+\paragraph{Limits.} The users are a uniform grid, not a sample of real users; no published distribution of user tasks and devices exists to weight them. Download counts are a 30-day window at harvest. The quality of a fitting file is its original's (upper bound; \S\ref{sec:f-retention} measures what $\geq$3.5-bit files keep), which favours no picker in particular. A user who could see the best of the three naive rules in hindsight would close most of the gap (\AV{x.dg.gain.bestnaive} points), but which rule is best differs by task, and knowing it requires the scores the atlas provides.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Picking with the atlas beats every benchmark-free rule.} \AV{x.dg.users} simulated user types (device tier $\times$ task metric $\times$ license need). Quality: mean over user types, \% of the best open model on the metric. Gain: atlas pick minus the rule's pick, points. Within 5 pts: share of user types where the rule's pick (for random: a random candidate) is within 5 points of the atlas pick. Brackets: 95\% cluster bootstrap over metrics.}
+\label{tab:x-decision}
+\gentab{tab_x_decision}
+\end{table}
+
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_decision}
+\caption{\textbf{The atlas pick beats popularity, recency and size on every device, at about the same speed.} \textbf{A}~Quality of each rule's pick; gray: user types; marker and bar: mean and 95\% cluster-bootstrap CI. \textbf{B}~Gain of the atlas pick over each naive pick per device tier (mean, 95\% CI); dashed: no gain. \textbf{C}~Speed of the naive pick relative to the atlas pick on the 16\,GB CPU tier (\lev{measured} files on both sides, log scale); last row: fastest candidate within 5 points of the atlas pick. Black bars: medians.}
+\label{fig:x-decision}
+\end{figure*}

@@ -442,6 +442,9 @@ METRIC_SHORT = {"lmarena_text": "LMArena text", "ifeval": "IFEval", "gpqa_diamon
                 "mmau": "MMAU v1.5", "open_asr_wer": "Open ASR WER"}
 
 
+HARNESS_ONLY = set()
+
+
 def frontier_table(atlas, subs, rows, nums):
     """Per sub-area AND per primary metric: who sets the frontier, and how the best edge model compares.
 
@@ -472,7 +475,10 @@ def frontier_table(atlas, subs, rows, nums):
                 if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
                     continue
                 pts.append((v["value"], model_params(r), r["model_id"] in fits, r["model_id"].split("/")[-1],
-                            v["evidence_level"], r["model_id"] in fits_orig))
+                            v["evidence_level"], r["model_id"] in fits_orig,
+                            100.0 if v.get("unit") == "fraction" else 1.0,          # x[6]: scale to percent
+                            (v.get("settings") or "").lower().startswith("self-reported"),   # x[7]
+                            r["model_id"], r.get("release_date") or ""))
             if not pts:
                 continue
             key = (lambda x: x[0]) if hib else (lambda x: -x[0])
@@ -493,7 +499,7 @@ def frontier_table(atlas, subs, rows, nums):
                 # 'large' (shown as 'gap'): the best model does not fit, whatever its size; 'edge-wins': it fits
                 cls = ("large" if ratio < 99.95 else "edge-wins") if nbig and not harness_only else "by-design"
             cls_n[cls] += 1
-            out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls, ratio_lo))
+            out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls, ratio_lo, pts, hib))
     for c in ("large", "edge-wins", "by-design", "no-edge"):
         k = c.replace("-", "")
         sel = [o for o in out if o[8] == c]
@@ -528,9 +534,14 @@ def frontier_table(atlas, subs, rows, nums):
             rbl = [o[9] for o in rb if o[9] is not None]
             if rbl:
                 nums.set("frontier.large.robust.lo.median", statistics.median(rbl))
+            current_frontier(rb, nums)
         cm = [o for o in lg if o[9] is not None]   # metrics where both bounds exist
         if cm:
             nums.set("frontier.large.common.ratio.median", statistics.median(o[6] for o in cm))
+    HARNESS_ONLY.clear()   # sub-areas whose every scored metric has no model above 9B: % of the best edge model
+    HARNESS_ONLY.update(sid for sid in {o[0]["id"] for o in out}
+                        if all(o[8] == "by-design" for o in out if o[0]["id"] == sid))
+    nums.set("frontier.harnessonly.n", len(HARNESS_ONLY))
     eg = [o for o in out if o[8] == "edge-wins"]
     nums.set("frontier.edgewins.lo.n100", sum(1 for o in eg if o[9] is not None and o[9] >= 99.95))
     nums.set("frontier.metrics.n", len(out))
@@ -553,7 +564,7 @@ def frontier_table(atlas, subs, rows, nums):
     order = {"large": 0, "edge-wins": 1, "by-design": 2, "no-edge": 3}
     labs = [short_sub(o[0]["id"]) for o in out]
     body, body_design = [], []
-    for s, m, n, nb, top, be, ratio, rn, cls, rlo in sorted(out, key=lambda o: (order[o[8]], -(o[6] or 0))):
+    for s, m, n, nb, top, be, ratio, rn, cls, rlo, *_ in sorted(out, key=lambda o: (order[o[8]], -(o[6] or 0))):
         l = short_sub(s["id"])
         if len({o[0]["id"] for o in out if short_sub(o[0]["id"]) == l}) > 1:
             l = f"{l.replace('reasoning', 'reas.')} ({AREA_LABEL[s['area']].lower()})"
@@ -796,6 +807,93 @@ def retention_data(atlas, nums):
             key = bucket.replace("<", "lt").replace(">", "gt").replace("-", "to")
             nums.set(f"retention.size.{key}.4bit", statistics.median(sel), "{:.1f}")
     return pts
+
+
+def _months(d0, d1):
+    """Whole months from release d0 (YYYY-MM[-DD]) to snapshot d1."""
+    import datetime as _dt
+    a = _dt.date.fromisoformat((d0 + "-01")[:10] if len(d0) == 7 else d0[:10])
+    b = _dt.date.fromisoformat(d1[:10])
+    return (b.year - a.year) * 12 + b.month - a.month
+
+
+def current_frontier(rb, nums):
+    """Reviewer ask (stale frontier): on the robust metrics, (1) the age of each reference at the snapshot,
+    (2) the headline recomputed against the strongest current large open model's own published score where one
+    exists (curated/current_frontier_refs.csv: model cards and technical reports, self-reported, so a pessimistic
+    bound for the edge side), and (3) the headline without any self-reported score. Writes tab_ref_age.tex."""
+    import csv as _csv
+    snap = nums.vals.get("atlas.date", "2026-12-08")
+    cur = defaultdict(list)
+    f = ROOT / "curated/current_frontier_refs.csv"
+    if f.exists():
+        for r in _csv.DictReader(open(f)):
+            cur[r["metric"]].append(r)
+    rows, r_cur, r_cur_lo, r_nosr, r_nosr_lo, ages, n_sr, n_all = [], [], [], [], [], [], 0, 0
+    for o in rb:
+        s, m, pts, hib = o[0], o[1], o[10], o[11]
+        kind = m.get("kind")
+        pct = lambda x: x[0] * x[6]
+        key = (lambda x: pct(x)) if hib else (lambda x: -pct(x))
+        top = max(pts, key=lambda x: (key(x), -(x[1] or 1e15)))
+        edge = [x for x in pts if x[1] and x[1] <= EDGE_MAX_PARAMS and x[2]]
+        edge_lo = [x for x in edge if x[5]]
+        be, bl = max(edge, key=key), (max(edge_lo, key=key) if edge_lo else None)
+        age = _months(top[9], snap) if top[9] else None
+        ages.append(age)
+        n_sr += sum(1 for x in pts if x[7])
+        n_all += len(pts)
+        # (2) current reference: the stronger of the snapshot's and the newest self-reported large model
+        best_c = max(cur.get(m["id"], []), key=lambda r: float(r["value"]) * (1 if hib else -1), default=None)
+        ref = pct(top)
+        cref, cname, cdate = ref, None, None
+        if best_c is not None and (float(best_c["value"]) > ref if hib else float(best_c["value"]) < ref):
+            cref, cname, cdate = float(best_c["value"]), best_c["model_id"].split("/")[-1], best_c["released"]
+        rc = per_metric_score(pct(be), cref, kind, hib)
+        r_cur.append(rc)
+        if bl:
+            r_cur_lo.append(per_metric_score(pct(bl), cref, kind, hib))
+        # (3) without self-reported scores
+        ns = [x for x in pts if not x[7]]
+        tn = max(ns, key=lambda x: (key(x), -(x[1] or 1e15)))
+        en = [x for x in ns if x[1] and x[1] <= EDGE_MAX_PARAMS and x[2]]
+        if en:
+            r_nosr.append(per_metric_score(pct(max(en, key=key)), pct(tn), kind, hib))
+        enl = [x for x in en if x[5]]
+        if enl:
+            r_nosr_lo.append(per_metric_score(pct(max(enl, key=key)), pct(tn), kind, hib))
+        k = m["id"].replace("_", "")
+        nums.set(f"cur.{k}.age", age)
+        nums.set(f"cur.{k}.ratio", rc)
+        rows.append(f"{m.get('name', m['id']).split(' (')[0].replace('_', ' ')} & \\texttt{{{top[3].replace('_', chr(92) + '_')}}} & {top[9][:7]} & "
+                    f"{age if age is not None else '--'} & {o[6]:.0f} & "
+                    + (f"\\texttt{{{cname.replace('_', chr(92) + '_')}}} & {cdate} & {rc:.0f}" if cname else "-- & -- & --") + " \\\\")
+    ok = [a for a in ages if a is not None]
+    if ok:
+        nums.set("cur.age.min", min(ok))
+        nums.set("cur.age.max", max(ok))
+        nums.set("cur.age.n12", sum(1 for a in ok if a > 12))
+    nums.set("cur.n", len(rb))
+    nums.set("cur.refreshed", sum(1 for r in rows if not r.endswith("-- & -- & -- \\\\")))
+    nums.set("cur.ratio.median", statistics.median(r_cur))
+    if r_cur_lo:
+        nums.set("cur.lo.median", statistics.median(r_cur_lo))
+    nums.set("sr.n", n_sr)
+    nums.set("sr.total", n_all, "{:,}")
+    nums.set("sr.pct", 100 * n_sr / max(n_all, 1), "{:.1f}")
+    nums.set("sr.headline.n", sum(1 for o in rb if any(x[7] for x in o[10]
+                                                      if x[0] == o[4][0] or (o[5] and x[0] == o[5][0]))))
+    if r_nosr:
+        nums.set("sr.drop.ratio.median", statistics.median(r_nosr))
+    if r_nosr_lo:
+        nums.set("sr.drop.lo.median", statistics.median(r_nosr_lo))
+    (OUT_DIR_HOLDER[0] / "tab_ref_age.tex").write_text("\n".join([
+        "% Generated by paper/figures.py. Do not edit.",
+        r"\begin{tabular}{@{}llrrrlrr@{}}", r"\toprule",
+        r" & \multicolumn{4}{c}{Snapshot reference} & \multicolumn{3}{c}{Current reference (self-reported)} \\",
+        r"\cmidrule(lr){2-5}\cmidrule(l){6-8}",
+        r"Metric & Model & Released & Age (mo.) & Ratio & Model & Released & Ratio \\", r"\midrule",
+        *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
 def gap_data(atlas, subs, nums):
@@ -1209,6 +1307,7 @@ def draw_edge(ax, st, rows):
     dup = {l for l in labs if labs.count(l) > 1}
     labs = [f"{l} ({st.AREA_LABEL[r[0]['area']].lower()})" if l in dup else l for l, r in zip(labs, rows)]
     labs = [l + "*" if r[0]["id"] in UNDER_REVIEW else l for l, r in zip(labs, rows)]
+    labs = [l + "\u00b0" if r[0]["id"] in HARNESS_ONLY else l for l, r in zip(labs, rows)]
     ax.set_yticks(range(len(rows)), labs)
     # area brackets: colour strip at the left edge so area identity is not text-colour alone
     for i, r in enumerate(rows):
@@ -1629,100 +1728,129 @@ def _nv(nums, key, default="?"):
     return re.sub(r"\\PH\{(.*)\}", r"\1", v).replace("\\%", "%").replace("\\_", "_")
 
 
-def draw_schematic(ax, st, subs, nums):
-    """Figure 1A: how the atlas is built, left to right. Vector boxes and arrows only; every count comes from nums.
-    The task box doubles as the area legend for panels B and D. Coordinates: x 0-100, y 0-32."""
-    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+def _icon_cards(ax, cx, cy, s, st):
+    from matplotlib.patches import FancyBboxPatch
+    for k, c in enumerate([st.GRAY_LIGHT, st.GRAY, st.GRAY_DARK]):
+        d = (1 - k) * 0.12 * s
+        ax.add_patch(FancyBboxPatch((cx - 0.38 * s + d, cy - 0.30 * s - d), 0.62 * s, 0.62 * s,
+                                    boxstyle=f"round,pad=0,rounding_size={0.08 * s}", fc="white", ec=c, lw=1.3))
+    for k in range(3):
+        ax.plot([cx - 0.30 * s - 0.12 * s, cx + 0.05 * s - 0.12 * s], [cy + (0.18 - 0.14 * k) * s - 0.12 * s] * 2,
+                color=st.GRAY_DARK, lw=1.0, solid_capstyle="round")
+
+
+def _icon_tree(ax, cx, cy, s, st, color):
+    from matplotlib.patches import Circle
+    root, leaves = (cx - 0.30 * s, cy), [(cx + 0.30 * s, cy + 0.26 * s), (cx + 0.30 * s, cy - 0.26 * s)]
+    for lx, ly in leaves:
+        ax.plot([root[0], lx], [root[1], ly], color=st.GRAY, lw=1.0, zorder=1)
+    ax.add_patch(Circle(root, 0.16 * s, color=color, zorder=2))
+    for lx, ly in leaves:
+        ax.add_patch(Circle((lx, ly), 0.10 * s, fc="white", ec=color, lw=1.3, zorder=2))
+
+
+def _icon_chip(ax, cx, cy, s, st):
+    from matplotlib.patches import FancyBboxPatch
+    h = 0.30 * s
+    for k in range(4):
+        o = (-0.21 + 0.14 * k) * s
+        for (x0, y0, x1, y1) in [(cx + o, cy + h, cx + o, cy + h + 0.12 * s), (cx + o, cy - h, cx + o, cy - h - 0.12 * s),
+                                 (cx + h, cy + o, cx + h + 0.12 * s, cy + o), (cx - h, cy + o, cx - h - 0.12 * s, cy + o)]:
+            ax.plot([x0, x1], [y0, y1], color=st.GRAY_DARK, lw=1.0, solid_capstyle="round")
+    ax.add_patch(FancyBboxPatch((cx - h, cy - h), 2 * h, 2 * h, boxstyle=f"round,pad=0,rounding_size={0.05 * s}",
+                                fc=st.RED, ec="none"))
+
+
+def _icon_doc(ax, cx, cy, s, st):
+    from matplotlib.patches import Polygon
+    w, h, f = 0.50 * s, 0.66 * s, 0.16 * s
+    x0, y0 = cx - w / 2, cy - h / 2
+    ax.add_patch(Polygon([(x0, y0), (x0 + w, y0), (x0 + w, y0 + h - f), (x0 + w - f, y0 + h), (x0, y0 + h)],
+                         closed=True, fc="white", ec=st.GRAY_DARK, lw=1.3))
+    for k in range(3):
+        ax.plot([x0 + 0.09 * s, x0 + w - 0.09 * s], [y0 + (0.42 - 0.13 * k) * s] * 2, color=st.GRAY, lw=1.0)
+    ax.add_patch(Polygon([(x0 + w - 0.02 * s, y0 + 0.02 * s), (x0 + w + 0.12 * s, y0 - 0.10 * s),
+                          (x0 + w + 0.12 * s, y0 + 0.14 * s)], closed=True, fc=st.BLUE, ec="none"))
+
+
+def _icon_watch(ax, cx, cy, s, st):
+    from matplotlib.patches import Circle
+    import math as _m
+    r = 0.30 * s
+    ax.add_patch(Circle((cx, cy - 0.04 * s), r, fc="white", ec=st.GRAY_DARK, lw=1.3))
+    ax.plot([cx, cx], [cy - 0.04 * s + r, cy - 0.04 * s + r + 0.10 * s], color=st.GRAY_DARK, lw=1.6, solid_capstyle="round")
+    a = _m.radians(50)
+    ax.plot([cx, cx + 0.8 * r * _m.cos(a)], [cy - 0.04 * s, cy - 0.04 * s + 0.8 * r * _m.sin(a)], color=st.RED, lw=1.6,
+            solid_capstyle="round")
+
+
+def _icon_bar(ax, cx, cy, s, st):
+    from matplotlib.patches import Rectangle
+    w = 0.80 * s
+    for k, (frac, c) in enumerate([(0.84, st.RED), (1.0, st.BLUE)]):
+        y = cy + (0.06 - 0.24 * k) * s
+        ax.add_patch(Rectangle((cx - w / 2, y), w * frac, 0.14 * s, fc=c, ec="none"))
+    ax.plot([cx + w / 2] * 2, [cy - 0.30 * s, cy + 0.30 * s], color=st.GREY, lw=0.9, ls=(0, (2, 1.5)))
+
+
+def _icon_screen(ax, cx, cy, s, st):
+    from matplotlib.patches import FancyBboxPatch
+    w, h = 0.70 * s, 0.46 * s
+    ax.add_patch(FancyBboxPatch((cx - w / 2, cy - h / 2 + 0.08 * s), w, h, boxstyle=f"round,pad=0,rounding_size={0.04 * s}",
+                                fc="white", ec=st.GRAY_DARK, lw=1.3))
+    ax.plot([cx, cx], [cy - h / 2 + 0.08 * s, cy - h / 2 - 0.04 * s], color=st.GRAY_DARK, lw=1.3)
+    ax.plot([cx - 0.16 * s, cx + 0.16 * s], [cy - h / 2 - 0.04 * s] * 2, color=st.GRAY_DARK, lw=1.3, solid_capstyle="round")
+    for k, hh in enumerate([0.10, 0.22, 0.16]):
+        ax.add_patch(FancyBboxPatch((cx - 0.20 * s + 0.15 * s * k, cy - 0.10 * s), 0.09 * s, hh * s,
+                                    boxstyle="square,pad=0", fc=st.RED if k == 1 else st.RED_LIGHT, ec="none"))
+
+
+def draw_schematic(ax, st, subs, nums, W, H):
+    """Figure 1A: the atlas in seven steps, one glyph, one number or short label and one short line each
+    (owner, 2026-12-09: icons, light, few words; details go in the caption). Vector glyphs only. Coordinates are
+    inches at print size; one type scale (11 pt bold for the number, 9 pt for the line). Every label is checked to
+    stay inside its column; an overflow stops the build."""
     ax.set_axis_off()
-    ax.set_xlim(0, 100)
-    ax.set_ylim(0, 32)
-    small, body, head = st.TICK - 2, st.TICK - 1, st.TICK
+    ax.set_xlim(0, W)
+    ax.set_ylim(0, H)
+    ax.set_aspect("equal")
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
-    gap = 2.6
-    widths = [14.0, 31.0, 21.0, 11.0, 11.8]
-    cols, x = [], 0.2
-    for w in widths:
-        cols.append((x, w))
-        x += w + gap
-    titles = ["Catalog", "Tasks", "Evidence", "Score", "Release"]
-    y0, h = 0.3, 26.6
-    for k, ((x, w), t) in enumerate(zip(cols, titles), 1):
-        ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0,rounding_size=1.0", fc="white",
-                                    ec=st.GRAY_LIGHT, lw=0.9))
-        ax.text(x + 0.2, y0 + h + 1.0, f"{k}  {t}", ha="left", va="bottom", fontsize=head, fontweight="bold",
-                color=st.INK)
-    for (xa, wa), (xb, _) in zip(cols[:-1], cols[1:]):
-        ax.add_patch(FancyArrowPatch((xa + wa + 0.2, y0 + h / 2), (xb - 0.2, y0 + h / 2), arrowstyle="-|>",
-                                     mutation_scale=8, color=st.RED, lw=1.2, shrinkA=0, shrinkB=0))
-    top = y0 + h - 1.6
-
-    def t(x, y, s, size=None, **kw):
-        ax.text(x, y, s, ha=kw.pop("ha", "left"), va="top", fontsize=size or body, color=kw.pop("color", st.INK), **kw)
-
-    # 1 catalog
-    x = cols[0][0] + 1.0
-    t(x, top, "Hugging Face Hub", small, color=st.GREY)
-    t(x, top - 2.4, _nv(nums, "models.total"), st.LABEL + 1, fontweight="bold", color=st.GRAY_DARK)
-    t(x, top - 6.0, "open-weight models", small)
-    t(x, top - 9.2, _nv(nums, "edge.models"), st.LABEL + 1, fontweight="bold", color=st.RED)
-    t(x, top - 12.8, "edge models: a file", small)
-    t(x, top - 15.0, "fits 4 cores, 16 GB", small)
-    t(x, top - 18.2, _nv(nums, "models.reference"), st.LABEL - 1, fontweight="bold", color=st.BLUE)
-    t(x, top - 21.4, "larger references", small)
-    # 2 tasks: two columns of areas with example sub-areas; doubles as the area legend
-    x = cols[1][0] + 1.0
-    t(x, top, f"{_nv(nums, 'areas.v1')} areas, {_nv(nums, 'subareas.v1')} sub-areas, for example:", small, color=st.GREY)
-    areas = [a for a in st.AREA_ORDER if any(s["area"] == a for s in v1)]
-    half = (len(areas) + 1) // 2
-    for k, a in enumerate(areas):
-        cx = x + (0 if k < half else cols[1][1] / 2)
-        cy = top - 3.4 - (k % half) * 5.6
-        names = [short_sub(s["id"]) for s in v1 if s["area"] == a]
-        ax.add_patch(Rectangle((cx, cy - 1.9), 1.3, 1.6, color=st.AREA_COLOR[a], lw=0))
-        t(cx + 2.0, cy, st.AREA_LABEL[a], body, fontweight="bold")
-        shown = []
-        for n in names:   # as many examples as fit in about 20 characters
-            if len(", ".join(shown + [n])) > 20:
-                break
-            shown.append(n)
-        shown = shown or names[:1]
-        t(cx + 2.0, cy - 2.4, ", ".join(shown) + (", ..." if len(shown) < len(names) else ""), small, color=st.GRAY_DARK)
-    # 3 evidence: every value carries its level; PREDICTED values are shown but never analysed
-    x = cols[2][0] + 1.0
-    rows3 = [("License tier", ["A (permissive) to E,", "clause quoted"]),
-             ("Published", ["leaderboards, papers"]),
-             ("Measured", [f"speed {_nv(nums, 'edge.models.measured')}, quality {_nv(nums, 'measured.quality.nmodels')} models",
-                           f"16/8/4-bit retention {_nv(nums, 'retention.nmodels')} models"]),
-             ("Predicted", ["labeled, never analyzed"])]
-    y = top
-    for head3, subl in rows3:
-        t(x, y, head3, body, fontweight="bold")
-        y -= 2.4
-        for a1 in subl:
-            t(x, y, a1, small, color=st.GRAY_DARK)
-            y -= 2.15
-        y -= 0.55
-    # 4 score: a ratio bar
-    x = cols[3][0] + 1.0
-    w = cols[3][1] - 2.0
-    t(x, top, "per metric", small, color=st.GREY)
-    t(x, top - 2.4, "% of best", body, fontweight="bold")
-    t(x, top - 4.9, "open model", body, fontweight="bold")
-    by = top - 11.2
-    ax.add_patch(Rectangle((x, by), w, 1.6, fc=st.GRAY_BG, ec="none"))
-    ax.add_patch(Rectangle((x, by), w * 0.84, 1.6, fc=st.RED, ec="none"))
-    ax.plot([x + w, x + w], [by - 0.4, by + 2.0], color=st.BLUE, lw=1.2)
-    t(x, by - 0.8, "edge", small, color=st.RED)
-    t(x + w, by - 0.8, "best", small, color=st.BLUE, ha="right")
-    t(x, by - 5.0, f"per tier: {_nv(nums, 'tiers.edge.n')}", small, color=st.GRAY_DARK)
-    t(x, by - 7.2, "edge devices", small, color=st.GRAY_DARK)
-    # 5 release
-    x = cols[4][0] + 1.0
-    y = top
-    for a1, a2 in [("Snapshot", "monthly refresh"), ("Website", "device finder"), ("Local kit", "scripts for picks")]:
-        t(x, y, a1, body, fontweight="bold")
-        t(x, y - 2.5, a2, small, color=st.GRAY_DARK)
-        y -= 7.4
+    text_area = [s for s in v1 if s["area"] == "text"]
+    ex = [short_sub(s["id"]) for s in text_area if s["id"] in ("text.chat", "text.coding")] or [short_sub(s["id"]) for s in text_area[:2]]
+    steps = [
+        (_icon_cards, (), _nv(nums, "models.total"), "open models"),
+        (_icon_tree, (st.AREA_COLOR["text"],), f"{_nv(nums, 'subareas.v1')} tasks", ", ".join(ex)),
+        (_icon_chip, (), _nv(nums, "edge.models"), "fit 16 GB"),
+        (_icon_doc, (), "A to E", "license tier"),
+        (_icon_watch, (), _nv(nums, "edge.models.measured"), "timed on CPU"),
+        (_icon_bar, (), "% of best", "open model"),
+        (_icon_screen, (), "monthly", "site and kit"),
+    ]
+    n = len(steps)
+    colw = W / n
+    s = min(0.62, H * 0.52)
+    icon_y = H - s * 0.52
+    r = ax.figure.canvas.get_renderer()
+    labels = []
+    for k, (icon, extra, big, small) in enumerate(steps):
+        cx = colw * (k + 0.5)
+        icon(ax, cx, icon_y, s, st, *extra)
+        labels.append((ax.text(cx, icon_y - s * 0.62, big, ha="center", va="top", fontsize=st.LABEL, fontweight="bold",
+                               color=st.INK), k))
+        labels.append((ax.text(cx, icon_y - s * 0.62 - st.LABEL / 72 * 1.3, small, ha="center", va="top",
+                               fontsize=st.TICK, color=st.GRAY_DARK), k))
+        if k < n - 1:
+            ax.annotate("", xy=(colw * (k + 1) + 0.06, icon_y), xytext=(colw * (k + 1) - 0.06, icon_y),
+                        arrowprops=dict(arrowstyle="-|>", color=st.RED, lw=1.1, mutation_scale=7, shrinkA=0, shrinkB=0))
+    ax.figure.canvas.draw()
+    bad = []
+    for t, k in labels:
+        bb = t.get_window_extent(r)
+        x0, x1 = ax.transData.transform((colw * k + 0.02, 0))[0], ax.transData.transform((colw * (k + 1) - 0.02, 0))[0]
+        if bb.x0 < x0 or bb.x1 > x1 or bb.y0 < ax.transData.transform((0, 0))[1]:
+            bad.append(t.get_text())
+    if bad:
+        raise SystemExit(f"Figure 1A: label wider than its column: {bad}")
 
 
 def area_legend(fig, st, areas):
@@ -1781,13 +1909,14 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
 
     # Figure 1 (2 large + 3 small): coverage, how close the edge gets, per tier, under which licenses
     # Figure 1: how the atlas is built (schematic, A) and what it finds (B-D)
-    fig = plt.figure(figsize=(st.FULL, 5.35), layout="constrained")
-    top_f, bot_f = fig.subfigures(2, 1, height_ratios=[1.6, 3.75])
+    fig = plt.figure(figsize=(st.FULL, 5.2), layout="constrained")
+    top_f, bot_f = fig.subfigures(2, 1, height_ratios=[1.2, 4.0])
     axA = top_f.add_axes([0.035, 0.0, 0.965, 1.0])   # not managed by constrained layout: the boxes use the full width
-    draw_schematic(axA, st, subs, nums)
+    wA, hA = top_f.bbox.width / fig.dpi * 0.965, top_f.bbox.height / fig.dpi
+    draw_schematic(axA, st, subs, nums, wA, hA)
     axA.text(0.0, 0.985, "A", transform=top_f.transSubfigure, ha="left", va="top", fontsize=st.PANEL,
              fontweight="bold", color=st.INK)
-    ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.35, 0.8]})
+    ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.25, 0.9]})
     draw_edge(ax["B"], st, rows)
     counted = [r for r in rows if r[0]["id"] not in UNDER_REVIEW]   # rows under review are drawn faint, not counted
     near = [r for r in counted if any(v is not None and v >= 95 for v in r[1:4])]
@@ -1797,6 +1926,10 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     nums.set("fig1.text.near", sum(1 for r in near if r[0]["area"] == "text"))
     draw_tier_choice(ax["C"], st, tier_choice_data(atlas, tier_ids, nums))
     draw_gap_by_area(ax["D"], st, gaps, area_of)
+    import matplotlib.patches as mp
+    bot_f.legend(handles=[mp.Patch(color=st.AREA_COLOR[a], label=st.AREA_LABEL[a]) for a in areas],
+                 loc="outside upper center", ncol=len(areas), handlelength=0.9, handletextpad=0.35, columnspacing=0.9,
+                 frameon=False)
     st.panel_labels([ax[k] for k in "BCD"], start=1)
     save(fig, "fig_main_edge", site=True)
 
@@ -1847,6 +1980,10 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     # Appendix: extended analyses of the same snapshot (paper/analyses.py)
     import analyses
     analyses.run(atlas, subs, nums, out, plt, st, save, ROOT)
+    import decision_gain
+    decision_gain.run(atlas, subs, nums, out, plt, st, save, ROOT)
+    import robustness
+    robustness.run(atlas, subs, nums, out, plt, st, save, ROOT)
     return st.FONT_USED
 
 
