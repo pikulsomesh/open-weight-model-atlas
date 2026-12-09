@@ -1,0 +1,56 @@
+"""Offline rebuild check (paper, reproducibility): rebuild atlas.json from an archived raw/ ingest artifact with the
+network disabled, and compare it with the committed snapshot. Prints a SHA-256 manifest of every raw input first.
+
+Usage: python tools/offline_rebuild.py --raw raw --committed committed_atlas.json --out manifest.tsv
+Exit code 0 when the rebuilt atlas equals the committed one (ignoring generated_at timestamps)."""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+def strip_time(x):
+    if isinstance(x, dict):
+        return {k: strip_time(v) for k, v in x.items() if k not in ("generated_at",)}
+    if isinstance(x, list):
+        return [strip_time(v) for v in x]
+    return x
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--raw", default="raw")
+    ap.add_argument("--committed", required=True)
+    ap.add_argument("--out", default="raw_manifest.tsv")
+    a = ap.parse_args()
+    raw = Path(a.raw)
+    rows = []
+    for p in sorted(raw.rglob("*")):
+        if p.is_file():
+            rows.append((str(p.relative_to(raw)), p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest()))
+    Path(a.out).write_text("path\tbytes\tsha256\n" + "".join(f"{r[0]}\t{r[1]}\t{r[2]}\n" for r in rows))
+    print("RAW_MANIFEST_BEGIN")
+    print(Path(a.out).read_text(), end="")
+    print("RAW_MANIFEST_END")
+    env = dict(os.environ, HTTP_PROXY="http://127.0.0.1:9", HTTPS_PROXY="http://127.0.0.1:9",
+               http_proxy="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9", NO_PROXY="", no_proxy="",
+               HF_HUB_OFFLINE="1")   # any network call fails, so the build must run from raw/ alone
+    for step in ("match_models", "classify", "estimate_speed", "normalize", "build"):
+        print(f"== pipeline.{step} (offline)", flush=True)
+        subprocess.run([sys.executable, "-m", f"pipeline.{step}"], check=True, env=env)
+    new = strip_time(json.loads(Path("site/data/atlas.json").read_text()))
+    old = strip_time(json.loads(Path(a.committed).read_text()))
+    same = new == old
+    nr, orr = len(new.get("records", [])), len(old.get("records", []))
+    diff_ids = 0
+    if not same and nr == orr:
+        diff_ids = sum(1 for x, y in zip(new["records"], old["records"]) if x != y)
+    print(f"OFFLINE_REBUILD records_new={nr} records_committed={orr} identical={same} differing_records={diff_ids}")
+    return 0 if same else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

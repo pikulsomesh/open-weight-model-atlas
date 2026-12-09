@@ -1,0 +1,46 @@
+name: offline-rebuild
+# Paper reproducibility check: download the raw/ ingest artifact of a data build, print its SHA-256 manifest,
+# rebuild atlas.json with the network disabled and compare with the committed snapshot. Read-only; logs + artifact.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/offline-rebuild.yml", "tools/offline_rebuild.py"]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  BUILD_RUN: "48223953345"      # data build that produced the paper snapshot
+  BUILD_SHA: "e0c2b3c11ff9ed29cb0658f9efa6c79b6847e5ea"   # code it ran
+  ATLAS_COMMIT: "4b52f36"       # commit holding its atlas.json
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: |
+          cp tools/offline_rebuild.py /tmp/offline_rebuild.py
+          git show "$ATLAS_COMMIT:site/data/atlas.json" > /tmp/committed_atlas.json
+          git checkout -q "$BUILD_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-${{ env.BUILD_RUN }}
+          path: raw
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install -q -e ".[dev]"
+      - run: python /tmp/offline_rebuild.py --raw raw --committed /tmp/committed_atlas.json --out raw_manifest.tsv
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: raw-archive-${{ env.BUILD_RUN }}
+          path: |
+            raw/
+            raw_manifest.tsv
+          retention-days: 90
