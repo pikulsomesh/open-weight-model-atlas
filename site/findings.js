@@ -1,5 +1,5 @@
 // Findings page. Section "How fast does the edge catch up?" reads data/catchup.json
-// (tools/build_catchup.py, which runs paper/analyses.py on the atlas). No numbers are written here.
+// (tools/build_findings.py, which runs paper/analyses.py on the atlas). No numbers are written here.
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
