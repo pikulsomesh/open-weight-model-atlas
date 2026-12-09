@@ -28,7 +28,7 @@ admits ids as given (manual runs). Admitted models are capped (watch.max_admit; 
 allowlist, then by likes).
 
 Outputs: <out>/watch.json (admitted, near-misses, listing counts) and <out>/admitted.txt.
-Evidence: Hub metadata only (PUBLISHED); nothing is scored here.
+Evidence: Hub metadata only (PUBLISHED); nothing is scored here. Tests: tests/test_live_update.py.
 """
 from __future__ import annotations
 
