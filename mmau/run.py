@@ -100,15 +100,22 @@ def audio_dir(work: Path) -> Path:
         import pandas as pd
 
         df = pd.read_parquet(pq)
-        acol = next((c for c in df.columns if "audio" in c.lower() and c != "audio_id"), None)
-        icol = next((c for c in ("id", "audio_id") if c in df.columns), None)
-        if acol is None or icol is None:
+        print("parquet", pq.name, list(df.columns), {c: type(df[c].iloc[0]).__name__ for c in df.columns}, flush=True)
+        acol = next((c for c in df.columns if c.lower() in ("audio", "audio_file", "wav", "audio_data")), None) or \
+            next((c for c in df.columns if "audio" in c.lower() and isinstance(df[c].iloc[0], (dict, bytes))), None)
+        idcols = [c for c in ("id", "audio_id", "question_id", "uid") if c in df.columns]
+        if acol is None:
             continue
         for _, r in df.iterrows():
             a = r[acol]
             data = a.get("bytes") if isinstance(a, dict) else a
-            if data is not None:
-                (out / f"{Path(str(r[icol])).stem}.wav").write_bytes(data)
+            names = [Path(str(a.get("path"))).stem] if isinstance(a, dict) and a.get("path") else []
+            names += [Path(str(r[c])).stem for c in idcols]
+            if data is None:
+                continue
+            for nm in dict.fromkeys(names):
+                if nm and nm != "None":
+                    (out / f"{nm}.wav").write_bytes(data)
     found = {p.stem: p for p in out.rglob("*.wav")}
     print(f"audio files: {len(found)}", flush=True)
     return out
