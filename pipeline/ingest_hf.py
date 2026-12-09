@@ -87,6 +87,10 @@ def is_quantized_repo(m: dict) -> str | None:
     return None
 
 
+KV_FETCH_TAGS = ("text-generation", "image-text-to-text", "any-to-any", "summarization", "text2text-generation",
+                 "video-text-to-text", "audio-text-to-text")
+
+
 def infer_pipeline_tag(tags: list[str], cfgj: dict | None) -> str | None:
     """Pipeline tag for a repo that has none on the Hub (mistralai/Mistral-7B-v0.3, zai-org/chatglm3-6b,
     google/flan-t5-*): from its task tags, else from config.json architectures. Text-only guesses;
@@ -98,6 +102,8 @@ def infer_pipeline_tag(tags: list[str], cfgj: dict | None) -> str | None:
     archs = [str(a) for a in ((cfgj or {}).get("architectures") or [])]
     if any(a.endswith(("VLForConditionalGeneration", "ForVision2Seq", "ForImageTextToText")) for a in archs):
         return "image-text-to-text"
+    if any("Audio" in a and a.endswith(("ForConditionalGeneration", "ForCausalLM")) for a in archs):
+        return "audio-text-to-text"
     if any(a.endswith("ForCausalLM") or a.startswith(("ChatGLM", "GLM")) for a in archs):
         return "text-generation"
     if any(a.startswith(("T5", "MT5", "UMT5", "Bart")) and a.endswith("ForConditionalGeneration") for a in archs):
@@ -383,16 +389,18 @@ def main() -> int:
         dtype_bytes = sum(DTYPE_BYTES.get(k, 2) * v for k, v in params_by_dtype.items()) or None
         siblings = d.get("siblings") or []
         pipeline_tag = d.get("pipeline_tag") or card.get("pipeline_tag")
-        inferred_tag = None
-        if not pipeline_tag and any(s["rfilename"] == "config.json" for s in siblings):
-            inferred_tag = infer_pipeline_tag(d.get("tags", []), http.get_json(f"{HF}/{mid}/resolve/main/config.json"))
+        inferred_tag, cfgj = None, None
+        has_cfg = any(s["rfilename"] == "config.json" for s in siblings)
+        if not pipeline_tag and has_cfg:
+            cfgj = http.get_json(f"{HF}/{mid}/resolve/main/config.json")
+            inferred_tag = infer_pipeline_tag(d.get("tags", []), cfgj)
             pipeline_tag = inferred_tag
         kvi = {}
-        if pipeline_tag in ("text-generation", "image-text-to-text", "any-to-any",
-                            "summarization", "text2text-generation"):
-            if any(s["rfilename"] == "config.json" for s in siblings):
-                cfgj = http.get_json(f"{HF}/{mid}/resolve/main/config.json")
-                kvi = kv_inputs(cfgj)
+        # KV-cache inputs for every LLM-backed tag (audio/video LLMs too: without them Qwen2-Audio
+        # got no memory estimate and was demoted to a reference ceiling, recall sweep 2026-12-09)
+        if pipeline_tag in KV_FETCH_TAGS and has_cfg:
+            cfgj = cfgj or http.get_json(f"{HF}/{mid}/resolve/main/config.json")
+            kvi = kv_inputs(cfgj)
         lic = card.get("license")
         if isinstance(lic, list):
             lic = lic[0] if lic else None

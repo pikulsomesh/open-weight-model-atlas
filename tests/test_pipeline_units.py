@@ -189,3 +189,8 @@ def test_infer_pipeline_tag():
     assert infer_pipeline_tag(["chatglm"], {"architectures": ["ChatGLMModel"], "model_type": "chatglm"}) == "text-generation"
     assert infer_pipeline_tag([], {"architectures": ["Qwen2VLForConditionalGeneration"]}) == "image-text-to-text"
     assert infer_pipeline_tag([], {"architectures": ["WhisperForConditionalGeneration"]}) is None
+
+
+def test_infer_audio_llm_tag():
+    from pipeline.ingest_hf import infer_pipeline_tag
+    assert infer_pipeline_tag([], {"architectures": ["Qwen2AudioForConditionalGeneration"]}) == "audio-text-to-text"
