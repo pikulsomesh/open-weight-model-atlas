@@ -104,7 +104,8 @@ def score_rows(atlas):
                 continue  # model-card numbers use other variants of the benchmark (Sec. 6); leaderboard and harness rows only
             rows.append(dict(active=r.get("params_active"), model=r["model_id"], role=r["role"], sub=r["sub_area"], area=r["area"], metric=m,
                              val=float(s["value"]) * (100 if s.get("unit") == "fraction" else 1), hib=s.get("higher_is_better", True),
-                             ev=s["evidence_level"], params=r.get("params_total"), rel=r.get("release_date"),
+                             ev=s["evidence_level"], params=r.get("params_total"),
+                             rel="" if (s.get("settings") or "").startswith("hand-resolved") else r.get("release_date"),
                              tier=r.get("license_tier"), family=r.get("family")))
     return rows
 
@@ -1310,7 +1311,8 @@ def frontier_points(atlas, subs):
                 p = model_params(r)
                 pts.append(dict(y=v["value"], params=p, fit=r["model_id"] in fits, fit_orig=r["model_id"] in fits_orig,
                                 edge=bool(p and p <= EDGE_MAX_PARAMS), ev=v["evidence_level"], model=r["model_id"],
-                                rel=(r.get("release_date") or "")[:10], lic=r.get("license_tier"),
+                                rel="" if (v.get("settings") or "").startswith("hand-resolved") else (r.get("release_date") or "")[:10],
+                                lic=r.get("license_tier"),
                                 asof=(v.get("as_of") or "")[:10]))
             if pts:
                 out.append(dict(sub=sid, metric=m["id"], kind=m.get("kind"), hib=m.get("higher_is_better", True), pts=pts))

@@ -334,7 +334,7 @@ def edge_data(atlas, subs, nums):
     allm = {r["model_id"] for r in recs}
     nums.set("models.reference", len(allm - edge_models), "{:,}")
     nums.set("models.reference.small", len({m for m in allm - edge_models if 0 < psize[m] <= EDGE_MAX_PARAMS}), "{:,}")
-    nums.set("edge.models.fit", len(ids(lambda r: (r.get("compute_fit") or {}).get(HOST_TIER) in FEASIBLE)), "{:,}")
+    nums.set("edge.models.fit", len(fitting_models(recs) & edge_models), "{:,}")   # same rule as Table 2 (>= 3.5 bits)
     nums.set("edge.models.scored", len(ids(lambda r: any(
         (v or {}).get("evidence_level") in ("MEASURED", "PUBLISHED") and (v or {}).get("value") is not None
         for v in (r.get("norm_score") or {}).values()))), "{:,}")
@@ -2293,6 +2293,7 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     counted = [r for r in frows if r[0]["id"] not in UNDER_REVIEW]
     near = [r for r in counted if any(v is not None and v >= 95 for v in r[2:5])]
     nums.set("fig1.rows", len(counted))
+    nums.set("fig1.rows.all", len(frows))
     nums.set("fig1.near", len(near))
     nums.set("fig1.thin", sum(1 for r in counted if r[6] < 5))
     nums.set("fig1.near.edgewins", sum(1 for r in near if r[8] == "edge-wins"))
@@ -2580,10 +2581,13 @@ def fit_sensitivity(atlas, nums):
     host_mem = 16.0
     base_reserve = 4.0
 
-    def scen_fit(reserve, ctx, ovm):
+    def scen_fit(reserve, ctx, ovm, keep=None):
         usable = host_mem - reserve
         ok = {}
         for r in recs:
+            if keep is not None and r["id"] in keep:   # memory not reproducible from file size: keep the released fit
+                ok[r["id"]] = (r.get("compute_fit") or {}).get(HOST_TIER) in FEASIBLE
+                continue
             cf = (r.get("compute_fit") or {}).get(HOST_TIER)
             mm, dk = r.get("min_mem_gb"), r.get("disk_gb")
             if cf is None or mm is None or dk is None:
@@ -2599,15 +2603,18 @@ def fit_sensitivity(atlas, nums):
         orig_ok = {r["model_id"] for r in recs if r.get("quant_method") == "none" and ok[r["id"]]}
         fit = {r["model_id"] for r in recs if (bits_of(r) or 16) >= MIN_FIT_BITS and ok[r["id"]]
                and (r.get("quant_method") != "torch_dynamic" or r["model_id"] in orig_ok)}
-        return fit, orig_ok
+        return (fit, orig_ok, ok) if keep is None else (fit, orig_ok)
 
     scen = [("Default (4\\,GB reserve, 4k context)", 4.0, 4096, 1.0), ("3\\,GB reserve", 3.0, 4096, 1.0),
             ("5\\,GB reserve", 5.0, 4096, 1.0), ("6\\,GB reserve", 6.0, 4096, 1.0),
             ("8k context", 4.0, 8192, 1.0), ("32k context", 4.0, 32768, 1.0), ("Overhead $\\times$2", 4.0, 4096, 2.0)]
     edge_ids = {r["model_id"] for r in recs if r.get("role") == "edge"}
+    _, _, ok0 = scen_fit(base_reserve, 4096, 1.0)
+    keep = {r["id"] for r in recs if ok0[r["id"]] != ((r.get("compute_fit") or {}).get(HOST_TIER) in FEASIBLE)}
+    nums.set("fitsens.kept.records", len(keep), "{:,}")
     rows, out = [], {}
     for name, res_gb, ctx, ovm in scen:
-        fit, orig = scen_fit(res_gb, ctx, ovm)
+        fit, orig = scen_fit(res_gb, ctx, ovm, keep)
         nfit = len(fit & edge_ids)
         up, lo = [], []
         for o in ROBUST_ROWS:
@@ -2627,6 +2634,8 @@ def fit_sensitivity(atlas, nums):
     allfit = [r.split(" & ")[1] for r in rows]
     vals = [int(x.replace(",", "")) for x in allfit]
     nums.set("fitsens.n.min", min(vals), "{:,}")
+    _lows = [int(r_.split(" & ")[2].split(" ")[0]) for r_ in rows]
+    nums.set("fitsens.lo.drop", max(_lows) - min(_lows))
     nums.set("fitsens.n.max", max(vals), "{:,}")
     ups = [r.split(" & ")[3] for r in rows]
     nums.set("fitsens.up.medians", ", ".join(sorted({u.split(" ")[0] for u in ups})))
@@ -2649,7 +2658,7 @@ def apply_hand_resolution(atlas, subs):
     hand in curated/headline_match_overrides.csv, are joined into the loaded snapshot so that every table, figure
     and analysis uses one value per metric. An edge-sized row whose model is cataloged gets the score on that
     model's original record; a larger row becomes a reference-only record (hand_resolved=True, no files, no fit,
-    no license tier) that is excluded from every catalog count. Uncataloged edge-sized rows (2023 chat models far
+    no license tier, no release date, so date-based analyses leave it out) that is excluded from every catalog count. Uncataloged edge-sized rows (2023 chat models far
     below the best fitting model) are not added; resolved_headline() checks that none would lead.
     Called after the catalog counts, before the frontier table."""
     import csv
@@ -2689,7 +2698,7 @@ def apply_hand_resolution(atlas, subs):
             variant_repo_id=None, quant_type=None, quant_bits=None, bits_per_weight=None, disk_gb=None, min_mem_gb=None,
             evidence={}, family=None, format=None, base_model=None, gated_access=False, size_band=None, quality_retained_pct=None, role="reference", quant_method="none",
             params_total=pb, params_active=None, sub_area=sid, area=sid.split(".")[0], license_tier=None,
-            release_date=row["as_of"], compute_fit={}, raw_scores={m: e}, norm_score={sid: dict(value=None, evidence_level="PUBLISHED")},
+            release_date="", compute_fit={}, raw_scores={m: e}, norm_score={sid: dict(value=None, evidence_level="PUBLISHED")},
             speed={}, sources=[], secondary_sub_areas=[]))
         HAND_RESOLVED["added"] += 1
         HAND_RESOLVED["per_metric"][m] += 1
