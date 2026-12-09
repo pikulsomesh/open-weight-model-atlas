@@ -97,10 +97,18 @@ advice" wherever license tiers appear.
 
 ## Findings page (`site/findings.html`)
 
-- Results beyond the shortlist, one section each. First section: edge catch-up (paper "How fast does
-  the edge catch up?"), from `data/catchup.json`, written by `tools/build_catchup.py`, which imports
-  `paper/analyses.py` so the page and paper share one implementation. The page says which atlas
+- Results beyond the shortlist, one section each: edge catch-up (`data/catchup.json`), Pareto fronts of
+  quality, speed and file size (`data/pareto.json`), family effects under quantization
+  (`data/family.json`) and the two-year month-by-month replay (`data/retro.json`). All four are written
+  by `tools/build_findings.py`, which imports `paper/analyses.py` (and `paper/figures.py`) so the page
+  and paper share one implementation; a section whose function is missing is skipped. The page says which atlas
   snapshot it used; paper numbers come from the frozen snapshot and may differ.
 - Charts: blue solid step = best open model of any size, red dashed step = best edge model; points
   hollow squares (larger) and hollow circles (edge). Every chart has a table of its frontier steps.
 - Kaplan–Meier medians with fewer than `min_at_risk` steps at risk get an asterisk.
+- Pareto chart: filled red = on the joint front, hollow gray = dominated, dashed ink step = best score
+  at each speed; x is log speed with faster always to the right, y flipped for lower-is-better metrics.
+- Family charts: one colour + marker shape per family with a direct label; hollow = Q8_0 reference.
+  Strip charts mark the median with a bar and the reference (95% or 0) with a dashed line.
+- Retrospective heatmaps print the % in every cell (the score scale is a second cue, not the only one);
+  hatched = no scored model yet.
