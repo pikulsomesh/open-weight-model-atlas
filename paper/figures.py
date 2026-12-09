@@ -448,7 +448,9 @@ METRIC_SHORT = {"lmarena_text": "LMArena text", "ifeval": "IFEval", "gpqa_diamon
 
 
 HARNESS_ONLY = set()
-CHANCE_FLOOR = {"gpqa_diamond": 25.0}   # % points; four-option multiple choice
+CHANCE_FLOOR = {"gpqa_diamond": 25.0}
+FRESH_SOURCES = {"lmarena_text", "gpqa_diamond"}   # sources updated in the 12 months before the snapshot
+N_ITEMS = {"gpqa_diamond": 198, "ifeval": 541, "bigcodebench_complete": 1140, "mmmu_val": 900}   # items per benchmark   # % points; four-option multiple choice
 FRONTIER_ROWS = []   # per metric with a model above 9B: (sub, metric, b1, b4, b9, b9ab, nbig, n), filled by frontier_table
 
 
@@ -507,6 +509,26 @@ def frontier_table(atlas, subs, rows, nums):
                 cls = ("large" if ratio < 99.95 else "edge-wins") if nbig and not harness_only else "by-design"
             cls_n[cls] += 1
             out.append((s, m, len(pts), nbig, top, be, ratio, rn, cls, ratio_lo, pts, hib))
+    # item-sampling 95% interval of the lower-bound ratio (accuracy metrics with a known item count): binomial
+    # resampling of both the best fitting model's and the reference's accuracy
+    import numpy as _np
+    rng = _np.random.default_rng(0)
+    for o in out:
+        m = o[1]["id"]
+        if m not in N_ITEMS or o[8] != "large":
+            continue
+        e = [x for x in o[10] if x[1] and x[1] <= EDGE_MAX_PARAMS and x[2] and x[5]]
+        if not e:
+            continue
+        be, top = max(e, key=lambda x: x[0]), o[4]
+        pe, pt, ni = be[0] * be[6] / 100, top[0] * top[6] / 100, N_ITEMS[m]
+        if not (0 < pe <= 1 and 0 < pt <= 1):
+            continue
+        r = 100 * rng.binomial(ni, pe, 4000) / _np.maximum(1, rng.binomial(ni, pt, 4000))
+        k = (o[0]["id"] + "." + m).replace(".", "").replace("_", "")
+        nums.set(f"frontier.m.{k}.lo.cilo", float(_np.percentile(r, 2.5)))
+        nums.set(f"frontier.m.{k}.lo.cihi", min(100.0, float(_np.percentile(r, 97.5))))
+        nums.set(f"frontier.m.{k}.items", ni)
     # chance-adjusted ratio where the chance floor is exact (GPQA Diamond: four options)
     for o in out:
         if o[1]["id"] in CHANCE_FLOOR and o[5] is not None:
@@ -561,6 +583,15 @@ def frontier_table(atlas, subs, rows, nums):
             nums.set("frontier.large.robust.ratio.min", min(o[6] for o in rb))
             nums.set("frontier.large.robust.ratio.max", max(o[6] for o in rb))
             nums.set("frontier.large.robust.low.n", sum(1 for o in rb if o[6] < 75))
+            # two clusters: metrics whose source still updates (arena, GPQA) vs. the rest of the robust set
+            fresh = [o for o in rb if o[1]["id"] in FRESH_SOURCES]
+            stale = [o for o in rb if o[1]["id"] not in FRESH_SOURCES]
+            for tag, g in (("fresh", fresh), ("stale", stale)):
+                v = [x for o in g for x in (o[6], o[9]) if x is not None]
+                if v:
+                    nums.set(f"frontier.cluster.{tag}.min", min(v))
+                    nums.set(f"frontier.cluster.{tag}.max", max(v))
+                    nums.set(f"frontier.cluster.{tag}.n", len(g))
             nums.set("frontier.large.robust.rn.median", statistics.median(o[7] for o in rb))
             rbl = [o[9] for o in rb if o[9] is not None]
             if rbl:
@@ -666,6 +697,9 @@ def license_data(atlas, nums):
     nums.set("license.families.n", len({r.get("family") for r in seen.values() if r.get("family")}), "{:,}")
     nums.set("license.rule.n", sum(1 for r in seen.values() if r.get("license_decision") == "rule"), "{:,}")
     nums.set("license.default.n", sum(1 for r in seen.values() if r.get("license_decision") == "default_e"), "{:,}")
+    held = [r for r in seen.values() if r.get("license_tier") == "E" and "expected B" in (r.get("license_treatment_note") or "")]
+    nums.set("license.heldE.n", len(held), "{:,}")
+    nums.set("license.heldE.pct", 100 * len(held) / n if n else None)
     license_method(nums)
     return by
 
@@ -1549,6 +1583,9 @@ def draw_retention(ax, st, pts):
     ax.set_ylabel("Quality retained (%)")
 
 
+RET8_FLOOR = 60  # y-axis floor of Fig. 2B; values below are drawn as arrows with their value
+
+
 def draw_retention_size(ax, st, pts):
     """Same bits in every modality: 8-bit (int8 / Q8_0) retention by size band and area, one dot per model."""
     sel = [p for p in pts if 7.5 <= p["bits"] <= 9 and p["level"] == "MEASURED"]
@@ -1563,10 +1600,16 @@ def draw_retention_size(ax, st, pts):
             if not xs:
                 continue
             x = j - 0.4 + w * (k + 0.5)
-            ax.scatter([x] * len(xs), xs, s=11, marker=st.AREA_MARKER[area], facecolors="none",
+            shown = [v for v in xs if v >= RET8_FLOOR]
+            ax.scatter([x] * len(shown), shown, s=11, marker=st.AREA_MARKER[area], facecolors="none",
                        edgecolors=st.AREA_COLOR[area], linewidths=0.8, zorder=2)
+            for v in (v for v in xs if v < RET8_FLOOR):  # off-scale outliers: arrow at the floor, value printed
+                ax.scatter([x], [RET8_FLOOR + 1.5], s=14, marker="v", color=st.AREA_COLOR[area], zorder=3)
+                ax.annotate(f"{v:.0f}%", (x, RET8_FLOOR + 1.5), xytext=(4, 0), textcoords="offset points",
+                            fontsize=7, va="center", ha="left", color=st.AREA_COLOR[area])
             ax.plot([x - w * 0.4, x + w * 0.4], [statistics.median(xs)] * 2, color=st.INK,
                     linewidth=1.4, zorder=4)
+    ax.set_ylim(RET8_FLOOR, 102)
     st.cutoff(ax, 95, axis="y")
     ax.set_xticks(range(len(buckets)), buckets)
     ax.set_xlabel("Model size")
@@ -1720,7 +1763,8 @@ def draw_reach(ax, st, v1, g, tier_ids, title, show_y=True):
                         color="white" if (1.05 / (lum + 0.05)) > ((lum + 0.05) / 0.05) else st.INK)
     ax.set_xticks(range(len(tier_ids)), [short_tier(t) for t in tier_ids], rotation=45, ha="right",
                   rotation_mode="anchor")
-    flag = lambda sid: ("\u00b0" if sid in HARNESS_ONLY else "") + ("*" if sid in UNDER_REVIEW or sid in WEAK_METRIC else "")
+    flag = lambda sid: (("\u00b0" if sid in HARNESS_ONLY else "") + ("*" if sid in UNDER_REVIEW or sid in WEAK_METRIC else "")
+                        + ("\u2021" if sid == "text.long_context" else ""))
     ax.set_yticks(range(len(v1)), [f"{short_sub(s['id'])} ({st.AREA_LABEL[s['area']].lower()}){flag(s['id'])}" for s in v1]
                   if show_y else [""] * len(v1))
     ax.tick_params(length=0)
@@ -1743,7 +1787,8 @@ def draw_gap(ax, st, gaps, area_of):
 
 
 SUB_SHORT = {"ocr_document": "OCR/doc.", "classification_detection": "classif./det.", "long_context": "long ctx.", "image_classification": "classif.",
-             "object_detection": "detection", "summarization": "summ.", "instruction_following": "instr."}
+             "object_detection": "detection", "summarization": "summ.", "instruction_following": "instr.",
+             "vqa": "VQA", "tts": "TTS", "asr": "ASR"}
 
 
 def short_sub(sid):
@@ -1756,7 +1801,7 @@ def short_sub(sid):
     return SUB_SHORT.get(tail, tail.replace("_", " "))
 
 
-TIER_KIND = {"sbc": "SBC", "cpu": "CPU", "apple": "Mac", "gpu": "GPU", "dc": "DC", "node": "8x", "rpi5": "Pi 5",
+TIER_KIND = {"sbc": "Board", "cpu": "CPU", "apple": "Mac", "gpu": "GPU", "dc": "DC", "node": "8x", "rpi5": "Pi 5",
              "phone": "Phone", "jetson": "Jetson", "laptop": "Laptop"}
 
 
@@ -2239,7 +2284,7 @@ def sub_scores(recs, sub, variant="default", prev_refs=None):
     """Recompute normalized scores for one sub-area from raw_scores (05_normalization.md).
 
     variant: default | S1 (ref = median of top-3) | S2 (floor-adjusted) | S3 (geometric)
-             | S4:<metric> (leave that metric out) | S5 (linear Elo rescale) | S7 (previous refs)
+             | S4:<metric> (leave that metric out) | S5 (linear Elo rescale) | S6 (previous refs)
     """
     metrics = sub.get("primary_metrics") or []
     if variant.startswith("S4:"):
@@ -2260,7 +2305,7 @@ def sub_scores(recs, sub, variant="default", prev_refs=None):
         ref = ordered[0]
         if variant == "S1":
             ref = statistics.median(ordered[:3])
-        if variant == "S7" and prev_refs is not None and (sub["id"], m["id"]) in prev_refs:
+        if variant == "S6" and prev_refs is not None and (sub["id"], m["id"]) in prev_refs:
             ref = prev_refs[(sub["id"], m["id"])]
         lo = min(v.values()) if hib else max(v.values())
         for mid, x in v.items():
@@ -2303,7 +2348,7 @@ def sensitivity(atlas, subs, nums, out, prev=None):
         variants = ["S1", "S2", "S3", "S5"] + [f"S4:{m['id']}" for m in s["primary_metrics"]
                                                if len(s["primary_metrics"]) > 1]
         if prev_refs:
-            variants.append("S7")
+            variants.append("S6")
         top5 = set(sorted(base, key=base.get, reverse=True)[:5])
         for v in variants:
             alt = sub_scores(mine, s, v, prev_refs)
@@ -2340,6 +2385,15 @@ def sensitivity(atlas, subs, nums, out, prev=None):
             nums.set("sens.nottts.tauminalt", str(w2[1]).replace("_", r"\_"))
             nums.set("sens.nottts.tauminn", w2[2])
 
+    if rows:
+        # the weakest top-5 agreement: quoted in Sec. 6 so readers see where a pick changes with the method
+        w5 = min(rows, key=lambda r: (r[6], -r[2]))
+        nums.set("sens.top5.min", w5[6])
+        nums.set("sens.top5.minsub", w5[0])
+        nums.set("sens.top5.minalt", str(w5[1]))
+        nums.set("sens.top5.low.n", sum(1 for r in rows if r[6] <= 2))
+        nums.set("sens.rows.n", len(rows))
+
     def esc(x):
         return str(x).replace("_", r"\_")
     body = [f"\\texttt{{{esc(r[0])}}} & {esc(r[1])} & {r[2]} & {r[3]:.2f} & {r[4]:.1f} & {r[5]:.1f} & {r[6]}/5 \\\\"
@@ -2352,6 +2406,31 @@ def sensitivity(atlas, subs, nums, out, prev=None):
         r"\midrule", *body, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 
+def apply_load_rule(atlas):
+    """Load-time quantized variants (PyTorch dynamic int8) need the original file in memory first, so they fit a tier
+    only where the original fits. Applied once to the loaded snapshot, so every table and figure (frontier table,
+    compute-tier matrix, worked queries, toolkit, decision gain) uses the same fit rule. Returns the number of
+    (record, tier) and cell entries changed."""
+    orig = {r["model_id"]: r for r in atlas["records"] if r.get("quant_method") == "none"}
+    bad = set()
+    n = 0
+    for r in atlas["records"]:
+        if r.get("quant_method") != "torch_dynamic":
+            continue
+        o = (orig.get(r["model_id"]) or {}).get("compute_fit") or {}
+        cf = r.get("compute_fit") or {}
+        for t, v in list(cf.items()):
+            if v in FEASIBLE and o.get(t) not in FEASIBLE:
+                cf[t] = "no"
+                bad.add((r["id"], t))
+                n += 1
+    for c in atlas.get("cells", []):
+        if (c.get("best_variant_id"), c.get("compute_tier")) in bad:
+            c["feasibility"] = "no"
+            n += 1
+    return n
+
+
 # --------------------------------------------------------------------------- main
 
 def main(argv=None):
@@ -2360,12 +2439,13 @@ def main(argv=None):
     ap.add_argument("--fixture", action="store_true", help="use tests/fixtures/example_atlas.json")
     ap.add_argument("--router", default=str(ROOT / "bench/router/results/summary.json"))
     ap.add_argument("--calibration", default=str(ROOT / "bench/results/calibration.csv"))
-    ap.add_argument("--previous", help="previous snapshot, for sensitivity S7 (previous month's reference)")
+    ap.add_argument("--previous", help="previous snapshot, for sensitivity S6 (previous month's reference)")
     ap.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
 
     atlas_path = find_atlas(a.atlas, a.fixture)
     atlas = json.loads(Path(atlas_path).read_text())
+    n_load = apply_load_rule(atlas)
     placeholder = str(atlas.get("atlas_version", "")).startswith("fixture") or "fixture" in Path(atlas_path).name
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -2373,6 +2453,7 @@ def main(argv=None):
     subs, tier_ids = taxonomy(), tiers()
     nums = Numbers(placeholder)
     nums.set("atlas.version", str(atlas.get("atlas_version")))
+    nums.set("fit.loadrule.n", n_load)
     nums.set("atlas.date", str(atlas.get("generated_at", ""))[:10])
     nums.set("tiers.count", len(tier_ids))
     nums.set("tiers.edge.n", sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16))

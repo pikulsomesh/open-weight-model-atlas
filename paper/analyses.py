@@ -1354,9 +1354,9 @@ def sensitivity(atlas, subs, nums, path):
     R.append(("Inclusion thresholds", None))
     for n_, b_ in ((1, 1), (10, 3), (20, 3), (20, 5), (30, 5), (20, 8)):
         lab = "all gap metrics" if n_ == 1 else f"$n\\geq{n_}$, $\\geq{b_}$ above 9B"
-        R.append(row(lab + (" (headline)" if (n_, b_) == (20, 5) else ""), gap_metrics(fr, n_, b_)))
+        R.append(row(lab + (" (robust set)" if (n_, b_) == (20, 5) else ""), gap_metrics(fr, n_, b_)))
     R.append(("Reference model (robust set)", None))
-    R.append(row("best open model (headline)", base))
+    R.append(row("best open model (robust set)", base))
     R.append(row("second-best open model", base, top_rank=2))
     R.append(row("best, after dropping the top large model", base, drop_top=1))
     R.append(row("best, after dropping the top 3 large models", base, drop_top=3))
@@ -1384,7 +1384,7 @@ def sensitivity(atlas, subs, nums, path):
                  else f"\\quad {r[0]} & 0 & -- & -- \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
-    keymap = {"best open model (headline)": "base", "second-best open model": "second",
+    keymap = {"best open model (robust set)": "base", "second-best open model": "second",
               "best, after dropping the top large model": "drop1", "best, after dropping the top 3 large models": "drop3",
               "best commercially usable model": "comref", "only the unquantized file fits (lower bound)": "lower",
               "at most 4B parameters": "le4b", "at most 2B parameters": "le2b", "commercially usable only": "comedge",
