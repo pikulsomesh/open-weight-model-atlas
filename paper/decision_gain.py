@@ -101,7 +101,10 @@ def load(atlas, subs, root):
         o = next((r for r in rs if r.get("quant_method") == "none"), None)
         if not o:
             continue
+        # load-time quantized variants (torch dynamic int8) fit only where the original does
         fits = {t for t in TIERS if any(_bits(r) >= MIN_FIT_BITS and (r.get("compute_fit") or {}).get(t) in FEASIBLE
+                                        and (r.get("quant_method") != "torch_dynamic"
+                                             or (o.get("compute_fit") or {}).get(t) in FEASIBLE)
                                         for r in rs)}
         # the file a user would run on the 16 GB host: measured x64 speed, closest to ~4.85 bits (Q4_K_M)
         sp = []

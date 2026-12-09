@@ -16,7 +16,7 @@ A scheduled GitHub Actions workflow rebuilds \atlas monthly (new releases daily;
 
 \subsection{Speed}
 \label{sec:speed}
-A pinned harness runs on GitHub-hosted runners: 4-vCPU, 16\,GB Linux machines on x64 and arm64, and a 3-core arm64 macOS machine. LLMs are timed with \texttt{llama-bench} (prompt processing of 512 tokens, generation of 128 tokens), embeddings in embedding mode, ASR as real-time factor on a fixed clip and image generation as seconds per image. Each job logs the CPU model, flags, runner image and backend commit, measures memory bandwidth with a STREAM-style triad, runs one warm-up and three timed repeats, and reports mean and standard deviation. \REMAIN{Runs on the 16\,GB consumer reference machine (Apple M2) are not yet done.}
+A pinned harness runs on GitHub-hosted runners: 4-vCPU, 16\,GB Linux machines on x64 and arm64, and a 3-core arm64 macOS machine. LLMs are timed with \texttt{llama-bench} (prompt processing of 512 tokens, generation of 128 tokens), embeddings in embedding mode, ASR as real-time factor on a fixed clip and image generation as seconds per image. Each job logs the CPU model, flags, runner image and backend commit, measures memory bandwidth with a STREAM-style triad, runs one warm-up and three timed repeats, and reports mean and standard deviation. No phone, board or laptop was timed: the runners stand in for these devices, and speeds on the other tiers are \lev{predicted} by Eq.~\ref{eq:speed}.
 
 Batch-1 decoding is bound by memory bandwidth, because each token streams the weights once. We estimate
 \begin{equation}
