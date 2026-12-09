@@ -1175,8 +1175,9 @@ HARNESS_ONLY = set()   # set by figures.py: sub-areas with no scored model above
 
 def worked_queries(atlas, nums, path):
     rec = {r["id"]: r for r in atlas["records"]}
-    L = [r"\begin{tabular}{@{}p{4.0cm}p{4.4cm}lrll@{}}", r"\toprule",
-         r"Query & Answer (file) & Lic. & Score & Speed & Evidence (score / speed) \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}p{3.8cm}p{4.0cm}lrllr@{}}", r"\toprule",
+         r"Query & Answer (file) & Lic. & Score & Speed & Evidence (score / speed) & Newer \\", r"\midrule"]
+    orig = {r["model_id"]: r for r in atlas["records"] if r.get("quant_method") == "none"}
     for i, (lab, sub, tier, com) in enumerate(QUERIES):
         cells = [c for c in atlas["cells"] if c["sub_area"] == sub and c["compute_tier"] == tier
                  and c.get("feasibility") in ("fits", "tight")]
@@ -1185,7 +1186,7 @@ def worked_queries(atlas, nums, path):
         if com:
             cells = [c for c in cells if (rec.get(c["best_variant_id"]) or {}).get("license_tier") in ("A", "B")]
         if not cells:
-            L.append(f"{lab} & none scored & & & & \\\\")
+            L.append(f"{lab} & none scored & & & & & \\\\")
             continue
         c = max(cells, key=lambda c: c[key])
         r = rec.get(c["best_variant_id"]) or {}
@@ -1194,9 +1195,19 @@ def worked_queries(atlas, nums, path):
                  "images_s": "images/s", "pairs_s": "pairs/s", "s_per_video": "s/clip", "rtf": "RTF"}
         spt = f"{sp['value']:.3g} {units.get(sp.get('metric'), esc(sp.get('metric', '')))}" if sp.get("value") is not None else "--"
         ev = (sp.get("evidence_level") or "none").lower()
+        # newer candidates the pick cannot see: edge models of the sub-area released after the pick, with a file that
+        # fits the tier, and no score yet (and, for commercial queries, tier A or B)
+        rd = (orig.get(c["model_id"]) or {}).get("release_date") or ""
+        fitting = {x["model_id"] for x in atlas["cells"] if x["sub_area"] == sub and x["compute_tier"] == tier
+                   and x.get("feasibility") in ("fits", "tight")}
+        newer = sum(1 for m in fitting if (orig.get(m) or {}).get("role") == "edge"
+                    and ((orig.get(m) or {}).get("release_date") or "") > rd
+                    and not ((orig.get(m) or {}).get("norm_score") or {}).get(sub, {}).get("value")
+                    and (not com or (orig.get(m) or {}).get("license_tier") in ("A", "B")))
+        nums.set(f"x.q{i}.newer", newer)
         L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & "
                  f"{r.get('license_tier', '?')} & {c[key]:.0f}{DEG if sub in HARNESS_ONLY else ''} & {spt} & "
-                 f"{esc((c.get('evidence_level') or '').lower())} / {ev} \\\\")
+                 f"{esc((c.get('evidence_level') or '').lower())} / {ev} & {newer} \\\\")
         nums.set(f"x.q{i}.model", c["model_id"].split("/")[-1])
         nums.set(f"x.q{i}.score", c[key], "{:.0f}")
     L += [r"\bottomrule", r"\end{tabular}"]

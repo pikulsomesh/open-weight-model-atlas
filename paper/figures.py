@@ -374,6 +374,7 @@ def edge_data(atlas, subs, nums):
     rows = [(s, best(s["id"], 1e9), best(s["id"], CORE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS),
              best(s["id"], EDGE_MAX_PARAMS, ab=True)) for s in v1]
     frontier_table(atlas, subs, rows, nums)
+    fit_sensitivity(atlas, nums)
     fr = ROOT / "docs/reports/offline_rebuild.json"   # offline rebuild check (tools/offline_rebuild.py, CI log)
     if fr.exists():
         ob = json.loads(fr.read_text())
@@ -462,7 +463,8 @@ HARNESS_ONLY = set()
 CHANCE_FLOOR = {"gpqa_diamond": 25.0}
 FRESH_SOURCES = {"lmarena_text", "gpqa_diamond"}   # sources updated in the 12 months before the snapshot
 N_ITEMS = {"gpqa_diamond": 198, "ifeval": 541, "bigcodebench_complete": 1140, "mmmu_val": 900}   # items per benchmark   # % points; four-option multiple choice
-FRONTIER_ROWS = []   # per metric with a model above 9B: (sub, metric, b1, b4, b9, b9ab, nbig, n), filled by frontier_table
+FRONTIER_ROWS = []
+ROBUST_ROWS = []   # robust-set rows of frontier_table, reused by fit_sensitivity   # per metric with a model above 9B: (sub, metric, b1, b4, b9, b9ab, nbig, n), filled by frontier_table
 
 
 def frontier_table(atlas, subs, rows, nums):
@@ -540,6 +542,79 @@ def frontier_table(atlas, subs, rows, nums):
         nums.set(f"frontier.m.{k}.lo.cilo", float(_np.percentile(r, 2.5)))
         nums.set(f"frontier.m.{k}.lo.cihi", min(100.0, float(_np.percentile(r, 97.5))))
         nums.set(f"frontier.m.{k}.items", ni)
+    # selection-aware bootstrap (winner's curse): every model's score is redrawn (binomial over the benchmark's
+    # items; normal from the published 95% interval for the arena), then the best fitting model AND the reference
+    # are picked again in each draw. Upper bound: any fitting file; lower bound: unquantized file fits.
+    settings = {}
+    for r in recs:
+        for mid, v in (r.get("raw_scores") or {}).items():
+            if isinstance(v, dict):
+                settings[(r["model_id"], mid)] = v.get("settings") or ""
+    ci_rows = []
+    B = 2000
+    for o in out:
+        mid = o[1]["id"]
+        if o[8] != "large" or (mid not in N_ITEMS and mid != "lmarena_text"):
+            continue
+        pts, hib, kind = o[10], o[11], o[1].get("kind")
+        vals = _np.array([x[0] for x in pts], dtype=float)
+        if mid in N_ITEMS:
+            sc = _np.array([x[6] for x in pts], dtype=float)
+            pr = _np.clip(vals * sc / 100, 0, 1)
+            draws = rng.binomial(N_ITEMS[mid], _np.tile(pr, (B, 1))) / N_ITEMS[mid] * 100 / sc
+        else:
+            sds = []
+            for x in pts:
+                mm = re.search(r"95% CI \[([\d.]+),\s*([\d.]+)\]", settings.get((x[8], mid), ""))
+                sds.append((float(mm.group(2)) - float(mm.group(1))) / 3.92 if mm else _np.nan)
+            sds = _np.array(sds)
+            sds = _np.where(_np.isnan(sds), _np.nanmedian(sds), sds)
+            draws = vals + rng.standard_normal((B, len(pts))) * sds
+        up = _np.array([bool(x[1] and x[1] <= EDGE_MAX_PARAMS and x[2]) for x in pts])
+        lo = _np.array([bool(x[1] and x[1] <= EDGE_MAX_PARAMS and x[2] and x[5]) for x in pts])
+        sgn = 1 if hib else -1
+        res = {}
+        for tag, mask in (("ratio", up), ("lo", lo)):
+            if not mask.any():
+                continue
+            d = draws * sgn
+            ti, ei = d.argmax(1), _np.where(mask, d, -_np.inf).argmax(1)
+            rr = _np.array([per_metric_score(draws[b, ei[b]], draws[b, ti[b]], kind, hib) for b in range(B)])
+            point_e = int(_np.where(mask, vals * sgn, -_np.inf).argmax())
+            res[tag] = (float(_np.percentile(rr, 2.5)), float(_np.percentile(rr, 97.5)), 100 * float((ei == point_e).mean()))
+        res["ref"] = 100 * float((draws * sgn).argmax(1).__eq__(int((vals * sgn).argmax())).mean())
+        k = (o[0]["id"] + "." + mid).replace(".", "").replace("_", "")
+        for tag in ("ratio", "lo"):
+            if tag in res:
+                nums.set(f"frontier.m.{k}.sel.{tag}.cilo", res[tag][0])
+                nums.set(f"frontier.m.{k}.sel.{tag}.cihi", res[tag][1])
+                nums.set(f"frontier.m.{k}.sel.{tag}.same", res[tag][2])
+        nums.set(f"frontier.m.{k}.sel.ref.same", res["ref"])
+        ci_rows.append((o, res))
+    lines = []
+    for o, res in ci_rows:
+        def cell(tag, v):
+            if tag not in res or v is None:
+                return "--"
+            return f"{v:.0f} [{res[tag][0]:.0f}, {res[tag][1]:.0f}]"
+        noise = "items" if o[1]["id"] in N_ITEMS else "rating CI"
+        lines.append(f"{o[0]['id'].split('.', 1)[-1].replace('_', ' ')} & {SHORT_METRIC.get(o[1]['id'], o[1]['id']).replace('_', ' ')} & {o[2]} & {noise} & "
+                     f"{cell('lo', o[9])} & {cell('ratio', o[6])} & "
+                     f"{res.get('ratio', (0, 0, float('nan')))[2]:.0f} & {res['ref']:.0f} \\\\")
+    nums.set("frontier.sel.n", len(ci_rows))
+    if ci_rows:
+        w = [(r["ratio"][1] - r["ratio"][0]) for _, r in ci_rows if "ratio" in r]
+        sm = [r["ratio"][2] for o, r in ci_rows if "ratio" in r and o[1]["id"] in N_ITEMS]
+        nums.set("frontier.sel.width.min", min(w))
+        nums.set("frontier.sel.width.max", max(w))
+        if sm:
+            nums.set("frontier.sel.same.min", min(sm))
+            nums.set("frontier.sel.same.max", max(sm))
+    (OUT_DIR_HOLDER[0] / "tab_frontier_ci.tex").write_text("\n".join([
+        "% Generated by paper/figures.py. Do not edit.",
+        r"\begin{tabular}{@{}llrlrrrr@{}}", r"\toprule",
+        r"Sub-area & Metric & $n$ & Noise & Orig.\ [95\% CI] & Ratio [95\% CI] & Same edge (\%) & Same ref.\ (\%) \\",
+        r"\midrule", *lines, r"\bottomrule", r"\end{tabular}"]) + "\n")
     # chance-adjusted ratio where the chance floor is exact (GPQA Diamond: four options)
     for o in out:
         if o[1]["id"] in CHANCE_FLOOR and o[5] is not None:
@@ -587,6 +662,7 @@ def frontier_table(atlas, subs, rows, nums):
         nums.set("frontier.large.lo.nnone", sum(1 for o in lg if o[9] is None))
         # robustness: well-populated metrics only (n >= 20 scored models, >= 5 of them above 9B)
         rb = [o for o in lg if o[2] >= 20 and o[3] >= 5]
+        ROBUST_ROWS[:] = rb
         if rb:
             nums.set("frontier.large.robust.n", len(rb))
             nums.set("frontier.large.robust.names", ", ".join(o[1]["id"] for o in rb))
@@ -878,6 +954,10 @@ def retention_data(atlas, nums):
         nums.set("retention.8bit.text.n", sum(1 for p in at8 if p["area"] == "text"))
         nums.set("retention.8bit.other.n", sum(1 for p in at8 if p["area"] != "text"))
         nums.set("retention.8bit.median", statistics.median(r8), "{:.1f}")
+        lo_, hi_ = bootstrap_ci(r8)
+        if lo_ is not None:
+            nums.set("retention.8bit.cilo", lo_, "{:.1f}")
+            nums.set("retention.8bit.cihi", hi_, "{:.1f}")
         nums.set("retention.8bit.n95", sum(1 for x in r8 if x >= 95))
         worst = min(at8, key=lambda p: p["ret"])
         nums.set("retention.8bit.worst", worst["ret"], "{:.1f}")
@@ -930,14 +1010,23 @@ def retention_data(atlas, nums):
         mv = {m: statistics.median(v) for m, v in per.items()}
         nums.set("retention.text.4bit.model.n", len(mv))
         nums.set("retention.text.4bit.model.median", statistics.median(mv.values()), "{:.1f}")
+        nums.set("retention.text.4bit.model.lt90", sum(1 for v in mv.values() if v < 90))
         lo, hi = bootstrap_ci(list(mv.values()))
         if lo is not None:
             nums.set("retention.text.4bit.model.ci", f"[{lo:.1f}, {hi:.1f}]")
+            nums.set("retention.text.4bit.model.cilo", lo, "{:.1f}")
+            nums.set("retention.text.4bit.model.cihi", hi, "{:.1f}")
         mn, mx = min(mv, key=mv.get), max(mv, key=mv.get)
         nums.set("retention.text.4bit.model.min", mv[mn], "{:.1f}")
         nums.set("retention.text.4bit.model.max", mv[mx], "{:.1f}")
         nums.set("retention.text.4bit.model.minname", mn.split("/")[-1])
         nums.set("retention.text.4bit.model.maxname", mx.split("/")[-1])
+    q4ci = {}
+    fq = ROOT / "curated/quant_retention_measured.csv"
+    if fq.exists():
+        for r in csv.DictReader(open(fq)):
+            if r["quant_type"] == "Q4_K_M" and r["task"] == "mean" and r["ci95_lo"]:
+                q4ci[r["model_id"]] = (float(r["retained_adj_pct"]), float(r["ci95_lo"]), float(r["ci95_hi"]))
     params = {r["model_id"]: r.get("params_total") for r in atlas["records"] if r.get("params_total")}
     rows = []
     for m in sorted({p["model"] for p in pts if p["area"] == "text" and p["level"] == "MEASURED"},
@@ -948,11 +1037,12 @@ def retention_data(atlas, nums):
             return f"{statistics.median(v):.1f}" if v else "--"
         rf = "Q8\\_0" if refs.get(m) == "Q8_0" else (refs.get(m) or "BF16")
         rows.append(f"\\texttt{{{m.split('/')[-1]}}} & {(params.get(m) or 0) / 1e9:.2f} & {rf} & {len(mine)} & "
-                    f"{band(7.5, 9)} & {band(5.0, 7.5)} & {band(3.5, 5)} & {band(2.7, 3.5)} & {band(0, 2.7)} \\\\")
+                    f"{band(7.5, 9)} & {band(5.0, 7.5)} & {band(3.5, 5)} & {band(2.7, 3.5)} & {band(0, 2.7)} & "
+                    + (f"{q4ci[m][0]:.0f} [{q4ci[m][1]:.0f}, {q4ci[m][2]:.0f}]" if m in q4ci else "--") + " \\\\")
     (OUT_DIR_HOLDER[0] / "tab_retention_models.tex").write_text("\n".join([
         "% Generated by paper/figures.py. Do not edit.",
-        r"\begin{tabular}{@{}lrlrrrrrr@{}}", r"\toprule",
-        r"Model & Params (B) & Ref. & Files & $\approx$8 bit & 5--7.5 & $\approx$4 & $\approx$3 & $\leq$2.7 \\", r"\midrule",
+        r"\begin{tabular}{@{}lrlrrrrrrr@{}}", r"\toprule",
+        r"Model & Params (B) & Ref. & Files & $\approx$8 bit & 5--7.5 & $\approx$4 & $\approx$3 & $\leq$2.7 & Q4\_K\_M [95\% CI] \\", r"\midrule",
         *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
     for bucket in SIZE_BUCKETS:
         sel = [p["ret"] for p in pts if p["size"] == bucket and 3.5 <= p["bits"] <= 5 and p.get("ref", "full") == "full"]
@@ -1114,6 +1204,10 @@ def quant_family(q):
     return "k_quant"
 
 
+LOHO_PRED = {}
+HOST_CV = [None]   # between-host coefficient of variation (max over configurations), for Fig. 2C
+
+
 def speed_loho(rows, nums):
     """Leave-one-hardware-out check of Eq. 2: the efficiency for a machine is the median over the OTHER machines
     (same quant family), as it would be for a tier we never measured. The headline fit is per machine."""
@@ -1125,6 +1219,7 @@ def speed_loho(rows, nums):
             continue
         q = r["record_id"].split("::gguf-")[-1] if "::gguf-" in r["record_id"] else ""
         pts.append((r["machine_id"], quant_family(q), bw, w, r["measured"], r["measured"] * w / bw))
+        r["_lohokey"] = (r["machine_id"], bw, w, r["measured"])
     machines = sorted({p[0] for p in pts})
     allerr, effs = [], {}
     for m in machines:
@@ -1135,6 +1230,7 @@ def speed_loho(rows, nums):
             other = [p[5] for p in pts if p[0] != m and p[1] == fam]
             if other:
                 errs.append(100 * abs(statistics.median(other) * bw / w - meas) / meas)
+                LOHO_PRED[(m, bw, w, meas)] = statistics.median(other) * bw / w
         k = m.replace("gh_", "").replace("_", "")
         if errs:
             nums.set(f"speed.loho.{k}.mape", statistics.mean(errs), "{:.0f}")
@@ -1168,6 +1264,7 @@ def replica_noise(nums):
     if cvs:
         nums.set("noise.x64.cvmin", min(cvs), "{:.1f}")
         nums.set("noise.x64.cvmax", max(cvs), "{:.1f}")
+        HOST_CV[0] = max(cvs)
         nums.set("noise.x64.ncpu", len(cpus))
         nums.set("noise.x64.nconfigs", len(cvs))
     if inrun:
@@ -1258,6 +1355,10 @@ def w4_retention(nums):
             continue
         nums.set(f"w4.{area}.n", len(w4))
         nums.set(f"w4.{area}.median", f"{statistics.median(w4):.{1 if area == 'embed' else 2}f}")
+        lo_, hi_ = bootstrap_ci(w4)
+        if lo_ is not None:
+            nums.set(f"w4.{area}.cilo", f"{lo_:.{1 if area == 'embed' else 2}f}")
+            nums.set(f"w4.{area}.cihi", f"{hi_:.{1 if area == 'embed' else 2}f}")
         nums.set(f"w4.{area}.int8.n", len(i8))
         nums.set(f"w4.{area}.int8.median", f"{statistics.median(i8):.{1 if area == 'embed' else 2}f}")
         if area == "embed":
@@ -1648,12 +1749,18 @@ def draw_speed(ax, st, rows):
     for i, t in enumerate(groups):
         sel = [r for r in rows if (r.get("machine_id") or r["compute_tier"]) == t]
         # semi-transparent, no marker edge, so dense regions read darker where points overlap
-        ax.errorbar([r["measured"] for r in sel], [r["estimated"] for r in sel], xerr=[r["measured_sd"] for r in sel],
+        sel = [r for r in sel if LOHO_PRED.get(r.get("_lohokey")) is not None]
+        ax.errorbar([r["measured"] for r in sel], [LOHO_PRED[r["_lohokey"]] for r in sel], xerr=None,
                     fmt=["o", "s", "^"][i], ms=3.5, color=cb[i], mew=0, elinewidth=0.5, capsize=0,
                     alpha=0.25, label=names.get(t, t.replace("_", " ")))
-    lo = min(min(r["measured"], r["estimated"]) for r in rows) * 0.7
-    hi = max(max(r["measured"], r["estimated"]) for r in rows) * 1.4
+    preds = [LOHO_PRED[r["_lohokey"]] for r in rows if LOHO_PRED.get(r.get("_lohokey")) is not None]
+    lo = min(min(r["measured"] for r in rows), min(preds or [1e9])) * 0.7
+    hi = max(max(r["measured"] for r in rows), max(preds or [0])) * 1.4
     ax.plot([lo, hi], [lo, hi], color=st.GREY, linewidth=0.9, linestyle=(0, (4, 2)))
+    if HOST_CV[0]:  # between-host spread of the same file (largest coefficient of variation over configurations)
+        f = HOST_CV[0] / 100
+        ax.fill_between([lo, hi], [lo * (1 - f), hi * (1 - f)], [lo * (1 + f), hi * (1 + f)],
+                        color=st.GREY, alpha=0.15, linewidth=0, zorder=0)
     ax.set_xscale("log")
     ax.set_yscale("log")
     import matplotlib.ticker as mt
@@ -1664,11 +1771,11 @@ def draw_speed(ax, st, rows):
     ax.set_xlim(lo, hi)
     ax.set_ylim(lo, hi)
     ax.set_xlabel("Measured decode (tok/s, log)")
-    ax.set_ylabel("Estimated (tok/s, log)")
+    ax.set_ylabel("Predicted (tok/s, log)")
     import matplotlib.lines as ml
     ax.legend(handles=[ml.Line2D([], [], marker=["o", "s", "^"][i], ls="", ms=4, color=cb[i],
                                  label=names.get(t, t.replace("_", " "))) for i, t in enumerate(groups)],
-              loc="upper left", handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2, frameon=True,
+              loc="upper left", fontsize=7, handletextpad=0.1, borderaxespad=0.1, labelspacing=0.2, frameon=True,
               framealpha=0.9, edgecolor="none", facecolor="white")
 
 
@@ -2425,6 +2532,79 @@ def sensitivity(atlas, subs, nums, out, prev=None):
         r"Sub-area & Alternative & $n$ & $\tau$ & med.\ $|\Delta|$ & max $|\Delta|$ & top-5 \\",
         r"\midrule", *body, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
+
+
+def fit_sensitivity(atlas, nums):
+    """How the host-tier fit (and so the edge counts and the robust-set bounds) moves with the memory assumptions:
+    the OS reserve (usable = 16 GB - reserve), the KV-cache context, and the runtime overhead. The 0.9 'fits'
+    fraction does not matter here because 'tight' files count as fitting. Memory is recomputed from the record's
+    file size; for text and vision records the 4k KV cache is recovered as min_mem - disk - overhead."""
+    import yaml
+    pipe = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())
+    ov = pipe["memory_model"]["overhead_gb"]
+    recs = atlas["records"]
+    host_mem = 16.0
+    base_reserve = 4.0
+
+    def scen_fit(reserve, ctx, ovm):
+        usable = host_mem - reserve
+        ok = {}
+        for r in recs:
+            cf = (r.get("compute_fit") or {}).get(HOST_TIER)
+            mm, dk = r.get("min_mem_gb"), r.get("disk_gb")
+            if cf is None or mm is None or dk is None:
+                ok[r["id"]] = cf in FEASIBLE
+                continue
+            if cf == "no" and mm <= host_mem - base_reserve:   # excluded for format/kernel reasons, not memory
+                ok[r["id"]] = False
+                continue
+            o = ov.get(r.get("area"), 0.5) if isinstance(ov, dict) else 0.5
+            kv = max(0.0, mm - dk - o) if r.get("area") in ("text", "vision") else 0.0
+            mem = dk + o * ovm + kv * ctx / 4096 + (0.0 if r.get("area") in ("text", "vision") else max(0.0, mm - dk - o))
+            ok[r["id"]] = mem <= usable
+        orig_ok = {r["model_id"] for r in recs if r.get("quant_method") == "none" and ok[r["id"]]}
+        fit = {r["model_id"] for r in recs if (bits_of(r) or 16) >= MIN_FIT_BITS and ok[r["id"]]
+               and (r.get("quant_method") != "torch_dynamic" or r["model_id"] in orig_ok)}
+        return fit, orig_ok
+
+    scen = [("Default (4\\,GB reserve, 4k context)", 4.0, 4096, 1.0), ("3\\,GB reserve", 3.0, 4096, 1.0),
+            ("5\\,GB reserve", 5.0, 4096, 1.0), ("6\\,GB reserve", 6.0, 4096, 1.0),
+            ("8k context", 4.0, 8192, 1.0), ("32k context", 4.0, 32768, 1.0), ("Overhead $\\times$2", 4.0, 4096, 2.0)]
+    edge_ids = {r["model_id"] for r in recs if r.get("role") == "edge"}
+    rows, out = [], {}
+    for name, res_gb, ctx, ovm in scen:
+        fit, orig = scen_fit(res_gb, ctx, ovm)
+        nfit = len(fit & edge_ids)
+        up, lo = [], []
+        for o in ROBUST_ROWS:
+            pts, hib, top, kind = o[10], o[11], o[4], o[1].get("kind")
+            key = (lambda x: x[0]) if hib else (lambda x: -x[0])
+            e = [x for x in pts if x[1] and x[1] <= EDGE_MAX_PARAMS and x[8] in fit]
+            el = [x for x in e if x[8] in orig]
+            up.append(per_metric_score(max(e, key=key)[0], top[0], kind, hib) if e else 0.0)
+            lo.append(per_metric_score(max(el, key=key)[0], top[0], kind, hib) if el else 0.0)
+        tag = name.split(" ")[0].replace("\\", "").replace(",", "").replace("$", "").lower()
+        out[tag] = (nfit, min(lo), max(up))
+        rows.append(f"{name} & {nfit:,} & {statistics.median(lo):.0f} ({min(lo):.0f}--{max(lo):.0f}) & "
+                    f"{statistics.median(up):.0f} ({min(up):.0f}--{max(up):.0f}) \\\\")
+        if name.startswith("Default"):
+            nums.set("fitsens.base.n", nfit, "{:,}")
+            nums.set("fitsens.base.diff", len((fit ^ fitting_models(recs)) & edge_ids))
+    allfit = [r.split(" & ")[1] for r in rows]
+    vals = [int(x.replace(",", "")) for x in allfit]
+    nums.set("fitsens.n.min", min(vals), "{:,}")
+    nums.set("fitsens.n.max", max(vals), "{:,}")
+    ups = [r.split(" & ")[3] for r in rows]
+    nums.set("fitsens.up.medians", ", ".join(sorted({u.split(" ")[0] for u in ups})))
+    lows = [int(r.split(" & ")[2].split(" ")[0]) for r in rows]
+    upm = [int(u.split(" ")[0]) for u in ups]
+    nums.set("fitsens.lo.median.min", min(lows)); nums.set("fitsens.lo.median.max", max(lows))
+    nums.set("fitsens.up.median.min", min(upm)); nums.set("fitsens.up.median.max", max(upm))
+    (OUT_DIR_HOLDER[0] / "tab_fit_sens.tex").write_text("\n".join([
+        "% Generated by paper/figures.py. Do not edit.",
+        r"\begin{tabular}{@{}lrrr@{}}", r"\toprule",
+        r"Host-tier assumption & Edge models that fit & Robust set, Orig. & Robust set, Ratio \\", r"\midrule",
+        *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
 
 def apply_load_rule(atlas):
     """Load-time quantized variants (PyTorch dynamic int8) need the original file in memory first, so they fit a tier

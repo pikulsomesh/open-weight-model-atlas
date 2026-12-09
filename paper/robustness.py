@@ -916,6 +916,7 @@ def tables(R, out):
 def run(atlas, subs, nums, out, plt, st, save, root):
     R = compute(atlas, subs, Path(root))
     set_numbers(R, nums)
+    split_half_pick(atlas, root, nums)
     tables(R, Path(out))
     (Path(out) / "robustness.json").write_text(json.dumps(R, indent=1, default=float) + "\n")
     fig = plt.figure(figsize=(st.FULL, 6.6), layout="constrained")
@@ -971,3 +972,77 @@ def main(argv=None):
 
 if __name__ == "__main__":
     main()
+
+
+# --------------------------------------------------------------------------- split-sample pick test (paper Sec. 5.6)
+
+def split_half_pick(atlas, root, nums, draws=1000, seed=7):
+    """Pick on one random half of a harness metric's items, judge on the other half. Candidates: edge models with a
+    file of >= 3.5 bits that fits the 16 GB host (load-time int8 only where the original fits) and with item outputs.
+    Gain = judged score of the atlas pick minus that of the most downloaded candidate, both as % of the best
+    candidate on the judging half (Eq. 1 ratio). Interval: percentiles over draws of the mean gain across metrics."""
+    root = Path(root)
+    rng = np.random.default_rng(seed)
+    items, _ = load_items(root)
+    cat = root / "bench" / "catalog.json"
+    dl = {m["model_id"]: m.get("hf_downloads") for m in json.loads(cat.read_text())["models"]} if cat.exists() else {}
+    host = "cpu_4c_16g"
+    by = defaultdict(list)
+    for r in atlas["records"]:
+        by[r["model_id"]].append(r)
+
+    def bits(r):
+        b = r.get("bits_per_weight") or r.get("quant_bits")
+        return float(b) if b else 16.0
+
+    fit = set()
+    for mid, rs in by.items():
+        o = next((r for r in rs if r.get("quant_method") == "none"), None)
+        if not o or o.get("role") != "edge":
+            continue
+        ook = (o.get("compute_fit") or {}).get(host) in ("fits", "tight")
+        if any(bits(r) >= 3.5 and (r.get("compute_fit") or {}).get(host) in ("fits", "tight")
+               and (r.get("quant_method") != "torch_dynamic" or ook) for r in rs):
+            fit.add(mid)
+    per_metric, used = [], []
+    for metric, models in sorted(items.items()):
+        st = _item_stat(metric, None)
+        if st is None:
+            continue
+        key = "errors" if metric.endswith("wer") else st[0]
+        models = {m: {i: x for i, x in v.items() if x.get(key) is not None} for m, v in models.items() if m in fit}
+        models = {m: v for m, v in models.items() if v}
+        if len(models) < MIN_MODELS or not any(dl.get(m) for m in models):
+            continue
+        ids, names, val, words = item_matrix(models, metric)
+        if len(ids) < 20:
+            continue
+        hib = st[1]
+        dpick = max((m for m in names if dl.get(m)), key=lambda m: dl[m])
+        di = names.index(dpick)
+        gains = []
+        for _ in range(draws):
+            perm = rng.permutation(len(ids))
+            a, b = perm[: len(ids) // 2], perm[len(ids) // 2:]
+            sa, sb = item_scores(val, words, a, hib), item_scores(val, words, b, hib)   # higher = better
+            pick = int(np.argmax(sa))
+            raw = -sb if (words is not None or not hib) else sb   # back to the metric's own scale
+
+            def ratio(i):
+                best = raw.min() if (words is not None or not hib) else raw.max()
+                v = raw[i]
+                if words is not None or not hib:
+                    return 100.0 if v == 0 else 100 * best / v
+                return 100 * v / best if best else 0.0
+            gains.append(ratio(pick) - ratio(di))
+        per_metric.append(np.array(gains))
+        used.append(metric)
+    if not per_metric:
+        return
+    M = np.vstack(per_metric)            # metrics x draws
+    mean_draw = M.mean(0)
+    nums.set("x.split.n", len(used))
+    nums.set("x.split.gain", float(mean_draw.mean()), "{:.1f}")
+    nums.set("x.split.gain.lo", float(np.percentile(mean_draw, 2.5)), "{:.1f}")
+    nums.set("x.split.gain.hi", float(np.percentile(mean_draw, 97.5)), "{:.1f}")
+    nums.set("x.split.pos", int(sum(1 for g in per_metric if g.mean() > 0)))
