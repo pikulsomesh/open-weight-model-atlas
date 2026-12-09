@@ -1,6 +1,6 @@
 # IFEval re-measurement of PUBLISHED IFEval scores, GitHub-hosted runners only.
 # Models and recipe: ifeval/models.yaml. Trigger: push to claude/** whose head commit message
-# contains "[ifeval ...]" (filters: models=, limit= (smoke, not committed), shards=), or dispatch.
+# contains "[ifeval ...]" (filters: models=, limit= (smoke, not committed), shards=, quant=), or dispatch.
 # The merged CSV is committed to docs/reports/ifeval_recheck_<run>.csv on the pushing branch and
 # printed in the merge log between IFEVAL_CSV_BEGIN/END.
 name: ifeval
@@ -108,7 +108,7 @@ jobs:
           python3 ifeval/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --shard "${{ matrix.shard }}" --chat ${{ matrix.chat }} \
             --max-tokens ${{ matrix.max_tokens }} --limit ${{ matrix.limit }} --out "results/$SLUG.json" \
-            ${CONVERT:+--convert "$CONVERT"} --backend "${{ matrix.backend || 'llama' }}" --dtype "${{ matrix.dtype || 'float32' }}"
+            ${CONVERT:+--convert "$CONVERT"} --backend "${{ matrix.backend || 'llama' }}" --dtype "${{ matrix.dtype || 'float32' }}" --quant "${{ matrix.quant || 'Q8_0' }}"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true
