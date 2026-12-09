@@ -9,8 +9,9 @@ never drift from the named repository and site. Rules and venue background:
 | Anonymous branch `icml2027-submission` | `.github/workflows/anon-sync.yml` rebuilds it on every push to `main` with `tools/anonymize_repo.py` and the rules in `anonymize.yaml` | automatic |
 | Anonymous code mirror | anonymous.4open.science, tracking that branch with auto-update on | one-time setup by the owner (below) |
 | Anonymous site | a neutral GitHub organization's Pages site, built from that branch by `anon-site-host/deploy.yml` | one-time setup by the owner (below) |
-| Croissant record, datasheet | `paper/metadata/` | regenerated in a follow-up PR |
-| Supplementary zip, checklist | built from the frozen branch | at freeze |
+| Croissant record, datasheet | `paper/metadata/` (`make croissant`; anon-sync refreshes the record on every sync) | automatic / by hand |
+| Reproducibility checklist | [`reproducibility_checklist.md`](reproducibility_checklist.md) | written |
+| Supplementary zip | `tools/build_supplementary.py` on a checkout of the frozen branch (CODE_LINK.txt, checklist, SHA-256 manifest; about 14 MB) | at freeze |
 
 ## What the anonymizer does
 
@@ -72,4 +73,6 @@ second personal account.
    workflow leaves the branch alone, and the deploy workflow keeps serving the
    frozen copy.
 2. Turn off auto-update on the anonymous mirror.
-3. Build the supplementary zip from the frozen branch.
+3. Build the supplementary zip from the frozen branch:
+   `git fetch origin icml2027-submission && git worktree add /tmp/frozen FETCH_HEAD &&
+   python tools/build_supplementary.py --tree /tmp/frozen --out dist/supplementary.zip --code-link <mirror URL> --site-link <site URL>`
