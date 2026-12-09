@@ -31,6 +31,12 @@ def files(http: Http, mid: str) -> list[tuple[str, int]]:
 def main(ids: list[str]) -> int:
     http = Http(token=get_key("HF_TOKEN"), min_interval_s=0.3, max_age_s=0)
     for mid in ids:
+        if mid.startswith("datasets/"):
+            tree = http.get_json(f"{HF}/api/{mid}/tree/main", params={"recursive": "true"}) or []
+            print(f"\n## {mid}\n")
+            for t in tree[:80]:
+                print(f"- {t.get('type')} {t['path']} {((t.get('lfs') or {}).get('size') or t.get('size') or 0) / 1e6:.1f} MB")
+            continue
         d = http.get_json(f"{HF}/api/models/{mid}")
         print(f"\n## {mid}\n")
         if not d:
