@@ -1,0 +1,151 @@
+hf_id	role	source	source_model	how	params_b	pipeline_tag	license	created	likes	downloads	why
+Artigenz/Artigenz-Coder-DS-6.7B	edge	bigcodebench	Artigenz-Coder-DS-6.7B	hf_id	6.741	text-generation	other	2024-04-15	19.0	60.0	bigcodebench_complete: edge rank 3/32
+Bin12345/AutoCoder_QW_7B	edge	bigcodebench	AutoCoder-QW-7B	hf_id	7.25	text-generation	apache-2.0	2024-06-23	12.0	41.0	bigcodebench_complete: edge rank 9/32
+Bin12345/AutoCoder_S_6.7B	edge	bigcodebench	AutoCoder-S-6.7B	hf_id	6.741	text-generation	apache-2.0	2024-05-23	45.0	51.0	bigcodebench_complete: edge rank 3/32
+NTQAI/Nxcode-CQ-7B-orpo	edge	bigcodebench	Nxcode-CQ-7B-Orpo	hf_id	7.25	text-generation	other	2024-04-24	149.0	196.0	bigcodebench_complete: edge rank 5/32
+SenseLLM/ReflectionCoder-CL-7B	edge	bigcodebench	ReflectionCoder-CL-7B	hf_id	6.739	text-generation	apache-2.0	2024-05-28	1.0	22.0	bigcodebench_complete: edge rank 10/32
+SenseLLM/ReflectionCoder-DS-6.7B	edge	bigcodebench	ReflectionCoder-DS-6.7B	hf_id	6.739	text-generation	apache-2.0	2024-05-28	3.0	27.0	bigcodebench_complete: edge rank 3/32
+deepseek-ai/deepseek-coder-1.3b-base	edge	bigcodebench	DeepSeek-Coder-1.3B-Base	hf_id	1.3	text-generation	other	2023-10-28	118.0	15283.0	bigcodebench_complete: popular (118 likes)
+ibm-granite/granite-8b-code-base-4k	edge	bigcodebench	Granite-Code-8B-Base	hf_id	8.055	text-generation	apache-2.0	2024-04-21	32.0	2448.0	bigcodebench_complete: edge rank 13/32
+ibm-granite/granite-8b-code-instruct-4k	edge	bigcodebench	Granite-Code-8B-Instruct	hf_id	8.055	text-generation	apache-2.0	2024-04-26	115.0	1314.0	bigcodebench_complete: edge rank 10/32
+infly/OpenCoder-8B-Instruct	edge	bigcodebench	OpenCoder-8B-Instruct	hf_id	7.771	text-generation	other	2024-11-07	208.0	845.0	bigcodebench_complete: edge rank 1/32
+m-a-p/OpenCodeInterpreter-DS-1.3B	edge	bigcodebench	OpenCodeInterpreter-DS-1.3B	hf_id	1.346	text-generation	apache-2.0	2024-02-26	26.0	92.0	bigcodebench_complete: popular (26 likes)
+m-a-p/OpenCodeInterpreter-DS-6.7B	edge	bigcodebench	OpenCodeInterpreter-DS-6.7B	hf_id	6.741	text-generation	apache-2.0	2024-02-19	139.0	149.0	bigcodebench_complete: edge rank 5/32
+microsoft/wavecoder-ultra-6.7b	edge	bigcodebench	WaveCoder-Ultra-6.7B	hf_id	6.7	text-generation	mit	2024-04-11	82.0	799.0	bigcodebench_complete: edge rank 6/32
+mistralai/Mamba-Codestral-7B-v0.1	edge	bigcodebench	Codestral-Mamba	hf_id	7.285		apache-2.0	2024-07-16	619.0	18073.0	bigcodebench_complete: edge rank 5/32
+PRIME-RL/Eurus-2-7B-PRIME	edge	epoch_benchmarks	Eurus-2-7B-PRIME	name_exact	7.616	text-generation	apache-2.0	2024-12-31	62.0	978.0	gpqa_diamond: edge rank 4/5
+mistralai/Mistral-7B-v0.3	edge	epoch_benchmarks	Mistral 7B v0.3	name_exact_of_3	7.248		apache-2.0	2024-05-22	607.0	583787.0	gpqa_diamond: edge rank 5/5
+HiDream-ai/HiDream-O1-Image	edge	lmarena	HiDream-O1-Image	name_exact_of_7	8.805	image-text-to-image	mit	2026-05-08	560.0	53989.0	t2i_arena: edge rank 1/1
+Nexusflow/Starling-LM-7B-beta	edge	lmarena	Starling LM 7B Beta	name_exact_of_2	7.242	text-generation	apache-2.0	2024-03-19	344.0	1677.0	lmarena_text: edge rank 6/19
+dphn/dolphin-2.2.1-mistral-7b	edge	lmarena	Dolphin 2.2.1 Mistral 7B	name_exact	7.242	text-generation	apache-2.0	2023-10-30	196.0	367.0	lmarena_text: edge rank 12/19
+stabilityai/stablelm-tuned-alpha-7b	edge	lmarena	StableLM Tuned Alpha 7B	name_exact_of_3	7.0	text-generation	cc-by-nc-sa-4.0	2023-04-19	361.0	1061.0	lmarena_text: popular (361 likes)
+togethercomputer/StripedHyena-Nous-7B	edge	lmarena	StripedHyena Nous 7B	name_exact	7.646	text-generation	apache-2.0	2023-12-04	145.0	193.0	lmarena_text: popular (145 likes)
+zai-org/chatglm-6b	edge	lmarena	ChatGLM 6B	name_exact_of_4	6.0			2023-03-13	2881.0	1485.0	lmarena_text: popular (2881 likes)
+zai-org/chatglm2-6b	edge	lmarena	ChatGLM2 6B	name_exact_of_6	6.0			2023-06-24	2057.0	280233.0	lmarena_text: popular (2057 likes)
+zai-org/chatglm3-6b	edge	lmarena	ChatGLM3 6B	name_exact_of_3	6.244			2023-10-25	1165.0	38560.0	lmarena_text: popular (1165 likes)
+caskcsg/Llama-3-8B-NExtLong-512K-Instruct	edge	longbench_v2	NExtLong 8B (2025-01-23)	hf_id	8.03			2025-01-21	6.0	9.0	longbench_v2: edge rank 2/3
+zhifeixie/Audio-Reasoner	edge	mmau	Audio Reasoner (8.2B)	name_exact	8.397		mit	2025-03-05	18.0	167.0	mmau: edge rank 3/4
+ATH-MaaS/Marco-o1	edge	open_llm_leaderboard_v2	AIDC-AI/Marco-o1	hf_id	7.616	text-generation	apache-2.0	2024-11-13	711.0	815.0	ifeval: edge rank 70/220, 711 likes
+Bllossom/llama-3.2-Korean-Bllossom-AICA-5B	edge	open_llm_leaderboard_v2	Bllossom/llama-3.2-Korean-Bllossom-AICA-5B	hf_id	5.199	image-text-to-text	llama3.2	2024-12-12	101.0	230.0	ifeval: edge rank 61/220, 101 likes
+Deci/DeciLM-7B	edge	open_llm_leaderboard_v2	Deci/DeciLM-7B	hf_id	7.044	text-generation	apache-2.0	2023-12-10	226.0	989.0	ifeval: edge rank 123/220, 226 likes
+Goekdeniz-Guelmez/Josiefied-Qwen2.5-7B-Instruct-abliterated-v2	edge	open_llm_leaderboard_v2	Isaak-Carter/Josiefied-Qwen2.5-7B-Instruct-abliterated-v2	hf_id	7.616	text-generation	apache-2.0	2024-09-20	18.0	780.0	ifeval: edge rank 7/220, 18 likes
+Groq/Llama-3-Groq-8B-Tool-Use	edge	open_llm_leaderboard_v2	Groq/Llama-3-Groq-8B-Tool-Use	hf_id	8.03	text-generation	llama3	2024-06-24	309.0	698.0	ifeval: edge rank 37/220, 309 likes
+HuggingFaceH4/zephyr-7b-gemma-v0.1	edge	open_llm_leaderboard_v2	HuggingFaceH4/zephyr-7b-gemma-v0.1	hf_id	8.538	text-generation	other	2024-03-01	124.0	229.0	ifeval: edge rank 111/220, 124 likes
+HuggingFaceTB/SmolLM-1.7B-Instruct	edge	open_llm_leaderboard_v2	HuggingFaceTB/SmolLM-1.7B-Instruct	hf_id	1.711	text-generation	apache-2.0	2024-07-15	124.0	13973.0	ifeval: edge rank 151/220, 124 likes
+HuggingFaceTB/SmolLM-135M-Instruct	edge	open_llm_leaderboard_v2	HuggingFaceTB/SmolLM-135M-Instruct	hf_id	0.135	text-generation	apache-2.0	2024-07-15	147.0	33773.0	ifeval: edge rank 213/220, 147 likes
+HuggingFaceTB/SmolLM2-1.7B-Instruct	edge	open_llm_leaderboard_v2	HuggingFaceTB/SmolLM2-1.7B-Instruct	hf_id	1.711	text-generation	apache-2.0	2024-10-31	778.0	213566.0	ifeval: edge rank 54/220, 778 likes
+HuggingFaceTB/SmolLM2-135M-Instruct	edge	open_llm_leaderboard_v2	HuggingFaceTB/SmolLM2-135M-Instruct	hf_id	0.135	text-generation	apache-2.0	2024-10-31	477.0	920427.0	ifeval: edge rank 123/220, 477 likes
+HuggingFaceTB/SmolLM2-360M-Instruct	edge	open_llm_leaderboard_v2	HuggingFaceTB/SmolLM2-360M-Instruct	hf_id	0.362	text-generation	apache-2.0	2024-10-31	253.0	237188.0	ifeval: edge rank 99/220, 253 likes
+IlyaGusev/gemma-2-9b-it-abliterated	edge	open_llm_leaderboard_v2	IlyaGusev/gemma-2-9b-it-abliterated	hf_id	9.242	text-generation	gemma	2024-07-13	57.0	1054.0	ifeval: edge rank 12/220, 57 likes
+Intel/neural-chat-7b-v3-1	edge	open_llm_leaderboard_v2	Intel/neural-chat-7b-v3-1	hf_id	7.242	text-generation	apache-2.0	2023-11-14	546.0	481.0	ifeval: edge rank 71/220, 546 likes
+Joseph717171/Llama-3.1-SuperNova-8B-Lite_TIES_with_Base	edge	open_llm_leaderboard_v2	Joseph717171/Llama-3.1-SuperNova-8B-Lite_TIES_with_Base	hf_id	8.03	text-generation	llama3.1	2024-10-02	11.0	202.0	ifeval: edge rank 3/220, 11 likes
+MLP-KTLim/llama-3-Korean-Bllossom-8B	edge	open_llm_leaderboard_v2	MLP-KTLim/llama-3-Korean-Bllossom-8B	hf_id	8.03	text-generation	llama3	2024-04-25	396.0	1162.0	ifeval: edge rank 63/220, 396 likes
+NousResearch/Hermes-2-Pro-Mistral-7B	edge	open_llm_leaderboard_v2	NousResearch/Hermes-2-Pro-Mistral-7B	hf_id	7.242	text-generation	apache-2.0	2024-03-11	511.0	2731.0	ifeval: edge rank 44/220, 511 likes
+NousResearch/Nous-Hermes-2-Mistral-7B-DPO	edge	open_llm_leaderboard_v2	NousResearch/Nous-Hermes-2-Mistral-7B-DPO	hf_id	7.242	text-generation	apache-2.0	2024-02-18	224.0	678.0	ifeval: edge rank 41/220, 224 likes
+NousResearch/Yarn-Mistral-7b-128k	edge	open_llm_leaderboard_v2	NousResearch/Yarn-Mistral-7b-128k	hf_id	7.0	text-generation	apache-2.0	2023-10-31	574.0	590.0	ifeval: edge rank 188/220, 574 likes
+Open-Orca/Mistral-7B-OpenOrca	edge	open_llm_leaderboard_v2	Open-Orca/Mistral-7B-OpenOrca	hf_id	7.0	text-generation	apache-2.0	2023-09-29	690.0	474.0	ifeval: edge rank 65/220, 690 likes
+Orenguteng/Llama-3.1-8B-Lexi-Uncensored	edge	open_llm_leaderboard_v2	Orenguteng/Llama-3.1-8B-Lexi-Uncensored	hf_id	8.03	text-generation	llama3.1	2024-07-26	48.0	163.0	ifeval: edge rank 8/220, 48 likes
+PygmalionAI/pygmalion-6b	edge	open_llm_leaderboard_v2	PygmalionAI/pygmalion-6b	hf_id	6.0	text-generation	creativeml-openrail-m	2023-01-07	749.0	745.0	ifeval: edge rank 177/220, 749 likes
+RLHFlow/ArmoRM-Llama3-8B-v0.1	edge	open_llm_leaderboard_v2	RLHFlow/ArmoRM-Llama3-8B-v0.1	hf_id	7.511	text-classification	llama3	2024-05-23	187.0	13882.0	ifeval: edge rank 190/220, 187 likes
+SanjiWatsuki/Silicon-Maid-7B	edge	open_llm_leaderboard_v2	SanjiWatsuki/Silicon-Maid-7B	hf_id	7.242	text-generation	cc-by-4.0	2023-12-27	120.0	166.0	ifeval: edge rank 54/220, 120 likes
+Sao10K/L3-8B-Lunaris-v1	edge	open_llm_leaderboard_v2	Sao10K/L3-8B-Lunaris-v1	hf_id	8.03	text-generation	llama3	2024-06-26	151.0	2818.0	ifeval: edge rank 23/220, 151 likes
+SentientAGI/Dobby-Mini-Leashed-Llama-3.1-8B	edge	open_llm_leaderboard_v2	SentientAGI/Dobby-Mini-Leashed-Llama-3.1-8B	hf_id	8.03	text-generation	llama3.1	2025-01-22	12.0	72.0	ifeval: edge rank 7/220, 12 likes
+SentientAGI/Dobby-Mini-Unhinged-Llama-3.1-8B	edge	open_llm_leaderboard_v2	SentientAGI/Dobby-Mini-Unhinged-Llama-3.1-8B	hf_id	8.03	text-generation	llama3.1	2025-01-22	49.0	493.0	ifeval: edge rank 12/220, 49 likes
+SicariusSicariiStuff/Wingless_Imp_8B	edge	open_llm_leaderboard_v2	SicariusSicariiStuff/Wingless_Imp_8B	hf_id	8.03		llama3.1	2025-01-24	24.0	482.0	ifeval: edge rank 14/220, 24 likes
+Skywork/Skywork-o1-Open-Llama-3.1-8B	edge	open_llm_leaderboard_v2	Skywork/Skywork-o1-Open-Llama-3.1-8B	hf_id	8.03	text-generation	other	2024-11-26	115.0	185.0	ifeval: edge rank 105/220, 115 likes
+TencentARC/LLaMA-Pro-8B	edge	open_llm_leaderboard_v2	TencentARC/LLaMA-Pro-8B	hf_id	8.357	text-generation	llama2	2024-01-05	168.0	589.0	ifeval: edge rank 157/220, 168 likes
+TinyLlama/TinyLlama-1.1B-Chat-v0.6	edge	open_llm_leaderboard_v2	TinyLlama/TinyLlama-1.1B-Chat-v0.6	hf_id	1.1	text-generation	apache-2.0	2023-11-20	118.0	4760.0	ifeval: edge rank 205/220, 118 likes
+UCLA-AGI/Gemma-2-9B-It-SPPO-Iter3	edge	open_llm_leaderboard_v2	UCLA-AGI/Gemma-2-9B-It-SPPO-Iter3	hf_id	9.242	text-generation	gemma	2024-06-29	128.0	2025.0	ifeval: edge rank 113/220, 128 likes
+Xiaojian9992024/Qwen2.5-Dyanka-7B-Preview	edge	open_llm_leaderboard_v2	Xiaojian9992024/Qwen2.5-Dyanka-7B-Preview	hf_id	7.616	text-generation	apache-2.0	2025-02-25	12.0	86.0	ifeval: edge rank 8/220, 12 likes
+ZeroXClem/Qwen2.5-7B-HomerCreative-Mix	edge	open_llm_leaderboard_v2	ZeroXClem/Qwen2.5-7B-HomerCreative-Mix	hf_id	7.616	text-generation	apache-2.0	2024-11-21	11.0	110.0	ifeval: edge rank 7/220, 11 likes
+akjindal53244/Llama-3.1-Storm-8B	edge	open_llm_leaderboard_v2	akjindal53244/Llama-3.1-Storm-8B	hf_id	8.03	text-generation	llama3.1	2024-08-12	178.0	2116.0	ifeval: edge rank 3/220, 178 likes
+apple/DCLM-7B	edge	open_llm_leaderboard_v2	apple/DCLM-7B	hf_id	6.89		apple-ascl	2024-07-11	835.0	357.0	ifeval: edge rank 172/220, 835 likes
+arcee-ai/Llama-3.1-SuperNova-Lite	edge	open_llm_leaderboard_v2	arcee-ai/Llama-3.1-SuperNova-Lite	hf_id	8.03	text-generation	llama3	2024-09-10	197.0	2262.0	ifeval: edge rank 5/220, 197 likes
+arcee-ai/Llama-Spark	edge	open_llm_leaderboard_v2	arcee-ai/Llama-Spark	hf_id	8.03	text-generation	llama3	2024-07-26	28.0	179.0	ifeval: edge rank 7/220, 28 likes
+dnhkng/RYS-Llama-3.1-8B-Instruct	edge	open_llm_leaderboard_v2	dnhkng/RYS-Llama-3.1-8B-Instruct	hf_id	8.685		mit	2024-08-08	10.0	90.0	ifeval: edge rank 8/220, 10 likes
+dphn/Dolphin3.0-Llama3.1-8B	edge	open_llm_leaderboard_v2	cognitivecomputations/Dolphin3.0-Llama3.1-8B	hf_id	8.03		llama3.1	2024-12-29	431.0	3867.0	ifeval: edge rank 8/220, 431 likes
+fblgit/una-cybertron-7b-v2-bf16	edge	open_llm_leaderboard_v2	fblgit/una-cybertron-7b-v2-bf16	hf_id	7.242	text-generation	apache-2.0	2023-12-02	116.0	147.0	ifeval: edge rank 71/220, 116 likes
+google/flan-t5-base	edge	open_llm_leaderboard_v2	google/flan-t5-base	hf_id	0.248		apache-2.0	2022-10-21	1114.0	885386.0	ifeval: edge rank 190/220, 1114 likes
+google/flan-t5-large	edge	open_llm_leaderboard_v2	google/flan-t5-large	hf_id	0.783		apache-2.0	2022-10-21	896.0	309727.0	ifeval: edge rank 166/220, 896 likes
+google/flan-t5-small	edge	open_llm_leaderboard_v2	google/flan-t5-small	hf_id	0.077		apache-2.0	2022-10-21	504.0	190005.0	ifeval: edge rank 205/220, 504 likes
+lmsys/vicuna-7b-v1.3	edge	open_llm_leaderboard_v2	lmsys/vicuna-7b-v1.3	hf_id	7.0	text-generation		2023-06-18	141.0	3598.0	ifeval: edge rank 122/220, 141 likes
+microsoft/Orca-2-7b	edge	open_llm_leaderboard_v2	microsoft/Orca-2-7b	hf_id	7.0	text-generation	other	2023-11-14	223.0	892.0	ifeval: edge rank 169/220, 223 likes
+mistralai/Ministral-8B-Instruct-2410	edge	open_llm_leaderboard_v2	mistralai/Ministral-8B-Instruct-2410	hf_id	8.02		other	2024-10-15	590.0	127223.0	ifeval: edge rank 40/220, 590 likes
+mlabonne/NeuralBeagle14-7B	edge	open_llm_leaderboard_v2	mlabonne/NeuralBeagle14-7B	hf_id	7.242	text-generation	cc-by-nc-4.0	2024-01-15	160.0	271.0	ifeval: edge rank 67/220, 160 likes
+mlabonne/phixtral-2x2_8	edge	open_llm_leaderboard_v2	mlabonne/phixtral-2x2_8	hf_id	4.458	text-generation	mit	2024-01-07	150.0	222.0	ifeval: edge rank 107/220, 150 likes
+nvidia/Hymba-1.5B-Instruct	edge	open_llm_leaderboard_v2	nvidia/Hymba-1.5B-Instruct	hf_id	1.523	text-generation	other	2024-10-31	248.0	788.0	ifeval: edge rank 38/220, 248 likes
+nvidia/Minitron-4B-Base	edge	open_llm_leaderboard_v2	nvidia/Minitron-4B-Base	hf_id	4.0	text-generation	other	2024-07-19	138.0	2641.0	ifeval: edge rank 161/220, 138 likes
+nvidia/Mistral-NeMo-Minitron-8B-Base	edge	open_llm_leaderboard_v2	nvidia/Mistral-NeMo-Minitron-8B-Base	hf_id	8.414	text-generation	other	2024-08-19	180.0	2196.0	ifeval: edge rank 187/220, 180 likes
+open-thoughts/OpenThinker-7B	edge	open_llm_leaderboard_v2	open-thoughts/OpenThinker-7B	hf_id	7.616	text-generation	apache-2.0	2025-01-28	140.0	955.0	ifeval: edge rank 94/220, 140 likes
+openchat/openchat-3.5-1210	edge	open_llm_leaderboard_v2	openchat/openchat-3.5-1210	hf_id	7.242	text-generation	apache-2.0	2023-12-12	278.0	1872.0	ifeval: edge rank 38/220, 278 likes
+pankajmathur/orca_mini_3b	edge	open_llm_leaderboard_v2	pankajmathur/orca_mini_3b	hf_id	3.426	text-generation	cc-by-nc-sa-4.0	2023-06-22	165.0	272.0	ifeval: edge rank 217/220, 165 likes
+princeton-nlp/gemma-2-9b-it-SimPO	edge	open_llm_leaderboard_v2	princeton-nlp/gemma-2-9b-it-SimPO	hf_id	9.242	text-generation	mit	2024-07-16	171.0	767.0	ifeval: edge rank 113/220, 171 likes
+sarvamai/OpenHathi-7B-Hi-v0.1-Base	edge	open_llm_leaderboard_v2	sarvamai/OpenHathi-7B-Hi-v0.1-Base	hf_id	6.87	text-generation	llama2	2023-12-13	119.0	1457.0	ifeval: edge rank 196/220, 119 likes
+senseable/WestLake-7B-v2	edge	open_llm_leaderboard_v2	senseable/WestLake-7B-v2	hf_id	7.242	text-generation	apache-2.0	2024-01-22	116.0	148.0	ifeval: edge rank 84/220, 116 likes
+stabilityai/stablelm-2-zephyr-1_6b	edge	open_llm_leaderboard_v2	stabilityai/stablelm-2-zephyr-1_6b	hf_id	1.645	text-generation	other	2024-01-19	188.0	4427.0	ifeval: edge rank 112/220, 188 likes
+suayptalha/HomerCreativeAnvita-Mix-Qw7B	edge	open_llm_leaderboard_v2	suayptalha/HomerCreativeAnvita-Mix-Qw7B	hf_id	7.616	text-generation	apache-2.0	2024-11-22	12.0	74.0	ifeval: edge rank 7/220, 12 likes
+togethercomputer/GPT-JT-6B-v1	edge	open_llm_leaderboard_v2	togethercomputer/GPT-JT-6B-v1	hf_id	6.0	text-generation	apache-2.0	2022-11-24	302.0	731.0	ifeval: edge rank 179/220, 302 likes
+togethercomputer/LLaMA-2-7B-32K	edge	open_llm_leaderboard_v2	togethercomputer/LLaMA-2-7B-32K	hf_id	7.0	text-generation	llama2	2023-07-26	537.0	3270.0	ifeval: edge rank 191/220, 537 likes
+togethercomputer/Llama-2-7B-32K-Instruct	edge	open_llm_leaderboard_v2	togethercomputer/Llama-2-7B-32K-Instruct	hf_id	7.0	text-generation	llama2	2023-08-08	159.0	1192.0	ifeval: edge rank 174/220, 159 likes
+togethercomputer/RedPajama-INCITE-7B-Instruct	edge	open_llm_leaderboard_v2	togethercomputer/RedPajama-INCITE-7B-Instruct	hf_id	7.0	text-generation	apache-2.0	2023-05-05	108.0	756.0	ifeval: edge rank 179/220, 108 likes
+togethercomputer/RedPajama-INCITE-Chat-3B-v1	edge	open_llm_leaderboard_v2	togethercomputer/RedPajama-INCITE-Chat-3B-v1	hf_id	3.0	text-generation	apache-2.0	2023-05-05	151.0	800.0	ifeval: edge rank 202/220, 151 likes
+vicgalle/Configurable-Llama-3.1-8B-Instruct	edge	open_llm_leaderboard_v2	vicgalle/Configurable-Llama-3.1-8B-Instruct	hf_id	8.03	text-generation	apache-2.0	2024-07-24	16.0	75.0	ifeval: edge rank 1/220, 16 likes
+zai-org/glm-4-9b-chat	edge	open_llm_leaderboard_v2	THUDM/glm-4-9b-chat	hf_id	9.4		other	2024-06-04	723.0	38697.0	ifeval: edge rank 220/220, 723 likes
+zai-org/glm-4-9b-chat-1m	edge	open_llm_leaderboard_v2	THUDM/glm-4-9b-chat-1m	hf_id	9.484		other	2024-06-04	202.0	16296.0	ifeval: edge rank 220/220, 202 likes
+ATH-MaaS/Ovis2-2B	edge	openvlm	Ovis2-2B	hf_id	2.456	image-text-to-text	apache-2.0	2025-02-10	60.0	223.0	mmmu_val: popular (60 likes); mathvista: edge rank 13/66; ocrbench: edge rank 11/67
+BytedanceDouyinContent/SAIL-VL-1d5-2B	edge	openvlm	SAIL-VL-1.5-2B	hf_id	2.471		apache-2.0	2025-04-16	12.0	119.0	mmmu_val: popular (12 likes); mathvista: edge rank 10/66; ocrbench: edge rank 2/67
+BytedanceDouyinContent/SAIL-VL-1d5-8B	edge	openvlm	SAIL-VL-1.5-8B	hf_id	7.947		apache-2.0	2025-04-16	2.0	26.0	mmmu_val: edge rank 9/66; mathvista: edge rank 3/66; ocrbench: edge rank 4/67
+BytedanceDouyinContent/SAIL-VL-1d6-8B	edge	openvlm	SAIL-VL-1.6-8B	hf_id	8.333		apache-2.0	2025-04-22	15.0	124.0	mmmu_val: edge rank 8/66; mathvista: edge rank 3/66; ocrbench: edge rank 2/67
+FlashVL/FlashVL-2B-Dynamic-ISS	edge	openvlm	Flash-VL-2B-Dynamic-ISS	hf_id	2.533	image-text-to-text	apache-2.0	2025-05-19	2.0	19.0	mathvista: edge rank 15/66; ocrbench: edge rank 11/67
+HuggingFaceTB/SmolVLM2-256M-Video-Instruct	edge	openvlm	SmolVLM2-256M	hf_id	0.256	image-text-to-text	apache-2.0	2025-02-11	282.0	48276.0	mmmu_val: popular (282 likes); mathvista: popular (282 likes); ocrbench: popular (282 likes)
+HuggingFaceTB/SmolVLM2-500M-Video-Instruct	edge	openvlm	SmolVLM2-500M	hf_id	0.507	image-text-to-text	apache-2.0	2025-02-11	202.0	1441794.0	mmmu_val: popular (202 likes); mathvista: popular (202 likes); ocrbench: popular (202 likes)
+LiAutoAD/Ristretto-3B	edge	openvlm	Ristretto-3B	hf_id	3.839	image-text-to-text	apache-2.0	2025-03-26	10.0	53.0	mmmu_val: edge rank 14/66; mathvista: edge rank 10/66; ocrbench: edge rank 11/67
+Lin-Chen/ShareGPT4V-7B	edge	openvlm	ShareGPT4V-7B	name_exact_of_4	7.0	image-text-to-text		2023-11-20	86.0	1222.0	mmmu_val: popular (86 likes); mathvista: popular (86 likes); ocrbench: popular (86 likes)
+NCSOFT/VARCO-VISION-2.0-1.7B	edge	openvlm	VARCO-VISION-2.0-1.7B	hf_id	2.124	image-text-to-text	cc-by-nc-4.0	2025-07-08	25.0	660.0	mmmu_val: popular (25 likes); mathvista: popular (25 likes); ocrbench: popular (25 likes)
+Sony/AKI-4B-phi-3.5-mini	edge	openvlm	AKI-4B	hf_id	4.331	image-text-to-text	cc-by-nc-4.0	2025-03-12	27.0	35.0	mmmu_val: popular (27 likes); mathvista: popular (27 likes); ocrbench: popular (27 likes)
+THUdyh/Ola-7b	edge	openvlm	Ola-7b	hf_id	8.879	any-to-any	apache-2.0	2025-01-25	45.0	194.0	mmmu_val: edge rank 6/66; mathvista: edge rank 8/66; ocrbench: popular (45 likes)
+bytedance-research/Valley2-DPO	edge	openvlm	valley2_dpo	hf_id	8.88		apache-2.0	2025-04-14	5.0	47.0	mmmu_val: edge rank 4/66; mathvista: edge rank 8/66; ocrbench: edge rank 11/67
+hanchaow/QTuneVL1_5-2B	edge	openvlm	QTuneVL1.5-2B	hf_id	2.089	image-text-to-text	mit	2025-06-23	0.0	28.0	ocrbench: edge rank 11/67
+hanchaow/QTuneVL1_5-3B	edge	openvlm	QTuneVL1.5-3B	hf_id	3.755	image-text-to-text	apache-2.0	2025-07-31	1.0	10.0	mmmu_val: edge rank 10/66; mathvista: edge rank 13/66; ocrbench: edge rank 14/67
+xtuner/llava-internlm2-7b	edge	openvlm	LLaVA-InternLM2-7B (QLoRA)	name_exact	7.0	image-text-to-text		2024-01-16	5.0	1423.0	mmmu_val: popular (5 likes); mathvista: popular (5 likes); ocrbench: popular (5 likes)
+yangjie-cv/WeThink-Qwen2.5VL-7B	edge	openvlm	WeThink-Qwen2.5VL-7B	hf_id	8.292		apache-2.0	2025-05-21	5.0	12.0	mmmu_val: edge rank 3/66; mathvista: edge rank 5/66; ocrbench: edge rank 3/67
+In2Training/FILM-7B	edge	ruler	FILM-7B (7B)	name_exact	7.242	text-generation	apache-2.0	2024-04-15	12.0	48.0	ruler_128k: edge rank 6/7
+internlm/internlm2_5-7b-chat-1m	edge	ruler	InternLM2.5 (7B)	hf_id	7.738	text-generation	other	2024-06-28	72.0	660.0	ruler_128k: edge rank 4/7
+princeton-nlp/Llama-3-8B-ProLong-512k-Instruct	edge	ruler	ProLong (8B)	hf_id	8.03		llama3	2024-08-22	26.0	8732.0	ruler_128k: edge rank 2/7
+zai-org/chatglm3-6b-128k	edge	ruler	GLM3 (6B)	hf_id	6.0			2024-01-30	81.0	320.0	ruler_128k: edge rank 6/7
+TIGER-Lab/ConsistI2V	edge	vbench	ConsistI2V	name_exact	1.25		mit	2024-02-25	8.0	46.0	vbench_i2v: edge rank 2/2
+Yntec/Luma	edge	vbench	Luma	name_exact	0.86	text-to-image	creativeml-openrail-m	2023-07-24	6.0	100.0	vbench_total: edge rank 2/9
+vinguyen0891/Vivy-R-Vision-3B-GGUF	edge	vbench	Vivy-R-Vision-3B	hf_id	0.0		apache-2.0	2026-10-17	2.0	700.0	vbench_total: edge rank 1/9; vbench_i2v: edge rank 1/2
+KangarooGroup/kangaroo	edge	videomme	Kangaroo (8B)	name_exact	8.359	video-text-to-text	apache-2.0	2024-07-11	15.0	69.0	videomme: edge rank 2/2
+asp-prototyping/long-llava-qwen2-7b	edge	videomme	Long-LLaVA (7B)	hf_id	7.936		apache-2.0	2024-08-30	11.0	77.0	videomme: edge rank 2/2
+Infinigence/Megrez-3B-Omni	edge	voicebench	Megrez-3B-Omni	name_exact	4.009		apache-2.0	2024-12-16	135.0	139.0	voicebench: edge rank 5/5
+deepseek-ai/DeepSeek-Coder-V2-Instruct	reference	bigcodebench	DeepSeek-Coder-V2-Instruct	hf_id	235.741	text-generation	other	2024-06-14	704.0	3833.0	bigcodebench_complete: near current best open model
+Qwen/Qwen3-235B-A22B-Instruct-2507	reference	lmarena	Qwen3-235B-A22B-Instruct (2507)	name_exact_of_2	235.094	text-generation	apache-2.0	2025-07-21	810.0	24708.0	lmarena_text: near current best open model
+Qwen/Qwen3-235B-A22B-Thinking-2507	reference	lmarena	Qwen3-235B-A22B-Thinking (2507)	name_exact_of_2	235.094	text-generation	apache-2.0	2025-07-25	413.0	6520.0	lmarena_text: near current best open model
+Qwen/Qwen3-VL-235B-A22B-Thinking	reference	lmarena	Qwen3-VL-235B-A22B-Thinking	name_exact	235.67	image-text-to-text	apache-2.0	2025-09-22	415.0	14160.0	lmarena_text: near current best open model
+XiaomiMiMo/MiMo-V2-Flash	reference	lmarena	MiMo-V2-Flash (Non-Thinking)	name_exact	309.767	text-generation	mit	2025-12-16	744.0	7853.0	lmarena_text: near current best open model
+XiaomiMiMo/MiMo-V2.5	reference	lmarena	MiMo-V2.5	name_exact	310.756	text-generation	mit	2026-04-27	434.0	13729.0	lmarena_text: near current best open model
+XiaomiMiMo/MiMo-V2.5-Pro	reference	lmarena	MiMo-V2.5-Pro	name_exact_of_20	1023.183	text-generation	mit	2026-04-27	771.0	12232.0	lmarena_text: near current best open model
+meituan-longcat/LongCat-Flash-Chat	reference	lmarena	LongCat-Flash-Chat	name_exact_of_2	561.863	text-generation	mit	2025-08-29	535.0	15119.0	lmarena_text: near current best open model
+nvidia/Cosmos3-Super-Text2Image	reference	lmarena	Cosmos3-Super-Text2Image (Agentic)	name_exact_of_3	64.594	text-to-image	other	2026-05-28	186.0	1821.0	t2i_arena: near current best open model
+reflection/Beam-1.0-501B-A23B	reference	lmarena	Beam 1.0 501B A23B	name_exact_of_5	501.268	text-generation	apache-2.0	2026-10-07	339.0	13265.0	lmarena_text: near current best open model
+tencent/HunyuanImage-3.0-Instruct	reference	lmarena	HunyuanImage 3.0 Instruct	name_exact_of_2	83.009	image-to-image	other	2025-09-25	424.0	1595.0	edit_arena: near current best open model
+zai-org/GLM-4.6	reference	lmarena	GLM-4.6	name_exact_of_2	356.786	text-generation	mit	2025-09-29	1235.0	18070.0	lmarena_text: near current best open model
+MiniMaxAI/MiniMax-Text-01	reference	longbench_v2	MiniMax-Text-01 (2025-01-15)	hf_id	456.09	text-generation		2025-01-12	655.0	2878.0	longbench_v2: near current best open model
+MaziyarPanahi/calme-2.1-qwen2.5-72b	reference	open_llm_leaderboard_v2	MaziyarPanahi/calme-2.1-qwen2.5-72b	hf_id	72.7	text-generation	other	2024-09-19	6.0	67.0	ifeval: near current best open model
+VAGOsolutions/Llama-3.1-SauerkrautLM-70b-Instruct	reference	open_llm_leaderboard_v2	VAGOsolutions/Llama-3.1-SauerkrautLM-70b-Instruct	hf_id	70.554	text-generation	llama3.1	2024-07-29	28.0	85.0	ifeval: near current best open model
+ATH-MaaS/Ovis2-16B	reference	openvlm	Ovis2-16B	hf_id	16.19	image-text-to-text	apache-2.0	2025-02-10	98.0	164.0	ocrbench: near current best open model
+ATH-MaaS/Ovis2-34B	reference	openvlm	Ovis2-34B	hf_id	34.873	image-text-to-text	apache-2.0	2025-02-10	143.0	213.0	mmmu_val: near current best open model; mathvista: near current best open model; ocrbench: near current best open model
+NCSOFT/VARCO-VISION-2.0-14B	reference	openvlm	VARCO-VISION-2.0-14B	hf_id	15.196	image-text-to-text	cc-by-nc-4.0	2025-07-08	47.0	518.0	ocrbench: near current best open model
+OpenGVLab/InternVL3-14B	reference	openvlm	InternVL3-14B	hf_id	15.117	image-text-to-text	apache-2.0	2025-04-10	81.0	6430.0	mathvista: near current best open model; ocrbench: near current best open model
+OpenGVLab/InternVL3-38B	reference	openvlm	InternVL3-38B	hf_id	38.388	image-text-to-text	apache-2.0	2025-04-10	44.0	3446.0	mmmu_val: near current best open model; mathvista: near current best open model; ocrbench: near current best open model
+OpenGVLab/InternVL3-78B	reference	openvlm	InternVL3-78B	hf_id	78.408	image-text-to-text	other	2025-04-10	239.0	2899.0	mmmu_val: above current best open model; mathvista: above current best open model; ocrbench: near current best open model
+Qwen/Qwen2.5-VL-72B-Instruct	reference	openvlm	Qwen2.5-VL-72B	hf_id	73.411	image-text-to-text	other	2025-01-27	661.0	18872.0	mmmu_val: near current best open model; mathvista: near current best open model; ocrbench: near current best open model
+moonshotai/Kimi-VL-A3B-Instruct	reference	openvlm	Kimi-VL-A3B-Instruct	hf_id	16.408	image-text-to-text	mit	2025-04-09	288.0	26521.0	ocrbench: near current best open model
+moonshotai/Kimi-VL-A3B-Thinking-2506	reference	openvlm	Kimi-VL-A3B-Thinking-2506	hf_id	16.408	image-text-to-text	mit	2025-06-21	393.0	20271.0	mathvista: above current best open model
+LGAI-EXAONE/EXAONE-4.0-32B	reference	ruler	EXAONE-4.0-32B (32B)	hf_id	32.003	text-generation	other	2025-07-11	285.0	8809.0	ruler_128k: near current best open model
+Qwen/Qwen2.5-14B-Instruct-1M	reference	ruler	Qwen2.5-14B-Instruct-1M (14B)	hf_id	14.77	text-generation	apache-2.0	2025-01-23	343.0	10825.0	ruler_128k: above current best open model
+stepfun-ai/stepvideo-ti2v	reference	vbench	Step-Video-TI2V	name_exact	29.382	image-to-video	mit	2025-03-13	85.0	134.0	vbench_i2v: near current best open model
+lmms-lab/LLaVA-Video-72B-Qwen2	reference	videomme	LLaVA-Video (72B)	hf_id	73.181	text-generation	apache-2.0	2024-09-02	21.0	183.0	videomme: near current best open model
+brgroup/BR-Voice-Reasoner	reference	voicebench	BR-Voice-Reasoner	name_exact	31.719	audio-text-to-text	apache-2.0	2026-09-03	5.0	61.0	voicebench: above current best open model
+glenn2/LFG-3	reference	voicebench	LFG-3	name_exact_of_2	31.586	audio-text-to-text		2026-08-06	6.0	46.0	voicebench: above current best open model

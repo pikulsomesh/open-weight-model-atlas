@@ -60,7 +60,12 @@ jobs:
       - name: Re-run the name matcher from this checkout
         run: python -m pipeline.match_models
       - name: Sweep
+        if: ${{ !contains(github.event.head_commit.message, 'diagnose_only') }}
         run: python tools/recall_sweep.py --max-lookups 6000
+      - name: Select the finds worth adding, and say why each was missing
+        run: |
+          python tools/recall_select.py
+          python tools/recall_diagnose.py
       - name: Summary
         if: always()
         run: test -f docs/reports/recall_sweep.md && head -c 60000 docs/reports/recall_sweep.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -69,7 +74,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/recall_sweep.md docs/reports/recall_sweep.tsv docs/reports/recall_add.yaml
+          git add docs/reports/recall_*
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "recall sweep: reports (raw artifact ${RAW_ARTIFACT}, run ${GITHUB_RUN_ID})"
           for i in 1 2 3; do
