@@ -1,21 +1,31 @@
-# License batch 109 (2026-12-08)
+# License batch 109 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `sarvamai/shuka-1`
+## Family `desert-ant-labs/clips`
 
-- Representative repo: https://huggingface.co/sarvamai/shuka-1 (316 downloads)
+- Representative repo: https://huggingface.co/desert-ant-labs/clips (316 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://license.desertant.com/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `guoyww/animatediff-motion-lora-v1-5-3`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-v1-5-3 (314 downloads)
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clips/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
+## Family `sarvamai/shuka-1`
+
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-pan-left (316 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -24,9 +34,40 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `sarvamai/shuka-1`
+
+- Representative repo: https://huggingface.co/sarvamai/shuka-1 (313 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `zai-org/cogvlm2-llama3-caption`
+
+- Representative repo: https://huggingface.co/zai-org/cogvlm2-llama3-caption (304 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the
+CogVLM2  [LICENSE](https://modelscope.cn/models/ZhipuAI/cogvlm2-video-llama3-base/file/view/master?fileName=LICENSE&status=0).
+For models built with Meta Llama 3, please also adhere to
+the [LLAMA3_LICENSE](https://modelscope.cn/models/ZhipuAI/cogvlm2-video-llama3-base/file/view/master?fileName=LLAMA3_LICENSE&status=0).
+```
+
 ## Family `lyricccco/qwen-image-2.1-tailsteer`
 
-- Representative repo: https://huggingface.co/Lyricccco/Qwen-Image-2.1-TailSteer (306 downloads)
+- Representative repo: https://huggingface.co/Lyricccco/Qwen-Image-2.1-TailSteer (300 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -105,29 +146,9 @@ Improved using Qwen.
 
 ```
 
-## Family `zai-org/cogvlm2-llama3-caption`
+## Family `guoyww/animatediff-motion-lora-zoom-out`
 
-- Representative repo: https://huggingface.co/zai-org/cogvlm2-llama3-caption (304 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is released under the
-CogVLM2  [LICENSE](https://modelscope.cn/models/ZhipuAI/cogvlm2-video-llama3-base/file/view/master?fileName=LICENSE&status=0).
-For models built with Meta Llama 3, please also adhere to
-the [LLAMA3_LICENSE](https://modelscope.cn/models/ZhipuAI/cogvlm2-video-llama3-base/file/view/master?fileName=LLAMA3_LICENSE&status=0).
-```
-
-## Family `desta-ntu/desta2.5-audio-llama-3.1`
-
-- Representative repo: https://huggingface.co/DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B (298 downloads)
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-zoom-out (293 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -136,9 +157,9 @@ the [LLAMA3_LICENSE](https://modelscope.cn/models/ZhipuAI/cogvlm2-video-llama3-b
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `guoyww/animatediff-motion-lora-zoom-out`
+## Family `desta-ntu/desta2.5-audio-llama-3.1`
 
-- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-zoom-out (296 downloads)
+- Representative repo: https://huggingface.co/DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B (289 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -149,7 +170,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `internlm/internlm-xcomposer2d5`
 
-- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2d5-7b (274 downloads)
+- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2d5-7b (280 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -158,9 +179,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `guoyww/animatediff-motion-lora-v1-5-3`
+
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-v1-5-3 (272 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `chancharikm/qwen2.5-vl`
 
-- Representative repo: https://huggingface.co/chancharikm/qwen2.5-vl-7b-cam-motion (254 downloads)
+- Representative repo: https://huggingface.co/chancharikm/qwen2.5-vl-7b-cam-motion (270 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -172,17 +204,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `guoyww/animatediff-sparsectrl-scribble`
 
 - Representative repo: https://huggingface.co/guoyww/animatediff-sparsectrl-scribble (233 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `a-r-r-o-w/ltx-video-0.9.1-diffusers`
-
-- Representative repo: https://huggingface.co/a-r-r-o-w/LTX-Video-0.9.1-diffusers (223 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

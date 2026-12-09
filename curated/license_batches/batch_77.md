@@ -1,10 +1,21 @@
-# License batch 77 (2026-12-08)
+# License batch 77 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `bigscience/bloom-1b7`
+
+- Representative repo: https://huggingface.co/bigscience/bloom-1b7 (3,537 downloads)
+- Other repos: none
+- HF license tags in family: bigscience-bloom-rail-1.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/acereason-nemotron`
 
-- Representative repo: https://huggingface.co/nvidia/AceReason-Nemotron-7B (3,517 downloads)
+- Representative repo: https://huggingface.co/nvidia/AceReason-Nemotron-7B (3,491 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -19,9 +30,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
 ```
 
-## Family `aida-upm/star`
+## Family `ceia-research/lumi`
 
-- Representative repo: https://huggingface.co/AIDA-UPM/star (3,510 downloads)
+- Representative repo: https://huggingface.co/ceia-research/lumi-4b (3,485 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -30,42 +41,20 @@ Your use of this model is governed by the [NVIDIA Open Model License](https://ww
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `memtensor/memt-1.0-pro`
+## Family `shinoharahare/waifu-inpaint-xl`
 
-- Representative repo: https://huggingface.co/MemTensor/MemT-1.0-Pro (3,501 downloads)
+- Representative repo: https://huggingface.co/ShinoharaHare/Waifu-Inpaint-XL (3,477 downloads)
 - Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/pegasus-cnn-dailymail`
-
-- Representative repo: https://huggingface.co/google/pegasus-cnn_dailymail (3,497 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli`
-
-- Representative repo: https://huggingface.co/jbetker/wav2vec2-large-robust-ft-libritts-voxpopuli (3,484 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/glm-edge`
 
-- Representative repo: https://huggingface.co/zai-org/glm-edge-4b-chat (1,776 downloads)
+- Representative repo: https://huggingface.co/zai-org/glm-edge-4b-chat (1,763 downloads)
 - Other repos: zai-org/glm-edge-1.5b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -198,17 +187,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/deepseek-vl2-small`
-
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-small (3,449 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
