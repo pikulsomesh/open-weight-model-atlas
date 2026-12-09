@@ -1,231 +1,44 @@
-# License batch 57 (2026-12-09)
+# License batch 57 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `facebook/contriever-msmarco`
+## Family `facebook/mask2former-swin-small-ade-semantic`
 
-- Representative repo: https://huggingface.co/facebook/contriever-msmarco (11,773 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/t5gemma-b-b-ul2`
-
-- Representative repo: https://huggingface.co/google/t5gemma-b-b-ul2 (11,641 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/trocr-small-stage1`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (11,623 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiny-random/qwen3-next-moe`
-
-- Representative repo: https://huggingface.co/tiny-random/qwen3-next-moe (11,571 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openthaigpt/openthaigpt1.5`
-
-- Representative repo: https://huggingface.co/openthaigpt/openthaigpt1.5-7b-instruct (11,542 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-ade-semantic (10,693 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/openthaigpt/openthaigpt1.5-7b-instruct/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-Qwen LICENSE AGREEMENT
- 
-Qwen LICENSE AGREEMENT Release Date: September 19, 2024
- 
-By clicking to agree or by using or distributing any portion or element of the Qwen Materials, you will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
- 
-1. Definitions
-    a. This Qwen LICENSE AGREEMENT (this "Agreement") shall mean the terms and conditions for use, reproduction, distribution and modification of the Materials as defined by this Agreement.
-    b. "We" (or "Us") shall mean Alibaba Cloud.
-    c. "You" (or "Your") shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Materials for any purpose and in any field of use.
-    d. "Third Parties" shall mean individuals or legal entities that are not under common control with us or you.
-    e. "Qwen" shall mean the large language models, and software and algorithms, consisting of trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by us.
-    f. "Materials" shall mean, collectively, Alibaba Cloud's proprietary Qwen and Documentation (and any portion thereof) made available under this Agreement.
-    g. "Source" form shall mean the preferred form for making modifications, including but not limited to model source code, documentation source, and configuration files.
-    h. "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
- 
-2. Grant of Rights
-You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Alibaba Cloud's intellectual property or other rights owned by us embodied in the Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Materials.
- 
-3. Redistribution
-You may distribute copies or make the Materials, or derivative works thereof, available as part of a product or service that contains any of them, with or without modifications, and in Source or Object form, provided that you meet the following conditions:
-    a. You shall give any other recipients of the Materials or derivative works a copy of this Agreement;
-    b. You shall cause any modified files to carry prominent notices stating that you changed the files;
-    c. You shall retain in all copies of the Materials that you distribute the following attribution notices within a "Notice" text file distributed as a part of such copies: "Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved."; and
-    d. You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such derivative works as a whole, provided your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
- 
-4. Restrictions
-If you are commercially using the Materials, and your product or service has more than 100 million monthly active users, you shall request a license from us. You cannot exercise your rights under this Agreement without our express authorization.
- 
-5. Rules of use
-    a. The Materials may be subject to export controls or restrictions in China, the United States or other countries or regions. You shall comply with applicable laws and regulations in your use of the Materials.
-    b. If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved using Qwen” in the related product documentation.
- 
-6. Intellectual Property
-    a. We retain ownership of all intellectual property rights in and to the Materials and derivatives made by or for us. Conditioned upon compliance with the terms and conditions of this Agreement, with respect to any derivative works and modifications of the Materials that are made by you, you are and will be the owner of such derivative works and modifications.
-    b. No trademark license is granted to use the trade names, trademarks, service marks, or product names of us, except as required to fulfill notice requirements under this Agreement or as required for reasonable and customary use in describing and redistributing the Materials.
-    c. If you commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against us or any entity alleging that the Materials or any output therefrom, or any part of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is commenced or brought.
- 
-7. Disclaimer of Warranty and Limitation of Liability
-    a. We are not obligated to support, update, provide training for, or develop any further version of the Qwen Materials or to grant any license thereto.
-    b. THE MATERIALS ARE PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTY OF ANY KIND INCLUDING WARRANTIES OF MERCHANTABILITY, NONINFRINGEMENT, OR FITNESS FOR A PARTICULAR PURPOSE. WE MAKE NO WARRANTY AND ASSUME NO RESPONSIBILITY FOR THE SAFETY OR STABILITY OF THE MATERIALS AND ANY OUTPUT THEREFROM.
-    c. IN NO EVENT SHALL WE BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE MATERIALS OR ANY OUTPUT OF IT, NO MATTER HOW IT’S CAUSED.
-    d. You will defend, indemnify and hold harmless us from and against any claim by any third party arising out of or related to your use or distribution of the Materials.
- 
-8. Survival and Termination.
-    a. The term of this Agreement shall commence upon your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
-    b. We may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you must delete and cease use of the Materials. Sections 7 and 9 shall survive the termination of this Agreement.
- 
-9. Governing Law and Jurisdiction.
-    a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
-    b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
-```
+## Family `argmaxinc/whisperkit-pro`
 
-## Family `zai-org/glm-4v`
-
-- Representative repo: https://huggingface.co/zai-org/glm-4v-9b (11,413 downloads)
+- Representative repo: https://huggingface.co/argmaxinc/whisperkit-pro (10,657 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/THUDM/glm-4v-9b/blob/main/LICENSE
+- Card license_link: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/zai-org/glm-4v-9b/blob/main/LICENSE
+### `LICENSE_NOTICE.txt` (verbatim)
+Source: https://huggingface.co/argmaxinc/whisperkit-pro/blob/main/LICENSE_NOTICE.txt
 
 ```text
-The glm-4-9b License
+Argmax proprietary and confidential. Under NDA.
 
-1. 定义
+Copyright 2024 Argmax, Inc. All rights reserved.
 
-“许可方”是指分发其软件的 glm-4-9b 模型团队。
-“软件”是指根据本许可提供的 glm-4-9b 模型参数。
+Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
 
-2. 许可授予
-
-根据本许可的条款和条件，许可方特此授予您非排他性、全球性、不可转让、不可再许可、可撤销、免版税的版权许可。
-本许可允许您免费使用本仓库中的所有开源模型进行学术研究，对于希望将模型用于商业目的的用户，需在[这里](https://open.bigmodel.cn/mla/form)完成登记。经过登记的用户可以免费使用本模型进行商业活动，但必须遵守本许可的所有条款和条件。
-上述版权声明和本许可声明应包含在本软件的所有副本或重要部分中。
-如果您分发或提供 THUDM / 智谱AI 关于 glm-4 开源模型的材料（或其任何衍生作品），或使用其中任何材料（包括 glm-4 系列的所有开源模型）的产品或服务，您应:
-
-(A) 随任何此类 THUDM / 智谱AI 材料提供本协议的副本；
-(B) 在相关网站、用户界面、博客文章、关于页面或产品文档上突出显示 “Built with glm-4”。
-如果您使用 THUDM / 智谱AI的 glm-4 开源模型的材料来创建、训练、微调或以其他方式改进已分发或可用的 AI 模型，您还应在任何此类 AI 模型名称的开头添加 “glm-4”。
-
-3. 限制
-
-您不得出于任何军事或非法目的使用、复制、修改、合并、发布、分发、复制或创建本软件的全部或部分衍生作品。
-您不得利用本软件从事任何危害国家安全和国家统一，危害社会公共利益及公序良俗，侵犯他人商业秘密、知识产权、名誉权、肖像权、财产权等权益的行为。
-您在使用中应遵循使用地所适用的法律法规政策、道德规范等要求。
-
-4. 免责声明
-
-本软件“按原样”提供，不提供任何明示或暗示的保证，包括但不限于对适销性、特定用途的适用性和非侵权性的保证。
-在任何情况下，作者或版权持有人均不对任何索赔、损害或其他责任负责，无论是在合同诉讼、侵权行为还是其他方面，由软件或软件的使用或其他交易引起、由软件引起或与之相关
-软件。
-
-5. 责任限制
-
-除适用法律禁止的范围外，在任何情况下且根据任何法律理论，无论是基于侵权行为、疏忽、合同、责任或其他原因，任何许可方均不对您承担任何直接、间接、特殊、偶然、示范性、
-或间接损害，或任何其他商业损失，即使许可人已被告知此类损害的可能性。
-
-6. 争议解决
-
-本许可受中华人民共和国法律管辖并按其解释。 因本许可引起的或与本许可有关的任何争议应提交北京市海淀区人民法院。
-请注意，许可证可能会更新到更全面的版本。 有关许可和版权的任何问题，请通过 license@zhipuai.cn 与我们联系。
-
-1. Definitions
-
-“Licensor” means the glm-4-9b Model Team that distributes its Software.
-“Software” means the glm-4-9b model parameters made available under this license.
-
-2. License
-
-Under the terms and conditions of this license, the Licensor hereby grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free copyright license.
-This license allows you to use all open source models in this repository for free for academic research. For users who wish to use the models for commercial purposes, please do so [here](https://open.bigmodel.cn/mla/form)
-Complete registration. Registered users are free to use this model for commercial activities, but must comply with all terms and conditions of this license.
-The copyright notice and this license notice shall be included in all copies or substantial portions of the Software.
-If you distribute or provide THUDM / Zhipu AI materials on the glm-4 open source model (or any derivative works thereof), or products or services that use any materials therein (including all open source models of the glm-4 series), you should:
-
-(A) Provide a copy of this Agreement with any such THUDM/Zhipu AI Materials;
-(B) Prominently display "Built with glm-4" on the relevant website, user interface, blog post, related page or product documentation.
-If you use materials from THUDM/Zhipu AI's glm-4 model to create, train, operate, or otherwise improve assigned or available AI models, you should also add "glm-4" to the beginning of any such AI model name.
-
-3. Restrictions
-
-You are not allowed to use, copy, modify, merge, publish, distribute, copy or create all or part of the derivative works of this software for any military or illegal purposes.
-You are not allowed to use this software to engage in any behavior that endangers national security and unity, endangers social public interests and public order, infringes on the rights and interests of others such as trade secrets, intellectual property rights, reputation rights, portrait rights, and property rights.
-You should comply with the applicable laws, regulations, policies, ethical standards, and other requirements in the place of use during use.
-
-4. Disclaimer
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE
-WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-5. Limitation of Liability
-
-EXCEPT TO THE EXTENT PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER BASED IN TORT,
-NEGLIGENCE, CONTRACT, LIABILITY, OR OTHERWISE WILL ANY LICENSOR BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, SPECIAL,
-INCIDENTAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR ANY OTHER COMMERCIAL LOSSES, EVEN IF THE LICENSOR HAS BEEN ADVISED
-OF THE POSSIBILITY OF SUCH DAMAGES.
-
-6. Dispute Resolution
-
-This license shall be governed and construed in accordance with the laws of People’s Republic of China. Any dispute
-arising from or in connection with this License shall be submitted to Haidian District People's Court in Beijing.
-
-Note that the license is subject to update to a more comprehensive version. For any questions related to the license and
-copyright, please contact us at license@zhipuai.cn.
+Please contact Argmax for licensing information at info@argmaxinc.com.
 
 ```
 
-## Family `sdadas/stella-pl-retrieval`
+## Family `lgai-exaone/exaone-4.0`
 
-- Representative repo: https://huggingface.co/sdadas/stella-pl-retrieval-8k (11,382 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `woovee/minimax-h3-image-lowvram`
-
-- Representative repo: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM (11,357 downloads)
+- Representative repo: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B (10,621 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -233,200 +46,861 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM/blob/main/LICENSE
+Source: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B/blob/main/LICENSE
 
 ```text
-MiniMax-H3-Image COMMUNITY LICENSE AGREEMENT
-MiniMax-H3-Image release date/License date: November 10, 2026.
-The scope of this License Agreement (this “Agreement”) is expressly limited to the “Applicable Territory” as defined below.
-By clicking to accept, or by using, reproducing, modifying, distributing, running, or displaying any portion or element of the MiniMax-H3-Image Works (including through any Hosted Service) in any manner, you acknowledge and accept the terms of this Agreement, and this Agreement shall take immediate effect upon the occurrence of such act.
-I.  Definitions
-1. “Acceptable Use Policy” means the policy published by MiniMax in Exhibit A.
-2. “Agreement” means the terms and conditions set forth herein that govern the use, reproduction, distribution, modification, running, and display of the MiniMax-H3-Image Works or any portion or element thereof.
-3. “Applicable Territory” means worldwide, excluding the Excluded Territories.
-4. “Documentation” means the specifications, manuals, and documentation concerning MiniMax-H3-Image that are publicly released by MiniMax.
-5. “Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the United States of America.  
-6. “MiniMax-H3-Image” means the image generation model, together with its software and algorithms, including trained model weights, parameters (including optimizer states), prompt-enhancement models, inference-supporting code, and other elements thereof made publicly available by Us, as released at https://huggingface.co/MiniMaxAI/MiniMax-H3-Image.
-7. “MiniMax-H3-Image Works” means (i) the Materials, (ii) the Model Derivatives, and (iii) all derivatives thereof.
-8. “Hosted Service” means a service through which MiniMax-H3-Image or its Model Derivatives is hosted or operated and its functionality is made available to Third Parties, including via application programming interfaces (APIs), web access, or any other electronic or remote means.
-9. “Licensee,” “you,” or “your” means the natural or legal person exercising rights and/or using the MiniMax-H3-Image Works for any purpose in any field of use under this Agreement.
-10. “Materials” means, collectively, MiniMax-H3-Image and the Documentation (and any portion thereof), in each case as made available by MiniMax under this Agreement and proprietary to MiniMax.
-11. “Model Derivatives” means all of the following: (i) any modification of MiniMax-H3-Image or any Model Derivative thereof; (ii) any work based on MiniMax-H3-Image or any Model Derivative thereof; or (iii) any other machine learning model created by transferring the patterns of the weights, parameters, operational patterns, or Outputs of MiniMax-H3-Image or any Model Derivative thereof to another model, such that the latter model exhibits behavior similar to MiniMax-H3-Image or its Model Derivatives, including by distillation methods, methods using intermediate data representations, or methods based on training using synthetic-data Outputs generated by MiniMax-H3-Image or its Model Derivatives. For the avoidance of doubt, Outputs are not deemed Model Derivatives.
-12. “Output” means any result of operating or otherwise using MiniMax-H3-Image or any Model Derivatives (including through Hosted Service).
-13. “Third Party” means any natural or legal person that is not under common control with us or with you.
-14. “Including” means “including but not limited to.”
-15. “We,” “Us”  or  “MiniMax” means Nanonoble Pte. Ltd..
-II.  Grant of Rights
-Solely within the Applicable Territory, we grant you a non-exclusive, non-transferable, royalty-free, limited license to use, reproduce, distribute, create derivative works (including Model Derivatives), and modify the Materials in accordance with the terms of this Agreement and the Acceptable Use Policy, based on the intellectual property and other rights owned by MiniMax that are embodied in or used by the Materials. You shall not violate (or encourage or permit any person to violate) any term of this Agreement or the Acceptable Use Policy.
-We will continuously evaluate the applicable laws, regulations and compliance requirements for the Excluded Territories. In the meantime, should any person in such Excluded Territories be interested in deploying our models, you are welcome to contact us about obtaining a license, which will be granted based on robust controls and guardrails for purposes of complying with the laws, regulations and compliance requirements of the Excluded Territories.
-III.  Distribution and Redistribution
-Subject to and conditioned on your continuing compliance with this Agreement, including its territorial restrictions and the Acceptable Use Policy, and solely within the Applicable Territory, you may distribute or make available the MiniMax-H3-Image Works to Third Parties within the Applicable Territory; provided, that all of the following conditions are met:
-1. You must provide a copy of this Agreement to all such Third Parties who receive the MiniMax-H3-Image Works or use your products or services related thereto;
-2. You must cause any modified files to carry prominent notices stating that you have modified such files;
-3. You are encouraged to:
-  a. display a notice on any product or service developed using MiniMax-H3-Image indicating that the product or service is “Powered by MiniMax-H3-Image”; 
-  b. add an AI-generation identifier to files produced using generative AI models including MiniMax-H3-Image; and
-  c. publish at least one technical blog post or a public statement describing your experience using MiniMax-H3-Image Works;
-4. All distributions to Third Parties (other than through Hosted Service) must be accompanied by a “NOTICE” text file containing the following notice:
-  “MiniMax-H3-Image is licensed under the MiniMax-H3-Image Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.”
-You may add your own copyright notices on your modifications; except as provided in this Section and in Section V, however, you may not impose additional or different terms and conditions on the use, reproduction, or distribution of your modifications or of any aggregate Model Derivatives, and your use, reproduction, modification, distribution, running, and display of the work must otherwise comply with the terms and conditions of this Agreement (including the provisions concerning the Applicable Territory). If you receive the MiniMax-H3-Image Works from a Licensee as part of an integrated end-user product, the provisions of Section III of this Agreement do not apply to you, but Section V and Exhibit A remain applicable.
-IV.  Additional Commercial Terms
-1. You shall obtain a separate, prior written authorization from MiniMax by sending a request through https://platform.minimax.io/license, if the Annualized Revenue of you and/or your affiliates exceeds 1 Million USD, or, you provide Hosted Service(s) to any Third Parties.
-2. You shall prominently display “MiniMax-H3-Image”on the user interface of commercial product or service that uses MiniMax-H3-Image or MiniMax-H3-Image Works.
-V. Use Restrictions
-1. Your use of the MiniMax-H3-Image Works must comply with applicable laws and regulations (including trade-compliance laws and regulations) and must comply with the Acceptable Use Policy for the MiniMax-H3-Image Works, which is incorporated into this Agreement by reference. 
-2. Before providing access to the MiniMax-H3-Image Works or any product, service, or Hosted Service incorporating them, you must bind each recipient or user to enforceable terms at least as protective as the use restrictions in this Section V and Exhibit A, and you must notify each recipient or user that those restrictions apply.
-3. You may not use the MiniMax-H3-Image Works or any of their Outputs or results to improve any other artificial intelligence model (other than MiniMax-H3-Image or its Model Derivatives).
-4. You may not use, reproduce, modify, distribute, or display the MiniMax-H3-Image Works or any of their Outputs or results outside the Applicable Territory. Any such use outside the Applicable Territory is not authorized by this Agreement.
-5. If you provide or make available to any Third Party a product, service, or Hosted Service that permits the generation of Outputs using MiniMax-H3-Image or any Model Derivative, you must, before making that product or service available and throughout its operation, implement, maintain, test, and periodically review reasonable and proportionate technical and organizational safeguards designed to prevent and mitigate access, uses, and Outputs that violate this Section V or Exhibit A, including uses or Outputs that infringe, misappropriate, or otherwise violate any Third Party’s intellectual-property or other rights. You must not knowingly disable, materially weaken, or permit the circumvention of those safeguards. You must maintain a reasonably accessible mechanism for reporting suspected violations. Upon receiving a good-faith report or otherwise obtaining actual knowledge of a violation, you must promptly investigate and take reasonable steps within your control to stop or mitigate the violation, including removing or disabling access to offending content or services and suspending or terminating repeat violators where appropriate. You are responsible for implementing and enforcing these requirements with respect to your products, services, systems, users, and downstream recipients.
-VI.  Intellectual Property
-1. Subject to MiniMax’s rights in the MiniMax-H3-Image Works (and the intellectual property therein), and to your compliance with the terms and conditions of this Agreement, as between you and MiniMax, you will own the derivative works and modifications of the Materials that you have created or had created, as well as any Model Derivatives.
-2. Except for the limited license expressly granted in this paragraph, no trademark license is granted under this Agreement; with respect to MiniMax-H3-Image Works, the Licensee may not use any name or mark owned by or associated with MiniMax or any of its affiliates, except as reasonably and customarily necessary to describe and distribute the MiniMax-H3-Image Works. MiniMax hereby grants you a license to use the “MiniMax-H3-Image” mark (the “Mark”) within the Applicable Territory solely for the purpose of complying with Section III.3; provided, that you comply with all applicable trademark-protection laws. All goodwill arising from your use of the Mark shall inure to the benefit of MiniMax.
-3. If you bring or assert any suit or other legal proceeding (including a cross-claim or counterclaim in any action) against us or any other natural or legal person alleging that the Materials, any Output, or any portion of the foregoing infringes any intellectual property right or other right owned by you or for which you can obtain a license, all licenses granted to you under this Agreement will terminate as of the date such suit or proceeding is filed. You shall defend, indemnify, and hold us harmless against any Third-Party claim arising out of or related to the use or distribution of the MiniMax-H3-Image Works by you or by any Third Party.
-4. MiniMax claims no rights over the Outputs you generate. You and your users are entirely responsible for the Outputs and any subsequent use thereof.
-VII.  Disclaimers and Limitations of Liability
-1. We have no obligation to support, update, provide training for, or develop any further version of the MiniMax-H3-Image Works, or to grant any license with respect thereto.
-2. UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE MiniMax-H3-Image WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE MiniMax-H3-Image WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE MiniMax-H3-Image WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
-3. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MINIMAX OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE MiniMax-H3-Image WORKS OR OUTPUTS, EVEN IF MINIMAX OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-VIII.  Term and Termination
-1. This Agreement is effective from the moment you accept this Agreement or begin accessing the Materials, and, subject to your compliance with its terms and conditions, will remain in effect until terminated as provided herein.
-2. If you breach any term or condition of this Agreement, we have the right to terminate this Agreement. Upon termination, you must immediately cease accessing, using, and distributing the MiniMax-H3-Image Works; delete or destroy all copies within your possession or control; and notify each downstream recipient that your authorization has ended. The obligations in the preceding sentence and Sections VI.1, VI.3, VII, and IX survive termination.
-IX.  Governing Law and Jurisdiction
-1. This Agreement, and any dispute arising out of or related to this Agreement, shall be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to its conflict-of-laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
-2. Any dispute arising out of or related to this Agreement shall be subject to the exclusive jurisdiction of the courts of the Hong Kong Special Administrative Region of the People’s Republic of China with competent jurisdiction. Both MiniMax and the Licensee hereby consent to the exclusive jurisdiction of such courts for any such dispute.
-Additional Note: Please note that the text-to-image prompt enhancer model (https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE, "T2I PE Model") of MiniMax-H3-Image is derived from Qwen3.8-27B licensed under Apache 2.0 License: https://huggingface.co/Qwen/Qwen3.8-27B. The T2I PE Model is part of MiniMax-H3-Image and is accordingly subject to this Agreement for the avoidance of doubt.
+EXAONE AI Model License Agreement 1.2 - NC
 
-Exhibit A — Acceptable Use Policy
-MiniMax reserves the right to update this Acceptable Use Policy from time to time. 
-Last revised: November 10, 2026.
-MiniMax is committed to promoting the safe and fair use of its tools and features, including MiniMax-H3-Image. You agree not to use MiniMax-H3-Image, any Model Derivatives, or any Output in any of the following ways:
-1. Use outside the Applicable Territory;
-2. Use in any manner that violates any applicable national, federal, state, local, or international law, regulation, or other legal requirement, or that infringes, misappropriates, or otherwise violates any Third Party’s intellectual-property or other proprietary rights, including through unauthorized reproduction, distribution, public display, public performance, or creation of derivative works;
-3. Use in any manner that may harm yourself or others;
-4. Use to repurpose or distribute the Outputs of MiniMax-H3-Image or any Model Derivatives in order to harm yourself or others;
-5. Use to circumvent or bypass any safety guardrails or safeguards we have implemented;
-6. Use in any manner that exploits or harms, or intends to exploit or harm, minors;
-7. Use to generate or disseminate verifiably false information and/or content for the purpose of harming others or influencing elections;
-8. Use to manufacture or facilitate false online engagement, including fake reviews and other means of false online engagement;
-9. Use to intentionally defame, disparage, or otherwise harass others;
-10. Use to generate and/or disseminate malware (including ransomware) or any other content intended to damage electronic systems;
-11. Use to generate or disseminate personally identifiable information for the purpose of harming others;
-12. Use to generate or disseminate information (including images, code, posts, or articles) in or to any public environment (including via bot tweets or similar means) without clearly and prominently disclosing that such information and/or content is machine-generated;
-13. Use to impersonate another person without that person’s consent, authorization, or lawful right to do so;
-14. Use to make high-risk automated decisions in critical domains that affect individual safety, rights, or well-being (such as law enforcement, immigration, healthcare or medical services, critical-infrastructure management, product-safety components, essential services, credit, employment, housing, education, social scoring, or insurance);
-15. Use in any manner that violates or disregards the social, ethical, or moral standards of other countries or regions;
-16. Use to carry out, assist, threaten, incite, plan, advocate for, or encourage violent extremism or terrorism;
-17. Use for any purpose intended to discriminate against, or harm, individuals or groups based on protected characteristics or categories, online or offline social behavior, or known or predicted personality traits;
-18. Use to intentionally exploit the vulnerabilities of specific populations based on age, social, physical, or psychological characteristics, so as to materially distort the behavior of a member of that group in a manner that causes, or is likely to cause, physical or psychological harm to that person or to others;
-19. Use for military purposes;
-20. Use to engage in any unauthorized or unlicensed professional activity, including but not limited to financial, legal, medical or healthcare, or other professional practice.
+This License Agreement (“Agreement”) is entered into between you (“Licensee”) and LG Management Development
+Institute Co., Ltd. (“Licensor”), governing the use of the EXAONE AI Model (“Model”). By downloading,
+installing, copying, or using the Model, you agree to comply with and be bound by the terms of this Agreement.
+If you do not agree to all the terms, you must not download, install, copy, or use the Model. This Agreement
+constitutes a binding legal agreement between the Licensee and Licensor.
 
-```
+1. Definitions
+    1.1 Model: The artificial intelligence model provided by Licensor, which includes any software,
+    algorithms, machine learning models, or related components supplied by Licensor. This definition extends
+    to encompass all updates, enhancements, improvements, bug fixes, patches, or other modifications that may
+    be provided by Licensor from time to time, whether automatically or manually implemented.
+    1.2 Derivatives: Any modifications, alterations, enhancements, improvements, adaptations, or derivative
+    works of the Model created by Licensee or any third party. This includes changes made to the Model's
+    architecture, parameters, data processing methods, or any other aspect of the Model that results in a
+    modification of its functionality or output.
+    1.3 Output: Any data, results, content, predictions, analyses, insights, or other materials generated by
+    the Model or Derivatives, regardless of whether they are in their original form or have been further
+    processed or modified by the Licensee. This includes, but is not limited to, textual or numerical produced
+    directly or indirectly through the use of the Model.
+    1.4 Licensor: LG Management Development Institute Co., Ltd., the owner, developer, and provider of the
+    EXAONE AI Model. The Licensor holds all rights, title, and interest in the Model and is responsible for
+    granting licenses to use the Model under the terms specified in this Agreement.
+    1.5 Licensee: The individual, organization, corporation, academic institution, government agency, or other
+    entity using or intending to use the Model under the terms and conditions of this Agreement. The Licensee
+    is responsible for ensuring compliance with the Agreement by all authorized users who access or utilize
+    the Model on behalf of the Licensee.
 
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM/blob/main/NOTICE
+2. License Grant
+    2.1 Grant of License: Subject to the terms and conditions outlined in this Agreement, the Licensor hereby
+    grants the Licensee a limited, non-exclusive, non-transferable, worldwide, and revocable license to:
+        a. Access, download, install, and use the Model solely for research and educational purposes. This 
+        includes evaluation, testing, academic research, experimentation, learning, teaching, training and 
+        participation in competitions, provided that such participation is in a non-commercial context. 
+        Notwithstanding Section 3.1, the Licensee may only provide the Model or Derivatives for a competition 
+        if no commercial license is granted to the competition organizer or any third party. 
+        b. Publicly disclose research results and findings derived from the use of the Model or Derivatives,
+        including publishing papers or presentations.
+        c. Modify the Model and create Derivatives based on the Model, provided that such modifications and
+        Derivatives are used exclusively for research and educational purposes. The Licensee may conduct 
+        experiments, perform analyses, and apply custom modifications to the Model to explore its capabilities
+        and performance under various scenarios. If the Model is modified, the modified Model must include 
+        "EXAONE" at the beginning of its name.
+        d. Distribute the Model and Derivatives in each case with a copy of this Agreement.
+    2.2 Scope of License: The license granted herein does not authorize the Licensee to use the Model for any
+    purpose not explicitly permitted under this Agreement. Any use beyond the scope of this license, including
+    any commercial application or external distribution, is strictly prohibited unless explicitly agreed upon
+    in writing by the Licensor.
 
-```text
-MiniMax-H3-Image is licensed under the MiniMax-H3-Image Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
+3. Restrictions
+    3.1 Commercial Use: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for
+    any commercial purposes, including but not limited to, developing or deploying products, services, or
+    applications that generate revenue, whether directly or indirectly. Any commercial exploitation of the
+    Model or its derivatives requires a separate commercial license agreement with the Licensor. Furthermore,
+    the Licensee shall not use the Model, Derivatives or Output to develop or improve any models that compete
+    with the Licensor’s models.
+    3.2 Reverse Engineering: The Licensee shall not decompile, disassemble, reverse engineer, or attempt to
+    derive the source code, underlying ideas, algorithms, or structure of the Model, except to the extent that
+    such activities are expressly permitted by applicable law. Any attempt to bypass or circumvent
+    technological protection measures applied to the Model is strictly prohibited.
+    3.3 Unlawful Use: The Licensee shall not use the Model and Derivatives for any illegal, fraudulent, or
+    unauthorized activities, nor for any purpose that violates applicable laws or regulations. This includes
+    but is not limited to the creation, distribution, or dissemination of malicious, deceptive, or unlawful
+    content.
+    3.4 Ethical Use: The Licensee shall ensure that the Model or Derivatives is used in an ethical and
+    responsible manner, adhering to the following guidelines:
+        a. The Model and Derivatives shall not be used to generate, propagate, or amplify false, misleading,
+        or harmful information, including fake news, misinformation, or disinformation.
+        b. The Model and Derivatives shall not be employed to create, distribute, or promote content that is
+        discriminatory, harassing, defamatory, abusive, or otherwise offensive to individuals or groups based
+        on race, gender, sexual orientation, religion, nationality, or other protected characteristics.
+        c. The Model and Derivatives shall not infringe on the rights of others, including intellectual property
+        rights, privacy rights, or any other rights recognized by law. The Licensee shall obtain all necessary
+        permissions and consents before using the Model and Derivatives in a manner that may impact the rights
+        of third parties.
+        d. The Model and Derivatives shall not be used in a way that causes harm, whether physical, mental,
+        emotional, or financial, to individuals, organizations, or communities. The Licensee shall take all
+        reasonable measures to prevent misuse or abuse of the Model and Derivatives that could result in harm
+        or injury.
 
-Original model: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image
-Repackaged and quantized files: https://huggingface.co/Comfy-Org/MiniMax-H3-Image
-Source revision: 892de7cb61df49753bf15145a711154803a355cb
-Woovee copied the selected weight files without modification and added this model card, notice and provenance manifest.
+4. Ownership
+    4.1 Intellectual Property: All rights, title, and interest in and to the Model, including any
+    modifications, Derivatives, and associated documentation, are and shall remain the exclusive property of
+    the Licensor. The Licensee acknowledges that this Agreement does not transfer any ownership rights to the
+    Licensee. All trademarks, service marks, and logos associated with the Model are the property of the
+    Licensor.
+    4.2 Output: Licensor claims no rights in Output. Licensee is solely responsible for the Output and its use.
+    4.3 Attribution: In any publication or presentation of results obtained using the Model, the Licensee
+    shall provide appropriate attribution to the Licensor, citing the Model's name and version, along with any
+    relevant documentation or references specified by the Licensor.
 
+5. No Warranty
+    5.1 “As-Is” Basis: The Model, Derivatives, and Output are provided on an “as-is” and “as-available” basis,
+    without any warranties or representations of any kind, whether express, implied, or statutory. The Licensor
+    disclaims all warranties, including but not limited to, implied warranties of merchantability, fitness for
+    a particular purpose, accuracy, reliability, non-infringement, or any warranty arising from the course of 
+    dealing or usage of trade.
+    5.2 Performance and Reliability: The Licensor does not warrant or guarantee that the Model, Derivatives or
+    Output will meet the Licensee’s requirements, that the operation of the Model, Derivatives or Output will
+    be uninterrupted or error-free, or that defects in the Model will be corrected. The Licensee acknowledges
+    that the use of the Model, Derivatives or Output is at its own risk and that the Model, Derivatives or
+    Output may contain bugs, errors, or other limitations.
+    5.3 No Endorsement: The Licensor does not endorse, approve, or certify any results, conclusions, or
+    recommendations derived from the use of the Model. The Licensee is solely responsible for evaluating the
+    accuracy, reliability, and suitability of the Model for its intended purposes.
+
+6. Limitation of Liability
+    6.1 No Liability for Damages: To the fullest extent permitted by applicable law, in no event shall the
+    Licensor be liable for any special, incidental, indirect, consequential, exemplary, or punitive damages,
+    including but not limited to, damages for loss of business profits, business interruption, loss of business
+    information, loss of data, or any other pecuniary or non-pecuniary loss arising out of or in connection with
+    the use or inability to use the Model, Derivatives or any Output, even if the Licensor has been advised of
+    the possibility of such damages.
+    6.2 Indemnification: The Licensee agrees to indemnify, defend, and hold harmless the Licensor, its
+    affiliates, officers, directors, employees, and agents from and against any claims, liabilities, damages,
+    losses, costs, or expenses (including reasonable attorneys' fees) arising out of or related to the
+    Licensee's use of the Model, any Derivatives, or any Output, including any violation of this Agreement or
+    applicable laws.
+
+7. Termination
+    7.1 Termination by Licensor: The Licensor reserves the right to terminate this Agreement and revoke the
+    Licensee’s rights to use the Model at any time, with or without cause, and without prior notice if the
+    Licensee breaches any of the terms or conditions of this Agreement. Termination shall be effective
+    immediately upon notice.
+    7.2 Effect of Termination: Upon termination of this Agreement, the Licensee must immediately cease all use
+    of the Model and Derivatives and destroy all copies of the Model and Derivatives in its possession or
+    control, including any backup or archival copies. The Licensee shall certify in writing to the Licensor that
+    such destruction has been completed.
+    7.3 Survival: The provisions of this Agreement that by their nature should survive termination, including
+    but not limited to, Sections 4 (Ownership), 5 (No Warranty), 6 (Limitation of Liability), and this Section 7
+    (Termination), shall continue to apply after termination.
+
+8. Governing Law
+    8.1 Governing Law: This Agreement shall be governed by and construed in accordance with the laws of the
+    Republic of Korea, without regard to its conflict of laws principles.
+    8.2 Arbitration: Any disputes, controversies, or claims arising out of or relating to this Agreement,
+    including its existence, validity, interpretation, performance, breach, or termination, shall be referred
+    to and finally resolved by arbitration administered by the Korean Commercial Arbitration Board (KCAB) in
+    accordance with the International Arbitration Rules of the Korean Commercial Arbitration Board in force at
+    the time of the commencement of the arbitration. The seat of arbitration shall be Seoul, Republic of Korea.
+    The tribunal shall consist of one arbitrator. The language of the arbitration shall be English.
+
+9. Alterations
+    9.1 Modifications: The Licensor reserves the right to modify or amend this Agreement at any time, in its
+    sole discretion. Any modifications will be effective upon posting the updated Agreement on the Licensor’s
+    website or through other means of communication. The Licensee is responsible for reviewing the Agreement
+    periodically for changes. Continued use of the Model after any modifications have been made constitutes
+    acceptance of the revised Agreement.
+    9.2 Entire Agreement: This Agreement constitutes the entire agreement between the Licensee and Licensor
+    concerning the subject matter hereof and supersedes all prior or contemporaneous oral or written agreements,
+    representations, or understandings. Any terms or conditions of any purchase order or other document
+    submitted by the Licensee in connection with the Model that are in addition to, different from, or
+    inconsistent with the terms and conditions of this Agreement are not binding on the Licensor and are void.
+
+By downloading, installing, or using the EXAONE AI Model, the Licensee acknowledges that it has read,
+understood, and agrees to be bound by the terms and conditions of this Agreement.
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-Read the included **MiniMax-H3-Image Community License Agreement**, which differs from the older H3 license. It excludes the EU, UK, Republic of Korea and USA under its standard grant. Separate prior written authorization from MiniMax is required for third-party hosted services or annualized revenue above USD 1 million. This repository distributes weights; it does not grant a hosted-service license or override the upstream terms. Do not use the model outside the license's applicable territory without authorization. The Studio deployment is intended for its owner's private use.
+The model is licensed under [EXAONE AI Model License Agreement 1.2 - NC](./LICENSE)
 
-The original model, architecture and license belong to MiniMax; Comfy-Org produced these repackaged quantized files. See `LICENSE` and `NOTICE`.
+> [!NOTE]
+> The main difference from the older version is as below:
+> - We removed **the claim of model output ownership** from the license.
+> - We restrict the model use **against the development of models that compete with EXAONE**.
+> - We allow the model to be used for **educational purposes**, not just research.
 ```
 
-## Family `fastino/glide`
+## Family `stablediffusionapi/anythingelse-v4`
 
-- Representative repo: https://huggingface.co/fastino/GLiDE-2B (6,713 downloads)
-- Other repos: fastino/GLiDE-9B, fastino/GLiDE-0.8B
+- Representative repo: https://huggingface.co/stablediffusionapi/anythingelse-v4 (10,587 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `kakaocorp/kanana-1.5-v`
+
+- Representative repo: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct (10,579 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE
+- Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE
+Source: https://huggingface.co/kakaocorp/kanana-1.5-v-3b-instruct/blob/main/LICENSE
 
 ```text
-Fastino Community License
+KANANA LICENSE AGREEMENT
 
-Copyright (c) 2026 Fastino Inc.
+Kanana Release Date: July 17, 2025
 
-GLiDE is a modified version of Qwen3.5-2B, developed by Alibaba Cloud and licensed under the Apache License, Version 2.0. Qwen3.5-2B and any other third-party components included with the Software remain subject to their original licenses, and nothing in this license limits any rights granted under those licenses. This license applies only to the modifications, model weights, and other contributions made by Fastino Inc.
+This KANANA LICENSE AGREEMENT (this “Agreement”) is made by and between you and Kakao Corp. (“KAKAO”) that governs your use of Kanana Materials that KAKAO provides to you.
+By using, copying, modifying, distributing, performing, or displaying all or part of Kanana Materials, or otherwise accepting the terms and conditions of this Agreement, you agree to be bound by this Agreement. You hereby represent and warrant that (i) you are legally authorized to enter into this Agreement, and (ii) if you are entering into this Agreement on behalf of a legal entity, you have the authority to legally and validly bind such entity.
 
-This license applies to versions of the Software first released by Fastino Inc. on or after September 30, 2026.
+1. Definition
+    1.1 “Agreement” means the terms and conditions for use, copying, distribution and modification of Kanana Materials as set forth herein.
+    1.2 “KAKAO” means Kakao Corp.
+    1.3 “You” means an individual or legal entity that enters into this Agreement with KAKAO and exercises its rights hereunder or uses Kanana Materials for any purpose. If you enter into this Agreement on behalf of a legal entity, “you” shall include such entity.
+    1.4 “Kanana” means the basic large-scale language model, software, and algorithms distributed by KAKAO under this Agreement, including parameters (such as Model Weights and optimizer status), machine learning model codes, inference/learning/fine-tuning codes, and other related elements.
+    1.5 “Documentation” means the specifications, manuals, and other documentation accompanying Kanana distributed by KAKAO.
+    1.6 “Kanana Materials” means, collectively, Kanana and Documentation, including any portions or components thereof.
+    1.7 “Outputs” means information content generated by operating or otherwise using Kanana Materials.
+    1.8 “Derivative Works” means (i) any modifications to Kanana, (ii) any work of authorship based on Kanana, or (iii) any other designed machine learning models that either directly use the patterns of Model Weights, parameters, operations, and/or outputs or incorporate a substantial part of Kanana’s performance or functional characteristics through methods including, but not limited to, transfer learning, fine-tuning, or knowledge distillation. This includes distillation methods using Kanana’s intermediate data representations or a method based on the synthetic data outputs generated by Kanana; provided, however, that Outputs shall not be deemed to be Derivative Works.
+    1.9 “Model Weights” means a set of numerical parameter values generated during Kanana’s learning process, representing the result of substantial investment and effort by KAKAO.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of the GLiDE model, including its weights and associated software and documentation (the "Software"), to deal in the Software, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or provide copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+2. Grant of License and Use Policy
+    2.1 Grant of License. Subject to the terms and conditions of this Agreement, you are granted a non-exclusive, worldwide, non-transferrable, royalty-free limited license under KAKAO’s intellectual property or other rights owned by KAKAO that enables you to access, download, install, copy, use, reproduce, distribute, create Derivative Works of, and make modifications to Kanana Materials.
+    2.2 Policy on Prohibited Use. Your use of Kanana Materials and Derivative Works must comply with applicable laws and regulations and adhere to KAKAO’s Guidelines For Responsible AI (https://www.kakaocorp.com/page/responsible/detail/guidelinesForResponsibleAI), which is hereby incorporated into this Agreement.
+    2.3 This Agreement applies solely to Kanana-*** and shall not apply to any other models distributed by KAKAO under separate licenses. Licenses applicable to such other models shall not apply to Kanana-***.
+    2.4 The license terms applicable to a specific version of Kanana applies exclusively to that version and shall not extend to any other versions. Each version shall be deemed as an independent and separate work of authorship.
+    2.5 You may use each version of Kanana only in accordance with the license terms expressly specified for that version, and you shall not claim that the license terms applicable to one version apply to any other version.
+    2.6 You shall not combine different versions of Kanana versions that are subject to different license terms in order to circumvent any applicable license terms.
 
-1. The above copyright notice and this permission notice, together with a copy of the Apache License, Version 2.0 and all copyright and NOTICE files accompanying Qwen3.5-2B, shall be included in all copies or substantial portions of the Software.
+3. Redistribution
+    3.1 You may copy, distribute or disclose Kanana, Derivative Works, or any products or services that contain Kanana or Derivative Works; provided, however, that you shall:
+        (i) incorporate the compliance obligation set forth in the Policy on Prohibited Use provision of Section 2.2 in any agreement for use and distribution and notify subsequent users that such use restrictions apply;
+        (ii) provide any recipients of Kanana Materials or Derivative Works a copy of this Agreement;
+        (iii) expressly indicate in any files you have modified that it has been modified by you;
+        (iv) include a “Notice” text file that includes the following notice:
+            “Kanana is licensed in accordance with the Kanana License Agreement. Copyright © KAKAO Corp. All Rights Reserved.”; and
+        (v) clearly display the phrase “Powered by Kanana” on related websites, user interfaces, blog posts, introduction pages, or product documentation in a manner that is easily recognizable to users. In addition, if you use Kanana Materials or their outputs to create, train, improve, or enhance other AI models and distribute them, you must include ‘Kanana’ as a prefix to the name of such AI models.
+    3.2 You may add your own copyright statement to your modifications of Kanana Materials and may provide additional or different license terms and conditions; provided, however, that such additional or different license terms and conditions shall not violate or conflict with any provisions of this Agreement.
 
-2. If the Software (or any Derivative Work thereof) is used in Production for any Commercial Use by an entity whose Annual Revenue exceeds 10,000,000 US dollars (or the equivalent in other currencies), such entity shall obtain a separate written commercial agreement from Fastino Inc. by contacting hello@fastino.ai with the subject line "GLiDE licensing: commercial agreement request".
+4. Additional Commercial Terms
+    4.1 If you wish to engage in any of the following activities using Kanana Materials or any Derivative Works, you must obtain a separate commercial license expressly granted by KAKAO:
+        (i) Offering or (re)selling to third parties access to Kanana Materials or any Derivative Works through API, cloud platforms, or other remote access services;
+        (ii) Offering or (re)selling to third parties Kanana Materials or any Derivative Works in whole or in part, as part of a system integration (SI) or on-premise deployment solution; or
+        (iii) Offering or (re)selling to third parties Kanana Materials or any Derivative Works embedded in an on-device domains.
+    4.2 If, as of Kanana Release Date, the number of monthly active users of the products or services provided by you and/or your affiliates, is greater than 10 million in the preceding calendar month, you must obtain a separate commercial license expressly granted by KAKAO.
+    4.3 For clarity, unless your activities or conditions fall within those specified in Sections 4.1 and 4.2 above, you may use Kanana Materials or any Derivative Works for the development and operation of your own services without obtaining a commercial license from KAKAO.
+    4.4	The grant of any commercial license under Sections 4.1 and 4.2 shall be at KAKAO’s sole discretion
 
-3. Annual Revenue is measured over the preceding twelve (12) months and reassessed at the end of each fiscal quarter. An entity that first exceeds the threshold in Section 2 while already using the Software in Production may continue such use for ninety (90) days after the end of the quarter in which the threshold was exceeded, during which it shall request a commercial agreement. If no commercial agreement is in place at the end of that period, the entity's right to use the Software in Production for Commercial Use terminates.
+5. Outputs
+KAKAO will not claim any rights to Outputs you generate using Kanana Materials. You shall be solely responsible for Outputs and the use thereof.
 
-4. If the Software (or any Derivative Work thereof) is used for any Commercial Use, you shall prominently display "Built with Fastino GLiDE" on a related website, user interface, about page, or product documentation.
+6. Disclaimer of Warranty
+Unless required by law, Kanana Materials are provided on an “AS IS” basis, and KAKAO disclaims all warranties of any kind, both express and implied, including, without limitation, any warranties of title, non-infringement, merchantability, or fitness for a particular purpose.
 
-5. If you create, distribute, or otherwise make available any Derivative Work:
+7. Limitation on Liability
+Unless required by law, in no event shall KAKAO be liable to you for damages, including any direct, indirect, special, consequential, incidental, and punitive damages of any character arising out of the use or inability to use Kanana Materials, Derivative Works, or Outputs, even if KAKAO has been advised of the possibility of such damages.
 
-   a. you shall include a copy of this license with such Derivative Work;
+8. Indemnification
+You shall indemnify and hold KAKAO harmless from and against any and all claims that may be filed by a third party as a result of your infringement of any third party’s rights or violation of any applicable law, to the extent caused by your use or distribution of Kanana Materials, Derivative Works, or Outputs; provided, however, that the foregoing shall not apply to claims resulting from KAKAO’s willful or gross negligence.
 
-   b. you shall distribute such Derivative Work only under the terms of this license, and any recipient or user of such Derivative Work shall be bound by Sections 2 through 4 as a condition of its use; and
+9. Intellectual Property
+    9.1 This Agreement does not grant you any rights to use KAKAO’s trademarks, service marks, or product names. However, on a limited basis and solely for the purpose of complying with Section 3.1(v), KAKAO authorizes you to use the Kanana trademark, provided that KAKAO may require you to discontinue such use at any time if you impair the value of the Kanana trademark.
+    9.2 KAKAO retains ownership of Kanana Materials and Derivative Works created by KAKAO, but you will retain ownership of any Derivative Works and modifications made by you.
+    9.3 If you bring any legal action or proceeding against KAKAO or a third party alleging that the Kanana Materials, Derivative Works, or Outputs infringe your intellectual property rights, your rights under this Agreement shall automatically terminate as of the date such action is filed.
+    9.4 You acknowledge that Model Weights are a valuable asset of KAKAO. You shall not extract, copy, distribute, modify Model Weights or use them to train new models, except as expressly permitted under this Agreement.
+    9.5 The protections under this Agreement apply to all components of Kanana Materials (irrespective of whether it is recognized as a work of authorship), including, but not limited to, Model Weights, parameters, algorithms, or structures. You may exercise your rights in these components only to the extent expressly permitted under this Agreement.
 
-   c. Sections 2 through 4 shall apply to any use of a Derivative Work, regardless of whether such Derivative Work was created, modified, or hosted by you or by a third party.
+10. Term and Termination
+The term of this Agreement will commence upon your acceptance of this Agreement or access to Kanana Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. KAKAO may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of Kanana Materials and Derivative Works. Sections 5, 6, 7, 8, 10 and 11 shall survive the termination of this Agreement.
 
-6. For purposes of this license:
+11. Governing Law and Arbitration
+    11.1 This Agreement will be governed and construed under the laws of the Republic of Korea, without regard to its conflicts of laws principles.
+    11.2 Any disputes arising out of or in connection with this Agreement shall be finally settled by arbitration in accordance with the International Arbitration Rules of the Korean Commercial Arbitration Board. The number of arbitrators shall be one. The seat, or legal place, of arbitral proceedings shall be Seoul, Republic of Korea. The language to be used in the arbitral proceedings shall be English. Either party may seek interim or provisional relief from a court of competent jurisdiction, which shall not be considered a waiver of any provision in this Section. The arbitral tribunal also has the authority to issue orders for interim or provisional relief.
 
-   a. "Commercial Use" means any use of the Software or any Derivative Work that is primarily intended for commercial advantage or monetary compensation, including without limitation: (i) offering products or services to third parties for a fee which utilize, incorporate, or rely on the Software or its Derivative Works; (ii) the commercial use of APIs provided by or for the Software or its Derivative Works, whether in a cloud-based, hosted, or other similar environment; and (iii) the use of the Software or its Derivative Works in the internal operations of a for-profit entity.
-
-   b. "Production" means any deployment of the Software or a Derivative Work that serves end users, customers, or employees, or supports business operations, whether offered for a fee or free of charge, including internal tools and customer-facing services. Production does not include evaluation, testing, benchmarking, or research, or a pilot lasting no more than ninety (90) days that does not serve paying customers.
-
-   c. "Annual Revenue" means the aggregate, consolidated gross revenue of an entity and all of its Affiliates over the preceding twelve (12) months.
-
-   d. "Affiliate" means any entity that directly or indirectly controls, is controlled by, or is under common control with another entity, where "control" means ownership of more than fifty percent (50%) of the voting interests of an entity or the power to direct its management and policies.
-
-   e. "Derivative Work" means any modification of, or work based on, the Software, including without limitation fine-tuned, instruction-tuned, merged, quantized, or pruned versions of its model weights, and any model distilled using its model weights.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
+12. No Waiver
+KAKAO’s failure or delay in exercising any of its rights under this Agreement shall not constitute a waiver of such rights.
 ```
 
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/fastino/GLiDE-2B/blob/main/NOTICE
+## Family `wuli-art/minimax-h3-turbo`
+
+- Representative repo: https://huggingface.co/Wuli-art/MiniMax-H3-Turbo (10,520 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `phaimodellab/phai-m1`
+
+- Representative repo: https://huggingface.co/PhaiModelLab/Phai-M1 (10,299 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim, truncated)
+Source: https://huggingface.co/PhaiModelLab/Phai-M1/blob/main/LICENSE
 
 ```text
-GLiDE
-Developed by Fastino Inc.
-https://fastino.ai
-https://huggingface.co/fastino/GLiDE-2B
+                  LTX-2.x Community License Agreement
+                     License date: August 11, 2026
+                     As amended: November 11, 2026
 
-GLiDE 2B is a modified version of Qwen3.5-2B developed by Alibaba Cloud.
-Fastino modified the base model for decision modeling. Fastino contributions
-are subject to the Fastino Community License in LICENSE.
 
-Qwen3.5-2B: Copyright 2026 Alibaba Cloud.
-The original upstream license is preserved in licenses/Qwen3.5-2B-LICENSE.
-Qwen and other third-party components remain subject to their original licenses.
+   By downloading, using, accessing or distributing any portion or
+   element of LTX-2.x, you agree that you have read and accepted to be
+   bound by this Agreement.
 
+   1. Definitions
+
+      1.1 "Agreement" means the terms and conditions for this LTX-2.x
+          Community License Agreement and the exhibits, attachments, and
+          Complementary Materials, as specified in this document.
+
+      1.2 "Complementary Materials" means the accompanying
+          documentation, tutorials, examples, configuration files and
+          other materials made available by Licensor together with the
+          LTX-2.x model weights and parameters, in each case as
+          distributed by Licensor, but excluding the Apache Code.
+
+      1.3 "Control" means the direct or indirect ownership of more than
+          fifty percent (50%) of the voting securities or other
+          ownership interests, or the power to direct the management and
+          policies of such Entity through voting rights, contract, or
+          otherwise.
+
+      1.4 "Data" means a collection of information and/or content
+          extracted from the dataset used with LTX-2.x, including to
+          train, pretrain, or otherwise evaluate LTX-2.x. The Data is
+          not licensed under this Agreement.
+
+      1.5 "Derivatives of LTX-2.x" means all modifications to LTX-2.x,
+          works based on LTX-2.x, or any other model which is created or
+          initialized by transfer of patterns of the weights,
+          parameters, activations or output of LTX-2.x, to the other
+          model, in order to cause the other model to perform similarly
+          to LTX-2.x, including - but not limited to - distillation
+          methods entailing the use of intermediate data representations
+          or methods based on the generation of synthetic data by
+          LTX-2.x for training the other model. For clarity, Derivatives
+          of LTX-2.x include: (i) any fine-tuned or adapted weights,
+          parameters, or checkpoints derived from LTX-2.x; (ii)
+          derivative model architectures that incorporate or are based
+          upon LTX-2.x's architecture; and (iii) any modified or
+          extended versions of the Complementary Materials. Derivatives
+          of LTX-2.x do not include the Apache Code or any
+          modification of it, which are governed solely by the Apache
+          License.
+
+      1.6 "Entity" means any individual, corporation, partnership,
+          limited liability company, or other legal entity. For purposes
+          of this Agreement, an Entity shall be deemed to include, on an
+          aggregative basis, all subsidiaries, affiliates, and other
+          companies under common Control with such Entity. When
+          determining whether an Entity meets any threshold under this
+          Agreement (including revenue thresholds in Section 2.1), all
+          subsidiaries, affiliates, and companies under common Control
+          shall be considered collectively.
+
+      1.7 "Harm" includes but is not limited to physical, mental,
+          psychological, financial and reputational damage, pain, or
+          loss.
+
+      1.8 "Licensor" or "LTX" means the owner that is granting the
+          license under this Agreement. For the purposes of this
+          Agreement, the Licensor is Lightricks Ltd.
+
+      1.9 "LTX-2.x" means the large generative models,
+          text/image/video/audio/3D generation models, and multimodal
+          large language models and their software and algorithms,
+          including trained model weights, parameters (including
+          optimizer states), machine-learning model code,
+          inference-enabling code, training-enabling code, fine-tuning
+          enabling code, accompanying source code, scripts, and all
+          other elements of the foregoing distributed and made publicly
+          available by LTX (including, for example, at
+          https://github.com/Lightricks/LTX-2, but excluding the
+          Apache Code). This license is applicable to all LTX-2.5
+          versions released since August 11, 2026, and all future
+          releases of LTX-2.x under this license.
+
+      1.10 "Output" means the results of operating LTX-2.x as embodied
+           in informational content resulting therefrom.
+
+      1.11 "you" (or "your") means an individual or legal Entity
+           licensing LTX-2.x in accordance with this Agreement and/or
+           otherwise downloading, accessing, distributing or using
+           LTX-2.x for whichever purpose and in any field of use,
+           including usage of LTX-2.x in an end-use application - e.g.
+           chatbot, translator, image generator.
+
+      1.12 "Apache Code" means the source code made available by
+           Licensor that (a) loads and runs LTX-2.x for inference or (b)
+           trains or fine-tunes LTX-2.x, consisting solely of
+           https://github.com/lightricks/ltx-2 and identified by
+           Licensor as licensed under the Apache License. The Apache Code does not include trained
+           model weights, parameters, or any other element of LTX-2.x.
+
+      1.13 "Apache License" means the Apache License, Version 2.0
+           (https://www.apache.org/licenses/LICENSE-2.0).
+
+   2. Grant of License.
+
+      2.1 Subject to your compliance with the terms and conditions of
+          this Agreement, you are granted a non-exclusive, worldwide,
+          non-transferable and royalty-free limited license under
+          Licensor's intellectual property or other rights owned by
+          Licensor embodied in LTX-2.x to use, reproduce, prepare,
+          distribute, publicly display, publicly perform, sublicense,
+          copy, create derivative works of, and make modifications to
+          LTX-2.x, for any purpose, subject to the restrictions set
+          forth in Attachment A; provided however, that Entities with
+          annual revenues of at least $10,000,000 (the "Commercial
+          Entities") are required to obtain a paid license for any use
+          (excluding use solely for a Non-Commercial Purpose as set
+          forth in Section 2.2) of LTX-2.x and Derivatives of LTX-2.x
+          (such paid license referred to herein as a "Commercial Use
+          Agreement"), as will be provided by the Licensor. Commercial
+          Entities interested in such a commercial license are required
+          to contact Licensor (licensing@ltx.io). Any use of LTX-2.x or
+          Derivatives of LTX-2.x by Commercial Entities not in
+          accordance with this Agreement and/or the Commercial Use
+          Agreement is strictly prohibited and shall be deemed a
+          material breach of this Agreement. In the event of such
+          material breach, and without limiting Licensor's right to
+          terminate the Agreement or to pursue any other remedies
+          available at law or in equity, you shall pay Licensor the
+          license fees owed for the period such Commercial Entity used
+          LTX-2.x (calculated at Licensor's standard commercial license
+          fees, in effect during the relevant period or, absent
+          published standard fees, a reasonable market rate for a
+          comparable license), within thirty (30) days of Licensor's
+          written demand.
+
+      2.2 Notwithstanding the foregoing or anything to the contrary in
+          this Agreement, a Commercial Entity may download and use
+          LTX-2.x and Derivatives of LTX-2.x without obtaining the
+          Commercial Use Agreement solely for a Non-Commercial Purpose.
+          "Non-Commercial Purpose" means any of the following uses, but
+          only so far as such Commercial Entity does not receive any
+          direct or indirect payment arising from the use of LTX-2.x or
+          Derivatives of LTX-2.x: (i) use by an individual acting in a
+          personal capacity for research, experimentation, learning,
+          private study, hobby or recreational projects, or personal
+          entertainment, in each case where such use is not connected,
+          directly or indirectly, to any commercial activity, business
+          operation, or the performance of duties for an employer or any
+          other Entity; and (ii) use by a Commercial Entity for testing,
+          evaluation, or non-commercial research and development in a
+          non-production or development environment. For clarity, use
+          (a) for revenue-generating activity in any manner, whether
+          direct or indirect, (b) in direct interactions with or that
+          has impact on end users, or (c) to train, fine-tune, or
+          distill any model (including any Derivative of LTX-2.x) for
+          commercial use, in each case, is not a Non-Commercial Purpose
+          and requires all Commercial Entities to obtain a paid license
+          under the Commercial Use Agreement prior to such use. For the
+          avoidance of doubt, the permission granted under this Section
+          2.2 is a limited right of use only and does not convey or
+          transfer any ownership right, title, or interest in or to
+          LTX-2.x or any Derivatives of LTX-2.x, and all Derivatives of
+          LTX-2.x created or used pursuant to this Section 2.2 remain
+          subject to the terms of this Agreement, including Section 1.5.
+
+      2.3 Apache Code. The Apache Code is not licensed under this
+          Agreement. It is licensed to you separately under the Apache
+          License, and nothing in this Agreement limits your rights in
+          the Apache Code under the Apache License. The Apache License
+          grants no right in LTX-2.x. Any use of LTX-2.x, including use
+          together with the Apache Code or any modified version of it
+          (for example, to run, train or fine-tune LTX-2.x), remains
+          subject to this Agreement, including Sections 2, 4 and 6 and
+          Attachment A.
+
+   3. Distribution and Redistribution. You may host for third parties
+      remote access purposes (e.g. software-as-a-service), reproduce and
+      distribute copies of LTX-2.x or Derivatives of LTX-2.x thereof in
+      any medium, with or without modifications, provided that you meet
+      the following conditions:
+
+      3.1 Use-based restrictions as referenced in Section 4 and all
+          provisions of Attachment A MUST be included as an enforceable
+          provision by you in any type of legal agreement (e.g. a
+          license) governing the use and/or distribution of LTX-2.x or
+          Derivatives of LTX-2.x, and you shall give notice to
+          subsequent users you distribute to, that LTX-2.x or
+          Derivatives of LTX-2.x are subject to Section 4 and Attachment
+          A in their entirety, including all use restrictions and
+          acceptable use policies;
+
+      3.2 You must provide any third-party recipients of LTX-2.x or
+          Derivatives of LTX-2.x a copy of this Agreement, including all
+          attachments and use policies. Any Derivative of LTX-2.x (as
+          defined in Section 1.5, including but not limited to
+          fine-tuned weights, models trained on Outputs, or any other
+          derivative) must be distributed
+          exclusively under the terms of this Agreement, subject to
+          Section 3.6, with a complete copy of this Agreement included;
+
+      3.3 You must cause any modified files to carry prominent notices
+          stating that you changed the files;
+
+      3.4 You must retain all copyright, patent, trademark, and
+          attribution notices excluding those notices that do not
+          pertain to any part of LTX-2.x, Derivatives of LTX-2.x.
+
+      3.5 Transfer of Derivatives. No transfer of any Derivative of
+          LTX-2.x (including any fine-tuned weights, LoRA adapters, or
+          similar adaptations) to a third party shall grant such third
+          party any right, title, license, or authorization to access,
+          use, reproduce, distribute, or exploit LTX-2.x, or any
+          Derivative of LTX-2.x beyond the rights granted under this
+          Agreement. If the transferee is a Commercial Entity (as
+          defined in Section 2), it must obtain a paid license from
+          Licensor prior to any use of any Derivative of LTX-2.x,
+          regardless of who created such Derivative. Prior to or at the
+          time of any such transfer, you shall notify the transferee in
+          writing that (i) use of such Derivative of LTX-2.x is subject
+          to the terms of this Agreement, and (ii) if the transferee is
+          a Commercial Entity, it must obtain a separate paid license to
+          LTX-2.x from Licensor. You shall not transfer any Derivative
+          of LTX-2.x to a Commercial Entity unless such Commercial
+          Entity has obtained the required paid license from Licensor
+          prior to any use, and unless the proposed transferee has been
+          so informed. You and the transferee shall each be responsible
+          for ensuring the transferee obtains the required license from
+          Licensor prior to any use of LTX-2.x or Derivative of LTX-2.x.
+          Nothing in this Section 3.5 shall require a Commercial Entity
+          to obtain a paid license for use solely for a Non-Commercial
+          Purpose as permitted under Section 2.2.
+
+      3.6 You may add your own copyright statement to your modifications
+          and may provide additional license terms and conditions -
+          respecting Section 3.1 - for use, reproduction, or
+          distribution of your modifications, or for any such
+          Derivatives of LTX-2.x as a whole, provided your use,
+          reproduction, and distribution of LTX-2.x otherwise complies
+          with the conditions stated in this Agreement, and you provide
+          a complete copy of this Agreement with any such use,
+          reproduction and distribution of LTX-2.x and any Derivatives
+          thereof; provided that any such additional terms shall be
+          additive only and shall not derogate from, conflict with,
+          waive, or purport to modify any term of this Agreement, and
+          this Agreement shall govern in the event of any conflict.
+
+   4. Use-based restrictions. The restrictions set forth in Attachment A
+      are considered Use-based restrictions. Therefore, you cannot use
+      LTX-2.x and the Derivatives of LTX-2.x in violation of the
+      specified restricted uses. You may use LTX-2.x subject to this
+      Agreement, only for lawful purposes and in accordance with the
+      Agreement. "Use" may include creating any content with,
+      fine-tuning, updating, running, training, evaluating and/or
+      re-parametrizing LTX-2.x. You shall require all of your users who
+      use LTX-2.x or a Derivative of LTX-2.x to comply with the terms of
+      this Section 4.
+
+   5. The Output You Generate. Except as set forth herein, Licensor
+      claims no rights in the Output you generate using LTX-2.x. You are
+      accountable for input you insert into LTX-2.x, the Output you
+      generate and its subsequent uses. No use of the Output can
+      contravene any provision as stated in the Agreement.
+
+   6. Updates and Runtime Restrictions; AI Regulations. To the maximum
+      extent permitted by law, Licensor reserves the right to restrict
+      (remotely or otherwise) usage of LTX-2.x in violation of this
+      Agreement, update LTX-2.x through electronic means, or modify the
+      Output of LTX-2.x based on updates. You shall undertake reasonable
+      efforts to use the latest version of LTX-2.x. Any use of the
+      non-current version of LTX-2.x is done solely at your risk. To the
+      extent applicable to you, you shall comply with all laws and
+      regulations governing artificial intelligence that apply to your
+      use, deployment, or distribution of LTX-2.x, Derivatives of
+      LTX-2.x, or Outputs, including Regulation (EU) 2024/1689 (the "EU
+      AI Act") and the California AI Transparency Act (Cal. Bus. & Prof.
+      Code § 22757 et seq.), each as amended from time to time and any
+      other applicable laws, regulations, or binding guidance relating
+      to artificial intelligence, transparency, content provenance, or
+      synthetic media, together with any documentation made available by
+      Licensor regarding compliance with the same (collectively, "AI
+      Regulations"). You shall maintain (including within any
+      application or service through which LTX-2.x, any Derivative of
+      LTX-2.x, or any Output is made available), and shall not remove,
+      disable, alter, or circumvent, any safety or security measures,
+      disclosures, metadata, watermarking, content provenance, latent
+      disclosure, or other transparency features or functionalities
+      included or embedded within LTX-2.x or any Derivative of LTX-2.x
+      (including where implemented in the Apache Code or any
+      other software through which LTX-2.x is run), or applied to any
+      Output, in furtherance of AI Regulations,
+      including any capability of LTX-2.x to include latent disclosures
+      in Outputs, and you shall include equivalent obligations in any
+      agreement governing your distribution of LTX-2.x or any Derivative
+      of LTX-2.x. You are solely responsible for any transparency,
+      disclosure, marking, or labeling obligations applicable to you
+      under AI Regulations as a provider or deployer of LTX-2.x, any
+      Derivative of LTX-2.x, or any system incorporating any of the
+      foregoing, including any obligation to disclose that content is
+      artificially generated or manipulated. If Licensor knows or
+      reasonably believes that you have modified LTX-2.x or any
+      Derivative of LTX-2.x such that it is no longer capable of
+      including any disclosure required by AI Regulations in Outputs, or
+      that you have otherwise removed, disabled, or circumvented any
+      feature or functionality described in this Section, Licensor may
+      in its sole discretion revoke the license granted under this
+      Agreement effective immediately upon notice to you, and upon such
+      revocation you shall immediately cease all use of LTX-2.x and
+      Derivatives of LTX-2.x. Licensor makes no representation or
+      warranty that LTX-2.x, any Derivative of LTX-2.x, or any Output
+      complies with any AI Regulations applicable to your specific use
+      case or deployment, and you are solely responsible for determining
+      the applicability of, and ensuring your compliance with, all AI
+      Regulations. You shall indemnify, defend, and hold harmless
+      Licensor and its affiliates from and against any and all claims,
+      liabilities, losses, damages, costs, and expenses (including
+      reasonable attorneys' fees) arising out of or relating to your
+      use, deployment, distribution, or modification of LTX-2.x, any
+      Derivative of LTX-2.x, or any Output in violation of, or your
+      other failure to comply with, any AI Regulations.
+
+      For purposes of the EU AI Act, Licensor makes LTX-2.x openly
+      available under this community license and intends that LTX-2.x be
+      treated as a free and open-source general purpose AI model within
+      the meaning of Article 53(2) of the EU AI Act. You acknowledge and
+      agree that (a) to the extent the free and open source derogations
+      under Article 53(2) of the EU AI Act apply, Licensor's obligations
+      under the EU AI Act with respect to LTX-2.x are limited to those
+      applicable to providers of free and open source general purpose AI
+      models (it being acknowledged that such derogations do not extend
+      to the obligations under Article 53(1)(c) and (d)), (b) you
+      acknowledge that LTX-2.x is not intended to be integrated into a
+      high risk AI system, and shall be fully and solely responsible for
+      any obligation resulting from such integration, (c) if you
+      integrate LTX-2.x or any Derivative of LTX-2.x into a high-risk AI
+      system you shall be solely responsible for all provider
+      obligations that would otherwise apply to Licensor under the EU AI
+      Act, and (d) you shall not take any action, or omit to take any
+      action, that would cause Licensor to lose the benefit of the free
+      and open source derogations under the EU AI Act, and you shall
+      indemnify and hold Licensor harmless from any liability, costs, or
+      expenses arising from your breach of this Section.
+
+   7. Export Controls and Sanctions Compliance. You acknowledge that
+      LTX-2.x, Derivatives of LTX-2.x may be subject to export control
+      laws and regulations, including but not limited to the U.S. Export
+      Administration Regulations and sanctions programs administered by
+      the Office of Foreign Assets Control (OFAC). You represent and
+      warrant that you and any users of LTX-2.x are not (i) located in,
+      organized under the laws of, or ordinarily resident in any country
+      or territory subject to comprehensive sanctions; (ii) identified
+      on any U.S. government restricted party list, including the
+      Specially Designated Nationals and Blocked Persons List; or (iii)
+      otherwise prohibited from receiving LTX-2.x under applicable law.
+      You shall not export, re-export, or transfer LTX-2.x, directly or
+      indirectly, in violation of any applicable export control or
+      sanctions laws or regulations. You agree to comply with all
+      applicable trade control laws and shall indemnify and hold
+      Licensor harmless from any claims arising from your failure to
+      comply with such laws.
+
+   8. Trademarks; Reservation of Rights. Nothing in this Agreement
+      permits you to make use of Licensor's trademarks, trade names,
+      logos or to otherwise suggest endorsement or misrepresent the
+      relationship between the parties; and any rights not expressly
+      granted herein are reserved by the Licensor. Except as expressly
+      set forth in this Agreement, Licensor does not grant, directly or
+      by implication, estoppel, statute or otherwise, any right or
+      license in its, or its affiliates', intellectual property rights
+      or other proprietary rights. For avoidance of doubt, all
+      intellectual property rights in Derivatives of LTX-2.x shall be
+      subject to the terms of this Agreement, and you acquire no right,
+      title, or interest in or to LTX-2.x itself, which is and remains
+      the exclusive property of Licensor. You shall not assert any
+      ownership or other right in LTX-2.x or any Derivative of LTX-2.x
+      in any manner that restricts, encumbers, or is inconsistent with
+      the rights retained by Licensor or granted to other licensees
+      under this Agreement.
+
+   9. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides LTX-2.x on an "AS IS"
+      BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either
+      express or implied, including, without limitation, any warranties
+      or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or
+      FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for
+      determining the appropriateness of using or redistributing LTX-2.x
+      and Derivatives of LTX-2.x and assume any risks associated with
+      your exercise of permissions under this Agreement.
+
+   10. Limitation of Liability. To the fullest extent permitted by
+       applicable law, in no event and under no legal theory, whether in
+       tort (including negligence), contract, or otherwise, unless
+       required by applicable law (such as deliberate and grossly
+       negligent acts) or agreed to in writing, shall Licensor be liable
+       to you or any other individual or Entity for damages, including
+       any direct, indirect, special, incidental, or consequential
+       damages of any character arising as a result of this Agreement or
+       out of the use of, or inability to use LTX-2.x or any Derivative
+       of LTX-2.x (including but not limited to damages for loss of
+       goodwill, work stoppage, computer failure or malfunction, or any
+       and all other commercial damages or losses), even if Licensor has
+       been advised of the possibility of such damages.
+
+   11. Accepting Warranty or Additional Liability. While redistributing
+       LTX-2.x and Derivatives of LTX-2.x, you may, provided you do not
+       violate the terms of this Agreement, choose to offer and charge a
+       fee for, acceptance of support, warranty, indemnity, or other
+       liability obligations. However, in accepting such obligations,
+       you may act only on your own behalf and on your sole
+       responsibility, not on behalf of Licensor, and only if you agree
+       to indemnify, defend, and hold Licensor harmless for any
 ```
 
-### Model card: License section (verbatim)
+## Family `gradientai/llama-3`
+
+- Representative repo: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k (10,210 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `License` (verbatim)
+Source: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k/blob/main/License
 
 ```text
-GLiDE’s Fastino contributions are licensed under the <a href="https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Fastino Community License</a>. Third-party components retain their original licenses; see the <a href="https://huggingface.co/fastino/GLiDE-2B/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> for attribution.
+META LLAMA 3 COMMUNITY LICENSE AGREEMENT
+Meta Llama 3 Version Release Date: April 18, 2024
+
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
+Llama Materials set forth herein.
+
+“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
+distributed by Meta at https://llama.meta.com/get-started/.
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
+this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
+regulations to provide legal consent and that has legal authority to bind your employer or such other
+person or entity if you are entering in this Agreement on their behalf.
+
+“Meta Llama 3” means the foundational large language models and software and algorithms, including
+machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
+fine-tuning enabling code and other elements of the foregoing distributed by Meta at
+https://llama.meta.com/llama-downloads.
+
+“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
+portion thereof) made available under this Agreement.
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
+principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
+outside of the EEA or Switzerland).
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
+you agree to be bound by this Agreement.
+
+1. License Rights and Redistribution.
+
+  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
+limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
+Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
+Llama Materials.
+
+  b. Redistribution and Use.
+
+      i. If you distribute or make available the Llama Materials (or any derivative works
+thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
+a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
+Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
+use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
+name.
+
+      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
+of an integrated end user product, then Section 2 of this Agreement will not apply to you.
+
+      iii. You must retain in all copies of the Llama Materials that you distribute the following
+attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
+licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
+Reserved.”
+
+      iv. Your use of the Llama Materials must comply with applicable laws and regulations
+(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
+Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
+reference into this Agreement.
+
+      v. You will not use the Llama Materials or any output or results of the Llama Materials to
+improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
+
+2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
+of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
+million monthly active users in the preceding calendar month, you must request a license from Meta,
+which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
+rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
+OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
+ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
+INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
+DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
+ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
+RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
+OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
+INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
+OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+
+  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
+Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
+or any of its affiliates, except as required for reasonable and customary use in describing and
+redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
+use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
+comply with Meta’s brand guidelines (currently accessible at
+https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
+of the Mark will inure to the benefit of Meta.
+
+  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
+respect to any derivative works and modifications of the Llama Materials that are made by you, as
+between you and Meta, you are and will be the owner of such derivative works and modifications.
+
+  c. If you institute litigation or other proceedings against Meta or any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
+results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
+rights owned or licensable by you, then any licenses granted to you under this Agreement shall
+terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
+harmless Meta from and against any claim by any third party arising out of or related to your use or
+distribution of the Llama Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
+Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
+accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
+breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
+and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
+Agreement.
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
+the State of California without regard to choice of law principles, and the UN Convention on Contracts
+for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
+exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `cyberdelia/cyberillustrious`
+## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
 
-- Representative repo: https://huggingface.co/cyberdelia/CyberIllustrious (11,317 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,192 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `botp/stable-diffusion-v1-5`
+
+- Representative repo: https://huggingface.co/botp/stable-diffusion-v1-5 (10,113 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E

@@ -1,803 +1,802 @@
-# License batch 79 (2026-12-09)
+# License batch 79 (2026-12-08)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `huihui-ai/llama-3.2`
+## Family `moonshine-ai/moonshine-tiny-ko`
 
-- Representative repo: https://huggingface.co/huihui-ai/Llama-3.2-3B-Instruct-abliterated (3,771 downloads)
+- Representative repo: https://huggingface.co/moonshine-ai/moonshine-tiny-ko (3,299 downloads)
 - Other repos: none
-- HF license tags in family: llama3.2
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 ### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/huihui-ai/Llama-3.2-3B-Instruct-abliterated/blob/main/LICENSE.txt
+Source: https://huggingface.co/moonshine-ai/moonshine-tiny-ko/blob/main/LICENSE.txt
 
 ```text
-LLAMA 3.2 COMMUNITY LICENSE AGREEMENT
-Llama 3.2 Version Release Date: September 25, 2024
-
-“Agreement” means the terms and conditions for use, reproduction, distribution 
-and modification of the Llama Materials set forth herein.
-
-“Documentation” means the specifications, manuals and documentation accompanying Llama 3.2
-distributed by Meta at https://llama.meta.com/doc/overview.
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are 
-entering into this Agreement on such person or entity’s behalf), of the age required under
-applicable laws, rules or regulations to provide legal consent and that has legal authority
-to bind your employer or such other person or entity if you are entering in this Agreement
-on their behalf.
-
-“Llama 3.2” means the foundational large language models and software and algorithms, including
-machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
-fine-tuning enabling code and other elements of the foregoing distributed by Meta at 
-https://www.llama.com/llama-downloads.
-
-“Llama Materials” means, collectively, Meta’s proprietary Llama 3.2 and Documentation (and 
-any portion thereof) made available under this Agreement.
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, 
-if you are an entity, your principal place of business is in the EEA or Switzerland) 
-and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland). 
+ MOONSHINE AI COMMUNITY LICENSE AGREEMENT 
+ 
+ Last Updated: June 15th, 2025
 
 
-By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
-you agree to be bound by this Agreement.
+I. INTRODUCTION
+
+This Agreement applies to any individual person or entity ("You", "Your" or
+"Licensee") that uses or distributes any portion or element of the Moonshine AI
+Materials or Derivative Works thereof for any Research & Non-Commercial or
+Commercial purpose. Capitalized terms not otherwise defined herein are defined
+in Section V below.
+
+
+This Agreement is intended to allow research, non-commercial, and limited
+commercial uses of the Models free of charge. In order to ensure that certain
+limited commercial uses of the Models continue to be allowed, this Agreement
+preserves free access to the Models for people or organizations generating
+annual revenue of less than US $1,000,000 (or local currency equivalent). 
+
+
+By clicking "I Accept" or by using or distributing or using any portion or
+element of the Moonshine Materials or Derivative Works, You agree that You have
+read, understood and are bound by the terms of this Agreement. If You are acting
+on behalf of a company, organization or other entity, then "You" includes you
+and that entity, and You agree that You: (i) are an authorized representative of
+such entity with the authority to bind such entity to this Agreement, and (ii)
+You agree to the terms of this Agreement on that entity's behalf. 
+
+II. RESEARCH & NON-COMMERCIAL USE LICENSE
+
+Subject to the terms of this Agreement, Moonshine AI grants You a non-exclusive,
+worldwide, non-transferable, non-sublicensable, revocable and royalty-free
+limited license under Moonshine AI's intellectual property or other rights owned
+by Moonshine AI embodied in the Moonshine AI Materials to use, reproduce,
+distribute, and create Derivative Works of, and make modifications to, the
+Moonshine AI Materials for any Research or Non-Commercial Purpose. "Research
+Purpose" means academic or scientific advancement, and in each case, is not
+primarily intended for commercial advantage or monetary compensation to You or
+others. "Non-Commercial Purpose" means any purpose other than a Research Purpose
+that is not primarily intended for commercial advantage or monetary compensation
+to You or others, such as personal use (i.e., hobbyist) or evaluation and
+testing. 
+
+III. COMMERCIAL USE LICENSE
+
+Subject to the terms of this Agreement (including the remainder of this Section
+III), Moonshine AI grants You a non-exclusive, worldwide, non-transferable,
+non-sublicensable, revocable and royalty-free limited license under Moonshine
+AI's intellectual property or other rights owned by Moonshine AI embodied in the
+Moonshine AI Materials to use, reproduce, distribute, and create Derivative
+Works of, and make modifications to, the Moonshine AI Materials for any
+Commercial Purpose. "Commercial Purpose" means any purpose other than a Research
+Purpose or Non-Commercial Purpose that is primarily intended for commercial
+advantage or monetary compensation to You or others, including but not limited
+to, (i) creating, modifying, or distributing Your product or service, including
+via a hosted service or application programming interface, and (ii) for Your
+business's or organization's internal operations. If You are using or
+distributing the Moonshine AI Materials for a Commercial Purpose, You must
+register with Moonshine AI at (https://moonshine.ai/community-license). If at
+any time You or Your Affiliate(s), either individually or in aggregate, generate
+more than USD $1,000,000 in annual revenue (or the equivalent thereof in Your
+local currency), regardless of whether that revenue is generated directly or
+indirectly from the Moonshine AI Materials or Derivative Works, any licenses
+granted to You under this Agreement shall terminate as of such date. You must
+request a license from Moonshine AI at (https://moonshine.ai/license) , which
+Moonshine AI may grant to You in its sole discretion. If you receive Moonshine
+AI Materials, or any Derivative Works thereof, from a Licensee as part of an
+integrated end user product, then Section III of this Agreement will not apply
+to you.
+
+IV. GENERAL TERMS
+
+Your Research, Non-Commercial, and Commercial License(s) under this Agreement
+are subject to the following terms. a. Distribution & Attribution. If You
+distribute or make available the Moonshine AI Materials or a Derivative Work to
+a third party, or a product or service that uses any portion of them, You shall:
+(i) provide a copy of this Agreement to that third party, (ii) retain the
+following attribution notice within a "Notice" text file distributed as a part
+of such copies: "This Moonshine AI Model is licensed under the Moonshine AI
+Community License, Copyright © Moonshine AI Ltd. All Rights Reserved", and (iii)
+prominently display "Powered by Moonshine AI" on a related website, user
+interface, blogpost, about page, or product documentation. If You create a
+Derivative Work, You may add your own attribution notice(s) to the "Notice" text
+file included with that Derivative Work, provided that You clearly indicate
+which attributions apply to the Moonshine AI Materials and state in the "Notice"
+text file that You changed the Moonshine AI Materials and how it was modified.
+b. Use Restrictions. Your use of the Moonshine AI Materials and Derivative
+Works, including any output or results of the Moonshine AI Materials or
+Derivative Works, must comply with applicable laws and regulations (including
+Trade Control Laws and equivalent regulations) and adhere to the Documentation
+and Moonshine AI's AUP, which is hereby incorporated by reference. Furthermore,
+You will not use the Moonshine AI Materials or Derivative Works, or any output
+or results of the Moonshine AI Materials or Derivative Works, to create or
+improve any foundational generative AI model (excluding the Models or Derivative
+Works). c. Intellectual Property. (i) Trademark License. No trademark licenses
+are granted under this Agreement, and in connection with the Moonshine AI
+Materials or Derivative Works, You may not use any name or mark owned by or
+associated with Moonshine AI or any of its Affiliates, except as required under
+Section IV(a) herein. (ii) Ownership of Derivative Works. As between You and
+Moonshine AI, You are the owner of Derivative Works You create, subject to
+Moonshine AI's ownership of the Moonshine AI Materials and any Derivative Works
+made by or for Moonshine AI. (iii) Ownership of Outputs. As between You and
+Moonshine AI, You own any outputs generated from the Models or Derivative Works
+to the extent permitted by applicable law. (iv) Disputes. If You or Your
+Affiliate(s) institute litigation or other proceedings against Moonshine AI
+(including a cross-claim or counterclaim in a lawsuit) alleging that the
+Moonshine AI Materials, Derivative Works or associated outputs or results, or
+any portion of any of the foregoing, constitutes infringement of intellectual
+property or other rights owned or licensable by You, then any licenses granted
+to You under this Agreement shall terminate as of the date such litigation or
+claim is filed or instituted. You will indemnify and hold harmless Moonshine AI
+from and against any claim by any third party arising out of or related to Your
+use or distribution of the Moonshine AI Materials or Derivative Works in
+violation of this Agreement. (v) Feedback. From time to time, You may provide
+Moonshine AI with verbal and/or written suggestions, comments or other feedback
+related to Moonshine AI's existing or prospective technology, products or
+services (collectively, "Feedback"). You are not obligated to provide Moonshine
+AI with Feedback, but to the extent that You do, You hereby grant Moonshine AI a
+perpetual, irrevocable, royalty-free, fully-paid, sub-licensable, transferable,
+non-exclusive, worldwide right and license to exploit the Feedback in any manner
+without restriction. Your Feedback is provided "AS IS" and You make no
+warranties whatsoever about any Feedback. d. Disclaimer Of Warranty. UNLESS
+REQUIRED BY APPLICABLE LAW, THE MOONSHINE AI MATERIALS AND ANY OUTPUT AND
+RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
+KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES
+OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR
+PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OR
+LAWFULNESS OF USING OR REDISTRIBUTING THE MOONSHINE AI MATERIALS, DERIVATIVE
+WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF
+THE MOONSHINE AI MATERIALS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS. e.
+Limitation Of Liability. IN NO EVENT WILL MOONSHINE AI OR ITS AFFILIATES BE
+LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE,
+PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST
+PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY
+OR PUNITIVE DAMAGES, EVEN IF MOONSHINE AI OR ITS AFFILIATES HAVE BEEN ADVISED OF
+THE POSSIBILITY OF ANY OF THE FOREGOING. f. Term And Termination. The term of
+this Agreement will commence upon Your acceptance of this Agreement or access to
+the Moonshine AI Materials and will continue in full force and effect until
+terminated in accordance with the terms and conditions herein. Moonshine AI may
+terminate this Agreement if You are in breach of any term or condition of this
+Agreement. Upon termination of this Agreement, You shall delete and cease use of
+any Moonshine AI Materials or Derivative Works. Section IV(d), (e), and (g)
+shall survive the termination of this Agreement. g. Governing Law. This
+Agreement will be governed by and constructed in accordance with the laws of the
+United States and the State of California without regard to choice of law
+principles, and the UN Convention on Contracts for International Sale of Goods
+does not apply to this Agreement.
+
+V. DEFINITIONS 
+
+"Affiliate(s)" means any entity that directly or indirectly controls, is
+controlled by, or is under common control with the subject entity; for purposes
+of this definition, "control" means direct or indirect ownership or control of
+more than 50% of the voting interests of the subject entity. "Agreement" means
+this Moonshine AI Community License Agreement. "AUP" means the Moonshine AI
+Acceptable Use Policy available at https://moonshine.ai/use-policy, as may be
+updated from time to time. "Derivative Work(s)" means (a) any derivative work of
+the Moonshine AI Materials as recognized by U.S. copyright laws and (b) any
+modifications to a Model, and any other model created which is based on or
+derived from the Model or the Model's output, including"fine tune" and "low-rank
+adaptation" models derived from a Model or a Model's output, but do not include
+the output of any Model. "Documentation" means any specifications, manuals,
+documentation, and other written information provided by Moonshine AI related to
+the Software or Models. "Model(s)" means, collectively, Moonshine AI's
+proprietary models and algorithms, including machine-learning models, trained
+model weights and other elements of the foregoing. "Moonshine AI" or "we" means
+Moonshine AI Ltd. and its Affiliates. "Software" means Moonshine AI's
+proprietary software made available under this Agreement now or in the future. "
+Moonshine AI Materials" means, collectively, Moonshine's proprietary Models,
+Software and Documentation (and any portion or combination thereof) made
+available under this Agreement. "Trade Control Laws" means any applicable U.S.
+and non-U.S. export control and trade sanctions laws and regulations.
+```
+
+## Family `nousresearch/deephermes-3-llama-3`
+
+- Representative repo: https://huggingface.co/NousResearch/DeepHermes-3-Llama-3-8B-Preview (3,246 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ai-sage/gigachat4`
+
+- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (2,138 downloads)
+- Other repos: ai-sage/GigaChat4-708B-A41B-bf16
+- HF license tags in family: mit, other
+- Current atlas tier (pre-audit): A, E
+- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
+
+```text
+# Noncommercial License 1.0
+
+Copyright (c) 2026 Giga
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license to use, reproduce,
+modify, and distribute the software, in whole or in part, and
+to create, use, reproduce, modify, and distribute changes and
+new works based on the software, solely for permitted purposes
+and subject to these terms.
+
+## Modifications and Distribution
+
+For purposes of these terms, "model" means any machine learning
+model provided by the licensor as part of the software, including
+its weights and checkpoints. "Derivatives" means modified versions
+of the model, adapters and other model components derived from it,
+and models trained to reproduce or transfer its capabilities using
+it as a teacher or its outputs as training data. In the definition
+of Derivatives, references to the model also include its Derivatives.
+Outputs are not Derivatives merely because the model or a Derivative
+generated them.
+
+The permissions above apply to the model and Derivatives.
+You agree to use the software, changes and new works based on
+the software, and all Derivatives solely for noncommercial
+purposes. Using the model or Derivatives to generate outputs
+for commercial purposes is prohibited.
+
+When distributing any part of the software, any changes or
+new works based on it, or any Derivatives, you must include
+a copy of these terms and retain existing copyright and
+license notices. Each recipient receives an offer directly
+from the licensor to exercise the rights granted under these
+terms. You must make the same offer under these terms for
+the copyright you hold in your contributions to distributed
+changes, new works, and Derivatives, and must not grant
+permissions for those materials that conflict with these
+terms. All other terms remain applicable.
+
+## Patent License
+
+Subject to these terms, the licensor also licenses you, for
+permitted purposes, under any patent claims it is authorized
+to license, now or in the future, that would be infringed by
+your use of the software. This patent license is subject to
+the Patent Defense section below.
+
+## Noncommercial Purposes
+
+A noncommercial purpose is one that is not primarily intended
+for or directed toward commercial advantage or monetary
+compensation. Any noncommercial purpose is a permitted purpose.
+
+Whether a use is noncommercial depends on its purpose, not
+solely on whether access is free or on the legal form of the
+user. Individuals and organizations may exercise the rights
+granted under these terms only for noncommercial purposes.
+Research, experimentation, and testing must also satisfy this
+definition.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else. These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+10 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms.
+
+The **software** means the materials the licensor makes
+available under these terms, including the model, weights,
+checkpoints, source code, tokenizers, configuration files,
+chat templates, and accompanying documentation. Materials
+expressly identified as governed by separate license terms
+remain subject to those separate terms.
+
+**You** refers to the individual or legal entity agreeing to
+these terms.
+
+**Your company** means any legal entity, sole proprietorship,
+or other organization on whose behalf you exercise rights
+under these terms, including you if you are an entity, and
+any organization that controls, is controlled by, or is under
+common control with it. **Control** means the direct or indirect
+power to direct an organization's management or policies,
+through ownership, voting rights, contract, or otherwise.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+GigaChat 4 37B-A4B is released under the [Noncommercial License 1.0](LICENSE.txt).
+```
+
+## Family `nvidia/privasis-cleaner`
+
+- Representative repo: https://huggingface.co/nvidia/Privasis-Cleaner-4B (2,590 downloads)
+- Other repos: nvidia/Privasis-Cleaner-0.6B
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Privasis-Cleaner-4B/blob/main/LICENSE
+
+```text
+NVIDIA License
+
+1. Definitions
+
+“Licensor” means any person or entity that distributes its Work.
+“Work” means (a) the original work of authorship made available under this license, which may include software, dataset(s), documentation, or other files, and (b) any additions to or derivative works  thereof  that are made available under this license.
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the meaning as provided under U.S. copyright law; provided, however, that for the purposes of this license, derivative works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work.
+Works are “made available” under this license by including in or with the Work either (a) a copyright notice referencing the applicability of this license to the Work, or (b) a copy of this license.
+
+2. License Grant
+
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to use, reproduce, prepare derivative works of, publicly display, publicly perform, sublicense and distribute its Work and any resulting derivative works in any form.
+
+3. Limitations
+
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under this license, (b) you include a complete copy of this license with your distribution, and (c) you retain without modification any copyright, patent, trademark, or attribution notices that are present in the Work.
+
+3.2 Derivative Works. You may specify that additional or different terms apply to the use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your derivative works, and (b) you identify the specific derivative works that are subject to Your Terms. Notwithstanding Your Terms, this license (including the redistribution requirements in Section 3.1) will continue to apply to the Work itself.
+
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation and its affiliates may use the Work and any derivative works commercially. As used herein, “non-commercially” means for research or evaluation purposes only.
+
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any patents that you allege are infringed by any Work, then your rights under this license from such Licensor (including the grant in Section 2.1) will terminate immediately.
+
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices described in this license.
+
+3.6 Termination. If you violate any term of this license, then your rights under this license (including the grant in Section 2.1) will terminate immediately.
+
+4. Disclaimer of Warranty.
+
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY ACTIVITIES UNDER THIS LICENSE. 
+
+5. Limitation of Liability.
+
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK (INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+NVIDIA License (Non-Commercial)
+```
+
+## Family `llava-hf/vip-llava`
+
+- Representative repo: https://huggingface.co/llava-hf/vip-llava-7b-hf (3,180 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+```
+
+## Family `avaturn-live/avtr-1`
+
+- Representative repo: https://huggingface.co/avaturn-live/avtr-1 (3,178 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: yes
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/avaturn-live/avtr-1/blob/main/LICENSE
+
+```text
+# **AVTR-1**
+
+## *Community License Agreement*
+
+| Licensor | Goodsize Inc. |
+| :---- | :---- |
+| **Model** | AVTR-1 |
+| **License date** | May 20, 2026 |
+| **Repository** | https://github.com/avaturn-live/avtr-1 |
+| **Contact** | hello@avaturn.me |
+
+*By using or distributing any portion or element of AVTR-1, you agree to be bound by this Agreement.*
+
+# **1\. Definitions**
+
+**"Agreement"** means the terms and conditions for the license, use, reproduction, and distribution of AVTR-1 and the Complementary Materials, as specified in this document.
+
+**"Control"** means the direct or indirect ownership of more than fifty percent (50%) of the voting securities or other ownership interests, or the power to direct the management and policies of such Entity through voting rights, contract, or otherwise.
+
+**"Data"** means a collection of information and/or content extracted from the dataset used with AVTR-1, including to train, pretrain, or otherwise evaluate AVTR-1. The Data is not licensed under this Agreement.
+
+**"Derivatives of AVTR-1"** means all modifications to AVTR-1, works based on AVTR-1, or any other model which is created or initialized by transfer of patterns of the weights, parameters, activations or output of AVTR-1, to the other model, in order to cause the other model to perform similarly to AVTR-1, including — but not limited to — distillation methods entailing the use of intermediate data representations or methods based on the generation of synthetic data by AVTR-1 for training the other model. For clarity, Derivatives of AVTR-1 include: (i) any fine-tuned or adapted weights, parameters, or checkpoints derived from AVTR-1; (ii) derivative model architectures that incorporate or are based upon AVTR-1's architecture; and (iii) any modified or extended versions of the Complementary Materials. All intellectual property rights in Derivatives of AVTR-1 shall be subject to the terms of this Agreement, and you may not claim exclusive ownership rights in any Derivatives of AVTR-1 that would restrict the rights granted herein.
+
+**"Entity"** means any individual, corporation, partnership, limited liability company, or other legal entity. For purposes of this Agreement, an Entity shall be deemed to include, on an aggregative basis, all subsidiaries, affiliates, and other companies under common Control with such Entity. When determining whether an Entity meets any threshold under this Agreement (including revenue thresholds), all subsidiaries, affiliates, and companies under common Control shall be considered collectively.
+
+**"Harm"** includes but is not limited to physical, mental, psychological, financial and reputational damage, pain, or loss.
+
+**"Licensor or Goodsize Inc."** means the owner that is granting the license under this Agreement. For the purposes of this Agreement, the Licensor is Goodsize Inc.
+
+**"AVTR-1"** means the large language models, text/image/video/audio/3D generation models, and multimodal large language models and their software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code, accompanying source code, scripts, documentation, tutorials, examples, and all other elements of the foregoing distributed and made publicly available by Goodsize Inc. (including, for example, at https://github.com/avaturn-live/avtr-1) for the AVTR-1 model released on May 20, 2026\. This license is applicable to all AVTR-1 versions released since May 20, 2026, and all future releases of AVTR-1 under this license.
+
+**"Output"** means the results of operating AVTR-1 as embodied in informational content resulting therefrom.
+
+**"you (or your)"** means an individual or legal Entity licensing AVTR-1 in accordance with this Agreement and/or making use of AVTR-1 for whichever purpose and in any field of use, including usage of AVTR-1 in an end-use application — e.g. chatbot, translator, image generator.
+
+# **2\. Grant of License**
+
+Subject to the terms and conditions of this Agreement, you are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Licensor's intellectual property or other rights owned by Licensor embodied in AVTR-1 to use, reproduce, prepare, distribute, publicly display, publicly perform, sublicense, copy, create derivative works of, and make modifications to AVTR-1, for any purpose, subject to the restrictions set forth in Attachment A; provided however, that Entities with annual revenues of at least $10,000,000 (the “Commercial Entities”) are required to obtain a paid commercial use license in order to use AVTR-1 and Derivatives of AVTR-1, subject to the terms and provisions of a different license (the “Commercial Use Agreement”), as will be provided by the Licensor. Commercial Entities interested in such a commercial license are required to contact Licensor (https://avaturn.live/model/licensing). Any commercial use of AVTR-1 or Derivatives of AVTR-1 by the Commercial Entities not in accordance with this Agreement and/or the Commercial Use Agreement is strictly prohibited and shall be deemed a material breach of this Agreement. Such material breach will be subject, in addition to any license fees owed to Licensor for the period such Commercial Entity used AVTR-1 (as will be determined by Licensor), to liquidated damages, which will be paid to Licensor immediately upon demand, in an amount equal to double the amount that would otherwise have been paid by you for the relevant period of time. Such amount reflects a reasonable estimation of the losses and administrative costs incurred due to such breach. You agree and understand that this remedy does not limit the Licensor's right to pursue other remedies available at law or equity.
+
+# **3\. Distribution and Redistribution**
+
+You may host for third parties remote access purposes (e.g. software-as-a-service), reproduce and distribute copies of AVTR-1 or Derivatives of AVTR-1 thereof in any medium, with or without modifications, provided that you meet the following conditions:
+
+**(a)** Use-based restrictions as referenced in paragraph 4 and all provisions of Attachment A MUST be included as an enforceable provision by you in any type of legal agreement (e.g. a license) governing the use and/or distribution of AVTR-1 or Derivatives of AVTR-1, and you shall give notice to subsequent users you distribute to, that AVTR-1 or Derivatives of AVTR-1 are subject to paragraph 4 and Attachment A in their entirety, including all use restrictions and acceptable use policies;
+
+**(b)** You must provide any third party recipients of AVTR-1 or Derivatives of AVTR-1 a copy of this Agreement, including all attachments and use policies. Any Derivative of AVTR-1 (as defined in Section 1, including but not limited to fine-tuned weights, modified training code, models trained on Outputs, or any other derivative) must be distributed exclusively under the terms of this Agreement with a complete copy of this license included;
+
+**(c)** You must cause any modified files to carry prominent notices stating that you changed the files;
+
+**(d)** You must retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of AVTR-1, Derivatives of AVTR-1.
+
+You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions — respecting paragraph 3(a) — for use, reproduction, or distribution of your modifications, or for any such Derivatives of AVTR-1 as a whole, provided your use, reproduction, and distribution of AVTR-1 otherwise complies with the conditions stated in this Agreement, and you provide a complete copy of this Agreement with any such use, reproduction and distribution of AVTR-1 and any Derivatives thereof.
+
+# **4\. Use-based Restrictions**
+
+The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore, you cannot use AVTR-1 and the Derivatives of AVTR-1 in violation of the specified restricted uses. You may use AVTR-1 subject to this Agreement, including only for lawful purposes and in accordance with the Agreement. “Use” may include creating any content with, fine-tuning, updating, running, training, evaluating and/or re-parametrizing AVTR-1. You shall require all of your users who use AVTR-1 or a Derivative of AVTR-1 to comply with the terms of this paragraph 4\.
+
+# **5\. The Output You Generate**
+
+Except as set forth herein, Licensor claims no rights in the Output you generate using AVTR-1. You are accountable for input you insert into AVTR-1, the Output you generate and its subsequent uses. No use of the Output can contravene any provision as stated in the Agreement.
+
+# **6\. Updates and Runtime Restrictions**
+
+To the maximum extent permitted by law, Licensor reserves the right to restrict (remotely or otherwise) usage of AVTR-1 in violation of this Agreement, update AVTR-1 through electronic means, or modify the Output of AVTR-1 based on updates. You shall undertake reasonable efforts to use the latest version of AVTR-1. Any use of the non-current version of AVTR-1 is done solely at your risk.
+
+# **7\. Export Controls and Sanctions Compliance**
+
+You acknowledge that AVTR-1, Derivatives of AVTR-1 may be subject to export control laws and regulations, including but not limited to the U.S. Export Administration Regulations and sanctions programs administered by the Office of Foreign Assets Control (OFAC). You represent and warrant that you and any users of AVTR-1 are not (i) located in, organized under the laws of, or ordinarily resident in any country or territory subject to comprehensive sanctions; (ii) identified on any U.S. government restricted party list, including the Specially Designated Nationals and Blocked Persons List; or (iii) otherwise prohibited from receiving AVTR-1 under applicable law. You shall not export, re-export, or transfer AVTR-1, directly or indirectly, in violation of any applicable export control or sanctions laws or regulations. You agree to comply with all applicable trade control laws and shall indemnify and hold Licensor harmless from any claims arising from your failure to comply with such laws.
+
+# **8\. Trademarks and Related**
+
+Nothing in this Agreement permits you to make use of Licensor's trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensor.
+
+# **9\. Disclaimer of Warranty**
+
+Unless required by applicable law or agreed to in writing, Licensor provides AVTR-1 on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing AVTR-1 and Derivatives of AVTR-1 and assume any risks associated with your exercise of permissions under this Agreement.
+
+# **10\. Limitation of Liability**
+
+In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall Licensor be liable to you for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use AVTR-1 (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if Licensor has been advised of the possibility of such damages.
+
+# **11\. Accepting Warranty or Additional Liability**
+
+While redistributing AVTR-1 and Derivatives of AVTR-1, you may, provided you do not violate the terms of this Agreement, choose to offer and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations. However, in accepting such obligations, you may act only on your own behalf and on your sole responsibility, not on behalf of Licensor, and only if you agree to indemnify, defend, and hold Licensor harmless for any liability incurred by, or claims asserted against Licensor, by reason of your accepting any such warranty or additional liability.
+
+# **12\. Governing Law**
+
+This Agreement and all relations, disputes, claims and other matters arising hereunder (including non-contractual disputes or claims) will be governed exclusively by, and construed exclusively in accordance with, the laws of the State of New York. To the extent permitted by law, choice of laws rules and the United Nations Convention on Contracts for the International Sale of Goods will not apply. For the purposes of adjudicating any action or proceeding to enforce the terms of this Agreement, you hereby irrevocably consent to the exclusive jurisdiction of, and venue in, the federal and state courts located in the County of New York within the State of New York. The prevailing party in any claim or dispute between the parties under this Agreement will be entitled to reimbursement of its reasonable attorneys' fees and costs. You hereby waive the right to a trial by jury, to participate in a class or representative action (including in arbitration), or to combine individual proceedings in court or in arbitration without the consent of all parties.
+
+# **13\. Term and Termination**
+
+This Agreement is effective upon your acceptance and continues until terminated. Licensor may terminate this Agreement immediately upon written notice to you if you breach any provision of this Agreement, including but not limited to violations of the use restrictions in Attachment A or unauthorized commercial use. Upon termination: (a) all rights granted to you under this Agreement will immediately cease; (b) you must immediately cease all use of AVTR-1 and Derivatives of AVTR-1; (c) you must delete or destroy all copies of AVTR-1 and Derivatives of AVTR-1 in your possession or control; and (d) you must notify any third parties to whom you distributed AVTR-1 or Derivatives of AVTR-1 of the termination. Sections 8–13, and Section 15 shall survive termination of this Agreement. Termination does not relieve you of any obligations incurred prior to termination, including payment obligations under Section 2\. In addition, if You commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against Licensor or any person or entity alleging that AVTR-1 or any Output, or any portion of any of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is filed.
+
+# **14\. Disputes and Arbitration**
+
+All disputes arising in connection with this Agreement shall be finally settled by arbitration under the Rules of Arbitration of the International Chamber of Commerce (“ICC Rules”), by one (1) arbitrator appointed in accordance with the ICC Rules. The seat of arbitration shall be New York, NY, USA, and the proceedings shall be conducted in English. The arbitrator shall be empowered to grant any relief that a court could grant. Judgment on the arbitration award may be entered by any court having jurisdiction thereof. Each party waives its right to a trial by jury and to participate in any class or representative action.
+
+# **15\. Severability**
+
+If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+*END OF TERMS AND CONDITIONS*
+
+# **Attachment A**
+
+## *Use Restrictions*
+
+When using the Outputs, AVTR-1 and any Derivatives thereof, you will comply with the Acceptable Use Policy. In addition, you agree not to use the Outputs, AVTR-1 or its Derivatives in any of the following ways:
+
+**1\.** In any way that violates any applicable national, federal, state, local or international law or regulation;
+
+**2\.** For the purpose of exploiting, Harming or attempting to exploit or Harm minors in any way;
+
+**3\.** To generate or disseminate false information and/or content with the purpose of Harming others;
+
+**4\.** To generate or disseminate personal identifiable information that can be used to Harm an individual;
+
+**5\.** To generate or disseminate information and/or content (e.g. images, code, posts, articles), and place the information and/or content in any context (e.g. bot generating tweets) without expressly and intelligibly disclaiming that the information and/or content is machine generated;
+
+**6\.** To defame, disparage or otherwise harass others;
+
+**7\.** To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
+
+**8\.** For fully automated decision making that adversely impacts an individual's legal rights or otherwise creates or modifies a binding, enforceable obligation;
+
+**9\.** For any use intended to or which has the effect of discriminating against or Harming individuals or groups based on online or offline social behavior or known or predicted personal or personality characteristics;
+
+**10\.** To exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person pertaining to that group in a manner that causes or is likely to cause that person or another person physical or psychological Harm;
+
+**11\.** For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories;
+
+**12\.** To provide medical advice and medical results interpretation;
+
+**13\.** To generate or disseminate information for the purpose to be used for administration of justice, law enforcement, immigration or asylum processes, such as predicting an individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal relationships between assertions made in documents, indiscriminate and arbitrarily-targeted use);
+
+**14\.** To generate and/or disseminate malware (including — but not limited to — ransomware) or any other content to be used for the purpose of harming electronic systems;
+
+**15\.** To engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, or other essential goods and services;
+
+**16\.** To engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals;
+
+**17\.** For military, warfare, nuclear industries or applications, weapons development, or any use in connection with activities that may cause death, personal injury, or severe physical or environmental damage;
+
+**18\.** For commercial use only: To train, improve, or fine-tune any other machine learning model, artificial intelligence system, or competing model, except for Derivatives of AVTR-1 as expressly permitted under this Agreement;
+
+**19\.** To circumvent, disable, or interfere with any technical limitations, safety features, content filters, or use restrictions implemented in AVTR-1 by Licensor;
+
+**20\.** To use AVTR-1 or Derivatives of AVTR-1 in any product, service, or application that directly competes with Licensor's commercial products or services, or is designed to replace or substitute Licensor's offerings in the market, without obtaining a separate commercial license from Licensor.
+
+*Copyright (c) 2026 Goodsize Inc. License date: May 20, 2026\. Contact: hello@avaturn.me.*
+```
+
+### Model card: License section (verbatim)
+
+```text
+AVTR-1 model weights and avatar assets are released under the **AVTR-1
+Community License** — see [LICENSE](LICENSE). Bundled third-party components
+(HuBERT, MODNet, grid_sample plugin) are Apache-2.0 — see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### Non-commercial dependency
+
+The pipeline uses InsightFace's pretrained SCRFD detector and 2D106 landmark
+model, which are licensed for **non-commercial research use only**. To use
+AVTR-1 commercially you must either obtain a commercial license from
+InsightFace (deepinsight@gmail.com) or replace these models with
+permissively-licensed alternatives (e.g., MediaPipe). A future release will
+do this swap.
+
+### Commercial use (once InsightFace is replaced)
+
+The AVTR-1 Community License permits commercial use by entities below
+**USD 10,000,000** in annual revenue, subject to Attachment A of the
+LICENSE. Entities at or above that threshold require a **Commercial Use
+Agreement** (hello@avaturn.me).
+
+The **Avaturn Streamer** (in the GitHub repo's `src/avaturn_live_streamer/`)
+is separately licensed under the PolyForm Noncommercial License 1.0.0 and
+is not included in this HF repo; commercial use of the Streamer requires a
+separate Streamer Commercial License regardless of revenue.
+
+### Acceptable use
+
+Use of AVTR-1 is subject to the Use Restrictions in Attachment A of the
+[LICENSE](LICENSE), which prohibit (among other things) generating
+non-consensual deepfakes, harassment, harm to minors, and use in fully
+automated legal-rights decisions.
+```
+
+## Family `facebook/perception-lm`
+
+- Representative repo: https://huggingface.co/facebook/Perception-LM-8B (3,172 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/facebook/Perception-LM-8B/blob/main/LICENSE
+
+```text
+FAIR Noncommercial Research License
+Last Updated: April 17, 2025
+
+“Acceptable Use Policy” means the FAIR Acceptable Use Policy, applicable to Research Materials, that is incorporated into this Agreement.
+
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the Research Materials set forth herein.
+
+
+“Documentation” means the specifications, manuals and documentation accompanying 
+Research Materials distributed by Meta.
+
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
+
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland).
+
+“Noncommercial Research Uses” means noncommercial research use cases related to research, development, education, processing, or analysis and in each case, is not primarily intended for commercial advantage or monetary compensation to you or others.
+
+“Research Materials” means, collectively, Documentation and the models, software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code, demonstration materials and other elements of the foregoing distributed by Meta and made available under this Agreement.
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Research Materials, you agree to be bound by this Agreement.
 
 
 1. License Rights and Redistribution.
 
-    a. Grant of Rights. You are granted a non-exclusive, worldwide, 
-non-transferable and royalty-free limited license under Meta’s intellectual property or other rights 
-owned by Meta embodied in the Llama Materials to use, reproduce, distribute, copy, create derivative works 
-of, and make modifications to the Llama Materials.  
 
-    b. Redistribution and Use.  
+a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Research Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Research Materials.  
+ 
+b. Redistribution and Use.  
+ i. You will not use the Research Materials or any outputs or results of the Research Materials in connection with any commercial uses or for any uses other than Noncommercial Research Uses;
 
-        i. If you distribute or make available the Llama Materials (or any derivative works thereof), 
-or a product or service (including another AI model) that contains any of them, you shall (A) provide
-a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Llama”
-on a related website, user interface, blogpost, about page, or product documentation. If you use the
-Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or
-otherwise improve an AI model, which is distributed or made available, you shall also include “Llama”
-at the beginning of any such AI model name.
 
-        ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part
-of an integrated end user product, then Section 2 of this Agreement will not apply to you. 
+ii. Distribution of Research Materials, and any derivative works thereof, are subject to the terms of this Agreement. If you distribute or make the Research Materials, or any derivative works thereof, available to a third party, you may only do so under the terms of this Agreement. You shall also provide a copy of this Agreement to such third party.
 
-        iii. You must retain in all copies of the Llama Materials that you distribute the 
-following attribution notice within a “Notice” text file distributed as a part of such copies: 
-“Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms,
-Inc. All Rights Reserved.”
 
-        iv. Your use of the Llama Materials must comply with applicable laws and regulations
-(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for
-the Llama Materials (available at https://www.llama.com/llama3_2/use-policy), which is hereby 
-incorporated by reference into this Agreement.
-  
-2. Additional Commercial Terms. If, on the Llama 3.2 version release date, the monthly active users
-of the products or services made available by or for Licensee, or Licensee’s affiliates, 
-is greater than 700 million monthly active users in the preceding calendar month, you must request 
-a license from Meta, which Meta may grant to you in its sole discretion, and you are not authorized to
-exercise any of the rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+iii.  If you submit for publication the results of research you perform on, using, or otherwise in connection with Research Materials, you must acknowledge the use of Research Materials in your publication.
 
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY OUTPUT AND 
-RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS
-ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES
-OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE
-FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED
-WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.
 
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, 
-WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, 
-FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN 
-IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+iv. Your use of the Research Materials must comply with applicable laws and regulations (including Trade Control Laws) and adhere to the FAIR Acceptable Use Policy, which is hereby incorporated by reference into this Agreement.
+2. User Support. Your Noncommercial Research Use of the Research Materials is done at your own discretion; Meta does not process any information nor provide any service in relation to such use.  Meta is under no obligation to provide any support services for the Research Materials. Any support provided is “as is”, “with all faults”, and without warranty of any kind.
 
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE RESEARCH MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE RESEARCH MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE RESEARCH MATERIALS AND ANY OUTPUT AND RESULTS.
+ 
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT OR INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+ 
 5. Intellectual Property.
 
-    a. No trademark licenses are granted under this Agreement, and in connection with the Llama Materials, 
-neither Meta nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, 
-except as required for reasonable and customary use in describing and redistributing the Llama Materials or as 
-set forth in this Section 5(a). Meta hereby grants you a license to use “Llama” (the “Mark”) solely as required 
-to comply with the last sentence of Section 1.b.i. You will comply with Meta’s brand guidelines (currently accessible 
-at https://about.meta.com/brand/resources/meta/company-brand/). All goodwill arising out of your use of the Mark 
-will inure to the benefit of Meta.
 
-    b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with respect to any
-    derivative works and modifications of the Llama Materials that are made by you, as between you and Meta,
-    you are and will be the owner of such derivative works and modifications.
-
-    c. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or
-    counterclaim in a lawsuit) alleging that the Llama Materials or Llama 3.2 outputs or results, or any portion
-    of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable
-    by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or
-    claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third
-    party arising out of or related to your use or distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access
-to the Llama Materials and will continue in full force and effect until terminated in accordance with the terms
-and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this
-Agreement. Upon termination of this Agreement, you shall delete and cease use of the Llama Materials. Sections 3,
-4 and 7 shall survive the termination of this Agreement. 
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of 
-California without regard to choice of law principles, and the UN Convention on Contracts for the International
-Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of
-any dispute arising out of this Agreement. 
-```
-
-### `USE_POLICY.md` (verbatim)
-Source: https://huggingface.co/huihui-ai/Llama-3.2-3B-Instruct-abliterated/blob/main/USE_POLICY.md
-
-```text
-**Llama 3.2** **Acceptable Use Policy**
-
-Meta is committed to promoting safe and fair use of its tools and features, including Llama 3.2. If you access or use Llama 3.2, you agree to this Acceptable Use Policy (“**Policy**”). The most recent copy of this policy can be found at [https://www.llama.com/llama3_2/use-policy](https://www.llama.com/llama3_2/use-policy).
-
-**Prohibited Uses**
-
-We want everyone to use Llama 3.2 safely and responsibly. You agree you will not use, or allow others to use, Llama 3.2 to:
+a. Subject to Meta’s ownership of Research Materials and derivatives made by or for Meta, with respect to any derivative works and modifications of the Research Materials that are made by you, as between you and Meta, you are and will be the owner of such derivative works and modifications.
+ 
+b. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Research Materials, outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third party arising out of or related to your use or distribution of the Research Materials.
+ 
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Research Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Research Materials. Sections 5, 6 and 9 shall survive the termination of this Agreement. 
+ 
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of California without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of any dispute arising out of this Agreement. 
 
 
-
-1. Violate the law or others’ rights, including to:
-    1. Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:
-        1. Violence or terrorism
-        2. Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material
-        3. Human trafficking, exploitation, and sexual violence
-        4. The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.
-        5. Sexual solicitation
-        6. Any other criminal activity
-    1. Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals
-    2. Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services
-    3. Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices
-    4. Collect, process, disclose, generate, or infer private or sensitive information about individuals, including information about individuals’ identity, health, or demographic information, unless you have obtained the right to do so in accordance with applicable law
-    5. Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any products or services using the Llama Materials
-    6. Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system
-    7. Engage in any action, or facilitate any action, to intentionally circumvent or remove usage restrictions or other safety measures, or to enable functionality disabled by Meta 
-2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of Llama 3.2 related to the following:
-    8. Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State or to the U.S. Biological Weapons Anti-Terrorism Act of 1989 or the Chemical Weapons Convention Implementation Act of 1997
-    9. Guns and illegal weapons (including weapon development)
-    10. Illegal drugs and regulated/controlled substances
-    11. Operation of critical infrastructure, transportation technologies, or heavy machinery
-    12. Self-harm or harm to others, including suicide, cutting, and eating disorders
-    13. Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual
-3. Intentionally deceive or mislead others, including use of Llama 3.2 related to the following:
-    14. Generating, promoting, or furthering fraud or the creation or promotion of disinformation
-    15. Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content
-    16. Generating, promoting, or further distributing spam
-    17. Impersonating another individual without consent, authorization, or legal right
-    18. Representing that the use of Llama 3.2 or outputs are human-generated
-    19. Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement 
-4. Fail to appropriately disclose to end users any known dangers of your AI system
-5. Interact with third party tools, models, or software designed to generate unlawful content or engage in unlawful or harmful conduct and/or represent that the outputs of such tools, models, or software are associated with Meta or Llama 3.2
-
-With respect to any multimodal models included in Llama 3.2, the rights granted under Section 1(a) of the Llama 3.2 Community License Agreement are not being granted to you if you are an individual domiciled in, or a company with a principal place of business in, the European Union. This restriction does not apply to end users of a product or service that incorporates any such multimodal models.
-
-Please report any violation of this Policy, software “bug,” or other problems that could lead to a violation of this Policy through one of the following means:
+8. Modifications and Amendments. Meta may modify this Agreement from time to time by posting a revised version at [https://huggingface.co/facebook/Perception-LM-8B/resolve/main/LICENSE]; provided that they are similar in spirit to the current version of the Agreement, but may differ in detail to address new problems or concerns. All such changes will be effective immediately. Your continued use of the Research Materials after any modification to this Agreement constitutes your agreement to such modification. Except as provided in this Agreement, no modification or addition to any provision of this Agreement will be binding unless it is in writing and signed by an authorized representative of both you and Meta.
 
 
+FAIR Acceptable Use Policy 
 
-* Reporting issues with the model: [https://github.com/meta-llama/llama-models/issues](https://l.workplace.com/l.php?u=https%3A%2F%2Fgithub.com%2Fmeta-llama%2Fllama-models%2Fissues&h=AT0qV8W9BFT6NwihiOHRuKYQM_UnkzN_NmHMy91OT55gkLpgi4kQupHUl0ssR4dQsIQ8n3tfd0vtkobvsEvt1l4Ic6GXI2EeuHV8N08OG2WnbAmm0FL4ObkazC6G_256vN0lN9DsykCvCqGZ)
-* Reporting risky content generated by the model: [developers.facebook.com/llama_output_feedback](http://developers.facebook.com/llama_output_feedback)
-* Reporting bugs and security concerns: [facebook.com/whitehat/info](http://facebook.com/whitehat/info)
-* Reporting violations of the Acceptable Use Policy or unlicensed uses of Llama 3.2: LlamaUseReport@meta.com
+The Fundamental AI Research (FAIR) team at Meta seeks to further understanding of new and existing research domains with the mission of advancing the state-of-the-art in artificial intelligence through open research for the benefit of all. 
+
+As part of this mission, Meta makes certain research materials available for noncommercial research use. Meta is committed to promoting the safe and responsible use of such research materials.  
+
+Prohibited Uses
+
+You agree you will not use, or allow others to use, Research Materials to:
+
+ Violate the law or others’ rights, including to:
+Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:
+Violence or terrorism
+Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material
+Human trafficking, exploitation, and sexual violence
+The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.
+Sexual solicitation
+Any other criminal activity
+
+Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals
+
+Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services
+
+Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices
+
+Collect, process, disclose, generate, or infer health, demographic, or other sensitive personal or private information about individuals without rights and consents required by applicable laws
+
+Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any technology using FAIR research materials
+
+Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system
+
+2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of research artifacts related to the following:
+
+Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State
+
+Guns and illegal weapons (including weapon development)
+
+Illegal drugs and regulated/controlled substances
+
+Operation of critical infrastructure, transportation technologies, or heavy machinery
+
+Self-harm or harm to others, including suicide, cutting, and eating disorders
+
+Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual
+
+3. Intentionally deceive or mislead others, including use of FAIR Research Materials related to the following:
+
+ Generating, promoting, or furthering fraud or the creation or promotion of disinformation
+
+ Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content
+
+Generating, promoting, or further distributing spam
+
+ Impersonating another individual without consent, authorization, or legal right
+
+Representing that outputs of FAIR research materials or outputs from technology using FAIR research materials are human-generated
+
+Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement
+
+4. Fail to appropriately disclose to end users any known dangers of your Research Materials.
+
+Please report any violation of this Policy or other problems that could lead to a violation of this Policy by submitting a report here [https://docs.google.com/forms/d/e/1FAIpQLSeb11cryAopJ7LNrC4nxEUXrHY26hfkXQMf_uH-oFgA3WlYZQ/viewform]. 
+
 
 ```
 
-## Family `togethercomputer/tev1`
+## Family `suparious/fp-image-to-video-flux.1-hv`
 
-- Representative repo: https://huggingface.co/togethercomputer/Tev1-4B-experimental (2,039 downloads)
-- Other repos: togethercomputer/Tev1-0.8B-experimental
-- HF license tags in family: (none)
+- Representative repo: https://huggingface.co/Suparious/FP-image-to-video-FLUX.1-HV-bf16 (3,163 downloads)
+- Other repos: none
+- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `muinez/ltxvideo`
 
-```text
-The base Qwen3.5-4B model is Apache-2.0. The release license for these fine-tuned weights is being finalized before public conversion. Dataset sources retain their respective terms; the training mixture does not have a single blanket dataset license.
-```
-
-## Family `shenzhi-wang/gemma-2`
-
-- Representative repo: https://huggingface.co/shenzhi-wang/Gemma-2-9B-Chinese-Chat (3,755 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tonera/flux.2-klein`
-
-- Representative repo: https://huggingface.co/tonera/FLUX.2-klein-9B-Nunchaku (3,745 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/tonera/FLUX.2-klein-9B-Nunchaku/blob/main/LICENSE.md
-
-```text
-FLUX Non-Commercial License v2.1
-
-Black Forest Labs Inc. (“we” or “our” or “Company”) is pleased to make the weights, parameters, and inference code for the FLUX Model (as defined below) freely available for your non-commercial and non-production use as set forth in this FLUX Non-Commercial License (“License”).  “FLUX Model” includes, individually and collectively, the models denoted as FLUX.x [dev], where “.x” denotes the FLUX Model version number, and models made available under the License, as indicated by a license notice that is included in or attached to the work, and their elements which includes algorithms, software, checkpoints, parameters, source code (inference code, evaluation code, and if applicable, fine-tuning code) and any other materials associated with the FLUX AI models made available by Company under this License, including if any, the technical documentation, manuals, and instructions for the use and operation thereof. Note that we may also make available certain elements of what is included in the definition of “FLUX Model” under a separate license, such as the inference code, and nothing in this License will be deemed to restrict or limit any other licenses granted by us in such elements.
-
-By downloading, accessing, using, Distributing (as defined below), or creating a Derivative (as defined below) of the FLUX Model, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to access, use, Distribute or create a Derivative of the FLUX Model and you must immediately cease using the FLUX Model. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to us that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the FLUX Model on behalf of your employer or other entity.
-
- 1. Definitions.
- - a. “Derivative”  means any (i) modified version of the FLUX Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the FLUX Model, or (iii) any other derivative work thereof. For the avoidance of doubt, Outputs are not considered Derivatives under this License.
- - b. “Distribution” or “Distribute” or “Distributing” means providing or making available, by any means, a copy of the FLUX Model and/or the Derivatives as the case may be.
- - c. “Non-Commercial Purpose” means any of the following uses, but only so far as you do not receive any direct or indirect payment arising from the use of the FLUX Model, Derivatives, or Content Filters (as defined below): (i) personal use for research, experimentation, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, or otherwise not directly or indirectly connected to any commercial activities, business operations, or employment responsibilities; (ii) use by commercial or for-profit entities for testing, evaluation, or non-commercial research and development in a non-production environment; and (iii) use by any charitable organization for charitable purposes, or for testing or evaluation. For clarity, use (a) for revenue-generating activity, (b) in direct interactions with or that has impact on end users, or (c) to train, fine tune, or distill other models for commercial use, in each case, is not a Non-Commercial Purpose.
- - d. “Outputs” means any content generated by the operation of the FLUX Model or Derivatives from an input (such as an image input) or prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of the FLUX Model, such as any fine-tuned versions of the FLUX Model, the weights, or parameters.
- - e.   “you” or “your” means the individual or entity entering into this License with Company.
-
-2. License Grant.
-- a. License. Subject to your compliance with this License, Company grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free, and limited license to access, use, create Derivatives of, and Distribute the FLUX Model and Derivatives solely for your Non-Commercial Purposes. The foregoing license is personal to you, and you may not assign or sublicense this License or any other rights or obligations under this License without Company’s prior written consent; any such assignment or sublicense will be void and will automatically and immediately terminate this License.  Any restrictions set forth herein regarding the FLUX Model also apply to any Derivative you create or that are created on your behalf.
-- b. Non-Commercial Use Only.  You may only access, use, Distribute, or create Derivatives of the FLUX Model or Derivatives for Non-Commercial Purposes.  If you want to use a FLUX Model or a Derivative for any purpose that is not expressly authorized under this License, such as for a commercial activity, you must request a license from Company, which Company may grant to you in Company’s sole discretion and which additional use may be subject to a fee, royalty or other revenue share. Please see https://bfl.ai/licensing if you would like a commercial license.
-- c. Reserved Rights. The grant of rights expressly set forth in this License are the complete grant of rights to use the FLUX Model, and no other licenses are granted, whether by waiver, estoppel, implication, equity, or otherwise. Company and its licensors reserve all rights not expressly granted by this License.
-- d. Outputs. We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs you generate and their subsequent uses in accordance with this License. You may use Output for any purpose (including for commercial purposes), except as expressly prohibited herein. You may not use the Output to train, fine-tune, or distill a model that is competitive with a FLUX Model.
-- e. You may access, use, Distribute, or create Output of the FLUX Model or Derivatives if you: (i) (A) implement and maintain content filtering measures (“Content Filters”) for your use of the FLUX Model or Derivatives to prevent the creation, display, transmission, generation, or dissemination of unlawful or infringing content, which may include Content Filters that we may make available for use with the FLUX Model (“Provided Content Filters”), or (B) ensure Output undergoes review for unlawful or infringing content before public or non-public distribution, display, transmission or dissemination; and (ii) ensure Output includes disclosure (or other indication) that the Output was generated or modified using artificial intelligence technologies to the extent required under applicable law.
-
-3. Distribution. Subject to this License, you may Distribute copies of the FLUX Model and/or Derivatives made by you, under the following conditions:
-- a. you must make available a copy of this License to third-party recipients of the FLUX Mode and/or Derivatives you Distribute, and specify that any rights to use the FLUX Model and/or Derivatives shall be directly granted by Company to said third-party recipients pursuant to this License;
-- b. you must prominently display the following notice alongside the Distribution of the FLUX Model or Derivative (such as via a “Notice” text file distributed as part of such FLUX Model or Derivative) (the “Attribution Notice”):
-
-> This FLUX Model is licensed by Black Forest Labs Inc. under the FLUX Non-Commercial License. Copyright Black Forest Labs Inc. IN NO EVENT SHALL BLACK FOREST LABS INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.
-
-- c. in the case of Distribution of Derivatives made by you: (i) you must also include in the Attribution Notice a statement that you have modified the applicable FLUX Model; (ii) any terms and conditions you impose on any third-party recipients relating to Derivatives made by or for you shall neither limit such third-party recipients’ use of the FLUX Model or any Derivatives made by or for Company in accordance with this License nor conflict with any of its terms and conditions and must include disclaimer of warranties and limitation of liability provisions that are at least as protective of Company as those set forth herein; and (iii) you must not misrepresent or imply, through any means, that the Derivatives made by or for you and/or any modified version of the FLUX Model you Distribute under your name and responsibility is an official product of the Company or has been endorsed, approved or validated by the Company, unless you are authorized by Company to do so in writing.
-
-4. Restrictions.  You will not, and will not permit, assist or cause any third party to
-- a. use, modify, copy, reproduce, create Derivatives of, or Distribute the FLUX Model (or any Derivative thereof, or any data produced by the FLUX Model), in whole or in part, (i) for any commercial or production purposes, (ii) military purposes, (iii) purposes of surveillance, including any research or development relating to surveillance, (iv) biometric processing, (v) in any manner that infringes, misappropriates, or otherwise violates (or is likely to infringe, misappropriate, or otherwise violate) any third party’s legal rights, including rights of publicity or “digital replica” rights, (vi) in any unlawful, fraudulent, defamatory, or abusive activity, (vii) to generate unlawful content, including child sexual abuse material, or non-consensual intimate images; or (viii) in any manner that violates any applicable law and any privacy or security laws, rules, regulations, directives, or governmental requirements (including the General Data Privacy Regulation (Regulation (EU) 2016/679), the California Consumer Privacy Act, any and all laws governing the processing of biometric information, and the EU Artificial Intelligence Act (Regulation (EU) 2024/1689), as well as all amendments and successor laws to any of the foregoing);
-  - b. alter or remove copyright and other proprietary notices which appear on or in any portion of the FLUX Model;
-  - c. utilize any equipment, device, software, or other means to circumvent or remove any security or protection used by Company in connection with the FLUX Model, or to circumvent or remove any usage restrictions, or to enable functionality disabled by FLUX  Model;
-  - d. offer or impose any terms on the FLUX Model that alter, restrict, or are inconsistent with the terms of this License;
-  - e. violate any applicable U.S. and non-U.S. export control and trade sanctions laws (“Export Laws”) in connection with your use or Distribution of any FLUX Model;
-  - f. directly or indirectly Distribute, export, or otherwise transfer FLUX Model (i) to any individual, entity, or country prohibited by Export Laws; (ii) to anyone on U.S. or non-U.S. government restricted parties lists; (iii) for any purpose prohibited by Export Laws, including nuclear, chemical or biological weapons, or missile technology applications; (iv) use or download FLUX Model if you or they are (a) located in a comprehensively sanctioned jurisdiction, (b) currently listed on any U.S. or non-U.S. restricted parties list, or (c) for any purpose prohibited by Export Laws; and (v) will not disguise your location through IP proxying or other methods.
-
-5. DISCLAIMERS.  THE FLUX MODEL AND PROVIDED CONTENT FILTERS ARE PROVIDED “AS IS” AND “WITH ALL FAULTS” WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. COMPANY EXPRESSLY DISCLAIMS ALL REPRESENTATIONS AND WARRANTIES, EXPRESS OR IMPLIED, WHETHER BY STATUTE, CUSTOM, USAGE OR OTHERWISE AS TO ANY MATTERS RELATED TO THE FLUX MODEL AND PROVIDED CONTENT FILTERS, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, SATISFACTORY QUALITY, OR NON-INFRINGEMENT. COMPANY MAKES NO WARRANTIES OR REPRESENTATIONS THAT THE FLUX MODEL AND PROVIDED CONTENT FILTERS WILL BE ERROR FREE OR FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS, OR PRODUCE ANY PARTICULAR RESULTS.
-
-6. LIMITATION OF LIABILITY.  TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL COMPANY BE LIABLE TO YOU OR YOUR EMPLOYEES, AFFILIATES, USERS, OFFICERS OR DIRECTORS (A) UNDER ANY THEORY OF LIABILITY, WHETHER BASED IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, WARRANTY, OR OTHERWISE UNDER THIS LICENSE, OR (B) FOR ANY INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, PUNITIVE OR SPECIAL DAMAGES OR LOST PROFITS, EVEN IF COMPANY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THE FLUX MODEL, ITS CONSTITUENT COMPONENTS, PROVIDED CONTENT FILTERS, AND ANY OUTPUT (COLLECTIVELY, “MODEL MATERIALS”) ARE NOT DESIGNED OR INTENDED FOR USE IN ANY APPLICATION OR SITUATION WHERE FAILURE OR FAULT OF THE MODEL MATERIALS COULD REASONABLY BE ANTICIPATED TO LEAD TO SERIOUS INJURY OF ANY PERSON, INCLUDING POTENTIAL DISCRIMINATION OR VIOLATION OF AN INDIVIDUAL’S PRIVACY RIGHTS, OR TO SEVERE PHYSICAL, PROPERTY, OR ENVIRONMENTAL DAMAGE (EACH, A “HIGH-RISK USE”). IF YOU ELECT TO USE ANY OF THE MODEL MATERIALS FOR A HIGH-RISK USE, YOU DO SO AT YOUR OWN RISK. YOU AGREE TO DESIGN AND IMPLEMENT APPROPRIATE DECISION-MAKING AND RISK-MITIGATION PROCEDURES AND POLICIES IN CONNECTION WITH A HIGH-RISK USE SUCH THAT EVEN IF THERE IS A FAILURE OR FAULT IN ANY OF THE MODEL MATERIALS, THE SAFETY OF PERSONS OR PROPERTY AFFECTED BY THE ACTIVITY STAYS AT A LEVEL THAT IS REASONABLE, APPROPRIATE, AND LAWFUL FOR THE FIELD OF THE HIGH-RISK USE.
-
-7. INDEMNIFICATION. You will indemnify, defend and hold harmless Company and our subsidiaries and affiliates, and each of our respective shareholders, directors, officers, employees, agents, successors, and assigns (collectively, the “Company Parties”) from and against any losses, liabilities, damages, fines, penalties, and expenses (including reasonable attorneys’ fees) incurred by any Company Party in connection with any claim, demand, allegation, lawsuit, proceeding, or investigation (collectively, “Claims”) arising out of or related to  (a) your access to or use of the FLUX Model (including in connection with any Output, results or data generated from such access or use, or from your access or use of any Content Filters), including any High-Risk Use; (b) your Content Filters, including your failure to implement any Content Filters where required by this License such as in Section 2(e); (c) your violation of this License; or (d) your violation, misappropriation or infringement of any rights of another (including intellectual property or other proprietary rights and privacy rights). You will promptly notify the Company Parties of any such Claims, and cooperate with Company Parties in defending such Claims. You will also grant the Company Parties sole control of the defense or settlement, at Company’s sole option, of any Claims. This indemnity is in addition to, and not in lieu of, any other indemnities or remedies set forth in a written agreement between you and Company or the other Company Parties.
-
-8. Termination; Survival.
-        a. This License will automatically terminate upon any breach by you of the terms of this License.
-        b. We may terminate this License, in whole or in part, at any time upon notice (including electronic) to you.
-        c. If you initiate any legal action or proceedings against Company or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the FLUX Model, any Derivative, or Provided Content Filters, or any part thereof, infringe upon intellectual property or other rights owned or licensable by you, then any licenses granted to you under this License will immediately terminate as of the date such legal action or claim is filed or initiated.
-        d. Upon termination of this License, you must cease all use, access or Distribution of the FLUX Model, any Derivatives, and any Provided Content Filters.  The following sections survive termination of this License: 2(c), 2(d), 4-11.
-
-9. Third Party Materials. The FLUX Model and Provided Content Filters may contain third-party software or other components (including free and open source software) (all of the foregoing, “Third Party Materials”), which are subject to the license terms of the respective third-party licensors. Your dealings or correspondence with third parties and your use of or interaction with any Third Party Materials are solely between you and the third party. Company does not control or endorse, and makes no representations or warranties regarding, any Third Party Materials, and your access to and use of such Third Party Materials are at your own risk.
-
-10. Trademarks. You have not been granted any trademark license as part of this License and may not use any name, logo or trademark associated with Company without the prior written permission of Company, except to the extent necessary to make the reference required in the Attribution Notice as specified above or as is reasonably necessary in describing the FLUX Model and its creators.
-
-11. General. This License will be governed and construed under the laws of the State of Delaware without regard to conflicts of law provisions. If any provision or part of a provision of this License is unlawful, void or unenforceable, that provision or part of the provision is deemed severed from this License, and will not affect the validity and enforceability of any remaining provisions. The failure of Company to exercise or enforce any right or provision of this License will not operate as a waiver of such right or provision. This License does not confer any third-party beneficiary rights upon any other person or entity. This License, together with the documentation, contains the entire understanding between you and Company regarding the subject matter of this License, and supersedes all other written or oral agreements and understandings between you and Company regarding such subject matter.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-These quantized weights are derived from **FLUX.2-klein-9B**. Use is subject to the [FLUX Non-Commercial License](https://huggingface.co/black-forest-labs/FLUX.2-klein-9B) and Black Forest Labs’ acceptable use policy; confirm commercial rights separately.
-
-The model card YAML uses `license: other` because Hugging Face’s allowed license keys do not include the FLUX Non-Commercial License; binding terms are those linked above, not the generic `other` label alone.
-```
-
-## Family `ukisai/swift-1.5-qwen3.8`
-
-- Representative repo: https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b (3,712 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/LICENSE
-
-```text
-Swift Open License v1.0
-
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-1. Definitions.
-
-"License" shall mean the terms and conditions for use, reproduction, and
-distribution as defined by this document.
-
-"Licensor" shall mean UkisAI.
-
-"Legal Entity" shall mean the union of the acting entity and all other entities
-that control, are controlled by, or are under common control with that entity.
-For the purposes of this definition, "control" means (i) the power, direct or
-indirect, to cause the direction or management of such entity, whether by
-contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the
-outstanding shares, or (iii) beneficial ownership of such entity.
-
-"You" (or "Your") shall mean an individual or Legal Entity exercising
-permissions granted by this License.
-
-"Source" form shall mean the preferred form for making modifications,
-including but not limited to software source code, documentation source,
-configuration files, and model weights in an unquantized, trainable format.
-
-"Object" form shall mean any form resulting from mechanical transformation or
-translation of a Source form, including but not limited to compiled object
-code, generated documentation, quantized or otherwise converted model weights,
-and conversions to other media types or file formats.
-
-"Base Model" shall mean the Qwen3.8-27B model, Copyright 2026 Alibaba Cloud,
-made available at https://huggingface.co/Qwen/Qwen3.8-27B, including its
-weights, configuration, tokenizer, and chat template, in any form.
-
-"Base Model License" shall mean the Apache License, Version 2.0, under which
-the Base Model is made available. A copy is distributed with the Work in the
-file LICENSE-APACHE-2.0.
-
-"Swift Contribution" shall mean the modifications to the Base Model authored
-by Licensor, in any form, including without limitation adapted model weights,
-weight deltas, model weights to the extent they differ from the Base Model, and
-any configuration, documentation, and evaluation materials created by Licensor
-and distributed with the Work.
-
-"Work" shall mean the Swift Contribution together with, to the extent of
-Licensor's rights therein, the Derivative Work of the Base Model made available
-by Licensor under this License (as indicated by a copyright notice that is
-included in or attached to the work), in any format made available by Licensor.
-
-"Derivative Works" shall mean any work, whether in Source or Object form, that
-is based on (or derived from) the Work and for which the editorial revisions,
-annotations, elaborations, or other modifications represent, as a whole, an
-original work of authorship. For the purposes of this License, Derivative Works
-shall not include works that remain separable from, or merely link (or bind by
-name) to the interfaces of, the Work and Derivative Works thereof.
-
-"Contribution" shall mean any work of authorship, including the original
-version of the Work and any modifications or additions to that Work or
-Derivative Works thereof, that is intentionally submitted to Licensor for
-inclusion in the Work by the copyright owner or by an individual or Legal
-Entity authorized to submit on behalf of the copyright owner. For the purposes
-of this definition, "submitted" means any form of electronic, verbal, or
-written communication sent to the Licensor or its representatives, including
-but not limited to communication on electronic mailing lists, source code
-control systems, and issue tracking systems that are managed by, or on behalf
-of, the Licensor for the purpose of discussing and improving the Work, but
-excluding communication that is conspicuously marked or otherwise designated in
-writing by the copyright owner as "Not a Contribution."
-
-"Contributor" shall mean Licensor and any individual or Legal Entity on behalf
-of whom a Contribution has been received by Licensor and subsequently
-incorporated within the Work.
-
-"Commercial Use" shall mean any use of the Work or a Derivative Work for direct
-or indirect commercial advantage or monetary compensation.
-
-"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized
-and operated exclusively for religious, charitable, scientific, testing for
-public safety, literary, or educational purposes, and which is exempt from
-federal income tax under Section 501(c)(3) of the United States Internal
-Revenue Code of 1986, as amended, or any equivalent non-profit or charitable
-organization in a foreign jurisdiction.
-
-"Non-Commercial or Research Purposes" shall mean purposes that do not involve
-any use of the Work or a Derivative Work for Commercial Use.
-
-"Threshold" shall mean gross revenue of one million United States dollars
-(US$1,000,000) or more, measured over the most recently completed fiscal year
-of You together with every Legal Entity that controls, is controlled by, or is
-under common control with You.
-
-2. Grant of Copyright License. Subject to the terms and conditions of this
-License, including the Commercial Use limitation set forth in Section 5, each
-Contributor hereby grants to You a perpetual, worldwide, non-exclusive,
-no-charge, royalty-free, irrevocable copyright license to reproduce, prepare
-Derivative Works of, publicly display, publicly perform, sublicense, and
-distribute the Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of this
-License, including the Commercial Use limitation set forth in Section 5, each
-Contributor hereby grants to You a perpetual, worldwide, non-exclusive,
-no-charge, royalty-free, irrevocable (except as stated in this section) patent
-license to make, have made, use, offer to sell, sell, import, and otherwise
-transfer the Work, where such license applies only to those patent claims
-licensable by such Contributor that are necessarily infringed by their
-Contribution(s) alone or by combination of their Contribution(s) with the Work
-to which such Contribution(s) was submitted. If You institute patent litigation
-against any entity (including a cross-claim or counterclaim in a lawsuit)
-alleging that the Work or a Contribution incorporated within the Work
-constitutes direct or contributory patent infringement, then any patent
-licenses granted to You under this License for that Work shall terminate as of
-the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the Work or
-Derivative Works thereof in any medium, with or without modifications, and in
-Source or Object form, provided that You meet the following conditions:
-
-(a) You must give any other recipients of the Work or Derivative Works a copy
-of this License; and
-
-(b) You must cause any modified files to carry prominent notices stating that
-You changed the files; and
-
-(c) You must retain, in the Source form of any Derivative Works that You
-distribute, all copyright, patent, trademark, and attribution notices from the
-Source form of the Work, excluding those notices that do not pertain to any
-part of the Derivative Works; and
-
-(d) If the Work includes a "NOTICE" text file as part of its distribution, then
-any Derivative Works that You distribute must include a readable copy of the
-attribution notices contained within such NOTICE file, excluding those notices
-that do not pertain to any part of the Derivative Works, in at least one of the
-following places: within a NOTICE text file distributed as part of the
-Derivative Works; within the Source form or documentation, if provided along
-with the Derivative Works; or, within a display generated by the Derivative
-Works, if and wherever such third-party notices normally appear. The contents
-of the NOTICE file are for informational purposes only and do not modify the
-License. You may add Your own attribution notices within Derivative Works that
-You distribute, alongside or as an addendum to the NOTICE text from the Work,
-provided that such additional attribution notices cannot be construed as
-modifying the License; and
-
-(e) If the copy You distribute contains any portion of the Base Model
-(including merged, quantized, or otherwise converted weights that incorporate
-the Base Model), You must also give recipients a copy of the Base Model License
-and must comply with the Base Model License with respect to the Base Model.
-
-You may add Your own copyright statement to Your modifications and may provide
-additional or different license terms and conditions for use, reproduction, or
-distribution of Your modifications, or for any such Derivative Works as a
-whole, provided Your use, reproduction, and distribution of the Work otherwise
-complies with the conditions stated in this License, and provided that Section
-5 continues to apply to the Swift Contribution contained in any such
-Derivative Works.
-
-5. Commercial Use Limitation.
-
-(a) The rights granted under this License for Commercial Use are conditioned
-upon You or Your Legal Entity not exceeding the Threshold.
-
-(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that
-exceeds the Threshold is not licensed under this License.
-
-(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use
-of the Work or a Derivative Work for Non-Commercial or Research Purposes.
-
-(d) A Legal Entity that exceeds the Threshold may obtain a separate written
-license for Commercial Use from Licensor (the "Swift Enterprise License").
-Contact: https://ukisai.com/contact.
-
-6. Base Model Rights. The Work incorporates the Base Model. Nothing in this
-License limits, restricts, conditions, or modifies any rights You have in the
-Base Model under the Base Model License, and the Base Model remains available
-to You from its licensor under the Base Model License. Sections 5 and 12 of
-this License apply solely to the Swift Contribution and to the Work or any
-Derivative Work to the extent it contains, incorporates, or is derived from the
-Swift Contribution.
-
-7. Submission of Contributions. Unless You explicitly state otherwise, any
-Contribution intentionally submitted for inclusion in the Work by You to the
-Licensor shall be under the terms and conditions of this License, without any
-additional terms or conditions. Notwithstanding the above, nothing herein shall
-supersede or modify the terms of any separate license agreement you may have
-executed with Licensor regarding such Contributions.
-
-8. Trademarks. This License does not grant permission to use the trade names,
-trademarks, service marks, or product names of the Licensor (including "UkisAI"
-and "Swift"), except for the reasonable and customary use in describing the
-origin of the Work and reproducing the content of the NOTICE file.
-
-9. Disclaimer of Warranty. Unless required by applicable law or agreed to in
-writing, Licensor provides the Work (and each Contributor provides its
-Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
-KIND, either express or implied, including, without limitation, any warranties
-or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-PARTICULAR PURPOSE. You are solely responsible for determining the
-appropriateness of using or redistributing the Work and assume any risks
-associated with Your exercise of permissions under this License.
-
-10. Limitation of Liability. In no event and under no legal theory, whether in
-tort (including negligence), contract, or otherwise, unless required by
-applicable law (such as deliberate and grossly negligent acts) or agreed to in
-writing, shall any Contributor be liable to You for damages, including any
-direct, indirect, special, incidental, or consequential damages of any
-character arising as a result of this License or out of the use or inability to
-use the Work (including but not limited to damages for loss of goodwill, work
-stoppage, computer failure or malfunction, or any and all other commercial
-damages or losses), even if such Contributor has been advised of the
-possibility of such damages.
-
-11. Accepting Warranty or Additional Liability. While redistributing the Work
-or Derivative Works thereof, You may choose to offer, and charge a fee for,
-acceptance of support, warranty, indemnity, or other liability obligations
-and/or rights consistent with this License. However, in accepting such
-obligations, You may act only on Your own behalf and on Your sole
-responsibility, not on behalf of any other Contributor, and only if You agree
-to indemnify, defend, and hold each Contributor harmless for any liability
-incurred by, or claims asserted against, such Contributor by reason of your
-accepting any such warranty or additional liability.
-
-12. Termination. This License will terminate automatically and immediately if
-You fail to comply with any of its terms and conditions. Upon termination, You
-must cease all use of the Swift Contribution and of any Work or Derivative
-Works containing it, and delete all copies in Your possession. Termination does
-not affect Your rights in the Base Model under the Base Model License.
-
-END OF TERMS AND CONDITIONS
-
-APPENDIX: Notice for redistributors (quantizations, conversions, merges).
-
-   Copyright 2026 UkisAI. Swift Contribution licensed under the Swift Open
-   License v1.0 (https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/LICENSE).
-   Derivative of Qwen3.8-27B, Copyright 2026 Alibaba Cloud, Apache License 2.0.
-
-```
-
-### `LICENSE-APACHE-2.0` (verbatim)
-Source: https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/LICENSE-APACHE-2.0
-
-```text
-
-                                 Apache License
-                           Version 2.0, January 2004
-                        http://www.apache.org/licenses/
-
-   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
-
-   1. Definitions.
-
-      "License" shall mean the terms and conditions for use, reproduction,
-      and distribution as defined by Sections 1 through 9 of this document.
-
-      "Licensor" shall mean the copyright owner or entity authorized by
-      the copyright owner that is granting the License.
-
-      "Legal Entity" shall mean the union of the acting entity and all
-      other entities that control, are controlled by, or are under common
-      control with that entity. For the purposes of this definition,
-      "control" means (i) the power, direct or indirect, to cause the
-      direction or management of such entity, whether by contract or
-      otherwise, or (ii) ownership of fifty percent (50%) or more of the
-      outstanding shares, or (iii) beneficial ownership of such entity.
-
-      "You" (or "Your") shall mean an individual or Legal Entity
-      exercising permissions granted by this License.
-
-      "Source" form shall mean the preferred form for making modifications,
-      including but not limited to software source code, documentation
-      source, and configuration files.
-
-      "Object" form shall mean any form resulting from mechanical
-      transformation or translation of a Source form, including but
-      not limited to compiled object code, generated documentation,
-      and conversions to other media types.
-
-      "Work" shall mean the work of authorship, whether in Source or
-      Object form, made available under the License, as indicated by a
-      copyright notice that is included in or attached to the work
-      (an example is provided in the Appendix below).
-
-      "Derivative Works" shall mean any work, whether in Source or Object
-      form, that is based on (or derived from) the Work and for which the
-      editorial revisions, annotations, elaborations, or other modifications
-      represent, as a whole, an original work of authorship. For the purposes
-      of this License, Derivative Works shall not include works that remain
-      separable from, or merely link (or bind by name) to the interfaces of,
-      the Work and Derivative Works thereof.
-
-      "Contribution" shall mean any work of authorship, including
-      the original version of the Work and any modifications or additions
-      to that Work or Derivative Works thereof, that is intentionally
-      submitted to Licensor for inclusion in the Work by the copyright owner
-      or by an individual or Legal Entity authorized to submit on behalf of
-      the copyright owner. For the purposes of this definition, "submitted"
-      means any form of electronic, verbal, or written communication sent
-      to the Licensor or its representatives, including but not limited to
-      communication on electronic mailing lists, source code control systems,
-      and issue tracking systems that are managed by, or on behalf of, the
-      Licensor for the purpose of discussing and improving the Work, but
-      excluding communication that is conspicuously marked or otherwise
-      designated in writing by the copyright owner as "Not a Contribution."
-
-      "Contributor" shall mean Licensor and any individual or Legal Entity
-      on behalf of whom a Contribution has been received by Licensor and
-      subsequently incorporated within the Work.
-
-   2. Grant of Copyright License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      copyright license to reproduce, prepare Derivative Works of,
-      publicly display, publicly perform, sublicense, and distribute the
-      Work and such Derivative Works in Source or Object form.
-
-   3. Grant of Patent License. Subject to the terms and conditions of
-      this License, each Contributor hereby grants to You a perpetual,
-      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
-      (except as stated in this section) patent license to make, have made,
-      use, offer to sell, sell, import, and otherwise transfer the Work,
-      where such license applies only to those patent claims licensable
-      by such Contributor that are necessarily infringed by their
-      Contribution(s) alone or by combination of their Contribution(s)
-      with the Work to which such Contribution(s) was submitted. If You
-      institute patent litigation against any entity (including a
-      cross-claim or counterclaim in a lawsuit) alleging that the Work
-      or a Contribution incorporated within the Work constitutes direct
-      or contributory patent infringement, then any patent licenses
-      granted to You under this License for that Work shall terminate
-      as of the date such litigation is filed.
-
-   4. Redistribution. You may reproduce and distribute copies of the
-      Work or Derivative Works thereof in any medium, with or without
-      modifications, and in Source or Object form, provided that You
-      meet the following conditions:
-
-      (a) You must give any other recipients of the Work or
-          Derivative Works a copy of this License; and
-
-      (b) You must cause any modified files to carry prominent notices
-          stating that You changed the files; and
-
-      (c) You must retain, in the Source form of any Derivative Works
-          that You distribute, all copyright, patent, trademark, and
-          attribution notices from the Source form of the Work,
-          excluding those notices that do not pertain to any part of
-          the Derivative Works; and
-
-      (d) If the Work includes a "NOTICE" text file as part of its
-          distribution, then any Derivative Works that You distribute must
-          include a readable copy of the attribution notices contained
-          within such NOTICE file, excluding those notices that do not
-          pertain to any part of the Derivative Works, in at least one
-          of the following places: within a NOTICE text file distributed
-          as part of the Derivative Works; within the Source form or
-          documentation, if provided along with the Derivative Works; or,
-          within a display generated by the Derivative Works, if and
-          wherever such third-party notices normally appear. The contents
-          of the NOTICE file are for informational purposes only and
-          do not modify the License. You may add Your own attribution
-          notices within Derivative Works that You distribute, alongside
-          or as an addendum to the NOTICE text from the Work, provided
-          that such additional attribution notices cannot be construed
-          as modifying the License.
-
-      You may add Your own copyright statement to Your modifications and
-      may provide additional or different license terms and conditions
-      for use, reproduction, or distribution of Your modifications, or
-      for any such Derivative Works as a whole, provided Your use,
-      reproduction, and distribution of the Work otherwise complies with
-      the conditions stated in this License.
-
-   5. Submission of Contributions. Unless You explicitly state otherwise,
-      any Contribution intentionally submitted for inclusion in the Work
-      by You to the Licensor shall be under the terms and conditions of
-      this License, without any additional terms or conditions.
-      Notwithstanding the above, nothing herein shall supersede or modify
-      the terms of any separate license agreement you may have executed
-      with Licensor regarding such Contributions.
-
-   6. Trademarks. This License does not grant permission to use the trade
-      names, trademarks, service marks, or product names of the Licensor,
-      except as required for reasonable and customary use in describing the
-      origin of the Work and reproducing the content of the NOTICE file.
-
-   7. Disclaimer of Warranty. Unless required by applicable law or
-      agreed to in writing, Licensor provides the Work (and each
-      Contributor provides its Contributions) on an "AS IS" BASIS,
-      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
-      implied, including, without limitation, any warranties or conditions
-      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
-      PARTICULAR PURPOSE. You are solely responsible for determining the
-      appropriateness of using or redistributing the Work and assume any
-      risks associated with Your exercise of permissions under this License.
-
-   8. Limitation of Liability. In no event and under no legal theory,
-      whether in tort (including negligence), contract, or otherwise,
-      unless required by applicable law (such as deliberate and grossly
-      negligent acts) or agreed to in writing, shall any Contributor be
-      liable to You for damages, including any direct, indirect, special,
-      incidental, or consequential damages of any character arising as a
-      result of this License or out of the use or inability to use the
-      Work (including but not limited to damages for loss of goodwill,
-      work stoppage, computer failure or malfunction, or any and all
-      other commercial damages or losses), even if such Contributor
-      has been advised of the possibility of such damages.
-
-   9. Accepting Warranty or Additional Liability. While redistributing
-      the Work or Derivative Works thereof, You may choose to offer,
-      and charge a fee for, acceptance of support, warranty, indemnity,
-      or other liability obligations and/or rights consistent with this
-      License. However, in accepting such obligations, You may act only
-      on Your own behalf and on Your sole responsibility, not on behalf
-      of any other Contributor, and only if You agree to indemnify,
-      defend, and hold each Contributor harmless for any liability
-      incurred by, or claims asserted against, such Contributor by reason
-      of your accepting any such warranty or additional liability.
-
-   END OF TERMS AND CONDITIONS
-
-   APPENDIX: How to apply the Apache License to your work.
-
-      To apply the Apache License to your work, attach the following
-      boilerplate notice, with the fields enclosed by brackets "[]"
-      replaced with your own identifying information. (Don't include
-      the brackets!)  The text should be enclosed in the appropriate
-      comment syntax for the file format. We also recommend that a
-      file or class name and description of purpose be included on the
-      same "printed page" as the copyright notice for easier
-      identification within third-party archives.
-
-   Copyright 2026 Alibaba Cloud
-
-   Licensed under the Apache License, Version 2.0 (the "License");
-   you may not use this file except in compliance with the License.
-   You may obtain a copy of the License at
-
-       http://www.apache.org/licenses/LICENSE-2.0
-
-   Unless required by applicable law or agreed to in writing, software
-   distributed under the License is distributed on an "AS IS" BASIS,
-   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-   See the License for the specific language governing permissions and
-   limitations under the License.
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/NOTICE
-
-```text
-Swift 1.5 Qwen3.8-27B
-Copyright 2026 UkisAI
-
-UkisAI's contribution (the "Swift Contribution") is licensed under the
-Swift Open License v1.0. See LICENSE.
-
-This model is a Derivative Work of Qwen3.8-27B
-  https://huggingface.co/Qwen/Qwen3.8-27B
-  Copyright 2026 Alibaba Cloud
-  Licensed under the Apache License, Version 2.0. See LICENSE-APACHE-2.0.
-
-Swift 1.5 continues UkisAI's Swift 1.0 model, itself a Qwen3.8-27B
-derivative. The full release incorporates the Qwen3.8-27B Base Model and
-UkisAI's Swift 1.0 and Swift 1.5 contributions.
-
-Changes made by UkisAI (Apache License 2.0, Section 4(b) change notice):
-  - model-*.safetensors, model.safetensors.index.json: the model weights from
-    Swift 1.0 were further adapted by UkisAI using additional post-training
-    methods.
-  - README.md: replaced. LICENSE and NOTICE added.
-  - All other files (config.json, generation_config.json, chat_template.jinja,
-    tokenizer.json, tokenizer_config.json, vocab.json, merges.txt,
-    preprocessor_config.json, video_preprocessor_config.json) are retained from
-    the parent model and remain available under Apache License, Version 2.0.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Swift 1.5 is a derivative of [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B)
-(Copyright 2026 Alibaba Cloud, [Apache License 2.0](https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/LICENSE-APACHE-2.0)). UkisAI's contribution, including the adapted
-weights, is licensed under the **[Swift Open License v1.0](https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/LICENSE)**. See [NOTICE](https://huggingface.co/ukisai/Swift-1.5-Qwen3.8-27b/blob/main/NOTICE) for the change notice and attribution details.
-
-Personal, research, educational, evaluation, and commercial use are free for individuals
-and organizations with gross annual revenue, including affiliates, of up to US$1,000,000.
-Above that threshold, commercial use requires a separate Swift Enterprise License.
-Contact [UkisAI](https://ukisai.com/contact) for terms.
-
-Nothing in the Swift Open License limits rights in Qwen3.8-27B itself under Apache 2.0.
-```
-
-## Family `inclusionai/singvl-s1`
-
-- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (3,702 downloads)
+- Representative repo: https://huggingface.co/Muinez/ltxvideo-2b-nsfw (3,155 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -806,59 +805,9 @@ Nothing in the Swift Open License limits rights in Qwen3.8-27B itself under Apac
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `flax-sentence-embeddings/all-datasets-v4-minilm-l6`
+## Family `gsai-ml/llada-v`
 
-- Representative repo: https://huggingface.co/flax-sentence-embeddings/all_datasets_v4_MiniLM-L6 (3,685 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bytedance-seed/cola2`
-
-- Representative repo: https://huggingface.co/ByteDance-Seed/Cola2 (3,655 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The repository code is licensed under the
-[Apache License 2.0](https://github.com/ByteDance-Seed/Cola2/blob/main/LICENSE).
-Model weights, tokenizer assets, benchmark datasets, and other third-party
-materials remain subject to their respective terms. See
-[`NOTICE`](https://github.com/ByteDance-Seed/Cola2/blob/main/NOTICE) for
-attribution details.
-```
-
-## Family `alimama-creative/flux.1-dev-controlnet-inpainting-beta`
-
-- Representative repo: https://huggingface.co/alimama-creative/FLUX.1-dev-Controlnet-Inpainting-Beta (3,650 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Our model weights are released under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License.
-```
-
-## Family `ai-music-detection/ai-music-detection-large-60s`
-
-- Representative repo: https://huggingface.co/AI-Music-Detection/ai_music_detection_large_60s (3,630 downloads)
+- Representative repo: https://huggingface.co/GSAI-ML/LLaDA-V (3,133 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
