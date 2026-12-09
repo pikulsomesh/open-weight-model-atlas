@@ -39,5 +39,5 @@ paper/algorithm*.sty
 paper/fancyhdr.sty
 kit/.venv/
 
-# Review-response kit is kept private (project files), never in this repo
+# local scratch
 rebuttal/
