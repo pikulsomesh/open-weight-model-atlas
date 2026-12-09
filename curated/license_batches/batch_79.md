@@ -1,10 +1,10 @@
-# License batch 79 (2026-12-08)
+# License batch 79 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `moonshine-ai/moonshine-tiny-ko`
 
-- Representative repo: https://huggingface.co/moonshine-ai/moonshine-tiny-ko (3,299 downloads)
+- Representative repo: https://huggingface.co/moonshine-ai/moonshine-tiny-ko (3,306 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -201,172 +201,9 @@ and non-U.S. export control and trade sanctions laws and regulations.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ai-sage/gigachat4`
-
-- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (2,138 downloads)
-- Other repos: ai-sage/GigaChat4-708B-A41B-bf16
-- HF license tags in family: mit, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
-- Gated: no
-
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
-
-```text
-# Noncommercial License 1.0
-
-Copyright (c) 2026 Giga
-
-## Acceptance
-
-In order to get any license under these terms, you must agree
-to them as both strict obligations and conditions to all
-your licenses.
-
-## Copyright License
-
-The licensor grants you a copyright license to use, reproduce,
-modify, and distribute the software, in whole or in part, and
-to create, use, reproduce, modify, and distribute changes and
-new works based on the software, solely for permitted purposes
-and subject to these terms.
-
-## Modifications and Distribution
-
-For purposes of these terms, "model" means any machine learning
-model provided by the licensor as part of the software, including
-its weights and checkpoints. "Derivatives" means modified versions
-of the model, adapters and other model components derived from it,
-and models trained to reproduce or transfer its capabilities using
-it as a teacher or its outputs as training data. In the definition
-of Derivatives, references to the model also include its Derivatives.
-Outputs are not Derivatives merely because the model or a Derivative
-generated them.
-
-The permissions above apply to the model and Derivatives.
-You agree to use the software, changes and new works based on
-the software, and all Derivatives solely for noncommercial
-purposes. Using the model or Derivatives to generate outputs
-for commercial purposes is prohibited.
-
-When distributing any part of the software, any changes or
-new works based on it, or any Derivatives, you must include
-a copy of these terms and retain existing copyright and
-license notices. Each recipient receives an offer directly
-from the licensor to exercise the rights granted under these
-terms. You must make the same offer under these terms for
-the copyright you hold in your contributions to distributed
-changes, new works, and Derivatives, and must not grant
-permissions for those materials that conflict with these
-terms. All other terms remain applicable.
-
-## Patent License
-
-Subject to these terms, the licensor also licenses you, for
-permitted purposes, under any patent claims it is authorized
-to license, now or in the future, that would be infringed by
-your use of the software. This patent license is subject to
-the Patent Defense section below.
-
-## Noncommercial Purposes
-
-A noncommercial purpose is one that is not primarily intended
-for or directed toward commercial advantage or monetary
-compensation. Any noncommercial purpose is a permitted purpose.
-
-Whether a use is noncommercial depends on its purpose, not
-solely on whether access is free or on the legal form of the
-user. Individuals and organizations may exercise the rights
-granted under these terms only for noncommercial purposes.
-Research, experimentation, and testing must also satisfy this
-definition.
-
-## Personal Uses
-
-Personal use for research, experiment, and testing for
-the benefit of public knowledge, personal study, private
-entertainment, hobby projects, amateur pursuits, or religious
-observance, without any anticipated commercial application,
-is use for a permitted purpose.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the
-law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of
-your licenses to anyone else, or prevent the licensor from
-granting licenses to anyone else. These terms do not imply
-any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or
-contributes to infringement of any patent, your patent license
-for the software granted under these terms ends immediately. If
-your company makes such a claim, your patent license ends
-immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have
-violated any of these terms, or done anything with the software
-not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
-and take practical steps to correct past violations, within
-10 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without
-any warranty or condition, and the licensor will not be liable
-to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these
-terms.
-
-The **software** means the materials the licensor makes
-available under these terms, including the model, weights,
-checkpoints, source code, tokenizers, configuration files,
-chat templates, and accompanying documentation. Materials
-expressly identified as governed by separate license terms
-remain subject to those separate terms.
-
-**You** refers to the individual or legal entity agreeing to
-these terms.
-
-**Your company** means any legal entity, sole proprietorship,
-or other organization on whose behalf you exercise rights
-under these terms, including you if you are an entity, and
-any organization that controls, is controlled by, or is under
-common control with it. **Control** means the direct or indirect
-power to direct an organization's management or policies,
-through ownership, voting rights, contract, or otherwise.
-
-**Your licenses** are all the licenses granted to you for the
-software under these terms.
-
-**Use** means anything you do with the software requiring one
-of your licenses.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-GigaChat 4 37B-A4B is released under the [Noncommercial License 1.0](LICENSE.txt).
-```
-
 ## Family `nvidia/privasis-cleaner`
 
-- Representative repo: https://huggingface.co/nvidia/Privasis-Cleaner-4B (2,590 downloads)
+- Representative repo: https://huggingface.co/nvidia/Privasis-Cleaner-4B (2,593 downloads)
 - Other repos: nvidia/Privasis-Cleaner-0.6B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -422,11 +259,44 @@ EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, W
 NVIDIA License (Non-Commercial)
 ```
 
-## Family `llava-hf/vip-llava`
+## Family `openchat/openchat-3.5-0106-gemma`
 
-- Representative repo: https://huggingface.co/llava-hf/vip-llava-7b-hf (3,180 downloads)
+- Representative repo: https://huggingface.co/openchat/openchat-3.5-0106-gemma (3,207 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://ai.google.dev/gemma/terms
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `suparious/fp-image-to-video-flux.1-hv`
+
+- Representative repo: https://huggingface.co/Suparious/FP-image-to-video-FLUX.1-HV-bf16 (3,170 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `1aurent/vit-small-patch8-224.lunit-dino`
+
+- Representative repo: https://huggingface.co/1aurent/vit_small_patch8_224.lunit_dino (3,169 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/lunit-io/benchmark-ssl-pathology/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/audio-flamingo-next`
+
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-hf (3,166 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -436,13 +306,23 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-Llama 2 is licensed under the LLAMA 2 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
+
+## Family `99eren99/piper-turkish-tts`
+
+- Representative repo: https://huggingface.co/99eren99/piper-turkish-tts (3,156 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `avaturn-live/avtr-1`
 
-- Representative repo: https://huggingface.co/avaturn-live/avtr-1 (3,178 downloads)
+- Representative repo: https://huggingface.co/avaturn-live/avtr-1 (3,147 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -642,172 +522,9 @@ non-consensual deepfakes, harassment, harm to minors, and use in fully
 automated legal-rights decisions.
 ```
 
-## Family `facebook/perception-lm`
-
-- Representative repo: https://huggingface.co/facebook/Perception-LM-8B (3,172 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/facebook/Perception-LM-8B/blob/main/LICENSE
-
-```text
-FAIR Noncommercial Research License
-Last Updated: April 17, 2025
-
-“Acceptable Use Policy” means the FAIR Acceptable Use Policy, applicable to Research Materials, that is incorporated into this Agreement.
-
-“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the Research Materials set forth herein.
-
-
-“Documentation” means the specifications, manuals and documentation accompanying 
-Research Materials distributed by Meta.
-
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland).
-
-“Noncommercial Research Uses” means noncommercial research use cases related to research, development, education, processing, or analysis and in each case, is not primarily intended for commercial advantage or monetary compensation to you or others.
-
-“Research Materials” means, collectively, Documentation and the models, software and algorithms, including machine-learning model code, trained model weights, inference-enabling code, training-enabling code, fine-tuning enabling code, demonstration materials and other elements of the foregoing distributed by Meta and made available under this Agreement.
-
-By clicking “I Accept” below or by using or distributing any portion or element of the Research Materials, you agree to be bound by this Agreement.
-
-
-1. License Rights and Redistribution.
-
-
-a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Research Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Research Materials.  
- 
-b. Redistribution and Use.  
- i. You will not use the Research Materials or any outputs or results of the Research Materials in connection with any commercial uses or for any uses other than Noncommercial Research Uses;
-
-
-ii. Distribution of Research Materials, and any derivative works thereof, are subject to the terms of this Agreement. If you distribute or make the Research Materials, or any derivative works thereof, available to a third party, you may only do so under the terms of this Agreement. You shall also provide a copy of this Agreement to such third party.
-
-
-iii.  If you submit for publication the results of research you perform on, using, or otherwise in connection with Research Materials, you must acknowledge the use of Research Materials in your publication.
-
-
-iv. Your use of the Research Materials must comply with applicable laws and regulations (including Trade Control Laws) and adhere to the FAIR Acceptable Use Policy, which is hereby incorporated by reference into this Agreement.
-2. User Support. Your Noncommercial Research Use of the Research Materials is done at your own discretion; Meta does not process any information nor provide any service in relation to such use.  Meta is under no obligation to provide any support services for the Research Materials. Any support provided is “as is”, “with all faults”, and without warranty of any kind.
-
-
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE RESEARCH MATERIALS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE RESEARCH MATERIALS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE RESEARCH MATERIALS AND ANY OUTPUT AND RESULTS.
- 
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT OR INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
- 
-5. Intellectual Property.
-
-
-a. Subject to Meta’s ownership of Research Materials and derivatives made by or for Meta, with respect to any derivative works and modifications of the Research Materials that are made by you, as between you and Meta, you are and will be the owner of such derivative works and modifications.
- 
-b. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Research Materials, outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third party arising out of or related to your use or distribution of the Research Materials.
- 
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Research Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of the Research Materials. Sections 5, 6 and 9 shall survive the termination of this Agreement. 
- 
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of California without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of any dispute arising out of this Agreement. 
-
-
-8. Modifications and Amendments. Meta may modify this Agreement from time to time by posting a revised version at [https://huggingface.co/facebook/Perception-LM-8B/resolve/main/LICENSE]; provided that they are similar in spirit to the current version of the Agreement, but may differ in detail to address new problems or concerns. All such changes will be effective immediately. Your continued use of the Research Materials after any modification to this Agreement constitutes your agreement to such modification. Except as provided in this Agreement, no modification or addition to any provision of this Agreement will be binding unless it is in writing and signed by an authorized representative of both you and Meta.
-
-
-FAIR Acceptable Use Policy 
-
-The Fundamental AI Research (FAIR) team at Meta seeks to further understanding of new and existing research domains with the mission of advancing the state-of-the-art in artificial intelligence through open research for the benefit of all. 
-
-As part of this mission, Meta makes certain research materials available for noncommercial research use. Meta is committed to promoting the safe and responsible use of such research materials.  
-
-Prohibited Uses
-
-You agree you will not use, or allow others to use, Research Materials to:
-
- Violate the law or others’ rights, including to:
-Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:
-Violence or terrorism
-Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material
-Human trafficking, exploitation, and sexual violence
-The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.
-Sexual solicitation
-Any other criminal activity
-
-Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals
-
-Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services
-
-Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices
-
-Collect, process, disclose, generate, or infer health, demographic, or other sensitive personal or private information about individuals without rights and consents required by applicable laws
-
-Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any technology using FAIR research materials
-
-Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system
-
-2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of research artifacts related to the following:
-
-Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State
-
-Guns and illegal weapons (including weapon development)
-
-Illegal drugs and regulated/controlled substances
-
-Operation of critical infrastructure, transportation technologies, or heavy machinery
-
-Self-harm or harm to others, including suicide, cutting, and eating disorders
-
-Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual
-
-3. Intentionally deceive or mislead others, including use of FAIR Research Materials related to the following:
-
- Generating, promoting, or furthering fraud or the creation or promotion of disinformation
-
- Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content
-
-Generating, promoting, or further distributing spam
-
- Impersonating another individual without consent, authorization, or legal right
-
-Representing that outputs of FAIR research materials or outputs from technology using FAIR research materials are human-generated
-
-Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement
-
-4. Fail to appropriately disclose to end users any known dangers of your Research Materials.
-
-Please report any violation of this Policy or other problems that could lead to a violation of this Policy by submitting a report here [https://docs.google.com/forms/d/e/1FAIpQLSeb11cryAopJ7LNrC4nxEUXrHY26hfkXQMf_uH-oFgA3WlYZQ/viewform]. 
-
-
-```
-
-## Family `suparious/fp-image-to-video-flux.1-hv`
-
-- Representative repo: https://huggingface.co/Suparious/FP-image-to-video-FLUX.1-HV-bf16 (3,163 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `muinez/ltxvideo`
-
-- Representative repo: https://huggingface.co/Muinez/ltxvideo-2b-nsfw (3,155 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `gsai-ml/llada-v`
 
-- Representative repo: https://huggingface.co/GSAI-ML/LLaDA-V (3,133 downloads)
+- Representative repo: https://huggingface.co/GSAI-ML/LLaDA-V (3,128 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

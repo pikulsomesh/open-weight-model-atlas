@@ -37,7 +37,7 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.chat",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "allenai/Llama-3.1-Tulu-3-8B",
           "quant": "IQ4_XS",
@@ -69,7 +69,7 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.chat",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "allenai/Llama-3.1-Tulu-3-8B",
           "quant": "IQ4_XS",
@@ -100,7 +100,7 @@
       "note": "About 1 GB at 4-bit; offered only with WebGPU because the WebAssembly backend is too slow for a chat reply.",
       "atlas": {
         "sub_area": "text.chat",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "allenai/Llama-3.1-Tulu-3-8B",
           "quant": "IQ4_XS",
@@ -135,7 +135,7 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.reasoning",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "Qwen/Qwen3-4B",
           "quant": "bf16",
@@ -167,7 +167,7 @@
       "ctx_tokens": 4096,
       "atlas": {
         "sub_area": "text.coding",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
           "quant": "bf16",
@@ -200,7 +200,7 @@
       "ctx_tokens": 1024,
       "atlas": {
         "sub_area": "text.summarization",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "allenai/Llama-3.1-Tulu-3-8B",
           "quant": "IQ4_XS",
@@ -236,7 +236,7 @@
       ],
       "atlas": {
         "sub_area": "retrieval.embeddings",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "Kingsoft-LLM/QZhou-Embedding",
           "quant": "bf16",
@@ -268,7 +268,7 @@
       "group": "speech",
       "atlas": {
         "sub_area": "speech.asr",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "Qwen/Qwen3-ASR-1.7B",
           "quant": "bf16",
@@ -300,7 +300,7 @@
       "rank": 2,
       "atlas": {
         "sub_area": "speech.asr",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "Qwen/Qwen3-ASR-1.7B",
           "quant": "bf16",
@@ -334,7 +334,7 @@
       "max_chars": 600,
       "atlas": {
         "sub_area": "speech.tts",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "KittenML/kitten-tts-2",
           "quant": "none",
@@ -366,7 +366,7 @@
       "group": "vision",
       "atlas": {
         "sub_area": "vision.classification_detection",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
           "quant": "f32",
@@ -399,7 +399,7 @@
       "rank": 1,
       "atlas": {
         "sub_area": "vision.vqa",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "YannQi/R-4B",
           "quant": "bf16",
@@ -445,7 +445,7 @@
       "note": "Generates 384x384 images on the GPU; needs WebGPU with fp16 shaders. Too slow on WebAssembly to offer.",
       "atlas": {
         "sub_area": "imagegen.t2i",
-        "as_of": "2026-12-08",
+        "as_of": "2026-12-09",
         "best_edge": {
           "model_id": "SG161222/RealVisXL_V5.0",
           "quant": "f32",

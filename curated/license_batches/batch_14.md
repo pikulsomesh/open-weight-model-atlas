@@ -1,10 +1,10 @@
-# License batch 14 (2026-12-08)
+# License batch 14 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
 ## Family `mistralai/mistral`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2 (855,828 downloads)
+- Representative repo: https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2 (852,476 downloads)
 - Other repos: mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -13,26 +13,38 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `opengvlab/internvl2`
+## Family `prism-ml/ternary-bonsai-2.5`
 
-- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-1B (1,115,434 downloads)
-- Other repos: OpenGVLab/InternVL2-2B, OpenGVLab/InternVL2-8B, OpenGVLab/InternVL2-4B, OpenGVLab/InternVL2-26B, OpenGVLab/InternVL2-40B, OpenGVLab/InternVL2-8B-MPO
-- HF license tags in family: mit
+- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (1,237,445 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
+- Card license_link: none
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/LICENSE
+
+### `NOTICE.txt` (verbatim)
+Source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/NOTICE.txt
+
+```text
+This software is copyright 2026-present Prism ML, Inc. It is available under the Apache 2.0 license.
+If you publicly deploy or redistribute this software, we would appreciate attribution such as: "Created using Bonsai by Prism ML."
+
+This software is built from Qwen3.8-27B, Copyright 2026 Alibaba Cloud, which is available under the Apache 2.0 License: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
+The MTP draft head (blk.64) starts from the Bonsai 2 27B MTP head, which was initialised from Qwen3.8-27B's MTP head using Unsloth's UD-Q4_K_M GGUF conversion (https://huggingface.co/unsloth/Qwen3.8-27B-GGUF, Apache 2.0), and was fine-tuned by Prism ML.
+
+```
 
 ### Model card: License section (verbatim)
 
 ```text
-This project is released under the MIT License. This project uses the pre-trained Qwen2-0.5B-Instruct as a component, which is licensed under the Apache License 2.0.
+Released under [Apache 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for upstream attribution and the provenance of the draft head included in the MTP variants.
 ```
 
 ## Family `qwen/qwen2-vl`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (895,619 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct (883,804 downloads)
 - Other repos: Qwen/Qwen2-VL-7B-Instruct, Qwen/Qwen2-VL-72B-Instruct, Qwen/Qwen2-VL-2B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A
@@ -247,20 +259,26 @@ Source: https://huggingface.co/Qwen/Qwen2-VL-2B-Instruct/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `nomic-ai/nomic-embed-text-v1`
+## Family `opengvlab/internvl2`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,223,806 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-1B (1,080,100 downloads)
+- Other repos: OpenGVLab/InternVL2-2B, OpenGVLab/InternVL2-8B, OpenGVLab/InternVL2-4B, OpenGVLab/InternVL2-26B, OpenGVLab/InternVL2-40B, OpenGVLab/InternVL2-8B-MPO
+- HF license tags in family: mit
 - Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+### Model card: License section (verbatim)
+
+```text
+This project is released under the MIT License. This project uses the pre-trained Qwen2-0.5B-Instruct as a component, which is licensed under the Apache License 2.0.
+```
+
 ## Family `jinaai/jina-embeddings-v3`
 
-- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (993,671 downloads)
+- Representative repo: https://huggingface.co/jinaai/jina-embeddings-v3 (986,671 downloads)
 - Other repos: jinaai/jina-embeddings-v3-hf
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -275,38 +293,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 `jina-embeddings-v3` is listed on AWS & Azure. If you need to use it beyond those platforms or on-premises within your company, note that the models is licensed under CC BY-NC 4.0. For commercial usage inquiries, feel free to [contact us](https://jina.ai/contact-sales/).
 ```
 
-## Family `prism-ml/ternary-bonsai-2.5`
+## Family `nomic-ai/nomic-embed-text-v1`
 
-- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (1,205,913 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1 (1,211,935 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
-- Card license_link: none
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/LICENSE
-
-### `NOTICE.txt` (verbatim)
-Source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/NOTICE.txt
-
-```text
-This software is copyright 2026-present Prism ML, Inc. It is available under the Apache 2.0 license.
-If you publicly deploy or redistribute this software, we would appreciate attribution such as: "Created using Bonsai by Prism ML."
-
-This software is built from Qwen3.8-27B, Copyright 2026 Alibaba Cloud, which is available under the Apache 2.0 License: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
-The MTP draft head (blk.64) starts from the Bonsai 2 27B MTP head, which was initialised from Qwen3.8-27B's MTP head using Unsloth's UD-Q4_K_M GGUF conversion (https://huggingface.co/unsloth/Qwen3.8-27B-GGUF, Apache 2.0), and was fine-tuned by Prism ML.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Released under [Apache 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for upstream attribution and the provenance of the draft head included in the MTP variants.
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `bvra/megadescriptor-t-224`
 
-- Representative repo: https://huggingface.co/BVRA/MegaDescriptor-T-224 (1,165,920 downloads)
+- Representative repo: https://huggingface.co/BVRA/MegaDescriptor-T-224 (1,206,154 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -317,7 +317,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `warmbloodaban/minimax-h3-singularity`
 
-- Representative repo: https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity (1,147,100 downloads)
+- Representative repo: https://huggingface.co/WarmBloodAban/Minimax-h3_Singularity (1,144,180 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -326,9 +326,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `openai/whisper-tiny`
+
+- Representative repo: https://huggingface.co/openai/whisper-tiny (1,125,048 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `openbmb/voxcpm2`
 
-- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,123,099 downloads)
+- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,123,112 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -342,15 +353,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license, free for commercial use. For production deployments, we recommend thorough testing and safety evaluation tailored to your use case.
 ```
-
-## Family `openai/whisper-tiny`
-
-- Representative repo: https://huggingface.co/openai/whisper-tiny (1,113,700 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
