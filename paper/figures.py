@@ -374,6 +374,12 @@ def edge_data(atlas, subs, nums):
     rows = [(s, best(s["id"], 1e9), best(s["id"], CORE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS),
              best(s["id"], EDGE_MAX_PARAMS, ab=True)) for s in v1]
     frontier_table(atlas, subs, rows, nums)
+    fr = ROOT / "docs/reports/offline_rebuild.json"   # offline rebuild check (tools/offline_rebuild.py, CI log)
+    if fr.exists():
+        ob = json.loads(fr.read_text())
+        nums.set("rebuild.rawfiles", ob["raw_files"])
+        nums.set("rebuild.records", ob["records_rebuilt"], "{:,}")
+        nums.set("rebuild.identical", "identical" if ob["identical"] else "not identical")
     for r in atlas.get("references", []):  # reference model names quoted in the text (e.g. the frozen arena reference)
         if r.get("frontier", "overall") == "overall" and r.get("model_id"):
             k = (r["sub_area"] + "." + r["metric"]).replace(".", "").replace("_", "")
