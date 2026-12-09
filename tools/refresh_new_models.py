@@ -86,9 +86,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-speed", type=int, default=400)
     ap.add_argument("--max-quality", type=int, default=60)
     ap.add_argument("--backfill", action="store_true")
+    ap.add_argument("--only-ids", help="file with model ids: measure only these (live update)")
     a = ap.parse_args(argv)
 
     old, new = load_catalog(a.old), load_catalog(a.new)
+    if a.only_ids:
+        only = {x.strip() for x in Path(a.only_ids).read_text().splitlines() if x.strip()}
+        new = {**new, "models": [m for m in new.get("models", []) if m["model_id"] in only]}
     speed_done = ids_in_csvs(SPEED_GLOBS, ("model_id",))
     quality_done = ids_in_csvs([QUALITY_GLOB], ("source_model", "match_hint"))
     speed, speed_left = pick(new, old, speed_done, a.backfill, a.max_speed, keep=speed_runnable)

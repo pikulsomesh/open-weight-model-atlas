@@ -44,11 +44,12 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    a known publisher and has at least 5 likes. At most 25 a day, most liked first. Nothing
    admitted: the run ends here.
 2. **Ingest only those models** (`tools/live_ingest.py`). Start from the raw snapshot that the
-   atlas on main was built from (`data/live/raw_source.json` names the run and artifact), add
+   atlas on main was built from (`data/live/raw_source.json` names the run and artifact; every
+   data build and refresh rewrites it, and raw artifacts are kept 90 days), add
    the new models' Hub metadata and quantized variants, and read their model-card scores.
    Every other row of the snapshot stays as it was.
-3. **Build** (`make build`), then pick the new models that can be measured
-   (`tools/refresh_new_models.py`), run speed (`bench-cpu.yml`) and quality
+3. **Build** (`make build`), then pick which of the admitted models can be measured
+   (`tools/refresh_new_models.py --only-ids`), run speed (`bench-cpu.yml`) and quality
    (`quality-eval.yml`) on them only, and rebuild with the results.
 4. **Scope check** (`tools/live_locality.py`). The affected sub-areas are those of the new
    models. A new model can become the best open model of its sub-area, so its whole sub-area

@@ -172,6 +172,7 @@ jobs:
         if: steps.opts.outputs.mode == 'full' || steps.watch.outputs.has_new == 'true'
         run: |
           BF=""; [ "${{ steps.opts.outputs.backfill }}" = 1 ] && BF=--backfill
+          [ "${{ steps.opts.outputs.mode }}" = live ] && BF="$BF --only-ids refresh/watch/admitted.txt"
           python tools/refresh_new_models.py --old refresh/old/catalog.json --new bench/catalog.json --out refresh \
             --max-speed "${{ steps.opts.outputs.max_speed }}" --max-quality "${{ steps.opts.outputs.max_quality }}" $BF
           mkdir -p refresh/speed refresh/quality
