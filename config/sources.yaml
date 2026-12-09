@@ -309,6 +309,15 @@ hf_inventory:
       microsoft/Phi-4-mini-instruct: bartowski/microsoft_Phi-4-mini-instruct-GGUF
       Qwen/Qwen3-4B: unsloth/Qwen3-4B-GGUF
       google/gemma-3-4b-it: bartowski/google_gemma-3-4b-it-GGUF
+      # ggml-org files ship the audio+vision mmproj that llama.cpp needs for audio input
+      Qwen/Qwen2.5-Omni-7B: ggml-org/Qwen2.5-Omni-7B-GGUF
+      Qwen/Qwen2.5-Omni-3B: ggml-org/Qwen2.5-Omni-3B-GGUF
+    # GGUF files that exist but do not keep the ability the model is scored on: llama.cpp's own docs
+    # say Qwen2-Audio-based models give "very poor result" (no pre-quantized GGUF; PR 13760), so their
+    # GGUF uploads must not make an MMAU score count as fitting 16 GB.
+    gguf_exclude:
+      Qwen/Qwen2-Audio-7B-Instruct: "llama.cpp docs/multimodal.md: Qwen2-Audio GGUF has very poor results"
+      zhifeixie/Audio-Reasoner: "Qwen2-Audio fine-tune; same llama.cpp limitation"
     max_repos_per_method: 6
     # GGUF labels kept (one per bit width, plus binary/ternary-range types).
     gguf_types: [IQ1_S, IQ1_M, TQ1_0, TQ2_0, IQ2_XXS, IQ2_M, Q2_K, Q3_K_M, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]

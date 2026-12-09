@@ -26,7 +26,7 @@ from collections import defaultdict
 import pandas as pd
 
 from pipeline._env import get_key
-from pipeline.common import KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, log, sub_areas, today
+from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
 
 HF = "https://huggingface.co"
 
@@ -448,6 +448,11 @@ def main() -> int:
     # edge scope: only models inside the edge bound get variants (reference ceilings do not)
     edge_max = float(edge_cfg()["max_params"])
     est = mdf["params_total"].fillna(mdf["weights_bytes_files"].fillna(mdf["weights_bytes_dtype"]) / 2)
+    # curated params_total overrides (classify applies them too) decide the edge bound here as well
+    ovr = {o["model_id"]: o["set"]["params_total"]
+           for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []
+           if "params_total" in (o.get("set") or {})}
+    est = est.where(~mdf["model_id"].isin(ovr), mdf["model_id"].map(ovr))
     targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"]) & (est <= edge_max)] \
         .sort_values("downloads", ascending=False)
     prefer = [a.lower() for a in vcfg.get("gguf_preferred_authors", [])]
@@ -470,7 +475,9 @@ def main() -> int:
                                        if k["id"].split("/")[0].lower() in prefer else len(prefer),
                                        -(k.get("downloads") or 0)))
         pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid)
-        if pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
+        if mid in (vcfg.get("gguf_exclude") or {}):   # GGUF exists but loses the model's main ability
+            gg = []
+        elif pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
             gg = [k for k in gg if k["id"] == pinned] or [{"id": pinned}]
         for k in gg[:1]:
             tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
