@@ -1,28 +1,6 @@
-# License batch 112 (2026-12-08)
+# License batch 112 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
-
-## Family `vita-mllm/vita-1.5`
-
-- Representative repo: https://huggingface.co/VITA-MLLM/VITA-1.5 (117 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nekochu/stable-audio-open-1.0-music`
-
-- Representative repo: https://huggingface.co/Nekochu/stable-audio-open-1.0-Music (114 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `matthijs/mms-tts-eng`
 
@@ -35,9 +13,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `yaolily/timechat-captioner-grpo`
+
+- Representative repo: https://huggingface.co/yaolily/TimeChat-Captioner-GRPO-7B (113 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `abacusai/dracarys`
 
-- Representative repo: https://huggingface.co/abacusai/Dracarys-72B-Instruct (111 downloads)
+- Representative repo: https://huggingface.co/abacusai/Dracarys-72B-Instruct (109 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -48,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `finetrainers/pika-dissolve`
 
-- Representative repo: https://huggingface.co/finetrainers/pika-dissolve-v0 (109 downloads)
+- Representative repo: https://huggingface.co/finetrainers/pika-dissolve-v0 (106 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -59,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `abacusai/smaug-qwen2`
 
-- Representative repo: https://huggingface.co/abacusai/Smaug-Qwen2-72B-Instruct (105 downloads)
+- Representative repo: https://huggingface.co/abacusai/Smaug-Qwen2-72B-Instruct (104 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -70,7 +59,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/anyflow-far-wan2.1`
 
-- Representative repo: https://huggingface.co/nvidia/AnyFlow-FAR-Wan2.1-1.3B-Diffusers (102 downloads)
+- Representative repo: https://huggingface.co/nvidia/AnyFlow-FAR-Wan2.1-1.3B-Diffusers (104 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -129,9 +118,9 @@ Under the NVIDIA One-Way Noncommercial License (NSCLv1), NVIDIA confirms:
 * NVIDIA does not claim ownership to any outputs generated using the Models or Derivative Models.
 ```
 
-## Family `duoneural/cosmos3-nano-abliterated`
+## Family `fastvideo/fastvideo-fasth3-trim-8-step`
 
-- Representative repo: https://huggingface.co/DuoNeural/Cosmos3-Nano-Abliterated (100 downloads)
+- Representative repo: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step (100 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -153,8 +142,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `yifanzhang114/slime-vicuna`
 
-- Representative repo: https://huggingface.co/yifanzhang114/SliME-vicuna-13B (39 downloads)
-- Other repos: yifanzhang114/SliME-vicuna-7B
+- Representative repo: https://huggingface.co/yifanzhang114/SliME-vicuna-7B (39 downloads)
+- Other repos: yifanzhang114/SliME-vicuna-13B
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
@@ -171,4 +160,15 @@ Copyright (c) Meta Platforms, Inc. All Rights Reserved.
 **Where to send questions or comments about the model:**
 https://github.com/yfzhang114/SliME/issues
 ```
+
+## Family `syzygyresearch/miniac-embed`
+
+- Representative repo: https://huggingface.co/SyzygyResearch/miniac-embed (56 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
