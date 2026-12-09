@@ -400,6 +400,11 @@ def main() -> int:
         # got no memory estimate and was demoted to a reference ceiling, recall sweep 2026-12-09)
         if pipeline_tag in KV_FETCH_TAGS and has_cfg:
             cfgj = cfgj or http.get_json(f"{HF}/{mid}/resolve/main/config.json")
+            if not cfgj and d.get("gated"):
+                # gated repo whose license the token has not accepted (google/gemma-3-4b-it stayed a
+                # reference ceiling for lack of a memory estimate): read the same config from unsloth's
+                # ungated mirror, which keeps the original config.json
+                cfgj = http.get_json(f"{HF}/unsloth/{mid.split('/')[-1]}/resolve/main/config.json")
             kvi = kv_inputs(cfgj)
         lic = card.get("license")
         if isinstance(lic, list):
@@ -453,8 +458,11 @@ def main() -> int:
            for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []
            if "params_total" in (o.get("set") or {})}
     est = est.where(~mdf["model_id"].isin(ovr), mdf["model_id"].map(ovr))
+    # allowlisted models first (leaderboard-scored 7-9B models with few downloads need a fitting
+    # GGUF to stay edge; recall sweep 2026-12-09), then by downloads
     targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"]) & (est <= edge_max)] \
-        .sort_values("downloads", ascending=False)
+        .assign(_allow=lambda x: x["model_id"].isin(allow)) \
+        .sort_values(["_allow", "downloads"], ascending=[False, False])
     prefer = [a.lower() for a in vcfg.get("gguf_preferred_authors", [])]
     n_targets = args.max_variants_models or vcfg["max_models"]
     variants = []

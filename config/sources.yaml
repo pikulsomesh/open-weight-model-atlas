@@ -294,7 +294,7 @@ hf_inventory:
     pipeline_tags: [text-generation, image-text-to-text, video-text-to-text, audio-text-to-text, any-to-any]
     # edge originals (by downloads) whose quantized children are listed. 4-10B models need a
     # quantized variant that fits 16 GB to stay in the primary set, so this is generous.
-    max_models: 1400
+    max_models: 2000   # 1400 until 2026-12-09; the recall additions pushed 7 edge models out of the 1400
     # GGUF publisher preference (full quant ladders); then most downloaded
     gguf_preferred_authors: [bartowski, unsloth, ggml-org, lmstudio-community, mradermacher]
     # Pinned to the repos in bench/models.yaml and retention/models.yaml so speed, retention
