@@ -374,6 +374,11 @@ def edge_data(atlas, subs, nums):
 
     rows = [(s, best(s["id"], 1e9), best(s["id"], CORE_MAX_PARAMS), best(s["id"], EDGE_MAX_PARAMS),
              best(s["id"], EDGE_MAX_PARAMS, ab=True)) for s in v1]
+    apply_hand_resolution(atlas, subs)
+    atlas["_hand_resolved_per_metric"] = dict(HAND_RESOLVED["per_metric"])
+    atlas["_hand_resolved_attached"] = sorted(HAND_RESOLVED["names"])
+    nums.set("res.attached", HAND_RESOLVED["attached"]); nums.set("res.added", HAND_RESOLVED["added"])
+    nums.set("res.dropped", HAND_RESOLVED["dropped_edge"])
     frontier_table(atlas, subs, rows, nums)
     fit_sensitivity(atlas, nums)
     fr = ROOT / "docs/reports/offline_rebuild.json"   # offline rebuild check (tools/offline_rebuild.py, CI log)
@@ -775,6 +780,7 @@ def license_data(atlas, nums):
         seen.setdefault(r["model_id"], r)
     for r in atlas["records"]:   # models published only as quantized files: count them once too
         seen.setdefault(r["model_id"], r)
+    seen = {k: v for k, v in seen.items() if not v.get("hand_resolved")}
     by = defaultdict(Counter)
     for r in seen.values():
         by[r["area"]][r["license_tier"]] += 1
@@ -2633,6 +2639,77 @@ def fit_sensitivity(atlas, nums):
         r"\begin{tabular}{@{}lrrr@{}}", r"\toprule",
         r"Host-tier assumption & Edge models that fit & Robust set, Orig. & Robust set, Ratio \\", r"\midrule",
         *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+
+HAND_RESOLVED = {"rows": 0, "attached": 0, "added": 0, "dropped_edge": 0, "per_metric": Counter(), "names": set()}
+
+
+def apply_hand_resolution(atlas, subs):
+    """Leaderboard rows the name matcher missed on the two headline metrics (text arena, GPQA Diamond), resolved by
+    hand in curated/headline_match_overrides.csv, are joined into the loaded snapshot so that every table, figure
+    and analysis uses one value per metric. An edge-sized row whose model is cataloged gets the score on that
+    model's original record; a larger row becomes a reference-only record (hand_resolved=True, no files, no fit,
+    no license tier) that is excluded from every catalog count. Uncataloged edge-sized rows (2023 chat models far
+    below the best fitting model) are not added; resolved_headline() checks that none would lead.
+    Called after the catalog counts, before the frontier table."""
+    import csv
+    p = ROOT / "curated" / "headline_match_overrides.csv"
+    if not p.exists():
+        return
+    sub_of = {m["id"]: s["id"] for s in subs if s["scope"] == "v1" for m in (s.get("primary_metrics") or [])}
+    orig = {r["model_id"]: r for r in atlas["records"] if r.get("quant_method") == "none"}
+    unit = {"gpqa_diamond": "fraction", "lmarena_text": "elo"}
+    for row in csv.DictReader(open(p)):
+        HAND_RESOLVED["rows"] += 1
+        m, sid = row["metric"], sub_of.get(row["metric"])
+        if row["decision"] not in ("edge", "large") or not sid:
+            continue
+        val = float(row["value"])
+        e = dict(value=val, unit=unit.get(m), evidence_level="PUBLISHED", as_of=row["as_of"],
+                 settings=f"hand-resolved leaderboard row: {row['source_model']}")
+        if row["decision"] == "edge":
+            r = orig.get(row["hf_id"])
+            if r is None:
+                HAND_RESOLVED["dropped_edge"] += 1
+                continue
+            r.setdefault("raw_scores", {})
+            cur = r["raw_scores"].get(m) or {}
+            if cur.get("value") is None or cur.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                r["raw_scores"][m] = e
+                ns = r.setdefault("norm_score", {})
+                if not ((ns.get(sid) or {}).get("evidence_level") in ("MEASURED", "PUBLISHED")):
+                    ns[sid] = dict(value=None, evidence_level="PUBLISHED")
+                HAND_RESOLVED["attached"] += 1
+                HAND_RESOLVED["per_metric"][m] += 1
+                HAND_RESOLVED["names"].add((m, r["model_id"]))
+            continue
+        pb = float(row["params_b"]) * 1e9 if row["params_b"] else None
+        atlas["records"].append(dict(
+            id="leaderboard:" + row["source_model"] + "::" + m, model_id="leaderboard:" + row["source_model"], hand_resolved=True,
+            variant_repo_id=None, quant_type=None, quant_bits=None, bits_per_weight=None, disk_gb=None, min_mem_gb=None,
+            evidence={}, family=None, format=None, base_model=None, gated_access=False, size_band=None, quality_retained_pct=None, role="reference", quant_method="none",
+            params_total=pb, params_active=None, sub_area=sid, area=sid.split(".")[0], license_tier=None,
+            release_date=row["as_of"], compute_fit={}, raw_scores={m: e}, norm_score={sid: dict(value=None, evidence_level="PUBLISHED")},
+            speed={}, sources=[], secondary_sub_areas=[]))
+        HAND_RESOLVED["added"] += 1
+        HAND_RESOLVED["per_metric"][m] += 1
+    # overall references follow the joined pools
+    for ref in atlas.get("references", []):
+        fr = ref.get("frontier", "overall")
+        if fr not in ("overall", "edge") or ref.get("metric") not in unit:
+            continue
+        def _v(e):  # one unit per metric; self-reported model-card rows never set a reference
+            if e.get("value") is None or (e.get("settings") or "").lower().startswith("self-reported"):
+                return None
+            return e["value"] / 100 if e.get("unit") == "percent" else e["value"]
+        cand = [r for r in atlas["records"] if r.get("quant_method") == "none"
+                and (fr == "overall" or r.get("role") == "edge")
+                and _v((r.get("raw_scores") or {}).get(ref["metric"]) or {}) is not None]
+        best = max(cand, key=lambda r: _v(r["raw_scores"][ref["metric"]]))
+        v = best["raw_scores"][ref["metric"]]
+        if _v(v) > (ref.get("value") or -1e9):
+            ref.update(model_id=best["model_id"].replace("leaderboard:", ""), value=v["value"], as_of=v.get("as_of"))
+
 
 def apply_load_rule(atlas):
     """Load-time quantized variants (PyTorch dynamic int8) need the original file in memory first, so they fit a tier

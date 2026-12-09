@@ -1677,9 +1677,11 @@ def recall_check(atlas, subs, root, nums, path):
         except (TypeError, ValueError):
             continue
         un[r["metric"]].append(dict(y=v, name=r["source_model"], lic=r.get("license_hint", ""), unit=r.get("unit")))
+    hp = root / "curated" / "headline_match_overrides.csv"
+    resolved = {(r["metric"], r["source_model"]) for r in csv.DictReader(open(hp))} if hp.exists() else set()
     fr = gap_metrics(frontier_points(atlas, subs))
     L = [r"\begin{tabular}{@{}lrrrlrrr@{}}", r"\toprule",
-         r"Metric & Matched & Unmatched & Recall & Unmatched above reference & Ratio & Adj. & Edge adj. \\", r"\midrule"]
+         r"Metric & Matched & Unmatched & Recall & Still unmatched above reference & Ratio & Adj. & Edge adj. \\", r"\midrule"]
     base, adj, eadj = [], [], []
     for f in fr:
         m, hib = f["metric"], f["hib"]
@@ -1687,7 +1689,8 @@ def recall_check(atlas, subs, root, nums, path):
         top = max(f["pts"], key=key)
         edge = [x for x in f["pts"] if x["edge"] and x["fit"]]
         be = max(edge, key=key)
-        u = un.get(m, [])
+        u_all = un.get(m, [])
+        u = [x for x in u_all if (m, x["name"]) not in resolved]     # hand-resolved rows are already in the pool
         above = sorted([x for x in u if key(x) > key(top)], key=key, reverse=True)
         ref2 = above[0]["y"] if above else top["y"]
         small = [x for x in u if (name_size_b(x["name"]) or 1e9) <= 9 and key(x) > key(be)]
@@ -1696,7 +1699,7 @@ def recall_check(atlas, subs, root, nums, path):
         r1 = per_metric_score(be["y"], ref2, f["kind"], hib)
         r2 = per_metric_score(be2, ref2, f["kind"], hib)
         base.append(r0); adj.append(r1); eadj.append(r2)
-        n0, n1 = len(f["pts"]), len(u)
+        n0, n1 = len(f["pts"]) - atlas.get("_hand_resolved_per_metric", {}).get(m, 0), len(u_all)     # the name matcher's own recall
         rec = 100 * n0 / (n0 + n1)
         k = "x.recall." + m.replace("_", "")
         nums.set(k + ".matched", n0); nums.set(k + ".unmatched", n1); nums.set(k + ".recall", rec, "{:.0f}")
@@ -1710,67 +1713,76 @@ def recall_check(atlas, subs, root, nums, path):
     nums.set("x.recall.adj.median", float(np.median(adj)), "{:.0f}")
     nums.set("x.recall.eadj.median", float(np.median(eadj)), "{:.0f}")
     nums.set("x.recall.unmatched.total", sum(len(un.get(f["metric"], [])) for f in fr))
+    nums.set("x.recall.remaining.total", sum(1 for f in fr for x in un.get(f["metric"], []) if (f["metric"], x["name"]) not in resolved))
     nums.set("x.recall.above.total", sum(1 for f in fr for x in un.get(f["metric"], [])
                                          if (x["y"] > max(p_["y"] for p_ in f["pts"]) if f["hib"] else x["y"] < min(p_["y"] for p_ in f["pts"]))))
     return base, adj, eadj
 
 def resolved_headline(atlas, subs, root, nums, path):
-    """Hand-resolved leaderboard rows (curated/headline_match_overrides.csv) added to the arena and GPQA Diamond
-    pools: every row the name matcher missed is resolved by hand as edge-sized (<= 9.8B total parameters, so a
-    file of >= 3.5 bits fits the 16 GB host) or larger, with the reason. Upper bound: any >= 3.5-bit file fits
-    (edge rows by the parameter rule). Lower bound: only the unquantized file fits (edge rows: BF16 weights +
-    0.5 GB overhead + 0.5 GB cache <= 12 GB usable). These two metrics are the only robust metrics whose source
-    was updated in the last 12 months, so with current references they carry the headline."""
+    """The two headline metrics after hand resolution. figures.apply_hand_resolution() has already joined every
+    leaderboard row the name matcher missed (curated/headline_match_overrides.csv) into the snapshot, so these pools
+    are the ones every table and figure uses. Upper bound: any >= 3.5-bit file fits; lower: the unquantized file.
+    Also checks that no uncataloged edge-sized row (not joined) would beat the best fitting model."""
     import csv
     from figures import per_metric_score
     p = root / "curated" / "headline_match_overrides.csv"
     if not p.exists():
         return None
-    ov = defaultdict(list)
-    for r in csv.DictReader(open(p)):
-        if r["decision"] not in ("edge", "large"):
-            continue
-        pb = float(r["params_b"]) if r["params_b"] else None
-        ov[r["metric"]].append(dict(y=float(r["value"]), model=r["source_model"], edge=r["decision"] == "edge",
-                                    fit=r["decision"] == "edge",
-                                    fit_orig=bool(r["decision"] == "edge" and pb and 2 * pb + 1.0 <= 12.0)))
-    nums.set("x.res.rows", sum(1 for _ in csv.DictReader(open(p))))
-    nums.set("x.res.edge", sum(1 for v in ov.values() for x in v if x["edge"]))
-    nums.set("x.res.excluded", sum(1 for r in csv.DictReader(open(p)) if r["decision"] == "excluded"))
+    rows = list(csv.DictReader(open(p)))
+    cat = {r["model_id"] for r in atlas["records"]}
+    nums.set("x.res.rows", len(rows))
+    nums.set("x.res.edge", sum(1 for r in rows if r["decision"] == "edge"))
+    nums.set("x.res.large", sum(1 for r in rows if r["decision"] == "large"))
+    nums.set("x.res.excluded", sum(1 for r in rows if r["decision"] == "excluded"))
     fr = {f["metric"]: f for f in gap_metrics(frontier_points(atlas, subs))}
     L = [r"\begin{tabular}{@{}lrrrlrr@{}}", r"\toprule",
-         r"Metric & Matched & Resolved & of which edge & Best fitting model & Upper & Lower \\", r"\midrule"]
-    ups, los = [], []
+         r"Metric & Matcher & Hand-resolved & of which edge & Best fitting model & Upper & Lower \\", r"\midrule"]
+    ups, los, beaten = [], [], 0
     for m in ("lmarena_text", "gpqa_diamond"):
         f = fr.get(m)
         if not f:
             continue
         hib, kind = f["hib"], f["kind"]
         key = (lambda x: x["y"]) if hib else (lambda x: -x["y"])
-        allp = list(f["pts"]) + ov.get(m, [])
-        top = max(allp, key=key)
-        be = max([x for x in allp if x["edge"] and x["fit"]], key=key)
-        lo = [x for x in allp if x["edge"] and x["fit_orig"]]
+        top = max(f["pts"], key=key)
+        be = max([x for x in f["pts"] if x["edge"] and x["fit"]], key=key)
+        lo = [x for x in f["pts"] if x["edge"] and x["fit_orig"]]
         bl = max(lo, key=key) if lo else None
         up = per_metric_score(be["y"], top["y"], kind, hib)
         lw = per_metric_score(bl["y"], top["y"], kind, hib) if bl else None
         ups.append(up); los.append(lw)
+        att = {tuple(x) for x in atlas.get("_hand_resolved_attached", [])}
+        pre = [x for x in f["pts"] if not x["model"].startswith("leaderboard:") and (m, x["model"]) not in att]
+        tp, ep = max(pre, key=key), max([x for x in pre if x["edge"] and x["fit"]], key=key)
+        nums.set("x.res.pre." + ("gpqa" if m == "gpqa_diamond" else "arena"),
+                 per_metric_score(ep["y"], tp["y"], kind, hib) / (2 if kind == "arena_elo" else 1), "{:.0f}")
+        for cap in (2, 4):   # best fitting model of at most cap B parameters (upper bound)
+            ec = [x for x in f["pts"] if x["edge"] and x["fit"] and x["params"] and x["params"] <= cap * 1e9]
+            if ec:
+                bc = max(ec, key=key)
+                vc = per_metric_score(bc["y"], top["y"], kind, hib)
+                kk = "x.res." + m.replace("_", "") + f".cap{cap}"
+                nums.set(kk, vc / 2 if kind == "arena_elo" else vc, "{:.0f}")
+                nums.set(kk + ".name", esc(bc["model"].split("/")[-1]))
+        mine = [r for r in rows if r["metric"] == m]
+        drop = [float(r["value"]) for r in mine if r["decision"] == "edge" and r["hf_id"] not in cat]
+        beaten += sum(1 for v in drop if (v > be["y"] if hib else v < be["y"]))
         k = "x.res." + m.replace("_", "")
         nums.set(k + ".up", up, "{:.0f}"); nums.set(k + ".lo", lw, "{:.0f}")
         if kind == "arena_elo":
             nums.set(k + ".win", up / 2, "{:.0f}"); nums.set(k + ".win.lo", lw / 2, "{:.0f}")
         if m == "gpqa_diamond":
-            sc = 100.0 if top["y"] > 1.5 else 1.0      # four-option multiple choice: chance = 25%
-            ch = 0.25 * sc
+            ch = 0.25 * (100.0 if top["y"] > 1.5 else 1.0)       # four-option multiple choice
             nums.set(k + ".chance", 100 * (be["y"] - ch) / (top["y"] - ch), "{:.0f}")
-        nums.set(k + ".ref", esc(top["model"].split("/")[-1])); nums.set(k + ".best", esc(be["model"].split("/")[-1]))
-        nums.set(k + ".bestlo", esc(bl["model"].split("/")[-1]) if bl else "--")
-        nums.set(k + ".matched", len(f["pts"])); nums.set(k + ".added", len(ov.get(m, [])))
-        lab = LABEL.get(m, esc(m))
-        L.append(f"{lab} & {len(f['pts'])} & {len(ov.get(m, []))} & {sum(1 for x in ov.get(m, []) if x['edge'])} & "
-                 f"{esc(be['model'].split('/')[-1])} & {up:.0f} & {lw:.0f} \\\\")
+        nm = lambda x: esc(x["model"].replace("leaderboard:", "").split("/")[-1])  # noqa: E731
+        nums.set(k + ".ref", nm(top)); nums.set(k + ".best", nm(be)); nums.set(k + ".bestlo", nm(bl) if bl else "--")
+        nmatch = len(f["pts"]) - atlas.get("_hand_resolved_per_metric", {}).get(m, 0)
+        nums.set(k + ".matched", nmatch); nums.set(k + ".added", len(mine))
+        L.append(f"{LABEL.get(m, esc(m))} & {nmatch} & {len(mine)} & {sum(1 for r in mine if r['decision'] == 'edge')} & "
+                 f"{nm(be)} & {up:.0f} & {lw:.0f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
+    nums.set("x.res.dropped.beat", beaten)
     nums.set("x.res.up.min", min(ups), "{:.0f}"); nums.set("x.res.up.max", max(ups), "{:.0f}")
     nums.set("x.res.lo.min", min(los), "{:.0f}"); nums.set("x.res.lo.max", max(los), "{:.0f}")
     return ups, los
