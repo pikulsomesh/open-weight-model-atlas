@@ -603,7 +603,7 @@ def frontier_table(atlas, subs, rows, nums):
                      f"{res.get('ratio', (0, 0, float('nan')))[2]:.0f} & {res['ref']:.0f} \\\\")
     nums.set("frontier.sel.n", len(ci_rows))
     if ci_rows:
-        w = [(r["ratio"][1] - r["ratio"][0]) for _, r in ci_rows if "ratio" in r]
+        w = [(r[t][1] - r[t][0]) for _, r in ci_rows for t in ("ratio", "lo") if t in r]
         sm = [r["ratio"][2] for o, r in ci_rows if "ratio" in r and o[1]["id"] in N_ITEMS]
         nums.set("frontier.sel.width.min", min(w))
         nums.set("frontier.sel.width.max", max(w))
@@ -952,6 +952,7 @@ def retention_data(atlas, nums):
         r8 = [p["ret"] for p in at8]
         nums.set("retention.8bit.n", len(at8))
         nums.set("retention.8bit.text.n", sum(1 for p in at8 if p["area"] == "text"))
+        nums.set("retention.8bit.text.nmodels", len({p["model"] for p in at8 if p["area"] == "text"}))
         nums.set("retention.8bit.other.n", sum(1 for p in at8 if p["area"] != "text"))
         nums.set("retention.8bit.median", statistics.median(r8), "{:.1f}")
         lo_, hi_ = bootstrap_ci(r8)
@@ -2657,6 +2658,7 @@ def main(argv=None):
     nums.set("atlas.date", str(atlas.get("generated_at", ""))[:10])
     nums.set("tiers.count", len(tier_ids))
     nums.set("tiers.edge.n", sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16))
+    nums.set("tiers.edge.n.computed", sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16) - 1)
     nums.set("tiers.ref.n", sum(1 for t in tier_ids if not (tier_mem(t) and tier_mem(t) <= 16)))
 
     config_tables(subs, out)
