@@ -46,6 +46,9 @@ jobs:
           PY
       - if: steps.cfg.outputs.frozen == 'true'
         run: echo "::notice::Anonymous branch is frozen for submission; nothing to do."
+      - name: Refresh the Croissant record for the current snapshot
+        if: steps.cfg.outputs.frozen != 'true'
+        run: python3 tools/build_croissant.py
       - name: Anonymize
         if: steps.cfg.outputs.frozen != 'true'
         env:

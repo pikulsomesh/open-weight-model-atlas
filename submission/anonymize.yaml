@@ -54,7 +54,7 @@ readme_note: >-
 replace:
   - ['https?://pikulsomesh\.github\.io/open-weight-model-atlas/?', '{site}/']
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/actions/runs/(\d+)', '{repo}#ci-run-\1']
-  - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/(?:tree|blob)/[^/\s"'')]+/', '{repo}/']
+  - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/(?:tree|blob|raw)/[^/\s"'')]+/', '{repo}/']
   - ['https?://github\.com/pikulsomesh/open-weight-model-atlas(?:\.git)?', '{repo}']
   - ['\.github/workflows/', 'ci/workflows/']
   - ['pikulsomesh/open-weight-model-atlas', 'anonymous/open-weight-model-atlas']
@@ -72,5 +72,5 @@ placeholders:
 # one per line, so they are never written into the repository.
 forbid:
   - '(?i)pikulsomesh'
-  - '(?i)\bsomesh\b'
+  - '(?i)somesh'
   - '(?i)claude\.ai/code/(?:session|project)'
