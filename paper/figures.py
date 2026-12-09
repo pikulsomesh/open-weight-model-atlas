@@ -1612,6 +1612,11 @@ def draw_gap_by_area(ax, st, gaps, area_of):
     ax.set_xlim(0, hi * 1.9)
     ax.set_ylim(len(pos) - 0.5, -0.6)
     ax.set_xlabel("Points lost, commercial only")
+    if nonec:
+        names = ", ".join(sorted({short_sub(g[0]) for g in nonec}))
+        ax.set_ylim(len(pos) + 0.4, -0.6)
+        ax.text(0.0, len(pos) - 0.05, f"  {names}: no commercial model", ha="left", va="center",
+                fontsize=st.TICK - 1, color=st.INK, fontstyle="italic")
 
 
 # --------------------------------------------------------------------------- composite figures
@@ -1634,7 +1639,7 @@ def draw_schematic(ax, st, subs, nums):
     small, body, head = st.TICK - 2, st.TICK - 1, st.TICK
     v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
     gap = 2.6
-    widths = [14.5, 33.0, 17.5, 11.5, 11.4]
+    widths = [14.0, 31.0, 21.0, 11.0, 11.8]
     cols, x = [], 0.2
     for w in widths:
         cols.append((x, w))
@@ -1682,19 +1687,21 @@ def draw_schematic(ax, st, subs, nums):
             shown.append(n)
         shown = shown or names[:1]
         t(cx + 2.0, cy - 2.4, ", ".join(shown) + (", ..." if len(shown) < len(names) else ""), small, color=st.GRAY_DARK)
-    # 3 evidence
+    # 3 evidence: every value carries its level; PREDICTED values are shown but never analysed
     x = cols[2][0] + 1.0
-    rows3 = [("License tier", "A (permissive) to E", "clause quoted"),
-             ("Published", "leaderboards, papers", None),
-             ("Measured", f"speed {_nv(nums, 'edge.models.measured')} models", f"quality {_nv(nums, 'measured.quality.nmodels')} models")]
+    rows3 = [("License tier", ["A (permissive) to E,", "clause quoted"]),
+             ("Published", ["leaderboards, papers"]),
+             ("Measured", [f"speed {_nv(nums, 'edge.models.measured')}, quality {_nv(nums, 'measured.quality.nmodels')} models",
+                           f"16/8/4-bit retention {_nv(nums, 'retention.nmodels')} models"]),
+             ("Predicted", ["labeled, never analyzed"])]
     y = top
-    for head3, a1, a2 in rows3:
+    for head3, subl in rows3:
         t(x, y, head3, body, fontweight="bold")
-        t(x, y - 2.5, a1, small, color=st.GRAY_DARK)
-        if a2:
-            t(x, y - 4.7, a2, small, color=st.GRAY_DARK)
-        y -= 8.0 if a2 else 5.9
-    t(x, y + 0.6, "on 16, 8 and 4-bit files", small, color=st.GRAY_DARK)
+        y -= 2.4
+        for a1 in subl:
+            t(x, y, a1, small, color=st.GRAY_DARK)
+            y -= 2.15
+        y -= 0.55
     # 4 score: a ratio bar
     x = cols[3][0] + 1.0
     w = cols[3][1] - 2.0
@@ -1712,7 +1719,7 @@ def draw_schematic(ax, st, subs, nums):
     # 5 release
     x = cols[4][0] + 1.0
     y = top
-    for a1, a2 in [("Snapshot", "monthly, Croissant"), ("Website", "device finder"), ("Local kit", "load on demand")]:
+    for a1, a2 in [("Snapshot", "monthly refresh"), ("Website", "device finder"), ("Local kit", "scripts for picks")]:
         t(x, y, a1, body, fontweight="bold")
         t(x, y - 2.5, a2, small, color=st.GRAY_DARK)
         y -= 7.4
@@ -1782,10 +1789,11 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
              fontweight="bold", color=st.INK)
     ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.35, 0.8]})
     draw_edge(ax["B"], st, rows)
-    near = [r for r in rows if any(v is not None and v >= 95 for v in r[1:4])]
-    nums.set("fig1.rows", len(rows))
+    counted = [r for r in rows if r[0]["id"] not in UNDER_REVIEW]   # rows under review are drawn faint, not counted
+    near = [r for r in counted if any(v is not None and v >= 95 for v in r[1:4])]
+    nums.set("fig1.rows", len(counted))
     nums.set("fig1.near", len(near))
-    nums.set("fig1.text.rows", sum(1 for r in rows if r[0]["area"] == "text"))
+    nums.set("fig1.text.rows", sum(1 for r in counted if r[0]["area"] == "text"))
     nums.set("fig1.text.near", sum(1 for r in near if r[0]["area"] == "text"))
     draw_tier_choice(ax["C"], st, tier_choice_data(atlas, tier_ids, nums))
     draw_gap_by_area(ax["D"], st, gaps, area_of)
