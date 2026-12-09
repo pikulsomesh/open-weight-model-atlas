@@ -56,6 +56,9 @@ test:
 figures:
 	$(PY) paper/figures.py
 
+robustness:
+	$(PY) paper/robustness.py
+
 paper: figures
 	$(PY) paper/review_sheet.py
 	cd paper && latexmk -pdf -interaction=nonstopmode main.tex
