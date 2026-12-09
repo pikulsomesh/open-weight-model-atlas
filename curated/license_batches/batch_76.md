@@ -1,21 +1,10 @@
-# License batch 76 (2026-12-08)
+# License batch 76 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `opi-pg/qra`
+## Family `cornlogic/10eros-int8`
 
-- Representative repo: https://huggingface.co/OPI-PG/Qra-1b (1,841 downloads)
-- Other repos: OPI-PG/Qra-7b
-- HF license tags in family: apache-2.0, llama2
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inclusionai/singvl-s1`
-
-- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (3,617 downloads)
+- Representative repo: https://huggingface.co/CornLogic/10EROS-INT8 (4,805 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -24,343 +13,275 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `tiantiaf/whisper-large-v3-narrow-accent`
+## Family `cosc/sketchstyle-cutesexyrobutts`
 
-- Representative repo: https://huggingface.co/tiantiaf/whisper-large-v3-narrow-accent (3,617 downloads)
+- Representative repo: https://huggingface.co/cosc/sketchstyle-cutesexyrobutts (4,780 downloads)
 - Other repos: none
-- HF license tags in family: openrail
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ceia-research/lumi`
+## Family `sarvamai/sarvam-1`
 
-- Representative repo: https://huggingface.co/ceia-research/lumi-4b (3,601 downloads)
+- Representative repo: https://huggingface.co/sarvamai/sarvam-1 (4,776 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/sarvamai/sarvam-1/blob/main/LICENSE.md
 
-## Family `swap-uniba/llamantino-3-anita`
+```text
+# Sarvam AI Research License
 
-- Representative repo: https://huggingface.co/swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA (3,598 downloads)
+If You want to use a Sarvam Model, a Derivative or an Output for any purpose that is not expressly authorized under this Agreement, You must request a license from Sarvam AI, which Sarvam AI may grant to You in Sarvam AI's sole discretion. To discuss such a license, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
+
+## 1. Scope and acceptance
+
+**1.1. Scope of the Agreement.** This Agreement applies to any use, modification, or Distribution of any Sarvam Model by You, regardless of the source You obtained a copy of such Sarvam Model. 
+
+**1.2. Acceptance.** By accessing, using, modifying, Distributing a Sarvam Model, or by creating, using or distributing a Derivative of the Sarvam Model, You agree to be bound by this Agreement. 
+
+**1.3. Acceptance on behalf of a third-party.** If You accept this Agreement on behalf of Your employer or another person or entity, You warrant and represent that You have the authority to act and accept this Agreement on their behalf. In such a case, the word "You" in this Agreement will refer to Your employer or such other person or entity.
+
+## 2. License 
+
+**2.1. Grant of rights**.  Subject to Section 3 below, Sarvam AI hereby grants You a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable, limited license to use, copy, modify, and Distribute under the conditions provided in Section 2.2 below, the Sarvam Model and any Derivatives made by or for Sarvam AI and to create Derivatives of the Sarvam Model for non-commercial and research purposes only.
+
+**2.2. Distribution of Sarvam Model and Derivatives made by or for Sarvam AI.** Subject to Section 3 below, You may Distribute copies of the Sarvam Model and/or Derivatives made by or for Sarvam AI, under the following conditions: 
+You must make available a copy of this Agreement to third-party recipients of the Sarvam Models and/or Derivatives made by or for Sarvam AI you Distribute, it being specified that any rights to use the Sarvam Models and/or Derivatives made by or for Sarvam AI shall be directly granted by Sarvam AI to said third-party recipients pursuant to the Sarvam AI Research License agreement executed between these parties;  
+You must retain in all copies of the Sarvam Models the following attribution notice within a "Notice" text file distributed as part of such copies: "Licensed by Sarvam AI under the Sarvam AI Research License".  
+
+**2.3. Distribution of Derivatives made by or for You.** Subject to Section 3 below, You may Distribute any Derivatives made by or for You under additional or different terms and conditions, provided that:
+In any event, the use and modification of Sarvam Model and/or Derivatives made by or for Sarvam AI shall remain governed by the terms and conditions of this Agreement;
+You include in any such Derivatives made by or for You prominent notices stating that You modified the concerned Sarvam Model; and
+Any terms and conditions You impose on any third-party recipients relating to Derivatives made by or for You shall neither limit such third-party recipients' use of the Sarvam Model or any Derivatives made by or for Sarvam AI in accordance with the Sarvam AI Research License nor conflict with any of its terms and conditions.
+
+**2.4. Commercial Use.**Any use of the Sarvam Model, Derivatives, or Outputs for commercial purposes requires explicit written permission from Sarvam AI. To request such permission, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
+
+## 3. Limitations
+
+**3.1. Misrepresentation.** You must not misrepresent or imply, through any means, that the Derivatives made by or for You and/or any modified version of the Sarvam Model You Distribute under your name and responsibility is an official product of Sarvam AI or has been endorsed, approved or validated by Sarvam AI, unless You are authorized by Us to do so in writing. 
+
+**3.2. Usage Limitation.** You shall only use the Sarvam Models, Derivatives (whether or not created by Sarvam AI) and Outputs for non-commercial and Research Purposes, unless you have obtained explicit written permission from Sarvam AI for commercial use.
+
+## 4. Intellectual Property
+
+**4.1. Trademarks.** No trademark licenses are granted under this Agreement, and in connection with the Sarvam Models, You may not use any name or mark owned by or associated with Sarvam AI or any of its affiliates, except (i) as required for reasonable and customary use in describing and Distributing the Sarvam Models and Derivatives made by or for Sarvam AI and (ii) for attribution purposes as required by this Agreement.
+
+**4.2. Outputs.** We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs You generate and their subsequent uses in accordance with this Agreement. Any Outputs shall be subject to the restrictions set out in Section 3 of this Agreement.
+
+**4.3. Derivatives.** By entering into this Agreement, You accept that any Derivatives that You may create or that may be created for You shall be subject to the restrictions set out in Section 3 of this Agreement. 
+
+## 5. Liability
+
+**5.1. Limitation of liability.** In no event, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall Sarvam AI be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use the Sarvam Models and Derivatives (including but not limited to damages for loss of data, loss of goodwill, loss of expected profit or savings, work stoppage, computer failure or malfunction, or any damage caused by malware or security breaches), even if  Sarvam AI has been advised of the possibility of such damages. 
+
+**5.2. Indemnification.** You agree to indemnify and hold harmless Sarvam AI from and against any claims, damages, or losses arising out of or related to Your use or Distribution of the Sarvam Models and Derivatives.
+
+## 6. Warranty
+
+**6.1. Disclaimer.** Unless required by applicable law or prior agreed to by Sarvam AI in writing, Sarvam AI provides the Sarvam Models and Derivatives on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. Sarvam AI does not represent nor warrant that the Sarvam Models and Derivatives will be error-free, meet Your or any third party's requirements, be secure or will allow You or any third party to achieve any kind of result or generate any kind of content. You are solely responsible for determining the appropriateness of using or Distributing the Sarvam Models and Derivatives and assume any risks associated with Your exercise of rights under this Agreement.
+
+## 7. Termination
+
+**7.1. Term.** This Agreement is effective as of the date of your acceptance of this Agreement or access to the concerned Sarvam Models or Derivatives and will continue until terminated in accordance with the following terms. 
+
+**7.2. Termination.** Sarvam AI may terminate this Agreement at any time if You are in breach of this Agreement. Upon termination of this Agreement, You must cease to use all Sarvam Models and Derivatives and shall permanently delete any copy thereof. The following provisions, in their relevant parts, will survive any termination or expiration of this Agreement, each for the duration necessary to achieve its own intended purpose (e.g. the liability provision will survive until the end of the applicable limitation period):Sections 5 (Liability), 6(Warranty), 7 (Termination) and 8 (General Provisions). 
+
+**7.3. Litigation.** If You initiate any legal action or proceedings against Us or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the Model or a Derivative, or any part thereof, infringe upon intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement will immediately terminate as of the date such legal action or claim is filed or initiated.
+
+## 8. General provisions
+
+**8.1. Governing laws.** This Agreement will be governed by the laws of India, without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. 
+
+**8.2. Competent jurisdiction.** The courts of Karnataka, Bangalore, India shall have exclusive jurisdiction of any dispute arising out of this Agreement.
+
+**8.3. Severability.** If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+## 9. Definitions 
+
+"Agreement": means this Sarvam AI Research License agreement governing the access, use, and Distribution of the Sarvam Models, Derivatives and Outputs. 
+
+"Derivative": means any (i) modified version of the Sarvam Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the Sarvam Model, or (iii) any other derivative work thereof. 
+
+"Distribution", "Distributing", "Distribute" or "Distributed": means supplying, providing or making available, by any means, a copy of the Sarvam Models and/or the Derivatives as the case may be, subject to Section 3 of this Agreement. 
+
+"Sarvam AI", "We" or "Us": means Sarvam AI, a Private Limited registered under the Indian Companies Act, 1956 having it's registered office at Sarvam AI, 2nd Floor, 732 Urban Vault, CMH Road, Bangalore 560036. 
+
+"Sarvam Model": means the foundational large language model(s), and its elements which include algorithms, software, instructed checkpoints, parameters, source code (inference code, evaluation code and, if applicable, fine-tuning code) and any other elements associated thereto made available by Sarvam AI under this Agreement, including, if any, the technical documentation, manuals and instructions for the use and operation thereof. 
+
+"Research Purposes": means any use of a Sarvam Model, Derivative, or Output that is solely for (a) personal, scientific or academic research, and (b) for non-profit and non-commercial purposes. For illustration purposes, Research Purposes does not include (1) any usage of the Sarvam Model, Derivative or Output by individuals or contractors employed in or engaged by companies in the context of (a) their daily tasks, or (b) any activity (including but not limited to any testing or proof-of-concept) that is intended to generate revenue, nor (2) any Distribution by a commercial entity of the Sarvam Model, Derivative or Output whether in return for payment or free of charge, in any medium or form, including but not limited to through a hosted or managed service (e.g. SaaS, cloud instances, etc.), or behind a software layer. Any such commercial use requires explicit written permission from Sarvam AI.
+
+"Outputs": means any content generated by the operation of the Sarvam Models or the Derivatives from  a prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of a Sarvam Models, such as any fine-tuned versions of the Sarvam Models, the weights, or parameters. 
+
+"You": means the individual or entity entering into this Agreement with Sarvam AI.
+```
+
+### Model card: License section (verbatim)
+
+```text
+Sarvam non-commercial license: See the [LICENSE](LICENSE.md) file
+```
+
+## Family `warmbloodaban/anything-to-real-characters`
+
+- Representative repo: https://huggingface.co/WarmBloodAban/Anything_to_Real_Characters (4,748 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: artistic-2.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA/blob/main/LICENSE.txt
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-META LLAMA 3 COMMUNITY LICENSE AGREEMENT
-Meta Llama 3 Version Release Date: April 18, 2024
+## Family `nvidia/nemotron-labs-image`
 
-“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
-Llama Materials set forth herein.
-
-“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
-distributed by Meta at https://llama.meta.com/get-started/.
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
-this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
-regulations to provide legal consent and that has legal authority to bind your employer or such other
-person or entity if you are entering in this Agreement on their behalf.
-
-“Meta Llama 3” means the foundational large language models and software and algorithms, including
-machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
-fine-tuning enabling code and other elements of the foregoing distributed by Meta at
-https://llama.meta.com/llama-downloads.
-
-“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
-portion thereof) made available under this Agreement.
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
-principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
-outside of the EEA or Switzerland).
-
-By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
-you agree to be bound by this Agreement.
-
-1. License Rights and Redistribution.
-
-  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
-limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
-Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
-Llama Materials.
-
-  b. Redistribution and Use.
-
-      i. If you distribute or make available the Llama Materials (or any derivative works
-thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
-a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
-Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
-use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
-distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
-name.
-
-      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
-of an integrated end user product, then Section 2 of this Agreement will not apply to you.
-
-      iii. You must retain in all copies of the Llama Materials that you distribute the following
-attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
-licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
-Reserved.”
-
-      iv. Your use of the Llama Materials must comply with applicable laws and regulations
-(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
-Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
-reference into this Agreement.
-
-      v. You will not use the Llama Materials or any output or results of the Llama Materials to
-improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
-
-2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
-of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
-million monthly active users in the preceding calendar month, you must request a license from Meta,
-which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
-rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
-
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
-OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
-ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
-INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
-MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
-DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
-ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
-RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
-OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
-INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
-OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-
-5. Intellectual Property.
-
-  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
-Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
-or any of its affiliates, except as required for reasonable and customary use in describing and
-redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
-use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
-comply with Meta’s brand guidelines (currently accessible at
-https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
-of the Mark will inure to the benefit of Meta.
-
-  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
-respect to any derivative works and modifications of the Llama Materials that are made by you, as
-between you and Meta, you are and will be the owner of such derivative works and modifications.
-
-  c. If you institute litigation or other proceedings against Meta or any entity (including a
-cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
-results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
-rights owned or licensable by you, then any licenses granted to you under this Agreement shall
-terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
-harmless Meta from and against any claim by any third party arising out of or related to your use or
-distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
-Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
-accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
-breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
-and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
-Agreement.
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
-the State of California without regard to choice of law principles, and the UN Convention on Contracts
-for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
-exclusive jurisdiction of any dispute arising out of this Agreement.
-```
-
-### `USE_POLICY.md` (verbatim)
-Source: https://huggingface.co/swap-uniba/LLaMAntino-3-ANITA-8B-Inst-DPO-ITA/blob/main/USE_POLICY.md
-
-```text
-# Meta Llama 3 Acceptable Use Policy
-
-Meta is committed to promoting safe and fair use of its tools and features, including Meta Llama 3. If you
-access or use Meta Llama 3, you agree to this Acceptable Use Policy (“Policy”). The most recent copy of
-this policy can be found at [https://llama.meta.com/llama3/use-policy](https://llama.meta.com/llama3/use-policy)
-
-## Prohibited Uses
-
-We want everyone to use Meta Llama 3 safely and responsibly. You agree you will not use, or allow
-others to use, Meta Llama 3 to:
-
-1. Violate the law or others’ rights, including to:
-    1. Engage in, promote, generate, contribute to, encourage, plan, incite, or further illegal or unlawful activity or content, such as:
-        1. Violence or terrorism
-        2. Exploitation or harm to children, including the solicitation, creation, acquisition, or dissemination of child exploitative content or failure to report Child Sexual Abuse Material
-        3. Human trafficking, exploitation, and sexual violence
-        4. The illegal distribution of information or materials to minors, including obscene materials, or failure to employ legally required age-gating in connection with such information or materials.
-        5. Sexual solicitation
-        6. Any other criminal activity
-    2. Engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals
-    3. Engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, other economic benefits, or other essential goods and services
-    4. Engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or related professional practices
-    5. Collect, process, disclose, generate, or infer health, demographic, or other sensitive personal or private information about individuals without rights and consents required by applicable laws
-    6. Engage in or facilitate any action or generate any content that infringes, misappropriates, or otherwise violates any third-party rights, including the outputs or results of any products or services using the Llama Materials
-    7. Create, generate, or facilitate the creation of malicious code, malware, computer viruses or do anything else that could disable, overburden, interfere with or impair the proper working, integrity, operation or appearance of a website or computer system
-
-2. Engage in, promote, incite, facilitate, or assist in the planning or development of activities that present a risk of death or bodily harm to individuals, including use of Meta Llama 3 related to the following:
-    1. Military, warfare, nuclear industries or applications, espionage, use for materials or activities that are subject to the International Traffic Arms Regulations (ITAR) maintained by the United States Department of State
-    2. Guns and illegal weapons (including weapon development)
-    3. Illegal drugs and regulated/controlled substances
-    4. Operation of critical infrastructure, transportation technologies, or heavy machinery
-    5. Self-harm or harm to others, including suicide, cutting, and eating disorders
-    6. Any content intended to incite or promote violence, abuse, or any infliction of bodily harm to an individual
-
-3. Intentionally deceive or mislead others, including use of Meta Llama 3 related to the following:
-    1. Generating, promoting, or furthering fraud or the creation or promotion of disinformation
-    2. Generating, promoting, or furthering defamatory content, including the creation of defamatory statements, images, or other content
-    3. Generating, promoting, or further distributing spam
-    4. Impersonating another individual without consent, authorization, or legal right
-    5. Representing that the use of Meta Llama 3 or outputs are human-generated
-    6. Generating or facilitating false online engagement, including fake reviews and other means of fake online engagement
-
-4. Fail to appropriately disclose to end users any known dangers of your AI system
-
-Please report any violation of this Policy, software “bug,” or other problems that could lead to a violation
-of this Policy through one of the following means:
-
-● Reporting issues with the model: [https://github.com/meta-llama/llama3](https://github.com/meta-llama/llama3)
-● Reporting risky content generated by the model:
-developers.facebook.com/llama_output_feedback
-● Reporting bugs and security concerns: facebook.com/whitehat/info
-● Reporting violations of the Acceptable Use Policy or unlicensed uses of Meta Llama 3:
-LlamaUseReport@meta.com
-```
-
-## Family `yichengup/minimax-h3-tyc-zs05-ltxqnorm-int8-convrot`
-
-- Representative repo: https://huggingface.co/yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot (3,586 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B (4,740 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3
+- Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot/blob/main/LICENSE
+Source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/LICENSE
 
 ```text
-MiniMax H3 COMMUNITY LICENSE AGREEMENT
-MiniMax H3 release date/License date: August 2, 2026.
-The scope of this License Agreement (this “Agreement”) is expressly limited to the “Applicable Territory” as defined below.
-By clicking to accept, or by using, reproducing, modifying, distributing, running, or displaying any portion or element of the MiniMax H3 Works (including through any Hosted Services) in any manner, you acknowledge and accept the terms of this Agreement, and this Agreement shall take immediate effect upon the occurrence of such act.
-I.  Definitions
-1. “Acceptable Use Policy” means the policy published by MiniMax in Exhibit A.
-2. “Agreement” means the terms and conditions set forth herein that govern the use, reproduction, distribution, modification, running, and display of the MiniMax H3 Works or any portion or element thereof.
-3. “Applicable Territory” means worldwide, excluding the Excluded Territories.
-4. “Documentation” means the specifications, manuals, and documentation concerning MiniMax H3 that are publicly released by MiniMax.
-5. “Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the United States of America.  
-6. “MiniMax H3” means the video generation model, together with its software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-supporting code, and other elements thereof made publicly available by Us, as released at https://huggingface.co/MiniMaxAI/MiniMax-H3.
-7. “MiniMax H3 Works” means (i) the Materials, (ii) the Model Derivatives, and (iii) all derivatives thereof.
-8. “Hosted Services” means hosted services provided via application programming interfaces (APIs), web access, or any other electronic or remote means.
-9. “Licensee,” “you,” or “your” means the natural or legal person exercising rights and/or using the MiniMax H3 Works for any purpose in any field of use under this Agreement.
-10. “Materials” means, collectively, MiniMax H3 and the Documentation (and any portion thereof), in each case as made available by MiniMax under this Agreement and proprietary to MiniMax.
-11. “Model Derivatives” means all of the following: (i) any modification of MiniMax H3 or any Model Derivative thereof; (ii) any work based on MiniMax H3 or any Model Derivative thereof; or (iii) any other machine learning model created by transferring the patterns of the weights, parameters, operational patterns, or Outputs of MiniMax H3 or any Model Derivative thereof to another model, such that the latter model exhibits behavior similar to MiniMax H3 or its Model Derivatives, including by distillation methods, methods using intermediate data representations, or methods based on training using synthetic-data Outputs generated by MiniMax H3 or its Model Derivatives. For the avoidance of doubt, Outputs are not deemed Model Derivatives.
-12. “Output” means any result of operating or otherwise using MiniMax H3 or any Model Derivatives (including through Hosted Services).
-13. “Third Party” means any natural or legal person that is not under common control with us or with you.
-14. “Including” means “including but not limited to.”
-15. “We,” “Us”  or  “MiniMax” means Nanonoble Pte. Ltd..
-II.  Grant of Rights
-Solely within the Applicable Territory, we grant you a non-exclusive, non-transferable, royalty-free, limited license to use, reproduce, distribute, create derivative works (including Model Derivatives), and modify the Materials in accordance with the terms of this Agreement and the Acceptable Use Policy, based on the intellectual property and other rights owned by MiniMax that are embodied in or used by the Materials. You shall not violate (or encourage or permit any person to violate) any term of this Agreement or the Acceptable Use Policy.
-We will continuously evaluate the applicable laws, regulations and compliance requirements for the Excluded Territories. In the meantime, should any person in such Excluded Territories be interested in deploying our models, you are welcome to contact us about obtaining a license, which will be granted based on robust controls and guardrails for purposes of complying with the laws, regulations and compliance requirements of the Excluded Territories.
-III.  Distribution and Redistribution
-Subject to and conditioned on your continuing compliance with this Agreement, including its territorial restrictions and the Acceptable Use Policy, and solely within the Applicable Territory, you may distribute or make available the MiniMax H3 Works to Third Parties within the Applicable Territory; provided, that all of the following conditions are met:
-1. You must provide a copy of this Agreement to all such Third Parties who receive the MiniMax H3 Works or use your products or services related thereto;
-2. You must cause any modified files to carry prominent notices stating that you have modified such files;
-3. You are encouraged to:
-  a. display a notice on any product or service developed using MiniMax H3 indicating that the product or service is “Powered by MiniMax H3”; 
-  b. add an AI-generation identifier to files produced using generative AI models including MiniMax H3; and
-  c. publish at least one technical blog post or a public statement describing your experience using MiniMax H3 Works;
-4. All distributions to Third Parties (other than through Hosted Services) must be accompanied by a “NOTICE” text file containing the following notice:
-  “MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.”
-You may add your own copyright notices on your modifications; except as provided in this Section and in Section V, however, you may not impose additional or different terms and conditions on the use, reproduction, or distribution of your modifications or of any aggregate Model Derivatives, and your use, reproduction, modification, distribution, running, and display of the work must otherwise comply with the terms and conditions of this Agreement (including the provisions concerning the Applicable Territory). If you receive the MiniMax H3 Works from a Licensee as part of an integrated end-user product, the provisions of Section III of this Agreement do not apply to you, but Section V and Exhibit A remain applicable.
-IV.  Additional Commercial Terms
-1. You shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io with the subject line “MiniMax H3 licensing - authorization request”, if your commercial products and services generate more than 20 million US dollars (or equivalent in other currencies) in yearly revenue.
-2. You shall prominently display “MiniMax H3”on the user interface of commercial product or service that uses MiniMax H3 or MiniMax H3 Works.
-V. Use Restrictions
-1. Your use of the MiniMax H3 Works must comply with applicable laws and regulations (including trade-compliance laws and regulations) and must comply with the Acceptable Use Policy for the MiniMax H3 Works, which is incorporated into this Agreement by reference. 
-2. Before providing access to the MiniMax H3 Works or any product, service, or Hosted Service incorporating them, you must bind each recipient or user to enforceable terms at least as protective as the use restrictions in this Section V and Exhibit A, and you must notify each recipient or user that those restrictions apply.
-3. You may not use the MiniMax H3 Works or any of their Outputs or results to improve any other artificial intelligence model (other than MiniMax H3 or its Model Derivatives).
-4. You may not use, reproduce, modify, distribute, or display the MiniMax H3 Works or any of their Outputs or results outside the Applicable Territory. Any such use outside the Applicable Territory is not authorized by this Agreement.
-5. If you provide or make available to any Third Party a product, service, or Hosted Service that permits the generation of Outputs using MiniMax H3 or any Model Derivative, you must, before making that product or service available and throughout its operation, implement, maintain, test, and periodically review reasonable and proportionate technical and organizational safeguards designed to prevent and mitigate access, uses, and Outputs that violate this Section V or Exhibit A, including uses or Outputs that infringe, misappropriate, or otherwise violate any Third Party’s intellectual-property or other rights. You must not knowingly disable, materially weaken, or permit the circumvention of those safeguards. You must maintain a reasonably accessible mechanism for reporting suspected violations. Upon receiving a good-faith report or otherwise obtaining actual knowledge of a violation, you must promptly investigate and take reasonable steps within your control to stop or mitigate the violation, including removing or disabling access to offending content or services and suspending or terminating repeat violators where appropriate. You are responsible for implementing and enforcing these requirements with respect to your products, services, systems, users, and downstream recipients.
-VI.  Intellectual Property
-1. Subject to MiniMax’s rights in the MiniMax H3 Works (and the intellectual property therein), and to your compliance with the terms and conditions of this Agreement, as between you and MiniMax, you will own the derivative works and modifications of the Materials that you have created or had created, as well as any Model Derivatives.
-2. Except for the limited license expressly granted in this paragraph, no trademark license is granted under this Agreement; with respect to MiniMax H3 Works, the Licensee may not use any name or mark owned by or associated with MiniMax or any of its affiliates, except as reasonably and customarily necessary to describe and distribute the MiniMax H3 Works. MiniMax hereby grants you a license to use the “MiniMax H3” mark (the “Mark”) within the Applicable Territory solely for the purpose of complying with Section III.3; provided, that you comply with all applicable trademark-protection laws. All goodwill arising from your use of the Mark shall inure to the benefit of MiniMax.
-3. If you bring or assert any suit or other legal proceeding (including a cross-claim or counterclaim in any action) against us or any other natural or legal person alleging that the Materials, any Output, or any portion of the foregoing infringes any intellectual property right or other right owned by you or for which you can obtain a license, all licenses granted to you under this Agreement will terminate as of the date such suit or proceeding is filed. You shall defend, indemnify, and hold us harmless against any Third-Party claim arising out of or related to the use or distribution of the MiniMax H3 Works by you or by any Third Party.
-4. MiniMax claims no rights over the Outputs you generate. You and your users are entirely responsible for the Outputs and any subsequent use thereof.
-VII.  Disclaimers and Limitations of Liability
-1. We have no obligation to support, update, provide training for, or develop any further version of the MiniMax H3 Works, or to grant any license with respect thereto.
-2. UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE MINIMAX H3 WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE MINIMAX H3 WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE MINIMAX H3 WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
-3. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MINIMAX OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE MINIMAX H3 WORKS OR OUTPUTS, EVEN IF MINIMAX OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-VIII.  Term and Termination
-1. This Agreement is effective from the moment you accept this Agreement or begin accessing the Materials, and, subject to your compliance with its terms and conditions, will remain in effect until terminated as provided herein.
-2. If you breach any term or condition of this Agreement, we have the right to terminate this Agreement. Upon termination, you must immediately cease accessing, using, and distributing the MiniMax H3 Works; delete or destroy all copies within your possession or control; and notify each downstream recipient that your authorization has ended. The obligations in the preceding sentence and Sections VI.1, VI.3, VII, and IX survive termination.
-IX.  Governing Law and Jurisdiction
-1. This Agreement, and any dispute arising out of or related to this Agreement, shall be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to its conflict-of-laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
-2. Any dispute arising out of or related to this Agreement shall be subject to the exclusive jurisdiction of the courts of the Hong Kong Special Administrative Region of the People’s Republic of China with competent jurisdiction. Both MiniMax and the Licensee hereby consent to the exclusive jurisdiction of such courts for any such dispute.
-Additional Note: Please note that the encoder of MiniMax H3 uses Qwen3-VL-32B, which is licensed under Apache 2.0 License: https://github.com/QwenLM/Qwen3-VL/blob/main/LICENSE.
+                              NVIDIA License
 
-Exhibit A — Acceptable Use Policy
-MiniMax reserves the right to update this Acceptable Use Policy from time to time. 
-Last revised: August 2, 2026.
-MiniMax is committed to promoting the safe and fair use of its tools and features, including MiniMax H3. You agree not to use MiniMax H3, any Model Derivatives, or any Output in any of the following ways:
-1. Use outside the Applicable Territory;
-2. Use in any manner that violates any applicable national, federal, state, local, or international law, regulation, or other legal requirement, or that infringes, misappropriates, or otherwise violates any Third Party’s intellectual-property or other proprietary rights, including through unauthorized reproduction, distribution, public display, public performance, or creation of derivative works;
-3. Use in any manner that may harm yourself or others;
-4. Use to repurpose or distribute the Outputs of MiniMax H3 or any Model Derivatives in order to harm yourself or others;
-5. Use to circumvent or bypass any safety guardrails or safeguards we have implemented;
-6. Use in any manner that exploits or harms, or intends to exploit or harm, minors;
-7. Use to generate or disseminate verifiably false information and/or content for the purpose of harming others or influencing elections;
-8. Use to manufacture or facilitate false online engagement, including fake reviews and other means of false online engagement;
-9. Use to intentionally defame, disparage, or otherwise harass others;
-10. Use to generate and/or disseminate malware (including ransomware) or any other content intended to damage electronic systems;
-11. Use to generate or disseminate personally identifiable information for the purpose of harming others;
-12. Use to generate or disseminate information (including images, code, posts, or articles) in or to any public environment (including via bot tweets or similar means) without clearly and prominently disclosing that such information and/or content is machine-generated;
-13. Use to impersonate another person without that person’s consent, authorization, or lawful right to do so;
-14. Use to make high-risk automated decisions in critical domains that affect individual safety, rights, or well-being (such as law enforcement, immigration, healthcare or medical services, critical-infrastructure management, product-safety components, essential services, credit, employment, housing, education, social scoring, or insurance);
-15. Use in any manner that violates or disregards the social, ethical, or moral standards of other countries or regions;
-16. Use to carry out, assist, threaten, incite, plan, advocate for, or encourage violent extremism or terrorism;
-17. Use for any purpose intended to discriminate against, or harm, individuals or groups based on protected characteristics or categories, online or offline social behavior, or known or predicted personality traits;
-18. Use to intentionally exploit the vulnerabilities of specific populations based on age, social, physical, or psychological characteristics, so as to materially distort the behavior of a member of that group in a manner that causes, or is likely to cause, physical or psychological harm to that person or to others;
-19. Use for military purposes;
-20. Use to engage in any unauthorized or unlicensed professional activity, including but not limited to financial, legal, medical or healthcare, or other professional practice.
+1. Definitions
+
+“Licensor” means any person or entity that distributes its Work.
+
+“Work” means (a) the original work of authorship made available under this license, 
+which may include software, documentation, or other files, and (b) any additions to or 
+derivative works  thereof  that are made available under this license.
+
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the 
+meaning as provided under U.S. copyright law; provided, however, that for the purposes 
+of this license, derivative works shall not include works that remain separable from, or 
+merely link (or bind by name) to the interfaces of, the Work.
+
+Works are “made available” under this license by including in or with the Work either 
+(a) a copyright notice referencing the applicability of this license to the Work, or 
+(b) a copy of this license.
+
+2. License Grant
+
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor 
+grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to 
+use, reproduce, prepare derivative works of, publicly display, publicly perform, 
+sublicense and distribute its Work and any resulting derivative works in any form.
+
+3. Limitations
+
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under 
+this license, (b) you include a complete copy of this license with your distribution, 
+and (c) you retain without modification any copyright, patent, trademark, or attribution 
+notices that are present in the Work.
+
+3.2 Derivative Works. You may specify that additional or different terms apply to the 
+use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) 
+only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your 
+derivative works, and (b) you identify the specific derivative works that are subject 
+to Your Terms. Notwithstanding Your Terms, this license (including the redistribution 
+requirements in Section 3.1) will continue to apply to the Work itself.
+
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or 
+intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation 
+and its affiliates may use the Work and any derivative works commercially. As used 
+herein, “non-commercially” means for research or evaluation purposes only.
+
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any 
+Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any 
+patents that you allege are infringed by any Work, then your rights under this license 
+from such Licensor (including the grant in Section 2.1) will terminate immediately.
+
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its 
+affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices 
+described in this license.
+
+3.6 Termination. If you violate any term of this license, then your rights under this 
+license (including the grant in Section 2.1) will terminate immediately.
+
+4. Disclaimer of Warranty.
+
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER 
+EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR 
+A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY 
+ACTIVITIES UNDER THIS LICENSE. 
+
+5. Limitation of Liability.
+
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER 
+IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO 
+YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL 
+DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK 
+(INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR 
+DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE 
+LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
 ```
 
 ### `NOTICE` (verbatim)
-Source: https://huggingface.co/yichengup/minimax_h3-tyc-zs05-ltxqnorm-int8-convrot/blob/main/NOTICE
+Source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/NOTICE
 
 ```text
-MiniMax H3 is licensed under the MiniMax H3 Community License Agreement,
-Copyright © 2026 MiniMax. All Rights Reserved.
+Nemotron-Labs-Image-30B-A3B
+Copyright and Source Attribution Notices
 
-This repository contains a DERIVED and MODIFIED version of MiniMax H3.
+NVIDIA-developed visual tokenizer
+--------------------------------
+Files:
+  Nemotron-Labs-Image-Tokenizer/configuration_l24sq_vit.py
+  Nemotron-Labs-Image-Tokenizer/modeling_l24sq_vit.py
 
-The weight files were modified relative to the official release
-(modifications applied offline, no further training of the base model).
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: LicenseRef-NvidiaProprietary
+Use of these files is governed by the NVIDIA License in the repository root
+(LICENSE).
 
-Derived by yicheng (https://huggingface.co/yichengup).
+Source files carrying Apache-2.0 notices
+---------------------------------------
+The following copyright and license notices are reproduced from the named
+source files. Their existing license and attribution headers are retained.
+The Apache License, Version 2.0 text is included in licenses/Apache-2.0.txt.
 
-Distributed under the MiniMax H3 Community License Agreement, not under any
-other licence. See LICENSE.
+configuration_nemotron_h.py
+  Copyright 2024 AI21 Labs Ltd. and the HuggingFace Inc. team. All rights reserved.
+  Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+  Licensed under the Apache License, Version 2.0.
+
+modeling_nemotron_h.py
+  Copyright 2024 HuggingFace Inc. team.
+  Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+  Licensed under the Apache License, Version 2.0.
+
+tokenization_unitron_lazy_vision.py
+  Copyright (c) 2026, NVIDIA CORPORATION. All rights reserved.
+  Licensed under the Apache License, Version 2.0.
 
 ```
 
-## Family `bytedance-seed/cola2`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/ByteDance-Seed/Cola2 (3,580 downloads)
+```text
+GOVERNING TERMS: This model is licensed for non-commercial research and evaluation under the [NVIDIA License](https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf?t=eyJscyI6ImdzZW8iLCJsc2QiOiJodHRwczovL3d3dy5nb29nbGUuY29tLyJ). A copy is included in [LICENSE](LICENSE).
+
+---
+```
+
+## Family `nvidia/music-flamingo-2601`
+
+- Representative repo: https://huggingface.co/nvidia/music-flamingo-2601-hf (4,737 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -370,53 +291,423 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-The repository code is licensed under the
-[Apache License 2.0](https://github.com/ByteDance-Seed/Cola2/blob/main/LICENSE).
-Model weights, tokenizer assets, benchmark datasets, and other third-party
-materials remain subject to their respective terms. See
-[`NOTICE`](https://github.com/ByteDance-Seed/Cola2/blob/main/NOTICE) for
-attribution details.
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
 
-## Family `allenai/llama-3.1-tulu-3.1`
+## Family `sdadas/polish-gpt2-xl`
 
-- Representative repo: https://huggingface.co/allenai/Llama-3.1-Tulu-3.1-8B (3,544 downloads)
+- Representative repo: https://huggingface.co/sdadas/polish-gpt2-xl (4,731 downloads)
 - Other repos: none
-- HF license tags in family: llama3.1
+- HF license tags in family: lgpl
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `audarai/audar-tts-v1-flash`
+
+- Representative repo: https://huggingface.co/audarai/Audar-TTS-V1-Flash (4,715 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.audarai.com/license/audarai-open-license-v1.0/
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/audarai/Audar-TTS-V1-Flash/blob/main/LICENSE
 
 ```text
-All Llama 3.1 Tülu3 models are released under Meta's [Llama 3.1 Community License Agreement](https://www.llama.com/llama3_1/license/).
-Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc.
-Tülu3 is intended for research and educational use.
-For more information, please see our [Responsible Use Guidelines](https://allenai.org/responsible-use).
+AudarAI Open License, Version 1.0
 
-The models have been fine-tuned using a dataset mix with outputs generated from third party models and are subject to additional terms: 
-[Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Qwen License Agreement](https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE) (models were improved using Qwen 2.5).
+Copyright (c) 2026 AUDARAI PTE. LTD. All rights reserved except as licensed below.
+
+This AudarAI Open License, Version 1.0, is a legal agreement between AUDARAI PTE. LTD., a
+company incorporated in Singapore with Unique Entity Number 202320529M and registered office at
+160 ROBINSON ROAD, #14-04, SINGAPORE BUSINESS FEDERATION CENTER, SINGAPORE 068914 ("AudarAI,"
+"Licensor," "we," or "us") and the individual or entity exercising rights under this License
+("You" or "Licensee").
+
+This License may be applied to a GitHub project, software repository, package, model repository,
+release archive, documentation set, source-code file, object-code artifact, model artifact, or
+other material by including this License or an express notice that the material is released under
+the AudarAI Open License, Version 1.0.
+
+By downloading, accessing, copying, cloning, forking, compiling, running, using, modifying,
+distributing, hosting, or otherwise exercising rights in the Licensed Materials, You agree to this
+License. If You do not agree, You must not access or use the Licensed Materials.
+
+Contents
+1. Definitions
+2. License Grant
+3. Patent License
+4. Ownership, Outputs, and Data
+5. Redistribution Conditions
+6. Contributions
+7. GitHub and Repository Notices
+8. Trademarks and Branding
+9. Compliance With Law
+10. Third-Party Components
+11. No Support or Maintenance
+12. No Warranty
+13. Limitation of Liability
+14. Indemnity by Licensee
+15. Termination
+16. Versioning
+17. Governing Law and Venue
+18. Miscellaneous
+Schedule A - Repository Notice Template
+
+1. Definitions
+
+1.1 Licensed Materials. means the Software Materials, Model Materials, Documentation, examples,
+configuration files, test files, evaluation files, release files, package metadata, repository
+files, and other materials that AudarAI expressly releases under this License. Licensed Materials
+do not include third-party components except to the extent AudarAI has rights to license them
+under this License.
+
+1.2 Software Materials. means source code, object code, executable code, libraries, application
+programming interfaces, software development kits, command-line tools, scripts, notebooks,
+examples, templates, tests, build files, package manifests, Dockerfiles, container files,
+deployment files, continuous-integration files, configuration files, and other software or code
+artifacts released by AudarAI under this License.
+
+1.3 Model Materials. means model weights, parameters, checkpoints, tensors, tokenizers,
+vocabulary files, model configuration files, model cards, inference configuration files, adapter
+files, evaluation files, and other machine-learning model artifacts released by AudarAI under
+this License.
+
+1.4 Documentation. means README files, manuals, comments, specifications, model cards, data
+cards, governance notes, examples, technical notes, release notes, and other explanatory
+materials included with or referenced by the Licensed Materials.
+
+1.5 Modified Materials. means any modification, adaptation, derivative work, improvement,
+translation, port, fork, patch, compiled version, linked version, customized version, fine-tune,
+quantization, pruning, merge, adapter, low-rank adaptation, delta, distillation, conversion,
+optimization, or other modified version of the Licensed Materials created by or for You.
+
+1.6 Integrated Product. means any software, service, application, platform, device, workflow,
+dataset, package, repository, product, or service that incorporates, calls, embeds, links to,
+hosts, deploys, or otherwise uses the Licensed Materials or Modified Materials.
+
+1.7 Output. means text, audio, image, video, code, embeddings, classifications, predictions,
+recommendations, analyses, or other content generated by use of the Licensed Materials, Modified
+Materials, or an Integrated Product.
+
+1.8 Repository. means a GitHub repository, GitLab repository, package registry, model hub,
+container registry, code archive, release page, or other public or private distribution location
+where Licensed Materials are made available.
+
+1.9 Redistribution. means making Licensed Materials or Modified Materials available to any third
+party, including by download, publication, public repository, private transfer, fork, mirror,
+package registry, model hub, marketplace, container image, bundled software, hosted copy, or
+other distribution method.
+
+1.10 Contribution. means any code, model artifact, patch, pull request, issue content,
+documentation, test, evaluation, dataset metadata, comment, suggestion, or other material
+intentionally submitted to AudarAI for inclusion in, improvement of, or evaluation of the
+Licensed Materials.
+
+1.11 Affiliate. means any entity that controls, is controlled by, or is under common control
+with a party, where "control" means ownership of more than fifty percent of voting power or the
+power to direct management.
+
+2. License Grant
+
+Subject to Your compliance with this License, AudarAI grants You a worldwide, royalty-free,
+non-exclusive, perpetual, irrevocable except as stated in Section 15, sublicensable as permitted
+in this License, and transferable only as part of a lawful Redistribution, license to exercise
+the rights below in the Licensed Materials.
+
+2.1 Software Rights. Use, reproduce, copy, clone, fork, compile, build, link, execute, display,
+perform, host, deploy, test, benchmark, modify, prepare derivative works of, and distribute
+Software Materials in source-code, object-code, executable, package, container, or other form.
+
+2.2 Model Rights. Use, reproduce, load, run, host, deploy, evaluate, benchmark, modify,
+fine-tune, quantize, prune, merge, adapt, distill, optimize, and distribute Model Materials and
+Modified Materials.
+
+2.3 Commercial Rights. Use the Licensed Materials, Modified Materials, Outputs, and Integrated
+Products for commercial or non-commercial purposes, including paid products, hosted services,
+internal business use, consulting, enterprise deployment, embedded products, revenue-generating
+applications, and resale of Integrated Products.
+
+2.4 Distribution Rights. Redistribute Licensed Materials and Modified Materials, alone or as part
+of an Integrated Product, subject to Section 5.
+
+2.5 Development Rights. Use the Licensed Materials, Modified Materials, Outputs, and related
+technical information to train, fine-tune, distill, evaluate, benchmark, improve, or develop
+other models, software, products, systems, or services.
+
+2.6 No Commercial Cap. No revenue cap, user cap, field-of-use restriction, royalty, or reporting
+obligation applies under this License.
+
+2.7 Reservation of Rights. All rights not expressly granted in this License are reserved by
+AudarAI and its licensors.
+
+3. Patent License
+
+Subject to Your compliance with this License, AudarAI grants You a worldwide, royalty-free,
+non-exclusive patent license under patent claims owned or controlled by AudarAI that are
+necessarily infringed by Your authorized use, reproduction, modification, distribution, or
+operation of the unmodified Licensed Materials as released by AudarAI.
+
+This patent license does not include claims infringed only by:
+(a) Your modifications;
+(b) combinations of the Licensed Materials with other technology;
+(c) hardware, infrastructure, deployment environments, prompts, datasets, applications,
+    dependencies, or services not provided by AudarAI; or
+(d) any implementation not necessarily required to use the Licensed Materials as released.
+
+If You initiate a patent infringement claim alleging that the Licensed Materials or any use
+authorized by this License infringes a patent, then any patent license granted to You under this
+License terminates as of the date such claim is filed.
+
+4. Ownership, Outputs, and Data
+
+4.1 AudarAI Ownership. AudarAI and its licensors retain all right, title, and interest in and to
+the Licensed Materials, including all copyrights, patent rights, trade secret rights, database
+rights, know-how, model rights, software rights, and other intellectual property rights not
+expressly granted in this License.
+
+4.2 Your Materials. Subject to AudarAI's ownership of the underlying Licensed Materials, You
+retain ownership of Your pre-existing materials and any independent intellectual property rights
+You create in Your prompts, datasets, code, applications, workflows, business logic,
+modifications, and Integrated Products.
+
+4.3 Modified Materials. Modified Materials remain subject to this License to the extent they
+include, are based on, or are derived from the Licensed Materials. You may not use Modified
+Materials to avoid the obligations, restrictions, or upgrade requirements of this License.
+
+4.4 Outputs. As between You and AudarAI, AudarAI does not claim ownership of Outputs generated by
+Your permitted use of the Licensed Materials or Modified Materials. You are responsible for
+determining whether Outputs are protectable, usable, accurate, non-infringing, and compliant with
+applicable law. Similar or identical Outputs may be generated for other users, and no exclusive
+rights in Outputs are granted by AudarAI.
+
+4.5 No Training Data Rights. This License does not grant rights in any training data, evaluation
+data, third-party datasets, third-party content, or data sources used to develop any model unless
+such materials are expressly included in the Licensed Materials and released under this License.
+
+5. Redistribution Conditions
+
+You may Redistribute Licensed Materials or Modified Materials only if You comply with all of the
+following conditions.
+
+5.1 License Copy. You must provide a copy of this License with any Redistribution of Licensed
+Materials or Modified Materials, including in any repository, package, container image, model
+archive, or distributed source-code or object-code bundle.
+
+5.2 Notices. You must retain copyright, attribution, license, disclaimer, patent, trademark,
+safety, provenance, and notice files included with the Licensed Materials, including LICENSE,
+NOTICE, README, model card, data card, and third-party notices where present.
+
+5.3 Modification Notice. If You Redistribute Modified Materials, You must include a reasonable
+notice stating that You modified the Licensed Materials. The notice must not imply that AudarAI
+created, approved, certified, endorsed, or maintains Your Modified Materials unless AudarAI has
+expressly agreed in writing.
+
+5.4 No Misrepresentation. You must not represent Modified Materials, forks, packages, containers,
+model artifacts, or Integrated Products as official AudarAI releases, products, services,
+certifications, or endorsements unless authorized in writing.
+
+5.5 Additional Terms. You may apply additional terms to Your Modified Materials or Integrated
+Products, including commercial terms, provided those terms do not restrict any recipient's rights
+to the original unmodified Licensed Materials under this License.
+
+5.6 Recipient Rights. Recipients of the unmodified Licensed Materials receive rights under this
+License directly from AudarAI. Your additional terms may govern only Your independent
+contributions, Modified Materials, Integrated Products, services, and commercial relationship
+with the recipient.
+
+5.7 Object Code and Containers. If You distribute Software Materials in object-code, executable,
+minified, packaged, or containerized form, You must include this License and any required notices
+in a location reasonably accessible to recipients, such as a LICENSE file, NOTICE file,
+documentation page, about box, or package metadata.
+
+6. Contributions
+
+Unless You and AudarAI have signed a separate contributor license agreement, by intentionally
+submitting a Contribution to AudarAI, You represent that You have the right to submit it and You
+grant AudarAI and recipients of the Licensed Materials a worldwide, perpetual, irrevocable,
+non-exclusive, sublicensable, transferable, royalty-free license to use, reproduce, modify,
+display, perform, distribute, make, sell, import, and otherwise exploit the Contribution as part
+of AudarAI products, services, repositories, model materials, documentation, and related
+offerings.
+
+Your Contribution may be used by AudarAI under this License, under future versions of this
+License, or under other AudarAI licensing programs, including commercial and enterprise programs.
+You are not entitled to compensation, attribution beyond ordinary repository history or notices,
+or approval rights unless AudarAI separately agrees in writing.
+
+To the extent Your Contribution would necessarily infringe patent claims You own or control, You
+grant AudarAI and recipients a worldwide, royalty-free, non-exclusive patent license to exercise
+the rights granted in this Section for that Contribution.
+
+7. GitHub and Repository Notices
+
+A repository, package, file header, release note, model card, or NOTICE file may specify that
+this License applies to all Licensed Materials in that location or only to identified components.
+If a component-specific license notice conflicts with a general repository notice, the
+component-specific notice controls for that component.
+
+Forking, mirroring, packaging, or publishing a repository is permitted under this License,
+provided You keep required notices, identify modifications, and do not imply official AudarAI
+status.
+
+8. Trademarks and Branding
+
+This License does not grant any rights to use the names, marks, logos, trade dress, product
+names, domain names, or branding of AudarAI or its Affiliates.
+
+You may use the name "AudarAI" or the applicable repository, package, or model name solely to
+make accurate, non-misleading factual statements such as "based on AudarAI materials," "compatible
+with AudarAI software," or "evaluated against an AudarAI model," provided You do not imply
+sponsorship, endorsement, certification, partnership, official status, or maintenance by AudarAI
+unless AudarAI has expressly agreed in writing.
+
+All goodwill arising from use of AudarAI marks belongs to AudarAI.
+
+9. Compliance With Law
+
+You are solely responsible for using the Licensed Materials, Modified Materials, Integrated
+Products, and Outputs in compliance with all applicable laws and regulations, including laws
+relating to privacy, data protection, intellectual property, consumer protection, export
+controls, sanctions, cybersecurity, biometrics, employment, healthcare, financial services,
+education, housing, insurance, criminal justice, anti-discrimination, and artificial intelligence.
+
+You must not use, export, re-export, transfer, or make available the Licensed Materials in
+violation of applicable sanctions, export-control, import-control, or trade-control laws.
+
+You are responsible for all prompts, inputs, datasets, personal data, confidential information,
+regulated data, and other information You process using the Licensed Materials or Modified
+Materials.
+
+10. Third-Party Components
+
+The Licensed Materials may reference, include, interoperate with, or depend on third-party
+software, open-source packages, models, datasets, fonts, libraries, APIs, or other components.
+Third-party components are licensed by their respective owners under their own terms. This License
+does not override, supersede, or grant rights inconsistent with those third-party terms.
+
+You are responsible for reviewing package manifests, notices, dependency files, container layers,
+model cards, data cards, and other documentation to identify third-party obligations that may
+apply to Your use, modification, or distribution.
+
+11. No Support or Maintenance
+
+AudarAI has no obligation under this License to provide support, maintenance, updates, security
+patches, hosting, training, documentation, indemnity, professional services, or continued
+availability of any Licensed Materials unless a separate written agreement states otherwise.
+
+12. No Warranty
+
+THE LICENSED MATERIALS ARE PROVIDED "AS IS," "WITH ALL FAULTS," AND "AS AVAILABLE." TO THE MAXIMUM
+EXTENT PERMITTED BY LAW, AUDARAI DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, STATUTORY, OR
+OTHERWISE, INCLUDING WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE,
+NON-INFRINGEMENT, ACCURACY, SECURITY, RELIABILITY, AVAILABILITY, PERFORMANCE, AND THAT OUTPUTS
+WILL BE SAFE, LAWFUL, ACCURATE, COMPLETE, OR ERROR-FREE.
+
+You acknowledge that software may contain bugs, vulnerabilities, dependency issues, or
+compatibility problems, and that machine-learning models may generate inaccurate, biased,
+offensive, unsafe, unlawful, or unexpected Outputs. You are solely responsible for testing,
+validating, monitoring, securing, and supervising Your use.
+
+13. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, AUDARAI WILL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, CONSEQUENTIAL, EXEMPLARY, PUNITIVE, OR ENHANCED DAMAGES, OR FOR LOST PROFITS, LOST
+REVENUE, LOST DATA, BUSINESS INTERRUPTION, GOODWILL LOSS, SECURITY INCIDENTS, PROCUREMENT OF
+SUBSTITUTE GOODS OR SERVICES, OR CLAIMS ARISING FROM OUTPUTS, EVEN IF AUDARAI HAS BEEN ADVISED OF
+THE POSSIBILITY OF SUCH DAMAGES.
+
+TO THE MAXIMUM EXTENT PERMITTED BY LAW, AUDARAI'S TOTAL LIABILITY ARISING OUT OF OR RELATING TO
+THIS LICENSE OR THE LICENSED MATERIALS WILL NOT EXCEED USD $100, UNLESS A SEPARATE WRITTEN
+AGREEMENT EXPRESSLY STATES OTHERWISE.
+
+14. Indemnity by Licensee
+
+You will defend, indemnify, and hold harmless AudarAI, its Affiliates, and their officers,
+directors, employees, contractors, licensors, and agents from and against any claims, damages,
+liabilities, losses, costs, and expenses, including reasonable attorneys' fees, arising out of or
+relating to:
+(a) Your use, modification, distribution, deployment, or commercialization of the Licensed
+    Materials, Modified Materials, Integrated Products, or Outputs;
+(b) Your violation of this License;
+(c) Your violation of applicable law or third-party rights;
+(d) Your data, prompts, instructions, modifications, fine-tunes, applications, services,
+    products, security practices, or business practices; or
+(e) any representation, warranty, guarantee, or commitment You make to any third party regarding
+    the Licensed Materials, Modified Materials, Integrated Products, or Outputs.
+
+15. Termination
+
+This License is effective until terminated. Your rights under this License terminate automatically
+if You materially breach this License and fail to cure the breach within thirty days after
+becoming aware of it or receiving written notice from AudarAI.
+
+Upon termination, You must stop using and distributing the Licensed Materials and any Modified
+Materials to the extent they depend on the licensed rights granted by this License. Sections
+intended to survive, including ownership, disclaimers, limitations of liability, indemnity,
+termination consequences, governing law, and miscellaneous provisions, survive termination.
+
+Recipients who received the Licensed Materials or Modified Materials from You in compliance with
+this License before termination may continue to use them under this License.
+
+16. Versioning
+
+AudarAI may publish new versions of this License. Each release of Licensed Materials will identify
+the applicable license version. AudarAI will not retroactively change the license terms applicable
+to Licensed Materials already released under this License, except where required by law or where
+You separately agree.
+
+17. Governing Law and Venue
+
+This License is governed by the laws of Singapore, excluding its conflict-of-laws rules. Any
+dispute arising out of or relating to this License will be brought exclusively in the courts of
+Singapore, and the parties consent to personal jurisdiction and venue there.
+
+18. Miscellaneous
+
+This License is the entire agreement between You and AudarAI regarding the Licensed Materials
+released under it. If any provision is held unenforceable, the remaining provisions remain in
+effect. Failure to enforce a provision is not a waiver. You may not assign this License except in
+connection with a merger, acquisition, corporate reorganization, or sale of substantially all
+assets, provided the assignee agrees to this License. AudarAI may assign this License without
+restriction.
+
+Schedule A - Repository Notice Template
+
+The following optional notice may be placed in a LICENSE, README, NOTICE, package metadata, model
+card, or repository root. Tailor it for each repository before publication.
+
+  This repository and the files in it are licensed under the AudarAI Open License, Version 1.0,
+  except for third-party components or files that include a different license notice.
+  Copyright (c) 2026 AUDARAI PTE. LTD. All rights reserved except as licensed under the AudarAI
+  Open License, Version 1.0.
+
+Copyright © 2026 AUDARAI PTE. LTD.
+AudarAI Open License, Version 1.0
+Last updated: 2026-07-01
+
 ```
 
-## Family `nousresearch/hermes-2-pro-llama-3`
+## Family `publicprompts/all-in-one-pixel-model`
 
-- Representative repo: https://huggingface.co/NousResearch/Hermes-2-Pro-Llama-3-8B (3,537 downloads)
+- Representative repo: https://huggingface.co/PublicPrompts/All-In-One-Pixel-Model (4,679 downloads)
 - Other repos: none
-- HF license tags in family: llama3
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `bigscience/bloom-1b7`
+## Family `idea-ccnl/taiyi-stable-diffusion`
 
-- Representative repo: https://huggingface.co/bigscience/bloom-1b7 (3,537 downloads)
+- Representative repo: https://huggingface.co/IDEA-CCNL/Taiyi-Stable-Diffusion-1B-Chinese-v0.1 (4,660 downloads)
 - Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
