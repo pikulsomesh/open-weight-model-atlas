@@ -241,7 +241,8 @@ def bootstrap_ci(xs, stat=statistics.median, iters=2000, seed=0):
 # up to ~9B parameters. Models <=4B get the full quantization ladder; 4-9B models the quants that fit;
 # anything larger enters only as a published-score reference ceiling.
 HOST_TIER = "cpu_4c_16g"
-EDGE_MAX_PARAMS = 9e9      # 16 GB / 4-core fit boundary at ~4 bits
+EDGE_MAX_PARAMS = float(__import__("yaml").safe_load(open(Path(__file__).resolve().parents[1] / "config" / "taxonomy.yaml"))
+                        ["edge"]["max_params"])  # same cap as the pipeline's role=edge (config/taxonomy.yaml)
 CORE_MAX_PARAMS = 4e9      # full quantization ladder below this
 EDGE_TIERS = (HOST_TIER,)
 SIZE_BUCKETS = ["<1B", "1-2B", "2-4B", "4-9B", ">9B"]
@@ -1168,6 +1169,32 @@ def gap_data(atlas, subs, nums):
         nums.set("gap.max", 100 - min(real), "{:.1f}")
     area_of = {s["id"]: s["area"] for s in subs}
     gaps.sort(key=lambda g: (AREA_ORDER.index(area_of[g[0]]), g[0]))
+    # Sensitivity: tier-E models whose Hub license tag we expect to be tier B once audited, counted as B.
+    try:
+        from analyses import frontier_points
+        held = {r["model_id"] for r in atlas["records"]
+                if r.get("license_tier") == "E" and "expected B" in (r.get("license_treatment_note") or "")}
+        def comm_gaps(ok):
+            out = []
+            for f in frontier_points(atlas, subs):
+                key = (lambda x: x["y"]) if f["hib"] else (lambda x: -x["y"])
+                top = max(f["pts"], key=key)
+                co = [x for x in f["pts"] if ok(x)]
+                out.append((f["metric"], per_metric_score(max(co, key=key)["y"], top["y"], f["kind"], f["hib"]) if co else None,
+                            max(co, key=key)["model"] if co else None))
+            return out
+        g0 = comm_gaps(lambda x: x["lic"] in ("A", "B"))
+        g1 = comm_gaps(lambda x: x["lic"] in ("A", "B") or x["model"] in held)
+        nums.set("license.heldB.changed", sum(1 for a_, b_ in zip(g0, g1) if a_[2] != b_[2]))
+        nums.set("license.heldB.nmetrics", len(g1))
+        nums.set("license.heldB.none0", sum(1 for a_ in g0 if a_[1] is None))
+        nums.set("license.heldB.none1", sum(1 for b_ in g1 if b_[1] is None))
+        for tag, g in (("0", g0), ("1", g1)):
+            pos = [100 - x[1] for x in g if x[1] is not None and 100 - x[1] >= 0.05]
+            nums.set(f"license.heldB.median{tag}", statistics.median(pos) if pos else 0.0, "{:.1f}")
+            nums.set(f"license.heldB.npos{tag}", len(pos))
+    except Exception as e:  # sensitivity only; never block the build
+        print("heldB sensitivity skipped:", e)
     return gaps, area_of
 
 
@@ -1922,7 +1949,7 @@ SUB_SHORT = {"ocr_document": "OCR/doc.", "classification_detection": "classif./d
 def short_sub(sid):
     """text.long_context -> 'long ctx.' so tick labels stay inside their panel."""
     full = {"video.understanding": "video underst.", "audio.understanding": "audio underst.",
-            "multimodal.generalist": "any-to-any", "speech.s2s": "speech-to-speech"}
+            "multimodal.generalist": "any-to-any", "speech.s2s": "s2s speech"}
     if sid in full:
         return full[sid]
     tail = sid.split(".", 1)[-1]
@@ -2156,7 +2183,7 @@ def draw_schematic(ax, st, subs, nums, W, H):
     steps = [
         (_icon_cards, (), _nv(nums, "models.total"), "open models"),
         (_icon_tree, (st.AREA_COLOR["text"],), f"{_nv(nums, 'subareas.v1')} tasks", ", ".join(ex)),
-        (_icon_chip, (), _nv(nums, "edge.models"), "fit 16 GB"),
+        (_icon_chip, (), _nv(nums, "edge.models"), "up to 10B"),
         (_icon_doc, (), "A to E", "license tier"),
         (_icon_watch, (), _nv(nums, "edge.models.measured"), "measured"),
         (_icon_bar, (), "% of best", "open model"),

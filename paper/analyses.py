@@ -1714,6 +1714,67 @@ def recall_check(atlas, subs, root, nums, path):
                                          if (x["y"] > max(p_["y"] for p_ in f["pts"]) if f["hib"] else x["y"] < min(p_["y"] for p_ in f["pts"]))))
     return base, adj, eadj
 
+def resolved_headline(atlas, subs, root, nums, path):
+    """Hand-resolved leaderboard rows (curated/headline_match_overrides.csv) added to the arena and GPQA Diamond
+    pools: every row the name matcher missed is resolved by hand as edge-sized (<= 9.8B total parameters, so a
+    file of >= 3.5 bits fits the 16 GB host) or larger, with the reason. Upper bound: any >= 3.5-bit file fits
+    (edge rows by the parameter rule). Lower bound: only the unquantized file fits (edge rows: BF16 weights +
+    0.5 GB overhead + 0.5 GB cache <= 12 GB usable). These two metrics are the only robust metrics whose source
+    was updated in the last 12 months, so with current references they carry the headline."""
+    import csv
+    from figures import per_metric_score
+    p = root / "curated" / "headline_match_overrides.csv"
+    if not p.exists():
+        return None
+    ov = defaultdict(list)
+    for r in csv.DictReader(open(p)):
+        if r["decision"] not in ("edge", "large"):
+            continue
+        pb = float(r["params_b"]) if r["params_b"] else None
+        ov[r["metric"]].append(dict(y=float(r["value"]), model=r["source_model"], edge=r["decision"] == "edge",
+                                    fit=r["decision"] == "edge",
+                                    fit_orig=bool(r["decision"] == "edge" and pb and 2 * pb + 1.0 <= 12.0)))
+    nums.set("x.res.rows", sum(1 for _ in csv.DictReader(open(p))))
+    nums.set("x.res.edge", sum(1 for v in ov.values() for x in v if x["edge"]))
+    nums.set("x.res.excluded", sum(1 for r in csv.DictReader(open(p)) if r["decision"] == "excluded"))
+    fr = {f["metric"]: f for f in gap_metrics(frontier_points(atlas, subs))}
+    L = [r"\begin{tabular}{@{}lrrrlrr@{}}", r"\toprule",
+         r"Metric & Matched & Resolved & of which edge & Best fitting model & Upper & Lower \\", r"\midrule"]
+    ups, los = [], []
+    for m in ("lmarena_text", "gpqa_diamond"):
+        f = fr.get(m)
+        if not f:
+            continue
+        hib, kind = f["hib"], f["kind"]
+        key = (lambda x: x["y"]) if hib else (lambda x: -x["y"])
+        allp = list(f["pts"]) + ov.get(m, [])
+        top = max(allp, key=key)
+        be = max([x for x in allp if x["edge"] and x["fit"]], key=key)
+        lo = [x for x in allp if x["edge"] and x["fit_orig"]]
+        bl = max(lo, key=key) if lo else None
+        up = per_metric_score(be["y"], top["y"], kind, hib)
+        lw = per_metric_score(bl["y"], top["y"], kind, hib) if bl else None
+        ups.append(up); los.append(lw)
+        k = "x.res." + m.replace("_", "")
+        nums.set(k + ".up", up, "{:.0f}"); nums.set(k + ".lo", lw, "{:.0f}")
+        if kind == "arena_elo":
+            nums.set(k + ".win", up / 2, "{:.0f}"); nums.set(k + ".win.lo", lw / 2, "{:.0f}")
+        if m == "gpqa_diamond":
+            sc = 100.0 if top["y"] > 1.5 else 1.0      # four-option multiple choice: chance = 25%
+            ch = 0.25 * sc
+            nums.set(k + ".chance", 100 * (be["y"] - ch) / (top["y"] - ch), "{:.0f}")
+        nums.set(k + ".ref", esc(top["model"].split("/")[-1])); nums.set(k + ".best", esc(be["model"].split("/")[-1]))
+        nums.set(k + ".bestlo", esc(bl["model"].split("/")[-1]) if bl else "--")
+        nums.set(k + ".matched", len(f["pts"])); nums.set(k + ".added", len(ov.get(m, [])))
+        lab = LABEL.get(m, esc(m))
+        L.append(f"{lab} & {len(f['pts'])} & {len(ov.get(m, []))} & {sum(1 for x in ov.get(m, []) if x['edge'])} & "
+                 f"{esc(be['model'].split('/')[-1])} & {up:.0f} & {lw:.0f} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+    nums.set("x.res.up.min", min(ups), "{:.0f}"); nums.set("x.res.up.max", max(ups), "{:.0f}")
+    nums.set("x.res.lo.min", min(los), "{:.0f}"); nums.set("x.res.lo.max", max(los), "{:.0f}")
+    return ups, los
+
 # --------------------------------------------------------------------------- entry point
 
 
@@ -2477,6 +2538,7 @@ def run(atlas, subs, nums, out, plt, st, save, root):
 
     sensitivity(atlas, subs, nums, out / "tab_x_sens.tex")
     recall_check(atlas, subs, root, nums, out / "tab_x_recall.tex")
+    resolved_headline(atlas, subs, root, nums, out / "tab_x_resolved.tex")
     sc_ = sens_curves(atlas, subs, nums)
     fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.6), layout="constrained")
     draw_sens(axes, st, sc_)
