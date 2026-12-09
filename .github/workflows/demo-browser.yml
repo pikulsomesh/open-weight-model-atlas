@@ -39,6 +39,7 @@ jobs:
       - run: node tests/browser/kit_offline.test.mjs
       - run: node tests/browser/finder_offline.test.mjs
       - run: node tests/browser/findings_offline.test.mjs
+      - run: node tests/browser/guide_offline.test.mjs
       - run: pip install --quiet psutil pyyaml requests && node tests/browser/demo_kit.test.mjs
       - run: python3 tools/check_anonymity.py site
       - uses: actions/upload-artifact@v4

@@ -18,3 +18,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -e .
       - run: make validate
+      - name: Croissant record is valid
+        run: |
+          pip install --quiet mlcroissant
+          mlcroissant validate --jsonld paper/metadata/croissant.json
