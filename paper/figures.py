@@ -538,6 +538,9 @@ def frontier_table(atlas, subs, rows, nums):
         cm = [o for o in lg if o[9] is not None]   # metrics where both bounds exist
         if cm:
             nums.set("frontier.large.common.ratio.median", statistics.median(o[6] for o in cm))
+    lcb = [r for r in recs if ((r.get("raw_scores") or {}).get("livecodebench") or {}).get("value") is not None]
+    nums.set("lcb.n", len(lcb))
+    nums.set("lcb.fit", sum(1 for r in lcb if r["model_id"] in fits))
     HARNESS_ONLY.clear()   # sub-areas whose every scored metric has no model above 9B: % of the best edge model
     HARNESS_ONLY.update(sid for sid in {o[0]["id"] for o in out}
                         if all(o[8] == "by-design" for o in out if o[0]["id"] == sid))
@@ -1822,7 +1825,7 @@ def draw_schematic(ax, st, subs, nums, W, H):
         (_icon_tree, (st.AREA_COLOR["text"],), f"{_nv(nums, 'subareas.v1')} tasks", ", ".join(ex)),
         (_icon_chip, (), _nv(nums, "edge.models"), "fit 16 GB"),
         (_icon_doc, (), "A to E", "license tier"),
-        (_icon_watch, (), _nv(nums, "edge.models.measured"), "timed on CPU"),
+        (_icon_watch, (), _nv(nums, "edge.models.measured"), "measured"),
         (_icon_bar, (), "% of best", "open model"),
         (_icon_screen, (), "monthly", "site and kit"),
     ]
@@ -1918,7 +1921,8 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
              fontweight="bold", color=st.INK)
     ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.25, 0.9]})
     draw_edge(ax["B"], st, rows)
-    counted = [r for r in rows if r[0]["id"] not in UNDER_REVIEW]   # rows under review are drawn faint, not counted
+    # the title counts frontier-referenced rows only: not under review, not harness-only (those are 100% by construction)
+    counted = [r for r in rows if r[0]["id"] not in UNDER_REVIEW and r[0]["id"] not in HARNESS_ONLY]
     near = [r for r in counted if any(v is not None and v >= 95 for v in r[1:4])]
     nums.set("fig1.rows", len(counted))
     nums.set("fig1.near", len(near))
