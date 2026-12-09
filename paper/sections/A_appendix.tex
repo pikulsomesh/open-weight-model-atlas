@@ -88,6 +88,13 @@ Table~\ref{tab:taxonomy} lists the \AV{subareas.v1} sub-areas of this release. T
 \gentab{tab_taxonomy}
 \end{table}
 
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_catalog}
+\caption{\textbf{Most cataloged models are small, and most carry a permissive license, except in image generation.} \textbf{A}~Distinct models per area by total parameters; dotted: 4B (full quantization ladder below); dashed: 9B (16\,GB fit bound at 4 bits); shaded: reference set, used only through published scores. \textbf{B}~License tier per area: A permissive, B commercial with conditions, C copyleft, D non-commercial, E unclear (\S\ref{sec:license}). Snapshot \AV{atlas.version}.}
+\label{fig:x-catalog}
+\end{figure*}
+
 \FloatBarrier
 \section{Record schema}
 \label{app:schema}
@@ -228,7 +235,7 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 
 
 \FloatBarrier
-\section{Closest prior work}
+\section{Closest prior work and further related work}
 \label{app:prior}
 \begin{table}[!htb]
 \centering
@@ -260,6 +267,10 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 \bottomrule
 \end{tabular}
 \end{table}
+
+\paragraph{Speed prediction and measurement rules.} Roofline models predict llama.cpp throughput from file metadata \citep{qiu2026gguf}, and MLPerf sets rules for comparable inference measurement \citep{reddi2020mlperf}. Our PREDICTED speeds follow the roofline idea (Eq.~\ref{eq:speed}), and our measurement protocol (Appendix~\ref{app:speed}) follows MLPerf in fixing the workload, the warm-up and the number of repeats.
+
+\paragraph{Routing.} Routers choose between a strong and a weak model per query to save cost at fixed quality, trained on preference data \citep{ong2024routellm}, on predicted query difficulty \citep{ding2024hybrid}, or as a cascade over API models \citep{chen2023frugalgpt}. Our case study (\S\ref{sec:f-router}, Appendix~\ref{app:router}) instead routes among small task specialists under a memory budget.
 
 \FloatBarrier
 \input{sections/B_extended}

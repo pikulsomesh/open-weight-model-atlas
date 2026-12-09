@@ -110,7 +110,7 @@ def apply():
     return FONT_USED
 
 
-def panel_labels(axes):
+def panel_labels(axes, start=0):
     """Bold uppercase A, B, C... at the top-left corner of each panel's full rectangle (axes plus tick
     labels and axis labels), above the plot area, so every panel reads as one labelled block (owner,
     2026-11-30). The label is a left-aligned axes title, so constrained layout reserves room for it;
@@ -119,7 +119,7 @@ def panel_labels(axes):
     if not axes:
         return
     fig = axes[0].figure
-    titles = [ax.set_title(chr(65 + i), loc="left", fontsize=PANEL, fontweight="bold", color=INK, pad=4)
+    titles = [ax.set_title(chr(65 + start + i), loc="left", fontsize=PANEL, fontweight="bold", color=INK, pad=4)
               for i, ax in enumerate(axes)]
     fig.canvas.draw()                       # resolve layout before measuring
     r = fig.canvas.get_renderer()

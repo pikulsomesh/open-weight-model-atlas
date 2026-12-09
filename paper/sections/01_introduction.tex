@@ -3,7 +3,15 @@
 
 % AUTHOR-REWRITE: the opening paragraph sets the voice. Replace it with your own framing.
 % AUTHOR-STORY: one or two sentences, first-hand, on why you built this (e.g. choosing models for a 16 GB Mac mini and finding that no resource answered task, hardware and license together).
-A person who wants to run a model on their own hardware, whether a laptop, a single-board computer or a 16\,GB desktop, has a concrete question: \emph{which open-weight model should I use for this task, on this device, under this license, and how much quality do I give up against the best open model?} Memory is the constraint: a few gigabytes rule out most frontier models, so the answer is a small model, a quantized one, or both.
+A person who wants to run a model on their own hardware, whether a laptop, a single-board computer or a 16\,GB desktop, has a concrete question: \emph{which open-weight model should I use for this task, on this device, under this license, and how much quality do I give up against the best open model?} Memory is the constraint: a few gigabytes rule out most frontier models, so the answer is a small model, a quantized one, or both. Figure~\ref{fig:main-edge} summarizes our answer.
+
+\begin{figure*}[!t]
+\centering
+\genfig[\textwidth]{fig_main_edge}
+\caption{\textbf{The Atlas places each open-weight model in a task, a license tier and a hardware tier, and scores the models that fit against the best open model. Within 5\% of that model is reachable on \AV{fig1.near} of \AV{fig1.rows} scored sub-areas, but on none of the \AV{fig1.text.rows} text sub-areas.} \textbf{A}~How the Atlas is built: edge models have a published file that runs on a 4-core CPU with 16\,GB of RAM, and larger models serve only as references; colors mark the areas in B and D; scores are labeled published or measured (16-, 8- and 4-bit files) and become a percentage of the best open model per metric (\S\ref{sec:design}--\S\ref{sec:measure}). \textbf{B}~Best model of at most 1B (open circle), 4B (circle) and 9B (square) parameters, and best commercially usable model (diamond; license tier A or B, \S\ref{sec:license}), as \% of the best open model, composite score (Eq.~\ref{eq:norm}); a model counts if any published file of $\geq$3.5 bits fits, scored by its original's score (upper bound; Table~\ref{tab:frontier} gives both bounds per metric). Shaded: within 5\% of the best; right: smallest size class within 5\%; $^*$: frontier match under review (\S\ref{sec:f-reach}). \textbf{C}~Models with a file that fits each edge tier, and how many of them have a score. \textbf{D}~Points lost by choosing the best commercially usable model instead of the best open model, one bar per metric with a gap; \AV{gap.nzero} of \AV{gap.nmetrics} metrics have none, and \AV{gap.nonenames} has no commercially usable model. Snapshot \AV{atlas.version}.}
+\label{fig:main-edge}
+\end{figure*}
+
 
 The question has three parts that are usually answered separately: quality relative to the best model a reader could have used instead, feasibility on given hardware (which depends on quantization, and quantization costs different models different amounts), and whether the license permits the intended use. A resource that answers one part leaves the reader to join the other two by hand, across sources with different model names, precisions and dates.
 

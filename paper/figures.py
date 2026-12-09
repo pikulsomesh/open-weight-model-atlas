@@ -1616,6 +1616,108 @@ def draw_gap_by_area(ax, st, gaps, area_of):
 
 # --------------------------------------------------------------------------- composite figures
 
+def _nv(nums, key, default="?"):
+    """A number already set in this build, as plain text for a figure (never typed by hand)."""
+    v = nums.vals.get(key)
+    if v is None:
+        return default
+    return re.sub(r"\\PH\{(.*)\}", r"\1", v).replace("\\%", "%").replace("\\_", "_")
+
+
+def draw_schematic(ax, st, subs, nums):
+    """Figure 1A: how the atlas is built, left to right. Vector boxes and arrows only; every count comes from nums.
+    The task box doubles as the area legend for panels B and D. Coordinates: x 0-100, y 0-32."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch, Rectangle
+    ax.set_axis_off()
+    ax.set_xlim(0, 100)
+    ax.set_ylim(0, 32)
+    small, body, head = st.TICK - 2, st.TICK - 1, st.TICK
+    v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
+    gap = 2.6
+    widths = [14.5, 33.0, 17.5, 11.5, 11.4]
+    cols, x = [], 0.2
+    for w in widths:
+        cols.append((x, w))
+        x += w + gap
+    titles = ["Catalog", "Tasks", "Evidence", "Score", "Release"]
+    y0, h = 0.3, 26.6
+    for k, ((x, w), t) in enumerate(zip(cols, titles), 1):
+        ax.add_patch(FancyBboxPatch((x, y0), w, h, boxstyle="round,pad=0,rounding_size=1.0", fc="white",
+                                    ec=st.GRAY_LIGHT, lw=0.9))
+        ax.text(x + 0.2, y0 + h + 1.0, f"{k}  {t}", ha="left", va="bottom", fontsize=head, fontweight="bold",
+                color=st.INK)
+    for (xa, wa), (xb, _) in zip(cols[:-1], cols[1:]):
+        ax.add_patch(FancyArrowPatch((xa + wa + 0.2, y0 + h / 2), (xb - 0.2, y0 + h / 2), arrowstyle="-|>",
+                                     mutation_scale=8, color=st.RED, lw=1.2, shrinkA=0, shrinkB=0))
+    top = y0 + h - 1.6
+
+    def t(x, y, s, size=None, **kw):
+        ax.text(x, y, s, ha=kw.pop("ha", "left"), va="top", fontsize=size or body, color=kw.pop("color", st.INK), **kw)
+
+    # 1 catalog
+    x = cols[0][0] + 1.0
+    t(x, top, "Hugging Face Hub", small, color=st.GREY)
+    t(x, top - 2.4, _nv(nums, "models.total"), st.LABEL + 1, fontweight="bold", color=st.GRAY_DARK)
+    t(x, top - 6.0, "open-weight models", small)
+    t(x, top - 9.2, _nv(nums, "edge.models"), st.LABEL + 1, fontweight="bold", color=st.RED)
+    t(x, top - 12.8, "edge models: a file", small)
+    t(x, top - 15.0, "fits 4 cores, 16 GB", small)
+    t(x, top - 18.2, _nv(nums, "models.reference"), st.LABEL - 1, fontweight="bold", color=st.BLUE)
+    t(x, top - 21.4, "larger references", small)
+    # 2 tasks: two columns of areas with example sub-areas; doubles as the area legend
+    x = cols[1][0] + 1.0
+    t(x, top, f"{_nv(nums, 'areas.v1')} areas, {_nv(nums, 'subareas.v1')} sub-areas, for example:", small, color=st.GREY)
+    areas = [a for a in st.AREA_ORDER if any(s["area"] == a for s in v1)]
+    half = (len(areas) + 1) // 2
+    for k, a in enumerate(areas):
+        cx = x + (0 if k < half else cols[1][1] / 2)
+        cy = top - 3.4 - (k % half) * 5.6
+        names = [short_sub(s["id"]) for s in v1 if s["area"] == a]
+        ax.add_patch(Rectangle((cx, cy - 1.9), 1.3, 1.6, color=st.AREA_COLOR[a], lw=0))
+        t(cx + 2.0, cy, st.AREA_LABEL[a], body, fontweight="bold")
+        shown = []
+        for n in names:   # as many examples as fit in about 20 characters
+            if len(", ".join(shown + [n])) > 20:
+                break
+            shown.append(n)
+        shown = shown or names[:1]
+        t(cx + 2.0, cy - 2.4, ", ".join(shown) + (", ..." if len(shown) < len(names) else ""), small, color=st.GRAY_DARK)
+    # 3 evidence
+    x = cols[2][0] + 1.0
+    rows3 = [("License tier", "A (permissive) to E", "clause quoted"),
+             ("Published", "leaderboards, papers", None),
+             ("Measured", f"speed {_nv(nums, 'edge.models.measured')} models", f"quality {_nv(nums, 'measured.quality.nmodels')} models")]
+    y = top
+    for head3, a1, a2 in rows3:
+        t(x, y, head3, body, fontweight="bold")
+        t(x, y - 2.5, a1, small, color=st.GRAY_DARK)
+        if a2:
+            t(x, y - 4.7, a2, small, color=st.GRAY_DARK)
+        y -= 8.0 if a2 else 5.9
+    t(x, y + 0.6, "on 16, 8 and 4-bit files", small, color=st.GRAY_DARK)
+    # 4 score: a ratio bar
+    x = cols[3][0] + 1.0
+    w = cols[3][1] - 2.0
+    t(x, top, "per metric", small, color=st.GREY)
+    t(x, top - 2.4, "% of best", body, fontweight="bold")
+    t(x, top - 4.9, "open model", body, fontweight="bold")
+    by = top - 11.2
+    ax.add_patch(Rectangle((x, by), w, 1.6, fc=st.GRAY_BG, ec="none"))
+    ax.add_patch(Rectangle((x, by), w * 0.84, 1.6, fc=st.RED, ec="none"))
+    ax.plot([x + w, x + w], [by - 0.4, by + 2.0], color=st.BLUE, lw=1.2)
+    t(x, by - 0.8, "edge", small, color=st.RED)
+    t(x + w, by - 0.8, "best", small, color=st.BLUE, ha="right")
+    t(x, by - 5.0, f"per tier: {_nv(nums, 'tiers.edge.n')}", small, color=st.GRAY_DARK)
+    t(x, by - 7.2, "edge devices", small, color=st.GRAY_DARK)
+    # 5 release
+    x = cols[4][0] + 1.0
+    y = top
+    for a1, a2 in [("Snapshot", "monthly, Croissant"), ("Website", "device finder"), ("Local kit", "load on demand")]:
+        t(x, y, a1, body, fontweight="bold")
+        t(x, y - 2.5, a2, small, color=st.GRAY_DARK)
+        y -= 7.4
+
+
 def area_legend(fig, st, areas):
     import matplotlib.lines as ml
     h = [ml.Line2D([], [], color=st.AREA_COLOR[a], marker=st.AREA_MARKER[a], ls=st.AREA_LS[a], lw=1.4, ms=5,
@@ -1671,17 +1773,32 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
         plt.close(fig)
 
     # Figure 1 (2 large + 3 small): coverage, how close the edge gets, per tier, under which licenses
-    fig = plt.figure(figsize=(st.FULL, 4.6), layout="constrained")
-    ax = fig.subplot_mosaic([["A", "B", "D"], ["C", "B", "E"]],
-                            gridspec_kw={"width_ratios": [1.3, 1.1, 0.85], "height_ratios": [1, 1]})
-    draw_sizes(ax["A"], st, seen)
+    # Figure 1: how the atlas is built (schematic, A) and what it finds (B-D)
+    fig = plt.figure(figsize=(st.FULL, 5.35), layout="constrained")
+    top_f, bot_f = fig.subfigures(2, 1, height_ratios=[1.6, 3.75])
+    axA = top_f.add_axes([0.035, 0.0, 0.965, 1.0])   # not managed by constrained layout: the boxes use the full width
+    draw_schematic(axA, st, subs, nums)
+    axA.text(0.0, 0.985, "A", transform=top_f.transSubfigure, ha="left", va="top", fontsize=st.PANEL,
+             fontweight="bold", color=st.INK)
+    ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.35, 0.8]})
     draw_edge(ax["B"], st, rows)
+    near = [r for r in rows if any(v is not None and v >= 95 for v in r[1:4])]
+    nums.set("fig1.rows", len(rows))
+    nums.set("fig1.near", len(near))
+    nums.set("fig1.text.rows", sum(1 for r in rows if r[0]["area"] == "text"))
+    nums.set("fig1.text.near", sum(1 for r in near if r[0]["area"] == "text"))
     draw_tier_choice(ax["C"], st, tier_choice_data(atlas, tier_ids, nums))
-    draw_license(ax["D"], st, by)
-    draw_gap_by_area(ax["E"], st, gaps, area_of)
-    area_legend(fig, st, areas)
-    st.panel_labels([ax[k] for k in "ABCDE"])
+    draw_gap_by_area(ax["D"], st, gaps, area_of)
+    st.panel_labels([ax[k] for k in "BCD"], start=1)
     save(fig, "fig_main_edge", site=True)
+
+    # Appendix: the catalog by size and by license tier (Figure 1A and 1D before 2026-12-09)
+    fig, axes = plt.subplots(1, 2, figsize=(st.FULL, 2.4), layout="constrained", gridspec_kw={"width_ratios": [1.3, 1.0]})
+    draw_sizes(axes[0], st, seen)
+    draw_license(axes[1], st, by)
+    area_legend(fig, st, areas)
+    st.panel_labels(axes)
+    save(fig, "fig_x_catalog")
 
     # Figure 2 (1x3): quantization and speed
     fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.5), layout="constrained")
