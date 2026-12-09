@@ -1,134 +1,708 @@
 {
-  "@context": {
-    "@language": "en",
-    "@vocab": "https://schema.org/",
-    "citeAs": "cr:citeAs",
-    "column": "cr:column",
-    "conformsTo": "dct:conformsTo",
-    "cr": "http://mlcommons.org/croissant/",
-    "rai": "http://mlcommons.org/croissant/RAI/",
-    "data": {"@id": "cr:data", "@type": "@json"},
-    "dataType": {"@id": "cr:dataType", "@type": "@vocab"},
-    "dct": "http://purl.org/dc/terms/",
-    "examples": {"@id": "cr:examples", "@type": "@json"},
-    "extract": "cr:extract",
-    "field": "cr:field",
-    "fileProperty": "cr:fileProperty",
-    "fileObject": "cr:fileObject",
-    "fileSet": "cr:fileSet",
-    "format": "cr:format",
-    "includes": "cr:includes",
-    "isLiveDataset": "cr:isLiveDataset",
-    "jsonPath": "cr:jsonPath",
-    "key": "cr:key",
-    "md5": "cr:md5",
-    "parentField": "cr:parentField",
-    "path": "cr:path",
-    "recordSet": "cr:recordSet",
-    "references": "cr:references",
-    "regex": "cr:regex",
-    "repeated": "cr:repeated",
-    "replace": "cr:replace",
-    "sc": "https://schema.org/",
-    "separator": "cr:separator",
-    "source": "cr:source",
-    "subField": "cr:subField",
-    "transform": "cr:transform"
+ "@context": {
+  "@language": "en",
+  "@vocab": "https://schema.org/",
+  "citeAs": "cr:citeAs",
+  "column": "cr:column",
+  "conformsTo": "dct:conformsTo",
+  "cr": "http://mlcommons.org/croissant/",
+  "rai": "http://mlcommons.org/croissant/RAI/",
+  "data": {
+   "@id": "cr:data",
+   "@type": "@json"
   },
-  "@type": "sc:Dataset",
-  "conformsTo": "http://mlcommons.org/croissant/1.0",
-  "name": "open-weight-model-atlas",
-  "description": "DRAFT (2026-11-30), not yet validated with mlcroissant. A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM (up to ~9B parameters at 4 bits), measured against a frontier set by larger models' published scores, across text, speech, vision-language, image generation and retrieval. One record = one model x one quantization variant, with a normalized score per sub-area (vs the best open-weight model, overall and among commercially usable licenses), a license tier A-E derived from quoted clauses, quality retained per quantization level, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or ESTIMATED. Also includes the compute-tier x model matrix (cells) and the reference model per sub-area and metric.",
-  "license": "https://creativecommons.org/licenses/by/4.0/",
-  "url": "https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9",
-  "version": "0.9.0",
-  "datePublished": "2027-01-15",
-  "isLiveDataset": true,
-  "keywords": ["open-weight models", "benchmark", "quantization", "licensing", "edge inference", "model selection"],
-  "citeAs": "@misc{atlas2027, title={How Much of the Open-Weight Frontier Fits on Your Hardware? A License- and Quantization-Aware Atlas Across Modalities}, author={Anonymous}, year={2027}}",
-  "creator": {"@type": "sc:Person", "name": "Anonymous (for review)"},
-  "distribution": [
+  "dataType": {
+   "@id": "cr:dataType",
+   "@type": "@vocab"
+  },
+  "equivalentProperty": "cr:equivalentProperty",
+  "dct": "http://purl.org/dc/terms/",
+  "examples": {
+   "@id": "cr:examples",
+   "@type": "@json"
+  },
+  "extract": "cr:extract",
+  "field": "cr:field",
+  "fileProperty": "cr:fileProperty",
+  "fileObject": "cr:fileObject",
+  "fileSet": "cr:fileSet",
+  "format": "cr:format",
+  "includes": "cr:includes",
+  "isLiveDataset": "cr:isLiveDataset",
+  "jsonPath": "cr:jsonPath",
+  "key": "cr:key",
+  "md5": "cr:md5",
+  "parentField": "cr:parentField",
+  "path": "cr:path",
+  "recordSet": "cr:recordSet",
+  "references": "cr:references",
+  "regex": "cr:regex",
+  "repeated": "cr:repeated",
+  "replace": "cr:replace",
+  "samplingRate": "cr:samplingRate",
+  "sc": "https://schema.org/",
+  "separator": "cr:separator",
+  "source": "cr:source",
+  "subField": "cr:subField",
+  "transform": "cr:transform"
+ },
+ "@type": "sc:Dataset",
+ "conformsTo": "http://mlcommons.org/croissant/1.0",
+ "name": "open-weight-model-atlas",
+ "description": "A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 4,676 models (3,608 edge, 1,068 larger reference models) and 13,585 model x quantization variants, 51,460 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,142; variants with a MEASURED speed: 2,685). Not legal advice; scores compare models within a sub-area only.",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "url": "https://anonymous.4open.science/r/open-weight-model-atlas",
+ "version": "0.9.0-dev",
+ "datePublished": "2026-12-08",
+ "dateModified": "2026-12-08",
+ "isLiveDataset": true,
+ "inLanguage": "en",
+ "keywords": [
+  "open-weight models",
+  "benchmark",
+  "quantization",
+  "licensing",
+  "edge inference",
+  "model selection",
+  "on-device AI"
+ ],
+ "citeAs": "@misc{atlas2027, title={Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models}, author={Anonymous}, year={2027}}",
+ "creator": {
+  "@type": "sc:Person",
+  "name": "Anonymous (for review)"
+ },
+ "distribution": [
+  {
+   "@type": "cr:FileObject",
+   "@id": "atlas.json",
+   "name": "atlas.json",
+   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-08T02:46:10Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "encodingFormat": "application/json",
+   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "atlas-references",
+   "name": "atlas-references",
+   "description": "atlas.json (same file and checksum), read for the references record set ($.references[*]).",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "encodingFormat": "application/json",
+   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "atlas-cells",
+   "name": "atlas-cells",
+   "description": "atlas.json (same file and checksum), read for the cells record set ($.cells[*]).",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "encodingFormat": "application/json",
+   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "atlas-records",
+   "name": "atlas-records",
+   "description": "atlas.json (same file and checksum), read for the records record set ($.records[*]).",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "encodingFormat": "application/json",
+   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "licenses.json",
+   "name": "licenses.json",
+   "description": "License audit: per license, the tier, conditions, per-use-case verdicts and the quoted governing clause with its source link.",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/licenses.json",
+   "encodingFormat": "application/json",
+   "sha256": "7144caba1bbccb742d7bff023da5d1d114053bf5bacee71d21a7d1045ee00beb"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "atlas.schema.json",
+   "name": "atlas.schema.json",
+   "description": "JSON Schema for atlas.json; every field's meaning and allowed values.",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/config/atlas.schema.json",
+   "encodingFormat": "application/schema+json",
+   "sha256": "fb8baec7ab85a6ad23a212b7f9af14c1fecc8697cb70e04b579d6df91dcb6e51"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "taxonomy.yaml",
+   "name": "taxonomy.yaml",
+   "description": "Areas, sub-areas, metrics, benchmark sources and inclusion rules.",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/config/taxonomy.yaml",
+   "encodingFormat": "application/x-yaml",
+   "sha256": "eb00a2b01d088bdb3a1e542613c72713ffb9469d33dc0b0141a931a71f99f607"
+  },
+  {
+   "@type": "cr:FileObject",
+   "@id": "compute_tiers.yaml",
+   "name": "compute_tiers.yaml",
+   "description": "Compute tiers (cores, memory, reference machines).",
+   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/config/compute_tiers.yaml",
+   "encodingFormat": "application/x-yaml",
+   "sha256": "371acb1a880923ac46811e66e3c955ec289cd0d4e27eeebb04055839382926f6"
+  }
+ ],
+ "recordSet": [
+  {
+   "@type": "cr:RecordSet",
+   "@id": "records",
+   "name": "records",
+   "description": "One entry per model x quantization variant.",
+   "field": [
     {
-      "@type": "cr:FileObject",
-      "@id": "atlas.json",
-      "name": "atlas.json",
-      "description": "Frozen snapshot: {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
-      "contentUrl": "https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9/resolve/main/atlas-v0.9.json",
-      "encodingFormat": "application/json",
-      "sha256": "TODO_FILL_AT_FREEZE"
+     "@type": "cr:Field",
+     "@id": "records/id",
+     "name": "id",
+     "description": "<model_id>::<quant_slug>: one model x one quantization variant (originals are quant_method none).",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].id"
+      }
+     }
     },
     {
-      "@type": "cr:FileObject",
-      "@id": "speed_runs.csv",
-      "name": "speed_runs.csv",
-      "description": "Raw MEASURED speed rows with machine spec, backend commit and all repeats.",
-      "contentUrl": "https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9/resolve/main/speed_runs.csv",
-      "encodingFormat": "text/csv",
-      "sha256": "TODO_FILL_AT_FREEZE"
+     "@type": "cr:Field",
+     "@id": "records/model_id",
+     "name": "model_id",
+     "description": "Hugging Face repository id of the original weights.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].model_id"
+      }
+     }
     },
     {
-      "@type": "cr:FileObject",
-      "@id": "license_audit.yaml",
-      "name": "license_audit.yaml",
-      "description": "Hand-curated license decisions per model family with the quoted clause and a link to it.",
-      "contentUrl": "https://huggingface.co/datasets/anonymous-atlas/atlas-v0.9/resolve/main/license_audit.yaml",
-      "encodingFormat": "application/x-yaml",
-      "sha256": "TODO_FILL_AT_FREEZE"
+     "@type": "cr:Field",
+     "@id": "records/role",
+     "name": "role",
+     "description": "edge = in the edge set (fits a 4-core CPU with 16 GB RAM); reference = larger model kept only as a frontier reference.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].role"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/size_band",
+     "name": "size_band",
+     "description": "Edge size band (null for reference records).",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].size_band"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/family",
+     "name": "family",
+     "description": "Family slug used by the license audit.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].family"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/area",
+     "name": "area",
+     "description": "Area id from config/taxonomy.yaml.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].area"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/sub_area",
+     "name": "sub_area",
+     "description": "Primary sub-area id from config/taxonomy.yaml.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].sub_area"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/release_date",
+     "name": "release_date",
+     "description": "Release date of the original weights.",
+     "dataType": "sc:Date",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].release_date"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/params_total",
+     "name": "params_total",
+     "description": "Total parameters (count).",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].params_total"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/params_active",
+     "name": "params_active",
+     "description": "Active parameters per token (equals params_total for dense models).",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].params_active"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/quant_method",
+     "name": "quant_method",
+     "description": "Quantization method (none for the original weights).",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].quant_method"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/quant_type",
+     "name": "quant_type",
+     "description": "Method-specific label, e.g. Q4_K_M.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].quant_type"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/quant_bits",
+     "name": "quant_bits",
+     "description": "Nominal bits per weight.",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].quant_bits"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/format",
+     "name": "format",
+     "description": "Weight file format.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].format"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/disk_gb",
+     "name": "disk_gb",
+     "description": "Weight file size in GB (10^9 bytes).",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].disk_gb"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/min_mem_gb",
+     "name": "min_mem_gb",
+     "description": "Estimated minimum memory to run at batch 1.",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].min_mem_gb"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/license_id",
+     "name": "license_id",
+     "description": "SPDX id, Hub license tag or LicenseRef-<slug>.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].license_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/license_tier",
+     "name": "license_tier",
+     "description": "License tier A-E (A and B are commercially usable). Guidance, not legal advice.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].license_tier"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "records/license_decision",
+     "name": "license_decision",
+     "description": "curated (hand audit, quoted clause) or rule (rule table).",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-records"
+      },
+      "extract": {
+       "jsonPath": "$.records[*].license_decision"
+      }
+     }
     }
-  ],
-  "recordSet": [
+   ],
+   "key": {
+    "@id": "records/id"
+   }
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "cells",
+   "name": "cells",
+   "description": "Compute-tier x model matrix per sub-area: the best feasible variant of each model on each tier.",
+   "field": [
     {
-      "@type": "cr:RecordSet",
-      "@id": "records",
-      "name": "records",
-      "description": "One entry per model x quantization variant.",
-      "key": {"@id": "records/id"},
-      "field": [
-        {"@type": "cr:Field", "@id": "records/id", "name": "id", "description": "<model_id>::<quant_slug>", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].id"}}},
-        {"@type": "cr:Field", "@id": "records/model_id", "name": "model_id", "description": "Hugging Face repo id of the original weights", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].model_id"}}},
-        {"@type": "cr:Field", "@id": "records/area", "name": "area", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].area"}}},
-        {"@type": "cr:Field", "@id": "records/sub_area", "name": "sub_area", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].sub_area"}}},
-        {"@type": "cr:Field", "@id": "records/params_total", "name": "params_total", "dataType": "sc:Float", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].params_total"}}},
-        {"@type": "cr:Field", "@id": "records/quant_method", "name": "quant_method", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].quant_method"}}},
-        {"@type": "cr:Field", "@id": "records/bits_per_weight", "name": "bits_per_weight", "dataType": "sc:Float", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].bits_per_weight"}}},
-        {"@type": "cr:Field", "@id": "records/min_mem_gb", "name": "min_mem_gb", "description": "ESTIMATED minimum memory (definition per area in the datasheet)", "dataType": "sc:Float", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].min_mem_gb"}}},
-        {"@type": "cr:Field", "@id": "records/license_id", "name": "license_id", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].license_id"}}},
-        {"@type": "cr:Field", "@id": "records/license_tier", "name": "license_tier", "description": "A permissive, B commercial with conditions, C copyleft, D non-commercial, E unclear. Not legal advice.", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].license_tier"}}},
-        {"@type": "cr:Field", "@id": "records/norm_score", "name": "norm_score", "description": "Map sub_area -> {value, value_commercial, evidence_level, coverage, method, components}", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].norm_score"}}},
-        {"@type": "cr:Field", "@id": "records/quality_retained_pct", "name": "quality_retained_pct", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].quality_retained_pct"}}},
-        {"@type": "cr:Field", "@id": "records/speed", "name": "speed", "description": "Map compute tier -> speed entry with evidence level and machine", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].speed"}}},
-        {"@type": "cr:Field", "@id": "records/compute_fit", "name": "compute_fit", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.records[*].compute_fit"}}}
-      ]
+     "@type": "cr:Field",
+     "@id": "cells/sub_area",
+     "name": "sub_area",
+     "description": "Sub-area id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].sub_area"
+      }
+     }
     },
     {
-      "@type": "cr:RecordSet",
-      "@id": "cells",
-      "name": "cells",
-      "description": "Compute-tier x model matrix: best feasible variant per (sub_area, model, tier).",
-      "field": [
-        {"@type": "cr:Field", "@id": "cells/sub_area", "name": "sub_area", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.cells[*].sub_area"}}},
-        {"@type": "cr:Field", "@id": "cells/model_id", "name": "model_id", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.cells[*].model_id"}}},
-        {"@type": "cr:Field", "@id": "cells/compute_tier", "name": "compute_tier", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.cells[*].compute_tier"}}},
-        {"@type": "cr:Field", "@id": "cells/feasibility", "name": "feasibility", "dataType": "sc:Text", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.cells[*].feasibility"}}},
-        {"@type": "cr:Field", "@id": "cells/norm_score", "name": "norm_score", "dataType": "sc:Float", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.cells[*].norm_score"}}},
-        {"@type": "cr:Field", "@id": "cells/norm_score_commercial", "name": "norm_score_commercial", "dataType": "sc:Float", "source": {"fileObject": {"@id": "atlas.json"}, "extract": {"jsonPath": "$.cells[*].norm_score_commercial"}}}
-      ]
+     "@type": "cr:Field",
+     "@id": "cells/model_id",
+     "name": "model_id",
+     "description": "Model (original weights) id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].model_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/compute_tier",
+     "name": "compute_tier",
+     "description": "Compute tier id from config/compute_tiers.yaml.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].compute_tier"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/feasibility",
+     "name": "feasibility",
+     "description": "Whether and how the model runs on the tier.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].feasibility"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/best_variant_id",
+     "name": "best_variant_id",
+     "description": "Best feasible variant (a records.id) on the tier.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].best_variant_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/quant_label",
+     "name": "quant_label",
+     "description": "Quantization label of that variant.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].quant_label"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/norm_score",
+     "name": "norm_score",
+     "description": "Normalized score against the best open-weight model in the sub-area (overall frontier).",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].norm_score"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/norm_score_commercial",
+     "name": "norm_score_commercial",
+     "description": "Normalized score against the best commercially usable (tier A or B) model.",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].norm_score_commercial"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "cells/evidence_level",
+     "name": "evidence_level",
+     "description": "MEASURED, PUBLISHED or PREDICTED.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-cells"
+      },
+      "extract": {
+       "jsonPath": "$.cells[*].evidence_level"
+      }
+     }
     }
-  ],
-  "rai:dataCollection": "Automated monthly collection from public sources: Hugging Face Hub model metadata (API), public leaderboards and benchmark result repositories per sub-area (listed with URL, access date and reuse terms in config/sources.yaml), model cards and papers. Speed is MEASURED by a pinned harness on GitHub-hosted CI runners and one consumer reference machine. License tiers come from a rule table plus a hand audit of the most-downloaded families.",
-  "rai:dataCollectionType": ["Web Scraping", "Software Collection", "Manual Human Curation", "Experiments"],
-  "rai:dataCollectionTimeframe": "Monthly snapshots starting 2026-12; v0.9 frozen 2027-01 (TODO exact date).",
-  "rai:dataCollectionMissingData": "Missing benchmark values are never imputed; scores with coverage < 0.5 are null. Sub-areas without a credible benchmark are marked unscored or proxy. Speed for tiers without measurements is ESTIMATED from a calibrated bandwidth model or null when the model is not calibrated.",
-  "rai:dataCollectionRawData": "Raw ingested files are kept per run as CI artifacts; raw speed repeats are released in speed_runs.csv.",
-  "rai:dataPreprocessingProtocol": "Name/lineage matching of benchmark entries to hub repositories (auto-accept >= 0.85, human review 0.40-0.85); unit normalization; ratio-to-best normalization per sub-area and metric against overall and commercial references (method ratio_v1); evidence levels propagate as the weakest input.",
-  "rai:dataAnnotationProtocol": "License tiers: a five-step decision procedure applied to the license text, first rule that fires wins, governing clause quoted (<= 2 sentences) with a link; debatable cases take the stricter tier and are marked with an asterisk. A random sample is double-coded and agreement is reported (Cohen's kappa).",
-  "rai:dataAnnotationPlatform": "Plain YAML files in a version-controlled repository, reviewed through pull requests.",
-  "rai:annotationsPerItem": "1 (2 for the double-coded reliability sample)",
-  "rai:dataBiases": "Coverage follows hub popularity and benchmark presence, favouring well-documented, English-centric, larger-organisation models. ASR scores are English-only in v1. Arena-based metrics inherit sampling and selective-disclosure biases of the arenas. Normalized scores inherit benchmark contamination and saturation. Measured speed covers CPU runners and one Apple machine; GPU tiers are estimated or published.",
-  "rai:dataLimitations": "Scores are relative to a moving frontier and comparable only within a sub-area and snapshot. Most quantized scores are ESTIMATED. License tiers are guidance, not legal advice, and do not cover training-data provenance. Not suitable for ranking models across sub-areas or as evidence of real-world task quality without validation.",
-  "rai:dataUseCases": "Choosing an open-weight model for a task, hardware tier and license need; studying quantization retention across modalities; studying the gap between commercially usable and overall open frontiers; calibrating speed estimates. Not intended for vendor ranking claims or legal decisions.",
-  "rai:dataSocialImpact": "Lowers the cost of running models locally (privacy, cost, energy) and reduces accidental license violations; also lowers the barrier to unmonitored local use of capable models. Each model's acceptable-use terms are linked.",
-  "rai:personalSensitiveInformation": "None. The dataset contains model metadata and benchmark results only. Organisation and model names are public identifiers.",
-  "rai:hasSyntheticData": false,
-  "rai:dataReleaseMaintenancePlan": "Monthly automated refresh via a pull request that lists reference-model and license-tier changes for human review; each snapshot is immutable, versioned, checksummed and deposited with a DOI; corrections go into the next snapshot; a hand-off plan and contribution guide are in the repository."
+   ]
+  },
+  {
+   "@type": "cr:RecordSet",
+   "@id": "references",
+   "name": "references",
+   "description": "Reference (best open-weight) model per sub-area, metric and frontier.",
+   "field": [
+    {
+     "@type": "cr:Field",
+     "@id": "references/sub_area",
+     "name": "sub_area",
+     "description": "Sub-area id.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-references"
+      },
+      "extract": {
+       "jsonPath": "$.references[*].sub_area"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "references/metric",
+     "name": "metric",
+     "description": "Metric id from config/taxonomy.yaml.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-references"
+      },
+      "extract": {
+       "jsonPath": "$.references[*].metric"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "references/frontier",
+     "name": "frontier",
+     "description": "overall or commercial.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-references"
+      },
+      "extract": {
+       "jsonPath": "$.references[*].frontier"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "references/model_id",
+     "name": "model_id",
+     "description": "Reference (best) model for this sub-area, metric and frontier.",
+     "dataType": "sc:Text",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-references"
+      },
+      "extract": {
+       "jsonPath": "$.references[*].model_id"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "references/value",
+     "name": "value",
+     "description": "Reference score in the metric's own unit.",
+     "dataType": "sc:Float",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-references"
+      },
+      "extract": {
+       "jsonPath": "$.references[*].value"
+      }
+     }
+    },
+    {
+     "@type": "cr:Field",
+     "@id": "references/as_of",
+     "name": "as_of",
+     "description": "Date of the reference score.",
+     "dataType": "sc:Date",
+     "source": {
+      "fileObject": {
+       "@id": "atlas-references"
+      },
+      "extract": {
+       "jsonPath": "$.references[*].as_of"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "rai:dataCollection": "Automated monthly collection from public sources: Hugging Face Hub model metadata (API), public leaderboards and benchmark result repositories per sub-area (each listed with URL, access date and reuse terms in config/sources.yaml), model cards and papers. Speed and part of the quality data are MEASURED by pinned harnesses on GitHub-hosted CI runners (4 vCPU / 16 GB). License tiers come from a rule table plus a hand audit of the most-downloaded families, with the governing clause quoted.",
+ "rai:dataCollectionType": [
+  "Web Scraping",
+  "Software Collection",
+  "Manual Human Curation",
+  "Experiments"
+ ],
+ "rai:dataCollectionTimeframe": "Monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-08T02:46:10Z.",
+ "rai:dataCollectionMissingData": "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without a credible benchmark use a documented proxy metric. Speed for variants without a measurement is PREDICTED from a bandwidth model fitted on measured runs only, or null.",
+ "rai:dataCollectionRawData": "Raw measurement rows (all repeats, machine spec, runtime version) are in data/measured/ and bench/ results; raw ingested source files are kept per run as CI artifacts.",
+ "rai:dataPreprocessingProtocol": "Matching of benchmark entries to Hub repositories (auto-accept above a confidence threshold, human review below; precision audited on a 50-item sample), unit normalization, ratio-to-best normalization per sub-area and metric against the overall and commercial references, memory and fit estimates. Evidence levels propagate as the weakest input.",
+ "rai:dataAnnotationProtocol": "License tiers: a fixed decision procedure applied to the license text; the first rule that fires wins; the governing clause is quoted with a link. Debatable cases take the stricter tier and are marked. A random sample was coded a second time and agreement is reported as Cohen's kappa.",
+ "rai:dataAnnotationPlatform": "Plain YAML files in a version-controlled repository, reviewed through pull requests.",
+ "rai:annotationsPerItem": "1 (2 for the double-coded reliability sample)",
+ "rai:dataBiases": "Coverage follows Hub popularity and benchmark presence, which favours well-documented, English-centric models from larger organisations. Arena-based metrics inherit the arenas' sampling and selective-disclosure biases. Normalized scores inherit benchmark contamination and saturation. Measured speed covers CPU runners; other tiers are predicted or published.",
+ "rai:dataLimitations": "Scores are relative to a moving frontier and comparable only within a sub-area and snapshot. Many quantized scores are PREDICTED rather than measured. License tiers are guidance, not legal advice, and do not cover training-data provenance. Not suitable for ranking models across sub-areas or as evidence of real-world task quality without separate validation.",
+ "rai:dataUseCases": "Choosing an open-weight model for a task, hardware tier and license need; studying quantization retention across modalities; studying the gap between the commercially usable and overall open frontiers; calibrating speed predictions. Not intended for vendor ranking claims or legal decisions.",
+ "rai:dataSocialImpact": "Lowers the cost of running models locally (privacy, cost, energy) and reduces accidental license violations; also lowers the barrier to unmonitored local use of capable models. Each model's acceptable-use terms are linked from its license entry.",
+ "rai:personalSensitiveInformation": "None. The dataset holds model metadata and benchmark results only; organisation and model names are public identifiers.",
+ "rai:hasSyntheticData": false,
+ "rai:dataReleaseMaintenancePlan": "Monthly automated refresh through a pull request that lists reference-model and license-tier changes for review before merge. Snapshots are immutable and checksummed; corrections go into the next snapshot and its changelog; a DOI per release follows the review period."
 }
