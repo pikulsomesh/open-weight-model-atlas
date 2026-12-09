@@ -70,7 +70,7 @@ Section & Question it answers \\
 \ref{app:x-choice} Choosing among models that fit & Which models are never the best pick on quality, speed and memory? How far do sub-1B models go? Do fine-tunes beat their parents? \\
 \ref{app:x-catalog} The catalog & What is released, repackaged and scored, and which benchmarks are saturated? \\
 \ref{app:x-user} Using the atlas & What does a reader get for a concrete request, do downloads point to the best model, and what does a full local toolkit cost? \\
-\ref{app:datasheet} Datasheet & Datasheet and Croissant record. \\
+\ref{app:datasheet} Datasheet and maintenance & Datasheet, Croissant record, and how monthly snapshots and daily updates are produced. \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -265,6 +265,8 @@ Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\cir
 \input{sections/B_extended}
 
 \FloatBarrier
-\section{Datasheet and Croissant record}
+\section{Datasheet, Croissant record and maintenance}
 \label{app:datasheet}
+\paragraph{Maintenance and updates.} \REMAIN{(Confirm when the update workflow is merged.)} Two scheduled GitHub Actions jobs, on GitHub-hosted runners only, keep \atlas current. A \emph{monthly full refresh} re-reads the Hub catalog and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a reviewed pull request whose merge is the versioned monthly snapshot. A \emph{daily update} polls the Hub for new releases: the newest and trending repositories of each listing, plus the newest repositories of the publishers already in the atlas. It admits at most 25 new original models a day that are at most 45 days old, carry a v1 task tag, are not quantizations, adapters or re-uploads, and pass the monthly popularity bar. Only those models are fetched, rebuilt, measured and renormalized, together with their own sub-areas (a new model can become the reference); a check that nothing else changed lets the update merge and redeploy the site automatically, and any other difference waits for review. A new model therefore appears within about a day of crossing the bar, with its model-card (\lev{published}) and own \lev{measured} results; leaderboard scores refresh with the monthly snapshot. We poll rather than react to events, because Hub webhooks watch only named repositories, users or organizations, are capped at 1,000 triggers a day and need a public endpoint outside GitHub Actions \citep{hfwebhooks}. The paper analyses the frozen monthly snapshot only.
+
 The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers from \texttt{paper/metadata/datasheet.md}.}
