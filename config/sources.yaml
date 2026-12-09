@@ -164,6 +164,21 @@ hf_inventory:
     gguf_types: [IQ1_S, IQ1_M, TQ1_0, TQ2_0, IQ2_XXS, IQ2_M, Q2_K, Q3_K_M, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]
     repo_bit_labels: [3bit, 4bit, 6bit, 8bit]
 
+# ---------------------------------------------------------------- daily live update
+# tools/watch_releases.py (monthly-refresh.yml, mode live, 06:41 UTC daily): which new Hub
+# releases enter the atlas between monthly refreshes. The bars are the hf_inventory ones above;
+# a "known publisher" (>= fast_lane_min_models models already in the atlas) gets in with
+# fast_lane_min_likes likes. See docs/live_updates.md.
+watch:
+  window_days: 45            # only repos created this recently count as new releases
+  newest_limit: 1000         # per listing, sort=createdAt
+  trending_limit: 1000       # per listing, sort=trendingScore
+  author_limit: 100          # newest repos per known publisher
+  fast_lane_min_models: 3
+  fast_lane_min_likes: 5
+  max_admit: 25              # per day, most liked first; the rest wait a day
+  max_allowlist: 10          # allowlist ids not yet in the atlas, admitted whatever their age or likes
+
 # ---------------------------------------------------------------- score sources
 sources:
   - id: lmarena

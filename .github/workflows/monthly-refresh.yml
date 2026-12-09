@@ -1,28 +1,43 @@
-# Monthly refresh of the whole atlas, on GitHub-hosted runners only (public repo: Actions
-# minutes are free, so this costs $0). Secrets: HF_TOKEN (Hub rate limits), passed on to
-# the measurement workflows with `secrets: inherit`.
+# Refresh of the atlas, on GitHub-hosted runners only (public repo: Actions minutes are free,
+# so this costs $0). Secrets: HF_TOKEN (Hub rate limits), passed on to the measurement
+# workflows with `secrets: inherit`. Two modes (docs/live_updates.md):
 #
-#   1. catalog  - re-pull the Hugging Face catalog and leaderboards (make ingest + build) and
-#                 pick the models that are new since the last catalog and not yet measured
+#   full (monthly, 05:17 UTC on the 2nd): re-pull the whole Hub catalog and every leaderboard;
+#        the result is a reviewed PR and the month's snapshot.
+#   live (daily, 06:41 UTC): tools/watch_releases.py polls the Hub for new releases that cross
+#        the atlas's inclusion bar; only those models are fetched (tools/live_ingest.py) into the
+#        raw snapshot main was built from (data/live/raw_source.json), so the rebuild changes only
+#        their sub-areas. tools/live_locality.py checks that; a LOCAL update is merged and
+#        deployed without review (repo variable LIVE_AUTOMERGE=false turns that off), anything
+#        else waits as a PR. Nothing new = the run stops after the ~5 min check.
+#
+# Steps of either mode:
+#   1. catalog  - full: re-pull the Hugging Face catalog and leaderboards (make ingest);
+#                 live: watch + live_ingest on the previous raw snapshot. Then make build and pick the models that are new since the last catalog and not yet measured
 #                 (tools/refresh_new_models.py).
 #   2. speed    - bench-cpu.yml on those models only (catalog breadth pass on linux-x64).
 #   3. quality  - quality-eval.yml on those models only (auto-expansion rules, auto=only).
 #   4. publish  - add the new result CSVs, rebuild atlas.json and the site data, validate,
-#                 write docs/changelog/<date>.md and open a PR from data-refresh/<date>-<run>.
-#                 Nothing is ever pushed to main; merging the PR redeploys the site (pages.yml).
+#                 write docs/changelog/<date>.md (live: docs/changelog/live/<date>.md) and open a
+#                 PR from data-refresh/<date>-<run> (live: data-live/<date>-<run>). Full: merging
+#                 the PR redeploys the site. Live: merged by the workflow if LOCAL, then pages.yml
+#                 is dispatched (merges made with GITHUB_TOKEN do not trigger workflows).
 #
 # Triggers: monthly schedule, manual dispatch, and pushes to claude/** branches whose head
 # commit message contains "[refresh ...]" (test of this workflow; options as key=value, e.g.
-# "[refresh backfill=1 max_speed=3 max_quality=2]"). A push test commits its result back onto
+# "[refresh backfill=1 max_speed=3 max_quality=2]", or "[refresh mode=live force_ids=org/model]"). A push test commits its result back onto
 # the pushed branch and opens no PR. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
 # ingest and rebuilds from that run's refresh-raw artifact (kept 14 days).
 name: monthly-refresh
 
 on:
   schedule:
-    - cron: "17 5 2 * *"   # 05:17 UTC on the 2nd of each month
+    - cron: "17 5 2 * *"   # full: 05:17 UTC on the 2nd of each month
+    - cron: "41 6 * * *"   # live: 06:41 UTC every day
   workflow_dispatch:
     inputs:
+      mode: {description: 'full = whole catalog (monthly); live = new releases only (daily)', type: choice, options: [full, live], default: full}
+      force_ids: {description: 'live: also add these model ids now (comma-separated)', default: ''}
       max_speed: {description: 'Most new models to speed-test (by downloads; the rest wait a month)', default: '400'}
       max_quality: {description: 'Most new models to quality-test', default: '60'}
       backfill: {description: 'Also measure cataloged models that were never measured', type: boolean, default: false}
@@ -30,13 +45,13 @@ on:
       reuse_run: {description: 'Skip the ingest: reuse raw data from this earlier monthly-refresh run id', default: ''}
   push:
     branches: ["claude/**"]
-    paths: [".github/workflows/monthly-refresh.yml", "tools/refresh_*.py"]
+    paths: [".github/workflows/monthly-refresh.yml", "tools/refresh_*.py", "tools/live_*.py", "tools/watch_releases.py"]
 
 permissions:
   contents: write
   pull-requests: write
   issues: write
-  actions: read
+  actions: write   # live: dispatch pages.yml after an unattended merge
 
 concurrency:
   group: monthly-refresh-${{ github.ref }}
@@ -53,6 +68,8 @@ jobs:
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
     outputs:
+      proceed: ${{ steps.opts.outputs.mode == 'full' || steps.watch.outputs.has_new == 'true' }}
+      mode: ${{ steps.opts.outputs.mode }}
       has_speed: ${{ steps.pick.outputs.has_speed }}
       has_quality: ${{ steps.pick.outputs.has_quality }}
       bench_filters: ${{ steps.opts.outputs.bench_filters }}
@@ -70,6 +87,10 @@ jobs:
           B=$(opt backfill '${{ inputs.backfill && '1' || '0' }}'); [ "$B" = true ] && B=1
           echo "backfill=$B" >> "$GITHUB_OUTPUT"
           echo "reuse_run=$(opt reuse_run '${{ inputs.reuse_run }}')" >> "$GITHUB_OUTPUT"
+          M='${{ inputs.mode || 'full' }}'; [ "${{ github.event.schedule }}" = "41 6 * * *" ] && M=live
+          echo "mode=$(opt mode "$M")" >> "$GITHUB_OUTPUT"
+          echo "force_ids=$(opt force_ids '${{ inputs.force_ids }}')" >> "$GITHUB_OUTPUT"
+          echo "max_admit=$(opt max_admit '')" >> "$GITHUB_OUTPUT"
           F='${{ inputs.bench_filters || 'tasks=catalog runners=linux-x64 extra_top=0 breadth=1 batch=8' }}'
           echo "bench_filters=$F" >> "$GITHUB_OUTPUT"
           cat "$GITHUB_OUTPUT"
@@ -91,43 +112,90 @@ jobs:
           restore-keys: http-
       - run: pip install -e ".[dev]"
       - run: python -m pytest -q tests
-      - name: Ingest (HF Hub + leaderboards)
-        if: steps.opts.outputs.reuse_run == ''
-        run: make ingest
-      - name: Raw data of an earlier run (reuse_run)
-        if: steps.opts.outputs.reuse_run != ''
+      - name: Watch the Hub for new releases (live)
+        id: watch
+        if: steps.opts.outputs.mode == 'live'
+        run: |
+          MA=""; [ -n "${{ steps.opts.outputs.max_admit }}" ] && MA="--max-admit ${{ steps.opts.outputs.max_admit }}"
+          python tools/watch_releases.py --atlas site/data/atlas.json --out refresh/watch \
+            --force-ids "${{ steps.opts.outputs.force_ids }}" $MA
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json; w = json.load(open("refresh/watch/watch.json"))
+          print(f"### Live check {w['checked_at']}\n\nListed {w['listed']} recent or trending Hub repos; "
+                f"admitted {len(w['admitted'])}; skipped {w['skipped']}.\n")
+          for r in w["admitted"]:
+              print(f"- `{r['model_id']}` ({r.get('pipeline_tag')}, {r.get('downloads')} downloads, {r.get('likes')} likes; {r['reason']})")
+          PY
+      - name: Which raw snapshot to start from
+        id: raw
+        if: steps.opts.outputs.reuse_run != '' || (steps.opts.outputs.mode == 'live' && steps.watch.outputs.has_new == 'true')
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REUSE: ${{ steps.opts.outputs.reuse_run }}
+        run: |
+          # reuse_run, else the snapshot main was built from (data/live/raw_source.json, written by
+          # every publish), else the newest raw artifact in the repo (bootstrap).
+          R="${{ github.repository }}"; PAT='^(refresh-raw|raw-[0-9]+)$'
+          if [ -n "$REUSE" ]; then
+            A=$(gh api "repos/$R/actions/runs/$REUSE/artifacts" --jq "[.artifacts[]|select(.name|test(\"$PAT\"))][0]|\"\(.name) \(.workflow_run.id)\"")
+          elif [ -f data/live/raw_source.json ]; then
+            A=$(jq -r '"\(.artifact) \(.run_id)"' data/live/raw_source.json)
+          else
+            A=$(gh api "repos/$R/actions/artifacts?per_page=100" --jq "[.artifacts[]|select(.expired|not)|select(.name|test(\"$PAT\"))][0]|\"\(.name) \(.workflow_run.id)\"")
+          fi
+          set -- $A
+          [ -n "${1:-}" ] && [ -n "${2:-}" ] || { echo "::error::no raw snapshot artifact found"; exit 1; }
+          echo "name=$1" >> "$GITHUB_OUTPUT"; echo "run=$2" >> "$GITHUB_OUTPUT"; echo "raw snapshot: $1 from run $2"
+      - name: Raw data of an earlier run
+        if: steps.raw.outputs.name != ''
         uses: actions/download-artifact@v4
-        with: {name: refresh-raw, path: raw/, run-id: '${{ steps.opts.outputs.reuse_run }}', github-token: '${{ github.token }}'}
+        with: {name: '${{ steps.raw.outputs.name }}', path: raw/, run-id: '${{ steps.raw.outputs.run }}', github-token: '${{ github.token }}'}
+      - name: Ingest (HF Hub + leaderboards)
+        if: steps.opts.outputs.mode == 'full' && steps.opts.outputs.reuse_run == ''
+        run: make ingest
+      - name: Add the new releases to the raw snapshot (live)
+        if: steps.opts.outputs.mode == 'live' && steps.watch.outputs.has_new == 'true'
+        run: |
+          python tools/live_ingest.py --ids refresh/watch/admitted.txt --raw raw
+          python -m pipeline.ingest_benchmarks --only hf_model_index --append
       - name: Save HTTP response cache
-        if: always() && steps.opts.outputs.reuse_run == ''
+        if: always() && steps.opts.outputs.mode == 'full' && steps.opts.outputs.reuse_run == ''
         uses: actions/cache/save@v4
         with:
           path: cache/http
           key: http-${{ github.run_id }}
       - name: Build (new bench/catalog.json)
+        if: steps.opts.outputs.mode == 'full' || steps.watch.outputs.has_new == 'true'
         run: make build
       - name: Pick new, unmeasured models
         id: pick
+        if: steps.opts.outputs.mode == 'full' || steps.watch.outputs.has_new == 'true'
         run: |
           BF=""; [ "${{ steps.opts.outputs.backfill }}" = 1 ] && BF=--backfill
+          [ "${{ steps.opts.outputs.mode }}" = live ] && BF="$BF --only-ids refresh/watch/admitted.txt"
           python tools/refresh_new_models.py --old refresh/old/catalog.json --new bench/catalog.json --out refresh \
             --max-speed "${{ steps.opts.outputs.max_speed }}" --max-quality "${{ steps.opts.outputs.max_quality }}" $BF
           mkdir -p refresh/speed refresh/quality
           cp refresh/catalog_speed.json refresh/speed/catalog.json
           cp refresh/catalog_quality.json refresh/quality/catalog.json
           python -c "import json; d=json.load(open('refresh/new_models.json')); print('speed:', *d['speed'][:50]); print('quality:', *d['quality'][:50])"
+      # 90 days: the next live runs start from this snapshot once its PR is on main
       - uses: actions/upload-artifact@v4
-        with: {name: refresh-raw, path: raw/, retention-days: 14}
+        if: steps.pick.outcome == 'success'
+        with: {name: refresh-raw, path: raw/, retention-days: 90}
       - uses: actions/upload-artifact@v4
+        if: steps.pick.outcome == 'success'
         with: {name: refresh-meta, path: refresh/, retention-days: 30}
       - uses: actions/upload-artifact@v4
+        if: steps.pick.outcome == 'success'
         with: {name: refresh-catalog-speed, path: refresh/speed/catalog.json, retention-days: 7}
       - uses: actions/upload-artifact@v4
+        if: steps.pick.outcome == 'success'
         with: {name: refresh-catalog-quality, path: refresh/quality/catalog.json, retention-days: 7}
 
   speed:
     needs: catalog
-    if: needs.catalog.outputs.has_speed == 'true'
+    if: needs.catalog.outputs.proceed == 'true' && needs.catalog.outputs.has_speed == 'true'
     permissions:
       contents: write
       pull-requests: write
@@ -141,7 +209,7 @@ jobs:
 
   quality:
     needs: catalog
-    if: needs.catalog.outputs.has_quality == 'true'
+    if: needs.catalog.outputs.proceed == 'true' && needs.catalog.outputs.has_quality == 'true'
     permissions:
       contents: write
       pull-requests: write
@@ -155,8 +223,13 @@ jobs:
 
   publish:
     needs: [catalog, speed, quality]
-    if: always() && needs.catalog.result == 'success'
+    if: always() && needs.catalog.result == 'success' && needs.catalog.outputs.proceed == 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
     timeout-minutes: 300   # the rebuild alone takes ~1 h (build) + ~10 min (license batches)
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -213,28 +286,54 @@ jobs:
           python tools/build_site_meta.py
           python tools/annotate_demo_models.py
           python tools/build_kits.py
-      - name: Changelog
+      - name: Scope check (live)
+        id: scope
+        if: needs.catalog.outputs.mode == 'live'
         run: |
-          python tools/refresh_changelog.py --date "${{ steps.add.outputs.date }}" \
+          python tools/live_locality.py --old refresh/old/atlas.json --new site/data/atlas.json \
+            --ids refresh/watch/admitted.txt --out refresh/locality.json --md refresh/locality.md
+      - name: Changelog
+        id: log
+        run: |
+          D="${{ steps.add.outputs.date }}"
+          if [ "${{ needs.catalog.outputs.mode }}" = live ]; then mkdir -p docs/changelog/live; OUT="docs/changelog/live/${D}.md"
+          else OUT="docs/changelog/${D}.md"; fi
+          python tools/refresh_changelog.py --date "$D" --mode "${{ needs.catalog.outputs.mode }}" \
             --old-atlas refresh/old/atlas.json --new-atlas site/data/atlas.json \
             --old-coverage refresh/old/coverage.json --new-coverage docs/reports/coverage.json \
             --new-models refresh/new_models.json \
             --speed-csv ${{ steps.add.outputs.speed }} --quality-csv ${{ steps.add.outputs.quality }} \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
-            --out "docs/changelog/${{ steps.add.outputs.date }}.md"
-          cat "docs/changelog/${{ steps.add.outputs.date }}.md" >> "$GITHUB_STEP_SUMMARY"
+            --out "$OUT"
+          [ -f refresh/locality.md ] && { echo; cat refresh/locality.md; } >> "$OUT"
+          # the raw snapshot this build came from: the next live run starts from it once this is on main
+          mkdir -p data/live
+          jq -n --arg a refresh-raw --arg r "${{ github.run_id }}" --arg m "${{ needs.catalog.outputs.mode }}" --arg d "$D" \
+            '{artifact:$a, run_id:$r, mode:$m, date:$d}' > data/live/raw_source.json
+          echo "file=$OUT" >> "$GITHUB_OUTPUT"
+          cat "$OUT" >> "$GITHUB_STEP_SUMMARY"
       - name: Commit to a refresh branch and open a PR
+        env:
+          MODE: ${{ needs.catalog.outputs.mode }}
+          LOCAL: ${{ steps.scope.outputs.local }}
+          AUTOMERGE: ${{ vars.LIVE_AUTOMERGE != 'false' }}
         run: |
-          D="${{ steps.add.outputs.date }}"
+          D="${{ steps.add.outputs.date }}"; LOG="${{ steps.log.outputs.file }}"
+          R="${{ github.repository }}"; RUN_URL="${{ github.server_url }}/$R/actions/runs/${{ github.run_id }}"
           BASE="${GITHUB_REF_NAME}"
-          B="data-refresh/${D}-${{ github.run_id }}"
+          if [ "$MODE" = live ]; then
+            B="data-live/${D}-${{ github.run_id }}"; N=$(grep -c . refresh/watch/admitted.txt || true)
+            TITLE="Live atlas update ${D}: ${N} new model(s) in ${{ steps.scope.outputs.affected }}"
+          else
+            B="data-refresh/${D}-${{ github.run_id }}"; TITLE="Monthly atlas refresh ${D}"
+          fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$B"
           git add site/data bench/catalog.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
-                  docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog
+                  docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog data/live
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
-          git commit -q -m "data: monthly refresh ${D} (run ${{ github.run_id }})"
+          git commit -q -m "data: ${TITLE} (run ${{ github.run_id }})"
           if [ "${{ github.event_name }}" = push ]; then
             # Test push: a new branch cut from a claude/** branch carries its workflow edits, which
             # GITHUB_TOKEN may not push, so the result goes back onto the tested branch (as in data-build).
@@ -246,17 +345,38 @@ jobs:
           fi
           git push -q origin "$B"
           {
-            echo "Automated monthly refresh from [run ${{ github.run_id }}](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})."
+            echo "Automated ${MODE} refresh from [run ${{ github.run_id }}]($RUN_URL)."
             echo "Speed job: ${{ needs.speed.result }}; quality job: ${{ needs.quality.result }}. Tests, schema validation and the anonymity check passed in the run."
             echo "PRs opened by Actions do not trigger other workflows, so the checks list may be empty."
-            echo; cat "docs/changelog/${D}.md"
+            echo; cat "$LOG"
           } > body.md
           head -c 60000 body.md > body_cut.md
-          jq -n --arg t "Monthly atlas refresh ${D}" --arg h "$B" --arg b "$BASE" --rawfile body body_cut.md \
+          jq -n --arg t "$TITLE" --arg h "$B" --arg b "$BASE" --rawfile body body_cut.md \
             '{title:$t, head:$h, base:$b, body:$body}' > pr.json
-          if gh api "repos/${{ github.repository }}/pulls" --input pr.json --jq .html_url; then exit 0; fi
+          PR=$(gh api "repos/$R/pulls" --input pr.json --jq .number || true)
+          UNATTENDED=false
+          [ "$MODE" = live ] && [ "$LOCAL" = true ] && [ "$AUTOMERGE" = true ] && [ "$BASE" = main ] && UNATTENDED=true
+          if [ -n "$PR" ]; then
+            echo "PR #$PR"
+            if [ "$UNATTENDED" = true ]; then
+              if gh api -X PUT "repos/$R/pulls/$PR/merge" -f merge_method=squash -f commit_title="data: ${TITLE} (#$PR)" --jq .sha; then
+                gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main && echo "site redeploy dispatched"
+              else
+                echo "::warning::Could not merge PR #$PR (main moved or a conflict); it waits for review."
+              fi
+            fi
+            exit 0
+          fi
+          if [ "$UNATTENDED" = true ]; then
+            # Actions may not open PRs in this repo: a LOCAL live update goes straight onto main instead.
+            for i in 1 2 3; do
+              git pull --rebase -q origin main && git push -q origin "HEAD:main" && \
+                { gh api -X POST "repos/$R/actions/workflows/pages.yml/dispatches" -f ref=main; exit 0; }
+              sleep $((i * 10))
+            done
+          fi
           echo "::warning::Could not open the PR (Settings > Actions > General > Allow GitHub Actions to create pull requests). Opening an issue instead."
-          jq -n --arg t "Monthly atlas refresh ${D}: review branch ${B}" \
-            --arg body "Actions could not open the PR. Compare and open it here: ${{ github.server_url }}/${{ github.repository }}/compare/${BASE}...${B}?expand=1" \
+          jq -n --arg t "${TITLE}: review branch ${B}" \
+            --arg body "Actions could not open the PR. Compare and open it here: ${{ github.server_url }}/$R/compare/${BASE}...${B}?expand=1" \
             '{title:$t, body:$body}' > issue.json
-          gh api "repos/${{ github.repository }}/issues" --input issue.json --jq .html_url
+          gh api "repos/$R/issues" --input issue.json --jq .html_url

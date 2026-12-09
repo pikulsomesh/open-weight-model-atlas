@@ -86,9 +86,15 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--max-speed", type=int, default=400)
     ap.add_argument("--max-quality", type=int, default=60)
     ap.add_argument("--backfill", action="store_true")
+    ap.add_argument("--only-ids", help="file with model ids: measure only these (live update)")
     a = ap.parse_args(argv)
 
     old, new = load_catalog(a.old), load_catalog(a.new)
+    old_ids = {m["model_id"] for m in old.get("models", [])}
+    new_ids = {m["model_id"] for m in new.get("models", [])}
+    if a.only_ids:
+        only = {x.strip() for x in Path(a.only_ids).read_text().splitlines() if x.strip()}
+        new = {**new, "models": [m for m in new.get("models", []) if m["model_id"] in only]}
     speed_done = ids_in_csvs(SPEED_GLOBS, ("model_id",))
     quality_done = ids_in_csvs([QUALITY_GLOB], ("source_model", "match_hint"))
     speed, speed_left = pick(new, old, speed_done, a.backfill, a.max_speed, keep=speed_runnable)
@@ -102,8 +108,6 @@ def main(argv: list[str] | None = None) -> int:
         curated = {e.get("model_id") for v in cfg.values() if isinstance(v, list) for e in v if isinstance(e, dict)}
     quality, quality_left = pick(new, old, quality_done | curated, a.backfill, a.max_quality, QUALITY_SUBS)
 
-    old_ids = {m["model_id"] for m in old.get("models", [])}
-    new_ids = {m["model_id"] for m in new.get("models", [])}
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     base = {k: v for k, v in new.items() if k != "models"}
