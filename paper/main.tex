@@ -44,6 +44,7 @@
   \renewcommand{\AUTHORNOTE}[1]{}
 \fi
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\IfFileExists{generated/snapshot_numbers.tex}{\input{generated/snapshot_numbers.tex}}{}
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run paper/figures.py}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\PH{#1.tex missing: run paper/figures.py}}}
 
