@@ -1720,6 +1720,27 @@ def _front(pts, ix):
     return keep
 
 
+_HOME = None
+
+
+def metric_home(m, seen=(), rows=()):
+    """Sub-area a metric belongs to: the taxonomy sub-area that lists it as primary (the one with most scored rows
+    if several do), else the sub-area most of its scored models are filed under. Models filed elsewhere keep their
+    score on the metric, but never relabel it."""
+    global _HOME
+    if _HOME is None:
+        from figures import taxonomy
+        _HOME = defaultdict(list)
+        for s in taxonomy():
+            for pm in s.get("primary_metrics") or []:
+                _HOME[pm["id"]].append(s["id"])
+    cnt = Counter(x["sub"] for x in rows if x["metric"] == m)
+    home = _HOME.get(m) or []
+    if home:
+        return max(home, key=lambda h: (cnt.get(h, 0), -home.index(h)))
+    return cnt.most_common(1)[0][0] if cnt else (sorted(seen)[0] if seen else "")
+
+
 def pareto(atlas, rows, nums, path):
     """Per primary metric: scored edge models with a measured, fitting file. A file inherits its original's score
     (>=3.5 bits; Sec. 5.3 measures what that costs). A model is on a frontier if any of its files is."""
@@ -1771,7 +1792,7 @@ def pareto(atlas, rows, nums, path):
         memsave = top_small["m"] / small["m"]
         med_par = np.median([best[p][1]["params"] or np.nan for p in f3]) / 1e9 if f3 else None
         med_all = np.median([best[p][1]["params"] or np.nan for p in models]) / 1e9
-        d = dict(metric=m, sub=sorted(subs_of[m])[0], unit=u, n=len(models), nf=len(pts), fs=len(fs), fm=len(fm), f3=len(f3),
+        d = dict(metric=m, sub=metric_home(m, subs_of[m], edge_rows), unit=u, n=len(models), nf=len(pts), fs=len(fs), fm=len(fm), f3=len(f3),
                  dom=len(models) - len(f3), speedup=speedup, memsave=memsave, top=top, fast=fast, small=small,
                  pts=pts, front3=f3, fronts=fs, frontm=fm, med_par=med_par, med_all=med_all, hib=hib)
         out.append(d)
