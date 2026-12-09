@@ -1397,6 +1397,16 @@ def sensitivity(atlas, subs, nums, path):
     nums.set("x.sens.min", min(r[2] for r in allv), "{:.0f}")
     nums.set("x.sens.max", max(r[2] for r in allv), "{:.0f}")
     nums.set("x.sens.allgap.n", len(allgap))
+    grp, other = None, []
+    for r in R:
+        if r[1] is None:
+            grp = r[0]
+            continue
+        if not grp or not grp.startswith("Edge model"):
+            if r[2] is not None and not r[0].startswith("all gap"):
+                other.append(r[2])
+    nums.set("x.sens.choice.min", min(other), "{:.0f}")
+    nums.set("x.sens.choice.max", max(other), "{:.0f}")
     return R
 
 
@@ -2191,7 +2201,7 @@ def retrospective(atlas, subs, nums, path):
         prog = [per_metric_score(x["e"]["y"], fin["y"], f["kind"], f["hib"]) if x["e"] and fin else None for x in ser]
         changes = [k for k in range(1, len(ser)) if ser[k]["e"] and (ser[k - 1]["e"] is None or ser[k]["e"]["model"] != ser[k - 1]["e"]["model"])]
         fchanges = [k for k in range(1, len(ser)) if ser[k]["o"] and (ser[k - 1]["o"] is None or ser[k]["o"]["model"] != ser[k - 1]["o"]["model"])]
-        rows.append(dict(sub=sub, metric=f["metric"], n=n, ser=ser, prog=prog, changes=changes, fchanges=fchanges,
+        rows.append(dict(sub=sub, metric=f["metric"], n=n, ser=ser, prog=prog, changes=changes, fchanges=fchanges, f=f,
                          under=f["metric"] in UNDER_REVIEW_METRICS, big=any(not x["edge"] and x["params"] for x in f["pts"])))
     idx = {d: k for k, d in enumerate(months)}
     marks = ["2024-12-31", "2025-06-30", "2025-12-31", "2026-06-30", "2026-12-01"]
@@ -2262,7 +2272,7 @@ def draw_retro(axes, st, rt):
     for r in gap:
         ax.step(x, [v["r"] if v["r"] is not None else np.nan for v in r["ser"]], where="post", color=st.GRAY_LIGHT, linewidth=0.8)
     med = [np.nanmedian([r["ser"][k]["r"] if r["ser"][k]["r"] is not None else np.nan for r in gap]) for k in x]
-    ax.step(x, med, where="post", color=st.RED, linewidth=1.8, label="median")
+    ax.step(x, med, where="post", color=st.RED, linewidth=1.8, label="median over metrics")
     ax.set_ylim(0, 104)
     ax.set_ylabel("% of open best")
     ax.legend(fontsize=7, frameon=False, loc="lower left")
@@ -2287,41 +2297,52 @@ def draw_retro(axes, st, rt):
         ax.set_xticks(ticks, tl, fontsize=7, rotation=0)
 
 
+def retro_panels(rt):
+    """Metrics worth a panel: the two lines differ at some month, or the best model that fits changed."""
+    out = []
+    for r in rt["rows"]:
+        differ = any(x["e"] and x["o"] and x["e"]["model"] != x["o"]["model"] for x in r["ser"])
+        if differ or r["changes"]:
+            out.append(r)
+    return out
+
+
 def draw_retro_grid(fig, st, rt):
-    """Small multiples: running best model that fits (red) and running best open model (blue), raw metric values."""
-    months, rows = rt["months"], rt["rows"]
-    n = len(rows)
-    nc = 5
-    nr = int(math.ceil(n / nc))
-    axes = fig.subplots(nr, nc, sharex=True)
+    """Small multiples on one 0-100 scale: running best that fits (red) and running best open model (blue), each as % of
+    the best open model at the snapshot (Eq. 1)."""
+    from figures import per_metric_score
+    from matplotlib.lines import Line2D
+    months = rt["months"]
+    rows = retro_panels(rt)
+    nc = 4
+    nr = int(math.ceil(len(rows) / nc))
+    axes = fig.subplots(nr, nc, sharex=True, sharey=True)
     x = np.arange(len(months))
     flat = list(np.array(axes).flat)
     for ax, r in zip(flat, rows):
-        sgn = 1 if r["ser"][-1]["o"] is None or r["ser"][0] is None else 1
-        e = np.array([x_["e"]["y"] if x_["e"] else np.nan for x_ in r["ser"]], dtype=float)
-        o = np.array([x_["o"]["y"] if x_["o"] else np.nan for x_ in r["ser"]], dtype=float)
-        hib = r["ser"][-1]["o"] is None or True
+        f = r["f"]
+        ref = r["ser"][-1]["o"]["y"]
+        sc = lambda v: per_metric_score(v, ref, f["kind"], f["hib"]) if v is not None else np.nan  # noqa: E731
+        e = np.array([sc(v["e"]["y"]) if v["e"] else np.nan for v in r["ser"]], dtype=float)
+        o = np.array([sc(v["o"]["y"]) if v["o"] else np.nan for v in r["ser"]], dtype=float)
+        ax.fill_between(x, e, o, step="post", color=st.GRAY_BG, linewidth=0)
         ax.step(x, e, where="post", color=st.RED, linewidth=1.6)
         ax.step(x, o, where="post", color=st.BLUE, linewidth=1.0, linestyle=(0, (3, 1.5)))
-        ax.fill_between(x, e, o, step="post", color=st.GRAY_BG, linewidth=0)
-        t = f"{r['sub'].split('.')[1].replace('_', ' ')}"
-        from matplotlib.ticker import MaxNLocator
-        ax.yaxis.set_major_locator(MaxNLocator(3))
-        ax.set_title(t, fontsize=7.5, pad=2)
-        ax.text(0.02, 0.04, LABEL.get(r["metric"], r["metric"]) + ("*" if r["under"] else ""), transform=ax.transAxes,
-                fontsize=6, color=st.GRAY_DARK, va="bottom")
-        ax.tick_params(labelsize=6)
-        if r["metric"] in ("librispeech_clean_wer", "tts_intel_wer", "clone_wer"):
-            ax.invert_yaxis()
-    for ax in flat[n:]:
+        sub = r["sub"].split(".")[1].replace("_", " ").replace("classification detection", "classif.")
+        ax.set_title(f"{sub}: {LABEL.get(r['metric'], r['metric'])}" + ("*" if r["under"] else ""), fontsize=7.5, pad=2)
+        ax.set_ylim(0, 104)
+        ax.set_yticks([0, 50, 100])
+        ax.tick_params(labelsize=7)
+    for ax in flat[len(rows):]:
         ax.set_visible(False)
     ticks = [k for k, d in enumerate(months) if d[5:7] == "01" or k == len(months) - 1]
-    for ax in flat[:n]:
+    for ax in flat[:len(rows)]:
         ax.set_xticks(ticks, [("Dec 26" if months[k] == "2026-12-01" else "Jan " + months[k][2:4]) for k in ticks])
-    from matplotlib.lines import Line2D
+    for k in range(nr):
+        flat[k * nc].set_ylabel("% of best (Dec 26)", fontsize=8)
     fig.legend([Line2D([], [], color=st.RED, linewidth=1.6), Line2D([], [], color=st.BLUE, linewidth=1.0, linestyle=(0, (3, 1.5)))],
                ["best model that fits 16 GB", "best open model"], loc="outside lower center", ncol=2, fontsize=8, frameon=False)
-    return flat[:n]
+    return flat[:len(rows)]
 
 
 def plain_log(fig):
@@ -2441,7 +2462,8 @@ def run(atlas, subs, nums, out, plt, st, save, root):
         draw_retro(axes, st, rt)
         st.panel_labels(axes)
         save(fig, "fig_x_retro")
-        fig = plt.figure(figsize=(st.FULL, 1.45 * math.ceil(len(rt["rows"]) / 5) + 0.4), layout="constrained")
+        nums.set("x.retro.panels", len(retro_panels(rt)))
+        fig = plt.figure(figsize=(st.FULL, 1.45 * math.ceil(len(retro_panels(rt)) / 4) + 0.4), layout="constrained")
         draw_retro_grid(fig, st, rt)
         save(fig, "fig_x_retro_grid")
     saturation(rows, nums, out / "tab_x_saturation.tex")
