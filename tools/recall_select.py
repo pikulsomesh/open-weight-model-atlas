@@ -31,6 +31,12 @@ ROOT = Path(__file__).resolve().parents[1]
 TOP_EDGE, NEAR, POP_LIKES, POP_DL = 15, 0.05, 10, 1000
 CROWDED = {"ifeval", "imagenet_top1"}
 CROWDED_LIKES = 100
+# Hand-checked wrong identities among exact display-name finds (2026-12-09)
+REJECT = {
+    "Yntec/Luma": "VBench 'Luma' is Luma AI's closed video model; this repo is a Stable Diffusion checkpoint",
+    "vinguyen0891/Vivy-R-Vision-3B-GGUF": "GGUF repackage with no parameter count; not a video generator",
+    "glenn2/LFG-3": "VoiceBench 'LFG-3' row; this repo's card does not identify it as that system",
+}
 JUNK_AUTHORS = {"tiny-random", "hf-internal-testing", "trl-internal-testing", "optimum-internal-testing"}
 
 
@@ -61,7 +67,8 @@ def main() -> int:
     out = []
     for r in f.itertuples():
         author = str(r.hf_id).split("/")[0].lower()
-        if author in JUNK_AUTHORS:
+        if author in JUNK_AUTHORS or r.hf_id in REJECT or any(
+                t in str(r.hf_id).lower() for t in ("-gguf", "-awq", "-gptq", "-mlx", "-fp8")):
             continue
         named = r.how != "hf_id"
         if named and (str(r.how).startswith("fuzzy") or ((r.likes or 0) < 5 and (r.downloads or 0) < 1000)):

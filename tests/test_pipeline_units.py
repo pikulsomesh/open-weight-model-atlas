@@ -165,3 +165,27 @@ def test_text_metrics_match_multimodal_llms():
     assert area_tags(None) is None
     assert key("Gemma 3 4B IT") == key("google/gemma-3-4b-it")
     assert key("Qwen3.5-9B") == key("Qwen/Qwen3.5-9B")
+
+
+def test_quantized_filter_keeps_misdeclared_originals():
+    # recall sweep 2026-12-09: these originals were filtered as "quantized"
+    smol = {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+            "tags": ["transformers", "safetensors", "base_model:quantized:HuggingFaceTB/SmolLM2-1.7B"]}
+    tiny = {"id": "TinyLlama/TinyLlama-1.1B-Chat-v0.6", "tags": ["safetensors", "gguf", "llama"]}
+    assert is_quantized_repo(smol) is None
+    assert is_quantized_repo(tiny) is None
+    # real repackages stay filtered
+    assert is_quantized_repo({"id": "x/M-FP8-dynamic", "tags": ["safetensors", "base_model:quantized:o/M"]}) == "fp8"
+    assert is_quantized_repo({"id": "x/M", "tags": ["safetensors", "compressed-tensors",
+                                                     "base_model:quantized:o/M"]}) == "other"
+    assert is_quantized_repo({"id": "x/M", "tags": ["safetensors", "awq"]}) == "awq"
+    assert is_quantized_repo({"id": "x/M", "tags": ["gguf", "base_model:quantized:o/M"]}) == "gguf"
+
+
+def test_infer_pipeline_tag():
+    from pipeline.ingest_hf import infer_pipeline_tag
+    assert infer_pipeline_tag(["mistral"], {"architectures": ["MistralForCausalLM"]}) == "text-generation"
+    assert infer_pipeline_tag(["t5", "text2text-generation"], None) == "text2text-generation"
+    assert infer_pipeline_tag(["chatglm"], {"architectures": ["ChatGLMModel"], "model_type": "chatglm"}) == "text-generation"
+    assert infer_pipeline_tag([], {"architectures": ["Qwen2VLForConditionalGeneration"]}) == "image-text-to-text"
+    assert infer_pipeline_tag([], {"architectures": ["WhisperForConditionalGeneration"]}) is None

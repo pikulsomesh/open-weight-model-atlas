@@ -62,21 +62,48 @@ def hf_list(http: Http, params: dict, max_items: int) -> list[dict]:
     return out[:max_items]
 
 
+QUANT_NAME = ("-gguf", "-awq", "-gptq", "-mlx", "-exl2", "-4bit", "-8bit", "-bnb", "-fp8", "-int4",
+              "-int8", "-w4a16", "-w8a8", "-nvfp4", "-fp4", "-quantized")
+
+
 def is_quantized_repo(m: dict) -> str | None:
+    """Quant method of a repackaged checkpoint, None for an original.
+
+    Two false positives seen in the catalog recall sweep (2026-12-09) are let through: an original
+    that also ships a GGUF file next to its safetensors (TinyLlama-1.1B-Chat-v0.6), and an original
+    whose card declares its base as "quantized" by mistake (SmolLM2-*-Instruct, SmolVLM2-*-Video):
+    full safetensors weights, no other quant tag and no quant token in the name."""
     tags = {t.lower() for t in m.get("tags", [])}
-    for t in tags:
-        if t.startswith("base_model:quantized:"):
-            for k, v in QUANT_TAGS.items():
-                if k in tags:
-                    return v
-            return "other"
-    for k, v in QUANT_TAGS.items():
-        if k in tags:
-            return v
     name = m["id"].split("/")[-1].lower()
-    for k in ("-gguf", "-awq", "-gptq", "-mlx", "-exl2", "-4bit", "-8bit", "-bnb"):
+    for k in QUANT_NAME:
         if k in name:
             return k.strip("-").replace("4bit", "bnb").replace("8bit", "bnb")
+    hits = [v for k, v in QUANT_TAGS.items() if k in tags]
+    full_weights = "safetensors" in tags and not tags & {"compressed-tensors", "fp8", "8-bit", "4-bit"}
+    if hits and not (set(hits) == {"gguf"} and full_weights):
+        return hits[0]
+    if any(t.startswith("base_model:quantized:") for t in tags) and not full_weights:
+        return "other"
+    return None
+
+
+def infer_pipeline_tag(tags: list[str], cfgj: dict | None) -> str | None:
+    """Pipeline tag for a repo that has none on the Hub (mistralai/Mistral-7B-v0.3, zai-org/chatglm3-6b,
+    google/flan-t5-*): from its task tags, else from config.json architectures. Text-only guesses;
+    anything else stays untagged (classify drops it) unless curated/model_overrides.yaml sets it."""
+    tl = {t.lower() for t in tags}
+    for t in ("text-generation", "text2text-generation", "image-text-to-text", "summarization"):
+        if t in tl:
+            return t
+    archs = [str(a) for a in ((cfgj or {}).get("architectures") or [])]
+    if any(a.endswith(("VLForConditionalGeneration", "ForVision2Seq", "ForImageTextToText")) for a in archs):
+        return "image-text-to-text"
+    if any(a.endswith("ForCausalLM") or a.startswith(("ChatGLM", "GLM")) for a in archs):
+        return "text-generation"
+    if any(a.startswith(("T5", "MT5", "UMT5", "Bart")) and a.endswith("ForConditionalGeneration") for a in archs):
+        return "text2text-generation"
+    if (cfgj or {}).get("model_type") in ("chatglm", "glm", "glm4"):
+        return "text-generation"
     return None
 
 
@@ -356,6 +383,10 @@ def main() -> int:
         dtype_bytes = sum(DTYPE_BYTES.get(k, 2) * v for k, v in params_by_dtype.items()) or None
         siblings = d.get("siblings") or []
         pipeline_tag = d.get("pipeline_tag") or card.get("pipeline_tag")
+        inferred_tag = None
+        if not pipeline_tag and any(s["rfilename"] == "config.json" for s in siblings):
+            inferred_tag = infer_pipeline_tag(d.get("tags", []), http.get_json(f"{HF}/{mid}/resolve/main/config.json"))
+            pipeline_tag = inferred_tag
         kvi = {}
         if pipeline_tag in ("text-generation", "image-text-to-text", "any-to-any",
                             "summarization", "text2text-generation"):
@@ -369,7 +400,7 @@ def main() -> int:
             "model_id": d["id"],
             "author": d.get("author") or d["id"].split("/")[0],
             "pipeline_tag": pipeline_tag,
-            "listed_under": json.dumps(sorted(set(p["tags_from"]))),
+            "listed_under": json.dumps(sorted(set(p["tags_from"]) | ({"pipeline_tag_inferred"} if inferred_tag else set()))),
             "library_name": d.get("library_name"),
             "tags": json.dumps(d.get("tags", [])),
             "license": (lic or "").lower() or None,

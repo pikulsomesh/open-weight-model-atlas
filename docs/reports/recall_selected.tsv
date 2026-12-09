@@ -114,8 +114,6 @@ internlm/internlm2_5-7b-chat-1m	edge	ruler	InternLM2.5 (7B)	hf_id	7.738	text-gen
 princeton-nlp/Llama-3-8B-ProLong-512k-Instruct	edge	ruler	ProLong (8B)	hf_id	8.03		llama3	2024-08-22	26.0	8732.0	ruler_128k: edge rank 2/7
 zai-org/chatglm3-6b-128k	edge	ruler	GLM3 (6B)	hf_id	6.0			2024-01-30	81.0	320.0	ruler_128k: edge rank 6/7
 TIGER-Lab/ConsistI2V	edge	vbench	ConsistI2V	name_exact	1.25		mit	2024-02-25	8.0	46.0	vbench_i2v: edge rank 2/2
-Yntec/Luma	edge	vbench	Luma	name_exact	0.86	text-to-image	creativeml-openrail-m	2023-07-24	6.0	100.0	vbench_total: edge rank 2/9
-vinguyen0891/Vivy-R-Vision-3B-GGUF	edge	vbench	Vivy-R-Vision-3B	hf_id	0.0		apache-2.0	2026-10-17	2.0	700.0	vbench_total: edge rank 1/9; vbench_i2v: edge rank 1/2
 KangarooGroup/kangaroo	edge	videomme	Kangaroo (8B)	name_exact	8.359	video-text-to-text	apache-2.0	2024-07-11	15.0	69.0	videomme: edge rank 2/2
 asp-prototyping/long-llava-qwen2-7b	edge	videomme	Long-LLaVA (7B)	hf_id	7.936		apache-2.0	2024-08-30	11.0	77.0	videomme: edge rank 2/2
 Infinigence/Megrez-3B-Omni	edge	voicebench	Megrez-3B-Omni	name_exact	4.009		apache-2.0	2024-12-16	135.0	139.0	voicebench: edge rank 5/5
@@ -148,4 +146,3 @@ Qwen/Qwen2.5-14B-Instruct-1M	reference	ruler	Qwen2.5-14B-Instruct-1M (14B)	hf_id
 stepfun-ai/stepvideo-ti2v	reference	vbench	Step-Video-TI2V	name_exact	29.382	image-to-video	mit	2025-03-13	85.0	134.0	vbench_i2v: near current best open model
 lmms-lab/LLaVA-Video-72B-Qwen2	reference	videomme	LLaVA-Video (72B)	hf_id	73.181	text-generation	apache-2.0	2024-09-02	21.0	183.0	videomme: near current best open model
 brgroup/BR-Voice-Reasoner	reference	voicebench	BR-Voice-Reasoner	name_exact	31.719	audio-text-to-text	apache-2.0	2026-09-03	5.0	61.0	voicebench: above current best open model
-glenn2/LFG-3	reference	voicebench	LFG-3	name_exact_of_2	31.586	audio-text-to-text		2026-08-06	6.0	46.0	voicebench: above current best open model
