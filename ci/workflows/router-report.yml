@@ -1,0 +1,65 @@
+# Router pilot report: merges the latest completed runs of router-bench, router-route and
+# router-crossmodal on this branch into one report.md + summary.json (printed to the log).
+name: router-report
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths:
+      - "bench/router/aggregate.py"
+      - "ci/workflows/router-report.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install --quiet pyyaml
+      - id: runs
+        run: |
+          for wf in router-bench router-quality router-route router-crossmodal; do
+            # Newest completed run that left any artifacts (cancelled runs may have none).
+            RID=""
+            for id in $(gh api "repos/${{ github.repository }}/actions/workflows/$wf.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=10" -q '.workflow_runs[].id'); do
+              n=$(gh api "repos/${{ github.repository }}/actions/runs/$id/artifacts" -q '[.artifacts[] | select(.name | startswith("router-"))] | length')
+              if [ "${n:-0}" -gt 0 ]; then RID=$id; break; fi
+            done
+            echo "$wf run merged: ${RID:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
+            echo "${wf//-/_}=$RID" >> "$GITHUB_OUTPUT"
+          done
+      - if: steps.runs.outputs.router_bench != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_bench }}", github-token: "${{ github.token }}"}
+      - name: merge every router-quality run (oldest first, newer cells overwrite)
+        run: |
+          mkdir -p results
+          for id in $(gh api "repos/${{ github.repository }}/actions/workflows/router-quality.yml/runs?branch=${{ github.ref_name }}&status=completed&per_page=20" -q '.workflow_runs | reverse | .[].id'); do
+            gh run download "$id" --repo "${{ github.repository }}" --pattern "router-quality-*" --dir "rq_$id" 2>/dev/null || continue
+            find "rq_$id" -name "quality_*.json" -exec cp {} results/ \;
+            echo "merged router-quality run $id"
+          done
+      - if: steps.runs.outputs.router_route != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_route }}", github-token: "${{ github.token }}"}
+      - if: steps.runs.outputs.router_crossmodal != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: "router-xm-*", path: results, merge-multiple: true, run-id: "${{ steps.runs.outputs.router_crossmodal }}", github-token: "${{ github.token }}"}
+      - run: |
+          mkdir -p results
+          rm -f results/report.md results/summary.json
+          ls results
+          python -m bench.router.aggregate --results results
+          cat results/report.md >> "$GITHUB_STEP_SUMMARY"
+          echo "=== SUMMARY_JSON_BEGIN"; cat results/summary.json; echo "=== SUMMARY_JSON_END"
+      - uses: actions/upload-artifact@v4
+        with: {name: router-full-report, path: results/}

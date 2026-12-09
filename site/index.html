@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Open-Weight Model Atlas</title>
+  <meta name="description" content="Which open-weight model to use for your task, hardware and license: compute tier by model matrices with quantization, speed and license tiers.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="kit.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html" aria-current="page">Find a model</a> <a href="guide.html">How to pick</a> <a href="kit.html">What your device can run</a> <a href="measured.html">Measured results</a> <a href="findings.html">Findings</a> <a href="demo/">Try it live</a> <a href="about.html">About and license guide</a></nav>
+  </header>
+  <main>
+    <div id="sample-banner" class="banner" hidden>
+      Sample data: the models and numbers below are fictitious placeholders until the first real snapshot is published.
+    </div>
+    <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
+    <h1>Which small open-weight model fits your device, task and license?</h1>
+    <p class="lede">
+      Pick a task, your hardware and what you need the license for. You get a shortlist of models that fit,
+      ranked by quality, with speed on that device and the license in plain words. The focus is models that
+      run on a 4-core CPU with 16 GB of RAM (up to <span class="edge-max">4B parameters</span>).
+    </p>
+    <p class="small">New to local models? <a href="guide.html">How to pick a model</a> explains each choice in plain language, with worked examples.</p>
+    <!-- AUTHOR-REWRITE: quick finder heading and labels are a draft. -->
+    <section id="quick-finder" class="quick-finder" aria-labelledby="qf-h">
+      <h2 id="qf-h">Quick pick: the best model for my device</h2>
+      <form class="qf-controls" onsubmit="return false">
+        <label>My device <select id="qf-tier"></select></label>
+        <label>I want to <select id="qf-task"></select></label>
+        <label>License <select id="qf-lic">
+          <option value="commercial">Commercial use allowed (license tier A or B)</option>
+          <option value="any">Any license, including non-commercial</option>
+        </select></label>
+      </form>
+      <div id="qf-out" aria-live="polite"></div>
+    </section>
+    <section id="evidence" class="evidence" hidden></section>
+
+    <section class="controls" aria-label="Filters">
+      <div id="areas" class="tabs" role="tablist"></div>
+      <div class="row">
+        <label>Task <select id="sub-area"></select></label>
+        <label>My hardware <select id="hw"></select></label>
+        <label>Model family <select id="fam"></select></label>
+        <label>License: I need it for <select id="lic-use"></select></label>
+        <details class="lic-more"><summary>Pick tiers</summary><fieldset class="lic-set"><legend class="sr-only">License tiers</legend><span id="lic-boxes"></span></fieldset></details>
+        <label><input type="checkbox" id="fits-only"> Only models that fit somewhere</label>
+        <label title="Models over the edge bound are shown as reference ceilings"><input type="checkbox" id="show-large"> Show larger reference models</label>
+        <label>Evidence <select id="ev-filter">
+          <option value="all">All models</option>
+          <option value="any">Anything measured</option>
+          <option value="speed">Measured speed</option>
+          <option value="quality">Measured quality</option>
+        </select></label>
+        <label class="grow">Find <input type="search" id="search" placeholder="model or family name"></label>
+      </div>
+    </section>
+
+    <p class="lic-legend small" id="lic-legend"></p>
+    <section id="sub-info" class="info"></section>
+    <section id="shortlist" class="shortlist" aria-live="polite"></section>
+    <details class="glossary" id="glossary"><summary>What do these terms mean?</summary>
+      <dl>
+        <dt>Score (%)</dt><dd>Quality on this task as a percentage of the best open-weight model for the task (named under the task title). 64% means 64% of that model's score on the task's benchmarks.</dd>
+        <dt>Hardware tiers</dt><dd>Classes of device, from a Raspberry Pi with 4 GB to a 16 GB consumer GPU. A model "fits" when its weights and working memory fit that device's memory.</dd>
+        <dt>Quantization</dt><dd>Storing weights with fewer bits (for example Q4_K_M is about 4.5 bits per weight) so a model needs less memory and runs faster, usually at some loss of quality. Each cell shows the highest-quality version that fits.</dd>
+        <dt>Evidence levels</dt><dd><span class="ev measured">MEASURED</span> run by this project on real hardware. <span class="ev published">PUBLISHED</span> taken from a paper, model card or leaderboard. <span class="ev predicted">PREDICTED</span> computed by this project from other numbers. The three are never mixed: every number carries its own badge.</dd>
+        <dt>Edge models and reference ceilings</dt><dd>Edge models run on a 4-core CPU with 16 GB of RAM (up to <span class="edge-max">4B parameters</span>). Larger models are shown only as reference ceilings: how good the best open model is, not something you can run on these devices.</dd>
+        <dt>License tiers</dt><dd>Five tiers, from "Commercial OK" to "Not reviewed", read from each license. <a href="about.html#licenses">The tier guide</a> explains each one. Guidance, not legal advice.</dd>
+      </dl>
+    </details>
+    <h2 class="matrix-title" id="matrix-title">Compare across hardware</h2>
+
+    <section class="matrix-wrap">
+      <table id="matrix"></table>
+    </section>
+    <button type="button" id="more" hidden></button>
+    <p class="muted small" id="large-note"></p>
+    <p class="muted small" id="legend"></p>
+
+    <section id="detail" class="detail" hidden aria-live="polite"></section>
+
+    <aside class="why">
+      <strong>Why not an existing leaderboard?</strong> Leaderboards such as Artificial Analysis, LMArena, MTEB and the
+      Open ASR Leaderboard rank quality, mostly on datacenter hardware or hosted APIs. Hardware-fit tools such as whichllm
+      and llmfit cover text models only, without license tiers or quantization loss. The atlas puts license tiers,
+      local hardware fit and quantization loss side by side across modalities.
+      <a href="about.html">How it compares</a>.
+    </aside>
+
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    Scores are relative to the best open-weight model for each task, not absolute quality.
+    License tiers are guidance, not legal advice; read the license itself before you rely on it.
+    Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="evidence.js"></script>
+  <script src="license.js"></script>
+  <script src="families.js"></script>
+  <script src="finder.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+# Phase 2 literature sweep: query strings for pipeline/ingest_openalex.py.
+# Each theme maps to one or more atlas dimensions (modality, license, compute,
+# quantization, normalization, refresh). The script searches OpenAlex /works
+# (title+abstract search) and the arXiv API with every query string, tags each
+# hit with the theme id and the query that found it, and de-duplicates.
+version: 0.1.0
+defaults:
+  from_year: 2023            # OpenAlex filter publication_year >= from_year
+  per_query_relevance: 50    # top-N by OpenAlex relevance
+  per_query_cited: 50        # top-N by cited_by_count (same filter)
+  arxiv_months: 6            # arXiv gap-fill window (OpenAlex lags on new preprints)
+  arxiv_per_query: 40
+themes:
+  - id: quant_eval
+    dimensions: [quantization]
+    queries:
+      - "evaluation of quantized large language models"
+      - "post-training quantization large language models benchmark"
+      - "GPTQ AWQ quantization accuracy comparison"
+      - "GGUF quantization llama.cpp"
+      - "k-quants llama.cpp quantization quality"
+      - "2-bit quantization large language models"
+      - "ternary weights 1.58-bit language model"
+      - "BitNet 1-bit large language model"
+      - "extreme low-bit quantization LLM"
+      - "quantization multilingual performance degradation LLM"
+      - "quantized LLM long context degradation"
+  - id: quant_other_modalities
+    dimensions: [quantization, modality]
+    queries:
+      - "quantization diffusion models text-to-image"
+      - "quantization speech recognition Whisper"
+      - "quantization vision language model"
+      - "quantization text embedding models retrieval"
+  - id: leaderboards
+    dimensions: [normalization, refresh]
+    queries:
+      - "leaderboard large language models evaluation methodology"
+      - "holistic evaluation of language models"
+      - "Chatbot Arena pairwise human preference"
+      - "LiveBench contamination-free benchmark"
+      - "benchmark saturation language models"
+      - "benchmark aggregation ranking language models"
+      - "leaderboard reliability reproducibility"
+      - "living benchmark continuously updated evaluation"
+  - id: modality_eval
+    dimensions: [modality, normalization]
+    queries:
+      - "automatic speech recognition leaderboard open models"
+      - "text-to-speech evaluation benchmark arena"
+      - "text-to-image generation evaluation benchmark"
+      - "vision language model benchmark evaluation suite"
+      - "massive text embedding benchmark"
+      - "reranker benchmark retrieval evaluation"
+      - "video generation evaluation benchmark"
+  - id: licensing
+    dimensions: [license]
+    queries:
+      - "open-weight model licenses"
+      - "open source AI model licensing"
+      - "responsible AI licenses OpenRAIL"
+      - "model openness framework"
+      - "open washing generative AI openness"
+      - "Hugging Face model cards documentation analysis"
+      - "AI model license compliance Hugging Face"
+  - id: edge_inference
+    dimensions: [compute, quantization]
+    queries:
+      - "on-device large language model inference benchmark"
+      - "LLM inference consumer hardware CPU"
+      - "edge deployment small language models"
+      - "LLM inference Apple silicon"
+      - "inference performance memory bandwidth LLM decoding"
+      - "small language models survey"
+      - "LLM inference energy efficiency benchmark"
+  - id: model_selection
+    dimensions: [modality, compute, license]
+    queries:
+      - "model selection recommender pretrained models"
+      - "choosing a large language model for deployment"
+      - "model zoo hub analysis Hugging Face"
+      - "Hugging Face Hub ecosystem empirical study"
+      - "open model ecosystem landscape"
+  - id: dataset_docs
+    dimensions: [refresh]
+    queries:
+      - "datasheets for datasets documentation"
+      - "benchmark dataset documentation maintenance"

@@ -1,0 +1,73 @@
+{
+  "method": "median of tok_s*file_bytes/(triad_bw) per (machine, quant family); leave-one-model-out errors",
+  "backends": {
+    "bitnet_cpp": {
+      "efficiency": 0.783,
+      "iqr": [
+        0.648,
+        0.919
+      ],
+      "n_points": 2,
+      "lomo_mape_pct": null,
+      "lomo_median_ape_pct": null,
+      "lomo_mape_pct_single_eta": null,
+      "by_quant_family": {
+        "low_bit": {
+          "efficiency": 0.783,
+          "n_points": 2
+        }
+      },
+      "by_machine": {
+        "gh_ubuntu_x64_4c": {
+          "efficiency": 0.783,
+          "triad_bw_gbps": 41.6,
+          "n_points": 2
+        }
+      },
+      "evidence_level": "PREDICTED (fitted on MEASURED rows)"
+    },
+    "llama_cpp_cpu": {
+      "efficiency": 0.735,
+      "iqr": [
+        0.599,
+        0.887
+      ],
+      "n_points": 890,
+      "lomo_mape_pct": 25.5,
+      "lomo_median_ape_pct": 17.9,
+      "lomo_mape_pct_single_eta": 57.1,
+      "by_quant_family": {
+        "16bit": {
+          "efficiency": 0.846,
+          "n_points": 15
+        },
+        "k_quant": {
+          "efficiency": 0.76,
+          "n_points": 831
+        },
+        "low_bit": {
+          "efficiency": 0.242,
+          "n_points": 44
+        }
+      },
+      "by_machine": {
+        "gh_macos_arm64": {
+          "efficiency": 0.6,
+          "triad_bw_gbps": 38.0,
+          "n_points": 57
+        },
+        "gh_ubuntu_arm64_4c": {
+          "efficiency": 0.2,
+          "triad_bw_gbps": 109.8,
+          "n_points": 65
+        },
+        "gh_ubuntu_x64_4c": {
+          "efficiency": 0.808,
+          "triad_bw_gbps": 35.2,
+          "n_points": 768
+        }
+      },
+      "evidence_level": "PREDICTED (fitted on MEASURED rows)"
+    }
+  }
+}

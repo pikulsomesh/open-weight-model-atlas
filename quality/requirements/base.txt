@@ -1,0 +1,6 @@
+# Installed in every quality job. torch comes from the CPU wheel index (see the workflow).
+numpy
+soundfile
+pillow
+pyyaml
+huggingface_hub

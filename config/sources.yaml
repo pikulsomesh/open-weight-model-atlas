@@ -1,0 +1,695 @@
+# Data sources for the atlas (Phase 3). Each entry records where a score comes from,
+# which taxonomy metric it feeds, the setting a score must match to be normalized
+# (05_normalization.md §2.2), and its reuse terms.
+#
+#   redistributable: true  -> raw rows may be cached/mirrored in this repo or its releases.
+#   redistributable: false -> link out only: the atlas stores only the per-model value it
+#                             cites (with URL), never a mirror of the source's data.
+#   null                   -> terms not found; treated as false until verified.
+#
+#   terms_status: VERIFIED (terms text read on the date in verified_on, quoted in `terms`)
+#                 UNVERIFIED (no terms found / not yet read; treated as non-redistributable)
+#
+# Endpoint shapes were checked from a GitHub-hosted runner on 2026-11-30
+# (tools/probe_sources.py via ci/workflows/probe.yml). No API keys are needed for
+# any source below; HF_TOKEN only raises Hub rate limits.
+
+version: 0.1.0
+status: draft
+
+# ---------------------------------------------------------------- HF inventory knobs
+hf_inventory:
+  min_interval_s: 0.35          # spacing between Hub calls (anonymous tier is rate limited)
+  defaults:
+    max_list: 1000              # models listed per pipeline tag (sorted by downloads)
+    max_keep: 150               # originals kept per tag after filtering
+    min_downloads: 1000         # last-30-day downloads (Hub "downloads" field)
+    min_likes: 10
+  # v0.4.0 scope (2026-12-01): everything that runs on a 16 GB / 4-core CPU, as many
+  # models as the Hub offers above the thresholds. Caps are high on purpose; the Hub's
+  # 1000-per-call listing limit is worked around with parameter-range slices (extra_listings).
+  per_tag:
+    text-generation: {max_keep: 300, min_likes: 25}   # top by downloads (mostly reference ceilings); edge text comes from the slices below
+    image-text-to-text: {max_keep: 150, min_likes: 10}
+    text-to-image: {max_keep: 200, min_likes: 10}
+    image-to-image: {max_keep: 60, min_likes: 10}
+    feature-extraction: {max_keep: 300, min_likes: 5, min_downloads: 500}
+    sentence-similarity: {max_keep: 300, min_likes: 5, min_downloads: 500}
+    text-ranking: {max_keep: 120, min_likes: 3, min_downloads: 200}
+    text-classification: {allowlist_only: true}
+    image-classification: {max_keep: 300, min_likes: 3, min_downloads: 500}
+    object-detection: {max_keep: 200, min_likes: 3, min_downloads: 500}
+    zero-shot-object-detection: {max_keep: 40, min_likes: 5}
+    image-segmentation: {max_keep: 150, min_likes: 3, min_downloads: 500}
+    mask-generation: {max_keep: 40, min_likes: 5}
+    automatic-speech-recognition: {max_keep: 300, min_likes: 5, min_downloads: 500}
+    text-to-speech: {max_keep: 200, min_likes: 5, min_downloads: 300}
+    audio-to-audio: {max_keep: 60, min_likes: 5}
+    any-to-any: {max_keep: 120, min_likes: 5, min_downloads: 200}
+    summarization: {max_keep: 80, min_likes: 10}
+    text2text-generation: {max_keep: 40, min_likes: 30}
+    visual-question-answering: {max_keep: 40, min_likes: 10}
+    image-to-text: {max_keep: 80, min_likes: 10}
+    document-question-answering: {max_keep: 40, min_likes: 5}
+    # promoted to v1 in taxonomy v0.4.0
+    video-text-to-text: {max_keep: 150, min_likes: 3, min_downloads: 100}
+    audio-text-to-text: {max_keep: 100, min_likes: 3, min_downloads: 100}
+    audio-classification: {max_keep: 250, min_likes: 3, min_downloads: 500}
+    text-to-audio: {max_keep: 120, min_likes: 5, min_downloads: 100}
+    # promoted to v1 in taxonomy v0.5.0 (2026-12-06). Few video repos pass the default bars, and
+    # LoRAs / GGUF re-uploads are filtered as adapters / quantized repos anyway.
+    text-to-video: {max_keep: 150, min_likes: 5, min_downloads: 100}
+    image-to-video: {max_keep: 120, min_likes: 5, min_downloads: 100}
+  # Always included regardless of thresholds (known families, rerankers tagged
+  # text-classification, natively low-bit models).
+  allowlist:
+    - BAAI/bge-reranker-v2-m3
+    - BAAI/bge-reranker-large
+    - BAAI/bge-reranker-base
+    - mixedbread-ai/mxbai-rerank-large-v1
+    - mixedbread-ai/mxbai-rerank-base-v1
+    - jinaai/jina-reranker-v2-base-multilingual
+    - cross-encoder/ms-marco-MiniLM-L6-v2
+    - microsoft/bitnet-b1.58-2B-4T
+    # Sub-1B "tiny" models (owner request 2026-11-30); also caught by extra_listings below.
+    - SupersonicLabs/Julia-1
+    - SupersonicLabs/Julia-1.5
+    - SupersonicLabs/Julia-2
+    - SupersonicLabs/Julia-2-Flash
+    - SupersonicLabs/Julia-2-Nano
+    # Open video generators on the VBench leaderboard (taxonomy v0.5.0), so the leaderboard rows
+    # have an inventory record to join to even when monthly downloads are low.
+    - THUDM/CogVideoX-2b
+    - THUDM/CogVideoX-5b
+    - THUDM/CogVideoX-5b-I2V
+    - zai-org/CogVideoX-2b
+    - zai-org/CogVideoX-5b
+    - Wan-AI/Wan2.1-T2V-1.3B-Diffusers
+    - Wan-AI/Wan2.1-T2V-14B-Diffusers
+    - Wan-AI/Wan2.1-I2V-14B-480P-Diffusers
+    - Wan-AI/Wan2.2-TI2V-5B-Diffusers
+    - Lightricks/LTX-Video
+    - genmo/mochi-1-preview
+    - hunyuanvideo-community/HunyuanVideo
+    - stabilityai/stable-video-diffusion-img2vid
+    - stabilityai/stable-video-diffusion-img2vid-xt
+    - ali-vilab/text-to-video-ms-1.7b
+    - damo-vilab/text-to-video-ms-1.7b
+    - cerspense/zeroscope_v2_576w
+    - rhymes-ai/Allegro
+    - rain1011/pyramid-flow-sd3
+    - Skywork/SkyReels-V2-T2V-14B-540P-Diffusers
+  denylist: []
+  # Models evaluated by id-keyed leaderboards are added even below the download
+  # thresholds (cap per source), so the reference/frontier model is in the inventory.
+  benchmark_extras:
+    mteb_results: 200
+    open_llm_leaderboard_v2: 150   # rows flagged "Official Providers" only
+    openvlm: 120
+    livecodebench: 40
+    timm_imagenet: 40              # top-40 by top-1
+
+  # Authors/patterns of CI test fixtures that are popular by downloads but not real models.
+  exclude_authors: [trl-internal-testing, hf-internal-testing, hf-tiny-model-private, optimum-internal-testing]
+  exclude_name_patterns: ["tiny-random", "dummy", "-test$", "random-"]
+  # Extra listings beyond "top by downloads per tag", so small and new models are not
+  # crowded out: sub-1B text models (Hub num_parameters filter) and trending models.
+  extra_listings:
+    # text-generation by parameter range (each slice is its own <=1000 listing)
+    - {name: text_0_05b, pipeline_tag: text-generation, params: {num_parameters: "min:0,max:0.5B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 100, min_likes: 3}
+    - {name: text_05_1b, pipeline_tag: text-generation, params: {num_parameters: "min:0.5B,max:1B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 100, min_likes: 3}
+    - {name: text_1_2b, pipeline_tag: text-generation, params: {num_parameters: "min:1B,max:2B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 200, min_likes: 5}
+    - {name: text_2_4b, pipeline_tag: text-generation, params: {num_parameters: "min:2B,max:4B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 200, min_likes: 5}
+    - {name: text_4_7b, pipeline_tag: text-generation, params: {num_parameters: "min:4B,max:7B", sort: downloads},
+       max_list: 1000, max_keep: 400, min_downloads: 300, min_likes: 8}
+    - {name: text_7_10b, pipeline_tag: text-generation, params: {num_parameters: "min:7B,max:10B", sort: downloads},
+       max_list: 1000, max_keep: 500, min_downloads: 500, min_likes: 10}
+    - {name: small_vlm, pipeline_tag: image-text-to-text, params: {num_parameters: "min:0,max:4B", sort: downloads},
+       max_list: 1000, max_keep: 250, min_downloads: 100, min_likes: 3}
+    - {name: mid_vlm, pipeline_tag: image-text-to-text, params: {num_parameters: "min:4B,max:10B", sort: downloads},
+       max_list: 1000, max_keep: 200, min_downloads: 200, min_likes: 5}
+    - {name: small_embeddings, pipeline_tag: feature-extraction, params: {num_parameters: "min:0,max:1B", sort: downloads},
+       max_list: 1000, max_keep: 200, min_downloads: 300, min_likes: 3}
+    - {name: small_asr, pipeline_tag: automatic-speech-recognition, params: {num_parameters: "min:0,max:2B", sort: downloads},
+       max_list: 1000, max_keep: 150, min_downloads: 300, min_likes: 3}
+    - {name: trending_text, pipeline_tag: text-generation, params: {sort: trendingScore},
+       max_list: 300, max_keep: 60, min_downloads: 100, min_likes: 10}
+    - {name: trending_embeddings, pipeline_tag: feature-extraction, params: {sort: trendingScore},
+       max_list: 200, max_keep: 30, min_downloads: 100, min_likes: 5}
+  variants:
+    pipeline_tags: [text-generation, image-text-to-text, video-text-to-text, audio-text-to-text, any-to-any]
+    # edge originals (by downloads) whose quantized children are listed. 4-10B models need a
+    # quantized variant that fits 16 GB to stay in the primary set, so this is generous.
+    max_models: 1400
+    # GGUF publisher preference (full quant ladders); then most downloaded
+    gguf_preferred_authors: [bartowski, unsloth, ggml-org, lmstudio-community, mradermacher]
+    # Pinned to the repos in bench/models.yaml and retention/models.yaml so speed, retention
+    # and atlas rows join one-to-one on (model_id, variant_repo_id, quant_type).
+    gguf_repo_overrides:
+      Qwen/Qwen3-0.6B: unsloth/Qwen3-0.6B-GGUF
+      google/gemma-3-1b-it: bartowski/google_gemma-3-1b-it-GGUF
+      meta-llama/Llama-3.2-1B-Instruct: bartowski/Llama-3.2-1B-Instruct-GGUF
+      Qwen/Qwen3-1.7B: unsloth/Qwen3-1.7B-GGUF
+      HuggingFaceTB/SmolLM2-1.7B-Instruct: bartowski/SmolLM2-1.7B-Instruct-GGUF
+      meta-llama/Llama-3.2-3B-Instruct: bartowski/Llama-3.2-3B-Instruct-GGUF
+      microsoft/Phi-4-mini-instruct: bartowski/microsoft_Phi-4-mini-instruct-GGUF
+      Qwen/Qwen3-4B: unsloth/Qwen3-4B-GGUF
+      google/gemma-3-4b-it: bartowski/google_gemma-3-4b-it-GGUF
+    max_repos_per_method: 6
+    # GGUF labels kept (one per bit width, plus binary/ternary-range types).
+    gguf_types: [IQ1_S, IQ1_M, TQ1_0, TQ2_0, IQ2_XXS, IQ2_M, Q2_K, Q3_K_M, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]
+    repo_bit_labels: [3bit, 4bit, 6bit, 8bit]
+
+# ---------------------------------------------------------------- score sources
+sources:
+  - id: lmarena
+    name: LMArena leaderboard dataset
+    url: https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset
+    access: hf_dataset
+    adapter: lmarena
+    refresh: weekly (dataset has `latest` and `full` splits per arena)
+    feeds:
+      - {config: text, metric: lmarena_text, sub_areas: [text.chat]}
+      - {config: text_to_image, metric: t2i_arena, sub_areas: [imagegen.t2i]}
+      - {config: image_edit, metric: edit_arena, sub_areas: [imagegen.editing]}
+    canonical_settings:
+      lmarena_text: "LMArena text arena, default view (no style control), latest split"
+      t2i_arena: "LMArena text-to-image arena, latest split"
+      edit_arena: "LMArena image-edit arena, latest split"
+    terms: "Dataset card metadata: `license: cc-by-4.0`."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "LMArena (lmarena.ai), leaderboard-dataset on Hugging Face, CC BY 4.0."
+    covers_open_weight: true
+    matching: name   # arena display names -> HF ids via match_models.py
+    verified_on: 2026-11-30
+
+  - id: open_llm_leaderboard_v2
+    name: Open LLM Leaderboard v2 (archived)
+    url: https://huggingface.co/datasets/open-llm-leaderboard/contents
+    access: hf_dataset
+    adapter: open_llm_leaderboard
+    refresh: frozen (archived; historical scores only)
+    feeds:
+      - {column: "IFEval Raw", metric: ifeval, sub_areas: [text.chat]}
+    canonical_settings:
+      ifeval: "Open LLM Leaderboard v2 harness (lm-eval-harness), IFEval raw accuracy, 0-shot"
+    notes: >
+      Only IFEval is mapped. The leaderboard's GPQA is the full GPQA set (not Diamond) and its
+      MATH is MATH Lvl 5, which do not match taxonomy metrics, so they are not used.
+      Rows are keyed by HF repo id (`fullname`), so matching is exact. Rows flagged, or with
+      Precision other than the original dtype, are skipped.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: null
+
+  - id: epoch_benchmarks
+    name: Epoch AI Benchmarking Hub
+    url: https://epoch.ai/benchmarks
+    data_url: https://epoch.ai/data/benchmark_data.zip
+    access: download
+    adapter: epoch
+    refresh: daily
+    feeds:
+      - {file: gpqa_diamond.csv, metric: gpqa_diamond, sub_areas: [text.reasoning]}
+      - {file: swe_bench_verified.csv, metric: swebench_verified, sub_areas: [text.coding]}
+    canonical_settings:
+      gpqa_diamond: "Epoch AI run (Inspect), mean_score"
+      swebench_verified: "Epoch AI run (Inspect, Epoch scaffold), mean_score"
+    notes: >
+      Epoch's AIME-like file is OTIS Mock AIME 2024-2025, which is not AIME, so it is not
+      mapped to the `aime` metric. Model versions carry a reasoning-effort suffix
+      (e.g. `_high`); the best effort level per model is used and recorded in `settings`.
+    terms: "README in the zip: \"Epoch AI's data is free to use, distribute, and reproduce provided the source and authors are credited under the Creative Commons Attribution license.\""
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "Epoch AI, 'Capabilities & benchmarking', epoch.ai/benchmarks, CC BY 4.0."
+    covers_open_weight: true
+    matching: name
+    verified_on: 2026-11-30
+
+  - id: mteb_results
+    name: MTEB results
+    url: https://huggingface.co/datasets/mteb/results
+    access: hf_dataset
+    adapter: mteb
+    refresh: continuous
+    feeds:
+      - {benchmark: "MTEB(eng, v2)", metric: mteb_mean, sub_areas: [retrieval.embeddings]}
+    canonical_settings:
+      mteb_mean: "MTEB(eng, v2), mean of 41 task main scores, test split, English subsets; all 41 tasks required"
+    # Task list pinned from mteb/benchmarks/benchmarks/benchmarks.py (MTEB_EN), read 2026-11-30.
+    # [task, subset filter]; subset null = all English-only subsets of the task.
+    pinned_tasks:
+      - [ArguAna, null]
+      - [ArXivHierarchicalClusteringP2P, null]
+      - [ArXivHierarchicalClusteringS2S, null]
+      - [AskUbuntuDupQuestions, null]
+      - [BIOSSES, null]
+      - [Banking77Classification, null]
+      - [BiorxivClusteringP2P.v2, null]
+      - [CQADupstackGamingRetrieval, null]
+      - [CQADupstackUnixRetrieval, null]
+      - [ClimateFEVERHardNegatives, null]
+      - [FEVERHardNegatives, null]
+      - [FiQA2018, null]
+      - [HotpotQAHardNegatives, null]
+      - [ImdbClassification, null]
+      - [MTOPDomainClassification, null]
+      - [MassiveIntentClassification, null]
+      - [MassiveScenarioClassification, null]
+      - [MedrxivClusteringP2P.v2, null]
+      - [MedrxivClusteringS2S.v2, null]
+      - [MindSmallReranking, null]
+      - [SCIDOCS, null]
+      - [SICK-R, null]
+      - [STS12, null]
+      - [STS13, null]
+      - [STS14, null]
+      - [STS15, null]
+      - [STSBenchmark, null]
+      - [SprintDuplicateQuestions, null]
+      - [StackExchangeClustering.v2, null]
+      - [StackExchangeClusteringP2P.v2, null]
+      - [TRECCOVID, null]
+      - [Touche2020Retrieval.v3, null]
+      - [ToxicConversationsClassification, null]
+      - [TweetSentimentExtractionClassification, null]
+      - [TwentyNewsgroupsClustering.v2, null]
+      - [TwitterSemEval2015, null]
+      - [TwitterURLCorpus, null]
+      - [SummEvalSummarization.v2, null]
+      - [AmazonCounterfactualClassification, en]
+      - [STS17, en-en]
+      - [STS22.v2, en]
+    terms: "Dataset card metadata: `license: cc0-1.0`."
+    terms_status: VERIFIED
+    redistributable: true
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-11-30
+
+  - id: openvlm
+    name: OpenCompass OpenVLM Leaderboard
+    url: https://huggingface.co/spaces/opencompass/open_vlm_leaderboard
+    data_url: http://opencompass.openxlab.space/assets/OpenVLM.json
+    access: static_json
+    adapter: openvlm
+    refresh: irregular (file timestamp 2025-09-17 when checked)
+    feeds:
+      - {benchmark: MMMU_VAL, field: Overall, metric: mmmu_val, sub_areas: [vision.vqa]}
+      - {benchmark: MathVista, field: Overall, metric: mathvista, sub_areas: [vision.reasoning]}
+      - {benchmark: OCRBench, field: Final Score, metric: ocrbench, sub_areas: [vision.ocr_document]}
+    canonical_settings:
+      mmmu_val: "OpenCompass VLMEvalKit run, MMMU val"
+      mathvista: "OpenCompass VLMEvalKit run, MathVista testmini"
+      ocrbench: "OpenCompass VLMEvalKit run, OCRBench final score (0-1000 scale)"
+      openvlm_avg: null   # the leaderboard's average spans a changing benchmark set; not used in v1
+    notes: The file is stale (last updated 2025-09); newer VLMs will lack these scores.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: name
+    verified_on: null
+
+  - id: livecodebench
+    name: LiveCodeBench (code generation)
+    url: https://livecodebench.github.io/leaderboard.html
+    data_url: https://livecodebench.github.io/performances_generation.json
+    access: static_json
+    adapter: livecodebench
+    refresh: irregular (28 models when checked)
+    feeds:
+      - {metric: livecodebench, sub_areas: [text.coding]}
+    canonical_settings:
+      livecodebench: "LiveCodeBench generation, mean pass@1 over problems dated 2025-01-01 or later; models must cover all of them"
+    window_start: "2025-01-01"
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: link   # the file links many models to their HF repo
+    verified_on: null
+
+  # ---- v1 gap sub-areas (2026-12-06). Static leaderboard pages are read from their GitHub
+  # Pages repos (raw.githubusercontent.com) so the build does not depend on page rendering.
+  # matching: hf_id + aliases -> a row is used only if its repo id (link or alias, checked
+  # by hand against the inventory) is in the inventory; nothing is name-matched.
+  - id: ruler
+    name: RULER (NVIDIA) results table
+    url: https://github.com/NVIDIA/RULER
+    data_url: https://raw.githubusercontent.com/NVIDIA/RULER/main/README.md
+    access: github_raw
+    adapter: ruler
+    refresh: irregular (README table)
+    feeds:
+      - {metric: ruler_128k, sub_areas: [text.long_context]}
+    canonical_settings:
+      ruler_128k: "RULER README table, 13-task average accuracy at 128K"
+    aliases:
+      meta-llama/Meta-Llama-3.1-8B-Instruct: meta-llama/Llama-3.1-8B-Instruct
+      meta-llama/Meta-Llama-3.1-70B-Instruct: meta-llama/Llama-3.1-70B-Instruct
+    notes: >
+      Rows marked * in the README are numbers reported by the model's authors (Qwen3, Qwen2.5-1M,
+      EXAONE 4.0, Jamba-1.5-large, FILM); they keep the canonical setting plus a suffix saying so.
+    terms: "Repository license: Apache License 2.0."
+    terms_status: VERIFIED
+    redistributable: true
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: longbench_v2
+    name: LongBench v2 leaderboard
+    url: https://longbench2.github.io/#leaderboard
+    data_url: https://raw.githubusercontent.com/longbench2/longbench2.github.io/main/index.html
+    access: github_raw
+    adapter: longbench_v2
+    refresh: irregular
+    feeds:
+      - {metric: longbench_v2, sub_areas: [text.long_context]}
+    canonical_settings:
+      longbench_v2: "LongBench v2 leaderboard, overall accuracy (503 questions)"
+    aliases:
+      THUDM/glm-4-9b-chat: zai-org/glm-4-9b-chat-hf
+    notes: >
+      The best of the two published runs (without / with CoT) is used and named in settings;
+      reasoning models only report the CoT run. Model names link to their HF repos.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: videomme
+    name: Video-MME leaderboard
+    url: https://video-mme.github.io/home_page.html#leaderboard
+    data_url: https://raw.githubusercontent.com/video-mme/video-mme.github.io/main/home_page.html
+    access: github_raw
+    adapter: videomme
+    refresh: irregular (last row 2026-11-19 when checked)
+    feeds:
+      - {metric: videomme, sub_areas: [video.understanding]}
+    canonical_settings:
+      videomme: "Video-MME leaderboard, overall accuracy without subtitles"
+    aliases:
+      "MiniCPM-o 2.6 (8B)": openbmb/MiniCPM-o-2_6
+      "MiniCPM-V 2.6 (8B)": openbmb/MiniCPM-V-2_6
+      "VideoLLaMA 3 (7B)": DAMO-NLP-SG/VideoLLaMA3-7B
+      "VideoChat-Flash (7B)": OpenGVLab/VideoChat-Flash-Qwen2-7B_res448
+      "Keye-VL-1.5 (8B)": Kling-Keye-Official/Keye-VL-1_5-8B
+      "VITA 1.5 (7B)": VITA-MLLM/VITA-1.5
+      "Qwen2-VL (72B)": Qwen/Qwen2-VL-72B-Instruct
+      "InternVL2.5 (72B)": OpenGVLab/InternVL2_5-78B
+      "InternVL2 (34B)": OpenGVLab/InternVL2-40B
+      "Video-LLaVA (7B)": LanguageBind/Video-LLaVA-7B-hf
+    notes: >
+      Submitter-run results compiled by the benchmark authors; the frame budget differs by model
+      and is kept in settings. Sizes in the label are the LLM parameter counts the page lists.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: mmau
+    name: MMAU leaderboard (v1.5)
+    url: https://sakshi113.github.io/mmau_homepage/#leaderboard-v15-parsed
+    data_url: https://raw.githubusercontent.com/Sakshi113/mmau_homepage/main/leaderboard_data_v15_parsed.json
+    access: github_raw
+    adapter: mmau
+    refresh: irregular
+    feeds:
+      - {metric: mmau, sub_areas: [audio.understanding]}
+    canonical_settings:
+      mmau: "MMAU v1.5 leaderboard, test split, average accuracy (sound, music, speech)"
+    aliases:
+      "Audio Flamingo 3 (8.2B)": nvidia/audio-flamingo-3
+      "Step-Audio-2-mini (8.3B)": stepfun-ai/Step-Audio-2-mini
+      "DeSTA2.5-Audio (8B)": DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B
+      "Kimi-Audio (8.2B)": moonshotai/Kimi-Audio-7B-Instruct
+      "Qwen2-Audio-Instruct (7B)": Qwen/Qwen2-Audio-7B-Instruct
+      "Phi-4-multimodal (5.5B)": microsoft/Phi-4-multimodal-instruct
+      "Qwen2.5-Omni (8.2B)": Qwen/Qwen2.5-Omni-7B
+      "Gemma 3n (2B)": google/gemma-3n-E2B-it
+      "Gemma 3n (4B)": google/gemma-3n-E4B-it
+      "MiMo-Audio (7B)": XiaomiMiMo/MiMo-Audio-7B-Instruct
+    notes: >
+      v1.5 fixed answer-key errors of v1; the v1.5 "parsed" table is the page's current default.
+      Test split (9k items); the test-mini value is kept in extra.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: voicebench
+    name: VoiceBench leaderboard
+    url: https://matthewcym.github.io/VoiceBench/
+    data_url: https://raw.githubusercontent.com/MatthewCYM/VoiceBench/main/docs/index.html
+    access: github_raw
+    adapter: voicebench
+    refresh: irregular
+    feeds:
+      - {metric: voicebench, sub_areas: [speech.s2s]}
+    canonical_settings:
+      voicebench: "VoiceBench leaderboard, overall score (mean of subsets, GPT-scored subsets scaled to 0-100)"
+    aliases:
+      MiniCPM-o: openbmb/MiniCPM-o-2_6
+      Phi-4-multimodal: microsoft/Phi-4-multimodal-instruct
+      Kimi-Audio: moonshotai/Kimi-Audio-7B-Instruct
+      Qwen2-Audio: Qwen/Qwen2-Audio-7B-Instruct
+      Ultravox-v0.5-LLaMA-3.2-1B: fixie-ai/ultravox-v0_5-llama-3_2-1b
+      VITA-1.5: VITA-MLLM/VITA-1.5
+      Qwen3-Omni-30B-A3B-Instruct: Qwen/Qwen3-Omni-30B-A3B-Instruct
+      Qwen3-Omni-30B-A3B-Thinking: Qwen/Qwen3-Omni-30B-A3B-Thinking
+    notes: >
+      Cascaded (ASR + LLM) and closed rows are read but match no repo. Ultravox 8B/70B rows are not
+      aliased: their catalog parameter counts are the adapter only, so they would be misplaced as edge.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: omnibench
+    name: OmniBench leaderboard
+    url: https://m-a-p.ai/OmniBench/#leaderboard
+    data_url: https://raw.githubusercontent.com/multimodal-art-projection/OmniBench/gh-pages/leaderboard_data.json
+    access: github_raw
+    adapter: omnibench
+    refresh: irregular
+    feeds:
+      - {metric: omnibench, sub_areas: [multimodal.generalist]}
+    canonical_settings:
+      omnibench: "OmniBench leaderboard, overall accuracy, image + audio input"
+    aliases:
+      "MiniCPM-o 2.6 (7B)": openbmb/MiniCPM-o-2_6
+      "Qwen2.5-Omni (7B)": Qwen/Qwen2.5-Omni-7B
+      "VITA-1.5 (7B)": VITA-MLLM/VITA-1.5
+    notes: >
+      The page marks each row's score source (OmniBench run, third-party, self-reported); it is kept in settings.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: bigcodebench
+    name: BigCodeBench leaderboard results
+    url: https://bigcode-bench.github.io/
+    data_url: https://huggingface.co/datasets/bigcode/bigcodebench-results
+    access: hf_dataset
+    adapter: bigcodebench
+    refresh: irregular (last result dated 2025-04 when checked)
+    feeds:
+      - {metric: bigcodebench_complete, sub_areas: [text.coding]}
+    canonical_settings:
+      bigcodebench_complete: "BigCodeBench leaderboard, Complete split (full, 1,140 tasks), greedy pass@1"
+    notes: >
+      One harness for every listed model; the link column gives the HF repo of open models.
+      Rows that needed prefilling are marked in settings.
+    terms: null
+    terms_status: UNVERIFIED
+    redistributable: null
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-06
+
+  - id: atlas_measured
+    name: Atlas quality evaluations on GitHub-hosted runners (MEASURED)
+    url: https://anonymous.4open.science/r/open-weight-model-atlas/data/measured/quality
+    path: data/measured/quality
+    access: repo
+    adapter: atlas_measured
+    matching: hf_id
+    refresh: with each evaluation run
+    feeds: []          # metric ids come from the rows; they must be primary metrics in taxonomy.yaml
+    # Frozen protocols (2026-12-01). Rows append the runtime precision (";fp32", ";bf16",
+    # ";int8dyn") and, for text-to-image, ";steps=..;cfg=.."; normalize accepts a row whose
+    # settings equal the string below or extend it with ";...". extra.record_id
+    # "<model_id>::original" means the original-weights record.
+    canonical_settings:
+      librispeech_clean_wer: "librispeech_test_clean;n=500;seed=0;greedy;whisper_en_norm"
+      tts_intel_wer: "librispeech_tc_sentences;n=100;seed=1;judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+      tts_utmos: "librispeech_tc_sentences;n=100;seed=1;utmos22_strong;16k"
+      rerank_ndcg10: "beir_scifact+nfcorpus;bm25s_top30;ndcg@10;maxlen512"
+      ade20k_miou: "ade20k_val;n=500;seed=0;single_scale;processor_default"
+      coco_box_miou: "coco_val2017_instances;n=500;seed=0;gt_box_prompt;single_mask"
+      clipscore_parti: "partiprompts;n=32;seed=0;clipscore_vitl14"
+      clone_wer: "librispeech_tc_cross_sentence;n=40;seed=2;judge=whisper-large-v3-turbo;greedy;whisper_en_norm"
+      speaker_sim: "librispeech_tc_cross_sentence;n=40;seed=2;wavlm-base-plus-sv;cosine_to_prompt;16k"
+      clap_musiccaps: "musiccaps_eval_captions;n=32;seed=0;10s;clap_htsat_unfused"
+      magicbrush_dino: "magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target"
+    notes: >
+      Long-format CSVs written by the evaluation workflows (one row per model x metric):
+      source_model and match_hint = HF repo id, settings = exact protocol string,
+      url = Actions run URL, extra = JSON (n, ci95, machine_id, record_id, runtime precision).
+    terms: "Produced by this project; MIT (code) / repository data license."
+    terms_status: VERIFIED
+    redistributable: true
+
+  - id: timm_imagenet
+    name: timm ImageNet-1k validation results
+    url: https://github.com/huggingface/pytorch-image-models/tree/main/results
+    data_url: https://raw.githubusercontent.com/huggingface/pytorch-image-models/main/results/results-imagenet.csv
+    access: github_raw
+    adapter: timm_imagenet
+    refresh: with timm releases
+    feeds:
+      - {column: top1, metric: imagenet_top1, sub_areas: [vision.classification_detection]}
+    canonical_settings:
+      imagenet_top1: "timm results-imagenet.csv (ImageNet-1k val, timm eval at the listed img_size/crop)"
+    notes: >
+      One uniform evaluation harness for ~1,500 timm checkpoints; rows are keyed by timm
+      model name, which is the HF repo `timm/<name>`, so matching is exact.
+    terms: "Repository license: Apache License 2.0 (LICENSE file in the repo root)."
+    terms_status: VERIFIED
+    redistributable: true
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-11-30
+
+  - id: vbench
+    name: VBench leaderboard (text-to-video and image-to-video tabs)
+    url: https://huggingface.co/spaces/Vchitect/VBench_Leaderboard
+    # The Space's public Gradio config carries each tab's table as displayed (probe run 47733469318,
+    # 2026-12-07). The submissions dataset it is built from (Vchitect/vbench_leaderboard_submission)
+    # returns 401, so it is not used.
+    data_url: https://vchitect-vbench-leaderboard.hf.space/config
+    access: static_json
+    adapter: vbench
+    refresh: irregular (submissions)
+    feeds:
+      - {metric: vbench_total, sub_areas: [video.t2v], headers: [Total Score, Quality Score, Semantic Score]}
+      - {metric: vbench_i2v, sub_areas: [video.i2v], headers: [Total Score, I2V Score, Quality Score]}
+    canonical_settings:
+      vbench_total: "VBench (1.0) standard prompt suite; leaderboard Total Score (16 dimensions, quality:semantic 4:1)"
+      vbench_i2v: "VBench-I2V suite; leaderboard Total Score (I2V:quality 1:1)"
+    # Copied from the Space's constants.py (read 2026-12-06). Each dimension: [Min, Max].
+    formula:
+      vbench_total:
+        group_names: [quality_score, semantic_score]
+        group_weights: [4, 1]
+        group_a: [subject consistency, background consistency, temporal flickering, motion smoothness,
+                  aesthetic quality, imaging quality, dynamic degree]
+        group_b: [object class, multiple objects, human action, color, spatial relationship, scene,
+                  appearance style, temporal style, overall consistency]
+        dim_weight: {subject consistency: 1, background consistency: 1, temporal flickering: 1,
+                     motion smoothness: 1, aesthetic quality: 1, imaging quality: 1, dynamic degree: 0.5,
+                     object class: 1, multiple objects: 1, human action: 1, color: 1,
+                     spatial relationship: 1, scene: 1, appearance style: 1, temporal style: 1,
+                     overall consistency: 1}
+        normalize: {subject consistency: [0.1462, 1.0], background consistency: [0.2615, 1.0],
+                    temporal flickering: [0.6293, 1.0], motion smoothness: [0.706, 0.9975],
+                    dynamic degree: [0.0, 1.0], aesthetic quality: [0.0, 1.0], imaging quality: [0.0, 1.0],
+                    object class: [0.0, 1.0], multiple objects: [0.0, 1.0], human action: [0.0, 1.0],
+                    color: [0.0, 1.0], spatial relationship: [0.0, 1.0], scene: [0.0, 0.8222],
+                    appearance style: [0.0009, 0.2855], temporal style: [0.0, 0.364],
+                    overall consistency: [0.0, 0.364]}
+      vbench_i2v:
+        group_names: [i2v_score, quality_score]
+        group_weights: [1, 1]
+        group_a: [Video-Text Camera Motion, Video-Image Subject Consistency, Video-Image Background Consistency]
+        group_b: [Subject Consistency, Background Consistency, Motion Smoothness, Dynamic Degree,
+                  Aesthetic Quality, Imaging Quality]
+        dim_weight: {Video-Text Camera Motion: 0.1, Video-Image Subject Consistency: 1,
+                     Video-Image Background Consistency: 1, Subject Consistency: 1, Background Consistency: 1,
+                     Motion Smoothness: 1, Dynamic Degree: 0.5, Aesthetic Quality: 1, Imaging Quality: 1}
+        normalize: {Video-Text Camera Motion: [0.0, 1.0], Video-Image Subject Consistency: [0.1462, 1.0],
+                    Video-Image Background Consistency: [0.2615, 1.0], Subject Consistency: [0.1462, 1.0],
+                    Background Consistency: [0.2615, 1.0], Motion Smoothness: [0.706, 0.9975],
+                    Dynamic Degree: [0.0, 1.0], Aesthetic Quality: [0.0, 1.0], Imaging Quality: [0.0, 1.0]}
+    notes: >
+      The value is the Total Score the leaderboard shows. The adapter also recomputes it from the shown
+      dimensions with the Space's formula (below) and logs disagreements (extra.recomputed_total). Rows link
+      the model in "[name](url)" form; an HF link (name or Accessibility column) is used for exact matching.
+      VBench-2.0, VBench-Long-only and trustworthiness tabs are not used.
+    terms: "VBench code: Apache-2.0 (github.com/Vchitect/VBench LICENSE). No license found for the leaderboard data."
+    terms_status: UNVERIFIED
+    redistributable: null
+    attribution: "Huang et al., VBench: Comprehensive Benchmark Suite for Video Generative Models, CVPR 2024; VBench leaderboard (Vchitect)."
+    covers_open_weight: true
+    matching: name
+    verified_on: 2026-12-06
+
+  - id: hf_model_index
+    name: Model-card evaluation results (model-index)
+    url: https://huggingface.co/docs/hub/model-cards#evaluation-results
+    access: api
+    adapter: model_index
+    refresh: with each HF ingest
+    feeds:
+      - {metric: "*", sub_areas: ["*"]}
+    canonical_settings: {}
+    notes: >
+      Self-reported (PUBLISHED, settings "self-reported (model card)"). Kept as raw values
+      for display; because their settings never equal a canonical setting, they are not
+      normalized (05_normalization.md §2.2).
+    terms: "Model cards are governed by each repository's license."
+    terms_status: VERIFIED
+    redistributable: false
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-11-30
+
+# ---------------------------------------------------------------- linked, not ingested in v1
+linked_only:
+  - id: coco_ade20k
+    name: COCO detection / ADE20K segmentation (papers, model cards)
+    url: https://cocodataset.org/
+    sub_areas: [vision.classification_detection, vision.segmentation]
+    reason: "No maintained cross-model leaderboard with uniform settings; only self-reported model-card numbers (raw, not normalized)."
+  - id: open_asr_leaderboard
+    name: Open ASR Leaderboard
+    url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard
+    sub_areas: [speech.asr]
+    reason: "The Space reads its results from hf-audio/open-asr-leaderboard-results, which returned 401 (private) to anonymous and token requests on 2026-11-30. Link out; ask the maintainers about a public export."
+  - id: tts_arena
+    name: TTS Arena V2
+    url: https://huggingface.co/spaces/TTS-AGI/TTS-Arena-V2
+    sub_areas: [speech.tts]
+    reason: "Space ships a compiled app bundle; no public results dataset or reuse terms found. Link out only."
+  - id: swebench_leaderboard
+    name: SWE-bench leaderboard
+    url: https://www.swebench.com/
+    sub_areas: [text.coding]
+    reason: "Scaffold-dependent submissions; Epoch's fixed-scaffold runs are used instead."
+  - id: artificial_analysis
+    name: Artificial Analysis
+    url: https://artificialanalysis.ai/
+    sub_areas: [text.reasoning, imagegen.t2i]
+    reason: "Requires an API key (AA_API_KEY) and attribution; adapter skipped while no key is configured."

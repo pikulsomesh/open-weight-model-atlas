@@ -1,0 +1,52 @@
+# Manual fixes to ingested metadata: area, sub_area, family, base_model, params_total.
+# Each override needs a reason and a source URL.
+version: 0.1.0
+overrides:
+  - model_id: suno/bark
+    set: {params_total: 900000000}
+    reason: "Model card: text, coarse and fine models of 300M each (80M in bark-small); the repo holds fp32 and fp16 copies, so the file-size estimate gave 11.1B"
+    source: https://huggingface.co/suno/bark/blob/main/README.md
+  - model_id: suno/bark-small
+    set: {params_total: 240000000}
+    reason: "Model card: text, coarse and fine models of 80M each (300M in bark); the file-size estimate gave 0.84B"
+    source: https://huggingface.co/suno/bark/blob/main/README.md
+# - model_id: org/model
+#   set: {sub_area: text.coding, family: example}
+#   reason: "..."
+#   source: https://...
+  - model_id: tencent/HunyuanVideo-I2V
+    set: {params_total: 13000000000}
+    reason: "Model card: HunyuanVideo-I2V builds on the 13B HunyuanVideo transformer; the repo keeps its weights in .pt files outside the safetensors listing, so the file-size estimate gave 0.65B"
+    source: https://huggingface.co/tencent/HunyuanVideo-I2V
+  - model_id: Wan-AI/Wan2.2-I2V-A14B
+    set: {params_total: 27000000000}
+    reason: "Model card: two-expert MoE (high-noise and low-noise 14B experts), 27B parameters in total with 14B active per denoising step; the file-size estimate double-counts fp32 copies (57B) or sees one expert (14B)"
+    source: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B
+  - model_id: Wan-AI/Wan2.2-I2V-A14B-Diffusers
+    set: {params_total: 27000000000}
+    reason: "Model card: two-expert MoE (high-noise and low-noise 14B experts), 27B parameters in total with 14B active per denoising step; the file-size estimate double-counts fp32 copies (57B) or sees one expert (14B)"
+    source: https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B
+  - model_id: Wan-AI/Wan2.2-T2V-A14B
+    set: {params_total: 27000000000}
+    reason: "Model card: two-expert MoE (high-noise and low-noise 14B experts), 27B parameters in total with 14B active per denoising step; the file-size estimate double-counts fp32 copies (57B) or sees one expert (14B)"
+    source: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B
+  - model_id: Wan-AI/Wan2.2-T2V-A14B-Diffusers
+    set: {params_total: 27000000000}
+    reason: "Model card: two-expert MoE (high-noise and low-noise 14B experts), 27B parameters in total with 14B active per denoising step; the file-size estimate double-counts fp32 copies (57B) or sees one expert (14B)"
+    source: https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B
+  - model_id: facebook/musicgen-medium
+    set: {params_total: 1500000000}
+    reason: "MusicGen model card lists 1.5B parameters for this size; the file-size estimate counts the repo's duplicate weight files plus the T5 and EnCodec components"
+    source: https://huggingface.co/facebook/musicgen-medium
+  - model_id: facebook/musicgen-large
+    set: {params_total: 3300000000}
+    reason: "MusicGen model card lists 3.3B parameters for this size; the file-size estimate counts the repo's duplicate weight files plus the T5 and EnCodec components"
+    source: https://huggingface.co/facebook/musicgen-large
+  - model_id: Lightricks/LTX-Video
+    set: {sub_area: video.t2v}
+    reason: "Hub tag is image-to-video, but the repo's default Diffusers pipeline (model_index.json) is LTXPipeline (text-to-video) and its VBench result is on the text-to-video leaderboard"
+    source: https://huggingface.co/Lightricks/LTX-Video
+  - model_id: ali-vilab/i2vgen-xl
+    set: {sub_area: video.i2v}
+    reason: "Hub tag is text-to-video, but I2VGen-XL animates an input image (I2VGenXLPipeline takes image + prompt) and its VBench result is on the image-to-video leaderboard"
+    source: https://huggingface.co/ali-vilab/i2vgen-xl

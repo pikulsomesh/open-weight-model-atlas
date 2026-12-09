@@ -1,0 +1,42 @@
+# Copy this file to ci/workflows/deploy.yml in the neutral review repository
+# (not this one). It builds the anonymous site from the anonymized branch and
+# publishes it with GitHub Pages. It names no source: the branch is read from two
+# repository variables (Settings > Secrets and variables > Actions > Variables):
+#   SOURCE_REPO    owner/name of the repository holding the anonymized branch
+#   SOURCE_BRANCH  the anonymized branch (icml2027-submission)
+# Store SOURCE_REPO as a secret instead if the run logs should mask it.
+# Settings > Pages > Source: GitHub Actions.
+name: deploy
+on:
+  schedule:
+    - cron: "17 */3 * * *"   # every 3 hours; stops mattering once the branch is frozen
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: true
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.d.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: ${{ secrets.SOURCE_REPO || vars.SOURCE_REPO }}
+          ref: ${{ vars.SOURCE_BRANCH }}
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet pyyaml numpy
+      - run: bash tools/build_site.sh _site --anonymous && python3 tools/check_anonymity.py _site --strict
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: d
+        uses: actions/deploy-pages@v4

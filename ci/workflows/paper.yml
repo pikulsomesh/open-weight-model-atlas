@@ -1,0 +1,116 @@
+name: paper
+
+# Builds the resource paper PDF: runs paper/figures.py, fetches the official ICML 2027
+# style, compiles with latexmk and checks the 8-page main-body limit.
+# If no real snapshot exists yet, it builds from synthetic demo inputs; every figure is
+# then watermarked FIXTURE and every number is printed as a red placeholder.
+
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["paper/**", "ci/workflows/paper.yml"]
+  workflow_dispatch:
+    inputs:
+      atlas:
+        description: "Path to an atlas JSON in the repo (default: newest snapshot, else site/data/atlas.json, else demo)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: paper-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Python deps and figure fonts
+        # Helvetica/Arial are not on Ubuntu runners; Liberation Sans (Arial-metric, TrueType)
+        # is the documented fallback in paper/style.py.
+        run: |
+          pip install matplotlib numpy pyyaml seaborn
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends fonts-liberation
+          rm -rf ~/.cache/matplotlib
+          python -c "import sys; sys.path.insert(0, 'paper'); import style; print('figure font:', style.apply())"
+
+      - name: Generate figures, tables and numbers
+        run: |
+          set -euo pipefail
+          ATLAS="${{ github.event.inputs.atlas }}"
+          if [ -z "$ATLAS" ]; then
+            ATLAS=$(ls snapshots/atlas-*.json 2>/dev/null | sort | tail -1 || true)
+            [ -z "$ATLAS" ] && [ -f site/data/atlas.json ] && ATLAS=site/data/atlas.json
+          fi
+          ROUTER=bench/router/results/summary.json
+          CAL=bench/results/calibration.csv
+          if [ -z "$ATLAS" ]; then
+            echo "No real atlas yet: building from synthetic demo inputs (watermarked)."
+            python paper/demo_atlas.py --out /tmp/demo
+            ATLAS=/tmp/demo/atlas.json
+            [ -f "$ROUTER" ] || ROUTER=/tmp/demo/router_summary.json
+            [ -f "$CAL" ] || CAL=/tmp/demo/calibration.csv
+          fi
+          python paper/figures.py --atlas "$ATLAS" --router "$ROUTER" --calibration "$CAL"
+          cat paper/generated/provenance.json
+
+      - name: Install TeX Live
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends latexmk texlive-latex-recommended \
+            texlive-latex-extra texlive-fonts-recommended texlive-science texlive-bibtex-extra poppler-utils
+
+      - name: Fetch ICML 2027 style
+        run: |
+          set -euo pipefail
+          cd paper
+          if curl -fsSL -o /tmp/icml.zip https://media.icml.cc/Conferences/ICML2027/styles/icml2027.zip; then
+            unzip -q -o /tmp/icml.zip -d /tmp/icml
+            find /tmp/icml -type f \( -name '*.sty' -o -name '*.bst' -o -name '*.cls' \) -exec cp {} . \;
+            ls -1 *.sty *.bst
+          else
+            echo "::warning::Could not download the ICML 2027 style; building with the preview fallback layout."
+          fi
+
+      - name: Compile
+        run: |
+          cd paper
+          latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
+          grep -E "Warning: (Citation|Reference)" main.log | sort -u | head -50 || true
+
+      - name: Check main-body page limit (8 pages)
+        run: |
+          cd paper
+          pages=$(pdfinfo main.pdf | awk '/^Pages:/{print $2}')
+          end=""
+          for p in $(seq 1 "$pages"); do
+            if pdftotext -f "$p" -l "$p" main.pdf - | grep -q "^Impact Statement"; then end=$p; break; fi
+          done
+          placeholders=$(pdftotext main.pdf - | grep -o '\[PENDING\|\[TODO' | wc -l)
+          {
+            echo "### Paper build"
+            echo "- Total pages: $pages"
+            echo "- Impact Statement starts on page: ${end:-not found}"
+            echo "- Open PENDING/TODO markers: $placeholders"
+            echo "- Provenance: \`$(python -c 'import json;d=json.load(open("generated/provenance.json"));print(d["inputs"]["atlas"]["path"], "placeholder=", d["placeholder"])')\`"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ -n "$end" ] && [ "$end" -gt 9 ]; then
+            echo "::warning::Main body appears to run past 8 pages (Impact Statement starts on page $end)."
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: paper-pdf
+          path: |
+            paper/main.pdf
+            paper/main.log
+            paper/generated/

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Measured results · Open-Weight Model Atlas</title>
+  <meta name="description" content="Speed, quality and quantization loss that this project measured itself on 4-core, 16 GB CPU runners, with error bars and evidence levels.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="kit.html">What your device can run</a> <a href="measured.html" aria-current="page">Measured results</a> <a href="findings.html">Findings</a> <a href="demo/">Try it live</a> <a href="about.html">About and license guide</a></nav>
+  </header>
+  <main class="prose wide">
+    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
+    <h1>Measured results</h1>
+    <p class="lede">
+      Everything on this page was run by this project on GitHub-hosted runners with 4 CPU cores and 16 GB of RAM,
+      the hardware that defines the edge set. Published scores and estimates are on the <a href="index.html">atlas</a>
+      pages instead, labelled by evidence level; none of them appear here.
+    </p>
+    <section id="evidence" class="evidence" hidden></section>
+    <p id="status" class="muted small">Loading measured data…</p>
+
+    <h2 id="speed-h">Speed by model size</h2>
+    <section id="speed" class="viz-root" aria-labelledby="speed-h"></section>
+
+    <h2 id="ret-h">Quality kept after quantization</h2>
+    <section id="retention" class="viz-root" aria-labelledby="ret-h"></section>
+
+    <h2 id="qual-h">Measured quality by task</h2>
+    <section id="quality" aria-labelledby="qual-h"></section>
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    Scores are relative to the best model measured for each task, not absolute quality.
+    License tiers are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="evidence.js"></script>
+  <script src="license.js"></script>
+  <script src="measured.js"></script>
+</body>
+</html>

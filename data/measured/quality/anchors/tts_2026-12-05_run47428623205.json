@@ -1,0 +1,24 @@
+[
+ {
+  "name": "human_recordings",
+  "metric": "tts_intel_wer",
+  "value": 0.03177257525083612,
+  "ci95": [
+   0.011494252873563218,
+   0.066006600660066
+  ],
+  "n": 100,
+  "run_url": "https://anonymous.4open.science/r/open-weight-model-atlas#ci-run-47428623205"
+ },
+ {
+  "name": "human_recordings",
+  "metric": "tts_utmos",
+  "value": 3.994653,
+  "ci95": [
+   3.923095,
+   4.061103
+  ],
+  "n": 100,
+  "run_url": "https://anonymous.4open.science/r/open-weight-model-atlas#ci-run-47428623205"
+ }
+]

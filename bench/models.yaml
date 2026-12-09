@@ -1,0 +1,155 @@
+# Curated models the GitHub-hosted speed harness measures (edge scope: <=4B parameters;
+# larger models are PUBLISHED-score ceilings only). The bulk of the ~300-model sweep comes
+# from bench/catalog.json (data pipeline); see plan_matrix.py. Protocol:
+# docs/project-knowledge/06_speed_protocol.md
+#
+# Weights come from public, ungated GGUF repos on the Hugging Face Hub. A quant
+# name is matched against files ending in "-<QUANT>.gguf"; quants a repo does not
+# ship are logged as skipped, not failed. Model ids are the original-weights repo
+# (the atlas `model_id`); `repo` is the variant repo (`variant_repo_id`).
+#
+# Disk: runners have 14 GB SSD, so each file is deleted right after it is measured.
+# Memory: macOS arm64 runners have 7 GB RAM, so files above macos_max_gb are skipped there.
+
+defaults:
+  runners: [linux-x64, linux-arm64, macos-arm64]
+  depths: [0, 4096]        # tg128 is measured at both context depths
+  macos_max_gb: 4.5
+
+runners:
+  linux-x64:   {runs_on: ubuntu-24.04,     machine_id: gh_ubuntu_x64_4c}
+  linux-arm64: {runs_on: ubuntu-24.04-arm, machine_id: gh_ubuntu_arm64_4c}
+  macos-arm64: {runs_on: macos-15,         machine_id: gh_macos_arm64}
+
+# Quant ladders. Unquantized (BF16/F16) is included up to ~4B so every model has a
+# reference row. IQ1_S/IQ1_M (~1.6-1.8 bits/weight) are the lowest post-training
+# quants llama.cpp has; they are NOT binary models. True ternary models are below.
+ladders:
+  full:  [BF16, F16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q4_0, IQ4_XS, Q3_K_M, IQ3_M, IQ3_XXS, Q2_K, IQ2_M, IQ2_XXS, IQ1_M, IQ1_S]
+  mid:   [BF16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  large: [Q8_0, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  # Catalog sweep (~300 models): 8 points spanning 16 -> ~1.8 bits, to keep one job near 20 min.
+  catalog: [BF16, F16, Q8_0, Q6_K, Q4_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M, IQ1_M]
+  embed: [F16, BF16, Q8_0, Q4_K_M]
+  # 4-9B models on a 4-core / 16 GB runner: 4-bit first (breadth), then the other quants that fit.
+  large9: [Q4_K_M, Q8_0, Q6_K, Q5_K_M, IQ4_XS, Q3_K_M, Q2_K, IQ2_M]
+  # Breadth wave over the ~3,000-model catalog: the two most-used quants (<=4B) or 4-bit only (4-9B),
+  # context depth 0 only, several models per job. Full ladders follow for the top models per sub-area.
+  breadth: [Q4_K_M, Q8_0]
+  breadth9: [Q4_K_M]
+
+llm:
+  - {id: qwen3-0.6b,        model_id: Qwen/Qwen3-0.6B,                   repo: unsloth/Qwen3-0.6B-GGUF,                     params_b: 0.6, ladder: full}
+  - {id: gemma-3-1b-it,     model_id: google/gemma-3-1b-it,              repo: bartowski/google_gemma-3-1b-it-GGUF,         params_b: 1.0, ladder: full}
+  - {id: llama-3.2-1b-it,   model_id: meta-llama/Llama-3.2-1B-Instruct,  repo: bartowski/Llama-3.2-1B-Instruct-GGUF,        params_b: 1.2, ladder: full}
+  - {id: qwen3-1.7b,        model_id: Qwen/Qwen3-1.7B,                   repo: unsloth/Qwen3-1.7B-GGUF,                     params_b: 1.7, ladder: full}
+  - {id: smollm2-1.7b-it,   model_id: HuggingFaceTB/SmolLM2-1.7B-Instruct, repo: bartowski/SmolLM2-1.7B-Instruct-GGUF,     params_b: 1.7, ladder: mid}
+  - {id: llama-3.2-3b-it,   model_id: meta-llama/Llama-3.2-3B-Instruct,  repo: bartowski/Llama-3.2-3B-Instruct-GGUF,        params_b: 3.2, ladder: mid}
+  - {id: phi-4-mini-it,     model_id: microsoft/Phi-4-mini-instruct,     repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF, params_b: 3.8, ladder: mid}
+  - {id: qwen3-4b,          model_id: Qwen/Qwen3-4B,                     repo: unsloth/Qwen3-4B-GGUF,                       params_b: 4.0, ladder: mid}
+  - {id: gemma-3-4b-it,     model_id: google/gemma-3-4b-it,              repo: bartowski/google_gemma-3-4b-it-GGUF,         params_b: 3.9, ladder: mid}
+
+# Natively ternary (1.58-bit) models, best-effort:
+#  - bitnet.cpp (Microsoft's reference runtime) with the official BitNet b1.58 2B4T i2_s GGUF;
+#  - llama.cpp TQ2_0 / TQ1_0, quantized in the job from BF16/FP16 master weights. llama.cpp's
+#    converter does not map the 2B4T architecture (ffn_sub_norm tensors; run 46508818975),
+#    so this path uses the 1bitLLM BitNet b1.58 reproduction (0.7B; the 3B is ~13 GB in FP32
+#    and does not fit the 14 GB runner disk next to its converted copy).
+ternary:
+  - id: bitnet-b1.58-2b-4t
+    model_id: microsoft/bitnet-b1.58-2B-4T
+    i2s_repo: microsoft/bitnet-b1.58-2B-4T-gguf
+    i2s_file: ggml-model-i2_s.gguf
+    params_b: 2.4
+    quants: [I2_S]
+tq_models:
+  - {id: bitnet-b1.58-large, model_id: 1bitLLM/bitnet_b1_58-large, repo: 1bitLLM/bitnet_b1_58-large, params_b: 0.73, quants: [TQ2_0, TQ1_0]}
+
+asr:
+  whisper_cpp:   # repo ggerganov/whisper.cpp on the HF Hub; each quant is a separate file
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en.bin, quant: F16}
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en-q8_0.bin, quant: Q8_0}
+    - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  file: ggml-tiny.en-q5_1.bin, quant: Q5_1}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en.bin, quant: F16}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en-q8_0.bin, quant: Q8_0}
+    - {id: whisper-base.en,  model_id: openai/whisper-base.en,  file: ggml-base.en-q5_1.bin, quant: Q5_1}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en.bin, quant: F16}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en-q8_0.bin, quant: Q8_0}
+    - {id: whisper-small.en, model_id: openai/whisper-small.en, file: ggml-small.en-q5_1.bin, quant: Q5_1}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo.bin, quant: F16}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo-q8_0.bin, quant: Q8_0}
+    - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, file: ggml-large-v3-turbo-q5_0.bin, quant: Q5_0}
+  faster_whisper:  # CTranslate2 on CPU; compute types form the quant ladder
+    compute_types: [int8, float32]
+    models:
+      - {id: whisper-tiny.en,  model_id: openai/whisper-tiny.en,  name: tiny.en}
+      - {id: whisper-base.en,  model_id: openai/whisper-base.en,  name: base.en}
+      - {id: whisper-small.en, model_id: openai/whisper-small.en, name: small.en}
+      - {id: distil-large-v3,  model_id: distil-whisper/distil-large-v3, name: distil-large-v3}
+      - {id: whisper-large-v3-turbo, model_id: openai/whisper-large-v3-turbo, name: large-v3-turbo}
+
+# ASR quality (WER) for every speed variant: first N utterances of LibriSpeech test-clean
+# (CC BY 4.0), greedy decoding, simple English normalisation (lowercase, no punctuation).
+asr_quality: {repo: openslr/librispeech_asr, revision: refs/convert/parquet, config: clean, split: test, n: 200}
+
+tts:
+  piper:   # repo rhasspy/piper-voices on the HF Hub
+    - {id: piper-en_US-lessac-medium, model_id: rhasspy/piper-voices, file: en/en_US/lessac/medium/en_US-lessac-medium.onnx}
+    - {id: piper-en_US-ryan-high,     model_id: rhasspy/piper-voices, file: en/en_US/ryan/high/en_US-ryan-high.onnx}
+  kokoro:  # kokoro-onnx runtime; weights from its GitHub release (exported from hexgrad/Kokoro-82M)
+    - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, file: kokoro-v1.0.onnx, quant: FP32}
+    - {id: kokoro-82m, model_id: hexgrad/Kokoro-82M, file: kokoro-v1.0.int8.onnx, quant: INT8}
+
+# Text-embedding models: llama-bench in embedding mode (-embd 1), pp512 only (tokens
+# embedded per second at batch 1 x 512 tokens). Same job type as llm.
+embed:
+  - {id: bge-small-en-v1.5,        model_id: BAAI/bge-small-en-v1.5,          repo: CompendiumLabs/bge-small-en-v1.5-gguf, params_b: 0.03, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: nomic-embed-text-v1.5,    model_id: nomic-ai/nomic-embed-text-v1.5,  repo: nomic-ai/nomic-embed-text-v1.5-GGUF,   params_b: 0.14, quants: [F16, Q8_0, Q6_K, Q4_K_M, Q2_K]}
+  - {id: bge-m3,                   model_id: BAAI/bge-m3,                     repo: gpustack/bge-m3-GGUF,                  params_b: 0.57, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: qwen3-embedding-0.6b,     model_id: Qwen/Qwen3-Embedding-0.6B,       repo: Qwen/Qwen3-Embedding-0.6B-GGUF,        params_b: 0.6,  quants: [F16, Q8_0]}
+  - {id: qwen3-embedding-4b,       model_id: Qwen/Qwen3-Embedding-4B,         repo: Qwen/Qwen3-Embedding-4B-GGUF,          params_b: 4.0,  quants: [F16, Q8_0, Q5_K_M, Q4_K_M]}
+
+# Rerankers (cross-encoders): llama-bench embedding mode, pp512 = one 512-token
+# query+document pair per batch. `repo` may list fallbacks, tried in order.
+rerank:
+  - {id: bge-reranker-v2-m3,  model_id: BAAI/bge-reranker-v2-m3,   repo: [gpustack/bge-reranker-v2-m3-GGUF], params_b: 0.57, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: qwen3-reranker-0.6b, model_id: Qwen/Qwen3-Reranker-0.6B,  repo: [ggml-org/Qwen3-Reranker-0.6B-Q8_0-GGUF, Mungert/Qwen3-Reranker-0.6B-GGUF], params_b: 0.6, quants: [F16, Q8_0, Q4_K_M]}
+  - {id: jina-reranker-v1-tiny-en, model_id: jinaai/jina-reranker-v1-tiny-en, repo: [gpustack/jina-reranker-v1-tiny-en-GGUF], params_b: 0.03, quants: [F16, Q8_0]}
+
+# Vision-language models: llama.cpp llama-mtmd-cli, one fixed 896x672 image
+# (bench/tools/make_test_image.py), 128 generated tokens (EOS ignored).
+vlm:
+  - {id: smolvlm-256m-it,    model_id: HuggingFaceTB/SmolVLM-256M-Instruct,  repo: ggml-org/SmolVLM-256M-Instruct-GGUF,  params_b: 0.26, quants: [F16, Q8_0]}
+  - {id: smolvlm2-2.2b-it,   model_id: HuggingFaceTB/SmolVLM2-2.2B-Instruct, repo: ggml-org/SmolVLM2-2.2B-Instruct-GGUF, params_b: 2.2,  quants: [Q8_0, Q4_K_M]}
+  - {id: qwen2.5-vl-3b-it,   model_id: Qwen/Qwen2.5-VL-3B-Instruct,          repo: ggml-org/Qwen2.5-VL-3B-Instruct-GGUF,  params_b: 3.8,  quants: [Q8_0, Q4_K_M]}
+  - {id: gemma-3-4b-it-vlm,  model_id: google/gemma-3-4b-it,                 repo: ggml-org/gemma-3-4b-it-GGUF,           params_b: 4.3,  quants: [Q8_0, Q4_K_M]}
+
+# Classic vision: ONNX Runtime CPU, batch 1, random input of the stated size
+# (speed does not depend on pixel content). FP32 and dynamic-INT8 exports.
+vision:
+  - {id: resnet-50,        task: image-classification, model_id: microsoft/resnet-50,               repo: Xenova/resnet-50,                         size: 224}
+  - {id: mobilenet-v2,     task: image-classification, model_id: google/mobilenet_v2_1.0_224,       repo: Xenova/mobilenet_v2_1.0_224,              size: 224}
+  - {id: vit-base-16-224,  task: image-classification, model_id: google/vit-base-patch16-224,       repo: Xenova/vit-base-patch16-224,              size: 224}
+  - {id: detr-resnet-50,   task: object-detection,     model_id: facebook/detr-resnet-50,           repo: Xenova/detr-resnet-50,                    size: 800}
+  - {id: yolos-tiny,       task: object-detection,     model_id: hustvl/yolos-tiny,                 repo: Xenova/yolos-tiny,                        size: 512}
+  - {id: segformer-b0-ade, task: semantic-segmentation, model_id: nvidia/segformer-b0-finetuned-ade-512-512, repo: Xenova/segformer-b0-finetuned-ade-512-512, size: 512}
+vision_files: {FP32: onnx/model.onnx, INT8: onnx/model_quantized.onnx}
+
+# Text-to-image: stable-diffusion.cpp, fixed prompt and seed, weights converted at
+# load time to each --type. 1024x1024 only where RAM and time allow (Linux, SDXL-Turbo).
+# FLUX/SD3-class and 20-50-step SDXL base are too slow for 4 vCPUs: PUBLISHED/community only.
+image:
+  - {id: sd-turbo,    model_id: stabilityai/sd-turbo,    repo: stabilityai/sd-turbo,    file: sd_turbo.safetensors, types: [f16, q8_0, q4_0],
+     settings: [{w: 512, h: 512, steps: 1}, {w: 512, h: 512, steps: 4}]}
+  - {id: sdxl-turbo,  model_id: stabilityai/sdxl-turbo,  repo: stabilityai/sdxl-turbo,  file: sd_xl_turbo_1.0_fp16.safetensors, types: [f16, q8_0, q4_0],
+     settings: [{w: 512, h: 512, steps: 1}, {w: 1024, h: 1024, steps: 1}], runners: [linux-x64, linux-arm64]}
+  - {id: sd-1.5,      model_id: stable-diffusion-v1-5/stable-diffusion-v1-5, repo: stable-diffusion-v1-5/stable-diffusion-v1-5, file: v1-5-pruned-emaonly.safetensors, types: [f16, q8_0],
+     settings: [{w: 512, h: 512, steps: 20}]}
+
+# Embedding quality per quant (retention vs F16): SciFact test queries (MTEB copy),
+# corpus = all relevant docs + seeded random distractors up to corpus_size, docs cut
+# to 1,200 characters. nDCG@10 with llama-embedding (model's own pooling, L2-normalised).
+# Only models up to max_params_b, to stay inside the job time limit.
+embed_quality: {repo: mteb/scifact, corpus_size: 1000, max_chars: 1200, max_params_b: 0.7,
+                prefixes: {nomic-embed-text-v1.5: ["search_query: ", "search_document: "],
+                           qwen3-embedding-0.6b: ["Instruct: Given a scientific claim, retrieve documents that support or refute the claim\nQuery: ", ""]}}

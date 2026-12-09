@@ -1,0 +1,23 @@
+# Offline tests for the hot-swap engine (router/hotswap): mock workers, no model downloads.
+name: hotswap-tests
+
+on:
+  pull_request:
+    paths: ["router/hotswap/**", "tests/test_hotswap.py", "ci/workflows/hotswap-tests.yml"]
+  push:
+    branches: ["claude/**"]
+    paths: ["router/hotswap/**", "tests/test_hotswap.py", "ci/workflows/hotswap-tests.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - run: pip install -q pyyaml psutil requests pytest pillow
+      - run: python -m pytest -q tests/test_hotswap.py

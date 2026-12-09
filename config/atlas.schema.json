@@ -1,0 +1,972 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://anonymous.4open.science/r/open-weight-model-atlas/config/atlas.schema.json",
+  "title": "Open-Weight Model Atlas",
+  "description": "v0.4.0 (edge by hardware: 16 GB / 4-core CPU, 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). One record = one model x quantization variant; cells[] = the compute-tier x model matrix derived from records. Human-readable spec: docs/project-knowledge/02_schema.md.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "atlas_version",
+    "generated_at",
+    "references",
+    "records",
+    "cells"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.4.0"
+    },
+    "atlas_version": {
+      "type": "string",
+      "description": "Snapshot label, e.g. 2027-03 or v1.0."
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "references": {
+      "type": "array",
+      "description": "Reference model per sub-area x metric at build time (see 05_normalization.md).",
+      "items": {
+        "$ref": "#/$defs/reference"
+      }
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/record"
+      }
+    },
+    "cells": {
+      "type": "array",
+      "description": "Matrix cells: one per sub-area x model x compute tier (see 04_compute_tiers.md, cell rule).",
+      "items": {
+        "$ref": "#/$defs/cell"
+      }
+    }
+  },
+  "$defs": {
+    "evidence_level": {
+      "enum": [
+        "MEASURED",
+        "PUBLISHED",
+        "PREDICTED"
+      ],
+      "description": "MEASURED = run by this project or a community submitter using the bench/ harness; PUBLISHED = paper, model card, leaderboard or provider metadata; PREDICTED = computed by us from other quantities (bandwidth, size, retention tables)."
+    },
+    "sub_area_id": {
+      "type": "string",
+      "pattern": "^[a-z_]+\\.[a-z0-9_]+$"
+    },
+    "area_id": {
+      "enum": [
+        "text",
+        "speech",
+        "vision",
+        "image_generation",
+        "video",
+        "multimodal",
+        "retrieval",
+        "audio"
+      ]
+    },
+    "compute_tier_id": {
+      "enum": [
+        "sbc_4g",
+        "sbc_8g",
+        "phone_8g",
+        "jetson_8g",
+        "cpu_4c_8g",
+        "apple_8g",
+        "cpu_4c_16g",
+        "apple_16g",
+        "gpu_8g",
+        "gpu_16g",
+        "cpu_16c_32g",
+        "apple_32g",
+        "apple_64g",
+        "gpu_24g",
+        "dc_80g",
+        "node_8x80g"
+      ],
+      "description": "Retired tiers (status: retired in compute_tiers.yaml) stay in the enum so older snapshots validate; builds emit no cells for them."
+    },
+    "license_tier": {
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "E"
+      ]
+    },
+    "license_condition": {
+      "enum": [
+        "mau_cap",
+        "attribution",
+        "naming_restriction",
+        "aup",
+        "maas_restriction",
+        "region_exclusion",
+        "output_use_restriction",
+        "copyleft_scope",
+        "non_commercial"
+      ]
+    },
+    "use_case_verdict": {
+      "enum": [
+        "allowed",
+        "conditional",
+        "prohibited",
+        "unclear"
+      ]
+    },
+    "source_ref": {
+      "type": "string",
+      "pattern": "^S[0-9]+$",
+      "description": "Id of an entry in the record's sources[]."
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "id",
+        "url",
+        "kind",
+        "accessed"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "title": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "hf_api",
+            "model_card",
+            "license_text",
+            "paper",
+            "leaderboard",
+            "dataset",
+            "bench_run",
+            "community_submission",
+            "vendor_spec",
+            "derived"
+          ]
+        },
+        "accessed": {
+          "$ref": "#/$defs/date"
+        },
+        "redistributable": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "false = link only, do not mirror raw data."
+        }
+      }
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "metric",
+        "value",
+        "higher_is_better",
+        "evidence_level",
+        "source",
+        "as_of"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "metric": {
+          "type": "string",
+          "description": "Metric id from config/taxonomy.yaml."
+        },
+        "value": {
+          "type": "number"
+        },
+        "unit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "e.g. fraction, percent, elo, wer_fraction."
+        },
+        "higher_is_better": {
+          "type": "boolean"
+        },
+        "evidence_level": {
+          "$ref": "#/$defs/evidence_level"
+        },
+        "measured_by": {
+          "enum": [
+            "project",
+            "community",
+            null
+          ]
+        },
+        "settings": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Eval settings that affect comparability (shots, scaffold, attempts)."
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "as_of": {
+          "$ref": "#/$defs/date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_level": {
+                "const": "MEASURED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "measured_by"
+            ],
+            "properties": {
+              "measured_by": {
+                "enum": [
+                  "project",
+                  "community"
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    "norm_score": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence_level",
+        "coverage",
+        "method"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "evidence_level": {
+          "$ref": "#/$defs/evidence_level",
+          "description": "Weakest evidence level among inputs (PREDICTED < PUBLISHED < MEASURED)."
+        },
+        "coverage": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "Share of the sub-area's metric weight that had data."
+        },
+        "method": {
+          "type": "string",
+          "description": "Normalization method id from 05_normalization.md, e.g. ratio_v1."
+        },
+        "components": {
+          "type": "object",
+          "description": "metric id -> per-metric normalized score (0-100).",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          }
+        },
+        "proxy_of": {
+          "$ref": "#/$defs/sub_area_id",
+          "description": "Set when the score is inherited from another sub-area (e.g. summarization proxy)."
+        },
+        "value_commercial": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Score against the commercial (A+B) frontier reference. null if no A/B reference exists."
+        }
+      }
+    },
+    "speed_entry": {
+      "type": "object",
+      "required": [
+        "value",
+        "evidence_level",
+        "source"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "metric": {
+          "enum": [
+            "gen_tok_s",
+            "pp_tok_s",
+            "rtfx",
+            "rtf",
+            "s_per_image",
+            "s_per_video",
+            "pairs_s",
+            "texts_s",
+            "images_s"
+          ],
+          "description": "Defaults to the record's speed_unit."
+        },
+        "evidence_level": {
+          "$ref": "#/$defs/evidence_level"
+        },
+        "measured_by": {
+          "enum": [
+            "project",
+            "community",
+            null
+          ]
+        },
+        "backend": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "e.g. llama.cpp b4500, mlx-lm 0.20, whisper.cpp 1.7."
+        },
+        "context_tokens": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "hardware": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Actual hardware for MEASURED rows (CPU model, cores, GPU)."
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "machine_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Id from compute_tiers.yaml reference_machines for MEASURED rows."
+        },
+        "std": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Standard deviation of the measured value across repeats (MEASURED rows; error bars)."
+        },
+        "n_repeats": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Number of repeated measurements behind value and std."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "evidence_level": {
+                "const": "MEASURED"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "measured_by",
+              "hardware",
+              "backend"
+            ]
+          }
+        }
+      ]
+    },
+    "fit": {
+      "enum": [
+        "fits",
+        "tight",
+        "no",
+        "unknown"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "id",
+        "model_id",
+        "variant_repo_id",
+        "family",
+        "base_model",
+        "area",
+        "sub_area",
+        "params_total",
+        "params_active",
+        "quant_method",
+        "quant_bits",
+        "format",
+        "disk_gb",
+        "min_mem_gb",
+        "license_id",
+        "license_tier",
+        "license_conditions",
+        "license_use_cases",
+        "license_decision",
+        "raw_scores",
+        "norm_score",
+        "quality_retained_pct",
+        "speed",
+        "speed_unit",
+        "compute_fit",
+        "evidence",
+        "sources",
+        "last_checked",
+        "role"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+::[a-z0-9._-]+$",
+          "description": "<model_id>::<quant_slug>, e.g. org/model::gguf-q4_k_m or org/model::bf16."
+        },
+        "model_id": {
+          "type": "string",
+          "description": "HF repo id of the original (unquantized) weights."
+        },
+        "variant_repo_id": {
+          "type": "string",
+          "description": "HF repo id hosting this variant (same as model_id for the original)."
+        },
+        "variant_file": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "File name inside variant_repo_id when one repo holds several quants (GGUF)."
+        },
+        "family": {
+          "type": "string",
+          "description": "Family slug used by the license audit, e.g. llama-3.1."
+        },
+        "base_model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "HF id of the pretrained base this was derived from; null for a base model."
+        },
+        "area": {
+          "$ref": "#/$defs/area_id"
+        },
+        "sub_area": {
+          "$ref": "#/$defs/sub_area_id"
+        },
+        "secondary_sub_areas": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sub_area_id"
+          },
+          "uniqueItems": true
+        },
+        "release_date": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "params_total": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Total parameters (count, not billions)."
+        },
+        "params_active": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "description": "Active parameters per token (MoE); equals params_total for dense models."
+        },
+        "quant_method": {
+          "enum": [
+            "none",
+            "gguf",
+            "awq",
+            "gptq",
+            "mlx",
+            "exl2",
+            "bnb",
+            "fp8",
+            "hqq",
+            "ternary",
+            "binary",
+            "torch_dynamic",
+            "other"
+          ],
+          "description": "ternary/binary cover 1.58-bit and 1-bit variants, whether native or post-training. torch_dynamic = PyTorch dynamic INT8 quantization applied at load time (no separate repo)."
+        },
+        "quant_type": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Method-specific label, e.g. Q4_K_M, IQ2_XS, w4a16."
+        },
+        "quant_bits": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 32,
+          "description": "Nominal bits per weight (16 for bf16/fp16 originals)."
+        },
+        "bits_per_weight": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Effective bits per weight including scales, if known (from file size)."
+        },
+        "format": {
+          "enum": [
+            "safetensors",
+            "gguf",
+            "mlx",
+            "onnx",
+            "pytorch_bin",
+            "other"
+          ]
+        },
+        "disk_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Sum of weight file sizes in GB (10^9 bytes)."
+        },
+        "min_mem_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "description": "Minimum memory to run at batch 1. Text: weights + KV cache at 4,096 tokens + runtime overhead. Other areas: see 02_schema.md."
+        },
+        "context_length": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "Maximum advertised context (tokens), text models only."
+        },
+        "license_id": {
+          "type": "string",
+          "description": "SPDX id, HF license tag, or LicenseRef-<slug> for bespoke licenses."
+        },
+        "license_tier": {
+          "$ref": "#/$defs/license_tier"
+        },
+        "license_conditions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/license_condition"
+          },
+          "uniqueItems": true
+        },
+        "license_use_cases": {
+          "type": "object",
+          "required": [
+            "internal_tool",
+            "saas",
+            "on_device",
+            "finetune_redistribute",
+            "api_resale"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "internal_tool": {
+              "$ref": "#/$defs/use_case_verdict"
+            },
+            "saas": {
+              "$ref": "#/$defs/use_case_verdict"
+            },
+            "on_device": {
+              "$ref": "#/$defs/use_case_verdict"
+            },
+            "finetune_redistribute": {
+              "$ref": "#/$defs/use_case_verdict"
+            },
+            "api_resale": {
+              "$ref": "#/$defs/use_case_verdict"
+            }
+          }
+        },
+        "license_decision": {
+          "enum": [
+            "curated",
+            "rule",
+            "default_e"
+          ],
+          "description": "curated = human-reviewed in curated/license_audit.yaml (always wins); rule = config/license_rules.yaml; default_e = unknown license."
+        },
+        "raw_scores": {
+          "type": "object",
+          "description": "metric id -> score.",
+          "additionalProperties": {
+            "$ref": "#/$defs/score"
+          }
+        },
+        "norm_score": {
+          "type": "object",
+          "description": "sub-area id -> normalized score. Must contain sub_area; may contain secondary_sub_areas.",
+          "additionalProperties": {
+            "$ref": "#/$defs/norm_score"
+          }
+        },
+        "quality_retained_pct": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "required": [
+            "value",
+            "evidence_level",
+            "vs"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 110,
+              "description": "100 x quantized / unquantized on the same metric. May slightly exceed 100 (noise); capped at 110 by validation."
+            },
+            "evidence_level": {
+              "$ref": "#/$defs/evidence_level"
+            },
+            "vs": {
+              "type": "string",
+              "description": "id of the record compared against: the unquantized record, or the Q8_0 variant when the measured ladder used a Q8_0 reference (no unquantized GGUF fits the runner)."
+            },
+            "reference_quant": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "description": "Quant the measured retention is relative to (BF16, F16 or Q8_0); null for estimated rows."
+            },
+            "metric": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "source": {
+              "$ref": "#/$defs/source_ref"
+            }
+          }
+        },
+        "speed": {
+          "type": "object",
+          "description": "compute tier id -> speed entry. Absent tier = no data; tiers where compute_fit is 'no' must be absent.",
+          "propertyNames": {
+            "$ref": "#/$defs/compute_tier_id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/speed_entry"
+          }
+        },
+        "speed_unit": {
+          "enum": [
+            "gen_tok_s",
+            "pp_tok_s",
+            "rtfx",
+            "rtf",
+            "s_per_image",
+            "s_per_video",
+            "pairs_s",
+            "texts_s",
+            "images_s",
+            null
+          ]
+        },
+        "compute_fit": {
+          "type": "object",
+          "description": "compute tier id -> fit verdict, derived from min_mem_gb and config/compute_tiers.yaml.",
+          "propertyNames": {
+            "$ref": "#/$defs/compute_tier_id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/fit"
+          }
+        },
+        "evidence": {
+          "type": "object",
+          "description": "Evidence level for scalar fields that are not self-describing. Keys must be record field names.",
+          "propertyNames": {
+            "enum": [
+              "params_total",
+              "params_active",
+              "disk_gb",
+              "min_mem_gb",
+              "context_length",
+              "release_date",
+              "license_tier"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/evidence_level"
+          }
+        },
+        "sources": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/source"
+          }
+        },
+        "last_checked": {
+          "$ref": "#/$defs/date"
+        },
+        "notes": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "native_low_bit": {
+          "type": "boolean",
+          "description": "true if the model was trained at low bit width (e.g. ternary), not quantized after training."
+        },
+        "license_treatment_note": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Set when the atlas applied its strict policy to an edge case; the site shows an asterisk with this note."
+        },
+        "gated_access": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "Download requires accepting terms or sharing contact details. Not a license condition."
+        },
+        "role": {
+          "enum": [
+            "edge",
+            "reference"
+          ],
+          "description": "edge = in the benchmarked edge set (params_total <= taxonomy edge.full_ladder_max_params with every variant, or <= edge.max_params with at least one variant that fits an edge.fit_tiers tier; params may be estimated); reference = larger model kept only as a PUBLISHED-score ceiling (no variants, speed or cells)."
+        },
+        "size_band": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "lt1b",
+            "1-2b",
+            "2-4b",
+            "4-10b",
+            null
+          ],
+          "description": "Edge size band from taxonomy edge.size_bands; null for reference records."
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "sub_area",
+        "metric",
+        "model_id",
+        "value",
+        "as_of",
+        "frontier"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sub_area": {
+          "$ref": "#/$defs/sub_area_id"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "value": {
+          "type": "number"
+        },
+        "as_of": {
+          "$ref": "#/$defs/date"
+        },
+        "previous_model_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Reference in the previous snapshot, to flag reference changes."
+        },
+        "frontier": {
+          "enum": [
+            "overall",
+            "commercial",
+            "edge"
+          ],
+          "description": "overall = best open-weight model of any size (the open SOTA ceiling); commercial = best with license tier A or B; edge = best model with role edge (params_total <= taxonomy edge.max_params)."
+        },
+        "reference_scope": {
+          "enum": [
+            "open_sota",
+            "measured_edge"
+          ],
+          "description": "open_sota = chosen among PUBLISHED/MEASURED results that include models of any size; measured_edge = every candidate is an edge model measured by this project, so the reference is the best measured edge model, not open SOTA (site and paper must say so)."
+        }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "required": [
+        "sub_area",
+        "model_id",
+        "compute_tier",
+        "feasibility",
+        "best_variant_id",
+        "evidence_level"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "sub_area": {
+          "$ref": "#/$defs/sub_area_id"
+        },
+        "model_id": {
+          "type": "string"
+        },
+        "compute_tier": {
+          "$ref": "#/$defs/compute_tier_id"
+        },
+        "feasibility": {
+          "$ref": "#/$defs/fit",
+          "description": "Best fit among the model's variants on this tier."
+        },
+        "best_variant_id": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Record id chosen by the cell rule; null when nothing fits."
+        },
+        "quant_label": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Short label for the cell, e.g. bf16, Q4_K_M, ternary 1.58-bit."
+        },
+        "norm_score": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "norm_score_commercial": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "speed": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/speed_entry"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "run": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "backend": {
+              "type": "string"
+            },
+            "command": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "alternatives": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Other feasible variant ids on this tier, best first."
+        },
+        "evidence_level": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/evidence_level"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Weakest level among the cell's score and speed; null when nothing fits."
+        }
+      }
+    }
+  }
+}

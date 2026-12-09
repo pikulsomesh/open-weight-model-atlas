@@ -1,0 +1,7 @@
+soundfile
+numpy
+bm25s
+PyStemmer
+huggingface_hub
+pandas
+pyarrow

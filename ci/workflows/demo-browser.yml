@@ -1,0 +1,71 @@
+name: demo-browser
+
+# Tests the in-browser demo (site/demo) in headless Chromium.
+# offline: UI and router with a mocked runtime, no network.
+# live: downloads every demo model from Hugging Face and runs it on the
+#       WebAssembly backend; uploads the page's own measurements.
+on:
+  pull_request:
+    paths: ["site/**", "tests/browser/**", "kit/**", "router/hotswap/**", "ci/workflows/demo-browser.yml"]
+  workflow_dispatch:
+    inputs:
+      models:
+        description: "Comma-separated model ids (empty = all)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-browser-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  offline:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tests/browser/demo_offline.test.mjs
+        env:
+          SHOT: demo_offline.png
+      - run: node tests/browser/atlas_offline.test.mjs
+        env:
+          SHOT: atlas_offline.png
+      - run: node tests/browser/kit_offline.test.mjs
+      - run: node tests/browser/finder_offline.test.mjs
+      - run: node tests/browser/findings_offline.test.mjs
+      - run: node tests/browser/guide_offline.test.mjs
+      - run: pip install --quiet psutil pyyaml requests && node tests/browser/demo_kit.test.mjs
+      - run: python3 tools/check_anonymity.py site
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-offline
+          path: |
+            demo_offline.png
+            atlas_offline.png
+
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
+      - run: node tests/browser/demo_live.mjs demo_live_results.json
+        env:
+          DEMO_MODELS: ${{ github.event.inputs.models }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-live
+          path: |
+            demo_live_results.json
+            demo_live_results.png

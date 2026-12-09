@@ -1,0 +1,43 @@
+# Secrets: never commit
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Pipeline outputs (regenerated; atlas.json is committed by the refresh PR)
+raw/
+cache/
+*.parquet
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# built by tools/split_atlas.py in the pages workflow
+site/data/atlas/
+
+# Paper build outputs (regenerate with paper/figures.py and latexmk)
+paper/generated/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.pdf
+paper/icml2027.*
+paper/algorithm*.sty
+paper/fancyhdr.sty
+kit/.venv/
+
+# local scratch
+rebuttal/

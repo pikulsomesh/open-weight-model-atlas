@@ -1,0 +1,14 @@
+{"note": "Hand-made seed catalog for testing the catalog sweep paths before the pipeline export exists. Same shape as bench/catalog.json.",
+ "models": [
+  {"model_id": "Qwen/Qwen3-0.6B", "sub_area": "text.small_edge", "params_total": 6.0e8, "hf_downloads": 1, "variants": [{"repo": "unsloth/Qwen3-0.6B-GGUF", "format": "gguf"}]},
+  {"model_id": "sentence-transformers/all-MiniLM-L6-v2", "sub_area": "retrieval.embeddings", "params_total": 2.3e7, "hf_downloads": 1, "variants": []},
+  {"model_id": "cross-encoder/ms-marco-MiniLM-L6-v2", "sub_area": "retrieval.reranking", "params_total": 2.3e7, "hf_downloads": 1, "variants": []},
+  {"model_id": "google/vit-base-patch16-224", "sub_area": "vision.classification_detection", "params_total": 8.6e7, "hf_downloads": 1, "variants": []},
+  {"model_id": "facebook/detr-resnet-50", "sub_area": "vision.classification_detection", "params_total": 4.1e7, "hf_downloads": 0, "variants": []},
+  {"model_id": "nvidia/segformer-b0-finetuned-ade-512-512", "sub_area": "vision.segmentation", "params_total": 3.7e6, "hf_downloads": 1, "variants": []},
+  {"model_id": "facebook/wav2vec2-base-960h", "sub_area": "speech.asr", "params_total": 9.4e7, "hf_downloads": 1, "variants": []},
+  {"model_id": "openai/whisper-tiny.en", "sub_area": "speech.asr", "params_total": 3.9e7, "hf_downloads": 0, "variants": []},
+  {"model_id": "facebook/mms-tts-eng", "sub_area": "speech.tts", "params_total": 3.6e7, "hf_downloads": 1, "variants": []},
+  {"model_id": "segmind/tiny-sd", "sub_area": "imagegen.t2i", "params_total": 3.2e8, "hf_downloads": 1, "variants": []},
+  {"model_id": "HuggingFaceTB/SmolVLM-256M-Instruct", "sub_area": "vision.vqa", "params_total": 2.6e8, "hf_downloads": 1, "variants": [{"repo": "ggml-org/SmolVLM-256M-Instruct-GGUF", "format": "gguf"}]}
+ ]}

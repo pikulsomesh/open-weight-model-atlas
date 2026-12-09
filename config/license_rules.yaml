@@ -1,0 +1,78 @@
+# License id -> default tier. v0.2.0, signed off 2026-11-30. See
+# docs/project-knowledge/03_license_tiers.md. NOT LEGAL ADVICE.
+#
+# Precedence (pipeline/classify.py):
+#   1. curated/license_audit.yaml (human-reviewed, always wins)
+#   2. this file
+#   3. defaults.unknown -> tier E
+#
+# Keys are lower-cased HF license tags (cardData.license) or SPDX ids.
+# HF tag spellings are UNVERIFIED until checked against live Hub data in Phase 3.
+# Bespoke family licenses default to E (requires_audit) even when we expect B,
+# so nothing reaches the site as B without a quoted clause.
+
+version: 0.2.0
+status: signed_off
+
+# STRICT POLICY (owner decision 2026-11-30): where a case is debatable, the atlas
+# takes the more conservative tier and attaches a treatment_note. The site shows
+# an asterisk on that tier with the note ("* how the atlas treats this").
+strict_policy: true
+
+defaults:
+  unknown: {tier: E, conditions: [], requires_audit: true}
+  missing: {tier: E, conditions: [], requires_audit: true}
+
+tier_use_case_defaults:
+  A: {internal_tool: allowed, saas: allowed, on_device: allowed, finetune_redistribute: allowed, api_resale: allowed}
+  B: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  C: {internal_tool: allowed, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  D: {internal_tool: prohibited, saas: prohibited, on_device: prohibited, finetune_redistribute: conditional, api_resale: prohibited}
+  E: {internal_tool: unclear, saas: unclear, on_device: unclear, finetune_redistribute: unclear, api_resale: unclear}
+
+rules:
+  # --- Tier A: permissive ---
+  - {id: mit, spdx: MIT, tier: A, conditions: [attribution]}
+  - {id: apache-2.0, spdx: Apache-2.0, tier: A, conditions: [attribution]}
+  - {id: bsd-2-clause, spdx: BSD-2-Clause, tier: A, conditions: [attribution]}
+  - {id: bsd-3-clause, spdx: BSD-3-Clause, tier: A, conditions: [attribution]}
+  - {id: cc0-1.0, spdx: CC0-1.0, tier: A, conditions: []}
+  - {id: cc-by-4.0, spdx: CC-BY-4.0, tier: B, conditions: [attribution], treatment_note: "* Treated as B, not A: Creative Commons licenses were not written for model weights or software, so the atlas classifies them conservatively."}
+
+  # --- Tier C: copyleft ---
+  - {id: gpl-3.0, spdx: GPL-3.0-only, tier: C, conditions: [copyleft_scope]}
+  - {id: agpl-3.0, spdx: AGPL-3.0-only, tier: C, conditions: [copyleft_scope], note: "Network-use clause; saas verdict needs audit."}
+  - {id: cc-by-sa-4.0, spdx: CC-BY-SA-4.0, tier: C, conditions: [attribution, copyleft_scope]}
+
+  # --- Tier D: non-commercial ---
+  - {id: cc-by-nc-4.0, spdx: CC-BY-NC-4.0, tier: D, conditions: [attribution, non_commercial]}
+  - {id: cc-by-nc-sa-4.0, spdx: CC-BY-NC-SA-4.0, tier: D, conditions: [attribution, non_commercial, copyleft_scope]}
+  - {id: cc-by-nc-nd-4.0, spdx: CC-BY-NC-ND-4.0, tier: D, conditions: [attribution, non_commercial]}
+
+  # --- Use-based restriction licenses: expected B, need audit ---
+# * When audited: OpenRAIL-style use restrictions are classified B (aup), the
+#   strict reading, with a treatment_note.
+  - {id: openrail, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  - {id: openrail++, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  - {id: creativeml-openrail-m, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  - {id: bigscience-openrail-m, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  - {id: bigscience-bloom-rail-1.0, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+
+  # --- Bespoke family licenses: expected B, need audit (conditions UNVERIFIED) ---
+  - {id: llama2, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  - {id: llama3, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  - {id: llama3.1, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  - {id: llama3.2, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  - {id: llama3.3, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  - {id: llama4, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  - {id: gemma, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+
+  # --- Catch-alls ---
+  - {id: other, tier: E, conditions: [], requires_audit: true}
+  - {id: unknown, tier: E, conditions: [], requires_audit: true}
+
+# --- Edge cases applied by classify.py (strict policy, all carry a treatment_note) ---
+edge_cases:
+  output_use_restriction: {effect: "at least tier B", treatment_note: "* Restrictions on using outputs (e.g. to train other models) are treated as a commercial condition (tier B)."}
+  community_repackage_license_mismatch: {effect: "tier E until audited", treatment_note: "* A quantized or repackaged copy whose license tag differs from the original is held at E until reviewed; it does not inherit the original's tier automatically."}
+  gated_access: {effect: "no tier change; set gated_access: true", treatment_note: null}

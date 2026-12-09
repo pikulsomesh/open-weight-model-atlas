@@ -1,0 +1,157 @@
+"""Unit tests for pure helpers in the Phase 3 pipeline (no network)."""
+from pipeline.classify import family_of, is_native_low_bit, kv_gb, usable_mem
+from pipeline.ingest_hf import GGUF_BITS, is_quantized_repo, is_reupload, parse_gguf_files, weight_bytes
+from pipeline.match_models import key, strip_chat
+from pipeline.normalize import canonical_ok, per_metric, size_bucket
+
+
+def test_family_of():
+    assert family_of("meta-llama/Llama-3.1-8B-Instruct") == "meta-llama/llama-3.1"
+    assert family_of("Qwen/Qwen2.5-7B-Instruct") == "qwen/qwen2.5"
+    assert family_of("google/gemma-3-27b-it") == "google/gemma-3"
+    assert family_of("Qwen/Qwen3-235B-A22B") == "qwen/qwen3"
+    assert family_of("SupersonicLabs/Julia-1") == "supersoniclabs/julia-1"
+
+
+def test_native_low_bit():
+    assert is_native_low_bit("microsoft/bitnet-b1.58-2B-4T", [])[0] == "ternary"
+    assert is_native_low_bit("Qwen/Qwen2.5-7B", ["text-generation"])[0] is None
+
+
+def test_gguf_parse_and_shards():
+    tree = [
+        {"type": "file", "path": "M-Q4_K_M.gguf", "size": 4_000_000_000},
+        {"type": "file", "path": "M-IQ2_XS.gguf", "lfs": {"size": 2_000_000_000}, "size": 135},
+        {"type": "file", "path": "Q8_0/M-Q8_0-00001-of-00002.gguf", "size": 5},
+        {"type": "file", "path": "Q8_0/M-Q8_0-00002-of-00002.gguf", "size": 7},
+        {"type": "file", "path": "mmproj-M-f16.gguf", "size": 1},
+        {"type": "file", "path": "M-TQ1_0.gguf", "size": 3},
+    ]
+    q = parse_gguf_files(tree)
+    assert q["Q4_K_M"]["bytes"] == 4_000_000_000
+    assert q["IQ2_XS"]["bytes"] == 2_000_000_000
+    assert q["Q8_0"]["bytes"] == 12 and q["Q8_0"]["file"].endswith("00001-of-00002.gguf")
+    assert "TQ1_0" in q and "F16" not in q  # mmproj skipped
+    assert all(k in GGUF_BITS for k in q)
+
+
+def test_quantized_and_reupload_detection():
+    assert is_quantized_repo({"id": "a/b-GGUF", "tags": ["gguf", "base_model:quantized:x/b"]}) == "gguf"
+    assert is_quantized_repo({"id": "Qwen/Qwen2.5-7B-Instruct", "tags": ["safetensors"]}) is None
+    assert is_reupload({"id": "unsloth/Llama-3.2-1B", "tags": ["base_model:finetune:meta-llama/Llama-3.2-1B"]})
+    assert not is_reupload({"id": "Qwen/Qwen2.5-7B-Instruct", "tags": ["base_model:finetune:Qwen/Qwen2.5-7B"]})
+
+
+def test_weight_bytes_prefers_safetensors_and_fp16():
+    sib = [{"rfilename": "model.safetensors", "size": 10}, {"rfilename": "pytorch_model.bin", "size": 20},
+           {"rfilename": "onnx/model.onnx", "size": 30}]
+    assert weight_bytes(sib) == 10
+    diff = [{"rfilename": "model_index.json", "size": 1},
+            {"rfilename": "unet/diffusion_pytorch_model.safetensors", "size": 40},
+            {"rfilename": "unet/diffusion_pytorch_model.fp16.safetensors", "size": 20},
+            {"rfilename": "vae/diffusion_pytorch_model.safetensors", "size": 4},
+            {"rfilename": "sd_xl_base_1.0.safetensors", "size": 70}]
+    assert weight_bytes(diff) == 24
+
+
+def test_kv_and_fit():
+    kv = {"n_layers": 28, "n_kv_heads": 4, "head_dim": 128}
+    assert abs(kv_gb(kv, 4096, 2) - 2 * 28 * 4 * 128 * 4096 * 2 / 1e9) < 1e-9
+    assert kv_gb({"n_layers": 2}, 4096, 2) is None
+    fb = {"by_class": {"cpu": {"reserve_gb": 4}, "apple": {"share": 0.5}}}
+    assert usable_mem({"class": "cpu", "memory_gb": 16, "usable_mem_gb": {"value": None}}, fb) == 12
+    assert usable_mem({"class": "apple", "memory_gb": 16, "usable_mem_gb": {"value": 11}}, fb) == 11
+
+
+def test_per_metric_formulas():
+    assert per_metric(0.8, 0.8, "accuracy", True) == 100
+    assert round(per_metric(0.4, 0.8, "accuracy", True), 6) == 50
+    assert round(per_metric(0.10, 0.05, "error_rate", False), 6) == 50
+    assert round(per_metric(1300, 1400, "arena_elo", True), 1) == 72.0  # table in 05_normalization.md
+    assert per_metric(0.9, 0.8, "accuracy", True) == 100  # clipped
+
+
+def test_canonical_and_buckets():
+    assert canonical_ok("X", "X") and canonical_ok("X; votes 3", "X")
+    assert not canonical_ok("Xy", "X") and not canonical_ok(None, "X") and not canonical_ok("X", None)
+    assert size_bucket(5e8) == "lt1b" and size_bucket(3e9) == "1-4b" and size_bucket(7e9) == "4-15b"
+
+
+def test_match_keys():
+    assert key("Qwen3.8-27B") == key("Qwen/Qwen3.8-27B")
+    assert key("Gemma 4 31B (High)") == key("gemma-4-31b")
+    assert key(strip_chat("google/gemma-4-31b-it")) == key("Gemma 4 31B")
+
+
+def test_licenser_size_specific_pattern_beats_family(monkeypatch):
+    from pipeline import classify
+    lic = classify.Licenser.__new__(classify.Licenser)
+    fam = {"family": "qwen/qwen2.5", "tier": "A", "repo_id_patterns": ["Qwen/Qwen2.5-*"]}
+    small = {"family": "qwen/qwen2.5@3b", "tier": "D", "repo_id_patterns": ["Qwen/Qwen2.5-3B*"]}
+    lic.curated = {f["family"]: f for f in (fam, small)}
+    lic.patterns = [(p.lower(), f) for f in (fam, small) for p in f["repo_id_patterns"]]
+    assert lic.lookup("qwen/qwen2.5", "Qwen/Qwen2.5-3B-Instruct")["tier"] == "D"
+    assert lic.lookup("qwen/qwen2.5", "Qwen/Qwen2.5-7B-Instruct")["tier"] == "A"
+    assert lic.lookup("qwen/qwen2.5", None)["tier"] == "A"
+
+
+def test_size_band_edges():
+    from pipeline.common import size_band
+    assert size_band(1.44e8) == "lt1b"
+    assert size_band(1e9) == "1-2b"
+    assert size_band(2e9) == "1-2b"
+    assert size_band(4e9) == "2-4b"
+    assert size_band(4.1e9) == "4-10b"
+    assert size_band(9.2e9) == "4-10b"
+    assert size_band(1.1e10) is None
+    assert size_band(None) is None
+
+
+def _rec(rid, fit):
+    return {"id": rid, "compute_fit": {"cpu_4c_16g": fit}, "role": "edge", "size_band": "4-10b", "notes": None}
+
+
+def test_prune_mid_band_keeps_only_fitting_variants():
+    from pipeline.classify import prune_mid_band
+    recs = [_rec("other::bf16", "fits"), _rec("m::bf16", "no"), _rec("m::gguf-q8", "tight"), _rec("m::gguf-q4", "fits")]
+    prune_mid_band(recs, 1, ["cpu_4c_16g"], "note")
+    assert [r["id"] for r in recs] == ["other::bf16", "m::bf16", "m::gguf-q4"]
+    assert recs[1]["role"] == "edge" and recs[1]["notes"] == "note"
+
+
+def test_prune_mid_band_demotes_when_nothing_fits():
+    from pipeline.classify import prune_mid_band
+    recs = [_rec("m::bf16", "no"), _rec("m::gguf-q8", "tight")]
+    prune_mid_band(recs, 0, ["cpu_4c_16g"], "note")
+    assert [r["id"] for r in recs] == ["m::bf16"]
+    assert recs[0]["role"] == "reference" and recs[0]["size_band"] is None
+
+
+def test_taxonomy_doc_matches_yaml():
+    from pipeline import validate
+    r = validate.Report()
+    validate.check_taxonomy_doc(r)
+    assert not r.errors, r.errors
+
+
+def test_anonymize_repo_urls():
+    from pipeline.build import REPO_URL, anonymize_repo_urls
+    t = anonymize_repo_urls(f'["{REPO_URL}/actions/runs/1","{REPO_URL}","https://huggingface.co/x"]')
+    assert t == '["repo:actions/runs/1","repo:","https://huggingface.co/x"]'
+
+
+def test_name_params():
+    from pipeline.classify import name_params
+    assert name_params("NousResearch/Hermes-4-14B") == 1.4e10
+    assert name_params("Qwen/Qwen3-30B-A3B") == 3.0e10       # active size ignored
+    assert name_params("HuggingFaceTB/SmolLM2-360M-Instruct") == 3.6e8
+    assert name_params("mistralai/Mixtral-8x7B-v0.1") is None
+    assert name_params("BAAI/bge-m3") is None
+
+
+def test_match_key_keeps_dated_release_tags():
+    from pipeline.match_models import key
+    assert key("Qwen3-235B-A22B-Instruct (2507)") == key("Qwen/Qwen3-235B-A22B-Instruct-2507")
+    assert key("Qwen3-235B-A22B-Instruct (2507)") != key("Qwen/Qwen3-235B-A22B-Instruct")
+    assert key("DeepSeek-R1 (0528)") == key("deepseek-ai/DeepSeek-R1-0528")
+    assert key("GLM-4.5 (high)") == key("zai-org/GLM-4.5")  # effort notes are still dropped

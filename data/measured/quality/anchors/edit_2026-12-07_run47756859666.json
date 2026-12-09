@@ -1,0 +1,14 @@
+[
+ {
+  "name": "copy_source",
+  "metric": "magicbrush_dino",
+  "value": 0.9098687116056681,
+  "ci95": [
+   0.8663220684975386,
+   0.9490145966410637
+  ],
+  "n": 32,
+  "settings": "magicbrush_dev_turn1;n=32;seed=0;512px;dino_vits16_to_target",
+  "run_url": "https://anonymous.4open.science/r/open-weight-model-atlas#ci-run-47756859666"
+ }
+]

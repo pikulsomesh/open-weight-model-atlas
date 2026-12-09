@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try small open-weight models in your browser · Open-Weight Model Atlas</title>
+  <link rel="stylesheet" href="../styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script>
+    // Enable multi-threaded WebAssembly: register coi-sw.js, reload once so it controls the page.
+    (function () {
+      if (window.crossOriginIsolated || !window.isSecureContext || !("serviceWorker" in navigator)) return;
+      if (sessionStorage.getItem("coi-reloaded")) return; // do not loop if isolation is refused
+      navigator.serviceWorker.register("coi-sw.js").then(function (reg) {
+        if (navigator.serviceWorker.controller) return;
+        try { sessionStorage.setItem("coi-reloaded", "1"); } catch (e) {}
+        (reg.active ? Promise.resolve() : new Promise(function (r) { (reg.installing || reg.waiting).addEventListener("statechange", function (ev) { if (ev.target.state === "activated") r(); }); })).then(function () { location.reload(); });
+      }).catch(function () {});
+    })();
+  </script>
+</head>
+<body>
+  <header class="top">
+    <a href="../index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="../index.html">Find a model</a> <a href="../guide.html">How to pick</a> <a href="../kit.html">What your device can run</a> <a href="../measured.html">Measured results</a> <a href="../findings.html">Findings</a> <a href="./" aria-current="page">Try it live</a> <a href="../about.html">About and license guide</a></nav>
+  </header>
+
+  <main>
+    <!-- AUTHOR-REWRITE: headline and intro paragraph are a draft; rework in your own words. -->
+    <h1>Many small models, one conversation, all on your device</h1>
+    <p class="lede">
+      When this page opens it loads one thing: a 23 MB router model. Everything else stays on the
+      Hugging Face Hub until a request needs it. Ask for code, a picture, a description of a photo or
+      speech, and the router plans the steps, loads the model for each one, and unloads models you are
+      not using. A shared session memory carries the conversation from one model to the next.
+      Nothing you type or attach leaves your browser.
+    </p>
+
+    <ol class="how" aria-label="How it works">
+      <li><strong>Router, always loaded.</strong> <span id="router-status" class="muted">Loading the router…</span></li>
+      <li><strong>Plans the steps.</strong> One prompt can need several models: “describe this photo, then read it aloud”.</li>
+      <li><strong>Loads on demand, swaps out.</strong> One model per group (text, speech, vision, image) inside a memory budget.</li>
+      <li><strong>Session memory.</strong> Each model that starts cold gets a summary, pinned facts and text versions of earlier images and audio.</li>
+    </ol>
+
+    <div class="workspace">
+      <section class="panel convo" aria-labelledby="convo-h">
+        <div class="convo-head">
+          <h2 id="convo-h">Conversation</h2>
+          <span class="muted small" id="backend-label">Running in this browser</span>
+        </div>
+        <div id="thread" class="thread" aria-live="polite">
+          <p class="muted empty">Pick an example below or type your own. Chains like “…, then draw it” use several models in one go.</p>
+        </div>
+        <div class="composer">
+          <label for="prompt" class="sr-only">Prompt</label>
+          <textarea id="prompt" rows="3" placeholder="Ask something, attach a photo or audio, or chain steps with “then”."></textarea>
+          <div class="row">
+            <label class="file">Image <input type="file" id="image" accept="image/*"></label>
+            <label class="file">Audio <input type="file" id="audio" accept="audio/*"></label>
+            <button type="button" id="record">Record</button>
+            <span id="attach" class="muted small"></span>
+            <span class="grow"></span>
+            <label class="small">Model
+              <select id="route-mode"><option value="auto">Auto (router decides)</option></select>
+            </label>
+            <button type="button" id="run" class="primary">Send</button>
+            <button type="button" id="stop" disabled>Stop</button>
+          </div>
+          <div class="examples" id="examples"></div>
+        </div>
+      </section>
+
+      <aside class="engine" aria-label="What is loaded">
+        <section class="panel">
+          <h2>In memory now</h2>
+          <ul id="resident" class="slots"></ul>
+          <div class="meter" aria-hidden="true"><div id="budget-bar"></div></div>
+          <p class="small" id="budget-text"></p>
+          <div id="progress" class="progress" hidden><div id="progress-bar"></div><span id="progress-text"></span></div>
+        </section>
+        <section class="panel">
+          <h2>Ready on disk</h2>
+          <p class="muted small">Downloaded before, so loading skips the download.</p>
+          <ul id="ondisk" class="plain small"></ul>
+        </section>
+        <section class="panel">
+          <h2>Session memory</h2>
+          <p class="small" id="session-stats"></p>
+          <div id="pinned" class="pins"></div>
+          <form id="pin-form" class="row">
+            <label for="pin-input" class="sr-only">Pin a fact</label>
+            <input id="pin-input" placeholder="Pin a fact, e.g. watercolor style" autocomplete="off">
+            <button type="submit">Pin</button>
+          </form>
+          <div class="row">
+            <button type="button" id="export-session">Export session (JSON)</button>
+            <button type="button" id="new-session">New session</button>
+          </div>
+        </section>
+        <section class="panel">
+          <h2>Swap log</h2>
+          <ol id="swaplog" class="swaplog small" reversed></ol>
+        </section>
+      </aside>
+    </div>
+
+    <details class="panel" id="settings">
+      <summary><h2>Models and settings</h2></summary>
+      <div class="settings-grid">
+        <fieldset>
+          <legend>Run on</legend>
+          <label><input type="radio" name="backend" value="browser" checked> This browser</label>
+          <label><input type="radio" name="backend" value="kit"> The local kit on this computer</label>
+          <div class="row">
+            <label for="kit-url" class="small">Kit address</label>
+            <input id="kit-url" value="http://127.0.0.1:8765" size="24">
+            <button type="button" id="kit-check">Check</button>
+          </div>
+          <p class="small muted" id="kit-status">The local kit runs larger models (up to about 9B at 4-bit within 16 GB) and video. See “Run it on your own machine” below.</p>
+        </fieldset>
+        <fieldset>
+          <legend>Routing and memory</legend>
+          <label>Routing
+            <select id="routing">
+              <option value="auto">Rules, then the router model</option>
+              <option value="rules">Rules only (no model)</option>
+            </select>
+          </label>
+          <label>When memory is needed
+            <select id="policy">
+              <option value="group">One model per group, then least recently used</option>
+              <option value="lru">Least recently used only</option>
+            </select>
+          </label>
+          <label for="budget">Memory budget: <strong id="budget-val"></strong></label>
+          <input type="range" id="budget" min="256" max="6144" step="128">
+          <p class="muted small" id="budget-note"></p>
+          <label><input type="checkbox" id="prefetch" checked> Download the likely next model in the background (up to 400 MB)</label>
+          <label><input type="checkbox" id="warm" checked> Load it into memory ahead of time when it fits without unloading anything</label>
+          <label>Recent turns passed verbatim to a new model <input type="number" id="k-turns" min="0" max="12" value="4" size="3"></label>
+        </fieldset>
+      </div>
+      <h3>Model for each task</h3>
+      <p class="muted small">The router picks the task; this table picks the model. “Atlas score” is the model's score as a percentage of the best open model in that sub-area, from the atlas.</p>
+      <div class="table-wrap"><table id="choices">
+        <thead><tr><th>Task</th><th>Model</th><th>Atlas score</th><th>Best that fits 16 GB</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <h3>Add a model</h3>
+      <form id="add-model" class="row">
+        <label class="small">Hugging Face id <input id="add-id" placeholder="onnx-community/…" required size="30"></label>
+        <label class="small">Task <select id="add-route"></select></label>
+        <label class="small">Weights
+          <select id="add-dtype"><option value="q4">4-bit</option><option value="q8">8-bit</option><option value="fp16">fp16</option><option value="fp32">fp32</option></select>
+        </label>
+        <button type="submit">Add</button>
+        <span class="muted small" id="add-status">Needs an ONNX build that transformers.js can run. Saved in this browser only.</span>
+      </form>
+    </details>
+
+    <section class="panel">
+      <h2>Models in this demo</h2>
+      <div class="table-wrap"><table id="catalog">
+        <thead><tr><th>Task</th><th>Model</th><th>Params</th><th>License</th><th>Download</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table></div>
+      <p class="muted small">
+        Parameter counts and licenses come from the model cards (PUBLISHED). Download sizes come from the
+        Hugging Face API for the weights this page loads. Runtime: transformers.js with WebGPU when available, else WebAssembly.
+      </p>
+    </section>
+
+    <div class="cols">
+      <section class="panel">
+        <h2>Your device</h2>
+        <dl id="device"></dl>
+        <button type="button" id="clear-cache">Clear downloaded models</button>
+        <p class="muted small">
+          Evidence labels: <span class="ev measured">MEASURED</span> on this device,
+          <span class="ev published">PUBLISHED</span> by the model host,
+          <span class="ev predicted">PREDICTED</span> by this page.
+        </p>
+      </section>
+      <section class="panel" id="kit">
+        <h2>Run it on your own machine</h2>
+        <p>The local kit is the same idea with bigger models: a router stays loaded and specialist
+          models (GGUF via llama.cpp, plus speech, image and video models) load and unload on demand within 16 GB.
+          It serves this page and an OpenAI-compatible API on <code>127.0.0.1</code>.</p>
+        <pre id="kit-cmd"><code>git clone &lt;repository&gt;
+cd open-weight-model-atlas
+./kit/atlas-local up</code></pre>
+        <p class="muted small" id="kit-more">Needs Python 3.10+, about 2 GB of disk to start and more as models are pulled. Models download on first use.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer id="footer">
+    Models run locally in your browser; this site has no server and stores nothing about you.
+    License information is guidance, not legal advice.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+
+  <script src="../config.js"></script>
+  <script src="../license.js"></script>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>
