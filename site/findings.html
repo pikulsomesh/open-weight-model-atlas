@@ -23,7 +23,7 @@
     </p>
     <nav class="toc small" aria-label="On this page"><a href="#catchup">How fast does the edge catch up?</a> ·
       <a href="#pareto">Which edge models are worth running?</a> · <a href="#family">Does the model family change what 4-bit costs?</a> ·
-      <a href="#retro">Two years, month by month</a></nav>
+      <a href="#retro">Two years, month by month</a> · <a href="#router">Many small models on one 16 GB machine</a></nav>
 
     <section id="catchup" aria-labelledby="catchup-h">
       <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/catchup.json. -->
@@ -118,6 +118,36 @@
       <details id="retro-table" class="small"></details>
       <p class="small muted" id="retro-method"></p>
     </section>
+
+    <section id="router" aria-labelledby="router-h">
+      <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/router.json. -->
+      <h2 id="router-h">Many small models on one 16 GB machine</h2>
+      <p>
+        Instead of one large generalist, keep a small planner in memory and load a focused model for each step:
+        chat, code, vision, speech, images and video. We ran 60 multi-step sessions (for example: write a prompt,
+        make an image, animate it, then ask what style was picked) on 4-core, 16 GB runners and measured what survives
+        each swap and how often models had to be loaded.
+      </p>
+      <p id="rt-status" class="muted small"></p>
+      <section class="tiles" id="rt-tiles" aria-label="Headline numbers"></section>
+      <h3>What the next model remembers</h3>
+      <p class="small">Share of probe questions about earlier turns (“which style did we pick?”) answered correctly after the models changed, by what each newly loaded model is handed. Whiskers: 95% confidence interval.</p>
+      <div id="rt-mem-chart" class="fchart-wrap"></div>
+      <h3>How often models are loaded</h3>
+      <p class="small">Model loads over all 60 sessions, by the rule that decides which models stay in memory. Recall was the same (88%) under all four.</p>
+      <div id="rt-load-chart" class="fchart-wrap"></div>
+      <h3>Planning multi-step requests</h3>
+      <p class="small">Held-out test: m&amp;m's human-verified multi-step requests, mapped to the atlas tasks. Exact = every step and its order right.</p>
+      <div class="table-wrap"><table class="cu-table" id="rt-planner"></table></div>
+      <h3>How much memory is enough?</h3>
+      <p class="small">Simulated total time for the 60 sessions, using the measured load and run times below. “fail” = steps that cannot run at all because one model does not fit (the video model's 9.8 GB text encoder does not fit in the memory left after the system and planner).</p>
+      <div class="table-wrap"><table class="cu-table" id="rt-sim"></table></div>
+      <h3>The models in the kit</h3>
+      <div class="table-wrap"><table class="cu-table" id="rt-models"></table></div>
+      <details id="rt-configs" class="small"></details>
+      <h3>Caveats</h3>
+      <ul class="small" id="rt-caveats"></ul>
+    </section>
   </main>
   <footer id="footer">
     <span id="snapshot"></span>
@@ -127,5 +157,6 @@
   <script src="config.js"></script>
   <script src="findings.js"></script>
   <script src="findings_more.js"></script>
+  <script src="findings_router.js"></script>
 </body>
 </html>

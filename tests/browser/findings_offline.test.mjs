@@ -48,6 +48,13 @@ try {
   const cols = await page.$$eval("#retro-prog tbody tr:first-child td", (c) => c.length);
   if (cols !== rt.months.length) fail(`heatmap columns ${cols} != months ${rt.months.length}`);
   if (!(await page.$$eval("#retro-bars svg rect", (r) => r.length))) fail("no monthly bars");
+  // Router: tiles, both bar charts and the config table from router.json.
+  await page.waitForSelector("#rt-mem-chart svg");
+  const rj = await page.evaluate(async () => (await fetch("data/router.json")).json());
+  if ((await page.$$eval("#rt-tiles .tile", (t) => t.length)) < 3) fail("router tiles missing");
+  if ((await page.$$eval("#rt-mem-chart svg rect", (r) => r.length)) !== 4) fail("expected 4 handoff bars");
+  if ((await page.$$eval("#rt-configs tbody tr", (r) => r.length)) !== rj.configs.length) fail("one row per router config");
+  if (!(await page.$$eval("#rt-caveats li", (l) => l.length))) fail("router caveats missing");
   await page.setViewportSize({ width: 375, height: 800 });
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   if (sw > 375) fail("horizontal scroll at phone width: " + sw);
