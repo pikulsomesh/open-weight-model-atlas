@@ -4,7 +4,7 @@
 
 ## Family `riffusion/riffusion-model-v1`
 
-- Representative repo: https://huggingface.co/riffusion/riffusion-model-v1 (505 downloads)
+- Representative repo: https://huggingface.co/riffusion/riffusion-model-v1 (499 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -524,15 +524,4 @@ Public end-user or production deployment is not automatically permitted by being
 charge or described as a demo; check the license and obtain a separate authorization from
 Black Forest Labs where required.
 ```
-
-## Family `flax-community/papugapt2-large`
-
-- Representative repo: https://huggingface.co/flax-community/papuGaPT2-large (405 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

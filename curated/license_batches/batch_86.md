@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `tiger-lab/mantis`
+
+- Representative repo: https://huggingface.co/TIGER-Lab/Mantis-8B-siglip-llama3 (1,687 downloads)
+- Other repos: TIGER-Lab/Mantis-8B-Idefics2, TIGER-Lab/Mantis-8B-Fuyu, TIGER-Lab/Mantis-8B-clip-llama3
+- HF license tags in family: apache-2.0, cc-by-nc-4.0, llama3
+- Current atlas tier (pre-audit): A, D, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `foduucom/stockmarket-pattern-detection-yolov8`
 
 - Representative repo: https://huggingface.co/foduucom/stockmarket-pattern-detection-yolov8 (2,309 downloads)
@@ -924,17 +935,6 @@ You agree not to use the Model or Derivatives of the Model:
 ## Family `denaya/indosbert-large`
 
 - Representative repo: https://huggingface.co/denaya/indoSBERT-large (2,171 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kazars24/trocr`
-
-- Representative repo: https://huggingface.co/kazars24/trocr-base-handwritten-ru (2,163 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

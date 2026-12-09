@@ -2,36 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/nemotron-3-content-safety`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3-Content-Safety (7,137 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Use of this model is governed by the [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/), [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy).
-
-### Deployment Geography: Global
-
-### Use Case
-
-The Nemotron 3 Content Safety model is a content safety moderator designed for the specific purpose of determining whether inputs (prompt and optionally an image) and responses are safe or unsafe. Designed to be used for multimodal models that accept text and a single image, it works exactly the same way as the current Nemotron Content Safety 8B Content Safety model works for text-based LLMs.
-
-### Release Date:
-
-March 16, 2026
-```
-
 ## Family `facebook/mask2former-swin-tiny-cityscapes-semantic`
 
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (7,062 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (6,965 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -220,20 +193,12 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/qwen3.5`
 
-- Representative repo: https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft (4,396 downloads)
-- Other repos: nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft
+- Representative repo: https://huggingface.co/bodhan-ai/indic-transcribe-flex (6,464 downloads)
+- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**GOVERNING DOWNLOAD TERMS:** Use of this model is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/).
-
-**ADDITIONAL INFORMATION** : The Qwen3.5-4B draft base is governed by the [Apache 2.0 License](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE). **Qwen3.5-4B**. The Qwen3.8-27B target model is governed by the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). **Qwen3.8-27B**.
-```
 

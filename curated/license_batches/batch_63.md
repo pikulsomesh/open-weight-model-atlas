@@ -231,3 +231,42 @@ The license for this model can be found [here](https://github.com/NVlabs/SegForm
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `ibyteohdear/lightricks-ltx-2`
+
+- Representative repo: https://huggingface.co/google/medgemma-2-26B-A4B-it (7,729 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/riva-translate`
+
+- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,977 downloads)
+- Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
+- HF license tags in family: (none), other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+```
+
+## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
+
+- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,582 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+

@@ -2,24 +2,13 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `bigscience/bloom-1b7`
+## Family `deepseek-ai/deepseek-vl2-small`
 
-- Representative repo: https://huggingface.co/bigscience/bloom-1b7 (3,432 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-small (3,449 downloads)
 - Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/pegasus-large`
-
-- Representative repo: https://huggingface.co/google/pegasus-large (3,406 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -237,17 +226,6 @@ You may distribute copies or make the Materials, or derivative works thereof, av
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `5cd-ai/vintern`
-
-- Representative repo: https://huggingface.co/5CD-AI/Vintern-1B-v3_5 (2,475 downloads)
-- Other repos: 5CD-AI/Vintern-3B-beta, 5CD-AI/Vintern-1B-v2
-- HF license tags in family: cc-by-nc-4.0, other
-- Current atlas tier (pre-audit): D, E
 - Card license_link: none
 - Gated: no
 

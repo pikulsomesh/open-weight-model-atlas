@@ -4,6 +4,17 @@
 
 ## Family `syzygyresearch/miniac-embed`
 
+- Representative repo: https://huggingface.co/SyzygyResearch/miniac-embed (61 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/codegemma-1.1`
+
 - Representative repo: https://huggingface.co/SyzygyResearch/miniac-embed (56 downloads)
 - Other repos: none
 - HF license tags in family: (none)

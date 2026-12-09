@@ -2,7 +2,18 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `desert-ant-labs/ear`
+## Family `ict-time-and-querit/ict-time-and-querit-embedding-v1`
+
+- Representative repo: https://huggingface.co/ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 (796 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nickmuchi/yolos-small-finetuned-license-plate-detection`
 
 - Representative repo: https://huggingface.co/desert-ant-labs/ear (809 downloads)
 - Other repos: none
@@ -117,17 +128,6 @@ The model is released under the [NVIDIA OneWay Noncommercial License](static/NVI
 - Representative repo: https://huggingface.co/Adit-jain/soccana (713 downloads)
 - Other repos: none
 - HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiantiaf/wavlm-large-age-sex`
-
-- Representative repo: https://huggingface.co/tiantiaf/wavlm-large-age-sex (697 downloads)
-- Other repos: none
-- HF license tags in family: openrail
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

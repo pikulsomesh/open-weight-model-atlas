@@ -4,22 +4,11 @@
 
 ## Family `finetrainers/cakeify`
 
-- Representative repo: https://huggingface.co/finetrainers/cakeify-v0 (150 downloads)
+- Representative repo: https://huggingface.co/finetrainers/cakeify-v0 (151 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://huggingface.co/THUDM/CogVideoX-5b/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `manu/sentence-croissant-alpha-v0.2`
-
-- Representative repo: https://huggingface.co/manu/sentence_croissant_alpha_v0.2 (147 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -494,4 +483,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Llama 2 is licensed under the LLAMA 2 Community License, 
 Copyright (c) Meta Platforms, Inc. All Rights Reserved.
 ```
+
+## Family `yaolily/timechat-captioner-grpo`
+
+- Representative repo: https://huggingface.co/yaolily/TimeChat-Captioner-GRPO-7B (120 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

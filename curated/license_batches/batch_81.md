@@ -4,6 +4,17 @@
 
 ## Family `sdadas/st-polish-paraphrase-from-mpnet`
 
+- Representative repo: https://huggingface.co/sdadas/st-polish-paraphrase-from-mpnet (2,985 downloads)
+- Other repos: none
+- HF license tags in family: lgpl
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/cuda-autocomplete`
+
 - Representative repo: https://huggingface.co/sdadas/st-polish-paraphrase-from-mpnet (2,938 downloads)
 - Other repos: none
 - HF license tags in family: lgpl
@@ -162,42 +173,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/drivendata/pasketti-phonetic (2,884 downloads)
 - Other repos: none
 - HF license tags in family: bigcode-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alayalab/alayaworld`
-
-- Representative repo: https://huggingface.co/AlayaLab/AlayaWorld (2,876 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This project is based on **LTX-2** by Lightricks Ltd. `merged_infer.safetensors`
-is fine-tuned from the LTX-2.3-22B base and is a **derivative of LTX-2.3**;
-accordingly it is released under the **LTX-2 Community License Agreement**
-(https://github.com/Lightricks/LTX-2/blob/main/LICENSE), not Apache 2.0. All
-original LTX-2 copyright and attribution notices are retained.
-
-**For academic research and non-commercial use only.** For commercial use of
-LTX-2 or its derivatives, contact Lightricks Ltd.; entities with ≥ $10M annual
-revenue require a commercial license from Lightricks.
-```
-
-## Family `trmteb/turkish-embedding-model`
-
-- Representative repo: https://huggingface.co/trmteb/turkish-embedding-model (2,855 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
