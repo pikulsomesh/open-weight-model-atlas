@@ -1,10 +1,60 @@
-# License batch 11 (2026-12-08)
+# License batch 11 (2026-12-09)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `sentence-transformers/paraphrase-minilm-l3-v2`
+
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,747,501 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lightricks/ltx-video`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video (1,731,452 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openbmb/minicpm5`
+
+- Representative repo: https://huggingface.co/openbmb/MiniCPM5-2B (1,114,902 downloads)
+- Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-15B-A2.5B, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-1B-Base, openbmb/MiniCPM5-15B-A2.5B-DSpark, openbmb/MiniCPM5-15B-A2.5B-SFT, openbmb/MiniCPM5-15B-A2.5B-LiteRT
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This repository and MiniCPM model weights are released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License.
+```
+
+## Family `ornith-ai/ornith-1.5`
+
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-9B (611,299 downloads)
+- Other repos: ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B, ornith-ai/Ornith-1.5-122B
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `baai/bge-reranker-large`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-large (1,712,640 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-large (1,697,755 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -19,10 +69,10 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/FlagEmbedding/blob/master/LICENSE). The released models can be used for commercial purposes free of charge.
 ```
 
-## Family `openbmb/minicpm5`
+## Family `huggingfacetb/smolvlm2`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM5-2B (1,100,508 downloads)
-- Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-15B-A2.5B, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-1B-Base, openbmb/MiniCPM5-15B-A2.5B-DSpark, openbmb/MiniCPM5-15B-A2.5B-SFT, openbmb/MiniCPM5-15B-A2.5B-Base
+- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM2-500M-Video-Instruct (1,441,794 downloads)
+- Other repos: HuggingFaceTB/SmolVLM2-2.2B-Instruct, HuggingFaceTB/SmolVLM2-256M-Video-Instruct, HuggingFaceTB/SmolVLM2-2.2B-Base
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -33,12 +83,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-This repository and MiniCPM model weights are released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License.
+SmolVLM2 is built upon [SigLIP](https://huggingface.co/google/siglip-base-patch16-512) as image encoder and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct) for text decoder part.
+
+We release the SmolVLM2 checkpoints under the Apache 2.0 license.
 ```
 
 ## Family `baai/bge-small-zh-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-small-zh-v1.5 (1,688,015 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-small-zh-v1.5 (1,643,236 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -55,7 +107,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `sentence-transformers/paraphrase-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,578,656 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L6-v2 (1,563,304 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -66,41 +118,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openbmb/minicpm-v-4.7`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (813,769 downloads)
+- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-4.7-35B-A3B (815,677 downloads)
 - Other repos: openbmb/MiniCPM-V-4.7-1B, openbmb/MiniCPM-V-4.7-1B-DSpark, openbmb/MiniCPM-V-4.7-35B-A3B-DSpark
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `idea-research/grounding-dino`
-
-- Representative repo: https://huggingface.co/IDEA-Research/grounding-dino-base (1,531,827 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mit/ast-finetuned-audioset-10-10-0.4593`
-
-- Representative repo: https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593 (1,515,785 downloads)
-- Other repos: none
-- HF license tags in family: bsd-3-clause
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `timm/resnet50.a1-in1k`
-
-- Representative repo: https://huggingface.co/timm/resnet50.a1_in1k (1,508,650 downloads)
-- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -110,7 +129,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/nvidia-nemotron-parse-2.0`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0 (1,487,877 downloads)
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-2.0 (1,537,661 downloads)
 - Other repos: none
 - HF license tags in family: openmdw-1.1
 - Current atlas tier (pre-audit): A
@@ -187,15 +206,4 @@ This model and its associated configuration files are licensed under the [OpenMD
 
 This project will download and install additional third-party open source software projects. Review the license terms of these open source projects before use. Contributions are accepted under the policy in [CONTRIBUTING.md](CONTRIBUTING.md).<br>
 ```
-
-## Family `intfloat/e5`
-
-- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (934,547 downloads)
-- Other repos: intfloat/e5-base
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
