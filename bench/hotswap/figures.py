@@ -5,8 +5,8 @@
 
 Panels: A swap cost per model (cold vs warm load, resident size); B session time vs RAM budget per
 policy (simulation from measured swap costs; real runs as points); C context retention (probe
-accuracy) per handoff strategy, 95% Wilson CI; D retention vs model swaps since the fact;
-E where a turn's time goes (load vs run) per policy, real runs; F planner accuracy on m&m's (held out).
+accuracy) per handoff strategy, 95% Wilson CI; D cross-modal task success per handoff strategy;
+E model loads per policy, real runs vs simulation; F planner accuracy on m&m's (held out).
 Every number comes from the JSON inputs; panels without input are left out.
 """
 from __future__ import annotations
@@ -21,6 +21,7 @@ import style  # noqa: E402
 
 MEM_ORDER = ["none", "last", "full", "packet"]
 MEM_LABEL = {"none": "None", "last": "Last turn", "full": "Full transcript", "packet": "Packet (ours)"}
+MEM_SHORT = {"none": "None", "last": "Last", "full": "Full", "packet": "Packet"}
 POL_ORDER = ["cold", "lru1", "lru", "group", "cost", "belady"]
 POL_LABEL = {"cold": "Unload each step", "lru1": "Keep last", "lru": "LRU", "group": "One per group",
              "cost": "Cost-aware (ours)", "belady": "Oracle"}
@@ -114,53 +115,62 @@ def main():
         lo = [mem[m]["probe_acc"]["mean"] - mem[m]["probe_acc"]["ci95"][0] for m in ms]
         hi = [mem[m]["probe_acc"]["ci95"][1] - mem[m]["probe_acc"]["mean"] for m in ms]
         cols = [style.RED if m == "packet" else style.GRAY_LIGHT for m in ms]
-        ax.bar(range(len(ms)), vals, color=cols, edgecolor=style.GRAY_DARK, linewidth=0.5,
-               yerr=[lo, hi], capsize=2, error_kw={"elinewidth": 0.8})
-        ax.set_xticks(range(len(ms)), [MEM_LABEL[m] for m in ms], rotation=25, ha="right")
-        ax.set_ylim(0, 1)
-        ax.set_ylabel("Probe accuracy")
+        ax.barh(range(len(ms)), vals, color=cols, edgecolor=style.GRAY_DARK, linewidth=0.5,
+                xerr=[lo, hi], capsize=2, error_kw={"elinewidth": 0.8})
+        ax.set_yticks(range(len(ms)), [MEM_SHORT[m] for m in ms])
+        ax.invert_yaxis()
+        ax.set_xlim(0, 1)
+        ax.set_xlabel("Probe accuracy (recall)")
         used.append(ax)
     else:
         ax.remove()
 
-    # D: retention vs swaps since the fact
+    # D: cross-modal generation quality per handoff strategy (steps that act on earlier turns)
     ax = axd["D"]
+    dchecks = [("breed_ok", "Breed"), ("style_ok", "Style"), ("code_ok", "Code"), ("video_ok", "Video")]
     if mem:
-        for m in ms:
-            c = mem[m].get("probe_by_swaps") or {}
-            pts = sorted((int(k), v["mean"], v["n"]) for k, v in c.items() if v["n"] >= 3)
-            if pts:
-                xs, ys, _ = zip(*pts)
-                ax.plot(xs, ys, "-" if m == "packet" else "--", marker="o" if m == "packet" else "s",
-                        color=style.RED if m == "packet" else style.GRAY_DARK if m == "full" else style.GRAY,
-                        label=MEM_LABEL[m], fillstyle="full" if m == "packet" else "none", markersize=4)
-        ax.set_xlabel("Model loads between fact and probe")
-        ax.set_ylabel("Probe accuracy")
-        ax.set_ylim(0, 1.05)
-        ax.legend(fontsize=style.TICK - 2)
+        dchecks = [(k, lab_) for k, lab_ in dchecks if any(k in mem[m]["checks"] for m in ms)]
+        w = 0.8 / len(ms)
+        x = np.arange(len(dchecks))[::-1]
+        hatches = {"none": "", "last": "....", "full": "////", "packet": ""}
+        for i, m in enumerate(ms):
+            vals = [(mem[m]["checks"].get(k) or {}).get("mean") or 0.0 for k, _ in dchecks]
+            ax.barh(x - (i - (len(ms) - 1) / 2) * w, vals, w,
+                   color=style.RED if m == "packet" else style.GRAY_DARK if m == "full" else
+                   style.GRAY if m == "last" else style.GRAY_LIGHT,
+                   hatch=hatches.get(m, ""), edgecolor="white", linewidth=0.3, label=MEM_LABEL[m])
+        ax.set_yticks(x, [lab_ for _, lab_ in dchecks])
+        ax.set_xlim(0, 1)
+        ax.set_xlabel("Task success rate")
+        ax.legend(fontsize=style.TICK - 2, loc="upper center", bbox_to_anchor=(0.4, -0.3), ncol=2, frameon=False,
+                  handlelength=1.0, columnspacing=0.6, handletextpad=0.3)
         used.append(ax)
     else:
         ax.remove()
 
-    # E: load vs run time per turn, real runs per policy
+    # E: model loads per policy, real runs (bars) vs trace simulation at 16 GB (markers)
     ax = axd["E"]
     pols = {}
     for (pol, pf, m), v in cfg(summ, memory="packet"):
-        pols[f"{pol}+{pf}"] = v
+        pols[(pol, pf)] = v
     if pols:
-        names = sorted(pols, key=lambda k: (POL_ORDER.index(k.split("+")[0]), k))
-        load = [pols[n]["latency"]["load_sum_s"] / pols[n]["n_turns"] for n in names]
-        tot = [pols[n]["latency"]["turn_total_sum_s"] / pols[n]["n_turns"] for n in names]
-        run = [t - lo_ for t, lo_ in zip(tot, load)]
+        names = sorted(pols, key=lambda k: (POL_ORDER.index(k[0]), ["none", "warm", "preload"].index(k[1])))
+        real = [pols[n]["latency"]["n_loads"] for n in names]
         x = np.arange(len(names))
-        ax.bar(x, run, color=style.GRAY_LIGHT, edgecolor=style.GRAY_DARK, linewidth=0.5, label="Model running")
-        ax.bar(x, load, bottom=run, color=style.RED, label="Loading (swap)")
-        lab = [POL_LABEL[n.split("+")[0]] + ("\n+ preload" if n.endswith("preload") else "\n+ warm" if n.endswith("warm") else "")
+        ax.bar(x, real, 0.6, color=[style.RED if n[0] == "cost" else style.GRAY_LIGHT for n in names],
+               edgecolor=style.GRAY_DARK, linewidth=0.5, label="Measured")
+        if sim:
+            simv = {(r["policy"], r["prefetch"]): r["n_loads"] for r in sim["rows"] if r["budget_gb"] == 16}
+            sx = [i for i, n in enumerate(names) if n in simv]
+            ax.plot(sx, [simv[names[i]] for i in sx], "D", color=style.BLUE, markersize=4, linestyle="none",
+                    label="Simulated")
+        short = {"cold": "Unload", "lru1": "Keep last", "cost": "Cost"}
+        lab = [short.get(n[0], n[0]) + ("+preload" if n[1] == "preload" else "+warm" if n[1] == "warm" else "")
                for n in names]
-        ax.set_xticks(x, lab, rotation=30, ha="right", fontsize=style.TICK - 1)
-        ax.set_ylabel("Mean time per turn (s)")
-        ax.set_ylim(0, max(tot) * 1.35)
-        ax.legend(fontsize=style.TICK - 2, loc="upper left", frameon=False)
+        ax.set_xticks(x, lab, fontsize=style.TICK - 1, rotation=40, ha="right")
+        ax.set_ylabel("Model loads")
+        ax.set_ylim(0, max(real) * 1.45)
+        ax.legend(fontsize=style.TICK - 2, loc="upper right", frameon=False)
         used.append(ax)
     else:
         ax.remove()
@@ -169,7 +179,7 @@ def main():
     ax = axd["F"]
     if plans:
         names = [p for p in ("rules", "embed", "llm") if p in plans["planners"]]
-        lab = {"rules": "Rules", "embed": "Rules +\nMiniLM", "llm": "LLM\n1.5B"}
+        lab = {"rules": "Rules", "embed": "Embed", "llm": "LLM"}
         x = np.arange(len(names))
         f1 = [plans["planners"][n]["tool_f1"] for n in names]
         ex = [plans["planners"][n]["exact_seq"] for n in names]
@@ -178,10 +188,11 @@ def main():
         ax.bar(x + 0.2, ex, 0.38, color=style.BLUE_LIGHT, hatch="////", edgecolor=style.GRAY_DARK, linewidth=0.5,
                yerr=[[e - c[0] for e, c in zip(ex, exci)], [c[1] - e for e, c in zip(ex, exci)]], capsize=2,
                label="Exact plan")
-        ax.set_xticks(x, [lab[n] for n in names], fontsize=style.TICK - 1)
+        ax.set_xticks(x, [lab[n] for n in names], fontsize=style.TICK - 1, rotation=30, ha="right")
         ax.set_ylim(0, 1)
-        ax.set_ylabel(f"m&m's (n={plans['n']})")
-        ax.legend(fontsize=style.TICK - 2)
+        ax.set_ylabel(f"m&m's score (n={plans['n']})")
+        ax.set_ylim(0, 1.15)
+        ax.legend(fontsize=style.TICK - 2, loc="upper left", ncol=2, frameon=False, columnspacing=0.6)
         used.append(ax)
     else:
         ax.remove()
