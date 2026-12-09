@@ -157,6 +157,8 @@ def main() -> int:
                        "metrics": ",".join(sorted(set(g["metric"]))), "scores": scores,
                        "sub_areas": ",".join(sorted({s for m in g["metric"] for s in metric_sa.get(m, [])})),
                        "license_hint": lic.iloc[0] if len(lic) else ""})
+    # name-keyed rows first (display names the join could not resolve), then id-keyed rows by score
+    groups.sort(key=lambda g: (g["matching"] == "hf_id", g["source"]))
     log(f"recall_sweep: {len(groups)} unmatched (source, model) pairs on v1 metrics")
 
     http = Http(token=get_key("HF_TOKEN"), min_interval_s=0.3, offline=args.offline)

@@ -30,7 +30,7 @@ jobs:
   sweep:
     if: github.event_name != 'push' || contains(github.event.head_commit.message, '[recall')
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 240
     env:
       HF_TOKEN: ${{ secrets.HF_TOKEN }}
       GH_TOKEN: ${{ github.token }}
@@ -60,7 +60,7 @@ jobs:
       - name: Re-run the name matcher from this checkout
         run: python -m pipeline.match_models
       - name: Sweep
-        run: python tools/recall_sweep.py
+        run: python tools/recall_sweep.py --max-lookups 6000
       - name: Summary
         if: always()
         run: test -f docs/reports/recall_sweep.md && head -c 60000 docs/reports/recall_sweep.md >> "$GITHUB_STEP_SUMMARY" || true
@@ -73,7 +73,7 @@ jobs:
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "recall sweep: reports (raw artifact ${RAW_ARTIFACT}, run ${GITHUB_RUN_ID})"
           for i in 1 2 3; do
-            git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
             sleep $((i * 10))
           done
           exit 1
