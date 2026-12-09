@@ -54,3 +54,15 @@ def test_changelog(tmp_path):
     text = out.read_text()
     assert "| edge models | 1 | 2 | +1 |" in text
     assert "`b` (text.chat)" in text and "| text.chat | `a` (0.5) | `b` (0.9) |" in text
+
+
+def test_only_ids(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "old.json").write_text(json.dumps(cat(("a", "text.chat", 5))))
+    (tmp_path / "new.json").write_text(json.dumps(cat(("a", "text.chat", 5), ("y", "speech.tts", 3),
+                                                      ("z", "speech.tts", 3))))
+    (tmp_path / "ids.txt").write_text("z\n")
+    assert rn.main(["--old", "old.json", "--new", "new.json", "--out", "o", "--only-ids", "ids.txt"]) == 0
+    s = json.loads((tmp_path / "o/new_models.json").read_text())
+    assert s["speed"] == ["z"] and s["quality"] == ["z"]
+    assert s["added"] == ["y", "z"] and s["removed"] == [] and s["catalog_new"] == 3

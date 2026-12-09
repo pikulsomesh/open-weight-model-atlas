@@ -92,7 +92,7 @@ jobs:
         with:
           name: raw-${{ github.run_id }}
           path: raw/
-          retention-days: 14
+          retention-days: 90   # daily live updates start from the raw snapshot main was built from
           if-no-files-found: ignore
       - name: Commit outputs
         run: |
@@ -101,7 +101,11 @@ jobs:
           if [ "${GITHUB_REF_NAME}" = "main" ]; then
             git checkout -b "data-refresh/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
           fi
-          git add site/data/atlas.json bench/catalog.json curated/license_batches docs/project-knowledge/20_model_inventory.csv \
+          # the raw snapshot this atlas.json was built from (read by the daily live update)
+          mkdir -p data/live
+          jq -n --arg a "raw-${GITHUB_RUN_ID}" --arg r "${GITHUB_RUN_ID}" --arg d "$(date -u +%F)" \
+            '{artifact:$a, run_id:$r, mode:"data-build", date:$d}' > data/live/raw_source.json
+          git add site/data/atlas.json bench/catalog.json data/live/raw_source.json curated/license_batches docs/project-knowledge/20_model_inventory.csv \
                   curated/match_review.csv curated/license_batches docs/reports bench/queue
           if git diff --cached --quiet; then echo "no data changes"; exit 0; fi
           git commit -m "data: pipeline build $(date -u +%Y-%m-%d) (run ${GITHUB_RUN_ID})"
