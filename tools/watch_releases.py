@@ -22,7 +22,10 @@ A listed repo is ADMITTED when all of these hold:
   * it passes the same download and like bars the monthly ingest applies to that listing,
     or it comes from a known publisher and has >= watch.fast_lane_min_likes likes.
 So a release enters on the day it crosses the bar the monthly refresh would apply to it
-(known publishers: within hours). Admitted models are capped (watch.max_admit, by likes).
+(known publishers: within hours). Ids on hf_inventory.allowlist that are not in the atlas
+are admitted whatever their age or popularity (watch.max_allowlist a day), and --force-ids
+admits ids as given (manual runs). Admitted models are capped (watch.max_admit; forced, then
+allowlist, then by likes).
 
 Outputs: <out>/watch.json (admitted, near-misses, listing counts) and <out>/admitted.txt.
 Evidence: Hub metadata only (PUBLISHED); nothing is scored here.
@@ -42,7 +45,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 WATCH_DEFAULTS = {"window_days": 45, "newest_limit": 1000, "trending_limit": 1000,
                   "author_limit": 100, "fast_lane_min_models": 3, "fast_lane_min_likes": 5,
-                  "max_admit": 25}
+                  "max_admit": 25, "max_allowlist": 10}
 
 
 def parse_time(s: str | None) -> datetime | None:
@@ -52,6 +55,13 @@ def parse_time(s: str | None) -> datetime | None:
         return datetime.fromisoformat(s.replace("Z", "+00:00"))
     except ValueError:
         return None
+
+
+def pd_ids(path: Path) -> list[str]:
+    import csv
+
+    with open(path, newline="") as fh:
+        return [r["model_id"] for r in csv.DictReader(fh) if r.get("model_id")]
 
 
 def listings(cfg: dict, tags: set[str]) -> list[tuple[str, dict, dict]]:
@@ -115,6 +125,8 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--atlas", default="site/data/atlas.json")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--inventory", default="docs/project-knowledge/20_model_inventory.csv",
+                    help="ids the last ingest fetched (allowlist ids found here are not re-added)")
     ap.add_argument("--force-ids", default="", help="comma-separated model ids to admit as is")
     ap.add_argument("--max-admit", type=int, default=None)
     a = ap.parse_args(argv)
@@ -184,10 +196,33 @@ def main(argv: list[str] | None = None) -> int:
         else:
             reasons["below_bar"] += 1
             near.append(row)
+    have = {r["model_id"] for r in admitted}
     for mid in [x.strip() for x in a.force_ids.split(",") if x.strip()]:
-        if mid not in {r["model_id"] for r in admitted}:
+        if mid not in have:
             admitted.append({"model_id": mid, "reason": "forced"})
-    admitted.sort(key=lambda r: (r["reason"] != "forced", -(r.get("likes") or 0)))
+            have.add(mid)
+    # hf_inventory.allowlist ids (e.g. models a leaderboard scored) enter whatever their age,
+    # likes or downloads; at most watch.max_allowlist a day so a failing id can not starve the rest
+    # (ids the inventory already holds were ingested and left out by the build, e.g. renamed repos:
+    # re-adding them every day would only repeat that)
+    inv = Path(a.inventory)
+    ingested = set(pd_ids(inv)) if inv.exists() else set()
+    allow_new = [m for m in sorted(set(cfg.get("allowlist", [])))
+                 if m not in known and m not in have and m not in ingested]
+    n_allow = 0
+    for mid in allow_new:
+        if n_allow >= w["max_allowlist"]:
+            break
+        d = http.get_json(f"https://huggingface.co/api/models/{mid}")
+        # gone, gated away or renamed (the Hub answers with the new id, which the atlas may hold)
+        if not d or d.get("id") != mid:
+            reasons["allowlist_unresolved"] += 1
+            continue
+        admitted.append({"model_id": mid, "reason": "allowlist", "pipeline_tag": d.get("pipeline_tag"),
+                         "likes": d.get("likes"), "downloads": d.get("downloads")})
+        n_allow += 1
+    order = {"forced": 0, "allowlist": 1}
+    admitted.sort(key=lambda r: (order.get(r["reason"], 2), -(r.get("likes") or 0)))
     deferred = admitted[w["max_admit"]:]
     admitted = admitted[: w["max_admit"]]
     near.sort(key=lambda r: -(r.get("likes") or 0))

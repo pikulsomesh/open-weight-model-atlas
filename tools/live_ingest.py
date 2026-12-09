@@ -62,6 +62,15 @@ def main(argv: list[str] | None = None) -> int:
     if not vold.empty and not new.empty:
         vold = vold[~vold["model_id"].isin(set(new["model_id"]))]
     merge_rows(vold, variants).to_parquet(vp, index=False)
+    # the committed inventory lists every ingested model; add the new ones (same columns as ingest_hf)
+    from pipeline.common import KNOWLEDGE
+
+    inv = KNOWLEDGE / "20_model_inventory.csv"
+    if inv.exists() and not new.empty:
+        cols = list(pd.read_csv(inv, nrows=0).columns)
+        old_inv = pd.read_csv(inv)
+        add = new[[c for c in cols if c in new.columns]].reindex(columns=cols)
+        merge_rows(old_inv, add).sort_values("downloads", ascending=False).to_csv(inv, index=False)
     log(f"live_ingest: {len(rows)}/{len(ids)} models fetched, {len(variants)} variant rows; "
         f"raw now {len(old) - old['model_id'].isin(set(new.get('model_id', []))).sum() + len(new)} models")
     return 0 if rows or not ids else 1

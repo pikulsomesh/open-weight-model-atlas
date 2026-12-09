@@ -41,7 +41,9 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    admitted if it is not in the atlas yet, was created in the last 45 days, has a v1 pipeline
    tag, is not a quantized repackage, adapter or re-upload (the ingest's own filters), and
    passes the same download and like bar the monthly ingest would apply to it, or comes from
-   a known publisher and has at least 5 likes. At most 25 a day, most liked first. Nothing
+   a known publisher and has at least 5 likes. Ids on `hf_inventory.allowlist` (for example models
+   a leaderboard scored) that are not in the atlas yet are admitted whatever their age or
+   popularity, up to 10 a day. At most 25 a day in all: forced ids, then allowlist, then most liked. Nothing
    admitted: the run ends here.
 2. **Ingest only those models** (`tools/live_ingest.py`). Start from the raw snapshot that the
    atlas on main was built from (`data/live/raw_source.json` names the run and artifact; every
@@ -75,7 +77,8 @@ between two monthly refreshes are listed in `docs/changelog/live/`.
 ## Manual runs
 
 - Add specific models now: Actions > monthly-refresh > Run workflow, mode `live`,
-  `force_ids` = `org/model,org/model2`.
+  `force_ids` = `org/model,org/model2` (skips every filter and bar; still counts toward the
+  daily cap of 25).
 - Test from a `claude/**` branch: push a commit whose message contains
   `[refresh mode=live max_admit=2]` (optionally `force_ids=...`, `reuse_run=<run id>`); the
   result is committed back onto that branch and no PR is opened.

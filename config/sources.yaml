@@ -177,6 +177,7 @@ watch:
   fast_lane_min_models: 3
   fast_lane_min_likes: 5
   max_admit: 25              # per day, most liked first; the rest wait a day
+  max_allowlist: 10          # allowlist ids not yet in the atlas, admitted whatever their age or likes
 
 # ---------------------------------------------------------------- score sources
 sources:
