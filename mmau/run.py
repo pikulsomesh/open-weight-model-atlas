@@ -102,7 +102,10 @@ def audio_dir(work: Path) -> Path:
         df = pd.read_parquet(pq)
         print("parquet", pq.name, list(df.columns), {c: type(df[c].iloc[0]).__name__ for c in df.columns}, flush=True)
         acol = next((c for c in df.columns if c.lower() in ("audio", "audio_file", "wav", "audio_data")), None) or \
-            next((c for c in df.columns if "audio" in c.lower() and isinstance(df[c].iloc[0], (dict, bytes))), None)
+            next((c for c in df.columns if isinstance(df[c].iloc[0], dict) and "bytes" in df[c].iloc[0]), None)
+        a0 = df[acol].iloc[0] if acol else None
+        print("audio column", acol, {k: (v[:80] if isinstance(v, str) else type(v).__name__) for k, v in a0.items()}
+              if isinstance(a0, dict) else type(a0).__name__, "| other:", str(df.get("other_attributes", pd.Series([""])).iloc[0])[:300], flush=True)
         idcols = [c for c in ("id", "audio_id", "question_id", "uid") if c in df.columns]
         if acol is None:
             continue
@@ -111,6 +114,12 @@ def audio_dir(work: Path) -> Path:
             data = a.get("bytes") if isinstance(a, dict) else a
             names = [Path(str(a.get("path"))).stem] if isinstance(a, dict) and a.get("path") else []
             names += [Path(str(r[c])).stem for c in idcols]
+            if "other_attributes" in df.columns:   # JSON string with the item's id / audio_id
+                try:
+                    oa = json.loads(r["other_attributes"]) if isinstance(r["other_attributes"], str) else {}
+                except ValueError:
+                    oa = {}
+                names += [Path(str(oa[k])).stem for k in ("id", "audio_id") if oa.get(k)]
             if data is None:
                 continue
             for nm in dict.fromkeys(names):
