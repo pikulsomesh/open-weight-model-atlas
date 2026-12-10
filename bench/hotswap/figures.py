@@ -80,6 +80,9 @@ def main():
         ax.set_yticks(y, [SHORT[k] for k in keys])
         ax.invert_yaxis()
         ax.set_xscale("log")
+        import matplotlib.ticker as mt  # plain tick labels: mathtext powers would embed a TrueType font
+        ax.xaxis.set_major_formatter(mt.FuncFormatter(lambda v, _: f"{v:g}"))
+        ax.xaxis.set_minor_formatter(mt.NullFormatter())
         ax.set_xlabel("Load time (s, log scale)")
         ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.32), ncol=1, frameon=False, fontsize=style.TICK - 1)
         used.append(ax)

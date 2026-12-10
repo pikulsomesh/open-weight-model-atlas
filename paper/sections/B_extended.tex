@@ -193,7 +193,7 @@ We replay the snapshot by release date. At each of \AV{x.retro.months} month end
 \item Does simulated 4-bit rounding predict a real llama.cpp file? Within a median \AV{x.rvs.diff.mad} points for \AV{x.rvs.n} embedding models (\S\ref{app:x-realsim}).
 \item Which models fail when quantized outside text? Specific models, not modalities (\S\ref{app:x-fail}).
 \item Does the family matter at a similar size? Yes, and dynamic int8 hurts decoder-based embedders and speech more than 4-bit weights (\S\ref{app:x-family}).
-\item Can retention be predicted without a benchmark? KL divergence ranks it well (\S\ref{app:x-predictors}).
+\item Can retention be predicted without a benchmark? Kullback--Leibler (KL) divergence ranks it well (\S\ref{app:x-predictors}).
 \end{insection}
 
 \subsection{A larger model at fewer bits, or a smaller one at more?}
