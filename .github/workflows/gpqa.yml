@@ -69,7 +69,7 @@ jobs:
 
   eval:
     needs: [plan, build]
-    name: gpqa ${{ matrix.model_id }} ${{ matrix.quant }} ${{ matrix.shard }}
+    name: gpqa ${{ matrix.model_id }} ${{ matrix.quant }} ${{ matrix.mode }} ${{ matrix.shard }}
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
@@ -91,10 +91,10 @@ jobs:
           chmod +x llama-bin/*
           export LD_LIBRARY_PATH=$PWD/llama-bin
           lscpu | grep -E 'Model name|^CPU\(s\)' || true
-          SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.quant }}_${{ matrix.shard }}" | tr '/' '_')
+          SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.quant }}_${{ matrix.mode }}_${{ matrix.shard }}" | tr '/' '_')
           python3 gpqa/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --quant "${{ matrix.quant }}" --shard "${{ matrix.shard }}" \
-            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --out "results/$SLUG.json"
+            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --mode "${{ matrix.mode }}" --out "results/$SLUG.json"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true

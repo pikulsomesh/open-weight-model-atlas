@@ -32,12 +32,12 @@ def main() -> int:
         d = json.loads(p.read_text())
         if "rows" not in d:
             continue
-        key = (d["model_id"], d["quant"], d["budget_tokens"])
+        key = (d["model_id"], d["quant"], d["budget_tokens"], d.get("mode", "think"))
         g[key] += d["rows"]
         meta[key] = d
     buf = io.StringIO()
     w = csv.writer(buf)
-    w.writerow(["model_id", "repo", "file", "quant", "budget_tokens", "n", "correct", "accuracy", "ci95_lo", "ci95_hi",
+    w.writerow(["model_id", "repo", "file", "quant", "budget_tokens", "mode", "n", "correct", "accuracy", "ci95_lo", "ci95_hi",
                 "truncated", "median_tokens", "source", "protocol", "llama_build", "machine_id", "run_url"])
     for key, rows in sorted(g.items()):
         rows = {r["k"]: r for r in rows}.values()
@@ -45,7 +45,7 @@ def main() -> int:
         lo, hi = wilson(k, n)
         toks = sorted(r["tokens"] for r in rows)
         d = meta[key]
-        w.writerow([key[0], d["repo"], d["file"], key[1], key[2], n, k, round(k / n, 4) if n else "", round(lo, 4),
+        w.writerow([key[0], d["repo"], d["file"], key[1], key[2], key[3], n, k, round(k / n, 4) if n else "", round(lo, 4),
                     round(hi, 4), sum(1 for r in rows if r["finish"] == "length"), toks[len(toks) // 2] if toks else "",
                     d["source"], d["protocol"], d["llama_build"], d["machine_id"], d["run_url"]])
     dst.parent.mkdir(parents=True, exist_ok=True)

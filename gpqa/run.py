@@ -68,6 +68,9 @@ def main() -> int:
     ap.add_argument("--budget", type=int, default=4096)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--parallel", type=int, default=2)
+    ap.add_argument("--mode", default="think", choices=["think", "forced", "nothink"],
+                    help="think: default thinking, truncated = wrong; forced: at the budget, close the thinking and "
+                         "force 'Answer:' (budget forcing); nothink: thinking disabled in the chat template")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -97,12 +100,39 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             build = ""
 
+        def ask_forced(it: dict, prompt: str, t0: float) -> dict:
+            """Budget forcing: generate up to the budget from the templated prompt; if the limit is hit, close the
+            thinking block and ask for the letter with a few more tokens."""
+            raw = post(base + "/apply-template", {"messages": [{"role": "user", "content": prompt}]})["prompt"]
+            r = post(base + "/completion", {"prompt": raw, "n_predict": a.budget, "temperature": 0, "top_k": 1,
+                                            "seed": 0, "cache_prompt": True})
+            text = r.get("content") or ""
+            limited = r.get("stop_type") == "limit" or bool(r.get("stopped_limit"))
+            used = int(r.get("tokens_predicted") or 0)
+            forced = ""
+            if limited:
+                tail = ("\n</think>\n\n" if "<think>" in raw + text and "</think>" not in text else "\n") + "Answer:"
+                r2 = post(base + "/completion", {"prompt": raw + text + tail, "n_predict": 6, "temperature": 0,
+                                                 "top_k": 1, "seed": 0, "cache_prompt": True})
+                forced = tail + (r2.get("content") or "")
+                used += int(r2.get("tokens_predicted") or 0)
+            final = THINK.sub("", text + forced) if "</think>" in text + forced else (text + forced).split("</think>")[-1]
+            hits = ANSWER.findall(final)
+            pred = hits[-1].upper() if hits else None
+            return {"k": it["k"], "gold": it["gold"], "pred": pred, "correct": pred == it["gold"],
+                    "finish": "length" if limited else "stop", "forced": bool(forced), "tokens": used,
+                    "reasoning_chars": len(text), "s": round(time.time() - t0, 1), "tail": final[-300:]}
+
         def ask(i: int) -> dict:
             it = items[i]
             prompt = TEMPLATE.format(q=it["q"], a=it["opts"][0], b=it["opts"][1], c=it["opts"][2], d=it["opts"][3])
             t0 = time.time()
+            if a.mode == "forced":
+                return ask_forced(it, prompt, t0)
+            extra = {"chat_template_kwargs": {"enable_thinking": False}} if a.mode == "nothink" else {}
             r = post(base + "/v1/chat/completions", {"messages": [{"role": "user", "content": prompt}],
-                                                     "temperature": 0, "top_k": 1, "max_tokens": a.budget, "seed": 0})
+                                                     "temperature": 0, "top_k": 1, "max_tokens": a.budget, "seed": 0,
+                                                     **extra})
             ch = r["choices"][0]
             text = ch["message"].get("content") or ""
             reasoning = ch["message"].get("reasoning_content") or ""
@@ -127,9 +157,10 @@ def main() -> int:
         except subprocess.TimeoutExpired:
             proc.kill()
     out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard,
-           "budget_tokens": a.budget, "parallel": a.parallel, "limit": a.limit, "source": source,
+           "budget_tokens": a.budget, "mode": a.mode, "forced": sum(1 for x in rows if x.get("forced")), "parallel": a.parallel, "limit": a.limit, "source": source,
            "protocol": "simple-evals zero-shot CoT prompt, options shuffled (seed 1000+k), greedy, chat template "
-                       "with default thinking, budget = max generated tokens; no letter or truncated = wrong",
+                       f"mode={a.mode} (think: default thinking, truncated = wrong; forced: at the budget the thinking is closed "
+                       "and 'Answer:' is forced; nothink: thinking disabled), budget = max generated tokens; no letter = wrong",
            "n": len(rows), "correct": sum(x["correct"] for x in rows),
            "truncated": sum(1 for x in rows if x["finish"] == "length"),
            "llama_build": build, "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),
