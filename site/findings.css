@@ -72,3 +72,6 @@ span.hm { display: inline-block; width: 14px; height: 12px; vertical-align: midd
 svg.fchart { overflow: hidden; }
 td.hm { width: 26px; min-width: 26px; height: 20px; text-align: center; font-size: 9.5px; color: var(--score-ink); }
 table.heat th.mcol { width: 26px; max-width: 26px; }
+.bar-gray { fill: var(--gray-300); }
+.whisker { stroke: var(--fg); stroke-width: 1.2; fill: none; }
+svg.fchart .vlab { fill: var(--fg); }
