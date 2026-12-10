@@ -1780,6 +1780,9 @@ def resolved_headline(atlas, subs, root, nums, path):
         nums.set(k + ".ref", nm(top)); nums.set(k + ".best", nm(be)); nums.set(k + ".bestlo", nm(bl) if bl else "--")
         nmatch = len(f["pts"]) - atlas.get("_hand_resolved_per_metric", {}).get(m, 0)
         nums.set(k + ".matched", nmatch); nums.set(k + ".added", len(mine))
+        nums.set(k + ".n", len(f["pts"]))                                    # pool after resolution
+        nums.set(k + ".nfit", sum(1 for x in f["pts"] if x["edge"] and x["fit"]))   # models that fit, upper rule
+        nums.set(k + ".nfitlo", len(lo))                                     # models that fit, lower rule
         L.append(f"{LABEL.get(m, esc(m))} & {nmatch} & {len(mine)} & {sum(1 for r in mine if r['decision'] == 'edge')} & "
                  f"{nm(be)} & {up:.0f} & {lw:.0f} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
