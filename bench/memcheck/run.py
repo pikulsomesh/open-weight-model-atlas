@@ -1,8 +1,8 @@
 """Measure peak resident memory of llama.cpp at the context the fit rule assumes (4,096 tokens).
 
 For each queue row: download the GGUF, run
-    /usr/bin/time -v llama-bench -m FILE -t N -r 1 -mmp 0 -p 0 -n 16 -d 4096
-(weights copied into memory, no mmap, so resident memory counts them; fp16 KV cache, the default),
+    /usr/bin/time -v llama-bench -m FILE -t N -r 1 -lm none -p 0 -n 16 -d 4096
+(weights read into memory with --load-mode none, no mmap, so resident memory counts them; fp16 KV cache, the default),
 and record "Maximum resident set size". Writes one JSON line per file.
 """
 import argparse
@@ -39,7 +39,7 @@ def main():
                 path = hf_hub_download(r["repo"], r["file"], token=os.environ.get("HF_TOKEN") or None)
                 rec["file_bytes"] = os.path.getsize(path)
                 cmd = ["/usr/bin/time", "-v", a.llama_bench, "-m", path, "-t", str(threads), "-r", "1",
-                       "-mmp", "0", "-p", "0", "-n", "16", "-d", str(a.depth), "-o", "json"]
+                       "-lm", "none", "-p", "0", "-n", "16", "-d", str(a.depth), "-o", "json"]
                 p = subprocess.run(cmd, capture_output=True, text=True, timeout=3600)
                 m = re.search(r"Maximum resident set size \(kbytes\): (\d+)", p.stderr)
                 rec["exit"] = p.returncode
@@ -49,7 +49,7 @@ def main():
                     rec["tg_tok_s"] = round(res[0]["avg_ts"], 2) if res else None
                     rec["n_ctx"] = a.depth + 16
                 else:
-                    rec["error"] = p.stderr[-400:]
+                    rec["error"] = p.stderr[:600]
                 os.remove(path) if os.path.exists(path) else None
             except Exception as e:  # noqa: BLE001
                 rec["error"] = str(e)[:400]
