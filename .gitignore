@@ -37,3 +37,7 @@ paper/*.pdf
 paper/icml2027.*
 paper/algorithm*.sty
 paper/fancyhdr.sty
+kit/.venv/
+
+# local scratch
+rebuttal/

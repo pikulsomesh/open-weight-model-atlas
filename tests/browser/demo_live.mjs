@@ -23,11 +23,25 @@ const PROMPTS = {
   code: "Write a Python function that checks whether a string is a palindrome.",
   summarize: "Summarize: The city council met on Tuesday to discuss the new budget. Members agreed to increase funding for public parks and libraries, while cutting spending on road expansion. The mayor said the changes reflect residents' priorities gathered in a survey last spring. A final vote is planned for next month.",
   similarity: "Compare these sentences:\nThe cat sat on the mat.\nA cat was sitting on a rug.\nStock prices fell sharply today.",
+  speak: "Read this aloud: Small open models can run on your own computer.",
+  "make-image": "Draw a watercolor painting of a lighthouse at sunset.",
 };
 const MEDIA = {
   transcribe: ["https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/jfk.wav", "audio/wav", "#audio"],
   "classify-image": ["https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg", "image/jpeg", "#image"],
+  "describe-image": ["https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/tiger.jpg", "image/jpeg", "#image"],
 };
+const MEDIA_PROMPT = { "classify-image": "Classify this image.", "describe-image": "Describe this image.", transcribe: "" };
+
+// Send the composer and wait for the turn to finish; returns the last card's text or error.
+async function sendAndRead(page) {
+  await page.click("#run");
+  await page.waitForFunction(() => !window.__demo.state.busy && !document.getElementById("run").disabled, null, { timeout: 900000 });
+  return page.evaluate(() => {
+    const last = [...document.querySelectorAll("#thread .msg.bot")].at(-1);
+    return { text: (last?.querySelector(".out")?.textContent || "").trim(), error: last?.querySelector(".error")?.textContent || null };
+  });
+}
 
 const results = [];
 const browser = await chromium.launch();
@@ -38,7 +52,10 @@ try {
   page.on("pageerror", (e) => console.log("pageerror:", e.message));
   page.on("console", (m) => m.type() === "error" && console.log("console:", m.text()));
   await page.goto(`http://localhost:${port}/demo/`);
-  await page.waitForFunction(() => window.__demo?.libVersion, null, { timeout: 120000 });
+  // Only the router loads at page open.
+  await page.waitForFunction(() => window.__demo?.routerReady, null, { timeout: 180000 });
+  const atOpen = await page.evaluate(() => [...window.__demo.loaded.keys()]);
+  console.log("loaded at page open:", JSON.stringify(atOpen));
   console.log("crossOriginIsolated:", await page.evaluate(() => window.crossOriginIsolated));
   await page.waitForFunction(() => Object.keys(window.__demo.sizes).length === window.__demo.catalog.length, null, { timeout: 60000 });
   const catalog = await page.evaluate(() => window.__demo.catalog);
@@ -57,25 +74,43 @@ try {
         const [url, mime, sel] = MEDIA[m.route];
         const buf = Buffer.from(await (await fetch(url)).arrayBuffer());
         await page.setInputFiles(sel, { name: path.basename(url), mimeType: mime, buffer: buf });
-        await page.fill("#prompt", "");
+        await page.fill("#prompt", MEDIA_PROMPT[m.route] ?? "");
       } else await page.fill("#prompt", PROMPTS[m.route]);
       await page.evaluate(() => { window.__demo.lastMeasurement = null; });
-      await page.click("#run");
-      await page.waitForFunction(() => !document.getElementById("run").disabled && document.getElementById("run-stats").textContent || document.querySelector("#output .error"), null, { timeout: 600000 });
-      const err = await page.$eval("#output", (e) => e.querySelector(".error")?.textContent || null);
-      if (err) throw new Error(err);
-      rec.output = (await page.textContent("#output")).trim().slice(0, 400);
+      const out = await sendAndRead(page);
+      if (out.error) throw new Error(out.error);
+      rec.output = out.text.slice(0, 400);
       rec.measurement = await page.evaluate(() => window.__demo.lastMeasurement);
       rec.ok = true;
-      // Unload so every model gets a cold load and memory stays bounded.
-      await page.evaluate((id) => document.querySelector(`[data-unload="${id}"]`)?.click(), m.id);
-      await page.waitForFunction((id) => !window.__demo.loaded.has(id), m.id);
+      // Unload so every model gets a cold load and memory stays bounded (the router stays).
+      await page.evaluate((id) => window.__demo.engine.unload(id), m.id);
     } catch (e) {
       rec.ok = false; rec.error = String(e.message || e).slice(0, 500);
     }
     rec.wall_s = (Date.now() - t0) / 1000;
     console.log(JSON.stringify(rec));
     results.push(rec);
+  }
+  // Multi-model chain on real models: photo -> description -> speech, with session handoff.
+  if (!only) {
+    const rec = { model: "chain:describe-image+speak", route: "chain" };
+    const t0 = Date.now();
+    try {
+      await page.selectOption("#route-mode", "auto");
+      const buf = Buffer.from(await (await fetch(MEDIA["describe-image"][0])).arrayBuffer());
+      await page.setInputFiles("#image", { name: "tiger.jpg", mimeType: "image/jpeg", buffer: buf });
+      await page.fill("#prompt", "Describe this photo, then read the description aloud.");
+      const n = await page.$$eval("#thread .msg.bot", (e) => e.length);
+      const o = await sendAndRead(page);
+      if (o.error) throw new Error(o.error);
+      rec.steps = await page.$$eval("#thread .msg.bot", (els, n) => els.slice(n).map((e) => ({ who: e.querySelector(".who")?.textContent, swap: e.querySelector(".swap")?.textContent, stats: e.querySelector(".stats")?.textContent })), n);
+      rec.has_audio = !!(await page.$("#thread .msg.bot:last-child audio"));
+      rec.ok = rec.steps.length === 2 && rec.has_audio;
+      if (!rec.ok) rec.error = "expected two steps ending in audio";
+    } catch (e) { rec.ok = false; rec.error = String(e.message || e).slice(0, 500); }
+    rec.wall_s = (Date.now() - t0) / 1000;
+    rec.swap_log = await page.evaluate(() => window.__demo.engine.log.slice(-8));
+    console.log(JSON.stringify(rec)); results.push(rec);
   }
   await page.screenshot({ path: out.replace(/\.json$/, ".png"), fullPage: true });
 } finally {

@@ -75,3 +75,11 @@ Quotes are from the 2026 author instructions unless marked.
 - [ ] Paper: no link to the public site or the named repo; self-citations in the third person.
 - [ ] Optional: deploy the `site-anonymous` artifact and test it from a logged-out browser.
 - [ ] No posts that call the work an ICML submission until decisions.
+
+## Keeping the anonymous copies in sync (added 2026-12-09)
+
+The owner asked that the anonymous copies follow every change until the
+submission freeze. `.github/workflows/anon-sync.yml` regenerates the branch
+`icml2027-submission` from `main` on every push, and the anonymous mirror and
+the anonymous site both follow that branch. Setup, host choice and the freeze
+step: [`submission/README.md`](../submission/README.md).

@@ -6,7 +6,7 @@ name: demo-browser
 #       WebAssembly backend; uploads the page's own measurements.
 on:
   pull_request:
-    paths: ["site/**", "tests/browser/**", ".github/workflows/demo-browser.yml"]
+    paths: ["site/**", "tests/browser/**", "kit/**", "router/hotswap/**", ".github/workflows/demo-browser.yml"]
   workflow_dispatch:
     inputs:
       models:
@@ -36,6 +36,11 @@ jobs:
       - run: node tests/browser/atlas_offline.test.mjs
         env:
           SHOT: atlas_offline.png
+      - run: node tests/browser/kit_offline.test.mjs
+      - run: node tests/browser/finder_offline.test.mjs
+      - run: node tests/browser/findings_offline.test.mjs
+      - run: node tests/browser/guide_offline.test.mjs
+      - run: pip install --quiet psutil pyyaml requests && node tests/browser/demo_kit.test.mjs
       - run: python3 tools/check_anonymity.py site
       - uses: actions/upload-artifact@v4
         if: always()

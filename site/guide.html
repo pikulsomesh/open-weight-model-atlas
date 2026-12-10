@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How to pick a model · Open-Weight Model Atlas</title>
+  <meta name="description" content="A plain-language guide to choosing an open-weight model you can run yourself: your device, your task, the license, file size (quantization) and speed, with worked examples.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="findings.css">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html" aria-current="page">How to pick</a> <a href="kit.html">What your device can run</a> <a href="measured.html">Measured results</a> <a href="findings.html">Findings</a> <a href="demo/">Try it live</a> <a href="about.html">About and license guide</a></nav>
+  </header>
+  <main class="prose">
+    <!-- AUTHOR-REWRITE: title and intro are a draft; rework in your own words. -->
+    <h1>How to pick a model</h1>
+    <p class="lede">
+      You do not need to know what a parameter or a GGUF file is to use this atlas. Answer five questions in order.
+      Each one shrinks the list, and the <a href="index.html#quick-finder">quick finder</a> does the rest.
+    </p>
+    <nav class="toc small" aria-label="On this page">
+      <a href="#device">1. Your device</a> · <a href="#task">2. Your task</a> · <a href="#license">3. Your license need</a> ·
+      <a href="#quant">4. File size</a> · <a href="#speed">5. Speed</a> · <a href="#examples">Worked examples</a> ·
+      <a href="#scores">Reading a score</a>
+    </nav>
+    <p id="g-status" class="muted small">Loading the atlas data…</p>
+
+    <section id="device" aria-labelledby="device-h">
+      <h2 id="device-h"><span class="step" aria-hidden="true">1</span> What will it run on?</h2>
+      <p>
+        Memory decides first. A model has to fit in your device's memory (RAM, or the graphics card's memory) together with
+        the program running it. If it does not fit, it will not run, or it will crawl. Speed and quality come after that.
+      </p>
+      <p>
+        This atlas is about models that run on ordinary hardware. Its upper limit is a
+        <strong id="g-edge-tier">16 GB computer</strong>, which holds models up to <span id="g-edge-size">about 9B parameters</span>
+        once they are shrunk to 4 bits (step 4). Larger models appear only as the bar the small ones are measured against.
+      </p>
+      <p>Pick the row closest to your device. The last columns say how many tasks have at least one model that fits.</p>
+      <div class="table-wrap"><table class="g-devices" id="g-devices"></table></div>
+      <p class="small muted">
+        Not sure how much memory you have? On Windows it is under Settings, System, About; on a Mac, in the Apple menu, About This Mac;
+        on a phone, in the settings under About phone or General. Leave room for the system and your other apps: on an 8 GB laptop,
+        plan for about half of that.
+        <!-- AUTHOR-VERIFY: "about half" is a rule of thumb, not an atlas measurement. -->
+      </p>
+    </section>
+
+    <section id="task" aria-labelledby="task-h">
+      <h2 id="task-h"><span class="step" aria-hidden="true">2</span> What do you need it to do?</h2>
+      <p>
+        The atlas splits the work into <strong id="g-ntasks">24 tasks</strong> in <span id="g-nareas">several areas</span>, such as chat,
+        speech recognition, reading documents, making images or searching your own files. Every score belongs to one task:
+        a model that chats well can still be poor at transcribing speech, and the scores never mix the two.
+      </p>
+      <details class="small" id="g-tasklist"><summary>All tasks in the atlas</summary></details>
+      <p>
+        If you need several things, pick one model per task. Small focused models are often the better deal: the
+        <a href="kit.html">"What your device can run"</a> page lists one model for every task on your device.
+      </p>
+    </section>
+
+    <section id="license" aria-labelledby="license-h">
+      <h2 id="license-h"><span class="step" aria-hidden="true">3</span> What are you allowed to do with it?</h2>
+      <p>
+        "Open-weight" means you can download the model. It does not mean you can do anything you like with it. Every model comes
+        with a license, and the atlas sorts each one into five tiers. For anything you sell, or use inside a business, look for a model that is
+        <strong>commercially usable (license tier A or B)</strong>. That is what the quick finder's "Commercial use allowed" option shows.
+      </p>
+      <div id="g-lic"></div>
+      <p class="small muted">
+        Tier B models are allowed for commercial use, but each has its own conditions. Open the model in the
+        <a href="index.html">atlas</a> to see them, with the exact clause quoted. This is guidance, not legal advice: read the license
+        before you rely on it. <a href="about.html#licenses">More on the tiers</a>.
+      </p>
+    </section>
+
+    <section id="quant" aria-labelledby="quant-h">
+      <h2 id="quant-h"><span class="step" aria-hidden="true">4</span> Which file should you download?</h2>
+      <p>
+        Most models come in several files of different sizes. The smaller files store each number with fewer bits, which is called
+        <em>quantization</em>. A "4-bit" file is roughly a quarter of the original 16-bit size, so it fits on smaller devices and usually
+        runs faster. Names such as <code>Q4_K_M</code> or <code>IQ4_XS</code> are 4-bit files; <code>Q8_0</code> is 8-bit;
+        <code>Q3_K_M</code> and <code>Q2_K</code> are 3- and 2-bit.
+      </p>
+      <p>How much quality does shrinking cost? The atlas measured it:</p>
+      <section class="tiles" id="g-quant-tiles" aria-label="Quality kept after quantization"></section>
+      <p>
+        <strong>Rule of thumb:</strong> take the 4-bit file (<code>Q4_K_M</code> if offered). Go lower than 4 bits only if nothing else fits,
+        and expect a clear loss. Given a fixed amount of memory, a bigger model at 4 bits usually beats a smaller model at full size.
+        <!-- AUTHOR-VERIFY: "bigger model at 4 bits usually beats" = paper fixed-memory analysis (6 wins, 2 ties, 2 losses; 0 losses at >=2.5 bits). -->
+      </p>
+      <p class="small muted" id="g-quant-note"></p>
+      <p class="small">
+        Results differ by model family. <a href="findings.html#family">Does the model family change what 4-bit costs?</a> shows each one.
+      </p>
+    </section>
+
+    <section id="speed" aria-labelledby="speed-h">
+      <h2 id="speed-h"><span class="step" aria-hidden="true">5</span> Is it fast enough?</h2>
+      <p>Speed is given in the unit that fits the task:</p>
+      <ul>
+        <li><strong>Tokens per second</strong> for chat and writing. A token is about three quarters of an English word.
+          <!-- AUTHOR-VERIFY: ~0.75 words per token is the common rule of thumb for English with BPE tokenizers. --></li>
+        <li><strong>Times real time</strong> for speech recognition: "10× real time" turns one minute of audio into text in six seconds.</li>
+        <li><strong>Seconds per image</strong> or <strong>per video clip</strong> for generation: lower is better.</li>
+        <li><strong>Texts or pairs per second</strong> for search models (embeddings and rerankers).</li>
+      </ul>
+      <p>
+        Bigger is not always better. On the atlas's 16 GB test computer,
+        <strong id="g-dominated">most scored models</strong> had another model that was at least as good, at least as fast and no larger.
+        Before you settle on a model, check whether a smaller one scores almost the same:
+        <a href="findings.html#pareto">Which edge models are worth running?</a>
+      </p>
+    </section>
+
+    <section id="examples" aria-labelledby="examples-h">
+      <!-- AUTHOR-REWRITE: example intro. AUTHOR-VERIFY: answers are computed live from data/kits.json (same data as the quick finder). -->
+      <h2 id="examples-h">Worked examples</h2>
+      <p>
+        Six real questions, answered from the current atlas data. These are the same examples the paper uses. Answers change as new
+        models arrive, so open each one in the quick finder to see the full list.
+      </p>
+      <div id="g-examples" class="g-examples"></div>
+    </section>
+
+    <section id="scores" aria-labelledby="scores-h">
+      <h2 id="scores-h">How to read a score</h2>
+      <ul>
+        <li><strong>Score</strong> is a percentage of the best open model for that task, of any size. 90% means the model gets 90% of
+          the way to the best open model you could download, even one far too large for your device.</li>
+        <li>Each number carries its <strong>evidence level</strong>, shown as a small tag:
+          <span class="ev measured">MEASURED</span> means the atlas ran it itself;
+          <span class="ev published">PUBLISHED</span> comes from a public leaderboard or paper;
+          <span class="ev predicted">PREDICTED</span> is worked out by a formula: a speed estimated from the file size, or a smaller file's score
+          estimated from the full model's score and the measured cost of shrinking. Treat PREDICTED numbers as a rough guide.</li>
+        <li>A score for the full-size model is an upper bound for its smaller files. Step 4 shows how much a 4-bit file usually keeps.</li>
+        <li>No score does not mean a bad model. It means no public benchmark or atlas run covers that model for that task yet.</li>
+      </ul>
+      <p>
+        Ready? <a class="btn-primary" href="index.html#quick-finder">Open the quick finder</a>
+        <a class="btn-secondary" href="findings.html">See what the atlas found</a>
+      </p>
+    </section>
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    Every number shows its evidence level. License tiers are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>

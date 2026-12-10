@@ -1,0 +1,56 @@
+{
+ "sd_turbo": {
+  "load_cold_s": 17.2,
+  "load_warm_s": 3.7,
+  "run_s": 24.5,
+  "mem_gb": 6.51
+ },
+ "qwen25_1p5b_planner": {
+  "load_cold_s": 3.7,
+  "load_warm_s": 1.1,
+  "run_s": 3.8,
+  "mem_gb": 1.95
+ },
+ "qwen3_4b": {
+  "load_cold_s": 9.0,
+  "load_warm_s": 2.9,
+  "run_s": 4.0,
+  "mem_gb": 5.54
+ },
+ "qwen25_coder_7b": {
+  "load_cold_s": 15.7,
+  "load_warm_s": 4.2,
+  "run_s": 11.1,
+  "mem_gb": 8.29
+ },
+ "internvl3_2b": {
+  "load_cold_s": 5.0,
+  "load_warm_s": 1.5,
+  "run_s": 34.4,
+  "mem_gb": 2.86
+ },
+ "qwen3_asr_0p6b": {
+  "load_cold_s": 3.2,
+  "load_warm_s": 0.7,
+  "run_s": 1.6,
+  "mem_gb": 1.89
+ },
+ "kokoro_82m": {
+  "load_cold_s": 6.3,
+  "load_warm_s": 4.0,
+  "run_s": 2.0,
+  "mem_gb": 1.43
+ },
+ "ltx_te": {
+  "load_cold_s": 23.4,
+  "load_warm_s": 2.9,
+  "run_s": 6.8,
+  "mem_gb": 9.82
+ },
+ "ltx_dit": {
+  "load_cold_s": 14.9,
+  "load_warm_s": 2.8,
+  "run_s": 23.5,
+  "mem_gb": 7.01
+ }
+}

@@ -82,3 +82,33 @@ advice" wherever license tiers appear.
 - Quality tables rank by "% of best measured" (reference_scope `measured_edge`), never "% of open SOTA".
 - Evidence counts (`site/evidence.js`, from `docs/reports/coverage.json`) list each level on its
   own; no page calls an unmeasured model "evaluated".
+
+## Quick finder (home page, `site/finder.js`)
+
+- Device, task and license need in, top three picks out. Picks come from `data/kits.json`
+  (`tools/build_kits.py`, the same selection rule as the local kit and the "What your device can
+  run" page), so the three views never disagree.
+- Each pick shows score (% of best open) and speed on that device with their own evidence badges;
+  speed carries its own quant label because the atlas cell may time a different quant than the file
+  offered. Missing speed says so; it is never filled in.
+- Default device = `edge.fit_tiers[0]` from meta.json. Empty state names the smallest device that
+  has a pick. "Compare every model" sets the atlas hash (`task`, `hw`, `lic=AB`) below.
+- Shareable preselection: `index.html#q=<tier>,<task>,<commercial|any>`.
+
+## Findings page (`site/findings.html`)
+
+- Results beyond the shortlist, one section each: edge catch-up (`data/catchup.json`), Pareto fronts of
+  quality, speed and file size (`data/pareto.json`), family effects under quantization
+  (`data/family.json`) and the two-year month-by-month replay (`data/retro.json`). All four are written
+  by `tools/build_findings.py`, which imports `paper/analyses.py` (and `paper/figures.py`) so the page
+  and paper share one implementation; a section whose function is missing is skipped. The page says which atlas
+  snapshot it used; paper numbers come from the frozen snapshot and may differ.
+- Charts: blue solid step = best open model of any size, red dashed step = best edge model; points
+  hollow squares (larger) and hollow circles (edge). Every chart has a table of its frontier steps.
+- Kaplan–Meier medians with fewer than `min_at_risk` steps at risk get an asterisk.
+- Pareto chart: filled red = on the joint front, hollow gray = dominated, dashed ink step = best score
+  at each speed; x is log speed with faster always to the right, y flipped for lower-is-better metrics.
+- Family charts: one colour + marker shape per family with a direct label; hollow = Q8_0 reference.
+  Strip charts mark the median with a bar and the reference (95% or 0) with a dashed line.
+- Retrospective heatmaps print the % in every cell (the score scale is a second cue, not the only one);
+  hatched = no scored model yet.

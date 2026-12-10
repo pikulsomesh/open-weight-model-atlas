@@ -1,0 +1,149 @@
+# Hot-swap edge kit v0.1 (2026-12-08). Design: docs/hotswap_design.md §3.2.
+# One entry per model process the slot manager can load. A "staged" model (video) is two
+# entries that run one after the other (text encoder, then denoiser), so each can be evicted
+# on its own. est_* figures are first estimates; the hotswap-bench `profile` job MEASURES
+# them on the GitHub runner and `measured_profile.json` (same directory) overrides them.
+# Licenses as stated on model cards (UNVERIFIED unless the atlas license audit has them).
+
+version: 0.1.0
+budget_gb: 16.0          # machine RAM the kit is designed for
+reserve_gb: 1.5          # ASSUMPTION: OS, Python engine, page-cache headroom
+
+resident:
+  embedder: {hf: sentence-transformers/all-MiniLM-L6-v2, est_mem_gb: 0.35, license: apache-2.0}
+  planner: qwen25_1p5b_planner      # key into models; always loaded, never evicted
+
+models:
+  qwen25_1p5b_planner:
+    name: Qwen2.5-1.5B-Instruct (planner, resident)
+    runtime: llama
+    routes: []
+    group: resident
+    gguf: {repos: [Qwen/Qwen2.5-1.5B-Instruct-GGUF, bartowski/Qwen2.5-1.5B-Instruct-GGUF], quant: q4_k_m}
+    ctx: 4096
+    est_mem_gb: 2.0            # MEASURED in the router pilot (latency job, 4k ctx)
+    est_load_s: {cold: 3.3, warm: 0.95}
+    est_run_s: 2.0
+    license: apache-2.0
+
+  qwen3_4b:
+    name: Qwen3-4B-Instruct-2507
+    runtime: llama
+    routes: [text.chat, text.summarization, text.reasoning]
+    group: text
+    gguf: {repos: [unsloth/Qwen3-4B-Instruct-2507-GGUF, bartowski/Qwen_Qwen3-4B-Instruct-2507-GGUF, lmstudio-community/Qwen3-4B-Instruct-2507-GGUF], quant: q4_k_m}
+    ctx: 8192
+    est_mem_gb: 3.4
+    est_load_s: {cold: 6.0, warm: 2.0}
+    est_run_s: 12.0
+    license: apache-2.0
+
+  qwen25_coder_7b:
+    name: Qwen2.5-Coder-7B-Instruct
+    runtime: llama
+    routes: [text.coding]
+    group: text
+    gguf: {repos: [Qwen/Qwen2.5-Coder-7B-Instruct-GGUF, bartowski/Qwen2.5-Coder-7B-Instruct-GGUF], quant: q4_k_m}
+    ctx: 8192
+    est_mem_gb: 5.6
+    est_load_s: {cold: 14.0, warm: 3.2}   # MEASURED for Qwen2.5-7B Q4_K_M in the router pilot
+    est_run_s: 25.0
+    license: apache-2.0   # the 3B Coder is Qwen Research (non-commercial), so the kit uses 7B
+
+  internvl3_2b:
+    name: InternVL3-2B-Instruct
+    runtime: llama
+    routes: [vision.vqa, vision.ocr_document, vision.caption]
+    group: vision
+    gguf: {repos: [ggml-org/InternVL3-2B-Instruct-GGUF], quant: [q4_k_m, q8_0], mmproj: true}
+    ctx: 8192
+    extra_args: ["--image-max-tokens", "1024"]
+    est_mem_gb: 3.0
+    est_load_s: {cold: 5.0, warm: 1.5}
+    est_run_s: 15.0
+    license: UNVERIFIED
+
+  qwen3_asr_0p6b:
+    name: Qwen3-ASR-0.6B
+    runtime: llama
+    routes: [speech.asr]
+    group: speech
+    gguf: {repos: [ggml-org/Qwen3-ASR-0.6B-GGUF], quant: [q8_0, q4_k_m], mmproj: true}
+    ctx: 4096
+    est_mem_gb: 1.5
+    est_load_s: {cold: 3.0, warm: 1.0}
+    est_run_s: 4.0
+    license: apache-2.0
+
+  kokoro_82m:
+    name: Kokoro-82M
+    runtime: py
+    kind: tts_kokoro
+    routes: [speech.tts]
+    group: speech
+    hf: hexgrad/Kokoro-82M
+    opts: {voice: af_heart}
+    est_mem_gb: 1.0
+    est_load_s: {cold: 8.0, warm: 4.0}
+    est_run_s: 4.0
+    license: apache-2.0
+
+  sd_turbo:
+    name: SD-Turbo
+    runtime: py
+    kind: t2i_diffusers
+    routes: [imagegen.t2i]
+    group: generation
+    hf: stabilityai/sd-turbo
+    opts: {steps: 2, size: 512, guidance: 0.0}
+    est_mem_gb: 5.5
+    est_load_s: {cold: 20.0, warm: 8.0}
+    est_run_s: 10.0
+    license: sai-nc-community
+
+  ltx_te:
+    name: LTX-Video 0.9.5 text encoder (T5-XXL, BF16), stage 1 of 2
+    runtime: py
+    kind: video_encode
+    routes: []
+    stage_of: ltx_video
+    group: generation
+    hf: Lightricks/LTX-Video-0.9.5
+    est_mem_gb: 10.0
+    est_load_s: {cold: 60.0, warm: 25.0}
+    est_run_s: 3.0
+    license: ltxv-open-weights
+
+  ltx_dit:
+    name: LTX-Video 0.9.5 denoiser + VAE, stage 2 of 2
+    runtime: py
+    kind: video_generate
+    routes: []
+    stage_of: ltx_video
+    group: generation
+    hf: Lightricks/LTX-Video-0.9.5
+    opts: {height: 256, width: 256, frames: 17, steps: 4, fps: 8}
+    est_mem_gb: 6.5
+    est_load_s: {cold: 25.0, warm: 8.0}
+    est_run_s: 30.0
+    license: ltxv-open-weights
+
+# A staged route runs its stages in order; the first stage's output (prompt embeddings, saved
+# to disk) is the second stage's input.
+staged:
+  ltx_video: {routes: [video.i2v, video.t2v], stages: [ltx_te, ltx_dit]}
+
+# Route -> chain (best first). The engine walks it and takes the first that fits.
+routes:
+  text.chat: [qwen3_4b]
+  text.summarization: [qwen3_4b]
+  text.reasoning: [qwen3_4b]
+  text.coding: [qwen25_coder_7b, qwen3_4b]
+  vision.vqa: [internvl3_2b]
+  vision.ocr_document: [internvl3_2b]
+  vision.caption: [internvl3_2b]
+  speech.asr: [qwen3_asr_0p6b]
+  speech.tts: [kokoro_82m]
+  imagegen.t2i: [sd_turbo]
+  video.i2v: [ltx_video]
+  video.t2v: [ltx_video]
