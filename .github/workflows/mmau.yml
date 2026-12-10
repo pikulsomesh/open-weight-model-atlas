@@ -117,6 +117,11 @@ jobs:
           chmod +x llama-bin/*
           export LD_LIBRARY_PATH=$PWD/llama-bin
           sudo mkdir -p /mnt/mmau && sudo chown "$USER" /mnt/mmau && export MMAU_WORK=/mnt/mmau
+          # 7B shards lost their runner mid-run (run 48249618479, 48647324772): add swap so a memory
+          # spike pages instead of killing the runner agent, and log memory once a minute
+          sudo fallocate -l 12G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap -q /mnt/swapfile \
+            && sudo swapon /mnt/swapfile || true
+          free -m; (while sleep 60; do free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "mem used MB", u, "swap MB", s}'; done) &
           lscpu | grep -E 'Model name|^CPU\(s\)' || true
           SLUG=$(echo "${{ matrix.file }}_${{ matrix.shard }}" | tr '/' '_')
           python3 mmau/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
