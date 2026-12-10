@@ -5,7 +5,7 @@ GitHub-hosted runners (secret: `HF_TOKEN`; no other service is involved).
 
 | | Live update | Monthly refresh |
 |---|---|---|
-| When | daily, 06:41 UTC | 05:17 UTC on the 2nd of each month |
+| When | daily, 06:41 UTC (second slot 18:41 UTC, since GitHub can drop scheduled runs) | 05:17 UTC on the 2nd of each month |
 | What is re-pulled | only the newly admitted models (Hub detail call, quantized variants, model-card scores) | the whole Hub catalog and every leaderboard |
 | What changes | the sub-areas of the new models (their frontier, normalized scores and cells) | everything |
 | Measured | speed and quality of the new models (same harnesses, same caps) | speed and quality of every new, unmeasured model |
