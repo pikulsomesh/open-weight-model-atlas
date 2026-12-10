@@ -1722,33 +1722,38 @@ def recall_check(atlas, subs, root, nums, path):
 
 def gpqa_measured(root, nums, k, ref_y, be, ch):
     """Our own GPQA Diamond run on the 4-bit file of the best fitting model (gpqa/ harness, GitHub-hosted runners):
-    accuracy with a Wilson interval, and the ratio to the published reference (keys <k>.meas.*)."""
+    accuracy with a Wilson interval and the ratio to the published reference. Keys <k>.meas.* for budget forcing
+    (thinking closed at the budget), <k>.meas.nt.* with thinking disabled."""
     import csv as _csv
     import glob as _glob
     scale = 100.0 if ref_y > 1.5 else 1.0
-    best = None
+    show = 1.0 if scale == 100.0 else 100.0   # print accuracies in percent
+    found = {}
     for f in sorted(_glob.glob(str(Path(root) / "docs/reports/gpqa_run*.csv"))):
         for r in _csv.DictReader(open(f)):
             if r.get("n") and int(r["n"]) >= 150 and r["model_id"].split("/")[-1] == be["model"].split("/")[-1]:
-                best = r
-    if not best:
-        return
-    acc, lo, hi = (float(best[c]) * scale for c in ("accuracy", "ci95_lo", "ci95_hi"))
-    show = 1.0 if scale == 100.0 else 100.0   # print accuracies in percent
-    nums.set(k + ".meas", acc * show, "{:.1f}")
-    nums.set(k + ".meas.lo", lo * show, "{:.1f}")
-    nums.set(k + ".meas.hi", hi * show, "{:.1f}")
-    nums.set(k + ".meas.quant", best["quant"])
-    nums.set(k + ".meas.budget", f"{int(best['budget_tokens']):,}")
-    nums.set(k + ".meas.trunc", int(best["truncated"]))
-    nums.set(k + ".meas.tokens", f"{int(float(best['median_tokens'])):,}")
-    nums.set(k + ".meas.pub", be["y"] * show, "{:.1f}")
-    nums.set(k + ".meas.ratio", 100 * acc / ref_y, "{:.0f}")
-    nums.set(k + ".meas.ratio.lo", 100 * lo / ref_y, "{:.0f}")
-    nums.set(k + ".meas.ratio.hi", 100 * hi / ref_y, "{:.0f}")
-    nums.set(k + ".meas.chance", max(0.0, 100 * (acc - ch) / (ref_y - ch)), "{:.0f}")
-    nums.set(k + ".meas.run", Path(best["run_url"]).name if best.get("run_url") else "")
-
+                found[r.get("mode") or "think"] = r
+    for mode, sfx in (("forced", ".meas"), ("nothink", ".meas.nt"), ("think", ".meas.th")):
+        best = found.get(mode)
+        if not best:
+            continue
+        kk = k + sfx
+        acc, lo, hi = (float(best[c]) * scale for c in ("accuracy", "ci95_lo", "ci95_hi"))
+        nums.set(kk, acc * show, "{:.1f}")
+        nums.set(kk + ".lo", lo * show, "{:.1f}")
+        nums.set(kk + ".hi", hi * show, "{:.1f}")
+        nums.set(kk + ".n", int(best["n"]))
+        nums.set(kk + ".quant", best["quant"])
+        nums.set(kk + ".budget", f"{int(best['budget_tokens']):,}")
+        nums.set(kk + ".trunc", int(best["truncated"]))
+        nums.set(kk + ".tokens", f"{int(float(best['median_tokens'])):,}")
+        nums.set(kk + ".ratio", 100 * acc / ref_y, "{:.0f}")
+        nums.set(kk + ".ratio.lo", 100 * lo / ref_y, "{:.0f}")
+        nums.set(kk + ".ratio.hi", 100 * hi / ref_y, "{:.0f}")
+        nums.set(kk + ".chance", max(0.0, 100 * (acc - ch) / (ref_y - ch)), "{:.0f}")
+        nums.set(kk + ".run", Path(best["run_url"]).name if best.get("run_url") else "")
+    if found:
+        nums.set(k + ".meas.pub", be["y"] * show, "{:.1f}")
 
 def resolved_headline(atlas, subs, root, nums, path):
     """The two headline metrics after hand resolution. figures.apply_hand_resolution() has already joined every
