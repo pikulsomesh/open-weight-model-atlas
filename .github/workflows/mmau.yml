@@ -36,6 +36,7 @@ jobs:
     steps:
       - id: m
         env:
+          GH_TOKEN: ${{ github.token }}
           MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[mmau {0}]', inputs.filters) }}
         run: |
           LIMIT=$(printf '%s' "$MSG" | grep -oE 'limit=[0-9]+' | head -1 | cut -d= -f2); LIMIT=${LIMIT:-0}
