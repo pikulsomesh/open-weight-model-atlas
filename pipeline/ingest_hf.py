@@ -299,6 +299,150 @@ def benchmark_extras(cfg: dict) -> list[str]:
     return list(dict.fromkeys(out))
 
 
+def detail_row(http: Http, mid: str, tags_from: list[str]) -> dict | None:
+    """One Hub detail call (+ config.json for text / VLM) -> one raw/models.parquet row."""
+    d = http.get_json(f"{HF}/api/models/{mid}", params={"blobs": "true"})
+    if not d:
+        log(f"ingest_hf: no detail for {mid}")
+        return None
+    card = d.get("cardData") or {}
+    st = d.get("safetensors") or {}
+    params_by_dtype = st.get("parameters") or {}
+    params_total = st.get("total")
+    dtype_bytes = sum(DTYPE_BYTES.get(k, 2) * v for k, v in params_by_dtype.items()) or None
+    siblings = d.get("siblings") or []
+    pipeline_tag = d.get("pipeline_tag") or card.get("pipeline_tag")
+    inferred_tag, cfgj = None, None
+    has_cfg = any(s["rfilename"] == "config.json" for s in siblings)
+    if not pipeline_tag and has_cfg:
+        cfgj = http.get_json(f"{HF}/{mid}/resolve/main/config.json")
+        inferred_tag = infer_pipeline_tag(d.get("tags", []), cfgj)
+        pipeline_tag = inferred_tag
+    kvi = {}
+    # KV-cache inputs for every LLM-backed tag (audio/video LLMs too: without them Qwen2-Audio
+    # got no memory estimate and was demoted to a reference ceiling, recall sweep 2026-12-09)
+    if pipeline_tag in KV_FETCH_TAGS and has_cfg:
+        cfgj = cfgj or http.get_json(f"{HF}/{mid}/resolve/main/config.json")
+        if not cfgj and d.get("gated"):
+            # gated repo whose license the token has not accepted (google/gemma-3-4b-it stayed a
+            # reference ceiling for lack of a memory estimate): read the same config from unsloth's
+            # ungated mirror, which keeps the original config.json
+            cfgj = http.get_json(f"{HF}/unsloth/{mid.split('/')[-1]}/resolve/main/config.json")
+        kvi = kv_inputs(cfgj)
+    lic = card.get("license")
+    if isinstance(lic, list):
+        lic = lic[0] if lic else None
+    return {
+        "model_id": d["id"],
+        "author": d.get("author") or d["id"].split("/")[0],
+        "pipeline_tag": pipeline_tag,
+        "listed_under": json.dumps(sorted(set(tags_from) | ({"pipeline_tag_inferred"} if inferred_tag else set()))),
+        "library_name": d.get("library_name"),
+        "tags": json.dumps(d.get("tags", [])),
+        "license": (lic or "").lower() or None,
+        "license_name": card.get("license_name"),
+        "license_link": card.get("license_link"),
+        "gated": str(d.get("gated")) if d.get("gated") else "false",
+        "downloads": d.get("downloads"),
+        "likes": d.get("likes"),
+        "created_at": (d.get("createdAt") or "")[:10] or None,
+        "last_modified": (d.get("lastModified") or "")[:10] or None,
+        "params_total": params_total,
+        "params_by_dtype": json.dumps(params_by_dtype),
+        "weights_bytes_files": weight_bytes(siblings),
+        # per Diffusers component (text_encoder, transformer, vae, ...): video memory is staged
+        "weights_bytes_components": json.dumps(weight_bytes_by_component(siblings))
+        if any(s["rfilename"] == "model_index.json" for s in siblings) else None,
+        "weights_bytes_dtype": dtype_bytes,
+        "base_model_card": json.dumps(card.get("base_model")) if card.get("base_model") else None,
+        "base_models": json.dumps(base_models(d)),
+        "conversational": "conversational" in d.get("tags", []),
+        "model_index": json.dumps(card.get("model-index")) if card.get("model-index") else None,
+        "kv": json.dumps(kvi),
+        "has_license_file": any(s["rfilename"].upper().startswith(("LICENSE", "LICENCE"))
+                                for s in siblings),
+        "license_files": json.dumps([s["rfilename"] for s in siblings
+                                     if re.match(r"^(LICEN[CS]E|USE_POLICY|NOTICE)", s["rfilename"], re.I)]),
+        "sha": d.get("sha"),
+        "accessed": today(),
+    }
+
+
+def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | None = None,
+                   allow=(), prev_gguf: dict | None = None) -> list[dict]:
+    """Quantized children (GGUF ladder, MLX / AWQ / GPTQ per bit width) of the most downloaded
+    text / VLM originals inside the edge bound -> raw/variants.parquet rows."""
+    if mdf.empty:
+        return []
+    # edge scope: only models inside the edge bound get variants (reference ceilings do not)
+    edge_max = float(edge_cfg()["max_params"])
+    est = mdf["params_total"].fillna(mdf["weights_bytes_files"].fillna(mdf["weights_bytes_dtype"]) / 2)
+    # curated params_total overrides (classify applies them too) decide the edge bound here as well
+    ovr = {o["model_id"]: o["set"]["params_total"]
+           for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []
+           if "params_total" in (o.get("set") or {})}
+    est = est.where(~mdf["model_id"].isin(ovr), mdf["model_id"].map(ovr))
+    prev_gguf = prev_gguf or {}
+    # allowlisted models and models with a published GGUF first (leaderboard-scored 7-9B models with
+    # few downloads need a fitting GGUF to stay edge; recall sweep 2026-12-09), then by downloads
+    targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"]) & (est <= edge_max)] \
+        .assign(_allow=lambda x: x["model_id"].isin(set(allow)) | x["model_id"].isin(set(prev_gguf))) \
+        .sort_values(["_allow", "downloads"], ascending=[False, False])
+    prefer = [a.lower() for a in vcfg.get("gguf_preferred_authors", [])]
+    n_targets = max_models or vcfg["max_models"]
+    variants = []
+    keep_labels = set(vcfg["gguf_types"])
+    for _, row in targets.head(n_targets).iterrows():
+        mid = row.model_id
+        kids = http.get_json(f"{HF}/api/models", params={
+            "filter": f"base_model:quantized:{mid}", "sort": "downloads", "direction": "-1",
+            "limit": 50}) or []
+        best: dict[str, list[dict]] = defaultdict(list)
+        for k in kids:
+            meth = is_quantized_repo(k) or "other"
+            best[meth].append(k)
+        # GGUF: one repo per model, all kept quant labels. Publishers with full quant ladders
+        # (same ones the speed/retention harnesses use) first, then the most downloaded.
+        gg = best.get("gguf", [])
+        gg = sorted(gg, key=lambda k: (prefer.index(k["id"].split("/")[0].lower())
+                                       if k["id"].split("/")[0].lower() in prefer else len(prefer),
+                                       -(k.get("downloads") or 0)))
+        # explicit pin, else the GGUF repo the published atlas used (its MEASURED rows join on it)
+        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid) or prev_gguf.get(mid)
+        if mid in (vcfg.get("gguf_exclude") or {}):   # GGUF exists but loses the model's main ability
+            gg = []
+        elif pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
+            gg = [k for k in gg if k["id"] == pinned] or [{"id": pinned}]
+        for k in gg[:1]:
+            tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
+            for label, info in parse_gguf_files(tree).items():
+                if label not in keep_labels:
+                    continue
+                variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": "gguf",
+                                 "variant_license": lic_tag(k),
+                                 "quant_type": label, "quant_bits": GGUF_BITS.get(label),
+                                 "format": "gguf", "variant_file": info["file"],
+                                 "bytes": info["bytes"], "downloads": k.get("downloads"),
+                                 "accessed": today()})
+        # MLX / AWQ / GPTQ / EXL2: the top repo per bit width
+        for meth in ("mlx", "awq", "gptq"):
+            seen_bits = set()
+            for k in best.get(meth, [])[: vcfg["max_repos_per_method"]]:
+                label, bits = repo_quant_label(k["id"], meth)
+                if not label or label in seen_bits or label not in vcfg["repo_bit_labels"]:
+                    continue
+                seen_bits.add(label)
+                d = http.get_json(f"{HF}/api/models/{k['id']}", params={"blobs": "true"}) or {}
+                variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": meth,
+                                 "variant_license": lic_tag(k),
+                                 "quant_type": label, "quant_bits": bits,
+                                 "format": "mlx" if meth == "mlx" else "safetensors",
+                                 "variant_file": None,
+                                 "bytes": weight_bytes(d.get("siblings") or []),
+                                 "downloads": k.get("downloads"), "accessed": today()})
+    return variants
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true", help="use cache only")
@@ -399,144 +543,17 @@ def main() -> int:
     # ---- 2. details
     models = []
     for i, (mid, p) in enumerate(sorted(picked.items())):
-        d = http.get_json(f"{HF}/api/models/{mid}", params={"blobs": "true"})
-        if not d:
-            log(f"ingest_hf: no detail for {mid}")
-            continue
-        card = d.get("cardData") or {}
-        st = d.get("safetensors") or {}
-        params_by_dtype = st.get("parameters") or {}
-        params_total = st.get("total")
-        dtype_bytes = sum(DTYPE_BYTES.get(k, 2) * v for k, v in params_by_dtype.items()) or None
-        siblings = d.get("siblings") or []
-        pipeline_tag = d.get("pipeline_tag") or card.get("pipeline_tag")
-        inferred_tag, cfgj = None, None
-        has_cfg = any(s["rfilename"] == "config.json" for s in siblings)
-        if not pipeline_tag and has_cfg:
-            cfgj = http.get_json(f"{HF}/{mid}/resolve/main/config.json")
-            inferred_tag = infer_pipeline_tag(d.get("tags", []), cfgj)
-            pipeline_tag = inferred_tag
-        kvi = {}
-        # KV-cache inputs for every LLM-backed tag (audio/video LLMs too: without them Qwen2-Audio
-        # got no memory estimate and was demoted to a reference ceiling, recall sweep 2026-12-09)
-        if pipeline_tag in KV_FETCH_TAGS and has_cfg:
-            cfgj = cfgj or http.get_json(f"{HF}/{mid}/resolve/main/config.json")
-            if not cfgj and d.get("gated"):
-                # gated repo whose license the token has not accepted (google/gemma-3-4b-it stayed a
-                # reference ceiling for lack of a memory estimate): read the same config from unsloth's
-                # ungated mirror, which keeps the original config.json
-                cfgj = http.get_json(f"{HF}/unsloth/{mid.split('/')[-1]}/resolve/main/config.json")
-            kvi = kv_inputs(cfgj)
-        lic = card.get("license")
-        if isinstance(lic, list):
-            lic = lic[0] if lic else None
-        models.append({
-            "model_id": d["id"],
-            "author": d.get("author") or d["id"].split("/")[0],
-            "pipeline_tag": pipeline_tag,
-            "listed_under": json.dumps(sorted(set(p["tags_from"]) | ({"pipeline_tag_inferred"} if inferred_tag else set()))),
-            "library_name": d.get("library_name"),
-            "tags": json.dumps(d.get("tags", [])),
-            "license": (lic or "").lower() or None,
-            "license_name": card.get("license_name"),
-            "license_link": card.get("license_link"),
-            "gated": str(d.get("gated")) if d.get("gated") else "false",
-            "downloads": d.get("downloads"),
-            "likes": d.get("likes"),
-            "created_at": (d.get("createdAt") or "")[:10] or None,
-            "last_modified": (d.get("lastModified") or "")[:10] or None,
-            "params_total": params_total,
-            "params_by_dtype": json.dumps(params_by_dtype),
-            "weights_bytes_files": weight_bytes(siblings),
-            # per Diffusers component (text_encoder, transformer, vae, ...): video memory is staged
-            "weights_bytes_components": json.dumps(weight_bytes_by_component(siblings))
-            if any(s["rfilename"] == "model_index.json" for s in siblings) else None,
-            "weights_bytes_dtype": dtype_bytes,
-            "base_model_card": json.dumps(card.get("base_model")) if card.get("base_model") else None,
-            "base_models": json.dumps(base_models(d)),
-            "conversational": "conversational" in d.get("tags", []),
-            "model_index": json.dumps(card.get("model-index")) if card.get("model-index") else None,
-            "kv": json.dumps(kvi),
-            "has_license_file": any(s["rfilename"].upper().startswith(("LICENSE", "LICENCE"))
-                                    for s in siblings),
-            "license_files": json.dumps([s["rfilename"] for s in siblings
-                                         if re.match(r"^(LICEN[CS]E|USE_POLICY|NOTICE)", s["rfilename"], re.I)]),
-            "sha": d.get("sha"),
-            "accessed": today(),
-        })
+        row = detail_row(http, mid, p["tags_from"])
+        if row:
+            models.append(row)
         if i % 50 == 0:
             log(f"ingest_hf: details {i}/{len(picked)} (calls {http.calls}, cache {http.cache_hits})")
 
     mdf = pd.DataFrame(models)
 
     # ---- 3. quantized variants for top text / VLM originals
-    vcfg = cfg["variants"]
-    # edge scope: only models inside the edge bound get variants (reference ceilings do not)
-    edge_max = float(edge_cfg()["max_params"])
-    est = mdf["params_total"].fillna(mdf["weights_bytes_files"].fillna(mdf["weights_bytes_dtype"]) / 2)
-    # curated params_total overrides (classify applies them too) decide the edge bound here as well
-    ovr = {o["model_id"]: o["set"]["params_total"]
-           for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []
-           if "params_total" in (o.get("set") or {})}
-    est = est.where(~mdf["model_id"].isin(ovr), mdf["model_id"].map(ovr))
-    # allowlisted models first (leaderboard-scored 7-9B models with few downloads need a fitting
-    # GGUF to stay edge; recall sweep 2026-12-09), then by downloads
-    targets = mdf[mdf.pipeline_tag.isin(vcfg["pipeline_tags"]) & (est <= edge_max)] \
-        .assign(_allow=lambda x: x["model_id"].isin(allow) | x["model_id"].isin(list(prev["gguf_repo"]))) \
-        .sort_values(["_allow", "downloads"], ascending=[False, False])
-    prefer = [a.lower() for a in vcfg.get("gguf_preferred_authors", [])]
-    n_targets = args.max_variants_models or vcfg["max_models"]
-    variants = []
-    keep_labels = set(vcfg["gguf_types"])
-    for _, row in targets.head(n_targets).iterrows():
-        mid = row.model_id
-        kids = http.get_json(f"{HF}/api/models", params={
-            "filter": f"base_model:quantized:{mid}", "sort": "downloads", "direction": "-1",
-            "limit": 50}) or []
-        best: dict[str, list[dict]] = defaultdict(list)
-        for k in kids:
-            meth = is_quantized_repo(k) or "other"
-            best[meth].append(k)
-        # GGUF: one repo per model, all kept quant labels. Publishers with full quant ladders
-        # (same ones the speed/retention harnesses use) first, then the most downloaded.
-        gg = best.get("gguf", [])
-        gg = sorted(gg, key=lambda k: (prefer.index(k["id"].split("/")[0].lower())
-                                       if k["id"].split("/")[0].lower() in prefer else len(prefer),
-                                       -(k.get("downloads") or 0)))
-        # explicit pin, else the GGUF repo the published atlas used (its MEASURED rows join on it)
-        pinned = (vcfg.get("gguf_repo_overrides") or {}).get(mid) or prev["gguf_repo"].get(mid)
-        if mid in (vcfg.get("gguf_exclude") or {}):   # GGUF exists but loses the model's main ability
-            gg = []
-        elif pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
-            gg = [k for k in gg if k["id"] == pinned] or [{"id": pinned}]
-        for k in gg[:1]:
-            tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
-            for label, info in parse_gguf_files(tree).items():
-                if label not in keep_labels:
-                    continue
-                variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": "gguf",
-                                 "variant_license": lic_tag(k),
-                                 "quant_type": label, "quant_bits": GGUF_BITS.get(label),
-                                 "format": "gguf", "variant_file": info["file"],
-                                 "bytes": info["bytes"], "downloads": k.get("downloads"),
-                                 "accessed": today()})
-        # MLX / AWQ / GPTQ / EXL2: the top repo per bit width
-        for meth in ("mlx", "awq", "gptq"):
-            seen_bits = set()
-            for k in best.get(meth, [])[: vcfg["max_repos_per_method"]]:
-                label, bits = repo_quant_label(k["id"], meth)
-                if not label or label in seen_bits or label not in vcfg["repo_bit_labels"]:
-                    continue
-                seen_bits.add(label)
-                d = http.get_json(f"{HF}/api/models/{k['id']}", params={"blobs": "true"}) or {}
-                variants.append({"model_id": mid, "variant_repo_id": k["id"], "quant_method": meth,
-                                 "variant_license": lic_tag(k),
-                                 "quant_type": label, "quant_bits": bits,
-                                 "format": "mlx" if meth == "mlx" else "safetensors",
-                                 "variant_file": None,
-                                 "bytes": weight_bytes(d.get("siblings") or []),
-                                 "downloads": k.get("downloads"), "accessed": today()})
-    vdf = pd.DataFrame(variants)
+    vdf = pd.DataFrame(fetch_variants(http, mdf, cfg["variants"], args.max_variants_models,
+                                       allow=allow, prev_gguf=prev["gguf_repo"]))
 
     RAW.mkdir(parents=True, exist_ok=True)
     mdf.to_parquet(RAW / "models.parquet", index=False)
