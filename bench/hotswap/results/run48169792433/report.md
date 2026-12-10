@@ -1,0 +1,23 @@
+| Config | Sessions | Probe acc. (95% CI) | Route exact | Turn median s | Load share | Hit rate | Peak RSS GB |
+|---|---|---|---|---|---|---|---|
+| cold+none / mem=packet / plan=rules | 60 | 0.88 (0.78–0.94), n=60 | 1.00 | 23.1 | 0.14 | 0.00 | 15.69 |
+| cost+none / mem=packet / plan=rules | 60 | 0.88 (0.78–0.94), n=60 | 1.00 | 20.4 | 0.10 | 0.42 | 16.09 |
+| cost+preload / mem=packet / plan=rules | 60 | 0.88 (0.78–0.94), n=60 | 1.00 | 22.7 | 0.12 | 0.50 | 15.57 |
+| cost+warm / mem=full / plan=rules | 60 | 0.90 (0.80–0.95), n=60 | 1.00 | 19.6 | 0.14 | 0.42 | 15.85 |
+| cost+warm / mem=last / plan=rules | 60 | 0.37 (0.26–0.49), n=60 | 1.00 | 15.8 | 0.15 | 0.42 | 12.32 |
+| cost+warm / mem=none / plan=rules | 60 | 0.12 (0.06–0.22), n=60 | 1.00 | 6.6 | 0.10 | 0.68 | 13.56 |
+| cost+warm / mem=packet / plan=llm | 60 | 0.72 (0.59–0.81), n=60 | 0.77 | 33.7 | 0.13 | 0.52 | 16.07 |
+| cost+warm / mem=packet / plan=rules | 60 | 0.88 (0.78–0.94), n=60 | 1.00 | 23.2 | 0.14 | 0.42 | 15.70 |
+| lru1+none / mem=packet / plan=rules | 60 | 0.88 (0.78–0.94), n=60 | 1.00 | 21.2 | 0.12 | 0.20 | 16.05 |
+
+Task checks per config (mean, n):
+
+- **cold+none / mem=packet / plan=rules**: anls 0.250 (n=8); asr_wer 0.017 (n=10); breed_ok 1.000 (n=10); clip_subject 25.737 (n=22); clip_text 28.446 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.750 (n=20); probe 0.883 (n=60); style_ok 0.682 (n=22); summary_support 0.373 (n=10); tts_wer 0.012 (n=30); video_motion 1.904 (n=22); video_ok 1.000 (n=22); video_src_sim 0.892 (n=12)
+- **cost+none / mem=packet / plan=rules**: anls 0.250 (n=8); asr_wer 0.014 (n=10); breed_ok 1.000 (n=10); clip_subject 25.953 (n=22); clip_text 29.185 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.700 (n=20); probe 0.883 (n=60); style_ok 0.591 (n=22); summary_support 0.375 (n=10); tts_wer 0.010 (n=30); video_motion 1.730 (n=22); video_ok 1.000 (n=22); video_src_sim 0.868 (n=12)
+- **cost+preload / mem=packet / plan=rules**: anls 0.250 (n=8); asr_wer 0.014 (n=10); breed_ok 1.000 (n=10); clip_subject 26.051 (n=22); clip_text 27.722 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.700 (n=20); probe 0.883 (n=60); style_ok 0.636 (n=22); summary_support 0.375 (n=10); tts_wer 0.010 (n=30); video_motion 1.508 (n=22); video_ok 1.000 (n=22); video_src_sim 0.896 (n=12)
+- **cost+warm / mem=full / plan=rules**: anls 0.250 (n=8); asr_wer 0.017 (n=10); breed_ok 0.000 (n=10); clip_subject 19.205 (n=22); clip_text 28.275 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.700 (n=20); probe 0.900 (n=60); style_ok 0.545 (n=22); summary_support 0.471 (n=10); tts_wer 0.010 (n=30); video_motion 1.172 (n=22); video_ok 1.000 (n=22); video_src_sim 0.915 (n=12)
+- **cost+warm / mem=last / plan=rules**: anls 0.250 (n=8); asr_wer 0.014 (n=10); breed_ok 0.100 (n=10); clip_subject 20.314 (n=22); clip_text 27.875 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.750 (n=20); probe 0.367 (n=60); style_ok 0.636 (n=22); summary_support 0.446 (n=10); tts_wer 0.010 (n=30); video_motion 1.291 (n=22); video_ok 1.000 (n=22); video_src_sim 0.920 (n=12)
+- **cost+warm / mem=none / plan=rules**: anls 0.250 (n=8); asr_wer 0.017 (n=10); breed_ok 0.200 (n=10); clip_subject 10.300 (n=22); clip_text 28.575 (n=10); code_ok 0.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.750 (n=20); probe 0.117 (n=60); style_ok 0.318 (n=22); summary_support 0.007 (n=10); tts_wer 0.000 (n=30); video_ok 0.000 (n=22)
+- **cost+warm / mem=packet / plan=llm**: anls 0.000 (n=8); asr_wer 0.014 (n=10); breed_ok 1.000 (n=10); clip_subject 25.551 (n=22); clip_text 28.496 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.750 (n=20); probe 0.717 (n=60); style_ok 0.591 (n=22); summary_support 0.498 (n=10); tts_wer 0.010 (n=30); video_motion 1.828 (n=22); video_ok 1.000 (n=22); video_src_sim 0.870 (n=12)
+- **cost+warm / mem=packet / plan=rules**: anls 0.250 (n=8); asr_wer 0.017 (n=10); breed_ok 1.000 (n=10); clip_subject 26.486 (n=22); clip_text 28.015 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.750 (n=20); probe 0.883 (n=60); style_ok 0.773 (n=22); summary_support 0.373 (n=10); tts_wer 0.012 (n=30); video_motion 1.650 (n=22); video_ok 1.000 (n=22); video_src_sim 0.869 (n=12)
+- **lru1+none / mem=packet / plan=rules**: anls 0.250 (n=8); asr_wer 0.017 (n=10); breed_ok 1.000 (n=10); clip_subject 25.913 (n=22); clip_text 27.121 (n=10); code_ok 1.000 (n=10); contains_all 1.000 (n=22); mentions_any 0.650 (n=20); probe 0.883 (n=60); style_ok 0.591 (n=22); summary_support 0.367 (n=10); tts_wer 0.010 (n=30); video_motion 1.731 (n=22); video_ok 1.000 (n=22); video_src_sim 0.887 (n=12)

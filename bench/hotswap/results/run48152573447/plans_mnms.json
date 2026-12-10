@@ -1,0 +1,761 @@
+{
+ "dataset": "zixianma/mms",
+ "split": "test_human_verified_filtered",
+ "n": 101,
+ "planners": {
+  "rules": {
+   "tool_f1": 0.588495992456388,
+   "tool_f1_ci95": [
+    0.5314474304573314,
+    0.645921735030646
+   ],
+   "exact_set": 0.13861386138613863,
+   "exact_seq": 0.13861386138613863,
+   "exact_seq_ci95": [
+    0.08439911478812395,
+    0.21931238904241657
+   ],
+   "median_ms": 0.1898000000153388,
+   "fallbacks": 0,
+   "by_len": {
+    "1": 0.4375,
+    "2": 0.3,
+    "3": 0.015384615384615385
+   },
+   "wall_s": 0.03813982009887695,
+   "examples_wrong": [
+    {
+     "id": 31,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.16805499998895357,
+     "fallback": false
+    },
+    {
+     "id": 32,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.13649900000700654,
+     "fallback": false
+    },
+    {
+     "id": 34,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.1285680000080447,
+     "fallback": false
+    },
+    {
+     "id": 47,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.060040999983357324,
+     "fallback": false
+    },
+    {
+     "id": 50,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.12397800000485404,
+     "fallback": false
+    },
+    {
+     "id": 56,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.10900699999183416,
+     "fallback": false
+    },
+    {
+     "id": 59,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.06486300000574374,
+     "fallback": false
+    },
+    {
+     "id": 106,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.07293400000207839,
+     "fallback": false
+    },
+    {
+     "id": 113,
+     "pred": [
+      "speech.tts"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.16832800000088355,
+     "fallback": false
+    },
+    {
+     "id": 212,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.14648699999497694,
+     "fallback": false
+    },
+    {
+     "id": 273,
+     "pred": [
+      "text.chat",
+      "speech.tts"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.4673480000008112,
+     "fallback": false
+    },
+    {
+     "id": 307,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.22023200000376164,
+     "fallback": false
+    },
+    {
+     "id": 380,
+     "pred": [
+      "text.chat",
+      "imagegen.t2i",
+      "speech.asr"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.15615899999943395,
+     "fallback": false
+    },
+    {
+     "id": 388,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.1650690000190025,
+     "fallback": false
+    },
+    {
+     "id": 650,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.11067899998806752,
+     "fallback": false
+    }
+   ]
+  },
+  "embed": {
+   "tool_f1": 0.5822489391796318,
+   "tool_f1_ci95": [
+    0.5345906019173345,
+    0.6288936036460788
+   ],
+   "exact_set": 0.07920792079207921,
+   "exact_seq": 0.07920792079207921,
+   "exact_seq_ci95": [
+    0.04068048623667316,
+    0.14857263466190143
+   ],
+   "median_ms": 9.696818999998413,
+   "fallbacks": 0,
+   "by_len": {
+    "1": 0.0625,
+    "2": 0.2,
+    "3": 0.046153846153846156
+   },
+   "wall_s": 1.1012210845947266,
+   "examples_wrong": [
+    {
+     "id": 24,
+     "pred": [
+      "speech.tts",
+      "text.chat",
+      "video.i2v"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 19.174203999995143,
+     "fallback": false
+    },
+    {
+     "id": 26,
+     "pred": [
+      "speech.tts",
+      "text.coding",
+      "speech.tts",
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 19.604836000013393,
+     "fallback": false
+    },
+    {
+     "id": 28,
+     "pred": [
+      "text.coding",
+      "imagegen.t2i",
+      "text.chat",
+      "text.coding"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 31.656773999998222,
+     "fallback": false
+    },
+    {
+     "id": 31,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5.591678000001821,
+     "fallback": false
+    },
+    {
+     "id": 32,
+     "pred": [
+      "imagegen.t2i",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5.304405999993378,
+     "fallback": false
+    },
+    {
+     "id": 34,
+     "pred": [
+      "imagegen.t2i",
+      "video.t2v"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 10.684390000022859,
+     "fallback": false
+    },
+    {
+     "id": 47,
+     "pred": [
+      "text.summarization"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.06871299999033909,
+     "fallback": false
+    },
+    {
+     "id": 48,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5.500869999991664,
+     "fallback": false
+    },
+    {
+     "id": 50,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5.786385999982713,
+     "fallback": false
+    },
+    {
+     "id": 56,
+     "pred": [
+      "vision.understand",
+      "vision.understand",
+      "text.summarization"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 9.696818999998413,
+     "fallback": false
+    },
+    {
+     "id": 59,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.07697600000255989,
+     "fallback": false
+    },
+    {
+     "id": 102,
+     "pred": [
+      "speech.asr",
+      "text.summarization"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5.740032000005613,
+     "fallback": false
+    },
+    {
+     "id": 106,
+     "pred": [
+      "speech.asr",
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 0.0866180000116401,
+     "fallback": false
+    },
+    {
+     "id": 113,
+     "pred": [
+      "speech.tts",
+      "vision.understand",
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 11.624389999980167,
+     "fallback": false
+    },
+    {
+     "id": 114,
+     "pred": [
+      "vision.understand",
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5.674327000008361,
+     "fallback": false
+    }
+   ]
+  },
+  "llm": {
+   "tool_f1": 0.7272984441301266,
+   "tool_f1_ci95": [
+    0.6773691654879773,
+    0.7748231966053748
+   ],
+   "exact_set": 0.2871287128712871,
+   "exact_seq": 0.2871287128712871,
+   "exact_seq_ci95": [
+    0.20797514306988282,
+    0.38188231809057244
+   ],
+   "median_ms": 7240.949046999958,
+   "fallbacks": 1,
+   "by_len": {
+    "1": 0.6875,
+    "2": 0.5,
+    "3": 0.12307692307692308
+   },
+   "wall_s": 764.4989182949066,
+   "examples_wrong": [
+    {
+     "id": 24,
+     "pred": [
+      "text.chat",
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7564.51374400001,
+     "fallback": false
+    },
+    {
+     "id": 34,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 4605.611244000016,
+     "fallback": false
+    },
+    {
+     "id": 48,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "vision.understand"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6253.16758599999,
+     "fallback": false
+    },
+    {
+     "id": 59,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5442.738327000001,
+     "fallback": false
+    },
+    {
+     "id": 102,
+     "pred": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "gold": [
+      "speech.asr"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6553.168104000008,
+     "fallback": false
+    },
+    {
+     "id": 212,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5461.936055999985,
+     "fallback": false
+    },
+    {
+     "id": 219,
+     "pred": [
+      "text.chat"
+     ],
+     "gold": [
+      "text.chat",
+      "text.summarization"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6744.993186999977,
+     "fallback": false
+    },
+    {
+     "id": 276,
+     "pred": [
+      "vision.understand",
+      "imagegen.t2i"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5987.228498999968,
+     "fallback": false
+    },
+    {
+     "id": 277,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "text.chat",
+      "imagegen.t2i"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6721.478050000031,
+     "fallback": false
+    },
+    {
+     "id": 307,
+     "pred": [
+      "vision.understand",
+      "text.chat"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.understand"
+     ],
+     "f1": 0.5,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6638.36580100002,
+     "fallback": false
+    },
+    {
+     "id": 380,
+     "pred": [
+      "vision.understand",
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.8,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7788.551286999962,
+     "fallback": false
+    },
+    {
+     "id": 388,
+     "pred": [
+      "vision.understand"
+     ],
+     "gold": [
+      "imagegen.t2i",
+      "vision.ocr_document"
+     ],
+     "f1": 0.0,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6006.257052000024,
+     "fallback": false
+    },
+    {
+     "id": 683,
+     "pred": [
+      "speech.asr"
+     ],
+     "gold": [
+      "speech.asr",
+      "text.chat"
+     ],
+     "f1": 0.6666666666666666,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 5512.908917999994,
+     "fallback": false
+    },
+    {
+     "id": 694,
+     "pred": [
+      "speech.asr",
+      "vision.understand",
+      "speech.tts"
+     ],
+     "gold": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 7035.368009000023,
+     "fallback": false
+    },
+    {
+     "id": 695,
+     "pred": [
+      "speech.asr",
+      "vision.understand",
+      "speech.tts"
+     ],
+     "gold": [
+      "speech.asr",
+      "imagegen.t2i"
+     ],
+     "f1": 0.4,
+     "exact_set": false,
+     "exact_seq": false,
+     "ms": 6931.72463999997,
+     "fallback": false
+    }
+   ]
+  }
+ }
+}
