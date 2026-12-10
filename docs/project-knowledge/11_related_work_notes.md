@@ -222,3 +222,5 @@ Columns: **Modalities** (of the atlas's v1 areas), **Licence** (commercial-use t
 | `chen2023frugalgpt` | Chen, Zaharia, Zou, FrugalGPT (arXiv 2305.05176, 2023) | An LLM cascade over API models of different prices reaches top-model accuracy at much lower cost. | abstract |
 
 All three route between general models of different sizes or prices; the atlas case study routes among small task specialists under a memory budget.
+
+**Added 2026-12-06 (paper round 2, reviewer request; bibliographic details checked by web search, contents not read in full):** MELTing point (Laskaridis et al., MobiCom 2024, arXiv 2403.12844), on-device LLM evaluation on phones and boards; MLPerf Mobile (Janapa Reddi et al., MLSys 2022, arXiv 2012.02328); AI Benchmark (Ignatov et al., ICCVW 2019, arXiv 1910.06663); LocalScore (Mozilla Builders, 2025, localscore.ai), crowd-sourced local LLM speed; LLM-Perf Leaderboard (Hugging Face optimum-benchmark). None joins speed with frontier-relative quality or license.

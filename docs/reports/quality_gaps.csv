@@ -102,9 +102,9 @@ imagegen.editing,black-forest-labs/FLUX.2-klein-base-4B,downloads,2,3.876,0,qual
 imagegen.editing,black-forest-labs/FLUX.2-small-decoder,downloads,4,0.062,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,black-forest-labs/FLUX.2-klein-base-4b-fp8,downloads,5,2.045,0,quality/ DINO similarity to MagicBrush targets
 imagegen.editing,stabilityai/stable-diffusion-xl-refiner-1.0,downloads,6,2.26,0,quality/ DINO similarity to MagicBrush targets
-imagegen.editing,black-forest-labs/FLUX.2-klein-4b-nvfp4,downloads,8,1.23,0,quality/ DINO similarity to MagicBrush targets
-imagegen.editing,nvidia/Fixer,downloads,9,0.713,0,quality/ DINO similarity to MagicBrush targets
-imagegen.editing,caidas/swin2SR-realworld-sr-x4-64-bsrgan-psnr,downloads,10,0.024,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,huggingworld/onnx-image-models,downloads,7,0.005,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,black-forest-labs/FLUX.2-klein-4b-nvfp4,downloads,9,1.23,0,quality/ DINO similarity to MagicBrush targets
+imagegen.editing,nvidia/Fixer,downloads,10,0.713,0,quality/ DINO similarity to MagicBrush targets
 video.t2v,Lightricks/LTX-Video,downloads,1,1.923,1,none yet
 video.t2v,Wan-AI/Wan2.1-T2V-1.3B-Diffusers,downloads,2,1.419,0,none yet
 video.t2v,Wan-AI/Wan2.1-T2V-1.3B,downloads,3,1.419,1,none yet

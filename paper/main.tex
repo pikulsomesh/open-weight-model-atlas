@@ -1,42 +1,28 @@
 %% Open-Weight Model Atlas: resource paper, ICML 2027 submission draft (anonymized).
-%% Build: see paper/README.md. CI (.github/workflows/paper.yml) fetches the official
-%% ICML 2027 style, runs paper/figures.py and compiles. Without the style file the
-%% preamble falls back to a plain two-column layout for local previews only.
+%% Build: see paper/README.md. Formatting comes only from the official ICML 2027 style package,
+%% vendored unmodified in paper/icml2027_style/ (checksums in SHA256SUMS); latexmkrc adds it to the path.
 
 \documentclass{article}
 
+\usepackage[T1]{fontenc} % real underscore glyphs in model ids (text layer)
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{multirow}
-\usepackage{xcolor}
-\usepackage{amsmath,amssymb}
 \usepackage{hyperref}
+% Package order follows the official template (paper/icml2027_style/example_paper.tex):
+% hyperref before icml2027. The style files are vendored unmodified; latexmkrc puts them on the path.
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb}
 \usepackage{xspace}
 \usepackage{enumitem}
 \usepackage{tabularx}
+\usepackage{placeins} % \FloatBarrier in the appendix only
+\usepackage{capt-of}  % \captionof for one non-floating appendix table; does not change caption style
+\usepackage{needspace} % keeps the appendix K heading with its table
 \usepackage{longtable}
-
-%% ---- ICML style (fetched by CI into paper/), else preview fallback -------------
-\IfFileExists{icml2027.sty}{%
-  \usepackage{icml2027}%
-  \newcommand{\atlasbst}{icml2027}%
-}{%
-  \usepackage{times}%
-  \usepackage[letterpaper,margin=0.75in,columnsep=0.25in]{geometry}%
-  \usepackage{natbib}%
-  \newcommand{\atlasbst}{plainnat}%
-  \newcommand{\icmltitlerunning}[1]{}%
-  \newcommand{\icmltitle}[1]{\twocolumn[\begin{center}\Large\bfseries ##1\end{center}\vspace{1em}]}%
-  \newenvironment{icmlauthorlist}{}{}%
-  \newcommand{\icmlauthor}[2]{}%
-  \newcommand{\icmlaffiliation}[2]{}%
-  \newcommand{\icmlcorrespondingauthor}[2]{}%
-  \newcommand{\icmlkeywords}[1]{}%
-  \newcommand{\printAffiliationsAndNotice}[1]{}%
-  \newcommand{\icmlEqualContribution}{}%
-  \AtBeginDocument{\twocolumn}%
-}
+\newcommand{\atlasbst}{icml2027}
 
 %% ---- generated numbers and placeholders -----------------------------------------
 %% \PH{x}: a value that is not a result yet (fixture data or still to be measured).
@@ -56,29 +42,28 @@
 \newcommand{\atlas}{the Atlas\xspace}
 \newcommand{\Atlas}{The Atlas\xspace}
 % Anonymous mirror and dataset do not exist yet: printed in red until created.
-\newcommand{\anonurl}{\REMAIN{\url{https://anonymous.4open.science/r/atlas-XXXX}}}
-\newcommand{\anondata}{\REMAIN{\url{https://huggingface.co/datasets/anonymous-atlas/atlas-v1}}}
+\newcommand{\anonurl}{\REMAIN{[anonymous code mirror, not yet released]}}
+\newcommand{\anondata}{\REMAIN{[anonymous dataset, not yet released]}}
 \newcommand{\lev}[1]{\textsc{#1}}
 
 % AUTHOR-REWRITE: title, running title and keywords. Read them aloud; they should sound like you.
 % AUTHOR-DECIDE: title framing. Option A (current): the question the edge reader has, then what the resource is.
 %   Option B: name-first and literal, e.g. "An Atlas of Small Open-Weight Models: Quality, License and Quantization on Edge Hardware".
 %   A states the headline finding's question; B is safer for a reviewer scanning for "what is the artifact".
-\icmltitlerunning{How Close Do Edge-Sized Open Models Come to the Frontier?}
+\icmltitlerunning{Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models}
 
 \begin{document}
 
-\icmltitle{How Close Do Edge-Sized Open Models Come to the Frontier?\\
-An Atlas of Small Open-Weight Models Across Modalities, Licenses and Quantization}
-
-\begin{icmlauthorlist}
-\icmlauthor{Anonymous Authors}{anon}
-\end{icmlauthorlist}
-\icmlaffiliation{anon}{Anonymous Institution}
-\icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
-\icmlkeywords{open-weight models, small language models, edge inference, quantization, licensing, benchmark, dataset}
-
-\vskip 0.3in
+\twocolumn[
+  \icmltitle{Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models}
+  \begin{icmlauthorlist}
+    \icmlauthor{Anonymous Authors}{anon}
+  \end{icmlauthorlist}
+  \icmlaffiliation{anon}{Anonymous Institution}
+  \icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+  \icmlkeywords{open-weight models, small language models, edge inference, quantization, licensing, benchmark, dataset}
+  \vskip 0.3in
+]
 \printAffiliationsAndNotice{}
 
 \input{sections/00_abstract}

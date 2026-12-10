@@ -23,6 +23,7 @@ nlpai-lab/RenderRank-2B
 infgrad/Prism-Qwen3.5-Reranker-4B
 huggyllama/llama-7b
 vilsonrodrigues/falcon-7b-instruct-sharded
+project-numina/NuminaMath-7B-TIR
 MediaTek-Research/Breeze-7B-Instruct-v1_0
 StanfordAIMI/GREEN-RadLlama2-7b
 microsoft/bitnet-b1.58-2B-4T-bf16

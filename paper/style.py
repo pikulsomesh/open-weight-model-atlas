@@ -11,7 +11,7 @@ Rules (owner, 2026-11-30; mirrored in docs/figure_guide.md):
   * Designed at final print size: COL = 3.25 in (one ICML column), FULL = 6.75 in (two).
   * Fixed colour per area and per license tier across every figure; evidence level is
     shown by marker fill (MEASURED filled, PUBLISHED open, ESTIMATED never in main figures).
-  * Fonts embedded as TrueType (pdf.fonttype 42).
+  * Text uses the PDF core font Helvetica (pdf.use14corefonts), so the paper PDF carries Type-1 fonts only (ICML rule).
 
 Usage:
     from style import apply, AREA_COLOR, panel_labels, COL, FULL
@@ -89,14 +89,16 @@ def apply():
     import matplotlib
     matplotlib.use("Agg")
     import seaborn as sns
-    FONT_USED = pick_font()
+    FONT_USED = "Helvetica"  # PDF core font, Type 1 after pdflatex; matches the Helvetica/Arial rule
     sns.set_theme(context="paper", style="ticks", palette=CATEGORICAL, font=FONT_USED, rc={
         "font.size": TICK, "axes.labelsize": LABEL, "axes.titlesize": LABEL, "xtick.labelsize": TICK,
         "ytick.labelsize": TICK, "legend.fontsize": LEGEND, "legend.title_fontsize": LEGEND,
         "axes.linewidth": 0.8, "xtick.major.width": 0.8, "ytick.major.width": 0.8,
         "xtick.major.size": 3, "ytick.major.size": 3, "lines.linewidth": 1.5, "lines.markersize": 5,
         "axes.spines.top": False, "axes.spines.right": False, "axes.grid": False,
-        "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
+        # ICML asks for Type-1 fonts only: write text with the PDF core fonts (Helvetica metrics);
+        # pdflatex embeds them as Type 1 (URW Nimbus Sans) when it includes the figure.
+        "pdf.use14corefonts": True, "pdf.fonttype": 42, "ps.fonttype": 42, "savefig.bbox": "tight", "savefig.pad_inches": 0.02,
         "savefig.dpi": 300, "legend.frameon": False, "axes.titleweight": "normal",
         "hatch.linewidth": 0.6,
     })
