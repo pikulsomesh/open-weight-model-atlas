@@ -1720,6 +1720,36 @@ def recall_check(atlas, subs, root, nums, path):
                                          if (x["y"] > max(p_["y"] for p_ in f["pts"]) if f["hib"] else x["y"] < min(p_["y"] for p_ in f["pts"]))))
     return base, adj, eadj
 
+def gpqa_measured(root, nums, k, ref_y, be, ch):
+    """Our own GPQA Diamond run on the 4-bit file of the best fitting model (gpqa/ harness, GitHub-hosted runners):
+    accuracy with a Wilson interval, and the ratio to the published reference (keys <k>.meas.*)."""
+    import csv as _csv
+    import glob as _glob
+    scale = 100.0 if ref_y > 1.5 else 1.0
+    best = None
+    for f in sorted(_glob.glob(str(Path(root) / "docs/reports/gpqa_run*.csv"))):
+        for r in _csv.DictReader(open(f)):
+            if r.get("n") and int(r["n"]) >= 150 and r["model_id"].split("/")[-1] == be["model"].split("/")[-1]:
+                best = r
+    if not best:
+        return
+    acc, lo, hi = (float(best[c]) * scale for c in ("accuracy", "ci95_lo", "ci95_hi"))
+    show = 1.0 if scale == 100.0 else 100.0   # print accuracies in percent
+    nums.set(k + ".meas", acc * show, "{:.1f}")
+    nums.set(k + ".meas.lo", lo * show, "{:.1f}")
+    nums.set(k + ".meas.hi", hi * show, "{:.1f}")
+    nums.set(k + ".meas.quant", best["quant"])
+    nums.set(k + ".meas.budget", f"{int(best['budget_tokens']):,}")
+    nums.set(k + ".meas.trunc", int(best["truncated"]))
+    nums.set(k + ".meas.tokens", f"{int(float(best['median_tokens'])):,}")
+    nums.set(k + ".meas.pub", be["y"] * show, "{:.1f}")
+    nums.set(k + ".meas.ratio", 100 * acc / ref_y, "{:.0f}")
+    nums.set(k + ".meas.ratio.lo", 100 * lo / ref_y, "{:.0f}")
+    nums.set(k + ".meas.ratio.hi", 100 * hi / ref_y, "{:.0f}")
+    nums.set(k + ".meas.chance", max(0.0, 100 * (acc - ch) / (ref_y - ch)), "{:.0f}")
+    nums.set(k + ".meas.run", Path(best["run_url"]).name if best.get("run_url") else "")
+
+
 def resolved_headline(atlas, subs, root, nums, path):
     """The two headline metrics after hand resolution. figures.apply_hand_resolution() has already joined every
     leaderboard row the name matcher missed (curated/headline_match_overrides.csv) into the snapshot, so these pools
@@ -1776,6 +1806,7 @@ def resolved_headline(atlas, subs, root, nums, path):
         if m == "gpqa_diamond":
             ch = 0.25 * (100.0 if top["y"] > 1.5 else 1.0)       # four-option multiple choice
             nums.set(k + ".chance", 100 * (be["y"] - ch) / (top["y"] - ch), "{:.0f}")
+            gpqa_measured(root, nums, k, top["y"], be, ch)
         nm = lambda x: esc(x["model"].replace("leaderboard:", "").split("/")[-1])  # noqa: E731
         nums.set(k + ".ref", nm(top)); nums.set(k + ".best", nm(be)); nums.set(k + ".bestlo", nm(bl) if bl else "--")
         nmatch = len(f["pts"]) - atlas.get("_hand_resolved_per_metric", {}).get(m, 0)
