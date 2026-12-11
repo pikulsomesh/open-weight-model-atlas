@@ -82,7 +82,9 @@ def main() -> int:
     if a.limit:
         idx = idx[: a.limit]
     path = retry(lambda: hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None))
-    ctx = a.parallel * (a.budget + 1024)
+    # Per slot: the budget plus room for the longest GPQA prompt and the forced answer tail (1024 was too
+    # small for long questions in forced mode: run 48671266704 shard 7 hit HTTP 400 on the tail call).
+    ctx = a.parallel * (a.budget + 2048)
     port = 8091
     cmd = [a.server, "-m", path, "--host", "127.0.0.1", "--port", str(port), "-c", str(ctx), "-np", str(a.parallel),
            "-t", str(os.cpu_count() or 4), "--jinja", "-ngl", "0"]
@@ -112,8 +114,12 @@ def main() -> int:
             forced = ""
             if limited:
                 tail = ("\n</think>\n\n" if "<think>" in raw + text and "</think>" not in text else "\n") + "Answer:"
-                r2 = post(base + "/completion", {"prompt": raw + text + tail, "n_predict": 6, "temperature": 0,
-                                                 "top_k": 1, "seed": 0, "cache_prompt": True})
+                try:
+                    r2 = post(base + "/completion", {"prompt": raw + text + tail, "n_predict": 6, "temperature": 0,
+                                                     "top_k": 1, "seed": 0, "cache_prompt": True})
+                except urllib.error.HTTPError as e:  # context overflow: score the item as unanswered, keep going
+                    print(f"forced tail failed for item {it['k']}: HTTP {e.code}", flush=True)
+                    r2 = {"content": ""}
                 forced = tail + (r2.get("content") or "")
                 used += int(r2.get("tokens_predicted") or 0)
             final = THINK.sub("", text + forced) if "</think>" in text + forced else (text + forced).split("</think>")[-1]

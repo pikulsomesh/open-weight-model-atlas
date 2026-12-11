@@ -5,6 +5,7 @@ Filters come from the head commit message, e.g. "[gpqa models=Qwen/Qwen3.5-9B qu
   quant=Q4_K_M   GGUF quant type (a published file is required)
   shards=N       question shards per model (default 20)
   budget=N       max generated tokens per question, thinking included (default 4096)
+  only=7,12      run only these shard indices (re-run of failed shards)
   limit=N        smoke test: first N questions of each shard (results not committed)
 """
 from __future__ import annotations
@@ -35,6 +36,7 @@ def main() -> int:
     api = HfApi(token=os.environ.get("HF_TOKEN") or None)
     quant, n = f.get("quant", "Q4_K_M"), int(f.get("shards", 20))
     jobs = []
+    only = {int(x) for x in f.get("only", "").split(",") if x}
     for mid in [x for x in f.get("models", "").split(",") if x]:
         g = find_gguf(api, mid, None, quant)
         if not g:
@@ -44,7 +46,7 @@ def main() -> int:
         print(f"{mid}: {repo}/{file} ({size / 1e9:.1f} GB), {n} shards", file=sys.stderr)
         jobs += [{"model_id": mid, "repo": repo, "file": file, "quant": quant, "shard": f"{k}/{n}",
                   "budget": int(f.get("budget", 4096)), "limit": int(f.get("limit", 0)), "mode": mode}
-                 for k in range(n) for mode in f.get("modes", "think").split(",")]
+                 for k in range(n) if (not only or k in only) for mode in f.get("modes", "think").split(",")]
     out = f"jobs={json.dumps({'include': jobs})}\nhas_jobs={'true' if jobs else 'false'}\n"
     out += f"smoke={'true' if int(f.get('limit', 0)) else 'false'}\n"
     if os.environ.get("GITHUB_OUTPUT"):
