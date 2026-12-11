@@ -1,35 +1,420 @@
-# License batch 71 (2026-12-09)
+# License batch 71 (2026-12-10)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `kyutai/personaplex-rl-seamless`
+## Family `nvidia/nemotron-labs-image`
 
-- Representative repo: https://huggingface.co/kyutai/personaplex-rl-seamless (4,964 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B (4,969 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/LICENSE
+
+```text
+                              NVIDIA License
+
+1. Definitions
+
+“Licensor” means any person or entity that distributes its Work.
+
+“Work” means (a) the original work of authorship made available under this license, 
+which may include software, documentation, or other files, and (b) any additions to or 
+derivative works  thereof  that are made available under this license.
+
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the 
+meaning as provided under U.S. copyright law; provided, however, that for the purposes 
+of this license, derivative works shall not include works that remain separable from, or 
+merely link (or bind by name) to the interfaces of, the Work.
+
+Works are “made available” under this license by including in or with the Work either 
+(a) a copyright notice referencing the applicability of this license to the Work, or 
+(b) a copy of this license.
+
+2. License Grant
+
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor 
+grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to 
+use, reproduce, prepare derivative works of, publicly display, publicly perform, 
+sublicense and distribute its Work and any resulting derivative works in any form.
+
+3. Limitations
+
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under 
+this license, (b) you include a complete copy of this license with your distribution, 
+and (c) you retain without modification any copyright, patent, trademark, or attribution 
+notices that are present in the Work.
+
+3.2 Derivative Works. You may specify that additional or different terms apply to the 
+use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) 
+only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your 
+derivative works, and (b) you identify the specific derivative works that are subject 
+to Your Terms. Notwithstanding Your Terms, this license (including the redistribution 
+requirements in Section 3.1) will continue to apply to the Work itself.
+
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or 
+intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation 
+and its affiliates may use the Work and any derivative works commercially. As used 
+herein, “non-commercially” means for research or evaluation purposes only.
+
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any 
+Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any 
+patents that you allege are infringed by any Work, then your rights under this license 
+from such Licensor (including the grant in Section 2.1) will terminate immediately.
+
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its 
+affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices 
+described in this license.
+
+3.6 Termination. If you violate any term of this license, then your rights under this 
+license (including the grant in Section 2.1) will terminate immediately.
+
+4. Disclaimer of Warranty.
+
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER 
+EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR 
+A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY 
+ACTIVITIES UNDER THIS LICENSE. 
+
+5. Limitation of Liability.
+
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER 
+IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO 
+YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL 
+DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK 
+(INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR 
+DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE 
+LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/NOTICE
+
+```text
+Nemotron-Labs-Image-30B-A3B
+Copyright and Source Attribution Notices
+
+NVIDIA-developed visual tokenizer
+--------------------------------
+Files:
+  Nemotron-Labs-Image-Tokenizer/configuration_l24sq_vit.py
+  Nemotron-Labs-Image-Tokenizer/modeling_l24sq_vit.py
+
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+SPDX-License-Identifier: LicenseRef-NvidiaProprietary
+Use of these files is governed by the NVIDIA License in the repository root
+(LICENSE).
+
+Source files carrying Apache-2.0 notices
+---------------------------------------
+The following copyright and license notices are reproduced from the named
+source files. Their existing license and attribution headers are retained.
+The Apache License, Version 2.0 text is included in licenses/Apache-2.0.txt.
+
+configuration_nemotron_h.py
+  Copyright 2024 AI21 Labs Ltd. and the HuggingFace Inc. team. All rights reserved.
+  Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+  Licensed under the Apache License, Version 2.0.
+
+modeling_nemotron_h.py
+  Copyright 2024 HuggingFace Inc. team.
+  Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
+  Licensed under the Apache License, Version 2.0.
+
+tokenization_unitron_lazy_vision.py
+  Copyright (c) 2026, NVIDIA CORPORATION. All rights reserved.
+  Licensed under the Apache License, Version 2.0.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: This model is licensed for non-commercial research and evaluation under the [NVIDIA License](https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf?t=eyJscyI6ImdzZW8iLCJsc2QiOiJodHRwczovL3d3dy5nb29nbGUuY29tLyJ). A copy is included in [LICENSE](LICENSE).
+
+---
+```
+
+## Family `inferact/kimi-k3-dspark`
+
+- Representative repo: https://huggingface.co/Inferact/Kimi-K3-DSpark (4,952 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: yes
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/Inferact/Kimi-K3-DSpark/blob/main/LICENSE
+
+```text
+Kimi K3 License
+
+Copyright (c) 2026 Moonshot AI
+
+Permission is hereby granted, free of charge, to any person (the "Licensee")
+obtaining a copy of this software — including the model weights, parameters,
+configuration files, inference and training code, and associated documentation
+(collectively, the "Software") — to deal in the Software without restriction.
+This includes, without limitation, the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software; to run,
+deploy, fine-tune, or otherwise modify the Software and create derivative works
+from it; and to permit persons to whom the Software is furnished to do so, in
+each case subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software. Licensee's use of the
+Software must comply with applicable laws and regulations.
+
+2. "Model as a Service" means giving a third party access to language model
+inference or fine-tuning (e.g., via API) in a manner that allows such third
+party to exercise meaningful control over the inputs, parameters, or training
+data. This does not include (a) end-user products with model capabilities solely
+embedded within specific features or harnesses, or (b) mere relaying of requests
+to models hosted by others.
+
+If the Licensee or any of its affiliates operates a Model as a Service business,
+and the aggregate revenue of the Licensee and its affiliates exceeds 20 million
+US dollars (or the equivalent in other currencies) in total over any consecutive
+12 months, the Licensee must enter into a separate agreement with Moonshot AI
+before using the Software or its derivative works for any commercial purpose. 
+
+3. If the Software (or any derivative works thereof) is used for any of the
+Licensee's commercial products or services that have more than 100 million
+monthly active users, or more than 20 million US dollars (or equivalent in other
+currencies) in monthly revenue, "Kimi K3" must be prominently displayed on the
+user interface of such product or service.
+
+4. The requirements set forth in Sections 2 and 3 do not apply to: (a) internal
+use of the Software, defined as any use that does not make the Software, its
+outputs, or its underlying capabilities available to third parties; or (b) any
+use of the Software accessed through Moonshot AI's official products or
+certified inference partners.
+
+5. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS”
+BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. IN NO EVENT SHALL MOONSHOT AI OR ITS AFFILIATES OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For any questions regarding this license, please contact <license@moonshot.ai>.
+```
+
+## Family `ekacare/parrotlet-a-2.5-pro`
+
+- Representative repo: https://huggingface.co/ekacare/parrotlet-a-2.5-pro (4,853 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
+- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### Model card: License section (verbatim)
 
 ```text
-This model's weights have the following lineage, each layer carrying its own license:
- 
-| Model | Weights | License |
-|---|---|---|
-| Moshi | [kyutai/moshiko-pytorch-bf16](https://huggingface.co/kyutai/moshiko-pytorch-bf16) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
-| PersonaPlex | [nvidia/personaplex-7b-v1](https://huggingface.co/nvidia/personaplex-7b-v1) delta from Moshi | [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) |
-| This model | [kyutai/personaplex-rl-seamless]() delta from PersonaPlex | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
- 
-For practical purposes, we distribute the final merged weights directly. Users must comply with **both** the CC BY-NC 4.0 license and the NVIDIA Open Model License. Please refer to each license for the full terms and conditions.
+This model combines three components:
+
+- **Audio encoder** — derived from [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) (Apache-2.0).
+- **Projector layers** — trained from scratch by Eka Care (Apache-2.0).
+- **Decoder** — a fine-tune of [`google/medgemma-4b-it`](https://huggingface.co/google/medgemma-4b-it), a model derivative under Google's
+  [Health AI Developer Foundations Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms).
+
+The combined weights are therefore distributed under the **Health AI
+Developer Foundations Terms of Use** — by downloading or using this model
+you agree to those terms, including their use restrictions and the
+requirement that further derivatives carry the same terms.
 ```
 
-## Family `mukaj/fin-mpnet`
+## Family `seesee21/anisee`
 
-- Representative repo: https://huggingface.co/mukaj/fin-mpnet-base (4,935 downloads)
+- Representative repo: https://huggingface.co/SeeSee21/AniSee (4,822 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lsx-uniwue/moderngbert`
+
+- Representative repo: https://huggingface.co/LSX-UniWue/ModernGBERT_134M (4,819 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `license.md` (verbatim)
+Source: https://huggingface.co/LSX-UniWue/ModernGBERT_134M/blob/main/license.md
+
+```text
+~~~
+Generated on: 2024-11-15 08:52:22.151000+00:00
+License ID: 0b3ca1f8-7fa5-4733-ad10-b7f0399c0961
+License Template Version: cfdfad24589013bace51f03eb06cb0f461bc12e5
+~~~
+
+### **ModernGBERT RESEARCH-ONLY RAIL-M**
+
+Licensed Artifact(s):
+
+- Model
+
+The model has been trained on data from CommonCrawl, so their terms may apply: <https://commoncrawl.org/terms-of-use>
+
+**Section I: PREAMBLE**
+
+This Research-Only RAIL License is generally applicable to the Artifact(s) identified above.
+
+For valuable consideration, You and Licensor agree as follows:
+
+**1. Definitions**
+
+(a) “**Application**” refers to a sequence of instructions or statements written in machine code language, including object code (that is the product of a compiler), binary code (data using a two-symbol system) or an intermediate language (such as register transfer language).
+
+(b) “**Artifact**” refers to a software application (in either binary or source code format), Model, and/or Source Code, in accordance with what is specified above as the “Licensed Artifact”.
+
+(c) ”**Contribution**" means any work, including any modifications or additions to an Artifact, that is intentionally submitted to Licensor for inclusion or incorporation in the Artifact directly or indirectly by the rights owner. For the purposes of this definition, “**submitted**” means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing, sharing and improving the Artifact, but excluding communication that is conspicuously marked or otherwise designated in writing by the contributor as "**Not a Contribution.**"
+
+(d) "**Contributor**" means Licensor or any other individual or legal entity that creates or owns a Contribution that is added to or incorporated into an Artifact or its Derivative.
+
+(e) **“Data”** means a collection of information and/or content extracted from the dataset used with a given Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under this License.
+
+(f) **“Derivative**” means a work derived from or based upon an Artifact, and includes all modified versions of such Artifact.
+
+(g) **“Distribution”** means any transmission, reproduction, publication or other sharing of an Artifact or Derivative to a third party, including providing a hosted service incorporating the Artifact, which is made available by electronic or other remote means - e.g. API-based or web access.
+
+(h) “**Harm**” includes but is not limited to physical, mental, psychological, financial and reputational damage, pain, or loss.
+
+(i) "**License**" means the terms and conditions for use, reproduction, and Distribution as defined in this document.
+
+(j) “**Licensor**” means the rights owner (by virtue of creation or documented transfer of ownership) or entity authorized by the rights owner (e.g., exclusive licensee) that is granting the rights in this License.
+
+(k) “**Model**” means any machine-learning based assembly or assemblies (including checkpoints), consisting of learnt weights, parameters (including optimizer states), corresponding to the model architecture as embodied in the Source Code.
+
+(l) **“Output”** means the results of operating a Model as embodied in informational content resulting therefrom.
+
+(m) “**Permitted Purpose**” means for academic or research purposes only.
+
+(n) “**Source Code**” means any collection of text written using human-readable programming language, including the code and scripts used to define, run, load, benchmark or evaluate a Model or any component thereof, and/or used to prepare data for training or evaluation, if any. Source Code includes any accompanying documentation, tutorials, examples, etc, if any. For clarity, the term “Source Code” as used in this License includes any and all Derivatives of such Source Code.
+
+(o) “**Third Parties**” means individuals or legal entities that are not under common control with Licensor or You.
+
+(p) **“Use”** includes accessing, using, copying, modifying, and/or distributing an Artifact; in connection with a Model as Artifact, Use also includes creating content, fine-tuning, updating, running, training, evaluating and/or re-parametrizing such Model.
+
+(q) "**You**" (or "**Your**") means an individual or legal entity receiving and exercising permissions granted by this License and/or making use of the Artifact for permitted purposes and in any permitted field of use, including usage of the Artifact in an end-use application - e.g. chatbot, translator, image generator, etc.
+
+**Section II: INTELLECTUAL PROPERTY RIGHTS**
+
+Both copyright and patent grants may apply to the Artifact. The Artifact is subject to additional terms as described in Section III below, which govern the use of the Artifact in the event that Section II is held unenforceable or inapplicable.
+
+**2. Grant of Copyright License**. Conditioned upon compliance with Section III below and subject to the terms and conditions of this License, each Contributor hereby grants to You, only in connection with the Permitted Purpose, a worldwide, non-exclusive, royalty-free copyright license to reproduce, use, publicly display, publicly perform, sublicense, and distribute the Artifact and Derivatives thereof.
+
+**3. Grant of Patent License**. Conditioned upon compliance with Section III below and subject to the terms and conditions of this License, and only where and as applicable, each Contributor hereby grants to You, only in connection with the Permitted Purpose, a worldwide, non-exclusive, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, sell, offer to sell, import, and otherwise transfer the Artifact where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Artifact to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Artifact and/or a Contribution incorporated within the Artifact constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License in connection with the Artifact shall terminate as of the date such litigation is asserted or filed.
+
+Licensor and Contributor each have the right to grant the licenses above.
+
+**Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION**
+
+**4. Use-based restrictions.** The restrictions set forth in Attachment A are mandatory Use-based restrictions. Therefore You may not Use the Artifact in violation of such restrictions. You may Use the Artifact only subject to this License. You shall require all of Your users who use the Artifact or its Derivative to comply with the terms of this paragraph and only for the Permitted Purpose.
+
+**5. The Output You Generate with a Model (as Artfact).** Except as set forth herein, Licensor claims no rights in the Output You generate. You are accountable for the Output You generate and its subsequent uses. No use of the Output may contravene any provision as stated in this License.
+
+**6. Distribution and Redistribution**. You may host for Third Party remote access purposes (e.g. software-as-a-service), reproduce and distribute copies of the Artifact or its Derivatives in any medium, with or without modifications, provided that You meet the following conditions:
+
+1. Use-based restrictions in paragraph 4 MUST be included as a condition precedent to effect any type of legal agreement (e.g. a license) governing the use and/or distribution of the Artifact or its Derivatives, and You shall give such notice to any subsequent Third Party recipients;
+2. You shall give any Third Party recipients of the Artifact or its Derivatives a copy of this License;
+3. You shall cause any modified files to carry prominent notices stating that You changed the files;
+4. You shall retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Artifact or its Derivatives.
+5. You and any Third Party recipients of the Artifact or its Derivative shall adhere to the Permitted Purpose.
+
+You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions with respect to paragraph **6.1.,** to govern the use, reproduction, or Distribution of Your modifications, or for any Derivative, **provided that** Your use, reproduction, and Distribution of the Artifact or its Derivative otherwise complies with the conditions stated in this License. In other words, the Use-based restrictions in Attachment A form the minimum set of terms for You to license to Third Parties any Artifact or its Derivative, but You may add more restrictive terms if You deem it necessary.
+
+**Section IV: OTHER PROVISIONS**
+
+**7. Updates and Runtime Restrictions.** To the maximum extent permitted by law, Licensor reserves the right to restrict (remotely or otherwise) usage of the Artifact in violation of this License or update the Artifact through electronic means.
+
+**8. Trademarks and related.** Nothing in this License permits You to make use of Licensors’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensors.
+
+**9. Disclaimer of Warranty**. Unless required by applicable law or agreed to in writing, Licensor provides the Artifact (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using the Artifact, and assume any risks associated with Your exercise of permissions under this License.
+
+**10. Limitation of Liability**. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Artifact (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
+
+**11.** If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+**12.** **Term and Termination.** The term of this License will commence upon the earlier of (a) Your acceptance of this License or (b) accessing the Artifact; and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Licensor may terminate this License if You are in breach of any term or condition of this Agreement. Upon termination of this Agreement, You shall delete and cease use of the Artifact. Section 10 shall survive the termination of this License.
+
+END OF TERMS AND CONDITIONS
+
+**Attachment A**
+
+### **USE RESTRICTIONS**
+
+You agree not to use the Artifact or its Derivatives in any of the following ways:
+
+1. Discrimination
+
+   (a) To discriminate or exploit individuals or groups based on legally protected characteristics and/or vulnerabilities.
+
+   (b) For purposes of administration of justice, law enforcement, immigration, or asylum processes, such as predicting that a natural person will commit a crime or the likelihood thereof.
+
+   (c) To engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, or other essential goods and services.
+
+2. Military
+
+   (a) For weaponry or warfare.
+
+3. Legal
+
+   (a) To engage or enable fully automated decision-making that adversely impacts a natural person\'s legal rights without expressly and intelligibly disclosing the impact to such natural person and providing an appeal process.
+
+   (b) To engage or enable fully automated decision-making that creates, modifies or terminates a binding, enforceable obligation between entities; whether these include natural persons or not.
+
+4. Disinformation
+
+   (a) To create, present or disseminate verifiably false or misleading information for economic gain or to intentionally deceive the public, including creating false impersonations of natural persons.
+
+   (b) To synthesize or modify a natural person\'s appearance, voice, or other individual characteristics, unless prior informed consent of said natural person is obtained.
+
+   (c) To autonomously interact with a natural person, in text or audio format, unless disclosure and consent is given prior to interaction that the system engaging in the interaction is not a natural person.
+
+   (d) To defame or harm a natural person\'s reputation, such as by generating, creating, promoting, or spreading defamatory content (statements, images, or other content).
+
+5. Privacy
+
+   (a) To utilize personal information to infer additional personal information about a natural person, including but not limited to legally protected characteristics, vulnerabilities or categories; unless informed consent from the data subject to collect said inferred personal information for a stated purpose and defined duration is received.
+
+6. Health
+
+   (a) To provide medical advice or make clinical decisions without necessary (external) accreditation of the system; unless the use is (i) in an internal research context with independent and accountable oversight and/or (ii) with medical professional oversight that is accompanied by any related compulsory certification and/or safety/quality standard for the implementation of the technology.
+
+7. General
+
+   (a) To defame, disparage or otherwise harass others.
+
+   (b) To Intentionally deceive or mislead others, including failing to appropriately disclose to end users any known dangers of your system.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+We release the ModernGBERT models under a research-only RAIL-M license. See [license.md](./license.md) for details.
+[Data Take Down](https://www.informatik.uni-wuerzburg.de/datascience/projects/nlp/llammlein/)
+```
+
+## Family `cornlogic/10eros-int8`
+
+- Representative repo: https://huggingface.co/CornLogic/10EROS-INT8 (4,792 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -38,99 +423,9 @@ For practical purposes, we distribute the final merged weights directly. Users m
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `nvidia/nemotron-labs-unified-asr`
-
-- Representative repo: https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b (4,926 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b/blob/main/LICENSE.md
-
-```text
-[PRIMARY MODEL LICENSE]
-
-Use of this model is governed by the OpenMDWv1.1 License.
-A copy of the OpenMDWv1.1 License is included below for convenience.
-
-Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-
-OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
-
-By exercising rights granted to you under this agreement, you accept and agree
-to its terms.
-
-As used in this agreement, "Model Materials" means the materials provided to
-you under this agreement, consisting of: (1) one or more machine learning
-models (including architecture and parameters); and (2) all related artifacts
-(including associated data, documentation and software) that are provided to
-you hereunder.
-
-Subject to your compliance with this agreement, permission is hereby granted,
-free of charge, to deal in the Model Materials without restriction, including
-under all copyright, patent, database, and trade secret rights included or
-embodied therein.
-
-If you distribute any portion of the Model Materials, you shall retain in your
-distribution (1) a copy of this agreement, and (2) all copyright notices and
-other notices of origin included in the Model Materials that are applicable to
-your distribution.
-
-If you file, maintain, or voluntarily participate in a lawsuit against any
-person or entity asserting that the Model Materials directly or indirectly
-infringe any patent or copyright, then all rights and grants made to you
-hereunder are terminated, unless that lawsuit was in response to a
-corresponding lawsuit first brought against you.
-
-This agreement does not impose any restrictions or obligations with respect to
-any use, modification, or sharing of any outputs generated by using the Model
-Materials.
-
-THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
-ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
-TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
-
-YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
-APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
-ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
-MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
-REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
-DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
-ANYTHING INCORPORATED OR EMBODIED THEREIN.
-
-IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
-USE THEREOF OR OTHER DEALINGS THEREIN.
-```
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Use of this model is governed by the [OpenMDW License Agreement, Version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1).
-
-This model is ready for commercial/non-commercial use.
-```
-
-## Family `briaai/fibo-edit`
-
-- Representative repo: https://huggingface.co/briaai/Fibo-Edit (4,913 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/deed.en
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `bigscience/bloom-1b1`
 
-- Representative repo: https://huggingface.co/bigscience/bloom-1b1 (4,882 downloads)
+- Representative repo: https://huggingface.co/bigscience/bloom-1b1 (4,791 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
 - Current atlas tier (pre-audit): E
@@ -287,55 +582,90 @@ ________________
 [1] https://arxiv.org/pdf/2011.03116.pdf
 ```
 
-## Family `ekacare/parrotlet-a-2.5-pro`
+## Family `nvidia/nemotron-labs-unified-asr`
 
-- Representative repo: https://huggingface.co/ekacare/parrotlet-a-2.5-pro (4,872 downloads)
+- Representative repo: https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b (4,744 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
+- Card license_link: https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/nvidia/nemotron-labs-unified-asr-0.6b/blob/main/LICENSE.md
+
+```text
+[PRIMARY MODEL LICENSE]
+
+Use of this model is governed by the OpenMDWv1.1 License.
+A copy of the OpenMDWv1.1 License is included below for convenience.
+
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
+
+As used in this agreement, "Model Materials" means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
+
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
+
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
+
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+```
 
 ### Model card: License section (verbatim)
 
 ```text
-This model combines three components:
+GOVERNING TERMS: Use of this model is governed by the [OpenMDW License Agreement, Version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1).
 
-- **Audio encoder** — derived from [`openai/whisper-large-v3`](https://huggingface.co/openai/whisper-large-v3) (Apache-2.0).
-- **Projector layers** — trained from scratch by Eka Care (Apache-2.0).
-- **Decoder** — a fine-tune of [`google/medgemma-4b-it`](https://huggingface.co/google/medgemma-4b-it), a model derivative under Google's
-  [Health AI Developer Foundations Terms of Use](https://developers.google.com/health-ai-developer-foundations/terms).
-
-The combined weights are therefore distributed under the **Health AI
-Developer Foundations Terms of Use** — by downloading or using this model
-you agree to those terms, including their use restrictions and the
-requirement that further derivatives carry the same terms.
+This model is ready for commercial/non-commercial use.
 ```
 
-## Family `slseanwu/midi-llm-llama-3.2`
+## Family `stanfordaimi/green-radllama2`
 
-- Representative repo: https://huggingface.co/slseanwu/MIDI-LLM_Llama-3.2-1B (4,818 downloads)
+- Representative repo: https://huggingface.co/StanfordAIMI/GREEN-RadLlama2-7b (4,735 downloads)
 - Other repos: none
-- HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is based on Llama 3.2 and is subject to the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/).
-```
-
-## Family `cornlogic/10eros-int8`
-
-- Representative repo: https://huggingface.co/CornLogic/10EROS-INT8 (4,805 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -344,7 +674,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cosc/sketchstyle-cutesexyrobutts`
 
-- Representative repo: https://huggingface.co/cosc/sketchstyle-cutesexyrobutts (4,780 downloads)
+- Representative repo: https://huggingface.co/cosc/sketchstyle-cutesexyrobutts (4,730 downloads)
 - Other repos: none
 - HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
@@ -352,109 +682,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sarvamai/sarvam-1`
-
-- Representative repo: https://huggingface.co/sarvamai/sarvam-1 (4,776 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/sarvamai/sarvam-1/blob/main/LICENSE.md
-
-```text
-# Sarvam AI Research License
-
-If You want to use a Sarvam Model, a Derivative or an Output for any purpose that is not expressly authorized under this Agreement, You must request a license from Sarvam AI, which Sarvam AI may grant to You in Sarvam AI's sole discretion. To discuss such a license, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
-
-## 1. Scope and acceptance
-
-**1.1. Scope of the Agreement.** This Agreement applies to any use, modification, or Distribution of any Sarvam Model by You, regardless of the source You obtained a copy of such Sarvam Model. 
-
-**1.2. Acceptance.** By accessing, using, modifying, Distributing a Sarvam Model, or by creating, using or distributing a Derivative of the Sarvam Model, You agree to be bound by this Agreement. 
-
-**1.3. Acceptance on behalf of a third-party.** If You accept this Agreement on behalf of Your employer or another person or entity, You warrant and represent that You have the authority to act and accept this Agreement on their behalf. In such a case, the word "You" in this Agreement will refer to Your employer or such other person or entity.
-
-## 2. License 
-
-**2.1. Grant of rights**.  Subject to Section 3 below, Sarvam AI hereby grants You a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable, limited license to use, copy, modify, and Distribute under the conditions provided in Section 2.2 below, the Sarvam Model and any Derivatives made by or for Sarvam AI and to create Derivatives of the Sarvam Model for non-commercial and research purposes only.
-
-**2.2. Distribution of Sarvam Model and Derivatives made by or for Sarvam AI.** Subject to Section 3 below, You may Distribute copies of the Sarvam Model and/or Derivatives made by or for Sarvam AI, under the following conditions: 
-You must make available a copy of this Agreement to third-party recipients of the Sarvam Models and/or Derivatives made by or for Sarvam AI you Distribute, it being specified that any rights to use the Sarvam Models and/or Derivatives made by or for Sarvam AI shall be directly granted by Sarvam AI to said third-party recipients pursuant to the Sarvam AI Research License agreement executed between these parties;  
-You must retain in all copies of the Sarvam Models the following attribution notice within a "Notice" text file distributed as part of such copies: "Licensed by Sarvam AI under the Sarvam AI Research License".  
-
-**2.3. Distribution of Derivatives made by or for You.** Subject to Section 3 below, You may Distribute any Derivatives made by or for You under additional or different terms and conditions, provided that:
-In any event, the use and modification of Sarvam Model and/or Derivatives made by or for Sarvam AI shall remain governed by the terms and conditions of this Agreement;
-You include in any such Derivatives made by or for You prominent notices stating that You modified the concerned Sarvam Model; and
-Any terms and conditions You impose on any third-party recipients relating to Derivatives made by or for You shall neither limit such third-party recipients' use of the Sarvam Model or any Derivatives made by or for Sarvam AI in accordance with the Sarvam AI Research License nor conflict with any of its terms and conditions.
-
-**2.4. Commercial Use.**Any use of the Sarvam Model, Derivatives, or Outputs for commercial purposes requires explicit written permission from Sarvam AI. To request such permission, please contact Sarvam AI via the website contact form: https://sarvam.ai/contact-us/
-
-## 3. Limitations
-
-**3.1. Misrepresentation.** You must not misrepresent or imply, through any means, that the Derivatives made by or for You and/or any modified version of the Sarvam Model You Distribute under your name and responsibility is an official product of Sarvam AI or has been endorsed, approved or validated by Sarvam AI, unless You are authorized by Us to do so in writing. 
-
-**3.2. Usage Limitation.** You shall only use the Sarvam Models, Derivatives (whether or not created by Sarvam AI) and Outputs for non-commercial and Research Purposes, unless you have obtained explicit written permission from Sarvam AI for commercial use.
-
-## 4. Intellectual Property
-
-**4.1. Trademarks.** No trademark licenses are granted under this Agreement, and in connection with the Sarvam Models, You may not use any name or mark owned by or associated with Sarvam AI or any of its affiliates, except (i) as required for reasonable and customary use in describing and Distributing the Sarvam Models and Derivatives made by or for Sarvam AI and (ii) for attribution purposes as required by this Agreement.
-
-**4.2. Outputs.** We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs You generate and their subsequent uses in accordance with this Agreement. Any Outputs shall be subject to the restrictions set out in Section 3 of this Agreement.
-
-**4.3. Derivatives.** By entering into this Agreement, You accept that any Derivatives that You may create or that may be created for You shall be subject to the restrictions set out in Section 3 of this Agreement. 
-
-## 5. Liability
-
-**5.1. Limitation of liability.** In no event, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall Sarvam AI be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use the Sarvam Models and Derivatives (including but not limited to damages for loss of data, loss of goodwill, loss of expected profit or savings, work stoppage, computer failure or malfunction, or any damage caused by malware or security breaches), even if  Sarvam AI has been advised of the possibility of such damages. 
-
-**5.2. Indemnification.** You agree to indemnify and hold harmless Sarvam AI from and against any claims, damages, or losses arising out of or related to Your use or Distribution of the Sarvam Models and Derivatives.
-
-## 6. Warranty
-
-**6.1. Disclaimer.** Unless required by applicable law or prior agreed to by Sarvam AI in writing, Sarvam AI provides the Sarvam Models and Derivatives on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. Sarvam AI does not represent nor warrant that the Sarvam Models and Derivatives will be error-free, meet Your or any third party's requirements, be secure or will allow You or any third party to achieve any kind of result or generate any kind of content. You are solely responsible for determining the appropriateness of using or Distributing the Sarvam Models and Derivatives and assume any risks associated with Your exercise of rights under this Agreement.
-
-## 7. Termination
-
-**7.1. Term.** This Agreement is effective as of the date of your acceptance of this Agreement or access to the concerned Sarvam Models or Derivatives and will continue until terminated in accordance with the following terms. 
-
-**7.2. Termination.** Sarvam AI may terminate this Agreement at any time if You are in breach of this Agreement. Upon termination of this Agreement, You must cease to use all Sarvam Models and Derivatives and shall permanently delete any copy thereof. The following provisions, in their relevant parts, will survive any termination or expiration of this Agreement, each for the duration necessary to achieve its own intended purpose (e.g. the liability provision will survive until the end of the applicable limitation period):Sections 5 (Liability), 6(Warranty), 7 (Termination) and 8 (General Provisions). 
-
-**7.3. Litigation.** If You initiate any legal action or proceedings against Us or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the Model or a Derivative, or any part thereof, infringe upon intellectual property or other rights owned or licensable by You, then any licenses granted to You under this Agreement will immediately terminate as of the date such legal action or claim is filed or initiated.
-
-## 8. General provisions
-
-**8.1. Governing laws.** This Agreement will be governed by the laws of India, without regard to choice of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. 
-
-**8.2. Competent jurisdiction.** The courts of Karnataka, Bangalore, India shall have exclusive jurisdiction of any dispute arising out of this Agreement.
-
-**8.3. Severability.** If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-
-## 9. Definitions 
-
-"Agreement": means this Sarvam AI Research License agreement governing the access, use, and Distribution of the Sarvam Models, Derivatives and Outputs. 
-
-"Derivative": means any (i) modified version of the Sarvam Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the Sarvam Model, or (iii) any other derivative work thereof. 
-
-"Distribution", "Distributing", "Distribute" or "Distributed": means supplying, providing or making available, by any means, a copy of the Sarvam Models and/or the Derivatives as the case may be, subject to Section 3 of this Agreement. 
-
-"Sarvam AI", "We" or "Us": means Sarvam AI, a Private Limited registered under the Indian Companies Act, 1956 having it's registered office at Sarvam AI, 2nd Floor, 732 Urban Vault, CMH Road, Bangalore 560036. 
-
-"Sarvam Model": means the foundational large language model(s), and its elements which include algorithms, software, instructed checkpoints, parameters, source code (inference code, evaluation code and, if applicable, fine-tuning code) and any other elements associated thereto made available by Sarvam AI under this Agreement, including, if any, the technical documentation, manuals and instructions for the use and operation thereof. 
-
-"Research Purposes": means any use of a Sarvam Model, Derivative, or Output that is solely for (a) personal, scientific or academic research, and (b) for non-profit and non-commercial purposes. For illustration purposes, Research Purposes does not include (1) any usage of the Sarvam Model, Derivative or Output by individuals or contractors employed in or engaged by companies in the context of (a) their daily tasks, or (b) any activity (including but not limited to any testing or proof-of-concept) that is intended to generate revenue, nor (2) any Distribution by a commercial entity of the Sarvam Model, Derivative or Output whether in return for payment or free of charge, in any medium or form, including but not limited to through a hosted or managed service (e.g. SaaS, cloud instances, etc.), or behind a software layer. Any such commercial use requires explicit written permission from Sarvam AI.
-
-"Outputs": means any content generated by the operation of the Sarvam Models or the Derivatives from  a prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of a Sarvam Models, such as any fine-tuned versions of the Sarvam Models, the weights, or parameters. 
-
-"You": means the individual or entity entering into this Agreement with Sarvam AI.
-```
-
-### Model card: License section (verbatim)
-
-```text
-Sarvam non-commercial license: See the [LICENSE](LICENSE.md) file
-```
 

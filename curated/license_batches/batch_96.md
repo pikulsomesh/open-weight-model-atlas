@@ -1,10 +1,10 @@
-# License batch 96 (2026-12-09)
+# License batch 96 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `oddadmix/lahgtna-omnivoice-v2`
+## Family `uisikdag/yolo-v8-football-players-detection`
 
-- Representative repo: https://huggingface.co/oddadmix/lahgtna-omnivoice-v2 (1,355 downloads)
+- Representative repo: https://huggingface.co/uisikdag/yolo-v8-football-players-detection (1,294 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -12,37 +12,10 @@
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `chuanli11/llama-3.2`
-
-- Representative repo: https://huggingface.co/chuanli11/Llama-3.2-3B-Instruct-uncensored (1,342 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `silma-ai/silma-kashif`
-
-- Representative repo: https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0 (1,337 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `notice.txt` (verbatim)
-Source: https://huggingface.co/silma-ai/SILMA-Kashif-2B-Instruct-v1.0/blob/main/notice.txt
-
-```text
-Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
-```
 
 ## Family `liquidai/lfm2.5-encoder`
 
-- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Diffusion (1,331 downloads)
+- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-Encoder-350M-Diffusion (1,289 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -126,9 +99,20 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
+## Family `nvidia/hymba`
+
+- Representative repo: https://huggingface.co/nvidia/Hymba-1.5B-Base (1,268 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/audio-flamingo-next-captioner`
 
-- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf (1,328 downloads)
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-captioner-hf (1,265 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -143,20 +127,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
 ```
 
-## Family `nvidia/hymba`
+## Family `dbddv01/gpt2-french-small`
 
-- Representative repo: https://huggingface.co/nvidia/Hymba-1.5B-Base (1,316 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `rufimelo/bert-large-portuguese-cased-sts`
-
-- Representative repo: https://huggingface.co/rufimelo/bert-large-portuguese-cased-sts (1,315 downloads)
+- Representative repo: https://huggingface.co/dbddv01/gpt2-french-small (1,251 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -165,9 +138,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `openbmb/minicpm-v-2`
+## Family `nexaai/paddleocr-npu`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2 (1,294 downloads)
+- Representative repo: https://huggingface.co/NexaAI/paddleocr-npu (1,249 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -179,42 +152,128 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-#### Model License
-* The code in this repo is released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License. 
-* The usage of MiniCPM-V series model weights must strictly follow [MiniCPM Model License.md](https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md).
-* The models and weights of MiniCPM are completely free for academic research. after filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration, are also available for free commercial use.
-
-
-#### Statement
-* As a LLM, MiniCPM-V 2.0 generates contents by learning a large mount of texts, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-V 2.0 does not represent the views and positions of the model developers
-* We will not be liable for any problems arising from the use of the MinCPM-V open Source model, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
+This model is released under the **Creative Commons Attribution–NonCommercial 4.0 (CC BY-NC 4.0)** license.  
+Non-commercial use, modification, and redistribution are permitted with attribution.  
+For commercial licensing, please contact **dev@nexa.ai**.
 ```
 
-## Family `nvidia/nvidia-nemotron-3.5-bolt-e2b`
+## Family `drbaph/ltx-2.3`
 
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 (1,286 downloads)
+- Representative repo: https://huggingface.co/drbaph/LTX-2.3-FP8 (1,230 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-### Model card: License section (verbatim)
+## Family `sdadas/polish-gpt2-medium`
 
-```text
-**Governing Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This model has been post-trained on the Google Gemma 4 model, and use of the Google Gemma 4 model is governed by [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-```
-
-## Family `infgrad/stella-large-zh-v2`
-
-- Representative repo: https://huggingface.co/infgrad/stella-large-zh-v2 (1,277 downloads)
+- Representative repo: https://huggingface.co/sdadas/polish-gpt2-medium (1,223 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: lgpl
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `typhoon-ai/llama3.2-typhoon2`
+
+- Representative repo: https://huggingface.co/typhoon-ai/llama3.2-typhoon2-3b-instruct (1,221 downloads)
+- Other repos: none
+- HF license tags in family: llama3.2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `zai-org/cogvideox1.5`
+
+- Representative repo: https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V (679 downloads)
+- Other repos: zai-org/CogVideoX1.5-5B
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/THUDM/CogVideoX-5b-I2V/blob/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V/blob/main/LICENSE
+
+```text
+The CogVideoX License
+
+1. Definitions
+
+“Licensor” means the CogVideoX Model Team that distributes its Software.
+
+“Software” means the CogVideoX model parameters made available under this license.
+
+2. License Grant
+
+Under the terms and conditions of this license, the licensor hereby grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free copyright license. The intellectual property rights of the generated content belong to the user to the extent permitted by applicable local laws.
+This license allows you to freely use all open-source models in this repository for academic research. Users who wish to use the models for commercial purposes must register and obtain a basic commercial license in https://open.bigmodel.cn/mla/form .
+Users who have registered and obtained the basic commercial license can use the models for commercial activities for free, but must comply with all terms and conditions of this license. Additionally, the number of service users (visits) for your commercial activities must not exceed 1 million visits per month.
+If the number of service users (visits) for your commercial activities exceeds 1 million visits per month, you need to contact our business team to obtain more commercial licenses.
+The above copyright statement and this license statement should be included in all copies or significant portions of this software.
+
+3. Restriction
+
+You will not use, copy, modify, merge, publish, distribute, reproduce, or create derivative works of the Software, in whole or in part, for any military, or illegal purposes.
+
+You will not use the Software for any act that may undermine China's national security and national unity, harm the public interest of society, or infringe upon the rights and interests of human beings.
+
+4. Disclaimer
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+5. Limitation of Liability
+
+EXCEPT TO THE EXTENT PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER BASED IN TORT, NEGLIGENCE, CONTRACT, LIABILITY, OR OTHERWISE WILL ANY LICENSOR BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR ANY OTHER COMMERCIAL LOSSES, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+6. Dispute Resolution
+
+This license shall be governed and construed in accordance with the laws of People’s Republic of China. Any dispute arising from or in connection with this License shall be submitted to Haidian District People's Court in Beijing.
+
+Note that the license is subject to update to a more comprehensive version.  For any questions related to the license and copyright, please contact us at license@zhipuai.cn.
+
+1. 定义
+
+“许可方”是指分发其软件的 CogVideoX 模型团队。
+
+“软件”是指根据本许可提供的 CogVideoX 模型参数。
+
+2. 许可授予
+
+根据本许可的条款和条件，许可方特此授予您非排他性、全球性、不可转让、不可再许可、可撤销、免版税的版权许可。生成内容的知识产权所属，可根据适用当地法律的规定，在法律允许的范围内由用户享有生成内容的知识产权或其他权利。
+本许可允许您免费使用本仓库中的所有开源模型进行学术研究。对于希望将模型用于商业目的的用户，需在 https://open.bigmodel.cn/mla/form 完成登记并获得基础商用授权。
+
+经过登记并获得基础商用授权的用户可以免费使用本模型进行商业活动，但必须遵守本许可的所有条款和条件。
+在本许可证下，您的商业活动的服务用户数量（访问量）不得超过100万人次访问 / 每月。如果超过，您需要与我们的商业团队联系以获得更多的商业许可。
+上述版权声明和本许可声明应包含在本软件的所有副本或重要部分中。
+
+3.限制
+
+您不得出于任何军事或非法目的使用、复制、修改、合并、发布、分发、复制或创建本软件的全部或部分衍生作品。
+
+您不得利用本软件从事任何危害国家安全和国家统一、危害社会公共利益、侵犯人身权益的行为。
+
+4.免责声明
+
+本软件“按原样”提供，不提供任何明示或暗示的保证，包括但不限于对适销性、特定用途的适用性和非侵权性的保证。
+在任何情况下，作者或版权持有人均不对任何索赔、损害或其他责任负责，无论是在合同诉讼、侵权行为还是其他方面，由软件或软件的使用或其他交易引起、由软件引起或与之相关 软件。
+
+5. 责任限制
+
+除适用法律禁止的范围外，在任何情况下且根据任何法律理论，无论是基于侵权行为、疏忽、合同、责任或其他原因，任何许可方均不对您承担任何直接、间接、特殊、偶然、示范性、 或间接损害，或任何其他商业损失，即使许可人已被告知此类损害的可能性。
+
+6.争议解决
+
+本许可受中华人民共和国法律管辖并按其解释。 因本许可引起的或与本许可有关的任何争议应提交北京市海淀区人民法院。
+
+请注意，许可证可能会更新到更全面的版本。 有关许可和版权的任何问题，请通过 license@zhipuai.cn 与我们联系。
+
+```
 

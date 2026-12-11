@@ -1,10 +1,32 @@
-# License batch 20 (2026-12-09)
+# License batch 20 (2026-12-10)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nvidia/nemotron-mini`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct (283,850 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct/blob/main/LICENSE
+
+```text
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+[NVIDIA Community Model License](https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct/blob/main/nvidia-community-model-license-aug2024.pdf)
+```
+
 ## Family `meta-llama/llama-guard-3`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-Guard-3-1B (174,349 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-Guard-3-1B (173,916 downloads)
 - Other repos: meta-llama/Llama-Guard-3-8B
 - HF license tags in family: llama3.1, llama3.2
 - Current atlas tier (pre-audit): E
@@ -131,20 +153,9 @@ any dispute arising out of this Agreement.
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-Guard-3-1B/blob/main/USE_POLICY.md
 
-## Family `nateraw/vit-age-classifier`
-
-- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (273,767 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `moonshotai/kimi-k2.5`
 
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.5 (268,797 downloads)
+- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.5 (268,778 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -185,9 +196,31 @@ display "Kimi K2.5" on the user interface of such product or service.
 
 ```
 
+## Family `h94/ip-adapter-faceid`
+
+- Representative repo: https://huggingface.co/h94/IP-Adapter-FaceID (261,025 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nateraw/vit-age-classifier`
+
+- Representative repo: https://huggingface.co/nateraw/vit-age-classifier (260,692 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `deepseek-ai/deepseek-v2-lite`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat (153,706 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V2-Lite-Chat (153,741 downloads)
 - Other repos: deepseek-ai/DeepSeek-V2-Lite
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -291,66 +324,21 @@ You agree not to use the Model or Derivatives of the Model:
 -	For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories.
 ```
 
-## Family `h94/ip-adapter-faceid`
+## Family `comfy-org/flux-1-kontext-dev`
 
-- Representative repo: https://huggingface.co/h94/IP-Adapter-FaceID (257,595 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/llama-3.1-nemotron-nano-vl`
-
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1 (253,446 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Kontext-Dev (256,021 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/blob/main/LICENSE.md
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**Governing Terms:**  
-
-Your use of the model is governed by the [NVIDIA Open License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). Additional Information: Llama 3.1 Community Model License; Built with Llama.
-
-**Additional Information:**
-
-[Llama 3.1 Community Model License](https://www.llama.com/llama3_1/license/); Built with Llama.
-```
-
-## Family `nvidia/nemotron-mini`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct (252,116 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct/blob/main/LICENSE
-
-```text
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-[NVIDIA Community Model License](https://huggingface.co/nvidia/Nemotron-Mini-4B-Instruct/blob/main/nvidia-community-model-license-aug2024.pdf)
-```
 
 ## Family `liquidai/lfm2.5-vl`
 
-- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-VL-3B (189,329 downloads)
-- Other repos: LiquidAI/LFM2.5-VL-450M, LiquidAI/LFM2.5-VL-1.6B, LiquidAI/LFM2.5-VL-1.6B-Extract, LiquidAI/LFM2.5-VL-450M-Extract
+- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-VL-3B (191,359 downloads)
+- Other repos: LiquidAI/LFM2.5-VL-450M, LiquidAI/LFM2.5-VL-1.6B, LiquidAI/LFM2.5-VL-450M-Extract, LiquidAI/LFM2.5-VL-1.6B-Extract
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
@@ -434,100 +422,37 @@ END OF TERMS AND CONDITIONS
 
 ```
 
-## Family `comfy-org/flux-1-kontext-dev`
+## Family `nvidia/llama-3.1-nemotron-nano-vl`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Flux-1-Kontext-Dev (248,290 downloads)
+- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1 (251,088 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-Kontext-dev/blob/main/LICENSE.md
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `liquidai/lfm2.5`
-
-- Representative repo: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct (56,249 downloads)
-- Other repos: LiquidAI/LFM2.5-350M, LiquidAI/LFM2.5-230M-Base, LiquidAI/LFM2.5-8B-A1B, LiquidAI/LFM2.5-24B-A2B, LiquidAI/LFM2.5-2.6B, LiquidAI/LFM2.5-1.2B-Base, LiquidAI/LFM2.5-230M, LiquidAI/LFM2.5-1.2B-Thinking, LiquidAI/LFM2.5-350M-Base, LiquidAI/LFM2.5-2.6B-Base, LiquidAI/LFM2.5-1.2B-JP-202606
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/LiquidAI/LFM2.5-1.2B-Instruct/blob/main/LICENSE
+### Model card: License section (verbatim)
 
 ```text
-LFM Open License v1.0 
+**Governing Terms:**  
 
-TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+Your use of the model is governed by the [NVIDIA Open License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). Additional Information: Llama 3.1 Community Model License; Built with Llama.
 
-1. Definitions.
+**Additional Information:**
 
-"License" shall mean the terms and conditions for use, reproduction, and distribution as defined by this document.
-
-"Licensor" shall mean Liquid AI, Inc.
-
-"Legal Entity" shall mean the union of the acting entity and all other entities that control, are controlled by, or are under common control with that entity. For the purposes of this definition, "control" means (i) the power, direct or indirect, to cause the direction or management of such entity, whether by contract or otherwise, or (ii) ownership of fifty percent (50%) or more of the outstanding shares, or (iii) beneficial ownership of such entity.
-
-"You" (or "Your") shall mean an individual or Legal Entity exercising permissions granted by this License.
-
-"Source" form shall mean the preferred form for making modifications, including but not limited to software source code, documentation source, and configuration files.
-
-"Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
-
-"Work" shall mean the work of authorship, whether in Source or Object form, made available under the License, as indicated by a copyright notice that is included in or attached to the work.
-
-"Derivative Works" shall mean any work, whether in Source or Object form, that is based on (or derived from) the Work and for which the editorial revisions, annotations, elaborations, or other modifications represent, as a whole, an original work of authorship. For the purposes of this License, Derivative Works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work and Derivative Works thereof.
-
-"Contribution" shall mean any work of authorship, including the original version of the Work and any modifications or additions to that Work or Derivative Works thereof, that is intentionally submitted to Licensor for inclusion in the Work by the copyright owner or by an individual or Legal Entity authorized to submit on behalf of the copyright owner. For the purposes of this definition, "submitted" means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Work, but excluding communication that is conspicuously marked or otherwise designated in writing by the copyright owner as "Not a Contribution."
-
-"Contributor" shall mean Licensor and any individual or Legal Entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Work.
-
-"Commercial Use" shall mean any use of the Work for direct or indirect commercial advantage or monetary compensation.
-
-"Qualified Non-Profit Organization" shall mean a Legal Entity that is organized and operated exclusively for religious, charitable, scientific, testing for public safety, literary, or educational purposes, and which is exempt from federal income tax under Section 501(c)(3) of the United States Internal Revenue Code of 1986, as amended, or any equivalent non-profit or charitable organization in a foreign jurisdiction.
-
-"Non-Commercial or Research Purposes" shall mean purposes that do not involve any use of the Work or a Derivative Work for Commercial Use.
-
-"Threshold" shall mean annual revenue of 10 million United States dollars ($10,000,000) or more.
-
-2. Grant of Copyright License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare Derivative Works of, publicly display, publicly perform, sublicense, and distribute the Work and such Derivative Works in Source or Object form.
-
-3. Grant of Patent License. Subject to the terms and conditions of this License, including the Commercial Use limitation set forth in Section 5, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this section) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Work, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Work to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Work or a Contribution incorporated within the Work constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for that Work shall terminate as of the date such litigation is filed.
-
-4. Redistribution. You may reproduce and distribute copies of the Work or Derivative Works thereof in any medium, with or without modifications, and in Source or Object form, provided that You meet the following conditions:
-
-(a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
-
-(b) You must cause any modified files to carry prominent notices stating that You changed the files; and
-
-(c) You must retain, in the Source form of any Derivative Works that You distribute, all copyright, patent, trademark, and attribution notices from the Source form of the Work, excluding those notices that do not pertain to any part of the Derivative Works; and
-
-(d) If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works that You distribute must include a readable copy of the attribution notices contained within such NOTICE file, excluding those notices that do not pertain to any part of the Derivative Works, in at least one of the following places: within a NOTICE text file distributed as part of the Derivative Works; within the Source form or documentation, if provided along with the Derivative Works; or, within a display generated by the Derivative Works, if and wherever such third-party notices normally appear. The contents of the NOTICE file are for informational purposes only and do not modify the License. You may add Your own attribution notices within Derivative Works that You distribute, alongside or as an addendum to the NOTICE text from the Work, provided that such additional attribution notices cannot be construed as modifying the License.
-
-You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Derivative Works as a whole, provided Your use, reproduction, and distribution of the Work otherwise complies with the conditions stated in this License.
-
-5. Commercial Use Limitation.
-
-(a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal Entity not exceeding the Threshold.
-
-(b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity that exceeds the Threshold is not licensed under this Agreement.
-
-(c) The Threshold shall not apply to a Qualified Non-Profit Organization's use of the Work or a Derivative Work for Non-Commercial or Research Purposes.
-
-6. Submission of Contributions. Unless You explicitly state otherwise, any Contribution intentionally submitted for inclusion in the Work by You to the Licensor shall be under the terms and conditions of this License, without any additional terms or conditions. Notwithstanding the above, nothing herein shall supersede or modify the terms of any separate license agreement you may have executed with Licensor regarding such Contributions.
-
-7. Trademarks. This License does not grant permission to use the trade names, trademarks, service marks, or product names of the Licensor, except for the reasonable and customary use in describing the origin of the Work and reproducing the content of the NOTICE file.
-
-8. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Work (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Work and assume any risks associated with Your exercise of permissions under this License.
-
-9. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Work (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
-
-10. Accepting Warranty or Additional Liability. While redistributing the Work or Derivative Works thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
-
-11. Termination. This License will terminate automatically and immediately if You fail to comply with any of its terms and conditions. Upon termination, You must cease all use of the Work and any Derivative Works and delete all copies in Your possession.
-
-END OF TERMS AND CONDITIONS
+[Llama 3.1 Community Model License](https://www.llama.com/llama3_1/license/); Built with Llama.
 ```
+
+## Family `onomaairesearch/illustrious-xl-early-release`
+
+- Representative repo: https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0 (229,431 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

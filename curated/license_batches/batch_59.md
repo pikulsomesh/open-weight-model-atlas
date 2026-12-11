@@ -1,32 +1,53 @@
-# License batch 59 (2026-12-09)
+# License batch 59 (2026-12-10)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `lykon/dreamshaper-8-inpainting`
+## Family `onnx-models/all-minilm-l6-v2-onnx`
 
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,898 downloads)
+- Representative repo: https://huggingface.co/onnx-models/all-MiniLM-L6-v2-onnx (9,809 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `timm/mobilevitv2-050.cvnets-in1k`
+## Family `nvidia/llama-3.1-nemotron-safety-guard`
 
-- Representative repo: https://huggingface.co/timm/mobilevitv2_050.cvnets_in1k (9,864 downloads)
+- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (9,737 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+### Model card: License section (verbatim)
+
+```text
+GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
+
+**Model Developer:** NVIDIA
+
+**Model Dates:**
+
+Trained between Feb 2025 and July 2025
+
+### Deployment Geography: 
+Global
+
+### Use Case: 
+This model is intended for developers and researchers building LLMs 
+
+### Release Date: 
+10/28/2025
+```
+
 ## Family `typhoon-ai/llama-3-typhoon-v1.5`
 
-- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,736 downloads)
+- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,735 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -156,43 +177,9 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `minthy/rouwei-0.8`
-
-- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (9,709 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
-```
-
-## Family `nvidia/mit-b1`
-
-- Representative repo: https://huggingface.co/nvidia/mit-b1 (9,696 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `nvidia/cosmos3-h-dreams`
 
-- Representative repo: https://huggingface.co/nvidia/Cosmos3-H-Dreams (9,680 downloads)
+- Representative repo: https://huggingface.co/nvidia/Cosmos3-H-Dreams (9,674 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -438,7 +425,7 @@ Additional Information: Use of the [Cosmos3-H-Embodied-Nano](https://huggingface
 
 ## Family `shenzhi-wang/llama3`
 
-- Representative repo: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat (9,625 downloads)
+- Representative repo: https://huggingface.co/shenzhi-wang/Llama3-8B-Chinese-Chat (9,623 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -568,41 +555,9 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `nvidia/llama-3.1-nemotron-safety-guard`
+## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
 
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (9,584 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
-
-**Model Developer:** NVIDIA
-
-**Model Dates:**
-
-Trained between Feb 2025 and July 2025
-
-### Deployment Geography: 
-Global
-
-### Use Case: 
-This model is intended for developers and researchers building LLMs 
-
-### Release Date: 
-10/28/2025
-```
-
-## Family `onnx-models/all-minilm-l6-v2-onnx`
-
-- Representative repo: https://huggingface.co/onnx-models/all-MiniLM-L6-v2-onnx (9,572 downloads)
+- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (9,577 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -613,7 +568,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tokyotech-llm/llama-3-swallow`
 
-- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1 (9,542 downloads)
+- Representative repo: https://huggingface.co/tokyotech-llm/Llama-3-Swallow-8B-Instruct-v0.1 (9,553 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
@@ -813,5 +768,179 @@ LlamaUseReport@meta.com
 
 ```text
 [META LLAMA 3 COMMUNITY LICENSE](https://llama.meta.com/llama3/license/)
+```
+
+## Family `stabilityai/stable-virtual-camera`
+
+- Representative repo: https://huggingface.co/stabilityai/stable-virtual-camera (9,551 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/stabilityai/stable-virtual-camera/blob/main/LICENSE
+- Gated: yes
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/stabilityai/stable-virtual-camera/blob/main/LICENSE
+
+```text
+Stability AI Non-Commercial License Agreement
+Last Updated: February 20, 2025
+
+I. INTRODUCTION
+
+This Stability AI Non-Commercial License Agreement (the “Agreement”) applies to any individual person or entity
+(“You”, “Your” or “Licensee”) that uses or distributes any portion or element of the Stability AI Materials or
+Derivative Works thereof for any Research & Non-Commercial use. Capitalized terms not otherwise defined herein
+are defined in Section IV below.
+
+This Agreement is intended to allow research and non-commercial uses of the Model free of charge.
+
+By clicking “I Accept” or by using or distributing or using any portion or element of the Stability Materials
+or Derivative Works, You agree that You have read, understood and are bound by the terms of this Agreement.
+
+If You are acting on behalf of a company, organization, or other entity, then “You” includes you and that entity,
+and You agree that You:
+(i) are an authorized representative of such entity with the authority to bind such entity to this Agreement, and
+(ii) You agree to the terms of this Agreement on that entity’s behalf.
+
+---
+
+II. RESEARCH & NON-COMMERCIAL USE LICENSE
+
+Subject to the terms of this Agreement, Stability AI grants You a non-exclusive, worldwide, non-transferable,
+non-sublicensable, revocable, and royalty-free limited license under Stability AI’s intellectual property or other
+rights owned by Stability AI embodied in the Stability AI Materials to use, reproduce, distribute, and create
+Derivative Works of, and make modifications to, the Stability AI Materials for any Research or Non-Commercial Purpose.
+
+- **“Research Purpose”** means academic or scientific advancement, and in each case, is not primarily intended
+  for commercial advantage or monetary compensation to You or others.
+- **“Non-Commercial Purpose”** means any purpose other than a Research Purpose that is not primarily intended
+  for commercial advantage or monetary compensation to You or others, such as personal use (i.e., hobbyist)
+  or evaluation and testing.
+
+---
+
+III. GENERAL TERMS
+
+Your Research or Non-Commercial license under this Agreement is subject to the following terms.
+
+### a. Distribution & Attribution
+If You distribute or make available the Stability AI Materials or a Derivative Work to a third party, or a product
+or service that uses any portion of them, You shall:
+1. Provide a copy of this Agreement to that third party.
+2. Retain the following attribution notice within a **"Notice"** text file distributed as a part of such copies:
+
+   **"This Stability AI Model is licensed under the Stability AI Non-Commercial License,
+   Copyright © Stability AI Ltd. All Rights Reserved."**
+
+3. Prominently display **“Powered by Stability AI”** on a related website, user interface, blog post,
+   about page, or product documentation.
+4. If You create a Derivative Work, You may add your own attribution notice(s) to the **"Notice"** text file
+   included with that Derivative Work, provided that You clearly indicate which attributions apply to the
+   Stability AI Materials and state in the **"Notice"** text file that You changed the Stability AI Materials
+   and how it was modified.
+
+### b. Use Restrictions
+Your use of the Stability AI Materials and Derivative Works, including any output or results of the Stability
+AI Materials or Derivative Works, must comply with applicable laws and regulations (including Trade Control
+Laws and equivalent regulations) and adhere to the Documentation and Stability AI’s AUP, which is hereby
+incorporated by reference.
+
+Furthermore, You will not use the Stability AI Materials or Derivative Works, or any output or results of the
+Stability AI Materials or Derivative Works, to create or improve any foundational generative AI model
+(excluding the Model or Derivative Works).
+
+### c. Intellectual Property
+
+#### (i) Trademark License
+No trademark licenses are granted under this Agreement, and in connection with the Stability AI Materials
+or Derivative Works, You may not use any name or mark owned by or associated with Stability AI or any of
+its Affiliates, except as required under Section IV(a) herein.
+
+#### (ii) Ownership of Derivative Works
+As between You and Stability AI, You are the owner of Derivative Works You create, subject to Stability AI’s
+ownership of the Stability AI Materials and any Derivative Works made by or for Stability AI.
+
+#### (iii) Ownership of Outputs
+As between You and Stability AI, You own any outputs generated from the Model or Derivative Works to the extent
+permitted by applicable law.
+
+#### (iv) Disputes
+If You or Your Affiliate(s) institute litigation or other proceedings against Stability AI (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Stability AI Materials, Derivative Works, or
+associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual
+property or other rights owned or licensable by You, then any licenses granted to You under this Agreement
+shall terminate as of the date such litigation or claim is filed or instituted.
+
+You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out
+of or related to Your use or distribution of the Stability AI Materials or Derivative Works in violation of
+this Agreement.
+
+#### (v) Feedback
+From time to time, You may provide Stability AI with verbal and/or written suggestions, comments, or other
+feedback related to Stability AI’s existing or prospective technology, products, or services (collectively,
+“Feedback”).
+
+You are not obligated to provide Stability AI with Feedback, but to the extent that You do, You hereby grant
+Stability AI a **perpetual, irrevocable, royalty-free, fully-paid, sub-licensable, transferable, non-exclusive,
+worldwide right and license** to exploit the Feedback in any manner without restriction.
+
+Your Feedback is provided **“AS IS”** and You make no warranties whatsoever about any Feedback.
+
+---
+
+IV. DEFINITIONS
+
+- **“Affiliate(s)”** means any entity that directly or indirectly controls, is controlled by, or is under common
+  control with the subject entity. For purposes of this definition, “control” means direct or indirect ownership
+  or control of more than 50% of the voting interests of the subject entity.
+- **“AUP”** means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may
+  be updated from time to time.
+- **"Derivative Work(s)"** means:
+  (a) Any derivative work of the Stability AI Materials as recognized by U.S. copyright laws.
+  (b) Any modifications to a Model, and any other model created which is based on or derived from the Model or
+      the Model’s output, including **fine-tune** and **low-rank adaptation** models derived from a Model or
+      a Model’s output, but does not include the output of any Model.
+- **“Model”** means Stability AI’s Stable Virtual Camera model.
+- **"Stability AI" or "we"** means Stability AI Ltd. and its Affiliates.
+- **"Software"** means Stability AI’s proprietary software made available under this Agreement now or in the future.
+- **“Stability AI Materials”** means, collectively, Stability’s proprietary Model, Software, and Documentation
+  (and any portion or combination thereof) made available under this Agreement.
+- **“Trade Control Laws”** means any applicable U.S. and non-U.S. export control and trade sanctions laws and regulations.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+- **Non-Commercial License:** Free for research and non-commercial use by organizations and individuals. Please refer to Stability AI's Non-Commercial License, available [here](https://huggingface.co/stabilityai/stable-virtual-camera/blob/main/LICENSE), for more information.
+```
+
+## Family `google/translategemma`
+
+- Representative repo: https://huggingface.co/google/translategemma-4b-it (9,539 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/mit-b1`
+
+- Representative repo: https://huggingface.co/nvidia/mit-b1 (9,489 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 

@@ -1,39 +1,10 @@
-# License batch 32 (2026-12-09)
+# License batch 32 (2026-12-10)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/nemotron-h`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-H-8B-Base-8K (63,112 downloads)
-- Other repos: nvidia/Nemotron-H-4B-Instruct-128K
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Use of this model is governed by the [NVIDIA Internal Scientific Research and Development Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-internal-scientific-research-and-development-model-license/).
-
-**Model Developer:** NVIDIA
-
-**Model Dates:**
-
-October 2024 - March 2025
-
-**Data Freshness:**
-
-September 2024
-
-The pretraining data has a cutoff date of September 2024.
-```
-
 ## Family `nvidia/mit-b2`
 
-- Representative repo: https://huggingface.co/nvidia/mit-b2 (64,065 downloads)
+- Representative repo: https://huggingface.co/nvidia/mit-b2 (64,349 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -48,9 +19,27 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
 
+## Family `fremycompany/biolord-2023-m`
+
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (63,857 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nlm.nih.gov/databases/umls.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+My own contributions for this model are covered by the MIT license.
+However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
+```
+
 ## Family `gazingstars123/anima`
 
-- Representative repo: https://huggingface.co/Gazingstars123/Anima-2.9B (63,025 downloads)
+- Representative repo: https://huggingface.co/Gazingstars123/Anima-2.9B (63,022 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -123,31 +112,9 @@ IN NO EVENT SHALL CIRCLESTONE LABS LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 Model weights are released under the [CircleStone Labs Non-Commercial License](https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md), falling under **derivative model** category.
 ```
 
-## Family `pritamdeka/s-pubmedbert-ms-marco`
-
-- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (62,576 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-2.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `internlm/internlm2`
-
-- Representative repo: https://huggingface.co/internlm/internlm2-chat-7b (56,892 downloads)
-- Other repos: internlm/internlm2-chat-1_8b
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `stabilityai/stable-video-diffusion-img2vid`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid (61,958 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-video-diffusion-img2vid (61,975 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -220,7 +187,7 @@ g.  Governing Law.  This Agreement will be governed by and constructed in accord
 
 ## Family `instantx/flux.1-dev-ip-adapter`
 
-- Representative repo: https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter (61,648 downloads)
+- Representative repo: https://huggingface.co/InstantX/FLUX.1-dev-IP-Adapter (61,104 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -235,20 +202,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 The model is released under [flux-1-dev-non-commercial-license](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md). All copyright reserved.
 ```
 
-## Family `baichuan-inc/baichuan2`
+## Family `internlm/internlm2`
 
-- Representative repo: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat (59,066 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- Representative repo: https://huggingface.co/internlm/internlm2-chat-7b (55,314 downloads)
+- Other repos: internlm/internlm2-chat-1_8b
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/baichuan-inc/Baichuan2-7B-Chat/blob/main/Community%20License%20for%20Baichuan2%20Model.pdf
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/medgemma-1.5`
+
+- Representative repo: https://huggingface.co/google/medgemma-1.5-4b-it (60,025 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `pritamdeka/s-pubmedbert-ms-marco`
+
+- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (59,057 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-2.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cagliostrolab/animagine-xl-3.0`
 
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (58,262 downloads)
+- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-3.0 (59,025 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -272,39 +261,20 @@ To ensure full compatibility with the upstream SDXL ecosystem and standard usage
 Please refer to the [full license agreement](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for complete details.
 ```
 
-## Family `zai-org/glm-4`
+## Family `bigcode/tiny-starcoder-py`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-4-9B-0414 (27,514 downloads)
-- Other repos: zai-org/glm-4-9b, zai-org/glm-4-9b-chat-hf
-- HF license tags in family: mit, other
-- Current atlas tier (pre-audit): A, E
+- Representative repo: https://huggingface.co/bigcode/tiny_starcoder_py (58,675 downloads)
+- Other repos: none
+- HF license tags in family: bigcode-openrail-m
+- Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/zai-org/GLM-4-9B-0414/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-MIT License
-
-Copyright (c) 2025 Zhipu AI
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+The model is licensed under the BigCode OpenRAIL-M v1 license agreement. You can find the full agreement [here](https://huggingface.co/spaces/bigcode/bigcode-model-license-agreement).
 ```
 
