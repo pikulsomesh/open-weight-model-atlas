@@ -677,7 +677,8 @@ def frontier_table(atlas, subs, rows, nums):
         nums.set("frontier.edge.maxparams", max(bes) / 1e9, "{:.1f}")
     lg = [o for o in out if o[8] == "large"]
     if lg:
-        r = [o[6] for o in lg]
+        r = [o[6] for o in lg if o[1]["id"] != "lmarena_text"]   # arena = twice a win rate: not a ratio, never aggregated
+        nums.set("frontier.large.ratio.n", len(r))
         nums.set("frontier.large.ratio.median", statistics.median(r))
         nums.set("frontier.large.ratio.min", min(r))
         nums.set("frontier.large.ratio.max", max(r))
@@ -769,6 +770,8 @@ def frontier_table(atlas, subs, rows, nums):
         nbs = "--" if cls == "by-design" else nb   # our harness runs only models that fit; no >9B model scored
         if n < 20 and cls != "by-design":
             mname += "$^\\dagger$"
+        if m["id"] in STALE_REF:
+            mname += "$^\\S$"   # reference older than 12 months (the retirement rule)
         (body_design if cls == "by-design" else body).append(f"{esc(l)} & {mname} & {n} & {nbs} & {size(top[1])} & "
                     f"{size(be[1]) if be else '--'} & {'--' if rlo is None else f'{rlo:.0f}'} & "
                     f"{'--' if ratio is None else f'{ratio:.0f}'} & "
@@ -1146,6 +1149,8 @@ def current_frontier(rb, nums):
         be, bl = max(edge, key=key), (max(edge_lo, key=key) if edge_lo else None)
         age = _months(top[9], snap) if top[9] else None
         ages.append(age)
+        if age is not None and age > 12:
+            STALE_REF.add(m["id"])   # reference older than the 12-month rule: flagged in Figure 1B and Table 2
         n_sr += sum(1 for x in pts if x[7])
         n_all += len(pts)
         # (2) current reference: the stronger of the snapshot's and the newest self-reported large model
@@ -1799,7 +1804,8 @@ def gpqa_measured_ratios(root, ref_pct):
     return out
 
 
-GPQA_MEAS = {}   # mode -> (% of reference, lo, hi); filled in main before Figure 1
+GPQA_MEAS = {}
+STALE_REF = set()   # metric ids whose reference is older than 12 months at the snapshot (filled by current_frontier)   # mode -> (% of reference, lo, hi); filled in main before Figure 1
 
 
 def draw_edge_metric(ax, st, rows):
@@ -1848,6 +1854,8 @@ def draw_edge_metric(ax, st, rows):
             lab += f" (win {lo_w / 2:.0f}\u2013{up_w / 2:.0f}%)" if lo_w is not None else f" (win {up_w / 2:.0f}%)"
         if nbig < 5:
             lab += f" ({nbig})"
+        if m["id"] in STALE_REF:
+            lab += " (old ref.)"
         if sub["id"] in UNDER_REVIEW:
             lab += "*"
         labs.append(lab)
