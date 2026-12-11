@@ -1,6 +1,28 @@
-# License batch 47 (2026-12-08)
+# License batch 47 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `black-forest-labs/flux.2-dev-nvfp4`
+
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (19,580 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lightblue/suzume-llama-3`
+
+- Representative repo: https://huggingface.co/lightblue/suzume-llama-3-8B-multilingual (10,071 downloads)
+- Other repos: lightblue/suzume-llama-3-8B-multilingual-orpo-borda-half
+- HF license tags in family: cc-by-nc-4.0, other
+- Current atlas tier (pre-audit): D, E
+- Card license_link: https://huggingface.co/meta-llama/Meta-Llama-3-8B-Instruct/raw/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `dphn/dolphin-2.9.1-llama-3`
 
@@ -294,28 +316,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 - Representative repo: https://huggingface.co/mlabonne/ChimeraLlama-3-8B-v3 (9,304 downloads)
 - Other repos: mlabonne/ChimeraLlama-3-8B-v2
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `migtissera/tess-2.0-llama-3`
-
-- Representative repo: https://huggingface.co/migtissera/Tess-2.0-Llama-3-8B (18,540 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/mask2former-swin-large-coco-instance`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-instance (18,483 downloads)
-- Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
