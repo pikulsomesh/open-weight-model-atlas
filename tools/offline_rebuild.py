@@ -47,6 +47,11 @@ def main():
     for step in ("match_models", "classify", "estimate_speed", "normalize", "build"):
         print(f"== pipeline.{step} (offline)", flush=True)
         subprocess.run([*wrap, sys.executable, "-m", f"pipeline.{step}"], check=True, env=env)
+    um = Path("docs/reports/unmatched_scored.tsv")   # the build's unmatched leaderboard rows (hand resolution reads it)
+    if um.exists():
+        print("UNMATCHED_SCORED_BEGIN")
+        print(um.read_text(), end="")
+        print("UNMATCHED_SCORED_END", flush=True)
     new = strip_time(json.loads(Path("site/data/atlas.json").read_text()))
     old = strip_time(json.loads(Path(a.committed).read_text()))
     same = new == old
