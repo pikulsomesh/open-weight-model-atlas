@@ -405,6 +405,8 @@ def edge_data(atlas, subs, nums):
         nums.set("rebuild.rawfiles", ob["raw_files"])
         nums.set("rebuild.records", ob["records_rebuilt"], "{:,}")
         nums.set("rebuild.identical", "identical" if ob["identical"] else "not identical")
+    import hashlib   # the analysed file, named by its hash (build ids would point at the public repository)
+    nums.set("atlas.sha", hashlib.sha256((ROOT / "site/data/atlas.json").read_bytes()).hexdigest()[:16])
     fc = ROOT / "docs/reports/offline_rebuild_run48736974820.json"   # same check on the build analysed here
     if fc.exists():
         oc = json.loads(fc.read_text())
@@ -1138,6 +1140,7 @@ def current_frontier(rb, nums):
         for r in _csv.DictReader(open(f)):
             cur[r["metric"]].append(r)
     rows, r_cur, r_cur_lo, r_nosr, r_nosr_lo, ages, n_sr, n_all = [], [], [], [], [], [], 0, 0
+    stale = []   # robust metrics whose reference is older than the 12-month rule
     for o in rb:
         s, m, pts, hib = o[0], o[1], o[10], o[11]
         kind = m.get("kind")
@@ -1173,6 +1176,8 @@ def current_frontier(rb, nums):
         if enl:
             r_nosr_lo.append(per_metric_score(pct(max(enl, key=key)), pct(tn), kind, hib))
         k = m["id"].replace("_", "")
+        if age is not None and age > 12:
+            stale.append((age, m.get("name", m["id"]).split(" (")[0].replace(" accuracy", "").replace("_", " ")))
         nums.set(f"cur.{k}.age", age)
         nums.set(f"cur.{k}.ratio", rc)
         rows.append(f"{m.get('name', m['id']).split(' (')[0].replace('_', ' ')} & \\texttt{{{top[3].replace('_', chr(92) + '_')}}} & {top[9][:7]} & "
@@ -1184,6 +1189,12 @@ def current_frontier(rb, nums):
         nums.set("cur.age.max", max(ok))
         nums.set("cur.age.n12", sum(1 for a in ok if a > 12))
     nums.set("cur.n", len(rb))
+    if stale:
+        nums.set("cur.stale.n", len(stale))
+        nums.set("cur.stale.age.min", min(a for a, _ in stale))
+        nums.set("cur.stale.age.max", max(a for a, _ in stale))
+        nm = [n for _, n in sorted(stale, key=lambda t: t[1].lower())]
+        nums.set("cur.stale.names", ", ".join(nm[:-1]) + " and " + nm[-1] if len(nm) > 1 else nm[0])
     nums.set("cur.refreshed", sum(1 for r in rows if not r.endswith("-- & -- & -- \\\\")))
     nums.set("cur.ratio.median", statistics.median(r_cur))
     if r_cur_lo:
