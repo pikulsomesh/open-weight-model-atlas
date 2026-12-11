@@ -157,8 +157,10 @@ def main() -> int:
     model = retry(lambda: hf_hub_download(a.repo, a.file, token=tok))
     mmproj = retry(lambda: hf_hub_download(a.repo, a.mmproj, token=tok))
     port = 8091
-    cmd = [a.server, "-m", model, "--mmproj", mmproj, "--host", "127.0.0.1", "--port", str(port),
-           "-c", str(a.parallel * 4096), "-np", str(a.parallel), "-t", str(os.cpu_count() or 4), "--jinja",
+    # one core left free and the server niced: 7B shards that kept all 4 cores busy lost their runner
+    # mid-run ("lost communication with the server"), likely a starved runner agent
+    cmd = ["nice", "-n", "10", a.server, "-m", model, "--mmproj", mmproj, "--host", "127.0.0.1", "--port", str(port),
+           "-c", str(a.parallel * 4096), "-np", str(a.parallel), "-t", str(max(1, (os.cpu_count() or 4) - 1)), "--jinja",
            "-ngl", "0", "--no-mmproj-offload"]
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     log = open(Path(a.out).with_suffix(".server.log"), "w")
