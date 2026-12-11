@@ -49,6 +49,25 @@ def main():
     if not same and nr == orr:
         diff_ids = sum(1 for x, y in zip(new["records"], old["records"]) if x != y)
     print(f"OFFLINE_REBUILD records_new={nr} records_committed={orr} identical={same} differing_records={diff_ids}")
+    if not same:   # which fields differ, so a mismatch can be explained (or masked if it is only a timestamp)
+        from collections import Counter
+        fields, shown = Counter(), 0
+        oldby = {r.get("id"): r for r in old.get("records", [])}
+        for x in new.get("records", []):
+            y = oldby.get(x.get("id"))
+            if y is None:
+                fields["<missing in committed>"] += 1
+                continue
+            for k in set(x) | set(y):
+                if x.get(k) != y.get(k):
+                    fields[k] += 1
+                    if shown < 8:
+                        shown += 1
+                        print(f"DIFF {x.get('id')} {k}: committed={json.dumps(y.get(k))[:300]} rebuilt={json.dumps(x.get(k))[:300]}")
+        print("DIFF_FIELDS", json.dumps(fields.most_common(20)))
+        for k in set(new) | set(old):
+            if k != "records" and new.get(k) != old.get(k):
+                print("DIFF_TOPLEVEL", k)
     return 0 if same else 1
 
 
