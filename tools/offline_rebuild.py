@@ -42,8 +42,8 @@ def main():
     # rebuild runs with the clock set to the committed build's date (libfaketime), when faketime is installed.
     import shutil
     built = (json.loads(Path(a.committed).read_text()).get("generated_at") or "")[:10]
-    wrap = ["faketime", f"@{built} 12:00:00"] if built and shutil.which("faketime") else []
-    print(f"OFFLINE_REBUILD clock={'faketime @' + built if wrap else 'real'}", flush=True)
+    wrap = ["faketime", f"{built} 12:00:00"] if built and shutil.which("faketime") else []
+    print(f"OFFLINE_REBUILD clock={'faketime ' + built if wrap else 'real'}", flush=True)
     for step in ("match_models", "classify", "estimate_speed", "normalize", "build"):
         print(f"== pipeline.{step} (offline)", flush=True)
         subprocess.run([*wrap, sys.executable, "-m", f"pipeline.{step}"], check=True, env=env)
