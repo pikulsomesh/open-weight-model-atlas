@@ -1,6 +1,68 @@
-# License batch 61 (2026-12-08)
+# License batch 61 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `xlabs-ai/flux-ip-adapter`
+
+- Representative repo: https://huggingface.co/XLabs-AI/flux-ip-adapter (9,343 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Our weights fall under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License<br/>
+```
+
+## Family `jondurbin/bagel`
+
+- Representative repo: https://huggingface.co/jondurbin/bagel-8b-v1.0 (9,291 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/meta-llama/Meta-Llama-3-8B/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `minthy/rouwei-0.8`
+
+- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (9,236 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
+```
+
+## Family `nvidia/mit-b3`
+
+- Representative repo: https://huggingface.co/nvidia/mit-b3 (9,218 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
 ## Family `orenguteng/llama-3.1`
 
@@ -148,109 +210,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mlabonne/meta-llama-3.1`
-
-- Representative repo: https://huggingface.co/mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated (8,848 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `keremberke/yolov5m-license-plate`
-
-- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,841 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `idea-research/rex-omni`
-
-- Representative repo: https://huggingface.co/IDEA-Research/Rex-Omni (8,707 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/IDEA-Research/Rex-Omni/blob/main/LICENSE
-
-```text
-IDEA License 1.0
-
-This License Agreement (as may be amended in accordance with this License Agreement, “License”), between you, or your employer or other entity (if you are entering into this agreement on behalf of your employer or other entity) (“Licensee” or “you”) and the International Digital Economy Academy (“IDEA” or “we”) applies to your use of any computer program, algorithm, source code, object code, or software that is made available by IDEA under this License (“Software”) and any specifications, manuals, documentation, and other written information provided by IDEA related to the Software (“Documentation”). 
-
-By downloading the Software or by using the Software, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to use the Software or Documentation (collectively, the “Software Products”), and you must immediately cease using the Software Products. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to IDEA that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the Software Products on behalf of your employer or other entity.
-
-1. LICENSE GRANT
-
-a. You are granted a non-exclusive, worldwide, transferable, sublicensable, irrevocable, royalty free and limited license under IDEA’s copyright interests to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Software solely for your non-commercial research purposes. 
-
-b. The grant of rights expressly set forth in this Section 1 (License Grant) are the complete grant of rights to you in the Software Products, and no other licenses are granted, whether by waiver, estoppel, implication, equity or otherwise. IDEA and its licensors reserve all rights not expressly granted by this License.
-
-c. If you intend to use the Software Products for any commercial purposes, you must request a license from IDEA, which IDEA may grant to you in its sole discretion.
-
-2. REDISTRIBUTION AND USE 
-
-a. If you distribute or make the Software Products, or any derivative works thereof, available to a third party, you shall provide a copy of this Agreement to such third party. 
-
-b. You must retain in all copies of the Software Products that you distribute the following attribution notice: "T  is licensed under the IDEA License 1.0, Copyright (c) IDEA. All Rights Reserved."
-
-d. Your use of the Software Products must comply with applicable laws and regulations (including trade compliance laws and regulations).
-
-e. You will not, and will not permit, assist or cause any third party to use, modify, copy, reproduce, create derivative works of, or distribute the Software Products (or any derivative works thereof, works incorporating the Software Products, or any data produced by the Software), in whole or in part, for in any manner that infringes, misappropriates, or otherwise violates any third-party rights.
-
-3. DISCLAIMER OF WARRANTY
-
-UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS AND ANY OUTPUT AND RESULTS.
-
-4. LIMITATION OF LIABILITY
-
-IN NO EVENT WILL IDEA OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF IDEA OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-
-5. INDEMNIFICATION
-
-You will indemnify, defend and hold harmless IDEA and our subsidiaries and affiliates, and each of our respective shareholders, directors, officers, employees, agents, successors, and assigns (collectively, the “IDEA Parties”) from and against any losses, liabilities, damages, fines, penalties, and expenses (including reasonable attorneys’ fees) incurred by any IDEA Party in connection with any claim, demand, allegation, lawsuit, proceeding, or investigation (collectively, “Claims”) arising out of or related to: (a) your access to or use of the Software Products (as well as any results or data generated from such access or use); (b) your violation of this License; or (c) your violation, misappropriation or infringement of any rights of another (including intellectual property or other proprietary rights and privacy rights). You will promptly notify the IDEA Parties of any such Claims, and cooperate with IDEA Parties in defending such Claims. You will also grant the IDEA Parties sole control of the defense or settlement, at IDEA’s sole option, of any Claims. This indemnity is in addition to, and not in lieu of, any other indemnities or remedies set forth in a written agreement between you and IDEA or the other IDEA Parties.
-
-6. TERMINATION; SURVIVAL
-
-a. This License will automatically terminate upon any breach by you of the terms of this License.
-
-b. If you institute litigation or other proceedings against IDEA or any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted.
-
-c. The following sections survive termination of this License: 2 (Redistribution and use), 3 (Disclaimers of Warranty), 4 (Limitation of Liability), 5 (Indemnification), 6 (Termination; Survival), 7 (Trademarks) and 8 (Applicable Law; Dispute Resolution). 
-
-7. TRADEMARKS
-
-Licensee has not been granted any trademark license as part of this License and may not use any name or mark associated with IDEA without the prior written permission of IDEA, except to the extent necessary to make the reference required by the attribution notice of this Agreement.
-
-8. APPLICABLE LAW; DISPUTE RESOLUTION
-
-This License will be governed and construed under the laws of the People’s Republic of China without regard to conflicts of law provisions. The parties expressly agree that the United Nations Convention on Contracts for the International Sale of Goods will not apply. Any suit or proceeding arising out of or relating to this License will be brought in the courts, as applicable, in Shenzhen, Guangdong, and each party irrevocably submits to the jurisdiction and venue of such courts.
-```
-
-## Family `moondream/moondream3.1`
-
-- Representative repo: https://huggingface.co/moondream/moondream3.1-9B-A2B (8,555 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://moondream.ai/licenses/model/1.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
-```
 

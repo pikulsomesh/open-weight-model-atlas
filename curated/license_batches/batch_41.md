@@ -1,4 +1,4 @@
-# License batch 41 (2026-12-08)
+# License batch 41 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -137,12 +137,13 @@ The models have been fine-tuned using a dataset mix with outputs generated from 
 Source: https://huggingface.co/llamaindex/OCRia-nano/blob/main/LICENSE
 
 ```text
-                    OCRia-nano-1 MODEL LICENSE
+                    OCRia-nano MODEL LICENSE
 
 Licensor: LlamaIndex, Inc.
 Based on the AI Pubs Open RAIL-M License, Version 0.1, March 2, 2023 (http://licenses.ai/), as modified below.
 
 LICENSING INQUIRIES: Anyone interested in licensing the Model or the Licensed Code, including for uses that Attachment A restricts, may contact LlamaIndex at https://www.llamaindex.ai/contact. This notice does not change the terms below.
+SCOPE: This License applies to every version of the OCRia-nano models that Licensor publishes under it, including OCRia-nano-1.0 and OCRia-nano-1.5, and to the Licensed Code published with each version. A version that Licensor publishes under different terms is governed by those terms instead.
 
 PLEASE READ THESE TERMS CAREFULLY BEFORE USING THE MODEL, THE LICENSED CODE OR A DERIVATIVE WORK OF EITHER MADE AVAILABLE IN CONNECTION WITH THESE TERMS.  BY DOWNLOADING, REPRODUCING, DISTRIBUTING OR USING THE MODEL, THE LICENSED CODE OR A DERIVATIVE WORK OF EITHER IN ANY MANNER, YOU (“YOU”) AGREE TO BE BOUND BY THESE TERMS (THE “AGREEMENT”) TO THE EXCLUSION OF ALL OTHER TERMS. YOU REPRESENT AND WARRANT THAT YOU HAVE THE AUTHORITY TO ENTER INTO THIS AGREEMENT; IF YOU ARE ENTERING INTO THIS AGREEMENT ON BEHALF OF AN ORGANIZATION OR ENTITY, REFERENCES TO AND “YOU” IN THIS AGREEMENT, REFER TO THAT ORGANIZATION OR ENTITY. IF YOU DO NOT AGREE TO ALL OF THE FOLLOWING, YOU MAY NOT DOWNLOAD, REPRODUCE, DISTRIBUTE OR USE THE MODEL, THE LICENSED CODE OR A DERIVATIVE WORK OF EITHER IN ANY MANNER.
  Section  I:  PREAMBLE
@@ -215,7 +216,7 @@ The Model is run by LiteParse (https://github.com/run-llama/liteparse), licensed
 ### Model card: License section (verbatim)
 
 ```text
-The weights are released under the [OCRia-nano-1 Model License](LICENSE), based on the AI Pubs Open RAIL-M license:
+The weights are released under the [OCRia-nano Model License](LICENSE), based on the AI Pubs Open RAIL-M license:
 
 - **Free for research:** academic and non-profit research, teaching, evaluation and benchmarking by anyone (including
   publishing the results), and internal R&D that does not reach a product or production workflow.
@@ -224,7 +225,7 @@ The weights are released under the [OCRia-nano-1 Model License](LICENSE), based 
 - **Commercial license needed** above those thresholds, and for any use in a document parsing, OCR or extraction
   product or service that competes with LlamaParse or LlamaCloud, whatever your size.
 
-**Licensing:** anyone interested in licensing OCRia-nano-1 may contact LlamaIndex at
+**Licensing:** anyone interested in licensing OCRia-nano may contact LlamaIndex at
 [https://www.llamaindex.ai/contact](https://www.llamaindex.ai/contact).
 
 You own your outputs. [LiteParse](https://github.com/run-llama/liteparse), which runs the models, is open source under

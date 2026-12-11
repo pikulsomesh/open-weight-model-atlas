@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T02:46:11Z",
+ "generated_at": "2026-12-11T00:12:55Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -26632,6 +26632,37 @@
    ]
   },
   {
+   "model_id": "CohereLabs/cohere-transcribe-2.0",
+   "sub_area": "speech.asr",
+   "params_total": 2147302279.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 15019,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "CohereLabs/cohere-transcribe-2.0::bf16",
+     "repo": "CohereLabs/cohere-transcribe-2.0",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 4.295,
+     "min_mem_gb": 4.59
+    },
+    {
+     "record_id": "CohereLabs/cohere-transcribe-2.0::torch-int8-dynamic",
+     "repo": "CohereLabs/cohere-transcribe-2.0",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 4.295,
+     "min_mem_gb": 2.45
+    }
+   ]
+  },
+  {
    "model_id": "NbAiLab/nb-wav2vec2-1b-bokmaal",
    "sub_area": "speech.asr",
    "params_total": 962540962.0,
@@ -26836,6 +26867,37 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 1.274,
      "min_mem_gb": 0.62
+    }
+   ]
+  },
+  {
+   "model_id": "CohereLabs/cohere-transcribe-2.0-nano",
+   "sub_area": "speech.asr",
+   "params_total": 456018823.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 12461,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "CohereLabs/cohere-transcribe-2.0-nano::bf16",
+     "repo": "CohereLabs/cohere-transcribe-2.0-nano",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.912,
+     "min_mem_gb": 1.21
+    },
+    {
+     "record_id": "CohereLabs/cohere-transcribe-2.0-nano::torch-int8-dynamic",
+     "repo": "CohereLabs/cohere-transcribe-2.0-nano",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.912,
+     "min_mem_gb": 0.76
     }
    ]
   },
@@ -31066,6 +31128,27 @@
    ]
   },
   {
+   "model_id": "google/magenta-realtime-3",
+   "sub_area": "speech.s2s",
+   "params_total": 4905857475.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "4-10b",
+   "hf_downloads": 4556,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "google/magenta-realtime-3::original",
+     "repo": "google/magenta-realtime-3",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 9.812,
+     "min_mem_gb": 10.11
+    }
+   ]
+  },
+  {
    "model_id": "speechbrain/sepformer-wsj02mix",
    "sub_area": "speech.s2s",
    "params_total": 56571477.5,
@@ -31563,27 +31646,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 3.64,
      "min_mem_gb": 1.77
-    }
-   ]
-  },
-  {
-   "model_id": "RightNowAI/duplex-v0",
-   "sub_area": "speech.s2s",
-   "params_total": 255549616.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 1372,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "RightNowAI/duplex-v0::original",
-     "repo": "RightNowAI/duplex-v0",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.511,
-     "min_mem_gb": 0.81
     }
    ]
   },
@@ -76125,6 +76187,97 @@
    ]
   },
   {
+   "model_id": "Nanbeige/Nanbeige4.3-3B",
+   "sub_area": "text.chat",
+   "params_total": 4169800704.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 2847,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::bf16",
+     "repo": "Nanbeige/Nanbeige4.3-3B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 8.34,
+     "min_mem_gb": 9.21
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-q8_0",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.435,
+     "min_mem_gb": 5.3
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-q6_k",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.425,
+     "min_mem_gb": 4.29
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-q5_k_m",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.987,
+     "min_mem_gb": 3.86
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-q4_k_m",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.575,
+     "min_mem_gb": 3.44
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-iq4_xs",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 2.404,
+     "min_mem_gb": 3.27
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-q3_k_m",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.165,
+     "min_mem_gb": 3.03
+    },
+    {
+     "record_id": "Nanbeige/Nanbeige4.3-3B::gguf-q2_k",
+     "repo": "mradermacher/Nanbeige4.3-3B-GGUF",
+     "file": "Nanbeige4.3-3B.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.756,
+     "min_mem_gb": 2.63
+    }
+   ]
+  },
+  {
    "model_id": "LiquidAI/LFM2-350M-Extract",
    "sub_area": "text.chat",
    "params_total": 354483968.0,
@@ -84006,6 +84159,97 @@
      "quant_method": "none",
      "disk_gb": 0.109,
      "min_mem_gb": 0.68
+    }
+   ]
+  },
+  {
+   "model_id": "abhisheke203/cadence-9b",
+   "sub_area": "text.chat",
+   "params_total": 8953803264.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1620,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-q8_0",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 9.527,
+     "min_mem_gb": 10.56
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-q6_k",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 7.79,
+     "min_mem_gb": 8.83
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-q5_k_m",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 6.886,
+     "min_mem_gb": 7.92
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-q4_k_m",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.8,
+     "min_mem_gb": 6.84
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-iq4_xs",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 5.228,
+     "min_mem_gb": 6.26
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-q3_k_m",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.459,
+     "min_mem_gb": 5.5
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-iq2_m",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.529,
+     "min_mem_gb": 4.57
+    },
+    {
+     "record_id": "abhisheke203/cadence-9b::gguf-q2_k",
+     "repo": "bartowski/abhisheke203_cadence-9b-GGUF",
+     "file": "abhisheke203_cadence-9b-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.637,
+     "min_mem_gb": 4.67
     }
    ]
   },

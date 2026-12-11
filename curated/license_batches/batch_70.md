@@ -1,6 +1,79 @@
-# License batch 70 (2026-12-08)
+# License batch 70 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `genai-archive/anything-v5`
+
+- Representative repo: https://huggingface.co/genai-archive/anything-v5 (5,285 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `skywork/skyreels-v3-a2v`
+
+- Representative repo: https://huggingface.co/Skywork/SkyReels-V3-A2V-19B (5,255 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/Skywork/SkyReels-V3-A2V-19B/blob/main/LICENSE
+
+```text
+---
+language:
+  - en
+  - zh
+license: other
+tasks:
+  - video-generation
+
+---
+
+<!-- markdownlint-disable first-line-h1 -->
+<!-- markdownlint-disable html -->
+# <span id="Terms">声明与协议/Terms and Conditions</span>
+## 声明
+我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
+我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
+We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
+We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
+## 协议
+社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
+The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
+  
+[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
+[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
+
+```
+
+## Family `sinkinai/hassaku-hentai`
+
+- Representative repo: https://huggingface.co/sinkinai/hassaku-hentai (5,236 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bakanayatsu/pony-diffusion-v6-xl-for-anime`
+
+- Representative repo: https://huggingface.co/Bakanayatsu/Pony-Diffusion-V6-XL-for-Anime (5,192 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lykon/dreamshaper-xl-turbo`
 
@@ -76,105 +149,5 @@ apps, and a commercial license is required at scale. Full terms are at the link.
 Licensing: <licensing@desertant.com>.
 
 Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clear/blob/main/THIRD_PARTY_NOTICES.md).
-```
-
-## Family `nllg/detikzify-v2`
-
-- Representative repo: https://huggingface.co/nllg/detikzify-v2-8b (5,002 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `stablediffusionapi/anything-v5`
-
-- Representative repo: https://huggingface.co/stablediffusionapi/anything-v5 (4,949 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kotajiro/yayoi-mix`
-
-- Representative repo: https://huggingface.co/Kotajiro/yayoi_mix (4,946 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inferact/kimi-k3-dspark`
-
-- Representative repo: https://huggingface.co/Inferact/Kimi-K3-DSpark (4,929 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/Inferact/Kimi-K3-DSpark/blob/main/LICENSE
-
-```text
-Kimi K3 License
-
-Copyright (c) 2026 Moonshot AI
-
-Permission is hereby granted, free of charge, to any person (the "Licensee")
-obtaining a copy of this software — including the model weights, parameters,
-configuration files, inference and training code, and associated documentation
-(collectively, the "Software") — to deal in the Software without restriction.
-This includes, without limitation, the rights to use, copy, modify, merge,
-publish, distribute, sublicense, and/or sell copies of the Software; to run,
-deploy, fine-tune, or otherwise modify the Software and create derivative works
-from it; and to permit persons to whom the Software is furnished to do so, in
-each case subject to the following conditions:
-
-1. The above copyright notice and this permission notice shall be included in
-all copies or substantial portions of the Software. Licensee's use of the
-Software must comply with applicable laws and regulations.
-
-2. "Model as a Service" means giving a third party access to language model
-inference or fine-tuning (e.g., via API) in a manner that allows such third
-party to exercise meaningful control over the inputs, parameters, or training
-data. This does not include (a) end-user products with model capabilities solely
-embedded within specific features or harnesses, or (b) mere relaying of requests
-to models hosted by others.
-
-If the Licensee or any of its affiliates operates a Model as a Service business,
-and the aggregate revenue of the Licensee and its affiliates exceeds 20 million
-US dollars (or the equivalent in other currencies) in total over any consecutive
-12 months, the Licensee must enter into a separate agreement with Moonshot AI
-before using the Software or its derivative works for any commercial purpose. 
-
-3. If the Software (or any derivative works thereof) is used for any of the
-Licensee's commercial products or services that have more than 100 million
-monthly active users, or more than 20 million US dollars (or equivalent in other
-currencies) in monthly revenue, "Kimi K3" must be prominently displayed on the
-user interface of such product or service.
-
-4. The requirements set forth in Sections 2 and 3 do not apply to: (a) internal
-use of the Software, defined as any use that does not make the Software, its
-outputs, or its underlying capabilities available to third parties; or (b) any
-use of the Software accessed through Moonshot AI's official products or
-certified inference partners.
-
-5. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS”
-BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
-LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
-AND NONINFRINGEMENT. IN NO EVENT SHALL MOONSHOT AI OR ITS AFFILIATES OR
-COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
-IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
-CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-For any questions regarding this license, please contact <license@moonshot.ai>.
 ```
 

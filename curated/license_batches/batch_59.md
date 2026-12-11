@@ -1,6 +1,304 @@
-# License batch 59 (2026-12-08)
+# License batch 59 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `retro-diffusion/rd-flow-64`
+
+- Representative repo: https://huggingface.co/Retro-Diffusion/rd-flow-64 (9,871 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/Retro-Diffusion/rd-flow-64/blob/main/LICENSE.md
+
+```text
+# RD Flow 64 Model License
+
+Version 1.0, November 25, 2026
+Copyright (c) 2026 Astropulse, LLC (Retro Diffusion)
+
+This license covers the RD Flow 64 model. In short: the model is free for non-commercial use, and the images you make
+with it are yours, to use however you like, commercially included. The model itself, access to it, and anything made
+from it may not be sold or used commercially, and the images may not be used to train other models. For commercial
+use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+By downloading, using, copying, modifying or distributing the Model, you agree to this license.
+
+## 1. Definitions
+
+- **"Model"** means the RD Flow 64 model weights, configuration and any other files Astropulse publishes with them
+  (including on Hugging Face at Retro-Diffusion/rd-flow-64), except the prompt reader described in section 8.
+- **"Derivative"** means any model or set of weights created from, based on or including any part of the Model:
+  fine-tunes, merges, adapters and LoRAs trained on or for it, quantized or converted copies, and models distilled
+  from it.
+- **"Outputs"** means the images you generate with the Model or a Derivative.
+- **"Commercial Use"** means any use intended for, or directed toward, commercial advantage or monetary compensation,
+  directly or indirectly, including the uses listed in section 3.
+- **"You"** means the person or organization exercising rights under this license.
+
+## 2. What you may do
+
+Astropulse grants you a worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable license to use,
+copy, modify, create Derivatives of, and distribute the Model and Derivatives, for non-commercial purposes only, under
+the terms of this license. Personal projects, hobby use, education and research are non-commercial uses.
+
+## 3. What you may not do with the Model, access to it, or Derivatives
+
+You may not, without a separate written license from Astropulse:
+
+1. Sell, rent, lease, license, sublicense, trade or otherwise transfer the Model or a Derivative for any payment or
+   other consideration.
+2. Provide access to the Model or a Derivative to others in exchange for payment, a subscription, advertising revenue
+   or any other consideration, for example through a website, an app, a bot or an API.
+3. Include, embed or bundle the Model or a Derivative in any commercial product or service, or have a commercial
+   product or service call the Model or a Derivative, for example a game that ships the Model or generates images with
+   it while it runs.
+4. Use the Model or a Derivative to provide services to others for payment, for example a paid image-generation or
+   commission service, or an advertising or marketing service that produces material for clients.
+5. Use the Model or a Derivative in any other Commercial Use.
+
+These limits apply to the Model and Derivatives. They do not limit what you do with your Outputs, except as stated in
+section 4.
+
+## 4. No training on Outputs
+
+You may not use Outputs, in whole or in part, to train, fine-tune, distill or otherwise create or improve any machine
+learning model, including a Derivative, and you may not allow or help anyone else to do so.
+
+## 5. Your Outputs are yours
+
+As between you and Astropulse, you own the Outputs you generate. Astropulse claims no ownership of, and no rights in,
+your Outputs. Subject only to section 4 and applicable law, you may use your Outputs for any purpose, commercial uses
+included. For example, you may:
+
+- generate images in advance and include them in a game, app or other product as assets;
+- use them on your website, in your publications and in advertising for your own products and services;
+- sell them directly, or sell products that include them.
+
+You are responsible for your Outputs and for how you use them. Whether an Output can be protected by copyright depends
+on the law where you are, and Astropulse makes no promise about it.
+
+## 6. Redistribution and attribution
+
+If you distribute the Model or a Derivative, you must:
+
+1. include a copy of this license, and distribute the Model or Derivative under this same license only;
+2. keep the copyright notice above, and state any changes you made;
+3. credit the Model as "RD Flow 64 by Retro Diffusion" with a link to https://retrodiffusion.ai.
+
+## 7. Acceptable use
+
+You may not use the Model, a Derivative or Outputs to break any law, or to create sexual content involving minors,
+content that harasses or threatens real people, or content that infringes the rights of others.
+
+## 8. The prompt reader
+
+The prompt reader in the `text_encoder/` folder is part of Qwen3-VL-4B-Instruct by the Qwen team. It is licensed by
+its authors under the Apache License 2.0 (see `text_encoder/LICENSE` and `text_encoder/NOTICE`), and this license does
+not change its terms.
+
+## 9. Termination
+
+Your rights under this license end automatically if you break any of its terms. When they end, you must stop using
+and distributing the Model and all Derivatives. Sections 4, 5, 10 and 11 continue to apply.
+
+## 10. No warranty
+
+THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT OUTPUTS WILL BE FREE OF THIRD
+PARTY RIGHTS.
+
+## 11. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ASTROPULSE, LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL, DERIVATIVES OR OUTPUTS,
+OR THEIR USE.
+
+## 12. Commercial licensing
+
+For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+The RD Flow 64 weights are licensed under the [RD Flow 64 Model License](LICENSE.md). In short:
+
+- **The model is non-commercial.** The model, access to it and anything made from it (fine-tunes, merges, LoRAs,
+  distillations) may not be sold, traded or used commercially: no games that ship it or call it, no paid or
+  ad-supported sites, apps or APIs offering it, no paid services built on it.
+- **Your images are yours.** You own the images you make and can use them for anything, commercially included:
+  assets in a game, images on your website or in your ads, or selling them directly.
+- **No training on outputs.** Images made with RD Flow 64 may not be used to train or improve any AI model.
+
+The prompt reader in `text_encoder/` is part of Qwen3-VL-4B-Instruct by the Qwen team and stays under the Apache 2.0
+license. For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai). The inference code on GitHub
+is MIT licensed.
+```
+
+## Family `google/translategemma`
+
+- Representative repo: https://huggingface.co/google/translategemma-4b-it (9,860 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `typhoon-ai/llama-3-typhoon-v1.5`
+
+- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,832 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct/blob/main/LICENSE
+
+```text
+META LLAMA 3 COMMUNITY LICENSE AGREEMENT
+Meta Llama 3 Version Release Date: April 18, 2024
+
+“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
+Llama Materials set forth herein.
+
+“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
+distributed by Meta at https://llama.meta.com/get-started/.
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
+this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
+regulations to provide legal consent and that has legal authority to bind your employer or such other
+person or entity if you are entering in this Agreement on their behalf.
+
+“Meta Llama 3” means the foundational large language models and software and algorithms, including
+machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
+fine-tuning enabling code and other elements of the foregoing distributed by Meta at
+https://llama.meta.com/llama-downloads.
+
+“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
+portion thereof) made available under this Agreement.
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
+principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
+outside of the EEA or Switzerland).
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
+you agree to be bound by this Agreement.
+
+1. License Rights and Redistribution.
+
+  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
+limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
+Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
+Llama Materials.
+
+  b. Redistribution and Use.
+
+      i. If you distribute or make available the Llama Materials (or any derivative works
+thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
+a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
+Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
+use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
+name.
+
+      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
+of an integrated end user product, then Section 2 of this Agreement will not apply to you.
+
+      iii. You must retain in all copies of the Llama Materials that you distribute the following
+attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
+licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
+Reserved.”
+
+      iv. Your use of the Llama Materials must comply with applicable laws and regulations
+(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
+Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
+reference into this Agreement.
+
+      v. You will not use the Llama Materials or any output or results of the Llama Materials to
+improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
+
+2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
+of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
+million monthly active users in the preceding calendar month, you must request a license from Meta,
+which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
+rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
+OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
+ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
+INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
+MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
+DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
+ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
+RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
+LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
+OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
+INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
+OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+
+  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
+Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
+or any of its affiliates, except as required for reasonable and customary use in describing and
+redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
+use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
+comply with Meta’s brand guidelines (currently accessible at
+https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
+of the Mark will inure to the benefit of Meta.
+
+  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
+respect to any derivative works and modifications of the Llama Materials that are made by you, as
+between you and Meta, you are and will be the owner of such derivative works and modifications.
+
+  c. If you institute litigation or other proceedings against Meta or any entity (including a
+cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
+results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
+rights owned or licensable by you, then any licenses granted to you under this Agreement shall
+terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
+harmless Meta from and against any claim by any third party arising out of or related to your use or
+distribution of the Llama Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
+Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
+accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
+breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
+and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
+Agreement.
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
+the State of California without regard to choice of law principles, and the UN Convention on Contracts
+for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
+exclusive jurisdiction of any dispute arising out of this Agreement.
+```
+
+## Family `nvidia/mit-b1`
+
+- Representative repo: https://huggingface.co/nvidia/mit-b1 (9,730 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
 ## Family `nvidia/cosmos3-h-dreams`
 
@@ -632,50 +930,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/abacusai/Llama-3-Smaug-8B (9,527 downloads)
 - Other repos: none
 - HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `l0wgear/manga-ocr-2025-onnx`
-
-- Representative repo: https://huggingface.co/l0wgear/manga-ocr-2025-onnx (9,481 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tochka-ai/ruropebert-e5`
-
-- Representative repo: https://huggingface.co/Tochka-AI/ruRoPEBert-e5-base-2k (9,448 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `abacusai/smaug-llama-3`
-
-- Representative repo: https://huggingface.co/abacusai/Smaug-Llama-3-70B-Instruct-32K (9,431 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `timm/mobilevitv2-050.cvnets-in1k`
-
-- Representative repo: https://huggingface.co/timm/mobilevitv2_050.cvnets_in1k (9,428 downloads)
-- Other repos: none
-- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
