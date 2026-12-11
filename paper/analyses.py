@@ -1801,6 +1801,12 @@ def gpqa_measured(root, nums, k, ref_y, be, ch):
         nums.set(kk + ".run", Path(best["run_url"].split()[0]).name if best.get("run_url") else "")
     if found:
         nums.set(k + ".meas.pub", be["y"] * show, "{:.1f}")
+    for mode, x in (("forced", ""), ("nothink", ".nt")):   # same file family and budget: 8-bit minus 4-bit (points)
+        a8, a4 = found.get(("q8", mode)), found.get(("q4", mode))
+        if a8 and a4:
+            nums.set(k + ".meas.q8diff" + x, 100 * (float(a8["accuracy"]) - float(a4["accuracy"])), "{:.1f}")
+            nums.set(k + ".meas.budgetdiff" + x, be["y"] * show - 100 * float(a8["accuracy"]),
+                     "{:.1f}")
 
 def resolved_headline(atlas, subs, root, nums, path):
     """The two headline metrics after hand resolution. figures.apply_hand_resolution() has already joined every
