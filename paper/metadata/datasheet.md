@@ -63,7 +63,7 @@ In the code repository (`site/data/atlas.json` plus the raw measurement files), 
 
 ## Maintenance
 
-**Who maintains it?** The authors. A monthly CI job opens a refresh pull request listing reference-model changes, license-tier changes and suspicious jumps for human review before merge.
+**Who maintains it?** The authors, for at least two years (through 2028). A monthly CI job opens a refresh pull request listing reference-model changes, license-tier changes and suspicious jumps for human review before merge.
 
 **Errata?** Snapshots are immutable. Corrections land in the next snapshot and are listed in its changelog.
 
