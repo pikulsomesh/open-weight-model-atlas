@@ -48,13 +48,13 @@
  },
  "@type": "sc:Dataset",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
- "name": "open-weight-model-atlas",
- "description": "A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 4,676 models (3,608 edge, 1,068 larger reference models) and 13,585 model x quantization variants, 51,460 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,142; variants with a MEASURED speed: 2,685). Not legal advice; scores compare models within a sub-area only.",
+ "name": "edge-atlas",
+ "description": "A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 4,700 models (3,614 edge, 1,086 larger reference models) and 13,626 model x quantization variants, 51,540 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,142; variants with a MEASURED speed: 2,687). Not legal advice; scores compare models within a sub-area only.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
- "url": "https://anonymous.4open.science/r/open-weight-model-atlas",
+ "url": "https://anonymous.4open.science/r/edge-atlas",
  "version": "0.9.0-dev",
- "datePublished": "2026-12-08",
- "dateModified": "2026-12-08",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
  "isLiveDataset": true,
  "inLanguage": "en",
  "keywords": [
@@ -76,44 +76,44 @@
    "@type": "cr:FileObject",
    "@id": "atlas.json",
    "name": "atlas.json",
-   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-08T02:46:10Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-11T00:12:54Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+   "sha256": "03063f42b0301ba1d043d583472d52b3ef59b528a6c2679428232f280b2d5781"
   },
   {
    "@type": "cr:FileObject",
    "@id": "atlas-references",
    "name": "atlas-references",
    "description": "atlas.json (same file and checksum), read for the references record set ($.references[*]).",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+   "sha256": "03063f42b0301ba1d043d583472d52b3ef59b528a6c2679428232f280b2d5781"
   },
   {
    "@type": "cr:FileObject",
    "@id": "atlas-cells",
    "name": "atlas-cells",
    "description": "atlas.json (same file and checksum), read for the cells record set ($.cells[*]).",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+   "sha256": "03063f42b0301ba1d043d583472d52b3ef59b528a6c2679428232f280b2d5781"
   },
   {
    "@type": "cr:FileObject",
    "@id": "atlas-records",
    "name": "atlas-records",
    "description": "atlas.json (same file and checksum), read for the records record set ($.records[*]).",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/atlas.json",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "251b45025ed4b7d37ffdd18b0874921714507cd2b1c58f99ec9dbee02884021a"
+   "sha256": "03063f42b0301ba1d043d583472d52b3ef59b528a6c2679428232f280b2d5781"
   },
   {
    "@type": "cr:FileObject",
    "@id": "licenses.json",
    "name": "licenses.json",
    "description": "License audit: per license, the tier, conditions, per-use-case verdicts and the quoted governing clause with its source link.",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/site/data/licenses.json",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/site/data/licenses.json",
    "encodingFormat": "application/json",
    "sha256": "7144caba1bbccb742d7bff023da5d1d114053bf5bacee71d21a7d1045ee00beb"
   },
@@ -122,7 +122,7 @@
    "@id": "atlas.schema.json",
    "name": "atlas.schema.json",
    "description": "JSON Schema for atlas.json; every field's meaning and allowed values.",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/config/atlas.schema.json",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/atlas.schema.json",
    "encodingFormat": "application/schema+json",
    "sha256": "fb8baec7ab85a6ad23a212b7f9af14c1fecc8697cb70e04b579d6df91dcb6e51"
   },
@@ -131,7 +131,7 @@
    "@id": "taxonomy.yaml",
    "name": "taxonomy.yaml",
    "description": "Areas, sub-areas, metrics, benchmark sources and inclusion rules.",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/config/taxonomy.yaml",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/taxonomy.yaml",
    "encodingFormat": "application/x-yaml",
    "sha256": "eb00a2b01d088bdb3a1e542613c72713ffb9469d33dc0b0141a931a71f99f607"
   },
@@ -140,7 +140,7 @@
    "@id": "compute_tiers.yaml",
    "name": "compute_tiers.yaml",
    "description": "Compute tiers (cores, memory, reference machines).",
-   "contentUrl": "https://anonymous.4open.science/r/open-weight-model-atlas/config/compute_tiers.yaml",
+   "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/compute_tiers.yaml",
    "encodingFormat": "application/x-yaml",
    "sha256": "371acb1a880923ac46811e66e3c955ec289cd0d4e27eeebb04055839382926f6"
   }
@@ -691,7 +691,7 @@
   "Manual Human Curation",
   "Experiments"
  ],
- "rai:dataCollectionTimeframe": "Monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-08T02:46:10Z.",
+ "rai:dataCollectionTimeframe": "Monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-11T00:12:54Z.",
  "rai:dataCollectionMissingData": "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without a credible benchmark use a documented proxy metric. Speed for variants without a measurement is PREDICTED from a bandwidth model fitted on measured runs only, or null.",
  "rai:dataCollectionRawData": "Raw measurement rows (all repeats, machine spec, runtime version) are in data/measured/ and bench/ results; raw ingested source files are kept per run as CI artifacts.",
  "rai:dataPreprocessingProtocol": "Matching of benchmark entries to Hub repositories (auto-accept above a confidence threshold, human review below; precision audited on a 50-item sample), unit normalization, ratio-to-best normalization per sub-area and metric against the overall and commercial references, memory and fit estimates. Evidence levels propagate as the weakest input.",

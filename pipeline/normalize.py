@@ -305,7 +305,7 @@ def main() -> int:
                     "value": float(ret["retained_pct"]), "evidence_level": ret.get("evidence_level") or "PREDICTED",
                     "vs": vs, "reference_quant": ref_q or None, "metric": ret.get("metric") or None,
                     "_source": {"source_id": "quant_retention", "url": ret.get("source_url") or
-                                "https://anonymous.4open.science/r/open-weight-model-atlas/curated/quant_retention.csv",
+                                "https://anonymous.4open.science/r/edge-atlas/curated/quant_retention.csv",
                                 "title": "Curated quantization retention table", "redistributable": True}}
             r["norm_score"][sid] = ns
             report[sid]["members"] += 1

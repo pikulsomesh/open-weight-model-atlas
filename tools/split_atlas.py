@@ -16,7 +16,7 @@ from pathlib import Path
 
 # Links into this repository become "repo:<path>" and the page resolves them with
 # config.js, so an anonymous build carries no owner name in its data files.
-REPO_URL = re.compile(r"https://github\.com/[^/\"]+/open-weight-model-atlas/?")
+REPO_URL = re.compile(r"https://github\.com/[^/\"]+/edge-atlas/?")
 
 
 def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> None:

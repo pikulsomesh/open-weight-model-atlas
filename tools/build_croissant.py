@@ -19,7 +19,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
-REPO = "https://anonymous.4open.science/r/open-weight-model-atlas"
+REPO = "https://anonymous.4open.science/r/edge-atlas"
 RAW = REPO + "/raw/main/"
 
 CONTEXT = {
@@ -213,7 +213,7 @@ def build(atlas_path: Path, version: str) -> dict:
         "@context": CONTEXT,
         "@type": "sc:Dataset",
         "conformsTo": "http://mlcommons.org/croissant/1.0",
-        "name": "open-weight-model-atlas",
+        "name": "edge-atlas",
         "description": description,
         "license": "https://creativecommons.org/licenses/by/4.0/",
         "url": REPO,

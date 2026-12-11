@@ -1,6 +1,58 @@
-# License batch 63 (2026-12-08)
+# License batch 63 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `aida-upm/mstsb-paraphrase-multilingual-mpnet`
+
+- Representative repo: https://huggingface.co/AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2 (8,375 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `emilianjr/epicrealism`
+
+- Representative repo: https://huggingface.co/emilianJR/epiCRealism (8,270 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is open access and available to all, with a CreativeML OpenRAIL-M license further specifying rights and usage.
+The CreativeML OpenRAIL License specifies: 
+[Please read the full license here](https://huggingface.co/spaces/CompVis/stable-diffusion-license)
+```
+
+## Family `tiiuae/falcon-h1-tiny-r`
+
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-R-0.6B (3,115 downloads)
+- Other repos: tiiuae/Falcon-H1-Tiny-R-90M, tiiuae/Falcon-H1-Tiny-R-0.6B-pre-GRPO
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-tiny-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-ade-semantic (8,163 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/omni-dreams-models`
 
@@ -170,54 +222,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
 ```
-
-## Family `ibyteohdear/lightricks-ltx-2`
-
-- Representative repo: https://huggingface.co/ibyteohdear/Lightricks-LTX-2 (7,632 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/riva-translate`
-
-- Representative repo: https://huggingface.co/nvidia/Riva-Translate-4B-Instruct-v2 (2,977 downloads)
-- Other repos: nvidia/Riva-Translate-4B-Instruct-v1.1, nvidia/Riva-Translate-4B-Instruct
-- HF license tags in family: (none), other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Use of the model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) ADDITIONAL INFORMATION: [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0).
-```
-
-## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
-
-- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (7,582 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `annawegmann/style-embedding`
-
-- Representative repo: https://huggingface.co/AnnaWegmann/Style-Embedding (7,525 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

@@ -1,6 +1,88 @@
-# License batch 104 (2026-12-08)
+# License batch 104 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `lightricks/ltx-video-iclora-depth`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video-ICLoRA-depth-13b-0.9.7 (838 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+For licensing information, please refer to the [LTXV Open Weights License](LTX-Video-Open-Weights-License-0.X.txt).
+```
+
+## Family `guoyww/animatediff-motion-lora-zoom-in`
+
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-zoom-in (832 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `desert-ant-labs/ear`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/ear (824 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://license.desertant.com/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/ear/blob/main/THIRD_PARTY_NOTICES.md).
+```
+
+## Family `deepseek-ai/esft-token-translation-lite`
+
+- Representative repo: https://huggingface.co/deepseek-ai/ESFT-token-translation-lite (821 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ict-time-and-querit/boom`
+
+- Representative repo: https://huggingface.co/ICT-TIME-and-Querit/BOOM_4B_v1 (803 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ict-time-and-querit/ict-time-and-querit-embedding-v1`
+
+- Representative repo: https://huggingface.co/ICT-TIME-and-Querit/ICT-TIME-and-Querit-embedding-v1 (796 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nickmuchi/yolos-small-finetuned-license-plate-detection`
 
@@ -115,82 +197,4 @@ Link: https://huggingface.co/facebook/chameleon-7b/blob/main/USE_POLICY.md
 ```text
 Use of this repository and related resources are governed by the [Chameleon Research License](//ai.meta.com/resources/models-and-libraries/chameleon-license) and this repository's [LICENSE](./LICENSE) file.
 ```
-
-## Family `nvidia/music-flamingo-think-2601`
-
-- Representative repo: https://huggingface.co/nvidia/music-flamingo-think-2601-hf (749 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI’s [Terms of Use](https://openai.com/policies/terms-of-use).
-```
-
-## Family `mshamrai/yolov8s-visdrone`
-
-- Representative repo: https://huggingface.co/mshamrai/yolov8s-visdrone (741 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `adit-jain/soccana`
-
-- Representative repo: https://huggingface.co/Adit-jain/soccana (719 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-labs-audio-visual-flamingo`
-
-- Representative repo: https://huggingface.co/nvidia/nemotron-labs-audio-visual-flamingo-hf (714 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Underlying datasets and components retain their original licenses and distribution terms. AVF uses Qwen2.5-7B as the base LLM and Apache 2.0 component, with AF-Whisper/OmniVinci-derived components under NVIDIA OneWay Noncommercial terms.
-```
-
-## Family `oyildirim/cyberstrike-offsec`
-
-- Representative repo: https://huggingface.co/oyildirim/CyberStrike-OffSec-35B (695 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sdadas/polish-gpt2-large`
-
-- Representative repo: https://huggingface.co/sdadas/polish-gpt2-large (679 downloads)
-- Other repos: none
-- HF license tags in family: lgpl
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

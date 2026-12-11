@@ -15,7 +15,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from lib.common import CSV_COLUMNS  # noqa: E402
 
-REPO = "anonymous/open-weight-model-atlas"
+REPO = "anonymous/edge-atlas"
 TS = re.compile(r"^﻿?\d{4}-\d\d-\d\dT[\d:.]+Z ")
 
 

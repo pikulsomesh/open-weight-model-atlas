@@ -13,7 +13,7 @@ Nothing leaves your machine. The server listens on `127.0.0.1` only, and models 
 
 ```bash
 git clone <this repository>
-cd open-weight-model-atlas
+cd edge-atlas
 ./kit/atlas-local up
 ```
 

@@ -48,7 +48,7 @@ MEAS_COLS = ["model_id", "variant_repo_id", "variant_file", "quant_type", "quant
 CUR_COLS = ["model_id", "quant_method", "quant_type", "quant_bits", "size_bucket", "area", "metric",
             "retained_pct", "evidence_level", "source_url", "notes"]
 TASKS_LABEL = "mean_chance_adjusted(hellaswag,winogrande,arc_challenge)"
-REPO_FILE = "https://anonymous.4open.science/r/open-weight-model-atlas/curated/quant_retention_measured.csv"
+REPO_FILE = "https://anonymous.4open.science/r/edge-atlas/curated/quant_retention_measured.csv"
 
 
 def size_bucket(params_b: float) -> str:

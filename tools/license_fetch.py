@@ -89,7 +89,7 @@ def family_of(model_id: str) -> str:
 class Hub:
     def __init__(self, token: str | None):
         self.s = requests.Session()
-        self.s.headers["User-Agent"] = "open-weight-model-atlas-license-audit/0.1"
+        self.s.headers["User-Agent"] = "edge-atlas-license-audit/0.1"
         if token:
             self.s.headers["Authorization"] = f"Bearer {token}"
         self.calls = 0

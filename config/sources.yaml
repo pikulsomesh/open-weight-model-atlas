@@ -546,7 +546,7 @@ sources:
 
   - id: atlas_measured
     name: Atlas quality evaluations on GitHub-hosted runners (MEASURED)
-    url: https://anonymous.4open.science/r/open-weight-model-atlas/data/measured/quality
+    url: https://anonymous.4open.science/r/edge-atlas/data/measured/quality
     path: data/measured/quality
     access: repo
     adapter: atlas_measured

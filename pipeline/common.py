@@ -29,7 +29,7 @@ CACHE = ROOT / "cache"
 SITE_DATA = ROOT / "site" / "data"
 KNOWLEDGE = ROOT / "docs" / "project-knowledge"
 
-USER_AGENT = "open-model-atlas-pipeline/0.1 (+https://anonymous.4open.science/r/open-weight-model-atlas)"
+USER_AGENT = "open-model-atlas-pipeline/0.1 (+https://anonymous.4open.science/r/edge-atlas)"
 
 
 def today() -> str:

@@ -56,7 +56,7 @@ def to_text(body: str) -> str:
 def main() -> int:
     urls = yaml.safe_load((ROOT / "tools" / "license_urls.yaml").read_text())["urls"]
     s = requests.Session()
-    s.headers["User-Agent"] = "Mozilla/5.0 (open-weight-model-atlas license audit)"
+    s.headers["User-Agent"] = "Mozilla/5.0 (edge-atlas license audit)"
     tok = os.environ.get("HF_TOKEN")
     ok = 0
     for name, url in urls.items():

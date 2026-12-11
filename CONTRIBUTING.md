@@ -11,7 +11,7 @@ You run the harness on your own machine. Only the resulting CSV comes in through
 Requirements: Python 3.11+, git, cmake and a C/C++ compiler (Xcode command line tools on macOS). About 10 GB free disk for the larger models; each file is deleted after it is measured unless you pass `--keep-files`.
 
 ```bash
-git clone https://anonymous.4open.science/r/open-weight-model-atlas && cd open-weight-model-atlas
+git clone https://anonymous.4open.science/r/edge-atlas && cd edge-atlas
 OUT=bench/results/community/$(date +%F)_<your-machine-slug>.csv
 
 # LLMs (llama.cpp). Pick models from bench/models.yaml; add --quants Q4_K_M,Q8_0 to limit the ladder.

@@ -65,7 +65,7 @@ def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
     return {"backend": best["backend"], "command": best.get("command")} if best else None
 
 
-REPO_URL = "https://anonymous.4open.science/r/open-weight-model-atlas"
+REPO_URL = "https://anonymous.4open.science/r/edge-atlas"
 
 
 def anonymize_repo_urls(text: str) -> str:
@@ -164,7 +164,7 @@ def main() -> int:
                 r["compute_fit"] = {**r["compute_fit"], tier: "tight"}
                 r["notes"] = "; ".join(x for x in [r.get("notes"), f"Fit on {tier} set to tight: measured run "
                                                    "completed although PREDICTED memory exceeds the tier"] if x)
-            src = sp.pop("_source", None) or {"url": "https://anonymous.4open.science/r/open-weight-model-atlas/bench",
+            src = sp.pop("_source", None) or {"url": "https://anonymous.4open.science/r/edge-atlas/bench",
                                              "kind": "derived", "title": "Speed estimate"}
             sp["source"] = S.ref(src["url"], src.get("kind", "derived"), src.get("title", "speed"),
                                  src.get("accessed", today()), True)

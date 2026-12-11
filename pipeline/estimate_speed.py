@@ -220,7 +220,7 @@ def measured_entries(rows: list[dict]) -> dict:
                         + (f", {r['accelerator']}" if r.get("accelerator") not in ("", "none") else ""),
             "std": float(r["value_std"] or 0), "n_repeats": int(r["n_repeats"] or 0),
             "_source": {"kind": "bench_run", "title": f"bench-cpu run {r['run_id']} ({r['_file']})",
-                        "url": f"https://anonymous.4open.science/r/open-weight-model-atlas/actions/runs/{r['run_id']}"
+                        "url": f"https://anonymous.4open.science/r/edge-atlas/actions/runs/{r['run_id']}"
                                if r["run_id"].isdigit() else "", "accessed": r["date_utc"][:10]},
         }
     return out

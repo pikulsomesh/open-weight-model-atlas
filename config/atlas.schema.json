@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://anonymous.4open.science/r/open-weight-model-atlas/config/atlas.schema.json",
+  "$id": "https://anonymous.4open.science/r/edge-atlas/config/atlas.schema.json",
   "title": "Open-Weight Model Atlas",
   "description": "v0.4.0 (edge by hardware: 16 GB / 4-core CPU, 2026-12-01; v0.3.0 edge scope 2026-11-30; v0.2.0 signed off 2026-11-30). One record = one model x quantization variant; cells[] = the compute-tier x model matrix derived from records. Human-readable spec: docs/project-knowledge/02_schema.md.",
   "type": "object",

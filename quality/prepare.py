@@ -32,7 +32,7 @@ from pathlib import Path
 
 from quality.common import seeded_sample, sha256_file, today
 
-UA = {"User-Agent": "open-weight-model-atlas-quality/0.1"}
+UA = {"User-Agent": "edge-atlas-quality/0.1"}
 CACHE = Path.home() / ".cache" / "atlas-quality-dl"
 
 SPEC = {

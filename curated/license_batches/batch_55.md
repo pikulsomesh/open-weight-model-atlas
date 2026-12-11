@@ -1,6 +1,28 @@
-# License batch 55 (2026-12-08)
+# License batch 55 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `microsoft/trocr-small-stage1`
+
+- Representative repo: https://huggingface.co/microsoft/trocr-small-stage1 (11,783 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/contriever-msmarco`
+
+- Representative repo: https://huggingface.co/facebook/contriever-msmarco (11,735 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sdadas/stella-pl-retrieval`
 
@@ -408,28 +430,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cyberdelia/cyberillustrious`
-
-- Representative repo: https://huggingface.co/cyberdelia/CyberIllustrious (11,217 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `vagosolutions/llama-3-sauerkrautlm`
-
-- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct (11,122 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

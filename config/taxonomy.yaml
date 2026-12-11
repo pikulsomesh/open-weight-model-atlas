@@ -203,7 +203,7 @@ areas:
           - {id: clone_wer, name: Intelligibility WER of cloned speech, kind: error_rate, higher_is_better: false, weight: 0.5}
         sources:
           - {name: Seed-TTS-eval protocol (published numbers in papers), url: "https://github.com/BytedanceSpeech/seed-tts-eval", status: UNVERIFIED}
-          - {name: Atlas cross-sentence cloning eval (MEASURED, quality/run_tts.py --mode clone), url: "https://anonymous.4open.science/r/open-weight-model-atlas/quality", status: VERIFIED}
+          - {name: Atlas cross-sentence cloning eval (MEASURED, quality/run_tts.py --mode clone), url: "https://anonymous.4open.science/r/edge-atlas/quality", status: VERIFIED}
         benchmark_gap: true
         notes: >
           No maintained leaderboard; published numbers are self-reported under differing protocols, so v1 scores
