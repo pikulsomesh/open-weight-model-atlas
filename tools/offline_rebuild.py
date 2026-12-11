@@ -65,6 +65,25 @@ def main():
                         shown += 1
                         print(f"DIFF {x.get('id')} {k}: committed={json.dumps(y.get(k))[:300]} rebuilt={json.dumps(x.get(k))[:300]}")
         print("DIFF_FIELDS", json.dumps(fields.most_common(20)))
+
+        def leaves(u, v, path=""):   # leaf paths where two JSON values differ
+            if isinstance(u, dict) and isinstance(v, dict):
+                for k in set(u) | set(v):
+                    yield from leaves(u.get(k), v.get(k), f"{path}.{k}")
+            elif isinstance(u, list) and isinstance(v, list) and len(u) == len(v):
+                for i, (p_, q_) in enumerate(zip(u, v)):
+                    yield from leaves(p_, q_, f"{path}[]")
+            elif u != v:
+                yield path, u, v
+        paths, ex = Counter(), {}
+        for x in new.get("records", []):
+            y = oldby.get(x.get("id"))
+            if y is not None and x != y:
+                for pth, u, v in leaves(y, x):
+                    paths[pth] += 1
+                    ex.setdefault(pth, (x.get("id"), json.dumps(u)[:200], json.dumps(v)[:200]))
+        for pth, n in paths.most_common(25):
+            print(f"DIFF_PATH {pth} n={n} e.g. {ex[pth][0]}: committed={ex[pth][1]} rebuilt={ex[pth][2]}")
         for k in set(new) | set(old):
             if k != "records" and new.get(k) != old.get(k):
                 print("DIFF_TOPLEVEL", k)
