@@ -395,6 +395,7 @@ def edge_data(atlas, subs, nums):
         nums.set("rebuild.cur.rawfiles", oc["raw_files"])
         nums.set("rebuild.cur.records", oc["records_rebuilt"], "{:,}")
         nums.set("rebuild.cur.diff", oc.get("differing_records", 0), "{:,}")
+        nums.set("rebuild.cur.identical", "identical" if oc["identical"] else "not identical")
     for r in atlas.get("references", []):  # reference model names quoted in the text (e.g. the frozen arena reference)
         if r.get("frontier", "overall") == "overall" and r.get("model_id"):
             k = (r["sub_area"] + "." + r["metric"]).replace(".", "").replace("_", "")
