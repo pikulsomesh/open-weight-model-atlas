@@ -215,7 +215,7 @@ def main() -> int:
                 spd = best["speed"].get(tid)
                 levels = [x for x in (bns.get("evidence_level") if bns.get("value") is not None else None,
                                       spd["evidence_level"] if spd else None) if x]
-                fit_best = "fits" if any(v["compute_fit"][tid] == "fits" for v in feas) else "tight"
+                fit_best = best["compute_fit"][tid]   # the named file's own fit (was: any feasible file's best fit)
                 cells.append({
                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),

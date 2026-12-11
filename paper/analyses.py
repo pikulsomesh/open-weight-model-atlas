@@ -1161,7 +1161,7 @@ def toolkit(atlas, subs, nums, path):
 
 
 QUERIES = [  # (label, sub_area, tier, commercial only)
-    ("Chat, 8\\,GB laptop, commercial", "text.chat", "apple_8g", True),
+    ("Chat, 8\\,GB Mac (M1), commercial", "text.chat", "apple_8g", True),
     ("Speech recognition, 4\\,GB Pi 5", "speech.asr", "sbc_4g", False),
     ("Document OCR, 8\\,GB phone", "vision.ocr_document", "phone_8g", False),
     ("Embeddings, 16\\,GB CPU, commercial", "retrieval.embeddings", "cpu_4c_16g", True),
@@ -1174,11 +1174,45 @@ DEG = r"$^\circ$"
 HARNESS_ONLY = set()   # set by figures.py: sub-areas with no scored model above 9B (scores read 100 by construction)
 
 
+def tier_specs():
+    """usable memory (GB) and cited peak bandwidth (GB/s) per tier, by the pipeline's own rule (classify.usable_mem)."""
+    import yaml
+    ct = yaml.safe_load(open(ROOT_DIR / "config" / "compute_tiers.yaml"))
+    fb = yaml.safe_load(open(ROOT_DIR / "config" / "pipeline.yaml"))["fit_fallback"]["by_class"]
+    out = {}
+    for t in ct["tiers"]:
+        u = (t.get("usable_mem_gb") or {}).get("value")
+        if u is None:
+            c = fb.get(t["class"], {})
+            u = t["memory_gb"] * c["share"] if "share" in c else t["memory_gb"] - c.get("reserve_gb", 0)
+        out[t["id"]] = dict(usable=float(u), bw=(t.get("bandwidth_gbps") or {}).get("value"), share=fb.get(t["class"], {}))
+    return out
+
+
 def worked_queries(atlas, nums, path):
     rec = {r["id"]: r for r in atlas["records"]}
-    L = [r"\begin{tabular}{@{}p{3.8cm}p{4.0cm}lrllr@{}}", r"\toprule",
-         r"Query & Answer (file) & Lic. & Score & Speed & Evidence (score / speed) & Newer \\", r"\midrule"]
+    spec = tier_specs()
+    # audit of every released cell: the cell's fit label against its named file's own fit, and every PREDICTED
+    # LLM speed against the tier's cited peak bandwidth (speed x file bytes per token >= peak is impossible)
+    named = [c for c in atlas["cells"] if c.get("best_variant_id") in rec]
+    mislab = sum(1 for c in named if c["feasibility"] == "fits"
+                 and rec[c["best_variant_id"]]["compute_fit"].get(c["compute_tier"]) == "tight")
+    over = tot = 0
+    for r in atlas["records"]:
+        for tid, sp in (r.get("speed") or {}).items():
+            bw = (spec.get(tid) or {}).get("bw")
+            if sp and sp.get("metric") == "gen_tok_s" and sp.get("evidence_level") == "PREDICTED" and bw and r.get("disk_gb"):
+                tot += 1
+                over += sp["value"] * r["disk_gb"] >= bw
+    nums.set("x.qaudit.cells", len(named), "{:,}")
+    nums.set("x.qaudit.mislab", mislab, "{:,}")
+    nums.set("x.qaudit.speeds", tot, "{:,}")
+    nums.set("x.qaudit.over", over, "{:,}")
+    L = [r"\begin{tabular}{@{}p{2.9cm}p{3.3cm}llrllr@{}}", r"\toprule",
+         r"Query & Answer (file) & Fit (need / usable) & Lic. & Score & Speed & Evidence (score / speed) & Newer \\",
+         r"\midrule"]
     orig = {r["model_id"]: r for r in atlas["records"] if r.get("quant_method") == "none"}
+    effs = []
     for i, (lab, sub, tier, com) in enumerate(QUERIES):
         cells = [c for c in atlas["cells"] if c["sub_area"] == sub and c["compute_tier"] == tier
                  and c.get("feasibility") in ("fits", "tight")]
@@ -1187,17 +1221,24 @@ def worked_queries(atlas, nums, path):
         if com:
             cells = [c for c in cells if (rec.get(c["best_variant_id"]) or {}).get("license_tier") in ("A", "B")]
         if not cells:
-            L.append(f"{lab} & none scored & & & & & \\\\")
+            L.append(f"{lab} & none scored & & & & & & \\\\")
             continue
         c = max(cells, key=lambda c: c[key])
         r = rec.get(c["best_variant_id"]) or {}
+        fit = r.get("compute_fit", {}).get(tier, c["feasibility"])   # the named file's own fit, not the model's best
+        u = spec[tier]["usable"]
+        fitt = f"{fit} ({r.get('min_mem_gb', 0):.2f} / {u:.2f}\\,GB)"
         sp = c.get("speed") or {}
         units = {"gen_tok_s": "tok/s", "s_per_image": "s/image", "rtfx": "x real time", "texts_s": "texts/s",
                  "images_s": "images/s", "pairs_s": "pairs/s", "s_per_video": "s/clip", "rtf": "RTF"}
-        spt = f"{sp['value']:.3g} {units.get(sp.get('metric'), esc(sp.get('metric', '')))}" if sp.get("value") is not None else "--"
-        ev = (sp.get("evidence_level") or "none").lower()
-        # newer candidates the pick cannot see: edge models of the sub-area released after the pick, with a file that
-        # fits the tier, and no score yet (and, for commercial queries, tier A or B)
+        eff = None
+        if sp.get("metric") == "gen_tok_s" and sp.get("value") and spec[tier]["bw"] and r.get("disk_gb"):
+            eff = sp["value"] * r["disk_gb"] / spec[tier]["bw"]
+            effs.append(eff)
+            nums.set(f"x.q{i}.eff", 100 * eff, "{:.0f}")
+        ok = sp.get("value") is not None and (eff is None or eff < 1)   # a speed at or above peak bandwidth is suppressed
+        spt = f"{sp['value']:.3g} {units.get(sp.get('metric'), esc(sp.get('metric', '')))}" if ok else "--"
+        ev = (sp.get("evidence_level") or "none").lower() if ok else "none"
         rd = (orig.get(c["model_id"]) or {}).get("release_date") or ""
         fitting = {x["model_id"] for x in atlas["cells"] if x["sub_area"] == sub and x["compute_tier"] == tier
                    and x.get("feasibility") in ("fits", "tight")}
@@ -1206,11 +1247,15 @@ def worked_queries(atlas, nums, path):
                     and not ((orig.get(m) or {}).get("norm_score") or {}).get(sub, {}).get("value")
                     and (not com or (orig.get(m) or {}).get("license_tier") in ("A", "B")))
         nums.set(f"x.q{i}.newer", newer)
-        L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & "
+        nums.set(f"x.q{i}.fit", fit)
+        nums.set(f"x.q{i}.usable", u, "{:.1f}")
+        L.append(f"{lab} & {esc(c['model_id'].split('/')[-1][:28])} ({esc(c.get('quant_label') or '')}) & {fitt} & "
                  f"{r.get('license_tier', '?')} & {c[key]:.0f}{DEG if sub in HARNESS_ONLY else ''} & {spt} & "
                  f"{esc((c.get('evidence_level') or '').lower())} / {ev} & {newer} \\\\")
         nums.set(f"x.q{i}.model", c["model_id"].split("/")[-1])
         nums.set(f"x.q{i}.score", c[key], "{:.0f}")
+    if effs:
+        nums.set("x.q.eff.max", 100 * max(effs), "{:.0f}")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
 
@@ -1732,9 +1777,11 @@ def gpqa_measured(root, nums, k, ref_y, be, ch):
     for f in sorted(_glob.glob(str(Path(root) / "docs/reports/gpqa_run*.csv"))):
         for r in _csv.DictReader(open(f)):
             if r.get("n") and int(r["n"]) >= 150 and r["model_id"].split("/")[-1] == be["model"].split("/")[-1]:
-                found[r.get("mode") or "think"] = r
-    for mode, sfx in (("forced", ".meas"), ("nothink", ".meas.nt"), ("think", ".meas.th")):
-        best = found.get(mode)
+                q8 = (r.get("quant") or "").upper().startswith("Q8")   # Q8_0 runs get their own keys (.meas.q8*)
+                found[("q8" if q8 else "q4", r.get("mode") or "think")] = r
+    for (qk, mode), sfx in [((q, m), (".meas.q8" if q == "q8" else ".meas") + x) for q in ("q4", "q8")
+                            for m, x in (("forced", ""), ("nothink", ".nt"), ("think", ".th"))]:
+        best = found.get((qk, mode))
         if not best:
             continue
         kk = k + sfx
@@ -2086,6 +2133,11 @@ def family_effects(ret, atlas, root, nums, path):
         emb.append(dict(model=m, dec=dec, w4=100 * v["W4-RTN"] / v["FP32"],
                         i8=100 * v["INT8-DYNAMIC"] / v["FP32"] if "INT8-DYNAMIC" in v else None, p=(params.get(m) or 0) / 1e9))
     out["emb"] = emb
+    ai8 = [x["i8"] for x in emb if x["i8"] is not None]   # all embedders under PyTorch dynamic int8 (activations too)
+    if ai8:
+        nums.set("x.fam.emb.all.i8.n", len(ai8))
+        nums.set("x.fam.emb.all.i8", float(np.median(ai8)), "{:.1f}")
+        nums.set("x.fam.emb.all.i8.below95", sum(1 for v in ai8 if v < 95))
     for lab, sel in (("dec", lambda e: e["dec"]), ("enc", lambda e: not e["dec"])):
         e = [x for x in emb if sel(x)]
         if not e:

@@ -44,7 +44,7 @@ import re
 import statistics
 import sys
 from collections import Counter, defaultdict
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 
 import yaml
@@ -160,6 +160,21 @@ def coverage_table(atlas, subs, nums, out):
     refs = atlas.get("references", [])
     rows = []
     tot_models, tot_variants = set(), 0
+    # references limited by source coverage: the overall reference is itself edge-sized, or its score is more than
+    # 12 months older than the snapshot, so a high ratio there says the source scores nothing larger or newer
+    size = {r["model_id"]: r.get("params_total") for r in recs if r.get("quant_method") == "none"}
+    snap = str(atlas.get("generated_at") or "")[:10]
+    def old(d):
+        try:
+            return (date.fromisoformat(snap) - date.fromisoformat(str(d)[:10])).days > 365
+        except ValueError:
+            return False
+    lim = defaultdict(list)
+    for x in refs:
+        if x.get("frontier", "overall") == "overall":
+            lim[x["sub_area"]].append((size.get(x["model_id"]) or 1e30) <= EDGE_MAX_PARAMS or old(x.get("as_of")))
+    limited = {k for k, v in lim.items() if all(v)}   # every metric's reference is edge-sized or old
+    nums.set("refs.limited.n", len(limited))
     for s in subs:
         if s["scope"] != "v1":
             continue
@@ -176,8 +191,9 @@ def coverage_table(atlas, subs, nums, out):
                       if x["sub_area"] == sid and x.get("frontier", "overall") == "overall"})
         metrics = ", ".join(m["name"].split(" (")[0] for m in s.get("primary_metrics") or []) or "none"
         badge = r"\textsuperscript{\dag}" if s.get("benchmark_gap") else ""
+        badge += r"\textsuperscript{\ddag}" if sid in limited else ""
         rows.append((AREA_LABEL[s["area"]], s["name"] + badge, metrics, len(models), len(mine), len(scored),
-                     "/".join(f"{levels.get(l, 0)}" for l in ("MEASURED", "PUBLISHED", "ESTIMATED")),
+                     "/".join(f"{levels.get(l, 0) + (levels.get('ESTIMATED', 0) if l == 'PREDICTED' else 0)}" for l in ("MEASURED", "PUBLISHED", "PREDICTED")),
                      ((ref[0].split(".")[0] if "patch" in ref[0] else ref[0]) + (f" +{len(ref) - 1}" if len(ref) > 1 else ""))
                      if ref else "--"))
         k = sid.replace(".", "")
@@ -650,7 +666,7 @@ def frontier_table(atlas, subs, rows, nums):
             c = [x for x in pts if x[1] and x[1] <= cap and x[2] and (not ab or lic.get(x[8]) in ("A", "B"))]
             return per_metric_score(max(c, key=key)[0], top[0], m.get("kind"), hib) if c else None
         FRONTIER_ROWS.append((o[0], m, best(1e9), best(CORE_MAX_PARAMS), best(EDGE_MAX_PARAMS),
-                              best(EDGE_MAX_PARAMS, True), o[3], o[2], o[8], o[9]))
+                              best(EDGE_MAX_PARAMS, True), o[3], o[2], o[8], o[9], top[0] * top[6]))
     for c in ("large", "edge-wins", "by-design", "no-edge"):
         k = c.replace("-", "")
         sel = [o for o in out if o[8] == c]
@@ -695,6 +711,13 @@ def frontier_table(atlas, subs, rows, nums):
                     nums.set(f"frontier.cluster.{tag}.max", max(v))
                     nums.set(f"frontier.cluster.{tag}.n", len(g))
             nums.set("frontier.large.robust.rn.median", statistics.median(o[7] for o in rb))
+            na = [o for o in rb if o[1]["id"] != "lmarena_text"]   # arena: twice a win rate, another scale
+            if na:
+                nums.set("frontier.large.robust.noarena.n", len(na))
+                nums.set("frontier.large.robust.noarena.ratio.median", statistics.median(o[6] for o in na))
+                nal = [o[9] for o in na if o[9] is not None]
+                if nal:
+                    nums.set("frontier.large.robust.noarena.lo.median", statistics.median(nal))
             rbl = [o[9] for o in rb if o[9] is not None]
             if rbl:
                 nums.set("frontier.large.robust.lo.median", statistics.median(rbl))
@@ -1033,11 +1056,6 @@ def retention_data(atlas, nums):
     token_agreement(nums)
     qk = {p["model"]: p["ret"] for p in pts if p["area"] == "text" and p["level"] == "MEASURED"
           and p.get("ref") == "full" and p.get("quant") == "Q4_K_M"}
-    if qk:  # the Q4_K_M file specifically (the ~4-bit band median above also pools Q4_0, IQ4, Q4_K_S, ...)
-        nums.set("retention.text.q4km.n", len(qk))
-        nums.set("retention.text.q4km.median", statistics.median(qk.values()), "{:.1f}")
-        nums.set("retention.text.q4km.min", min(qk.values()), "{:.1f}")
-        nums.set("retention.text.q4km.max", max(qk.values()), "{:.1f}")
     if per:
         mv = {m: statistics.median(v) for m, v in per.items()}
         nums.set("retention.text.4bit.model.n", len(mv))
@@ -1059,6 +1077,14 @@ def retention_data(atlas, nums):
         for r in csv.DictReader(open(fq)):
             if r["quant_type"] == "Q4_K_M" and r["task"] == "mean" and r["ci95_lo"]:
                 q4ci[r["model_id"]] = (float(r["retained_adj_pct"]), float(r["ci95_lo"]), float(r["ci95_hi"]))
+    # the Q4_K_M file specifically (the ~4-bit band median above also pools Q4_0, IQ4, Q4_K_S, ...); models whose
+    # Q4_K_M interval is wider than 50 points are "n.d." in Appendix Table 8 and left out here too
+    qk = {m: v for m, v in qk.items() if not (m in q4ci and q4ci[m][2] - q4ci[m][1] > 50)}
+    if qk:
+        nums.set("retention.text.q4km.n", len(qk))
+        nums.set("retention.text.q4km.median", statistics.median(qk.values()), "{:.0f}")
+        nums.set("retention.text.q4km.min", min(qk.values()), "{:.0f}")
+        nums.set("retention.text.q4km.max", max(qk.values()), "{:.0f}")
     params = {r["model_id"]: r.get("params_total") for r in atlas["records"] if r.get("params_total")}
     rows = []
     for m in sorted({p["model"] for p in pts if p["area"] == "text" and p["level"] == "MEASURED"},
@@ -1755,6 +1781,25 @@ SHORT_METRIC = {"lmarena_text": "LMArena", "ifeval": "IFEval", "gpqa_diamond": "
                 "lmarena_t2i": "Arena", "vbench_i2v": "VBench-I2V", "docvqa_anls": "DocVQA"}
 
 
+def gpqa_measured_ratios(root, ref_pct):
+    """Our 4-bit GPQA Diamond runs (docs/reports/gpqa_run*.csv; Q4 files only, n >= 150): % of the reference for
+    thinking closed at the budget (forced) and thinking off, with 95% Wilson bounds. Drawn in Figure 1B."""
+    import csv as _csv
+    import glob as _glob
+    out = {}
+    for f in sorted(_glob.glob(str(Path(root) / "docs/reports/gpqa_run*.csv"))):
+        for r in _csv.DictReader(open(f)):
+            if r.get("n") and int(r["n"]) >= 150 and (r.get("quant") or "").upper().startswith("Q4") \
+                    and r.get("mode") in ("forced", "nothink"):
+                acc, lo, hi = (float(r[c]) for c in ("accuracy", "ci95_lo", "ci95_hi"))
+                sc = 100.0 if acc <= 1.5 else 1.0
+                out[r["mode"]] = tuple(100 * v * sc / ref_pct for v in (acc, lo, hi))
+    return out
+
+
+GPQA_MEAS = {}   # mode -> (% of reference, lo, hi); filled in main before Figure 1
+
+
 def draw_edge_metric(ax, st, rows):
     """Figure 1B, one row per metric on which a model above 9B is scored (so the reference is not an edge model by
     construction). Rows: (sub, metric, b1, b4, b9, b9ab, nbig, n), each value the best fitting model's % of the best open
@@ -1778,8 +1823,20 @@ def draw_edge_metric(ax, st, rows):
         if b9ab is not None:
             ax.plot(b9ab, i + 0.3, "D", ms=3.8, mfc="none", mec=st.BLUE, mew=1.1, alpha=A, zorder=6)
         lo_b = _[1] if len(_) > 1 else None   # lower bound: only the unquantized file counts
+        if m["id"] == "lmarena_text":   # twice a win rate: not on this axis; the win rates are printed instead
+            t = ax.text(2, i, f"win rate {lo_b / 2:.0f}\u2013{b9 / 2:.0f}% (own scale)"
+                        if lo_b is not None else f"win rate {b9 / 2:.0f}% (own scale)",
+                        ha="left", va="center", fontsize=st.TICK - 2, color=st.INK, zorder=8,
+                        bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
+            t.set_in_layout(False)
+            continue
         if lo_b is not None:
             ax.plot(lo_b, i, "|", ms=7, mew=1.4, color=st.INK, alpha=A, zorder=7)
+        if m["id"] == "gpqa_diamond" and GPQA_MEAS:   # our measured 4-bit run: the headline value on this row
+            vs = [GPQA_MEAS[k] for k in ("forced", "nothink") if k in GPQA_MEAS]
+            ax.plot([min(v[1] for v in vs), max(v[2] for v in vs)], [i, i], color=st.RED_DARK, linewidth=1.0, zorder=8)
+            for v in vs:
+                ax.plot(v[0], i, "X", ms=5.5, color=st.RED_DARK, mec="white", mew=0.5, zorder=9)
         smallest = next((lab for lab, v in (("1B", b1), ("4B", b4), ("10B", b9)) if v is not None and v >= 95), None)
         ax.text(1.04, i, smallest if smallest else "none", transform=ax.get_yaxis_transform(),
                 ha="left", va="center", clip_on=False, fontsize=st.TICK - 2, color=st.INK if smallest is None else st.GREY,
@@ -1807,7 +1864,8 @@ def draw_edge_metric(ax, st, rows):
                        ml.Line2D([], [], marker="o", ls="", color=st.RED, label="up to 4B"),
                        ml.Line2D([], [], marker="s", ls="", color=st.RED_DARK, label="up to 10B"),
                        ml.Line2D([], [], marker="D", ls="", mfc="none", mec=st.BLUE, mew=1.2, label="commercial"),
-                       ml.Line2D([], [], marker="|", ls="", color=st.INK, mew=1.4, ms=7, label="lower bound")],
+                       ml.Line2D([], [], marker="|", ls="", color=st.INK, mew=1.4, ms=7, label="lower bound"),
+                       ml.Line2D([], [], marker="X", ls="-", lw=1.0, color=st.RED_DARK, ms=5.5, label="measured 4-bit")],
               loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=3, handletextpad=0.1, columnspacing=0.8)
 
 
@@ -2227,14 +2285,15 @@ def draw_gap_by_area(ax, st, gaps, area_of):
     pos = [g for g in gaps if 100 - g[2] >= 0.05 and g[3] != "none"]
     pos.sort(key=lambda g: -(100 - g[2]))
     labs = [short_sub(g[0]) for g in pos]
-    labs = [f"{l} ({g[1].split('_')[0]})" if labs.count(l) > 1 else l for l, g in zip(labs, pos)]
+    labs = [f"{l} ({g[1].split('_')[0].replace('lmarena', 'arena')})" if labs.count(l) > 1 else l
+            for l, g in zip(labs, pos)]
     for i, g in enumerate(pos):
         v = max(0.0, 100 - g[2])
         ax.barh(i, v, height=0.6, color=st.AREA_COLOR[area_of[g[0]]], zorder=3)
         ax.text(v + 0.4, i, f"{v:.0f}",
                 va="center", ha="left", fontsize=st.TICK - 2, color=st.INK)
     n0 = len(gaps) - len(pos) - len(nonec)
-    ax.set_yticks(range(len(pos)), labs)
+    ax.set_yticks(range(len(pos)), labs, fontsize=st.TICK - 2)   # 7+ rows in a short panel: smaller ticks
     ax.set_ylim(len(pos) - 0.5 + 1.6, -0.6)
 
     hi = max([100 - g[2] for g in pos] + [5])
@@ -2425,7 +2484,9 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     S = router_data(router_path, nums)
     hotswap_data(nums, out)
     memcheck_data(nums)
-    nums.set("areas.scored", len({r[0]["area"] for r in rows if r[3] is not None}))
+    # areas with at least one scored edge model (same count as Appendix Table 4)
+    nums.set("areas.scored", len({r["area"] for r in atlas["records"] if r.get("role") == "edge" and any(
+        (v or {}).get("value") is not None for v in (r.get("norm_score") or {}).values())}))
     v1, grids = reach_data(atlas, subs, tier_ids, nums)
     _, grids_mp = reach_data(atlas, subs, tier_ids, nums, mode="mp")
     areas = [a for a in AREA_ORDER if any(x[0] == a for x in seen.values())] or AREA_ORDER[:5]
@@ -2451,6 +2512,10 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.25, 0.9]})
     order = {a: i for i, a in enumerate(AREA_ORDER)}
     frows = sorted(FRONTIER_ROWS, key=lambda r: (order.get(r[0]["area"], 99), r[0]["id"], r[1]["id"]))
+    gq = [r for r in frows if r[1]["id"] == "gpqa_diamond"]
+    if gq:
+        GPQA_MEAS.clear()
+        GPQA_MEAS.update(gpqa_measured_ratios(ROOT, gq[0][10]))
     draw_edge_metric(ax["B"], st, frows)
     # the title counts metrics with a scored model above 9B (reference not an edge model by construction), not under review
     counted = [r for r in frows if r[0]["id"] not in UNDER_REVIEW]
