@@ -1227,7 +1227,7 @@ def worked_queries(atlas, nums, path):
         r = rec.get(c["best_variant_id"]) or {}
         fit = r.get("compute_fit", {}).get(tier, c["feasibility"])   # the named file's own fit, not the model's best
         u = spec[tier]["usable"]
-        fitt = f"{fit} ({r.get('min_mem_gb', 0):.2f} / {u:.2f}\\,GB)"
+        fitt = f"{fit}{'' if tier == 'cpu_4c_16g' else ', est.'} ({r.get('min_mem_gb', 0):.2f} / {u:.2f}\\,GB)"
         sp = c.get("speed") or {}
         units = {"gen_tok_s": "tok/s", "s_per_image": "s/image", "rtfx": "x real time", "texts_s": "texts/s",
                  "images_s": "images/s", "pairs_s": "pairs/s", "s_per_video": "s/clip", "rtf": "RTF"}
@@ -1861,6 +1861,8 @@ def resolved_headline(atlas, subs, root, nums, path):
         if m == "gpqa_diamond":
             ch = 0.25 * (100.0 if top["y"] > 1.5 else 1.0)       # four-option multiple choice
             nums.set(k + ".chance", 100 * (be["y"] - ch) / (top["y"] - ch), "{:.0f}")
+            if bl:
+                nums.set(k + ".lo.chance", 100 * (bl["y"] - ch) / (top["y"] - ch), "{:.0f}")
             gpqa_measured(root, nums, k, top["y"], be, ch)
         nm = lambda x: esc(x["model"].replace("leaderboard:", "").split("/")[-1])  # noqa: E731
         nums.set(k + ".ref", nm(top)); nums.set(k + ".best", nm(be)); nums.set(k + ".bestlo", nm(bl) if bl else "--")

@@ -994,7 +994,7 @@ def retention_data(atlas, nums):
     for kind, ms in mq.items():
         nums.set(f"measured.quality.{kind}.nmodels", len(ms))
     nums.set("retention.xmodal.nmodels", len({p["model"] for p in xm}))
-    at8 = [p for p in pts if 7.5 <= p["bits"] <= 9 and p["level"] == "MEASURED"]
+    at8 = [p for p in pts if is_8bit(p) and p["level"] == "MEASURED"]
     if at8:
         r8 = [p["ret"] for p in at8]
         nums.set("retention.8bit.n", len(at8))
@@ -1073,6 +1073,8 @@ def retention_data(atlas, nums):
         nums.set("retention.text.4bit.model.maxname", mx.split("/")[-1])
     q4ci = {}
     fq = ROOT / "curated/quant_retention_measured.csv"
+    if fq.exists():   # every text model with a ladder in the released retention file (snapshot or not)
+        nums.set("retfile.text.n", len({r["model_id"] for r in csv.DictReader(open(fq))}))
     if fq.exists():
         for r in csv.DictReader(open(fq)):
             if r["quant_type"] == "Q4_K_M" and r["task"] == "mean" and r["ci95_lo"]:
@@ -1811,6 +1813,8 @@ def draw_edge_metric(ax, st, rows):
             fontsize=st.TICK - 2.5, color=st.GREY)
     for i, (sub, m, b1, b4, b9, b9ab, nbig, n, *_) in enumerate(rows):
         A = 0.25 if sub["id"] in UNDER_REVIEW else 0.75
+        if m["id"] == "lmarena_text":   # twice a win rate, another scale: no markers, the win rate is in the label
+            continue
         xs = [v for v in (b1, b4, b9, b9ab) if v is not None]
         if xs:
             ax.plot([min(xs), 100], [i, i], color=st.GRAY_BG, linewidth=1.2, zorder=1)
@@ -1823,13 +1827,6 @@ def draw_edge_metric(ax, st, rows):
         if b9ab is not None:
             ax.plot(b9ab, i + 0.3, "D", ms=3.8, mfc="none", mec=st.BLUE, mew=1.1, alpha=A, zorder=6)
         lo_b = _[1] if len(_) > 1 else None   # lower bound: only the unquantized file counts
-        if m["id"] == "lmarena_text":   # twice a win rate: not on this axis; the win rates are printed instead
-            t = ax.text(2, i, f"win rate {lo_b / 2:.0f}\u2013{b9 / 2:.0f}% (own scale)"
-                        if lo_b is not None else f"win rate {b9 / 2:.0f}% (own scale)",
-                        ha="left", va="center", fontsize=st.TICK - 2, color=st.INK, zorder=8,
-                        bbox=dict(facecolor="white", edgecolor="none", pad=0.6))
-            t.set_in_layout(False)
-            continue
         if lo_b is not None:
             ax.plot(lo_b, i, "|", ms=7, mew=1.4, color=st.INK, alpha=A, zorder=7)
         if m["id"] == "gpqa_diamond" and GPQA_MEAS:   # our measured 4-bit run: the headline value on this row
@@ -1846,6 +1843,9 @@ def draw_edge_metric(ax, st, rows):
     for sub, m, *_rest in rows:
         nbig = _rest[4]
         lab = f"{short_sub(sub['id'])}: {SHORT_METRIC.get(m['id'], m['id'])}"
+        if m["id"] == "lmarena_text":
+            lo_w, up_w = _rest[7], _rest[2]
+            lab += f" (win {lo_w / 2:.0f}\u2013{up_w / 2:.0f}%)" if lo_w is not None else f" (win {up_w / 2:.0f}%)"
         if nbig < 5:
             lab += f" ({nbig})"
         if sub["id"] in UNDER_REVIEW:
@@ -1931,12 +1931,20 @@ def draw_retention(ax, st, pts):
     ax.set_ylabel("Quality retained (%)")
 
 
+def is_8bit(p):
+    """An 8-bit retention point: a text Q8_0 file, or int8 elsewhere. Effective bits alone are not enough: small
+    models' Q6_K files exceed 7.5 bits per weight once the unquantized embeddings are counted."""
+    if p["area"] == "text":
+        return (p.get("quant") or "").upper().startswith("Q8")
+    return 7.5 <= p["bits"] <= 9
+
+
 RET8_FLOOR = 60  # y-axis floor of Fig. 2B; values below are drawn as arrows with their value
 
 
 def draw_retention_size(ax, st, pts):
     """Same bits in every modality: 8-bit (int8 / Q8_0) retention by size band and area, one dot per model."""
-    sel = [p for p in pts if 7.5 <= p["bits"] <= 9 and p["level"] == "MEASURED"]
+    sel = [p for p in pts if is_8bit(p) and p["level"] == "MEASURED"]
     if not sel:
         return empty_panel(ax, "8-bit retention by size", "needs MEASURED retention")
     areas = [a for a in AREA_ORDER if any(p["area"] == a for p in sel)]
@@ -2229,7 +2237,8 @@ def draw_tier_choice(ax, st, data):
     ax.barh(ys, [d[2] for d in data], color=st.RED_DARK, height=0.72, label="fit and scored", zorder=3)
     ax.scatter([d[3] for d in data], list(ys), marker="|", s=60, color="black", linewidths=1.2, zorder=4,
                label="no tight files")
-    ax.set_yticks(list(ys), [short_tier(d[0]) for d in data], fontsize=st.TICK - 1.5)
+    ax.set_yticks(list(ys), [short_tier(d[0]) + ("" if d[0] == HOST_TIER else " est.") for d in data],
+                  fontsize=st.TICK - 1.5)   # only the host tier is measured; the others are estimates
     for lab, d in zip(ax.get_yticklabels(), data):
         if d[0] == HOST_TIER:
             lab.set_fontweight("bold")

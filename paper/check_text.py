@@ -36,6 +36,9 @@ def main():
         for m in re.finditer(r"(?<![\d.])(\d+(?:\.\d+)?)\s?%?\s?(?:to|–|-|--)\s?\1\s?%", text):
             print(f"range with equal ends: '{m.group(0)}'")
             bad += 1
+        for m in re.finditer(r"AUTHOR-[A-Z]+|\bREMAIN\b|\[not yet released\]|\bTODO\b|\bXXX\b", text):
+            print(f"author marker left in PDF: '{m.group(0)}'")   # placeholders must never reach a submission
+            bad += 1
         for m in re.finditer(r"\[(?:x|fig1|res|edge|gap|tiers)\.[\w.]+\]", text):
             print(f"unresolved macro in PDF: {m.group(0)}")
             bad += 1
