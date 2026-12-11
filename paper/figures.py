@@ -1528,6 +1528,9 @@ def agreement(atlas, nums):
         nums.set("agree.minrho", min(r for _, r in out), "{:.2f}")
 
 
+MEMCHECK = []  # (file GB, computed need GB, measured peak GB)
+
+
 def memcheck_data(nums):
     """Measured peak resident memory (llama-bench, no mmap, 4,096-token context, GitHub-hosted 16 GB runners) against
     the computed min_mem_gb of the same files (bench/memcheck/, docs/reports/memcheck_run<id>.csv). Keys mem.*."""
@@ -1558,6 +1561,14 @@ def memcheck_data(nums):
     nums.set("mem.mindisk", min(float(r["disk_gb"]) for r in ok), "{:.1f}")
     nums.set("mem.maxdisk", max(float(r["disk_gb"]) for r in ok), "{:.1f}")
     nums.set("mem.run", Path(ok[0].get("run_url", "")).name)
+    big = [r for r in ok if float(r["disk_gb"]) >= 2.0]
+    if big:
+        rb = [float(r["peak_rss_gb"]) / float(r["predicted_gb"]) for r in big]
+        nums.set("mem.big.n", len(big))
+        nums.set("mem.big.ratio.median", 100 * statistics.median(rb), "{:.0f}")
+        nums.set("mem.big.ratio.max", 100 * max(rb), "{:.0f}")
+        nums.set("mem.big.under", sum(1 for x in rb if x > 1))
+    MEMCHECK[:] = [(float(r["disk_gb"]), float(r["predicted_gb"]), float(r["peak_rss_gb"])) for r in ok]
 
 
 def hotswap_data(nums, out):
@@ -2433,6 +2444,23 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     area_legend(fig, st, areas)
     st.panel_labels(axes)
     save(fig, "fig_x_catalog")
+
+    # Appendix: measured peak memory vs the computed need (fit check on the 16 GB runners)
+    if MEMCHECK:
+        fig, ax = plt.subplots(figsize=(st.COL, 2.6), layout="constrained")
+        xs = [m[1] for m in MEMCHECK]
+        ys = [m[2] for m in MEMCHECK]
+        hi = max(xs + ys) * 1.08
+        ax.plot([0, hi], [0, hi], color=st.GRAY_DARK, linestyle="--", linewidth=0.8)
+        ax.axvline(12, color=st.GRAY, linestyle=":", linewidth=0.8)
+        ax.axhline(12, color=st.GRAY, linestyle=":", linewidth=0.8)
+        ax.scatter(xs, ys, s=14, color=st.RED, edgecolors="white", linewidths=0.4, zorder=3)
+        ax.text(12, 0.4, " 12 GB usable", fontsize=7, color=st.GRAY_DARK)
+        ax.set_xlim(0, max(hi, 13))
+        ax.set_ylim(0, max(hi, 13))
+        ax.set_xlabel("Computed memory need (GB)")
+        ax.set_ylabel("Measured peak (GB)")
+        save(fig, "fig_x_memcheck")
 
     # Figure 2 (1x3): quantization and speed
     fig, axes = plt.subplots(1, 4, figsize=(st.FULL, 2.7), layout="constrained",

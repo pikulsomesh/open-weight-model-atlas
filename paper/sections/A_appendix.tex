@@ -158,6 +158,15 @@ Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable me
 \gentab{tab_fit_sens}
 \end{table}
 
+\paragraph{Measured peak memory.} To check the computed need against a measurement, we drew \AV{mem.nall} text GGUF files from the snapshot (one per model, spread evenly over log file size from 0.1 to 11\,GB, fixed seed; \texttt{bench/memcheck/}) and ran each with \texttt{llama-bench} on the 16\,GB GitHub-hosted runners at a 4,096-token context (\texttt{-d 4096}), with weights read into memory rather than memory-mapped, recording the peak resident set size with \texttt{/usr/bin/time -v} (run \AV{mem.run}). \AV{mem.n} files ran; \AV{mem.nfail} could not be loaded by llama.cpp (vision-tower, draft-model and legacy GPT-2 files). The measured peak is a median \AV{mem.ratio.median}\% of the computed need (\AV{mem.ratio.min}--\AV{mem.ratio.max}\%; Figure~\ref{fig:x-memcheck}). The fixed 0.5\,GB overhead overstates small files; for the \AV{mem.big.n} files of at least 2\,GB, which decide fit on most tiers, the measurement is a median \AV{mem.big.ratio.median}\% of the computed need and above it for \AV{mem.big.under}, by up to \AV{mem.diff.max}\,GB, mostly from llama.cpp's compute buffers at a 2,048-token batch. The largest measured peak is \AV{mem.maxgb}\,GB, and no file crosses the 12\,GB usable bound of the host tier in either direction. Tight fits (above $0.9\times$ usable memory) on smaller tiers may therefore not load; the tight flag marks them.
+
+\begin{figure}[!htb]
+\centering
+\genfig[0.48\textwidth]{fig_x_memcheck}
+\caption{\textbf{Computed memory need tracks measured peak memory, and runs above it by up to \AV{mem.diff.max}\,GB for files of several GB.} One point per GGUF file ($n=\AV{mem.n}$), \texttt{llama-bench} at a 4,096-token context, weights read into memory, GitHub-hosted 16\,GB runners; dashed: $y=x$; dotted: the host tier's 12\,GB usable memory. \lev{measured}.}
+\label{fig:x-memcheck}
+\end{figure}
+
 \section{License decision procedure and edge cases}
 \label{app:license}
 Apply in order. The first rule that fires sets the tier. (1) \emph{Identifiable?} Exactly one governing text, with the license file, card metadata and card prose in agreement; otherwise E. (2) \emph{Non-commercial?} Any clause prohibiting commercial use or limiting use to research gives D. D outranks C. (3) \emph{Copyleft?} Derivatives of the weights must be released under the same terms, or source must be offered to network users: C, with the scope quoted. (4) \emph{Extra conditions?} Any of: user or revenue cap; naming requirement beyond notice retention; acceptable-use restrictions; hosting or model-as-a-service restriction; territorial exclusion; restriction on using outputs: B. (5) Otherwise A. If any step cannot be answered with confidence from the text, the tier is E and the open question is recorded. A quantized repackage or fine-tune inherits the most restrictive license in its lineage unless its own text validly says otherwise.
