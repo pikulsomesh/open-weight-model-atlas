@@ -2,141 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `gradientai/llama-3`
+## Family `facebook/contriever-msmarco`
 
-- Representative repo: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k (10,210 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `License` (verbatim)
-Source: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k/blob/main/License
-
-```text
-META LLAMA 3 COMMUNITY LICENSE AGREEMENT
-Meta Llama 3 Version Release Date: April 18, 2024
-
-“Agreement” means the terms and conditions for use, reproduction, distribution and modification of the
-Llama Materials set forth herein.
-
-“Documentation” means the specifications, manuals and documentation accompanying Meta Llama 3
-distributed by Meta at https://llama.meta.com/get-started/.
-
-“Licensee” or “you” means you, or your employer or any other person or entity (if you are entering into
-this Agreement on such person or entity’s behalf), of the age required under applicable laws, rules or
-regulations to provide legal consent and that has legal authority to bind your employer or such other
-person or entity if you are entering in this Agreement on their behalf.
-
-“Meta Llama 3” means the foundational large language models and software and algorithms, including
-machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
-fine-tuning enabling code and other elements of the foregoing distributed by Meta at
-https://llama.meta.com/llama-downloads.
-
-“Llama Materials” means, collectively, Meta’s proprietary Meta Llama 3 and Documentation (and any
-portion thereof) made available under this Agreement.
-
-“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, if you are an entity, your
-principal place of business is in the EEA or Switzerland) and Meta Platforms, Inc. (if you are located
-outside of the EEA or Switzerland).
-
-By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
-you agree to be bound by this Agreement.
-
-1. License Rights and Redistribution.
-
-  a. Grant of Rights. You are granted a non-exclusive, worldwide, non-transferable and royalty-free
-limited license under Meta’s intellectual property or other rights owned by Meta embodied in the Llama
-Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the
-Llama Materials.
-
-  b. Redistribution and Use.
-
-      i. If you distribute or make available the Llama Materials (or any derivative works
-thereof), or a product or service that uses any of them, including another AI model, you shall (A) provide
-a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Meta
-Llama 3” on a related website, user interface, blogpost, about page, or product documentation. If you
-use the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
-distributed or made available, you shall also include “Llama 3” at the beginning of any such AI model
-name.
-
-      ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part 
-of an integrated end user product, then Section 2 of this Agreement will not apply to you.
-
-      iii. You must retain in all copies of the Llama Materials that you distribute the following
-attribution notice within a “Notice” text file distributed as a part of such copies: “Meta Llama 3 is
-licensed under the Meta Llama 3 Community License, Copyright © Meta Platforms, Inc. All Rights
-Reserved.”
-
-      iv. Your use of the Llama Materials must comply with applicable laws and regulations
-(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama
-Materials (available at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by
-reference into this Agreement.
-
-      v. You will not use the Llama Materials or any output or results of the Llama Materials to
-improve any other large language model (excluding Meta Llama 3 or derivative works thereof).
-
-2. Additional Commercial Terms. If, on the Meta Llama 3 version release date, the monthly active users
-of the products or services made available by or for Licensee, or Licensee’s affiliates, is greater than 700
-million monthly active users in the preceding calendar month, you must request a license from Meta,
-which Meta may grant to you in its sole discretion, and you are not authorized to exercise any of the
-rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
-
-3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY
-OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF
-ANY KIND, AND META DISCLAIMS ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED,
-INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT,
-MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR
-DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND
-ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND
-RESULTS.
-
-4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF
-LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING
-OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL,
-INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF META OR ITS AFFILIATES HAVE BEEN ADVISED
-OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-
-5. Intellectual Property.
-
-  a. No trademark licenses are granted under this Agreement, and in connection with the Llama
-Materials, neither Meta nor Licensee may use any name or mark owned by or associated with the other
-or any of its affiliates, except as required for reasonable and customary use in describing and
-redistributing the Llama Materials or as set forth in this Section 5(a). Meta hereby grants you a license to
-use “Llama 3” (the “Mark”) solely as required to comply with the last sentence of Section 1.b.i. You will
-comply with Meta’s brand guidelines (currently accessible at
-https://about.meta.com/brand/resources/meta/company-brand/ ). All goodwill arising out of your use
-of the Mark will inure to the benefit of Meta.
-
-  b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with
-respect to any derivative works and modifications of the Llama Materials that are made by you, as
-between you and Meta, you are and will be the owner of such derivative works and modifications.
-
-  c. If you institute litigation or other proceedings against Meta or any entity (including a
-cross-claim or counterclaim in a lawsuit) alleging that the Llama Materials or Meta Llama 3 outputs or
-results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other
-rights owned or licensable by you, then any licenses granted to you under this Agreement shall
-terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold
-harmless Meta from and against any claim by any third party arising out of or related to your use or
-distribution of the Llama Materials.
-
-6. Term and Termination. The term of this Agreement will commence upon your acceptance of this
-Agreement or access to the Llama Materials and will continue in full force and effect until terminated in
-accordance with the terms and conditions herein. Meta may terminate this Agreement if you are in
-breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete
-and cease use of the Llama Materials. Sections 3, 4 and 7 shall survive the termination of this
-Agreement.
-
-7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of
-the State of California without regard to choice of law principles, and the UN Convention on Contracts
-for the International Sale of Goods does not apply to this Agreement. The courts of California shall have
-exclusive jurisdiction of any dispute arising out of this Agreement.
-```
-
-## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
-
-- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,192 downloads)
+- Representative repo: https://huggingface.co/facebook/contriever-msmarco (11,993 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -145,43 +13,54 @@ exclusive jurisdiction of any dispute arising out of this Agreement.
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `botp/stable-diffusion-v1-5`
+## Family `qualcomm-ai-research/mobilewan`
 
-- Representative repo: https://huggingface.co/botp/stable-diffusion-v1-5 (10,113 downloads)
+- Representative repo: https://huggingface.co/Qualcomm-AI-Research/mobilewan (11,941 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: bsd-3-clause-clear
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.qualcomm.com/site/responsible-ai-license
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the BSD 3-Clause Clear license and the Qualcomm responsible AI license: https://www.qualcomm.com/site/responsible-ai-license
+```
+
+## Family `minthy/rouwei-0.8`
+
+- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (11,931 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `argmaxinc/speakerkit-pro`
-
-- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (10,095 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
-- Gated: no
-
-### `LICENSE_NOTICE.txt` (verbatim)
-Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+### Model card: License section (verbatim)
 
 ```text
-Argmax proprietary and confidential. Under NDA.
-
-Copyright 2024 Argmax, Inc. All rights reserved.
-
-Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
-
-Please contact Argmax for licensing information at info@argmaxinc.com.
-
+Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
 ```
 
-## Family `vdo/stable-video-diffusion-img2vid-xt-1-1`
+## Family `sd2-community/stable-diffusion-2-inpainting`
 
-- Representative repo: https://huggingface.co/vdo/stable-video-diffusion-img2vid-xt-1-1 (10,053 downloads)
+- Representative repo: https://huggingface.co/sd2-community/stable-diffusion-2-inpainting (11,873 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `woovee/minimax-h3-image-lowvram`
+
+- Representative repo: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM (11,772 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -189,370 +68,293 @@ Please contact Argmax for licensing information at info@argmaxinc.com.
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/vdo/stable-video-diffusion-img2vid-xt-1-1/blob/main/LICENSE
+Source: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM/blob/main/LICENSE
 
 ```text
-STABILITY AI NON-COMMERCIAL RESEARCH COMMUNITY LICENSE AGREEMENT	
-Dated: February 2, 2024
+MiniMax-H3-Image COMMUNITY LICENSE AGREEMENT
+MiniMax-H3-Image release date/License date: November 10, 2026.
+The scope of this License Agreement (this “Agreement”) is expressly limited to the “Applicable Territory” as defined below.
+By clicking to accept, or by using, reproducing, modifying, distributing, running, or displaying any portion or element of the MiniMax-H3-Image Works (including through any Hosted Service) in any manner, you acknowledge and accept the terms of this Agreement, and this Agreement shall take immediate effect upon the occurrence of such act.
+I.  Definitions
+1. “Acceptable Use Policy” means the policy published by MiniMax in Exhibit A.
+2. “Agreement” means the terms and conditions set forth herein that govern the use, reproduction, distribution, modification, running, and display of the MiniMax-H3-Image Works or any portion or element thereof.
+3. “Applicable Territory” means worldwide, excluding the Excluded Territories.
+4. “Documentation” means the specifications, manuals, and documentation concerning MiniMax-H3-Image that are publicly released by MiniMax.
+5. “Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the United States of America.  
+6. “MiniMax-H3-Image” means the image generation model, together with its software and algorithms, including trained model weights, parameters (including optimizer states), prompt-enhancement models, inference-supporting code, and other elements thereof made publicly available by Us, as released at https://huggingface.co/MiniMaxAI/MiniMax-H3-Image.
+7. “MiniMax-H3-Image Works” means (i) the Materials, (ii) the Model Derivatives, and (iii) all derivatives thereof.
+8. “Hosted Service” means a service through which MiniMax-H3-Image or its Model Derivatives is hosted or operated and its functionality is made available to Third Parties, including via application programming interfaces (APIs), web access, or any other electronic or remote means.
+9. “Licensee,” “you,” or “your” means the natural or legal person exercising rights and/or using the MiniMax-H3-Image Works for any purpose in any field of use under this Agreement.
+10. “Materials” means, collectively, MiniMax-H3-Image and the Documentation (and any portion thereof), in each case as made available by MiniMax under this Agreement and proprietary to MiniMax.
+11. “Model Derivatives” means all of the following: (i) any modification of MiniMax-H3-Image or any Model Derivative thereof; (ii) any work based on MiniMax-H3-Image or any Model Derivative thereof; or (iii) any other machine learning model created by transferring the patterns of the weights, parameters, operational patterns, or Outputs of MiniMax-H3-Image or any Model Derivative thereof to another model, such that the latter model exhibits behavior similar to MiniMax-H3-Image or its Model Derivatives, including by distillation methods, methods using intermediate data representations, or methods based on training using synthetic-data Outputs generated by MiniMax-H3-Image or its Model Derivatives. For the avoidance of doubt, Outputs are not deemed Model Derivatives.
+12. “Output” means any result of operating or otherwise using MiniMax-H3-Image or any Model Derivatives (including through Hosted Service).
+13. “Third Party” means any natural or legal person that is not under common control with us or with you.
+14. “Including” means “including but not limited to.”
+15. “We,” “Us”  or  “MiniMax” means Nanonoble Pte. Ltd..
+II.  Grant of Rights
+Solely within the Applicable Territory, we grant you a non-exclusive, non-transferable, royalty-free, limited license to use, reproduce, distribute, create derivative works (including Model Derivatives), and modify the Materials in accordance with the terms of this Agreement and the Acceptable Use Policy, based on the intellectual property and other rights owned by MiniMax that are embodied in or used by the Materials. You shall not violate (or encourage or permit any person to violate) any term of this Agreement or the Acceptable Use Policy.
+We will continuously evaluate the applicable laws, regulations and compliance requirements for the Excluded Territories. In the meantime, should any person in such Excluded Territories be interested in deploying our models, you are welcome to contact us about obtaining a license, which will be granted based on robust controls and guardrails for purposes of complying with the laws, regulations and compliance requirements of the Excluded Territories.
+III.  Distribution and Redistribution
+Subject to and conditioned on your continuing compliance with this Agreement, including its territorial restrictions and the Acceptable Use Policy, and solely within the Applicable Territory, you may distribute or make available the MiniMax-H3-Image Works to Third Parties within the Applicable Territory; provided, that all of the following conditions are met:
+1. You must provide a copy of this Agreement to all such Third Parties who receive the MiniMax-H3-Image Works or use your products or services related thereto;
+2. You must cause any modified files to carry prominent notices stating that you have modified such files;
+3. You are encouraged to:
+  a. display a notice on any product or service developed using MiniMax-H3-Image indicating that the product or service is “Powered by MiniMax-H3-Image”; 
+  b. add an AI-generation identifier to files produced using generative AI models including MiniMax-H3-Image; and
+  c. publish at least one technical blog post or a public statement describing your experience using MiniMax-H3-Image Works;
+4. All distributions to Third Parties (other than through Hosted Service) must be accompanied by a “NOTICE” text file containing the following notice:
+  “MiniMax-H3-Image is licensed under the MiniMax-H3-Image Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.”
+You may add your own copyright notices on your modifications; except as provided in this Section and in Section V, however, you may not impose additional or different terms and conditions on the use, reproduction, or distribution of your modifications or of any aggregate Model Derivatives, and your use, reproduction, modification, distribution, running, and display of the work must otherwise comply with the terms and conditions of this Agreement (including the provisions concerning the Applicable Territory). If you receive the MiniMax-H3-Image Works from a Licensee as part of an integrated end-user product, the provisions of Section III of this Agreement do not apply to you, but Section V and Exhibit A remain applicable.
+IV.  Additional Commercial Terms
+1. You shall obtain a separate, prior written authorization from MiniMax by sending a request through https://platform.minimax.io/license, if the Annualized Revenue of you and/or your affiliates exceeds 1 Million USD, or, you provide Hosted Service(s) to any Third Parties.
+2. You shall prominently display “MiniMax-H3-Image”on the user interface of commercial product or service that uses MiniMax-H3-Image or MiniMax-H3-Image Works.
+V. Use Restrictions
+1. Your use of the MiniMax-H3-Image Works must comply with applicable laws and regulations (including trade-compliance laws and regulations) and must comply with the Acceptable Use Policy for the MiniMax-H3-Image Works, which is incorporated into this Agreement by reference. 
+2. Before providing access to the MiniMax-H3-Image Works or any product, service, or Hosted Service incorporating them, you must bind each recipient or user to enforceable terms at least as protective as the use restrictions in this Section V and Exhibit A, and you must notify each recipient or user that those restrictions apply.
+3. You may not use the MiniMax-H3-Image Works or any of their Outputs or results to improve any other artificial intelligence model (other than MiniMax-H3-Image or its Model Derivatives).
+4. You may not use, reproduce, modify, distribute, or display the MiniMax-H3-Image Works or any of their Outputs or results outside the Applicable Territory. Any such use outside the Applicable Territory is not authorized by this Agreement.
+5. If you provide or make available to any Third Party a product, service, or Hosted Service that permits the generation of Outputs using MiniMax-H3-Image or any Model Derivative, you must, before making that product or service available and throughout its operation, implement, maintain, test, and periodically review reasonable and proportionate technical and organizational safeguards designed to prevent and mitigate access, uses, and Outputs that violate this Section V or Exhibit A, including uses or Outputs that infringe, misappropriate, or otherwise violate any Third Party’s intellectual-property or other rights. You must not knowingly disable, materially weaken, or permit the circumvention of those safeguards. You must maintain a reasonably accessible mechanism for reporting suspected violations. Upon receiving a good-faith report or otherwise obtaining actual knowledge of a violation, you must promptly investigate and take reasonable steps within your control to stop or mitigate the violation, including removing or disabling access to offending content or services and suspending or terminating repeat violators where appropriate. You are responsible for implementing and enforcing these requirements with respect to your products, services, systems, users, and downstream recipients.
+VI.  Intellectual Property
+1. Subject to MiniMax’s rights in the MiniMax-H3-Image Works (and the intellectual property therein), and to your compliance with the terms and conditions of this Agreement, as between you and MiniMax, you will own the derivative works and modifications of the Materials that you have created or had created, as well as any Model Derivatives.
+2. Except for the limited license expressly granted in this paragraph, no trademark license is granted under this Agreement; with respect to MiniMax-H3-Image Works, the Licensee may not use any name or mark owned by or associated with MiniMax or any of its affiliates, except as reasonably and customarily necessary to describe and distribute the MiniMax-H3-Image Works. MiniMax hereby grants you a license to use the “MiniMax-H3-Image” mark (the “Mark”) within the Applicable Territory solely for the purpose of complying with Section III.3; provided, that you comply with all applicable trademark-protection laws. All goodwill arising from your use of the Mark shall inure to the benefit of MiniMax.
+3. If you bring or assert any suit or other legal proceeding (including a cross-claim or counterclaim in any action) against us or any other natural or legal person alleging that the Materials, any Output, or any portion of the foregoing infringes any intellectual property right or other right owned by you or for which you can obtain a license, all licenses granted to you under this Agreement will terminate as of the date such suit or proceeding is filed. You shall defend, indemnify, and hold us harmless against any Third-Party claim arising out of or related to the use or distribution of the MiniMax-H3-Image Works by you or by any Third Party.
+4. MiniMax claims no rights over the Outputs you generate. You and your users are entirely responsible for the Outputs and any subsequent use thereof.
+VII.  Disclaimers and Limitations of Liability
+1. We have no obligation to support, update, provide training for, or develop any further version of the MiniMax-H3-Image Works, or to grant any license with respect thereto.
+2. UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE MiniMax-H3-Image WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE MiniMax-H3-Image WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE MiniMax-H3-Image WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
+3. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MINIMAX OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE MiniMax-H3-Image WORKS OR OUTPUTS, EVEN IF MINIMAX OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+VIII.  Term and Termination
+1. This Agreement is effective from the moment you accept this Agreement or begin accessing the Materials, and, subject to your compliance with its terms and conditions, will remain in effect until terminated as provided herein.
+2. If you breach any term or condition of this Agreement, we have the right to terminate this Agreement. Upon termination, you must immediately cease accessing, using, and distributing the MiniMax-H3-Image Works; delete or destroy all copies within your possession or control; and notify each downstream recipient that your authorization has ended. The obligations in the preceding sentence and Sections VI.1, VI.3, VII, and IX survive termination.
+IX.  Governing Law and Jurisdiction
+1. This Agreement, and any dispute arising out of or related to this Agreement, shall be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to its conflict-of-laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+2. Any dispute arising out of or related to this Agreement shall be subject to the exclusive jurisdiction of the courts of the Hong Kong Special Administrative Region of the People’s Republic of China with competent jurisdiction. Both MiniMax and the Licensee hereby consent to the exclusive jurisdiction of such courts for any such dispute.
+Additional Note: Please note that the text-to-image prompt enhancer model (https://huggingface.co/MiniMaxAI/MiniMax-H3-Image-PE, "T2I PE Model") of MiniMax-H3-Image is derived from Qwen3.8-27B licensed under Apache 2.0 License: https://huggingface.co/Qwen/Qwen3.8-27B. The T2I PE Model is part of MiniMax-H3-Image and is accordingly subject to this Agreement for the avoidance of doubt.
 
-By clicking “I Accept” below or by using or distributing any portion or element of the Models, Software, Software Products or Derivative Works, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to use the Software Products or Derivative Works through this License, and you must immediately cease using the Software Products or Derivative Works. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to Stability AI that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the Software Products or Derivative Works on behalf of your employer or other entity.
-
-"Agreement" means this Stable Non-Commercial Research Community License Agreement.
-
-“AUP” means the Stability AI Acceptable Use Policy available at https://stability.ai/use-policy, as may be updated from time to time.
-
-"Derivative Work(s)” means (a) any derivative work of the Software Products as recognized by U.S. copyright laws and (b) any modifications to a Model, and any other model created which is based on or derived from the Model or the Model’s output. For clarity, Derivative Works do not include the output of any Model.
-
-“Documentation” means any specifications, manuals, documentation, and other written information provided by Stability AI related to the Software.
-
-"Licensee" or "you" means you, or your employer or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-
-“Model(s)" means, collectively, Stability AI’s proprietary models and algorithms, including machine-learning models, trained model weights and other elements of the foregoing, made available under this Agreement.
-
-“Non-Commercial Uses” means exercising any of the rights granted herein for the purpose of research or non-commercial purposes. Non-Commercial Uses does not include any production use of the Software Products or any Derivative Works. 
-
-"Stability AI" or "we" means Stability AI Ltd. and its affiliates.
-
-
-"Software" means Stability AI’s proprietary software made available under this Agreement. 
-
-“Software Products” means the Models, Software and Documentation, individually or in any combination. 
-
-
-
-1. 	License Rights and Redistribution. 
-a.  	Subject to your compliance with this Agreement, the AUP (which is hereby incorporated herein by reference), and the Documentation, Stability AI grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Stability AI’s intellectual property or other rights owned or controlled by Stability AI embodied in the Software Products to use, reproduce, distribute, and create Derivative Works of, the Software Products, in each case for Non-Commercial Uses only. 
-b.   You may not use the Software Products or Derivative Works to enable third parties to use the Software Products or Derivative Works as part of your hosted service or via your APIs, whether you are adding substantial additional functionality thereto or not. Merely distributing the Software Products or Derivative Works for download online without offering any related service (ex. by distributing the Models on HuggingFace) is not a violation of this subsection. If you wish to use the Software Products or any Derivative Works for commercial or production use or you wish to make the Software Products or any Derivative Works available to third parties via your hosted service or your APIs, contact Stability AI at https://stability.ai/contact.    
-c.	If you distribute or make the Software Products, or any Derivative Works thereof, available to a third party, the Software Products, Derivative Works, or any portion thereof, respectively, will remain subject to this Agreement and you must (i) provide a copy of this Agreement to such third party, and (ii) retain the following attribution notice within a "Notice" text file distributed as a part of such copies: "This Stability AI Model is licensed under the Stability AI Non-Commercial Research Community License, Copyright (c) Stability AI Ltd. All Rights Reserved.” If you create a Derivative Work of a Software Product, you may add your own attribution notices to the Notice file included with the Software Product, provided that you clearly indicate which attributions apply to the Software Product and you must state in the NOTICE file that you changed the Software Product and how it was modified.
-2.	Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE SOFTWARE PRODUCTS  AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE SOFTWARE PRODUCTS, DERIVATIVE WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF THE SOFTWARE PRODUCTS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS. 
-3.	Limitation of Liability. IN NO EVENT WILL STABILITY AI OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN IF STABILITY AI OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING. 
-4.   	Intellectual Property.
-a. 	No trademark licenses are granted under this Agreement, and in connection with the Software Products or Derivative Works, neither Stability AI nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, except as required for reasonable and customary use in describing and redistributing the Software Products or Derivative Works. 
-b.	Subject to Stability AI’s ownership of the Software Products and Derivative Works made by or for Stability AI, with respect to any Derivative Works that are made by you, as between you and Stability AI, you are and will be the owner of such Derivative Works 
-c. 	If you institute litigation or other proceedings against Stability AI (including a cross-claim or counterclaim in a lawsuit) alleging that the Software Products, Derivative Works or associated outputs or results, or any portion of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or claim is filed or instituted. You will indemnify and hold harmless Stability AI from and against any claim by any third party arising out of or related to your use or distribution of the Software Products or Derivative Works in violation of this Agreement. 
-5. 	Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access to the Software Products and will continue in full force and effect until terminated in accordance with the terms and conditions herein. Stability AI may terminate this Agreement if you are in breach of any term or condition of this Agreement. Upon termination of this Agreement, you shall delete and cease use of any Software Products or Derivative Works. Sections 2-4 shall survive the termination of this Agreement. 
-
-6.	Governing Law. This Agreement will be governed by and construed in accordance with the laws of the United States and the State of California without regard to choice of law 
-principles. 
-
-```
-
-## Family `nvidia/nvidia-nemotron-parse-v1.2`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.2 (10,050 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Governing Terms: Your use of this model is governed by the: [NVIDIA Nemotron Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/). Use of the tokenizer included in this model is governed by the [CC-BY-4.0 license](https://creativecommons.org/licenses/by/4.0/).<br>
-```
-
-## Family `nvidia/mistral-nemo-minitron`
-
-- Representative repo: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct (10,012 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Mistral-NeMo-Minitron-8B-Instruct/blob/main/LICENSE
-
-```text
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-[NVIDIA Open Model License](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf)
-```
-
-## Family `vaelico/wulver`
-
-- Representative repo: https://huggingface.co/Vaelico/Wulver (9,962 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://krea.ai/krea-2-licensing
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/Vaelico/Wulver/blob/main/LICENSE.md
-
-```text
-# Krea 2 Community License Agreement
-
-Source: https://www.krea.ai/krea-2-licensing (captured 2026-09-03; verbatim text of the Agreement)
-
-This Krea 2 Community License Agreement (this "Agreement") is a legal agreement between you,
- whether an individual or an entity ("You" or "you"), and Krea.ai, Inc., a Delaware
- corporation ("Krea"), governing Your use of the Krea 2 model, which is made available in two
- downloadable variants: "Krea 2 Raw" and "Krea 2 Turbo." This includes the model weights,
- parameters, architecture, documentation, and any associated materials made available by Krea
- under this Agreement (collectively, the "Krea Model").
- By downloading, accessing, copying, using, or distributing Krea 2 Raw Model, Krea 2 Turbo
- Model, or any Derivative thereof, you acknowledge that you have read, understood, and agree
- to be bound by the terms and conditions of this Agreement. If you do not agree to these
- terms, you may not use the Krea Model.
- 1. DEFINITIONS
- "Commercial Use" means any use of the Krea Model, Derivatives, or Outputs in connection
- with any business, trade, or commercial activity, including but not limited to the sale,
- licensing, or distribution of products or services, or the generation of revenue, whether
- directly or indirectly.
- "Content Filters" means technical and organizational safeguards designed to prevent
- prohibited uses and prohibited Outputs, including but not limited to prompt filtering,
- output filtering, abuse detection, user reporting, moderation workflows, and human review.
- "Derivative" or "Derivative Model" means any (a) modified version of the Krea Model,
- including any fine-tuned, distilled, or merged version, (b) work based on the Krea Model,
- or (c) otherwise modifying the Krea Model or any portion thereof.
- "Enterprise License" means a separate commercial license agreement between you and Krea
- for use of the Krea Model beyond the scope permitted under this Agreement.
- "Output" means any content, data, images, or other materials generated by the Krea Model
- or any Derivative Model in response to an input or prompt. For the avoidance of doubt,
- Outputs do not include any components of the Krea Model, such as fine-tuned versions,
- weights, or parameters.
- "You", "Your", "you" or "your" means the individual or entity entering into this
- Agreement. If you are entering into this Agreement on behalf of your employer or another
- person or entity, "you" and "your" also mean that person or entity, and you represent and
- warrant that (a) you have reached the age of legal consent under applicable law and (b)
- you have the legal authority to bind that person or entity to this Agreement.
-
- 2. LICENSE GRANT AND COMMERCIAL USE TERMS
- 2.1 Grant of Rights. Subject to this Agreement, Krea grants you a limited,
- non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free license
- to use, reproduce, distribute, copy, create Derivatives of, make modifications to, and generate
- Outputs from the Krea Model. Commercial Use of the Krea Model is permitted under this Agreement
- only if you satisfy the requirements of Section 2.3. Any Commercial Use that does not satisfy
- Section 2.3 requires an Enterprise License from Krea prior to such use.
- 2.2 Reservation of Rights. Krea reserves all rights not expressly granted.
- No other licenses are granted, whether by waiver, estoppel, implication, or otherwise.
- 2.3 Revenue Threshold for Commercial Use. Commercial Use under this
- Agreement of the Krea Model, Derivatives, or Outputs is permitted only if you (including
- all affiliated entities under common ownership or control) have total company-wide annual
- revenue of less than one million United States dollars ($1,000,000 USD), calculated on a
- trailing twelve-month basis and including all revenue from all sources. If you meet or
- exceed this threshold, you must obtain a separate enterprise license from Krea prior to
- any Commercial Use. If your revenue meets or exceeds this threshold at any time during
- your use of the Krea Model under this Agreement, you must immediately cease Commercial Use
- and contact Krea. You can obtain a commercial license to run Krea models on your own infrastructure, or direct enterprise license inquiries to [email protected] .
-
- 3. DISTRIBUTION REQUIREMENTS
- 3.1 Distribution Requirements. If you distribute or make available the Krea
- Model (or any Derivative thereof), or a product or service (including another AI model) that
- contains any of them, you shall (a) provide a copy of this Agreement and require each recipient
- to be bound by the Terms of this Agreement; (b) include "Krea" at the beginning of any such
- AI model name (e.g., "Krea 2 [Your Model Name]"); and (c) retain the following attribution
- notice within a "Notice" text file distributed as part of such copies: "Krea 2 is licensed
- under the Krea 2 Community License Agreement. For more information, visit https://krea.ai/krea-2-licensing."
- 3.2 Derivative Distribution Requirements. In the case of distribution of Derivatives
- made by you: (a) your attribution notice must state that you have modified the Krea Model;
- (b) any terms you impose on recipients of your Derivatives must not conflict with this Agreement,
- must not restrict their rights to use the Krea Model under this Agreement, and must include
- warranty and liability protections for Krea that are at least as strong as those in this Agreement;
- and (c) you must not represent that your Derivatives are official Krea products or endorsed
- by Krea, unless Krea authorizes you to do so in writing.
- 3.3 No Removal of Notices. You shall not remove, alter, or obscure any copyright
- notices, license terms, attribution notices, or other proprietary markings contained in or
- accompanying the Krea Model.
-
- 4. RESTRICTIONS AND PROHIBITED USES
- 4.1 General Restrictions. You shall not, and shall not permit any third party
- to:
- (a) Use the Krea Model, any Derivative, or any Output in violation of applicable law,
- regulation, this Agreement, or the Acceptable Use Policy ;
-
- (b) Sublicense, sell, lease, or otherwise transfer the Krea Model or any rights therein,
- except as expressly permitted under Section 3 (Distribution Requirements);
-
- (c) Circumvent or remove any security, usage restrictions, content provenance, or
- watermarking mechanisms in the Krea Model; or
-
- (d) Use or distribute the Krea Model in any manner that does not comply with applicable
- trade compliance laws and regulations, including United States export control and
- sanctions laws.
-
- 4.2 Content Filtering Requirement. You must implement reasonable and appropriate
- Content Filter measures to detect, prevent, and mitigate the generation or distribution of
- prohibited, harmful, or unlawful content through your deployment of the Krea Model or any Derivative.
- Such measures may include, but are not limited to: (a) open-source content classifiers, such
- as Falconsai/nsfw_image_detection, NudeNet, or CompVis safety checker; (b) commercial content
- moderation APIs, such as Hive Moderation or Microsoft Azure AI Content Safety; (c) manual human
- review processes; and/or (d) any combination of the foregoing or other technically appropriate
- measures.
- The foregoing Content Filters are provided as examples only and do not constitute an
- endorsement, recommendation, or warranty by Krea. Krea is not responsible for the
- accuracy, availability, licensing terms, or performance of any third-party Content
- Filters. You are solely responsible for evaluating and selecting Content Filters
- appropriate to your use case and applicable legal requirements.
- 4.3 Content Provenance and AI Disclosure. Where required by applicable law,
- regulation, or platform policy, you must clearly disclose that Outputs were generated using
- artificial intelligence. You are solely responsible for compliance with all applicable content
- provenance, labeling, and disclosure requirements.
- 4.4 Acceptable Use Policy Compliance. You must comply with the Acceptable Use Policy , which is incorporated herein by
- reference.
-
- 5. INTELLECTUAL PROPERTY
- 5.1 Krea's Ownership. As between you and Krea, Krea retains all right, title,
- and interest in and to the Krea Model, including all intellectual property rights therein.
- Nothing in this Agreement transfers or assigns to you any ownership interest in the Krea Model.
- 5.2 Ownership of Derivatives. Subject to Krea's ownership of the underlying
- Krea Model, you own all right, title, and interest in and to any Derivatives that you create,
- including any original contributions, modifications, or improvements made by you. Such ownership
- is subject to and does not limit Krea's rights in the underlying Krea Model or your obligations
- under this Agreement.
- 5.3 Outputs. You own all Outputs you generate, subject to your compliance
- with this Agreement. Krea claims no ownership of Outputs. You are solely and exclusively responsible
- for all Outputs, including their content, accuracy, legality, and any and all consequences
- of their use or distribution.
- 5.4 Trademarks and Implied Licenses. You may use the Krea name only as set
- forth in Section 3 (Distribution Requirements). No other license or right in any Krea intellectual
- property is granted or implied.
-
- 6. DISCLAIMER OF WARRANTIES
- Unless required by applicable law, the Krea Model is provided "as is" and "with all
- faults" without warranty of any kind, express or implied, including but not limited to the
- warranties of merchantability, fitness for a particular purpose, title, non-infringement,
- or accuracy. Krea does not warrant that the Krea Model will meet your requirements, that
- the operation of the Krea Model will be uninterrupted or error-free, or that defects in
- the Krea Model will be corrected.
- Krea makes no representations or warranties regarding the accuracy, reliability,
- completeness, or quality of any Outputs generated by the Krea Model. You acknowledge that
- Outputs may contain errors, inaccuracies, biases, content that infringes or
- misappropriates third-party intellectual property or other rights, or objectionable
- content, and you assume all risk associated with your use of any Outputs. You are solely
- responsible for determining the appropriateness of using the Krea Model and assume all
- risks associated with your use of the Krea Model and any Outputs.
-
- 7. LIMITATION OF LIABILITY
- To the maximum extent permitted by applicable law, in no event shall Krea, its affiliates,
- officers, directors, employees, agents, licensors, or suppliers be liable for any
- indirect, incidental, special, consequential, punitive, or exemplary damages, including
- but not limited to damages for loss of profits, goodwill, use, data, or other intangible
- losses, arising out of or in connection with this Agreement or your use of or inability to
- use the Krea Model, regardless of the theory of liability (contract, tort, products
- liability, strict liability, warranty or otherwise) and even if Krea has been advised of
- the possibility of such damages. The limitations of liability set forth in this section
- shall apply notwithstanding any failure of essential purpose of any limited remedy.
-
- 8. INDEMNIFICATION
- You will indemnify, defend, and hold harmless Krea and its affiliates, officers,
- directors, employees, agents, licensors, and suppliers from and against any and all
- claims, demands, actions, suits, proceedings, losses, damages, liabilities, costs, and
- expenses (including reasonable attorneys' fees and court costs) arising out of or in
- connection with: (a) your access to, use, deployment, or distribution of the Krea Model,
- any Derivative, or any Output; (b) any Derivative created by you or any Output generated
- by you, including any claim arising from the content, accuracy, or legality of such
- Output; (c) your breach of this Agreement, including your failure to implement content
- filters where required (d) your violation of any applicable law, regulation, or
- third-party right; and (e) any claim that your use of the Krea Model, any Derivative, or
- any Output infringes, misappropriates, or otherwise violates any intellectual property,
- privacy, publicity, or other right of any third party.
- Krea reserves the right, at your expense, to assume the exclusive defense and control of
- any matter subject to indemnification by you, and you agree to cooperate with Krea's
- defense of such claims. You shall not settle any claim without Krea's prior written
- consent.
- For the avoidance of doubt, Krea has no obligation to indemnify, defend, or hold harmless
- you or any third party for any claim, loss, or liability arising from or related to the
- Krea Model, any Derivative, any Output, or this Agreement. All indemnification obligations
- under this Agreement run solely from you to Krea.
-
- 9. TERMINATION
- 9.1 Termination for Breach. This Agreement and all rights granted hereunder
- will terminate automatically and immediately upon any breach by you of any term or condition
- of this Agreement.
- 9.2 Termination for Convenience. Krea may terminate this Agreement or any
- rights granted to you under this Agreement for any reason upon thirty (30) days' prior written
- or electronic notice to you.
- 9.3 Litigation Termination. If you bring any legal claim or initiate any legal
- proceeding (including any cross-claim or counterclaim) against Krea or any other person or
- entity arising out of or relating to the Krea Model, any Derivative, any Output, or this Agreement,
- all licenses granted to you under this Agreement will automatically terminate as of the date
- such claim or proceeding is filed.
- 9.4 Effect of Termination. Upon termination of this Agreement for any reason,
- you must immediately cease all use of the Krea Model and any Derivatives, and destroy all copies
- of the Krea Model and any Derivatives in your possession or control. Termination shall not
- relieve you of any obligations accrued prior to termination, including indemnification obligations.
- 9.5 Survival. Sections 1, 4, 5, 6, 7, 8, 9.4, 9.5, and 10 shall survive any
- termination or expiration of this Agreement.
-
- 10. GENERAL
- 10.1 Governing Law. This Agreement shall be governed by and construed in accordance
- with the laws of the State of Delaware, United States of America, without regard to its conflict
- of laws principles.
- 10.2 Entire Agreement. This Agreement, together with the Acceptable Use Policy
- incorporated herein by reference, constitutes the entire agreement between you and Krea with
- respect to the subject matter hereof and supersedes all prior or contemporaneous communications,
- representations, or agreements, whether oral or written.
- 10.3 Severability and Waiver. If any provision of this Agreement is held invalid
- or unenforceable, the remaining provisions continue in full force and effect. Krea's failure
- to exercise or enforce any right or provision of this Agreement will not operate as a waiver
- of such right or provision.
+Exhibit A — Acceptable Use Policy
+MiniMax reserves the right to update this Acceptable Use Policy from time to time. 
+Last revised: November 10, 2026.
+MiniMax is committed to promoting the safe and fair use of its tools and features, including MiniMax-H3-Image. You agree not to use MiniMax-H3-Image, any Model Derivatives, or any Output in any of the following ways:
+1. Use outside the Applicable Territory;
+2. Use in any manner that violates any applicable national, federal, state, local, or international law, regulation, or other legal requirement, or that infringes, misappropriates, or otherwise violates any Third Party’s intellectual-property or other proprietary rights, including through unauthorized reproduction, distribution, public display, public performance, or creation of derivative works;
+3. Use in any manner that may harm yourself or others;
+4. Use to repurpose or distribute the Outputs of MiniMax-H3-Image or any Model Derivatives in order to harm yourself or others;
+5. Use to circumvent or bypass any safety guardrails or safeguards we have implemented;
+6. Use in any manner that exploits or harms, or intends to exploit or harm, minors;
+7. Use to generate or disseminate verifiably false information and/or content for the purpose of harming others or influencing elections;
+8. Use to manufacture or facilitate false online engagement, including fake reviews and other means of false online engagement;
+9. Use to intentionally defame, disparage, or otherwise harass others;
+10. Use to generate and/or disseminate malware (including ransomware) or any other content intended to damage electronic systems;
+11. Use to generate or disseminate personally identifiable information for the purpose of harming others;
+12. Use to generate or disseminate information (including images, code, posts, or articles) in or to any public environment (including via bot tweets or similar means) without clearly and prominently disclosing that such information and/or content is machine-generated;
+13. Use to impersonate another person without that person’s consent, authorization, or lawful right to do so;
+14. Use to make high-risk automated decisions in critical domains that affect individual safety, rights, or well-being (such as law enforcement, immigration, healthcare or medical services, critical-infrastructure management, product-safety components, essential services, credit, employment, housing, education, social scoring, or insurance);
+15. Use in any manner that violates or disregards the social, ethical, or moral standards of other countries or regions;
+16. Use to carry out, assist, threaten, incite, plan, advocate for, or encourage violent extremism or terrorism;
+17. Use for any purpose intended to discriminate against, or harm, individuals or groups based on protected characteristics or categories, online or offline social behavior, or known or predicted personality traits;
+18. Use to intentionally exploit the vulnerabilities of specific populations based on age, social, physical, or psychological characteristics, so as to materially distort the behavior of a member of that group in a manner that causes, or is likely to cause, physical or psychological harm to that person or to others;
+19. Use for military purposes;
+20. Use to engage in any unauthorized or unlicensed professional activity, including but not limited to financial, legal, medical or healthcare, or other professional practice.
 
 ```
 
 ### `NOTICE` (verbatim)
-Source: https://huggingface.co/Vaelico/Wulver/blob/main/NOTICE
+Source: https://huggingface.co/Woovee/MiniMax-H3-Image-LowVRAM/blob/main/NOTICE
 
 ```text
-Krea 2 - Wulver (v0.5; the v0.1 beta files are also in this repository)
+MiniMax-H3-Image is licensed under the MiniMax-H3-Image Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
 
-This model is a modified version (full fine-tune / Derivative) of the Krea 2 model by Krea.
-
-Krea 2 is licensed under the Krea 2 Community License Agreement. For more information, visit https://krea.ai/krea-2-licensing.
-
-Modifications (v0.5): full-parameter fine-tune of Krea 2 Raw on a curated anthro/furry/kemono/anime dataset with multi-format captions and artist tokens (13 epochs at 512 px, the last one with a learning-rate anneal, followed by an artist pass at 512 px and a final curated pass at 1024 px). The Turbo files merge the official Krea 2 Turbo LoRA by Krea into these weights at strength 1.0. The fp8, int8 ConvRot and W4A8 ConvRot files are format conversions of the same weights.
-
-Modifications (v0.1): full-parameter fine-tune of Krea 2 Raw on a curated anthro/furry/kemono/anime dataset with multi-format captions; the Turbo files merge the official Krea 2 Turbo LoRA at a tuned strength.
-
-Weights, text encoder and VAE architecture unchanged.
-
-This Derivative is distributed under the same Krea 2 Community License Agreement (see LICENSE.md), including its Acceptable Use Policy (https://www.krea.ai/krea-2-use-policy). Recipients are bound by that Agreement. Not affiliated with or endorsed by Krea.
+Original model: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image
+Repackaged and quantized files: https://huggingface.co/Comfy-Org/MiniMax-H3-Image
+Source revision: 892de7cb61df49753bf15145a711154803a355cb
+Woovee copied the selected weight files without modification and added this model card, notice and provenance manifest.
 
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-This is a modified version of the **Krea 2** model by Krea.
-Krea 2 is licensed under the [Krea 2 Community License Agreement](https://krea.ai/krea-2-licensing) —
-by using this model you agree to its terms (including the [Acceptable Use Policy](https://www.krea.ai/krea-2-use-policy)).
-The full license text is included as `LICENSE.md` and the attribution notice as `NOTICE` in this repository.
-Not affiliated with or endorsed by Krea.
+Read the included **MiniMax-H3-Image Community License Agreement**, which differs from the older H3 license. It excludes the EU, UK, Republic of Korea and USA under its standard grant. Separate prior written authorization from MiniMax is required for third-party hosted services or annualized revenue above USD 1 million. This repository distributes weights; it does not grant a hosted-service license or override the upstream terms. Do not use the model outside the license's applicable territory without authorization. The Studio deployment is intended for its owner's private use.
 
-<div align="center">
-  <img src="assets/vaelico-logo.png" width="40" alt="Vaelico"><br>
-  <em>by Vaelico — generate online shortly at <a href="https://vaelico.ai">vaelico.ai</a></em>
-</div>
+The original model, architecture and license belong to MiniMax; Comfy-Org produced these repackaged quantized files. See `LICENSE` and `NOTICE`.
 ```
 
-## Family `google/medgemma-2`
+## Family `facebook/mask2former-swin-tiny-coco-panoptic`
 
-- Representative repo: https://huggingface.co/google/medgemma-2-26B-A4B-it (9,906 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-coco-panoptic (11,695 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lykon/dreamshaper-8-inpainting`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,881 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/absolutereality`
+
+- Representative repo: https://huggingface.co/Lykon/AbsoluteReality (11,690 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sdadas/stella-pl-retrieval`
+
+- Representative repo: https://huggingface.co/sdadas/stella-pl-retrieval-8k (11,589 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `openthaigpt/openthaigpt1.5`
+
+- Representative repo: https://huggingface.co/openthaigpt/openthaigpt1.5-7b-instruct (11,568 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/openthaigpt/openthaigpt1.5-7b-instruct/blob/main/LICENSE
+
+```text
+Qwen LICENSE AGREEMENT
+ 
+Qwen LICENSE AGREEMENT Release Date: September 19, 2024
+ 
+By clicking to agree or by using or distributing any portion or element of the Qwen Materials, you will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
+ 
+1. Definitions
+    a. This Qwen LICENSE AGREEMENT (this "Agreement") shall mean the terms and conditions for use, reproduction, distribution and modification of the Materials as defined by this Agreement.
+    b. "We" (or "Us") shall mean Alibaba Cloud.
+    c. "You" (or "Your") shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Materials for any purpose and in any field of use.
+    d. "Third Parties" shall mean individuals or legal entities that are not under common control with us or you.
+    e. "Qwen" shall mean the large language models, and software and algorithms, consisting of trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing distributed by us.
+    f. "Materials" shall mean, collectively, Alibaba Cloud's proprietary Qwen and Documentation (and any portion thereof) made available under this Agreement.
+    g. "Source" form shall mean the preferred form for making modifications, including but not limited to model source code, documentation source, and configuration files.
+    h. "Object" form shall mean any form resulting from mechanical transformation or translation of a Source form, including but not limited to compiled object code, generated documentation, and conversions to other media types.
+ 
+2. Grant of Rights
+You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Alibaba Cloud's intellectual property or other rights owned by us embodied in the Materials to use, reproduce, distribute, copy, create derivative works of, and make modifications to the Materials.
+ 
+3. Redistribution
+You may distribute copies or make the Materials, or derivative works thereof, available as part of a product or service that contains any of them, with or without modifications, and in Source or Object form, provided that you meet the following conditions:
+    a. You shall give any other recipients of the Materials or derivative works a copy of this Agreement;
+    b. You shall cause any modified files to carry prominent notices stating that you changed the files;
+    c. You shall retain in all copies of the Materials that you distribute the following attribution notices within a "Notice" text file distributed as a part of such copies: "Qwen is licensed under the Qwen LICENSE AGREEMENT, Copyright (c) Alibaba Cloud. All Rights Reserved."; and
+    d. You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions for use, reproduction, or distribution of your modifications, or for any such derivative works as a whole, provided your use, reproduction, and distribution of the work otherwise complies with the terms and conditions of this Agreement.
+ 
+4. Restrictions
+If you are commercially using the Materials, and your product or service has more than 100 million monthly active users, you shall request a license from us. You cannot exercise your rights under this Agreement without our express authorization.
+ 
+5. Rules of use
+    a. The Materials may be subject to export controls or restrictions in China, the United States or other countries or regions. You shall comply with applicable laws and regulations in your use of the Materials.
+    b. If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved using Qwen” in the related product documentation.
+ 
+6. Intellectual Property
+    a. We retain ownership of all intellectual property rights in and to the Materials and derivatives made by or for us. Conditioned upon compliance with the terms and conditions of this Agreement, with respect to any derivative works and modifications of the Materials that are made by you, you are and will be the owner of such derivative works and modifications.
+    b. No trademark license is granted to use the trade names, trademarks, service marks, or product names of us, except as required to fulfill notice requirements under this Agreement or as required for reasonable and customary use in describing and redistributing the Materials.
+    c. If you commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against us or any entity alleging that the Materials or any output therefrom, or any part of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is commenced or brought.
+ 
+7. Disclaimer of Warranty and Limitation of Liability
+    a. We are not obligated to support, update, provide training for, or develop any further version of the Qwen Materials or to grant any license thereto.
+    b. THE MATERIALS ARE PROVIDED "AS IS" WITHOUT ANY EXPRESS OR IMPLIED WARRANTY OF ANY KIND INCLUDING WARRANTIES OF MERCHANTABILITY, NONINFRINGEMENT, OR FITNESS FOR A PARTICULAR PURPOSE. WE MAKE NO WARRANTY AND ASSUME NO RESPONSIBILITY FOR THE SAFETY OR STABILITY OF THE MATERIALS AND ANY OUTPUT THEREFROM.
+    c. IN NO EVENT SHALL WE BE LIABLE TO YOU FOR ANY DAMAGES, INCLUDING, BUT NOT LIMITED TO ANY DIRECT, OR INDIRECT, SPECIAL OR CONSEQUENTIAL DAMAGES ARISING FROM YOUR USE OR INABILITY TO USE THE MATERIALS OR ANY OUTPUT OF IT, NO MATTER HOW IT’S CAUSED.
+    d. You will defend, indemnify and hold harmless us from and against any claim by any third party arising out of or related to your use or distribution of the Materials.
+ 
+8. Survival and Termination.
+    a. The term of this Agreement shall commence upon your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+    b. We may terminate this Agreement if you breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, you must delete and cease use of the Materials. Sections 7 and 9 shall survive the termination of this Agreement.
+ 
+9. Governing Law and Jurisdiction.
+    a. This Agreement and any dispute arising out of or relating to it will be governed by the laws of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+    b. The People's Courts in Hangzhou City shall have exclusive jurisdiction over any dispute arising out of this Agreement.
+```
+
+## Family `fastino/glide`
+
+- Representative repo: https://huggingface.co/fastino/GLiDE-2B (7,248 downloads)
+- Other repos: fastino/GLiDE-9B, fastino/GLiDE-0.8B
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE
+
+```text
+Fastino Community License
+
+Copyright (c) 2026 Fastino Inc.
+
+GLiDE is a modified version of Qwen3.5-2B, developed by Alibaba Cloud and licensed under the Apache License, Version 2.0. Qwen3.5-2B and any other third-party components included with the Software remain subject to their original licenses, and nothing in this license limits any rights granted under those licenses. This license applies only to the modifications, model weights, and other contributions made by Fastino Inc.
+
+This license applies to versions of the Software first released by Fastino Inc. on or after September 30, 2026.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the GLiDE model, including its weights and associated software and documentation (the "Software"), to deal in the Software, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or provide copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice, together with a copy of the Apache License, Version 2.0 and all copyright and NOTICE files accompanying Qwen3.5-2B, shall be included in all copies or substantial portions of the Software.
+
+2. If the Software (or any Derivative Work thereof) is used in Production for any Commercial Use by an entity whose Annual Revenue exceeds 10,000,000 US dollars (or the equivalent in other currencies), such entity shall obtain a separate written commercial agreement from Fastino Inc. by contacting hello@fastino.ai with the subject line "GLiDE licensing: commercial agreement request".
+
+3. Annual Revenue is measured over the preceding twelve (12) months and reassessed at the end of each fiscal quarter. An entity that first exceeds the threshold in Section 2 while already using the Software in Production may continue such use for ninety (90) days after the end of the quarter in which the threshold was exceeded, during which it shall request a commercial agreement. If no commercial agreement is in place at the end of that period, the entity's right to use the Software in Production for Commercial Use terminates.
+
+4. If the Software (or any Derivative Work thereof) is used for any Commercial Use, you shall prominently display "Built with Fastino GLiDE" on a related website, user interface, about page, or product documentation.
+
+5. If you create, distribute, or otherwise make available any Derivative Work:
+
+   a. you shall include a copy of this license with such Derivative Work;
+
+   b. you shall distribute such Derivative Work only under the terms of this license, and any recipient or user of such Derivative Work shall be bound by Sections 2 through 4 as a condition of its use; and
+
+   c. Sections 2 through 4 shall apply to any use of a Derivative Work, regardless of whether such Derivative Work was created, modified, or hosted by you or by a third party.
+
+6. For purposes of this license:
+
+   a. "Commercial Use" means any use of the Software or any Derivative Work that is primarily intended for commercial advantage or monetary compensation, including without limitation: (i) offering products or services to third parties for a fee which utilize, incorporate, or rely on the Software or its Derivative Works; (ii) the commercial use of APIs provided by or for the Software or its Derivative Works, whether in a cloud-based, hosted, or other similar environment; and (iii) the use of the Software or its Derivative Works in the internal operations of a for-profit entity.
+
+   b. "Production" means any deployment of the Software or a Derivative Work that serves end users, customers, or employees, or supports business operations, whether offered for a fee or free of charge, including internal tools and customer-facing services. Production does not include evaluation, testing, benchmarking, or research, or a pilot lasting no more than ninety (90) days that does not serve paying customers.
+
+   c. "Annual Revenue" means the aggregate, consolidated gross revenue of an entity and all of its Affiliates over the preceding twelve (12) months.
+
+   d. "Affiliate" means any entity that directly or indirectly controls, is controlled by, or is under common control with another entity, where "control" means ownership of more than fifty percent (50%) of the voting interests of an entity or the power to direct its management and policies.
+
+   e. "Derivative Work" means any modification of, or work based on, the Software, including without limitation fine-tuned, instruction-tuned, merged, quantized, or pruned versions of its model weights, and any model distilled using its model weights.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/fastino/GLiDE-2B/blob/main/NOTICE
+
+```text
+GLiDE
+Developed by Fastino Inc.
+https://fastino.ai
+https://huggingface.co/fastino/GLiDE-2B
+
+GLiDE 2B is a modified version of Qwen3.5-2B developed by Alibaba Cloud.
+Fastino modified the base model for decision modeling. Fastino contributions
+are subject to the Fastino Community License in LICENSE.
+
+Qwen3.5-2B: Copyright 2026 Alibaba Cloud.
+The original upstream license is preserved in licenses/Qwen3.5-2B-LICENSE.
+Qwen and other third-party components remain subject to their original licenses.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+GLiDE’s Fastino contributions are licensed under the <a href="https://huggingface.co/fastino/GLiDE-2B/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">Fastino Community License</a>. Third-party components retain their original licenses; see the <a href="https://huggingface.co/fastino/GLiDE-2B/blob/main/NOTICE" target="_blank" rel="noopener noreferrer">NOTICE</a> for attribution.
+```
 
