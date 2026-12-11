@@ -51,7 +51,7 @@
     }).join("");
     const miss = K.sub_areas.filter((s) => !kit.routes[s]);
     $("missing").innerHTML = miss.length ? `<h2>No fitting model with a score yet</h2><p class="small">${miss.map((s) => esc(subName[s])).join(" · ")}. Either nothing in the atlas fits this device for these tasks at 4 bits or more, or the models that fit have no score yet. See the <a href="index.html">atlas</a> for unscored models.</p>` : "";
-    const repo = CFG.repoUrl ? `git clone ${CFG.repoUrl}.git\ncd ${CFG.repoUrl.split("/").pop()}\n` : "git clone <repository>\ncd open-weight-model-atlas\n";
+    const repo = CFG.repoUrl ? `git clone ${CFG.repoUrl}.git\ncd ${CFG.repoUrl.split("/").pop()}\n` : "git clone <repository>\ncd <repository folder>\n";
     $("cmd").textContent = `${repo}./kit/atlas-local profile --tier ${tier} --license ${lic}\nATLAS_LOCAL_PROFILE=kit/profiles/auto.yaml ./kit/atlas-local up`;
     $("download").onclick = () => {
       const a = document.createElement("a");
