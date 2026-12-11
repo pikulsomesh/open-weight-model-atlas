@@ -1,6 +1,47 @@
-# License batch 09 (2026-12-10)
+# License batch 09 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `zai-org/glm-ocr`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,417,802 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The GLM-OCR model is released under the MIT License.
+
+The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/PaddlePaddle/PP-DocLayoutV3) for document layout analysis, which is licensed under the Apache License 2.0. Users should comply with both licenses when using this project.
+```
+
+## Family `mahmoudashraf/mms`
+
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,314,398 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper-base.en`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,255,208 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ista-daslab/qwen4`
 
@@ -276,39 +317,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `deepseek-ai/deepseek-r1`
-
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,035,925 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/deepseek-ai/DeepSeek-R1/blob/main/LICENSE
-
-## Family `sentence-transformers/paraphrase-mpnet`
-
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,015,824 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `intfloat/e5-small-v2`
-
-- Representative repo: https://huggingface.co/intfloat/e5-small-v2 (2,007,544 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

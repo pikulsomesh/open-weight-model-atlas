@@ -4,7 +4,7 @@
 #
 #   full (monthly, 05:17 UTC on the 2nd): re-pull the whole Hub catalog and every leaderboard;
 #        the result is a reviewed PR and the month's snapshot.
-#   live (daily, 06:41 UTC): tools/watch_releases.py polls the Hub for new releases that cross
+#   live (daily, 06:41 and 18:41 UTC): tools/watch_releases.py polls the Hub for new releases that cross
 #        the atlas's inclusion bar; only those models are fetched (tools/live_ingest.py) into the
 #        raw snapshot main was built from (data/live/raw_source.json), so the rebuild changes only
 #        their sub-areas. tools/live_locality.py checks that; a LOCAL update is merged and
@@ -34,6 +34,8 @@ on:
   schedule:
     - cron: "17 5 2 * *"   # full: 05:17 UTC on the 2nd of each month
     - cron: "41 6 * * *"   # live: 06:41 UTC every day
+    - cron: "41 18 * * *"  # live, second slot: GitHub drops scheduled runs under load (it skipped
+                           # the first 06:41 run on 2026-12-10); a run with nothing new ends in ~5 min
   workflow_dispatch:
     inputs:
       mode: {description: 'full = whole catalog (monthly); live = new releases only (daily)', type: choice, options: [full, live], default: full}
@@ -87,7 +89,7 @@ jobs:
           B=$(opt backfill '${{ inputs.backfill && '1' || '0' }}'); [ "$B" = true ] && B=1
           echo "backfill=$B" >> "$GITHUB_OUTPUT"
           echo "reuse_run=$(opt reuse_run '${{ inputs.reuse_run }}')" >> "$GITHUB_OUTPUT"
-          M='${{ inputs.mode || 'full' }}'; [ "${{ github.event.schedule }}" = "41 6 * * *" ] && M=live
+          M='${{ inputs.mode || 'full' }}'; case "${{ github.event.schedule }}" in "41 "*) M=live;; esac
           echo "mode=$(opt mode "$M")" >> "$GITHUB_OUTPUT"
           echo "force_ids=$(opt force_ids '${{ inputs.force_ids }}')" >> "$GITHUB_OUTPUT"
           echo "max_admit=$(opt max_admit '')" >> "$GITHUB_OUTPUT"

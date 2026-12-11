@@ -1,11 +1,33 @@
-# License batch 17 (2026-12-10)
+# License batch 17 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `lightricks/ltx-2`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-2 (596,003 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sentence-transformers/msmarco-bert`
+
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-bert-base-dot-v5 (504,640 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/cosmos-reason2`
 
 - Representative repo: https://huggingface.co/nvidia/Cosmos-Reason2-2B (427,599 downloads)
-- Other repos: nvidia/Cosmos-Reason2-8B
+- Other repos: nvidia/Cosmos-Reason2-8B, nvidia/Cosmos-Reason2-32B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license
@@ -269,6 +291,25 @@ However, given the data used to train this model originates from UMLS and Snomed
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `huggingfacetb/smolvlm`
+
+- Representative repo: https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct (238,574 downloads)
+- Other repos: HuggingFaceTB/SmolVLM-500M-Instruct, HuggingFaceTB/SmolVLM-Instruct, HuggingFaceTB/SmolVLM-256M-Base, HuggingFaceTB/SmolVLM-500M-Base, HuggingFaceTB/SmolVLM-Base, HuggingFaceTB/SmolVLM-Instruct-DPO
+- HF license tags in family: (none), apache-2.0
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+SmolVLM is built upon [SigLIP](https://huggingface.co/google/siglip-base-patch16-512) as image encoder and [SmolLM2](https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct) for text decoder part.
+
+We release the SmolVLM checkpoints under the Apache 2.0 license.
+```
+
 ## Family `unsloth/qwen-image-2.1-turbo`
 
 - Representative repo: https://huggingface.co/unsloth/Qwen-Image-2.1-Turbo-FP8 (400,581 downloads)
@@ -357,65 +398,11 @@ This model is licensed under the [Qwen Research License Agreement](./LICENSE).
 ## Family `google/paligemma`
 
 - Representative repo: https://huggingface.co/google/paligemma-3b-ft-cococap-448 (187,263 downloads)
-- Other repos: google/paligemma-3b-pt-224, google/paligemma-3b-mix-224, google/paligemma-3b-mix-448
+- Other repos: google/paligemma-3b-pt-224, google/paligemma-3b-mix-224, google/paligemma-3b-mix-448, google/paligemma-3b-pt-448
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/t5gemma`
-
-- Representative repo: https://huggingface.co/google/t5gemma-2b-2b-ul2-it (387,636 downloads)
-- Other repos: google/t5gemma-2b-2b-ul2
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `minimaxai/minimax-m3`
-
-- Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-M3 (388,515 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE
-
-```text
-MINIMAX COMMUNITY LICENSE
-Copyright (c) 2026 MiniMax
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to deal in the Software for non-commercial purposes, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or provide copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-2. If the Software (or any derivative works thereof) is used for any Commercial Use for your products or services: 
-  1. you shall prominently display “Built with MiniMax M3” on a related website, user interface, blogpost, about page or product documentation. 
-  2. you shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io with the subject line “M3 licensing - authorization request”, if such products and services generate more than 20 million US dollars (or equivalent in other currencies) in yearly revenue; otherwise, you only need to send a one-time notice to api@minimax.io with the subject “M3 licensing — notice”.
-3. “Commercial Use” means any use of the Software or any derivative work thereof that is primarily intended for commercial advantage or monetary compensation, which includes, without limitation: (i) offering products or services to third parties for a fee, which utilize, incorporate, or rely on the Software or its derivatives, (ii) the commercial use of APIs provided by or for the Software or its derivatives, including to support or enable commercial products, services, or operations, whether in a cloud-based, hosted, or other similar environment, and (iii) the deployment or provision of the Software or its derivatives that have been subjected to post-training, fine-tuning, instruction-tuning, or any other form of modification, for any commercial purpose.
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-Appendix: Prohibited Uses 
-You agree you will not use, or allow others to use, the Software or any derivatives of the Software to:
-1. Generate or disseminate content prohibited by applicable laws or regulations.
-2. Assist with, engage in or otherwise support any military purpose.
-3. Exploit, harm, or attempt to exploit or harm minors.
-4. Generate or disseminate false or misleading information with the intent to cause harm.
-5. Promote discrimination, hate speech, or harmful behavior against individuals or groups based on race or ethnic origin, religion, disability, age, nationality and national origin, veteran status, sexual orientation, gender or gender identity, caste, immigration status, or any other characteristic that is associated with systemic discrimination or marginalization.
-```
-
-## Family `microsoft/trocr`
-
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (273,236 downloads)
-- Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
-- HF license tags in family: (none), mit
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

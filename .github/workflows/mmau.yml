@@ -1,0 +1,169 @@
+# MMAU test-mini check of quantized audio-LLM GGUF files (llama.cpp with an audio mmproj), on
+# GitHub-hosted runners only. Purpose: show that a file that fits 16 GB keeps the audio understanding
+# its published (BF16) MMAU v1.5 score reflects. Harness: mmau/run.py; merge: mmau/merge.py.
+# Trigger: push to claude/** whose head commit message contains "[mmau" (options: limit=N smoke test,
+# not committed; shards=N; parallel=N server slots; prev=<run id>[,<run id>...] re-runs only the shards that did not
+# succeed in those runs and pools its results), or dispatch. Result: docs/reports/mmau_check_run<id>.csv on the branch.
+name: mmau
+
+on:
+  workflow_dispatch:
+    inputs:
+      filters: {description: 'Options as inside "[mmau ...]"', type: string, default: ''}
+  push:
+    branches: ['claude/**']
+    paths: ['mmau/**', '.github/workflows/mmau.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[mmau')
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+      smoke: ${{ steps.m.outputs.smoke }}
+      prev: ${{ steps.m.outputs.prev }}
+      parallel: ${{ steps.m.outputs.parallel }}
+      llama_sha: ${{ steps.m.outputs.llama_sha }}
+    steps:
+      - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[mmau {0}]', inputs.filters) }}
+        run: |
+          LIMIT=$(printf '%s' "$MSG" | grep -oE 'limit=[0-9]+' | head -1 | cut -d= -f2); LIMIT=${LIMIT:-0}
+          SHARDS=$(printf '%s' "$MSG" | grep -oE 'shards=[0-9]+' | head -1 | cut -d= -f2); SHARDS=${SHARDS:-4}
+          PREV=$(printf '%s' "$MSG" | grep -oE 'prev=[0-9,]+' | head -1 | cut -d= -f2)
+          PAR=$(printf '%s' "$MSG" | grep -oE 'parallel=[0-9]+' | head -1 | cut -d= -f2); PAR=${PAR:-2}
+          : > done.txt
+          for P in ${PREV//,/ }; do
+            for page in 1 2 3; do
+              gh api "repos/${{ github.repository }}/actions/runs/$P/jobs?per_page=100&page=$page" \
+                --jq '.jobs[]|select(.conclusion=="success" and (.name|startswith("mmau ")))|.name' >> done.txt
+            done
+          done
+          python3 - "$LIMIT" "$SHARDS" > jobs.json <<'PY'
+          import json, sys
+          limit, shards = int(sys.argv[1]), int(sys.argv[2])
+          done = {l.strip() for l in open("done.txt") if l.strip()}
+          models = [
+              ("Qwen/Qwen2.5-Omni-7B", "ggml-org/Qwen2.5-Omni-7B-GGUF", "Qwen2.5-Omni-7B-Q4_K_M.gguf", "mmproj-Qwen2.5-Omni-7B-Q8_0.gguf"),
+              ("Qwen/Qwen2.5-Omni-7B", "ggml-org/Qwen2.5-Omni-7B-GGUF", "Qwen2.5-Omni-7B-Q8_0.gguf", "mmproj-Qwen2.5-Omni-7B-Q8_0.gguf"),
+              ("Qwen/Qwen2.5-Omni-3B", "ggml-org/Qwen2.5-Omni-3B-GGUF", "Qwen2.5-Omni-3B-Q4_K_M.gguf", "mmproj-Qwen2.5-Omni-3B-Q8_0.gguf"),
+          ]
+          jobs = [{"model_id": m, "repo": r, "file": f, "mmproj": p, "shard": f"{k}/{shards}", "limit": limit}
+                  for m, r, f, p in models for k in range(shards)
+                  if f"mmau {f} {k}/{shards}" not in done]
+          print(json.dumps({"include": jobs}))
+          PY
+          echo "jobs=$(cat jobs.json)" >> "$GITHUB_OUTPUT"
+          echo "prev=$PREV" >> "$GITHUB_OUTPUT"; echo "parallel=$PAR" >> "$GITHUB_OUTPUT"
+          echo "smoke=$([ "$LIMIT" != 0 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp master | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: llama-bin
+          key: llama-server-mtmd-x64-portable-${{ needs.plan.outputs.llama_sha }}
+      - name: Build llama-server (portable, runtime CPU dispatch; mtmd for audio input)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp src
+          git -C src checkout -q --detach ${{ needs.plan.outputs.llama_sha }}
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
+            -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          cmake --build build -j $(nproc) --target llama-server $CPU_TARGETS
+          mkdir -p llama-bin && cp -a build/bin/. llama-bin/
+          ls llama-bin
+      - uses: actions/upload-artifact@v4
+        with: {name: llama-bin, path: llama-bin, retention-days: 3}
+
+  eval:
+    needs: [plan, build]
+    name: mmau ${{ matrix.file }} ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -q huggingface_hub pandas pyarrow
+      - uses: actions/download-artifact@v4
+        with: {name: llama-bin, path: llama-bin}
+      - name: Run shard
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUNNER_DESC: gh_ubuntu_x64_4c
+        run: |
+          chmod +x llama-bin/*
+          export LD_LIBRARY_PATH=$PWD/llama-bin
+          sudo mkdir -p /mnt/mmau && sudo chown "$USER" /mnt/mmau && export MMAU_WORK=/mnt/mmau
+          # 7B shards lost their runner mid-run (run 48249618479, 48647324772): add swap so a memory
+          # spike pages instead of killing the runner agent, and log memory once a minute
+          sudo fallocate -l 12G /mnt/swapfile && sudo chmod 600 /mnt/swapfile && sudo mkswap -q /mnt/swapfile \
+            && sudo swapon /mnt/swapfile || true
+          free -m; (while sleep 60; do free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "mem used MB", u, "swap MB", s}'; done) &
+          lscpu | grep -E 'Model name|^CPU\(s\)' || true
+          SLUG=$(echo "${{ matrix.file }}_${{ matrix.shard }}" | tr '/' '_')
+          python3 mmau/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
+            --mmproj "${{ matrix.mmproj }}" --model-id "${{ matrix.model_id }}" --shard "${{ matrix.shard }}" \
+            --limit ${{ matrix.limit }} --parallel ${{ needs.plan.outputs.parallel }} --out "results/$SLUG.json"
+      - name: Server log tail
+        if: always()
+        run: tail -40 results/*.server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mmau-res-${{ strategy.job-index }}
+          path: results/*.json
+          if-no-files-found: ignore
+
+  merge:
+    needs: [plan, eval]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Results of earlier runs (prev=)
+        if: needs.plan.outputs.prev != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV: ${{ needs.plan.outputs.prev }}
+        run: |
+          for P in ${PREV//,/ }; do
+            gh run download "$P" -R "${{ github.repository }}" -p 'mmau-res-*' -D "all-results/prev-$P"
+          done
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'mmau-res-*', path: all-results, merge-multiple: true}
+      - name: Merge
+        run: python3 mmau/merge.py all-results "docs/reports/mmau_check_run${{ github.run_id }}.csv" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        if: needs.plan.outputs.smoke != 'true' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/mmau_check_run*.csv
+          git commit -qm "MMAU test-mini check (run ${GITHUB_RUN_ID})" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done

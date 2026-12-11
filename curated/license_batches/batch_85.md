@@ -1,588 +1,68 @@
-# License batch 85 (2026-12-10)
+# License batch 85 (2026-12-11)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/cosmos-h-dreams`
+## Family `nvidia/privasis-cleaner`
 
-- Representative repo: https://huggingface.co/nvidia/Cosmos-H-Dreams (2,456 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/nvidia/Privasis-Cleaner-4B (2,679 downloads)
+- Other repos: nvidia/Privasis-Cleaner-0.6B
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Cosmos-H-Dreams/blob/main/LICENSE
-
-```text
-NVIDIA Open Model License Agreement
-
-IMPORTANT NOTICE – PLEASE READ AND AGREE BEFORE USING THE NVIDIA MODELS.
-
-Last Modified: October 24, 2025
-
-This NVIDIA Open Model License Agreement (the "Agreement") is a legal
-agreement between the Legal Entity You represent, or if no entity is
-identified, You and NVIDIA Corporation and its Affiliates ("NVIDIA") and
-governs Your use of the Models that NVIDIA provides to You under this
-Agreement. NVIDIA and You are each a "party" and collectively the "parties."
-
-NVIDIA models released under this Agreement are intended to be used
-permissively and enable the further development of AI technologies. Subject
-to the terms of this Agreement, NVIDIA confirms that:
-
-  * Models are commercially usable.
-  * You are free to create and distribute Derivative Models.
-  * NVIDIA does not claim ownership to any outputs generated using the
-    Models or Derivative Models.
-
-By using, reproducing, modifying, distributing, performing or displaying any
-portion or element of the Model or Derivative Model, or otherwise accepting
-the terms of this Agreement, you agree to be bound by this Agreement.
-
-
-1. Definitions.
-
-   The following definitions apply to this Agreement:
-
-   1.1 "Derivative Model" means all (a) modifications to the Model,
-       (b) works based on the Model, and (c) any other derivative works of
-       the Model. An output is not a Derivative Model.
-
-   1.2 "Legal Entity" means the union of the acting entity and all other
-       entities that control, are controlled by, or are under common control
-       with that entity. For the purposes of this definition, "control"
-       means (a) the power, direct or indirect, to cause the direction or
-       management of such entity, whether by contract or otherwise, or
-       (b) ownership of fifty percent (50%) or more of the outstanding
-       shares, or (c) beneficial ownership of such entity.
-
-   1.3 "Model" means the machine learning model, software, checkpoints,
-       learnt weights, algorithms, parameters, configuration files and
-       documentation shared under this Agreement.
-
-   1.4 "NVIDIA Cosmos Model" means a multimodal Model shared under this
-       Agreement.
-
-   1.5 "Special-Purpose Model" means a Model that is only competent in a
-       narrow set of purpose-specific tasks and should not be used for
-       unintended or general-purpose applications.
-
-   1.6 "You" or "Your" means an individual or Legal Entity exercising
-       permissions granted by this Agreement.
-
-
-2. Conditions for Use, License Grant, AI Ethics and IP Ownership.
-
-   2.1 Conditions for Use. The Model and any Derivative Model are subject to
-       additional terms as described in Section 2 and Section 3 of this
-       Agreement and govern Your use. If You institute copyright or patent
-       litigation against any entity (including a cross-claim or counterclaim
-       in a lawsuit) alleging that the Model or a Derivative Model
-       constitutes direct or contributory copyright or patent infringement,
-       then any licenses granted to You under this Agreement for that Model
-       or Derivative Model will terminate as of the date such litigation is
-       filed. If You bypass, disable, reduce the efficacy of, or circumvent
-       any technical limitation, safety guardrail or associated safety
-       guardrail hyperparameter, encryption, security, digital rights
-       management, or authentication mechanism (collectively "Guardrail")
-       contained in the Model without a substantially similar Guardrail
-       appropriate for your use case, your rights under this Agreement will
-       automatically terminate. NVIDIA may indicate in relevant documentation
-       that a Model is a Special-Purpose Model. NVIDIA may update this
-       Agreement to comply with legal and regulatory requirements at any time
-       and You agree to either comply with any updated license or cease Your
-       copying, use, and distribution of the Model and any Derivative Model.
-
-   2.2 License Grant. The rights granted herein are explicitly conditioned on
-       Your full compliance with the terms of this Agreement. Subject to the
-       terms and conditions of this Agreement, NVIDIA hereby grants to You a
-       perpetual, worldwide, non-exclusive, no-charge, royalty-free,
-       revocable (as stated in Section 2.1) license to publicly perform,
-       publicly display, reproduce, use, create derivative works of, make,
-       have made, sell, offer for sale, distribute (through multiple tiers of
-       distribution) and import the Model.
-
-   2.3 AI Ethics. Use of the Models under the Agreement must be consistent
-       with NVIDIA's Trustworthy AI terms found at
-       https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/.
-
-   2.4 NVIDIA owns the Model and any Derivative Models created by NVIDIA.
-       Subject to NVIDIA's underlying ownership rights in the Model or its
-       Derivative Models, You are and will be the owner of Your Derivative
-       Models. NVIDIA claims no ownership rights in outputs. You are
-       responsible for outputs and their subsequent uses. Except as expressly
-       granted in this Agreement, (a) NVIDIA reserves all rights, interests
-       and remedies in connection with the Model and (b) no other license or
-       right is granted to you by implication, estoppel or otherwise.
-
-
-3. Redistribution.
-
-   You may reproduce and distribute copies of the Model or Derivative Models
-   thereof in any medium, with or without modifications, provided that You
-   meet the following conditions:
-
-   3.1 If you distribute the Model, You must give any other recipients of the
-       Model a copy of this Agreement and include the following attribution
-       notice within a "Notice" text file with such copies: "Licensed by
-       NVIDIA Corporation under the NVIDIA Open Model License";
-
-   3.2 If you distribute or make available a NVIDIA Cosmos Model, or a
-       product or service (including an AI model) that contains or uses a
-       NVIDIA Cosmos Model, use a NVIDIA Cosmos Model to create a Derivative
-       Model, or use a NVIDIA Cosmos Model or its outputs to create, train,
-       fine tune, or otherwise improve an AI model, you will include "Built
-       on NVIDIA Cosmos" on a related website, user interface, blogpost,
-       about page, or product documentation; and
-
-   3.3 You may add Your own copyright statement to Your modifications and may
-       provide additional or different license terms and conditions for use,
-       reproduction, or distribution of Your modifications, or for any such
-       Derivative Models as a whole, provided Your use, reproduction, and
-       distribution of the Model otherwise complies with the conditions
-       stated in this Agreement.
-
-
-4. Separate Components.
-
-   The Models may include or be distributed with components provided with
-   separate legal notices or terms that accompany the components, such as an
-   Open Source Software License or other third-party license. The components
-   are subject to the applicable other licenses, including any proprietary
-   notices, disclaimers, requirements and extended use rights; except that
-   this Agreement will prevail regarding the use of third-party Open Source
-   Software License, unless a third-party Open Source Software License
-   requires its license terms to prevail. "Open Source Software License"
-   means any software, data or documentation subject to any license
-   identified as an open source license by the Open Source Initiative
-   (https://opensource.org), Free Software Foundation (https://www.fsf.org)
-   or other similar open source organization or listed by the Software
-   Package Data Exchange (SPDX) Workgroup under the Linux Foundation
-   (https://www.spdx.org).
-
-
-5. Trademarks.
-
-   This Agreement does not grant permission to use the trade names,
-   trademarks, service marks, or product names of NVIDIA, except as required
-   for reasonable and customary use in describing the origin of the Model and
-   reproducing the content of the "Notice" text file.
-
-
-6. Disclaimer of Warranty.
-
-   UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, NVIDIA
-   PROVIDES THE MODEL ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS
-   OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY
-   WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR
-   FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR REVIEWING
-   MODEL DOCUMENTATION, INCLUDING ANY SPECIAL-PURPOSE MODEL LIMITATIONS, AND
-   DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE MODEL,
-   DERIVATIVE MODELS AND OUTPUTS. YOU ASSUME ANY RISKS ASSOCIATED WITH YOUR
-   EXERCISE OF PERMISSIONS UNDER THIS AGREEMENT.
-
-
-7. Limitation of Liability.
-
-   IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING
-   NEGLIGENCE), CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW
-   (SUCH AS DELIBERATE AND GROSSLY NEGLIGENT ACTS) OR AGREED TO IN WRITING,
-   WILL NVIDIA BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT,
-   SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS
-   A RESULT OF THIS AGREEMENT OR OUT OF THE USE OR INABILITY TO USE THE
-   MODEL, DERIVATIVE MODELS OR OUTPUTS (INCLUDING BUT NOT LIMITED TO DAMAGES
-   FOR LOSS OF GOODWILL, WORK STOPPAGE, COMPUTER FAILURE OR MALFUNCTION, OR
-   ANY AND ALL OTHER COMMERCIAL DAMAGES OR LOSSES), EVEN IF NVIDIA HAS BEEN
-   ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-
-8. Indemnity.
-
-   You will indemnify and hold harmless NVIDIA from and against any claim by
-   any third party arising out of or related to your use or distribution of
-   the Model, Derivative Models or outputs.
-
-
-9. Feedback.
-
-   NVIDIA appreciates your feedback, and You agree that NVIDIA may use it
-   without restriction or compensation to You.
-
-
-10. Governing Law.
-
-    This Agreement will be governed in all respects by the laws of the United
-    States and the laws of the State of Delaware, without regard to conflict
-    of laws principles or the United Nations Convention on Contracts for the
-    International Sale of Goods. The state and federal courts residing in
-    Santa Clara County, California will have exclusive jurisdiction over any
-    dispute or claim arising out of or related to this Agreement, and the
-    parties irrevocably consent to personal jurisdiction and venue in those
-    courts; except that, either party may apply for injunctive remedies or an
-    equivalent type of urgent legal relief in any jurisdiction.
-
-
-11. Trade and Compliance.
-
-    You agree to comply with all applicable export, import, trade and
-    economic sanctions laws and regulations, as amended, including without
-    limitation U.S. Export Administration Regulations and Office of Foreign
-    Assets Control regulations. These laws include restrictions on
-    destinations, end-users and end-use.
-
-
-Version Release Date: October 24, 2025
-
-Source: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-
-Copyright (c) NVIDIA Corporation. All rights reserved.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
-```
-
-## Family `apple/openelm`
-
-- Representative repo: https://huggingface.co/apple/OpenELM-270M (2,455 downloads)
-- Other repos: none
-- HF license tags in family: apple-amlr
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/apple/OpenELM-270M/blob/main/LICENSE
+Source: https://huggingface.co/nvidia/Privasis-Cleaner-4B/blob/main/LICENSE
 
 ```text
-Disclaimer: IMPORTANT: This Apple Machine Learning Research Model is
-specifically developed and released by Apple Inc. ("Apple") for the sole purpose
-of scientific research of artificial intelligence and machine-learning
-technology. “Apple Machine Learning Research Model” means the model, including
-but not limited to algorithms, formulas, trained model weights, parameters,
-configurations, checkpoints, and any related materials (including
-documentation).
+NVIDIA License
 
-This Apple Machine Learning Research Model is provided to You by
-Apple in consideration of your agreement to the following terms, and your use,
-modification, creation of Model Derivatives, and or redistribution of the Apple
-Machine Learning Research Model constitutes acceptance of this Agreement. If You
-do not agree with these terms, please do not use, modify, create Model
-Derivatives of, or distribute this Apple Machine Learning Research Model or
-Model Derivatives.
+1. Definitions
 
-* License Scope: In consideration of your agreement to abide by the following
-  terms, and subject to these terms, Apple hereby grants you a personal,
-  non-exclusive, worldwide, non-transferable, royalty-free, revocable, and
-  limited license, to use, copy, modify, distribute, and create Model
-  Derivatives (defined below) of the Apple Machine Learning Research Model
-  exclusively for Research Purposes. You agree that any Model Derivatives You
-  may create or that may be created for You will be limited to Research Purposes
-  as well. “Research Purposes” means non-commercial scientific research and
-  academic development activities, such as experimentation, analysis, testing
-  conducted by You with the sole intent to advance scientific knowledge and
-  research. “Research Purposes” does not include any commercial exploitation,
-  product development or use in any commercial product or service.
+“Licensor” means any person or entity that distributes its Work.
+“Work” means (a) the original work of authorship made available under this license, which may include software, dataset(s), documentation, or other files, and (b) any additions to or derivative works  thereof  that are made available under this license.
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the meaning as provided under U.S. copyright law; provided, however, that for the purposes of this license, derivative works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work.
+Works are “made available” under this license by including in or with the Work either (a) a copyright notice referencing the applicability of this license to the Work, or (b) a copy of this license.
 
-* Distribution of Apple Machine Learning Research Model and Model Derivatives:
-  If you choose to redistribute Apple Machine Learning Research Model or its
-  Model Derivatives, you must provide a copy of this Agreement to such third
-  party, and ensure that the following attribution notice be provided: “Apple
-  Machine Learning Research Model is licensed under the Apple Machine Learning
-  Research Model License Agreement.” Additionally, all Model Derivatives must
-  clearly be identified as such, including disclosure of modifications and
-  changes made to the Apple Machine Learning Research Model. The name,
-  trademarks, service marks or logos of Apple may not be used to endorse or
-  promote Model Derivatives or the relationship between You and Apple. “Model
-  Derivatives” means any models or any other artifacts created by modifications,
-  improvements, adaptations, alterations to the architecture, algorithm or
-  training processes of the Apple Machine Learning Research Model, or by any
-  retraining, fine-tuning of the Apple Machine Learning Research Model.
+2. License Grant
 
-* No Other License: Except as expressly stated in this notice, no other rights
-  or licenses, express or implied, are granted by Apple herein, including but
-  not limited to any patent, trademark, and similar intellectual property rights
-  worldwide that may be infringed by the Apple Machine Learning Research Model,
-  the Model Derivatives or by other works in which the Apple Machine Learning
-  Research Model may be incorporated.
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to use, reproduce, prepare derivative works of, publicly display, publicly perform, sublicense and distribute its Work and any resulting derivative works in any form.
 
-* Compliance with Laws: Your use of Apple Machine Learning Research Model must
-  be in compliance with all applicable laws and regulations.
+3. Limitations
 
-* Term and Termination: The term of this Agreement will begin upon your
-  acceptance of this Agreement or use of the Apple Machine Learning Research
-  Model and will continue until terminated in accordance with the following
-  terms. Apple may terminate this Agreement at any time if You are in breach of
-  any term or condition of this Agreement. Upon termination of this Agreement,
-  You must cease to use all Apple Machine Learning Research Models and Model
-  Derivatives and permanently delete any copy thereof. Sections 3, 6 and 7 will
-  survive termination.
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under this license, (b) you include a complete copy of this license with your distribution, and (c) you retain without modification any copyright, patent, trademark, or attribution notices that are present in the Work.
 
-* Disclaimer and Limitation of Liability: This Apple Machine Learning Research
-  Model and any outputs generated by the Apple Machine Learning Research Model
-  are provided on an “AS IS” basis. APPLE MAKES NO WARRANTIES, EXPRESS OR
-  IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF
-  NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE,
-  REGARDING THE APPLE MACHINE LEARNING RESEARCH MODEL OR OUTPUTS GENERATED BY
-  THE APPLE MACHINE LEARNING RESEARCH MODEL. You are solely responsible for
-  determining the appropriateness of using or redistributing the Apple Machine
-  Learning Research Model and any outputs of the Apple Machine Learning Research
-  Model and assume any risks associated with Your use of the Apple Machine
-  Learning Research Model and any output and results. IN NO EVENT SHALL APPLE BE
-  LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
-  IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF
-  THE APPLE MACHINE LEARNING RESEARCH MODEL AND ANY OUTPUTS OF THE APPLE MACHINE
-  LEARNING RESEARCH MODEL, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
-  TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF APPLE HAS
-  BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+3.2 Derivative Works. You may specify that additional or different terms apply to the use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your derivative works, and (b) you identify the specific derivative works that are subject to Your Terms. Notwithstanding Your Terms, this license (including the redistribution requirements in Section 3.1) will continue to apply to the Work itself.
 
-* Governing Law: This Agreement will be governed by and construed under the laws
-  of the State of California without regard to its choice of law principles. The
-  Convention on Contracts for the International Sale of Goods shall not apply to
-  the Agreement except that the arbitration clause and any arbitration hereunder
-  shall be governed by the Federal Arbitration Act, Chapters 1 and 2. 
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation and its affiliates may use the Work and any derivative works commercially. As used herein, “non-commercially” means for research or evaluation purposes only.
 
-Copyright (C) 2025 Apple Inc. All Rights Reserved.
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any patents that you allege are infringed by any Work, then your rights under this license from such Licensor (including the grant in Section 2.1) will terminate immediately.
 
-```
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices described in this license.
 
-## Family `ai-sage/gigachat4`
+3.6 Termination. If you violate any term of this license, then your rights under this license (including the grant in Section 2.1) will terminate immediately.
 
-- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (2,435 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
-- Gated: no
+4. Disclaimer of Warranty.
 
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY ACTIVITIES UNDER THIS LICENSE. 
 
-```text
-# Noncommercial License 1.0
+5. Limitation of Liability.
 
-Copyright (c) 2026 Giga
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK (INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-## Acceptance
-
-In order to get any license under these terms, you must agree
-to them as both strict obligations and conditions to all
-your licenses.
-
-## Copyright License
-
-The licensor grants you a copyright license to use, reproduce,
-modify, and distribute the software, in whole or in part, and
-to create, use, reproduce, modify, and distribute changes and
-new works based on the software, solely for permitted purposes
-and subject to these terms.
-
-## Modifications and Distribution
-
-For purposes of these terms, "model" means any machine learning
-model provided by the licensor as part of the software, including
-its weights and checkpoints. "Derivatives" means modified versions
-of the model, adapters and other model components derived from it,
-and models trained to reproduce or transfer its capabilities using
-it as a teacher or its outputs as training data. In the definition
-of Derivatives, references to the model also include its Derivatives.
-Outputs are not Derivatives merely because the model or a Derivative
-generated them.
-
-The permissions above apply to the model and Derivatives.
-You agree to use the software, changes and new works based on
-the software, and all Derivatives solely for noncommercial
-purposes. Using the model or Derivatives to generate outputs
-for commercial purposes is prohibited.
-
-When distributing any part of the software, any changes or
-new works based on it, or any Derivatives, you must include
-a copy of these terms and retain existing copyright and
-license notices. Each recipient receives an offer directly
-from the licensor to exercise the rights granted under these
-terms. You must make the same offer under these terms for
-the copyright you hold in your contributions to distributed
-changes, new works, and Derivatives, and must not grant
-permissions for those materials that conflict with these
-terms. All other terms remain applicable.
-
-## Patent License
-
-Subject to these terms, the licensor also licenses you, for
-permitted purposes, under any patent claims it is authorized
-to license, now or in the future, that would be infringed by
-your use of the software. This patent license is subject to
-the Patent Defense section below.
-
-## Noncommercial Purposes
-
-A noncommercial purpose is one that is not primarily intended
-for or directed toward commercial advantage or monetary
-compensation. Any noncommercial purpose is a permitted purpose.
-
-Whether a use is noncommercial depends on its purpose, not
-solely on whether access is free or on the legal form of the
-user. Individuals and organizations may exercise the rights
-granted under these terms only for noncommercial purposes.
-Research, experimentation, and testing must also satisfy this
-definition.
-
-## Personal Uses
-
-Personal use for research, experiment, and testing for
-the benefit of public knowledge, personal study, private
-entertainment, hobby projects, amateur pursuits, or religious
-observance, without any anticipated commercial application,
-is use for a permitted purpose.
-
-## Fair Use
-
-You may have "fair use" rights for the software under the
-law. These terms do not limit them.
-
-## No Other Rights
-
-These terms do not allow you to sublicense or transfer any of
-your licenses to anyone else, or prevent the licensor from
-granting licenses to anyone else. These terms do not imply
-any other licenses.
-
-## Patent Defense
-
-If you make any written claim that the software infringes or
-contributes to infringement of any patent, your patent license
-for the software granted under these terms ends immediately. If
-your company makes such a claim, your patent license ends
-immediately for work on behalf of your company.
-
-## Violations
-
-The first time you are notified in writing that you have
-violated any of these terms, or done anything with the software
-not covered by your licenses, your licenses can nonetheless
-continue if you come into full compliance with these terms,
-and take practical steps to correct past violations, within
-10 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-
-## No Liability
-
-***As far as the law allows, the software comes as is, without
-any warranty or condition, and the licensor will not be liable
-to you for any damages arising out of these terms or the use
-or nature of the software, under any kind of legal claim.***
-
-## Definitions
-
-The **licensor** is the individual or entity offering these
-terms.
-
-The **software** means the materials the licensor makes
-available under these terms, including the model, weights,
-checkpoints, source code, tokenizers, configuration files,
-chat templates, and accompanying documentation. Materials
-expressly identified as governed by separate license terms
-remain subject to those separate terms.
-
-**You** refers to the individual or legal entity agreeing to
-these terms.
-
-**Your company** means any legal entity, sole proprietorship,
-or other organization on whose behalf you exercise rights
-under these terms, including you if you are an entity, and
-any organization that controls, is controlled by, or is under
-common control with it. **Control** means the direct or indirect
-power to direct an organization's management or policies,
-through ownership, voting rights, contract, or otherwise.
-
-**Your licenses** are all the licenses granted to you for the
-software under these terms.
-
-**Use** means anything you do with the software requiring one
-of your licenses.
 
 ```
 
 ### Model card: License section (verbatim)
 
 ```text
-GigaChat 4 37B-A4B is released under the [Noncommercial License 1.0](LICENSE.txt).
+NVIDIA License (Non-Commercial)
 ```
 
-## Family `coral-project/roest-v3-whisper`
+## Family `ragraph-ai/lfm3-omni`
 
-- Representative repo: https://huggingface.co/CoRal-project/roest-v3-whisper-1.5b (2,398 downloads)
-- Other repos: none
-- HF license tags in family: openrail
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `huggingfacem4/florence-2-docvqa`
-
-- Representative repo: https://huggingface.co/HuggingFaceM4/Florence-2-DocVQA (2,396 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `embaas/sentence-transformers-multilingual-e5`
-
-- Representative repo: https://huggingface.co/embaas/sentence-transformers-multilingual-e5-base (2,376 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/cosmos3-super-image2video`
-
-- Representative repo: https://huggingface.co/nvidia/Cosmos3-Super-Image2Video (2,341 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-This model is released under the [OpenMDW1.1](https://openmdw.ai/license/1-1/)
-```
-
-## Family `nvidia/nvidia-nemotron-3.5-bolt-e2b`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 (2,334 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**Governing Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This model has been post-trained on the Google Gemma 4 model, and use of the Google Gemma 4 model is governed by [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-```
-
-## Family `liquidai/lfm2-colbert`
-
-- Representative repo: https://huggingface.co/LiquidAI/LFM2-ColBERT-350M (2,330 downloads)
+- Representative repo: https://huggingface.co/ragraph-ai/LFM3-Omni-2B-RP-heretic (3,288 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -590,7 +70,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/LiquidAI/LFM2-ColBERT-350M/blob/main/LICENSE
+Source: https://huggingface.co/ragraph-ai/LFM3-Omni-2B-RP-heretic/blob/main/LICENSE
 
 ```text
 LFM Open License v1.0 
@@ -666,13 +146,303 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
-## Family `foduucom/stockmarket-pattern-detection-yolov8`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/foduucom/stockmarket-pattern-detection-yolov8 (2,310 downloads)
+```text
+- **License:** [LFM Open License v1.0](LICENSE), inherited from the base model, including its commercial-use limitation (section 5).
+- **Modification notice:** `model.safetensors` and the `LFM3-Omni-2B-RP-heretic-*.gguf` files contain weights modified by ragraph-ai: finetuning, weight interpolation, refusal ablation and speech repair, applied to the language backbone only.
+- **Unchanged files:** the code, tokenizer, `audio_tokenizer/` and the `mmproj-*.gguf` files are Liquid AI's.
+
+Built on [LFM3-Omni-2B](https://huggingface.co/LiquidAI/LFM3-Omni-2B) by Liquid AI, with [Heretic](https://github.com/p-e-w/heretic), [TRL](https://github.com/huggingface/trl), [PEFT](https://github.com/huggingface/peft) and [llama.cpp](https://github.com/ggml-org/llama.cpp).
+```
+
+## Family `trelis/llama-2`
+
+- Representative repo: https://huggingface.co/Trelis/Llama-2-7b-chat-hf-function-calling-v2 (3,246 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `99eren99/piper-turkish-tts`
+
+- Representative repo: https://huggingface.co/99eren99/piper-turkish-tts (3,227 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `john6666/big-lust-v16-sdxl`
+
+- Representative repo: https://huggingface.co/John6666/big-lust-v16-sdxl (3,219 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/acereason-nemotron-1.1`
+
+- Representative repo: https://huggingface.co/nvidia/AceReason-Nemotron-1.1-7B (3,215 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
+
+## Family `avaturn-live/avtr-1`
+
+- Representative repo: https://huggingface.co/avaturn-live/avtr-1 (3,210 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: yes
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/avaturn-live/avtr-1/blob/main/LICENSE
+
+```text
+# **AVTR-1**
+
+## *Community License Agreement*
+
+| Licensor | Goodsize Inc. |
+| :---- | :---- |
+| **Model** | AVTR-1 |
+| **License date** | May 20, 2026 |
+| **Repository** | https://github.com/avaturn-live/avtr-1 |
+| **Contact** | hello@avaturn.me |
+
+*By using or distributing any portion or element of AVTR-1, you agree to be bound by this Agreement.*
+
+# **1\. Definitions**
+
+**"Agreement"** means the terms and conditions for the license, use, reproduction, and distribution of AVTR-1 and the Complementary Materials, as specified in this document.
+
+**"Control"** means the direct or indirect ownership of more than fifty percent (50%) of the voting securities or other ownership interests, or the power to direct the management and policies of such Entity through voting rights, contract, or otherwise.
+
+**"Data"** means a collection of information and/or content extracted from the dataset used with AVTR-1, including to train, pretrain, or otherwise evaluate AVTR-1. The Data is not licensed under this Agreement.
+
+**"Derivatives of AVTR-1"** means all modifications to AVTR-1, works based on AVTR-1, or any other model which is created or initialized by transfer of patterns of the weights, parameters, activations or output of AVTR-1, to the other model, in order to cause the other model to perform similarly to AVTR-1, including — but not limited to — distillation methods entailing the use of intermediate data representations or methods based on the generation of synthetic data by AVTR-1 for training the other model. For clarity, Derivatives of AVTR-1 include: (i) any fine-tuned or adapted weights, parameters, or checkpoints derived from AVTR-1; (ii) derivative model architectures that incorporate or are based upon AVTR-1's architecture; and (iii) any modified or extended versions of the Complementary Materials. All intellectual property rights in Derivatives of AVTR-1 shall be subject to the terms of this Agreement, and you may not claim exclusive ownership rights in any Derivatives of AVTR-1 that would restrict the rights granted herein.
+
+**"Entity"** means any individual, corporation, partnership, limited liability company, or other legal entity. For purposes of this Agreement, an Entity shall be deemed to include, on an aggregative basis, all subsidiaries, affiliates, and other companies under common Control with such Entity. When determining whether an Entity meets any threshold under this Agreement (including revenue thresholds), all subsidiaries, affiliates, and companies under common Control shall be considered collectively.
+
+**"Harm"** includes but is not limited to physical, mental, psychological, financial and reputational damage, pain, or loss.
+
+**"Licensor or Goodsize Inc."** means the owner that is granting the license under this Agreement. For the purposes of this Agreement, the Licensor is Goodsize Inc.
+
+**"AVTR-1"** means the large language models, text/image/video/audio/3D generation models, and multimodal large language models and their software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code, accompanying source code, scripts, documentation, tutorials, examples, and all other elements of the foregoing distributed and made publicly available by Goodsize Inc. (including, for example, at https://github.com/avaturn-live/avtr-1) for the AVTR-1 model released on May 20, 2026\. This license is applicable to all AVTR-1 versions released since May 20, 2026, and all future releases of AVTR-1 under this license.
+
+**"Output"** means the results of operating AVTR-1 as embodied in informational content resulting therefrom.
+
+**"you (or your)"** means an individual or legal Entity licensing AVTR-1 in accordance with this Agreement and/or making use of AVTR-1 for whichever purpose and in any field of use, including usage of AVTR-1 in an end-use application — e.g. chatbot, translator, image generator.
+
+# **2\. Grant of License**
+
+Subject to the terms and conditions of this Agreement, you are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under Licensor's intellectual property or other rights owned by Licensor embodied in AVTR-1 to use, reproduce, prepare, distribute, publicly display, publicly perform, sublicense, copy, create derivative works of, and make modifications to AVTR-1, for any purpose, subject to the restrictions set forth in Attachment A; provided however, that Entities with annual revenues of at least $10,000,000 (the “Commercial Entities”) are required to obtain a paid commercial use license in order to use AVTR-1 and Derivatives of AVTR-1, subject to the terms and provisions of a different license (the “Commercial Use Agreement”), as will be provided by the Licensor. Commercial Entities interested in such a commercial license are required to contact Licensor (https://avaturn.live/model/licensing). Any commercial use of AVTR-1 or Derivatives of AVTR-1 by the Commercial Entities not in accordance with this Agreement and/or the Commercial Use Agreement is strictly prohibited and shall be deemed a material breach of this Agreement. Such material breach will be subject, in addition to any license fees owed to Licensor for the period such Commercial Entity used AVTR-1 (as will be determined by Licensor), to liquidated damages, which will be paid to Licensor immediately upon demand, in an amount equal to double the amount that would otherwise have been paid by you for the relevant period of time. Such amount reflects a reasonable estimation of the losses and administrative costs incurred due to such breach. You agree and understand that this remedy does not limit the Licensor's right to pursue other remedies available at law or equity.
+
+# **3\. Distribution and Redistribution**
+
+You may host for third parties remote access purposes (e.g. software-as-a-service), reproduce and distribute copies of AVTR-1 or Derivatives of AVTR-1 thereof in any medium, with or without modifications, provided that you meet the following conditions:
+
+**(a)** Use-based restrictions as referenced in paragraph 4 and all provisions of Attachment A MUST be included as an enforceable provision by you in any type of legal agreement (e.g. a license) governing the use and/or distribution of AVTR-1 or Derivatives of AVTR-1, and you shall give notice to subsequent users you distribute to, that AVTR-1 or Derivatives of AVTR-1 are subject to paragraph 4 and Attachment A in their entirety, including all use restrictions and acceptable use policies;
+
+**(b)** You must provide any third party recipients of AVTR-1 or Derivatives of AVTR-1 a copy of this Agreement, including all attachments and use policies. Any Derivative of AVTR-1 (as defined in Section 1, including but not limited to fine-tuned weights, modified training code, models trained on Outputs, or any other derivative) must be distributed exclusively under the terms of this Agreement with a complete copy of this license included;
+
+**(c)** You must cause any modified files to carry prominent notices stating that you changed the files;
+
+**(d)** You must retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of AVTR-1, Derivatives of AVTR-1.
+
+You may add your own copyright statement to your modifications and may provide additional or different license terms and conditions — respecting paragraph 3(a) — for use, reproduction, or distribution of your modifications, or for any such Derivatives of AVTR-1 as a whole, provided your use, reproduction, and distribution of AVTR-1 otherwise complies with the conditions stated in this Agreement, and you provide a complete copy of this Agreement with any such use, reproduction and distribution of AVTR-1 and any Derivatives thereof.
+
+# **4\. Use-based Restrictions**
+
+The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore, you cannot use AVTR-1 and the Derivatives of AVTR-1 in violation of the specified restricted uses. You may use AVTR-1 subject to this Agreement, including only for lawful purposes and in accordance with the Agreement. “Use” may include creating any content with, fine-tuning, updating, running, training, evaluating and/or re-parametrizing AVTR-1. You shall require all of your users who use AVTR-1 or a Derivative of AVTR-1 to comply with the terms of this paragraph 4\.
+
+# **5\. The Output You Generate**
+
+Except as set forth herein, Licensor claims no rights in the Output you generate using AVTR-1. You are accountable for input you insert into AVTR-1, the Output you generate and its subsequent uses. No use of the Output can contravene any provision as stated in the Agreement.
+
+# **6\. Updates and Runtime Restrictions**
+
+To the maximum extent permitted by law, Licensor reserves the right to restrict (remotely or otherwise) usage of AVTR-1 in violation of this Agreement, update AVTR-1 through electronic means, or modify the Output of AVTR-1 based on updates. You shall undertake reasonable efforts to use the latest version of AVTR-1. Any use of the non-current version of AVTR-1 is done solely at your risk.
+
+# **7\. Export Controls and Sanctions Compliance**
+
+You acknowledge that AVTR-1, Derivatives of AVTR-1 may be subject to export control laws and regulations, including but not limited to the U.S. Export Administration Regulations and sanctions programs administered by the Office of Foreign Assets Control (OFAC). You represent and warrant that you and any users of AVTR-1 are not (i) located in, organized under the laws of, or ordinarily resident in any country or territory subject to comprehensive sanctions; (ii) identified on any U.S. government restricted party list, including the Specially Designated Nationals and Blocked Persons List; or (iii) otherwise prohibited from receiving AVTR-1 under applicable law. You shall not export, re-export, or transfer AVTR-1, directly or indirectly, in violation of any applicable export control or sanctions laws or regulations. You agree to comply with all applicable trade control laws and shall indemnify and hold Licensor harmless from any claims arising from your failure to comply with such laws.
+
+# **8\. Trademarks and Related**
+
+Nothing in this Agreement permits you to make use of Licensor's trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensor.
+
+# **9\. Disclaimer of Warranty**
+
+Unless required by applicable law or agreed to in writing, Licensor provides AVTR-1 on an “AS IS” BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing AVTR-1 and Derivatives of AVTR-1 and assume any risks associated with your exercise of permissions under this Agreement.
+
+# **10\. Limitation of Liability**
+
+In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall Licensor be liable to you for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this Agreement or out of the use or inability to use AVTR-1 (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if Licensor has been advised of the possibility of such damages.
+
+# **11\. Accepting Warranty or Additional Liability**
+
+While redistributing AVTR-1 and Derivatives of AVTR-1, you may, provided you do not violate the terms of this Agreement, choose to offer and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations. However, in accepting such obligations, you may act only on your own behalf and on your sole responsibility, not on behalf of Licensor, and only if you agree to indemnify, defend, and hold Licensor harmless for any liability incurred by, or claims asserted against Licensor, by reason of your accepting any such warranty or additional liability.
+
+# **12\. Governing Law**
+
+This Agreement and all relations, disputes, claims and other matters arising hereunder (including non-contractual disputes or claims) will be governed exclusively by, and construed exclusively in accordance with, the laws of the State of New York. To the extent permitted by law, choice of laws rules and the United Nations Convention on Contracts for the International Sale of Goods will not apply. For the purposes of adjudicating any action or proceeding to enforce the terms of this Agreement, you hereby irrevocably consent to the exclusive jurisdiction of, and venue in, the federal and state courts located in the County of New York within the State of New York. The prevailing party in any claim or dispute between the parties under this Agreement will be entitled to reimbursement of its reasonable attorneys' fees and costs. You hereby waive the right to a trial by jury, to participate in a class or representative action (including in arbitration), or to combine individual proceedings in court or in arbitration without the consent of all parties.
+
+# **13\. Term and Termination**
+
+This Agreement is effective upon your acceptance and continues until terminated. Licensor may terminate this Agreement immediately upon written notice to you if you breach any provision of this Agreement, including but not limited to violations of the use restrictions in Attachment A or unauthorized commercial use. Upon termination: (a) all rights granted to you under this Agreement will immediately cease; (b) you must immediately cease all use of AVTR-1 and Derivatives of AVTR-1; (c) you must delete or destroy all copies of AVTR-1 and Derivatives of AVTR-1 in your possession or control; and (d) you must notify any third parties to whom you distributed AVTR-1 or Derivatives of AVTR-1 of the termination. Sections 8–13, and Section 15 shall survive termination of this Agreement. Termination does not relieve you of any obligations incurred prior to termination, including payment obligations under Section 2\. In addition, if You commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against Licensor or any person or entity alleging that AVTR-1 or any Output, or any portion of any of the foregoing, infringe any intellectual property or other right owned or licensable by you, then all licenses granted to you under this Agreement shall terminate as of the date such lawsuit or other proceeding is filed.
+
+# **14\. Disputes and Arbitration**
+
+All disputes arising in connection with this Agreement shall be finally settled by arbitration under the Rules of Arbitration of the International Chamber of Commerce (“ICC Rules”), by one (1) arbitrator appointed in accordance with the ICC Rules. The seat of arbitration shall be New York, NY, USA, and the proceedings shall be conducted in English. The arbitrator shall be empowered to grant any relief that a court could grant. Judgment on the arbitration award may be entered by any court having jurisdiction thereof. Each party waives its right to a trial by jury and to participate in any class or representative action.
+
+# **15\. Severability**
+
+If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
+
+*END OF TERMS AND CONDITIONS*
+
+# **Attachment A**
+
+## *Use Restrictions*
+
+When using the Outputs, AVTR-1 and any Derivatives thereof, you will comply with the Acceptable Use Policy. In addition, you agree not to use the Outputs, AVTR-1 or its Derivatives in any of the following ways:
+
+**1\.** In any way that violates any applicable national, federal, state, local or international law or regulation;
+
+**2\.** For the purpose of exploiting, Harming or attempting to exploit or Harm minors in any way;
+
+**3\.** To generate or disseminate false information and/or content with the purpose of Harming others;
+
+**4\.** To generate or disseminate personal identifiable information that can be used to Harm an individual;
+
+**5\.** To generate or disseminate information and/or content (e.g. images, code, posts, articles), and place the information and/or content in any context (e.g. bot generating tweets) without expressly and intelligibly disclaiming that the information and/or content is machine generated;
+
+**6\.** To defame, disparage or otherwise harass others;
+
+**7\.** To impersonate or attempt to impersonate (e.g. deepfakes) others without their consent;
+
+**8\.** For fully automated decision making that adversely impacts an individual's legal rights or otherwise creates or modifies a binding, enforceable obligation;
+
+**9\.** For any use intended to or which has the effect of discriminating against or Harming individuals or groups based on online or offline social behavior or known or predicted personal or personality characteristics;
+
+**10\.** To exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person pertaining to that group in a manner that causes or is likely to cause that person or another person physical or psychological Harm;
+
+**11\.** For any use intended to or which has the effect of discriminating against individuals or groups based on legally protected characteristics or categories;
+
+**12\.** To provide medical advice and medical results interpretation;
+
+**13\.** To generate or disseminate information for the purpose to be used for administration of justice, law enforcement, immigration or asylum processes, such as predicting an individual will commit fraud/crime commitment (e.g. by text profiling, drawing causal relationships between assertions made in documents, indiscriminate and arbitrarily-targeted use);
+
+**14\.** To generate and/or disseminate malware (including — but not limited to — ransomware) or any other content to be used for the purpose of harming electronic systems;
+
+**15\.** To engage in, promote, incite, or facilitate discrimination or other unlawful or harmful conduct in the provision of employment, employment benefits, credit, housing, or other essential goods and services;
+
+**16\.** To engage in, promote, incite, or facilitate the harassment, abuse, threatening, or bullying of individuals or groups of individuals;
+
+**17\.** For military, warfare, nuclear industries or applications, weapons development, or any use in connection with activities that may cause death, personal injury, or severe physical or environmental damage;
+
+**18\.** For commercial use only: To train, improve, or fine-tune any other machine learning model, artificial intelligence system, or competing model, except for Derivatives of AVTR-1 as expressly permitted under this Agreement;
+
+**19\.** To circumvent, disable, or interfere with any technical limitations, safety features, content filters, or use restrictions implemented in AVTR-1 by Licensor;
+
+**20\.** To use AVTR-1 or Derivatives of AVTR-1 in any product, service, or application that directly competes with Licensor's commercial products or services, or is designed to replace or substitute Licensor's offerings in the market, without obtaining a separate commercial license from Licensor.
+
+*Copyright (c) 2026 Goodsize Inc. License date: May 20, 2026\. Contact: hello@avaturn.me.*
+```
+
+### Model card: License section (verbatim)
+
+```text
+AVTR-1 model weights and avatar assets are released under the **AVTR-1
+Community License** — see [LICENSE](LICENSE). Bundled third-party components
+(HuBERT, MODNet, grid_sample plugin) are Apache-2.0 — see
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### Non-commercial dependency
+
+The pipeline uses InsightFace's pretrained SCRFD detector and 2D106 landmark
+model, which are licensed for **non-commercial research use only**. To use
+AVTR-1 commercially you must either obtain a commercial license from
+InsightFace (deepinsight@gmail.com) or replace these models with
+permissively-licensed alternatives (e.g., MediaPipe). A future release will
+do this swap.
+
+### Commercial use (once InsightFace is replaced)
+
+The AVTR-1 Community License permits commercial use by entities below
+**USD 10,000,000** in annual revenue, subject to Attachment A of the
+LICENSE. Entities at or above that threshold require a **Commercial Use
+Agreement** (hello@avaturn.me).
+
+The **Avaturn Streamer** (in the GitHub repo's `src/avaturn_live_streamer/`)
+is separately licensed under the PolyForm Noncommercial License 1.0.0 and
+is not included in this HF repo; commercial use of the Streamer requires a
+separate Streamer Commercial License regardless of revenue.
+
+### Acceptable use
+
+Use of AVTR-1 is subject to the Use Restrictions in Attachment A of the
+[LICENSE](LICENSE), which prohibit (among other things) generating
+non-consensual deepfakes, harassment, harm to minors, and use in fully
+automated legal-rights decisions.
+```
+
+## Family `nvidia/nemotron-cascade`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking (3,198 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
+
+## Family `salesforce/instructblip-vicuna`
+
+- Representative repo: https://huggingface.co/Salesforce/instructblip-vicuna-7b (3,178 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `deepseek-ai/deepseek-vl2-small`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl2-small (3,170 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

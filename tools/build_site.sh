@@ -17,6 +17,8 @@ if [ -f site/data/atlas.json ]; then
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
 fi
+# Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).
+if [ -d bench/hotswap/results ]; then python3 tools/build_router_findings.py "" "$OUT/data/router.json"; fi
 # Evidence counts for the About page headline.
 if [ -f docs/reports/coverage.json ]; then cp docs/reports/coverage.json "$OUT/data/coverage.json"; fi
 if [ "$ANON" = "--anonymous" ]; then
