@@ -112,3 +112,7 @@ advice" wherever license tiers appear.
   Strip charts mark the median with a bar and the reference (95% or 0) with a dashed line.
 - Retrospective heatmaps print the % in every cell (the score scale is a second cue, not the only one);
   hatched = no scored model yet.
+- Router section (`data/router.json`, `tools/build_router_findings.py`): copies the newest complete
+  `bench/hotswap/results/run*/` (summary.json, plans_mnms.json) plus `sim_measured.json` and
+  `router/hotswap/measured_profile.json`; nothing recomputed. Caveats (XSB = rule planner's dev set,
+  m&m's = held-out, short author-written sessions, mixed runner CPUs, small n) stay on the page.

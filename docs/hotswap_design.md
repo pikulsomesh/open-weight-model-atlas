@@ -184,9 +184,58 @@ the `cost`+warm policy at 16 GB; (c) `policies`: one handoff strategy × policie
 `lru1`, `lru`, `group`, `cost`, ± prefetch) on the same session traces; (d) trace-driven
 simulation of every policy at 6–24 GB from (a) and the recorded traces, validated against (c).
 
-## 7. Threats to validity
+## 7. Results (runs 48152573447, 48169792433; simulation `bench/hotswap/results/sim_measured.json`)
+
+All runs on GitHub-hosted `ubuntu-latest` runners (4 vCPU, 16 GB). The full run spans six CPU SKUs
+(EPYC 7763/9V45/9V74, Xeon 6973P-C/6975P-C/Platinum 8573C; listed in `summary.json`), so wall-clock
+comparisons between configurations are confounded by hardware; counts (model loads, hit rate) and
+quality checks are not. Figure: `paper/figures/fig_hotswap.pdf` (`python -m bench.hotswap.figures`).
+
+**Swap cost (profile, EPYC 9V74 with fast BF16).** Cold load 3.1–15.7 s per model, warm 0.7–4.2 s;
+resident size 1.4 GB (Kokoro-82M) to 9.8 GB (LTX-Video text encoder). Python workers memory-map
+weights, so part of the cold read lands in the first request; `measured_profile.json` stores the
+effective cold cost (load + extra first-request time).
+
+**Session memory across swaps (60 sessions, 240 turns per strategy, cost+warm, rule planner).**
+Probe accuracy (Wilson 95% CI): none 0.12 (0.06–0.22), last turn 0.37 (0.26–0.49), full transcript
+0.90 (0.80–0.95), packet 0.88 (0.78–0.94). Packet and full transcript tie on recall, but the packet
+wins on generation steps that must carry an earlier fact into a prompt for a model that never saw
+the conversation: pet breed in the drawn image 10/10 vs 0/10 (full), chosen style recognised by
+zero-shot CLIP 0.77 vs 0.55, CLIPScore to the subject 26.5 vs 19.2. Without memory, follow-up steps
+lose their inputs ("animate it": video produced 0/22; code returning the pet name 0/10). Packet
+recall does not fall with the number of model loads between fact and probe (0.97, n=32, after 3
+loads). Sessions are short (3–5 turns), so the packet is not smaller than the transcript here
+(median 280 vs 172 tokens); its gain is structure (pinned facts first), not compression.
+
+**Residency policies (packet memory, rule planner).** Model loads over 60 sessions: unload after
+each step 282, keep last 227, cost-aware 163, cost-aware + preload 141; the trace simulation
+predicted 282, 225, 153, 133 (within 7%). Probe accuracy is identical across policies (0.88).
+In simulation at 16 GB, cost-aware + preload cuts load time from 2,466 s to 1,665 s (-32%) and total
+session time by 13%, within 0.2% of the Belady oracle (5,077 vs 5,069 s). Below 12 GB the kit
+cannot run video (encoder 9.8 GB): 22 steps fail at 12 GB.
+
+**Memory ceiling.** Process-tree peak RSS stayed at or below 16.1 GB; 5 of 2,160 scored turns
+measured above 16.0 GB (max 16.09 GB, mapped weight pages counted as RSS); minimum available
+memory 0.6 GB (LLM planner run, planner resident).
+
+**Planner.** On XSB the rule planner routes 240/240 turns correctly, but XSB is its development set.
+On the held-out m&m's subset (101 tasks whose tools map to kit routes; split
+test_human_verified_filtered): rules exact plan 13.9% (8.4–21.9%), tool F1 0.59; MiniLM embedding
+router 7.9%, 0.58; Qwen2.5-1.5B with JSON-schema decoding 27.7% (19.9–37.1%), 0.72, median 12.5 s per
+plan (an earlier run gave 25.7% and 8.4 s). End to end on XSB the LLM planner gets 0.77 route exact
+match and 0.72 probe accuracy, so the rule planner stays the default and the LLM planner is the
+fallback for requests no rule matches.
+
+**Task quality (packet, cost+warm).** Transcription WER 0.017 (n=10); TTS round-trip WER 0.012
+(n=30); code executes and returns the planted value 10/10; DocVQA ANLS 0.25 (n=8, InternVL3-2B);
+video turns produced 22/22.
+
+## 8. Threats to validity
 
 Template sessions are author-written and short; probes check recall of planted facts, not open
 conversation quality. CLIP-based checks are proxies. Shared runners mix CPU SKUs (BF16 video on
 CPUs without AVX-512 BF16 is ~100× slower; dtype is chosen from CPU flags and logged). Single
 kit configuration; a second kit (smaller models, 8 GB) tests whether conclusions hold.
+XSB was used to develop the rule planner (240/240 routes), so its routing numbers are not a
+generalization claim; m&m's is the held-out test. Per-check n is small (8–30), and each
+configuration ran once over 60 sessions, split across three runners that may differ in CPU.

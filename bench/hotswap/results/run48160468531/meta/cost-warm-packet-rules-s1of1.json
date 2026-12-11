@@ -1,0 +1,33 @@
+{
+ "config": {
+  "policy": "cost",
+  "prefetch": "warm",
+  "memory": "packet",
+  "planner": "rules",
+  "budget_gb": null,
+  "think_s": 3.0,
+  "shard": "1/1",
+  "only": null,
+  "mode": "real"
+ },
+ "machine": {
+  "cpu": "Intel(R) Xeon(R) 6975P-C",
+  "cores": 4,
+  "ram_gb": 16.5,
+  "fast_bf16": true
+ },
+ "kit": "0.1.0",
+ "usable_gb": 12.2,
+ "caches_dropped_at_start": true,
+ "sessions": [
+  "T1-00",
+  "T2-00",
+  "T3-00",
+  "T4-00",
+  "T5-00",
+  "T6-00"
+ ],
+ "github_run_id": "48160468531",
+ "started": "2026-12-08T21:27:39Z",
+ "wall_s": 701.173823595047
+}
