@@ -10,9 +10,9 @@ permissions:
   contents: read
   actions: read
 env:
-  BUILD_RUN: "48223953345"      # data build that produced the paper snapshot
-  BUILD_SHA: "e0c2b3c11ff9ed29cb0658f9efa6c79b6847e5ea"   # code it ran
-  ATLAS_COMMIT: "4b52f36"       # commit holding its atlas.json
+  BUILD_RUN: "48647379160"      # data build that produced the paper snapshot
+  BUILD_SHA: "5c297e18673f8be30adbe02afa51718a8f635b69"   # code it ran
+  ATLAS_COMMIT: "d849970"       # commit holding its atlas.json
 jobs:
   rebuild:
     runs-on: ubuntu-latest
