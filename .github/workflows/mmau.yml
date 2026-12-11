@@ -2,8 +2,8 @@
 # GitHub-hosted runners only. Purpose: show that a file that fits 16 GB keeps the audio understanding
 # its published (BF16) MMAU v1.5 score reflects. Harness: mmau/run.py; merge: mmau/merge.py.
 # Trigger: push to claude/** whose head commit message contains "[mmau" (options: limit=N smoke test,
-# not committed; shards=N; parallel=N server slots; prev=<run id> re-runs only the shards that did not
-# succeed in that run and pools its results), or dispatch. Result: docs/reports/mmau_check_run<id>.csv on the branch.
+# not committed; shards=N; parallel=N server slots; prev=<run id>[,<run id>...] re-runs only the shards that did not
+# succeed in those runs and pools its results), or dispatch. Result: docs/reports/mmau_check_run<id>.csv on the branch.
 name: mmau
 
 on:
@@ -41,15 +41,15 @@ jobs:
         run: |
           LIMIT=$(printf '%s' "$MSG" | grep -oE 'limit=[0-9]+' | head -1 | cut -d= -f2); LIMIT=${LIMIT:-0}
           SHARDS=$(printf '%s' "$MSG" | grep -oE 'shards=[0-9]+' | head -1 | cut -d= -f2); SHARDS=${SHARDS:-4}
-          PREV=$(printf '%s' "$MSG" | grep -oE 'prev=[0-9]+' | head -1 | cut -d= -f2)
+          PREV=$(printf '%s' "$MSG" | grep -oE 'prev=[0-9,]+' | head -1 | cut -d= -f2)
           PAR=$(printf '%s' "$MSG" | grep -oE 'parallel=[0-9]+' | head -1 | cut -d= -f2); PAR=${PAR:-2}
           : > done.txt
-          if [ -n "$PREV" ]; then
+          for P in ${PREV//,/ }; do
             for page in 1 2 3; do
-              gh api "repos/${{ github.repository }}/actions/runs/$PREV/jobs?per_page=100&page=$page" \
+              gh api "repos/${{ github.repository }}/actions/runs/$P/jobs?per_page=100&page=$page" \
                 --jq '.jobs[]|select(.conclusion=="success" and (.name|startswith("mmau ")))|.name' >> done.txt
             done
-          fi
+          done
           python3 - "$LIMIT" "$SHARDS" > jobs.json <<'PY'
           import json, sys
           limit, shards = int(sys.argv[1]), int(sys.argv[2])
@@ -146,14 +146,15 @@ jobs:
       actions: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/download-artifact@v4
+      - name: Results of earlier runs (prev=)
         if: needs.plan.outputs.prev != ''
-        with:
-          pattern: 'mmau-res-*'
-          path: all-results
-          merge-multiple: true
-          run-id: ${{ needs.plan.outputs.prev }}
-          github-token: ${{ github.token }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV: ${{ needs.plan.outputs.prev }}
+        run: |
+          for P in ${PREV//,/ }; do
+            gh run download "$P" -R "${{ github.repository }}" -p 'mmau-res-*' -D "all-results/prev-$P"
+          done
       - uses: actions/download-artifact@v4
         with: {pattern: 'mmau-res-*', path: all-results, merge-multiple: true}
       - name: Merge
