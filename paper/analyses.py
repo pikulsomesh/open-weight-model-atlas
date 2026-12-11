@@ -1751,7 +1751,7 @@ def gpqa_measured(root, nums, k, ref_y, be, ch):
         nums.set(kk + ".ratio.lo", 100 * lo / ref_y, "{:.0f}")
         nums.set(kk + ".ratio.hi", 100 * hi / ref_y, "{:.0f}")
         nums.set(kk + ".chance", max(0.0, 100 * (acc - ch) / (ref_y - ch)), "{:.0f}")
-        nums.set(kk + ".run", Path(best["run_url"]).name if best.get("run_url") else "")
+        nums.set(kk + ".run", Path(best["run_url"].split()[0]).name if best.get("run_url") else "")
     if found:
         nums.set(k + ".meas.pub", be["y"] * show, "{:.1f}")
 
