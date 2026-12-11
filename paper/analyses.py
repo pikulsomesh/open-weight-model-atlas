@@ -1366,7 +1366,7 @@ def sensitivity(atlas, subs, nums, path):
     R = []
     R.append(("Inclusion thresholds", None))
     for n_, b_ in ((1, 1), (10, 3), (20, 3), (20, 5), (30, 5), (20, 8)):
-        lab = "all gap metrics" if n_ == 1 else f"$n\\geq{n_}$, $\\geq{b_}$ above 9B"
+        lab = "all gap metrics" if n_ == 1 else f"$n\\geq{n_}$, $\\geq{b_}$ above 10B"
         R.append(row(lab + (" (robust set)" if (n_, b_) == (20, 5) else ""), gap_metrics(fr, n_, b_)))
     R.append(("Reference model (robust set)", None))
     R.append(row("best open model (robust set)", base))
@@ -1765,9 +1765,12 @@ def resolved_headline(atlas, subs, root, nums, path):
     p = root / "curated" / "headline_match_overrides.csv"
     if not p.exists():
         return None
-    rows = list(csv.DictReader(open(p)))
+    from figures import live_overrides
+    rows, gone = live_overrides()
     cat = {r["model_id"] for r in atlas["records"]}
     nums.set("x.res.rows", len(rows))
+    nums.set("x.res.nowmatched", len(gone))
+    nums.set("x.res.nowmatched.names", ", ".join(esc(r["source_model"]) for r in gone) or "none")
     nums.set("x.res.edge", sum(1 for r in rows if r["decision"] == "edge"))
     nums.set("x.res.large", sum(1 for r in rows if r["decision"] == "large"))
     nums.set("x.res.excluded", sum(1 for r in rows if r["decision"] == "excluded"))
