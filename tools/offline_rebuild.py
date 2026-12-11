@@ -38,9 +38,15 @@ def main():
     env = dict(os.environ, HTTP_PROXY="http://127.0.0.1:9", HTTPS_PROXY="http://127.0.0.1:9",
                http_proxy="http://127.0.0.1:9", https_proxy="http://127.0.0.1:9", NO_PROXY="", no_proxy="",
                HF_HUB_OFFLINE="1")   # any network call fails, so the build must run from raw/ alone
+    # The build stamps derived sources and missing as_of fields with the build date (date.today()), so the
+    # rebuild runs with the clock set to the committed build's date (libfaketime), when faketime is installed.
+    import shutil
+    built = (json.loads(Path(a.committed).read_text()).get("generated_at") or "")[:10]
+    wrap = ["faketime", f"@{built} 12:00:00"] if built and shutil.which("faketime") else []
+    print(f"OFFLINE_REBUILD clock={'faketime @' + built if wrap else 'real'}", flush=True)
     for step in ("match_models", "classify", "estimate_speed", "normalize", "build"):
         print(f"== pipeline.{step} (offline)", flush=True)
-        subprocess.run([sys.executable, "-m", f"pipeline.{step}"], check=True, env=env)
+        subprocess.run([*wrap, sys.executable, "-m", f"pipeline.{step}"], check=True, env=env)
     new = strip_time(json.loads(Path("site/data/atlas.json").read_text()))
     old = strip_time(json.loads(Path(a.committed).read_text()))
     same = new == old
