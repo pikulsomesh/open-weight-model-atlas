@@ -25,6 +25,8 @@ def main():
     ap.add_argument("--raw", default="raw")
     ap.add_argument("--committed", required=True)
     ap.add_argument("--out", default="raw_manifest.tsv")
+    ap.add_argument("--match-only", action="store_true",
+                    help="run only pipeline.match_models and print its unmatched leaderboard rows (no compare)")
     a = ap.parse_args()
     raw = Path(a.raw)
     rows = []
@@ -44,7 +46,8 @@ def main():
     built = (json.loads(Path(a.committed).read_text()).get("generated_at") or "")[:10]
     wrap = ["faketime", f"{built} 12:00:00"] if built and shutil.which("faketime") else []
     print(f"OFFLINE_REBUILD clock={'faketime ' + built if wrap else 'real'}", flush=True)
-    for step in ("match_models", "classify", "estimate_speed", "normalize", "build"):
+    steps = ("match_models",) if a.match_only else ("match_models", "classify", "estimate_speed", "normalize", "build")
+    for step in steps:
         print(f"== pipeline.{step} (offline)", flush=True)
         subprocess.run([*wrap, sys.executable, "-m", f"pipeline.{step}"], check=True, env=env)
     um = Path("docs/reports/unmatched_scored.tsv")   # the build's unmatched leaderboard rows (hand resolution reads it)
@@ -52,6 +55,8 @@ def main():
         print("UNMATCHED_SCORED_BEGIN")
         print(um.read_text(), end="")
         print("UNMATCHED_SCORED_END", flush=True)
+    if a.match_only:
+        return 0
     new = strip_time(json.loads(Path("site/data/atlas.json").read_text()))
     old = strip_time(json.loads(Path(a.committed).read_text()))
     same = new == old

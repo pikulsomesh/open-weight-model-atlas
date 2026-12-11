@@ -405,7 +405,7 @@ def edge_data(atlas, subs, nums):
         nums.set("rebuild.rawfiles", ob["raw_files"])
         nums.set("rebuild.records", ob["records_rebuilt"], "{:,}")
         nums.set("rebuild.identical", "identical" if ob["identical"] else "not identical")
-    fc = ROOT / "docs/reports/offline_rebuild_run48647379160.json"   # same check on the build analysed here
+    fc = ROOT / "docs/reports/offline_rebuild_run48736974820.json"   # same check on the build analysed here
     if fc.exists():
         oc = json.loads(fc.read_text())
         nums.set("rebuild.cur.rawfiles", oc["raw_files"])

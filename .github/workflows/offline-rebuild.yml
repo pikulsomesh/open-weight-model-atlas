@@ -6,6 +6,11 @@ on:
     branches: ["claude/**"]
     paths: [".github/workflows/offline-rebuild.yml", "tools/offline_rebuild.py"]
   workflow_dispatch:
+    inputs:
+      match_only:
+        description: "Run only match_models (with this branch's report code) and print unmatched_scored.tsv"
+        type: boolean
+        default: false
 permissions:
   contents: read
   actions: read
@@ -23,6 +28,7 @@ jobs:
           fetch-depth: 0
       - run: |
           cp tools/offline_rebuild.py /tmp/offline_rebuild.py
+          cp pipeline/match_models.py /tmp/match_models.py
           git show "$ATLAS_COMMIT:site/data/atlas.json" > /tmp/committed_atlas.json
           git checkout -q "$BUILD_SHA"
       - uses: actions/download-artifact@v4
@@ -36,8 +42,15 @@ jobs:
           python-version: "3.11"
       - run: sudo apt-get install -y -q faketime
       - run: pip install -q -e ".[dev]"
-      - run: python /tmp/offline_rebuild.py --raw raw --committed /tmp/committed_atlas.json --out raw_manifest.tsv
-      - if: always()
+      - if: ${{ !inputs.match_only }}
+        run: python /tmp/offline_rebuild.py --raw raw --committed /tmp/committed_atlas.json --out raw_manifest.tsv
+      # The build's match_models did not yet write unmatched_scored.tsv; this branch's copy differs only by that
+      # report (matching unchanged), so match-only mode swaps it in to recover the build's unmatched rows.
+      - if: ${{ inputs.match_only }}
+        run: |
+          cp /tmp/match_models.py pipeline/match_models.py
+          python /tmp/offline_rebuild.py --raw raw --committed /tmp/committed_atlas.json --out raw_manifest.tsv --match-only
+      - if: ${{ always() && !inputs.match_only }}
         uses: actions/upload-artifact@v4
         with:
           name: raw-archive-${{ env.BUILD_RUN }}
