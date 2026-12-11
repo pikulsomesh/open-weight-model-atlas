@@ -50,9 +50,13 @@
 
 \newcommand{\atlas}{the Atlas\xspace}
 \newcommand{\Atlas}{The Atlas\xspace}
-% Anonymous mirror and dataset do not exist yet: printed in red until created.
-\newcommand{\anonurl}{\REMAIN{[anonymous code mirror, not yet released]}}
-\newcommand{\anondata}{\REMAIN{[anonymous dataset, not yet released]}}
+% Anonymous mirror (anonymous.4open.science, tracking branch icml2027-submission) and anonymous site.
+% AUTHOR-VERIFY: swap in the real URLs once the mirror and the neutral organization's Pages site exist
+% (same values as the repository variables ANON_REPO_URL / ANON_SITE_URL).
+\newcommand{\anonrepourl}{https://anonymous.4open.science/r/edge-atlas}
+\newcommand{\anonsiteurl}{https://edge-atlas.github.io/atlas/}
+\newcommand{\anonurl}{\expandafter\url\expandafter{\anonrepourl}}
+\newcommand{\anondata}{\expandafter\url\expandafter{\anonsiteurl}}
 \newcommand{\lev}[1]{\textsc{#1}}
 \newenvironment{insection}{\par\noindent\textit{This section answers:}\begin{itemize}[nosep,leftmargin=1.2em,label=--]\small}{\end{itemize}\par\medskip}
 
