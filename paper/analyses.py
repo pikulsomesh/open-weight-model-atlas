@@ -1807,6 +1807,19 @@ def gpqa_measured(root, nums, k, ref_y, be, ch):
             nums.set(k + ".meas.q8diff" + x, 100 * (float(a8["accuracy"]) - float(a4["accuracy"])), "{:.1f}")
             nums.set(k + ".meas.budgetdiff" + x, be["y"] * show - 100 * float(a8["accuracy"]),
                      "{:.1f}")
+    # paired per-question test, 8-bit vs 4-bit (tools/gpqa_paired.py, from the two runs' shard logs)
+    for pf in sorted(root.glob("docs/reports/gpqa_paired_run*.json")):
+        pj = json.loads(pf.read_text())
+        for mode, x in (("forced", ""), ("nothink", ".nt")):
+            v = pj["modes"].get(mode)
+            if v:
+                nums.set(k + ".pair.n" + x, v["n"])
+                nums.set(k + ".pair.diff" + x, v["diff"], "{:.1f}")
+                nums.set(k + ".pair.lo" + x, v["diff_lo"], "{:.1f}")
+                nums.set(k + ".pair.hi" + x, v["diff_hi"], "{:.1f}")
+                nums.set(k + ".pair.q8only" + x, v["q8_only"])
+                nums.set(k + ".pair.q4only" + x, v["q4_only"])
+                nums.set(k + ".pair.p" + x, v["mcnemar_p"], "{:.3f}" if v["mcnemar_p"] >= 0.001 else "{:.4f}")
 
 def resolved_headline(atlas, subs, root, nums, path):
     """The two headline metrics after hand resolution. figures.apply_hand_resolution() has already joined every
