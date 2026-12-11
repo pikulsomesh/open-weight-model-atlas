@@ -49,12 +49,12 @@
  "@type": "sc:Dataset",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "name": "open-weight-model-atlas",
- "description": "A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 4,666 models (3,606 edge, 1,060 larger reference models) and 13,643 model x quantization variants, 51,300 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,134; variants with a MEASURED speed: 2,664). Not legal advice; scores compare models within a sub-area only.",
+ "description": "A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 5,225 models (4,077 edge, 1,148 larger reference models) and 16,965 model x quantization variants, 59,150 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,397; variants with a MEASURED speed: 2,995). Not legal advice; scores compare models within a sub-area only.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "https://github.com/pikulsomesh/open-weight-model-atlas",
  "version": "0.9.0-dev",
- "datePublished": "2026-12-10",
- "dateModified": "2026-12-10",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
  "isLiveDataset": true,
  "inLanguage": "en",
  "keywords": [
@@ -76,10 +76,10 @@
    "@type": "cr:FileObject",
    "@id": "atlas.json",
    "name": "atlas.json",
-   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-10T23:51:22Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
+   "description": "Snapshot 2026-12 (schema 0.4.0, generated 2026-12-11T08:48:38Z): {schema_version, atlas_version, generated_at, references[], records[], cells[]}. Schema: config/atlas.schema.json (JSON Schema 2020-12).",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "fa290fd9bc26b9edb4bb540932e2f40ebd5c4bf39c90313f3f01461c68bec875"
+   "sha256": "89ab9b4cb30746102080e6d253a503f22836e7f35f5f647815519fcc334d997b"
   },
   {
    "@type": "cr:FileObject",
@@ -88,7 +88,7 @@
    "description": "atlas.json (same file and checksum), read for the references record set ($.references[*]).",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "fa290fd9bc26b9edb4bb540932e2f40ebd5c4bf39c90313f3f01461c68bec875"
+   "sha256": "89ab9b4cb30746102080e6d253a503f22836e7f35f5f647815519fcc334d997b"
   },
   {
    "@type": "cr:FileObject",
@@ -97,7 +97,7 @@
    "description": "atlas.json (same file and checksum), read for the cells record set ($.cells[*]).",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "fa290fd9bc26b9edb4bb540932e2f40ebd5c4bf39c90313f3f01461c68bec875"
+   "sha256": "89ab9b4cb30746102080e6d253a503f22836e7f35f5f647815519fcc334d997b"
   },
   {
    "@type": "cr:FileObject",
@@ -106,7 +106,7 @@
    "description": "atlas.json (same file and checksum), read for the records record set ($.records[*]).",
    "contentUrl": "https://github.com/pikulsomesh/open-weight-model-atlas/raw/main/site/data/atlas.json",
    "encodingFormat": "application/json",
-   "sha256": "fa290fd9bc26b9edb4bb540932e2f40ebd5c4bf39c90313f3f01461c68bec875"
+   "sha256": "89ab9b4cb30746102080e6d253a503f22836e7f35f5f647815519fcc334d997b"
   },
   {
    "@type": "cr:FileObject",
@@ -691,7 +691,7 @@
   "Manual Human Curation",
   "Experiments"
  ],
- "rai:dataCollectionTimeframe": "Monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-10T23:51:22Z.",
+ "rai:dataCollectionTimeframe": "Monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-11T08:48:38Z.",
  "rai:dataCollectionMissingData": "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without a credible benchmark use a documented proxy metric. Speed for variants without a measurement is PREDICTED from a bandwidth model fitted on measured runs only, or null.",
  "rai:dataCollectionRawData": "Raw measurement rows (all repeats, machine spec, runtime version) are in data/measured/ and bench/ results; raw ingested source files are kept per run as CI artifacts.",
  "rai:dataPreprocessingProtocol": "Matching of benchmark entries to Hub repositories (auto-accept above a confidence threshold, human review below; precision audited on a 50-item sample), unit normalization, ratio-to-best normalization per sub-area and metric against the overall and commercial references, memory and fit estimates. Evidence levels propagate as the weakest input.",
