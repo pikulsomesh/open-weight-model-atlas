@@ -99,6 +99,156 @@ hf_inventory:
     - rhymes-ai/Allegro
     - rain1011/pyramid-flow-sd3
     - Skywork/SkyReels-V2-T2V-14B-540P-Diffusers
+    # Catalog recall sweep (2026-12-09, docs/reports/recall_selected.tsv): leaderboard-scored models the
+    # Hub listings missed. Edge: top-ranked on a metric, or popular on one with few scored models.
+    - Artigenz/Artigenz-Coder-DS-6.7B
+    - Bin12345/AutoCoder_QW_7B
+    - Bin12345/AutoCoder_S_6.7B
+    - NTQAI/Nxcode-CQ-7B-orpo
+    - SenseLLM/ReflectionCoder-CL-7B
+    - SenseLLM/ReflectionCoder-DS-6.7B
+    - deepseek-ai/deepseek-coder-1.3b-base
+    - ibm-granite/granite-8b-code-base-4k
+    - ibm-granite/granite-8b-code-instruct-4k
+    - infly/OpenCoder-8B-Instruct
+    - m-a-p/OpenCodeInterpreter-DS-1.3B
+    - m-a-p/OpenCodeInterpreter-DS-6.7B
+    - microsoft/wavecoder-ultra-6.7b
+    - mistralai/Mamba-Codestral-7B-v0.1
+    - PRIME-RL/Eurus-2-7B-PRIME
+    - mistralai/Mistral-7B-v0.3
+    - HiDream-ai/HiDream-O1-Image
+    - Nexusflow/Starling-LM-7B-beta
+    - dphn/dolphin-2.2.1-mistral-7b
+    - stabilityai/stablelm-tuned-alpha-7b
+    - togethercomputer/StripedHyena-Nous-7B
+    - zai-org/chatglm-6b
+    - zai-org/chatglm2-6b
+    - zai-org/chatglm3-6b
+    - caskcsg/Llama-3-8B-NExtLong-512K-Instruct
+    - zhifeixie/Audio-Reasoner
+    - ATH-MaaS/Marco-o1
+    - Bllossom/llama-3.2-Korean-Bllossom-AICA-5B
+    - Deci/DeciLM-7B
+    - Goekdeniz-Guelmez/Josiefied-Qwen2.5-7B-Instruct-abliterated-v2
+    - Groq/Llama-3-Groq-8B-Tool-Use
+    - HuggingFaceH4/zephyr-7b-gemma-v0.1
+    - HuggingFaceTB/SmolLM-1.7B-Instruct
+    - HuggingFaceTB/SmolLM-135M-Instruct
+    - HuggingFaceTB/SmolLM2-1.7B-Instruct
+    - HuggingFaceTB/SmolLM2-135M-Instruct
+    - HuggingFaceTB/SmolLM2-360M-Instruct
+    - IlyaGusev/gemma-2-9b-it-abliterated
+    - Intel/neural-chat-7b-v3-1
+    - Joseph717171/Llama-3.1-SuperNova-8B-Lite_TIES_with_Base
+    - MLP-KTLim/llama-3-Korean-Bllossom-8B
+    - NousResearch/Hermes-2-Pro-Mistral-7B
+    - NousResearch/Nous-Hermes-2-Mistral-7B-DPO
+    - NousResearch/Yarn-Mistral-7b-128k
+    - Open-Orca/Mistral-7B-OpenOrca
+    - Orenguteng/Llama-3.1-8B-Lexi-Uncensored
+    - PygmalionAI/pygmalion-6b
+    - RLHFlow/ArmoRM-Llama3-8B-v0.1
+    - SanjiWatsuki/Silicon-Maid-7B
+    - Sao10K/L3-8B-Lunaris-v1
+    - SentientAGI/Dobby-Mini-Leashed-Llama-3.1-8B
+    - SentientAGI/Dobby-Mini-Unhinged-Llama-3.1-8B
+    - SicariusSicariiStuff/Wingless_Imp_8B
+    - Skywork/Skywork-o1-Open-Llama-3.1-8B
+    - TencentARC/LLaMA-Pro-8B
+    - TinyLlama/TinyLlama-1.1B-Chat-v0.6
+    - UCLA-AGI/Gemma-2-9B-It-SPPO-Iter3
+    - Xiaojian9992024/Qwen2.5-Dyanka-7B-Preview
+    - ZeroXClem/Qwen2.5-7B-HomerCreative-Mix
+    - akjindal53244/Llama-3.1-Storm-8B
+    - apple/DCLM-7B
+    - arcee-ai/Llama-3.1-SuperNova-Lite
+    - arcee-ai/Llama-Spark
+    - dnhkng/RYS-Llama-3.1-8B-Instruct
+    - dphn/Dolphin3.0-Llama3.1-8B
+    - fblgit/una-cybertron-7b-v2-bf16
+    - google/flan-t5-base
+    - google/flan-t5-large
+    - google/flan-t5-small
+    - lmsys/vicuna-7b-v1.3
+    - microsoft/Orca-2-7b
+    - mistralai/Ministral-8B-Instruct-2410
+    - mlabonne/NeuralBeagle14-7B
+    - mlabonne/phixtral-2x2_8
+    - nvidia/Hymba-1.5B-Instruct
+    - nvidia/Minitron-4B-Base
+    - nvidia/Mistral-NeMo-Minitron-8B-Base
+    - open-thoughts/OpenThinker-7B
+    - openchat/openchat-3.5-1210
+    - pankajmathur/orca_mini_3b
+    - princeton-nlp/gemma-2-9b-it-SimPO
+    - sarvamai/OpenHathi-7B-Hi-v0.1-Base
+    - senseable/WestLake-7B-v2
+    - stabilityai/stablelm-2-zephyr-1_6b
+    - suayptalha/HomerCreativeAnvita-Mix-Qw7B
+    - togethercomputer/GPT-JT-6B-v1
+    - togethercomputer/LLaMA-2-7B-32K
+    - togethercomputer/Llama-2-7B-32K-Instruct
+    - togethercomputer/RedPajama-INCITE-7B-Instruct
+    - togethercomputer/RedPajama-INCITE-Chat-3B-v1
+    - vicgalle/Configurable-Llama-3.1-8B-Instruct
+    - zai-org/glm-4-9b-chat
+    - zai-org/glm-4-9b-chat-1m
+    - ATH-MaaS/Ovis2-2B
+    - BytedanceDouyinContent/SAIL-VL-1d5-2B
+    - BytedanceDouyinContent/SAIL-VL-1d5-8B
+    - BytedanceDouyinContent/SAIL-VL-1d6-8B
+    - FlashVL/FlashVL-2B-Dynamic-ISS
+    - HuggingFaceTB/SmolVLM2-256M-Video-Instruct
+    - HuggingFaceTB/SmolVLM2-500M-Video-Instruct
+    - LiAutoAD/Ristretto-3B
+    - Lin-Chen/ShareGPT4V-7B
+    - NCSOFT/VARCO-VISION-2.0-1.7B
+    - Sony/AKI-4B-phi-3.5-mini
+    - THUdyh/Ola-7b
+    - bytedance-research/Valley2-DPO
+    - hanchaow/QTuneVL1_5-2B
+    - hanchaow/QTuneVL1_5-3B
+    - xtuner/llava-internlm2-7b
+    - yangjie-cv/WeThink-Qwen2.5VL-7B
+    - In2Training/FILM-7B
+    - internlm/internlm2_5-7b-chat-1m
+    - princeton-nlp/Llama-3-8B-ProLong-512k-Instruct
+    - zai-org/chatglm3-6b-128k
+    - TIGER-Lab/ConsistI2V
+    - KangarooGroup/kangaroo
+    - asp-prototyping/long-llava-qwen2-7b
+    - Infinigence/Megrez-3B-Omni
+    # Recall sweep, reference ceilings: at or near the best open model on a metric.
+    - deepseek-ai/DeepSeek-Coder-V2-Instruct
+    - Qwen/Qwen3-235B-A22B-Instruct-2507
+    - Qwen/Qwen3-235B-A22B-Thinking-2507
+    - Qwen/Qwen3-VL-235B-A22B-Thinking
+    - XiaomiMiMo/MiMo-V2-Flash
+    - XiaomiMiMo/MiMo-V2.5
+    - XiaomiMiMo/MiMo-V2.5-Pro
+    - meituan-longcat/LongCat-Flash-Chat
+    - nvidia/Cosmos3-Super-Text2Image
+    - reflection/Beam-1.0-501B-A23B
+    - tencent/HunyuanImage-3.0-Instruct
+    - zai-org/GLM-4.6
+    - MiniMaxAI/MiniMax-Text-01
+    - MaziyarPanahi/calme-2.1-qwen2.5-72b
+    - VAGOsolutions/Llama-3.1-SauerkrautLM-70b-Instruct
+    - ATH-MaaS/Ovis2-16B
+    - ATH-MaaS/Ovis2-34B
+    - NCSOFT/VARCO-VISION-2.0-14B
+    - OpenGVLab/InternVL3-14B
+    - OpenGVLab/InternVL3-38B
+    - OpenGVLab/InternVL3-78B
+    - Qwen/Qwen2.5-VL-72B-Instruct
+    - moonshotai/Kimi-VL-A3B-Instruct
+    - moonshotai/Kimi-VL-A3B-Thinking-2506
+    - LGAI-EXAONE/EXAONE-4.0-32B
+    - Qwen/Qwen2.5-14B-Instruct-1M
+    - stepfun-ai/stepvideo-ti2v
+    - lmms-lab/LLaVA-Video-72B-Qwen2
+    - brgroup/BR-Voice-Reasoner
   denylist: []
   # Models evaluated by id-keyed leaderboards are added even below the download
   # thresholds (cap per source), so the reference/frontier model is in the inventory.
@@ -144,7 +294,7 @@ hf_inventory:
     pipeline_tags: [text-generation, image-text-to-text, video-text-to-text, audio-text-to-text, any-to-any]
     # edge originals (by downloads) whose quantized children are listed. 4-10B models need a
     # quantized variant that fits 16 GB to stay in the primary set, so this is generous.
-    max_models: 1400
+    max_models: 2500   # 1400 until 2026-12-09; models with a GGUF in the published atlas and allowlisted ones go first
     # GGUF publisher preference (full quant ladders); then most downloaded
     gguf_preferred_authors: [bartowski, unsloth, ggml-org, lmstudio-community, mradermacher]
     # Pinned to the repos in bench/models.yaml and retention/models.yaml so speed, retention
@@ -159,6 +309,14 @@ hf_inventory:
       microsoft/Phi-4-mini-instruct: bartowski/microsoft_Phi-4-mini-instruct-GGUF
       Qwen/Qwen3-4B: unsloth/Qwen3-4B-GGUF
       google/gemma-3-4b-it: bartowski/google_gemma-3-4b-it-GGUF
+      # ggml-org files ship the audio+vision mmproj that llama.cpp needs for audio input
+      Qwen/Qwen2.5-Omni-7B: ggml-org/Qwen2.5-Omni-7B-GGUF
+    # GGUF files that exist but do not keep the ability the model is scored on: llama.cpp's own docs
+    # say Qwen2-Audio-based models give "very poor result" (no pre-quantized GGUF; PR 13760), so their
+    # GGUF uploads must not make an MMAU score count as fitting 16 GB.
+    gguf_exclude:
+      Qwen/Qwen2-Audio-7B-Instruct: "llama.cpp docs/multimodal.md: Qwen2-Audio GGUF has very poor results"
+      zhifeixie/Audio-Reasoner: "Qwen2-Audio fine-tune; same llama.cpp limitation"
     max_repos_per_method: 6
     # GGUF labels kept (one per bit width, plus binary/ternary-range types).
     gguf_types: [IQ1_S, IQ1_M, TQ1_0, TQ2_0, IQ2_XXS, IQ2_M, Q2_K, Q3_K_M, IQ4_XS, Q4_K_M, Q5_K_M, Q6_K, Q8_0]
