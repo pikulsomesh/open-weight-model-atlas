@@ -1,0 +1,4 @@
+model_id,file,repo,mmproj,n,accuracy,ci_lo,ci_hi,errors,llama_build,run_url,acc_sound,acc_music,acc_speech
+Qwen/Qwen2.5-Omni-3B,Qwen2.5-Omni-3B-Q4_K_M.gguf,ggml-org/Qwen2.5-Omni-3B-GGUF,mmproj-Qwen2.5-Omni-3B-Q8_0.gguf,1000,0.646,0.617,0.675,0,b13125-a4e4ef8d0,https://anonymous.4open.science/r/edge-atlas#ci-run-48249618479,0.6877,0.5778,0.6727
+Qwen/Qwen2.5-Omni-7B,Qwen2.5-Omni-7B-Q4_K_M.gguf,ggml-org/Qwen2.5-Omni-7B-GGUF,mmproj-Qwen2.5-Omni-7B-Q8_0.gguf,834,0.6703,0.6379,0.7002,0,b13125-a4e4ef8d0,https://anonymous.4open.science/r/edge-atlas#ci-run-48249618479,0.7086,0.6403,0.6619
+Qwen/Qwen2.5-Omni-7B,Qwen2.5-Omni-7B-Q8_0.gguf,ggml-org/Qwen2.5-Omni-7B-GGUF,mmproj-Qwen2.5-Omni-7B-Q8_0.gguf,666,0.6682,0.6336,0.7027,0,b13125-a4e4ef8d0,https://anonymous.4open.science/r/edge-atlas#ci-run-48249618479,0.7072,0.6368,0.6606

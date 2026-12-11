@@ -155,3 +155,42 @@ def test_match_key_keeps_dated_release_tags():
     assert key("Qwen3-235B-A22B-Instruct (2507)") != key("Qwen/Qwen3-235B-A22B-Instruct")
     assert key("DeepSeek-R1 (0528)") == key("deepseek-ai/DeepSeek-R1-0528")
     assert key("GLM-4.5 (high)") == key("zai-org/GLM-4.5")  # effort notes are still dropped
+
+
+def test_text_metrics_match_multimodal_llms():
+    # Qwen3.5-9B / Gemma 3 4B are tagged image-text-to-text on the Hub but scored on text boards
+    from pipeline.match_models import area_tags, key
+    assert "image-text-to-text" in area_tags({"text-generation"})
+    assert area_tags({"text-to-image"}) == {"text-to-image"}
+    assert area_tags(None) is None
+    assert key("Gemma 3 4B IT") == key("google/gemma-3-4b-it")
+    assert key("Qwen3.5-9B") == key("Qwen/Qwen3.5-9B")
+
+
+def test_quantized_filter_keeps_misdeclared_originals():
+    # recall sweep 2026-12-09: these originals were filtered as "quantized"
+    smol = {"id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+            "tags": ["transformers", "safetensors", "base_model:quantized:HuggingFaceTB/SmolLM2-1.7B"]}
+    tiny = {"id": "TinyLlama/TinyLlama-1.1B-Chat-v0.6", "tags": ["safetensors", "gguf", "llama"]}
+    assert is_quantized_repo(smol) is None
+    assert is_quantized_repo(tiny) is None
+    # real repackages stay filtered
+    assert is_quantized_repo({"id": "x/M-FP8-dynamic", "tags": ["safetensors", "base_model:quantized:o/M"]}) == "fp8"
+    assert is_quantized_repo({"id": "x/M", "tags": ["safetensors", "compressed-tensors",
+                                                     "base_model:quantized:o/M"]}) == "other"
+    assert is_quantized_repo({"id": "x/M", "tags": ["safetensors", "awq"]}) == "awq"
+    assert is_quantized_repo({"id": "x/M", "tags": ["gguf", "base_model:quantized:o/M"]}) == "gguf"
+
+
+def test_infer_pipeline_tag():
+    from pipeline.ingest_hf import infer_pipeline_tag
+    assert infer_pipeline_tag(["mistral"], {"architectures": ["MistralForCausalLM"]}) == "text-generation"
+    assert infer_pipeline_tag(["t5", "text2text-generation"], None) == "text2text-generation"
+    assert infer_pipeline_tag(["chatglm"], {"architectures": ["ChatGLMModel"], "model_type": "chatglm"}) == "text-generation"
+    assert infer_pipeline_tag([], {"architectures": ["Qwen2VLForConditionalGeneration"]}) == "image-text-to-text"
+    assert infer_pipeline_tag([], {"architectures": ["WhisperForConditionalGeneration"]}) is None
+
+
+def test_infer_audio_llm_tag():
+    from pipeline.ingest_hf import infer_pipeline_tag
+    assert infer_pipeline_tag([], {"architectures": ["Qwen2AudioForConditionalGeneration"]}) == "audio-text-to-text"

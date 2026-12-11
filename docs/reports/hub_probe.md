@@ -1,0 +1,689 @@
+
+## nvidia/audio-flamingo-2
+
+- gated: False; license: other ; pipeline_tag: audio-text-to-text; library: None; created 2025-02-09; downloads 0; likes 49
+- safetensors params: None total None
+- config: architectures None model_type None
+- weight files: 5, non-GGUF total 44.39 GB
+  - clap_ckpt/epoch_16.pt: 7.41 GB
+  - safe_ckpt/model_chunk_0.safetensors: 10.66 GB
+  - safe_ckpt/model_chunk_1.safetensors: 10.73 GB
+  - safe_ckpt/model_chunk_2.safetensors: 10.69 GB
+  - safe_ckpt/model_chunk_3.safetensors: 4.90 GB
+
+## Qwen/Qwen2.5-Omni-7B
+
+- gated: False; license: other apache-2.0; pipeline_tag: any-to-any; library: transformers; created 2025-03-22; downloads 162622; likes 1974
+- safetensors params: {'F32': 449051296, 'BF16': 10283174144} total 10732225440
+- config: architectures ['Qwen2_5OmniModel'] model_type qwen2_5_omni
+- weight files: 6, non-GGUF total 22.36 GB
+  - model-00001-of-00005.safetensors: 4.99 GB
+  - model-00002-of-00005.safetensors: 4.99 GB
+  - model-00003-of-00005.safetensors: 4.99 GB
+  - model-00004-of-00005.safetensors: 4.97 GB
+  - model-00005-of-00005.safetensors: 2.43 GB
+  - spk_dict.pt: 0.00 GB
+- GGUF child ggml-org/Qwen2.5-Omni-7B-GGUF (downloads 204595):
+  - Qwen2.5-Omni-7B-Q4_K_M.gguf: 4.68 GB
+  - Qwen2.5-Omni-7B-Q8_0.gguf: 8.10 GB
+  - Qwen2.5-Omni-7B-f16.gguf: 15.24 GB
+  - mmproj-Qwen2.5-Omni-7B-Q8_0.gguf: 1.55 GB
+  - mmproj-Qwen2.5-Omni-7B-f16.gguf: 2.64 GB
+- GGUF child unsloth/Qwen2.5-Omni-7B-GGUF (downloads 17646):
+  - Qwen2.5-Omni-7B-BF16.gguf: 15.24 GB
+  - Qwen2.5-Omni-7B-IQ4_NL.gguf: 4.44 GB
+  - Qwen2.5-Omni-7B-IQ4_XS.gguf: 4.24 GB
+  - Qwen2.5-Omni-7B-Q2_K.gguf: 3.02 GB
+  - Qwen2.5-Omni-7B-Q2_K_L.gguf: 3.14 GB
+  - Qwen2.5-Omni-7B-Q3_K_M.gguf: 3.81 GB
+  - Qwen2.5-Omni-7B-Q3_K_S.gguf: 3.49 GB
+  - Qwen2.5-Omni-7B-Q4_1.gguf: 4.87 GB
+  - Qwen2.5-Omni-7B-Q4_K_M.gguf: 4.68 GB
+  - Qwen2.5-Omni-7B-Q4_K_S.gguf: 4.46 GB
+  - Qwen2.5-Omni-7B-Q5_K_M.gguf: 5.44 GB
+  - Qwen2.5-Omni-7B-Q5_K_S.gguf: 5.32 GB
+  - Qwen2.5-Omni-7B-Q6_K.gguf: 6.25 GB
+  - Qwen2.5-Omni-7B-Q8_0.gguf: 8.10 GB
+  - Qwen2.5-Omni-7B-UD-IQ1_M.gguf: 2.20 GB
+  - Qwen2.5-Omni-7B-UD-IQ1_S.gguf: 2.07 GB
+  - Qwen2.5-Omni-7B-UD-IQ2_M.gguf: 2.86 GB
+  - Qwen2.5-Omni-7B-UD-IQ2_XXS.gguf: 2.40 GB
+  - Qwen2.5-Omni-7B-UD-IQ3_XXS.gguf: 3.17 GB
+  - Qwen2.5-Omni-7B-UD-Q2_K_XL.gguf: 3.24 GB
+  - Qwen2.5-Omni-7B-UD-Q3_K_XL.gguf: 4.00 GB
+  - Qwen2.5-Omni-7B-UD-Q4_K_XL.gguf: 4.79 GB
+  - Qwen2.5-Omni-7B-UD-Q5_K_XL.gguf: 5.46 GB
+  - Qwen2.5-Omni-7B-UD-Q6_K_XL.gguf: 6.96 GB
+  - Qwen2.5-Omni-7B-UD-Q8_K_XL.gguf: 10.19 GB
+  - mmproj-BF16.gguf: 2.64 GB
+  - mmproj-F16.gguf: 2.64 GB
+  - mmproj-F32.gguf: 5.26 GB
+- GGUF child mradermacher/Qwen2.5-Omni-7B-GGUF (downloads 3690):
+  - Qwen2.5-Omni-7B.IQ4_XS.gguf: 4.25 GB
+  - Qwen2.5-Omni-7B.Q2_K.gguf: 3.02 GB
+  - Qwen2.5-Omni-7B.Q3_K_L.gguf: 4.09 GB
+  - Qwen2.5-Omni-7B.Q3_K_M.gguf: 3.81 GB
+  - Qwen2.5-Omni-7B.Q3_K_S.gguf: 3.49 GB
+  - Qwen2.5-Omni-7B.Q4_K_M.gguf: 4.68 GB
+  - Qwen2.5-Omni-7B.Q4_K_S.gguf: 4.46 GB
+  - Qwen2.5-Omni-7B.Q5_K_M.gguf: 5.44 GB
+  - Qwen2.5-Omni-7B.Q5_K_S.gguf: 5.32 GB
+  - Qwen2.5-Omni-7B.Q6_K.gguf: 6.25 GB
+  - Qwen2.5-Omni-7B.Q8_0.gguf: 8.10 GB
+  - Qwen2.5-Omni-7B.f16.gguf: 15.24 GB
+  - Qwen2.5-Omni-7B.mmproj-Q8_0.gguf: 1.55 GB
+  - Qwen2.5-Omni-7B.mmproj-f16.gguf: 2.64 GB
+- GGUF child Sci-fi-vy/Qwen2.5-Omni-7B-GGUF (downloads 3237):
+  - Qwen2.5-Omni-7B-BF16.gguf: 15.24 GB
+  - Qwen2.5-Omni-7B-IQ4_NL.gguf: 4.44 GB
+  - Qwen2.5-Omni-7B-IQ4_XS.gguf: 4.24 GB
+  - Qwen2.5-Omni-7B-Q2_K.gguf: 3.02 GB
+  - Qwen2.5-Omni-7B-Q2_K_L.gguf: 3.14 GB
+  - Qwen2.5-Omni-7B-Q3_K_M.gguf: 3.81 GB
+  - Qwen2.5-Omni-7B-Q3_K_S.gguf: 3.49 GB
+  - Qwen2.5-Omni-7B-Q4_1.gguf: 4.87 GB
+  - Qwen2.5-Omni-7B-Q4_K_M.gguf: 4.68 GB
+  - Qwen2.5-Omni-7B-Q4_K_S.gguf: 4.46 GB
+  - Qwen2.5-Omni-7B-Q5_K_M.gguf: 5.44 GB
+  - Qwen2.5-Omni-7B-Q5_K_S.gguf: 5.32 GB
+  - Qwen2.5-Omni-7B-Q6_K.gguf: 6.25 GB
+  - Qwen2.5-Omni-7B-Q8_0.gguf: 8.10 GB
+  - Qwen2.5-Omni-7B-UD-IQ1_M.gguf: 2.20 GB
+  - Qwen2.5-Omni-7B-UD-IQ1_S.gguf: 2.07 GB
+  - Qwen2.5-Omni-7B-UD-IQ2_M.gguf: 2.86 GB
+  - Qwen2.5-Omni-7B-UD-IQ2_XXS.gguf: 2.40 GB
+  - Qwen2.5-Omni-7B-UD-IQ3_XXS.gguf: 3.17 GB
+  - Qwen2.5-Omni-7B-UD-Q2_K_XL.gguf: 3.24 GB
+  - Qwen2.5-Omni-7B-UD-Q3_K_XL.gguf: 4.00 GB
+  - Qwen2.5-Omni-7B-UD-Q4_K_XL.gguf: 4.79 GB
+  - Qwen2.5-Omni-7B-UD-Q5_K_XL.gguf: 5.46 GB
+  - Qwen2.5-Omni-7B-UD-Q6_K_XL.gguf: 6.96 GB
+  - Qwen2.5-Omni-7B-UD-Q8_K_XL.gguf: 10.19 GB
+  - mmproj-BF16.gguf: 2.64 GB
+  - mmproj-F16.gguf: 2.64 GB
+  - mmproj-F32.gguf: 5.26 GB
+- GGUF child findingispointless/Qwen2.5-Omni-7B-GGUF (downloads 1887):
+  - Qwen2.5-Omni-7B-BF16.gguf: 15.24 GB
+  - Qwen2.5-Omni-7B-IQ4_NL.gguf: 4.44 GB
+  - Qwen2.5-Omni-7B-IQ4_XS.gguf: 4.24 GB
+  - Qwen2.5-Omni-7B-Q2_K.gguf: 3.02 GB
+  - Qwen2.5-Omni-7B-Q2_K_L.gguf: 3.14 GB
+  - Qwen2.5-Omni-7B-Q3_K_M.gguf: 3.81 GB
+  - Qwen2.5-Omni-7B-Q3_K_S.gguf: 3.49 GB
+  - Qwen2.5-Omni-7B-Q4_1.gguf: 4.87 GB
+  - Qwen2.5-Omni-7B-Q4_K_M.gguf: 4.68 GB
+  - Qwen2.5-Omni-7B-Q4_K_S.gguf: 4.46 GB
+  - Qwen2.5-Omni-7B-Q5_K_M.gguf: 5.44 GB
+  - Qwen2.5-Omni-7B-Q5_K_S.gguf: 5.32 GB
+  - Qwen2.5-Omni-7B-Q6_K.gguf: 6.25 GB
+  - Qwen2.5-Omni-7B-Q8_0.gguf: 8.10 GB
+  - Qwen2.5-Omni-7B-UD-IQ1_M.gguf: 2.20 GB
+  - Qwen2.5-Omni-7B-UD-IQ1_S.gguf: 2.07 GB
+  - Qwen2.5-Omni-7B-UD-IQ2_M.gguf: 2.86 GB
+  - Qwen2.5-Omni-7B-UD-IQ2_XXS.gguf: 2.40 GB
+  - Qwen2.5-Omni-7B-UD-IQ3_XXS.gguf: 3.17 GB
+  - Qwen2.5-Omni-7B-UD-Q2_K_XL.gguf: 3.24 GB
+  - Qwen2.5-Omni-7B-UD-Q3_K_XL.gguf: 4.00 GB
+  - Qwen2.5-Omni-7B-UD-Q4_K_XL.gguf: 4.79 GB
+  - Qwen2.5-Omni-7B-UD-Q5_K_XL.gguf: 5.46 GB
+  - Qwen2.5-Omni-7B-UD-Q6_K_XL.gguf: 6.96 GB
+  - Qwen2.5-Omni-7B-UD-Q8_K_XL.gguf: 10.19 GB
+  - mmproj-BF16.gguf: 2.64 GB
+  - mmproj-F16.gguf: 2.64 GB
+  - mmproj-F32.gguf: 5.26 GB
+- GGUF child alibaybay/MiniMax-H3-Prompt-Rewriter-GGUF (downloads 1506):
+  - MiniMax-H3-Prompt-Rewriter-Q4_K_M.gguf: 4.68 GB
+  - MiniMax-H3-Prompt-Rewriter-Q8_0.gguf: 8.10 GB
+  - mmproj-MiniMax-H3.gguf: 2.65 GB
+
+## Qwen/Qwen2.5-Omni-3B
+
+- gated: False; license: other qwen-research; pipeline_tag: any-to-any; library: transformers; created 2025-04-30; downloads 98739; likes 372
+- safetensors params: {'F32': 449051296, 'BF16': 5088069376} total 5537120672
+- config: architectures ['Qwen2_5OmniModel'] model_type qwen2_5_omni
+- weight files: 4, non-GGUF total 11.97 GB
+  - model-00001-of-00003.safetensors: 4.99 GB
+  - model-00002-of-00003.safetensors: 5.00 GB
+  - model-00003-of-00003.safetensors: 1.98 GB
+  - spk_dict.pt: 0.00 GB
+- GGUF child ggml-org/Qwen2.5-Omni-3B-GGUF (downloads 262624):
+  - Qwen2.5-Omni-3B-Q4_K_M.gguf: 2.10 GB
+  - Qwen2.5-Omni-3B-Q8_0.gguf: 3.62 GB
+  - Qwen2.5-Omni-3B-f16.gguf: 6.80 GB
+  - mmproj-Qwen2.5-Omni-3B-Q8_0.gguf: 1.54 GB
+  - mmproj-Qwen2.5-Omni-3B-f16.gguf: 2.62 GB
+- GGUF child unsloth/Qwen2.5-Omni-3B-GGUF (downloads 13371):
+  - Qwen2.5-Omni-3B-BF16.gguf: 6.80 GB
+  - Qwen2.5-Omni-3B-IQ4_NL.gguf: 2.00 GB
+  - Qwen2.5-Omni-3B-IQ4_XS.gguf: 1.91 GB
+  - Qwen2.5-Omni-3B-Q2_K.gguf: 1.38 GB
+  - Qwen2.5-Omni-3B-Q2_K_L.gguf: 1.45 GB
+  - Qwen2.5-Omni-3B-Q3_K_M.gguf: 1.72 GB
+  - Qwen2.5-Omni-3B-Q3_K_S.gguf: 1.59 GB
+  - Qwen2.5-Omni-3B-Q4_1.gguf: 2.19 GB
+  - Qwen2.5-Omni-3B-Q4_K_M.gguf: 2.10 GB
+  - Qwen2.5-Omni-3B-Q4_K_S.gguf: 2.01 GB
+  - Qwen2.5-Omni-3B-Q5_K_M.gguf: 2.44 GB
+  - Qwen2.5-Omni-3B-Q5_K_S.gguf: 2.38 GB
+  - Qwen2.5-Omni-3B-Q6_K.gguf: 2.79 GB
+  - Qwen2.5-Omni-3B-Q8_0.gguf: 3.62 GB
+  - Qwen2.5-Omni-3B-UD-IQ1_M.gguf: 1.02 GB
+  - Qwen2.5-Omni-3B-UD-IQ1_S.gguf: 0.96 GB
+  - Qwen2.5-Omni-3B-UD-IQ2_M.gguf: 1.30 GB
+  - Qwen2.5-Omni-3B-UD-IQ2_XXS.gguf: 1.10 GB
+  - Qwen2.5-Omni-3B-UD-IQ3_XXS.gguf: 1.44 GB
+  - Qwen2.5-Omni-3B-UD-Q2_K_XL.gguf: 1.49 GB
+  - Qwen2.5-Omni-3B-UD-Q3_K_XL.gguf: 1.81 GB
+  - Qwen2.5-Omni-3B-UD-Q4_K_XL.gguf: 2.13 GB
+  - Qwen2.5-Omni-3B-UD-Q5_K_XL.gguf: 2.44 GB
+  - Qwen2.5-Omni-3B-UD-Q6_K_XL.gguf: 3.10 GB
+  - Qwen2.5-Omni-3B-UD-Q8_K_XL.gguf: 4.56 GB
+  - mmproj-BF16.gguf: 2.62 GB
+  - mmproj-F16.gguf: 2.62 GB
+  - mmproj-F32.gguf: 5.22 GB
+- GGUF child mradermacher/Qwen2.5-Omni-3B-i1-GGUF (downloads 1150):
+  - Qwen2.5-Omni-3B.i1-IQ1_M.gguf: 0.95 GB
+  - Qwen2.5-Omni-3B.i1-IQ1_S.gguf: 0.89 GB
+  - Qwen2.5-Omni-3B.i1-IQ2_M.gguf: 1.27 GB
+  - Qwen2.5-Omni-3B.i1-IQ2_S.gguf: 1.20 GB
+  - Qwen2.5-Omni-3B.i1-IQ2_XS.gguf: 1.13 GB
+  - Qwen2.5-Omni-3B.i1-IQ2_XXS.gguf: 1.05 GB
+  - Qwen2.5-Omni-3B.i1-IQ3_M.gguf: 1.62 GB
+  - Qwen2.5-Omni-3B.i1-IQ3_S.gguf: 1.59 GB
+  - Qwen2.5-Omni-3B.i1-IQ3_XS.gguf: 1.53 GB
+  - Qwen2.5-Omni-3B.i1-IQ3_XXS.gguf: 1.42 GB
+  - Qwen2.5-Omni-3B.i1-IQ4_NL.gguf: 2.00 GB
+  - Qwen2.5-Omni-3B.i1-IQ4_XS.gguf: 1.90 GB
+  - Qwen2.5-Omni-3B.i1-Q2_K.gguf: 1.38 GB
+  - Qwen2.5-Omni-3B.i1-Q2_K_S.gguf: 1.30 GB
+  - Qwen2.5-Omni-3B.i1-Q3_K_L.gguf: 1.84 GB
+  - Qwen2.5-Omni-3B.i1-Q3_K_M.gguf: 1.72 GB
+  - Qwen2.5-Omni-3B.i1-Q3_K_S.gguf: 1.59 GB
+  - Qwen2.5-Omni-3B.i1-Q4_0.gguf: 2.00 GB
+  - Qwen2.5-Omni-3B.i1-Q4_1.gguf: 2.19 GB
+  - Qwen2.5-Omni-3B.i1-Q4_K_M.gguf: 2.10 GB
+  - Qwen2.5-Omni-3B.i1-Q4_K_S.gguf: 2.01 GB
+  - Qwen2.5-Omni-3B.i1-Q5_K_M.gguf: 2.44 GB
+  - Qwen2.5-Omni-3B.i1-Q5_K_S.gguf: 2.38 GB
+  - Qwen2.5-Omni-3B.i1-Q6_K.gguf: 2.79 GB
+- GGUF child mradermacher/Qwen2.5-Omni-3B-GGUF (downloads 1044):
+  - Qwen2.5-Omni-3B.IQ4_XS.gguf: 1.92 GB
+  - Qwen2.5-Omni-3B.Q2_K.gguf: 1.38 GB
+  - Qwen2.5-Omni-3B.Q3_K_L.gguf: 1.84 GB
+  - Qwen2.5-Omni-3B.Q3_K_M.gguf: 1.72 GB
+  - Qwen2.5-Omni-3B.Q3_K_S.gguf: 1.59 GB
+  - Qwen2.5-Omni-3B.Q4_K_M.gguf: 2.10 GB
+  - Qwen2.5-Omni-3B.Q4_K_S.gguf: 2.01 GB
+  - Qwen2.5-Omni-3B.Q5_K_M.gguf: 2.44 GB
+  - Qwen2.5-Omni-3B.Q5_K_S.gguf: 2.38 GB
+  - Qwen2.5-Omni-3B.Q6_K.gguf: 2.79 GB
+  - Qwen2.5-Omni-3B.Q8_0.gguf: 3.62 GB
+  - Qwen2.5-Omni-3B.f16.gguf: 6.80 GB
+  - Qwen2.5-Omni-3B.mmproj-Q8_0.gguf: 1.54 GB
+  - Qwen2.5-Omni-3B.mmproj-f16.gguf: 2.62 GB
+- GGUF child steampunque/Qwen2.5-Omni-3B-MP-GGUF (downloads 188):
+  - Qwen2.5-Omni-3B.Q4_K_H.gguf: 2.23 GB
+  - Qwen2.5-Omni-3B.Q6_K_H.gguf: 2.72 GB
+  - Qwen2.5-Omni-3B.Q8_0_H.gguf: 3.02 GB
+  - Qwen2.5-Omni-3B.mmproj.gguf: 2.62 GB
+- GGUF child rfisdhef/Qwen2.5-Omni-3B-GGUF (downloads 118):
+  - Qwen2.5-Omni-3B-Q4_K_M.gguf: 2.10 GB
+  - Qwen2.5-Omni-3B-Q8_0.gguf: 3.62 GB
+  - Qwen2.5-Omni-3B-f16.gguf: 6.80 GB
+  - mmproj-Qwen2.5-Omni-3B-Q8_0.gguf: 1.54 GB
+  - mmproj-Qwen2.5-Omni-3B-f16.gguf: 2.62 GB
+
+## Qwen/Qwen2-Audio-7B-Instruct
+
+- gated: False; license: apache-2.0 ; pipeline_tag: audio-text-to-text; library: transformers; created 2024-07-31; downloads 128007; likes 571
+- safetensors params: {'BF16': 8397094912} total 8397094912
+- config: architectures ['Qwen2AudioForConditionalGeneration'] model_type qwen2_audio
+- weight files: 5, non-GGUF total 16.79 GB
+  - model-00001-of-00005.safetensors: 3.91 GB
+  - model-00002-of-00005.safetensors: 3.98 GB
+  - model-00003-of-00005.safetensors: 3.98 GB
+  - model-00004-of-00005.safetensors: 3.64 GB
+  - model-00005-of-00005.safetensors: 1.28 GB
+- GGUF child mradermacher/Qwen2-Audio-7B-Instruct-GGUF (downloads 14407):
+  - Qwen2-Audio-7B-Instruct.IQ4_XS.gguf: 4.34 GB
+  - Qwen2-Audio-7B-Instruct.Q2_K.gguf: 3.12 GB
+  - Qwen2-Audio-7B-Instruct.Q3_K_L.gguf: 4.24 GB
+  - Qwen2-Audio-7B-Instruct.Q3_K_M.gguf: 3.94 GB
+  - Qwen2-Audio-7B-Instruct.Q3_K_S.gguf: 3.59 GB
+  - Qwen2-Audio-7B-Instruct.Q4_K_M.gguf: 4.79 GB
+  - Qwen2-Audio-7B-Instruct.Q4_K_S.gguf: 4.57 GB
+  - Qwen2-Audio-7B-Instruct.Q5_K_M.gguf: 5.56 GB
+  - Qwen2-Audio-7B-Instruct.Q5_K_S.gguf: 5.42 GB
+  - Qwen2-Audio-7B-Instruct.Q6_K.gguf: 6.37 GB
+  - Qwen2-Audio-7B-Instruct.Q8_0.gguf: 8.25 GB
+  - Qwen2-Audio-7B-Instruct.f16.gguf: 15.52 GB
+  - Qwen2-Audio-7B-Instruct.mmproj-Q8_0.gguf: 0.69 GB
+  - Qwen2-Audio-7B-Instruct.mmproj-f16.gguf: 1.29 GB
+- GGUF child gaianet/Qwen2-Audio-7B-Instruct-GGUF (downloads 2302):
+  - Qwen2-Audio-7B-Instruct-Q2_K.gguf: 3.12 GB
+  - Qwen2-Audio-7B-Instruct-Q3_K_L.gguf: 4.24 GB
+  - Qwen2-Audio-7B-Instruct-Q3_K_M.gguf: 3.94 GB
+  - Qwen2-Audio-7B-Instruct-Q3_K_S.gguf: 3.59 GB
+  - Qwen2-Audio-7B-Instruct-Q4_0.gguf: 4.54 GB
+  - Qwen2-Audio-7B-Instruct-Q4_K_M.gguf: 4.79 GB
+  - Qwen2-Audio-7B-Instruct-Q4_K_S.gguf: 4.57 GB
+  - Qwen2-Audio-7B-Instruct-Q5_0.gguf: 5.42 GB
+  - Qwen2-Audio-7B-Instruct-Q5_K_M.gguf: 5.56 GB
+  - Qwen2-Audio-7B-Instruct-Q5_K_S.gguf: 5.42 GB
+  - Qwen2-Audio-7B-Instruct-Q6_K.gguf: 6.37 GB
+  - Qwen2-Audio-7B-Instruct-Q8_0.gguf: 8.25 GB
+  - Qwen2-Audio-7B-Instruct-f16.gguf: 15.52 GB
+- GGUF child second-state/Qwen2-Audio-7B-Instruct-GGUF (downloads 2071):
+  - Qwen2-Audio-7B-Instruct-Q2_K.gguf: 3.12 GB
+  - Qwen2-Audio-7B-Instruct-Q3_K_L.gguf: 4.24 GB
+  - Qwen2-Audio-7B-Instruct-Q3_K_M.gguf: 3.94 GB
+  - Qwen2-Audio-7B-Instruct-Q3_K_S.gguf: 3.59 GB
+  - Qwen2-Audio-7B-Instruct-Q4_0.gguf: 4.54 GB
+  - Qwen2-Audio-7B-Instruct-Q4_K_M.gguf: 4.79 GB
+  - Qwen2-Audio-7B-Instruct-Q4_K_S.gguf: 4.57 GB
+  - Qwen2-Audio-7B-Instruct-Q5_0.gguf: 5.42 GB
+  - Qwen2-Audio-7B-Instruct-Q5_K_M.gguf: 5.56 GB
+  - Qwen2-Audio-7B-Instruct-Q5_K_S.gguf: 5.42 GB
+  - Qwen2-Audio-7B-Instruct-Q6_K.gguf: 6.37 GB
+  - Qwen2-Audio-7B-Instruct-Q8_0.gguf: 8.25 GB
+  - Qwen2-Audio-7B-Instruct-f16.gguf: 15.52 GB
+- GGUF child forkjoin-ai/qwen2-audio-7b-instruct-gguf (downloads 1221):
+  - Qwen2-Audio-7B-Instruct-Q4_0.gguf: 4.54 GB
+  - Qwen2-Audio-7B-Instruct-Q4_K_M.gguf: 4.79 GB
+  - Qwen2-Audio-7B-Instruct-Q4_K_S.gguf: 4.57 GB
+- GGUF child mradermacher/Qwen2-Audio-7B-Instruct-i1-GGUF (downloads 1082):
+  - Qwen2-Audio-7B-Instruct.i1-IQ1_M.gguf: 2.17 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ1_S.gguf: 2.05 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ2_M.gguf: 2.93 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ2_S.gguf: 2.77 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ2_XS.gguf: 2.56 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ2_XXS.gguf: 2.38 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ3_M.gguf: 3.76 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ3_S.gguf: 3.59 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ3_XS.gguf: 3.44 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ3_XXS.gguf: 3.16 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ4_NL.gguf: 4.54 GB
+  - Qwen2-Audio-7B-Instruct.i1-IQ4_XS.gguf: 4.31 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q2_K.gguf: 3.12 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q2_K_S.gguf: 2.91 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q3_K_L.gguf: 4.24 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q3_K_M.gguf: 3.94 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q3_K_S.gguf: 3.59 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q4_0.gguf: 4.55 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q4_1.gguf: 4.98 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q4_K_M.gguf: 4.79 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q4_K_S.gguf: 4.57 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q5_K_M.gguf: 5.56 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q5_K_S.gguf: 5.42 GB
+  - Qwen2-Audio-7B-Instruct.i1-Q6_K.gguf: 6.37 GB
+
+## XiaomiMiMo/MiMo-Audio-7B-Instruct
+
+- gated: False; license: mit ; pipeline_tag: any-to-any; library: None; created 2025-09-18; downloads 1110; likes 174
+- safetensors params: {'BF16': 8018587648} total 8018587648
+- config: architectures ['MiMoAudioModel'] model_type qwen2
+- weight files: 4, non-GGUF total 16.04 GB
+  - model-00001-of-00004.safetensors: 4.96 GB
+  - model-00002-of-00004.safetensors: 4.96 GB
+  - model-00003-of-00004.safetensors: 4.08 GB
+  - model-00004-of-00004.safetensors: 2.03 GB
+
+## stepfun-ai/Step-Audio-2-mini
+
+- gated: False; license: apache-2.0 ; pipeline_tag: any-to-any; library: transformers; created 2025-08-28; downloads 3093; likes 275
+- safetensors params: {'BF16': 8315179264} total 8315179264
+- config: architectures ['StepAudio2ForCausalLM'] model_type step_audio_2
+- weight files: 6, non-GGUF total 17.34 GB
+  - model-00001-of-00004.safetensors: 4.93 GB
+  - model-00002-of-00004.safetensors: 4.93 GB
+  - model-00003-of-00004.safetensors: 4.99 GB
+  - model-00004-of-00004.safetensors: 1.78 GB
+  - token2wav/flow.pt: 0.62 GB
+  - token2wav/hift.pt: 0.08 GB
+
+## google/gemma-3n-E2B-it
+
+- gated: manual; license: gemma ; pipeline_tag: image-text-to-text; library: transformers; created 2025-06-12; downloads 23296; likes 340
+- safetensors params: {'BF16': 5439438272} total 5439438272
+- config: architectures None model_type None
+- weight files: 3, non-GGUF total 10.88 GB
+  - model-00001-of-00003.safetensors: 3.08 GB
+  - model-00002-of-00003.safetensors: 4.98 GB
+  - model-00003-of-00003.safetensors: 2.82 GB
+- GGUF child unsloth/gemma-3n-E2B-it-GGUF (downloads 47555):
+  - gemma-3n-E2B-it-F16.gguf: 8.92 GB
+  - gemma-3n-E2B-it-IQ4_NL.gguf: 2.97 GB
+  - gemma-3n-E2B-it-IQ4_XS.gguf: 2.91 GB
+  - gemma-3n-E2B-it-Q2_K.gguf: 2.22 GB
+  - gemma-3n-E2B-it-Q2_K_L.gguf: 2.22 GB
+  - gemma-3n-E2B-it-Q3_K_M.gguf: 2.48 GB
+  - gemma-3n-E2B-it-Q3_K_S.gguf: 2.39 GB
+  - gemma-3n-E2B-it-Q4_0.gguf: 2.97 GB
+  - gemma-3n-E2B-it-Q4_1.gguf: 3.08 GB
+  - gemma-3n-E2B-it-Q4_K_M.gguf: 3.03 GB
+  - gemma-3n-E2B-it-Q4_K_S.gguf: 2.97 GB
+  - gemma-3n-E2B-it-Q5_K_M.gguf: 3.29 GB
+  - gemma-3n-E2B-it-Q5_K_S.gguf: 3.26 GB
+  - gemma-3n-E2B-it-Q6_K.gguf: 4.21 GB
+  - gemma-3n-E2B-it-Q8_0.gguf: 4.79 GB
+  - gemma-3n-E2B-it-UD-IQ2_M.gguf: 2.19 GB
+  - gemma-3n-E2B-it-UD-IQ2_XXS.gguf: 2.05 GB
+  - gemma-3n-E2B-it-UD-IQ3_XXS.gguf: 2.32 GB
+  - gemma-3n-E2B-it-UD-Q2_K_XL.gguf: 2.63 GB
+  - gemma-3n-E2B-it-UD-Q3_K_XL.gguf: 2.85 GB
+  - gemma-3n-E2B-it-UD-Q4_K_XL.gguf: 3.75 GB
+  - gemma-3n-E2B-it-UD-Q5_K_XL.gguf: 4.01 GB
+  - gemma-3n-E2B-it-UD-Q6_K_XL.gguf: 4.47 GB
+  - gemma-3n-E2B-it-UD-Q8_K_XL.gguf: 7.47 GB
+- GGUF child bartowski/google_gemma-3n-E2B-it-GGUF (downloads 2907):
+  - google_gemma-3n-E2B-it-IQ3_M.gguf: 2.24 GB
+  - google_gemma-3n-E2B-it-IQ3_XS.gguf: 2.17 GB
+  - google_gemma-3n-E2B-it-IQ4_NL.gguf: 2.73 GB
+  - google_gemma-3n-E2B-it-IQ4_XS.gguf: 2.61 GB
+  - google_gemma-3n-E2B-it-Q2_K.gguf: 1.89 GB
+  - google_gemma-3n-E2B-it-Q2_K_L.gguf: 3.50 GB
+  - google_gemma-3n-E2B-it-Q3_K_L.gguf: 2.38 GB
+  - google_gemma-3n-E2B-it-Q3_K_M.gguf: 2.30 GB
+  - google_gemma-3n-E2B-it-Q3_K_S.gguf: 2.21 GB
+  - google_gemma-3n-E2B-it-Q3_K_XL.gguf: 3.78 GB
+  - google_gemma-3n-E2B-it-Q4_0.gguf: 2.73 GB
+  - google_gemma-3n-E2B-it-Q4_1.gguf: 2.97 GB
+  - google_gemma-3n-E2B-it-Q4_K_L.gguf: 3.92 GB
+  - google_gemma-3n-E2B-it-Q4_K_M.gguf: 2.79 GB
+  - google_gemma-3n-E2B-it-Q4_K_S.gguf: 2.73 GB
+  - google_gemma-3n-E2B-it-Q5_K_L.gguf: 4.13 GB
+  - google_gemma-3n-E2B-it-Q5_K_M.gguf: 3.24 GB
+  - google_gemma-3n-E2B-it-Q5_K_S.gguf: 3.21 GB
+  - google_gemma-3n-E2B-it-Q6_K.gguf: 3.72 GB
+  - google_gemma-3n-E2B-it-Q6_K_L.gguf: 4.34 GB
+  - google_gemma-3n-E2B-it-Q8_0.gguf: 4.79 GB
+- GGUF child ggml-org/gemma-3n-E2B-it-GGUF (downloads 2369):
+  - gemma-3n-E2B-it-Q8_0.gguf: 4.79 GB
+  - gemma-3n-E2B-it-f16.gguf: 8.92 GB
+- GGUF child PlumeChe/gemma-3n-E2B-it-GGUF (downloads 1812):
+  - gemma-3n-E2B-it-F16.gguf: 8.92 GB
+  - gemma-3n-E2B-it-IQ4_NL.gguf: 2.97 GB
+  - gemma-3n-E2B-it-IQ4_XS.gguf: 2.91 GB
+  - gemma-3n-E2B-it-Q2_K.gguf: 2.22 GB
+  - gemma-3n-E2B-it-Q2_K_L.gguf: 2.22 GB
+  - gemma-3n-E2B-it-Q3_K_M.gguf: 2.48 GB
+  - gemma-3n-E2B-it-Q3_K_S.gguf: 2.39 GB
+  - gemma-3n-E2B-it-Q4_0.gguf: 2.97 GB
+  - gemma-3n-E2B-it-Q4_1.gguf: 3.08 GB
+  - gemma-3n-E2B-it-Q4_K_M.gguf: 3.03 GB
+  - gemma-3n-E2B-it-Q4_K_S.gguf: 2.97 GB
+  - gemma-3n-E2B-it-Q5_K_M.gguf: 3.29 GB
+  - gemma-3n-E2B-it-Q5_K_S.gguf: 3.26 GB
+  - gemma-3n-E2B-it-Q6_K.gguf: 4.21 GB
+  - gemma-3n-E2B-it-Q8_0.gguf: 4.79 GB
+  - gemma-3n-E2B-it-UD-IQ2_M.gguf: 2.19 GB
+  - gemma-3n-E2B-it-UD-IQ2_XXS.gguf: 2.05 GB
+  - gemma-3n-E2B-it-UD-IQ3_XXS.gguf: 2.32 GB
+  - gemma-3n-E2B-it-UD-Q2_K_XL.gguf: 2.63 GB
+  - gemma-3n-E2B-it-UD-Q3_K_XL.gguf: 2.85 GB
+  - gemma-3n-E2B-it-UD-Q4_K_XL.gguf: 3.75 GB
+  - gemma-3n-E2B-it-UD-Q5_K_XL.gguf: 4.01 GB
+  - gemma-3n-E2B-it-UD-Q6_K_XL.gguf: 4.47 GB
+  - gemma-3n-E2B-it-UD-Q8_K_XL.gguf: 7.47 GB
+- GGUF child second-state/gemma-3n-E2B-it-GGUF (downloads 1214):
+  - gemma-3n-E2B-it-Q2_K.gguf: 1.89 GB
+  - gemma-3n-E2B-it-Q3_K_L.gguf: 2.38 GB
+  - gemma-3n-E2B-it-Q3_K_M.gguf: 2.30 GB
+  - gemma-3n-E2B-it-Q3_K_S.gguf: 2.21 GB
+  - gemma-3n-E2B-it-Q4_0.gguf: 2.72 GB
+  - gemma-3n-E2B-it-Q4_K_M.gguf: 2.79 GB
+  - gemma-3n-E2B-it-Q4_K_S.gguf: 2.73 GB
+  - gemma-3n-E2B-it-Q5_0.gguf: 3.21 GB
+  - gemma-3n-E2B-it-Q5_K_M.gguf: 3.24 GB
+  - gemma-3n-E2B-it-Q5_K_S.gguf: 3.21 GB
+  - gemma-3n-E2B-it-Q6_K.gguf: 3.72 GB
+  - gemma-3n-E2B-it-Q8_0.gguf: 4.79 GB
+  - gemma-3n-E2B-it-f16.gguf: 8.92 GB
+- GGUF child Andre2015/gemma-3n-E2B-it-GGUF (downloads 1018):
+  - gemma-3n-E2B-it-F16.gguf: 8.92 GB
+  - gemma-3n-E2B-it-IQ4_NL.gguf: 2.97 GB
+  - gemma-3n-E2B-it-IQ4_XS.gguf: 2.91 GB
+  - gemma-3n-E2B-it-Q2_K.gguf: 2.22 GB
+  - gemma-3n-E2B-it-Q2_K_L.gguf: 2.22 GB
+  - gemma-3n-E2B-it-Q3_K_M.gguf: 2.48 GB
+  - gemma-3n-E2B-it-Q3_K_S.gguf: 2.39 GB
+  - gemma-3n-E2B-it-Q4_0.gguf: 2.97 GB
+  - gemma-3n-E2B-it-Q4_1.gguf: 3.08 GB
+  - gemma-3n-E2B-it-Q4_K_M.gguf: 3.03 GB
+  - gemma-3n-E2B-it-Q4_K_S.gguf: 2.97 GB
+  - gemma-3n-E2B-it-Q5_K_M.gguf: 3.29 GB
+  - gemma-3n-E2B-it-Q5_K_S.gguf: 3.26 GB
+  - gemma-3n-E2B-it-Q6_K.gguf: 4.21 GB
+  - gemma-3n-E2B-it-Q8_0.gguf: 4.79 GB
+  - gemma-3n-E2B-it-UD-IQ2_M.gguf: 2.19 GB
+  - gemma-3n-E2B-it-UD-IQ2_XXS.gguf: 2.05 GB
+  - gemma-3n-E2B-it-UD-IQ3_XXS.gguf: 2.32 GB
+  - gemma-3n-E2B-it-UD-Q2_K_XL.gguf: 2.63 GB
+  - gemma-3n-E2B-it-UD-Q3_K_XL.gguf: 2.85 GB
+  - gemma-3n-E2B-it-UD-Q4_K_XL.gguf: 3.75 GB
+  - gemma-3n-E2B-it-UD-Q5_K_XL.gguf: 4.01 GB
+  - gemma-3n-E2B-it-UD-Q6_K_XL.gguf: 4.47 GB
+  - gemma-3n-E2B-it-UD-Q8_K_XL.gguf: 7.47 GB
+
+## nvidia/audio-flamingo-3
+
+- gated: False; license: other ; pipeline_tag: audio-text-to-text; library: None; created 2025-07-10; downloads 289; likes 160
+- safetensors params: None total None
+- config: architectures ['LlavaLlamaModel'] model_type llava_llama
+- weight files: 8, non-GGUF total 17.94 GB
+  - llm/model-00001-of-00004.safetensors: 4.87 GB
+  - llm/model-00002-of-00004.safetensors: 4.93 GB
+  - llm/model-00003-of-00004.safetensors: 4.33 GB
+  - llm/model-00004-of-00004.safetensors: 1.09 GB
+  - sound_mm_projector/model.safetensors: 0.03 GB
+  - sound_tower/model.safetensors: 1.27 GB
+  - stage35/adapter_model.safetensors: 0.32 GB
+  - stage35/non_lora_trainables.bin: 1.09 GB
+
+## mistralai/Voxtral-Mini-3B-2507
+
+- gated: False; license: apache-2.0 ; pipeline_tag: None; library: mistral-common; created 2025-07-01; downloads 641052; likes 681
+- safetensors params: {'F32': 1920000, 'BF16': 4674351104} total 4676271104
+- config: architectures ['VoxtralForConditionalGeneration'] model_type voxtral
+- weight files: 3, non-GGUF total 18.71 GB
+  - consolidated.safetensors: 9.35 GB
+  - model-00001-of-00002.safetensors: 4.98 GB
+  - model-00002-of-00002.safetensors: 4.38 GB
+- GGUF child handy-computer/Voxtral-Mini-3B-2507-gguf (downloads 262749):
+  - Voxtral-Mini-3B-2507-BF16.gguf: 9.37 GB
+  - Voxtral-Mini-3B-2507-F16.gguf: 9.38 GB
+  - Voxtral-Mini-3B-2507-Q4_K_M.gguf: 2.98 GB
+  - Voxtral-Mini-3B-2507-Q5_K_M.gguf: 3.46 GB
+  - Voxtral-Mini-3B-2507-Q6_K.gguf: 3.87 GB
+  - Voxtral-Mini-3B-2507-Q8_0.gguf: 5.00 GB
+- GGUF child bartowski/mistralai_Voxtral-Mini-3B-2507-GGUF (downloads 3904):
+  - mistralai_Voxtral-Mini-3B-2507-IQ2_M.gguf: 1.56 GB
+  - mistralai_Voxtral-Mini-3B-2507-IQ3_M.gguf: 1.96 GB
+  - mistralai_Voxtral-Mini-3B-2507-IQ3_XS.gguf: 1.83 GB
+  - mistralai_Voxtral-Mini-3B-2507-IQ3_XXS.gguf: 1.69 GB
+  - mistralai_Voxtral-Mini-3B-2507-IQ4_NL.gguf: 2.38 GB
+  - mistralai_Voxtral-Mini-3B-2507-IQ4_XS.gguf: 2.27 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q2_K.gguf: 1.66 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q2_K_L.gguf: 2.05 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q3_K_L.gguf: 2.21 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q3_K_M.gguf: 2.06 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q3_K_S.gguf: 1.89 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q3_K_XL.gguf: 2.56 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q4_0.gguf: 2.38 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q4_1.gguf: 2.60 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q4_K_L.gguf: 2.77 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q4_K_M.gguf: 2.47 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q4_K_S.gguf: 2.38 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q5_K_L.gguf: 3.12 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q5_K_M.gguf: 2.87 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q5_K_S.gguf: 2.82 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q6_K.gguf: 3.30 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q6_K_L.gguf: 3.50 GB
+  - mistralai_Voxtral-Mini-3B-2507-Q8_0.gguf: 4.27 GB
+  - mistralai_Voxtral-Mini-3B-2507-bf16.gguf: 8.04 GB
+  - mistralai_Voxtral-Mini-3B-2507-imatrix.gguf: 0.00 GB
+  - mmproj-mistralai_Voxtral-Mini-3B-2507-bf16.gguf: 1.33 GB
+  - mmproj-mistralai_Voxtral-Mini-3B-2507-f16.gguf: 1.33 GB
+- GGUF child cstr/voxtral-mini-3b-2507-GGUF (downloads 2113):
+  - voxtral-mini-3b-2507-f16.gguf: 9.36 GB
+  - voxtral-mini-3b-2507-q4_k.gguf: 2.65 GB
+  - voxtral-mini-3b-2507-q8_0.gguf: 4.99 GB
+- GGUF child ghostwriter-app/Voxtral-Mini-3B-2507-gguf (downloads 904):
+  - Voxtral-Mini-3B-2507-BF16.gguf: 9.37 GB
+  - Voxtral-Mini-3B-2507-F16.gguf: 9.38 GB
+  - Voxtral-Mini-3B-2507-Q4_K_M.gguf: 2.98 GB
+  - Voxtral-Mini-3B-2507-Q5_K_M.gguf: 3.46 GB
+  - Voxtral-Mini-3B-2507-Q6_K.gguf: 3.87 GB
+  - Voxtral-Mini-3B-2507-Q8_0.gguf: 5.00 GB
+- GGUF child epapanita/Voxtral-Mini-3B-2507-gguf (downloads 661):
+  - Voxtral-Mini-3B-2507-BF16.gguf: 9.37 GB
+  - Voxtral-Mini-3B-2507-F16.gguf: 9.38 GB
+  - Voxtral-Mini-3B-2507-Q4_K_M.gguf: 2.98 GB
+  - Voxtral-Mini-3B-2507-Q5_K_M.gguf: 3.46 GB
+  - Voxtral-Mini-3B-2507-Q6_K.gguf: 3.87 GB
+  - Voxtral-Mini-3B-2507-Q8_0.gguf: 5.00 GB
+- GGUF child mradermacher/Voxtral-Mini-3B-2507-i1-GGUF (downloads 545):
+  - Voxtral-Mini-3B-2507.i1-IQ1_M.gguf: 1.18 GB
+  - Voxtral-Mini-3B-2507.i1-IQ1_S.gguf: 1.11 GB
+  - Voxtral-Mini-3B-2507.i1-IQ2_M.gguf: 1.56 GB
+  - Voxtral-Mini-3B-2507.i1-IQ2_S.gguf: 1.48 GB
+  - Voxtral-Mini-3B-2507.i1-IQ2_XS.gguf: 1.37 GB
+  - Voxtral-Mini-3B-2507.i1-IQ2_XXS.gguf: 1.28 GB
+  - Voxtral-Mini-3B-2507.i1-IQ3_M.gguf: 1.96 GB
+  - Voxtral-Mini-3B-2507.i1-IQ3_S.gguf: 1.90 GB
+  - Voxtral-Mini-3B-2507.i1-IQ3_XS.gguf: 1.83 GB
+  - Voxtral-Mini-3B-2507.i1-IQ3_XXS.gguf: 1.69 GB
+  - Voxtral-Mini-3B-2507.i1-IQ4_NL.gguf: 2.38 GB
+  - Voxtral-Mini-3B-2507.i1-IQ4_XS.gguf: 2.27 GB
+  - Voxtral-Mini-3B-2507.i1-Q2_K.gguf: 1.66 GB
+  - Voxtral-Mini-3B-2507.i1-Q2_K_S.gguf: 1.56 GB
+  - Voxtral-Mini-3B-2507.i1-Q3_K_L.gguf: 2.21 GB
+  - Voxtral-Mini-3B-2507.i1-Q3_K_M.gguf: 2.06 GB
+  - Voxtral-Mini-3B-2507.i1-Q3_K_S.gguf: 1.89 GB
+  - Voxtral-Mini-3B-2507.i1-Q4_0.gguf: 2.38 GB
+  - Voxtral-Mini-3B-2507.i1-Q4_1.gguf: 2.60 GB
+  - Voxtral-Mini-3B-2507.i1-Q4_K_M.gguf: 2.47 GB
+  - Voxtral-Mini-3B-2507.i1-Q4_K_S.gguf: 2.38 GB
+  - Voxtral-Mini-3B-2507.i1-Q5_K_M.gguf: 2.87 GB
+  - Voxtral-Mini-3B-2507.i1-Q5_K_S.gguf: 2.82 GB
+  - Voxtral-Mini-3B-2507.i1-Q6_K.gguf: 3.30 GB
+  - Voxtral-Mini-3B-2507.imatrix.gguf: 0.00 GB
+
+## moonshotai/Kimi-Audio-7B-Instruct
+
+- gated: False; license: mit ; pipeline_tag: text-to-speech; library: kimi-audio; created 2025-04-25; downloads 8623; likes 422
+- safetensors params: {'BF16': 9766336640} total 9766336640
+- config: architectures ['MoonshotKimiaForCausalLM'] model_type None
+- weight files: 39, non-GGUF total 42.59 GB
+  - audio_detokenizer/model.pt: 19.01 GB
+  - model-1-of-35.safetensors: 0.47 GB
+  - model-10-of-35.safetensors: 0.47 GB
+  - model-11-of-35.safetensors: 0.47 GB
+  - model-12-of-35.safetensors: 0.47 GB
+  - model-13-of-35.safetensors: 0.47 GB
+  - model-14-of-35.safetensors: 0.47 GB
+  - model-15-of-35.safetensors: 0.47 GB
+  - model-16-of-35.safetensors: 0.47 GB
+  - model-17-of-35.safetensors: 0.47 GB
+  - model-18-of-35.safetensors: 0.47 GB
+  - model-19-of-35.safetensors: 0.47 GB
+  - model-2-of-35.safetensors: 0.47 GB
+  - model-20-of-35.safetensors: 0.47 GB
+  - model-21-of-35.safetensors: 0.47 GB
+  - model-22-of-35.safetensors: 0.47 GB
+  - model-23-of-35.safetensors: 0.47 GB
+  - model-24-of-35.safetensors: 0.47 GB
+  - model-25-of-35.safetensors: 0.47 GB
+  - model-26-of-35.safetensors: 0.47 GB
+  - model-27-of-35.safetensors: 0.47 GB
+  - model-28-of-35.safetensors: 0.47 GB
+  - model-29-of-35.safetensors: 0.47 GB
+  - model-3-of-35.safetensors: 0.47 GB
+  - model-30-of-35.safetensors: 0.47 GB
+  - model-31-of-35.safetensors: 0.47 GB
+  - model-32-of-35.safetensors: 0.47 GB
+  - model-33-of-35.safetensors: 0.47 GB
+  - model-34-of-35.safetensors: 0.47 GB
+  - model-35-of-35.safetensors: 0.06 GB
+  - model-36-of-36.safetensors: 3.62 GB
+  - model-4-of-35.safetensors: 0.47 GB
+  - model-5-of-35.safetensors: 0.47 GB
+  - model-6-of-35.safetensors: 0.47 GB
+  - model-7-of-35.safetensors: 0.47 GB
+  - model-8-of-35.safetensors: 0.47 GB
+  - model-9-of-35.safetensors: 0.47 GB
+  - vocoder/model.pt: 0.96 GB
+  - whisper-large-v3/model.safetensors: 3.09 GB
+
+## microsoft/Phi-4-multimodal-instruct
+
+- gated: False; license: mit ; pipeline_tag: automatic-speech-recognition; library: transformers; created 2025-02-24; downloads 76819; likes 1618
+- safetensors params: {'BF16': 5574460384} total 5574460384
+- config: architectures ['Phi4MMForCausalLM'] model_type phi4mm
+- weight files: 5, non-GGUF total 12.81 GB
+  - model-00001-of-00003.safetensors: 5.00 GB
+  - model-00002-of-00003.safetensors: 4.95 GB
+  - model-00003-of-00003.safetensors: 1.20 GB
+  - speech-lora/adapter_model.safetensors: 0.92 GB
+  - vision-lora/adapter_model.safetensors: 0.74 GB
+- GGUF child Swicked86/phi4-mm-gguf (downloads 1024):
+  - mmproj-phi4-mm-f16.gguf: 0.83 GB
+  - phi4-mm-Q4_K_M.gguf: 2.49 GB
+  - phi4-mm-Q8_0.gguf: 4.08 GB
+  - phi4-mm-f16.gguf: 7.68 GB
+- GGUF child ShayanCyan/phi4-multimodal-quantisized-gguf (downloads 630):
+  - phi4-mm-Q4_K_M.gguf: 2.49 GB
+  - phi4-mm-vision-q8.gguf: 0.61 GB
+
+## zhifeixie/Audio-Reasoner
+
+- gated: False; license: mit ; pipeline_tag: None; library: None; created 2025-03-05; downloads 167; likes 18
+- safetensors params: {'BF16': 8397094912} total 8397094912
+- config: architectures ['Qwen2AudioForConditionalGeneration'] model_type qwen2_audio
+- weight files: 4, non-GGUF total 16.79 GB
+  - model-00001-of-00004.safetensors: 4.99 GB
+  - model-00002-of-00004.safetensors: 4.99 GB
+  - model-00003-of-00004.safetensors: 4.95 GB
+  - model-00004-of-00004.safetensors: 1.86 GB
+- GGUF child mradermacher/Audio-Reasoner-i1-GGUF (downloads 794):
+  - Audio-Reasoner.i1-IQ1_M.gguf: 2.17 GB
+  - Audio-Reasoner.i1-IQ1_S.gguf: 2.05 GB
+  - Audio-Reasoner.i1-IQ2_M.gguf: 2.93 GB
+  - Audio-Reasoner.i1-IQ2_S.gguf: 2.77 GB
+  - Audio-Reasoner.i1-IQ2_XS.gguf: 2.56 GB
+  - Audio-Reasoner.i1-IQ2_XXS.gguf: 2.38 GB
+  - Audio-Reasoner.i1-IQ3_M.gguf: 3.76 GB
+  - Audio-Reasoner.i1-IQ3_S.gguf: 3.59 GB
+  - Audio-Reasoner.i1-IQ3_XS.gguf: 3.44 GB
+  - Audio-Reasoner.i1-IQ3_XXS.gguf: 3.16 GB
+  - Audio-Reasoner.i1-IQ4_NL.gguf: 4.54 GB
+  - Audio-Reasoner.i1-IQ4_XS.gguf: 4.31 GB
+  - Audio-Reasoner.i1-Q2_K.gguf: 3.12 GB
+  - Audio-Reasoner.i1-Q2_K_S.gguf: 2.91 GB
+  - Audio-Reasoner.i1-Q3_K_L.gguf: 4.24 GB
+  - Audio-Reasoner.i1-Q3_K_M.gguf: 3.94 GB
+  - Audio-Reasoner.i1-Q3_K_S.gguf: 3.59 GB
+  - Audio-Reasoner.i1-Q4_0.gguf: 4.55 GB
+  - Audio-Reasoner.i1-Q4_1.gguf: 4.98 GB
+  - Audio-Reasoner.i1-Q4_K_M.gguf: 4.79 GB
+  - Audio-Reasoner.i1-Q4_K_S.gguf: 4.57 GB
+  - Audio-Reasoner.i1-Q5_K_M.gguf: 5.56 GB
+  - Audio-Reasoner.i1-Q5_K_S.gguf: 5.42 GB
+  - Audio-Reasoner.i1-Q6_K.gguf: 6.37 GB
+- GGUF child mradermacher/Audio-Reasoner-GGUF (downloads 678):
+  - Audio-Reasoner.IQ4_XS.gguf: 4.34 GB
+  - Audio-Reasoner.Q2_K.gguf: 3.12 GB
+  - Audio-Reasoner.Q3_K_L.gguf: 4.24 GB
+  - Audio-Reasoner.Q3_K_M.gguf: 3.94 GB
+  - Audio-Reasoner.Q3_K_S.gguf: 3.59 GB
+  - Audio-Reasoner.Q4_K_M.gguf: 4.79 GB
+  - Audio-Reasoner.Q4_K_S.gguf: 4.57 GB
+  - Audio-Reasoner.Q5_K_M.gguf: 5.56 GB
+  - Audio-Reasoner.Q5_K_S.gguf: 5.42 GB
+  - Audio-Reasoner.Q6_K.gguf: 6.37 GB
+  - Audio-Reasoner.Q8_0.gguf: 8.25 GB
+  - Audio-Reasoner.f16.gguf: 15.52 GB
+  - Audio-Reasoner.mmproj-Q8_0.gguf: 0.69 GB
+  - Audio-Reasoner.mmproj-f16.gguf: 1.29 GB
+- GGUF child sizzlebop/Audio-Reasoner-Q8_0-GGUF (downloads 42):
+  - audio-reasoner-q8_0.gguf: 8.25 GB

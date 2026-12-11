@@ -2,9 +2,39 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `huang2020/qwen3`
+## Family `facebook/mask2former-swin-tiny-cityscapes-semantic`
 
-- Representative repo: https://huggingface.co/Huang2020/Qwen3-4B-Domino-b16 (5,484 downloads)
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-tiny-cityscapes-semantic (7,378 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/qwen3.5`
+
+- Representative repo: https://huggingface.co/nvidia/Qwen3.5-4B-Qwen3.8-27B-Draft (4,813 downloads)
+- Other repos: nvidia/Qwen3.5-0.8B-Qwen3.8-27B-Draft
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**GOVERNING DOWNLOAD TERMS:** Use of this model is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/).
+
+**ADDITIONAL INFORMATION** : The Qwen3.5-4B draft base is governed by the [Apache 2.0 License](https://huggingface.co/Qwen/Qwen3.5-4B/blob/main/LICENSE). **Qwen3.5-4B**. The Qwen3.8-27B target model is governed by the [Apache 2.0 License](https://www.apache.org/licenses/LICENSE-2.0). **Qwen3.8-27B**.
+```
+
+## Family `kyutai/hibiki-zero`
+
+- Representative repo: https://huggingface.co/kyutai/hibiki-zero-3b-pytorch-bf16 (7,352 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -13,630 +43,145 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `stanfordaimi/green-radllama2`
+## Family `zai-org/cogvlm2-llama3`
 
-- Representative repo: https://huggingface.co/StanfordAIMI/GREEN-RadLlama2-7b (5,474 downloads)
-- Other repos: none
-- HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xlabs-ai/flux-controlnet-collections`
-
-- Representative repo: https://huggingface.co/XLabs-AI/flux-controlnet-collections (5,470 downloads)
+- Representative repo: https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B (7,216 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.
+- Card license_link: https://huggingface.co/THUDM/cogvlm2-llama3-chat-19B/blob/main/LICENSE
 - Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Our weights fall under the [FLUX.1 [dev]](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md) Non-Commercial License<br/>
-```
-
-## Family `lgai-exaone/exaone-3.0`
-
-- Representative repo: https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct (5,460 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: yes
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/LGAI-EXAONE/EXAONE-3.0-7.8B-Instruct/blob/main/LICENSE
+Source: https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B/blob/main/LICENSE
 
 ```text
-EXAONE AI Model License Agreement 1.1 - NC
-
-This License Agreement (“Agreement”) is entered into between you (“Licensee”) and LG Management Development 
-Institute Co., Ltd. (“Licensor”), governing the use of the EXAONE AI Model (“Model”). By downloading, 
-installing, copying, or using the Model, you agree to comply with and be bound by the terms of this Agreement.
-If you do not agree to all the terms, you must not download, install, copy, or use the Model. This Agreement 
-constitutes a binding legal agreement between the Licensee and Licensor.
+The CogVLM License
 
 1. Definitions
-    1.1 Model: The artificial intelligence model provided by Licensor, which includes any software, 
-    algorithms, machine learning models, or related components supplied by Licensor. This definition extends 
-    to encompass all updates, enhancements, improvements, bug fixes, patches, or other modifications that may 
-    be provided by Licensor from time to time, whether automatically or manually implemented.
-    1.2 Derivatives: Any modifications, alterations, enhancements, improvements, adaptations, or derivative 
-    works of the Model created by Licensee or any third party. This includes changes made to the Model's 
-    architecture, parameters, data processing methods, or any other aspect of the Model that results in a 
-    modification of its functionality or output.
-    1.3 Output: Any data, results, content, predictions, analyses, insights, or other materials generated by 
-    the Model or Derivatives, regardless of whether they are in their original form or have been further 
-    processed or modified by the Licensee. This includes, but is not limited to, textual or numerical produced 
-    directly or indirectly through the use of the Model.
-    1.4 Licensor: LG Management Development Institute Co., Ltd., the owner, developer, and provider of the 
-    EXAONE AI Model. The Licensor holds all rights, title, and interest in the Model and is responsible for 
-    granting licenses to use the Model under the terms specified in this Agreement.
-    1.5 Licensee: The individual, organization, corporation, academic institution, government agency, or other 
-    entity using or intending to use the Model under the terms and conditions of this Agreement. The Licensee 
-    is responsible for ensuring compliance with the Agreement by all authorized users who access or utilize 
-    the Model on behalf of the Licensee.
+
+“Licensor” means the CogVLM Model Team that distributes its Software.
+
+“Software” means the CogVLM model parameters made available under this license.
 
 2. License Grant
-    2.1 Grant of License: Subject to the terms and conditions outlined in this Agreement, the Licensor hereby 
-    grants the Licensee a limited, non-exclusive, non-transferable, worldwide, and revocable license to:
-        a. Access, download, install, and use the Model solely for research purposes. This includes 
-        evaluation, testing, academic research, experimentation, and participation in competitions, provided 
-        that such participation is in a non-commercial context. Notwithstanding Section 3.1, the Licensee may 
-        only provide the Model or Derivatives for a competition if no commercial license is granted to the 
-        competition organizer or any third party.
-        b. Publicly disclose research results and findings derived from the use of the Model or Derivatives, 
-        including publishing papers or presentations.
-        c. Modify the Model and create Derivatives based on the Model, provided that such modifications and 
-        Derivatives are used exclusively for research purposes. The Licensee may conduct experiments, perform 
-        analyses, and apply custom modifications to the Model to explore its capabilities and performance 
-        under various scenarios. If the Model is modified, the modified Model must include “EXAONE” at the 
-        beginning of its name.
-        d. Distribute the Model and Derivatives in each case with a copy of this Agreement.
-    2.2 Scope of License: The license granted herein does not authorize the Licensee to use the Model for any 
-    purpose not explicitly permitted under this Agreement. Any use beyond the scope of this license, including 
-    any commercial application or external distribution, is strictly prohibited unless explicitly agreed upon 
-    in writing by the Licensor.
 
-3. Restrictions
-    3.1 Commercial Use: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for 
-    any commercial purposes, including but not limited to, developing or deploying products, services, or 
-    applications that generate revenue, whether directly or indirectly. Any commercial exploitation of the 
-    Model or its derivatives requires a separate commercial license agreement with the Licensor. Furthermore, 
-    the Licensee shall not use the Model, Derivatives or Output to develop or improve other models.
-    3.2 Reverse Engineering: The Licensee shall not decompile, disassemble, reverse engineer, or attempt to 
-    derive the source code, underlying ideas, algorithms, or structure of the Model, except to the extent that 
-    such activities are expressly permitted by applicable law. Any attempt to bypass or circumvent 
-    technological protection measures applied to the Model is strictly prohibited.
-    3.3 Unlawful Use: The Licensee shall not use the Model and Derivatives for any illegal, fraudulent, or 
-    unauthorized activities, nor for any purpose that violates applicable laws or regulations. This includes 
-    but is not limited to the creation, distribution, or dissemination of malicious, deceptive, or unlawful 
-    content.
-    3.4 Ethical Use: The Licensee shall ensure that the Model or Derivatives is used in an ethical and 
-    responsible manner, adhering to the following guidelines:
-        a. The Model and Derivatives shall not be used to generate, propagate, or amplify false, misleading, 
-        or harmful information, including fake news, misinformation, or disinformation.
-        b. The Model and Derivatives shall not be employed to create, distribute, or promote content that is 
-        discriminatory, harassing, defamatory, abusive, or otherwise offensive to individuals or groups based 
-        on race, gender, sexual orientation, religion, nationality, or other protected characteristics.
-        c. The Model and Derivatives shall not infringe on the rights of others, including intellectual 
-        property rights, privacy rights, or any other rights recognized by law. The Licensee shall obtain all 
-        necessary permissions and consents before using the Model and Derivatives in a manner that may impact 
-        the rights of third parties.
-        d. The Model and Derivatives shall not be used in a way that causes harm, whether physical, mental, 
-        emotional, or financial, to individuals, organizations, or communities. The Licensee shall take all 
-        reasonable measures to prevent misuse or abuse of the Model and Derivatives that could result in harm 
-        or injury.
+Under the terms and conditions of this license, the Licensor hereby grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free copyright license.
+This license permits you to use all open-source models in this repository for academic research free. Users who wish to use the models for commercial purposes must register [here](https://open.bigmodel.cn/mla/form).
+Registered users may use the models for commercial activities free of charge, but must comply with all terms and conditions of this license.
+The license notice shall be included in all copies or substantial portions of the Software.
 
-4. Ownership
-    4.1 Intellectual Property: All rights, title, and interest in and to the Model, including any 
-    modifications, Derivatives, and associated documentation, are and shall remain the exclusive property of 
-    the Licensor. The Licensee acknowledges that this Agreement does not transfer any ownership rights to the 
-    Licensee. All trademarks, service marks, and logos associated with the Model are the property of the 
-    Licensor.
-    4.2 Output: All rights, title, and interest in and to the Output generated by the Model and Derivatives 
-    whether in its original form or modified, are and shall remain the exclusive property of the Licensor.
-    Licensee may use, modify, and distribute the Output and its derivatives for research purpose. The Licensee 
-    shall not claim ownership of the Output except as expressly provided in this Agreement. The Licensee may 
-    use the Output solely for the purposes permitted under this Agreement and shall not exploit the Output for 
-    unauthorized or commercial purposes.
-    4.3 Attribution: In any publication or presentation of results obtained using the Model, the Licensee 
-    shall provide appropriate attribution to the Licensor, citing the Model's name and version, along with any 
-    relevant documentation or references specified by the Licensor.
+3. Restriction
 
-5. No Warranty
-    5.1 “As-Is” Basis: The Model, Derivatives, and Output are provided on an “as-is” and “as-available” basis, 
-    without any warranties or representations of any kind, whether express, implied, or statutory. The 
-    Licensor disclaims all warranties, including but not limited to, implied warranties of merchantability, 
-    fitness for a particular purpose, accuracy, reliability, non-infringement, or any warranty arising from 
-    the course of dealing or usage of trade.
-    5.2 Performance and Reliability: The Licensor does not warrant or guarantee that the Model, Derivatives or 
-    Output will meet the Licensee’s requirements, that the operation of the Model, Derivatives or Output will 
-    be uninterrupted or error-free, or that defects in the Model will be corrected. The Licensee acknowledges 
-    that the use of the Model, Derivatives or Output is at its own risk and that the Model, Derivatives or 
-    Output may contain bugs, errors, or other limitations.
-    5.3 No Endorsement: The Licensor does not endorse, approve, or certify any results, conclusions, or 
-    recommendations derived from the use of the Model. The Licensee is solely responsible for evaluating the 
-    accuracy, reliability, and suitability of the Model for its intended purposes.
+You will not use, copy, modify, merge, publish, distribute, reproduce, or create derivative works of the Software, in whole or in part, for any military, or illegal purposes.
 
-6. Limitation of Liability
-    6.1 No Liability for Damages: To the fullest extent permitted by applicable law, in no event shall the 
-    Licensor be liable for any special, incidental, indirect, consequential, exemplary, or punitive damages, 
-    including but not limited to, damages for loss of business profits, business interruption, loss of 
-    business information, loss of data, or any other pecuniary or non-pecuniary loss arising out of or in 
-    connection with the use or inability to use the Model, Derivatives or any Output, even if the Licensor has 
-    been advised of the possibility of such damages.
-    6.2 Indemnification: The Licensee agrees to indemnify, defend, and hold harmless the Licensor, its 
-    affiliates, officers, directors, employees, and agents from and against any claims, liabilities, damages, 
-    losses, costs, or expenses (including reasonable attorneys' fees) arising out of or related to the 
-    Licensee's use of the Model, any Derivatives, or any Output, including any violation of this Agreement or 
-    applicable laws.
+You will not use the Software for any act that may undermine China's national security and national unity, harm the public interest of society, or infringe upon the rights and interests of human beings.
 
-7. Termination
-    7.1 Termination by Licensor: The Licensor reserves the right to terminate this Agreement and revoke the 
-    Licensee’s rights to use the Model at any time, with or without cause, and without prior notice if the 
-    Licensee breaches any of the terms or conditions of this Agreement. Termination shall be effective 
-    immediately upon notice.
-    7.2 Effect of Termination: Upon termination of this Agreement, the Licensee must immediately cease all use 
-    of the Model, Derivatives, and Output and destroy all copies of the Model, Derivatives, and Output in its 
-    possession or control, including any backup or archival copies. The Licensee shall certify in writing to 
-    the Licensor that such destruction has been completed.
-    7.3 Survival: The provisions of this Agreement that by their nature should survive termination, including 
-    but not limited to, Sections 4 (Ownership), 5 (No Warranty), 6 (Limitation of Liability), and this Section 
-    7 (Termination), shall continue to apply after termination.
-
-8. Governing Law
-    8.1 Governing Law: This Agreement shall be governed by and construed in accordance with the laws of the 
-    Republic of Korea, without regard to its conflict of laws principles.
-    8.2 Arbitration: Any disputes, controversies, or claims arising out of or relating to this Agreement, 
-    including its existence, validity, interpretation, performance, breach, or termination, shall be referred 
-    to and finally resolved by arbitration administered by the Korean Commercial Arbitration Board (KCAB) in 
-    accordance with the International Arbitration Rules of the Korean Commercial Arbitration Board in force at 
-    the time of the commencement of the arbitration. The seat of arbitration shall be Seoul, Republic of 
-    Korea. The tribunal shall consist of one arbitrator. The language of the arbitration shall be English.
-
-9. Alterations
-    9.1 Modifications: The Licensor reserves the right to modify or amend this Agreement at any time, in its 
-    sole discretion. Any modifications will be effective upon posting the updated Agreement on the Licensor’s 
-    website or through other means of communication. The Licensee is responsible for reviewing the Agreement 
-    periodically for changes. Continued use of the Model after any modifications have been made constitutes 
-    acceptance of the revised Agreement.
-    9.2 Entire Agreement: This Agreement constitutes the entire agreement between the Licensee and Licensor 
-    concerning the subject matter hereof and supersedes all prior or contemporaneous oral or written 
-    agreements, representations, or understandings. Any terms or conditions of any purchase order or other 
-    document submitted by the Licensee in connection with the Model that are in addition to, different from, 
-    or inconsistent with the terms and conditions of this Agreement are not binding on the Licensor and are 
-    void.
-
-By downloading, installing, or using the EXAONE AI Model, the Licensee acknowledges that it has read, 
-understood, and agrees to be bound by the terms and conditions of this Agreement.
-```
-
-### Model card: License section (verbatim)
-
-```text
-The model is licensed under [EXAONE AI Model License Agreement 1.1 - NC](./LICENSE)
-```
-
-## Family `datalab-to/indra-ocr`
-
-- Representative repo: https://huggingface.co/datalab-to/indra-ocr (5,445 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/datalab-to/indra-ocr/blob/main/LICENSE
-
-```text
-                   AI PUBS OPEN RAIL-M LICENSE (MODIFIED)
-
-Version 0.1, March 2, 2023 (Modified)
-http://licenses.ai/
-
-PLEASE READ THESE TERMS CAREFULLY BEFORE USING THE MODEL OR A DERIVATIVE WORKS OF THE MODEL MADE AVAILABLE IN CONNECTION WITH THESE TERMS.  BY DOWNLOADING, REPRODUCING, DISTRIBUTING OR USING THE MODEL OR A DERIVATIVE WORK OF THE MODEL IN ANY MANNER, YOU (“YOU”) AGREE TO BE BOUND BY THESE TERMS (THE “AGREEMENT”) TO THE EXCLUSION OF ALL OTHER TERMS. YOU REPRESENT AND WARRANT THAT YOU HAVE THE AUTHORITY TO ENTER INTO THIS AGREEMENT; IF YOU ARE ENTERING INTO THIS AGREEMENT ON BEHALF OF AN ORGANIZATION OR ENTITY, REFERENCES TO AND “YOU” IN THIS AGREEMENT, REFER TO THAT ORGANIZATION OR ENTITY. IF YOU DO NOT AGREE TO ALL OF THE FOLLOWING, YOU MAY NOT DOWNLOAD, REPRODUCE, DISTRIBUTE OR USE THE MODEL OR A DERIVATIVE WORK OF THE MODEL IN ANY MANNER. 
- Section  I:  PREAMBLE
-This OpenRAIL-M License, as modified, is generally applicable to any machine-learning Model.
-The “Open” nomenclature indicates that the licensed Model is be freely accessible to downstream and other users.  The “RAIL” nomenclature indicates that there are use restrictions prohibiting the use of the Model. These restrictions are intended to avoid potential misuse. This License specifies that the  use restrictions in the original License must apply to such derivatives.
-NOW THEREFORE, You and Licensor agree as follows:
-1. Definitions 
-(a) “Complementary Material” means the applicable source code and scripts used to define, run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if any. This includes any accompanying documentation, tutorials, examples, and any related information, if any. Complementary Material is not licensed under this License.
-(b) "Contribution" means any work, including the original version of the Model and any modifications or additions to that Model or Derivatives of the Model thereof, that is intentionally submitted to Licensor for inclusion in the Model by the rights owner or by an individual or legal entity authorized to submit on behalf of the rights owner. For the purposes of this definition, “submitted” means any form of electronic, verbal, or written communication sent to the Licensor or its representatives, including but not limited to communication on electronic mailing lists, source code control systems, and issue tracking systems that are managed by, or on behalf of, the Licensor for the purpose of discussing and improving the Model, but excluding communication that is conspicuously marked or otherwise designated in writing by the rights owner as "Not a Contribution." 
-(c) "Contributor"  means Licensor and any individual or legal entity on behalf of whom a Contribution has been received by Licensor and subsequently incorporated within the Model.
-(d) “Data” means a collection of information and/or content extracted from the dataset used with the Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under this License. 
-(e) “Derivatives of the Model” means all modifications to the Model, works based on the Model, or any other model which is created or initialized by transfer of patterns of the weights, parameters, activations or output of the Model, to the other model, in order to cause the other model to perform similarly to the Model, including - but not limited to - distillation methods entailing the use of intermediate data representations or methods based on the generation of synthetic data by the Model for training the other model.
-(f) “Distribution” means any transmission, reproduction, publication, distribution, or other sharing of the Model or Derivatives of the Model to a third party, including providing the Model as a hosted service made available by electronic or other remote means, including but not limited to API-based or web access. 
-(g) “Harm” includes but is not limited to physical, mental, psychological, financial and reputational damage, pain, or loss
-(h) "License" means the terms and conditions for use, reproduction, and Distribution as defined in this document.
-(i) “Licensor” means the rights owner or entity authorized by the rights owner that is granting the License, including the persons or entities that may have rights in the Model and/or distributing the Model.
-(j) “Model” means any accompanying machine-learning based assemblies (including checkpoints), consisting of learnt weights, parameters (including optimizer states), corresponding to the model architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or in part on the Data, using the Complementary Material. 
-(k) “Output” means the results of operating a Model as embodied in informational content resulting therefrom.
-(l) “Third Parties” means individuals or legal entities that are not under common control with Licensor or You.
-(m) "You" (or "Your")  means an individual or legal entity exercising permissions granted by this License and/or making use of the Model for whichever purpose and in any field of use, including usage of the Model in an end-use application, including but not limited to a chatbot, translator, or image generator.
-                                              Section II:   INTELLECTUAL PROPERTY RIGHTS
-Both copyright and patent grants may apply to the Model and Derivatives of the Model. The Model and Derivatives of the Model are subject to additional terms as described in Section III, which shall govern the use of the Model and Derivatives of the Model even in the event Section II is held unenforceable.
-2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the Model and Derivatives of the Model.
-3. Grant of Patent License. Subject to the terms and conditions of this License and where and as applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Model and/or Derivatives of the Model where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Model or Derivatives of the Model to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model or Derivative of the Model and/or a Contribution incorporated within the Model or Derivative of the Model constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for the Model and/or Derivative of the Model shall terminate as of the date such litigation is asserted or filed.
-Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
-4. Distribution and Redistribution. You may host the Model or Derivatives of the Model for remote access by Third Parties, including but not limited to  software-as-a-service, reproduce,  or Distribute copies of the Model or Derivatives of the Model thereof in any medium, with or without modifications, provided that You meet the conditions in this Section III:
-(a) Use-based restrictions in paragraph 5 MUST be included as an enforceable provision by You in any type of legal agreement (for example, a license) governing the use and/or distribution of the Model or Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model and Derivatives of the Model are subject to paragraph 5; 
-(b) You must give any Third Party recipients of the Model or Derivatives of the Model a copy of this License; 
-(c) You must cause any modified files to carry prominent notices stating that You changed the files; and
-(d) You must retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Model or  Derivatives of the Model.
-You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions, consistent with paragraph 4.a., for use, reproduction, or Distribution of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use, reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
-5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You cannot use the Model or the Derivatives of the Model in violation of such restrictions. You may use the Model subject to this License, including only for lawful purposes and in accordance with the License. Use may include creating any content with, fine-tuning, updating, running, training, evaluating and/or re-parametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model to comply with the terms of this paragraph 5. 
-6.  The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You generate using the Model. You are solely responsible for the Output you generate and its subsequent uses. No use of the Output can contravene any provision as stated in the License. 
-7.  Attribution.  In connection with any Output, or use of Distribution of any Model or Derivatives of the Model, You agree to give appropriate credit and attribution to Licensor, provide a link to the original Model or Derivatives of the Model, provide a copy of this License, and identify any changes You have made to the Model or Derivatives of the Model (collectively, the “Attribution”).  The Attribution must not suggest endorsement by any Licensor.  
-8.  Share-a-Like.  As a condition to the license and authorizations herein, You agree to apply this License (to the exclusion of all others) to any and all copies of the Model, Derivatives of the Model, any changes or improvements to the Model or Derivatives of the Model, and to the Output and any derivatives, changes or improvements to or of the Output.
-Section IV: OTHER PROVISIONS
-9. Updates and Runtime Restrictions. To the maximum extent permitted by law, Licensor reserves the right to restrict (remotely or otherwise) usage of the Model in violation of this License, update the Model through electronic means, or cause modification to the Output resulting from updates to the Model based. 
-10. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensors.
-11. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Model (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Model and Derivatives of the Model, and assume any risks associated with Your exercise of permissions under this License.
-12. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Model (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
-13. Accepting Warranty or Additional Liability. While Distributing the Model or Derivatives of the Model, You may choose to charge a fee in exchange for support, warranty, indemnity, or other obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor or Licensor, and only if You agree to indemnify, defend, and hold each Contributor and the Licensor harmless for any liability incurred by, or claims asserted against, such Contributor or Licensor by reason of your accepting any such warranty or additional liability.
-14. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-END OF TERMS AND CONDITIONS
-
- Attachment A
-USE RESTRICTIONS
-As conditions to the Licenses set forth in this Agreement, You agree not to use, reproduce, modify, create or Distribute the Model, Derivatives of the Model, or Output (collectively, “Use”)  in any of the following ways:
-1. Legal: 
-(a) In any way that violates any applicable national, federal, state, local or international law or regulation; or
-(b) to directly or indirectly infringe or misappropriate any third party intellectual property rights (including those of Licensor or any Contributor)
-2. Commercial:
-(a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than five million US Dollars ($5,000,000) in gross revenue in the prior year, except where Your Use is limited to personal use or research purposes; 
-(b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than five million US dollars ($5,000,000) in total equity or debt funding from any source, except where Your Use is limited to personal use or research purposes; or
-(c)  for any purpose if You (your employer, or the entity you are affiliated with) provides or otherwise makes available any product or service that competes with any product or service offered by or made available by Licensor or any of its affiliates.
-Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
-```
-
-## Family `iic/mel`
-
-- Representative repo: https://huggingface.co/IIC/MEL (5,410 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/IIC/MEL/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/IIC/MEL/blob/main/LICENSE
-
-```text
-MEL NON-COMMERCIAL LICENSE AGREEMENT
-Release Date: 23/05/2025
-By using or distributing any portion or element of the MEL Language Model, you agree to be bound by this Agreement, acknowledging the following terms and conditions.
-1. DEFINITIONS
-1.1. Model: Refers to the MEL Language Model, owned by ADIC and by UPM, made available under this Agreement.
-1.2. Licensor: ADIC and UPM.
-1.3. Agreement: Means this Non-Commercial License Agreement.
-1.4. Acceptable Use Policy: Use of the Model is subject to the Acceptable Use Policy defined below. The Licensee agrees to comply with it and ensure that users and/or third parties do not use the Model to:
-i) violate or encourage the violation of fundamental rights of third parties;
-ii) harm or injure any persons, particularly minors or groups of vulnerable, minority, or protected individuals;
-iii) engage in any illegal, invasive, infringing, defamatory, or fraudulent activities;
-iv) generate or disseminate false information or content intended to harm others;
-v) generate or disseminate personally identifiable information that could be used to harm an individual or group of individuals;
-vi) carry out fully automated decision-making that negatively impacts individuals' rights;
-vii) engage in, promote, or encourage illegal activities;
-viii) deliberately distribute viruses, worms, trojans, corrupted files, hoaxes, or other destructive or deceptive elements;
-ix) interfere with the use of the Model to cause malfunction;
-x) disable, interfere with, or circumvent any aspect of the Model;
-xi) use the Model to access any other ADIC or UPM product or service in a way that violates the terms of service of such other ADIC or UPM product or service.
-1.5. Derivative Work(s): Means (a) any derivative work from the Model as recognized by Spanish and European intellectual property laws, and (b) any modifications of the Model and any other model created based on or derived from the Model. For clarity, Derivative Works do not include the output of any Model.
-1.6. Documentation: Means any specifications, manuals, documentation, or other written information provided by ADIC and by UPM related to the Model.
-1.7. Licensee: Means you, your employer, or any other person or entity (if you are entering into this Agreement on such person or entity's behalf), of the age required under applicable laws, rules or regulations to provide legal consent and that has legal authority to bind your employer or such other person or entity if you are entering in this Agreement on their behalf.
-1.8. Non-commercial Use: Means exercising any of the rights granted under this Agreement for research and/or non-commercial purposes. Non-commercial use does not include any production and/or commercial use of the Model or any Derivative Work.
-
-2. LICENSE RIGHTS
-a. Subject to your compliance with this Agreement, the Acceptable Use Policy, and the Documentation, ADIC and UPM grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free, and limited license under ADIC’s or UPM’s intellectual property rights or other proprietary rights embodied in the Model to use, reproduce, distribute, and create Derivative Works from the Model, in each case solely for research and/or non-commercial uses.
-b. You may not use the Model or Derivative Works to enable third parties to use the Model or Derivative Works as part of your hosted service or via your APIs, regardless of whether you are adding substantial additional functionality thereto or not. Merely distributing the Model or Derivative Works for online download without offering any related service is not a violation of this section. If you wish to use the Model or any Derivative Work for commercial and/or production use or make the Model or any Derivative Work available to third parties via your hosted service or APIs, please contact ADIC and UPM. In case of using the Model or any Derivative Work for commercial and/or production purposes, the terms of this license will not apply, and different license terms and conditions must be accepted and acknowledged.
-c. If you distribute or make the Model or any Derivative Work available to a third party, such distribution or availability will remain subject to this Agreement, and you must (i) provide a copy of this Agreement to such third party and (ii) retain the following attribution notice in a "Notice" text file distributed as part of such copies: "MEL is a language model owned by ADIC and by UPM and is distributed under a non-commercial research license granted by ADIC and by UPM.” If you create a Derivative Work from the Model, you must add your own attribution notices to the Notice file included with the Model, clearly indicating which attributions apply to the Model, and you must state in the Notice file that you changed the Model and describe how it was modified.
-
-3. WARRANTY DISCLAIMER
-Unless required by applicable law, the Model and any output or results therefrom are provided "as is" without warranties of any kind, either express or implied, including, without limitation, any warranties of title, non-infringement, merchantability, or fitness for a particular purpose. You are solely responsible for determining the appropriateness of using or redistributing the Model, Derivative Works, or any output or results, and assume any risks associated with your use of the Model, Derivative Works, and any output or results.
-
-4. LIMITATION OF LIABILITY
-In no event will ADIC and UPM be liable under any theory of liability, whether in contract, tort, negligence, products liability or otherwise, arising out of this Agreement, for any lost profits or any direct, indirect, special, consequential, incidental, or punitive damages, even if ADIC and UPM has been advised of the possibility of any of the foregoing. ADIC and UPM shall not be liable to the Licensee for any use of the Model in violation of the terms and conditions of this Agreement.
-
-5. INTELLECTUAL PROPERTY
-a. No trademark licenses are granted under this Agreement, and neither ADIC, UPM nor the Licensee may use any name or mark owned by or associated with the other except as required for reasonable and customary use in describing and redistributing the Model or Derivative Works.
-b. All rights, title, and interest in and to the Model, including all intellectual property rights, are and will remain the exclusive property of ADIC and UPM.
-c. Subject to ADIC's and UPM’s ownership of the Model and Derivative Works created by or for ADIC and for UPM, regarding any Derivative Work created by you, as between you and ADIC and/or UPM, you shall own such Derivative Works. Similarly, any Derivative Work not commissioned by ADIC or by UPM shall be owned by you.
-d. If you initiate litigation or other proceedings against ADIC and/or UPM (including a counterclaim in a lawsuit) alleging that the Model, Derivative Works, outputs, or associated products, or any part thereof, infringe intellectual property rights or other rights you own or are licensable by you, any license granted to you under this Agreement will terminate as of the date such litigation or claim is filed or initiated. You agree to indemnify and hold ADIC and UPM harmless from any third-party claims arising out of or related to your use or distribution of the Model or Derivative Works in violation of this Agreement.
-
-6. TERM AND TERMINATION
-The term of this Agreement will commence upon your acceptance of this Agreement or your access to the Model and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
-This Agreement will automatically terminate if the Licensee breaches any of its terms and conditions. Upon termination, the Licensee must cease using the Model and delete all copies of it from any device on which it may reside. Clauses 3 to 5 shall survive the termination of this Agreement.
-
-7. GENERAL PROVISIONS
-7.1. Governing Law: This Agreement shall be governed by and construed in accordance with the laws of Spain.
-7.2. Entire Agreement: This Agreement constitutes the entire agreement between ADIC, UPM and the Licensee regarding the use of the Model and supersedes all prior agreements and understandings, whether oral or written, relating to the Model.
-7.3. Modifications: No modification to this Agreement shall be valid unless in writing and signed by both ADIC, UPM and the Licensee.
-```
-
-## Family `abakanai/minimax-h3-hybrid`
-
-- Representative repo: https://huggingface.co/abakanai/Minimax_h3_hybrid (5,396 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/abakanai/Minimax_h3_hybrid/blob/main/LICENSE
-
-```text
-MiniMax H3 COMMUNITY LICENSE AGREEMENT
-MiniMax H3 release date/License date: August 2, 2026.
-The scope of this License Agreement (this “Agreement”) is expressly limited to the “Applicable Territory” as defined below.
-By clicking to accept, or by using, reproducing, modifying, distributing, running, or displaying any portion or element of the MiniMax H3 Works (including through any Hosted Services) in any manner, you acknowledge and accept the terms of this Agreement, and this Agreement shall take immediate effect upon the occurrence of such act.
-I.  Definitions
-1. “Acceptable Use Policy” means the policy published by MiniMax in Exhibit A.
-2. “Agreement” means the terms and conditions set forth herein that govern the use, reproduction, distribution, modification, running, and display of the MiniMax H3 Works or any portion or element thereof.
-3. “Applicable Territory” means worldwide, excluding the Excluded Territories.
-4. “Documentation” means the specifications, manuals, and documentation concerning MiniMax H3 that are publicly released by MiniMax.
-5. “Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the United States of America.  
-6. “MiniMax H3” means the video generation model, together with its software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-supporting code, and other elements thereof made publicly available by Us, as released at https://huggingface.co/MiniMaxAI/MiniMax-H3.
-7. “MiniMax H3 Works” means (i) the Materials, (ii) the Model Derivatives, and (iii) all derivatives thereof.
-8. “Hosted Services” means hosted services provided via application programming interfaces (APIs), web access, or any other electronic or remote means.
-9. “Licensee,” “you,” or “your” means the natural or legal person exercising rights and/or using the MiniMax H3 Works for any purpose in any field of use under this Agreement.
-10. “Materials” means, collectively, MiniMax H3 and the Documentation (and any portion thereof), in each case as made available by MiniMax under this Agreement and proprietary to MiniMax.
-11. “Model Derivatives” means all of the following: (i) any modification of MiniMax H3 or any Model Derivative thereof; (ii) any work based on MiniMax H3 or any Model Derivative thereof; or (iii) any other machine learning model created by transferring the patterns of the weights, parameters, operational patterns, or Outputs of MiniMax H3 or any Model Derivative thereof to another model, such that the latter model exhibits behavior similar to MiniMax H3 or its Model Derivatives, including by distillation methods, methods using intermediate data representations, or methods based on training using synthetic-data Outputs generated by MiniMax H3 or its Model Derivatives. For the avoidance of doubt, Outputs are not deemed Model Derivatives.
-12. “Output” means any result of operating or otherwise using MiniMax H3 or any Model Derivatives (including through Hosted Services).
-13. “Third Party” means any natural or legal person that is not under common control with us or with you.
-14. “Including” means “including but not limited to.”
-15. “We,” “Us”  or  “MiniMax” means Nanonoble Pte. Ltd..
-II.  Grant of Rights
-Solely within the Applicable Territory, we grant you a non-exclusive, non-transferable, royalty-free, limited license to use, reproduce, distribute, create derivative works (including Model Derivatives), and modify the Materials in accordance with the terms of this Agreement and the Acceptable Use Policy, based on the intellectual property and other rights owned by MiniMax that are embodied in or used by the Materials. You shall not violate (or encourage or permit any person to violate) any term of this Agreement or the Acceptable Use Policy.
-We will continuously evaluate the applicable laws, regulations and compliance requirements for the Excluded Territories. In the meantime, should any person in such Excluded Territories be interested in deploying our models, you are welcome to contact us about obtaining a license, which will be granted based on robust controls and guardrails for purposes of complying with the laws, regulations and compliance requirements of the Excluded Territories.
-III.  Distribution and Redistribution
-Subject to and conditioned on your continuing compliance with this Agreement, including its territorial restrictions and the Acceptable Use Policy, and solely within the Applicable Territory, you may distribute or make available the MiniMax H3 Works to Third Parties within the Applicable Territory; provided, that all of the following conditions are met:
-1. You must provide a copy of this Agreement to all such Third Parties who receive the MiniMax H3 Works or use your products or services related thereto;
-2. You must cause any modified files to carry prominent notices stating that you have modified such files;
-3. You are encouraged to:
-  a. display a notice on any product or service developed using MiniMax H3 indicating that the product or service is “Powered by MiniMax H3”; 
-  b. add an AI-generation identifier to files produced using generative AI models including MiniMax H3; and
-  c. publish at least one technical blog post or a public statement describing your experience using MiniMax H3 Works;
-4. All distributions to Third Parties (other than through Hosted Services) must be accompanied by a “NOTICE” text file containing the following notice:
-  “MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.”
-You may add your own copyright notices on your modifications; except as provided in this Section and in Section V, however, you may not impose additional or different terms and conditions on the use, reproduction, or distribution of your modifications or of any aggregate Model Derivatives, and your use, reproduction, modification, distribution, running, and display of the work must otherwise comply with the terms and conditions of this Agreement (including the provisions concerning the Applicable Territory). If you receive the MiniMax H3 Works from a Licensee as part of an integrated end-user product, the provisions of Section III of this Agreement do not apply to you, but Section V and Exhibit A remain applicable.
-IV.  Additional Commercial Terms
-1. You shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io with the subject line “MiniMax H3 licensing - authorization request”, if your commercial products and services generate more than 20 million US dollars (or equivalent in other currencies) in yearly revenue.
-2. You shall prominently display “MiniMax H3”on the user interface of commercial product or service that uses MiniMax H3 or MiniMax H3 Works.
-V. Use Restrictions
-1. Your use of the MiniMax H3 Works must comply with applicable laws and regulations (including trade-compliance laws and regulations) and must comply with the Acceptable Use Policy for the MiniMax H3 Works, which is incorporated into this Agreement by reference. 
-2. Before providing access to the MiniMax H3 Works or any product, service, or Hosted Service incorporating them, you must bind each recipient or user to enforceable terms at least as protective as the use restrictions in this Section V and Exhibit A, and you must notify each recipient or user that those restrictions apply.
-3. You may not use the MiniMax H3 Works or any of their Outputs or results to improve any other artificial intelligence model (other than MiniMax H3 or its Model Derivatives).
-4. You may not use, reproduce, modify, distribute, or display the MiniMax H3 Works or any of their Outputs or results outside the Applicable Territory. Any such use outside the Applicable Territory is not authorized by this Agreement.
-5. If you provide or make available to any Third Party a product, service, or Hosted Service that permits the generation of Outputs using MiniMax H3 or any Model Derivative, you must, before making that product or service available and throughout its operation, implement, maintain, test, and periodically review reasonable and proportionate technical and organizational safeguards designed to prevent and mitigate access, uses, and Outputs that violate this Section V or Exhibit A, including uses or Outputs that infringe, misappropriate, or otherwise violate any Third Party’s intellectual-property or other rights. You must not knowingly disable, materially weaken, or permit the circumvention of those safeguards. You must maintain a reasonably accessible mechanism for reporting suspected violations. Upon receiving a good-faith report or otherwise obtaining actual knowledge of a violation, you must promptly investigate and take reasonable steps within your control to stop or mitigate the violation, including removing or disabling access to offending content or services and suspending or terminating repeat violators where appropriate. You are responsible for implementing and enforcing these requirements with respect to your products, services, systems, users, and downstream recipients.
-VI.  Intellectual Property
-1. Subject to MiniMax’s rights in the MiniMax H3 Works (and the intellectual property therein), and to your compliance with the terms and conditions of this Agreement, as between you and MiniMax, you will own the derivative works and modifications of the Materials that you have created or had created, as well as any Model Derivatives.
-2. Except for the limited license expressly granted in this paragraph, no trademark license is granted under this Agreement; with respect to MiniMax H3 Works, the Licensee may not use any name or mark owned by or associated with MiniMax or any of its affiliates, except as reasonably and customarily necessary to describe and distribute the MiniMax H3 Works. MiniMax hereby grants you a license to use the “MiniMax H3” mark (the “Mark”) within the Applicable Territory solely for the purpose of complying with Section III.3; provided, that you comply with all applicable trademark-protection laws. All goodwill arising from your use of the Mark shall inure to the benefit of MiniMax.
-3. If you bring or assert any suit or other legal proceeding (including a cross-claim or counterclaim in any action) against us or any other natural or legal person alleging that the Materials, any Output, or any portion of the foregoing infringes any intellectual property right or other right owned by you or for which you can obtain a license, all licenses granted to you under this Agreement will terminate as of the date such suit or proceeding is filed. You shall defend, indemnify, and hold us harmless against any Third-Party claim arising out of or related to the use or distribution of the MiniMax H3 Works by you or by any Third Party.
-4. MiniMax claims no rights over the Outputs you generate. You and your users are entirely responsible for the Outputs and any subsequent use thereof.
-VII.  Disclaimers and Limitations of Liability
-1. We have no obligation to support, update, provide training for, or develop any further version of the MiniMax H3 Works, or to grant any license with respect thereto.
-2. UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE MINIMAX H3 WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE MINIMAX H3 WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE MINIMAX H3 WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
-3. TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL MINIMAX OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE MINIMAX H3 WORKS OR OUTPUTS, EVEN IF MINIMAX OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
-VIII.  Term and Termination
-1. This Agreement is effective from the moment you accept this Agreement or begin accessing the Materials, and, subject to your compliance with its terms and conditions, will remain in effect until terminated as provided herein.
-2. If you breach any term or condition of this Agreement, we have the right to terminate this Agreement. Upon termination, you must immediately cease accessing, using, and distributing the MiniMax H3 Works; delete or destroy all copies within your possession or control; and notify each downstream recipient that your authorization has ended. The obligations in the preceding sentence and Sections VI.1, VI.3, VII, and IX survive termination.
-IX.  Governing Law and Jurisdiction
-1. This Agreement, and any dispute arising out of or related to this Agreement, shall be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to its conflict-of-laws rules. The United Nations Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
-2. Any dispute arising out of or related to this Agreement shall be subject to the exclusive jurisdiction of the courts of the Hong Kong Special Administrative Region of the People’s Republic of China with competent jurisdiction. Both MiniMax and the Licensee hereby consent to the exclusive jurisdiction of such courts for any such dispute.
-Additional Note: Please note that the encoder of MiniMax H3 uses Qwen3-VL-32B, which is licensed under Apache 2.0 License: https://github.com/QwenLM/Qwen3-VL/blob/main/LICENSE.
-
-Exhibit A — Acceptable Use Policy
-MiniMax reserves the right to update this Acceptable Use Policy from time to time. 
-Last revised: August 2, 2026.
-MiniMax is committed to promoting the safe and fair use of its tools and features, including MiniMax H3. You agree not to use MiniMax H3, any Model Derivatives, or any Output in any of the following ways:
-1. Use outside the Applicable Territory;
-2. Use in any manner that violates any applicable national, federal, state, local, or international law, regulation, or other legal requirement, or that infringes, misappropriates, or otherwise violates any Third Party’s intellectual-property or other proprietary rights, including through unauthorized reproduction, distribution, public display, public performance, or creation of derivative works;
-3. Use in any manner that may harm yourself or others;
-4. Use to repurpose or distribute the Outputs of MiniMax H3 or any Model Derivatives in order to harm yourself or others;
-5. Use to circumvent or bypass any safety guardrails or safeguards we have implemented;
-6. Use in any manner that exploits or harms, or intends to exploit or harm, minors;
-7. Use to generate or disseminate verifiably false information and/or content for the purpose of harming others or influencing elections;
-8. Use to manufacture or facilitate false online engagement, including fake reviews and other means of false online engagement;
-9. Use to intentionally defame, disparage, or otherwise harass others;
-10. Use to generate and/or disseminate malware (including ransomware) or any other content intended to damage electronic systems;
-11. Use to generate or disseminate personally identifiable information for the purpose of harming others;
-12. Use to generate or disseminate information (including images, code, posts, or articles) in or to any public environment (including via bot tweets or similar means) without clearly and prominently disclosing that such information and/or content is machine-generated;
-13. Use to impersonate another person without that person’s consent, authorization, or lawful right to do so;
-14. Use to make high-risk automated decisions in critical domains that affect individual safety, rights, or well-being (such as law enforcement, immigration, healthcare or medical services, critical-infrastructure management, product-safety components, essential services, credit, employment, housing, education, social scoring, or insurance);
-15. Use in any manner that violates or disregards the social, ethical, or moral standards of other countries or regions;
-16. Use to carry out, assist, threaten, incite, plan, advocate for, or encourage violent extremism or terrorism;
-17. Use for any purpose intended to discriminate against, or harm, individuals or groups based on protected characteristics or categories, online or offline social behavior, or known or predicted personality traits;
-18. Use to intentionally exploit the vulnerabilities of specific populations based on age, social, physical, or psychological characteristics, so as to materially distort the behavior of a member of that group in a manner that causes, or is likely to cause, physical or psychological harm to that person or to others;
-19. Use for military purposes;
-20. Use to engage in any unauthorized or unlicensed professional activity, including but not limited to financial, legal, medical or healthcare, or other professional practice.
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/abakanai/Minimax_h3_hybrid/blob/main/NOTICE
-
-```text
-MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
-
-Modified files in this repository contain community-created mixed-precision NVFP4/INT8 ConvRot conversions of the MiniMax H3 Ref2VA Pruned diffusion weights. The modifications and associated Blackwell benchmarking were produced independently by abakanai and are not an official MiniMax release.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-The MiniMax H3 diffusion weights and derivatives are governed by the **[MiniMax H3 Community License Agreement](https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE)**, not Apache-2.0. The license contains territorial restrictions, an Acceptable Use Policy, redistribution requirements, and additional commercial terms. In particular, the defined applicable territory excludes the European Union, the United Kingdom, the Republic of Korea, and the United States of America. Read the full [`LICENSE`](./LICENSE) and [`NOTICE`](./NOTICE) before downloading, using, or redistributing these files.
-
-The separately distributed Qwen3-VL-32B encoder is licensed under Apache-2.0 by its respective authors.
-```
-
-## Family `jaykwok/qwen3-asr`
-
-- Representative repo: https://huggingface.co/jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame (3,512 downloads)
-- Other repos: jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The base model [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) is released under Apache-2.0.
-
-This fine-tuned checkpoint was trained on [litagin/Galgame_Speech_ASR_16kHz](https://huggingface.co/datasets/litagin/Galgame_Speech_ASR_16kHz). Users must review and comply with the dataset license and upstream terms before redistribution, commercial use, or further fine-tuning. This model card does not grant rights beyond the upstream model and dataset licenses.
-```
-
-## Family `tencent/kalm-embedding-gemma3`
-
-- Representative repo: https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511 (5,372 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/tencent/KaLM-Embedding-Gemma3-12B-2511/blob/main/LICENSE.txt
-
-```text
-Tencent is pleased to support the community by making KaLM-Embedding available.
-
-Copyright (C)  2025 Tencent.  All rights reserved. 
-
-The open-source software and/or models included in this distribution may have been modified by Tencent (“Tencent Modifications”). All Tencent Modifications are Copyright (C) Tencent.
-
-KaLM-Embedding is licensed under License Term of KaLM-Embedding, except for the third-party components listed in the NOTICE file, which remain licensed under their respective original terms. KaLM-Embedding does not impose any additional restrictions beyond those specified in the original licenses of these third-party components. Users are required to comply with all applicable terms and conditions of the original licenses and to ensure that the use of these third-party components conforms to all relevant laws and regulations.
-
-For the avoidance of doubt, KaLM-Embedding refers solely to training datasets, parameters, and weights made publicly available by Tencent in accordance with License Term of KaLM-Embedding. 
-
-Terms of License Term of KaLM-Embedding:
---------------------------------------------------------------------
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-1. KaLM-Embedding IS NOT INTENDED FOR USE WITHIN THE EUROPEAN UNION.
-
-2. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+4. Disclaimer
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
+5. Limitation of Liability
 
+EXCEPT TO THE EXTENT PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER BASED IN TORT, NEGLIGENCE, CONTRACT, LIABILITY, OR OTHERWISE WILL ANY LICENSOR BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR ANY OTHER COMMERCIAL LOSSES, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 
-Dependencies and Licenses:
+6. Dispute Resolution
 
-This open-source project, KaLM-Embedding, builds upon the following open-source models and/or software components, each of which remains licensed under its original license. Certain models or software may include modifications made by Tencent (“Tencent Modifications”), which are Copyright (C) Tencent.
+This license shall be governed and construed in accordance with the laws of People’s Republic of China. Any dispute arising from or in connection with this License shall be submitted to Haidian District People's Court in Beijing.
 
-In case you believe there have been errors in the attribution below, you may submit the concerns to us for review and correction.
+Note that the license is subject to update to a more comprehensive version.  For any questions related to the license and copyright, please contact us at license@zhipuai.cn.
 
-Open Source Software Licensed under the Gemma Terms of Use:
+7. Llama3 and EVA-CLIP2 License
 
-The below software in this distribution may have been modified by Tencent.
---------------------------------------------------------------------
-1. google/gemma-3-12b-pt
-Copyright (c) 2025 google/gemma-3-12b-pt original author and authors.
+For the CogVLM2 open source model based on the LLama3 series model as the base model, the Llama3 license conditions (https://llama.meta.com/llama3/license/, a copy of this repository license conditions) and the EVA-CLIP2 license conditions (MIT , https://github.com/baaivision/EVA/blob/master/LICENSE) for model weights.
 
-Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
+1. 定义
 
-Terms of the Gemma Terms of Use:
---------------------------------------------------------------------
-Gemma Terms of Use
+“许可方”是指分发其软件的 CogVLM 模型团队。
 
-Last modified: March 24, 2025
+“软件”是指根据本许可提供的 CogVLM 模型参数。
 
-By using, reproducing, modifying, distributing, performing or displaying any portion or element of Gemma, Model Derivatives including via any Hosted Service, (each as defined below) (collectively, the "Gemma Services") or otherwise accepting the terms of this Agreement, you agree to be bound by this Agreement.
+2. 许可授予
 
-Section 1: DEFINITIONS
-1.1 Definitions
-(a) "Agreement" or "Gemma Terms of Use" means these terms and conditions that govern the use, reproduction, Distribution or modification of the Gemma Services and any terms and conditions incorporated by reference.
+根据本许可的条款和条件，许可方特此授予您非排他性、全球性、不可转让、不可再许可、可撤销、免版税的版权许可。
+本许可允许您免费使用本仓库中的所有开源模型进行学术研究，对于希望将模型用于商业目的的用户，需在[这里](https://open.bigmodel.cn/mla/form)完成登记。
+经过登记的用户可以免费使用本模型进行商业活动，但必须遵守本许可的所有条款和条件。
+上述版权声明和本许可声明应包含在本软件的所有副本或重要部分中。
 
-(b) "Distribution" or "Distribute" means any transmission, publication, or other sharing of Gemma or Model Derivatives to a third party, including by providing or making Gemma or its functionality available as a hosted service via API, web access, or any other electronic or remote means ("Hosted Service").
+3.限制
 
-(c) "Gemma" means the set of machine learning language models, trained model weights and parameters identified in the Appendix, regardless of the source that you obtained it from.
+您不得出于任何军事或非法目的使用、复制、修改、合并、发布、分发、复制或创建本软件的全部或部分衍生作品。
 
-(d) "Google" means Google LLC.
+您不得利用本软件从事任何危害国家安全和国家统一、危害社会公共利益、侵犯人身权益的行为。
 
-(e) "Model Derivatives" means all (i) modifications to Gemma, (ii) works based on Gemma, or (iii) any other machine learning model which is created by transfer of patterns of the weights, parameters, operations, or Output of Gemma, to that model in order to cause that model to perform similarly to Gemma, including distillation methods that use intermediate data representations or methods based on the generation of synthetic data Outputs by Gemma for training that model. For clarity, Outputs are not deemed Model Derivatives.
+4.免责声明
 
-(f) "Output" means the information content output of Gemma or a Model Derivative that results from operating or otherwise using Gemma or the Model Derivative, including via a Hosted Service.
+本软件“按原样”提供，不提供任何明示或暗示的保证，包括但不限于对适销性、特定用途的适用性和非侵权性的保证。 在任何情况下，作者或版权持有人均不对任何索赔、损害或其他责任负责，无论是在合同诉讼、侵权行为还是其他方面，由软件或软件的使用或其他交易引起、由软件引起或与之相关 软件。
 
-1.2
-As used in this Agreement, "including" means "including without limitation".
+5. 责任限制
 
-Section 2: ELIGIBILITY AND USAGE
-2.1 Eligibility
-You represent and warrant that you have the legal capacity to enter into this Agreement (including being of sufficient age of consent). If you are accessing or using any of the Gemma Services for or on behalf of a legal entity, (a) you are entering into this Agreement on behalf of yourself and that legal entity, (b) you represent and warrant that you have the authority to act on behalf of and bind that entity to this Agreement and (c) references to "you" or "your" in the remainder of this Agreement refers to both you (as an individual) and that entity.
+除适用法律禁止的范围外，在任何情况下且根据任何法律理论，无论是基于侵权行为、疏忽、合同、责任或其他原因，任何许可方均不对您承担任何直接、间接、特殊、偶然、示范性、 或间接损害，或任何其他商业损失，即使许可人已被告知此类损害的可能性。
 
-2.2 Use
-You may use, reproduce, modify, Distribute, perform or display any of the Gemma Services only in accordance with the terms of this Agreement, and must not violate (or encourage or permit anyone else to violate) any term of this Agreement.
+6.争议解决
 
-Section 3: DISTRIBUTION AND RESTRICTIONS
-3.1 Distribution and Redistribution
-You may reproduce or Distribute copies of Gemma or Model Derivatives if you meet all of the following conditions:
+本许可受中华人民共和国法律管辖并按其解释。 因本许可引起的或与本许可有关的任何争议应提交北京市海淀区人民法院。
 
-You must include the use restrictions referenced in Section 3.2 as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Gemma or Model Derivatives and you must provide notice to subsequent users you Distribute to that Gemma or Model Derivatives are subject to the use restrictions in Section 3.2.
-You must provide all third party recipients of Gemma or Model Derivatives a copy of this Agreement.
-You must cause any modified files to carry prominent notices stating that you modified the files.
-All Distributions (other than through a Hosted Service) must be accompanied by a "Notice" text file that contains the following notice: "Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms".
-You may add your own intellectual property statement to your modifications and, except as set forth in this Section, may provide additional or different terms and conditions for use, reproduction, or Distribution of your modifications, or for any such Model Derivatives as a whole, provided your use, reproduction, modification, Distribution, performance, and display of Gemma otherwise complies with the terms and conditions of this Agreement. Any additional or different terms and conditions you impose must not conflict with the terms of this Agreement.
+请注意，许可证可能会更新到更全面的版本。 有关许可和版权的任何问题，请通过 license@zhipuai.cn 与我们联系。
 
-3.2 Use Restrictions
-You must not use any of the Gemma Services:
+7. Llama3 和 EVA-CLIP2 许可
 
-for the restricted uses set forth in the Gemma Prohibited Use Policy at ai.google.dev/gemma/prohibited_use_policy ("Prohibited Use Policy"), which is hereby incorporated by reference into this Agreement; or
-in violation of applicable laws and regulations.
-To the maximum extent permitted by law, Google reserves the right to restrict (remotely or otherwise) usage of any of the Gemma Services that Google reasonably believes are in violation of this Agreement.
-
-3.3 Generated Output
-Google claims no rights in Outputs you generate using Gemma. You and your users are solely responsible for Outputs and their subsequent uses.
-
-Section 4: ADDITIONAL PROVISIONS
-4.1 Updates
-Google may update Gemma from time to time.
-
-4.2 Trademarks
-Nothing in this Agreement grants you any rights to use Google's trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between you and Google. Google reserves any rights not expressly granted herein.
-
-4.3 DISCLAIMER OF WARRANTY
-UNLESS REQUIRED BY APPLICABLE LAW, THE GEMMA SERVICES, AND OUTPUTS, ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING ANY WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE GEMMA SERVICES OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR USE OR DISTRIBUTION OF ANY OF THE GEMMA SERVICES OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
-
-4.4 LIMITATION OF LIABILITY
-TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), PRODUCT LIABILITY, CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW, SHALL GOOGLE OR ITS AFFILIATES BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO, ANY OF THE GEMMA SERVICES OR OUTPUTS EVEN IF GOOGLE OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-4.5 Term, Termination, and Survival
-The term of this Agreement will commence upon your acceptance of this Agreement (including acceptance by your use, modification, or Distribution, reproduction, performance or display of any portion or element of the Gemma Services) and will continue in full force and effect until terminated in accordance with the terms of this Agreement. Google may terminate this Agreement if you are in breach of any term of this Agreement. Upon termination of this Agreement, you must delete and cease use and Distribution of all copies of Gemma and Model Derivatives in your possession or control. Sections 1, 2.1, 3.3, 4.2 to 4.9 shall survive the termination of this Agreement.
-
-4.6 Governing Law and Jurisdiction
-This Agreement will be governed by the laws of the State of California without regard to choice of law principles. The UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement. The state and federal courts of Santa Clara County, California shall have exclusive jurisdiction of any dispute arising out of this Agreement.
-
-4.7 Severability
-If any provision of this Agreement is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
-
-4.8 Entire Agreement
-This Agreement states all the terms agreed between the parties and supersedes all other agreements between the parties as of the date of acceptance relating to its subject matter.
-
-4.9 No Waiver
-Google will not be treated as having waived any rights by not exercising (or delaying the exercise of) any rights under this Agreement.
+针对基于以 LLama3 系列模型作为基座模型的 CogVLM2 开源模型， Llama3 许可条件 (https://llama.meta.com/llama3/license/ ，本仓库副本一份许可条件) 和 EVA-CLIP2 许可条件 (MIT, https://github.com/baaivision/EVA/blob/master/LICENSE) 适用于模型权重。
 ```
 
-## Family `kblueleaf/kohaku-xl-epsilon`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/KBlueLeaf/Kohaku-XL-Epsilon (5,350 downloads)
+```text
+This model is released under the CogVLM2 [LICENSE](LICENSE). For models built with Meta Llama 3, please also adhere to the [LLAMA3_LICENSE](LLAMA3_LICENSE).
+```
+
+## Family `kyutai/personaplex-rl-seamless`
+
+- Representative repo: https://huggingface.co/kyutai/personaplex-rl-seamless (7,214 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model's weights have the following lineage, each layer carrying its own license:
+ 
+| Model | Weights | License |
+|---|---|---|
+| Moshi | [kyutai/moshiko-pytorch-bf16](https://huggingface.co/kyutai/moshiko-pytorch-bf16) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| PersonaPlex | [nvidia/personaplex-7b-v1](https://huggingface.co/nvidia/personaplex-7b-v1) delta from Moshi | [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/) |
+| This model | [kyutai/personaplex-rl-seamless]() delta from PersonaPlex | [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) |
+ 
+For practical purposes, we distribute the final merged weights directly. Users must comply with **both** the CC BY-NC 4.0 license and the NVIDIA Open Model License. Please refer to each license for the full terms and conditions.
+```
+
+## Family `nanonets/nanonets-ocr-s`
+
+- Representative repo: https://huggingface.co/nanonets/Nanonets-OCR-s (7,186 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `desert-ant-labs/clear`
+
+- Representative repo: https://huggingface.co/desert-ant-labs/clear (7,171 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://license.desertant.com/
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -644,6 +189,43 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-**This model is licensed under "Fair-AI public license 1.0-SD", please refer to the original License for more information: https://freedevproject.org/faipl-1.0-sd/**
+[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
+apps, and a commercial license is required at scale. Full terms are at the link.
+Licensing: <licensing@desertant.com>.
+
+Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clear/blob/main/THIRD_PARTY_NOTICES.md).
 ```
+
+## Family `aiml-tuda/llavaguard-v1.2`
+
+- Representative repo: https://huggingface.co/AIML-TUDA/LlavaGuard-v1.2-7B-OV-hf (7,101 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `inclusionai/ui-venus-2`
+
+- Representative repo: https://huggingface.co/inclusionAI/UI-Venus-2-9B (7,078 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `shenzhi-wang/llama3.1`
+
+- Representative repo: https://huggingface.co/shenzhi-wang/Llama3.1-8B-Chinese-Chat (7,059 downloads)
+- Other repos: none
+- HF license tags in family: llama3.1
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
