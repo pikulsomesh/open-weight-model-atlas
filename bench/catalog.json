@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T02:48:11Z",
+ "generated_at": "2026-12-12T13:10:11Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -23588,6 +23588,37 @@
    ]
   },
   {
+   "model_id": "hindsight-ai/hs-decide-1-flash",
+   "sub_area": "retrieval.reranking",
+   "params_total": 852985920.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 3182,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "hindsight-ai/hs-decide-1-flash::bf16",
+     "repo": "hindsight-ai/hs-decide-1-flash",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 1.706,
+     "min_mem_gb": 2.01
+    },
+    {
+     "record_id": "hindsight-ai/hs-decide-1-flash::torch-int8-dynamic",
+     "repo": "hindsight-ai/hs-decide-1-flash",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 1.706,
+     "min_mem_gb": 1.15
+    }
+   ]
+  },
+  {
    "model_id": "cross-encoder/ettin-reranker-400m-v1",
    "sub_area": "retrieval.reranking",
    "params_total": 394781696.0,
@@ -25271,37 +25302,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 0.436,
      "min_mem_gb": 0.41
-    }
-   ]
-  },
-  {
-   "model_id": "SupersonicLabs/Julia-1.5",
-   "sub_area": "retrieval.reranking",
-   "params_total": 144292870.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 209,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "SupersonicLabs/Julia-1.5::f32",
-     "repo": "SupersonicLabs/Julia-1.5",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 0.577,
-     "min_mem_gb": 0.88
-    },
-    {
-     "record_id": "SupersonicLabs/Julia-1.5::torch-int8-dynamic",
-     "repo": "SupersonicLabs/Julia-1.5",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 0.577,
-     "min_mem_gb": 0.44
     }
    ]
   },
