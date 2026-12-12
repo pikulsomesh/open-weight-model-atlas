@@ -1,6 +1,87 @@
-# License batch 94 (2026-12-11)
+# License batch 94 (2026-12-12)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `insait-institute/mamaylm-gemma-3`
+
+- Representative repo: https://huggingface.co/INSAIT-Institute/MamayLM-Gemma-3-4B-IT-v1.0 (2,281 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `owen777/kontext-style-loras`
+
+- Representative repo: https://huggingface.co/Owen777/Kontext-Style-Loras (2,278 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/Owen777/Kontext-Style-Loras/blob/main/LICENSE.md
+
+```text
+FLUX.1 [dev] Non-Commercial License v1.1.1
+
+Black Forest Labs Inc. (“we” or “our” or “Company”) is pleased to make available the weights, parameters and inference code for the FLUX.1 [dev] Model (as defined below) freely available for your non-commercial and non-production use as set forth in this FLUX.1 [dev] Non-Commercial License (“License”).  The “FLUX.1 [dev] Model” means the FLUX.1 [dev] AI models and models denoted as FLUX.1 [dev], including but not limited to FLUX.1 [dev], FLUX.1 Fill [dev], FLUX.1 Depth [dev], FLUX.1 Canny [dev], FLUX.1 Redux [dev], FLUX.1 Canny [dev] LoRA, FLUX.1 Depth [dev] LoRA, and FLUX.1 Kontext [dev], and their elements which includes algorithms, software, checkpoints, parameters, source code (inference code, evaluation code, and if applicable, fine-tuning code) and any other materials associated with the FLUX.1 [dev] AI models made available by Company under this License, including if any, the technical documentation, manuals and instructions for the use and operation thereof (collectively, “FLUX.1 [dev] Model”). Note that we may also make available certain elements of what is included in the definition of “FLUX.1 [dev] Model” under a separate license, such as the inference code, and nothing in this License will be deemed to restrict or limit any other licenses granted by us in such elements.
+
+By downloading, accessing, using, Distributing (as defined below), or creating a Derivative (as defined below) of the FLUX.1 [dev] Model, you agree to the terms of this License. If you do not agree to this License, then you do not have any rights to access, use, Distribute or create a Derivative of the FLUX.1 [dev] Model and you must immediately cease using the FLUX.1 [dev] Model. If you are agreeing to be bound by the terms of this License on behalf of your employer or other entity, you represent and warrant to us that you have full legal authority to bind your employer or such entity to this License. If you do not have the requisite authority, you may not accept the License or access the FLUX.1 [dev] Model on behalf of your employer or other entity.
+
+1. Definitions.
+- a. “Derivative”  means any (i) modified version of the FLUX.1 [dev] Model (including but not limited to any customized or fine-tuned version thereof), (ii) work based on the FLUX.1 [dev] Model, or (iii) any other derivative work thereof. For the avoidance of doubt, Outputs are not considered Derivatives under this License.
+- b. “Distribution” or “Distribute” or “Distributing” means providing or making available, by any means, a copy of the FLUX.1 [dev] Models and/or the Derivatives as the case may be.
+- c. “Non-Commercial Purpose” means any of the following uses, but only so far as you do not receive any direct or indirect payment arising from the use of the FLUX.1 [dev] Model, Derivatives, or FLUX Content Filters (as defined below): (i) personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, or otherwise not directly or indirectly connected to any commercial activities, business operations, or employment responsibilities; (ii) use by commercial or for-profit entities for testing, evaluation, or non-commercial research and development in a non-production environment; and (iii) use by any charitable organization for charitable purposes, or for testing or evaluation. For clarity, use (a) for revenue-generating activity, (b) in direct interactions with or that has impact on end users, or (c) to train, fine tune or distill other models for commercial use, in each case is not a Non-Commercial Purpose.
+- d. “Outputs” means any content generated by the operation of the FLUX.1 [dev] Models or the Derivatives from an input (such as an image input) or prompt (i.e., text instructions) provided by users. For the avoidance of doubt, Outputs do not include any components of the FLUX.1 [dev] Models, such as any fine-tuned versions of the FLUX.1 [dev] Models, the weights, or parameters.
+- e.   “you” or “your” means the individual or entity entering into this License with Company.
+
+2. License Grant.
+- a. License. Subject to your compliance with this License, Company grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license to access, use, create Derivatives of, and Distribute the FLUX.1 [dev] Models and Derivatives solely for your Non-Commercial Purposes. The foregoing license is personal to you, and you may not assign or sublicense this License or any other rights or obligations under this License without Company’s prior written consent; any such assignment or sublicense will be void and will automatically and immediately terminate this License.  Any restrictions set forth herein regarding the FLUX.1 [dev] Model also apply to any Derivative you create or that are created on your behalf.
+- b. Non-Commercial Use Only.  You may only access, use, Distribute, or create Derivatives of the FLUX.1 [dev] Model or Derivatives for Non-Commercial Purposes.  If you want to use a FLUX.1 [dev] Model or a Derivative for any purpose that is not expressly authorized under this License, such as for a commercial activity, you must request a license from Company, which Company may grant to you in Company’s sole discretion and which additional use may be subject to a fee, royalty or other revenue share. Please see www.bfl.ai if you would like a commercial license.
+- c. Reserved Rights. The grant of rights expressly set forth in this License are the complete grant of rights to you in the FLUX.1 [dev] Model, and no other licenses are granted, whether by waiver, estoppel, implication, equity or otherwise. Company and its licensors reserve all rights not expressly granted by this License.
+- d. Outputs. We claim no ownership rights in and to the Outputs. You are solely responsible for the Outputs you generate and their subsequent uses in accordance with this License. You may use Output for any purpose (including for commercial purposes), except as expressly prohibited herein.  You may not use the Output to train, fine-tune or distill a model that is competitive with the FLUX.1 [dev] Model or the FLUX.1 Kontext [dev] Model.
+- e. You may access, use, Distribute, or create Output of the FLUX.1 [dev] Model or Derivatives if you: (i) (A) implement and maintain content filtering measures (“Content Filters”) for your use of the FLUX.1 [dev] Model or Derivatives to prevent the creation, display, transmission, generation, or dissemination of unlawful or infringing content, which may include Content Filters that we may make available for use with the FLUX.1 [dev] Model (“FLUX Content Filters”), or (B) ensure Output undergoes review for unlawful or infringing content before public or non-public distribution, display, transmission or dissemination; and (ii) ensure Output includes disclosure (or other indication) that the Output was generated or modified using artificial intelligence technologies to the extent required under applicable law.
+
+3. Distribution. Subject to this License, you may Distribute copies of the FLUX.1 [dev] Model and/or Derivatives made by you, under the following conditions:
+- a. you must make available a copy of this License to third-party recipients of the FLUX.1 [dev] Models and/or Derivatives you Distribute, and specify that any rights to use the FLUX.1 [dev] Models and/or Derivatives shall be directly granted by Company to said third-party recipients pursuant to this License;
+- b. you must prominently display the following notice alongside the Distribution of the FLUX.1 [dev] Model or Derivative (such as via a “Notice” text file distributed as part of such FLUX.1 [dev] Model or Derivative) (the “Attribution Notice”):
+
+    “The FLUX.1 [dev] Model is licensed by Black Forest Labs Inc. under the FLUX.1 [dev] Non-Commercial License. Copyright Black Forest Labs Inc.
+    IN NO EVENT SHALL BLACK FOREST LABS INC. BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH USE OF THIS MODEL.”
+
+- c. in the case of Distribution of Derivatives made by you: (i) you must also include in the Attribution Notice a statement that you have modified the applicable FLUX.1 [dev] Model; (ii) any terms and conditions you impose on any third-party recipients relating to Derivatives made by or for you shall neither limit such third-party recipients’ use of the FLUX.1 [dev] Model or any Derivatives made by or for Company in accordance with this License nor conflict with any of its terms and conditions and must include disclaimer of warranties and limitation of liability provisions that are at least as protective of Company as those set forth herein; and (iii) you must not misrepresent or imply, through any means, that the Derivatives made by or for you and/or any modified version of the FLUX.1 [dev] Model you Distribute under your name and responsibility is an official product of the Company or has been endorsed, approved or validated by the Company, unless you are authorized by Company to do so in writing.
+
+4. Restrictions.  You will not, and will not permit, assist or cause any third party to
+- a. use, modify, copy, reproduce, create Derivatives of, or Distribute the FLUX.1 [dev] Model (or any Derivative thereof, or any data produced by the FLUX.1 [dev] Model), in whole or in part, (i) for any commercial or production purposes, (ii) military purposes, (iii) purposes of surveillance, including any research or development relating to surveillance, (iv) biometric processing, (v) in any manner that infringes, misappropriates, or otherwise violates (or is likely to infringe, misappropriate, or otherwise violate) any third party’s legal rights, including rights of publicity or “digital replica” rights, (vi) in any unlawful, fraudulent, defamatory, or abusive activity, (vii) to generate unlawful content, including child sexual abuse material, or non-consensual intimate images;  or (viii) in any manner that violates any applicable law and violating any privacy or security laws, rules, regulations, directives, or governmental requirements (including the General Data Privacy Regulation (Regulation (EU) 2016/679), the California Consumer Privacy Act, any and all laws governing the processing of biometric information, and the EU Artificial Intelligence Act (Regulation (EU) 2024/1689), as well as all amendments and successor laws to any of the foregoing;
+- b. alter or remove copyright and other proprietary notices which appear on or in any portion of the FLUX.1 [dev] Model;
+- c. utilize any equipment, device, software, or other means to circumvent or remove any security or protection used by Company in connection with the FLUX.1 [dev] Model, or to circumvent or remove any usage restrictions, or to enable functionality disabled by FLUX.1 [dev] Model;
+- d. offer or impose any terms on the FLUX.1 [dev] Model that alter, restrict, or are inconsistent with the terms of this License;
+- e. violate any applicable U.S. and non-U.S. export control and trade sanctions laws (“Export Laws”) in connection with your use or Distribution of any FLUX.1 [dev] Model;
+- f. directly or indirectly Distribute, export, or otherwise transfer FLUX.1 [dev] Model  (i) to any individual, entity, or country prohibited by Export Laws; (ii) to anyone on U.S. or non-U.S. government restricted parties lists; (iii) for any purpose prohibited by Export Laws, including nuclear, chemical or biological weapons, or missile technology applications; (iv) use or download FLUX.1 [dev] Model if you or they are (a) located in a comprehensively sanctioned jurisdiction, (b) currently listed on any U.S. or non-U.S. restricted parties list, or (c) for any purpose prohibited by Export Laws; and (v) will not disguise your location through IP proxying or other methods.
+
+5. DISCLAIMERS.  THE FLUX.1 [dev] MODEL AND FLUX CONTENT FILTERS ARE PROVIDED “AS IS” AND “WITH ALL FAULTS” WITH NO WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. COMPANY EXPRESSLY DISCLAIMS ALL REPRESENTATIONS AND WARRANTIES, EXPRESS OR IMPLIED, WHETHER BY STATUTE, CUSTOM, USAGE OR OTHERWISE AS TO ANY MATTERS RELATED TO THE FLUX.1 [dev] MODEL AND FLUX CONTENT FILTERS, INCLUDING BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE, SATISFACTORY QUALITY, OR NON-INFRINGEMENT. COMPANY MAKES NO WARRANTIES OR REPRESENTATIONS THAT THE FLUX.1 [dev] MODEL AND FLUX CONTENT FILTERS WILL BE ERROR FREE OR FREE OF VIRUSES OR OTHER HARMFUL COMPONENTS, OR PRODUCE ANY PARTICULAR RESULTS.
+
+6. LIMITATION OF LIABILITY.  TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT WILL COMPANY BE LIABLE TO YOU OR YOUR EMPLOYEES, AFFILIATES, USERS, OFFICERS OR DIRECTORS (A) UNDER ANY THEORY OF LIABILITY, WHETHER BASED IN CONTRACT, TORT, NEGLIGENCE, STRICT LIABILITY, WARRANTY, OR OTHERWISE UNDER THIS LICENSE, OR (B) FOR ANY INDIRECT, CONSEQUENTIAL, EXEMPLARY, INCIDENTAL, PUNITIVE OR SPECIAL DAMAGES OR LOST PROFITS, EVEN IF COMPANY HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES. THE FLUX.1 [dev] MODEL, ITS CONSTITUENT COMPONENTS, FLUX CONTENT FILTERS, AND ANY OUTPUT (COLLECTIVELY, “MODEL MATERIALS”) ARE NOT DESIGNED OR INTENDED FOR USE IN ANY APPLICATION OR SITUATION WHERE FAILURE OR FAULT OF THE MODEL MATERIALS COULD REASONABLY BE ANTICIPATED TO LEAD TO SERIOUS INJURY OF ANY PERSON, INCLUDING POTENTIAL DISCRIMINATION OR VIOLATION OF AN INDIVIDUAL’S PRIVACY RIGHTS, OR TO SEVERE PHYSICAL, PROPERTY, OR ENVIRONMENTAL DAMAGE (EACH, A “HIGH-RISK USE”). IF YOU ELECT TO USE ANY OF THE MODEL MATERIALS FOR A HIGH-RISK USE, YOU DO SO AT YOUR OWN RISK. YOU AGREE TO DESIGN AND IMPLEMENT APPROPRIATE DECISION-MAKING AND RISK-MITIGATION PROCEDURES AND POLICIES IN CONNECTION WITH A HIGH-RISK USE SUCH THAT EVEN IF THERE IS A FAILURE OR FAULT IN ANY OF THE MODEL MATERIALS, THE SAFETY OF PERSONS OR PROPERTY AFFECTED BY THE ACTIVITY STAYS AT A LEVEL THAT IS REASONABLE, APPROPRIATE, AND LAWFUL FOR THE FIELD OF THE HIGH-RISK USE.
+
+7. INDEMNIFICATION. You will indemnify, defend and hold harmless Company and our subsidiaries and affiliates, and each of our respective shareholders, directors, officers, employees, agents, successors, and assigns (collectively, the “Company Parties”) from and against any losses, liabilities, damages, fines, penalties, and expenses (including reasonable attorneys’ fees) incurred by any Company Party in connection with any claim, demand, allegation, lawsuit, proceeding, or investigation (collectively, “Claims”) arising out of or related to  (a) your access to or use of the FLUX.1 [dev] Model (including in connection with any Output, results or data generated from such access or use, or from your access or use of any FLUX Content Filters), including any High-Risk Use; (b) your Content Filters, including your failure to implement any Content Filters where required by this License such as in Section 2(e); (c)  your violation of this License; or (d) your violation, misappropriation or infringement of any rights of another (including intellectual property or other proprietary rights and privacy rights). You will promptly notify the Company Parties of any such Claims, and cooperate with Company Parties in defending such Claims. You will also grant the Company Parties sole control of the defense or settlement, at Company’s sole option, of any Claims. This indemnity is in addition to, and not in lieu of, any other indemnities or remedies set forth in a written agreement between you and Company or the other Company Parties.
+
+8. Termination; Survival.
+- a. This License will automatically terminate upon any breach by you of the terms of this License.
+- b. We may terminate this License, in whole or in part, at any time upon notice (including electronic) to you.
+- c. If you initiate any legal action or proceedings against Company or any other entity (including a cross-claim or counterclaim in a lawsuit), alleging that the FLUX.1 [dev] Model, any Derivative, or FLUX Content Filters, or any part thereof, infringe upon intellectual property or other rights owned or licensable by you, then any licenses granted to you under this License will immediately terminate as of the date such legal action or claim is filed or initiated.
+- d. Upon termination of this License, you must cease all use, access or Distribution of the FLUX.1 [dev] Model, any Derivatives, and any FLUX Content Filters.  The following sections survive termination of this License  2(c), 2(d), 4-11.
+
+9. Third Party Materials. The FLUX.1 [dev] Model may contain third-party software or other components (including free and open source software) (all of the foregoing, “Third Party Materials”), which are subject to the license terms of the respective third-party licensors. Your dealings or correspondence with third parties and your use of or interaction with any Third Party Materials are solely between you and the third party. Company does not control or endorse, and makes no representations or warranties regarding, any Third Party Materials, and your access to and use of such Third Party Materials are at your own risk.
+
+10. Trademarks. You have not been granted any trademark license as part of this License and may not use any name, logo or trademark associated with Company without the prior written permission of Company, except to the extent necessary to make the reference required in the Attribution Notice as specified above or as is reasonably necessary in describing the FLUX.1 [dev] Model and its creators.
+
+11. General. This License will be governed and construed under the laws of the State of Delaware without regard to conflicts of law provisions. If any provision or part of a provision of this License is unlawful, void or unenforceable, that provision or part of the provision is deemed severed from this License, and will not affect the validity and enforceability of any remaining provisions. The failure of Company to exercise or enforce any right or provision of this License will not operate as a waiver of such right or provision. This License does not confer any third-party beneficiary rights upon any other person or entity. This License, together with the documentation, contains the entire understanding between you and Company regarding the subject matter of this License, and supersedes all other written or oral agreements and understandings between you and Company regarding such subject matter.
+
+```
 
 ## Family `nvidia/ising-calibration-1`
 
@@ -1301,104 +1382,5 @@ S1-mini is released under Apache 2.0, which it inherits from Qwen3-0.6B, plus
 one additional term: wherever it's used, it must keep its name, "S1-mini" by
 "Superwhisper", with that exact capitalization. See
 [LICENSE](https://huggingface.co/superwhisper/s1-mini/blob/main/LICENSE) and [NOTICE](https://huggingface.co/superwhisper/s1-mini/blob/main/NOTICE).
-```
-
-## Family `inclusionai/vilasr`
-
-- Representative repo: https://huggingface.co/inclusionAI/ViLaSR (2,188 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `armgpt/armeniangpt-1.0`
-
-- Representative repo: https://huggingface.co/ArmGPT/ArmenianGPT-1.0-3B (2,187 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/ArmGPT/ArmenianGPT-1.0-3B/blob/main/LICENSE
-
-```text
-### **ArmenianGPT Model License Agreement**
-
-**Version: 1.0**
-
-#### **Preamble**
-This License Agreement (hereinafter "Agreement") is a legally binding agreement between you, as the "User," and the project author, Aleksandr Baghramyan, as the "Licensor." It sets forth the terms and conditions governing the use of the ArmenianGPT model, its components, and related materials (hereinafter "Model").
-
-By downloading, installing, or using the Model in any way, you unconditionally accept the terms of this Agreement and agree to be bound by all of its provisions. If you do not agree with any provision of this Agreement, you are not authorized to use the Model or any Derivative Work based on it.
-
-#### **1. Definitions**
-
-*   **"Model"**: The ArmenianGPT language model with all its components, including but not limited to, its architecture, weights, associated source code, and documentation.
-*   **"Derivative Work"**: Any work created based on or derived from the Model, including modifications, translations, adaptations (fine-tuning), retraining, or any change made to its architecture.
-*   **"Output Data"**: Any content, text, data, or information created (generated) as a result of using the Model.
-*   **"Distribute"**: To make the Model or its Derivative Works available to any third party in any way, including by sale, transfer, sublicensing, or provision through a network service (e.g., an API).
-*   **"Non-Commercial Use"**: The use of the Model exclusively for Personal Use or Academic Research.
-*   **"Personal Use"**: Use of the Model by a natural person solely for personal study, experimentation, or for projects that do not, directly or indirectly, pursue any financial or other business benefit.
-*   **"Academic Research"**: Research conducted within an accredited educational or scientific institution, the results of which are not intended for the creation of a commercial product and which is not funded by any commercial organization for the purpose of achieving its commercial objectives.
-*   **"Commercial Use"**: Is considered any use that falls outside the scope of "Non-Commercial Use." It includes, but is not limited to, any use of the Model or its Output Data intended to generate direct or indirect financial gain, revenue, or other commercial advantage, including the creation of products or services, optimization of internal business processes, cost reduction, or any other use by a commercial organization.
-
-#### **2. Grant of License**
-
-Subject to your full compliance with the terms of this Agreement, the Licensor grants the User a limited, non-exclusive, non-transferable, and revocable license to use the Model solely for **Non-Commercial Purposes**.
-
-#### **3. Restrictions and Obligations**
-
-All rights not expressly granted to the User in this Agreement are reserved in their entirety by the Licensor. The User shall:
-*   a) **Strictly adhere to usage prohibitions.** It is prohibited to use the Model or its Output Data:
-    *   i. To conduct or facilitate any activity prohibited by law.
-    *   ii. To create or disseminate content that contains or promotes hate speech, discrimination, violence, or threats.
-    *   iii. To create materials intended for self-harm, terrorism, or other dangerous activities that threaten public safety.
-    *   iv. To knowingly create and spread disinformation or fake news that could cause public harm.
-    *   v. To violate an individual's right to privacy or personal or family secrets.
-*   b) **Absolute prohibition on high-risk applications.** The User acknowledges that the Model may make mistakes and provide inaccurate, misleading, or biased information. Therefore, **it is strictly prohibited to rely on the Model's Output Data or to use the Model in any high-risk situation** where its error or inaccuracy could lead to death, bodily injury, serious health problems, significant financial or material damage, or severe environmental harm. Such areas include, but are not limited to, the following:
-    *   Medical diagnosis, treatment prescription, or any form of medical advice.
-    *   Legal, financial, or investment advice.
-    *   Emergency management, disaster response, or any safety-related application.
-    *   Control of vehicles (including autonomous vehicles) or critical infrastructure.
-*   c) **Do not use Output Data to train other models.** It is strictly prohibited to use the Output Data to train, fine-tune, or improve any other machine learning model without the prior written consent of the Licensor.
-*   d) **Do not provide hosting services.** It is prohibited to provide hosting, API, or similar services to third parties based on the Model.
-*   e) **Do not develop competing foundational models.** It is prohibited to use the Model, its components, or any Derivative Work created from it to develop or train a new foundational or general-purpose language model intended to be a direct substitute for or competitor to the ArmenianGPT project. This restriction does not prohibit the creation of specialized applications or tools based on the Model that are not new foundational models.
-*   f) **Ensure compliance with data licenses.** The User acknowledges that the data used to train the Model may contain copyrighted materials belonging to third parties. The User bears **sole and complete responsibility** for ensuring that their use case complies with the license terms of the original sources of such materials.
-*   g) **Provide proper attribution.** For any public Non-Commercial Use of the Model (e.g., in a scientific publication, public demonstration), the User must provide proper attribution, stating: "Created with the ArmenianGPT model (by Aleksandr Baghramyan)" or "Powered by ArmenianGPT by Aleksandr Baghramyan."
-
-#### **4. Absolute Prohibition of Commercial Use**
-
-Any Commercial Use of the Model is **strictly prohibited** without a separate, written commercial license granted by the Licensor. It is hereby clarified that any use by a commercial organization, **including, but not limited to, internal evaluation, testing, or research**, is considered Commercial Use and requires separate licensing.
-
-For inquiries regarding a commercial license, please contact Baghramyan@pm.me.
-
-#### **5. Distribution Terms**
-
-*   a) **Share-Alike.** Any permitted Distribution of the Model or any of its Derivative Works must be done exclusively under the terms of this Agreement. You may not offer or impose any additional or different terms that restrict the recipient's rights as provided under this Agreement.
-*   b) **Provision of the Agreement.** When Distributing the Model or its Derivative Works, you must provide each recipient with an unmodified copy of this Agreement.
-*   c) **Notice of Changes.** You must provide a clear notice of all significant modifications you have made to the Model.
-
-#### **6. Termination**
-
-The rights granted to you under this Agreement will terminate automatically if you breach any of its provisions. Upon termination, the User must immediately cease all use of the **Model and any Derivative Works created from it** and destroy all copies and components of the **Model, as well as all of its Derivative Works,** in their possession.
-
-#### **7. Disclaimer of Warranties, Assumption of Risk, and Limitation of Liability**
-
-*   a) **Assumption and Acknowledgment of Risk.** The User hereby confirms full awareness and acceptance that the Model is probabilistic by nature and may generate inaccurate, misleading, biased, or even harmful information. The User bears **sole and complete responsibility** for independently verifying the accuracy, completeness, and appropriateness of any information provided by the Model before relying on it. The Licensor shall not be held liable for any damages arising from the User's use of or reliance on the Output Data.
-*   b) **Disclaimer of Warranties.** THE MODEL IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT ANY WARRANTY OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT OF THIRD-PARTY RIGHTS.
-*   c) **Limitation of Liability.** IN NO EVENT SHALL THE LICENSOR BE LIABLE FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES (INCLUDING LOST PROFITS, LOSS OF DATA, OR BUSINESS INTERRUPTION) ARISING OUT OF THE USE OR INABILITY TO USE THE MODEL, REGARDLESS OF WHETHER THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-#### **8. Final Provisions**
-
-*   a) **Right to Audit.** The Licensor reserves the right, upon reasonable prior notice, to audit the User's use of the Model to confirm compliance with the terms of this Agreement. The User agrees to fully cooperate with any such audit.
-*   b) **Indemnification.** The User agrees to defend, indemnify, and hold harmless the Licensor from and against any and all claims, damages, liabilities, and expenses (including reasonable attorneys' fees) arising from the User's use of the Model or breach of any provision of this Agreement.
-*   c) **Governing Law and Jurisdiction.** This Agreement and all relations connected herewith shall be governed by and construed in accordance with the laws of the Republic of Armenia, without regard to its conflict of law principles. Any dispute, controversy, or claim arising out of or in connection with this Agreement shall be subject to the exclusive jurisdiction of and finally settled by the competent courts of the Republic of Armenia.
-*   d) **Severability.** If any provision of this Agreement is held by a court of competent jurisdiction to be invalid or unenforceable, that provision shall be modified and interpreted so as to best accomplish the objectives of the original provision to the fullest extent permitted by law, and the remaining provisions of this Agreement shall remain in full force and effect.
-*   e) **Entire Agreement.** This Agreement constitutes the entire agreement between the parties and supersedes all prior oral or written understandings or agreements concerning the Model.
 ```
 
