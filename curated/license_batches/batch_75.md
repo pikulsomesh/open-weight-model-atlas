@@ -41,6 +41,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This model is based on Llama 3.2 and is subject to the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/).
 ```
 
+## Family `realrebelai/ideogram-4.6-dev-ggufs`
+
+- Representative repo: https://huggingface.co/realrebelai/Ideogram-4.6-Dev_GGUFs (5,151 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nota-ai/bk-sdm-tiny`
 
 - Representative repo: https://huggingface.co/nota-ai/bk-sdm-tiny (5,140 downloads)
@@ -195,17 +206,6 @@ Sarvam non-commercial license: See the [LICENSE](LICENSE.md) file
 - Representative repo: https://huggingface.co/rufimelo/Legal-BERTimbau-sts-large-ma-v3 (4,986 downloads)
 - Other repos: none
 - HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kotajiro/yayoi-mix`
-
-- Representative repo: https://huggingface.co/Kotajiro/yayoi_mix (4,975 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

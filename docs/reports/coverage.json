@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-12T02:48:10Z",
- "records": 17023,
- "cells": 59350,
- "edge_models": 4088,
- "reference_models": 1160,
+ "generated_at": "2026-12-12T13:10:09Z",
+ "records": 17048,
+ "cells": 59410,
+ "edge_models": 4094,
+ "reference_models": 1176,
  "edge_models_by_evidence": {
-  "cataloged": 4088,
+  "cataloged": 4094,
   "quality_MEASURED": 160,
   "quality_PREDICTED": 173,
   "quality_PUBLISHED": 507,
@@ -18,41 +18,41 @@
  "models_by_area": {
   "text": 1326,
   "vision": 1033,
-  "retrieval": 657,
+  "retrieval": 658,
   "audio": 171,
-  "speech": 567,
+  "speech": 572,
   "multimodal": 49,
   "video": 130,
   "image_generation": 155
  },
  "reference_models_by_area": {
-  "vision": 217,
-  "text": 340,
-  "image_generation": 144,
-  "speech": 57,
+  "vision": 226,
+  "text": 344,
+  "image_generation": 145,
+  "speech": 58,
   "audio": 63,
   "video": 241,
   "multimodal": 77,
-  "retrieval": 21
+  "retrieval": 22
  },
  "license_tiers": {
-  "A": 2681,
-  "E": 971,
+  "A": 2684,
+  "E": 972,
   "D": 268,
-  "B": 113,
-  "C": 55
+  "B": 114,
+  "C": 56
  },
  "size_bands": {
   "4-10b": 833,
   "1-2b": 453,
-  "lt1b": 2234,
+  "lt1b": 2240,
   "2-4b": 568
  },
- "params_estimated": 682,
+ "params_estimated": 685,
  "quant_methods": {
-  "none": 4077,
+  "none": 4083,
   "gguf": 9429,
-  "torch_dynamic": 1758,
+  "torch_dynamic": 1761,
   "ternary": 15,
   "awq": 78,
   "gptq": 98,
@@ -86,11 +86,11 @@
    "scored": 94
   },
   "retrieval.reranking": {
-   "models": 123,
+   "models": 124,
    "scored": 26
   },
   "speech.asr": {
-   "models": 311,
+   "models": 314,
    "scored": 56
   },
   "speech.s2s": {
@@ -98,7 +98,7 @@
    "scored": 4
   },
   "speech.tts": {
-   "models": 209,
+   "models": 211,
    "scored": 24
   },
   "speech.voice_cloning": {
@@ -160,7 +160,7 @@
  },
  "targets": {
   "edge_models": [
-   4088,
+   4094,
    2500
   ],
   "text_models": [
@@ -168,11 +168,11 @@
    1200
   ],
   "retrieval_models": [
-   657,
+   658,
    300
   ],
   "speech_models": [
-   567,
+   572,
    300
   ],
   "vision_models": [
