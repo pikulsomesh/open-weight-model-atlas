@@ -1,6 +1,17 @@
-# License batch 79 (2026-12-11)
+# License batch 79 (2026-12-12)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `publicprompts/all-in-one-pixel-model`
+
+- Representative repo: https://huggingface.co/PublicPrompts/All-In-One-Pixel-Model (4,275 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `infly/opencoder`
 
@@ -291,15 +302,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 The base Qwen3.5-4B model is Apache-2.0. The release license for these fine-tuned weights is being finalized before public conversion. Dataset sources retain their respective terms; the training mixture does not have a single blanket dataset license.
 ```
-
-## Family `jhgan/ko-sbert-multitask`
-
-- Representative repo: https://huggingface.co/jhgan/ko-sbert-multitask (3,988 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

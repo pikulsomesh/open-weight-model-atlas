@@ -1,6 +1,17 @@
-# License batch 78 (2026-12-11)
+# License batch 78 (2026-12-12)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `facebook/maskformer-swin`
+
+- Representative repo: https://huggingface.co/facebook/maskformer-swin-base-coco (2,310 downloads)
+- Other repos: facebook/maskformer-swin-base-ade
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `digiplay/majicmix-realistic-v6`
 
@@ -634,17 +645,6 @@ Google will not be treated as having waived any rights by not exercising (or del
 - Representative repo: https://huggingface.co/TaylorAI/gte-tiny (4,279 downloads)
 - Other repos: none
 - HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `publicprompts/all-in-one-pixel-model`
-
-- Representative repo: https://huggingface.co/PublicPrompts/All-In-One-Pixel-Model (4,275 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
