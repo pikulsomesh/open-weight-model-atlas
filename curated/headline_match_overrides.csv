@@ -1,0 +1,209 @@
+metric,source_model,value,as_of,license_hint,decision,params_b,hf_id,reason
+lmarena_text,MiMo-V2.6-Pro,1492.8697235495856,2026-11-22,MIT,large,309,,"MiMo-V2-Flash family, 309B MoE or larger (Pro)"
+lmarena_text,Kimi K3 (Max),1474.7761478917705,2026-11-22,Kimi K3 license,large,1000,,"Kimi K2/K3 family, ~1T MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,GLM-5.3-Flash,1471.739804277805,2026-11-22,MIT,large,320,,320B MoE (model card)
+lmarena_text,MiMo-V2.5-Pro,1463.9260899046499,2026-11-22,MIT,large,309,,"MiMo-V2-Flash family, 309B MoE or larger (Pro)"
+lmarena_text,DeepSeek-V4.1-Flash-20260910 (Max),1462.7856555605854,2026-11-22,MIT,large,284,,"DeepSeek-V4 family, >=284B MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Kimi K3.1 Pro (Max),1458.934117265021,2026-11-22,Kimi K3.1 Pro License,large,1000,,"Kimi K2/K3 family, ~1T MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Kimi K2.6,1455.5167084970335,2026-11-22,Modified MIT,large,1000,,"Kimi K2/K3 family, ~1T MoE"
+lmarena_text,DeepSeek-V4-Pro,1451.3484307730323,2026-11-22,MIT,large,284,,"DeepSeek-V4 family, >=284B MoE"
+lmarena_text,MiMo-V2.6-Flash,1450.328652041152,2026-11-22,MIT,large,309,,"MiMo-V2-Flash family, 309B MoE or larger (Pro)"
+lmarena_text,NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4),1445.5764533467532,2026-11-22,OpenMDW-1.1,large,550,,550B (name); quantized checkpoint of the same weights
+lmarena_text,DeepSeek-V4-Pro Preview (High),1445.0029880609873,2026-11-22,MIT,large,284,,"DeepSeek-V4 family, >=284B MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Kimi K2.5 (Thinking),1444.702539532534,2026-11-22,Modified MIT,large,1000,,"Kimi K2/K3 family, ~1T MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,"DeepSeek-V4-Pro (High, 20260813)",1444.5607293394455,2026-11-22,MIT,large,284,,"DeepSeek-V4 family, >=284B MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Inkling,1443.99520904758,2026-11-22,Apache 2.0,large,975,,975B MoE (HF blog)
+lmarena_text,Gemma 4 31B,1442.8964006543702,2026-11-22,Apache 2.0,large,31,,31B (name)
+lmarena_text,GLM-4.6,1440.203936819952,2026-11-22,MIT,large,355,,355B MoE
+lmarena_text,Qwen3.8-27B,1437.7051143246026,2026-11-22,Apache 2.0,large,27,,27B (name)
+lmarena_text,Qwen3.5-397B-A17B,1437.5951002225488,2026-11-22,Apache 2.0,large,397,,397B (name)
+lmarena_text,Gemma 4 26B A4B,1434.1781138617516,2026-11-22,Apache 2.0,large,26,,"26B MoE (name); a 4-bit file needs ~15 GB, over 12 GB usable"
+lmarena_text,DeepSeek-V4-Flash,1431.8089451323121,2026-11-22,MIT,large,284,,"DeepSeek-V4 family, >=284B MoE"
+lmarena_text,Mistral Large 3,1428.6973379730562,2026-11-22,Apache 2.0,large,675,,675B MoE
+lmarena_text,MiMo-V2.5,1427.629335769046,2026-11-22,MIT,large,309,,"MiMo-V2-Flash family, 309B MoE or larger (Pro)"
+lmarena_text,MiniMax-M3,1426.2467490898684,2026-11-22,MiniMax Community License,large,230,,"MiniMax M-series, >=230B MoE"
+lmarena_text,DeepSeek-V4-Flash Preview (High),1424.8108090421551,2026-11-22,MIT,large,284,,"DeepSeek-V4 family, >=284B MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Beam 1.0 501B A23B,1423.6826965498403,2026-11-22,Apache 2.0,large,501,,501B (name)
+lmarena_text,LongCat-Flash-Chat,1422.502999409603,2026-11-22,MIT,large,560,,560B MoE
+lmarena_text,Mistral Medium 3.5,1420.729941316447,2026-11-22,Modified MIT,large,128,,"size not disclosed; treated as larger than 9.8B (Mistral Medium class, above Mistral Small 24B)"
+lmarena_text,Kimi K2.5 (Instant),1420.387388515172,2026-11-22,Modified MIT,large,1000,,"Kimi K2/K3 family, ~1T MoE"
+lmarena_text,Qwen3-VL-235B-A22B-Instruct,1420.0741326125526,2026-11-22,Apache 2.0,large,235,,235B (name)
+lmarena_text,DeepSeek-V3.1,1419.7936626428436,2026-11-22,MIT,large,236,,"DeepSeek-V2/V3 family, >=236B MoE"
+lmarena_text,DeepSeek-V3.1-Terminus (Thinking),1419.4968945936635,2026-11-22,MIT,large,236,,"DeepSeek-V2/V3 family, >=236B MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Qwen3-235B-A22B-Instruct (2507),1419.2060418628157,2026-11-22,Apache 2.0,large,235,,235B (name)
+lmarena_text,DeepSeek-V3.1-Terminus,1417.6620721228715,2026-11-22,MIT,large,236,,"DeepSeek-V2/V3 family, >=236B MoE"
+lmarena_text,DeepSeek-V3.1 (Thinking),1416.7938737828604,2026-11-22,MIT,large,236,,"DeepSeek-V2/V3 family, >=236B MoE; reasoning-effort or thinking setting of open weights"
+lmarena_text,Qwen3-235B-A22B-Thinking (2507),1415.3437417078599,2026-11-22,Apache 2.0,large,235,,235B (name)
+lmarena_text,Inkling-Small,1413.9550610439883,2026-11-22,Apache 2.0,large,276,,276B MoE (HF blog)
+lmarena_text,Mistral Large 4,1413.6650228865892,2026-11-22,Modified MIT,large,675,,"Mistral Large family, >=123B"
+lmarena_text,MiMo-V2-Flash (Non-Thinking),1411.1948723749183,2026-11-22,MIT,large,309,,"MiMo-V2-Flash family, 309B MoE or larger (Pro)"
+lmarena_text,Qwen3.5-27B,1408.8474600075965,2026-11-22,Apache 2.0,large,27,,27B (name)
+lmarena_text,NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4),1407.4620830030485,2026-11-22,OpenMDW-1.1,large,120,,120B (name); quantized checkpoint of the same weights
+lmarena_text,Inkling 2 Small,1402.8287841496954,2026-11-22,Apache 2.0,large,594,,594B MoE (HF blog)
+lmarena_text,Qwen3-VL-235B-A22B-Thinking,1400.5592883972308,2026-11-22,Apache 2.0,large,235,,235B (name)
+lmarena_text,MiMo-V2-Flash (Thinking),1394.8363670127437,2026-11-22,MIT,large,309,,"MiMo-V2-Flash family, 309B MoE or larger (Pro); reasoning-effort or thinking setting of open weights"
+lmarena_text,MiniMax-M2.1 Preview,1391.8521705779262,2026-11-22,MIT,large,230,,"MiniMax M-series, >=230B MoE"
+lmarena_text,Muse Glimmer,1389.0563016601045,2026-11-22,Apache-2.0,large,30,,30B (NVIDIA model card)
+lmarena_text,Kimi K2 Preview (0905),1380.0901926118904,2026-11-22,Modified MIT,large,1000,,"Kimi K2/K3 family, ~1T MoE"
+lmarena_text,NVIDIA-Nemotron-3-Super-120B-A12B,1377.2638040133634,2026-11-22,NVIDIA Open Model,large,120,,120B (name)
+lmarena_text,GLM-4.6V,1376.2980775754181,2026-11-22,MIT,large,106,,106B MoE
+lmarena_text,Kimi K2 Preview (0711),1371.0248804429066,2026-11-22,Modified MIT,large,1000,,"Kimi K2/K3 family, ~1T MoE"
+lmarena_text,gpt-oss-120b,1365.4182057796147,2026-11-22,Apache 2.0,large,117,,117B MoE
+lmarena_text,Ling-flash-2.0,1361.0294204269849,2026-11-22,MIT,large,100,,100B MoE
+lmarena_text,Granite 4.2 30B,1360.8933945536423,2026-11-22,Apache 2.0,large,30,,30B (name)
+lmarena_text,Gemma 3 27B IT,1357.7723606433321,2026-11-22,Gemma,large,27,,27B (name)
+lmarena_text,INTELLECT-3,1356.4640316145606,2026-11-22,MIT,large,106,,106B MoE (GLM-4.5-Air base)
+lmarena_text,Step-3,1350.205187382936,2026-11-22,Apache 2.0,large,321,,321B MoE
+lmarena_text,NVIDIA-Nemotron-3-Nano-30B-A3B (BF16),1348.0922507087166,2026-11-22,NVIDIA Open Model,large,30,,30B MoE (name)
+lmarena_text,Inkling 2 Mini,1343.6829566726776,2026-11-22,Apache 2.0,large,26.4,,26.4B looped MoE (model card)
+lmarena_text,MiniMax-M1,1342.668290477643,2026-11-22,Apache 2.0,large,230,,"MiniMax M-series, >=230B MoE"
+lmarena_text,Trinity Large Thinking,1340.1507404059694,2026-11-22,Apache 2.0,large,400,,"Trinity Large, ~400B MoE"
+lmarena_text,Mistral Small 3.2 (2506),1338.3255080902882,2026-11-22,Apache 2.0,large,24,,24B
+lmarena_text,Llama 3.3 Nemotron Super 49B v1.5,1338.232557943159,2026-11-22,Nvidia Open,large,49,,49B (name)
+lmarena_text,Gemma 3 12B IT,1334.172807526168,2026-11-22,Gemma,large,12,,12B (name)
+lmarena_text,Ring-flash-2.0,1333.8031017024782,2026-11-22,MIT,large,100,,100B MoE
+lmarena_text,Command A (03-2025),1330.854872056132,2026-11-22,CC-BY-NC-4.0,large,111,,111B
+lmarena_text,NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4),1329.6191676776025,2026-11-22,OpenMDW-1.1,large,30,,30B MoE (name); quantized checkpoint of the same weights
+lmarena_text,QwQ-32B,1329.0386276967456,2026-11-22,Apache 2.0,large,32,,32B (name)
+lmarena_text,Llama 3.1 Nemotron Ultra 253B v1,1319.4861726324978,2026-11-22,Nvidia Open Model,large,253,,253B (name)
+lmarena_text,Olmo 3.1 32B Instruct,1311.1827514035936,2026-11-22,Apache 2.0,large,32,,32B (name)
+lmarena_text,Llama 3.3 Nemotron Super 49B v1,1308.373071168028,2026-11-22,Nvidia,large,49,,49B (name)
+lmarena_text,Gemma 3n E4B IT,1305.6524205165379,2026-11-22,Gemma,edge,7.85,google/gemma-3n-E4B-it,"7.85B raw parameters (catalog record); catalog marks fit unknown (missing memory estimate), so fit set by the parameter rule"
+lmarena_text,Olmo 3 32B Think,1299.234806245647,2026-11-22,Apache 2.0,large,32,,32B (name)
+lmarena_text,DeepSeek-V2.5 (1210),1293.9189035159584,2026-11-22,DeepSeek,large,236,,"DeepSeek-V2/V3 family, >=236B MoE"
+lmarena_text,Athene V2 Chat,1291.454304781904,2026-11-22,NexusFlow,large,72,,72B (Qwen2.5-72B base)
+lmarena_text,Gemma 3 4B IT,1290.7564512453887,2026-11-22,Gemma,edge,4.3,google/gemma-3-4b-it,"4.3B (catalog record); catalog fit unknown (missing memory estimate), fit set by the parameter rule"
+lmarena_text,Llama 4 Maverick 17B 128E Instruct,1287.2489017527905,2026-11-22,Llama 4,large,400,,400B MoE
+lmarena_text,Molmo 2 8B,1286.785715116698,2026-11-22,Apache 2.0,edge,8.66,allenai/Molmo2-8B,"8.66B (catalog record, fits)"
+lmarena_text,Llama 3.1 405B Instruct (BF16),1283.67619264217,2026-11-22,Llama 3.1 Community,large,405,,405B (name)
+lmarena_text,Qwen-Max (0919),1281.8765065406087,2026-11-22,Qwen,excluded,,,API-only model; no weights released (leaderboard license field 'Qwen' is the API terms)
+lmarena_text,Llama 3.1 405B Instruct (FP8),1281.7960420077734,2026-11-22,Llama 3.1 Community,large,405,,405B (name); quantized checkpoint of the same weights
+lmarena_text,Llama 4 Scout 17B 16E Instruct,1279.0705539301835,2026-11-22,Llama,large,109,,109B MoE
+lmarena_text,Mistral Small 3.1 24B Instruct (2503),1277.1075258197936,2026-11-22,Apache 2.0,large,24,,24B
+lmarena_text,DeepSeek-V2.5,1271.2465960096974,2026-11-22,DeepSeek,large,236,,"DeepSeek-V2/V3 family, >=236B MoE"
+lmarena_text,Olmo 3.1 32B Think,1270.9157245485944,2026-11-22,Apache 2.0,large,32,,32B (name)
+lmarena_text,Mistral Large 2 (2407),1266.1399121784973,2026-11-22,Mistral Research,large,123,,123B
+lmarena_text,Mistral Large (2411),1265.301323750407,2026-11-22,MRL,large,123,,123B
+lmarena_text,Athene 70B (0725),1265.1341224945659,2026-11-22,CC-BY-NC-4.0,large,70,,70B (name)
+lmarena_text,Granite-4.0-H-Small,1241.3088018796077,2026-11-22,Apache 2.0,large,32,,32B MoE
+lmarena_text,Jamba 1.5 Large,1237.017753114124,2026-11-22,Jamba Open,large,398,,398B MoE
+lmarena_text,Mistral Small 24B Instruct (2501),1233.54463291216,2026-11-22,Apache 2.0,large,24,,24B
+lmarena_text,Command R+ (08-2024),1228.8922854374523,2026-11-22,CC-BY-NC-4.0,large,104,,104B
+lmarena_text,Llama 3.1 Nemotron 51B Instruct,1227.986697354484,2026-11-22,Llama 3.1,large,51,,51B (name)
+lmarena_text,Nemotron-4 340B Instruct,1224.8077357574493,2026-11-22,NVIDIA Open Model,large,340,,340B (name)
+lmarena_text,Aya Expanse 32B,1224.0021561639896,2026-11-22,CC-BY-NC-4.0,large,32,,32B (name)
+lmarena_text,OLMo 2 32B Instruct (0325),1217.9087931791778,2026-11-22,Apache-2.0,large,32,,32B (name)
+lmarena_text,Command R+,1203.8241309321465,2026-11-22,CC-BY-NC-4.0,large,104,,104B
+lmarena_text,DeepSeek-Coder-V2,1191.183893064142,2026-11-22,DeepSeek License,large,236,,236B MoE
+lmarena_text,Ministral 8B (2410),1190.9129774627802,2026-11-22,MRL,edge,8.02,mistralai/Ministral-8B-Instruct-2410,8.0B (model card); research license
+lmarena_text,Command R (08-2024),1187.3526952271964,2026-11-22,CC-BY-NC-4.0,large,35,,35B
+lmarena_text,Jamba 1.5 Mini,1186.669330452697,2026-11-22,Jamba Open,large,52,,52B MoE
+lmarena_text,Qwen1.5-110B-Chat,1174.5640184864446,2026-11-22,Qianwen LICENSE,large,110,,110B (name)
+lmarena_text,Yi 1.5 34B Chat,1172.9517117950866,2026-11-22,Apache-2.0,large,34,,34B (name)
+lmarena_text,Qwen1.5-72B-Chat,1166.145283155693,2026-11-22,Qianwen LICENSE,large,72,,72B (name)
+lmarena_text,Command R,1163.1272679833733,2026-11-22,CC-BY-NC-4.0,large,35,,35B
+lmarena_text,Mixtral 8x22B Instruct v0.1,1161.9795458411108,2026-11-22,Apache 2.0,large,141,,141B MoE
+lmarena_text,QwQ-32B-Preview,1161.7883910352625,2026-11-22,Apache 2.0,large,32,,32B (name)
+lmarena_text,Zephyr ORPO 141B A35B v0.1,1143.6852517039151,2026-11-22,Apache 2.0,large,141,,141B MoE
+lmarena_text,Qwen1.5-32B-Chat,1137.1952674438985,2026-11-22,Qianwen LICENSE,large,32,,32B (name)
+lmarena_text,Starling LM 7B Beta,1132.0357689141215,2026-11-22,Apache-2.0,edge,7.24,Nexusflow/Starling-LM-7B-beta,"Mistral-7B fine-tune, 7.2B"
+lmarena_text,Mixtral 8x7B Instruct v0.1,1131.5508166674222,2026-11-22,Apache 2.0,large,47,,46.7B MoE
+lmarena_text,Yi 34B Chat,1128.462750118648,2026-11-22,Yi License,large,34,,34B (name)
+lmarena_text,Qwen1.5-14B-Chat,1127.6861504849985,2026-11-22,Qianwen LICENSE,large,14,,14B (name)
+lmarena_text,Tulu 2 DPO 70B,1121.0272458344834,2026-11-22,AI2 ImpACT Low-risk,large,70,,70B (name)
+lmarena_text,WizardLM 70B,1119.5128729846524,2026-11-22,Llama 2 Community,large,70,,70B (name)
+lmarena_text,DBRX Instruct Preview,1118.8610692929537,2026-11-22,DBRX LICENSE,large,132,,132B MoE
+lmarena_text,Llama 2 70B Chat,1115.2200291809809,2026-11-22,Llama 2 Community,large,70,,70B (name)
+lmarena_text,Nous Hermes 2 Mixtral 8x7B DPO,1112.0310234992596,2026-11-22,Apache-2.0,large,47,,46.7B MoE
+lmarena_text,Vicuna 33B,1105.2519637241912,2026-11-22,Non-commercial,large,33,,33B (name)
+lmarena_text,Snowflake Arctic Instruct,1100.967350296306,2026-11-22,Apache 2.0,large,480,,480B MoE
+lmarena_text,Llama 2 70B SteerLM Chat,1098.082351677047,2026-11-22,Llama 2 Community,large,70,,70B (name)
+lmarena_text,OpenChat 3.5,1097.0239915930833,2026-11-22,Apache-2.0,edge,7.24,openchat/openchat_3.5,"Mistral-7B fine-tune, 7.2B"
+lmarena_text,SOLAR 10.7B Instruct v1.0,1083.0788190562685,2026-11-22,CC-BY-NC-4.0,large,10.7,,10.7B (name)
+lmarena_text,Dolphin 2.2.1 Mistral 7B,1080.9644039586349,2026-11-22,Apache-2.0,edge,7.24,cognitivecomputations/dolphin-2.2.1-mistral-7b,"Mistral-7B fine-tune, 7.2B"
+lmarena_text,WizardLM 13B,1076.5290248805177,2026-11-22,Llama 2 Community,large,13,,13B (name)
+lmarena_text,MPT 30B Chat,1068.5999704299966,2026-11-22,CC-BY-NC-SA-4.0,large,30,,30B (name)
+lmarena_text,Code Llama 34B Instruct,1065.4747916604242,2026-11-22,Llama 2 Community,large,34,,34B (name)
+lmarena_text,Vicuna 13B,1057.6487320274891,2026-11-22,Llama 2 Community,large,13,,13B (name)
+lmarena_text,Code Llama 70B Instruct,1057.2329318947482,2026-11-22,Llama 2 Community,large,70,,70B (name)
+lmarena_text,Falcon 180B Chat,1054.3441519104686,2026-11-22,Falcon-180B TII License,large,180,,180B (name)
+lmarena_text,Guanaco 33B,1053.3691813148384,2026-11-22,Non-commercial,large,33,,33B (name)
+lmarena_text,Qwen-14B-Chat,1051.0179920384103,2026-11-22,Qianwen LICENSE,large,14,,14B (name)
+lmarena_text,StripedHyena Nous 7B,1038.430301827702,2026-11-22,Apache 2.0,edge,7.6,togethercomputer/StripedHyena-Nous-7B,7.6B
+lmarena_text,Vicuna 7B,1030.9369326892156,2026-11-22,Llama 2 Community,edge,6.74,lmsys/vicuna-7b-v1.5,"6.7B (catalog record, fits)"
+lmarena_text,Mistral 7B Instruct,1023.4979647279332,2026-11-22,Apache 2.0,edge,7.24,mistralai/Mistral-7B-Instruct-v0.1,"7.2B (catalog record, fits); arena entry is the v0.1 release"
+lmarena_text,Koala 13B,989.5983487755401,2026-11-22,Non-commercial,large,13,,13B (name)
+lmarena_text,ChatGLM3 6B,972.0278350702275,2026-11-22,Apache-2.0,edge,6.24,THUDM/chatglm3-6b,6.2B
+lmarena_text,GPT4All 13B Snoozy,956.1705065430376,2026-11-22,Non-commercial,large,13,,13B (name)
+lmarena_text,MPT 7B Chat,955.2081513905508,2026-11-22,CC-BY-NC-SA-4.0,edge,6.65,mosaicml/mpt-7b-chat,6.7B
+lmarena_text,RWKV-4 Raven 14B,948.3750266881517,2026-11-22,Apache 2.0,large,14,,14B (name)
+lmarena_text,ChatGLM2 6B,938.6166598331407,2026-11-22,Apache-2.0,edge,6.24,THUDM/chatglm2-6b,6.2B
+lmarena_text,Alpaca 13B,932.7996201161023,2026-11-22,Non-commercial,large,13,,13B (name)
+lmarena_text,ChatGLM 6B,918.4534545280378,2026-11-22,Non-commercial,edge,6.17,THUDM/chatglm-6b,6.2B
+lmarena_text,OpenAssistant Pythia 12B,916.0553777447382,2026-11-22,Apache 2.0,large,12,,12B (name)
+lmarena_text,FastChat-T5 3B,894.3879495466114,2026-11-22,Apache 2.0,edge,2.85,lmsys/fastchat-t5-3b-v1.0,"Flan-T5-XL, 2.9B"
+lmarena_text,StableLM Tuned Alpha 7B,866.5621373116112,2026-11-22,CC-BY-NC-SA-4.0,edge,7.87,stabilityai/stablelm-tuned-alpha-7b,7.9B
+lmarena_text,Dolly 2.0 12B,851.1163886994732,2026-11-22,MIT,large,12,,12B (name)
+lmarena_text,LLaMA 13B,833.4990875986367,2026-11-22,Non-commercial,large,13,,13B (name)
+gpqa_diamond,Flint,0.73989898989899,2026-12-03,Open weights (unrestricted),large,39.8,,"39.8B MoE, 2.5B active (Unsloth docs)"
+gpqa_diamond,Flint (Q4_1 GGUF),0.7089646464646465,2026-12-03,Open weights (unrestricted),large,39.8,,"39.8B MoE, 2.5B active (Unsloth docs); quantized checkpoint of the same weights"
+gpqa_diamond,Amazon Ergo,0.9154040404040404,2026-12-02,Open weights (restricted use),large,1100,,1.1T MoE (vendor page)
+gpqa_diamond,Qwen 3.8 27B,0.8920454545454546,2026-12-01,Open weights (unrestricted),large,27,,27B (name)
+gpqa_diamond,Inkling 2 Mini,0.8693181818181818,2026-11-25,Open weights (unrestricted),large,26.4,,26.4B looped MoE (model card)
+gpqa_diamond,Kimi K3.1 Pro,0.9419191919191919,2026-11-06,Open weights (restricted use),large,1000,,"Kimi K2/K3 family, ~1T MoE"
+gpqa_diamond,Mistral Large 4,0.9015151515151515,2026-11-02,Open weights (restricted use),large,675,,"Mistral Large family, >=123B"
+gpqa_diamond,Muse Spark Open,0.8857323232323232,2026-10-15,Open weights (restricted use),large,816,,816B (Meta blog)
+gpqa_diamond,Mistral Large 4 Preview,0.8806818181818182,2026-10-12,Open weights (restricted use),large,675,,"Mistral Large family, >=123B"
+gpqa_diamond,DeepSeek V4.1 Flash,0.8983585858585859,2026-10-09,Open weights (unrestricted),large,284,,"DeepSeek-V4 family, >=284B MoE"
+gpqa_diamond,Qwen3-30B-A3B-Thinking (Jul 2025),0.7007575757575758,2026-08-30,Open weights (unrestricted),large,30,,30B MoE (name)
+gpqa_diamond,Mistral Small 3.1,0.47474747474747475,2025-03-18,Open weights (unrestricted),large,24,,24B
+gpqa_diamond,Mistral Small 3,0.47285353535353536,2026-08-30,Open weights (unrestricted),large,24,,24B
+gpqa_diamond,Magistral Small 1.2,0.476010101010101,2026-08-30,Open weights (unrestricted),large,24,,24B
+gpqa_diamond,Mistral Small 3.2,0.49053030303030304,2026-08-28,Open weights (unrestricted),large,24,,24B
+gpqa_diamond,Gemma 3 4B,0.23232323232323232,2026-08-28,Open weights (restricted use),edge,4.3,google/gemma-3-4b-it,Epoch row for the instruction-tuned 4B; 4.3B
+gpqa_diamond,Gemma 3 12B,0.39457070707070707,2026-08-28,Open weights (restricted use),large,12,,12B (name)
+gpqa_diamond,QwQ-32B,0.6534090909090909,2026-08-28,Open weights (unrestricted),large,32,,32B (name)
+gpqa_diamond,Qwen3.5-9B,0.7897727272727273,2026-08-27,Open weights (restricted use),edge,9.65,Qwen/Qwen3.5-9B,"9.65B (catalog record, edge, a 4-bit file fits 16 GB); name differs only in punctuation"
+gpqa_diamond,Gemma 3 27B,0.4772727272727273,2026-08-27,Open weights (restricted use),large,27,,27B (name)
+gpqa_diamond,GLM-5.3-Flash,0.9015151515151515,2026-08-26,Open weights (unrestricted),large,320,,320B MoE (model card)
+gpqa_diamond,DeepSeek V4 Pro 0813,0.9166666666666666,2026-08-18,Open weights (unrestricted),large,284,,"DeepSeek-V4 family, >=284B MoE"
+gpqa_diamond,Inkling-Small,0.88510101010101,2026-08-14,Open weights (unrestricted),large,276,,276B MoE (HF blog)
+gpqa_diamond,Nemotron 3 Ultra,0.8535353535353535,2026-08-10,Open weights (unrestricted),large,550,,550B (name)
+gpqa_diamond,MiniMax-M3,0.9090909090909091,2026-08-10,Open weights (restricted use),large,230,,"MiniMax M-series, >=230B MoE"
+gpqa_diamond,Kimi K3,0.9311868686868687,2026-07-16,Open weights (non-commercial),large,1000,,"Kimi K2/K3 family, ~1T MoE"
+gpqa_diamond,Kimi K2.7 Code,0.8787878787878788,2026-08-07,Open weights (unrestricted),large,1000,,"Kimi K2/K3 family, ~1T MoE"
+gpqa_diamond,Qwen3.6 27B,0.8585858585858586,2026-08-07,Open weights (unrestricted),large,27,,27B (name)
+gpqa_diamond,Qwen3.5 397B-A17B,0.8636363636363636,2026-08-07,Open weights (unrestricted),large,397,,397B (name)
+gpqa_diamond,Gemma 4 31B IT,0.7575757575757576,2026-08-06,Open weights (restricted use),large,31,,31B (name)
+gpqa_diamond,Gemma 4 26B A4B,0.7323232323232324,2026-08-06,Open weights (unrestricted),large,26,,"26B MoE (name); a 4-bit file needs ~15 GB, over 12 GB usable"
+gpqa_diamond,DeepSeek-V4-Pro,0.9090909090909091,2026-08-06,Open weights (unrestricted),large,284,,"DeepSeek-V4 family, >=284B MoE"
+gpqa_diamond,Magistral Small 1.0,0.5606060606060606,2026-08-06,Open weights (unrestricted),large,24,,24B
+gpqa_diamond,Inkling,0.8825757575757576,2026-08-05,Open weights (unrestricted),large,975,,975B MoE (HF blog)
+gpqa_diamond,DeepSeek V4 Flash 0731,0.9103535353535354,2026-08-02,Open weights (unrestricted),large,284,,"DeepSeek-V4 family, >=284B MoE"
+gpqa_diamond,Kimi K2.6,0.9078282828282829,2026-05-01,Open weights (unrestricted),large,1000,,"Kimi K2/K3 family, ~1T MoE"
+gpqa_diamond,Kimi K2.5,0.876,2026-02-02,Open weights (unrestricted),large,1000,,"Kimi K2/K3 family, ~1T MoE"
+gpqa_diamond,Qwen3-235B-A22B-Thinking (Jul 2025),0.8005050505050505,2025-12-11,Open weights (unrestricted),large,235,,235B (name)
+gpqa_diamond,gpt-oss-120b,0.7575757575757576,2025-12-11,Open weights (unrestricted),large,117,,117B MoE
+gpqa_diamond,Llama 4 Scout,0.5183080808080808,2025-04-08,Open weights (restricted use),large,109,,109B MoE
+gpqa_diamond,Llama 4 Maverick,0.6698232323232324,2025-04-08,Open weights (restricted use),large,400,,400B MoE
+gpqa_diamond,Mistral Large 2 (Nov 2024),0.5132575757575758,2025-02-25,Open weights (non-commercial),large,123,,123B
+gpqa_diamond,phi-3-medium 14B,0.2758838383838384,2025-01-31,Open weights (unrestricted),large,14,,14B (name)
+gpqa_diamond,Llama 3.1-405B,0.5091540404040404,2025-01-27,Open weights (restricted use),large,405,,405B (name)
+gpqa_diamond,Yi-1.5-34B,0.319760101010101,2025-01-27,Open weights (restricted use),large,34,,34B (name)
+gpqa_diamond,Yi-34B,0.14741161616161616,2025-01-27,Open weights (restricted use),large,34,,34B (name)
+gpqa_diamond,Qwen2-72B,0.4078282828282828,2025-01-27,Open weights (unrestricted),large,72,,72B (name)
+gpqa_diamond,Qwen1.5-72B,0.2881944444444444,2025-01-27,Open weights (restricted use),large,72,,72B (name)
+gpqa_diamond,Qwen1.5-32B,0.307449494949495,2025-01-27,Open weights (restricted use),large,32,,32B (name)
+gpqa_diamond,Hermes 2 Theta Llama-3 70B,0.3746843434343434,2025-01-27,Open weights (restricted use),large,70,,70B (name)
+gpqa_diamond,Llama 2-70B,0.26325757575757575,2025-01-27,Open weights (restricted use),large,70,,70B (name)
+gpqa_diamond,Mistral 7B v0.3,0.1518308080808081,2025-01-27,Open weights (unrestricted),edge,7.25,mistralai/Mistral-7B-v0.3,7.25B
+gpqa_diamond,Mixtral 8x7B,0.3058712121212121,2025-01-27,Open weights (unrestricted),large,47,,46.7B MoE
+gpqa_diamond,WizardLM-2 8x22B,0.43434343434343436,2025-01-27,Open weights (unrestricted),large,141,,141B MoE
+gpqa_diamond,DBRX,0.32891414141414144,2025-01-27,Open weights (restricted use),large,132,,132B MoE
+gpqa_diamond,Mixtral 8x22B,0.34059343434343436,2025-01-27,Open weights (unrestricted),large,141,,141B MoE
+gpqa_diamond,Ministral 8B,0.27146464646464646,2025-01-27,Open weights (non-commercial),edge,8.02,mistralai/Ministral-8B-Instruct-2410,8.0B (model card)
+gpqa_diamond,Mistral Large 2 (Jul 2024),0.49021464646464646,2025-01-27,Open weights (non-commercial),large,123,,123B
+gpqa_diamond,Mistral NeMo,0.2989267676767677,2025-01-27,Open weights (unrestricted),large,12.2,,12.2B
+gpqa_diamond,Llama 3.2 90B,0.41035353535353536,2025-01-27,Open weights (restricted use),large,90,,90B (name)
+gpqa_diamond,Tulu 3 (Tülu 3) 70B,0.46275252525252525,2025-01-27,Open weights (restricted use),large,70,,70B (name)
+gpqa_diamond,Eurus-2-7B-PRIME,0.3390151515151515,2025-01-27,Open weights (unrestricted),edge,7.62,PRIME-RL/Eurus-2-7B-PRIME,"Qwen2.5-Math-7B fine-tune, 7.6B"

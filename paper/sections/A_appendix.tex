@@ -1,3 +1,4 @@
+\ifdefined\ATLASSUBMISSION\else
 \section{Draft status}
 \label{app:status}
 % Remove this section before submission (it is a working checklist, not part of the paper).
@@ -11,23 +12,69 @@ Item & Status \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{Complete}} \\
 Taxonomy, schema, compute tiers & \AV{subareas.v1} v1 sub-areas, \AV{tiers.count} compute tiers, schema 0.4.0 \\
-Edge catalog & \AV{edge.models} models, \AV{edge.variants} variants, snapshot \AV{atlas.version} \\
+Edge catalog & \AV{edge.models} models, \AV{edge.variants} edge variants (\AV{catalog.variants} including reference models), snapshot \AV{atlas.version} \\
 Frontier-relative scores & \AV{edge.models.scored} edge models scored (\lev{measured}/\lev{published}); per-metric frontier analysis with range-normalized companion (Table~\ref{tab:frontier}) \\
-License tiers & \AV{license.all.n} checkpoints tiered; \AV{license.curated.n} families audited by hand \\
+License tiers & \AV{license.all.n} checkpoints tiered; \AV{license.audit.entries} entries audited by hand, covering \AV{license.curated.n} models \\
 Measured speed & \AV{edge.models.measured} models; Eq.~\ref{eq:speed} calibrated, MAPE \AV{speed.mape.all}\% per machine; leave-one-hardware-out check \\
 Measured quality & \AV{measured.quality.nmodels} models (ASR, TTS under the sentence-case protocol, reranking, segmentation, text-to-image) \\
 Measured retention & text ladders for \AV{retention.text.nmodels} models, 0.6--8B (BF16 reference up to 4B, Q8\_0 reference at 7--8B); int8 for \AV{retention.xmodal.nmodels} speech, retrieval and vision models; simulated 4-bit for \AV{w4.embed.n} embedding and \AV{w4.asr.n} ASR models \\
 Router case study & text arm and two cross-modal pairs \\
+Extended analyses & size vs.\ release date, edge lag, fixed-memory choice, retention predictors, license effect, speed-constrained choice, catalog, robustness, real vs.\ simulated 4-bit, quantization failures, family effects, quality--speed--memory frontiers, sub-1B models, fine-tunes vs.\ parents, month-by-month retrospective, popularity vs.\ quality, worked queries and toolkit (Appendices \ref{app:x-robust}--\ref{app:x-user}; \texttt{paper/analyses.py}) \\
 Validity & sensitivity S1, S3, S4, S5; agreement between independent signals (\AV{agree.npairs} pairs); IFEval re-run of \AV{ifeval.lb.n} published scores; between-host speed noise \\
 Formatting & official ICML 2027 style, vendored unmodified; all fonts Type 1 and embedded \\
 \midrule
 \multicolumn{2}{@{}l}{\textbf{\REMAIN{Remaining}}} \\
 \REMAIN{Text retention merge} & \REMAIN{gemma-3-4b-it ladder is in the retention CSV but not in the built atlas} \\
-\REMAIN{Reference machine} & \REMAIN{Apple M2 16\,GB speed runs by hand; speed estimates for unmeasured tiers need per-tier measurement} \\
-\REMAIN{Validity} & \REMAIN{license condition flags; recall of large-model scores (top 10 per large-class metric); chance floors for S2 on all bounded metrics; S7; second monthly snapshot; retention on the sub-area's own metric for the fitting file} \\
-\REMAIN{Release} & \REMAIN{anonymous code mirror and dataset; Croissant validation with \texttt{mlcroissant}; pre-registration commit link} \\
+\REMAIN{Devices} & \REMAIN{no device timing (runners only, by decision); speed estimates for other tiers stay \lev{predicted}} \\
+\REMAIN{Validity} & \REMAIN{license condition flags; chance floors for S2 on all bounded metrics; S6; second monthly snapshot; retention on the sub-area's own metric for the fitting file} \\
+\REMAIN{Release} & \REMAIN{swap the real anonymous mirror and site URLs into \texttt{main.tex} (the text treats both as live); pre-registration commit link} \\
 \REMAIN{References} & \REMAIN{full author lists in refs.bib; confirm every abstract-depth citation} \\
 \REMAIN{Author pass} & \REMAIN{all AUTHOR-REWRITE / STORY / DECIDE / VERIFY markers (see AUTHOR\_REVIEW.md)} \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\FloatBarrier
+\fi
+\section{Guide to the appendix}
+\label{app:guide}
+Each appendix answers one question a reviewer or a reader of the atlas may ask. Sections \ref{app:taxonomy}--\ref{app:prereg} document how the atlas is built; \ref{app:frontier-design}--\ref{app:prior} give main-text results in full; the rest are further analyses of the same snapshot that need no new runs. \textbf{Shortest path to check the main text:} Appendices~\ref{app:taxonomy} (what is scored), \ref{app:license} (license tiers), \ref{app:retention} (retention), \ref{app:sensitivity} (normalization), \ref{app:x-robust} (the headline under other choices) and \ref{app:x-decision} (the pick); everything else is supplementary.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}lX@{}}
+\toprule
+Section & Question it answers \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{How the atlas is built}} \\
+\ref{app:taxonomy} Taxonomy & What belongs in each sub-area, and which benchmarks score it? \\
+\ref{app:schema} Record schema & What does one record store, and how is each \lev{predicted} value computed? \\
+\ref{app:tiers} Compute tiers & Which devices are modelled, with what memory and bandwidth? \\
+\ref{app:license} License procedure & How is a license tier assigned, and how are hard cases decided? \\
+\ref{app:speed} Speed protocol & How is speed measured on the runners? \\
+\ref{app:retention} Retention protocol & How is quality kept after quantization measured? \\
+\ref{app:router} Router study & Do routed small specialists beat one generalist? \\
+\ref{app:prereg} Planned analyses & Which analyses were written down before the snapshot? \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Main-text results in full}} \\
+\ref{app:frontier-design} Harness-only metrics & How do edge models compare where only our harness scores them? \\
+\ref{app:reach} Compute-tier matrix & What is the best score reachable on every device, per sub-area? \\
+\ref{app:sensitivity} Sensitivity & Do rankings change under other normalizations? \\
+\ref{app:prior} Prior work & How does the atlas differ from the closest research studies? \\
+\midrule
+\multicolumn{2}{@{}l}{\textit{Further analyses of the same snapshot}} \\
+\ref{app:x-robust} Robustness of the headline & Do the frontier ratios depend on thresholds, the reference model, the edge definition, evidence, date or leaderboard rows the catalog misses? \\
+\ref{app:x-time} Edge frontier over time & Does a newer small model score like an older, larger one, and how long until a model that fits catches up? \\
+\ref{app:x-retro} Two years, month by month & How close was the best model that fits to the open frontier at every month end since December 2024, and what improved? \\
+\ref{app:x-ranks} Robustness of rankings & Do model rankings survive item resampling, runner hardware, the reference model and the choice of metric? \\
+\ref{app:x-decision} Does the atlas change the pick? & How much quality does a user gain by picking with the atlas instead of the most downloaded, newest or biggest model that fits? \\
+\ref{app:x-quant} Quantization choices & With fixed memory, more parameters or more bits? Does simulated 4-bit match a real file? Which models fail? Does the family matter? Can retention be predicted without a benchmark? \\
+\ref{app:x-license} Licenses & Do commercially usable models score lower? Do repackages change the license? \\
+\ref{app:x-speed} Speed-constrained choice & What quality is left once the model must also be fast on a 4-core CPU? \\
+\ref{app:x-choice} Choosing among models that fit & Which models are never the best pick on quality, speed and memory? How far do sub-1B models go? Do fine-tunes beat their parents? \\
+\ref{app:x-catalog} The catalog & What is released, repackaged and scored, and which benchmarks are saturated? \\
+\ref{app:x-user} Using the atlas & What does a reader get for a concrete request, do downloads point to the best model, and what does a full local toolkit cost? \\
+\ref{app:datasheet} Datasheet and maintenance & Datasheet, Croissant record, and how monthly snapshots and daily updates are produced. \\
 \bottomrule
 \end{tabularx}
 \end{center}
@@ -40,12 +87,28 @@ Table~\ref{tab:taxonomy} lists the \AV{subareas.v1} sub-areas of this release. T
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{Taxonomy (generated from \texttt{config/taxonomy.yaml}). $\uparrow$ higher is better; $\downarrow$ lower is better.}
+\caption{Taxonomy. $\uparrow$ higher is better; $\downarrow$ lower is better. Object detection is cataloged but unscored in this snapshot: COCO mAP values are self-reported and kept raw, so classification and detection scores come from ImageNet top-1 only.}
 \label{tab:taxonomy}
 \gentab{tab_taxonomy}
 \end{table}
 
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_catalog}
+\caption{\textbf{Most cataloged models are small, and most carry a permissive license, except in image generation.} \textbf{A}~Distinct models per area by total parameters; dotted: 4B (full quantization ladder below); dashed: 10B (16\,GB fit bound at 4 bits); shaded: reference set, used only through published scores. \textbf{B}~License tier per area: A permissive, B commercial with conditions, C copyleft, D non-commercial, E unclear (\S\ref{sec:license}). Snapshot \AV{atlas.version}.}
+\label{fig:x-catalog}
+\end{figure*}
+
 \FloatBarrier
+\begin{table*}[!htb]
+\centering
+\caption{Coverage of snapshot \AV{atlas.version} (\AV{atlas.date}). \emph{Models}: cataloged models in the sub-area, edge and reference together (\AV{models.total} distinct in all); \emph{Variants}: all variants, full-precision and quantized; Scored counts and references are the snapshot's automatic match; Table~\ref{tab:frontier} adds the hand-resolved headline rows and leaderboard-only references (on GPQA Diamond \AV{x.res.gpqadiamond.n} scored models against \AV{x.res.gpqadiamond.ref}, where this table's reasoning row has the cataloged reference). \emph{Scored}: models, edge or reference, with a \lev{measured} or \lev{published} normalized score covering at least half the metric weight. M/P/Pr: variant scores by evidence level (\lev{measured}/\lev{published}/\lev{predicted}); \lev{predicted} scores are quantized variants scored through the curated retention prior and never enter the analysis. A model can also belong to secondary sub-areas (most vision-language models count under both visual question answering (VQA) and visual reasoning), so rows overlap; totals count distinct models. $^\ddag$ reference limited by source coverage (\AV{refs.limited.n} sub-areas): every metric's overall reference is itself of at most 10B parameters, or its score is more than 12 months older than the snapshot, so the source scores no larger or newer model and a high ratio there is not closeness to a current frontier. $^\dag$ benchmark gap: the sub-area is unscored or scored through a proxy (summarization borrows the chat scores of its models, which is why it has scored models but no reference of its own). Overall reference: the frontier model of the first metric, ``+$k$'' when other metrics have other reference models. Primary metrics per sub-area: Appendix Table~\ref{tab:taxonomy}.}
+\label{tab:coverage}
+\scriptsize
+\gentab{tab_coverage}
+\end{table*}
+\FloatBarrier
+
 \section{Record schema}
 \label{app:schema}
 \begin{center}
@@ -76,13 +139,34 @@ Matrix cells (one per sub-area, model and tier) hold the chosen variant, its sco
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{Compute tiers (generated from \texttt{config/compute\_tiers.yaml}). Peak bandwidth is the vendor figure; \REMAIN{values marked (unverified) are still to be re-read against the cited specification page}; derived values are arithmetic from stated inputs; to-measure values come from the STREAM-style triad in the benchmark job. Reference machine: hardware on which \lev{measured} rows can be produced; ``--'': none.}
+\caption{Compute tiers (generated from \texttt{config/compute\_tiers.yaml}). Peak bandwidth is the published figure, re-read against the cited page on 2026-12-11 (verified); (unverified): not re-read, only on the four reference tiers above 16\,GB, which no edge result uses; derived values are arithmetic from stated inputs (memory speed from the product brief; the bus width of the single-board computer and phone rows is not stated by the vendor); to-measure values come from the STREAM-style triad in the benchmark job. Speed measured on: the GitHub-hosted runner whose \lev{measured} rows stand in for the tier; ``--'': none. No device in this table was timed itself; fit on every tier is computed.}
 \label{tab:tiers}
 \gentab{tab_tiers}
 \end{table}
-Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable memory, \emph{tight} if at most 1.0$\times$, and \emph{no} otherwise. Usable memory subtracts an OS and runtime reserve (CPU, discrete GPU) or applies the default GPU working-set share for unified memory. Both are assumptions, listed per tier in \texttt{config/compute\_tiers.yaml}. \REMAIN{Calibrate them against measured peak memory on the runners and the reference machine.}
+Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable memory, \emph{tight} if at most 1.0$\times$, and \emph{no} otherwise; every count and figure in the paper treats \emph{tight} as fitting. Usable memory subtracts an OS and runtime reserve (CPU, discrete GPU) or applies the default GPU working-set share for unified memory. Both are assumptions, listed per tier in \texttt{config/compute\_tiers.yaml}. The reserves and shares are configured assumptions, not measured on the devices, which is why we call those tiers estimated: a headless single-board computer keeps 1\,GB for its operating system (an 8\,GB Raspberry Pi~5 has 7\,GB usable), a CPU laptop 4\,GB for a desktop system and other applications (8\,GB gives 4\,GB), a Jetson board 1.5\,GB, a discrete GPU 0.75\,GB, a phone half its memory for one foreground app, and Apple unified memory a 67\% GPU share. What is checked against measurement is the computed need of each file, on the host tier (\S\ref{sec:validity}; Appendix Figure~\ref{fig:x-memcheck}), not these reserves. Cross-tier orderings, such as an 8\,GB board fitting more than an 8\,GB laptop, follow from them.
 
 \FloatBarrier
+\paragraph{What the fit rule does not check.} (i) \emph{Context.} Fit uses a 4,096-token cache. The long-context rows are scored at up to 128k tokens, where the 16-bit cache of the best fitting model (Qwen2.5-7B-Instruct-1M; 28 layers, 4 key-value heads of 128 dimensions) alone needs about 7\,GiB, so with a 4-bit file it is near the host's 12\,GB usable memory; those rows are an upper bound for 128k-token inputs. (ii) \emph{Quantization at load.} A variant quantized at load time (PyTorch dynamic int8) needs the original file in memory first, so it counts as fitting only where the original fits; this removes, for example, Kimi-Audio-7B (22.6\,GB at 16 bits), the only scored audio-understanding model that would otherwise count as fitting. (iii) \emph{Pipeline components.} Memory for image and video pipelines counts the components each record lists, which can omit a text encoder: Wan2.1-T2V-1.3B's card asks about 8\,GB of GPU memory, while our estimate places it on the 4\,GB tier. (iv) \emph{Metric scale.} A ratio of word error rates is unstable near zero, and speech-to-speech (VoiceBench) rates the content of replies, not the speech. (v) \emph{The 10B bound.} Edge models are those of at most 10B parameters (a fixed catalog rule; the largest has \AV{edge.models.maxparams}B), in the catalog and in every analysis, chosen so a 4-bit file, cache and reserve fit the 16\,GB host with margin. Some 12--14B models also have 4-bit files that fit that host; they are counted as references, which makes the edge results conservative for the host and right for the 8\,GB tiers, where they do not fit.
+
+\paragraph{Sensitivity to the memory assumptions.} Table~\ref{tab:fit-sens} recomputes host-tier memory from each file's size under other assumptions: an operating-system reserve of 3--6\,GB instead of 4, an 8k or 32k-token cache instead of 4k (for text and vision-language records the 4k cache is recovered as memory minus file size minus overhead and scaled), and twice the runtime overhead. The 0.9 ``fits'' fraction does not enter, because files that fit only tightly count as fitting. For \AV{fitsens.kept.records} files the released memory is not file size plus overhead (for example, pipelines loaded in stages); they keep their released fit in every row, so the default row equals the released count. The number of edge models that fit moves between \AV{fitsens.n.min} and \AV{fitsens.n.max}. The upper-bound robust-set median does not move, because a 4-bit file of the best models fits under every assumption; the lower-bound median falls by \AV{fitsens.lo.drop} points at a 32k-token cache, where 16-bit 7--8B files no longer fit. No memory was measured: these are the same computed quantities under other parameters.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{Host-tier fit (16\,GB, 4 cores) under other memory assumptions. Edge models that fit: of the \AV{edge.models} edge models (cataloged by parameter count), those with a published file of $\geq$3.5 bits that fits the host; the rest have no such file (only files too large for the host, below 3.5 bits, or quantized at load). Robust set: median (range) over the \AV{frontier.large.robust.n} robust-set metrics of the best fitting model as \% of the best open model; Orig.: only unquantized files count; Ratio: any fitting file counts, scored as its original.}
+\label{tab:fit-sens}
+\gentab{tab_fit_sens}
+\end{table}
+
+\paragraph{Measured peak memory.} To check the computed need against a measurement, we drew \AV{mem.nall} text GGUF files from the snapshot (one per model, spread evenly over log file size from 0.1 to 11\,GB, fixed seed; \texttt{bench/memcheck/}) and ran each with \texttt{llama-bench} on the 16\,GB GitHub-hosted runners at a 4,096-token context (\texttt{-d 4096}), with weights read into memory rather than memory-mapped, recording the peak resident set size with \texttt{/usr/bin/time -v} (run \AV{mem.run}). \AV{mem.n} files ran; \AV{mem.nfail} could not be loaded by llama.cpp (vision-tower, draft-model and legacy GPT-2 files). The measured peak is a median \AV{mem.ratio.median}\% of the computed need (\AV{mem.ratio.min}--\AV{mem.ratio.max}\%; Figure~\ref{fig:x-memcheck}). The fixed 0.5\,GB overhead overstates small files; for the \AV{mem.big.n} files of at least 2\,GB, which decide fit on most tiers, the measurement is a median \AV{mem.big.ratio.median}\% of the computed need and above it for \AV{mem.big.under}, by up to \AV{mem.diff.max}\,GB, mostly from llama.cpp's compute buffers at a 2,048-token batch. The largest measured peak is \AV{mem.maxgb}\,GB, and no file crosses the 12\,GB usable bound of the host tier in either direction. Tight fits (above $0.9\times$ usable memory) on smaller tiers may therefore not load; the tight flag marks them.
+
+\begin{figure}[!htb]
+\centering
+\genfig[0.48\textwidth]{fig_x_memcheck}
+\caption{\textbf{Computed memory need tracks measured peak memory, and runs above it by up to \AV{mem.diff.max}\,GB for files of several GB.} One point per GGUF file ($n=\AV{mem.n}$), \texttt{llama-bench} at a 4,096-token context, weights read into memory, GitHub-hosted 16\,GB runners; dashed: $y=x$; dotted: the host tier's 12\,GB usable memory. \lev{measured}.}
+\label{fig:x-memcheck}
+\end{figure}
+
 \section{License decision procedure and edge cases}
 \label{app:license}
 Apply in order. The first rule that fires sets the tier. (1) \emph{Identifiable?} Exactly one governing text, with the license file, card metadata and card prose in agreement; otherwise E. (2) \emph{Non-commercial?} Any clause prohibiting commercial use or limiting use to research gives D. D outranks C. (3) \emph{Copyleft?} Derivatives of the weights must be released under the same terms, or source must be offered to network users: C, with the scope quoted. (4) \emph{Extra conditions?} Any of: user or revenue cap; naming requirement beyond notice retention; acceptable-use restrictions; hosting or model-as-a-service restriction; territorial exclusion; restriction on using outputs: B. (5) Otherwise A. If any step cannot be answered with confidence from the text, the tier is E and the open question is recorded. A quantized repackage or fine-tune inherits the most restrictive license in its lineage unless its own text validly says otherwise.
@@ -103,14 +187,19 @@ Gated download (accept terms or share contact details) & no tier change; flagged
 \bottomrule
 \end{tabular}
 \end{table}
-\REMAIN{Add three worked examples from the merged audit (one family each in tiers B, D and E$^*$) with the quoted clause.}
+\paragraph{Families and the hand audit.} A \emph{family} is the publisher plus the model name up to its first size or variant token (Qwen/Qwen2.5-7B-Instruct and Qwen/Qwen2.5-0.5B share one); a hand-audited tier applies to the whole family unless a size-specific entry overrides it (Qwen2.5-3B is under a research license while the other sizes are Apache-2.0). We audited \AV{license.audit.entries} entries by hand (families plus size-specific entries), which cover \AV{license.curated.n} cataloged models; the other models of the \AV{license.families.n} families (a family is a publisher's model name without its size and variant suffixes, so Qwen3-0.6B and Qwen3-8B share one; \AV{license.all.n} models in all) get the tier the rules assign to their Hub license tag, or E. On the audited entries the tag rules alone give the same tier for \AV{license.audit.agree} (\AV{license.audit.agree.pct}\%); reading the text moved \AV{license.audit.up} out of E (a bare ``other'' tag, no tag, or a custom license the rules hold until quoted) and \AV{license.audit.down} down (an Apache-2.0 tag on a non-commercial card).
+
+\paragraph{Three worked examples.} \emph{Llama 3.2 (B).} Rules 1--3 do not fire; rule 4 fires twice: a user cap (``If, on the Llama 3.2 version release date, the monthly active users \ldots\ is greater than 700 million \ldots, you must request a license from Meta'') and a naming duty (``prominently display `Built with Llama' ''). \emph{OPT (D).} The Hub tag is ``other''; the repository's LICENSE.md grants rights ``solely for your non-commercial research purposes'', so rule 2 fires. \emph{CLIP ViT (E).} The Hub repositories carry no license tag, file or statement; the MIT license of the GitHub code does not say it covers the weights, so rule 1 fires (E, expected A once confirmed).
+
+\paragraph{Conditions, use cases and territory.} Tier B is a set of conditions, and each record stores which ones apply (user or revenue cap, attribution, naming, acceptable-use policy, output-use restriction, hosting restriction, territorial exclusion), so a reader can filter B by the condition that matters to them. Each record also carries a five-field use-case summary (internal tool, software as a service, on-device, fine-tune and redistribute, API resale) with values allowed, conditional, prohibited or unclear. It is the audit's reading of the tier's conditions for that use, not a legal clearance. Some licenses exclude territories: the MiniMax-H3 community licenses grant no rights in the EU, the UK, South Korea or the USA, and Llama 3.2 grants EU-domiciled companies no rights to its multimodal models; these carry the territorial condition.
+
 
 \FloatBarrier
 \section{Speed protocol}
 \label{app:speed}
 Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper.cpp commit for all jobs, builds them from source on the runner with native CPU flags, and never caches binaries across runs, because a binary built on one CPU model can fail on another. Every row records CPU model, logical and physical cores, RAM, CPU flags, runner image, backend commit and a STREAM-style triad bandwidth measured in the job.
 
-\textbf{LLMs} (\texttt{llama-bench}): prompt processing of 512 tokens and generation of 128 tokens at context depth 0 and 4,096; one warm-up, three timed repeats, raw samples stored. The breadth pass runs every supported edge model once on x64 at Q4\_K\_M and Q8\_0 (at most 4B) or Q4\_K\_M (4--9B); the depth pass runs full ladders and arm64 and macOS points for the top models per sub-area. Ternary paths: \texttt{bitnet.cpp} with the official 2B ternary model, and llama.cpp TQ1\_0/TQ2\_0 on a 0.7B reproduction. \textbf{Embeddings}: \texttt{llama-bench} in embedding mode, one 512-token sequence. \textbf{ASR}: real-time factor (RTFx) on a fixed clip after a 30\,s warm-up, three timed passes. \textbf{TTS}: real-time factor, model loading excluded. \textbf{Classic vision} (ONNX Runtime): 10 warm-up inferences, then three blocks of 20, fp32 and dynamic int8. \textbf{Text-to-image} (\texttt{stable-diffusion.cpp}): seconds per image; FLUX/SD3-class models and full-step SDXL at 1024$^2$ are not run on runners and stay \lev{published}. PyTorch models whose fp32 weights exceed 11\,GB receive a \texttt{skipped} row with the reason; failed and skipped rows are kept as data.
+\textbf{LLMs} (\texttt{llama-bench}): prompt processing of 512 tokens and generation of 128 tokens at context depth 0 and 4,096; one warm-up, three timed repeats, raw samples stored. Settings: the CPU backend only (no layers offloaded; macOS Metal rows are stored apart and used nowhere in this paper), all logical cores as threads (4 on the Linux runners, 3 on macOS), otherwise the defaults of the pinned commit (batch 2,048, micro-batch 512, 16-bit key-value cache, flash attention on automatic). The same file on different x64 hosts varies by a coefficient of variation of \AV{noise.x64.cvmin}--\AV{noise.x64.cvmax}\%, and the fastest host is a median \AV{rob.host.spread.median}\% faster than the slowest (Appendix~\ref{app:x-ranks}). The breadth pass runs every supported edge model once on x64 at Q4\_K\_M and Q8\_0 (at most 4B) or Q4\_K\_M (4--10B); the depth pass runs full ladders and arm64 and macOS points for the top models per sub-area. Ternary paths: \texttt{bitnet.cpp} with the official 2B ternary model, and llama.cpp TQ1\_0/TQ2\_0 on a 0.7B reproduction. \textbf{Embeddings}: \texttt{llama-bench} in embedding mode, one 512-token sequence. \textbf{ASR}: real-time factor (RTFx) on a fixed clip after a 30\,s warm-up, three timed passes. \textbf{TTS}: real-time factor, model loading excluded. \textbf{Classic vision} (ONNX Runtime): 10 warm-up inferences, then three blocks of 20, fp32 and dynamic int8. \textbf{Text-to-image} (\texttt{stable-diffusion.cpp}): seconds per image; FLUX/SD3-class models and full-step SDXL at 1024$^2$ are not run on runners and stay \lev{published}. PyTorch models whose fp32 weights exceed 11\,GB receive a \texttt{skipped} row with the reason; failed and skipped rows are kept as data.
 
 \FloatBarrier
 \section{Retention protocol}
@@ -120,7 +209,7 @@ Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper
 \begin{table}[!htb]
 \centering
 \small
-\caption{Measured text retention (\%) per model and bit band (effective bits per weight), median over the files in each band. Chance-adjusted, relative to the reference file in column Ref.: BF16 or F16 up to 4B, the model's own Q8\_0 file at 7--8B, where BF16 does not fit 16\,GB. Rows with different references are not comparable. ``--'': no file measured in that band. Generated by \texttt{paper/figures.py}.}
+\caption{Measured text retention (\%) per model and bit band, median over the files in each band. Bands follow the llama.cpp type of each file (8 bit: Q8\_0; 5--6: Q5 and Q6 types; 4: Q4\_K\_M, Q4\_0, IQ4\_XS and similar; 3: Q3 and IQ3; $\leq$2: Q2, IQ2 and IQ1), not file size over parameters, which counts the higher-precision embeddings of small models and, for Qwen3-0.6B and 1.7B, a tied embedding twice in the Hub parameter count (Params gives the model card's count); ``about 4 bits'' in the text is the 4 band. Chance-adjusted, relative to the reference file in column Ref.: BF16 or F16 up to 4B, the model's own Q8\_0 file at 7--8B, where BF16 does not fit 16\,GB. Rows with different references are not comparable. ``--'': no file measured in that band. Last column: the Q4\_K\_M file alone, mean over the three tasks, with a 95\% interval from a paired bootstrap over items (the same items scored by both files); values above 100 are within noise of the reference, and the small models' intervals are wide because their accuracy is near chance; n.d.: not determined, interval wider than 50 points.}
 \label{tab:retention-models}
 \gentab{tab_retention_models}
 \end{table}
@@ -139,28 +228,39 @@ Only GitHub-hosted runners are used. Each run pins one llama.cpp and one whisper
 \label{fig:main-router}
 \end{figure}
 
+\paragraph{Hot-swap sessions across modalities.} The toolkit of Appendix Table~\ref{tab:x-toolkit} does not fit in 16\,GB at once, so we ran it as a hot-swap kit: a small planner stays resident and loads one specialist per step (speech recognition, text, vision-language, image, video and speech synthesis models), with at most 16\,GB of memory, on GitHub-hosted runners. Over \AV{hs.sessions} scripted multi-turn sessions (\AV{hs.turns} turns, e.g.\ describe a pet, draw it, animate it), what each step must remember from earlier turns decides success: the share of sessions that answer a probe question about an earlier fact correctly is \AV{hs.mem.none} with no memory, \AV{hs.mem.last} with the last turn only, \AV{hs.mem.full} with the full transcript and \AV{hs.mem.packet} with a short structured note of pinned facts (95\% intervals \AV{hs.mem.packet.lo}--\AV{hs.mem.packet.hi} and \AV{hs.mem.full.lo}--\AV{hs.mem.full.hi}; Figure~\ref{fig:hotswap}C). Which models stay loaded sets the cost: unloading after every step needs \AV{hs.loads.cold} model loads, keeping the last model \AV{hs.loads.lru1}, a policy weighing each model's measured load time \AV{hs.loads.cost}, and the same with preloading the next model \AV{hs.loads.preload}, with the same answers. Peak memory stayed at or below \AV{hs.rss.max}\,GB. A rule-based planner routes every turn of these scripted sessions correctly (\AV{hs.rules.route}; they are its development set), and a 1.5B language-model planner \AV{hs.llm.route}. The runs span six CPU types, so we compare counts and answers between configurations, not wall-clock time. This is a case study of one kit and scripted sessions, not a benchmark.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_hotswap}
+\caption{\textbf{Carrying a short note of earlier facts across model swaps keeps multi-turn, cross-modal sessions working, and a load-cost-aware policy cuts model loads by half with the same answers.} \textbf{A}~Cold and warm load time and resident memory per kit model. \textbf{B}~Session time versus memory budget per residency policy (simulation from measured load costs; points: real runs). \textbf{C}~Probe accuracy per memory strategy, 95\% Wilson intervals. \textbf{D}~Cross-modal task success per memory strategy. \textbf{E}~Model loads per policy, real runs and simulation. \textbf{F}~Planner accuracy on a held-out tool-use set. \lev{measured}, GitHub-hosted runners (4 vCPU, 16\,GB).}
+\label{fig:hotswap}
+\end{figure}
+
 \FloatBarrier
-\section{Pre-registered analyses}
+\section{Analyses planned before the snapshot}
 \label{app:prereg}
-The analyses below were fixed in the repository before the snapshot was frozen. Analyses added later are listed as post hoc in \S\ref{sec:findings} and are not covered by this section. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side. \REMAIN{Link the commit hash of the pre-registration once the snapshot is frozen.}
+The analyses below were written into the repository's analysis outline (\texttt{paper/OUTLINE.md}, commit \texttt{9dec488}, 2026-11-30) before the first snapshot was built; this is a dated plan in the repository, not a registry pre-registration; the commit history shows the date. Analyses added later are listed as post hoc in \S\ref{sec:findings} and are not covered by this section. For each we stated the quantity, the grouping and the decision rule: (F1) best reachable score per sub-area and tier, medians over sub-areas, count of sub-areas $\geq$ 90; (F2) per-metric score of the commercial reference relative to the overall reference; (F3) median retention per area at 3.5--5 and $\leq$ 2.7 effective bits, \lev{measured}/\lev{published} only, with bootstrap CIs, and the comparison of each non-text area with text at matched size bucket; (F4) MAPE of Eq.~\ref{eq:speed} with $\eta_b$ fitted by leave-one-model-out; (F5) accuracy difference between routed specialists and the large generalist with a paired bootstrap CI, with the oracle and realistic routers reported side by side.
 
 \section{Frontier on harness-only metrics}
 \label{app:frontier-design}
 \begin{table}[!htb]
 \centering
 \small
-\caption{Sub-area metrics on which no model above 9B is scored, mostly because only our harness scores them and it runs only models that fit ($^\ast$). An edge model is best by construction, so these rows say nothing about the gap to larger models; columns as in Table~\ref{tab:frontier}. Editing: copying the source image scores higher than any editor on this metric, so it ranks editors but does not show that an edit was made.}
+\caption{Sub-area metrics on which no model above 10B is scored, mostly because only our harness scores them and it runs only models that fit ($^\ast$). An edge model is best by construction, so these rows say nothing about the gap to larger models; columns as in Table~\ref{tab:frontier}. Editing: copying the source image scores higher than any editor on this metric, so it ranks editors but does not show that an edit was made.}
 \label{tab:frontier-design}
 \gentab{tab_frontier_design}
 \end{table}
 
 \clearpage
+\clearpage
 \section{Full compute-tier matrix}
 \label{app:reach}
+Figure~\ref{fig:reach} gives the best reachable score for every sub-area and compute tier, using only \lev{measured} or \lev{published} scores.
 \begin{figure}[!htb]
 \centering
-\genfig[0.84\textwidth]{fig_reach_measured}
-\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores; as in Table~\ref{tab:frontier} (upper bound), a model reaches a tier if any of its published files of at least 3.5 bits fits it and is scored by its original's score. \textbf{A}~Against the overall open frontier. \textbf{B}~Commercially usable models (tier A or B) against the best such model. Hatched: no scored model has a file that fits that tier. Fit uses usable memory, not nominal memory: 4\,GB of an 8\,GB CPU laptop, 7\,GB of an 8\,GB single-board computer, two thirds of a Mac's unified memory, half of a phone's RAM, and phones run only GGUF or ONNX files (\texttt{config/pipeline.yaml}). This is why the phone tier is hatched for most sub-areas, why the 8\,GB CPU tier is hatched where the 8\,GB board is not, and why a 16\,GB Mac reaches less than a 16\,GB CPU machine; the usable shares are assumptions, \REMAIN{not yet verified on devices}. Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{predicted} quantized scores; it is not used for any number in this paper.}
+\genfig[0.7\textwidth]{fig_reach_measured}
+\caption{Best reachable normalized score per sub-area (rows) and compute tier (columns), using only \lev{measured} or \lev{published} scores; as in Table~\ref{tab:frontier} (upper bound), a model reaches a tier if any of its published files of at least 3.5 bits fits it and is scored by its original's score. \textbf{A}~Against the overall open frontier. \textbf{B}~Commercially usable models (tier A or B) against the best such model. Columns: one measured CPU tier (three runner types) and \AV{tiers.edge.n.computed} tiers with computed fit and \lev{predicted} speed (leave-one-runner-out error \AV{speed.loho.mapemin}--\AV{speed.loho.mapemax}\%). Hatched: no scored model has a file that fits that tier. Fit uses usable memory, not nominal memory: 4\,GB of an 8\,GB CPU laptop, 7\,GB of an 8\,GB single-board computer, two thirds of a Mac's unified memory, half of a phone's RAM, and phones run only GGUF or ONNX files (\texttt{config/pipeline.yaml}). This is why the phone tier is hatched for most sub-areas, why the 8\,GB CPU tier is hatched where the 8\,GB board is not, and why a 16\,GB Mac reaches less than a 16\,GB CPU machine; the usable shares are assumptions, \REMAIN{not yet verified on devices}. $^\circ$: no model above 10B is scored, so 100 only means the best scored model fits (Appendix Table~\ref{tab:frontier-design}); $^*$: metric under review (VBench text-to-video match) or weak (MagicBrush-DINO, which copying the input image beats). $^\ddagger$: fit is computed with a 4,096-token cache, but the scores are at up to 128k tokens, which does not fit the 8\,GB tiers (Appendix~\ref{app:tiers}). Sub-areas and tiers with no reachable score in either panel are omitted. The Atlas site also shows a version that includes \lev{predicted} quantized scores; it is not used for any number in this paper.}
 \label{fig:reach}
 \end{figure}
 
@@ -173,8 +273,10 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 \needspace{0.45\textheight}
 \section{Sensitivity analyses}
 \label{app:sensitivity}
+\paragraph{Agreement with independent signals.} Scores inherit their benchmarks' validity \citep{singh2025illusion,jung2026best}. Independent signals on the same checkpoints agree on coarse ordering, not fine ranks (Spearman's $\rho$): arena rating and IFEval $\rho=\AV{agree.chat.rho}$ (95\% CI \AV{agree.chat.ci}, $n=\AV{agree.chat.n}$); MMMU (college-level multimodal questions) and MathVista (visual math) \AV{agree.vqa.rho} ($n=\AV{agree.vqa.n}$); our TTS intelligibility and predicted MOS \AV{agree.tts.rho} ($n=\AV{agree.tts.n}$). 
+
 \begin{center}
-\captionof{table}{Sensitivity of normalized scores to method choices (\S\ref{sec:validity}). A row is listed only where the alternative changes at least one score; $\tau$: Kendall's $\tau$ against the default ranking; top-5: overlap of the top five. Generated by \texttt{paper/figures.py}.}
+\captionof{table}{Sensitivity of normalized scores to method choices (\S\ref{sec:validity}). A row is listed only where the alternative changes at least one score; $\tau$: Kendall's $\tau$ against the default ranking; top-5: overlap of the top five.}
 \label{tab:sensitivity}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -185,8 +287,10 @@ The analyses below were fixed in the repository before the snapshot was frozen. 
 
 
 \FloatBarrier
-\section{Closest prior work}
+\section{Closest prior work and further related work}
 \label{app:prior}
+Device benchmarks are the closest tools on speed. MLPerf Mobile \citep{reddi2022mlperfmobile} and MLPerf Client \citep{mlperfclient} time a few fixed reference models on real phones and PCs; they measure devices, not which open model to choose, and cover no license or quality-retention question. The atlas is the converse: many models, quality against the open frontier and license tiers, with speed measured only on GitHub-hosted runners and predicted elsewhere.
+
 \begin{table}[!htb]
 \centering
 \scriptsize
@@ -213,12 +317,33 @@ HELM / VHELM \citep{liang2022helm,lee2024vhelm} & $\circ$ text, VLM & -- & ? & -
 \citet{bafail2026asr} & $\circ$ speech & \checkmark & $\circ$ & -- & \checkmark & -- \\
 Openness frameworks \citep{white2024mof,liesenfeld2024open} & \checkmark & $\circ$ & -- & -- & $\circ$ & $\circ$ \\
 \midrule
-\textbf{\Atlas} & \checkmark\ \AV{areas.scored} of \AV{areas.v1} areas & \checkmark\ A--E & \checkmark\ \AV{tiers.count} tiers & \checkmark\ down to 1.6 bits & \checkmark & \checkmark\ monthly \\
+\textbf{\Atlas} & \checkmark\ \AV{areas.scored} of \AV{areas.v1} areas & \checkmark\ A--E & $\circ$ 1+\AV{tiers.edge.n.computed} est. & \checkmark\ below 2 bits & \checkmark & \checkmark\ monthly \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+\paragraph{Speed prediction and measurement rules.} Roofline models predict llama.cpp throughput from file metadata \citep{qiu2026gguf}, and MLPerf sets rules for comparable inference measurement \citep{reddi2020mlperf}. Our PREDICTED speeds follow the roofline idea (Eq.~\ref{eq:speed}), and our measurement protocol (Appendix~\ref{app:speed}) follows MLPerf in fixing the workload, the warm-up and the number of repeats.
+
+\paragraph{Routing.} Routers choose between a strong and a weak model per query to save cost at fixed quality, trained on preference data \citep{ong2024routellm}, on predicted query difficulty \citep{ding2024hybrid}, or as a cascade over API models \citep{chen2023frugalgpt}. Our case study (Appendix~\ref{app:router}) instead routes among small task specialists under a memory budget.
+
 \FloatBarrier
-\section{Datasheet and Croissant record}
+\input{sections/B_extended}
+
+\FloatBarrier
+\section{Datasheet, Croissant record and maintenance}
 \label{app:datasheet}
-The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data. \REMAIN{Inline the datasheet answers from \texttt{paper/metadata/datasheet.md}.}
+\paragraph{Maintenance and updates.} Two scheduled GitHub Actions jobs, on GitHub-hosted runners only, keep \atlas current. A \emph{monthly full refresh} re-reads the Hub catalog and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a reviewed pull request whose merge is the versioned monthly snapshot. A \emph{daily update}, run twice a day because scheduled runs can be dropped, polls the Hub for new releases: the newest and trending repositories of each listing, plus the newest repositories of the publishers already in the atlas. It admits at most 25 new original models a day that are at most 45 days old, carry a v1 task tag, are not quantizations, adapters or re-uploads, and pass the monthly popularity bar. Only those models are fetched, rebuilt, measured and renormalized, together with their own sub-areas (a new model can become the reference); a check that nothing else changed lets the update merge and redeploy the site automatically, and any other difference waits for review. A new model therefore appears within about a day of crossing the bar, with its model-card (\lev{published}) and own \lev{measured} results (quality only where a harness already handles its architecture; speed otherwise); leaderboard scores refresh with the monthly snapshot. We poll rather than react to events, because Hub webhooks watch only named repositories, users or organizations, are capped at 1,000 triggers a day and need a public endpoint outside GitHub Actions \citep{hfwebhooks}. The paper analyses the frozen monthly snapshot only.
+
+The datasheet \citep{gebru2021datasheets} and the Croissant record with Responsible-AI fields \citep{croissant} are released with the data; both describe the build analysed in this paper (\AV{rebuild.cur.records} records). Its answers, in brief (question list of \citet{gebru2021datasheets}):
+\begin{description}[nosep,leftmargin=1em,font=\normalfont\itshape]
+\item[Motivation.] To answer, across modalities, which open-weight model to use for a task on given hardware under a given license. No external funding; compute is free GitHub-hosted runners.
+\item[Composition.] Snapshot \AV{atlas.version}: \AV{models.total} models (\AV{edge.models} edge, \AV{models.reference} reference) and \AV{catalog.variants} full-precision and quantized variants in \AV{subareas.v1} sub-areas. Three record types in one JSON file: one record per model and file (originals carry \texttt{quant\_method: none}), one cell per sub-area, tier and model (the best file that fits), and one reference per sub-area, metric and frontier (overall, commercially usable). Every value carries an evidence level (\lev{measured}, \lev{published}, \lev{predicted}) and its source, setting and date. Not a sample of a population and not a training set: no splits.
+\item[Selection.] Every Hub model with a pipeline tag mapped to a v1 sub-area that appears in a benchmark source or ranks among the most downloaded of its sub-area (thresholds in \texttt{config/pipeline.yaml}). This favours popular, documented models; Appendix Table~\ref{tab:x-recall} measures what the matcher misses.
+\item[Labels.] License tiers are the only annotation: rule engine plus hand audit of \AV{license.audit.entries} entries (\AV{license.curated.n} models), second coding of 50 ($\kappa=\AV{license.kappa}$). Benchmark-to-repository matching is checked on a sample of 50 (\AV{match.pct}\% correct).
+\item[Errors and noise.] Arena ratings carry sampling bias; runner CPUs vary (logged per row); matching can err (low-confidence matches are flagged for review). Missing scores are left out, not imputed.
+\item[Personal or sensitive data.] None: public model metadata and benchmark results only. No human subjects.
+\item[Collection.] Hub API and public benchmark repositories, read by \texttt{pipeline/} in a scheduled GitHub Actions job; speed and quality measured by \texttt{bench/} and \texttt{quality/} on GitHub-hosted runners (x64 and arm64 Linux, arm64 macOS). Each build keeps its raw upstream inputs (leaderboard exports, Hub API responses, download counts) with a SHA-256 manifest, and the build steps after ingestion run from those files alone; the snapshot's raw inputs are archived with the release together with \texttt{tools/offline\_rebuild.py}, which rebuilds \texttt{atlas.json} from them with the network disabled and compares it with the released file. This paper analyses one build: snapshot \AV{atlas.version}, built \AV{atlas.date}, \AV{rebuild.cur.records} records, \texttt{atlas.json} with SHA-256 prefix \texttt{\AV{atlas.sha}} (a DOI is minted for it at release, after review). It rebuilds from its \AV{rebuild.cur.rawfiles} raw files \AV{rebuild.cur.identical} to the released file, record for record, when the build clock is set to its build date: the build stamps derived sources with the current date, so a rebuild on a later day differs only in those dates. Every table and figure is computed by \texttt{paper/figures.py} from the released file, so the paper's numbers follow from the archived raw inputs alone.
+\item[Uses.] Intended: choosing a model for a task, device and license need; research on quantization retention, the commercial frontier gap and speed estimation. Not intended: ranking models across sub-areas, legal decisions (tiers are not legal advice), or marketing claims.
+\item[Distribution and license.] During review, the anonymous mirror (\anonurl) holds the snapshot, the pipeline, harness and analysis code, the measurement files, the license audit and override files, the match and audit sheets and the Croissant record, and the anonymous site (\anondata) serves the browsable atlas; after review, a public repository and an archived DOI per snapshot. Our own data (catalog fields, license tiers, measurements, normalized scores) are CC BY 4.0 and code MIT; third-party benchmark values keep their sources' terms, recorded per source with a link. From sources whose terms allow it, raw rows are mirrored; from the others (terms not stated or not confirmed), only each model's value and its link are stored.
+\item[Maintenance.] Monthly snapshots are immutable; corrections land in the next snapshot and its changelog; older snapshots stay available. A benchmark source is retired when it stops updating for 12 months or is reported contaminated; its scores stay in older snapshots, flagged, and leave the reference set of new ones. Corrections by pull request (license corrections quote the clause). The authors will maintain the atlas for at least two years, through 2028, and are responsible for its monthly refresh, which runs automatically except for two hand steps, each checked and approved by an author: the license clause of each new model family, and the leaderboard rows the name matcher misses on the two headline benchmarks (\AV{x.res.rows} this month), resolved against the model card. The pipeline, the harness and every source are in the release, so anyone can rebuild or fork it. Daily additions are merged automatically only when they change nothing outside their own sub-areas; their license tier comes from the ordered rules of Appendix~\ref{app:license} and carries the \lev{predicted} level until an author checks the clause. If GitHub-hosted runner hardware changes, \lev{measured} speed rows keep their runner type, CPU model and date and are never pooled with rows from other hardware; if free runners end, speed stays at the last measured snapshot and new models receive only \lev{predicted} speed.
+\end{description}

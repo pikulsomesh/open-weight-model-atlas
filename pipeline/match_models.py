@@ -43,6 +43,19 @@ DATE_TAG = re.compile(r"\s*\(\s*(\d{4}(?:-\d{2}){0,2}|\d{8})\s*\)")
 def untag(name: str) -> str:
     return EFFORT.sub(" ", DATE_TAG.sub(lambda m: "-" + m.group(1).replace("-", ""), name))
 CHAT_METRICS = {"lmarena_text", "ifeval"}
+# Natively multimodal LLMs (Qwen3.5, Gemma 3/3n, Molmo, ...) carry a VLM / omni pipeline tag on the
+# Hub but are scored on text leaderboards under their own name. Without this, "Qwen3.5-9B" on GPQA
+# and "Gemma 3 4B IT" on the text arena stayed unmatched although both repos are cataloged
+# (catalog recall sweep, 2026-12-09).
+MULTIMODAL_LLM_TAGS = {"image-text-to-text", "any-to-any", "video-text-to-text", "audio-text-to-text"}
+
+
+def area_tags(allowed: set[str] | None) -> set[str] | None:
+    """Pipeline tags a metric's rows may match: its sub-areas' tags, plus multimodal LLM tags
+    when the metric scores text generation."""
+    if not allowed:
+        return None
+    return allowed | MULTIMODAL_LLM_TAGS if "text-generation" in allowed else allowed
 NUM = re.compile(r"\d+(?:\.\d+)?")
 
 
@@ -103,7 +116,7 @@ def main() -> int:
         hint = grp["match_hint"].dropna().astype(str)
         hint = hint.iloc[0] if len(hint) else None
         metric = grp["metric"].iloc[0]
-        allowed = metric_tags.get(metric) or None
+        allowed = area_tags(metric_tags.get(metric))
         ok_area = (lambda c: True) if not allowed else (lambda c: tag_of.get(c) in allowed)
         matching = sources.get(src_id, {}).get("matching", "name")
         wants_chat = metric in CHAT_METRICS
@@ -199,6 +212,14 @@ def main() -> int:
     rep = RAW.parent / "docs" / "reports"
     rep.mkdir(parents=True, exist_ok=True)
     (rep / "unmatched_named.tsv").write_text("source\tsource_model\n" + "\n".join(named) + "\n")
+    # the same names with their scores, so the paper can check recall and whether an unmatched open model
+    # sits above a metric's frontier (reviewers, 2026-12-08)
+    keep = {tuple(x.split("\t")) for x in named}
+    sc = bdf[[tuple(k) in keep for k in bdf[["source", "source_model"]].itertuples(index=False)]]
+    cols = [c for c in ("source", "source_model", "metric", "value", "unit", "as_of", "license_hint", "extra")
+            if c in sc.columns]
+    sc[cols].astype(str).replace({"None": "", "nan": ""}).to_csv(rep / "unmatched_scored.tsv", sep="\t",
+                                                                   index=False)
     return 0
 
 

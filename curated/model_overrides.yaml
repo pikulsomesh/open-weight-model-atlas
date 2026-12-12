@@ -50,3 +50,15 @@ overrides:
     set: {sub_area: video.i2v}
     reason: "Hub tag is text-to-video, but I2VGen-XL animates an input image (I2VGenXLPipeline takes image + prompt) and its VBench result is on the image-to-video leaderboard"
     source: https://huggingface.co/ali-vilab/i2vgen-xl
+  - model_id: HiDream-ai/HiDream-O1-Image
+    set: {sub_area: imagegen.t2i}
+    reason: "Unified image generation/editing model tagged image-text-to-image (no v1 tag); scored on the LMArena text-to-image arena (catalog recall sweep 2026-12-09)"
+    source: https://huggingface.co/HiDream-ai/HiDream-O1-Image
+  - model_id: zhifeixie/Audio-Reasoner
+    set: {sub_area: audio.understanding}
+    reason: "Qwen2-Audio-based audio reasoning model with no pipeline tag on the Hub; scored on MMAU (catalog recall sweep 2026-12-09)"
+    source: https://huggingface.co/zhifeixie/Audio-Reasoner
+  - model_id: Qwen/Qwen2.5-Omni-7B
+    set: {params_total: 8930000000}
+    reason: "Audio/vision understanding uses the Thinker (Qwen2.5-7B LM) plus its audio and vision encoders, about 8.9B parameters (ggml-org GGUF: 7.6B LM in the Q8_0 file + 1.3B in the f16 mmproj). The Hub count (10.7B) adds the Talker and token2wav speech-output modules, which MMAU and the other understanding metrics do not use. llama.cpp supports this model's audio input (docs/multimodal.md, 'Qwen2.5 Omni: audio input, vision input'). Catalog recall / audio-understanding gap, 2026-12-09."
+    source: https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF

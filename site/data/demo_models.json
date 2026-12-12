@@ -1,6 +1,6 @@
 {
-  "schema": "demo_models/0.1",
-  "note": "Models offered in the in-browser demo. Only models that run client-side (transformers.js, ONNX) and are below ~2B parameters. Parameter counts and licenses are PUBLISHED (model cards); sizes are fetched live from the Hugging Face API; speeds are MEASURED on the visitor's device. atlas_model_id is the original repo the browser (ONNX) build was converted from; it links demo models to atlas columns.",
+  "schema": "demo_models/0.2",
+  "note": "Models offered in the in-browser demo (Try it live). Only models that run client-side (transformers.js, ONNX). Parameter counts and licenses are PUBLISHED (model cards); sizes are fetched live from the Hugging Face API; speeds are MEASURED on the visitor's device. atlas_model_id is the original repo the browser (ONNX) build was converted from; the atlas block is written by tools/annotate_demo_models.py from data/atlas.json. group = residency group (one resident model per group under the default policy); role router = loaded at page open and never unloaded. See docs/hotswap_contract.md.",
   "runtime": {
     "library": "@huggingface/transformers",
     "version": "3.8.1",
@@ -8,12 +8,16 @@
   },
   "routes": {
     "chat": "General chat and writing",
-    "reasoning": "Step-by-step reasoning and maths (shows its thinking)",
+    "reasoning": "Step-by-step reasoning and maths",
     "code": "Writing or explaining code",
-    "summarize": "Summarizing a long English text",
+    "summarize": "Summarizing a long text",
     "similarity": "Comparing sentences (embeddings)",
-    "transcribe": "Speech to text (audio input)",
-    "classify-image": "Labelling an image (image input)"
+    "transcribe": "Speech to text",
+    "speak": "Text to speech",
+    "describe-image": "Describing or reading an image",
+    "classify-image": "Labelling an image",
+    "make-image": "Making an image from text",
+    "make-video": "Making a video (local kit only)"
   },
   "models": [
     {
@@ -28,7 +32,25 @@
         "webgpu": "q4f16",
         "wasm": "q4"
       },
-      "rank": 1
+      "rank": 1,
+      "group": "text",
+      "ctx_tokens": 4096,
+      "atlas": {
+        "sub_area": "text.chat",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "allenai/Llama-3.1-Tulu-3-8B",
+          "quant": "IQ4_XS",
+          "norm_score": 91.4,
+          "evidence": "PREDICTED",
+          "license_tier": "E",
+          "min_mem_gb": 5.48
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": 34.1,
+        "evidence": "PUBLISHED"
+      }
     },
     {
       "id": "HuggingFaceTB/SmolLM2-360M-Instruct",
@@ -42,7 +64,56 @@
         "webgpu": "q4f16",
         "wasm": "q4"
       },
-      "rank": 2
+      "rank": 2,
+      "group": "text",
+      "ctx_tokens": 4096,
+      "atlas": {
+        "sub_area": "text.chat",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "allenai/Llama-3.1-Tulu-3-8B",
+          "quant": "IQ4_XS",
+          "norm_score": 91.4,
+          "evidence": "PREDICTED",
+          "license_tier": "E",
+          "min_mem_gb": 5.48
+        },
+        "in_atlas": false
+      }
+    },
+    {
+      "id": "onnx-community/Llama-3.2-1B-Instruct",
+      "atlas_model_id": "meta-llama/Llama-3.2-1B-Instruct",
+      "label": "Llama 3.2 1B Instruct",
+      "route": "chat",
+      "group": "text",
+      "task": "text-generation",
+      "params_b": 1.24,
+      "license": "Llama 3.2 Community License",
+      "dtype": {
+        "webgpu": "q4f16",
+        "wasm": "q4"
+      },
+      "ctx_tokens": 4096,
+      "rank": 3,
+      "requires_webgpu": true,
+      "note": "About 1 GB at 4-bit; offered only with WebGPU because the WebAssembly backend is too slow for a chat reply.",
+      "atlas": {
+        "sub_area": "text.chat",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "allenai/Llama-3.1-Tulu-3-8B",
+          "quant": "IQ4_XS",
+          "norm_score": 91.4,
+          "evidence": "PREDICTED",
+          "license_tier": "E",
+          "min_mem_gb": 5.48
+        },
+        "in_atlas": true,
+        "license_tier": "B",
+        "norm_score": 40.1,
+        "evidence": "PUBLISHED"
+      }
     },
     {
       "id": "onnx-community/Qwen3-0.6B-ONNX",
@@ -59,7 +130,25 @@
       "max_new_tokens": 768,
       "rank": 1,
       "requires_webgpu": true,
-      "note": "Aborts on the WebAssembly backend (out of wasm32 memory in CI, Chromium, 2026-11-30); offered only with WebGPU."
+      "note": "Aborts on the WebAssembly backend (out of wasm32 memory in CI, Chromium, 2026-11-30); offered only with WebGPU.",
+      "group": "text",
+      "ctx_tokens": 4096,
+      "atlas": {
+        "sub_area": "text.reasoning",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "Qwen/Qwen3-4B",
+          "quant": "bf16",
+          "norm_score": 57.0,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 9.15
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": null,
+        "evidence": null
+      }
     },
     {
       "id": "onnx-community/Qwen2.5-Coder-0.5B-Instruct",
@@ -73,7 +162,25 @@
         "webgpu": "q4f16",
         "wasm": "q4"
       },
-      "rank": 1
+      "rank": 1,
+      "group": "text",
+      "ctx_tokens": 4096,
+      "atlas": {
+        "sub_area": "text.coding",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "Qwen/Qwen2.5-Coder-7B-Instruct",
+          "quant": "bf16",
+          "norm_score": 84.1,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 15.97
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": null,
+        "evidence": null
+      }
     },
     {
       "id": "Xenova/distilbart-cnn-6-6",
@@ -88,7 +195,25 @@
         "wasm": "q8"
       },
       "prefer_device": "wasm",
-      "rank": 1
+      "rank": 1,
+      "group": "text",
+      "ctx_tokens": 1024,
+      "atlas": {
+        "sub_area": "text.summarization",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "allenai/Llama-3.1-Tulu-3-8B",
+          "quant": "IQ4_XS",
+          "norm_score": 91.4,
+          "evidence": "PREDICTED",
+          "license_tier": "E",
+          "min_mem_gb": 5.48
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": null,
+        "evidence": null
+      }
     },
     {
       "id": "Xenova/all-MiniLM-L6-v2",
@@ -103,7 +228,28 @@
         "wasm": "q8"
       },
       "prefer_device": "wasm",
-      "rank": 1
+      "rank": 1,
+      "group": "router",
+      "role": "router",
+      "also_routes": [
+        "similarity"
+      ],
+      "atlas": {
+        "sub_area": "retrieval.embeddings",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "Kingsoft-LLM/QZhou-Embedding",
+          "quant": "bf16",
+          "norm_score": 100.0,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 14.44
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": 77.7,
+        "evidence": "PUBLISHED"
+      }
     },
     {
       "id": "onnx-community/whisper-tiny.en",
@@ -118,7 +264,90 @@
         "wasm": "q8"
       },
       "prefer_device": "wasm",
-      "rank": 1
+      "rank": 1,
+      "group": "speech",
+      "atlas": {
+        "sub_area": "speech.asr",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "Qwen/Qwen3-ASR-1.7B",
+          "quant": "bf16",
+          "norm_score": 100.0,
+          "evidence": "MEASURED",
+          "license_tier": "A",
+          "min_mem_gb": 5.0
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": 26.2,
+        "evidence": "MEASURED"
+      }
+    },
+    {
+      "id": "onnx-community/whisper-base",
+      "atlas_model_id": "openai/whisper-base",
+      "label": "Whisper base (multilingual)",
+      "route": "transcribe",
+      "group": "speech",
+      "task": "automatic-speech-recognition",
+      "params_b": 0.074,
+      "license": "Apache-2.0",
+      "dtype": {
+        "webgpu": "q8",
+        "wasm": "q8"
+      },
+      "prefer_device": "wasm",
+      "rank": 2,
+      "atlas": {
+        "sub_area": "speech.asr",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "Qwen/Qwen3-ASR-1.7B",
+          "quant": "bf16",
+          "norm_score": 100.0,
+          "evidence": "MEASURED",
+          "license_tier": "A",
+          "min_mem_gb": 5.0
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": 30.4,
+        "evidence": "MEASURED"
+      }
+    },
+    {
+      "id": "Xenova/speecht5_tts",
+      "atlas_model_id": "microsoft/speecht5_tts",
+      "label": "SpeechT5 TTS",
+      "route": "speak",
+      "group": "speech",
+      "task": "text-to-speech",
+      "params_b": 0.15,
+      "license": "MIT",
+      "dtype": {
+        "webgpu": "fp32",
+        "wasm": "fp32"
+      },
+      "prefer_device": "wasm",
+      "rank": 1,
+      "speaker_embeddings": "https://huggingface.co/datasets/Xenova/transformers.js-docs/resolve/main/speaker_embeddings.bin",
+      "max_chars": 600,
+      "atlas": {
+        "sub_area": "speech.tts",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "KittenML/kitten-tts-2",
+          "quant": "none",
+          "norm_score": 100.0,
+          "evidence": "MEASURED",
+          "license_tier": "E",
+          "min_mem_gb": 5.23
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": 74.8,
+        "evidence": "MEASURED"
+      }
     },
     {
       "id": "Xenova/vit-base-patch16-224",
@@ -133,7 +362,146 @@
         "wasm": "q8"
       },
       "prefer_device": "wasm",
-      "rank": 1
+      "rank": 1,
+      "group": "vision",
+      "atlas": {
+        "sub_area": "vision.classification_detection",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "timm/eva02_large_patch14_448.mim_m38m_ft_in22k_in1k",
+          "quant": "f32",
+          "norm_score": 100.0,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 2.02
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": null,
+        "evidence": null
+      }
+    },
+    {
+      "id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "atlas_model_id": "HuggingFaceTB/SmolVLM-256M-Instruct",
+      "label": "SmolVLM 256M Instruct",
+      "route": "describe-image",
+      "group": "vision",
+      "task": "image-text-to-text",
+      "params_b": 0.26,
+      "license": "Apache-2.0",
+      "dtype": {
+        "webgpu": "q8",
+        "wasm": "q8"
+      },
+      "prefer_device": "wasm",
+      "max_new_tokens": 200,
+      "rank": 1,
+      "atlas": {
+        "sub_area": "vision.vqa",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "YannQi/R-4B",
+          "quant": "bf16",
+          "norm_score": 92.4,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 11.04
+        },
+        "in_atlas": false
+      }
+    },
+    {
+      "id": "onnx-community/Janus-1.3B-ONNX",
+      "atlas_model_id": "deepseek-ai/Janus-1.3B",
+      "label": "Janus 1.3B (image generation)",
+      "route": "make-image",
+      "group": "generation",
+      "task": "text-to-image",
+      "params_b": 1.3,
+      "license": "MIT (code), DeepSeek Model License (weights)",
+      "dtype": {
+        "webgpu": {
+          "prepare_inputs_embeds": "q4",
+          "language_model": "q4f16",
+          "lm_head": "fp16",
+          "gen_head": "fp16",
+          "gen_img_embeds": "fp16",
+          "image_decode": "fp32"
+        },
+        "wasm": "q4"
+      },
+      "device_map": {
+        "prepare_inputs_embeds": "wasm",
+        "language_model": "webgpu",
+        "lm_head": "webgpu",
+        "gen_head": "webgpu",
+        "gen_img_embeds": "webgpu",
+        "image_decode": "webgpu"
+      },
+      "rank": 1,
+      "requires_webgpu": true,
+      "size_hint_mb": 1500,
+      "note": "Generates 384x384 images on the GPU; needs WebGPU with fp16 shaders. Too slow on WebAssembly to offer.",
+      "atlas": {
+        "sub_area": "imagegen.t2i",
+        "as_of": "2026-12-11",
+        "best_edge": {
+          "model_id": "SG161222/RealVisXL_V5.0",
+          "quant": "f32",
+          "norm_score": 100.0,
+          "evidence": "MEASURED",
+          "license_tier": "B",
+          "min_mem_gb": 8.44
+        },
+        "in_atlas": true,
+        "license_tier": "A",
+        "norm_score": null,
+        "evidence": null
+      }
     }
-  ]
+  ],
+  "route_sub_area": {
+    "chat": "text.chat",
+    "reasoning": "text.reasoning",
+    "code": "text.coding",
+    "summarize": "text.summarization",
+    "similarity": "retrieval.embeddings",
+    "transcribe": "speech.asr",
+    "speak": "speech.tts",
+    "describe-image": "vision.vqa",
+    "classify-image": "vision.classification_detection",
+    "make-image": "imagegen.t2i",
+    "make-video": "video.i2v"
+  },
+  "groups": {
+    "router": "Router (always loaded)",
+    "text": "Text",
+    "speech": "Speech",
+    "vision": "Vision",
+    "generation": "Image generation"
+  },
+  "kit_only": {
+    "make-video": {
+      "why": "No video model runs in a browser tab yet. The local kit runs one on your own machine.",
+      "candidates": [
+        {
+          "atlas_model_id": "ali-vilab/i2vgen-xl",
+          "sub_area": "video.i2v",
+          "norm_score": 96.2,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 5.01
+        },
+        {
+          "atlas_model_id": "Wan-AI/Wan2.1-T2V-1.3B",
+          "sub_area": "video.t2v",
+          "norm_score": 100.0,
+          "evidence": "PUBLISHED",
+          "license_tier": "A",
+          "min_mem_gb": 7.68
+        }
+      ]
+    }
+  }
 }

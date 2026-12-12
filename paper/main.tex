@@ -35,16 +35,31 @@
 \newcommand{\TODO}[1]{\textcolor{red}{\textbf{[TODO: #1]}}}
 %% \REMAIN{...}: work that is not done yet. Printed in red so the draft shows complete (black) vs remaining (red).
 \newcommand{\REMAIN}[1]{\textcolor{red}{#1}}
+%% \AUTHORNOTE{...}: a to-do for the authors; dropped from the submission build.
+\newcommand{\AUTHORNOTE}[1]{\textcolor{red}{#1}}
+%% Submission build: latexmk -pdf -jobname=main_submission -pdflatex='pdflatex %O "\def\ATLASSUBMISSION{}\input{%S}"' main.tex
+%% Red text turns black, author to-dos and the draft-status appendix are dropped.
+\ifdefined\ATLASSUBMISSION
+  \renewcommand{\REMAIN}[1]{#1}
+  \renewcommand{\AUTHORNOTE}[1]{}
+\fi
 \IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\IfFileExists{generated/snapshot_numbers.tex}{\input{generated/snapshot_numbers.tex}}{}
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run paper/figures.py}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\PH{#1.tex missing: run paper/figures.py}}}
 
 \newcommand{\atlas}{the Atlas\xspace}
 \newcommand{\Atlas}{The Atlas\xspace}
-% Anonymous mirror and dataset do not exist yet: printed in red until created.
-\newcommand{\anonurl}{\REMAIN{[anonymous code mirror, not yet released]}}
-\newcommand{\anondata}{\REMAIN{[anonymous dataset, not yet released]}}
+% Anonymous mirror (anonymous.4open.science, tracking branch icml2027-submission) and anonymous site.
+% Mirror URL confirmed by the owner 2026-12-11 (anonymous.4open.science/r/edge-atlas, no auto-update:
+% refresh it by hand before submission). AUTHOR-VERIFY: site URL is a placeholder until the neutral
+% organization's Pages site exists (same value as ANON_SITE_URL in submission/anonymize.yaml).
+\newcommand{\anonrepourl}{https://anonymous.4open.science/r/edge-atlas/}
+\newcommand{\anonsiteurl}{https://edge-atlas.github.io/atlas/}
+\newcommand{\anonurl}{\expandafter\url\expandafter{\anonrepourl}}
+\newcommand{\anondata}{\expandafter\url\expandafter{\anonsiteurl}}
 \newcommand{\lev}[1]{\textsc{#1}}
+\newenvironment{insection}{\par\noindent\textit{This section answers:}\begin{itemize}[nosep,leftmargin=1.2em,label=--]\small}{\end{itemize}\par\medskip}
 
 % AUTHOR-REWRITE: title, running title and keywords. Read them aloud; they should sound like you.
 % AUTHOR-DECIDE: title framing. Option A (current): the question the edge reader has, then what the resource is.

@@ -1,0 +1,78 @@
+# Rules for the anonymized copy used in double-blind review (tools/anonymize_repo.py).
+# This file and the anonymizer itself are left out of the anonymized copy,
+# because they have to name what they remove.
+
+# Branch the anon-sync workflow regenerates on every push to main. The anonymous
+# mirror (anonymous.4open.science) tracks this branch.
+branch: icml2027-submission
+
+# Set to true by the freeze PR at the submission deadline. After that the
+# workflow no longer touches the branch or the anonymous site (ICML requires the
+# linked branch to stay unchanged after the deadline).
+frozen: false
+
+# Tracked files left out of the copy (fnmatch globs on repo-relative paths).
+exclude:
+  - submission/anonymize.yaml
+  - tools/anonymize_repo.py
+  - tests/test_anonymize_repo.py
+  - .github/workflows/anon-sync.yml
+  - rebuttal/*
+  - CITATION.cff
+  - .zenodo.json
+  # Planning notes and manuscript drafts: the paper PDF is submitted on its own.
+  - docs/venue_plan.md
+  - docs/anonymity.md
+  - docs/writing_guide.md
+  - docs/changelog/*
+  - paper/pdf/*
+  - paper/review/*
+  - paper/sections/*
+  - paper/main.tex
+  - paper/refs.bib
+  - paper/AUTHOR_REVIEW.md
+  - paper/OUTLINE.md
+  - paper/README.md
+  - paper/related_work_draft.md
+
+# Moved paths (prefix -> prefix). The sync workflow pushes with the Actions token,
+# which may not write .github/workflows, so the CI definitions ship under ci/.
+# They also cannot run from there, which keeps the copy inert.
+relocate:
+  .github/: ci/
+
+# Short note put at the top of README.md in the copy.
+readme_note: >-
+  **Anonymized copy for double-blind review.** Names, accounts and repository
+  links are replaced; the CI workflows that produced the measurements are in
+  `ci/workflows/`. Everything else is the code and data as of the date of the
+  last commit on this branch.
+
+# Ordered regex replacements on every text file. {repo} and {site} expand to the
+# anonymous mirror and site URLs (env ANON_REPO_URL / ANON_SITE_URL, or the
+# placeholders below until the mirror exists).
+replace:
+  - ['https?://pikulsomesh\.github\.io/open-weight-model-atlas/?', '{site}/']
+  - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/actions/runs/(\d+)', '{repo}#ci-run-\1']
+  - ['https?://github\.com/pikulsomesh/open-weight-model-atlas/(?:tree|blob|raw)/[^/\s"'')]+/', '{repo}/']
+  - ['https?://github\.com/pikulsomesh/open-weight-model-atlas(?:\.git)?', '{repo}']
+  - ['\.github/workflows/', 'ci/workflows/']
+  - ['pikulsomesh/open-weight-model-atlas', 'anonymous/edge-atlas']
+  - ['open-weight-model-atlas', 'edge-atlas']
+  - ['pikulsomesh', 'anonymous']
+  - ['(?i)\bsomesh''s\b', 'the author''s']
+  - ['(?i)\bsomesh\b', 'the author']
+
+placeholders:
+  repo: https://anonymous.4open.science/r/edge-atlas
+  site: https://edge-atlas.github.io/atlas
+
+# Must not appear anywhere in the copy (e-mail and tracking checks for the
+# site live in tools/check_anonymity.py, since license texts quote vendor e-mails) (checked after replacement, text and
+# binary files). Extra private terms come from the ANON_EXTRA_TERMS secret,
+# one per line, so they are never written into the repository.
+forbid:
+  - '(?i)pikulsomesh'
+  - '(?i)open-weight-model-atlas'
+  - '(?i)somesh'
+  - '(?i)claude\.ai/code/(?:session|project)'

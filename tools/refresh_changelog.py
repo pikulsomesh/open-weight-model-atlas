@@ -72,7 +72,8 @@ def render(a) -> str:
     nm = load(a.new_models)
     om, nwm = models(old, "edge"), models(new, "edge")
     added, removed = sorted(set(nwm) - set(om)), sorted(set(om) - set(nwm))
-    L = [f"# Atlas refresh {a.date}", ""]
+    kind = "Live atlas update" if getattr(a, "mode", "full") == "live" else "Atlas refresh"
+    L = [f"# {kind} {a.date}", ""]
     L.append(f"Build {old.get('generated_at', 'n/a')} -> {new.get('generated_at', 'n/a')}"
              + (f" ([workflow run]({a.run_url}))" if a.run_url else "") + ".")
     L.append("")
@@ -147,6 +148,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--quality-csv", nargs="*", default=[])
     ap.add_argument("--run-url", default="")
     ap.add_argument("--date", required=True)
+    ap.add_argument("--mode", default="full", choices=["full", "live"])
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     text = render(a)

@@ -1,0 +1,551 @@
+%% Extended analyses of the frozen snapshot. Every number is written by paper/analyses.py (keys x.*).
+%% No new runs: inputs are the snapshot, curated/quant_retention_measured.csv and MEASURED speed rows.
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: how robust is the frontier comparison?}
+\label{app:x-robust}
+\begin{insection}
+\item Does the robust-set median move under other metric, reference, edge or date choices? The median moves a few points, but it is pinned to one metric; the per-metric range and the edge model's size move most (Table~\ref{tab:x-sens}, Figure~\ref{fig:x-sens}).
+\item How old are the references, and what happens against the newest large models? \AV{cur.stale.n} of \AV{frontier.large.robust.n} are \AV{cur.stale.age.min}--\AV{cur.stale.age.max} months old; against the newest published large-model scores the median is \AV{cur.ratio.median}\% (Table~\ref{tab:ref-age}).
+\item Does the catalog miss a stronger model on the leaderboards? The matcher finds \AV{x.recall.lmarenatext.recall}\% of arena and \AV{x.recall.gpqadiamond.recall}\% of GPQA rows; we resolved the rest by hand, and no still-unmatched row on the other metrics beats a reference (Tables~\ref{tab:x-recall} and~\ref{tab:x-resolved}).
+\end{insection}
+
+The medians over the \AV{frontier.large.robust.n} robust-set metrics (\AV{frontier.large.robust.lo.median}\% if only unquantized files fit, \AV{frontier.large.robust.ratio.median}\% if any file of at least 3.5 bits does; the table uses the latter) rests on choices a reader could make differently: which metrics count, which model is the reference, which model counts as fitting, and when the comparison is made. The arena enters as twice a win rate (Eq.~\ref{eq:norm}), another scale than the \AV{frontier.large.robust.noarena.n} accuracy ratios; without it the median is \AV{frontier.large.robust.noarena.ratio.median}\% (\AV{frontier.large.robust.noarena.lo.median}\% if only unquantized files fit). Table~\ref{tab:x-sens} recomputes it under each alternative, one change at a time, on the same frozen snapshot. Read the Range column, not only the median: the \AV{frontier.large.robust.n} values are \AV{frontier.m.textchatlmarenatext.ratio} (arena, twice the win rate), \AV{frontier.m.textreasoninggpqadiamond.ratio} (GPQA Diamond, after hand-resolving missed matches) and \AV{frontier.cluster.stale.min}--\AV{frontier.cluster.stale.max}\% on \AV{cur.stale.names}, whose references are \AV{cur.stale.age.min}--\AV{cur.stale.age.max} months old (Table~\ref{tab:ref-age}); this median is not a headline in the main text. An unchanged median therefore shows little stability by itself; across the date rows the lowest per-metric value moves between \AV{x.sens.date.lowmin} and \AV{x.sens.date.lowmax}\%. The robust set holds gap metrics only: \AV{frontier.large.robust.withew.names} meets both thresholds, but its best model fits, so it is an edge-wins row and outside the set (counted, the median is \AV{frontier.large.robust.withew.median}\%). The robust-set thresholds ($n\geq 20$, at least 5 models above 10B) were chosen after the first snapshot; the planned analysis (Appendix~\ref{app:prereg}, F1) is the median over sub-areas of the best reachable composite score, \AV{edge.best9b.median}\% over \AV{edge.best9b.n} sub-areas (\AV{edge.best9b.n90} at 90 or more), which includes sub-areas that read 100 by construction and is therefore not our headline.
+
+\textbf{Inclusion.} Relaxing or tightening the thresholds moves the median between \AV{x.sens.incl.min} and \AV{x.sens.incl.max}\% (between \AV{x.sens.min} and \AV{x.sens.max}\% over every row of Table~\ref{tab:x-sens}); with all \AV{x.sens.allgap.n} gap metrics it is \AV{x.sens.allgap.median}\%. \textbf{Reference.} A single strong large model does not drive the result: against the second-best open model the median is \AV{x.sens.second.median}\%, after removing the top large model \AV{x.sens.drop1.median}\% and after removing the top three \AV{x.sens.drop3.median}\%. Against the best commercially usable model it is \AV{x.sens.comref.median}\%. \textbf{Edge model.} The edge side matters more. If only the unquantized file may fit, the median drops to \AV{x.sens.lower.median}\%; restricting the edge to models of at most 4B parameters gives \AV{x.sens.le4b.median}\% and at most 2B \AV{x.sens.le2b.median}\%. Restricting either side to commercially usable models leaves it at \AV{x.sens.comboth.median}\%. \textbf{Evidence and date.} Using leaderboard scores only gives \AV{x.sens.pub.median}\%. Re-running the comparison with only the models released by mid-2025, end of 2025 and mid-2026 gives \AV{x.sens.as202506.median}, \AV{x.sens.as202512.median} and \AV{x.sens.as202606.median}\%: the median has held while the frontier moved, although single metrics moved more: the text-arena ratio fell during 2025 as large mixture-of-experts models arrived and recovered only partly in 2026 (Figure~\ref{fig:x-sens}C).
+
+For a reader the strongest lever is the device (Figure~\ref{fig:x-sens}). The median rises from \AV{x.sens.cap0p5.median}\% with models of at most 0.5B parameters to \AV{x.sens.cap2.median}\% at 2B, \AV{x.sens.cap4.median}\% at 4B and \AV{x.sens.cap9.median}\% at 9B. By device tier, as scenario calculations (only the 16\,GB CPU tier is measured; the others use assumed memory shares and no device was timed), 4\,GB single-board computers, 8\,GB phones and 8\,GB CPU laptops reach \AV{x.sens.tier.sbc4g.median}\%, while 8\,GB Apple laptops and every 16\,GB tier reach \AV{x.sens.tier.cpu4c16g.median}\%. These medians are over \AV{frontier.large.robust.n} metrics, so a single metric can move them by several points; the per-metric lines in the figure show the spread.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{The robust-set median (upper bound) moves by a few points under alternative choices of metrics, reference and date; the size of the edge model moves it most.} Each row changes one choice from the robust set (marked) and recomputes the median over the metrics that qualify. Robust set: gap metrics with at least 20 scored models, 5 of them above 10B. Range: smallest and largest per-metric ratio. Date rows use only models released by that date on both sides.}
+\label{tab:x-sens}
+\gentab{tab_x_sens}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_sens}
+\caption{\textbf{What a small device gives up depends mostly on how large a model it can hold.} Best model that fits as \% of the best open model, per robust gap metric (gray) and their median (red). \textbf{A}~By parameter cap on the edge model. \textbf{B}~By device tier, a scenario calculation: a file of at least 3.5 bits fits the tier under its assumed memory share; only the 16\,GB CPU tier is measured, and no device was timed. \textbf{C}~Using only models released by each date, on both sides.}
+\label{fig:x-sens}
+\end{figure}
+
+\paragraph{Does the catalog miss a stronger model?} Leaderboards list models by display name, and the atlas joins a score only when the name matches a cataloged repository. A large model that the join misses could be a stronger reference than the one we use, which would make the edge look better than it is. We kept every leaderboard row that did not match (Table~\ref{tab:x-recall}). The matcher's recall is complete on IFEval and BigCodeBench, whose leaderboards key models by repository, \AV{x.recall.mmmuval.recall}\% on MMMU, and only \AV{x.recall.lmarenatext.recall}\% on the text arena and \AV{x.recall.gpqadiamond.recall}\% on GPQA Diamond, whose rows use display names. Because these two metrics carry the headline, we resolved every one of their \AV{x.res.rows} unmatched rows by hand (\texttt{curated/headline\_match\_overrides.csv}), each classed as edge-sized (at most 10B parameters), larger, or without released weights (\AV{x.res.excluded}, Qwen-Max), with the parameter count and its source (model card, vendor page or the name). The figure script joins them to the snapshot before any table or figure is drawn: a larger row becomes a reference-only record (no files, no fit, no license tier, excluded from every catalog count, dated by the leaderboard snapshot, which can only be later than its release), and an edge-sized row is attached to its cataloged model (\AV{res.attached} rows: Ministral-8B on both metrics, and Vicuna-7B and Mistral-7B-Instruct on the arena). The \AV{res.dropped} edge-sized rows of uncataloged models, mostly 2023 chat models, are left out; \AV{x.res.dropped.beat} of them would beat the best fitting model. Table~\ref{tab:x-resolved} gives the resulting values. Before resolution the upper values were \AV{x.res.pre.gpqa}\% (GPQA, unchanged by it) and a \AV{x.res.pre.arena}\% win rate; on the arena the missed rows include a newer reference (\AV{x.res.lmarenatext.ref}), which lowers it. On the other robust metrics no still-unmatched row beats our reference.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{The name matcher misses most arena and GPQA rows, which we resolve by hand; on the other robust metrics no missed row beats a reference.} Matched rows (by the matcher) and unmatched rows per robust metric, the matcher's recall, still-unmatched rows above our reference, and the best-fitting ratio (\%) as reported (after hand resolution for arena and GPQA), with those rows as reference (Adj.), and additionally counting still-unmatched rows whose name gives at most 9B parameters as edge models (Edge adj.).}
+\label{tab:x-recall}
+\gentab{tab_x_recall}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{With every missed leaderboard entry resolved by hand, the two current robust metrics give \AV{x.res.gpqadiamond.up}\% (GPQA Diamond) and a \AV{x.res.lmarenatext.win}\% win rate (arena).} Matched rows, hand-resolved rows and how many are edge-sized, the best fitting model, and the ratio under the upper bound (any published file of $\geq$3.5 bits) and lower bound (unquantized file). The arena ratio is twice the win rate against the reference (Eq.~\ref{eq:norm}).}
+\label{tab:x-resolved}
+\gentab{tab_x_resolved}
+\end{table}
+
+\paragraph{How old are the references?} A reference is the best open model on the metric's source at the snapshot, so it is only as fresh as the source. The text arena and GPQA Diamond references were released within the last year; the \AV{cur.stale.names} references (IFEval from the archived Open LLM Leaderboard, MMMU and MathVista from one VLMEvalKit run) are \AV{cur.stale.age.min}--\AV{cur.stale.age.max} months old (Table~\ref{tab:ref-age}). Newer large open models rarely appear on these sources, but many report IFEval and MMMU in their model cards or technical reports. We collected these for current large open models (\texttt{curated/current\_frontier\_refs.csv}, with source links, accessed 2026-12-09) and used the strongest as the reference wherever it beats the snapshot's. The strongest is Qwen3.5-397B-A17B (February 2026) on both, at 92.6 on IFEval and 85.0 on MMMU; its card does not name the MMMU split. IFEval then falls from \AV{frontier.m.textchatifeval.ratio}\% to \AV{cur.ifeval.ratio}\% and MMMU from \AV{frontier.m.visionvqammmuval.ratio}\% to \AV{cur.mmmuval.ratio}\%, a pessimistic bound. The new references are self-reported and use the developer's own prompt and scoring variant, while the edge scores come from the leaderboards. We found no large model released after the BigCodeBench leaderboard's last update that reports the Complete split. None of the \AV{sr.total} scores in the \AV{frontier.large.robust.n} pools comes from a model card.
+
+\begin{table*}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{\AV{cur.stale.n} of the \AV{frontier.large.robust.n} references are older than 12 months; against the newest published large-model scores, the best fitting model's share falls on IFEval and MMMU.} Snapshot reference: best open model on the metric's source, its release month, age at the snapshot (\AV{atlas.date}) and the best fitting model's ratio (upper bound). Current reference: the strongest large open model's own published score, where it beats the snapshot reference (model card or technical report, self-reported; \texttt{curated/current\_frontier\_refs.csv}), and the ratio against it. --: no newer published score.}
+\label{tab:ref-age}
+\gentab{tab_ref_age}
+\end{table*}
+
+\paragraph{Sources and protocols of the \AV{frontier.large.robust.n} robust-set metrics.} Within each pool, small and large models are scored by one harness, so a ratio compares like with like; Table~\ref{tab:protocols} lists what that harness is. The exception is GPQA Diamond, where Epoch AI runs each model at several reasoning-effort levels and we keep the best one, so reasoning models are scored in their thinking mode and others without one. The 95\% intervals from resampling the benchmark items (binomial, both the best fitting model and the reference) are, for the lower bound: IFEval \AV{frontier.m.textchatifeval.lo.cilo}--\AV{frontier.m.textchatifeval.lo.cihi}\%, GPQA Diamond \AV{frontier.m.textreasoninggpqadiamond.lo.cilo}--\AV{frontier.m.textreasoninggpqadiamond.lo.cihi}\% (\AV{frontier.m.textreasoninggpqadiamond.items} items), BigCodeBench \AV{frontier.m.textcodingbigcodebenchcomplete.lo.cilo}--\AV{frontier.m.textcodingbigcodebenchcomplete.lo.cihi}\% and MMMU \AV{frontier.m.visionvqammmuval.lo.cilo}--\AV{frontier.m.visionvqammmuval.lo.cihi}\%; they ignore the choice of the best model, which Appendix~\ref{app:x-ranks} resamples. Only the arena and GPQA Diamond sources pass the retirement rule of Appendix~\ref{app:datasheet} (updated in the last 12 months); restricted to them, the best fitting model reaches \AV{frontier.m.textchatlmarenatext.lo}--\AV{frontier.m.textchatlmarenatext.ratio}\% and \AV{frontier.m.textreasoninggpqadiamond.lo}--\AV{frontier.m.textreasoninggpqadiamond.ratio}\%.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\caption{Selection-aware 95\% intervals for the robust-set metrics. In each of 2,000 draws every model's score is redrawn (binomial over the benchmark's items, or normal from LMArena's published 95\% interval) and both the best fitting model and the reference are picked again. Orig.: only unquantized files fit (lower bound); Ratio: any published file of $\geq$3.5 bits fits (upper bound). Same edge / Same ref.: share of draws in which the point estimate's best fitting model and reference are picked again.}
+\label{tab:frontier-ci}
+\gentab{tab_frontier_ci}
+\end{table}
+
+\begin{table*}[!htb]
+\centering
+\scriptsize
+\caption{Sources and protocols of the \AV{frontier.large.robust.n} robust-set metrics (from \texttt{config/sources.yaml}). One harness scores every model in a pool unless noted.}
+\label{tab:protocols}
+\begin{tabular}{@{}lp{3.2cm}p{5.6cm}p{2.0cm}p{2.6cm}@{}}
+\toprule
+Metric & Source & Protocol & Updated & Terms \\
+\midrule
+LMArena text & LMArena leaderboard dataset (Hugging Face) & default view, no style control, \texttt{latest} split at the snapshot build; each model as served by its provider, thinking mode included & weekly & CC BY 4.0 \\
+IFEval & Open LLM Leaderboard v2 (archived) & lm-eval-harness, 0-shot, chat template, original precision; raw accuracy & frozen (archived) & not stated \\
+GPQA Diamond & Epoch AI Benchmarking Hub & Inspect harness, mean score; best of the reasoning-effort levels Epoch ran for the model & daily & CC BY \\
+BigCodeBench & BigCodeBench results dataset & Complete split (full), greedy pass@1 & last result 2025-04 & not stated \\
+MMMU & OpenCompass OpenVLM leaderboard & VLMEvalKit, MMMU validation, overall & file of 2025-09-17 & not stated \\
+MathVista & OpenCompass OpenVLM leaderboard & VLMEvalKit, MathVista testmini, overall & file of 2025-09-17 & not stated \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: how the edge frontier moves}
+\label{app:x-time}
+\begin{insection}
+\item Does a newer small model score like an older, larger one? Release date raises the score at fixed size on \AV{x.scal.nyear} of \AV{x.scal.nmetrics} metrics (\S\ref{app:x-scaling}).
+\item How long until a model that fits 16\,GB catches up with the open frontier? Months for vision-language metrics, longer or not yet for text reasoning (\S\ref{app:x-lag}).
+\end{insection}
+The main text compares models at one date. Release dates let the same records answer two further questions a reader choosing a model asks: does a newer small model score like an older, larger one, and how long after the open frontier moves does a model that fits 16\,GB follow? \textbf{Release date} is the creation date of the Hugging Face repository (\lev{published} hub metadata), which can trail a model's announcement by days and, for re-uploads, by more. We use leaderboard and harness scores only; the seven self-reported model-card values in the snapshot measure other variants of their benchmark (\S\ref{sec:validity}) and are left out. A metric is analysed if at least 12 models with a size and a date carry a score (time series: 6).
+
+\subsection{Size and release date}
+\label{app:x-scaling}
+For each metric we fit, over models, $y = \beta_0 + \beta_s \log_{10} P + \beta_t\, t + \varepsilon$, with $P$ total parameters and $t$ release date in years. Where both slopes are positive and the size slope is well determined ($\beta_s > 4\,\mathrm{SE}$), $10^{\beta_t/\beta_s}$ expresses one year of release date as a multiple of parameters. Because models of one organization share data and training recipes, its interval comes from a bootstrap that resamples organizations, not models. Table~\ref{tab:x-scaling} and Figure~\ref{fig:x-scaling} give the fits.
+
+Size raises the score on \AV{x.scal.nsize} of the \AV{x.scal.nmetrics} metrics and release date on \AV{x.scal.nyear}. Where both are well determined, a model released one year later scores, at the same size, as if it had \AV{x.scal.ifeval.equiv}$\times$ the parameters on IFEval (95\% CI \AV{x.scal.ifeval.equiv.lo}--\AV{x.scal.ifeval.equiv.hi}), \AV{x.scal.mtebmean.equiv}$\times$ on MTEB (\AV{x.scal.mtebmean.equiv.lo}--\AV{x.scal.mtebmean.equiv.hi}), \AV{x.scal.lmarenatext.equiv}$\times$ on the text arena (\AV{x.scal.lmarenatext.equiv.lo}--\AV{x.scal.lmarenatext.equiv.hi}) and \AV{x.scal.mmmuval.equiv}$\times$ on MMMU (\AV{x.scal.mmmuval.equiv.lo}--\AV{x.scal.mmmuval.equiv.hi}); for GPQA Diamond and MathVista the intervals span more than an order of magnitude (Table~\ref{tab:x-scaling}). On the text arena, an 8B model is expected to rate like a model of about 60B parameters released a year earlier. The direction agrees with the ``densing law'' of \citet{xiao2024densing}, who estimate that capability per parameter of language models doubles about every three months. Two sensitivity checks change little: averaging a model's scores instead of taking its best gives the same multiples, and counting active instead of total parameters changes only the text arena (\AV{x.scal.lmarenatext.active}$\times$), where several recent large models are mixtures of experts. On \AV{x.scal.nonly.size} the date adds nothing once size is fixed; we did not test why, and the BigCodeBench leaderboard in the snapshot stops at models released in April 2025.
+
+The fits are descriptive, not causal. Newer models are also more often trained on benchmark-like data, so part of $\beta_t$ may be contamination rather than capability \citep{singh2025illusion}; the vision-language scores come from one evaluation snapshot (published September 2025, last scored release August 2025), so later models are missing; and the hub date is a noisy proxy for training date.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{At the same size, a newer model scores as if it had several times the parameters on instruction following, embeddings, the text arena and vision-language benchmarks; on speech recognition, classification and code the date adds nothing at matched size.} OLS of score on $\log_{10}$ parameters and release year, one row per model (best score if several). Slopes with 95\% intervals ($\pm1.96$ SE); bold: interval excludes 0. 1 yr $\approx$: one year of release date as a parameter multiple, $10^{\beta_t/\beta_s}$, with a 95\% interval from 1,000 bootstrap resamples of organizations; shown only where both slopes are positive and $\beta_s > 4$\,SE. Active: the same with active instead of total parameters; Mean: each model's mean instead of best score. LibriSpeech WER$^-$: sign flipped so that positive is better. Fractions are reported as points (0--100); OCRBench is out of 1,000. VBench: frontier match under review (\S\ref{sec:f-reach}). $n$ counts every cataloged model scored on the metric, in any sub-area and base checkpoints included, so it usually exceeds Table~\ref{tab:frontier}'s $n$, which counts only models scored in the sub-area; on the arena and GPQA it is smaller, because these fits use dated, matched models only and leave out the undated hand-resolved rows of \S\ref{sec:f-reach}.}
+\label{tab:x-scaling}
+\gentab{tab_x_scaling}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_scaling}
+\caption{\textbf{At the same size, newer models score higher on the text arena, vision-language benchmarks and MTEB, but not on code.} Score against total parameters (log scale), one marker per model, shade by release date; circles: models with a file that fits 16\,GB (edge), squares with blue edge: larger models. Dashed line: 9.8B, the largest edge model. Second title line: one year of release date as a parameter multiple with its 95\% interval (Table~\ref{tab:x-scaling}). \textbf{A}~LMArena text (Elo). \textbf{B}~MMMU. \textbf{C}~MathVista. \textbf{D}~GPQA Diamond. \textbf{E}~BigCodeBench (Complete split). \textbf{F}~MTEB mean. Snapshot \AV{atlas.version}.}
+\label{fig:x-scaling}
+\end{figure}
+
+\subsection{How long until a model that fits catches up?}
+\label{app:x-lag}
+For each metric we order models by release date and mark each \emph{frontier step}, a release that beats every earlier score. For each step set by a model that does not fit 16\,GB, the \emph{lag} is the time until the first edge model matches it. A step not matched by the metric's last scored release (its \emph{data end}) is censored there, so a metric whose scores stop early (the vision-language scores end in August 2025) is not credited with time it was not observed. We summarize lags with the Kaplan--Meier product-limit estimator, which uses censored steps for as long as they were observed, and report its median (``n.r.'', not reached, when fewer than half the steps are matched by the end of follow-up) and the share matched within 6 and 12 months (Table~\ref{tab:x-lag}, Figure~\ref{fig:x-lag}). Steps are few per metric (3--14), so these are descriptive estimates. A median is only as firm as the number of steps still observed at that time (``at risk''); we report that number and call a median with fewer than 3 at risk not well determined.
+
+The lags split by modality. In the vision-language benchmarks the Kaplan--Meier median is \AV{x.lag.ocrbench.median} months on OCRBench, \AV{x.lag.mathvista.median} on MathVista and \AV{x.lag.mmmuval.median} on MMMU, and the Kaplan--Meier share matched within 12 months is 100\% on all three. These rest on the evaluation snapshot (last scored release August 2025) that \S\ref{sec:f-reach} declines to use for current frontier claims; here they describe 2023--2025 only. On IFEval the median is \AV{x.lag.ifeval.median} months (\AV{x.lag.ifeval.w12}\% matched within a year), but its scores also end early (\AV{x.lag.ifeval.end}), so it carries the same caveat, and on MTEB edge models set all \AV{x.lag.mtebmean.steps} frontier steps themselves. Text that needs knowledge or long reasoning behaves differently: on the text arena \AV{x.lag.lmarenatext.matched} of \AV{x.lag.lmarenatext.nlarge} steps by larger models were matched, the median is \AV{x.lag.lmarenatext.median} months and only \AV{x.lag.lmarenatext.w12}\% were matched within a year; on GPQA Diamond \AV{x.lag.gpqadiamond.matched} of \AV{x.lag.gpqadiamond.nlarge} were matched (\AV{x.lag.gpqadiamond.w12}\% within a year), and its median of \AV{x.lag.gpqadiamond.median} months rests on \AV{x.lag.gpqadiamond.atrisk} steps still observed, so it is not well determined; on LongBench v2 none of \AV{x.lag.longbenchv2.nlarge}. VBench, whose frontier match is under review (\S\ref{sec:f-reach}) and which is saturated (Appendix~\ref{app:x-catalog}), is listed in Table~\ref{tab:x-lag} but not interpreted. Restricting ``edge'' to models of at most 4B parameters lengthens most lags and leaves more steps open (last column of Table~\ref{tab:x-lag}).
+
+For comparison, \citet{cottier2024open} estimate that open models trailed closed ones by about 14 months on text benchmarks in 2024; our lags compare edge-sized open models with larger \emph{open} models, so the two are not additive. Two errors affect the lags in both directions: a frontier step by a model the snapshot misses is invisible (which can shorten or lengthen a lag), and the hub creation date can trail a release.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Models that fit 16\,GB matched larger models' vision-language steps within a year, but most text-arena, reasoning and long-context steps stay open.} Data end: release month of the last scored model (censoring date); Steps: releases that beat every earlier score; By edge / By larger: steps set by a model that fits 16\,GB / by a larger model; Matched: steps by larger models later matched by an edge model; KM median: Kaplan--Meier median lag in months, with the steps still at risk at that time in parentheses ($^\ast$: fewer than 3, not well determined; n.r.: not reached); $\leq$6 / $\leq$12 mo: Kaplan--Meier share matched within 6 and 12 months; $\leq$4B: KM median with ``edge'' restricted to models of at most 4B parameters, and steps still open. The VBench text-to-video match is under review (\S\ref{sec:f-reach}) and the metric is saturated (Table~\ref{tab:x-saturation}), so its row is descriptive only.}
+\label{tab:x-lag}
+\gentab{tab_x_lag}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_lag}
+\caption{\textbf{Up to 2025 the best model that fits 16\,GB tracked the open frontier closely in vision-language and embeddings; it trails in the text arena and graduate-level reasoning.} Running best score over release dates for all open models (solid blue) and for models with a file that fits 16\,GB (dashed red); markers: individual models (squares larger, circles edge); under each panel: Kaplan--Meier median lag and matched steps. \textbf{A}~LMArena text. \textbf{B}~GPQA Diamond. \textbf{C}~MMMU. \textbf{D}~MathVista. \textbf{E}~OCRBench. \textbf{F}~MTEB mean. Lines end at each metric's data end; the vision-language panels come from one evaluation snapshot (last scored release August 2025).}
+\label{fig:x-lag}
+\end{figure}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: two years, month by month}
+\label{app:x-retro}
+\begin{insection}
+\item How close was the best model that fits 16\,GB to the best open model at each month end of the last two years? Figures~\ref{fig:x-retro-grid} and \ref{fig:x-retro}A, Table~\ref{tab:x-retro}.
+\item How often did each side move? Figure~\ref{fig:x-retro}B.
+\item Why do the 2026 curves look flat? Most 2026 releases carry no score yet (Figure~\ref{fig:x-retro}C).
+\end{insection}
+
+We replay the snapshot by release date. At each of \AV{x.retro.months} month ends from December 2024 to the snapshot (\AV{atlas.date}), we take every scored model released by then and record the best model with a file of at least 3.5 bits that fits 16\,GB and the best open model of any size. This covers the \AV{x.retro.subs} primary metrics in \AV{x.retro.nsub} sub-areas with at least \AV{x.retro.min} scored models that fit; the other sub-areas have too few dated scores. Scores are the snapshot's, attached at the model's release date, so the replay shows what existed at each month, not what a reader could have known then.
+
+\textbf{The gap held overall and moved per metric.} This replay uses dated models only, so it leaves out the hand-resolved leaderboard rows of \S\ref{sec:f-reach}, which carry no release date; its arena and GPQA values are the pre-resolution ones. Over the \AV{x.retro.gap.n} metrics where a model above 10B is scored and at least \AV{x.retro.min} that fit (a wider set than the robust set of \S\ref{sec:f-reach}, which need 20 scored models, and than the \AV{frontier.large.n} gap metrics of Table~\ref{tab:frontier}, which exclude metrics where a model that fits leads), the median best-fitting model stood at \AV{x.retro.gap.202412.median}\% of the open best in December 2024, \AV{x.retro.gap.202512.median}\% in December 2025 and \AV{x.retro.gap.202612.median}\% at the snapshot (Figure~\ref{fig:x-retro}A). Single metrics moved in both directions. On the text arena the large open frontier pulled away during 2025 (\AV{x.retro.lmarenatext.202412}\% in December 2024, \AV{x.retro.lmarenatext.202512}\% a year later) and models that fit recovered part of it in 2026 (\AV{x.retro.lmarenatext.202612}\%); the arena ratio is a win rate computed from the Elo difference (Eq.~\ref{eq:norm}), so a gap of 100--200 Elo already moves it by tens of points. On GPQA Diamond the ratio swings as new large and small reasoning models alternate in the lead: \AV{x.retro.gpqadiamond.202412}, \AV{x.retro.gpqadiamond.202506}, \AV{x.retro.gpqadiamond.202512}, \AV{x.retro.gpqadiamond.202606} and \AV{x.retro.gpqadiamond.202612}\% at the end of 2024, mid-2025, end of 2025, mid-2026 and the snapshot. On MMMU models that fit closed the gap during 2025 (\AV{x.retro.mmmuval.202412}\% to \AV{x.retro.mmmuval.202512}\%). In speech, retrieval, image generation and classic vision the best open model is itself one that fits, so the two lines coincide (Figure~\ref{fig:x-retro-grid}) and progress shows as the red line rising: new text-to-speech, voice-cloning and speech recognition models set new bests in 2026. Across all metrics a model that fits set a new best \AV{x.retro.changes.total} times and the open frontier \AV{x.retro.fchanges.total} times (Figure~\ref{fig:x-retro}B); \AV{x.retro.improved.2025} metrics saw a new best that fits in 2025 and \AV{x.retro.improved.2026} in 2026.
+
+\textbf{2026 is under-scored, not stagnant.} Of the \AV{x.retro.releases.2026} edge models released in 2026, \AV{x.retro.scored.2026} carry a score (Figure~\ref{fig:x-retro}C), because the largest sources are frozen or old: the archived Open LLM Leaderboard, one VLMEvalKit release from September 2025 (\S\ref{app:x-catalog}). Flat lines in 2026 therefore mostly reflect when benchmarks were last run; the same lag censors the catch-up times of \S\ref{app:x-lag}. The same replay on monthly snapshots with the atlas's own harness scores will separate the two; the release pipeline is built to produce one snapshot a month.
+
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_retro}
+\caption{\textbf{The median gap was stable over two years, new bests arrive on both sides every few months, and most 2026 releases are not yet scored.} \textbf{A}~Best model that fits as \% of the best open model released by each month end, per metric where a model above 10B is scored (gray) and their median (red). \textbf{B}~Metrics with a new best model that fits (red) and a new best open model (blue), per month. \textbf{C}~Edge models released per month (gray) and those with a \lev{measured} or \lev{published} score (red).}
+\label{fig:x-retro}
+\end{figure}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_retro_grid}
+\caption{\textbf{Month by month, the best model that fits 16\,GB tracks the best open model in most areas; in text the frontier moves away and models that fit follow with a lag.} Running best score among models released by each month end, from December 2024 to the snapshot, as \% of the best open model at the snapshot (Eq.~\ref{eq:norm}); red: best model with a file of $\geq$3.5 bits that fits 16\,GB (score of the original, upper bound); blue dashed: best open model of any size; gray: the gap. Where the lines coincide, the best open model fits. The \AV{x.retro.panels} panels are the metrics where the two differ at some month or the best model that fits changed; the others are flat and listed in Table~\ref{tab:x-retro}. $^\ast$VBench match under review.}
+\label{fig:x-retro-grid}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Two years of the edge gap at six-month steps.} Best model that fits 16\,GB as \% of the best open model released by each date (Eq.~\ref{eq:norm}); last two columns: months in which a new best model that fits appeared. $^\circ$No model above 10B is scored, so 100 means the best scored model fits. $^\ast$VBench match under review.}
+\label{tab:x-retro}
+\gentab{tab_x_retro}
+\end{table}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: quantization choices}
+\label{app:x-quant}
+\begin{insection}
+\item With fixed memory, a larger model at fewer bits or a smaller one at more? The larger one, down to about 2.5 bits (\S\ref{app:x-memory}).
+\item Does simulated 4-bit rounding predict a real llama.cpp file? Within a median \AV{x.rvs.diff.mad} points for \AV{x.rvs.n} embedding models (\S\ref{app:x-realsim}).
+\item Which models fail when quantized outside text? Specific models, not modalities (\S\ref{app:x-fail}).
+\item Does the family matter at a similar size? Yes, and dynamic int8 hurts decoder-based embedders and speech more than 4-bit weights (\S\ref{app:x-family}).
+\item Can retention be predicted without a benchmark? Kullback--Leibler (KL) divergence ranks it well (\S\ref{app:x-predictors}).
+\end{insection}
+
+\subsection{A larger model at fewer bits, or a smaller one at more?}
+\label{app:x-memory}
+A reader with a fixed memory budget chooses between a larger model at fewer bits and a smaller one at more. The text retention runs (\S\ref{sec:retention}) score every file of \AV{x.mem.nmodels} instruction-tuned models on the same 2,477 items (HellaSwag 1,000, WinoGrande 1,267, ARC-Challenge 210), so chance-adjusted accuracy is comparable across models and \lev{measured} throughout. The released retention file holds ladders for \AV{retfile.text.n} text models; \AV{retention.text.nmodels} of them were merged into the analysed snapshot and are the only ones in the main text and Figure~\ref{fig:main-quant}, this analysis uses the \AV{x.mem.nmodels} with complete ladders, and the family table (Table~\ref{tab:x-family}) all \AV{retfile.text.n}. Likewise, \AV{w4.asr.n} speech recognizers have simulated 4-bit rows and the \AV{x.fam.wo.asr.n} of them with an int8 row enter the int8 comparison. File sizes are exact byte sizes of the same files, from the snapshot's hub metadata or recorded by our speed runs (\AV{x.mem.exact} files); for \AV{x.mem.sibling} files we take the same llama.cpp quantization type of the same model from another uploader, and for \AV{x.mem.nominal} we use parameters times llama.cpp's nominal bits per weight (\lev{predicted}).
+
+Of \AV{x.mem.npoints} files, \AV{x.mem.npareto} lie on the accuracy-versus-size Pareto front, \AV{x.mem.pareto.lowbits} of them below 6 bits and none at 16 bits (Figure~\ref{fig:x-memory}A,B). Within a family, we compare each smaller model's 8- or 16-bit file with the best file of a larger sibling that is no larger (5\% tolerance). Against a conservative 95\% threshold from the binomial error of both files (median \AV{x.mem.thr.median} points), the larger sibling is better in \AV{x.mem.wins} of \AV{x.mem.pairs} comparisons, indistinguishable in \AV{x.mem.ties} and worse in \AV{x.mem.losses}; the median difference is \AV{x.mem.gain.median} points (Figure~\ref{fig:x-memory}C). Bits decide the sign. Splitting post hoc, at a threshold chosen after seeing where the losses fall: when the larger sibling's file has at least \AV{x.mem.minbits} bits per weight it wins \AV{x.mem.ge.wins} of \AV{x.mem.ge.pairs} and never loses (winning files \AV{x.mem.win.bits.min}--\AV{x.mem.win.bits.max} bits); both losses are 1--2-bit files (IQ2\_XXS, IQ1\_M). With exact file sizes on both sides only, the larger sibling at \AV{x.mem.minbits} bits or more wins \AV{x.mem.ge.exact.wins} of \AV{x.mem.ge.exact.pairs}; the other comparisons use a same-type file from another uploader for the Qwen3-8B side (\AV{x.mem.pairs.sibling} comparisons; no nominal sizes). The comparisons are not independent: they involve \AV{x.mem.pairs.models} models and \AV{x.mem.pairs.qwen3} of the \AV{x.mem.pairs} have a Qwen3 model as the smaller sibling. This agrees with \citet{lee2025tradeoffs}. For a reader, the evidence provisionally favours spending memory on parameters rather than precision down to about 2.5 bits, but not below (\AV{x.mem.ge.pairs} comparisons above the post hoc line, \AV{x.mem.ge.exact.pairs} with exact sizes), in text, for families of at most 8B parameters, on three multiple-choice tasks; generation quality and other modalities may differ.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_memory}
+\caption{\textbf{At a fixed file size, a larger model at 2.5 bits or more (winners at \AV{x.mem.win.bits.min}--\AV{x.mem.win.bits.max} bits) usually beats a smaller one at 8 or 16 bits; at 1--2 bits it loses.} \lev{measured} chance-adjusted accuracy on the same 2,477 HellaSwag, WinoGrande and ARC-Challenge items for every GGUF file of \AV{x.mem.nmodels} instruction-tuned models. \textbf{A}~Accuracy against file size (log scale); one line per model, colour and marker by family; dashed: Pareto front. \textbf{B}~Bits per weight of all files (gray) and of Pareto-optimal files (red). \textbf{C}~Within-family comparisons at equal or smaller size: accuracy of the larger sibling's best file minus the smaller sibling's 8- or 16-bit file (error bar: 95\% threshold from both files' binomial errors; red: larger wins beyond it; blue: loses; gray: within it).}
+\label{fig:x-memory}
+\end{figure}
+
+\subsection{Does simulated 4-bit rounding predict a real 4-bit file?}
+\label{app:x-realsim}
+The 4-bit numbers outside text in \S\ref{sec:f-retention} come from a simulation: weights rounded to 4 bits in blocks of 32, computation in FP32. A real llama.cpp file differs in three ways: it quantizes every weight matrix (Q4\_0) or mixes 4- and 6-bit blocks (Q4\_K\_M), it computes with 8-bit activations, and it runs another inference stack. To test whether the simulation stands in for real files, we converted \AV{x.rvs.attempted} embedding models with simulated rows to F16 GGUF on the same 4-core runner with llama.cpp's converter, quantized each to Q8\_0, Q4\_0 and Q4\_K\_M, and scored every file on the same SciFact items (\lev{measured}). The converter supports \AV{x.rvs.converted} of them; the rest fail on tokenizers or architectures it does not handle. Real retention is measured against the converted F16 file, simulated retention against FP32 PyTorch. We keep the \AV{x.rvs.n} models whose F16 file scores within \AV{x.rvs.tol} nDCG points of FP32 PyTorch, so that both pipelines evaluate the same model (the others differ in pooling or prefixes after conversion).
+
+The simulation tracks the real file closely (Figure~\ref{fig:x-realsim}). The median model keeps \AV{x.rvs.q40.median}\% in a real Q4\_0 file and \AV{x.rvs.sim.median}\% when simulated; the median absolute difference is \AV{x.rvs.diff.mad} points, \AV{x.rvs.diff.within1} of \AV{x.rvs.n} models agree within one point, and the largest gap is \AV{x.rvs.diff.max} points (Spearman $\rho = \AV{x.rvs.rho}$). Real Q4\_K\_M files keep a median of \AV{x.rvs.q4km.median}\%, and Q8\_0 files \AV{x.rvs.q80.median}\% (\AV{x.rvs.q80.within} within half a point of F16), which bounds the noise from re-running the same items. The models that lose most in the simulation also lose most in the real file. The sample is selected: \AV{x.rvs.n} of the \AV{x.rvs.attempted} attempted models passed conversion and the pipeline check, so the agreement holds for BERT-type (including multilingual XLM-RoBERTa) and Qwen3 encoders that llama.cpp converts, on one retrieval task; speech recognition files were not converted.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_realsim}
+\caption{\textbf{Simulated 4-bit rounding predicts what a real llama.cpp 4-bit embedding file keeps.} \lev{measured} nDCG@10 retention on the same SciFact subset for \AV{x.rvs.n} embedding models converted in the job. x-axis: simulated Q4\_0 weights (round-to-nearest, block 32, FP32 compute) as \% of FP32 PyTorch; y-axis: the real file as \% of the converted F16 file. \textbf{A}~Q4\_0. \textbf{B}~Q4\_K\_M. \textbf{C}~Q8\_0 (control). Dashed: equal retention.}
+\label{fig:x-realsim}
+\end{figure}
+
+\subsection{Where does quantization fail outside text?}
+\label{app:x-fail}
+Medians hide the models a reader should not quantize. Table~\ref{tab:x-fail} lists, per area and precision, how many measured models keep less than 95\% and the three that keep least. At int8, \AV{x.fail.int8.below} of \AV{x.fail.int8.n} speech, retrieval and vision models fall below 95\%; the measured int8 set is mostly small (\AV{x.fail.int8.sizes}). The failures are specific models rather than a modality: a bilingual Whisper fine-tune whose transcripts collapse at int8, the smallest Whisper model (tiny), a 4-layer TinyBERT cross-encoder and a BEiT segmentation model (Table~\ref{tab:x-fail}); larger Whisper models stay above 95\%. Under simulated Q4\_0, the embedding models that lose most are style and author embeddings, whose training objective is not retrieval and whose FP32 SciFact scores are already low, so small absolute changes are large relative ones. For a reader, a per-model check is still needed for distilled or very small encoders and for fine-tunes whose original was not measured.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{A few specific models, not whole modalities, lose more than 5\% when quantized.} \lev{measured} retention against FP32 on the same items: int8 = PyTorch dynamic int8 (speech WER as word accuracy kept, retrieval nDCG@10 or reranking, vision task metric); sim.\ Q4\_0 = simulated 4-bit weights (embedding nDCG@10). Areas with at least five models.}
+\label{tab:x-fail}
+\gentab{tab_x_fail}
+\end{table}
+
+\subsection{Does the model family matter?}
+\label{app:x-family}
+Size is the usual guide to how much quantization costs, with larger models losing less. Our \lev{measured} rows let us ask whether the family matters at a similar size (Table~\ref{tab:x-family}, Figure~\ref{fig:x-family}). \textbf{Text.} At Q4\_K\_M the KL divergence to the 16-bit model ranges \AV{x.fam.text.ratio}-fold across the \AV{x.fam.text.n} BF16/F16-referenced models, from \AV{x.fam.text.lo.kld} (\AV{x.fam.text.lo}) to \AV{x.fam.text.hi.kld} (\AV{x.fam.text.hi}), and size does not order them (Spearman $\rho=\AV{x.fam.text.rho}$ with parameters). Within Qwen3 and Llama~3.2 the larger sibling loses less (Qwen3-0.6B \AV{x.fam.kld.qwen30p6b}, 4B \AV{x.fam.kld.qwen34b}; Llama-3.2-1B \AV{x.fam.kld.llama3p21binstruct}, 3B \AV{x.fam.kld.llama3p23binstruct}); within Gemma~3 the 4B model loses more than the 1B (\AV{x.fam.kld.gemma34bit} against \AV{x.fam.kld.gemma31bit}). The Q8\_0-referenced 7--8B models are not comparable with the rest, because their reference is itself quantized, and are shown hollow. With one or two sizes per family we cannot separate the family from training choices such as vocabulary size, distillation or quantization-aware training, so we read this as ``check the family, not only the size''.
+
+\textbf{Embeddings.} We split the \AV{x.fam.emb.enc.n}~+~\AV{x.fam.emb.dec.n} embedding models with simulated 4-bit rows by backbone: decoder language models (Qwen, Gemma, Mistral and similar, matched by name and declared base model) against BERT-style encoders. Under simulated 4-bit weights both keep a median of about 99\% (\AV{x.fam.emb.dec.w4} and \AV{x.fam.emb.enc.w4}\%). Under PyTorch dynamic int8, which also quantizes activations, decoder backbones keep a median of \AV{x.fam.emb.dec.i8}\% and \AV{x.fam.emb.dec.i8.below95} of the \AV{x.fam.emb.dec.i8.n} with an int8 row fall below 95\% (Table~\ref{tab:x-family} counts the \AV{x.fam.emb.dec.n} with a 4-bit row), against \AV{x.fam.emb.enc.i8}\% for encoders; restricted to 0.1--1B parameters the gap remains (\AV{x.fam.emb.dec.mid.i8} against \AV{x.fam.emb.enc.mid.i8}\%). This agrees with the activation outliers reported for decoder language models \citep{dettmers2022llmint8}. \textbf{Speech.} Median WER changes are below a point in every architecture family under both schemes; the large changes are in individual non-English Whisper fine-tunes evaluated on English speech (\AV{x.fam.asr.w4gt1} models worsen by more than one point at 4 bits).
+
+Across both areas, dynamic int8 loses more than weights-only 4-bit for \AV{x.fam.wo.emb.i8worse} of \AV{x.fam.wo.emb.n} embedding models and \AV{x.fam.wo.asr.i8worse} of \AV{x.fam.wo.asr.n} speech recognizers, and breaks \AV{x.fam.wo.asr.i8break} recognizers by more than 10 WER points where 4-bit weights break \AV{x.fam.wo.asr.w4break}. For a reader the practical rule is to prefer a weights-only low-bit file over dynamic activation quantization for decoder-based embedders and for speech, even though int8 has more bits.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_family}
+\caption{\textbf{What quantization costs depends on the family, not only the size, and on whether activations are quantized.} All \lev{measured}. \textbf{A}~Text: mean KL divergence of the Q4\_K\_M file to the 16-bit model against parameters, one line per family (hollow: Q8\_0-referenced 7--8B models, not comparable). \textbf{B}~Embeddings: \% of FP32 nDCG@10 under simulated 4-bit weights and dynamic int8, encoder against decoder-LLM backbones (box: quartiles; values below 70 drawn at 70; dashed: 95\%). \textbf{C}~Speech recognition: change in LibriSpeech WER by architecture family, one marker per model (values above 5 points drawn at 5).}
+\label{fig:x-family}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Quantization loss by family, backbone and architecture.} Text: mean KL divergence over the three retention tasks ($^\ddagger$: Q8\_0 reference). Embeddings: \% of FP32 nDCG@10 on the SciFact subset, median (models below 95\%); backbone from model name and declared base model. Speech: change in WER, points; positive is worse. Simulated Q4\_0: round-to-nearest 4-bit weights, FP32 compute.}
+\label{tab:x-family}
+\gentab{tab_x_family}
+\end{table}
+
+\subsection{Cheap predictors of retention}
+\label{app:x-predictors}
+Accuracy retention needs labeled items and many runs; the KL divergence (KLD) between a quantized file's and its reference's next-token distributions needs neither. Over \AV{x.pred.n} quantized files of \AV{x.pred.nmodels} models, mean KLD ranks retention with Spearman $\rho=\AV{x.pred.kldmean.rho}$, the share of positions with the same top token with $\rho=\AV{x.pred.sametopppct.rho}$ and the perplexity ratio with $\rho=\AV{x.pred.pplratio.rho}$ (Figure~\ref{fig:x-predictors}A,B). The agreement is weaker above 4 bits because the accuracy side is noisy there: the median 95\% interval of a file's retention is \AV{x.pred.ciw.hellaswag} points on HellaSwag, \AV{x.pred.ciw.winogrande} on WinoGrande and \AV{x.pred.ciw.arcchallenge} on the 210-item ARC-Challenge (Figure~\ref{fig:x-predictors}C), and \AV{x.pred.lowkld.below95} of the \AV{x.pred.lowkld.n} files with mean KLD at most 0.01 read below 95\% retention. Per-file differences of a few points above 4 bits in Figure~\ref{fig:main-quant}A are within this noise, which is why the main text reports medians over models. For a reader checking a new quantized file, KLD against the original on a few thousand tokens is a cheaper first test than a benchmark run.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_predictors}
+\caption{\textbf{KL divergence and top-token agreement rank retention well; at small loss, benchmark noise dominates.} \textbf{A}~Accuracy retained (chance-adjusted, mean of three tasks) against mean KLD to the reference file (log scale); red: BF16/F16-referenced, blue squares: Q8\_0-referenced 7--8B models; dashed: 95\%. \textbf{B}~Against the share of tokens whose top prediction matches the reference. \textbf{C}~Width of the 95\% interval of per-file retention by task (HS: HellaSwag, WG: WinoGrande, ARC: ARC-Challenge, with item counts); box: quartiles, red: median.}
+\label{fig:x-predictors}
+\end{figure}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: licenses}
+\label{app:x-license}
+\begin{insection}
+\item Do commercially usable models score lower at matched size and date? We find no general penalty (Figure~\ref{fig:x-license}C).
+\item How has the license mix changed by year and size? Commercially usable models are the majority throughout (Figure~\ref{fig:x-license}A,B).
+\item Do repackaged files keep their original's license tier? Almost all; \AV{x.lic.drift.pct}\% do not.
+\end{insection}
+\paragraph{Unaudited tier E.} \AV{license.all.E.pct}\% of checkpoints are still tier E and counted as not commercially usable, including \AV{license.heldE.n} whose Hub license tag we expect to be tier B once audited (e.g.\ Llama-3.1-Tulu-3-8B). Counted as tier B, they change the best commercially usable model on \AV{license.heldB.changed} metric, and the number of metrics where the commercial pick trails goes from \AV{license.heldB.npos0} to \AV{license.heldB.npos1}.
+
+\textbf{Do commercially usable models score lower?} We detect no penalty against all other models, which is not evidence that none exists. We regress the standardized score on $\log_{10}$ parameters, release year and an indicator for license tier A or B, per metric with at least 30 models and five in each group (\AV{x.lic.eff.n} metrics). The coefficient lies between \AV{x.lic.eff.min} and \AV{x.lic.eff.max} standard deviations; its 95\% interval includes zero for \AV{x.lic.eff.null} metrics and lies above zero for \AV{x.lic.eff.pos}, and no interval reaches a penalty larger than \AV{x.lic.eff.bound} standard deviations (Figure~\ref{fig:x-license}C). ``Other'' includes tier E, which holds models whose license we could not read and may contain commercially usable ones. Against explicitly non-commercial models (tier D) only, with C and E left out, the picture is mixed: on the \AV{x.lic.effd.n} metrics with enough tier-D models, commercially usable models score higher on \AV{x.lic.effd.pos}, indistinguishably on \AV{x.lic.effd.null} and lower on \AV{x.lic.effd.neg} (IFEval, 13 tier-D models). The commercial gap of \S\ref{sec:f-license} is consistent with differences in which models exist under each license.
+
+\textbf{Release trend.} The share of new models in tiers A or B was \AV{x.lic.y2022.ab}\% in 2022 (of \AV{x.lic.y2022.n}), \AV{x.lic.y2023.ab}\% in 2023, \AV{x.lic.y2024.ab}\% in 2024, \AV{x.lic.y2025.ab}\% in 2025 and \AV{x.lic.y2026.ab}\% in 2026 (of \AV{x.lic.y2026.n}); the 2023 dip comes from research-only (tier D) releases (Figure~\ref{fig:x-license}A). Tier shares barely differ by size (Figure~\ref{fig:x-license}B).
+
+\textbf{License drift in repackages.} Of \AV{x.lic.variants} quantized files published under a different repository than their original, \AV{x.lic.drift.n} (\AV{x.lic.drift.pct}\%) carry a different tier, all of them an original in tier A or D whose repackage has no usable license tag (tier E$^*$). The atlas shows the original's terms next to every file, because derivatives can drop or alter their parents' terms \citep{jewitt2025drift}.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_license}
+\caption{\textbf{Commercially usable models are the majority in every year and size band, and at matched size and date we find no general penalty.} \textbf{A}~License tier of cataloged models by release year. \textbf{B}~By size band. \textbf{C}~Score difference, commercially usable (tier A or B) minus other, in standard deviations of the metric, adjusted for $\log_{10}$ parameters and release date; 95\% intervals; red circles: against all other tiers; blue squares: against non-commercial tier D only; labels give commercially usable/all models.}
+\label{fig:x-license}
+\end{figure}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: what runs fast enough}
+\label{app:x-speed}
+\begin{insection}
+\item What text quality is left at a given decode speed on a 4-core CPU? It holds to about 20 tokens per second (Figure~\ref{fig:x-speed}A,B).
+\item How many speech, embedding, vision and image models meet a usability bar? Most, except rerankers (Figure~\ref{fig:x-speed}C).
+\end{insection}
+The frontier ratios of \S\ref{sec:f-reach} ignore speed. A reader on a 4-core laptop also needs the model to answer at a usable rate. We take, for each text model, its fastest file of at least 3.5 bits with \lev{measured} decode speed on the 4-core x64 runner (\AV{x.speed.nfast} models, \AV{x.speed.n10} of them at 10 tokens per second or more), and ask how good the best model at or above a speed threshold is, scored by its original (the upper bound of Table~\ref{tab:frontier}).
+
+On IFEval, the best model reaches \AV{x.speed.ifeval.at5} points with at least 5 tokens per second, \AV{x.speed.ifeval.at10} with at least 10, \AV{x.speed.ifeval.at20} with at least 20 and \AV{x.speed.ifeval.at40} with at least 40 (Figure~\ref{fig:x-speed}A). Quality falls slowly up to 20 tokens per second and steeply beyond it, where only models of 1--2B parameters and mixtures of experts with under 1B active parameters remain. On the text arena the best edge model with a measured speed of at least 10 tokens per second rates \AV{x.speed.lmarenatext.at10} (\AV{x.speed.lmarenatext.at10.n} models qualify).
+
+Outside text we count measured models that meet a usability bar on the same runner: real time for speech recognition (\AV{x.speed.rtfx.ok} of \AV{x.speed.rtfx.n}), 10 texts per second for embeddings (\AV{x.speed.textss.ok} of \AV{x.speed.textss.n}), one image per second for classification and detection (\AV{x.speed.imagess.ok} of \AV{x.speed.imagess.n}), one image per minute for text-to-image (\AV{x.speed.sperimage.ok} of \AV{x.speed.sperimage.n}) and 10 pairs per second for reranking (\AV{x.speed.pairss.ok} of \AV{x.speed.pairss.n}; cross-encoders score each query--document pair separately). The bars are ours and are stated so a reader can substitute their own; the per-model speeds are in the release.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_speed}
+\caption{\textbf{On a 4-core CPU, text quality holds up to about 20 tokens per second and then drops; most speech, embedding and vision models meet a usability bar, few rerankers do.} \lev{measured} speed on the 4-vCPU, 16\,GB x64 runner. \textbf{A}~Best score among models whose fastest file of $\geq$3.5 bits reaches a minimum decode speed, as \% of the best open model on the metric (scores are the originals', upper bound). \textbf{B}~IFEval against decode speed, one marker per model, area proportional to parameters; dashed: best model at or above each speed. \textbf{C}~Share of measured models meeting a usability bar per task.}
+\label{fig:x-speed}
+\end{figure}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: choosing among models that fit}
+\label{app:x-choice}
+\begin{insection}
+\item Which models are never the right pick on quality, speed and memory? \AV{x.par.dompct}\% of scored edge models (\S\ref{app:x-pareto}).
+\item How far do models under 1B parameters go? Within 5\% of the best edge model on \AV{x.sub1b.ge95} of \AV{x.sub1b.metrics} metrics, but not in text (\S\ref{app:x-sub1b}).
+\item Do fine-tunes beat their parents? Instruction tuning does; further fine-tunes about half the time (\S\ref{app:x-deriv}).
+\end{insection}
+
+\subsection{Which models are never the right pick?}
+\label{app:x-pareto}
+Once a model fits, a reader trades quality against speed and memory. We call a scored edge model \emph{dominated} when another one is at least as good on the metric, at least as fast and at least as small, and strictly better on one, comparing every file of at least 3.5 bits with a \lev{measured} speed on the 4-core x64 runner and a known size. Over the \AV{x.par.metrics} metrics with at least \AV{x.par.min} such models (\AV{x.par.models} model--metric pairs), \AV{x.par.dompct}\% of models are dominated, with a median of \AV{x.par.dompct.median}\% per metric (Table~\ref{tab:x-pareto}, Figure~\ref{fig:x-pareto}C). On IFEval only \AV{x.par.ifeval.f3} of \AV{x.par.ifeval.n} models are on the joint frontier. Giving up 5\% of quality buys a lot in some areas and nothing in others: the fastest file within \AV{x.par.near}\% of the best fitting model is a median \AV{x.par.speedup.median}$\times$ faster (range \AV{x.par.speedup.min}--\AV{x.par.speedup.max}$\times$) and \AV{x.par.memsave.median}$\times$ smaller. The largest gains are in image classification, where \AV{x.par.imagenettop1.fast} runs \AV{x.par.imagenettop1.speedup}$\times$ faster than \AV{x.par.imagenettop1.top} within 5\% of its accuracy, and in reranking (\AV{x.par.rerankndcg10.speedup}$\times$) and embeddings (\AV{x.par.mtebmean.speedup}$\times$). In speech recognition and on the vision-language metrics the best model is also the fastest near-equal one, so there is nothing to trade.
+
+Three caveats bound this. Scores are the original's, so a quantized file is credited with its original's score (the upper bound of Table~\ref{tab:frontier}; \S\ref{sec:f-retention} measures the cost). Speeds come from one runner class whose hosts differ by \AV{noise.x64.cvmin}--\AV{noise.x64.cvmax}\% (\S\ref{sec:validity}), so near-ties in speed are not resolved. And dominance is relative to the scored set: an unscored model may beat a frontier model.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_pareto}
+\caption{\textbf{Most scored small models are never the best choice on quality, speed and memory together.} \lev{measured} speed on the 4-core x64 runner; scores of the original (upper bound). \textbf{A}~IFEval against decode speed, one marker per file of $\geq$3.5 bits; red: models on the joint quality--speed--memory frontier; dashed: best score at or above each speed. \textbf{B}~The same for ImageNet top-1 against images per second. \textbf{C}~Share of scored edge models on the joint frontier per metric (metrics with $\geq$\AV{x.par.min} models).}
+\label{fig:x-pareto}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Per metric, a handful of models make up the frontier; within 5\% of the best, some areas offer large speed and memory savings.} Models: scored edge models with a measured, fitting file of $\geq$3.5 bits. Speed, Memory: models on the quality--speed and quality--memory frontiers; Joint front: on the three-way frontier. Long model names are shortened. Speed-up and Memory saving: fastest and smallest file within 95\% of the best model's score, relative to that best model's fastest and smallest file. Last column: the fastest such file. Quantized files carry their original's score (upper bound).}
+\label{tab:x-pareto}
+\gentab{tab_x_pareto}
+\end{table}
+
+\subsection{How far do models under 1B parameters go?}
+\label{app:x-sub1b}
+Phones and single-board computers often hold only models under 1B parameters. Table~\ref{tab:x-sub1b} compares, per metric, the best scored model of at most 1B that fits with the best fitting edge model of any size. Outside text the smallest models are close: in \AV{x.sub1b.ge95} of \AV{x.sub1b.metrics} metrics a model under 1B reaches at least 95\% of the best edge model (median over the \AV{x.sub1b.nontext.n} non-text metrics \AV{x.sub1b.nontext.median}\%), because in speech synthesis, classification, segmentation and reranking the best edge model is itself under 1B. Text is the exception: the best sub-1B model reaches \AV{x.sub1b.text.median}\% of the best edge model on IFEval and BigCodeBench (median), and vision-language reasoning sits in between. The capped curves of Figure~\ref{fig:x-sens}A show the same split against the open frontier.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Outside text, a model under 1B parameters is usually within 5\% of the best edge model.} Per primary metric with a scored model of at most 1B and at least five scored edge models that fit: best $\leq$1B model as \% of the best fitting edge model (Eq.~\ref{eq:norm}), with both models' parameters (B, from hub metadata).}
+\label{tab:x-sub1b}
+\gentab{tab_x_sub1b}
+\end{table}
+
+\subsection{Do fine-tunes beat their parents?}
+\label{app:x-deriv}
+Hub metadata names a parent (\texttt{base\_model}) for many models. Where both an edge model and its parent carry a score on the same metric (Table~\ref{tab:x-deriv}), instruction tuning of a pretrained base raises IFEval in \AV{x.der.tune.ifeval.wins} of \AV{x.der.tune.ifeval.n} pairs, as expected. Further fine-tunes of an already tuned model are a coin flip: \AV{x.der.ft.wins} of \AV{x.der.ft.n} beat their parent on the parent's metric, with a median IFEval change of \AV{x.der.ft.ifeval.med} points over \AV{x.der.ft.ifeval.n} pairs. Many of these fine-tunes target a language or domain the metric does not test (Whisper fine-tunes for Hinglish, Zulu or verbatim transcription, scored on English LibriSpeech, change WER by a median \AV{x.der.ft.librispeechcleanwer.med} points), so a loss here is not a failure of the fine-tune. For a reader, a fine-tune's own score, where it exists, is the guide; its parent's score is not a safe proxy (\S\ref{app:x-catalog}). The pairs are few and not a random sample of derivatives.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Instruction tuning helps; further fine-tunes help on their parent's metric about half the time.} Pairs of an edge model and its declared parent, both with a \lev{measured} or \lev{published} score on the metric. Parent: pretrained base (IFEval only) or a tuned/task model. Median change: child minus parent (for WER, positive is worse).}
+\label{tab:x-deriv}
+\gentab{tab_x_deriv}
+\end{table}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: the catalog itself}
+\label{app:x-catalog}
+\begin{insection}
+\item How many models are released, repackaged and scored, by size? Figure~\ref{fig:x-ecosystem}.
+\item Which benchmarks no longer separate the best models? \AV{x.sat.saturated} saturated metrics (Table~\ref{tab:x-saturation}).
+\item How old are the scores? Median \AV{x.fresh.pub.median} months for leaderboard scores (Table~\ref{tab:x-fresh}).
+\end{insection}
+\textbf{Release volume.} The catalog holds \AV{x.eco.rel2026} models whose original repository was created in 2026 (all cataloged originals with a creation date; the same count as Figure~\ref{fig:x-license}A), a majority of them under 4B parameters (Figure~\ref{fig:x-ecosystem}A). \textbf{Repackaging.} \AV{x.eco.edge.anyquant.pct}\% of edge models have at least one quantized file in the catalog and \AV{x.eco.edge.gguf.pct}\% a GGUF file; the median edge model with any quantized file has \AV{x.eco.var.median} and the most-repackaged has \AV{x.eco.var.max} (Figure~\ref{fig:x-ecosystem}B). Sub-1B models are rarely repackaged because their original already fits everywhere. \textbf{Who is scored.} Only \AV{x.eco.scored.lt1B.pct}\% of edge models under 1B, \AV{x.eco.scored.1to4B.pct}\% of 1--4B and \AV{x.eco.scored.4to10B.pct}\% of 4--9.8B models carry a frontier-relative score (Figure~\ref{fig:x-ecosystem}C). Scores concentrate on first-party releases: \AV{x.eco.scored.firstparty.pct}\% of scored edge models come from the organization that released the base model, against \AV{x.eco.unscored.firstparty.pct}\% of unscored ones. A reader looking for a third-party fine-tune usually finds only its base model's score and should treat it as a guide.
+
+\textbf{Saturation.} Table~\ref{tab:x-saturation} counts, per metric, how many models score within 5\% of the best and how many organizations hold the top ten. \AV{x.sat.saturated} metrics (\AV{x.sat.saturated.names}) have at least a quarter of their models within 5\% of the best, so they no longer separate good models from the best; frontier ratios there say little and the reader should choose on size, speed or license. VBench is also under review for its text-to-video match (\S\ref{sec:f-reach}).
+
+\textbf{Freshness.} A score describes a model as evaluated at one date. Table~\ref{tab:x-fresh} gives the age of each score at the snapshot, from the date the source attaches to it. Our harness scores are new by construction. Of the \AV{x.fresh.pub.n} leaderboard scores, the median is \AV{x.fresh.pub.median} months old; \AV{x.fresh.pub.gt12}\% are older than a year and \AV{x.fresh.pub.gt24}\% older than two. Most of the old text scores come from the archived Open LLM Leaderboard (evaluations from 2024) and the vision scores from the single VLMEvalKit release of September 2025. Old scores do not make a model's value wrong, but they leave out newer models (the reason \S\ref{sec:f-reach} sets the vision rows aside) and older harness versions. A refresh of the snapshot updates the dates; the atlas shows the date of every score.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Harness scores are new; most leaderboard scores for text, vision and video are more than a year old.} Age at the snapshot of each \lev{measured} or \lev{published} score on an original model, from the date its source attaches (evaluation date or leaderboard release); areas with at least ten scores.}
+\label{tab:x-fresh}
+\gentab{tab_x_fresh}
+\end{table}
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_ecosystem}
+\caption{\textbf{Most cataloged models are recent and small, and most carry no score.} \textbf{A}~Cataloged models by release year (repository creation) and parameter band; hatched: larger than 10B (reference set). \textbf{B}~Quantized files per edge model with at least one, by size band (log scale; box: quartiles, red: median; counts under the bands). \textbf{C}~Share of edge models per area with a \lev{measured} or \lev{published} frontier-relative score (edge models in parentheses).}
+\label{fig:x-ecosystem}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Three metrics are saturated: a quarter or more of models score within 5\% of the best.} $n$: models with a matched score, base checkpoints included, before the hand resolution of \S\ref{sec:f-reach} (Table~\ref{tab:frontier} counts only models scored in the sub-area, so its $n$ is smaller on most metrics, but it adds the hand-resolved rows, so its $n$ is larger on the arena and GPQA, where its best fitting model is \AV{x.res.lmarenatext.best} and \AV{x.res.gpqadiamond.best}); Within 5\%: models within 5\% of the best (ratio for higher-is-better metrics, inverse for WER); Top-10 families: distinct organizations among the ten best; Best fitting model: the best model with a file that fits 16\,GB. $^\ast$VBench: the text-to-video frontier match is under review (\S\ref{sec:f-reach}).}
+\label{tab:x-saturation}
+\gentab{tab_x_saturation}
+\end{table}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Using the atlas: worked queries and a local toolkit}
+\label{app:x-user}
+\begin{insection}
+\item Do downloads point to the best small model? Rarely (Table~\ref{tab:x-pop}).
+\item What does the atlas return for six concrete requests? Table~\ref{tab:x-queries}.
+\item What does a local kit of one model per sub-area cost? \AV{x.kit.disk}\,GB of disk, at most \AV{x.kit.peak}\,GB of memory per model (Table~\ref{tab:x-toolkit}).
+\end{insection}
+\textbf{Do downloads point to the best small model?} A reader without the atlas often takes the most downloaded model. Table~\ref{tab:x-pop} compares, per sub-area, hub downloads with the frontier-relative score among edge models with a fitting file. Downloads barely track quality: the rank correlation has a median of \AV{x.pop.rho.median} over \AV{x.pop.nsub} sub-areas (range \AV{x.pop.rho.min} to \AV{x.pop.rho.max}), the most downloaded model trails the best scored one by a median of \AV{x.pop.gap.median} points and is within 5 points in only \AV{x.pop.within5} sub-areas. In \AV{x.pop.newer} of \AV{x.pop.nsub} the best model was released after the most downloaded one, so popularity lags releases. Downloads also reward speed, size, ecosystem support and age, which the score ignores (the most downloaded speech recognizer is a small, fast Whisper), so the gap is a measure of what a reader can gain by choosing on quality, not a claim that downloads are wrong.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{The most downloaded small model is rarely the best scored one.} Edge models with a fitting file and a \lev{measured} or \lev{published} score, per sub-area with at least five. $\rho$: Spearman correlation of hub downloads (30 days, at harvest) with the frontier-relative score; Score: frontier-relative score of the original (upper bound).}
+\label{tab:x-pop}
+\gentab{tab_x_pop}
+\end{table}
+
+\textbf{Worked queries.} Table~\ref{tab:x-queries} shows what the atlas returns for six questions a reader might bring, read from the released cells (one per sub-area, hardware tier and model) exactly as the website shows them. Each answer is the highest-scoring file that fits the device, with the license tier and the evidence level of both score and speed, so the reader can see when an answer rests on a \lev{predicted} retention or a \lev{predicted} speed. The first and third answers are quantized files whose scores come from the curated retention prior, not from a run; the website marks them the same way. We audited every released cell the same way. Of the \AV{x.qaudit.speeds} \lev{predicted} LLM speeds in the snapshot, \AV{x.qaudit.over} need 100\% or more of their tier's peak bandwidth, and every named file fits within the tier's usable memory. But in \AV{x.qaudit.mislab} of \AV{x.qaudit.cells} cells the label said \emph{fits} where the named file is \emph{tight}, because the build labelled a cell by its best-fitting file, not by the file it names; the table shows the named file's own fit, and the build now labels cells by the named file.
+
+\textbf{A local toolkit.} The end use that motivates the atlas is a set of small focused models kept on disk and loaded on demand (Appendix~\ref{app:router}). Table~\ref{tab:x-toolkit} picks, for each v1 sub-area, the best-scoring commercially usable edge model with a file of at least 3.5 bits that fits the 16\,GB host tier, and the file nearest 4.8 bits per weight (Q4\_K\_M where one exists). \AV{x.kit.n} of the \AV{x.kit.nsub} sub-areas have such a model. Together their \AV{x.kit.nfiles} distinct files take \AV{x.kit.disk}\,GB of disk, but each needs at most \AV{x.kit.peak}\,GB of memory and half need \AV{x.kit.mem.median}\,GB or less. The kit fits easily on a laptop's disk but not in its memory at once, so serving it locally means loading models on demand, which makes load time and the choice of which models stay resident the costs to measure. The scores are the originals' (upper bound). Files quantized only at load (PyTorch dynamic int8) count only where their 16-bit original fits (Appendix~\ref{app:tiers}), and \AV{x.kit.missing} have no commercially usable scored model that fits.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{What a reader gets for six common requests.} Answers as returned by the released cells (the website's lookup). Score: frontier-relative score (Eq.~\ref{eq:norm}), against the best commercially usable model where the query asks for commercial use; Speed: on the named device; Evidence: level of the score and of the speed. Newer: edge models of the sub-area released after the answer, with a file that fits the device and no score yet (commercially usable ones for commercial queries); any of them could beat the answer. \lev{predicted} values come from the retention prior or from Eq.~\ref{eq:speed} and are shown, never used in the paper's analyses. Fit: the named file's own fit and its computed need against the tier's usable memory (Appendix~\ref{app:tiers}; the 8\,GB Mac is an Apple unified-memory tier at a 67\% share, not the 8\,GB CPU laptop with 4\,GB usable). A predicted speed applies the efficiency fitted against measured (triad) bandwidth to the device's cited peak bandwidth, so it is an upper estimate; the chat row implies \AV{x.q0.eff}\% of the M1's peak (file bytes per token times speed), and a predicted speed that would need 100\% or more is shown as --. $^\circ$: no model above 10B is scored in that sub-area, so the score is relative to the best edge model.}
+\label{tab:x-queries}
+\gentab{tab_x_queries}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{A kit of the best commercially usable model per sub-area takes about \AV{x.kit.disk}\,GB of disk, but no single model needs more than \AV{x.kit.peak}\,GB of memory.} Per v1 sub-area: best-scoring edge model under license tier A or B with a file of $\geq$3.5 bits that fits the 16\,GB host tier; File: the fitting file nearest 4.8 bits per weight; GB: file size; Mem.: predicted minimum memory at inference; Score: frontier-relative score of the original against the best commercially usable model (upper bound). Ties within one point go to the first-party release. INT8: PyTorch dynamic int8 applied at load time; the file on disk is the 16-bit original. Parameters as listed in hub metadata. A model serving two sub-areas is counted once in the total.}
+\label{tab:x-toolkit}
+\gentab{tab_x_toolkit}
+\end{table}
+
+\FloatBarrier
+\section{Robustness of rankings}
+\label{app:x-ranks}
+\begin{insection}
+\item Do the atlas's model rankings survive resampling the benchmark items?
+\item How much of a speed ranking is run-to-run noise, and how much is the runner's hardware?
+\item Does the choice of reference model, or of metric, reorder models?
+\end{insection}
+
+We perturb each ranking in one way at a time and compare it with the unperturbed ranking using Kendall's $\tau_b$, the share of draws in which the same model ranks first (top-1), and the mean overlap of the top-three sets (top-3). Intervals are 95\% percentile intervals over 1{,}000 draws, or a bootstrap over models where two fixed rankings are compared. Rankings are over edge models (\S\ref{sec:design}). No new runs were made; all inputs are in the repository.
+
+\paragraph{Benchmark items.} For the \AV{rob.items.nmetrics} harness metrics with per-item outputs we resample items with replacement, paired across models (stratified by dataset for reranking). For six leaderboard metrics we have no item outputs, so we redraw each score from a binomial with the benchmark's item count, or from a normal with the published 95\% interval for LMArena; this assumes independent items and is a lower bound on the noise. Item resampling leaves rankings largely intact: harness $\tau_b$ has a median of \AV{rob.items.tau.median} (range \AV{rob.items.tau.min}--\AV{rob.items.tau.max}) and leaderboard $\tau_b$ \AV{rob.pub.tau.min}--\AV{rob.pub.tau.max} (Figure~\ref{fig:x-ranks}A, Table~\ref{tab:x-ranks-items}). The first place is less secure. On the harness metrics the top model keeps first place in a median of \AV{rob.items.top1.median}\% of resamples (\AV{rob.items.top1.min}--\AV{rob.items.top1.max}\%), while the top-three set is stable (median overlap \AV{rob.items.top3.median}\%). On LibriSpeech, for example, the rank intervals of the leading models overlap, which means several models are statistically tied for the top (Figure~\ref{fig:x-ranks2}A). A ``best'' pick should therefore be read together with its interval. ADE20K item files store per-image IoU, so we resample the mean per-image IoU rather than the dataset-level mIoU; the two rank the \AV{rob.ade.proxy.n} models with $\tau_b=\AV{rob.ade.proxy.tau}$.
+
+\paragraph{Repeated runs.} Drawing one of the three in-job repetitions per file barely changes speed rankings ($\tau_b$ \AV{rob.rep.tau.min}--\AV{rob.rep.tau.max}; median coefficient of variation \AV{rob.rep.cv.median}\% over all speed metrics, against \AV{noise.x64.inrun.cvmedian}\% for LLM decode alone). Files that were measured again in a later job on the same CPU model give $\tau_b$ \AV{rob.skurerun.tau.min}--\AV{rob.skurerun.tau.max} with a median speed difference of \AV{rob.skurerun.diff.median}\%. For quality, only four genuine re-runs exist in the data: two rerankers differ by less than $10^{-4}$ nDCG@10, and two TTS models reproduce the same intelligibility WER.
+
+\paragraph{Runner hardware.} The x64 runner label mixes CPU models, and each speed row was measured on whichever host the job received. For files measured on at least two CPU models, picking one host at random per file (what a single atlas run does) gives $\tau_b$ \AV{rob.host.tau.min}--\AV{rob.host.tau.max} against the median over hosts. The fastest and slowest host differ by a median of \AV{rob.host.spread.median}\% per file (Figure~\ref{fig:x-ranks}B). Across architectures, LLM decode rankings on x64 and arm64 Linux agree at $\tau_b=\AV{rob.arch.llmdecodetg128.arm.tau}$ [\AV{rob.arch.llmdecodetg128.arm.lo}, \AV{rob.arch.llmdecodetg128.arm.hi}] and on x64 and macOS arm64 at \AV{rob.arch.llmdecodetg128.mac.tau}. Quality measured on several machines is much more stable: ASR WER ranks agree at $\tau_b=\AV{rob.arch.asrwer200utt.arm.tau}$ between x64 and arm64 (median difference \AV{rob.arch.asrwer200utt.arm.mad} WER points). Host choice, not run-to-run noise, is the main source of speed-rank change. This supports reporting x64 speed with its between-host spread rather than as a single number.
+
+\paragraph{Reference model.} A normalized score divides by one reference per metric, so within a metric no reference can reverse two models. In \AV{rob.ref.ninv} metric--reference combinations we find \AV{rob.ref.reversals} reversals; only ties appear, where models above a lower reference are capped at 100. Composite sub-area scores combine metrics and could reorder. Under four alternative references (second-best open model, best commercially usable (license tier A or B) model, mean of the top three, best edge model), composite rankings in the \AV{rob.ref.comp.nsub} sub-areas with two metrics keep $\tau_b\ge\AV{rob.ref.comp.tau.min}$ (Figure~\ref{fig:x-ranks}C, Table~\ref{tab:x-ranks-ref}). The low end is segmentation under the commercial reference, whose two metrics cover disjoint models. The order of the \AV{rob.ref.order.second.n} metrics with at least five scored models, a best model that does not fit and a second reference (a different set from the \AV{frontier.large.n} gap metrics of Table~\ref{tab:frontier}) by the best fitting edge model's share does not change under any alternative ($\tau_b=\AV{rob.ref.order.second.tau}$), and their median share moves from \AV{rob.ref.order.base.gap}\% to \AV{rob.ref.order.second.gap}\%.
+
+\paragraph{Metric choice.} Two metrics measured on the same edge models agree only moderately: $\tau_b$ \AV{rob.metric.tau.min}--\AV{rob.metric.tau.max} over \AV{rob.metric.npairs} pairs (Figure~\ref{fig:x-ranks}D, Table~\ref{tab:x-ranks-metric}). For example, MathVista and MMMU give $\tau_b=\AV{rob.metric.mathvista.mmmuval.tau}$ over \AV{rob.metric.mathvista.mmmuval.n} VLMs. The first-ranked model differs in five of the six pairs. Of the choices we examined, metric choice changes rankings the most, more than item noise, hardware or reference. This supports showing each primary metric on its own rather than leading with a composite.
+
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_rob}
+\caption{Speed rankings depend mostly on which x64 host ran the job, and quality rankings mostly on which metric is used; item noise and the reference model matter less. Each point is Kendall's $\tau_b$ between a perturbed and the unperturbed ranking of edge models, with a 95\% interval. \textbf{A} benchmark items resampled: harness metrics with item outputs (filled, MEASURED) and leaderboard metrics redrawn from their item counts or published intervals (hollow, PUBLISHED); models in parentheses. \textbf{B} speed under four perturbations: one of three in-job repeats, a later re-run on the same CPU model, a random x64 host, x64 vs.\ arm64 Linux. \textbf{C} composite sub-area scores under four alternative references, and the order of gap metrics by edge share. \textbf{D} agreement between two metrics on the same models (circles: same sub-area; squares: same area). Snapshot \AV{atlas.date}.}
+\label{fig:x-ranks}
+\end{figure*}
+
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_rob_ranks}
+\caption{Leading models are often statistically tied. Rank (dot) and 95\% rank interval over 1{,}000 item resamples for the top 15 edge models on three MEASURED harness metrics: \textbf{A} LibriSpeech test-clean WER, \textbf{B} reranking nDCG@10 (SciFact + NFCorpus), \textbf{C} ADE20K (mean per-image IoU).}
+\label{fig:x-ranks2}
+\end{figure*}
+
+\begin{table}[!htb]
+\centering
+\caption{Rank stability under item resampling (top: MEASURED harness metrics with item outputs; bottom: PUBLISHED leaderboard metrics, parametric). Files: edge models only, base checkpoints included. Top-1: share of draws with the same first model; top-3: mean overlap of the top-three sets.}
+\label{tab:x-ranks-items}
+\small\setlength{\tabcolsep}{3pt}
+\gentab{tab_rob_items}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Rank stability of speed (and of two quality metrics measured on several machines) under repeats and runner hardware. Files: model files ranked; RTFx: real-time factor, seconds of audio transcribed per second of compute.}
+\label{tab:x-ranks-hw}
+\scriptsize\setlength{\tabcolsep}{2pt}
+\gentab{tab_rob_hw}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Composite sub-area rankings of fitting edge models, and the order of gap metrics, under alternative reference models; $\tau_b$ against the best-open reference.}
+\label{tab:x-ranks-ref}
+\small\setlength{\tabcolsep}{3pt}
+\gentab{tab_rob_ref}
+\end{table}
+
+\begin{table}[!htb]
+\centering
+\caption{Agreement between two metrics on the same edge models, 95\% bootstrap interval over models.}
+\label{tab:x-ranks-metric}
+\small\setlength{\tabcolsep}{3pt}
+\gentab{tab_rob_metric}
+\end{table}
+
+\FloatBarrier
+\Needspace{14\baselineskip}
+\section{Extended analyses: does the atlas change the pick?}
+\label{app:x-decision}
+\begin{insection}
+\item How much quality does a user gain by picking with the atlas instead of a rule that needs no benchmark?
+\item Does the gain hold on every device, for commercial users, and when the scores are noisy?
+\item What does the atlas pick cost in speed, and what happens to a user who ignores hardware or license?
+\end{insection}
+
+\paragraph{Simulated users.} A user is a device tier (the \AV{x.dg.tiers} of the \AV{tiers.edge.n} edge tiers, from a 4\,GB Raspberry Pi~5 to a 16\,GB laptop; the Jetson and the two GPU tiers, whose memory is a GPU's, are left out), a task (a primary metric of a v1 sub-area) and a license need (any license, or commercially usable: license tier A or B). Their candidates are the edge models with a file of at least 3.5 bits that fits the tier, a license that meets the need, and a \lev{published} or \lev{measured} score on the metric. Every combination with at least two candidates is one user type: \AV{x.dg.users} types over \AV{x.dg.metrics} metrics in \AV{x.dg.subs} sub-areas, with a median of \AV{x.dg.cands.median} candidates. Quality is the per-metric score against the best open model of any size (\S\ref{sec:design}), and a model is credited with its original's score through its fitting file, as in Table~\ref{tab:frontier}. Four rules stand in for a user without the atlas; none looks at a benchmark: the \emph{most downloaded} candidate (Hugging Face downloads over 30 days at harvest), the \emph{newest} (repository creation date), the \emph{biggest that fits} (parameters), and a \emph{random} candidate (its expected quality). The atlas pick is the highest-scoring candidate, which is what the site shows for that cell. We average over user types with equal weight and report 95\% intervals from a bootstrap that resamples metrics, because user types that share a metric share its scores.
+
+\paragraph{Gain.} The atlas pick reaches \AV{x.dg.q.atlas}\% of the best open model (CI \AV{x.dg.q.atlas.lo}--\AV{x.dg.q.atlas.hi}); the most downloaded candidate \AV{x.dg.q.downloads}\%, the newest \AV{x.dg.q.newest}\%, the biggest that fits \AV{x.dg.q.biggest}\% and a random one \AV{x.dg.q.random}\% (Table~\ref{tab:x-decision}, Figure~\ref{fig:x-decision}A). The mean gain over the most downloaded pick is \AV{x.dg.gain.downloads} points (CI \AV{x.dg.gain.downloads.lo}--\AV{x.dg.gain.downloads.hi}); the median is \AV{x.dg.gain.downloads.median}, because the gain is skewed: the naive pick is within 5 points of the atlas pick for \AV{x.dg.good.downloads}\% of users (newest \AV{x.dg.good.newest}\%, biggest \AV{x.dg.good.biggest}\%) and far below it for the rest. A few metrics where the popular model is a poor choice drive the mean: speech recognition (LibriSpeech WER), text-to-speech and voice-clone intelligibility, and chat (LMArena) (per-user rows in \texttt{decision\_gain\_users.json}). The gain is similar on every device tier (most downloaded: \AV{x.dg.tier.sbc4g.downloads} points on a 4\,GB Pi~5, \AV{x.dg.tier.cpu4c16g.downloads} on a 16\,GB laptop; Figure~\ref{fig:x-decision}B) and for commercial users (\AV{x.dg.lic.commercial.downloads} against \AV{x.dg.lic.any.downloads} for any license).
+
+\paragraph{Robustness.} The atlas pick is judged on the same scores it is chosen by, so part of its lead could be noise that favours the winner. When the atlas ranks scores with added Gaussian noise of 2 or 5 points and is judged on the snapshot score, the gain over the most downloaded pick is \AV{x.dg.rob.s2} and \AV{x.dg.rob.s5} points. Restricting to users with at least five candidates raises it to \AV{x.dg.rob.min5} (\AV{x.dg.rob.min5.n} user types); weighting sub-areas equally gives \AV{x.dg.rob.subw}. Where a sub-area has two primary metrics that measure different things, one pick does not serve both. Over the \AV{x.dg.ho.pairs} ordered metric pairs with shared candidates (text-to-speech naturalness and intelligibility, voice-clone similarity and WER, LMArena and IFEval), picking by one metric and scoring on the other reaches \AV{x.dg.ho.atlas}\%, \AV{x.dg.ho.oracle} points below the best candidate on the second metric (\AV{x.dg.ho.users} user types), and beats the most downloaded pick by \AV{x.dg.ho.downloads} points (CI \AV{x.dg.ho.downloads.lo}--\AV{x.dg.ho.downloads.hi}). The site therefore ranks per metric, and the user has to say which one matters. An independent judge on the same metric gives the opposite picture. Our IFEval re-run (\S\ref{sec:validity}) measured \AV{x.dg.ij.models} leaderboard models on our own harness; picking by the published leaderboard score and judging on our measurement, the atlas pick lands within \AV{x.dg.ij.oracle} points of the best candidate on average and is the best one in \AV{x.dg.ij.agree}\% of the \AV{x.dg.ij.users} user types. It beats the most downloaded by \AV{x.dg.ij.downloads} points (CI \AV{x.dg.ij.downloads.lo}--\AV{x.dg.ij.downloads.hi}, resampling models), the newest by \AV{x.dg.ij.newest} and the biggest by \AV{x.dg.ij.biggest}. All are text models scored on one metric, so this checks score noise, not task coverage. With the lower fit bound (only 16-bit files fit), the in-sample gain over the most downloaded is \AV{x.dg.lofit.gain.downloads} points (CI \AV{x.dg.lofit.gain.downloads.lo}--\AV{x.dg.lofit.gain.downloads.hi}; \AV{x.dg.lofit.users} user types).
+
+\paragraph{Speed.} On the 16\,GB CPU tier, where file speed is \lev{measured}, the naive picks are not systematically faster than the atlas pick: the median speed ratio is \AV{x.dg.speed.downloads}$\times$ for the most downloaded, \AV{x.dg.speed.newest}$\times$ for the newest and \AV{x.dg.speed.biggest}$\times$ for the biggest (\AV{x.dg.speed.downloads.n} user types with measured files on both sides; Figure~\ref{fig:x-decision}C). The atlas also lets a user trade quality for speed: the fastest candidate within 5 points of the atlas pick runs a median \AV{x.dg.speed.atlasfast}$\times$ faster and gives up \AV{x.dg.speed.atlasfastq} points on average.
+
+\paragraph{Users who skip the checks.} Three failures do not show in the quality gap because the analysis above already restricts the naive user to scored models that fit and are licensed correctly. Choosing among every fitting edge model in the sub-area, scored or not (\AV{x.dg.pool.users} user types), the most downloaded one has no score on any primary metric for \AV{x.dg.pool.unscoreddownloads}\% of user types, the biggest for \AV{x.dg.pool.unscoredbiggest}\% and the newest for \AV{x.dg.pool.unscorednewest}\%: the newest small models are the least evaluated (Appendix~\ref{app:x-retro}). A user who takes the most downloaded model in the sub-area without checking memory gets one that does not fit their device in \AV{x.dg.pool.nofitdownloads}\% of user types, and a commercial user who does not check the license gets a non-commercial (tier C--E) model in \AV{x.dg.pool.badlicdownloads}\% of them.
+
+\paragraph{Limits.} The users are a uniform grid, not a sample of real users; no published distribution of user tasks and devices exists to weight them. Download counts are a 30-day window at harvest. The quality of a fitting file is its original's (upper bound; \S\ref{sec:f-retention} measures what $\geq$3.5-bit files keep), which favours no picker in particular. A user who could see the best of the three naive rules in hindsight would close most of the gap (\AV{x.dg.gain.bestnaive} points), but which rule is best differs by task, and knowing it requires the scores the atlas provides.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Picking with the atlas beats every benchmark-free rule.} \AV{x.dg.users} simulated user types (device tier $\times$ task metric $\times$ license need). Quality: mean over user types, \% of the best open model on the metric. Gain: atlas pick minus the rule's pick, points. Within 5 pts: share of user types where the rule's pick (for random: a random candidate) is within 5 points of the atlas pick. Brackets: 95\% cluster bootstrap over metrics.}
+\label{tab:x-decision}
+\gentab{tab_x_decision}
+\end{table}
+
+\begin{figure*}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_decision}
+\caption{\textbf{The atlas pick beats popularity, recency and size on every device, at about the same speed.} \textbf{A}~Quality of each rule's pick; gray: user types; marker and bar: mean and 95\% cluster-bootstrap CI. \textbf{B}~Gain of the atlas pick over each naive pick per device tier (mean, 95\% CI); dashed: no gain. \textbf{C}~Speed of the naive pick relative to the atlas pick on the 16\,GB CPU tier (\lev{measured} files on both sides, log scale); last row: fastest candidate within 5 points of the atlas pick. Black bars: medians.}
+\label{fig:x-decision}
+\end{figure*}

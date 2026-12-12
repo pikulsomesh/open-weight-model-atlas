@@ -1,0 +1,47 @@
+{
+ "config": {
+  "policy": "cost",
+  "prefetch": "none",
+  "memory": "packet",
+  "planner": "rules",
+  "budget_gb": null,
+  "think_s": 3.0,
+  "shard": "2/3",
+  "only": null,
+  "mode": "real"
+ },
+ "machine": {
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "cores": 4,
+  "ram_gb": 16.8,
+  "fast_bf16": false
+ },
+ "kit": "0.1.0",
+ "usable_gb": 12.2,
+ "caches_dropped_at_start": true,
+ "sessions": [
+  "T1-01",
+  "T1-04",
+  "T1-07",
+  "T1-10",
+  "T2-01",
+  "T2-04",
+  "T2-07",
+  "T3-00",
+  "T3-03",
+  "T3-06",
+  "T3-09",
+  "T4-02",
+  "T4-05",
+  "T4-08",
+  "T5-01",
+  "T5-04",
+  "T5-07",
+  "T6-00",
+  "T6-03",
+  "T6-06"
+ ],
+ "github_run_id": "48169792433",
+ "started": "2026-12-09T00:19:12Z",
+ "wall_s": 4892.068329811096
+}

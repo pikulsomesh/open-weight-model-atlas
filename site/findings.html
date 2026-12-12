@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Findings · Open-Weight Model Atlas</title>
+  <meta name="description" content="What the atlas shows about small open-weight models: how fast they catch up, which are worth running, what 4-bit costs by family, and two years month by month.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="findings.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="kit.html">What your device can run</a> <a href="measured.html">Measured results</a> <a href="findings.html" aria-current="page">Findings</a> <a href="demo/">Try it live</a> <a href="about.html">About and license guide</a></nav>
+  </header>
+  <main class="prose wide">
+    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
+    <h1>Findings</h1>
+    <p class="lede">
+      What the atlas says beyond "which model should I use". Each result is computed from the published atlas data
+      by the same code as the paper, with its method and caveats next to it.
+    </p>
+    <nav class="toc small" aria-label="On this page"><a href="#catchup">How fast does the edge catch up?</a> ·
+      <a href="#pareto">Which edge models are worth running?</a> · <a href="#family">Does the model family change what 4-bit costs?</a> ·
+      <a href="#retro">Two years, month by month</a> · <a href="#router">Many small models on one 16 GB machine</a></nav>
+
+    <section id="catchup" aria-labelledby="catchup-h">
+      <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/catchup.json. -->
+      <h2 id="catchup-h">How fast does the edge catch up?</h2>
+      <p>
+        Every time an open model sets a new best score on a benchmark, how long until a model that runs on a
+        <span class="edge-def">4-core CPU with 16 GB of RAM</span> scores at least as high? Steps that no edge model
+        has matched yet still count: they are carried to the benchmark's latest data, and a Kaplan–Meier estimate gives
+        the median wait.
+      </p>
+      <p id="cu-status" class="muted small">Loading…</p>
+      <section class="tiles" id="cu-tiles" aria-label="Headline numbers"></section>
+      <h3>By benchmark</h3>
+      <div class="table-wrap"><table class="cu-table" id="cu-table"></table></div>
+      <p class="small muted" id="cu-table-note"></p>
+      <h3>Best open score over time</h3>
+      <p class="small">
+        <span class="key key-all" aria-hidden="true"></span> best open model of any size ·
+        <span class="key key-edge" aria-hidden="true"></span> best edge model ·
+        <span aria-hidden="true">□</span> larger model · <span aria-hidden="true">○</span> edge model.
+        Hover a point for the model. Each chart has a table of its frontier steps.
+      </p>
+      <div class="cu-grid" id="cu-charts"></div>
+      <h3>How to read this</h3>
+      <ul class="small" id="cu-method"></ul>
+    </section>
+
+    <section id="pareto" aria-labelledby="pareto-h">
+      <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/pareto.json. -->
+      <h2 id="pareto-h">Which edge models are worth running?</h2>
+      <p>
+        Quality, speed and memory pull against each other. For each benchmark, a model is <em>dominated</em> when another
+        model that fits is at least as good, as fast and as small. Speed here is MEASURED on the 4-core, 16 GB CPU runner;
+        quality is the model's published or measured score.
+      </p>
+      <p id="par-status" class="muted small"></p>
+      <section class="tiles" id="par-tiles" aria-label="Headline numbers"></section>
+      <h3>Quality against speed</h3>
+      <form class="qf-controls" onsubmit="return false"><label>Benchmark <select id="par-metric"></select></label></form>
+      <p class="small"><span class="dot dot-front" aria-hidden="true"></span> on the joint front (quality, speed and size) ·
+        <span class="dot dot-dom" aria-hidden="true"></span> dominated · <span class="key key-front" aria-hidden="true"></span> best score at each speed.
+        One point per file; hover for the model.</p>
+      <div id="par-chart" class="fchart-wrap"></div>
+      <details id="par-front" class="small"></details>
+      <h3>By benchmark</h3>
+      <div class="table-wrap"><table class="cu-table" id="par-table"></table></div>
+      <p class="small muted" id="par-method"></p>
+    </section>
+
+    <section id="family" aria-labelledby="family-h">
+      <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/family.json. -->
+      <h2 id="family-h">Does the model family change what 4-bit costs?</h2>
+      <p>
+        At a similar size, some model families lose much more than others when their weights are cut to about 4 bits.
+        Everything in this section was MEASURED by the atlas.
+      </p>
+      <p id="fam-status" class="muted small"></p>
+      <section class="tiles" id="fam-tiles" aria-label="Headline numbers"></section>
+      <div class="fam-stack">
+        <figure class="cu-chart"><figcaption><strong>Text models</strong> <span class="small muted">loss at Q4_K_M against size; hollow = Q8_0 reference</span></figcaption>
+          <div id="fam-text-chart"></div></figure>
+        <figure class="cu-chart"><figcaption><strong>Embedding models</strong> <span class="small muted">quality kept; bar = median, dashed = 95%</span></figcaption>
+          <div id="fam-emb-chart"></div></figure>
+        <figure class="cu-chart"><figcaption><strong>Speech recognition</strong> <span class="small muted">WER change; bar = median</span></figcaption>
+          <div id="fam-asr-chart"></div></figure>
+      </div>
+      <details id="fam-text-table" class="small"></details>
+      <details id="fam-other-table" class="small"></details>
+      <p class="small muted" id="fam-method"></p>
+    </section>
+
+    <section id="retro" aria-labelledby="retro-h">
+      <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/retro.json. -->
+      <h2 id="retro-h">Two years, month by month</h2>
+      <p>
+        Replaying the atlas by release date: at the end of every month since December 2024, how good was the best model that
+        fits 16 GB, compared with the best open model of any size released by then?
+      </p>
+      <p id="retro-status" class="muted small"></p>
+      <section class="tiles" id="retro-tiles" aria-label="Headline numbers"></section>
+      <h3>Best model that fits, as % of the best open model</h3>
+      <p class="small">Each cell is the score in %; darker = closer to the best open model. Hover a cell for both models. Sub-areas where no larger model has a score are left out here.</p>
+      <div class="table-wrap"><table class="heat" id="retro-heat"></table></div>
+      <h3>Best model that fits, as % of today's best that fits</h3>
+      <p class="small">How far each month's best edge model was from the one you would pick today.</p>
+      <div class="table-wrap"><table class="heat" id="retro-prog"></table></div>
+      <p class="small heat-legend" aria-hidden="true">Score: <span class="hm s1"></span> under 40% <span class="hm s2"></span> 40–60% <span class="hm s3"></span> 60–75%
+        <span class="hm s4"></span> 75–90% <span class="hm s5"></span> 90% or more <span class="hm s0"></span> none yet</p>
+      <h3>New best models per month</h3>
+      <p class="small"><span class="dot sq-edge" aria-hidden="true"></span> new best that fits 16 GB · <span class="dot sq-open" aria-hidden="true"></span> new best open model of any size</p>
+      <div id="retro-bars" class="fchart-wrap"></div>
+      <details id="retro-table" class="small"></details>
+      <p class="small muted" id="retro-method"></p>
+    </section>
+
+    <section id="router" aria-labelledby="router-h">
+      <!-- AUTHOR-REWRITE: section intro. AUTHOR-VERIFY: numbers come from data/router.json. -->
+      <h2 id="router-h">Many small models on one 16 GB machine</h2>
+      <p>
+        Instead of one large generalist, keep a small planner in memory and load a focused model for each step:
+        chat, code, vision, speech, images and video. We ran 60 multi-step sessions (for example: write a prompt,
+        make an image, animate it, then ask what style was picked) on 4-core, 16 GB runners and measured what survives
+        each swap and how often models had to be loaded.
+      </p>
+      <p id="rt-status" class="muted small"></p>
+      <section class="tiles" id="rt-tiles" aria-label="Headline numbers"></section>
+      <h3>What the next model remembers</h3>
+      <p class="small">Share of probe questions about earlier turns (“which style did we pick?”) answered correctly after the models changed, by what each newly loaded model is handed. Whiskers: 95% confidence interval.</p>
+      <div id="rt-mem-chart" class="fchart-wrap"></div>
+      <h3>How often models are loaded</h3>
+      <p class="small">Model loads over all 60 sessions, by the rule that decides which models stay in memory. Recall was the same (88%) under all four.</p>
+      <div id="rt-load-chart" class="fchart-wrap"></div>
+      <h3>Planning multi-step requests</h3>
+      <p class="small">Held-out test: m&amp;m's human-verified multi-step requests, mapped to the atlas tasks. Exact = every step and its order right.</p>
+      <div class="table-wrap"><table class="cu-table" id="rt-planner"></table></div>
+      <h3>How much memory is enough?</h3>
+      <p class="small">Simulated total time for the 60 sessions, using the measured load and run times below. “fail” = steps that cannot run at all because one model does not fit (the video model's 9.8 GB text encoder does not fit in the memory left after the system and planner).</p>
+      <div class="table-wrap"><table class="cu-table" id="rt-sim"></table></div>
+      <h3>The models in the kit</h3>
+      <div class="table-wrap"><table class="cu-table" id="rt-models"></table></div>
+      <details id="rt-configs" class="small"></details>
+      <h3>Caveats</h3>
+      <ul class="small" id="rt-caveats"></ul>
+    </section>
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    Scores are PUBLISHED or MEASURED, never PREDICTED. Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="findings.js"></script>
+  <script src="findings_more.js"></script>
+  <script src="findings_router.js"></script>
+</body>
+</html>

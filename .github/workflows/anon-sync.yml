@@ -1,0 +1,99 @@
+name: anon-sync
+
+# Keeps the anonymized copy for double-blind review in step with main.
+# On every push to main it regenerates the anonymous branch (see
+# submission/anonymize.yaml) with tools/anonymize_repo.py, builds the anonymous
+# site from that copy as a check, and commits the copy to the branch as one new
+# commit by "Anonymous". The anonymous mirror (anonymous.4open.science) and the
+# anonymous site host both follow that branch. Once `frozen: true` is merged
+# into submission/anonymize.yaml the workflow stops touching the branch.
+#
+# Optional settings (Settings > Secrets and variables > Actions):
+#   vars.ANON_REPO_URL      anonymous mirror URL, e.g. https://anonymous.4open.science/r/<id>
+#   vars.ANON_SITE_URL      anonymous site URL
+#   secrets.ANON_EXTRA_TERMS  private terms to redact, one per line (never committed)
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: anon-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet pyyaml numpy
+      - name: Read freeze flag
+        id: cfg
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import yaml
+          r = yaml.safe_load(open("submission/anonymize.yaml"))
+          print(f"branch={r['branch']}")
+          print(f"frozen={'true' if r.get('frozen') else 'false'}")
+          PY
+      - if: steps.cfg.outputs.frozen == 'true'
+        run: echo "::notice::Anonymous branch is frozen for submission; nothing to do."
+      - name: Refresh the Croissant record for the current snapshot
+        if: steps.cfg.outputs.frozen != 'true'
+        run: python3 tools/build_croissant.py
+      - name: Anonymize
+        if: steps.cfg.outputs.frozen != 'true'
+        env:
+          ANON_REPO_URL: ${{ vars.ANON_REPO_URL }}
+          ANON_SITE_URL: ${{ vars.ANON_SITE_URL }}
+          ANON_EXTRA_TERMS: ${{ secrets.ANON_EXTRA_TERMS }}
+        run: python3 tools/anonymize_repo.py --out "$RUNNER_TEMP/anon"
+      - name: Build the anonymous site from the copy (check only)
+        if: steps.cfg.outputs.frozen != 'true'
+        env:
+          ANON_EXTRA_TERMS: ${{ secrets.ANON_EXTRA_TERMS }}
+        run: |
+          (cd "$RUNNER_TEMP/anon" && bash tools/build_site.sh "$RUNNER_TEMP/site" --anonymous)
+          python3 tools/check_anonymity.py "$RUNNER_TEMP/site" --strict
+      - name: Commit to the anonymous branch
+        if: steps.cfg.outputs.frozen != 'true'
+        env:
+          BRANCH: ${{ steps.cfg.outputs.branch }}
+        run: |
+          set -euo pipefail
+          W="$RUNNER_TEMP/branch"
+          git config --global user.name "Anonymous"
+          git config --global user.email "anonymous@example.invalid"
+          if git ls-remote --exit-code --heads origin "$BRANCH" >/dev/null; then
+            git fetch --depth 1 origin "$BRANCH"
+            git worktree add "$W" FETCH_HEAD
+            git -C "$W" checkout -B "$BRANCH"
+          else
+            git worktree add --detach "$W"
+            git -C "$W" checkout --orphan "$BRANCH"
+          fi
+          # Replace the tree wholesale with the anonymized copy.
+          find "$W" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a "$RUNNER_TEMP/anon/." "$W/"
+          git -C "$W" add -A
+          if git -C "$W" diff --cached --quiet; then
+            echo "::notice::Anonymous copy unchanged."
+            exit 0
+          fi
+          git -C "$W" commit -q -m "Anonymous snapshot $(date -u +%Y-%m-%dT%H:%MZ)"
+          git -C "$W" push origin "HEAD:refs/heads/$BRANCH"
+          echo "Pushed $(git -C "$W" rev-parse --short HEAD) to $BRANCH" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.cfg.outputs.frozen != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-anonymous
+          path: ${{ runner.temp }}/site
+          retention-days: 7
