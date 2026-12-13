@@ -229,10 +229,55 @@ def option3():
     save(fig, ax, "fig1a_option_3")
 
 
+# ----------------------------------------------------------------------------- option 1b: option 1 with less text
+def option1b():
+    h = 1.32
+    fig, ax = canvas(h)
+    y0, bh, G = 0.05, 1.05, 0.13
+    def simple(x, w, title, line, fc="white", ec=None):
+        ax.add_patch(FancyBboxPatch((x, y0), w, bh, boxstyle="round,pad=0,rounding_size=0.03", fc=fc,
+                                    ec=ec or st.GRAY_DARK, lw=0.8))
+        ax.text(x + w / 2, y0 + bh / 2 + 0.09, title, ha="center", va="center", fontsize=FS_H, fontweight="bold",
+                color=st.INK)
+        ax.text(x + w / 2, y0 + bh / 2 - 0.1, line, ha="center", va="center", fontsize=FS_S + 0.5, color=st.INK,
+                linespacing=1.2)
+    x = 0.05
+    simple(x, 1.0, "Sources", "Hub API, leaderboards,\nmodel cards, our runs", fc=st.GRAY_BG, ec=st.GRAY)
+    x += 1.0
+    arrow(ax, x, y0 + bh / 2, x + G, y0 + bh / 2); x += G
+    simple(x, 0.95, "Catalog", f"{N['models.total']} models\n{N['subareas.v1']} tasks")
+    x += 0.95
+    arrow(ax, x, y0 + bh / 2, x + G, y0 + bh / 2); x += G
+    pw = 2.45
+    ax.add_patch(FancyBboxPatch((x, y0), pw, bh, boxstyle="round,pad=0,rounding_size=0.03", fc="none",
+                                ec=st.GRAY_DARK, lw=0.9, ls=(0, (2, 2))))
+    ax.text(x + 0.07, y0 + bh - 0.05, "per model, in parallel", ha="left", va="top", fontsize=FS_S,
+            color=st.GRAY_DARK, style="italic")
+    items = [("License", "tier A–E", st.BLUE), ("Memory fit", f"{N['tiers.edge.n']} tiers", st.GRAY),
+             ("Quality", "scores", st.GRAY_DARK), ("Speed", "and retention", st.RED)]
+    cw = (pw - 0.1 - 3 * 0.05) / 4
+    for i, (t, sub, c) in enumerate(items):
+        cx = x + 0.05 + i * (cw + 0.05)
+        ax.add_patch(Rectangle((cx, y0 + 0.07), cw, bh - 0.32, fc="white", ec=st.GRAY_LIGHT, lw=0.6))
+        ax.add_patch(Rectangle((cx, y0 + 0.07), cw, 0.05, fc=c, ec="none"))
+        ax.text(cx + cw / 2, y0 + 0.07 + (bh - 0.32) / 2 + 0.08, t, ha="center", va="center", fontsize=FS,
+                fontweight="bold", color=st.INK)
+        ax.text(cx + cw / 2, y0 + 0.07 + (bh - 0.32) / 2 - 0.1, sub, ha="center", va="center", fontsize=FS_S + 0.5,
+                color=st.INK)
+    x += pw
+    arrow(ax, x, y0 + bh / 2, x + G, y0 + bh / 2); x += G
+    simple(x, 0.95, "Normalize", "% of best\nopen model")
+    x += 0.95
+    arrow(ax, x, y0 + bh / 2, x + G, y0 + bh / 2); x += G
+    simple(x, W - x - 0.02, "Release", "monthly", fc=st.GRAY_BG, ec=st.GRAY)
+    save(fig, ax, "fig1a_option_1b")
+
+
 if __name__ == "__main__":
     st.apply()
     for EXT, font in (("png", "Liberation Sans"), ("pdf", "Helvetica")):   # Liberation Sans has Helvetica's metrics
         plt.rcParams["font.family"] = font
         option1()
+        option1b()
         option2()
         option3()
