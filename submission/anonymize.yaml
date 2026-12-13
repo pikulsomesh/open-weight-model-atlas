@@ -65,7 +65,7 @@ replace:
 
 placeholders:
   repo: https://anonymous.4open.science/r/edge-atlas
-  site: https://edge-atlas.github.io/atlas
+  site: https://small-model-edge-atlas.github.io/atlas
 
 # Must not appear anywhere in the copy (e-mail and tracking checks for the
 # site live in tools/check_anonymity.py, since license texts quote vendor e-mails) (checked after replacement, text and
