@@ -281,7 +281,7 @@ def draw(fig_axes, st, res):
     axB.set_yticklabels([short(p["model"]) for p in ps], fontsize=5.5)
     axB.tick_params(axis="y", length=0, pad=1)
     axB.set_ylim(-0.7, len(ps) - 0.3)
-    axB.set_xlabel("Q4_K_M $-$ Q8_0 (IFEval pts)")
+    axB.set_xlabel("Q4_K_M minus Q8_0 (IFEval pts)")
 
     # C: multiple-choice cross-check, same uploader, per task; bar = median
     mc = res.get("mc") or []
@@ -296,7 +296,7 @@ def draw(fig_axes, st, res):
         axC.set_xticks(range(len(MC_TASKS)))
         axC.set_xticklabels([MC_LABEL[t] for t in MC_TASKS], fontsize=8)
         axC.set_xlim(-0.6, len(MC_TASKS) - 0.4)
-        axC.set_ylabel("Q4_K_M $-$ Q8_0 (acc. pts)")
+        axC.set_ylabel("Q4_K_M minus Q8_0 (acc. pts)")
     for ax in (axA, axB, axC):
         ax.grid(False)
         for s in ("top", "right"):
