@@ -1,6 +1,17 @@
-# License batch 75 (2026-12-11)
+# License batch 75 (2026-12-13)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `1aurent/vit-small-patch8-224.lunit-dino`
+
+- Representative repo: https://huggingface.co/1aurent/vit_small_patch8_224.lunit_dino (5,188 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/lunit-io/benchmark-ssl-pathology/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `iman1377/optimized-persian-llm`
 
@@ -30,6 +41,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This model is based on Llama 3.2 and is subject to the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/).
 ```
 
+## Family `realrebelai/ideogram-4.6-dev-ggufs`
+
+- Representative repo: https://huggingface.co/realrebelai/Ideogram-4.6-Dev_GGUFs (5,151 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nota-ai/bk-sdm-tiny`
 
 - Representative repo: https://huggingface.co/nota-ai/bk-sdm-tiny (5,140 downloads)
@@ -51,6 +73,169 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ai-sage/gigachat4`
+
+- Representative repo: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16 (2,435 downloads)
+- Other repos: ai-sage/GigaChat4-37B-A4B-base, ai-sage/GigaChat4-708B-A41B-bf16
+- HF license tags in family: mit, other
+- Current atlas tier (pre-audit): A, E
+- Card license_link: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-bf16/blob/main/LICENSE.txt
+
+```text
+# Noncommercial License 1.0
+
+Copyright (c) 2026 Giga
+
+## Acceptance
+
+In order to get any license under these terms, you must agree
+to them as both strict obligations and conditions to all
+your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license to use, reproduce,
+modify, and distribute the software, in whole or in part, and
+to create, use, reproduce, modify, and distribute changes and
+new works based on the software, solely for permitted purposes
+and subject to these terms.
+
+## Modifications and Distribution
+
+For purposes of these terms, "model" means any machine learning
+model provided by the licensor as part of the software, including
+its weights and checkpoints. "Derivatives" means modified versions
+of the model, adapters and other model components derived from it,
+and models trained to reproduce or transfer its capabilities using
+it as a teacher or its outputs as training data. In the definition
+of Derivatives, references to the model also include its Derivatives.
+Outputs are not Derivatives merely because the model or a Derivative
+generated them.
+
+The permissions above apply to the model and Derivatives.
+You agree to use the software, changes and new works based on
+the software, and all Derivatives solely for noncommercial
+purposes. Using the model or Derivatives to generate outputs
+for commercial purposes is prohibited.
+
+When distributing any part of the software, any changes or
+new works based on it, or any Derivatives, you must include
+a copy of these terms and retain existing copyright and
+license notices. Each recipient receives an offer directly
+from the licensor to exercise the rights granted under these
+terms. You must make the same offer under these terms for
+the copyright you hold in your contributions to distributed
+changes, new works, and Derivatives, and must not grant
+permissions for those materials that conflict with these
+terms. All other terms remain applicable.
+
+## Patent License
+
+Subject to these terms, the licensor also licenses you, for
+permitted purposes, under any patent claims it is authorized
+to license, now or in the future, that would be infringed by
+your use of the software. This patent license is subject to
+the Patent Defense section below.
+
+## Noncommercial Purposes
+
+A noncommercial purpose is one that is not primarily intended
+for or directed toward commercial advantage or monetary
+compensation. Any noncommercial purpose is a permitted purpose.
+
+Whether a use is noncommercial depends on its purpose, not
+solely on whether access is free or on the legal form of the
+user. Individuals and organizations may exercise the rights
+granted under these terms only for noncommercial purposes.
+Research, experimentation, and testing must also satisfy this
+definition.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for
+the benefit of public knowledge, personal study, private
+entertainment, hobby projects, amateur pursuits, or religious
+observance, without any anticipated commercial application,
+is use for a permitted purpose.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the
+law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of
+your licenses to anyone else, or prevent the licensor from
+granting licenses to anyone else. These terms do not imply
+any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or
+contributes to infringement of any patent, your patent license
+for the software granted under these terms ends immediately. If
+your company makes such a claim, your patent license ends
+immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have
+violated any of these terms, or done anything with the software
+not covered by your licenses, your licenses can nonetheless
+continue if you come into full compliance with these terms,
+and take practical steps to correct past violations, within
+10 days of receiving notice.  Otherwise, all your licenses
+end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without
+any warranty or condition, and the licensor will not be liable
+to you for any damages arising out of these terms or the use
+or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these
+terms.
+
+The **software** means the materials the licensor makes
+available under these terms, including the model, weights,
+checkpoints, source code, tokenizers, configuration files,
+chat templates, and accompanying documentation. Materials
+expressly identified as governed by separate license terms
+remain subject to those separate terms.
+
+**You** refers to the individual or legal entity agreeing to
+these terms.
+
+**Your company** means any legal entity, sole proprietorship,
+or other organization on whose behalf you exercise rights
+under these terms, including you if you are an entity, and
+any organization that controls, is controlled by, or is under
+common control with it. **Control** means the direct or indirect
+power to direct an organization's management or policies,
+through ownership, voting rights, contract, or otherwise.
+
+**Your licenses** are all the licenses granted to you for the
+software under these terms.
+
+**Use** means anything you do with the software requiring one
+of your licenses.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+GigaChat 4 37B-A4B is released under the [Noncommercial License 1.0](LICENSE.txt).
+```
 
 ## Family `sinkinai/hassaku-hentai`
 
@@ -177,164 +362,5 @@ Any terms and conditions You impose on any third-party recipients relating to De
 
 ```text
 Sarvam non-commercial license: See the [LICENSE](LICENSE.md) file
-```
-
-## Family `rufimelo/legal-bertimbau-sts-large-ma-v3`
-
-- Representative repo: https://huggingface.co/rufimelo/Legal-BERTimbau-sts-large-ma-v3 (4,986 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `kotajiro/yayoi-mix`
-
-- Representative repo: https://huggingface.co/Kotajiro/yayoi_mix (4,975 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-labs-image`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B (4,969 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/LICENSE
-
-```text
-                              NVIDIA License
-
-1. Definitions
-
-“Licensor” means any person or entity that distributes its Work.
-
-“Work” means (a) the original work of authorship made available under this license, 
-which may include software, documentation, or other files, and (b) any additions to or 
-derivative works  thereof  that are made available under this license.
-
-The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the 
-meaning as provided under U.S. copyright law; provided, however, that for the purposes 
-of this license, derivative works shall not include works that remain separable from, or 
-merely link (or bind by name) to the interfaces of, the Work.
-
-Works are “made available” under this license by including in or with the Work either 
-(a) a copyright notice referencing the applicability of this license to the Work, or 
-(b) a copy of this license.
-
-2. License Grant
-
-2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor 
-grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to 
-use, reproduce, prepare derivative works of, publicly display, publicly perform, 
-sublicense and distribute its Work and any resulting derivative works in any form.
-
-3. Limitations
-
-3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under 
-this license, (b) you include a complete copy of this license with your distribution, 
-and (c) you retain without modification any copyright, patent, trademark, or attribution 
-notices that are present in the Work.
-
-3.2 Derivative Works. You may specify that additional or different terms apply to the 
-use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) 
-only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your 
-derivative works, and (b) you identify the specific derivative works that are subject 
-to Your Terms. Notwithstanding Your Terms, this license (including the redistribution 
-requirements in Section 3.1) will continue to apply to the Work itself.
-
-3.3 Use Limitation. The Work and any derivative works thereof only may be used or 
-intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation 
-and its affiliates may use the Work and any derivative works commercially. As used 
-herein, “non-commercially” means for research or evaluation purposes only.
-
-3.4 Patent Claims. If you bring or threaten to bring a patent claim against any 
-Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any 
-patents that you allege are infringed by any Work, then your rights under this license 
-from such Licensor (including the grant in Section 2.1) will terminate immediately.
-
-3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its 
-affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices 
-described in this license.
-
-3.6 Termination. If you violate any term of this license, then your rights under this 
-license (including the grant in Section 2.1) will terminate immediately.
-
-4. Disclaimer of Warranty.
-
-THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER 
-EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF MERCHANTABILITY, FITNESS FOR 
-A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY 
-ACTIVITIES UNDER THIS LICENSE. 
-
-5. Limitation of Liability.
-
-EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER 
-IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO 
-YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL 
-DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK 
-(INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR 
-DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE 
-LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-```
-
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B/blob/main/NOTICE
-
-```text
-Nemotron-Labs-Image-30B-A3B
-Copyright and Source Attribution Notices
-
-NVIDIA-developed visual tokenizer
---------------------------------
-Files:
-  Nemotron-Labs-Image-Tokenizer/configuration_l24sq_vit.py
-  Nemotron-Labs-Image-Tokenizer/modeling_l24sq_vit.py
-
-Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
-SPDX-License-Identifier: LicenseRef-NvidiaProprietary
-Use of these files is governed by the NVIDIA License in the repository root
-(LICENSE).
-
-Source files carrying Apache-2.0 notices
----------------------------------------
-The following copyright and license notices are reproduced from the named
-source files. Their existing license and attribution headers are retained.
-The Apache License, Version 2.0 text is included in licenses/Apache-2.0.txt.
-
-configuration_nemotron_h.py
-  Copyright 2024 AI21 Labs Ltd. and the HuggingFace Inc. team. All rights reserved.
-  Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
-  Licensed under the Apache License, Version 2.0.
-
-modeling_nemotron_h.py
-  Copyright 2024 HuggingFace Inc. team.
-  Copyright (c) 2025, NVIDIA CORPORATION. All rights reserved.
-  Licensed under the Apache License, Version 2.0.
-
-tokenization_unitron_lazy_vision.py
-  Copyright (c) 2026, NVIDIA CORPORATION. All rights reserved.
-  Licensed under the Apache License, Version 2.0.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: This model is licensed for non-commercial research and evaluation under the [NVIDIA License](https://developer.download.nvidia.com/licenses/NVIDIA-OneWay-Noncommercial-License-22Mar2022.pdf?t=eyJscyI6ImdzZW8iLCJsc2QiOiJodHRwczovL3d3dy5nb29nbGUuY29tLyJ). A copy is included in [LICENSE](LICENSE).
-
----
 ```
 
