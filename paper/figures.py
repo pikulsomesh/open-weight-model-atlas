@@ -2642,6 +2642,8 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     quant_pairs.run(atlas, subs, nums, out, plt, st, save, ROOT)
     import license_drift   # license tiers of the checkpoints in both this and the previous snapshot
     license_drift.run(atlas, nums, out, ROOT)
+    import longctx   # long-context fit per edge tier (app:x-longctx, keys x.lc.*)
+    longctx.run(atlas, subs, nums, out, plt, st, save, ROOT)
     return st.FONT_USED
 
 
