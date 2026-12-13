@@ -5,7 +5,8 @@ name: anon-sync
 # submission/anonymize.yaml) with tools/anonymize_repo.py, builds the anonymous
 # site from that copy as a check, and commits the copy to the branch as one new
 # commit by "Anonymous". The anonymous mirror (anonymous.4open.science) and the
-# anonymous site host both follow that branch. Once `frozen: true` is merged
+# neutral organization's review repository (submission/anon-org-host/sync.yml)
+# both follow that branch. Once `frozen: true` is merged
 # into submission/anonymize.yaml the workflow stops touching the branch.
 #
 # Optional settings (Settings > Secrets and variables > Actions):
@@ -15,6 +16,10 @@ name: anon-sync
 on:
   push:
     branches: [main]
+  # Merges made by other workflows with the Actions token (the daily live
+  # update) do not trigger push workflows, so also sync on a schedule.
+  schedule:
+    - cron: "7 */6 * * *"
   workflow_dispatch:
 
 permissions:
