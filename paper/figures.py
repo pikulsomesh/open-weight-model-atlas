@@ -2514,14 +2514,18 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
 
     # Figure 1 (2 large + 3 small): coverage, how close the edge gets, per tier, under which licenses
     # Figure 1: how the atlas is built (schematic, A) and what it finds (B-D)
-    fig = plt.figure(figsize=(st.FULL, 5.2), layout="constrained")
-    top_f, bot_f = fig.subfigures(2, 1, height_ratios=[1.2, 4.0])
+    fig = plt.figure(figsize=(st.FULL, 6.4), layout="constrained")
+    top_f, bot_f = fig.subfigures(2, 1, height_ratios=[0.95, 5.45])
     axA = top_f.add_axes([0.035, 0.0, 0.965, 1.0])   # not managed by constrained layout: the boxes use the full width
     wA, hA = top_f.bbox.width / fig.dpi * 0.965, top_f.bbox.height / fig.dpi
     draw_schematic(axA, st, subs, nums, wA, hA)
     axA.text(0.0, 0.985, "A", transform=top_f.transSubfigure, ha="left", va="top", fontsize=st.PANEL,
              fontweight="bold", color=st.INK)
-    ax = bot_f.subplot_mosaic([["B", "C"], ["B", "D"]], gridspec_kw={"width_ratios": [1.15, 1.0], "height_ratios": [1.25, 0.9]})
+    # two columns with their own row heights (rows of labels: B 15 + legend over D 8; C 10 over E 8)
+    left_f, right_f = bot_f.subfigures(1, 2, width_ratios=[1.55, 1.0])
+    axl = left_f.subplots(2, 1, gridspec_kw={"height_ratios": [2.5, 1.2]})
+    axr = right_f.subplots(2, 1, gridspec_kw={"height_ratios": [1.3, 1.0]})
+    ax = {"B": axl[0], "D": axl[1], "C": axr[0], "E": axr[1]}
     order = {a: i for i, a in enumerate(AREA_ORDER)}
     frows = sorted(FRONTIER_ROWS, key=lambda r: (order.get(r[0]["area"], 99), r[0]["id"], r[1]["id"]))
     gq = [r for r in frows if r[1]["id"] == "gpqa_diamond"]
@@ -2541,20 +2545,19 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     nums.set("fig1.text.near", sum(1 for r in near if r[0]["area"] == "text"))
     nums.set("fig1.near.names", ", ".join(f"{short_sub(r[0]['id'])} ({SHORT_METRIC.get(r[1]['id'], r[1]['id'])})" for r in near))
     draw_tier_choice(ax["C"], st, tier_choice_data(atlas, tier_ids, nums))
-    draw_gap_by_area(ax["D"], st, gaps, area_of)
+    draw_license(ax["D"], st, by)
+    draw_gap_by_area(ax["E"], st, gaps, area_of)
     import matplotlib.patches as mp
     bot_f.legend(handles=[mp.Patch(color=st.AREA_COLOR[a], label=st.AREA_LABEL[a]) for a in areas],
                  loc="outside upper center", ncol=len(areas), handlelength=0.9, handletextpad=0.35, columnspacing=0.9,
                  frameon=False)
-    st.panel_labels([ax[k] for k in "BCD"], start=1)
+    st.panel_labels([ax[k] for k in "BCDE"], start=1)
     save(fig, "fig_main_edge", site=True)
 
-    # Appendix: the catalog by size and by license tier (Figure 1A and 1D before 2026-12-09)
-    fig, axes = plt.subplots(1, 2, figsize=(st.FULL, 2.4), layout="constrained", gridspec_kw={"width_ratios": [1.3, 1.0]})
-    draw_sizes(axes[0], st, seen)
-    draw_license(axes[1], st, by)
+    # Appendix: the catalog by size (license tiers per area moved back to Figure 1D, author 2026-12-13)
+    fig, axs = plt.subplots(1, 1, figsize=(st.FULL, 2.3), layout="constrained")
+    draw_sizes(axs, st, seen)
     area_legend(fig, st, areas)
-    st.panel_labels(axes)
     save(fig, "fig_x_catalog")
 
     # Appendix: measured peak memory vs the computed need (fit check on the 16 GB runners)
