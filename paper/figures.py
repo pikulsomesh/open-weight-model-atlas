@@ -2525,9 +2525,12 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
              fontweight="bold", color=st.INK)
     # two columns with their own row heights (rows of labels: B 15 + legend over D 8; C 10 over E 8)
     left_f, right_f = bot_f.subfigures(1, 2, width_ratios=[1.55, 1.0])
-    axl = left_f.subplots(2, 1, gridspec_kw={"height_ratios": [2.5, 1.2]})
+    lt_f, lb_f = left_f.subfigures(2, 1, height_ratios=[2.45, 1.25])
+    axB = lt_f.subplots()
+    axD, axF = lb_f.subplots(1, 2, gridspec_kw={"width_ratios": [1.0, 1.1]})
+    axl = [axB, axD]
     axr = right_f.subplots(2, 1, gridspec_kw={"height_ratios": [1.3, 1.0]})
-    ax = {"B": axl[0], "D": axl[1], "C": axr[0], "E": axr[1]}
+    ax = {"B": axl[0], "D": axl[1], "C": axr[0], "E": axr[1], "F": axF}
     order = {a: i for i, a in enumerate(AREA_ORDER)}
     frows = sorted(FRONTIER_ROWS, key=lambda r: (order.get(r[0]["area"], 99), r[0]["id"], r[1]["id"]))
     gq = [r for r in frows if r[1]["id"] == "gpqa_diamond"]
@@ -2553,14 +2556,13 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     bot_f.legend(handles=[mp.Patch(color=st.AREA_COLOR[a], label=st.AREA_LABEL[a]) for a in areas],
                  loc="outside upper center", ncol=len(areas), handlelength=0.9, handletextpad=0.35, columnspacing=0.9,
                  frameon=False)
-    st.panel_labels([ax[k] for k in "BCDE"], start=1)
+    draw_sizes(ax["F"], st, seen)
+    if [t.get_text() for t in ax["F"].get_yticklabels()] == [t.get_text() for t in ax["D"].get_yticklabels()]:
+        ax["F"].tick_params(axis="y", labelleft=False)   # same areas, same order as D: D carries the labels
+    st.panel_labels([ax[k] for k in "BCDEF"], start=1)
     save(fig, "fig_main_edge", site=True)
 
-    # Appendix: the catalog by size (license tiers per area moved back to Figure 1D, author 2026-12-13)
-    fig, axs = plt.subplots(1, 1, figsize=(st.FULL, 2.3), layout="constrained")
-    draw_sizes(axs, st, seen)
-    area_legend(fig, st, areas)
-    save(fig, "fig_x_catalog")
+    # the catalog by size and license tier are both in Figure 1 (F, D) since 2026-12-13
 
     # Appendix: measured peak memory vs the computed need (fit check on the 16 GB runners)
     if MEMCHECK:
