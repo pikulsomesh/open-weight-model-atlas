@@ -1144,7 +1144,7 @@ def toolkit(atlas, subs, nums, path):
     nums.set("x.kit.under2", sum(1 for v in mem if v <= 2))
     nums.set("x.kit.top3", sum(mem[-3:]) if mem else None, "{:.1f}")
     L = [r"\begin{tabular}{@{}llrlrrr@{}}", r"\toprule",
-         r"Sub-area & Model & Params & File & GB & Mem. & Score \\", r"\midrule"]
+         r"Task & Model & Params & File & GB & Mem. & Score \\", r"\midrule"]
     for sid, (sc, so, o, f) in rows:
         fl = f.get("quant_type") or f.get("format")
         pp = o.get("params_total") or 0
@@ -1632,7 +1632,7 @@ def popularity(atlas, root, nums, path):
             if ns.get("value") is not None and ns.get("evidence_level") in ("MEASURED", "PUBLISHED"):
                 by[sid].append((dl[r["model_id"]], ns["value"], r["model_id"]))
     L = [r"\begin{tabular}{@{}lrrlrlr@{}}", r"\toprule",
-         r"Sub-area & $n$ & $\rho$ & Most downloaded & Score & Best scored & Score \\", r"\midrule"]
+         r"Task & $n$ & $\rho$ & Most downloaded & Score & Best scored & Score \\", r"\midrule"]
     rhos, gaps, within, newer = [], [], 0, 0
     for sid in sorted(by):
         v = by[sid]
@@ -2385,7 +2385,7 @@ def sub1b(fr, nums, path, cap=1e9):
         nums.set("x.sub1b.nontext.median", float(np.median([d["r"] for d in nt])), "{:.0f}")
         nums.set("x.sub1b.nontext.n", len(nt))
     L = [r"\begin{tabular}{@{}llrrlr@{}}", r"\toprule",
-         r"Sub-area & Metric & $\leq$1B scored & \% of best edge & Best $\leq$1B model (B) & Best edge (B) \\", r"\midrule"]
+         r"Task & Metric & $\leq$1B scored & \% of best edge & Best $\leq$1B model (B) & Best edge (B) \\", r"\midrule"]
     for d in rows:
         L.append(f"{esc(d['sub'])} & {esc(LABEL.get(d['metric'], d['metric']))} & {d['n']} & {d['r']:.0f} & "
                  f"{esc(short_id(d['best']))} ({d['bp']:.2f}) & {d['ep']:.1f} \\\\".replace("(0.00)", "($<$0.01)"))
@@ -2492,7 +2492,7 @@ def retrospective(atlas, subs, nums, path):
     L = [r"\begin{tabular}{@{}llrrrrrrr@{}}", r"\toprule",
          r"& & \multicolumn{5}{c}{\% of the best open model released by then} & \multicolumn{2}{c}{New best that fits} \\",
          r"\cmidrule(lr){3-7}\cmidrule(l){8-9}",
-         r"Sub-area & Metric & Dec 24 & Jun 25 & Dec 25 & Jun 26 & Dec 26 & 2025 & 2026 \\", r"\midrule"]
+         r"Task & Metric & Dec 24 & Jun 25 & Dec 25 & Jun 26 & Dec 26 & 2025 & 2026 \\", r"\midrule"]
     for r in rows:
         cells = [f"{r['ser'][idx[d]]['r']:.0f}" if r["ser"][idx[d]]["r"] is not None else "--" for d in marks]
         c25 = sum(1 for k in r["changes"] if "2024-12-31" < months[k] <= "2025-12-31")

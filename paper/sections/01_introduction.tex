@@ -48,7 +48,7 @@ LocalScore & text & -- & \checkmark & -- & \checkmark & crowd \\
 
 \paragraph{What we build.} \Atlas checks every model against \AV{tiers.edge.n} edge hardware tiers (one measured, \AV{tiers.edge.n.computed} estimated from assumed memory shares), from a 4\,GB single-board computer through phones and 8\,GB laptops to 16\,GB machines and GPUs. Fit on each tier is computed from its memory. Speed is measured only on GitHub-hosted runners, and no device was timed; the host tier, a 4-core CPU with 16\,GB of memory like a standard runner, holds models of up to 10B parameters at 4 bits. Counts used throughout (snapshot \AV{atlas.version}):
 \begin{itemize}[nosep,leftmargin=*]
-\item \textbf{\AV{models.total} cataloged open-weight models} in the v1 sub-areas:
+\item \textbf{\AV{models.total} cataloged open-weight models} in the v1 tasks:
   \begin{itemize}[nosep,leftmargin=1em]
   \item \AV{edge.models} \emph{edge models}, of at most 10B parameters (\AV{edge.models.fit} with a published file of $\geq$3.5 bits that fits the host tier by our computed memory, \AV{fitsens.buf.n} with a 1.5\,GB buffer on files of $\geq$2\,GB):
     \begin{itemize}[nosep,leftmargin=1em]
@@ -68,6 +68,6 @@ Larger models enter only through published scores. They set the frontier against
 \begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
 \item \textbf{A cross-modal edge-model dataset} (\S\ref{sec:design}). One record is one model and one quantization variant, with a frontier-relative score, a license tier with the governing clause quoted, memory fit on \AV{tiers.edge.n} edge hardware tiers (plus \AV{tiers.ref.n} larger tiers for the reference models), speed, retention, and an evidence level on every value.
 \item \textbf{Measurements on public infrastructure} (\S\ref{sec:measure}). Quality for \AV{measured.quality.nmodels} edge models scored by our own harness, quality retention under quantization in text, speech, retrieval and vision, and decode speed with repeats are measured on GitHub-hosted runners (no device was timed); a bandwidth model of decode speed is calibrated on those runs but errs by \AV{speed.loho.mapemin}--\AV{speed.loho.mapemax}\% on an unseen runner type.
-\item \textbf{Findings from the first snapshot} (\S\ref{sec:findings}). How close the best models of at most 10B, 4B and 1B parameters come to the open frontier per sub-area, what restricting to commercially usable licenses costs, how retention falls with bits in each modality, and whether ranking by the atlas changes which model a user picks.
+\item \textbf{Findings from the first snapshot} (\S\ref{sec:findings}). How close the best models of at most 10B, 4B and 1B parameters come to the open frontier per task, what restricting to commercially usable licenses costs, how retention falls with bits in each modality, and whether ranking by the atlas changes which model a user picks.
 \end{enumerate}
-\Atlas introduces no new capability benchmark. It places existing results on one scale per sub-area and adds our own retention and speed measurements.
+\Atlas introduces no new capability benchmark. It places existing results on one scale per task and adds our own retention and speed measurements.

@@ -423,7 +423,7 @@ def table(R, path):
             L.append(f"{PICK_LABEL[p]} & {ci(S[p], '{:.0f}')} & -- & -- \\\\")
     L += [r"\midrule", r"\multicolumn{4}{@{}l}{\emph{Atlas gain over the most-downloaded pick, robustness}} \\"]
     for k, lab in (("s2", "scores ranked with noise, $\\sigma=2$ pts"), ("s5", "scores ranked with noise, $\\sigma=5$ pts"),
-                   ("min5", "users with $\\geq5$ candidates"), ("subw", "sub-areas weighted equally")):
+                   ("min5", "users with $\\geq5$ candidates"), ("subw", "tasks weighted equally")):
         L.append(f"\\quad {lab} & & {ci(RB[k])} & \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
