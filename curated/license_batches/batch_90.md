@@ -1,4 +1,4 @@
-# License batch 90 (2026-12-12)
+# License batch 90 (2026-12-13)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -730,7 +730,7 @@ Modifications in MiniMini-H3-FL2VA (v1.0):
 ### Model card: License section (verbatim)
 
 ```text
-This derivative checkpoint is distributed under the **MiniMax H3 Community License Agreement**; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE) (applicable territory restrictions apply).
+Distributed under the **MiniMax H3 Community License Agreement**; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 ```
 
 ## Family `nvidia/cosmos-h-surgical`
