@@ -499,6 +499,7 @@ CHANCE_FLOOR = {"gpqa_diamond": 25.0}
 FRESH_SOURCES = {"lmarena_text", "gpqa_diamond"}   # sources updated in the 12 months before the snapshot
 N_ITEMS = {"gpqa_diamond": 198, "ifeval": 541, "bigcodebench_complete": 1140, "mmmu_val": 900}   # items per benchmark   # % points; four-option multiple choice
 FRONTIER_ROWS = []
+FRONTIER_OUT = []   # every per-metric row of frontier_table (Table 2 and its appendix), read by family_frontier.py
 ROBUST_ROWS = []   # robust-set rows of frontier_table, reused by fit_sensitivity   # per metric with a model above 9B: (sub, metric, b1, b4, b9, b9ab, nbig, n), filled by frontier_table
 
 
@@ -659,6 +660,7 @@ def frontier_table(atlas, subs, rows, nums):
             if t > f:
                 nums.set(f"frontier.m.{k}.chance", max(0.0, 100 * (b - f) / (t - f)))
     lic = {r["model_id"]: r.get("license_tier") for r in recs}
+    FRONTIER_OUT[:] = out
     FRONTIER_ROWS.clear()
     for o in out:
         if o[8] not in ("large", "edge-wins"):
@@ -2644,6 +2646,9 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     license_drift.run(atlas, nums, out, ROOT)
     import longctx   # long-context fit per edge tier (app:x-longctx, keys x.lc.*)
     longctx.run(atlas, subs, nums, out, plt, st, save, ROOT)
+    import family_frontier   # which model families hold the edge frontier (app:x-famfront)
+    family_frontier.FRONTIER_OUT = FRONTIER_OUT
+    family_frontier.run(atlas, subs, nums, out, plt, st, save, ROOT)
     return st.FONT_USED
 
 

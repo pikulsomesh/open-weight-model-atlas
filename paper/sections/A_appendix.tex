@@ -740,6 +740,7 @@ Outside text we count measured models that meet a usability bar on the same runn
 \item How far do models under 1B parameters go? Within 5\% of the best edge model on \AV{x.sub1b.ge95} of \AV{x.sub1b.metrics} metrics, but not in text (\S\ref{app:x-sub1b}).
 \item Do fine-tunes beat their parents? Instruction tuning does; further fine-tunes about half the time (\S\ref{app:x-deriv}).
 \item Which models still fit with a long context? At 128k tokens \AV{x.lc.128k.pct.min}--\AV{x.lc.128k.pct.max}\% of the text models that fit each tier at 4k, and the best model changes in \AV{x.lc.128k.changed} of \AV{x.lc.cells.n} tier--task cells (\S\ref{app:x-longctx}).
+\item Which model families hold the frontier? \AV{x.ff.top1.name} holds the most best-fit picks (\AV{x.ff.top1}\%), but no family holds most of them (\S\ref{app:x-famfront}).
 \end{insection}
 
 \subsection{Which models are never the right pick?}
@@ -814,6 +815,34 @@ Every fit in the atlas assumes a 4,096-token key-value (KV) cache (\S\ref{app:ti
 \caption{\textbf{On the 16\,GB host the long-context pick survives 128k tokens, but the chat, coding and reasoning picks change.} Best scored model that fits (task score, or benchmark score in \%) at 4k, 32k and 128k tokens, for the 8\,GB and 16\,GB CPU tiers and the 16\,GB GPU tier. --: no scored model fits. All fits \lev{predicted}.}
 \label{tab:x-longctx}
 \gentab{tab_x_longctx}
+\end{table}
+
+
+\subsection{Which model families hold the edge frontier?}
+\label{app:x-famfront}
+A reader who already trusts one model family may ask whether picking within it is enough. We name each model's family by its lineage rather than its uploader: we follow the Hub \texttt{base\_model} links to the root model and match the root to a named line (Qwen, Llama, Gemma, Mistral, Phi), otherwise to the root's organization. A Qwen-based vision-language model from a third party therefore counts for Qwen. A \emph{best-fit pick} is the highest-scoring edge model in one cell of device tier $\times$ primary metric $\times$ license need, among the models with a fitting file of at least 3.5 bits and a \lev{published} or \lev{measured} score. These are the cells of the decision-gain analysis (\S\ref{app:x-decision}), here including cells with a single candidate. Exact ties share the cell. There are \AV{x.ff.cells} cells for any license, over \AV{x.ff.metrics} metrics of \AV{x.ff.tasks} tasks and \AV{x.ff.tiers} edge tiers, won by \AV{x.ff.models} models.
+
+The frontier is concentrated but not owned by one family (Figure~\ref{fig:x-famfront}, Table~\ref{tab:x-famfront}). \AV{x.ff.top1.name} holds \AV{x.ff.share.qwen}\% of the picks (95\% interval over metrics \AV{x.ff.share.qwen.lo}--\AV{x.ff.share.qwen.hi}\%), against \AV{x.ff.cand.qwen}\% of the scored candidates in the same cells, and leads at least one cell in \AV{x.ff.top1.areas} of \AV{x.ff.areas.total} areas (\AV{x.ff.top1.areas.names}). The three largest families (\AV{x.ff.top3.names}) hold \AV{x.ff.top3}\%. Picks spread over \AV{x.ff.fams} of the \AV{x.ff.fams.scored} families with a scored candidate, an effective number of \AV{x.ff.eff} families (inverse Herfindahl index; interval \AV{x.ff.eff.lo}--\AV{x.ff.eff.hi}). Outside text and vision-language tasks the leaders are specialist lines: MiniCPM in speech-to-speech, voice cloning and video understanding, Meta's segmentation and music models, and single-purpose lines in speech synthesis, image and video generation. Two of the five named text lines win no cell at all: \AV{x.ff.named.zero}, although they make up \AV{x.ff.cand.mistral}\% and \AV{x.ff.cand.phi}\% of the scored candidates. Llama leads on IFEval, mostly through a third-party fine-tune, and on VoiceBench at the smallest tiers through a speech model on a Llama base.
+
+Lineage matters for the count. \AV{x.ff.top1.third}\% of Qwen's picks are models published by third parties on a Qwen base (\AV{x.ff.top1.third.models} models, such as R-4B for vision-language reasoning and Jasper for embeddings). Counted by the publishing organization instead, Qwen's share falls to \AV{x.ff.dev.top1}\% and the effective number of families rises to \AV{x.ff.dev.eff}. On the paper's frontier rows (Table~\ref{tab:frontier} and its harness-only appendix rows: the best fitting model on the 16\,GB laptop tier), \AV{x.ff.fr.top1.name} holds \AV{x.ff.fr.top1} of \AV{x.ff.fr.n} metrics and \AV{x.ff.fr.fams} families appear. Among the \AV{x.ff.fr.gap.n} metrics where a model larger than the edge bound is scored, \AV{x.ff.fr.gap.top1.name} holds \AV{x.ff.fr.gap.top1}, across \AV{x.ff.fr.gap.fams} families.
+
+The best family depends on the device and the license. On \AV{x.ff.tierchange} of \AV{x.ff.metrics} metrics the leading family changes between edge tiers (Figure~\ref{fig:x-famfront}A), because the leader's model does not fit every tier. Requiring a commercially usable license (tier A or B) changes the leading family in \AV{x.ff.licchange} of \AV{x.ff.licchange.n} cells (\AV{x.ff.licchange.pct}\%) and leaves \AV{x.ff.nocom} cells with no candidate; \AV{x.ff.com.top1.name} then holds \AV{x.ff.com.top1}\% of the picks. Licenses of the picks are mostly permissive: \AV{x.ff.ab}\% of the any-license picks are commercially usable, and every Qwen pick is tier A. The exceptions are coding (OpenCoder, tier E), music generation (MusicGen, tier D), instruction following on some tiers (EXAONE, tier D) and several speech-synthesis, segmentation and video models (tier E) (Figure~\ref{fig:x-famfront}D).
+
+Two caveats bound this. A family can win only where it is scored, and leaderboards score some families more often than others; Figure~\ref{fig:x-famfront}C shows picks against scored candidates, but unscored models are invisible here, as elsewhere. Cells are weighted equally, so a metric scored on many tiers counts more than one that fits only the larger tiers. For a reader the answer is that loyalty to one family costs quality: no single family holds the best fitting model in most cells.
+
+\begin{figure}[!htb]
+\centering
+\genfig[\textwidth]{fig_x_famfront}
+\caption{\textbf{No model family holds most of the edge frontier; Qwen holds the most, largely through third-party models on a Qwen base.} Best-fit pick = highest-scoring edge model with a fitting file of $\geq$3.5 bits in a cell of device tier $\times$ primary metric $\times$ license need (\lev{published} or \lev{measured} scores; family by Hub \texttt{base\_model} lineage). \textbf{A}~Family of the best-fit pick per metric and edge tier, any license; letters repeat the colour; grey dot: another family; blank: no scored model fits. \textbf{B}~Share of best-fit picks by family for any license (red, with 95\% intervals from a bootstrap over metrics) and for commercially usable licenses (blue, hatched); Mistral and Phi win no cell. \textbf{C}~Share of picks against share of scored candidates per family; above the dashed line a family wins more often than it is scored. \textbf{D}~License tier of each family's picks (any-license cells).}
+\label{fig:x-famfront}
+\end{figure}
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Each family leads a few tasks; most families' best models are commercially usable.} Families with at least one best-fit pick, plus the named lines without one. Picks: share of the any-license cells won (ties shared). Scored: share of scored candidates in the same cells. Leads on the 16\,GB laptop: metrics whose best fitting model on that tier is from the family. Best model: the family's most frequent pick, with its license tier. Comm.\ picks: share of the commercially-usable cells won.}
+\label{tab:x-famfront}
+\gentab{tab_x_famfront}
 \end{table}
 
 \FloatBarrier
