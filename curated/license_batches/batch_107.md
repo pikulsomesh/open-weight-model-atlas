@@ -1,4 +1,4 @@
-# License batch 107 (2026-12-12)
+# License batch 107 (2026-12-13)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -214,6 +214,209 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
 ```
 
+## Family `dealignai/kimi-k3.1-pro-cyber-jangt`
+
+- Representative repo: https://huggingface.co/dealignai/Kimi-K3.1-Pro-CYBER-JANGT (1,215 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/dealignai/Kimi-K3.1-Pro-CYBER-JANGT/blob/main/LICENSE
+
+```text
+## License — DealignAI Community Model License v0.3
+
+Copyright © 2026 Eric Jinho Jang (DealignAI), solely with respect to the DealignAI Contributions described below. Upstream copyright: Baidu, Inc. and its licensors.
+
+**You may download, modify, redistribute and use this model personally or within your own business, subject to the terms below and the upstream license. This public license does not permit providing hosted inference to third parties, whether paid or free.**
+
+### 1. Licensor and covered materials
+
+"Licensor" means **Eric Jinho Jang, operating as DealignAI**. Licensing contact: **eric@dealign.ai**.
+
+"You" means the individual or single legal entity exercising permissions under this License. Common ownership does not automatically include separate affiliates.
+
+"DealignAI Contributions" means the modifications and accompanying materials identified in the release record below for which Licensor controls the applicable rights. It excludes unchanged upstream materials, independently created downstream additions and model outputs. Identifying a contribution does not create rights that do not otherwise exist.
+
+"Covered Model" means the identified release, and any further adaptation, only to the extent it incorporates DealignAI Contributions subject to rights Licensor controls. This includes fine-tunes, ablated variants, adapters, quantizations, conversions and merges to that extent. Renaming or changing a format does not remove applicable conditions. Similar behavior alone does not establish incorporation.
+
+"Upstream Materials" means Baidu's base model and other third-party weights, code, documentation and materials supplied with or incorporated into the release. Their respective licenses continue to apply.
+
+### 2. Permitted uses
+
+Subject to this License and applicable upstream terms, Licensor grants You a worldwide, nonexclusive, royalty-free license under the rights Licensor controls in the DealignAI Contributions to:
+
+- Download, copy, run, study, research, evaluate and benchmark the Covered Model.
+- Use it personally and for internal business activities, including paid coding, analysis and professional work.
+- Modify, fine-tune, ablate, quantize, convert, create adapters for and merge it.
+- Redistribute it, with or without a fee, subject to Section 5.
+- Use outputs from permitted activities commercially, subject to Section 7.
+
+These permissions do not include operating a Hosted Model Service. Rights not expressly granted are reserved. No rights beyond Licensor's authority are implied.
+
+### 3. Hosted inference rights are reserved
+
+A "Hosted Model Service" is a deployment through which persons other than You can submit prompts, inputs, requests or processing jobs, directly or through an application or intermediary, and receive inference results from a Covered Model. Access solely on Your behalf under Section 4 is excluded.
+
+**This public License grants no permission to operate, sell, resell, sublicense access to or otherwise provide a Hosted Model Service.**
+
+This reservation applies to APIs, chatbots, bots, batch inference, public demonstrations, white-label services, model routers, marketplace inference and inference embedded in a customer-facing product or workflow. It applies whether access is paid, free, promotional, subscription-based or advertising-supported. Academic or research purposes do not create an exception for an endpoint accepting outside requests.
+
+Serving outputs without providing weights does not avoid this reservation. Neither redistribution nor further modification grants hosted-service rights in incorporated DealignAI Contributions.
+
+Any hosted-service permission must arise under an applicable separate written agreement with the party authorized to grant it. This public License does not grant, amend, supersede, terminate or expand rights under any existing separate written agreement. It does not offer hosting rights inconsistent with an existing exclusive grant. No upstream hosting or commercial permission substitutes for necessary permission concerning DealignAI Contributions, and no DealignAI permission waives upstream obligations.
+
+### 4. Internal deployments, contractors and finished work
+
+You may run the Covered Model on Your own or rented hardware, including cloud infrastructure, for otherwise permitted personal, research or internal business use.
+
+Your employees and contractors may access that deployment solely to perform work on Your behalf. Infrastructure providers may install, operate and maintain it solely on Your behalf, provided they do not independently offer others access to that deployment. Paying for infrastructure or such work does not by itself make the arrangement a Hosted Model Service.
+
+A separate affiliate may obtain its own compliant copy for its own permitted activities. Access to Your deployment is permitted under this Section only when the affiliate acts solely on Your behalf, rather than for its independent business activities.
+
+You may use the model internally to produce finished client deliverables, such as software, reports or analysis, and charge for that work. A client commissioning a finished professional deliverable does not by itself receive hosted model access. This permission does not extend to giving clients an interface, integration or service for submitting inference requests or processing jobs and receiving results. Delayed delivery or human review alone does not exempt an inference service.
+
+### 5. Redistribution
+
+When redistributing a Covered Model or incorporated DealignAI Contributions, You must:
+
+1. Include this License, its original release record, and the applicable complete upstream licenses and required notices.
+2. Preserve applicable copyright, permission and attribution notices, and identify DealignAI as the source of the DealignAI Contributions with a link to the original release.
+3. Clearly identify Your material changes and their authorship, without attributing them to Licensor or Baidu.
+4. Preserve this License for the incorporated DealignAI Contributions, including the hosting reservation. Do not represent that recipients receive broader rights from Licensor.
+
+Recipients obtain permissions in the DealignAI Contributions directly from Licensor under this License. You may license Your own additions separately, but cannot remove conditions applying to incorporated DealignAI Contributions or Upstream Materials. Your additions are not assigned to Licensor by this License.
+
+Publishing downloadable weights does not waive the hosting reservation. Attribution must not suggest endorsement by Licensor, DealignAI or Baidu.
+
+### 6. Upstream rights and Baidu conditions
+
+The upstream basis of this release is [baidu/ERNIE-5.5-Flash-Preview](https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview), distributed by Baidu under the **Apache License, Version 2.0**. The upstream LICENSE must be preserved alongside any redistribution of the Covered Model, and all of its conditions continue to apply to the Upstream Materials.
+
+You must comply with the Apache-2.0 terms in addition to this License. Among other things, Apache-2.0 requires You to:
+
+- Preserve upstream copyright, patent, trademark and attribution notices in copies or substantial portions.
+- If You modify the upstream work, carry prominent notices in modified files stating that You changed them.
+- Include a copy of the Apache-2.0 License in any redistribution of upstream source form or substantial portions.
+- Retain any `NOTICE` text file supplied with the upstream work and include its contents in derivative-work NOTICE files where applicable.
+
+The Apache-2.0 upstream grant permits commercial use of the Upstream Materials independent of this License, subject only to Apache-2.0's own conditions. This License does not restrict rights You have under Apache-2.0 to the Upstream Materials themselves; it governs only the DealignAI Contributions. The hosting reservation in Section 3 applies solely to the DealignAI Contributions; it does not restrict Hosted Model Service operation of unmodified Upstream Materials under Apache-2.0.
+
+Licensor claims no ownership of Baidu's base weights and does not revoke independently granted upstream permissions. This License does not restrict independently obtained upstream models, independent adaptations without licensed DealignAI Contributions, or rights available under applicable law.
+
+### 7. Outputs and names
+
+Licensor claims no ownership of outputs solely because the Covered Model generated them. You may use and commercialize outputs from permitted use, subject to applicable law, upstream terms and third-party rights. This does not establish copyrightability or grant rights in copied protected material appearing in an output.
+
+Outputs alone do not bring an independently trained model under this License. Receiving outputs rather than weights does not authorize hosted inference.
+
+No trademark rights are granted beyond the limited use needed for required attribution and accurate identification of origin. No endorsement is implied.
+
+### 8. Termination and cure
+
+This License continues while You comply. Licensor may terminate Your rights under it for a material breach not remedied within 30 days after You receive written notice identifying the breach.
+
+Upon termination, stop exercising the granted rights in the affected DealignAI Contributions. Independently granted upstream rights and the rights of compliant downstream recipients remain unaffected. This cure provision does not modify upstream remedies or any separate agreement.
+
+Upstream-rights protections, ownership provisions, disclaimers, liability limits and protection of compliant recipients survive as applicable; survival does not continue a terminated permission.
+
+### 9. Disclaimer and liability
+
+To the fullest extent permitted by law, the Covered Model and DealignAI Contributions are provided **"AS IS," without warranties or conditions of any kind**, including accuracy, merchantability, fitness for a particular purpose, title and noninfringement. You are responsible for evaluating the model and its results.
+
+To the fullest extent permitted by law, Licensor is not liable for damages arising from use, modification, distribution or inability to use the Covered Model or DealignAI Contributions, whether in contract, tort or otherwise. This does not exclude liability that applicable law prohibits excluding. Applicable upstream disclaimers remain in effect.
+
+### 10. Versions and effect
+
+A later license or release notice does not retroactively change the terms applicable to a copy previously received under this version. Changes or additional permissions require an authorized written agreement and remain subject to existing agreements and upstream rights.
+
+This License states permissions and conditions within Licensor's authority; it does not deem mere website visitation to constitute contractual assent. If a provision is unenforceable, the remainder continues to the extent permitted by law. No governing law or forum is selected here.
+
+This hosting-restricted license is not represented as an OSI-approved open-source license, Apache License, MIT License or SPDX-approved license.
+
+### Release record
+
+| Field | Entry |
+|---|---|
+| Licensor | Eric Jinho Jang (DealignAI) |
+| Licensing contact | eric@dealign.ai |
+| DealignAI model name | ERNIE-5.5-Flash-Preview-UNCENSORED-MXFP4 |
+| DealignAI release URL | https://huggingface.co/dealignai/ERNIE-5.5-Flash-Preview-UNCENSORED-MXFP4 |
+| DealignAI Contributions | Modifications to upstream model weights and the accompanying model card |
+| Not covered by this License | Unchanged upstream weights, tokenizer, upstream code, runtime and model outputs |
+| Upstream model | https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview |
+| Upstream license | Apache License, Version 2.0 |
+| Upstream license location | https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview/blob/main/LICENSE |
+
+```
+
+### `LICENSE.upstream` (verbatim)
+Source: https://huggingface.co/dealignai/Kimi-K3.1-Pro-CYBER-JANGT/blob/main/LICENSE.upstream
+
+```text
+Kimi K3.1-Pro License
+
+Copyright (c) 2026 Moonshot AI
+
+Permission is hereby granted, free of charge, to any person (the "Licensee")
+obtaining a copy of this software — including the model weights, parameters,
+configuration files, inference and training code, and associated documentation
+(collectively, the "Software") — to deal in the Software without restriction.
+This includes, without limitation, the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software; to run,
+deploy, fine-tune, or otherwise modify the Software and create derivative works
+from it; and to permit persons to whom the Software is furnished to do so, in
+each case subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software. Licensee's use of the
+Software must comply with applicable laws and regulations.
+
+2. "Model as a Service" means giving a third party access to language model
+inference or fine-tuning (e.g., via API) in a manner that allows such third
+party to exercise meaningful control over the inputs, parameters, or training
+data. This does not include (a) end-user products with model capabilities solely
+embedded within specific features or harnesses, or (b) mere relaying of requests
+to models hosted by others.
+
+If the Licensee or any of its affiliates operates a Model as a Service business,
+and the aggregate revenue of the Licensee and its affiliates exceeds 20 million
+US dollars (or the equivalent in other currencies) in total over any consecutive
+12 months, the Licensee must enter into a separate agreement with Moonshot AI
+before using the Software or its derivative works for any commercial purpose. 
+
+3. If the Software (or any derivative works thereof) is used for any of the
+Licensee's commercial products or services that have more than 100 million
+monthly active users, or more than 20 million US dollars (or equivalent in other
+currencies) in monthly revenue, "Kimi K3.1-Pro" must be prominently displayed on the
+user interface of such product or service.
+
+4. The requirements set forth in Sections 2 and 3 do not apply to: (a) internal
+use of the Software, defined as any use that does not make the Software, its
+outputs, or its underlying capabilities available to third parties; or (b) any
+use of the Software accessed through Moonshot AI's official products or
+certified inference partners.
+
+5. THE SOFTWARE AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED ON AN “AS IS”
+BASIS, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT
+LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. IN NO EVENT SHALL MOONSHOT AI OR ITS AFFILIATES OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+For any questions regarding this license, please contact <license@moonshot.ai>.
+```
+
+### Model card: License section (verbatim)
+
+```text
+Released under the **DealignAI Community License v0.3** (`LICENSE`), inheriting upstream terms from the [Kimi K3.1-Pro License](LICENSE.upstream).
+```
+
 ## Family `desert-ant-labs/eye`
 
 - Representative repo: https://huggingface.co/desert-ant-labs/eye (1,212 downloads)
@@ -269,188 +472,5 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 #### Statement
 * As a LLM, MiniCPM-V 2.0 generates contents by learning a large mount of texts, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-V 2.0 does not represent the views and positions of the model developers
 * We will not be liable for any problems arising from the use of the MinCPM-V open Source model, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
-```
-
-## Family `lgai-exaone/exaone-deep`
-
-- Representative repo: https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-2.4B (1,189 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/LGAI-EXAONE/EXAONE-Deep-2.4B/blob/main/LICENSE
-
-```text
-EXAONE AI Model License Agreement 1.1 - NC
-
-This License Agreement (“Agreement”) is entered into between you (“Licensee”) and LG Management Development 
-Institute Co., Ltd. (“Licensor”), governing the use of the EXAONE AI Model (“Model”). By downloading, 
-installing, copying, or using the Model, you agree to comply with and be bound by the terms of this Agreement.
-If you do not agree to all the terms, you must not download, install, copy, or use the Model. This Agreement 
-constitutes a binding legal agreement between the Licensee and Licensor.
-
-1. Definitions
-    1.1 Model: The artificial intelligence model provided by Licensor, which includes any software, 
-    algorithms, machine learning models, or related components supplied by Licensor. This definition extends 
-    to encompass all updates, enhancements, improvements, bug fixes, patches, or other modifications that may 
-    be provided by Licensor from time to time, whether automatically or manually implemented.
-    1.2 Derivatives: Any modifications, alterations, enhancements, improvements, adaptations, or derivative 
-    works of the Model created by Licensee or any third party. This includes changes made to the Model's 
-    architecture, parameters, data processing methods, or any other aspect of the Model that results in a 
-    modification of its functionality or output.
-    1.3 Output: Any data, results, content, predictions, analyses, insights, or other materials generated by 
-    the Model or Derivatives, regardless of whether they are in their original form or have been further 
-    processed or modified by the Licensee. This includes, but is not limited to, textual or numerical produced 
-    directly or indirectly through the use of the Model.
-    1.4 Licensor: LG Management Development Institute Co., Ltd., the owner, developer, and provider of the 
-    EXAONE AI Model. The Licensor holds all rights, title, and interest in the Model and is responsible for 
-    granting licenses to use the Model under the terms specified in this Agreement.
-    1.5 Licensee: The individual, organization, corporation, academic institution, government agency, or other 
-    entity using or intending to use the Model under the terms and conditions of this Agreement. The Licensee 
-    is responsible for ensuring compliance with the Agreement by all authorized users who access or utilize 
-    the Model on behalf of the Licensee.
-
-2. License Grant
-    2.1 Grant of License: Subject to the terms and conditions outlined in this Agreement, the Licensor hereby 
-    grants the Licensee a limited, non-exclusive, non-transferable, worldwide, and revocable license to:
-        a. Access, download, install, and use the Model solely for research purposes. This includes 
-        evaluation, testing, academic research, experimentation, and participation in competitions, provided 
-        that such participation is in a non-commercial context. Notwithstanding Section 3.1, the Licensee may 
-        only provide the Model or Derivatives for a competition if no commercial license is granted to the 
-        competition organizer or any third party.
-        b. Publicly disclose research results and findings derived from the use of the Model or Derivatives, 
-        including publishing papers or presentations.
-        c. Modify the Model and create Derivatives based on the Model, provided that such modifications and 
-        Derivatives are used exclusively for research purposes. The Licensee may conduct experiments, perform 
-        analyses, and apply custom modifications to the Model to explore its capabilities and performance 
-        under various scenarios. If the Model is modified, the modified Model must include “EXAONE” at the 
-        beginning of its name.
-        d. Distribute the Model and Derivatives in each case with a copy of this Agreement.
-    2.2 Scope of License: The license granted herein does not authorize the Licensee to use the Model for any 
-    purpose not explicitly permitted under this Agreement. Any use beyond the scope of this license, including 
-    any commercial application or external distribution, is strictly prohibited unless explicitly agreed upon 
-    in writing by the Licensor.
-
-3. Restrictions
-    3.1 Commercial Use: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for 
-    any commercial purposes, including but not limited to, developing or deploying products, services, or 
-    applications that generate revenue, whether directly or indirectly. Any commercial exploitation of the 
-    Model or its derivatives requires a separate commercial license agreement with the Licensor. Furthermore, 
-    the Licensee shall not use the Model, Derivatives or Output to develop or improve other models.
-    3.2 Reverse Engineering: The Licensee shall not decompile, disassemble, reverse engineer, or attempt to 
-    derive the source code, underlying ideas, algorithms, or structure of the Model, except to the extent that 
-    such activities are expressly permitted by applicable law. Any attempt to bypass or circumvent 
-    technological protection measures applied to the Model is strictly prohibited.
-    3.3 Unlawful Use: The Licensee shall not use the Model and Derivatives for any illegal, fraudulent, or 
-    unauthorized activities, nor for any purpose that violates applicable laws or regulations. This includes 
-    but is not limited to the creation, distribution, or dissemination of malicious, deceptive, or unlawful 
-    content.
-    3.4 Ethical Use: The Licensee shall ensure that the Model or Derivatives is used in an ethical and 
-    responsible manner, adhering to the following guidelines:
-        a. The Model and Derivatives shall not be used to generate, propagate, or amplify false, misleading, 
-        or harmful information, including fake news, misinformation, or disinformation.
-        b. The Model and Derivatives shall not be employed to create, distribute, or promote content that is 
-        discriminatory, harassing, defamatory, abusive, or otherwise offensive to individuals or groups based 
-        on race, gender, sexual orientation, religion, nationality, or other protected characteristics.
-        c. The Model and Derivatives shall not infringe on the rights of others, including intellectual 
-        property rights, privacy rights, or any other rights recognized by law. The Licensee shall obtain all 
-        necessary permissions and consents before using the Model and Derivatives in a manner that may impact 
-        the rights of third parties.
-        d. The Model and Derivatives shall not be used in a way that causes harm, whether physical, mental, 
-        emotional, or financial, to individuals, organizations, or communities. The Licensee shall take all 
-        reasonable measures to prevent misuse or abuse of the Model and Derivatives that could result in harm 
-        or injury.
-
-4. Ownership
-    4.1 Intellectual Property: All rights, title, and interest in and to the Model, including any 
-    modifications, Derivatives, and associated documentation, are and shall remain the exclusive property of 
-    the Licensor. The Licensee acknowledges that this Agreement does not transfer any ownership rights to the 
-    Licensee. All trademarks, service marks, and logos associated with the Model are the property of the 
-    Licensor.
-    4.2 Output: All rights, title, and interest in and to the Output generated by the Model and Derivatives 
-    whether in its original form or modified, are and shall remain the exclusive property of the Licensor.
-    Licensee may use, modify, and distribute the Output and its derivatives for research purpose. The Licensee 
-    shall not claim ownership of the Output except as expressly provided in this Agreement. The Licensee may 
-    use the Output solely for the purposes permitted under this Agreement and shall not exploit the Output for 
-    unauthorized or commercial purposes.
-    4.3 Attribution: In any publication or presentation of results obtained using the Model, the Licensee 
-    shall provide appropriate attribution to the Licensor, citing the Model's name and version, along with any 
-    relevant documentation or references specified by the Licensor.
-
-5. No Warranty
-    5.1 “As-Is” Basis: The Model, Derivatives, and Output are provided on an “as-is” and “as-available” basis, 
-    without any warranties or representations of any kind, whether express, implied, or statutory. The 
-    Licensor disclaims all warranties, including but not limited to, implied warranties of merchantability, 
-    fitness for a particular purpose, accuracy, reliability, non-infringement, or any warranty arising from 
-    the course of dealing or usage of trade.
-    5.2 Performance and Reliability: The Licensor does not warrant or guarantee that the Model, Derivatives or 
-    Output will meet the Licensee’s requirements, that the operation of the Model, Derivatives or Output will 
-    be uninterrupted or error-free, or that defects in the Model will be corrected. The Licensee acknowledges 
-    that the use of the Model, Derivatives or Output is at its own risk and that the Model, Derivatives or 
-    Output may contain bugs, errors, or other limitations.
-    5.3 No Endorsement: The Licensor does not endorse, approve, or certify any results, conclusions, or 
-    recommendations derived from the use of the Model. The Licensee is solely responsible for evaluating the 
-    accuracy, reliability, and suitability of the Model for its intended purposes.
-
-6. Limitation of Liability
-    6.1 No Liability for Damages: To the fullest extent permitted by applicable law, in no event shall the 
-    Licensor be liable for any special, incidental, indirect, consequential, exemplary, or punitive damages, 
-    including but not limited to, damages for loss of business profits, business interruption, loss of 
-    business information, loss of data, or any other pecuniary or non-pecuniary loss arising out of or in 
-    connection with the use or inability to use the Model, Derivatives or any Output, even if the Licensor has 
-    been advised of the possibility of such damages.
-    6.2 Indemnification: The Licensee agrees to indemnify, defend, and hold harmless the Licensor, its 
-    affiliates, officers, directors, employees, and agents from and against any claims, liabilities, damages, 
-    losses, costs, or expenses (including reasonable attorneys' fees) arising out of or related to the 
-    Licensee's use of the Model, any Derivatives, or any Output, including any violation of this Agreement or 
-    applicable laws.
-
-7. Termination
-    7.1 Termination by Licensor: The Licensor reserves the right to terminate this Agreement and revoke the 
-    Licensee’s rights to use the Model at any time, with or without cause, and without prior notice if the 
-    Licensee breaches any of the terms or conditions of this Agreement. Termination shall be effective 
-    immediately upon notice.
-    7.2 Effect of Termination: Upon termination of this Agreement, the Licensee must immediately cease all use 
-    of the Model, Derivatives, and Output and destroy all copies of the Model, Derivatives, and Output in its 
-    possession or control, including any backup or archival copies. The Licensee shall certify in writing to 
-    the Licensor that such destruction has been completed.
-    7.3 Survival: The provisions of this Agreement that by their nature should survive termination, including 
-    but not limited to, Sections 4 (Ownership), 5 (No Warranty), 6 (Limitation of Liability), and this Section 
-    7 (Termination), shall continue to apply after termination.
-
-8. Governing Law
-    8.1 Governing Law: This Agreement shall be governed by and construed in accordance with the laws of the 
-    Republic of Korea, without regard to its conflict of laws principles.
-    8.2 Arbitration: Any disputes, controversies, or claims arising out of or relating to this Agreement, 
-    including its existence, validity, interpretation, performance, breach, or termination, shall be referred 
-    to and finally resolved by arbitration administered by the Korean Commercial Arbitration Board (KCAB) in 
-    accordance with the International Arbitration Rules of the Korean Commercial Arbitration Board in force at 
-    the time of the commencement of the arbitration. The seat of arbitration shall be Seoul, Republic of 
-    Korea. The tribunal shall consist of one arbitrator. The language of the arbitration shall be English.
-
-9. Alterations
-    9.1 Modifications: The Licensor reserves the right to modify or amend this Agreement at any time, in its 
-    sole discretion. Any modifications will be effective upon posting the updated Agreement on the Licensor’s 
-    website or through other means of communication. The Licensee is responsible for reviewing the Agreement 
-    periodically for changes. Continued use of the Model after any modifications have been made constitutes 
-    acceptance of the revised Agreement.
-    9.2 Entire Agreement: This Agreement constitutes the entire agreement between the Licensee and Licensor 
-    concerning the subject matter hereof and supersedes all prior or contemporaneous oral or written 
-    agreements, representations, or understandings. Any terms or conditions of any purchase order or other 
-    document submitted by the Licensee in connection with the Model that are in addition to, different from, 
-    or inconsistent with the terms and conditions of this Agreement are not binding on the Licensor and are 
-    void.
-
-By downloading, installing, or using the EXAONE AI Model, the Licensee acknowledges that it has read, 
-understood, and agrees to be bound by the terms and conditions of this Agreement.
-```
-
-### Model card: License section (verbatim)
-
-```text
-The model is licensed under [EXAONE AI Model License Agreement 1.1 - NC](./LICENSE)
 ```
 

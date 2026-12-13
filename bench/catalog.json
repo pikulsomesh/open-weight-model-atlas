@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-12T13:10:11Z",
+ "generated_at": "2026-12-13T01:11:26Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -9829,6 +9829,137 @@
      "quant_method": "gguf",
      "disk_gb": 2.989,
      "min_mem_gb": 3.64
+    }
+   ]
+  },
+  {
+   "model_id": "kakaocorp/kanana-2-o-1.3b",
+   "sub_area": "multimodal.generalist",
+   "params_total": 1530024320.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 346,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::bf16",
+     "repo": "kakaocorp/kanana-2-o-1.3b",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 3.06,
+     "min_mem_gb": 4.1
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-q8_0",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 1.552,
+     "min_mem_gb": 2.59
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::mlx-8bit",
+     "repo": "Xylolabs/kanana-2-o-1.3b-MLX-8bit",
+     "file": null,
+     "format": "mlx",
+     "quant_type": "8bit",
+     "quant_method": "mlx",
+     "disk_gb": 1.578,
+     "min_mem_gb": 2.62
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-q6_k",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.257,
+     "min_mem_gb": 2.29
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::mlx-6bit",
+     "repo": "Xylolabs/kanana-2-o-1.3b-MLX-6bit",
+     "file": null,
+     "format": "mlx",
+     "quant_type": "6bit",
+     "quant_method": "mlx",
+     "disk_gb": 1.265,
+     "min_mem_gb": 2.3
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-q5_k_m",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.083,
+     "min_mem_gb": 2.12
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-q4_k_m",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.946,
+     "min_mem_gb": 1.98
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-iq4_xs",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 0.84,
+     "min_mem_gb": 1.88
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::mlx-4bit",
+     "repo": "Xylolabs/kanana-2-o-1.3b-MLX-4bit",
+     "file": null,
+     "format": "mlx",
+     "quant_type": "4bit",
+     "quant_method": "mlx",
+     "disk_gb": 0.983,
+     "min_mem_gb": 2.02
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-q3_k_m",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.785,
+     "min_mem_gb": 1.82
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::mlx-3bit",
+     "repo": "Xylolabs/kanana-2-o-1.3b-MLX-3bit",
+     "file": null,
+     "format": "mlx",
+     "quant_type": "3bit",
+     "quant_method": "mlx",
+     "disk_gb": 0.842,
+     "min_mem_gb": 1.88
+    },
+    {
+     "record_id": "kakaocorp/kanana-2-o-1.3b::gguf-iq2_m",
+     "repo": "Xylolabs/kanana-2-o-1.3b-GGUF",
+     "file": "kanana-2-o-1.3b-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.636,
+     "min_mem_gb": 1.67
     }
    ]
   },

@@ -1,18 +1,18 @@
 {
- "generated_at": "2026-12-12T13:10:09Z",
- "records": 17048,
- "cells": 59410,
- "edge_models": 4094,
- "reference_models": 1176,
+ "generated_at": "2026-12-13T01:11:25Z",
+ "records": 17090,
+ "cells": 59540,
+ "edge_models": 4107,
+ "reference_models": 1185,
  "edge_models_by_evidence": {
-  "cataloged": 4094,
+  "cataloged": 4107,
   "quality_MEASURED": 160,
   "quality_PREDICTED": 173,
   "quality_PUBLISHED": 507,
   "retention_MEASURED": 10,
   "retention_PREDICTED": 598,
   "speed_MEASURED": 1849,
-  "speed_PREDICTED": 1364
+  "speed_PREDICTED": 1365
  },
  "edge_sub_areas": 19,
  "models_by_area": {
@@ -20,43 +20,43 @@
   "vision": 1033,
   "retrieval": 658,
   "audio": 171,
-  "speech": 572,
-  "multimodal": 49,
+  "speech": 584,
+  "multimodal": 50,
   "video": 130,
   "image_generation": 155
  },
  "reference_models_by_area": {
-  "vision": 226,
-  "text": 344,
+  "vision": 231,
+  "text": 346,
   "image_generation": 145,
-  "speech": 58,
+  "speech": 60,
   "audio": 63,
   "video": 241,
   "multimodal": 77,
   "retrieval": 22
  },
  "license_tiers": {
-  "A": 2684,
-  "E": 972,
-  "D": 268,
-  "B": 114,
+  "A": 2691,
+  "E": 974,
+  "D": 271,
+  "B": 115,
   "C": 56
  },
  "size_bands": {
   "4-10b": 833,
-  "1-2b": 453,
-  "lt1b": 2240,
-  "2-4b": 568
+  "1-2b": 455,
+  "lt1b": 2250,
+  "2-4b": 569
  },
- "params_estimated": 685,
+ "params_estimated": 688,
  "quant_methods": {
-  "none": 4083,
-  "gguf": 9429,
-  "torch_dynamic": 1761,
+  "none": 4096,
+  "gguf": 9436,
+  "torch_dynamic": 1770,
   "ternary": 15,
   "awq": 78,
   "gptq": 98,
-  "mlx": 404,
+  "mlx": 408,
   "binary": 2,
   "fp8": 2
  },
@@ -78,7 +78,7 @@
    "scored": 12
   },
   "multimodal.generalist": {
-   "models": 49,
+   "models": 50,
    "scored": 2
   },
   "retrieval.embeddings": {
@@ -90,15 +90,15 @@
    "scored": 26
   },
   "speech.asr": {
-   "models": 314,
+   "models": 315,
    "scored": 56
   },
   "speech.s2s": {
-   "models": 51,
+   "models": 52,
    "scored": 4
   },
   "speech.tts": {
-   "models": 211,
+   "models": 221,
    "scored": 24
   },
   "speech.voice_cloning": {
@@ -160,7 +160,7 @@
  },
  "targets": {
   "edge_models": [
-   4094,
+   4107,
    2500
   ],
   "text_models": [
@@ -172,7 +172,7 @@
    300
   ],
   "speech_models": [
-   572,
+   584,
    300
   ],
   "vision_models": [
@@ -192,7 +192,7 @@
    100
   ],
   "multimodal_models": [
-   49,
+   50,
    20
   ]
  }
