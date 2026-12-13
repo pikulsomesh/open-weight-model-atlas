@@ -2638,6 +2638,8 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
             nums.vals[k.replace("x.dg.", "x.dg.lofit.")] = _scratch.vals[k]
     import robustness
     robustness.run(atlas, subs, nums, out, plt, st, save, ROOT)
+    import quant_pairs   # same-uploader Q4_K_M vs Q8_0 (keys qp.*, figure fig_x_qpairs)
+    quant_pairs.run(atlas, subs, nums, out, plt, st, save, ROOT)
     return st.FONT_USED
 
 
