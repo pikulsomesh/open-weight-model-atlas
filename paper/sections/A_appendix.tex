@@ -675,6 +675,7 @@ Accuracy retention needs labeled items and many runs; the KL divergence (KLD) be
 \item Do commercially usable models score lower at matched size and date? We find no general penalty (Figure~\ref{fig:x-license}C).
 \item How has the license mix changed by year and size? Commercially usable models are the majority throughout (Figure~\ref{fig:x-license}A,B).
 \item Do repackaged files keep their original's license tier? Almost all; \AV{x.lic.drift.pct}\% do not.
+\item Do license tiers change between snapshots? Rarely: \AV{x.licsnap.changed} of \AV{x.licsnap.both} checkpoints, one of them a build effect (Table~\ref{tab:x-licsnap}).
 \end{insection}
 \paragraph{Unaudited tier E.} \AV{license.all.E.pct}\% of checkpoints are still tier E and counted as not commercially usable, including \AV{license.heldE.n} whose Hub license tag we expect to be tier B once audited (e.g.\ Llama-3.1-Tulu-3-8B). Counted as tier B, they change the best commercially usable model on \AV{license.heldB.changed} metric, and the number of metrics where the commercial pick trails goes from \AV{license.heldB.npos0} to \AV{license.heldB.npos1}.
 
@@ -683,6 +684,24 @@ Accuracy retention needs labeled items and many runs; the KL divergence (KLD) be
 \textbf{Release trend.} The share of new models in tiers A or B was \AV{x.lic.y2022.ab}\% in 2022 (of \AV{x.lic.y2022.n}), \AV{x.lic.y2023.ab}\% in 2023, \AV{x.lic.y2024.ab}\% in 2024, \AV{x.lic.y2025.ab}\% in 2025 and \AV{x.lic.y2026.ab}\% in 2026 (of \AV{x.lic.y2026.n}); the 2023 dip comes from research-only (tier D) releases (Figure~\ref{fig:x-license}A). Tier shares barely differ by size (Figure~\ref{fig:x-license}B).
 
 \textbf{License drift in repackages.} Of \AV{x.lic.variants} quantized files published under a different repository than their original, \AV{x.lic.drift.n} (\AV{x.lic.drift.pct}\%) carry a different tier, all of them an original in tier A or D whose repackage has no usable license tag (tier E$^*$). The atlas shows the original's terms next to every file, because derivatives can drop or alter their parents' terms \citep{jewitt2025drift}.
+
+% Comparison base: the build of \AV{x.licsnap.prev.date} (paper/license_drift.py PREV). At submission, point PREV at the 2026-12 snapshot and compare it with 2027-01.
+\textbf{Do tiers change between snapshots?} A license can change after a model is cataloged: the publisher retags the card, adds a license, or gates the weights. We compare the license fields of every checkpoint (an original or one published file) present in both the build of \AV{x.licsnap.prev.date} and the analysed snapshot, \AV{x.licsnap.days} days later: \AV{x.licsnap.both} checkpoints of \AV{x.licsnap.models.both} models in \AV{x.licsnap.families.both} families. The license rules, the classifier and the curated audit are identical in the two builds, so any change comes from what the build read on the Hub. \AV{x.licsnap.changed} checkpoints (\AV{x.licsnap.changed.pct}\%) of \AV{x.licsnap.changed.models} models in \AV{x.licsnap.changed.families} families change tier (Table~\ref{tab:x-licsnap}): \AV{x.licsnap.stricter} toward a stricter tier and \AV{x.licsnap.looser} toward a looser one; \AV{x.licsnap.comm.lost} stop being commercially usable (license tier A or B) and \AV{x.licsnap.comm.gained} becomes commercially usable. No checkpoint changes gating, none changes its license tag without changing tier, and none of the \AV{x.licsnap.curated.both} checkpoints whose tier comes from the curated audit changes. The changes have three causes.
+\emph{Relicensing.} The card of \texttt{\AV{x.licsnap.relic.model}} changed its tag from \AV{x.licsnap.relic.lic0} to \AV{x.licsnap.relic.lic1}, which moves the model and its load-time int8 file from tier \AV{x.licsnap.relic.tier0} to \AV{x.licsnap.relic.tier1}. CC-BY-NC-4.0 grants the right to ``reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only'' (Section~2(a)(1)(A)), where ``NonCommercial means not primarily intended for or directed towards commercial advantage or monetary compensation'' (Section~1(i)).
+\emph{A license added.} A model with no license tag (tier E by default) now carries CC-BY-NC-4.0 and moves to tier D; it was not commercially usable before and is not now.
+\emph{A build effect, not a license change.} \AV{x.licsnap.flag.cleared} quantized files from \AV{x.licsnap.flag.cleared.repos} third-party repositories lost the repackage flag (a repackage whose own tag differs from its original's is held at E) while keeping the same repository. The build kept these repositories because the previous snapshot used them, and it did not read their tags when the Hub listing did not return them, so the check was skipped. \AV{x.licsnap.noteonly} of the \AV{x.licsnap.flag.cleared} stay at E because their originals are held at E; one GGUF file of DialoGPT-small moves from E to A. The pipeline now reads the tag of every kept repository, and the next snapshot restores the check.
+A window of \AV{x.licsnap.days} days is short, so these counts are a floor on monthly churn. The atlas reads license tags and, for audited families, quoted clauses; a publisher who edits a license file without changing the tag is caught only at the next audit. We do not track the \AV{x.licsnap.onlyprev} checkpoints that left the catalog (\AV{x.licsnap.models.gone} models entirely) or the \AV{x.licsnap.onlycur} new ones. This is a description of license metadata, not legal advice.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{\textbf{Between the two builds, \AV{x.licsnap.changed} of \AV{x.licsnap.both} checkpoints change license tier.} Checkpoints (originals and published files) present in both the build of \AV{x.licsnap.prev.date} and the analysed snapshot. Top: previous tier (rows) against the analysed snapshot's tier (columns); bold cells are changes. Bottom: every change. Cause is assigned from the stored fields; ``repackage check no longer fires'' is a build effect, explained in the text.}
+\label{tab:x-licsnap}
+\gentab{tab_x_licsnap}
+
+\vspace{6pt}
+\gentab{tab_x_licsnap_list}
+\end{table}
 
 \begin{figure}[!htb]
 \centering

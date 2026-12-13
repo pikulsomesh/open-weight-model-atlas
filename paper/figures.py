@@ -2640,6 +2640,8 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     robustness.run(atlas, subs, nums, out, plt, st, save, ROOT)
     import quant_pairs   # same-uploader Q4_K_M vs Q8_0 (keys qp.*, figure fig_x_qpairs)
     quant_pairs.run(atlas, subs, nums, out, plt, st, save, ROOT)
+    import license_drift   # license tiers of the checkpoints in both this and the previous snapshot
+    license_drift.run(atlas, nums, out, ROOT)
     return st.FONT_USED
 
 
