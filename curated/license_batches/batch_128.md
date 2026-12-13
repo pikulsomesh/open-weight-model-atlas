@@ -424,3 +424,14 @@ published. If any part of this License is unenforceable, the rest remains in eff
 ### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/mehdi-hf/chatterbox-farsi/blob/main/NOTICE
 
+## Family `kandinskylab/kandinsky-wm-1.5-av`
+
+- Representative repo: https://huggingface.co/kandinskylab/Kandinsky-WM-1.5-AV (0 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
