@@ -1938,8 +1938,8 @@ def draw_license(ax, st, by):
     # every tier gets a legend entry (thin tiers B/C cannot carry a direct label)
     import matplotlib.patches as mp
     ax.legend(handles=[mp.Patch(facecolor=st.TIER_COLOR[t], hatch=st.TIER_HATCH[t], edgecolor="white", label=t)
-                       for t in st.TIER_ORDER], loc="lower center", bbox_to_anchor=(0.45, 1.0), ncol=5,
-              handlelength=1.0, handletextpad=0.3, columnspacing=0.7, borderaxespad=0.1)
+                       for t in st.TIER_ORDER], loc="lower right", bbox_to_anchor=(1.02, 1.0), ncol=5,
+              handlelength=0.9, handletextpad=0.25, columnspacing=0.5, borderaxespad=0.1)
 
 
 def draw_retention(ax, st, pts):
@@ -2523,11 +2523,12 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
     draw_schematic(axA, st, subs, nums, wA, hA)
     axA.text(0.0, 0.985, "A", transform=top_f.transSubfigure, ha="left", va="top", fontsize=st.PANEL,
              fontweight="bold", color=st.INK)
-    # row 1: B (frontier) | C (tiers); row 2: D (licenses) | F (sizes, same area rows as D) | E (commercial gap)
-    r1_f, r2_f = bot_f.subfigures(2, 1, height_ratios=[2.9, 1.6])
-    b_f, c_f = r1_f.subfigures(1, 2, width_ratios=[1.6, 1.0])
+    # author's order (2026-12-13): row 1 sizes | licenses | commercial gap; row 2 frontier | tiers.
+    # Internal names: B frontier, C tiers, D licenses, E gap, F sizes; letters follow reading order.
+    r1_f, r2_f = bot_f.subfigures(2, 1, height_ratios=[1.6, 2.9])
+    axF, axD, axE = r1_f.subplots(1, 3, gridspec_kw={"width_ratios": [1.0, 0.9, 1.05]})
+    b_f, c_f = r2_f.subfigures(1, 2, width_ratios=[1.6, 1.0])
     axB, axC = b_f.subplots(), c_f.subplots()
-    axD, axF, axE = r2_f.subplots(1, 3, gridspec_kw={"width_ratios": [1.0, 0.95, 1.05]})
     ax = {"B": axB, "C": axC, "D": axD, "E": axE, "F": axF}
     order = {a: i for i, a in enumerate(AREA_ORDER)}
     frows = sorted(FRONTIER_ROWS, key=lambda r: (order.get(r[0]["area"], 99), r[0]["id"], r[1]["id"]))
@@ -2556,8 +2557,8 @@ def build_figures(atlas, subs, tier_ids, nums, out, placeholder, router_path, ca
                  frameon=False)
     draw_sizes(ax["F"], st, seen)
     if [t.get_text() for t in ax["F"].get_yticklabels()] == [t.get_text() for t in ax["D"].get_yticklabels()]:
-        ax["F"].tick_params(axis="y", labelleft=False)   # same areas, same order as D: D carries the labels
-    st.panel_labels([ax[k] for k in "BCDFE"], start=1)
+        ax["D"].tick_params(axis="y", labelleft=False)   # same areas, same order as the size panel, which carries the labels
+    st.panel_labels([ax[k] for k in "FDEBC"], start=1)
     save(fig, "fig_main_edge", site=True)
 
     # the catalog by size and license tier are both in Figure 1 (F, D) since 2026-12-13
