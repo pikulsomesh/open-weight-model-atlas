@@ -1091,6 +1091,7 @@ def retention_data(atlas, nums):
         mv = {m: statistics.median(v) for m, v in per.items()}
         nums.set("retention.text.4bit.model.n", len(mv))
         nums.set("retention.text.4bit.model.median", statistics.median(mv.values()), "{:.1f}")
+        nums.set("retention.text.4bit.model.median0", statistics.median(mv.values()), "{:.0f}")
         nums.set("retention.text.4bit.model.lt90", sum(1 for v in mv.values() if v < 90))
         lo, hi = bootstrap_ci(list(mv.values()))
         if lo is not None:
@@ -3121,6 +3122,9 @@ def main(argv=None):
     nums.set("tiers.count", len(tier_ids))
     nums.set("tiers.edge.n", sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16))
     nums.set("tiers.edge.n.computed", sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16) - 1)
+    _nc = sum(1 for t in tier_ids if tier_mem(t) and tier_mem(t) <= 16) - 1
+    nums.set("tiers.edge.n.computed.word", ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight",
+                                            "nine", "ten", "eleven", "twelve"][_nc] if 0 <= _nc <= 12 else str(_nc))
     nums.set("tiers.ref.n", sum(1 for t in tier_ids if not (tier_mem(t) and tier_mem(t) <= 16)))
 
     config_tables(subs, out)
