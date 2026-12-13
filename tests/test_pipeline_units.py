@@ -194,3 +194,16 @@ def test_infer_pipeline_tag():
 def test_infer_audio_llm_tag():
     from pipeline.ingest_hf import infer_pipeline_tag
     assert infer_pipeline_tag([], {"architectures": ["Qwen2AudioForConditionalGeneration"]}) == "audio-text-to-text"
+
+
+def test_pinned_variant_keeps_its_license_tag():
+    """A pinned GGUF repo outside the listing must still carry its own license tag."""
+    from pipeline import ingest_hf as ih
+
+    class H:
+        def get_json(self, url, params=None):
+            assert url.endswith("/api/models/someone/tuned-gguf")
+            return {"tags": ["gguf", "license:cc-by-nc-4.0"], "downloads": 3}
+
+    k = ih.pinned_info(H(), "someone/tuned-gguf")
+    assert ih.lic_tag(k) == "cc-by-nc-4.0" and k["id"] == "someone/tuned-gguf"

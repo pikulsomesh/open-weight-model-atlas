@@ -368,6 +368,12 @@ def detail_row(http: Http, mid: str, tags_from: list[str]) -> dict | None:
     }
 
 
+def pinned_info(http: Http, repo_id: str) -> dict:
+    """Listing-shaped entry (id, tags, downloads) for a pinned variant repo the listing did not return."""
+    d = http.get_json(f"{HF}/api/models/{repo_id}") or {}
+    return {"id": repo_id, "tags": d.get("tags") or [], "downloads": d.get("downloads")}
+
+
 def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | None = None,
                    allow=(), prev_gguf: dict | None = None) -> list[dict]:
     """Quantized children (GGUF ladder, MLX / AWQ / GPTQ per bit width) of the most downloaded
@@ -412,7 +418,10 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
         if mid in (vcfg.get("gguf_exclude") or {}):   # GGUF exists but loses the model's main ability
             gg = []
         elif pinned:   # same repo as the speed / retention harnesses, so their rows join 1:1
-            gg = [k for k in gg if k["id"] == pinned] or [{"id": pinned}]
+            # a pinned repo outside the top-50 listing still needs its own tags: without them
+            # variant_license is None and classify.py skips the repackage license check, so the
+            # file silently inherits the original's tier (2026-12-11 build: 16 files from 5 repos)
+            gg = [k for k in gg if k["id"] == pinned] or [pinned_info(http, pinned)]
         for k in gg[:1]:
             tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
             for label, info in parse_gguf_files(tree).items():
