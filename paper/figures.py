@@ -2392,129 +2392,66 @@ def _nv(nums, key, default="?"):
     return re.sub(r"\\PH\{(.*)\}", r"\1", v).replace("\\%", "%").replace("\\_", "_")
 
 
-def _icon_cards(ax, cx, cy, s, st):
-    from matplotlib.patches import FancyBboxPatch
-    for k, c in enumerate([st.GRAY_LIGHT, st.GRAY, st.GRAY_DARK]):
-        d = (1 - k) * 0.12 * s
-        ax.add_patch(FancyBboxPatch((cx - 0.38 * s + d, cy - 0.30 * s - d), 0.62 * s, 0.62 * s,
-                                    boxstyle=f"round,pad=0,rounding_size={0.08 * s}", fc="white", ec=c, lw=1.3))
-    for k in range(3):
-        ax.plot([cx - 0.30 * s - 0.12 * s, cx + 0.05 * s - 0.12 * s], [cy + (0.18 - 0.14 * k) * s - 0.12 * s] * 2,
-                color=st.GRAY_DARK, lw=1.0, solid_capstyle="round")
-
-
-def _icon_tree(ax, cx, cy, s, st, color):
-    from matplotlib.patches import Circle
-    root, leaves = (cx - 0.30 * s, cy), [(cx + 0.30 * s, cy + 0.26 * s), (cx + 0.30 * s, cy - 0.26 * s)]
-    for lx, ly in leaves:
-        ax.plot([root[0], lx], [root[1], ly], color=st.GRAY, lw=1.0, zorder=1)
-    ax.add_patch(Circle(root, 0.16 * s, color=color, zorder=2))
-    for lx, ly in leaves:
-        ax.add_patch(Circle((lx, ly), 0.10 * s, fc="white", ec=color, lw=1.3, zorder=2))
-
-
-def _icon_chip(ax, cx, cy, s, st):
-    from matplotlib.patches import FancyBboxPatch
-    h = 0.30 * s
-    for k in range(4):
-        o = (-0.21 + 0.14 * k) * s
-        for (x0, y0, x1, y1) in [(cx + o, cy + h, cx + o, cy + h + 0.12 * s), (cx + o, cy - h, cx + o, cy - h - 0.12 * s),
-                                 (cx + h, cy + o, cx + h + 0.12 * s, cy + o), (cx - h, cy + o, cx - h - 0.12 * s, cy + o)]:
-            ax.plot([x0, x1], [y0, y1], color=st.GRAY_DARK, lw=1.0, solid_capstyle="round")
-    ax.add_patch(FancyBboxPatch((cx - h, cy - h), 2 * h, 2 * h, boxstyle=f"round,pad=0,rounding_size={0.05 * s}",
-                                fc=st.RED, ec="none"))
-
-
-def _icon_doc(ax, cx, cy, s, st):
-    from matplotlib.patches import Polygon
-    w, h, f = 0.50 * s, 0.66 * s, 0.16 * s
-    x0, y0 = cx - w / 2, cy - h / 2
-    ax.add_patch(Polygon([(x0, y0), (x0 + w, y0), (x0 + w, y0 + h - f), (x0 + w - f, y0 + h), (x0, y0 + h)],
-                         closed=True, fc="white", ec=st.GRAY_DARK, lw=1.3))
-    for k in range(3):
-        ax.plot([x0 + 0.09 * s, x0 + w - 0.09 * s], [y0 + (0.42 - 0.13 * k) * s] * 2, color=st.GRAY, lw=1.0)
-    ax.add_patch(Polygon([(x0 + w - 0.02 * s, y0 + 0.02 * s), (x0 + w + 0.12 * s, y0 - 0.10 * s),
-                          (x0 + w + 0.12 * s, y0 + 0.14 * s)], closed=True, fc=st.BLUE, ec="none"))
-
-
-def _icon_watch(ax, cx, cy, s, st):
-    from matplotlib.patches import Circle
-    import math as _m
-    r = 0.30 * s
-    ax.add_patch(Circle((cx, cy - 0.04 * s), r, fc="white", ec=st.GRAY_DARK, lw=1.3))
-    ax.plot([cx, cx], [cy - 0.04 * s + r, cy - 0.04 * s + r + 0.10 * s], color=st.GRAY_DARK, lw=1.6, solid_capstyle="round")
-    a = _m.radians(50)
-    ax.plot([cx, cx + 0.8 * r * _m.cos(a)], [cy - 0.04 * s, cy - 0.04 * s + 0.8 * r * _m.sin(a)], color=st.RED, lw=1.6,
-            solid_capstyle="round")
-
-
-def _icon_bar(ax, cx, cy, s, st):
-    from matplotlib.patches import Rectangle
-    w = 0.80 * s
-    for k, (frac, c) in enumerate([(0.84, st.RED), (1.0, st.BLUE)]):
-        y = cy + (0.06 - 0.24 * k) * s
-        ax.add_patch(Rectangle((cx - w / 2, y), w * frac, 0.14 * s, fc=c, ec="none"))
-    ax.plot([cx + w / 2] * 2, [cy - 0.30 * s, cy + 0.30 * s], color=st.GREY, lw=0.9, ls=(0, (2, 1.5)))
-
-
-def _icon_screen(ax, cx, cy, s, st):
-    from matplotlib.patches import FancyBboxPatch
-    w, h = 0.70 * s, 0.46 * s
-    ax.add_patch(FancyBboxPatch((cx - w / 2, cy - h / 2 + 0.08 * s), w, h, boxstyle=f"round,pad=0,rounding_size={0.04 * s}",
-                                fc="white", ec=st.GRAY_DARK, lw=1.3))
-    ax.plot([cx, cx], [cy - h / 2 + 0.08 * s, cy - h / 2 - 0.04 * s], color=st.GRAY_DARK, lw=1.3)
-    ax.plot([cx - 0.16 * s, cx + 0.16 * s], [cy - h / 2 - 0.04 * s] * 2, color=st.GRAY_DARK, lw=1.3, solid_capstyle="round")
-    for k, hh in enumerate([0.10, 0.22, 0.16]):
-        ax.add_patch(FancyBboxPatch((cx - 0.20 * s + 0.15 * s * k, cy - 0.10 * s), 0.09 * s, hh * s,
-                                    boxstyle="square,pad=0", fc=st.RED if k == 1 else st.RED_LIGHT, ec="none"))
-
-
 def draw_schematic(ax, st, subs, nums, W, H):
-    """Figure 1A: the atlas in seven steps, one glyph, one number or short label and one short line each
-    (owner, 2026-12-09: icons, light, few words; details go in the caption). Vector glyphs only. Coordinates are
-    inches at print size; one type scale (11 pt bold for the number, 9 pt for the line). Every label is checked to
-    stay inside its column; an overflow stops the build."""
+    """Figure 1A (author's pick, 2026-12-13, option 1b): sources -> catalog -> dotted box of the per-model steps
+    (license, memory fit, quality, speed; the box marks that they run side by side) -> normalize -> monthly release.
+    Each box has a title and one short line; the colored strip under each per-model step is its main evidence level
+    (blue published, gray predicted, dark gray mixed, red measured). Coordinates are inches at print size. A label
+    that leaves its box or overlaps another stops the build."""
+    from matplotlib.patches import FancyArrowPatch, FancyBboxPatch, Rectangle
     ax.set_axis_off()
     ax.set_xlim(0, W)
     ax.set_ylim(0, H)
-    ax.set_aspect("equal")
-    v1 = [s for s in subs if s["scope"] == "v1" and not s.get("proxy_of")]
-    text_area = [s for s in v1 if s["area"] == "text"]
-    ex = [short_sub(s["id"]) for s in text_area if s["id"] in ("text.chat", "text.coding")] or [short_sub(s["id"]) for s in text_area[:2]]
-    steps = [
-        (_icon_cards, (), _nv(nums, "models.total"), "open models"),
-        (_icon_tree, (st.AREA_COLOR["text"],), f"{_nv(nums, 'subareas.v1')} tasks", ", ".join(ex)),
-        (_icon_chip, (), _nv(nums, "edge.models"), "up to 10B"),
-        (_icon_doc, (), "A to E", "license tier"),
-        (_icon_watch, (), _nv(nums, "edge.models.measured"), "measured"),
-        (_icon_bar, (), "% of best", "open model"),
-        (_icon_screen, (), "monthly", "site and kit"),
-    ]
-    n = len(steps)
-    colw = W / n
-    s = min(0.62, H * 0.52)
-    icon_y = H - s * 0.52
-    r = ax.figure.canvas.get_renderer()
-    labels = []
-    for k, (icon, extra, big, small) in enumerate(steps):
-        cx = colw * (k + 0.5)
-        icon(ax, cx, icon_y, s, st, *extra)
-        labels.append((ax.text(cx, icon_y - s * 0.62, big, ha="center", va="top", fontsize=st.LABEL, fontweight="bold",
-                               color=st.INK), k))
-        labels.append((ax.text(cx, icon_y - s * 0.62 - st.LABEL / 72 * 1.3, small, ha="center", va="top",
-                               fontsize=st.TICK, color=st.GRAY_DARK), k))
-        if k < n - 1:
-            ax.annotate("", xy=(colw * (k + 1) + 0.06, icon_y), xytext=(colw * (k + 1) - 0.06, icon_y),
-                        arrowprops=dict(arrowstyle="-|>", color=st.RED, lw=1.1, mutation_scale=7, shrinkA=0, shrinkB=0))
+    FS, FS_S, FS_H = 7, 6.5, 7.5
+    y0, bh, G = 0.05, H - 0.1, 0.13
+
+    def arrow(x):
+        ax.add_patch(FancyArrowPatch((x, y0 + bh / 2), (x + G, y0 + bh / 2), arrowstyle="-|>", mutation_scale=7,
+                                     lw=0.9, color=st.GRAY_DARK, shrinkA=0, shrinkB=0))
+
+    def simple(x, w, title, line, fc="white", ec=None):
+        ax.add_patch(FancyBboxPatch((x, y0), w, bh, boxstyle="round,pad=0,rounding_size=0.03", fc=fc,
+                                    ec=ec or st.GRAY_DARK, lw=0.8))
+        ax.text(x + w / 2, y0 + bh / 2 + 0.09, title, ha="center", va="center", fontsize=FS_H, fontweight="bold",
+                color=st.INK)
+        ax.text(x + w / 2, y0 + bh / 2 - 0.1, line, ha="center", va="center", fontsize=FS_S, color=st.INK,
+                linespacing=1.2)
+
+    x = 0.05
+    simple(x, 1.12, "Sources", "Hub API, leaderboards,\nmodel cards, our runs", fc=st.GRAY_BG, ec=st.GRAY)
+    x += 1.12
+    arrow(x); x += G
+    simple(x, 0.9, "Catalog", f"{_nv(nums, 'models.total')} models\n{_nv(nums, 'subareas.v1')} tasks")
+    x += 0.9
+    arrow(x); x += G
+    pw = 2.45
+    ax.add_patch(FancyBboxPatch((x, y0), pw, bh, boxstyle="round,pad=0,rounding_size=0.03", fc="none",
+                                ec=st.GRAY_DARK, lw=0.9, ls=(0, (2, 2))))
+    items = [("License", "tier A\u2013E", st.BLUE), ("Memory fit", f"{_nv(nums, 'tiers.edge.n')} tiers", st.GRAY),
+             ("Quality", "scores", st.GRAY_DARK), ("Speed", "and retention", st.RED)]
+    cw, ch = (pw - 0.1 - 3 * 0.05) / 4, bh - 0.2
+    for i, (t, sub, c) in enumerate(items):
+        cx, cy = x + 0.05 + i * (cw + 0.05), y0 + 0.1
+        ax.add_patch(Rectangle((cx, cy), cw, ch, fc="white", ec=st.GRAY_LIGHT, lw=0.6))
+        ax.add_patch(Rectangle((cx, cy), cw, 0.05, fc=c, ec="none"))
+        ax.text(cx + cw / 2, cy + ch / 2 + 0.08, t, ha="center", va="center", fontsize=FS, fontweight="bold",
+                color=st.INK)
+        ax.text(cx + cw / 2, cy + ch / 2 - 0.1, sub, ha="center", va="center", fontsize=FS_S, color=st.INK)
+    x += pw
+    arrow(x); x += G
+    simple(x, 0.9, "Normalize", "% of best\nopen model")
+    x += 0.9
+    arrow(x); x += G
+    simple(x, W - x - 0.02, "Release", "monthly", fc=st.GRAY_BG, ec=st.GRAY)
+    if x > W - 0.5:
+        raise SystemExit("Figure 1A: boxes wider than the panel")
     ax.figure.canvas.draw()
-    bad = []
-    for t, k in labels:
-        bb = t.get_window_extent(r)
-        x0, x1 = ax.transData.transform((colw * k + 0.02, 0))[0], ax.transData.transform((colw * (k + 1) - 0.02, 0))[0]
-        if bb.x0 < x0 or bb.x1 > x1 or bb.y0 < ax.transData.transform((0, 0))[1]:
-            bad.append(t.get_text())
+    r = ax.figure.canvas.get_renderer()
+    bbs = [(t.get_text(), t.get_window_extent(r)) for t in ax.texts if t.get_text().strip()]
+    bad = [f"{a[0]!r} x {b[0]!r}" for i, a in enumerate(bbs) for b in bbs[i + 1:]
+           if a[1].x0 < b[1].x1 - 0.5 and b[1].x0 < a[1].x1 - 0.5 and a[1].y0 < b[1].y1 - 0.5 and b[1].y0 < a[1].y1 - 0.5]
     if bad:
-        raise SystemExit(f"Figure 1A: label wider than its column: {bad}")
+        raise SystemExit(f"Figure 1A: overlapping labels {bad}")
 
 
 def area_legend(fig, st, areas):
