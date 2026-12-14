@@ -76,7 +76,13 @@
 
   // ---------- helpers ----------
   // Default device = the atlas's own edge tier (meta.edge.fit_tiers, from taxonomy.yaml).
-  const defaultHw = () => { const t = st.meta.edge?.fit_tiers?.[0]; return st.meta.tiers.some((x) => x.id === t) ? t : "all"; };
+  // Default device = the one the visitor confirmed on "My device" (detect.js), else the atlas's
+  // own edge tier (meta.edge.fit_tiers, from taxonomy.yaml).
+  const defaultHw = () => {
+    const ok = (id) => id && st.meta.tiers.some((x) => x.id === id);
+    const mine = window.ATLAS_DEVICE?.saved(); if (ok(mine)) return mine;
+    const t = st.meta.edge?.fit_tiers?.[0]; return ok(t) ? t : "all";
+  };
   const subMeta = (id) => { for (const a of st.meta.areas) for (const s of a.sub_areas) if (s.id === id) return { ...s, area: a }; return { id, name: id, area: { id: id.split(".")[0], name: id.split(".")[0] } }; };
   // Tasks that have cells, in taxonomy order (text.chat first), not file order.
   function withData() {

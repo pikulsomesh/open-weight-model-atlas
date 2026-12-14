@@ -14,9 +14,22 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`http://localhost:${port}/kit.html`);
+  // First visit: a guessed device is shown for confirmation before any list.
+  await page.waitForSelector("#confirm:not([hidden]) #dev-yes");
+  if (await page.isVisible("table.kit")) fail("the list should wait for the device to be confirmed");
+  const guessed = await page.getAttribute("#dev-yes", "data-pick");
+  await page.click("#dev-yes");
   await page.waitForSelector("table.kit tbody tr");
-  const fit = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).edge?.fit_tiers?.[0]);
-  if (fit && (await page.inputValue("#tier")) !== fit) fail("default device should be the edge fit tier " + fit);
+  if ((await page.inputValue("#tier")) !== guessed) fail("confirmed device should be selected: " + guessed);
+  // The confirmation is remembered: the next visit goes straight to the list, and Find a model uses it.
+  await page.goto(`http://localhost:${port}/kit.html`);
+  await page.waitForSelector("table.kit tbody tr");
+  if (await page.isVisible("#confirm")) fail("a confirmed device should not be asked again");
+  await page.goto(`http://localhost:${port}/index.html`);
+  await page.waitForSelector("#hw input:checked");
+  if ((await page.$eval("#hw input:checked", (i) => i.value)) !== guessed) fail("Find a model should default to the confirmed device");
+  await page.goto(`http://localhost:${port}/kit.html`);
+  await page.waitForSelector("table.kit tbody tr");
   const rows16 = await page.$$eval("table.kit tbody tr", (r) => r.length);
   await page.selectOption("#tier", "sbc_4g");
   const rowsPi = await page.$$eval("table.kit tbody tr", (r) => r.length);

@@ -82,3 +82,4 @@ h1 { border-left: 4px solid var(--accent); padding-left: 12px; }
 .error { color: var(--bad); }
 .table-wrap { overflow-x: auto; max-width: 100%; }
 .ai-note { display: block; margin-top: 6px; }
+[hidden] { display: none !important; }
