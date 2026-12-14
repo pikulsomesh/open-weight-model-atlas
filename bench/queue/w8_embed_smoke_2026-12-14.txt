@@ -1,0 +1,2 @@
+AI-Growth-Lab/PatentSBERTa
+AIDA-UPM/mstsb-paraphrase-multilingual-mpnet-base-v2
