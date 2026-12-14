@@ -11,8 +11,8 @@ This section states every quantity in the paper as an equation. Let $\mathcal{M}
 
 \paragraph{Frontier-relative score.} For metric $k$ with raw value $m_k(i)$ (higher is better), the reference is the best original-precision \lev{published} or \lev{measured} value over all open models, $m_k^\star=\max_{j\in\mathcal{M}} m_k(f_j^{0})$, and
 \begin{equation}
-s_k(i)=\min\!\Big(100,\;100\,\frac{m_k(i)}{m_k^\star}\Big),\qquad
-\tilde s_k(i)=100\,\frac{m_k(i)-c_k}{m_k^\star-c_k},
+\begin{gathered}s_k(i)=\min\!\Big(100,\;100\,\frac{m_k(i)}{m_k^\star}\Big),\\
+\tilde s_k(i)=100\,\frac{m_k(i)-c_k}{m_k^\star-c_k},\end{gathered}
 \label{eq:app-score}
 \end{equation}
 where $\tilde s_k$ is the chance-adjusted variant with chance level $c_k$ (e.g.\ $0.25$ for four-way multiple choice). For lower-is-better metrics the ratio is inverted. For the arena, with Elo ratings $R_i$ and reference $R^\star$, the score is the expected win rate against the reference,
@@ -39,8 +39,7 @@ $F^{\text{orig}}$ ignores quantized files and $F^{\text{loss}}$ credits each fit
 
 \paragraph{Retention and paired tests.} For a quantized file $q$ and its reference file $r$ from the same repository, on items $x_1,\dots,x_n$ with per-item scores $y_q(x)$, $y_r(x)$,
 \begin{equation}
-\Delta=\frac{1}{n}\sum_{j=1}^{n}\big(y_q(x_j)-y_r(x_j)\big),\qquad
-r(q)=\frac{\bar y_q-c}{\bar y_r-c}.
+\begin{gathered}\Delta=\frac{1}{n}\sum_{j=1}^{n}\big(y_q(x_j)-y_r(x_j)\big),\\ r(q)=\frac{\bar y_q-c}{\bar y_r-c}.\end{gathered}
 \label{eq:app-ret}
 \end{equation}
 For binary items (GPQA) we test $\Delta=0$ with McNemar's exact test on the discordant counts $n_{qr}$ (only $q$ correct) and $n_{rq}$ (only $r$ correct), $p=2\,\mathrm{Binom}(\min(n_{qr},n_{rq});\,n_{qr}+n_{rq},\tfrac12)$. Across models we report the median $\Delta$ with a bootstrap interval over models. We call a change \emph{equivalent within} $\varepsilon$ points when the 90\% bootstrap interval of the median lies inside $[-\varepsilon,\varepsilon]$ (two one-sided tests at $\alpha=0.05$), and the equivalence bound is the smallest such $\varepsilon$. Ranking agreement between precisions is Kendall's $\tau_b$ over models.
@@ -50,7 +49,7 @@ For binary items (GPQA) we test $\Delta=0$ with McNemar's exact test on the disc
 \text{succ}_\pi(u)=\mathbb{1}\big[\pi(u)\in\mathcal{C}_u\;\wedge\;s_k(\pi(u))\ge s_u^\star-\tau\big],
 \label{eq:app-succ}
 \end{equation}
-with tolerance $\tau=\AV{acl.rq3.success.pts}$ points (and $\tau\in\{1,5,\AV{acl.rq3.noise.pts}\}$ in Table~\ref{tab:rq3-tol}). The audit counts, with no quality judge, $\mathbb{1}[M(\pi(u))>0.9\,U_t]$ over all cells and $\mathbb{1}[\text{tier}(\pi(u))\notin\{A,B\}]$ over commercial cells. The gain of the atlas pick over $\pi$ is $g_\pi=\frac{1}{|U|}\sum_u\big(s_k(\pi^{\text{atlas}}(u))-s_k(\pi(u))\big)$, and its interval resamples metrics, because cells that share a metric share models. The metric-level sign test counts metrics with a positive mean gain, $P(X\ge x)$ for $X\sim\mathrm{Binom}(|\mathcal{K}|,\tfrac12)$.
+with tolerance $\tau=\AV{acl.rq3.success.pts}$ points (and $\tau\in\{1,5,\AV{acl.rq3.noise.pts}\}$ in Table~\ref{tab:rq3-tol}). The audit counts, with no quality judge, $\mathbb{1}[M(\pi(u))>0.9\,U_t]$ over all cells and $\mathbb{1}[\text{tier}(\pi(u))\notin\{A,B\}]$ over commercial cells. The gain of the joint pick over $\pi$ is $g_\pi=\frac{1}{|U|}\sum_u\big(s_k(\pi^{\text{atlas}}(u))-s_k(\pi(u))\big)$, and its interval resamples metrics, because cells that share a metric share models. The metric-level sign test counts metrics with a positive mean gain, $P(X\ge x)$ for $X\sim\mathrm{Binom}(|\mathcal{K}|,\tfrac12)$.
 
 %\FloatBarrier
 \section{Comparison with Existing Resources}
@@ -94,12 +93,9 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 
 \paragraph{Pinning.} Each measured run records the runtime build, repository and file name; Hugging Face commit hashes were not logged for the runs in this snapshot (Appendix~\ref{app:acl-rq2}), so a re-download may fetch a re-uploaded file. Future snapshots log the revision.
 
-\FloatBarrier
+%\FloatBarrier
 \section{Frontier: Additional Figures and Tables}
 \label{app:acl-rq1}
-
-Figures~\ref{fig:acl-rq1-app-tiers} and~\ref{fig:acl-rq1-app-ci} and Tables~\ref{tab:acl-rq1-caps}--\ref{tab:acl-rq1-coverage} expand \S\ref{sec:frontier}. The parameter-cap table ignores memory and shows how fast each metric saturates with size among original checkpoints. The views table separates the license rule from the memory rule on the 16\,GB laptop for each evidence label. The tier table repeats the \lev{predicted} frontier on all ten edge tiers. The reference-age table flags references older than 12 months and the newest self-reported score that would replace them if self-reports were allowed (they are not). The sensitivity table varies one analysis choice at a time and reports the 16\,GB median; the coverage table shows that scored models are concentrated among the most downloaded 4--10B models.
-
 \begin{table}[!tbp]
 \centering\small
 \setlength{\tabcolsep}{2.2pt}
@@ -117,6 +113,15 @@ Figures~\ref{fig:acl-rq1-app-tiers} and~\ref{fig:acl-rq1-app-ci} and Tables~\ref
 \autotab{tab_acl_rq1_refage}{Age of each metric's reference score at the snapshot, and the newest self-reported alternative.}{tab:acl-rq1-refage}
 \autotab{tab_acl_rq1_sensitivity}{Sensitivity of the 16\,GB predicted median to fit rule, reference choice, score age, self-reported rows and the lowest bit width counted.}{tab:acl-rq1-sensitivity}
 \autotab{tab_acl_rq1_coverage}{Scored share of edge language models by size band and download quartile.}{tab:acl-rq1-coverage}
+\autotabpair{tab_acl_rq1_kvcount}{Edge language models that fit each tier with a 16-bit or an 8-bit key-value cache, at 4k, 32k and 128k tokens (\lev{predicted} memory).}{tab:acl-rq1-kvcount}{tab_acl_rq1_offload}{Mixture-of-experts expert offload as a \lev{predicted}, unmeasured fit variant: models added per tier and the one 16\,GB frontier cell that moves. Speed under offload is not modelled.}{tab:acl-rq1-offload}
+\autotab{tab_acl_rq1_funnel}{From scored models to the frontier: the number of models kept at each step per metric (base checkpoints removed, hand-resolved and reference rows added, files that fit the 16\,GB laptop).}{tab:acl-rq1-funnel}
+\autotab{tab_acl_rq1_nocap}{16\,GB laptop frontier with candidates chosen by fit only (no 10B cap); sizes of quantized files above 10B are extrapolated from their GGUF type.}{tab:acl-rq1-nocap}
+\autotab{tab_acl_rq1_pred}{Model, file and retention source behind each \lev{predicted} cell on the 16\,GB laptop. The lossless GPQA value belongs to Qwen3.5-9B, which has no retention measurement, so the predicted cell falls to a different model.}{tab:acl-rq1-pred}
+\autotab{tab_acl_rq1_priorcheck}{Check of the multiple-choice retention prior against measured task retention on the same files (IFEval Q4\_K\_M vs Q8\_0; GPQA Diamond Q4\_K\_M vs Q8\_0).}{tab:acl-rq1-priorcheck}
+\autotab{tab_acl_rq1_cells}{Headline cells with the number of candidates and item-bootstrap 95\% intervals that re-select the best model in each resample.}{tab:acl-rq1-cells}
+
+Figures~\ref{fig:acl-rq1-app-tiers} and~\ref{fig:acl-rq1-app-ci} and Tables~\ref{tab:acl-rq1-caps}--\ref{tab:acl-rq1-coverage} expand \S\ref{sec:frontier}. The parameter-cap table ignores memory and shows how fast each metric saturates with size among original checkpoints. The views table separates the license rule from the memory rule on the 16\,GB laptop for each evidence label. The tier table repeats the \lev{predicted} frontier on all ten edge tiers. The reference-age table flags references older than 12 months and the newest self-reported score that would replace them if self-reports were allowed (they are not). The sensitivity table varies one analysis choice at a time and reports the 16\,GB median; the coverage table shows that scored models are concentrated among the most downloaded 4--10B models.
+
 \paragraph{Cache precision and expert offload.} Two runtime options change what fits without changing any score.
 An 8-bit key-value cache halves the cache: of the \AV{acl.rq1.kvcount.models} edge language models, the number that
 fit the 16\,GB laptop rises from \AV{acl.rq1.kvcount.32k.kv16} to \AV{acl.rq1.kvcount.32k.kv8} at 32k tokens and from
@@ -135,18 +140,15 @@ of \AV{acl.rq1.offload.lmarenatext.total}B active, a \AV{acl.rq1.offload.lmarena
 Table~\ref{tab:acl-rq1-offload}). Because every token can touch different experts on disk, we expect it to be slow,
 and we do not count it in the headline.
 
-\autotab{tab_acl_rq1_kvcount}{Edge language models that fit each tier with a 16-bit or an 8-bit key-value cache, at 4k, 32k and 128k tokens (\lev{predicted} memory).}{tab:acl-rq1-kvcount}
-\autotab{tab_acl_rq1_offload}{Mixture-of-experts expert offload as a \lev{predicted}, unmeasured fit variant: models added per tier and the one 16\,GB frontier cell that moves. Speed under offload is not modelled.}{tab:acl-rq1-offload}
-
-\autotab{tab_acl_rq1_funnel}{From scored models to the frontier: the number of models kept at each step per metric (base checkpoints removed, hand-resolved and reference rows added, files that fit the 16\,GB laptop).}{tab:acl-rq1-funnel}
-\autotab{tab_acl_rq1_nocap}{16\,GB laptop frontier with candidates chosen by fit only (no 10B cap); sizes of quantized files above 10B are extrapolated from their GGUF type.}{tab:acl-rq1-nocap}
-\autotab{tab_acl_rq1_pred}{Model, file and retention source behind each \lev{predicted} cell on the 16\,GB laptop. The lossless GPQA value belongs to Qwen3.5-9B, which has no retention measurement, so the predicted cell falls to a different model.}{tab:acl-rq1-pred}
-\autotab{tab_acl_rq1_priorcheck}{Check of the multiple-choice retention prior against measured task retention on the same files (IFEval Q4\_K\_M vs Q8\_0; GPQA Diamond Q4\_K\_M vs Q8\_0).}{tab:acl-rq1-priorcheck}
-\autotab{tab_acl_rq1_cells}{Headline cells with the number of candidates and item-bootstrap 95\% intervals that re-select the best model in each resample.}{tab:acl-rq1-cells}
-
-\FloatBarrier
+%\FloatBarrier
 \section{Quantization: Provenance, Additional Figures and Tables}
 \label{app:acl-rq2}
+\begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq2_app_ladder}\caption{\textbf{Most models stay near their reference accuracy down to about 4.5 bits per weight; below that, losses differ widely between models, while KL divergence rises steadily as bits fall.} One column per model: chance-adjusted accuracy retained (top) and KL divergence to the reference on WikiText-2 (bottom, log scale) against actual bits per weight. Red circles: $\le$4B models against their BF16/F16 file. Blue squares and blue titles: 7--8B models against their Q8\_0 file. Dashed line: 95\%. \lev{measured}.}\label{fig:acl-rq2-app-ladder}\end{figure*}
+\begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq2_app_ifeval}\caption{\textbf{IFEval losses at Q4\_K\_M are small and mostly within each model's own noise; the blind judge agrees on direction but rarely separates the two files.} \textbf{A}~IFEval score of the Q8\_0 (blue) and Q4\_K\_M (red) file from the same repository, \AV{acl.rq2.if.n} models sorted by change (largest loss at the top). \textbf{B}~Paired change with the model's 95\% CI; filled: CI excludes zero. Line: median. \textbf{C}~Q4\_K\_M win rate from the blind pairwise judge on outputs that differ, bootstrap 95\% CI; filled red: CI below 50\%. \lev{measured}.}\label{fig:acl-rq2-app-ifeval}\end{figure*}
+\begin{figure*}[!htbp]\centering\genfig[0.85\textwidth]{fig_acl_qjudge}\caption{Blind pairwise judgments of Q4\_K\_M vs Q8\_0 answers from the same repository. \textbf{A}~Per-model share of games the 4-bit answer wins (50 = parity), 95\% CI. \textbf{B}~Judge checks: placebo ties, position bias, swap consistency, repeat agreement. \textbf{C}~Per-model judge win rate against the IFEval change.}\label{fig:acl-qjudge}\end{figure*}
+\autotab{tab_acl_rq2_provenance}{Fields logged per comparison. \checkmark: every model; $\sim$: some; --: not logged.}{tab:acl-rq2-prov}
+\autotabpair{tab_acl_rq2_tasktype}{Q4\_K\_M minus Q8\_0 (same repository) by task; median over models, bootstrap 95\% CI.}{tab:acl-rq2-tasktype}{tab_acl_rq2_ladder}{Multiple-choice ladder by nominal bit class; median over models, bootstrap 95\% CI; KLD: median KL divergence to the reference on WikiText-2.}{tab:acl-rq2-ladder}
+\autotab{tab_acl_rq2_ranks}{Ranking stability. Beyond noise: discordant pairs whose gap exceeds both models' 95\% half-widths at both precisions.}{tab:acl-rq2-ranks}
 
 Figures~\ref{fig:acl-rq2-app-ladder} and~\ref{fig:acl-rq2-app-ifeval} show every model behind the medians of \S\ref{sec:quant}.
 
@@ -154,23 +156,11 @@ Figures~\ref{fig:acl-rq2-app-ladder} and~\ref{fig:acl-rq2-app-ifeval} show every
 
 \paragraph{What 4 bits buys in memory (\lev{predicted}).} The memory model matches measured peak memory for \AV{acl.rq2.mem.n} quantized files at a median ratio of \AV{acl.rq2.mem.ratio.median}. Of \AV{acl.rq2.lc.common} edge text models that publish 16-, 8- and 4-bit GGUF files, all fit a 16\,GB CPU machine at a 4k context with an 8- or 4-bit file but only \AV{acl.rq2.lc.4k.kvf16.b16} with the 16-bit file; at 32k tokens \AV{acl.rq2.lc.32k.kvf16.b16}, \AV{acl.rq2.lc.32k.kvf16.b8} and \AV{acl.rq2.lc.32k.kvf16.b4} fit at 16, 8 and 4 bits.
 
-\begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq2_app_ladder}\caption{\textbf{Most models stay near their reference accuracy down to about 4.5 bits per weight; below that, losses differ widely between models, while KL divergence rises steadily as bits fall.} One column per model: chance-adjusted accuracy retained (top) and KL divergence to the reference on WikiText-2 (bottom, log scale) against actual bits per weight. Red circles: $\le$4B models against their BF16/F16 file. Blue squares and blue titles: 7--8B models against their Q8\_0 file. Dashed line: 95\%. \lev{measured}.}\label{fig:acl-rq2-app-ladder}\end{figure*}
-\begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq2_app_ifeval}\caption{\textbf{IFEval losses at Q4\_K\_M are small and mostly within each model's own noise; the blind judge agrees on direction but rarely separates the two files.} \textbf{A}~IFEval score of the Q8\_0 (blue) and Q4\_K\_M (red) file from the same repository, \AV{acl.rq2.if.n} models sorted by change (largest loss at the top). \textbf{B}~Paired change with the model's 95\% CI; filled: CI excludes zero. Line: median. \textbf{C}~Q4\_K\_M win rate from the blind pairwise judge on outputs that differ, bootstrap 95\% CI; filled red: CI below 50\%. \lev{measured}.}\label{fig:acl-rq2-app-ifeval}\end{figure*}
-\autotab{tab_acl_rq2_provenance}{Fields logged per comparison. \checkmark: every model; $\sim$: some; --: not logged.}{tab:acl-rq2-prov}
-\autotab{tab_acl_rq2_tasktype}{Q4\_K\_M minus Q8\_0 (same repository) by task; median over models, bootstrap 95\% CI.}{tab:acl-rq2-tasktype}
-\autotab{tab_acl_rq2_ranks}{Ranking stability. Beyond noise: discordant pairs whose gap exceeds both models' 95\% half-widths at both precisions.}{tab:acl-rq2-ranks}
-\autotab{tab_acl_rq2_ladder}{Multiple-choice ladder by nominal bit class; median over models, bootstrap 95\% CI; KLD: median KL divergence to the reference on WikiText-2.}{tab:acl-rq2-ladder}
-
 \paragraph{Pairwise judge of 4- vs 8-bit outputs.} For the \AV{acl.qj.n.models} IFEval pairs we compared the Q4\_K\_M and Q8\_0 answers to each of \AV{acl.qj.n.prompts.matched} prompts (greedy decoding). Where the answers differ (\AV{acl.qj.n.pairs} sampled pairs, \AV{acl.qj.n.judgments} judgments), \AV{acl.qj.judge.model} saw both answers blind, in both orders. Checks: identical placebo pairs were judged ties in \AV{acl.qj.placebo.tie}\% of \AV{acl.qj.placebo.n} cases; the first-shown answer won \AV{acl.qj.pos.first.win}\% of non-tie games; \AV{acl.qj.swap.consistent}\% of verdicts were swap-consistent; repeat agreement was \AV{acl.qj.self.exact}\% (weighted $\kappa=\AV{acl.qj.self.kappa}$). A length-controlled win rate is \AV{acl.qj.lc.wr}\% [\AV{acl.qj.lc.wr.lo}, \AV{acl.qj.lc.wr.hi}]. Strong preferences are rare (Q8\_0 much better in \AV{acl.qj.share.q8.much}\% of games, Q4\_K\_M in \AV{acl.qj.share.q4.much}\%), and the per-model judge rate correlates weakly with the IFEval change (Spearman $\rho=\AV{acl.qj.rho.ifeval}$). The pairs share the two-build confound of \S\ref{sec:quant}.
 
-\begin{figure*}[!htbp]\centering\genfig[0.85\textwidth]{fig_acl_qjudge}\caption{Blind pairwise judgments of Q4\_K\_M vs Q8\_0 answers from the same repository. \textbf{A}~Per-model share of games the 4-bit answer wins (50 = parity), 95\% CI. \textbf{B}~Judge checks: placebo ties, position bias, swap consistency, repeat agreement. \textbf{C}~Per-model judge win rate against the IFEval change.}\label{fig:acl-qjudge}\end{figure*}
-
-\FloatBarrier
+%\FloatBarrier
 \section{Selection: Additional Figures and Tables}
 \label{app:acl-rq3}
-
-Figures~\ref{fig:rq3-app-audit-tier} and~\ref{fig:rq3-app-tolerance} and Tables~\ref{tab:rq3-task}--\ref{tab:rq3-pertask} expand \S\ref{sec:selection}. A cell is one device tier, one language metric and one license requirement (any, or commercially usable); there are \AV{acl.rq3.cells} cells with a median of \AV{acl.rq3.cands.median} scored candidates each. Cells share models, so every interval is a bootstrap over metrics (clusters), not over cells. The robustness table changes one setting at a time; its held-out rows pick by one chat metric and judge on the other, and there the atlas does not beat the largest model that fits.
-
 \begin{figure*}[!tbp]
   \centering
   \genfig[\textwidth]{fig_acl_rq3_app_audit_tier}
@@ -191,18 +181,19 @@ Figures~\ref{fig:rq3-app-audit-tier} and~\ref{fig:rq3-app-tolerance} and Tables~
   \label{fig:rq3-app-tolerance}
 \end{figure*}
 \autotab{tab_acl_rq3_task}{Gap to the best feasible model per metric (mean points). $^\dagger$Elo-implied, not pooled.}{tab:rq3-task}
-\begin{table}[!htbp]
-\centering
-\begin{adjustbox}{max width=\columnwidth}\gentab{tab_acl_selection}\end{adjustbox}
-\caption{Five selection strategies over \AV{acl.rq3.cells} cells (means, 95\% cluster-bootstrap intervals over metrics). Gap: points below the best feasible model. Over reserve: picks leaving less than 10\% of usable memory. License fails: commercial cells whose pick is not commercially usable. W/T/L: cells where the atlas pick is better / within \AV{acl.rq3.tie.pts} point / worse.}
-\label{tab:acl-selection}
-\end{table}
-\autotab{tab_acl_rq3_evidence}{The same picks judged under three evidence labels: lossless (quantized files keep the original score), the deployed file's measured or predicted retention, and 16-bit files only. Joint gain: atlas pick minus the strategy's pick (points, 95\% cluster bootstrap).}{tab:rq3-evidence}
+\autotab{tab_acl_selection}{Five selection strategies over \AV{acl.rq3.cells} cells (means, 95\% cluster-bootstrap intervals over metrics). Gap: points below the best feasible model. Over reserve: picks leaving less than 10\% of usable memory. License fails: commercial cells whose pick is not commercially usable. W/T/L: cells where the joint pick is better / within \AV{acl.rq3.tie.pts} point / worse.}{tab:acl-selection}
+\autotab{tab_acl_rq3_evidence}{The same picks judged under three evidence labels: lossless (quantized files keep the original score), the deployed file's measured or predicted retention, and 16-bit files only. Joint gain: joint pick minus the strategy's pick (points, 95\% cluster bootstrap).}{tab:rq3-evidence}
 \autotab{tab_acl_rq3_decomp}{Why each strategy's pick fails (\% of \AV{acl.rq3.cells} cells; categories exclusive). Gap when lower: mean points below the best feasible model among feasible but lower picks.}{tab:rq3-decomp}
 \autotab{tab_acl_rq3_recon}{Reconciliation of the audit (open pool of every model that fits nominally) with the selection tables (scored pool): pool, category, denominator and count per strategy.}{tab:rq3-recon}
-\autotab{tab_acl_rq3_tol}{Success rate (\%) by tolerance: within 1, 2 or 5 points of the best feasible model, or within the measured harness noise (\AV{acl.rq3.noise.pts} points, p10--p90 of published minus our IFEval re-run, $n=24$).}{tab:rq3-tol}
-\autotab{tab_acl_rq3_sig}{Metric-level tests of the atlas pick against each strategy: metrics where the atlas pick is better, worse or tied, exact sign test and sign-flip permutation $p$ over the \AV{acl.rq3.metricclusters} metrics.}{tab:rq3-sig}
-\autotab{tab_acl_rq3_judges}{Picks made from published scores, judged on scores the pick did not use: gain of the atlas pick over each shortcut in points, with leave-one-model-out ranges. The two held-out-metric rows are negative or include zero.}{tab:rq3-judges}
-\autotab{tab_acl_rq3_rob}{Sensitivity of the selection comparison. Gain: atlas pick minus largest-that-fits pick (points; 95\% cluster-bootstrap interval where more than one metric).}{tab:rq3-rob}
+\autotabpair{tab_acl_rq3_tol}{Success rate (\%) by tolerance: within 1, 2 or 5 points of the best feasible model, or within the measured harness noise (\AV{acl.rq3.noise.pts} points, p10--p90 of published minus our IFEval re-run, $n=24$).}{tab:rq3-tol}{tab_acl_rq3_sig}{Metric-level tests of the joint pick against each strategy: metrics where the joint pick is better, worse or tied, exact sign test and sign-flip permutation $p$ over the \AV{acl.rq3.metricclusters} metrics.}{tab:rq3-sig}
+\autotab{tab_acl_rq3_judges}{Picks made from published scores, judged on scores the pick did not use: gain of the joint pick over each shortcut in points, with leave-one-model-out ranges. The two held-out-metric rows are negative or include zero.}{tab:rq3-judges}
+\autotab{tab_acl_rq3_rob}{Sensitivity of the selection comparison. Gain: joint pick minus largest-that-fits pick (points; 95\% cluster-bootstrap interval where more than one metric).}{tab:rq3-rob}
 \autotab{tab_acl_rq3_examples}{Three cells and every strategy's pick. Memory: computed need of the deployed file (\lev{predicted}). Speed: decode tokens/s, \lev{measured} unless marked * (\lev{predicted}). License tier A or B = commercially usable.}{tab:rq3-examples}
 \autotab{tab_acl_rq3_pertask}{Per task and strategy: quality and gap (mean, 95\% bootstrap over the task's cells, which share models), median computed memory, share leaving the reserve, commercial share, median \lev{measured} decode speed on the 16\,GB CPU tier.}{tab:rq3-pertask}
+
+Figures~\ref{fig:rq3-app-audit-tier} and~\ref{fig:rq3-app-tolerance} and Tables~\ref{tab:rq3-task}--\ref{tab:rq3-pertask} expand \S\ref{sec:selection}. A cell is one device tier, one language metric and one license requirement (any, or commercially usable); there are \AV{acl.rq3.cells} cells with a median of \AV{acl.rq3.cands.median} scored candidates each. Cells share models, so every interval is a bootstrap over metrics (clusters), not over cells. The robustness table changes one setting at a time; its held-out rows pick by one chat metric and judge on the other, and there the joint selection does not beat the largest model that fits.
+
+\paragraph{Reading guide.} Figure~\ref{fig:rq3-app-audit-tier} splits the constraint audit by device tier: memory-reserve breaks concentrate on the 8\,GB tiers, where the largest file that fits nominally leaves the least headroom, while license breaks appear on every tier because they depend on the model family, not on memory. Figure~\ref{fig:rq3-app-tolerance} shows that the order of the strategies does not change between a 1-point and a 5-point tolerance, or at the measured harness noise, and that screening every strategy for reserve and license closes most of the gap to the joint selection. Table~\ref{tab:rq3-task} gives the gap per metric; Table~\ref{tab:rq3-decomp} assigns each failing pick one exclusive cause; Table~\ref{tab:rq3-recon} reconciles the open-pool audit with the scored-pool selection tables, so the two denominators can be compared directly. Tables~\ref{tab:rq3-tol} and~\ref{tab:rq3-sig} test whether the quality ranking survives other tolerances and metric-level sign tests. Table~\ref{tab:rq3-judges} judges picks on scores they did not use; Table~\ref{tab:rq3-rob} changes one analysis setting at a time. Table~\ref{tab:rq3-examples} walks through three cells, and Table~\ref{tab:rq3-pertask} adds memory, reserve, license and measured speed for each task and strategy.
+
+\paragraph{Why the audit needs no quality judge.} A pick that leaves less than 10\% of usable memory free, or that is not commercially usable when the cell requires it, fails whatever its score; the audit therefore holds even for picks with no \lev{published} or \lev{measured} score, which are reported separately as coverage. Only the quality comparison (success and gap) depends on a judge, and there the selection uses the same scores it is judged on; the held-out-judge rows are the check against that circularity.
+

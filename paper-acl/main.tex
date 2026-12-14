@@ -23,6 +23,7 @@
 \usepackage[table]{xcolor}
 \usepackage{etoolbox}
 \usepackage{placeins}
+\usepackage{stfloats}
 %% atlas palette (same as figures)
 \definecolor{atlasred}{HTML}{A31F34}\definecolor{atlasredlight}{HTML}{D88A96}
 \definecolor{atlasgray}{HTML}{EDEDED}\definecolor{atlasblue}{HTML}{1F5A96}\definecolor{atlasbluelight}{HTML}{8FB3D9}
@@ -47,13 +48,25 @@
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\IfFileExists{../paper/generated/#2.pdf}{\includegraphics[width=#1]{../paper/generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run build.sh}}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\IfFileExists{../paper/generated/#1.tex}{\input{../paper/generated/#1.tex}}{\PH{#1.tex missing: run build.sh}}}}
 %% Appendix tables: one-column float when the table fits a column (at most 8% shrink), else two-column.
-\newsavebox{\atbox}
+\newsavebox{\atbox}\newlength{\atw}
 \newcommand{\autotab}[3]{\sbox{\atbox}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#1}}%
+  \setlength{\atw}{1.38\wd\atbox}\typeout{AUTOTAB #1 \the\wd\atbox\space col \the\columnwidth}%
   \ifdim\wd\atbox>1.08\columnwidth
-    \begin{table*}[!htbp]\centering\begin{adjustbox}{max width=\textwidth}\usebox{\atbox}\end{adjustbox}\caption{#2}\label{#3}\end{table*}%
+    \ifdim\atw>\textwidth\setlength{\atw}{\textwidth}\fi
+    \begin{table*}[!tbp]\centering\resizebox{\atw}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{table*}%
   \else
-    \begin{table}[!htbp]\centering\begin{adjustbox}{max width=\columnwidth}\usebox{\atbox}\end{adjustbox}\caption{#2}\label{#3}\end{table}%
+    \ifdim\atw>\columnwidth\setlength{\atw}{\columnwidth}\fi
+    \begin{table}[!htbp]\centering\resizebox{\atw}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{table}%
   \fi}
+%% Two narrow appendix tables side by side in one full-width float, widths in proportion to their natural widths.
+\newsavebox{\atboxb}\newlength{\atwa}\newlength{\atwb}
+\newcommand{\autotabpair}[6]{\sbox{\atbox}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#1}}\sbox{\atboxb}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#4}}%
+  \setlength{\atwa}{\dimexpr(\textwidth-1.5em)*\numexpr\wd\atbox/64\relax/\numexpr(\wd\atbox+\wd\atboxb)/64\relax\relax}%
+  \setlength{\atwb}{\dimexpr\textwidth-1.5em-\atwa\relax}%
+  \begin{table*}[!tbp]\centering
+  \begin{minipage}[t]{\atwa}\vspace{0pt}\resizebox{\atwa}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{minipage}\hfill
+  \begin{minipage}[t]{\atwb}\vspace{0pt}\resizebox{\atwb}{!}{\usebox{\atboxb}}\caption{#5}\label{#6}\end{minipage}
+  \end{table*}}
 
 \newcommand{\atlas}{the Atlas\xspace}
 \newcommand{\Atlas}{The Atlas\xspace}
@@ -73,11 +86,12 @@
 \maketitle
 \input{sections/00_abstract}
 \input{sections/01_introduction}
-\input{sections/02_related}
+\input{sections/02_formulation}
 \input{sections/03_resource}
 \input{sections/04_frontier}
 \input{sections/05_quantization}
 \input{sections/06_selection}
+\input{sections/02_related}
 \input{sections/07_discussion}
 \input{sections/08_limitations}
 
@@ -88,7 +102,11 @@
 \AtBeginEnvironment{tabular}{\rowcolors{2}{atlasrow}{white}\arrayrulecolor{atlasred}}
 \setcounter{topnumber}{5}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{9}\setcounter{dbltopnumber}{5}%
 \renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.95}\renewcommand{\textfraction}{.04}%
-\renewcommand{\floatpagefraction}{.6}\renewcommand{\dbltopfraction}{.95}\renewcommand{\dblfloatpagefraction}{.6}%
+\renewcommand{\floatpagefraction}{.9}\renewcommand{\dbltopfraction}{.95}\renewcommand{\dblfloatpagefraction}{.8}%
+\makeatletter % float pages in the appendix: start at the top and spread floats over the page instead of centring them
+\setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt plus 1fil}\setlength{\@fpbot}{0pt}%
+\setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{12pt plus 1fil}\setlength{\@dblfpbot}{0pt}%
+\makeatother
 \input{sections/A_appendix}
 
 \end{document}
