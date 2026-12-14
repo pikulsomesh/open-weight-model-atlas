@@ -20,7 +20,7 @@
   // gives the practical size at 4-bit instead (about 9B on a 16 GB machine).
   const edgeSizeText = (e) => (e?.fit_tiers?.length ? "about 9B parameters at 4-bit" : fmtB(e?.max_params ?? EDGE_MAX) + " parameters");
   const UNIT = { gen_tok_s: "tok/s", pp_tok_s: "prompt tok/s", rtfx: "× real time", rtf: "RTF", s_per_image: "s/image", s_per_video: "s/video" };
-  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", hw: "all", fam: "", evf: "all", limit: 40, index: null, cache: {}, demoIds: new Set() };
+  const st = { atlas: null, meta: null, sample: false, sub: null, lic: new Set(["A", "B", "C", "D", "E"]), fitsOnly: false, showLarge: false, q: "", hw: "all", fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40, index: null, cache: {}, demoIds: new Set() };
 
   async function getJson(url) { const r = await fetch(url); if (!r.ok) throw new Error(url + " " + r.status); return r.json(); }
 
@@ -66,6 +66,8 @@
     st.evf = ["speed", "quality", "any"].includes(p.get("ev")) ? p.get("ev") : "all";
     st.hw = st.meta.tiers.some((t) => t.id === p.get("hw")) ? p.get("hw") : p.get("hw") === "all" ? "all" : defaultHw();
     st.fam = p.get("fam") || "";
+    st.ctx = CTX_OPTS.some((o) => o.label === p.get("ctx")) ? CTX_OPTS.find((o) => o.label === p.get("ctx")).tokens : 4096;
+    st.kvq8 = p.get("kv") === "q8";
   }
   function writeHash() {
     const p = new URLSearchParams({ task: st.sub });
@@ -75,6 +77,8 @@
     if (st.evf !== "all") p.set("ev", st.evf);
     p.set("hw", st.hw);
     if (st.fam) p.set("fam", st.fam);
+    if (st.ctx !== 4096) p.set("ctx", CTX_OPTS.find((o) => o.tokens === st.ctx).label);
+    if (st.kvq8) p.set("kv", "q8");
     history.replaceState(null, "", "#" + p.toString());
   }
 
@@ -121,6 +125,47 @@
   const shortName = (mid) => mid.split("/").pop();
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
+  // ---------- context length and KV cache (text tasks) ----------
+  // The pipeline fits every text file at a 4,096-token 16-bit KV cache (config/pipeline.yaml memory_model):
+  //   need = file + overhead + KV(4k).  KV(4k) is recovered as min_mem_gb - disk_gb - overhead, scales linearly
+  // with context and halves at 8 bits; a flash-attention mask buffer of ctx x 512 x 2 bytes is added above 4k
+  // (same model as paper/longctx.py, which reproduces the snapshot's fit at 4k). The model's native window
+  // (context_length) must cover the context. Everything here is PREDICTED.
+  const CTX_OPTS = [
+    { tokens: 4096, label: "4k", name: "A few pages", hint: "up to about 4,000 tokens; what the atlas assumes" },
+    { tokens: 32768, label: "32k", name: "A long report or chat", hint: "about 32,000 tokens" },
+    { tokens: 131072, label: "128k", name: "A whole book", hint: "about 128,000 tokens" },
+  ];
+  const NATIVE_MIN = { 4096: 0, 32768: 32000, 131072: 128000 };
+  const ctxOn = () => st.sub.startsWith("text.") && (st.ctx !== 4096 || st.kvq8);
+  function needGb(r) {
+    const mm = st.meta.memory_model; if (!mm || r.min_mem_gb == null || r.disk_gb == null) return null;
+    const kv4k = Math.max(0, r.min_mem_gb - r.disk_gb - mm.overhead_gb_text);
+    return r.disk_gb + mm.overhead_gb_text + kv4k * (st.ctx / mm.kv_context_tokens) * (st.kvq8 ? 0.5 : 1) + Math.max(0, st.ctx - mm.kv_context_tokens) * 512 * 2 / 1e9;
+  }
+  const bitsOf = (r) => r.bits_per_weight || r.quant_bits || 16;
+  // Re-check one cell: among the files that fit at 4k, keep the largest that still fits (fewer than 3.5 bits never counts).
+  function refit(c, recs) {
+    if (c.feasibility === "no" || !c.best_variant_id) return c;
+    const tier = st.meta.tiers.find((t) => t.id === c.compute_tier); const u = tier?.usable_mem_gb;
+    if (u == null) return c;
+    const frac = st.meta.memory_model.fits_fraction;
+    const cands = [c.best_variant_id, ...(c.alternatives || [])].map((id) => recs[id]).filter((r) => r && bitsOf(r) >= 3.5)
+      .filter((r) => (r.context_length || 0) >= NATIVE_MIN[st.ctx])
+      .map((r) => ({ r, need: needGb(r) })).filter((x) => x.need != null && x.need <= u)
+      .sort((a, b) => (a.r.id === c.best_variant_id ? -1 : 0) - (b.r.id === c.best_variant_id ? -1 : 0) || bitsOf(b.r) - bitsOf(a.r));
+    // Same preference as the pipeline where possible: keep its pick if it still fits, else the most bits.
+    const x = cands[0];
+    if (!x) return { ...c, feasibility: "no", best_variant_id: null, refit: true };
+    const same = x.r.id === c.best_variant_id;
+    const ns = x.r.norm_score?.[c.sub_area];
+    return { ...c, refit: true, need_gb: x.need, feasibility: x.need <= frac * u ? "fits" : "tight", best_variant_id: x.r.id,
+      quant_label: same ? c.quant_label : String(x.r.quant_type || "").toUpperCase(),
+      norm_score: same ? c.norm_score : ns?.value ?? null,
+      speed: same ? c.speed : (x.r.speed?.[c.compute_tier] || null),
+      alternatives: cands.slice(1).map((y) => y.r.id) };
+  }
+
   // ---------- controls (left sidebar) ----------
   // Every filter is a list of plain options; the chosen one is a checked radio button.
   const radio = (name, value, label, checked, extra = "") =>
@@ -145,6 +190,8 @@
     };
     $("areas").onchange = (e) => { if (e.target.name !== "task") return; st.sub = e.target.value; st.limit = 40; syncControls(); render(); };
     $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; syncControls(); render(); };
+    $("ctx").onchange = (e) => { st.ctx = +e.target.value; st.limit = 40; render(); };
+    $("kv-q8").onchange = (e) => { st.kvq8 = e.target.checked; st.limit = 40; render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
@@ -152,7 +199,7 @@
     $("fam").onchange = (e) => { if (e.target.name !== "fam") return; st.fam = e.target.value; st.limit = 40; render(); };
     $("fam").onclick = (e) => { if (e.target.closest("[data-fam-more]")) { st.famOpen = !st.famOpen; fillFamilies(st._famModels || []); } };
     $("reset").onclick = () => {
-      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", hw: defaultHw(), fam: "", evf: "all", limit: 40 });
+      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", hw: defaultHw(), fam: "", evf: "all", ctx: 4096, kvq8: false, limit: 40 });
       $("search").value = ""; syncControls(); render();
     };
     $("filters-toggle").onclick = () => {
@@ -187,6 +234,9 @@
     $("lic-use").innerHTML = LIC.USE_PRESETS.map((u) => radio("lic-use", u.id, esc(u.label), preset?.id === u.id, u.hint ? `<span class="opt-hint">${esc(u.hint)}</span>` : "")).join("")
       + (preset ? "" : radio("lic-use", "custom", "My own pick of license types", true, `<span class="opt-hint">${[...st.lic].sort().map((t) => LIC.TIERS[t]?.short || t).join(", ") || "none"}</span>`));
     $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
+    $("ctx-group").hidden = !st.sub.startsWith("text.");
+    $("ctx").innerHTML = CTX_OPTS.map((o) => radio("ctx", o.tokens, esc(o.name), st.ctx === o.tokens, `<span class="opt-hint">${esc(o.hint)}</span>`)).join("");
+    $("kv-q8").checked = st.kvq8;
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
@@ -194,7 +244,7 @@
   // Mobile "Filters" button label and the "Clear all filters" link follow the state.
   function syncSummary() {
     const key = [...st.lic].sort().join("");
-    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0);
+    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0) + (st.ctx !== 4096 ? 1 : 0) + (st.kvq8 ? 1 : 0);
     $("reset").hidden = !n;
     const tier = st.meta.tiers.find((t) => t.id === st.hw);
     $("filters-toggle").textContent = `Filters: ${subMeta(st.sub).name} · ${tier ? tier.name : "all devices"}${n ? ` · ${n} more` : ""}`;
@@ -263,7 +313,8 @@
       ${edgeRef ? `<p class="small">Best edge model (runs on the edge hardware set): <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
       ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}</details>`;
 
-    const cells = st.atlas.cells.filter((c) => c.sub_area === st.sub);
+    let cells = st.atlas.cells.filter((c) => c.sub_area === st.sub);
+    if (ctxOn()) { const recs = recById(); cells = cells.map((c) => refit(c, recs)); }
     const cellAt = new Map(cells.map((c, i) => [c.model_id + "|" + c.compute_tier, i]));
     const recsByModel = new Map();
     for (const r of st.atlas.records) { if (!recsByModel.has(r.model_id)) recsByModel.set(r.model_id, []); recsByModel.get(r.model_id).push(r); }
@@ -358,7 +409,7 @@
       return `<li class="pick">
         <div class="pick-head"><span class="pick-rank">${k + 1}</span>
           <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
-          <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` <span title="Mixture of experts: only part of the model works on each word. Counted as fitting only if the whole file fits; with expert offloading it can run on less memory, more slowly.">(${fmtParams(m.active)} active)</span>` : ""}${r.min_mem_gb != null ? ` · needs ${esc(r.min_mem_gb >= 10 ? Math.round(r.min_mem_gb) : r.min_mem_gb.toFixed(1))} GB` : ""}</div></div></div>
+          <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` <span title="Mixture of experts: only part of the model works on each word. Counted as fitting only if the whole file fits; with expert offloading it can run on less memory, more slowly.">(${fmtParams(m.active)} active)</span>` : ""}${(c.need_gb ?? r.min_mem_gb) != null ? ` · needs ${esc((c.need_gb ?? r.min_mem_gb) >= 10 ? Math.round(c.need_gb ?? r.min_mem_gb) : (c.need_gb ?? r.min_mem_gb).toFixed(1))} GB` : ""}</div></div></div>
         <dl class="pick-facts">
           <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${sp}</dd>
@@ -369,6 +420,7 @@
     const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
     box.innerHTML = `<h2>Top 3 for ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
       <p class="small muted">Quality is % of the best open model for this task. ${ev("MEASURED")} measured here, ${ev("PUBLISHED")} published, ${ev("PREDICTED")} predicted.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}</p>
+      ${ctxOn() ? `<p class="small hint">Fit re-checked for ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).hint.replace(/;.*/, ""))}${st.kvq8 ? " with the conversation stored at 8 bits" : ""} ${ev("PREDICTED")}. Speeds are still measured at about 4,000 tokens, so expect slower replies.</p>` : ""}
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>`;
   }
@@ -428,9 +480,9 @@
       <p class="small muted">Variant <code>${esc(r.id)}</code>${r.variant_file ? `, file <code>${esc(r.variant_file)}</code>` : ""}.
         ${r.notes ? esc(r.notes) : ""}</p>
       <div class="grid">
-        <div><h3>Fit</h3><p>${esc(c.quant_label)} · ${esc(c.feasibility)} · disk ${esc(r.disk_gb)} GB · needs about ${esc(r.min_mem_gb)} GB memory ${ev(r.evidence?.min_mem_gb)}</p>
+        <div><h3>Fit</h3><p>${esc(c.quant_label)} · ${esc(c.feasibility)} · disk ${esc(r.disk_gb)} GB · needs about ${esc(c.need_gb != null ? c.need_gb.toFixed(2) : r.min_mem_gb)} GB memory${c.need_gb != null ? ` at ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).label)} tokens${st.kvq8 ? ", 8-bit conversation memory" : ""}` : ""} ${ev(c.need_gb != null ? "PREDICTED" : r.evidence?.min_mem_gb)}</p>
           ${c.alternatives?.length ? `<p class="small">Other variants that fit: ${c.alternatives.map((a) => `<code>${esc(a.split("::")[1])}</code>`).join(", ")}</p>` : ""}
-          ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.run.command)}</pre>` : ""}` : ""}</div>
+          ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.refit ? c.run.command.replace(/-c 4096\b/, "-c " + st.ctx) + (st.kvq8 ? " -fa on -ctk q8_0 -ctv q8_0" : "") : c.run.command)}</pre>` : ""}` : ""}</div>
         <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : "No score"} ${ev(ns?.evidence_level)}
           ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}</p>
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercially usable model (license tier A or B).</p>` : ""}

@@ -31,10 +31,22 @@ def main() -> None:
     keep = ["id", "name", "class", "status", "cpu_cores", "ram_gb", "vram_gb", "unified_memory", "representative", "reference_machines"]
     # Retired tiers (schema 0.3.0 edge scope) have no cells and are not shown.
     tiers = [{k: t.get(k) for k in keep} for t in ct["tiers"] if t.get("status") != "retired"]
+    # Memory the fit rule may use per tier (same rule as pipeline/classify.py usable_mem), so the site can
+    # re-check fit at a longer context or with an 8-bit KV cache without the pipeline.
+    pipe = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())
+    fb = pipe["fit_fallback"]["by_class"]
+    for t, src in zip(tiers, [t for t in ct["tiers"] if t.get("status") != "retired"]):
+        v = (src.get("usable_mem_gb") or {}).get("value")
+        c = fb.get(src["class"], {})
+        t["usable_mem_gb"] = round(float(v) if v is not None else src["memory_gb"] * c["share"] if "share" in c
+                                   else src["memory_gb"] - c.get("reserve_gb", 0), 3)
+    mm = pipe["memory_model"]
+    memory_model = {"kv_context_tokens": mm["kv_context_tokens"], "kv_bytes_per_elem": mm["kv_bytes_per_elem"],
+                    "overhead_gb_text": mm["overhead_gb"]["text"], "fits_fraction": ct["fit_rule"]["fits_fraction"]}
     machines = [{k: m.get(k) for k in ["id", "name", "tier", "kind", "cpu", "cpu_cores", "ram_gb", "accelerator", "os"]}
                 for m in ct.get("reference_machines", [])]
     out = {"taxonomy_version": tax.get("version"), "compute_tiers_version": ct.get("version"),
-           "areas": areas, "tiers": tiers, "machines": machines,
+           "areas": areas, "tiers": tiers, "machines": machines, "memory_model": memory_model,
            # Edge bound: the site reads its cutoff from here so it follows taxonomy.yaml.
            "edge": {k: v for k, v in {
                "max_params": float(tax["edge"]["max_params"]),
