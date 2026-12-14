@@ -7,7 +7,7 @@ scores can then be divided by a reference that is measured with the same protoco
 - Models: `models.yaml` (atlas id -> candidate API ids; resolved against the live `/v1/models` list, never guessed).
 - Trigger: push to `claude/**` with `[nim ...]` in the head commit message (filters in `plan.py`), or dispatch
   `.github/workflows/nim-eval.yml`. Results: `docs/reports/nim_run<id>.csv`, `_items.csv`, `nim_catalog_run<id>.json`.
-- Key: the repo secret `NVIDIA_API_KEY` (or one of the other names in `plan.py`); only secret names are logged.
+- Key: the repo secret `NVIDIA_API_KEY` (added 2026-12-14; plan.py also accepts the other names in KEY_NAMES); only secret names are logged.
 - Evidence label: MEASURED, hosted API, precision as served. The provider does not disclose precision or serving
   stack per request, and greedy decoding on batched GPU servers is not bit-deterministic: `repeats=` measures that.
 - Differences from the runner protocol: thinking is toggled with `chat_template_kwargs` (recorded per item:
