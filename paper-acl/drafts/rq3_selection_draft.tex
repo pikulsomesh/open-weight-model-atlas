@@ -54,6 +54,26 @@ A pick \emph{succeeds} when it fits with the reserve, meets the license need, an
 because it ranks by the score it is judged on. It serves as the reference point, not as a competitor. What we
 measure is how each heuristic fails.
 
+
+\paragraph{Constraint audit (no quality judge).}
+The first question needs no quality score: does a heuristic's pick run on the device with a working margin,
+may it be used as needed, and can the user check its quality at all? Table~\ref{tab:rq3-audit} audits each
+heuristic as it is used. It chooses from every edge model of the task that fits nominally, scored or not
+(median \AV{acl.rq3.audit.open.median.cands} candidates per cell).
+\begin{itemize}
+  \item \emph{Largest that fits}: \AV{acl.rq3.audit.open.largest.any}\% of picks
+  [\AV{acl.rq3.audit.open.largest.any.lo}, \AV{acl.rq3.audit.open.largest.any.hi}] break at least one check. It
+  breaks the reserve in \AV{acl.rq3.audit.open.largest.reserve}\% of cells and the license need in
+  \AV{acl.rq3.audit.open.largest.license}\% of commercial cells; \AV{acl.rq3.audit.open.largest.noscore}\% of its
+  picks have no score on the task.
+  \item \emph{Newest}: \AV{acl.rq3.audit.open.newest.any}\% break at least one check, mostly because the pick has
+  no score (\AV{acl.rq3.audit.open.newest.noscore}\%).
+  \item \emph{Most downloaded}: \AV{acl.rq3.audit.open.downloads.any}\% break at least one check.
+  \item \emph{Highest score}: \AV{acl.rq3.audit.open.topscore.any}\% break at least one check. It is scored by
+  definition, and all of its failures are reserve or license failures.
+\end{itemize}
+These shares hold whatever quality judge is used. The quality comparisons that follow are secondary.
+
 \paragraph{Why heuristics fail.}
 Table~\ref{tab:rq3-decomp} and Figure~\ref{fig:rq3}A give one failure cause per cell.
 \begin{itemize}
@@ -141,6 +161,43 @@ sign-flip test and 0.016 for a sign test.
 \end{itemize}
 These tests support a difference from the popularity heuristic. For size and recency they are borderline.
 
+
+\paragraph{Quantized files are not lossless.}
+The main analysis credits each deployed file, usually a 4-bit file, with its original checkpoint's score. We
+therefore judge the same picks in two further ways (Table~\ref{tab:rq3-evidence}).
+\begin{itemize}
+  \item \emph{Retention-adjusted}: the score is multiplied by the file's MEASURED or PREDICTED quality retention
+  where the snapshot has one. For the joint picks, this covers \AV{acl.rq3.ev.adj.atlas.ret.measured}\% MEASURED and
+  \AV{acl.rq3.ev.adj.atlas.ret.predicted}\% PREDICTED; \AV{acl.rq3.ev.adj.atlas.ret.none}\% have neither and stay
+  lossless. The PREDICTED retention comes from multiple-choice tasks (\S\ref{sec:rq2}), so it is weakest for GPQA
+  and code.
+  \item \emph{16-bit files only}: the Original bound.
+\end{itemize}
+The success rates under each judge:
+\begin{itemize}
+  \item largest that fits: \AV{acl.rq3.ev.lossless.largest.success}\% lossless,
+  \AV{acl.rq3.ev.adj.largest.success}\% retention-adjusted, \AV{acl.rq3.ev.original.largest.success}\% with 16-bit
+  files only (\AV{acl.rq3.ev.original.cells} cells);
+  \item most downloaded: \AV{acl.rq3.ev.lossless.downloads.success}\%, \AV{acl.rq3.ev.adj.downloads.success}\% and
+  \AV{acl.rq3.ev.original.downloads.success}\%.
+\end{itemize}
+The joint selection's gain over the most-downloaded pick holds under every judge
+(\AV{acl.rq3.ev.original.downloads.gain} [\AV{acl.rq3.ev.original.downloads.gain.lo},
+\AV{acl.rq3.ev.original.downloads.gain.hi}] points with 16-bit files only). Its gain over the largest model does
+not hold with 16-bit files only, because the interval includes zero.
+
+\paragraph{Official releases only.}
+Restricting every strategy to official lab releases removes community fine-tunes from all pools
+(\AV{acl.rq3.off.cells} cells). Success rates:
+\begin{itemize}
+  \item largest that fits: \AV{acl.rq3.off.largest.success}\%;
+  \item most downloaded: \AV{acl.rq3.off.downloads.success}\%;
+  \item newest: \AV{acl.rq3.off.newest.success}\%;
+  \item highest score: \AV{acl.rq3.off.topscore.success}\%.
+\end{itemize}
+The highest-scoring official model fails the license need in \AV{acl.rq3.off.topscore.licfail}\% of commercial
+cells. Dropping fine-tunes therefore does not rescue the heuristics.
+
 \paragraph{Speed rarely decides.}
 Most near-best candidates are 7--8B models at 4 bits. The largest pick decodes at a median
 \AV{acl.rq3.largest.speed.meas}$\times$ the joint pick's speed where both are MEASURED
@@ -222,6 +279,26 @@ task, many picks have no score on the task at all, so the user could not even ch
   Snapshot \AV{acl.rq3.atlas.sha}. Quality is PUBLISHED or MEASURED; memory is PREDICTED.}
   \label{fig:rq3}
 \end{figure*}
+
+\begin{table}[t]
+  \centering\small
+  \caption{\textbf{Constraint audit, no quality judge.} Share of each strategy's picks (\%) over
+  \AV{acl.rq3.audit.open.cells} cells that leave less than 10\% of usable memory free, fail the license need
+  (commercial cells only) or have no score on the task. Each heuristic chooses from every edge model of the task
+  that fits nominally, scored or not. Brackets: cluster bootstrap over metrics. Largest recent official: the
+  \AV{acl.rq3.audit.open.recentofficial.n} cells where one exists.}
+  \label{tab:rq3-audit}
+  \resizebox{\columnwidth}{!}{\input{generated/tab_acl_rq3_audit.tex}}
+\end{table}
+
+\begin{table*}[t]
+  \centering\small
+  \caption{\textbf{Success and joint-pick gain under three judges of the deployed file:} lossless (original
+  checkpoint's score); retention-adjusted (times the file's MEASURED or PREDICTED retention where available); and
+  16-bit files only. Gain: joint pick minus strategy (points; cluster bootstrap over metrics).}
+  \label{tab:rq3-evidence}
+  \input{generated/tab_acl_rq3_evidence.tex}
+\end{table*}
 
 % Main-paper table: either tab_acl_selection (outcomes with CIs) or tab_acl_rq3_decomp (failure causes).
 \begin{table}[t]

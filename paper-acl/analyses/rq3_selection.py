@@ -14,6 +14,9 @@ Writes, all under --out (paper/ and its outputs are not touched):
                          SciFact nDCG@10 for embedders (FP32, simulated 4-bit), held-out chat metric; model bootstrap
   tab_acl_rq3_tol.tex    (appendix) success at 1 / 2 / 5 points and at the measured harness noise, as used and screened
   tab_acl_rq3_sig.tex    (appendix) metric-level sign and sign-flip permutation tests (7 metric clusters)
+  tab_acl_rq3_audit.tex  (headline) constraint audit, no quality judge: breaks reserve / license need / no score
+  tab_acl_rq3_evidence.tex (appendix) success and gain with the deployed file judged lossless, by measured or
+                         predicted retention, or with 16-bit files only
   tab_acl_rq3_rob.tex    (appendix) sensitivity rows
   rq3_cells.json         one row per cell and strategy (for the rewrite thread and for audits)
 
@@ -179,13 +182,22 @@ def load(atlas, subs, min_bits=MIN_FIT_BITS):
                     sp = None
                     if s.get("metric") in SPEED_UNIT and s.get("value"):
                         sp = (s["metric"], float(s["value"]), s.get("evidence_level"))
-                    dep[(t, rule)] = {"file": f["id"], "bits": _bits(f), "mem": f.get("min_mem_gb"), "speed": sp}
+                    qr = f.get("quality_retained_pct")
+                    if f.get("quant_method") == "none":
+                        ret = (100.0, "ORIGINAL")
+                    elif isinstance(qr, dict) and qr.get("value") is not None:
+                        ret = (float(qr["value"]), qr.get("evidence_level"))
+                    else:
+                        ret = None
+                    dep[(t, rule)] = {"file": f["id"], "bits": _bits(f), "mem": f.get("min_mem_gb"), "speed": sp,
+                                      "ret": ret}
         org = mid.split("/")[0]
         bm = o.get("base_model") or ""
         name = mid.split("/")[-1].lower()
         official = (org in OFFICIAL_ORGS and (not bm or bm.split("/")[0] == org)
                     and not (name.endswith("-base") or name.endswith("-pt")))
-        models[mid] = {"official": official, "model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
+        models[mid] = {"official": official, "subs": {o.get("sub_area")} | set(o.get("secondary_sub_areas") or []),
+                       "model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
                        "rel": (o.get("release_date") or "")[:10] or None, "params": D._params(o), "dl": dl.get(mid),
                        "dep": dep, "raw": o.get("raw_scores") or {}}
     metrics = []
@@ -262,22 +274,33 @@ def naive_pick(s, c, q):
 
 
 def cells(models, metrics, usable, feas_rule="reserve", naive_rule="nominal", naive_lic=False, tol=TOL,
-          pool="scored", judge=None):
+          pool="scored", judge=None, qmode="lossless"):
     """One row per (tier, metric, license need, strategy). judge: optional {metric: other metric dict} for the
-    held-out check (pick by f, judge on judge[f]); then the pool is models scored on both."""
+    held-out check (pick by f, judge on judge[f]); then the pool is models scored on both.
+    qmode: how the deployed file is judged. "lossless" credits it with the original checkpoint's score; "adj"
+    multiplies that score by the file's quality_retained_pct (MEASURED or PREDICTED) where the snapshot has one,
+    100 for an unquantized file, and keeps the lossless value where neither exists (flagged in ret_ev). The picks
+    themselves never change with qmode: only the judge does."""
     out = []
     for f in metrics:
         q = f["q"]
         qj = judge[f["metric"]]["q"] if judge else q
         scored = [models[m] for m in q if m in models and (not judge or m in qj)]
         if pool == "open":
-            all_sub = [x for x in models.values() if x["sub"] == f["sub"]]
+            # every edge model of the task (primary or secondary task, or scored on the metric), scored or not
+            all_sub = [x for x in models.values() if f["sub"] in x["subs"] or x["model"] in q]
         for t in TIERS:
             for lname, need in LICENSES.items():
                 feas = [x for x in scored if (t, feas_rule) in x["dep"] and lic_ok(x, need)]
                 if len(feas) < 2:
                     continue
-                best_f = max(qj[x["model"]] for x in feas)
+                def J(x, rule, t=t):
+                    v = qj.get(x["model"])
+                    if v is None or qmode != "adj":
+                        return v
+                    r = x["dep"][(t, rule)]["ret"]
+                    return v * r[0] / 100.0 if r else v
+                best_f = max(J(x, feas_rule) for x in feas)
                 base = all_sub if pool == "open" else scored
                 cand = [x for x in base if (t, naive_rule) in x["dep"] and (not naive_lic or lic_ok(x, need))]
                 picks = {"atlas": (atlas_pick(feas, q, t, feas_rule, tol), feas_rule)}
@@ -296,7 +319,8 @@ def cells(models, metrics, usable, feas_rule="reserve", naive_rule="nominal", na
                         out.append(row)
                         continue
                     d = x["dep"][(t, rule)]
-                    qq = qj.get(x["model"])
+                    qq = J(x, rule)
+                    row["ret_ev"] = (d["ret"] or (None, "NONE"))[1]
                     res = (t, feas_rule) in x["dep"]
                     lo = lic_ok(x, need)
                     row.update(q=qq, gap=None if qq is None else best_f - qq, reserve_ok=res, lic_ok=lo,
@@ -306,7 +330,7 @@ def cells(models, metrics, usable, feas_rule="reserve", naive_rule="nominal", na
                                speed=d["speed"], same=x["model"] == a["model"])
                     row["success"] = None if qq is None else bool(row["feasible"] and best_f - qq <= SUCCESS)
                     if s != "atlas":
-                        qa = qj[a["model"]]
+                        qa = J(a, feas_rule)
                         if not row["feasible"] or (qq is not None and qa - qq > TIE):
                             row["vs"] = "win"
                         elif qq is None:
@@ -1042,6 +1066,127 @@ def main(argv=None):
                  f"{'--' if mean is None else f'{mean:.1f}'.replace('-', '$-$')} & {fp(ps)} & {fp(pf)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq3_sig.tex").write_text("\n".join(L) + "\n")
+
+    op_rows = cells(models, metrics, usable, pool="open")
+    # ---- quality evidence of the deployed file: lossless (main) / measured-or-predicted retention / 16-bit only
+    def ev_keys(label, RR):
+        P_ = pooled(RR)
+        A_ = {(r["tier"], r["metric"], r["lic"]): r for r in P_ if r["strat"] == "atlas"}
+        nums.set(f"acl.rq3.ev.{label}.cells", len(A_))
+        for s_ in STRATS:
+            R_ = [r for r in P_ if r["strat"] == s_ and r.get("q") is not None]
+            if not R_:
+                continue
+            k = f"acl.rq3.ev.{label}.{s_}"
+            e = cboot(R_, lambda r: 100.0 * bool(r["success"]))
+            nums.set(k + ".success", e[0], "{:.0f}")
+            if e[1] is not None:
+                nums.set(k + ".success.lo", e[1], "{:.0f}")
+                nums.set(k + ".success.hi", e[2], "{:.0f}")
+            if s_ != "atlas":
+                g_ = cboot(R_, lambda r: A_[(r["tier"], r["metric"], r["lic"])]["q"] - r["q"]
+                           if (r["tier"], r["metric"], r["lic"]) in A_ else None)
+                nums.set(k + ".gain", g_[0], "{:.1f}")
+                if g_[1] is not None:
+                    nums.set(k + ".gain.lo", g_[1], "{:.1f}")
+                    nums.set(k + ".gain.hi", g_[2], "{:.1f}")
+            if label == "adj":
+                for lv, nm in (("MEASURED", "measured"), ("PREDICTED", "predicted"), ("ORIGINAL", "original"),
+                               ("NONE", "none")):
+                    nums.set(f"{k}.ret.{nm}", 100.0 * np.mean([r.get("ret_ev") == lv for r in R_]), "{:.0f}")
+        return P_
+    ev_rows = {"lossless": rows, "adj": cells(models, metrics, usable, qmode="adj"), "original": None}
+    m16_, mt16_, _ = load(atlas, subs, min_bits=16)
+    ev_rows["original"] = cells(m16_, mt16_, usable)
+    for lab, RR in ev_rows.items():
+        ev_keys(lab, RR)
+    L = [r"\begin{tabular}{@{}lrrrrrr@{}}", r"\toprule",
+         r" & \multicolumn{2}{c}{Lossless (main)} & \multicolumn{2}{c}{Measured/predicted retention} & "
+         r"\multicolumn{2}{c}{16-bit files only} \\",
+         r"Strategy & Success (\%) & Joint gain & Success (\%) & Joint gain & Success (\%) & Joint gain \\", r"\midrule"]
+    def cell_(lab, s_, w):
+        v = nums.vals.get(f"acl.rq3.ev.{lab}.{s_}.{w}")
+        if v is None:
+            return "--"
+        lo, hi = nums.vals.get(f"acl.rq3.ev.{lab}.{s_}.{w}.lo"), nums.vals.get(f"acl.rq3.ev.{lab}.{s_}.{w}.hi")
+        t_ = v + (f" [{lo}, {hi}]" if lo is not None and w == "gain" else "")
+        return t_.replace("-", "$-$")
+    for s_ in STRATS:
+        L.append(f"{S_LABEL[s_]} & " + " & ".join(f"{cell_(lab, s_, 'success')} & {cell_(lab, s_, 'gain')}"
+                                                  for lab in ("lossless", "adj", "original")) + r" \\")
+    L.append(r"\midrule")
+    L.append(r"Cells & \multicolumn{2}{c}{" + nums.vals["acl.rq3.ev.lossless.cells"] + r"} & \multicolumn{2}{c}{"
+             + nums.vals["acl.rq3.ev.adj.cells"] + r"} & \multicolumn{2}{c}{" + nums.vals["acl.rq3.ev.original.cells"]
+             + r"} \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq3_evidence.tex").write_text("\n".join(L) + "\n")
+
+    # ---- official releases only: every strategy, candidates restricted to official models
+    m_off = {k_: v_ for k_, v_ in models.items() if v_["official"]}
+    off = pooled(cells(m_off, metrics, usable))
+    A_ = {(r["tier"], r["metric"], r["lic"]): r for r in off if r["strat"] == "atlas"}
+    nums.set("acl.rq3.off.cells", len(A_))
+    nums.set("acl.rq3.off.models", len({r["model"] for r in off}))
+    for s_ in STRATS:
+        R_ = [r for r in off if r["strat"] == s_ and r.get("q") is not None]
+        if not R_:
+            continue
+        k = f"acl.rq3.off.{s_}"
+        nums.set(k + ".success", 100.0 * np.mean([bool(r["success"]) for r in R_]), "{:.0f}")
+        nums.set(k + ".reservefail", 100.0 * np.mean([not r["reserve_ok"] for r in R_]), "{:.0f}")
+        com = [r for r in R_ if r["lic"] == "commercial"]
+        nums.set(k + ".licfail", 100.0 * np.mean([not r["lic_ok"] for r in com]) if com else None, "{:.0f}")
+        nums.set(k + ".n", len(R_))
+        if s_ != "atlas":
+            g_ = cboot(R_, lambda r: A_[(r["tier"], r["metric"], r["lic"])]["q"] - r["q"])
+            nums.set(k + ".gain", g_[0], "{:.1f}")
+            if g_[1] is not None:
+                nums.set(k + ".gain.lo", g_[1], "{:.1f}")
+                nums.set(k + ".gain.hi", g_[2], "{:.1f}")
+
+    # ---- constraint audit (no quality judge): reserve broken, license need broken, no score on the task.
+    # Open pool = the shortcut chooses from every fitting edge model of the task, scored or not (how it is used);
+    # the scored pool is the main analysis. Highest score can only pick scored models by definition.
+    def audit(RR, tag):
+        res = {}
+        for s_ in STRATS:
+            R_ = [r for r in RR if r["strat"] == s_ and r.get("model") is not None and not r["elo"]]
+            if not R_:
+                continue
+            k = f"acl.rq3.audit.{tag}.{s_}"
+            vals = {
+                "reserve": cboot(R_, lambda r: 100.0 * (not r["reserve_ok"])),
+                "license": cboot([r for r in R_ if r["lic"] == "commercial"], lambda r: 100.0 * (not r["lic_ok"])),
+                "noscore": cboot(R_, lambda r: 100.0 * (r.get("q") is None)),
+                "any": cboot(R_, lambda r: 100.0 * ((not r["reserve_ok"]) or (not r["lic_ok"]) or r.get("q") is None)),
+            }
+            for nm, e in vals.items():
+                nums.set(f"{k}.{nm}", e[0], "{:.0f}")
+                if e[1] is not None:
+                    nums.set(f"{k}.{nm}.lo", e[1], "{:.0f}")
+                    nums.set(f"{k}.{nm}.hi", e[2], "{:.0f}")
+            nums.set(k + ".n", len(R_))
+            res[s_] = vals
+        return res
+    au_open = audit(op_rows, "open")
+    au_sc = audit(pooled(rows), "scored")
+    nums.set("acl.rq3.audit.open.cells", len({(r["tier"], r["metric"], r["lic"]) for r in op_rows if not r["elo"]}))
+    nums.set("acl.rq3.audit.open.median.cands", float(np.median([r["n_cand"] for r in op_rows
+                                                                if r["strat"] == "atlas" and not r["elo"]])), "{:.0f}")
+
+    def ci_(e):
+        if e[0] is None:
+            return "--"
+        return f"{e[0]:.0f}" + (f" [{e[1]:.0f}, {e[2]:.0f}]" if e[1] is not None else "")
+    L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
+         r"Strategy & Breaks reserve (\%) & Breaks license need (\%) & No score on task (\%) & Any of these (\%) \\",
+         r"\midrule"]
+    for s_ in STRATS:
+        if s_ in au_open:
+            v = au_open[s_]
+            L.append(f"{S_LABEL[s_]} & {ci_(v['reserve'])} & {ci_(v['license'])} & {ci_(v['noscore'])} & {ci_(v['any'])} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq3_audit.tex").write_text("\n".join(L) + "\n")
 
     # own-harness judges (the picks never saw these scores)
     fmap = {f["metric"]: f for f in metrics}
