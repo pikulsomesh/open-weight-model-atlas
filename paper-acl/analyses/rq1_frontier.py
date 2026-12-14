@@ -746,7 +746,8 @@ def run(atlas_path, out=OUT, make_fig=True):
     (out / "acl_rq1_frontier.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
     nums.write(out / "acl_rq1_numbers.tex")
     if make_fig:
-        figure(out, shown, caps, mem, views, cov, tiers, meas_points(meas, files))
+        figure(out, shown, caps, mem, views, cov, tiers, meas_points(meas, files), extra=dict(nocap=res["nocap"]))
+        app_figures(out, shown, caps, tiers, sens, res["round2"]["cells"], nums)
     print(f"rq1_frontier: {len(nums.v)} keys, {len(shown)} metrics ({len(gap)} gap) -> {out}")
     return res, nums
 
@@ -2050,7 +2051,8 @@ def meas_points(meas, files):
 REFS = {}
 SPLIT = {}   # metric -> gap split of the measured 16 GB pick (filled in run())
 
-def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
+def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=None):
+    extra = extra or {}
     import matplotlib
     matplotlib.use("Agg")
     import style as st
@@ -2059,11 +2061,14 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     plt.rcParams["axes.unicode_minus"] = False   # core-font PDF text has no Unicode minus; use hyphen-minus
     W = 6.3   # ACL two-column text width (16 cm)
     fig = plt.figure(figsize=(W, 5.6), constrained_layout=True)
-    gs = fig.add_gridspec(2, 5, height_ratios=[1.05, 1])
-    axA = fig.add_subplot(gs[0, 0:3])
-    axB = fig.add_subplot(gs[0, 3:5])
-    axC = fig.add_subplot(gs[1, 0:3])
-    axD = fig.add_subplot(gs[1, 3:5])
+    fig.get_layout_engine().set(w_pad=0.01, h_pad=0.01, wspace=0.02, hspace=0.02)
+    gs = fig.add_gridspec(3, 2, height_ratios=[1.15, 1.0, 0.95], width_ratios=[1.3, 1.0])
+    axA = fig.add_subplot(gs[0, 0])
+    axB = fig.add_subplot(gs[0, 1])
+    axC = fig.add_subplot(gs[1, 0])
+    axE = fig.add_subplot(gs[1, 1])
+    axF = fig.add_subplot(gs[2, 0])
+    axD = fig.add_subplot(gs[2, 1])
     cmap = st.seq_cmap()
     # A: heatmap, metric x (size cap, original checkpoint | 16 GB laptop by evidence class)
     cols = [(f"<={c / 1e9:g}", lambda p, c=c: caps[p["metric"]][c].get("PUB-orig")) for c in CAPS]
@@ -2124,13 +2129,14 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
             axB.plot([sp["q8_mem"]], [sp["measq8_pct"]], linestyle="none", marker="o", markersize=4,
                      markerfacecolor="white", markeredgecolor=mcol[m], markeredgewidth=1.0, zorder=5)
         last = [(mem[m][16].get(ev) or {}).get("score") for ev in ("PUB-orig", "INH-q")]
-        axB.text(17.5, max(x for x in last if x is not None), MLABEL[m].split()[0], color=mcol[m], fontsize=8, va="center")
+        axB.text(17.5, max(x for x in last if x is not None) + (2 if m == "ifeval" else -3), MLABEL[m].split()[0],
+                 color=mcol[m], fontsize=7, va="center")
     from matplotlib.lines import Line2D
     hs = [Line2D([], [], color=st.GRAY_DARK, linestyle=ls, linewidth=1.3, label=lab) for ls, lab in sty.values()]
     hs.append(Line2D([], [], color=st.GRAY_DARK, marker="o", linestyle="none", markersize=3.5, label="Measured (ours)"))
     hs.append(Line2D([], [], color=st.GRAY_DARK, marker="o", linestyle="none", markersize=4, markerfacecolor="white",
                      label="Measured Q8_0 (fit extrap.)"))
-    axB.legend(handles=hs, loc="lower right", fontsize=6.3, handlelength=1.8, borderaxespad=0.1, labelspacing=0.25,
+    axB.legend(handles=hs, loc="lower right", fontsize=5.8, handlelength=1.8, borderaxespad=0.1, labelspacing=0.25,
                handletextpad=0.4)
     axB.set_xscale("log")
     axB.set_xticks([1, 2, 4, 8, 16])
@@ -2138,8 +2144,8 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     axB.minorticks_off()
     axB.set_xlim(0.9, 30)
     axB.set_ylim(0, 102)
-    axB.set_xlabel("Memory for the model (GB)", fontsize=10)
-    axB.set_ylabel("% of best open model", fontsize=10)
+    axB.set_xlabel("Memory for the model (GB)", fontsize=9)
+    axB.set_ylabel("% of best open model", fontsize=9)
     # C: four views at the 16 GB laptop
     names = [p for p in shown if p["class"] in ("gap", "arena", "edge-ref")]
     x = np.arange(len(names))
@@ -2168,10 +2174,11 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     axC.set_xticks(x)
     axC.set_xticklabels([MLABEL.get(p["metric"], p["metric"]) + ("*" if p["class"] == "arena" else "") for p in names],
                         rotation=30, ha="right", fontsize=7.5, rotation_mode="anchor")
-    axC.set_ylim(0, 135)
+    axC.set_ylim(0, 104)
     axC.set_yticks([0, 25, 50, 75, 100])
-    axC.set_ylabel("% of best open model", fontsize=10)
-    axC.legend(loc="upper left", ncol=2, fontsize=7, columnspacing=1.0, handlelength=1.6)
+    axC.set_ylabel("% of best open model", fontsize=9)
+    axC.legend(loc="lower left", bbox_to_anchor=(0.06, 1.0), ncol=2, fontsize=6.5, columnspacing=0.9, handlelength=1.5,
+               frameon=False, borderaxespad=0.1, labelspacing=0.2)
     # D: coverage by size band and by download quartile (any language metric)
     labs = [b[0] for b in BANDS if b[0] in cov["by_band"]]
     pct = [100 * cov["by_band"][l][1] / cov["by_band"][l][0] for l in labs]
@@ -2189,18 +2196,211 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     axD.set_yticks(list(yy) + list(yp))
     axD.set_yticklabels([l for l in labs] + [k for k, _ in pop], fontsize=8)
     axD.tick_params(axis="y", length=0)
-    axD.text(-0.02, -0.75, "Size", transform=axD.get_yaxis_transform(), ha="right", va="center", fontsize=7.5,
+    axD.text(-0.02, -1.0, "Size", transform=axD.get_yaxis_transform(), ha="right", va="center", fontsize=7.5,
              color=st.GRAY_DARK, fontweight="bold")
-    axD.text(-0.02, len(labs) + 0.25, "Downloads", transform=axD.get_yaxis_transform(), ha="right", va="center",
+    axD.text(-0.02, len(labs) + 0.05, "Downloads", transform=axD.get_yaxis_transform(), ha="right", va="center",
              fontsize=7.5, color=st.GRAY_DARK, fontweight="bold")
-    axD.invert_yaxis()
+    axD.set_ylim(yp[-1] + 0.6, -1.5)
     axD.set_xlim(0, 75)
     axD.set_xticks([0, 25, 50])
-    axD.set_xlabel("Edge models with a score (%)", fontsize=10)
-    st.panel_labels([axA, axB, axC, axD])
+    axD.set_xlabel("Edge models with a score (%)", fontsize=9)
+    axD.tick_params(axis="y", labelsize=7)
+    # E: license cost per device tier (points lost when the license rule is added to the memory rule), lossless
+    gapm = [p for p in shown if p["class"] == "gap"]
+    tl = [(t, lab) for t, lab in TIERS_ALL]
+    med_, max_, omed = [], [], []
+    for t, _ in tl:
+        dd, do = [], []
+        for p in gapm:
+            for ev, acc in (("INH-q", dd), ("PUB-orig", do)):
+                a_ = ((views[p["metric"]].get(f"memory.{t}") or {}).get(ev) or {}).get("score")
+                b_ = ((views[p["metric"]].get(f"both.{t}") or {}).get(ev) or {}).get("score")
+                if a_ is not None and b_ is not None:
+                    acc.append(a_ - b_)
+        med_.append(np.median(dd) if dd else np.nan); max_.append(max(dd) if dd else np.nan)
+        omed.append(np.median(do) if do else np.nan)
+    yy = np.arange(len(tl))
+    axE.barh(yy, med_, color=st.RED, height=0.62, label="Median, lossless")
+    axE.plot(max_, yy, linestyle="none", marker="|", markersize=7, markeredgewidth=1.6, color=st.INK, label="Max, lossless")
+    axE.plot(omed, yy, linestyle="none", marker="o", markersize=3.6, markerfacecolor="white",
+             markeredgecolor=st.BLUE, markeredgewidth=1.0, label="Median, original")
+    axE.set_yticks(yy)
+    axE.set_yticklabels([lab for _, lab in tl], fontsize=7)
+    axE.invert_yaxis()
+    axE.tick_params(axis="y", length=0)
+    axE.set_xlim(0, max(12, np.nanmax(max_) + 1))
+    axE.set_xlabel("Points lost to license rule", fontsize=9)
+    axE.legend(loc="lower right", fontsize=5.8, handlelength=1.0, borderaxespad=0.1, labelspacing=0.2,
+               handletextpad=0.4)
+    # F: no parameter cap vs the 10B cap on the 16 GB laptop, lossless bound
+    nc = extra.get("nocap") or {}
+    fm = [p for p in shown if p["class"] in ("gap", "arena") and tiers[p["metric"]][HOST].get("INH-q")]
+    yy = np.arange(len(fm))
+    for i, p in enumerate(fm):
+        dv = 2 if p["class"] == "arena" else 1
+        a_ = tiers[p["metric"]][HOST]["INH-q"]["score"] / dv
+        bb = (nc.get(p["metric"]) or {}).get("INH-q")
+        b_ = bb["score"] / dv if bb else a_
+        big = bool(bb) and (bb["params"] or 0) > 1e10
+        axF.plot([a_, b_], [i, i], color=st.GRAY_LIGHT, linewidth=2.2, solid_capstyle="round", zorder=1)
+        axF.plot([a_], [i], marker="o", markersize=4.2, color=st.GRAY_DARK, linestyle="none", zorder=2)
+        axF.plot([b_], [i], marker="o", markersize=4.2, linestyle="none", zorder=3, color=st.RED,
+                 markerfacecolor="white" if big else st.RED, markeredgewidth=1.1)
+        if b_ - a_ >= 0.5:
+            axF.text(b_ + 2, i, f"+{b_ - a_:.0f}", va="center", fontsize=6.5, color=st.RED_DARK)
+    axF.set_yticks(yy)
+    axF.set_yticklabels([MLABEL.get(p["metric"], p["metric"]) + ("*" if p["class"] == "arena" else "") for p in fm],
+                        fontsize=7)
+    axF.invert_yaxis()
+    axF.tick_params(axis="y", length=0)
+    axF.set_xlim(20, 106)
+    axF.set_xticks([25, 50, 75, 100])
+    axF.set_ylim(len(fm) - 0.4, -1.6)
+    axF.set_xlabel("% of best open model", fontsize=9)
+    from matplotlib.lines import Line2D as _L
+    axF.legend(handles=[_L([], [], marker="o", color=st.GRAY_DARK, linestyle="none", markersize=4, label="<=10B (cataloged)"),
+                        _L([], [], marker="o", color=st.RED, linestyle="none", markersize=4, markerfacecolor="white",
+                           label="any size, extrap. file")],
+               loc="upper left", fontsize=5.8, handletextpad=0.3, borderaxespad=0.1, labelspacing=0.2, ncol=1,
+               frameon=False)
+    for ax in (axB, axC, axD, axE, axF):
+        ax.tick_params(axis="both", labelsize=7)
+    st.panel_labels([axA, axB, axC, axE, axF, axD])
     for ext in ("pdf", "png"):
         fig.savefig(out / f"fig_acl_frontier.{ext}", dpi=300 if ext == "png" else None)
     plt.close(fig)
+
+
+def app_figures(out, shown, caps, tiers, sens, cells, nums):
+    """Appendix figures: fig_acl_rq1_app_tiers (tier x metric, original / lossless / gain) and fig_acl_rq1_app_ci
+    (selection-aware intervals per headline cell, score-age sensitivity per metric, winner's-curse optimism)."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import style as st
+    st.apply()
+    import matplotlib.pyplot as plt
+    plt.rcParams["axes.unicode_minus"] = False
+    W = 6.3
+    lab = lambda p: MLABEL.get(p["metric"], p["metric"]) + ("*" if p["class"] == "arena" else "")  # noqa: E731
+    # ---- tiers x metrics heatmaps
+    fig, axs = plt.subplots(1, 3, figsize=(W, 3.0), constrained_layout=True, sharey=True)
+    fig.get_layout_engine().set(w_pad=0.02, wspace=0.02)
+    T = TIERS_ALL
+    mats = {}
+    for ev in ("PUB-orig", "INH-q"):
+        M = np.full((len(T), len(shown)), np.nan)
+        for i, (t, _) in enumerate(T):
+            for j, p in enumerate(shown):
+                b = tiers[p["metric"]][t].get(ev)
+                if b:
+                    M[i, j] = b["score"] / (2 if p["class"] == "arena" else 1)
+        mats[ev] = M
+    G = mats["INH-q"] - np.where(np.isnan(mats["PUB-orig"]), 0, mats["PUB-orig"])
+    G[np.isnan(mats["INH-q"])] = np.nan
+    cm_seq = st.seq_cmap()
+    from matplotlib.colors import LinearSegmentedColormap
+    cm_gain = LinearSegmentedColormap.from_list("gain", [st.GRAY_BG if hasattr(st, "GRAY_BG") else "#EDEDED",
+                                                         st.BLUE_LIGHT, st.BLUE])
+    for ax, M, cm, vmax, title in ((axs[0], mats["PUB-orig"], cm_seq, 100, "Original (16-bit file fits)"),
+                                   (axs[1], mats["INH-q"], cm_seq, 100, "Lossless (any file >= 3.5 bits)"),
+                                   (axs[2], G, cm_gain, 100, "Gain from quantized files")):
+        ax.imshow(np.ma.masked_invalid(M), cmap=cm, vmin=0, vmax=vmax, aspect="auto")
+        for i in range(M.shape[0]):
+            for j in range(M.shape[1]):
+                v = M[i, j]
+                ax.text(j, i, "-" if np.isnan(v) else f"{v:.0f}", ha="center", va="center", fontsize=5.8,
+                        color=st.GRAY if np.isnan(v) else ("white" if v >= 70 else st.INK))
+        ax.set_xticks(range(len(shown)))
+        ax.set_xticklabels([lab(p) for p in shown], rotation=55, ha="right", rotation_mode="anchor", fontsize=6.5)
+        ax.tick_params(length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+        ax.set_xlabel(title, fontsize=8)
+        ax.xaxis.set_label_position("top")
+    axs[0].set_yticks(range(len(T)))
+    axs[0].set_yticklabels([l for _, l in T], fontsize=7)
+    st.panel_labels(list(axs))
+    for ext in ("pdf", "png"):
+        fig.savefig(out / f"fig_acl_rq1_app_tiers.{ext}", dpi=300 if ext == "png" else None)
+    plt.close(fig)
+    # ---- intervals, score age, winner's curse
+    gapm = [p for p in shown if p["class"] == "gap" and tiers[p["metric"]][HOST].get("INH-q")]  # LongBench: no 16 GB cell
+    fig = plt.figure(figsize=(W, 2.6), constrained_layout=True)
+    fig.get_layout_engine().set(w_pad=0.02, wspace=0.03)
+    gs = fig.add_gridspec(1, 3, width_ratios=[1.6, 1.25, 1.0])
+    axA, axB, axC = (fig.add_subplot(gs[0, i]) for i in range(3))
+    cols = [("cap4b", "<=4B, original", lambda p: caps[p["metric"]][4e9].get("PUB-orig"), st.GRAY),
+            ("cap10b", "<=10B, original", lambda p: caps[p["metric"]][10e9].get("PUB-orig"), st.GRAY_DARK),
+            ("host_puborig", "16 GB, original", lambda p: tiers[p["metric"]][HOST].get("PUB-orig"), st.BLUE),
+            ("host_measq", "16 GB, measured", lambda p: tiers[p["metric"]][HOST].get("MEAS-q"), st.RED_DARK),
+            ("host_inhq", "16 GB, lossless", lambda p: tiers[p["metric"]][HOST].get("INH-q"), st.RED)]
+    off = np.linspace(-0.3, 0.3, len(cols))
+    for j, (k, lab_, f, col) in enumerate(cols):
+        for i, p in enumerate(gapm):
+            b = f(p)
+            c = cells.get(f"{p['metric']}|{k}") or {}
+            if not b:
+                continue
+            y = i + off[j]
+            if c.get("ci"):
+                axA.plot(c["ci"], [y, y], color=col, linewidth=1.4, solid_capstyle="butt")
+            axA.plot([b["score"]], [y], marker="o", markersize=3.4, color=col, linestyle="none")
+        axA.plot([], [], marker="o", markersize=3.4, color=col, label=lab_)
+    axA.set_yticks(range(len(gapm)))
+    axA.set_yticklabels([lab(p) for p in gapm], fontsize=7)
+    axA.invert_yaxis()
+    axA.set_xlim(0, 104)
+    axA.set_xlabel("% of best open model (95% interval)", fontsize=8)
+    axA.set_ylim(len(gapm) - 0.5, -0.5)
+    axA.legend(loc="lower left", bbox_to_anchor=(0.04, 1.0), ncol=3, fontsize=5.6, handletextpad=0.3,
+               borderaxespad=0.1, labelspacing=0.15, columnspacing=0.8, frameon=False, handlelength=1.4)
+    axA.tick_params(axis="y", length=0)
+    # B: score age per metric, lossless
+    srow = {r["key"]: r for r in sens}
+    keys = [("fit.default", "all scores", st.GRAY_DARK, "o"), ("age.le24", "<=24 months", st.RED, "s"),
+            ("age.le12", "<=12 months", st.BLUE, "^")]
+    for j, (k, lab_, col, mk) in enumerate(keys):
+        r = srow.get(k)
+        if not r:
+            continue
+        for i, p in enumerate(gapm):
+            v = (r["per"].get(p["metric"]) or (None, None))[1]
+            if v is None:
+                axB.text(2, i + (j - 1) * 0.22, "x", fontsize=6, color=col, va="center")
+                continue
+            axB.plot([v], [i + (j - 1) * 0.22], marker=mk, markersize=3.6, color=col, linestyle="none")
+        axB.plot([], [], marker=mk, markersize=3.6, color=col, linestyle="none", label=lab_)
+    axB.set_yticks(range(len(gapm)))
+    axB.set_yticklabels([])
+    axB.invert_yaxis()
+    axB.set_xlim(0, 104)
+    axB.set_xlabel("16 GB lossless, by score age", fontsize=8)
+    axB.legend(loc="lower left", fontsize=5.8, handletextpad=0.3, borderaxespad=0.1, labelspacing=0.2)
+    axB.tick_params(axis="y", length=0)
+    # C: winner's curse optimism (split-half)
+    for i, p in enumerate(gapm):
+        k = kslug(p["metric"])
+        o = nums.v.get(f"acl.rq1.wc.{k}.optimism")
+        hi = nums.v.get(f"acl.rq1.wc.{k}.optimism.hi")
+        if o is None:
+            axC.text(0.3, i, "n/a", fontsize=6, color=st.GRAY, va="center")
+            continue
+        axC.barh(i, float(o), color=st.RED_LIGHT, height=0.55)
+        if hi is not None:
+            axC.plot([float(o), float(hi)], [i, i], color=st.INK, linewidth=0.9)
+    axC.axvline(0, color=st.GRAY, linewidth=0.8)
+    axC.set_yticks(range(len(gapm)))
+    axC.set_yticklabels([])
+    axC.invert_yaxis()
+    axC.set_xlabel("Winner's-curse optimism (points)", fontsize=8)
+    axC.tick_params(axis="y", length=0)
+    for ax in (axA, axB, axC):
+        ax.tick_params(axis="x", labelsize=7)
+    st.panel_labels([axA, axB, axC])
+    for ext in ("pdf", "png"):
+        fig.savefig(out / f"fig_acl_rq1_app_ci.{ext}", dpi=300 if ext == "png" else None)
+    plt.close(fig)
+
 
 
 def main(argv=None):
