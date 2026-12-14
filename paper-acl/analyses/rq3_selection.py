@@ -9,6 +9,9 @@ Writes, all under --out (paper/ and its outputs are not touched):
   tab_acl_rq3_pertask.tex (appendix) per task x strategy: quality, gap, memory, reserve, license, measured speed
   tab_acl_rq3_task.tex   (appendix) per-task quality gap to the best feasible model
   tab_acl_rq3_examples.tex  (appendix) worked examples (3 cells, every strategy's pick)
+  tab_acl_rq3_decomp.tex (appendix or main) why each shortcut fails: success / quality / memory / license / both
+  tab_acl_rq3_judges.tex (appendix) judges the picks never saw: our IFEval re-runs (Q8_0, Q4_K_M files), our
+                         SciFact nDCG@10 for embedders (FP32, simulated 4-bit), held-out chat metric; model bootstrap
   tab_acl_rq3_rob.tex    (appendix) sensitivity rows
   rq3_cells.json         one row per cell and strategy (for the rewrite thread and for audits)
 
@@ -402,6 +405,100 @@ def summarize(rows, nums, prefix="acl.rq3", full=True):
     return S
 
 
+# --------------------------------------------------------------------------- judges the atlas did not rank by
+
+def own_judge(models, f, qj, usable, renorm=True):
+    """Pick with the scores of metric f (as in the main analysis), judge on qj (model -> 0-100) that the picks
+    never saw. Only models with both are used. Uncertainty: leave-one-model-out range (cells share models, so
+    a bootstrap over cells would overstate the sample)."""
+    ids = sorted(m for m in f["q"] if m in qj and m in models)
+
+    def run(sel):
+        sel = set(sel)
+        ff = {**f, "q": {m: f["q"][m] for m in sel}}
+        best = max(qj[m] for m in sel) if renorm else 100.0
+        jj = {f["metric"]: {"q": {m: 100.0 * qj[m] / best for m in sel}}}
+        return [r for r in cells(models, [ff], usable, judge=jj) if r.get("model")]
+
+    R = run(ids) if len(ids) >= 2 else []
+    if not R:
+        return None
+    out = {"models": len(ids), "cells": len({(r["tier"], r["lic"]) for r in R})}
+
+    def stats(rows):
+        a = {(r["tier"], r["lic"]): r["q"] for r in rows if r["strat"] == "atlas"}
+        o = {}
+        for st_ in STRATS:
+            v = [r for r in rows if r["strat"] == st_ and r.get("q") is not None]
+            o[st_ + ".success"] = 100.0 * np.mean([bool(r["success"]) for r in v]) if v else None
+            if st_ != "atlas":
+                g = [a[(r["tier"], r["lic"])] - r["q"] for r in v if (r["tier"], r["lic"]) in a]
+                o[st_ + ".gain"] = float(np.mean(g)) if g else None
+        return o
+    out.update(stats(R))
+    # leave-one-model-out range: how far the gain moves when any single model is dropped. (A model bootstrap
+    # with replacement drops about a third of the models per draw and gives skewed intervals that can exclude
+    # the point estimate, so we report this range instead.)
+    lomo = defaultdict(list)
+    for m in ids:
+        rr = run([x for x in ids if x != m])
+        if rr:
+            for k, v in stats(rr).items():
+                if v is not None and k.endswith(".gain"):
+                    lomo[k].append(v)
+    for k, v in lomo.items():
+        out[k + ".lo"], out[k + ".hi"] = float(min(v)), float(max(v))
+    return out
+
+
+def measured_ifeval(path):
+    import csv
+    return {r["model_id"]: 100.0 * float(r["measured"]) for r in csv.DictReader(open(path))
+            if r.get("measured") and r.get("source") == "leaderboard"}
+
+
+def measured_ndcg(quant):
+    """Our own SciFact-subset nDCG@10 for embedders (bench/results/*.csv, MEASURED on the 16 GB CPU tier),
+    mean over repeated rows of one model and quantization."""
+    import csv
+    v = defaultdict(list)
+    for fp in sorted((F.ROOT / "bench" / "results").glob("*.csv")):
+        for r in csv.DictReader(open(fp)):
+            if (r.get("task") == "embed" and r.get("metric") == "ndcg10" and r.get("quant") == quant
+                    and r.get("status") == "ok" and r.get("value_mean")):
+                v[r["model_id"]].append(float(r["value_mean"]))
+    return {m: 100.0 * float(np.mean(x)) for m, x in v.items()}
+
+
+def decomposition(rows, nums, path):
+    """Why each shortcut fails: every (pooled) cell gets one cause. success = feasible and within SUCCESS points;
+    quality = feasible but lower; memory = over the reserve (license fine); license = fits the reserve, license
+    fails; both = over the reserve and license fails."""
+    P = pooled(rows)
+    cats = [("success", "Succeeds"), ("quality", "Feasible, lower quality"), ("memory", "Over the reserve"),
+            ("license", "License fails need"), ("both", "Reserve and license")]
+    L = [r"\begin{tabular}{@{}l" + "r" * (len(cats) + 1) + r"@{}}", r"\toprule",
+         r"Strategy & " + " & ".join(lab for _, lab in cats) + r" & Gap when lower (pts) \\", r"\midrule"]
+    for s in STRATS:
+        R = [r for r in P if r["strat"] == s and r.get("q") is not None]
+        n = len(R)
+        c = {"success": [r for r in R if r["success"]],
+             "quality": [r for r in R if r["feasible"] and not r["success"]],
+             "memory": [r for r in R if not r["reserve_ok"] and r["lic_ok"]],
+             "license": [r for r in R if r["reserve_ok"] and not r["lic_ok"]],
+             "both": [r for r in R if not r["reserve_ok"] and not r["lic_ok"]]}
+        assert sum(len(v) for v in c.values()) == n
+        for k, v in c.items():
+            nums.set(f"acl.rq3.dec.{s}.{k}", 100.0 * len(v) / n if n else None, "{:.0f}")
+            nums.set(f"acl.rq3.dec.{s}.{k}.n", len(v))
+        gl = [r["gap"] for r in c["quality"]]
+        nums.set(f"acl.rq3.dec.{s}.qualitygap", float(np.mean(gl)) if gl else None, "{:.1f}")
+        L.append(f"{S_LABEL[s]} & " + " & ".join(f"{100.0 * len(c[k]) / n:.0f}" for k, _ in cats)
+                 + f" & {np.mean(gl):.1f}" * bool(gl) + (" & --" if not gl else "") + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
 # --------------------------------------------------------------------------- outputs
 
 def _ci(t, fmt="{:.0f}"):
@@ -415,7 +512,7 @@ def _ci(t, fmt="{:.0f}"):
 def table_main(S, path):
     L = [r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
          r"Strategy & Quality & Gap to best & Success & Over & License & W/T/L \\",
-         r" & (\% of best) & feasible (pts) & (\%) & reserve (\%) & fails (\%) & vs.\ atlas \\", r"\midrule"]
+         r" & (\% of best) & feasible (pts) & (\%) & reserve (\%) & fails (\%) & (atlas vs.\ strategy) \\", r"\midrule"]
     for s in STRATS:
         o = S[s]
         wtl = "--" if s == "atlas" else f"{o['win']}/{o['tie']}/{o['loss']}"
@@ -540,7 +637,8 @@ def table_pertask(rows, nums, path):
 
 def draw(plt, st, rows, S):
     """A: outcome mix per strategy; B: gap to best feasible per task; C: deployed-file speed vs the atlas pick."""
-    fig = plt.figure(figsize=(st.FULL, 3.0), layout="constrained")
+    plt.rcParams["axes.unicode_minus"] = False   # core-font Helvetica has no U+2212 glyph
+    fig = plt.figure(figsize=(st.FULL, 2.85), layout="constrained")
     ax = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1.25, 1.1, 1.0]})
     P = pooled(rows)
     order = STRATS[::-1]           # atlas on top after invert? keep atlas first from top
@@ -588,9 +686,11 @@ def draw(plt, st, rows, S):
     ax[1].set_yticks(range(len(ms)), [METRIC_LABEL.get(m, m) for m in ms], fontsize=8)
     ax[1].invert_yaxis()
     ax[1].set_xlabel("Gap to best (pts)")
-    ax[1].set_xlim(-10, 65)
+    ax[1].set_xlim(-10, 85)
+    ax[1].set_xticks([0, 25, 50, 75])
     ax[1].set_title("Naive picks lose points", fontsize=9, loc="right")
-    hB = ax[1].get_legend_handles_labels()
+    ax[1].legend(loc="lower right", fontsize=7, frameon=False, handletextpad=0.2, borderaxespad=0.2,
+                 labelspacing=0.25)
     # C: speed of the deployed file relative to the atlas pick, MEASURED (16 GB CPU) filled, PREDICTED hollow
     rng = np.random.default_rng(1)
     naive = ["topscore", "largest", "newest", "downloads"]
@@ -613,7 +713,7 @@ def draw(plt, st, rows, S):
     hC = ([Line2D([], [], marker="o", ls="", color=st.GRAY_DARK, ms=4),
            Line2D([], [], marker="o", ls="", mfc="none", color=st.GRAY_DARK, ms=4)],
           ["Speed measured (16 GB CPU)", "Speed predicted"])
-    fig.legend(hA[0] + hB[0] + hC[0], hA[1] + hB[1] + hC[1], loc="outside lower center", ncol=4, fontsize=7,
+    fig.legend(hA[0] + hC[0], hA[1] + hC[1], loc="outside lower center", ncol=3, fontsize=7,
                frameon=False, handlelength=1.2, columnspacing=1.0, handletextpad=0.4)
     st.panel_labels(list(ax))
     return fig
@@ -674,6 +774,24 @@ def main(argv=None):
     nums.set("acl.rq3.cands.median", float(np.median([r["n_feas"] for r in rows if r["strat"] == "atlas"])), "{:.0f}")
     nums.set("acl.rq3.naivecands.median", float(np.median([r["n_cand"] for r in rows if r["strat"] == "atlas"])), "{:.0f}")
     nums.set("acl.rq3.models", len({r["model"] for r in rows if r.get("model")}))
+    # effective sample: distinct models behind the pooled cells
+    P0 = pooled(rows)
+    nums.set("acl.rq3.cells.all", len({(r["tier"], r["metric"], r["lic"]) for r in rows}))
+    nums.set("acl.rq3.models.pooled", len({r["model"] for r in P0}))
+    for s_ in STRATS:
+        nums.set(f"acl.rq3.{s_}.distinct", len({r["model"] for r in P0 if r["strat"] == s_}))
+    best_models = set()
+    for f in metrics:
+        if f["elo"]:
+            continue
+        for t in TIERS:
+            for lname, need in LICENSES.items():
+                feas = [models[m] for m in f["q"] if (t, "reserve") in models[m]["dep"] and lic_ok(models[m], need)]
+                if len(feas) >= 2:
+                    best_models.add(max(feas, key=lambda x: (f["q"][x["model"]], x["model"]))["model"])
+    nums.set("acl.rq3.bestfeas.distinct", len(best_models))
+    nums.set("acl.rq3.metricclusters", len({r["metric"] for r in P0}))
+    decomposition(rows, nums, out / "tab_acl_rq3_decomp.tex")
     for t in TIERS:
         nums.set(f"acl.rq3.usable.{t.replace('_', '')}", usable[t], "{:.1f}")
 
@@ -764,6 +882,58 @@ def main(argv=None):
             if ij.get(p + ".lo") is not None:
                 nums.set(f"acl.rq3.ij.{p}.lo", ij[p + ".lo"], "{:.1f}")
                 nums.set(f"acl.rq3.ij.{p}.hi", ij[p + ".hi"], "{:.1f}")
+
+    # own-harness judges (the picks never saw these scores)
+    fmap = {f["metric"]: f for f in metrics}
+    judges = []
+    rep = F.ROOT / "docs" / "reports"
+    if "ifeval" in fmap:
+        for key, fn in (("ifevalq8", "ifeval_recheck_run47686575302.csv"), ("ifevalq4", "ifeval_recheck_run48226983155.csv")):
+            if (rep / fn).exists():
+                judges.append((key, fmap["ifeval"], measured_ifeval(rep / fn)))
+    if "mteb_mean" in fmap:
+        judges.append(("ndcgfp32", fmap["mteb_mean"], measured_ndcg("FP32")))
+        judges.append(("ndcgw4", fmap["mteb_mean"], measured_ndcg("W4-RTN")))
+    # held-out chat metric with a model bootstrap too
+    if "ifeval" in fmap and "lmarena_text" in fmap:
+        # already on the paper's per-metric scale (% of the best open model; arena Elo-implied): no renormalising
+        judges.append(("hoarenaifeval", fmap["lmarena_text"], fmap["ifeval"]["q"], False))
+        judges.append(("hoifevalarena", fmap["ifeval"], fmap["lmarena_text"]["q"], False))
+    jt = []
+    for key, f, qj, *rn in judges:
+        res = own_judge(models, f, qj, usable, renorm=rn[0] if rn else True)
+        if not res:
+            continue
+        k = f"acl.rq3.oj.{key}"
+        nums.set(k + ".models", res["models"])
+        nums.set(k + ".cells", res["cells"])
+        for kk, v in res.items():
+            if kk in ("models", "cells") or v is None:
+                continue
+            nums.set(f"{k}.{kk}", v, "{:.0f}" if kk.endswith("success") else "{:.1f}")
+        jt.append((key, res))
+    JLAB = {"ifevalq8": "Published IFEval $\\to$ our IFEval (Q8\\_0 file)",
+            "ifevalq4": "Published IFEval $\\to$ our IFEval (Q4\\_K\\_M file)",
+            "ndcgfp32": "Published MTEB $\\to$ our SciFact nDCG@10 (FP32)",
+            "ndcgw4": "Published MTEB $\\to$ our SciFact nDCG@10 (4-bit sim.)",
+            "hoarenaifeval": "LMArena $\\to$ IFEval (held-out metric)",
+            "hoifevalarena": "IFEval $\\to$ LMArena$^\\dagger$ (held-out metric)"}
+
+    def g(res, s_):
+        e = res.get(s_ + ".gain")
+        if e is None:
+            return "--"
+        lo, hi = res.get(s_ + ".gain.lo"), res.get(s_ + ".gain.hi")
+        t_ = f"{e:.1f}" + (f" [{lo:.1f}, {hi:.1f}]" if lo is not None else "")
+        return t_.replace("-", "$-$")
+    L = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
+         r"Pick by $\to$ judge on & Models & Cells & Atlas vs.\ largest & Atlas vs.\ most downl. & Atlas vs.\ top score \\",
+         r"\midrule"]
+    for key, res in jt:
+        L.append(f"{JLAB[key]} & {res['models']} & {res['cells']} & {g(res, 'largest')} & {g(res, 'downloads')} & "
+                 f"{g(res, 'topscore')} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq3_judges.tex").write_text("\n".join(L) + "\n")
 
     # ---- outputs
     table_main(S, out / "tab_acl_selection.tex")
