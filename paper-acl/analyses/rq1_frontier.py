@@ -142,6 +142,7 @@ def files_by_model(atlas):
         out[r["model_id"]].append(dict(
             id=r["id"], orig=r.get("quant_method") == "none", qm=r.get("quant_method"), qt=r.get("quant_type"),
             bits=F.bits_of(r) or 16, fmt=r.get("format"), mem=r.get("min_mem_gb"), fit=r.get("compute_fit") or {},
+            disk=r.get("disk_gb"), ctx=r.get("context_length"), area=r.get("area"),
             ret=rv, ret_ev=(ret or {}).get("evidence_level") if isinstance(ret, dict) else None,
             repo=r.get("variant_repo_id"), file=r.get("variant_file")))
     return out
@@ -204,6 +205,57 @@ def metric_pools(atlas, subs, include_self=False):
 
 # --------------------------------------------------------------------------- feasibility
 
+LC_CTX = {"ruler_128k": 131072, "longbench_v2": 131072}   # task context: RULER at 128k; LongBench v2 run truncated to 128k
+CTX_FILES = {}        # metric -> files re-fitted at the task context (set by context_files)
+KV_BYTES = [2]        # 2 = 16-bit KV cache (default), 1 = 8-bit KV cache
+
+
+def context_files(files, ctx, kv_bytes=2):
+    """Re-fit every text file at a long task context, with the KV-cache rule of paper/longctx.py: need = file +
+    0.5 GB runtime + KV(4k) x ctx/4096 (x 1/2 for an 8-bit cache) + flash-attention mask; KV(4k) recovered from
+    the snapshot as min_mem - disk - 0.5 (median over the model's files); the model needs a native window of
+    >= 128,000 tokens. Tier fit as the pipeline: fits <= 0.9 x usable memory, tight <= usable, format support."""
+    import longctx as LC
+    import yaml
+    pipe = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())
+    fmt_ok, gpu_only = pipe["format_support"], set(pipe["gpu_only_quant"])
+    cuda = set(pipe.get("cuda_classes") or ["gpu", "gpu_node"])
+    oh = pipe["memory_model"]["overhead_gb"]["text"]
+    frac = 0.9
+    tl = LC.tiers(ROOT)
+    out = {}
+    for mid, fs in files.items():
+        if not fs or fs[0]["area"] != "text":
+            out[mid] = fs
+            continue
+        kvs = [f["mem"] - f["disk"] - oh for f in fs if f["mem"] is not None and f["disk"] is not None]
+        kv4k = float(np.median(kvs)) if kvs else None
+        win = max([f["ctx"] or 0 for f in fs])
+        new = []
+        for f in fs:
+            g = dict(f)
+            need = None
+            if kv4k is not None and f["disk"] is not None and win >= 128000:
+                need = f["disk"] + oh + max(kv4k, 0) * (ctx / 4096) * (kv_bytes / 2) + max(0, ctx - 4096) * LC.UBATCH * 2 / 1e9
+            g["mem"] = need
+            fit = {}
+            for t, cls, usable in tl:
+                if need is None or f["fmt"] not in fmt_ok.get(cls, []) or (f["qm"] in gpu_only and cls not in cuda) \
+                        or (f["fmt"] == "mlx" and cls != "apple"):
+                    fit[t] = "no"
+                else:
+                    fit[t] = "fits" if need <= frac * usable else ("tight" if need <= usable else "no")
+            g["fit"] = fit
+            new.append(g)
+        out[mid] = new
+    return out
+
+
+def set_context(files, kv_bytes=2):
+    CTX_FILES.clear()
+    for m, ctx in LC_CTX.items():
+        CTX_FILES[m] = context_files(files, ctx, kv_bytes)
+
 def file_ok_tier(f, tier, files, strict=False, min_bits=MIN_BITS):
     ok = {"fits"} if strict else FEASIBLE
     if f["fit"].get(tier) not in ok or (not f["orig"] and f["bits"] < min_bits):
@@ -227,9 +279,9 @@ def file_ok_mem(f, gb, files, min_bits=MIN_BITS, buffer=0.0):
 
 def model_scores(p, files, meas, metric, ok):
     """Score of one scored model under a constraint `ok(file)`, per evidence class (None = not available)."""
-    fs = files.get(p["model"], [])
+    fs = (CTX_FILES.get(metric) or files).get(p["model"], [])
     s = {}
-    if p["hand"] and not fs:
+    if p["hand"] and not files.get(p["model"]):
         return s   # leaderboard-only row (no files): can be a reference, never a local pick
     orig_fit = any(f["orig"] and ok(f) for f in fs)
     q = [f for f in fs if not f["orig"] and ok(f)]
@@ -264,7 +316,18 @@ def reference(pool, ref_ok=None, drop_top=0, rank=1):
     return pts[rank - 1] if len(pts) >= rank else None
 
 
+SCORE_MODE = ["ratio"]   # ratio (default) | chance (GPQA: (x-25)/(ref-25)) | range ((x-min)/(ref-min) over the pool)
+CHANCE = {"gpqa_diamond": 25.0}
+
+
 def score(pool, y, ref):
+    mode = SCORE_MODE[0]
+    if mode == "chance" and pool["metric"] in CHANCE:
+        c = CHANCE[pool["metric"]]
+        return max(0.0, min(100.0, 100 * (y - c) / (ref["y"] - c)))
+    if mode == "range" and pool["metric"] != "lmarena_text":
+        lo = min(x["y"] for x in pool["pts"]) if pool["hib"] else max(x["y"] for x in pool["pts"])
+        return 100.0 if ref["y"] == lo else max(0.0, min(100.0, 100 * (y - lo) / (ref["y"] - lo)))
     return F.per_metric_score(y, ref["y"], pool["kind"], pool["hib"])
 
 
@@ -315,6 +378,9 @@ def klass(pool):
         return "arena"
     if not nbig or harness_only:
         return "by-design"
+    ref = reference(pool)
+    if ref and (ref["params"] or 0) <= 1e10:
+        return "edge-ref"        # the best open model is itself edge-sized (e.g. MTEB): no size gap to measure
     return "gap"
 
 
@@ -325,6 +391,7 @@ def run(atlas_path, out=OUT, make_fig=True):
     atlas, subs = load(atlas_path)
     snap = to_date(atlas.get("generated_at", "")) or date.today()
     files = files_by_model(atlas)
+    set_context(files, 2)
     meas = measured_quant()
     pools = metric_pools(atlas, subs)
     nums = Nums()
@@ -465,6 +532,103 @@ def run(atlas_path, out=OUT, make_fig=True):
         if "MEAS-q" in t and "INH-q" in t:
             nums.set(f"tier.cpu4c16g.{kslug(p['metric'])}.overstate", t["INH-q"]["score"] - t["MEAS-q"]["score"])
 
+    # gap split for the metrics with our own quantized runs: published full precision -> our Q8_0 -> our Q4_K_M,
+    # on the model that holds the 16 GB measured frontier. harness = published - Q8_0 (protocol, budget, template,
+    # build); quant = Q8_0 - Q4_K_M (same harness, same model).
+    import longctx as LC
+    usable = {t: u for t, _, u in LC.tiers(ROOT)}
+    res["split"] = {}
+    for p in shown:
+        mq = tiers[p["metric"]][HOST].get("MEAS-q")
+        if not mq:
+            continue
+        mid, k = mq["model"], kslug(p["metric"])
+        runs = {r_["quant"].upper(): r_ for r_ in meas.get((mid, p["metric"]), [])}
+        pub = next((x["y"] for x in p["pts"] if x["model"] == mid), None)
+        q8, q4 = runs.get("Q8_0"), runs.get("Q4_K_M")
+        sp = dict(model=mid, pub=pub, q8=q8 and q8["value"], q4=q4 and q4["value"], ref=p["ref"]["y"])
+        for lab, v in (("pub", pub), ("measq8", q8 and q8["value"]), ("measq4", q4 and q4["value"])):
+            if v is not None:
+                sp[lab + "_pct"] = score(p, v, p["ref"])
+                nums.set(f"split.{k}.{lab}", sp[lab + "_pct"])
+                nums.set(f"split.{k}.{lab}.raw", v, "{:.1f}")
+        nums.set(f"split.{k}.model", short(mid))
+        if sp.get("pub_pct") is not None and sp.get("measq8_pct") is not None:
+            nums.set(f"split.{k}.harness", sp["pub_pct"] - sp["measq8_pct"])
+        if sp.get("measq8_pct") is not None and sp.get("measq4_pct") is not None:
+            nums.set(f"split.{k}.quant", sp["measq8_pct"] - sp["measq4_pct"])
+        if q8 is not None:   # Q8_0 file: cataloged fit, else extrapolated from the model's cataloged GGUF files
+            fs = (CTX_FILES.get(p["metric"]) or files).get(mid, [])
+            f8 = next((f for f in fs if (f["qt"] or "").upper() == "Q8_0"), None)
+            if f8 is not None:
+                fit8, mem8 = f8["fit"].get(HOST), f8["mem"]
+                how = "cataloged"
+            else:
+                g = [(f["bits"], f["mem"]) for f in fs if f["fmt"] == "gguf" and f["mem"] is not None and f["bits"]]
+                if len(g) >= 2:
+                    b_, a_ = np.polyfit([x for x, _ in g], [y for _, y in g], 1)
+                    mem8 = a_ + b_ * 8.5
+                    u = usable[HOST]
+                    fit8 = "fits" if mem8 <= 0.9 * u else ("tight" if mem8 <= u else "no")
+                else:
+                    mem8, fit8 = None, None
+                how = "extrapolated"
+            sp.update(q8_fit=fit8, q8_mem=mem8, q8_fit_how=how)
+            if fit8:
+                nums.set(f"split.{k}.measq8.fit", f"{fit8} ({how})")
+            if mem8 is not None:
+                nums.set(f"split.{k}.measq8.mem", mem8, "{:.1f}")
+            if fit8 in FEASIBLE:
+                nums.set(f"tier.cpu4c16g.{k}.measq8", sp["measq8_pct"])
+        res["split"][p["metric"]] = sp
+        SPLIT[p["metric"]] = sp
+    # best same-harness Q8_0 value on the 16 GB laptop (cataloged Q8_0 files only), next to the measured Q4 frontier
+    for p in shown:
+        best8 = None
+        for x in p["pts"]:
+            fs = (CTX_FILES.get(p["metric"]) or files).get(x["model"], [])
+            for r_ in meas.get((x["model"], p["metric"]), []):
+                if r_["quant"].upper() != "Q8_0":
+                    continue
+                f = next((f for f in fs if (f["qt"] or "").upper() == "Q8_0"), None)
+                if f is not None and file_ok_tier(f, HOST, fs):
+                    v = score(p, r_["value"], p["ref"])
+                    if best8 is None or v > best8[0]:
+                        best8 = (v, x["model"])
+        if best8:
+            nums.set(f"tier.cpu4c16g.{kslug(p['metric'])}.measq8best", best8[0])
+            nums.set(f"tier.cpu4c16g.{kslug(p['metric'])}.measq8best.model", short(best8[1]))
+
+    # PREDICTED = original score x the variant record's quality_retained_pct (pipeline/normalize.py, from
+    # curated/quant_retention.csv): a same-model MEASURED row where one exists, else the median of the measured
+    # models in the same size bucket and quant type. All rows are multiple-choice retention (chance-adjusted mean of
+    # HellaSwag, WinoGrande, ARC-Challenge, llama.cpp GGUF files vs BF16/F16, or Q8_0 for 7-8B) - never the task metric.
+    rc = csv.DictReader(open(ROOT / "curated" / "quant_retention.csv"))
+    rows_ = list(rc)
+    nums.set("pred.rows", len(rows_))
+    nums.set("pred.rows.measured", sum(1 for r_ in rows_ if r_["evidence_level"] == "MEASURED"))
+    nums.set("pred.rows.bucket", sum(1 for r_ in rows_ if r_["evidence_level"] == "PREDICTED"))
+    nums.set("pred.models", len({r_["model_id"] for r_ in rows_ if r_["model_id"]}))
+    nums.set("pred.metric", "chance-adjusted mean of HellaSwag, WinoGrande and ARC-Challenge")
+    mpairs = defaultdict(set)   # metric -> models with a same-harness Q4_K_M and Q8_0 run
+    for (mid, m), runs in meas.items():
+        qs = {r_["quant"].upper() for r_ in runs}
+        if {"Q4_K_M", "Q8_0"} <= qs:
+            mpairs[m].add(mid)
+    for m, v in mpairs.items():
+        nums.set(f"pred.taskpairs.{kslug(m)}", len(v))
+    untested = [MLABEL.get(p["metric"], p["metric"]) for p in shown
+                if p["sub"].startswith("text.") and not mpairs.get(p["metric"])]
+    nums.set("pred.untested", ", ".join(untested))
+    # which PREDICTED picks rest on a same-model measured retention row vs a size-bucket median
+    for p in shown:
+        b = tiers[p["metric"]][HOST].get("PRED-q")
+        if not b:
+            continue
+        fs = (CTX_FILES.get(p["metric"]) or files).get(b["model"], [])
+        evs = {f["ret_ev"] for f in fs if not f["orig"] and f["ret"] is not None and file_ok_tier(f, HOST, fs)}
+        nums.set(f"pred.{kslug(p['metric'])}.retevidence", "/".join(sorted(e.lower() for e in evs if e)) or "original file")
+
     # (3) four views: unrestricted / memory / commercial / both, at each tier ---------------------------------------
     views = {}
     com = lambda x: x["lic"] in COMMERCIAL  # noqa: E731
@@ -496,6 +660,19 @@ def run(atlas_path, out=OUT, make_fig=True):
                 vv = [x for x in vv if x is not None]
                 if vv:
                     nums.set(f"view.{name}.{tn}.{kslug(ev).lower()}.median", med(vv))
+    for p in shown:   # candidates behind the license finding: scored models with a fitting file on the host tier
+        fitting = []
+        for x in p["pts"]:
+            fs = files.get(x["model"], [])
+            sc_ = model_scores(x, files, meas, p["metric"], lambda f, fs=fs: file_ok_tier(f, HOST, fs))
+            if "INH-q" in sc_:
+                fitting.append(x)
+        k = kslug(p["metric"])
+        nums.set(f"view.{k}.cand.n", len(fitting))
+        nums.set(f"view.{k}.cand.comm", sum(1 for x in fitting if x["lic"] in COMMERCIAL))
+        nums.set(f"view.{k}.scored.comm", sum(1 for x in p["pts"] if x["lic"] in COMMERCIAL))
+        nums.set(f"view.{k}.scored.n", len(p["pts"]))
+        p["cand"] = (len(fitting), sum(1 for x in fitting if x["lic"] in COMMERCIAL))
     vc = [views[p["metric"]].get("commercial", {}).get("score") for p in gap]
     nums.set("view.commercial.median", med(vc))
     nums.set("view.commercial.min", min(x for x in vc if x is not None))
@@ -616,10 +793,15 @@ def coverage(atlas, subs, nums):
         groups = [("bottom quartile", lambda d: d <= qs[0]), ("2nd quartile", lambda d: qs[0] < d <= qs[1]),
                   ("3rd quartile", lambda d: qs[1] < d <= qs[2]), ("top quartile", lambda d: d > qs[2]),
                   ("top decile", lambda d: d > qs[3])]
+        out["by_metric_pop"] = {}
         for lab, f in groups:
             g = [x for x in withdl if f(x["dl"])]
             if g:
                 out["by_pop"][lab] = (len(g), sum(x["any"] for x in g))
+                for grp, ms in metric_pool.items():
+                    gg = [x for x in g if x["grp"] == grp]
+                    for m in ms:
+                        out["by_metric_pop"][f"{m}|{lab}"] = (len(gg), sum(x["sc"][m] for x in gg))
                 nums.set(f"cov.pop.{kslug(lab)}.pct", 100 * sum(x["any"] for x in g) / len(g))
         nums.set("cov.pop.n", len(withdl), "{:,}")
         sc = [x["dl"] for x in withdl if x["any"]]
@@ -758,6 +940,39 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
         q["ref"] = reference(q)
         vals.append(host_score(q, "PRED-q", ref=q["ref"]))
     row("Score source (16 GB laptop, predicted)", "self-reported model-card rows included", "self", vals)
+    for mode, lab in (("chance", "GPQA chance-adjusted (25\\% floor)"), ("range", "range-normalized (min to reference)")):
+        SCORE_MODE[0] = mode
+        row("Score scale (16 GB laptop, predicted)", lab, f"scale.{mode}", [host_score(p, "PRED-q") for p in gap])
+        for ev in ("PUB-orig", "PRED-q", "MEAS-q", "INH-q"):
+            for p in gap:
+                v = host_score(p, ev)
+                if v is not None:
+                    nums.set(f"scale.{mode}.{kslug(p['metric'])}.{kslug(ev).lower()}", v)
+        for c in CAPS:
+            for p in gap:
+                b = best_capped(p, files, meas, c, p["ref"]).get("PUB-orig")
+                if b:
+                    nums.set(f"scale.{mode}.{kslug(p['metric'])}.cap{c / 1e9:g}b", b["score"])
+        SCORE_MODE[0] = "ratio"
+    snapd0 = to_date(atlas.get("generated_at", "")) or date.today()
+    fresh = [p for p in gap if to_date(p["ref"]["asof"]) and months(to_date(p["ref"]["asof"]), snapd0) <= STALE_MONTHS
+             or (to_date(p["ref"]["asof"]) and to_date(p["ref"]["asof"]) >= snapd0)]
+    row("Reference age (16 GB laptop, predicted)", "only metrics with a reference score $\\leq$12 months old",
+        "freshref", [host_score(p, "PRED-q") for p in fresh])
+    nums.set("sens.freshref.names", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in fresh))
+    set_context(files, 1)
+    row("Long-context KV cache (16 GB laptop, predicted)", "8-bit KV cache at 128k", "kv8",
+        [host_score(p, "PRED-q") for p in gap])
+    for p in gap:
+        if p["metric"] in LC_CTX:
+            for ev in ("PUB-orig", "PRED-q", "INH-q"):
+                v = host_score(p, ev)
+                if v is not None:
+                    nums.set(f"kv8.{kslug(p['metric'])}.{kslug(ev).lower()}", v)
+    CTX_FILES.clear()
+    row("Long-context KV cache (16 GB laptop, predicted)", "4k-token cache (atlas default, not task-aware)", "kv4k",
+        [host_score(p, "PRED-q") for p in gap])
+    set_context(files, 2)
     for t, lab in TIERS_ALL:
         row("Device tier (predicted)", lab, f"tier.{t.replace('_', '')}", [host_score(p, "PRED-q", tier=t) for p in gap])
     for r in R:
@@ -766,7 +981,8 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
             nums.set(f"sens.{r['key']}.n", r["n"])
             nums.set(f"sens.{r['key']}.min", r["lo"])
             nums.set(f"sens.{r['key']}.max", r["hi"])
-    meds = [r["median"] for r in R if r["median"] is not None and not r["group"].startswith(("Device", "Evidence", "Lowest"))]
+    meds = [r["median"] for r in R if r["median"] is not None
+            and not r["group"].startswith(("Device", "Evidence", "Lowest", "Score scale", "Long-context"))]
     nums.set("sens.robust.min", min(meds)); nums.set("sens.robust.max", max(meds))
     return R
 
@@ -816,27 +1032,41 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens):
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq1_views.tex").write_text(head + "\n".join(L) + "\n")
 
-    # T3: coverage by metric x size band
-    L = [r"\begin{tabular}{@{}l" + "r" * (len(BANDS) + 1) + "@{}}", r"\toprule",
-         r"Metric & " + " & ".join(b[0].replace("<=", "$\\leq$") for b in BANDS) + r" & All \\", r"\midrule"]
+    # T3: coverage by metric x size band x download quartile (% of the edge models in the column that carry a score)
+    shown_m = {p["metric"] for p in shown}
+    QS = [("bottom quartile", "Q1"), ("2nd quartile", "Q2"), ("3rd quartile", "Q3"), ("top quartile", "Q4")]
+    nc = len(BANDS) + len(QS) + 2
+    L = [r"\begin{tabular}{@{}l" + "r" * len(BANDS) + "|" + "r" * len(QS) + "r@{}}", r"\toprule",
+         r" & \multicolumn{" + str(len(BANDS)) + r"}{c|}{Size band (\% of band scored)} & \multicolumn{" + str(len(QS))
+         + r"}{c}{Downloads (\% of quartile scored)} & All \\",
+         r"Metric & " + " & ".join(b[0].replace("<=", "$\\leq$") for b in BANDS) + " & "
+         + " & ".join(q for _, q in QS) + r" & \% ($n$) \\", r"\midrule"]
     grp_lab = {"text": "Text LLMs", "retrieval.embeddings": "Embedding models", "retrieval.reranking": "Rerankers"}
     cur = None
     for m, (grp, n, k) in cov["by_metric"].items():
+        if m not in shown_m:
+            continue
         if grp != cur:
             cur = grp
-            L.append(r"\multicolumn{" + str(len(BANDS) + 2) + r"}{@{}l}{\emph{" + grp_lab[grp]
+            L.append(r"\multicolumn{" + str(nc) + r"}{@{}l}{\emph{" + grp_lab[grp]
                      + f" ({n:,} edge models)" + r"}} \\")
         cells = []
         for lab, _, _ in BANDS:
             nb, kb = cov["by_metric_band"].get(f"{m}|{lab}", (0, 0))
             cells.append(f"{100 * kb / nb:.0f}" if nb else "--")
+        for lab, _ in QS:
+            nq, kq = cov.get("by_metric_pop", {}).get(f"{m}|{lab}", (0, 0))
+            cells.append(f"{100 * kq / nq:.0f}" if nq else "--")
         cells.append(f"{100 * k / n:.1f} ({k})")
         L.append(f"\\quad {MLABEL.get(m, m)} & " + " & ".join(cells) + r" \\")
     L.append(r"\midrule")
-    L.append(r"Edge models in band & " + " & ".join(f"{cov['by_band'].get(b[0], (0, 0))[0]:,}" for b in BANDS)
+    L.append(r"Edge models (all three groups) & " + " & ".join(f"{cov['by_band'].get(b[0], (0, 0))[0]:,}" for b in BANDS)
+             + " & " + " & ".join(f"{cov['by_pop'].get(q, (0, 0))[0]:,}" for q, _ in QS)
              + f" & {sum(v[0] for v in cov['by_band'].values()):,}" + r" \\")
     L.append(r"Scored on any metric (\%) & " + " & ".join(
         f"{100 * cov['by_band'][b[0]][1] / cov['by_band'][b[0]][0]:.0f}" if b[0] in cov["by_band"] else "--" for b in BANDS)
+             + " & " + " & ".join(f"{100 * cov['by_pop'][q][1] / cov['by_pop'][q][0]:.0f}" if q in cov["by_pop"] else "--"
+                                  for q, _ in QS)
              + f" & {100 * sum(v[1] for v in cov['by_band'].values()) / max(1, sum(v[0] for v in cov['by_band'].values())):.0f}" + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq1_coverage.tex").write_text(head + "\n".join(L) + "\n")
@@ -922,6 +1152,7 @@ def meas_points(meas, files):
 
 
 REFS = {}
+SPLIT = {}   # metric -> gap split of the measured 16 GB pick (filled in run())
 
 def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     import matplotlib
@@ -929,6 +1160,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     import style as st
     st.apply()
     import matplotlib.pyplot as plt
+    plt.rcParams["axes.unicode_minus"] = False   # core-font PDF text has no Unicode minus; use hyphen-minus
     W = 6.3   # ACL two-column text width (16 cm)
     fig = plt.figure(figsize=(W, 5.6), constrained_layout=True)
     gs = fig.add_gridspec(2, 5, height_ratios=[1.05, 1])
@@ -938,7 +1170,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     axD = fig.add_subplot(gs[1, 3:5])
     cmap = st.seq_cmap()
     # A: heatmap, metric x (size cap, original checkpoint | 16 GB laptop by evidence class)
-    cols = [(f"\u2264{c / 1e9:g}", lambda p, c=c: caps[p["metric"]][c].get("PUB-orig")) for c in CAPS]
+    cols = [(f"<={c / 1e9:g}", lambda p, c=c: caps[p["metric"]][c].get("PUB-orig")) for c in CAPS]
     cols += [(lab, lambda p, ev=ev: tiers[p["metric"]][HOST].get(ev))
              for ev, lab in (("PUB-orig", "Original"), ("MEAS-q", "Measured"), ("PRED-q", "Predicted"), ("INH-q", "Lossless"))]
     rows = shown
@@ -954,7 +1186,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
         for j in range(len(cols)):
             v = M[i, j]
             if np.isnan(v):
-                axA.text(j, i, "\u2013", ha="center", va="center", fontsize=7.5, color=st.GRAY)
+                axA.text(j, i, "-", ha="center", va="center", fontsize=7.5, color=st.GRAY)
             else:
                 axA.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=6.8,
                          color="white" if v >= 70 else st.INK)
@@ -968,7 +1200,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     axA.tick_params(axis="x", length=0, pad=2)
     axA.set_yticks(range(len(rows)))
     axA.set_yticklabels([MLABEL.get(p["metric"], p["metric"]) + ("*" if p["class"] == "arena" else
-                         ("\u00b0" if p["class"] == "by-design" else "")) for p in rows], fontsize=8)
+                         (" (o)" if p["class"] == "by-design" else "")) for p in rows], fontsize=8)
     axA.tick_params(axis="y", length=0)
     for sp in axA.spines.values():
         sp.set_visible(False)
@@ -978,7 +1210,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
              color=st.GRAY_DARK)
     # B: memory curves for the two metrics with measured quantized runs
     sty = {"PUB-orig": ("-", "Original file"), "PRED-q": ("--", "Quantized, predicted"),
-           "INH-q": (":", "Quantized, if lossless")}
+           "INH-q": (":", "Quantized, lossless")}
     mcol = {"ifeval": st.RED, "gpqa_diamond": st.BLUE}
     for m in ("ifeval", "gpqa_diamond"):
         if m not in mem:
@@ -992,12 +1224,19 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
         mp = [(x, y) for x, y in mp if y is not None]
         if mp:
             axB.plot(*zip(*mp), linestyle="none", marker="o", markersize=3.5, color=mcol[m], zorder=5)
+        sp = SPLIT.get(m) or {}
+        if sp.get("q8_fit") in FEASIBLE and sp.get("q8_fit_how") == "extrapolated" and sp.get("q8_mem"):
+            axB.plot([sp["q8_mem"]], [sp["measq8_pct"]], linestyle="none", marker="o", markersize=4,
+                     markerfacecolor="white", markeredgecolor=mcol[m], markeredgewidth=1.0, zorder=5)
         last = [(mem[m][16].get(ev) or {}).get("score") for ev in ("PUB-orig", "INH-q")]
         axB.text(17.5, max(x for x in last if x is not None), MLABEL[m].split()[0], color=mcol[m], fontsize=8, va="center")
     from matplotlib.lines import Line2D
     hs = [Line2D([], [], color=st.GRAY_DARK, linestyle=ls, linewidth=1.3, label=lab) for ls, lab in sty.values()]
     hs.append(Line2D([], [], color=st.GRAY_DARK, marker="o", linestyle="none", markersize=3.5, label="Measured (ours)"))
-    axB.legend(handles=hs, loc="lower right", fontsize=7, handlelength=2.0)
+    hs.append(Line2D([], [], color=st.GRAY_DARK, marker="o", linestyle="none", markersize=4, markerfacecolor="white",
+                     label="Measured Q8_0 (fit extrap.)"))
+    axB.legend(handles=hs, loc="lower right", fontsize=6.3, handlelength=1.8, borderaxespad=0.1, labelspacing=0.25,
+               handletextpad=0.4)
     axB.set_xscale("log")
     axB.set_xticks([1, 2, 4, 8, 16])
     axB.set_xticklabels(["1", "2", "4", "8", "16"])
@@ -1007,7 +1246,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     axB.set_xlabel("Memory for the model (GB)", fontsize=10)
     axB.set_ylabel("% of best open model", fontsize=10)
     # C: four views at the 16 GB laptop
-    names = [p for p in shown if p["class"] in ("gap", "arena")]
+    names = [p for p in shown if p["class"] in ("gap", "arena", "edge-ref")]
     x = np.arange(len(names))
     w = 0.27
 
@@ -1053,7 +1292,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
     for i, (k, v) in enumerate(pop):
         axD.text(v + 1, yp[i], f"{v:.0f}%", va="center", fontsize=7, color=st.GRAY_DARK)
     axD.set_yticks(list(yy) + list(yp))
-    axD.set_yticklabels([l.replace("<=", "\u2264") for l in labs] + [k for k, _ in pop], fontsize=8)
+    axD.set_yticklabels([l for l in labs] + [k for k, _ in pop], fontsize=8)
     axD.tick_params(axis="y", length=0)
     axD.text(-0.02, -0.75, "Size", transform=axD.get_yaxis_transform(), ha="right", va="center", fontsize=7.5,
              color=st.GRAY_DARK, fontweight="bold")
