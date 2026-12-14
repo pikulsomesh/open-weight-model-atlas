@@ -1,0 +1,807 @@
+"""ACL RQ3: does the largest model that fits give the best deployment choice? Five selection strategies compared on
+every language task x device tier x license need cell of the frozen snapshot. Existing data only (no new runs).
+
+Usage:  python paper-acl/analyses/rq3_selection.py [--atlas site/data/atlas.json] [--out paper-acl/generated]
+Writes, all under --out (paper/ and its outputs are not touched):
+  acl_rq3_numbers.tex    \\AtlasSet{acl.rq3.*}{...} keys (same macro as numbers.tex, so \\AV{acl.rq3.*} works)
+  fig_acl_selection.pdf/.png 3-panel figure (atlas-figures style)
+  tab_acl_selection.tex  per-strategy outcomes with cluster-bootstrap CIs
+  tab_acl_rq3_pertask.tex (appendix) per task x strategy: quality, gap, memory, reserve, license, measured speed
+  tab_acl_rq3_task.tex   (appendix) per-task quality gap to the best feasible model
+  tab_acl_rq3_examples.tex  (appendix) worked examples (3 cells, every strategy's pick)
+  tab_acl_rq3_rob.tex    (appendix) sensitivity rows
+  rq3_cells.json         one row per cell and strategy (for the rewrite thread and for audits)
+
+Cells (user types). A cell is one device tier (the 7 edge tiers of decision_gain.TIERS) x one language metric x one
+license need (any, or commercially usable = license tier A or B). Language tasks: text.chat, text.reasoning,
+text.coding, text.long_context, retrieval.embeddings, retrieval.reranking (summarization borrows chat scores and is
+left out). The arena metric (lmarena_text) is an Elo rating: its per-metric score is a doubled expected win rate, so
+it is reported per metric but never pooled with the ratio metrics (same rule as the paper's ratio aggregates).
+A cell counts when at least two scored edge models are feasible for it.
+
+Memory fit, three levels, all from the snapshot's computed memory (PREDICTED, checked against peak RSS in memcheck):
+  nominal      compute_fit in {fits, tight}: needed memory <= usable memory (tier RAM minus the OS reserve, or times
+               the unified-memory share; config/pipeline.yaml fit_fallback). What a fit calculator reports.
+  reserve      compute_fit == fits: needed memory <= 0.9 x usable, i.e. 10% headroom on top of the OS reserve.
+               This is the realistic system reserve the atlas selects under.
+  strict       reserve, plus 1.5 GB for text files of >= 2 GB (memcheck: measured compute buffers exceed the
+               computed need above 2 GB). Sensitivity only.
+A model fits under a rule when one of its files of >= 3.5 bits fits (load-time int8 only where the original fits,
+figures.apply_load_rule). The file a strategy deploys is the fitting file closest to 4.85 bits (Q4_K_M), larger
+bits on ties; its memory and speed are the ones reported.
+
+Quality is the model's score on the cell metric against the best open model of any size (100 = matches it;
+figures.per_metric_score), PUBLISHED or MEASURED, self-reported model-card rows excluded. As in the paper's upper
+bound, the deployed file is credited with the score of the model's original checkpoint; the lower-bound sensitivity
+lets only 16-bit files count as fitting.
+
+Strategies. The four naive strategies check memory the way a fit calculator does (nominal) and do not read the
+license; the user then finds out whether the pick leaves the reserve free and whether its license allows the use.
+  largest     most parameters among scored models that fit (nominal)
+  downloads   most Hugging Face downloads (30 days, bench/catalog.json); models without a count are skipped
+  newest      latest release date
+  topscore    highest score on the cell metric (a leaderboard filtered by a fit calculator)
+  atlas       joint selection: among models that fit with the reserve and whose license meets the need, the best
+              score; within TOL points of it, the fastest deployed file on that tier (speed ranked within one
+              evidence level: MEASURED when at least two near-best files have it, else PREDICTED), then the smaller
+              file.
+Outcomes per strategy and cell: quality, gap to the best feasible model (best score among models that fit with the
+reserve under the cell's license need; signed, so an infeasible pick can be above it), fit with reserve, license
+meets the need, commercially usable, memory of the deployed file (GB and share of usable), decode speed of the
+deployed file (gen_tok_s for text, texts/s or pairs/s for retrieval; MEASURED only on the 16 GB CPU tier, PREDICTED
+elsewhere, never pooled), success = feasible and within SUCCESS points of the best feasible model.
+Win/tie/loss against the atlas pick, per cell: the atlas wins when the other pick is infeasible or scores more than
+TIE points lower; a tie is a feasible pick within TIE points; a loss is a feasible pick more than TIE points higher
+(possible only through the speed rule).
+
+Statistics: means over cells with a cluster bootstrap over metrics (cells sharing a metric share scores), 95%
+percentile intervals, 2,000 resamples. Robustness: pick by one metric of a task and judge on its other metric
+(held-out judge); the independent IFEval judge of decision_gain; strict reserve; 16-bit-only fit; license-aware naive
+strategies; TOL 0 and 5; the open pool, in which naive strategies pick from every fitting edge model of the task,
+scored or not.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+PAPER = HERE.parent.parent / "paper"          # ICML paper modules, imported read-only
+sys.path.insert(0, str(PAPER))
+
+import decision_gain as D  # noqa: E402
+import figures as F  # noqa: E402
+
+LANG_SUBS = ["text.chat", "text.reasoning", "text.coding", "text.long_context", "retrieval.embeddings",
+             "retrieval.reranking"]
+SUB_LABEL = {"text.chat": "Chat / instr.", "text.reasoning": "Reasoning", "text.coding": "Coding",
+             "text.long_context": "Long context", "retrieval.embeddings": "Embeddings", "retrieval.reranking": "Reranking"}
+METRIC_LABEL = {"lmarena_text": "LMArena", "ifeval": "IFEval", "gpqa_diamond": "GPQA-D", "aime": "AIME",
+                "swebench_verified": "SWE-bench V.", "bigcodebench_complete": "BigCodeBench", "ruler_128k": "RULER 128k",
+                "longbench_v2": "LongBench v2", "mteb_mean": "MTEB", "rerank_ndcg10": "Rerank nDCG@10"}
+ELO = {"lmarena_text"}            # reported, never pooled with ratio metrics
+TIERS = D.TIERS
+TIER_LABEL = D.TIER_LABEL
+HOST = D.HOST
+STRATS = ["largest", "downloads", "newest", "topscore", "atlas"]
+NAIVE = ["largest", "downloads", "newest", "topscore"]
+S_LABEL = {"largest": "Largest that fits", "downloads": "Most downloaded", "newest": "Newest",
+           "topscore": "Highest score", "atlas": "Atlas joint"}
+S_SHORT = {"largest": "Largest", "downloads": "Most downl.", "newest": "Newest", "topscore": "Top score",
+           "atlas": "Atlas"}
+LICENSES = {"any": None, "commercial": ("A", "B")}
+MIN_FIT_BITS = 3.5
+Q4 = 4.85
+TOL = 2.0                         # atlas speed rule: points below the best feasible score still "as good"
+SUCCESS = 2.0                     # success = feasible and within this many points of the best feasible model
+TIE = 1.0
+BUF_GB = 1.5
+BOOT = 2000
+SPEED_UNIT = {"gen_tok_s": "tok/s", "texts_s": "texts/s", "pairs_s": "pairs/s"}
+
+
+# --------------------------------------------------------------------------- data
+
+def _bits(r):
+    return r.get("bits_per_weight") or r.get("quant_bits") or 16
+
+
+def _fit(r, t, rule, usable):
+    cf = (r.get("compute_fit") or {}).get(t)
+    if rule == "nominal":
+        return cf in ("fits", "tight")
+    if rule == "reserve":
+        return cf == "fits"
+    if rule == "strict":
+        if cf != "fits":
+            return False
+        if r.get("area") == "text" and (r.get("disk_gb") or 0) >= 2.0 and r.get("min_mem_gb") is not None:
+            return r["min_mem_gb"] + BUF_GB <= 0.9 * usable[t]
+        return True
+    raise ValueError(rule)
+
+
+def usable_mem():
+    import yaml
+    sys.path.insert(0, str(F.ROOT))
+    from pipeline.classify import usable_mem as um
+    tiers = {t["id"]: t for t in yaml.safe_load((F.ROOT / "config/compute_tiers.yaml").read_text())["tiers"]}
+    fb = yaml.safe_load((F.ROOT / "config/pipeline.yaml").read_text())["fit_fallback"]
+    return {t: um(tiers[t], fb) for t in TIERS}
+
+
+def load(atlas, subs, min_bits=MIN_FIT_BITS):
+    """models: id -> facts incl. per (tier, rule) deployed file; metrics: language metrics with per-model quality."""
+    usable = usable_mem()
+    dl = {}
+    cat = F.ROOT / "bench" / "catalog.json"
+    if cat.exists():
+        dl = {m["model_id"]: m.get("hf_downloads") for m in json.loads(cat.read_text())["models"]}
+    by_model = defaultdict(list)
+    for r in atlas["records"]:
+        by_model[r["model_id"]].append(r)
+    models = {}
+    for mid, rs in by_model.items():
+        o = next((r for r in rs if r.get("quant_method") == "none"), None)
+        if not o or o.get("role") != "edge":
+            continue
+        files = [r for r in rs if _bits(r) >= min_bits]
+        dep = {}
+        for t in TIERS:
+            for rule in ("nominal", "reserve", "strict"):
+                ok = [r for r in files if _fit(r, t, rule, usable)]
+                if ok:
+                    f = min(ok, key=lambda r: (abs(_bits(r) - Q4), -_bits(r), r["id"]))
+                    s = (f.get("speed") or {}).get(t) or {}
+                    sp = None
+                    if s.get("metric") in SPEED_UNIT and s.get("value"):
+                        sp = (s["metric"], float(s["value"]), s.get("evidence_level"))
+                    dep[(t, rule)] = {"file": f["id"], "bits": _bits(f), "mem": f.get("min_mem_gb"), "speed": sp}
+        models[mid] = {"model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
+                       "rel": (o.get("release_date") or "")[:10] or None, "params": D._params(o), "dl": dl.get(mid),
+                       "dep": dep, "raw": o.get("raw_scores") or {}}
+    metrics = []
+    for s in subs:
+        if s["id"] not in LANG_SUBS:
+            continue
+        for pm in s.get("primary_metrics") or []:
+            m, kind, hib = pm["id"], pm.get("kind"), pm.get("higher_is_better", True)
+            # reference = best open model of any size (all originals, not only edge)
+            allv = {}
+            for r in atlas["records"]:
+                if r.get("quant_method") != "none":
+                    continue
+                v = (r.get("raw_scores") or {}).get(m) or {}
+                if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                    continue
+                if (v.get("settings") or "").lower().startswith("self-reported"):
+                    continue
+                allv[r["model_id"]] = float(v["value"]) * (100 if v.get("unit") == "fraction" else 1)
+            if not allv:
+                continue
+            ref = (max if hib else min)(allv.values())
+            q = {mid: F.per_metric_score(v, ref, kind, hib) for mid, v in allv.items() if mid in models}
+            if len(q) >= 2:
+                metrics.append({"sub": s["id"], "metric": m, "q": q, "elo": m in ELO})
+    return models, metrics, usable
+
+
+# --------------------------------------------------------------------------- strategies
+
+def _argmax(c, key):
+    c = [x for x in c if key(x) is not None]
+    return max(c, key=lambda x: (key(x), x["model"])) if c else None
+
+
+def lic_ok(x, need):
+    return need is None or x["lic"] in need
+
+
+def atlas_pick(feas, q, t, rule, tol=TOL):
+    best = max(q[x["model"]] for x in feas)
+    near = [x for x in feas if q[x["model"]] >= best - tol]
+    sp = [x for x in near if x["dep"][(t, rule)]["speed"]]
+    if len(sp) >= 2:
+        meas = [x for x in sp if x["dep"][(t, rule)]["speed"][2] == "MEASURED"]
+        pool = meas if len(meas) >= 2 else [x for x in sp if x["dep"][(t, rule)]["speed"][2] != "MEASURED"]
+        units = Counter(x["dep"][(t, rule)]["speed"][0] for x in pool)
+        if pool:
+            u = units.most_common(1)[0][0]
+            pool = [x for x in pool if x["dep"][(t, rule)]["speed"][0] == u]
+            if len(pool) >= 1:
+                return max(pool, key=lambda x: (x["dep"][(t, rule)]["speed"][1], q[x["model"]],
+                                                -(x["dep"][(t, rule)]["mem"] or 0), x["model"]))
+    return max(near, key=lambda x: (q[x["model"]], -(x["dep"][(t, rule)]["mem"] or 0), x["model"]))
+
+
+def naive_pick(s, c, q):
+    """Ties (fine-tunes share their parent's size and often a release day) go to the more downloaded model, then
+    the model id, so a tie never decides the outcome by name order alone."""
+    dl = lambda x: x["dl"] or 0
+    key = {"largest": lambda x: None if x["params"] is None else (x["params"], dl(x)),
+           "downloads": lambda x: x["dl"],
+           "newest": lambda x: None if x["rel"] is None else (x["rel"], dl(x)),
+           "topscore": lambda x: None if q.get(x["model"]) is None else (q[x["model"]], dl(x))}[s]
+    return _argmax(c, key)
+
+
+def cells(models, metrics, usable, feas_rule="reserve", naive_rule="nominal", naive_lic=False, tol=TOL,
+          pool="scored", judge=None):
+    """One row per (tier, metric, license need, strategy). judge: optional {metric: other metric dict} for the
+    held-out check (pick by f, judge on judge[f]); then the pool is models scored on both."""
+    out = []
+    for f in metrics:
+        q = f["q"]
+        qj = judge[f["metric"]]["q"] if judge else q
+        scored = [models[m] for m in q if m in models and (not judge or m in qj)]
+        if pool == "open":
+            all_sub = [x for x in models.values() if x["sub"] == f["sub"]]
+        for t in TIERS:
+            for lname, need in LICENSES.items():
+                feas = [x for x in scored if (t, feas_rule) in x["dep"] and lic_ok(x, need)]
+                if len(feas) < 2:
+                    continue
+                best_f = max(qj[x["model"]] for x in feas)
+                base = all_sub if pool == "open" else scored
+                cand = [x for x in base if (t, naive_rule) in x["dep"] and (not naive_lic or lic_ok(x, need))]
+                picks = {"atlas": (atlas_pick(feas, q, t, feas_rule, tol), feas_rule)}
+                for s in NAIVE:
+                    if s == "topscore" and pool == "open":
+                        picks[s] = (naive_pick(s, [x for x in cand if x["model"] in q], q), naive_rule)
+                    else:
+                        picks[s] = (naive_pick(s, cand, q), naive_rule)
+                a = picks["atlas"][0]
+                a_dep = a["dep"][(t, feas_rule)]
+                for s, (x, rule) in picks.items():
+                    row = {"tier": t, "sub": f["sub"], "metric": f["metric"], "elo": f["elo"], "lic": lname,
+                           "n_feas": len(feas), "n_cand": len(cand), "best_feas": best_f, "strat": s,
+                           "model": None if x is None else x["model"]}
+                    if x is None:
+                        out.append(row)
+                        continue
+                    d = x["dep"][(t, rule)]
+                    qq = qj.get(x["model"])
+                    res = (t, feas_rule) in x["dep"]
+                    lo = lic_ok(x, need)
+                    row.update(q=qq, gap=None if qq is None else best_f - qq, reserve_ok=res, lic_ok=lo,
+                               feasible=res and lo, commercial=x["lic"] in ("A", "B"), license_tier=x["lic"],
+                               params=x["params"], dl=x["dl"], rel=x["rel"], file=d["file"], bits=d["bits"],
+                               mem=d["mem"], mem_frac=None if d["mem"] is None else d["mem"] / usable[t],
+                               speed=d["speed"], same=x["model"] == a["model"])
+                    row["success"] = None if qq is None else bool(row["feasible"] and best_f - qq <= SUCCESS)
+                    if s != "atlas":
+                        qa = qj[a["model"]]
+                        if not row["feasible"] or (qq is not None and qa - qq > TIE):
+                            row["vs"] = "win"
+                        elif qq is None:
+                            row["vs"] = None
+                        elif qq - qa > TIE:
+                            row["vs"] = "loss"
+                        else:
+                            row["vs"] = "tie"
+                        sa, sb = a_dep["speed"], d["speed"]
+                        if sa and sb and sa[0] == sb[0]:
+                            row["speed_log2"] = math.log2(sb[1] / sa[1])
+                            row["speed_ev"] = sa[2] if sa[2] == sb[2] else "mixed"
+                    out.append(row)
+    return out
+
+
+# --------------------------------------------------------------------------- statistics
+
+def cboot(rows, val, stat=np.mean, iters=BOOT, seed=0):
+    return D.cluster_boot(rows, val, stat=stat, iters=iters, seed=seed, by="metric")
+
+
+def pooled(rows):
+    return [r for r in rows if not r["elo"] and r.get("model") is not None]
+
+
+def summarize(rows, nums, prefix="acl.rq3", full=True):
+    P = pooled(rows)
+    S = {}
+    f0, f1 = "{:.0f}", "{:.1f}"
+    cell_keys = {(r["tier"], r["metric"], r["lic"]) for r in P}
+    nums.set(f"{prefix}.cells", len(cell_keys))
+    nums.set(f"{prefix}.metrics", len({r["metric"] for r in P}))
+    nums.set(f"{prefix}.tasks", len({r["sub"] for r in P}))
+    nums.set(f"{prefix}.tiers", len({r["tier"] for r in P}))
+    for s in STRATS:
+        R = [r for r in P if r["strat"] == s]
+        o = {
+            "q": cboot(R, lambda r: r.get("q")),
+            "gap": cboot(R, lambda r: r.get("gap")),
+            "success": cboot(R, lambda r: None if r.get("success") is None else 100.0 * r["success"]),
+            "feasible": cboot(R, lambda r: 100.0 * r["feasible"] if "feasible" in r else None),
+            "reserve_fail": cboot(R, lambda r: 100.0 * (not r["reserve_ok"]) if "reserve_ok" in r else None),
+            "lic_fail": cboot([r for r in R if r["lic"] == "commercial"],
+                              lambda r: 100.0 * (not r["lic_ok"]) if "lic_ok" in r else None),
+            "commercial": cboot(R, lambda r: 100.0 * r["commercial"] if "commercial" in r else None),
+            "mem_frac": cboot(R, lambda r: None if r.get("mem_frac") is None else 100.0 * r["mem_frac"],
+                              stat=np.median),
+            "same": cboot(R, lambda r: 100.0 * r["same"] if "same" in r else None),
+        }
+        if s != "atlas":
+            o["win"] = sum(r.get("vs") == "win" for r in R)
+            o["tie"] = sum(r.get("vs") == "tie" for r in R)
+            o["loss"] = sum(r.get("vs") == "loss" for r in R)
+            o["gain"] = cboot(R, lambda r: None if r.get("q") is None else
+                              [x for x in P if x["strat"] == "atlas" and (x["tier"], x["metric"], x["lic"]) ==
+                               (r["tier"], r["metric"], r["lic"])][0]["q"] - r["q"])
+            o["speed_meas"] = cboot([r for r in R if r.get("speed_ev") == "MEASURED"], lambda r: r.get("speed_log2"),
+                                    stat=np.median)
+            o["speed_pred"] = cboot([r for r in R if r.get("speed_ev") == "PREDICTED"], lambda r: r.get("speed_log2"),
+                                    stat=np.median)
+        S[s] = o
+        k = f"{prefix}.{s}"
+        nums.set(k + ".n", o["q"][3])
+        for name, fmt in (("q", f0), ("gap", f1), ("success", f0), ("feasible", f0), ("reserve_fail", f0),
+                          ("lic_fail", f0), ("commercial", f0), ("mem_frac", f0), ("same", f0), ("gain", f1)):
+            if name not in o or o[name][0] is None:
+                continue
+            e, lo, hi, n = o[name]
+            kk = k + "." + name.replace("_", "")
+            nums.set(kk, e, fmt)
+            if lo is not None:
+                nums.set(kk + ".lo", lo, fmt)
+                nums.set(kk + ".hi", hi, fmt)
+        if s != "atlas":
+            for w in ("win", "tie", "loss"):
+                nums.set(f"{k}.{w}", o[w])
+            for ev in ("meas", "pred"):
+                e, lo, hi, n = o["speed_" + ev]
+                if e is not None:
+                    nums.set(f"{k}.speed.{ev}", 2 ** e, "{:.2f}")
+                    nums.set(f"{k}.speed.{ev}.n", n)
+                    if lo is not None:
+                        nums.set(f"{k}.speed.{ev}.lo", 2 ** lo, "{:.2f}")
+                        nums.set(f"{k}.speed.{ev}.hi", 2 ** hi, "{:.2f}")
+    if not full:
+        return S
+    # best naive strategy per cell (the oracle among naive strategies) and how often any naive one is feasible+best
+    by_cell = defaultdict(dict)
+    for r in P:
+        by_cell[(r["tier"], r["metric"], r["lic"])][r["strat"]] = r
+    succ_any = [any((c.get(s) or {}).get("success") for s in NAIVE) for c in by_cell.values()]
+    nums.set(f"{prefix}.anynaive.success", 100.0 * np.mean(succ_any) if succ_any else None, f0)
+    # tier and license breakdowns of the success rate
+    for t in TIERS:
+        for s in STRATS:
+            R = [r for r in P if r["strat"] == s and r["tier"] == t and r.get("success") is not None]
+            if R:
+                nums.set(f"{prefix}.tier.{t.replace('_', '')}.{s}.success", 100.0 * np.mean([r["success"] for r in R]), f0)
+    for lname in LICENSES:
+        for s in STRATS:
+            R = [r for r in P if r["strat"] == s and r["lic"] == lname and r.get("success") is not None]
+            if R:
+                nums.set(f"{prefix}.lic.{lname}.{s}.success", 100.0 * np.mean([r["success"] for r in R]), f0)
+                nums.set(f"{prefix}.lic.{lname}.cells", len(R))
+    # per metric (incl. the arena, reported on its own)
+    for m in sorted({r["metric"] for r in rows}):
+        for s in STRATS:
+            R = [r for r in rows if r["strat"] == s and r["metric"] == m and r.get("gap") is not None]
+            if R:
+                mk = m.replace("_", "")
+                nums.set(f"{prefix}.m.{mk}.{s}.gap", float(np.mean([r["gap"] for r in R])), f1)
+                nums.set(f"{prefix}.m.{mk}.{s}.success", 100.0 * np.mean([bool(r["success"]) for r in R]), f0)
+                nums.set(f"{prefix}.m.{mk}.cells", len(R))
+    # decode speed of the deployed file (text generators, tok/s), by strategy and evidence level
+    for s in STRATS:
+        for ev in ("MEASURED", "PREDICTED"):
+            v = [r["speed"][1] for r in P if r["strat"] == s and r.get("speed") and r["speed"][0] == "gen_tok_s"
+                 and r["speed"][2] == ev]
+            if v:
+                nums.set(f"{prefix}.{s}.toks.{ev.lower()}", float(np.median(v)), f1)
+                nums.set(f"{prefix}.{s}.toks.{ev.lower()}.n", len(v))
+    return S
+
+
+# --------------------------------------------------------------------------- outputs
+
+def _ci(t, fmt="{:.0f}"):
+    e, lo, hi, _n = t
+    if e is None:
+        return "--"
+    s = fmt.format(e) + (f" [{fmt.format(lo)}, {fmt.format(hi)}]" if lo is not None else "")
+    return s.replace("-", "$-$")
+
+
+def table_main(S, path):
+    L = [r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
+         r"Strategy & Quality & Gap to best & Success & Over & License & W/T/L \\",
+         r" & (\% of best) & feasible (pts) & (\%) & reserve (\%) & fails (\%) & vs.\ atlas \\", r"\midrule"]
+    for s in STRATS:
+        o = S[s]
+        wtl = "--" if s == "atlas" else f"{o['win']}/{o['tie']}/{o['loss']}"
+        L.append(f"{S_LABEL[s]} & {_ci(o['q'])} & {_ci(o['gap'], '{:.1f}')} & {_ci(o['success'])} & "
+                 f"{_ci(o['reserve_fail'])} & {_ci(o['lic_fail'])} & {wtl} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def table_task(rows, path):
+    P = [r for r in rows if r.get("gap") is not None]
+    ms = []
+    for sub in LANG_SUBS:
+        for m in sorted({r["metric"] for r in P if r["sub"] == sub}):
+            ms.append((sub, m))
+    L = [r"\begin{tabular}{@{}llr" + "r" * len(STRATS) + r"@{}}", r"\toprule",
+         r"Task & Metric & Cells & " + " & ".join(S_SHORT[s] for s in STRATS) + r" \\", r"\midrule"]
+    for sub, m in ms:
+        cells_n = len({(r["tier"], r["lic"]) for r in P if r["metric"] == m})
+        vals = []
+        for s in STRATS:
+            R = [r for r in P if r["metric"] == m and r["strat"] == s]
+            vals.append(f"{np.mean([r['gap'] for r in R]):.1f}".replace("-", "$-$") if R else "--")
+        mark = r"$^\dagger$" if m in ELO else ""
+        L.append(f"{SUB_LABEL[sub]} & {METRIC_LABEL.get(m, m)}{mark} & {cells_n} & " + " & ".join(vals) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def table_rob(R, path):
+    L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
+         r"Setting & Cells & Atlas success (\%) & Best naive success (\%) & Atlas gain over largest (pts) \\",
+         r"\midrule"]
+    for lab, (n, a, b, g) in R:
+        L.append(f"{lab} & {n} & {a} & {b} & {g} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def short(m):
+    return D.esc(m.split("/")[-1])
+
+
+def table_examples(rows, examples, usable, path):
+    L = [r"\begin{tabular}{@{}llrrrrl@{}}", r"\toprule",
+         r"Strategy & Pick & Quality & Mem.\ (GB) & Speed & Lic. & Outcome \\", r"\midrule"]
+    for (t, m, lic) in examples:
+        R = {r["strat"]: r for r in rows if (r["tier"], r["metric"], r["lic"]) == (t, m, lic)}
+        if not R:
+            continue
+        need = "commercial use" if lic == "commercial" else "any license"
+        bf = R["atlas"]["best_feas"]
+        L.append(r"\multicolumn{7}{@{}l}{\emph{" + f"{TIER_LABEL[t]} ({usable[t]:.1f} GB usable), "
+                 f"{METRIC_LABEL.get(m, m)}, {need}; best feasible {bf:.0f}" + r"}} \\")
+        for s in STRATS:
+            r = R.get(s)
+            if not r or r.get("model") is None:
+                L.append(f"{S_LABEL[s]} & -- &&&&& \\\\")
+                continue
+            sp = r.get("speed")
+            sps = "--" if not sp else f"{sp[1]:.1f}{'' if sp[2] == 'MEASURED' else '*'}"
+            mem = "--" if r["mem"] is None else f"{r['mem']:.1f}"
+            out = ("feasible" if r["feasible"] else
+                   ", ".join(x for x, bad in (("over reserve", not r["reserve_ok"]), ("license", not r["lic_ok"])) if bad))
+            L.append(f"{S_LABEL[s]} & {short(r['model'])} & {r['q']:.0f} & "
+                     f"{mem} & {sps} & "
+                     f"{r['license_tier']} & {out} \\\\")
+        L.append(r"\addlinespace")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def boot_ci(v, stat=np.mean, iters=BOOT, seed=0):
+    v = np.asarray([x for x in v if x is not None], float)
+    if len(v) == 0:
+        return None, None, None
+    rng = np.random.default_rng(seed)
+    bs = [stat(v[rng.integers(0, len(v), len(v))]) for _ in range(iters)] if len(v) > 1 else [stat(v)]
+    return float(stat(v)), float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
+
+
+def table_pertask(rows, nums, path):
+    """Per task and strategy: quality, gap (mean, 95% bootstrap over the task's cells), memory of the deployed file
+    (median GB), fits with reserve (%), commercially usable (%), MEASURED decode speed on the 16 GB CPU tier
+    (median tok/s, text generators only). The arena (Elo) is left out of chat here, as in the pooled numbers."""
+    P = pooled(rows)
+    L = [r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
+         r"Task & Strategy & Quality & Gap (pts) & Mem.\ (GB) & Reserve ok (\%) & Commercial (\%) & tok/s (meas.) \\",
+         r"\midrule"]
+    for sub in LANG_SUBS:
+        R0 = [r for r in P if r["sub"] == sub]
+        if not R0:
+            continue
+        for i, s in enumerate(STRATS):
+            R = [r for r in R0 if r["strat"] == s and r.get("q") is not None]
+            if not R:
+                continue
+            q = boot_ci([r["q"] for r in R])
+            g = boot_ci([r["gap"] for r in R])
+            mem = [r["mem"] for r in R if r.get("mem") is not None]
+            res = 100.0 * np.mean([r["reserve_ok"] for r in R])
+            com = 100.0 * np.mean([r["commercial"] for r in R])
+            sp = [r["speed"][1] for r in R if r.get("speed") and r["speed"][2] == "MEASURED" and r["speed"][0] == "gen_tok_s"]
+            k = f"acl.rq3.t.{sub.split('.')[-1].replace('_', '')}.{s}"
+            nums.set(k + ".q", q[0], "{:.0f}")
+            nums.set(k + ".gap", g[0], "{:.1f}")
+            nums.set(k + ".gap.lo", g[1], "{:.1f}")
+            nums.set(k + ".gap.hi", g[2], "{:.1f}")
+            nums.set(k + ".mem", float(np.median(mem)) if mem else None, "{:.1f}")
+            nums.set(k + ".reserveok", res, "{:.0f}")
+            nums.set(k + ".commercial", com, "{:.0f}")
+            nums.set(k + ".toks.meas", float(np.median(sp)) if sp else None, "{:.1f}")
+            nums.set(k + ".n", len(R))
+            gs = (f"{g[0]:.1f} [{g[1]:.1f}, {g[2]:.1f}]").replace("-", "$-$")
+            L.append(f"{SUB_LABEL[sub] if i == 0 else ''} & {S_SHORT[s]} & {q[0]:.0f} & {gs} & "
+                     f"{np.median(mem):.1f} & {res:.0f} & {com:.0f} & "
+                     f"{f'{np.median(sp):.1f}' if sp else '--'} \\\\")
+        L.append(r"\addlinespace")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    path.write_text("\n".join(L) + "\n")
+
+
+def draw(plt, st, rows, S):
+    """A: outcome mix per strategy; B: gap to best feasible per task; C: deployed-file speed vs the atlas pick."""
+    fig = plt.figure(figsize=(st.FULL, 3.0), layout="constrained")
+    ax = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1.25, 1.1, 1.0]})
+    P = pooled(rows)
+    order = STRATS[::-1]           # atlas on top after invert? keep atlas first from top
+    order = ["atlas", "topscore", "largest", "newest", "downloads"]
+    # A: stacked shares: success | feasible but > SUCCESS below | over reserve | license fails (only)
+    cats = [("success", st.RED, "", "Feasible, within 2 pts"),
+            ("worse", st.GRAY_LIGHT, "", "Feasible, lower quality"),
+            ("reserve", st.BLUE, "////", "Over the reserve"),
+            ("license", st.BLUE_LIGHT, "....", "License fails need")]
+    for i, s in enumerate(order):
+        R = [r for r in P if r["strat"] == s and r.get("q") is not None]
+        n = len(R)
+        c = {"success": sum(r["success"] for r in R),
+             "worse": sum(r["feasible"] and not r["success"] for r in R),
+             "reserve": sum(not r["reserve_ok"] for r in R),
+             "license": sum(r["reserve_ok"] and not r["lic_ok"] for r in R)}
+        left = 0.0
+        for k, col, hatch, lab in cats:
+            w = 100.0 * c[k] / n if n else 0
+            ax[0].barh(i, w, left=left, color=col, hatch=hatch, edgecolor="white", lw=0.5, height=0.7,
+                       label=lab if i == 0 else None)
+            left += w
+        ax[0].text(101, i, f"{100.0 * c['success'] / n:.0f}%", va="center", ha="left", fontsize=8, color=st.INK)
+    ax[0].set_yticks(range(len(order)), [S_SHORT[s] for s in order], fontsize=8)
+    ax[0].invert_yaxis()
+    ax[0].set_xlim(0, 112)
+    ax[0].set_xticks([0, 50, 100])
+    ax[0].set_xlabel("Cells (%)")
+    ax[0].set_title("Naive picks fail", fontsize=9, loc="right")
+    hA = ax[0].get_legend_handles_labels()
+    # B: mean gap to best feasible per metric (ratio metrics), one row per metric, one marker per strategy
+    ms = []
+    for sub in LANG_SUBS:
+        ms += sorted({r["metric"] for r in P if r["sub"] == sub})
+    col = {"atlas": st.RED, "topscore": st.GRAY_DARK, "largest": st.BLUE, "newest": st.GRAY, "downloads": st.BLUE_LIGHT}
+    mk = {"atlas": "o", "topscore": "D", "largest": "s", "newest": "^", "downloads": "v"}
+    for j, s in enumerate(order):
+        for i, m in enumerate(ms):
+            R = [r["gap"] for r in P if r["strat"] == s and r["metric"] == m and r.get("gap") is not None]
+            if R:
+                ax[1].scatter(np.mean(R), i + (j - 2) * 0.13, marker=mk[s], s=16, color=col[s], lw=0.4,
+                              edgecolor="white" if s == "atlas" else col[s], zorder=3 if s == "atlas" else 2,
+                              label=S_SHORT[s] if i == 0 else None)
+    ax[1].axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
+    ax[1].set_yticks(range(len(ms)), [METRIC_LABEL.get(m, m) for m in ms], fontsize=8)
+    ax[1].invert_yaxis()
+    ax[1].set_xlabel("Gap to best (pts)")
+    ax[1].set_xlim(-10, 65)
+    ax[1].set_title("Naive picks lose points", fontsize=9, loc="right")
+    hB = ax[1].get_legend_handles_labels()
+    # C: speed of the deployed file relative to the atlas pick, MEASURED (16 GB CPU) filled, PREDICTED hollow
+    rng = np.random.default_rng(1)
+    naive = ["topscore", "largest", "newest", "downloads"]
+    for i, s in enumerate(naive):
+        for ev, filled, dy in (("MEASURED", True, -0.17), ("PREDICTED", False, 0.17)):
+            v = np.array([r["speed_log2"] for r in P if r["strat"] == s and r.get("speed_ev") == ev])
+            if not len(v):
+                continue
+            ax[2].scatter(v, i + dy + rng.uniform(-0.08, 0.08, len(v)), s=7, marker=mk[s], lw=0.6, alpha=0.7,
+                          color=col[s] if filled else "none", edgecolor=col[s], rasterized=True)
+            ax[2].plot([np.median(v)] * 2, [i + dy - 0.14, i + dy + 0.14], color=st.INK, lw=1.4)
+    ax[2].axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
+    ax[2].set_yticks(range(len(naive)), [S_SHORT[s] for s in naive], fontsize=8)
+    ax[2].invert_yaxis()
+    ax[2].set_xlim(-3.6, 2.6)
+    ax[2].set_xticks([-3, -1, 0, 1, 2], ["1/8", "1/2", "1", "2", "4"])
+    ax[2].set_xlabel("Speed / atlas (log)")
+    ax[2].set_title("Similar or slower", fontsize=9, loc="right")
+    from matplotlib.lines import Line2D
+    hC = ([Line2D([], [], marker="o", ls="", color=st.GRAY_DARK, ms=4),
+           Line2D([], [], marker="o", ls="", mfc="none", color=st.GRAY_DARK, ms=4)],
+          ["Speed measured (16 GB CPU)", "Speed predicted"])
+    fig.legend(hA[0] + hB[0] + hC[0], hA[1] + hB[1] + hC[1], loc="outside lower center", ncol=4, fontsize=7,
+               frameon=False, handlelength=1.2, columnspacing=1.0, handletextpad=0.4)
+    st.panel_labels(list(ax))
+    return fig
+
+
+# --------------------------------------------------------------------------- main
+
+def pick_examples(rows):
+    """Three illustrative cells: the chat/IFEval commercial cell on the 16 GB laptop, then the cells (8 GB tiers,
+    reasoning or long context; then embeddings) where the naive strategies disagree most with the atlas."""
+    by = defaultdict(dict)
+    for r in rows:
+        by[(r["tier"], r["metric"], r["lic"])][r["strat"]] = r
+    out = []
+    want = [("cpu_4c_16g", "ifeval", "commercial")]
+    for k in want:
+        if k in by:
+            out.append(k)
+
+    def score(k):
+        c = by[k]
+        return (sum(1 for s in NAIVE if c.get(s, {}).get("model") and not c[s].get("success")),
+                np.mean([c[s].get("gap") or 0 for s in NAIVE if c.get(s, {}).get("model")]))
+    ks = [k for k in by if k[0] in ("phone_8g", "cpu_4c_8g", "sbc_8g", "apple_8g") and k not in out
+          and k[1] not in {x[1] for x in out} and k[1] not in ELO]
+    if ks:
+        out.append(max(ks, key=lambda k: (score(k), k)))
+    # a cell where the leaderboard pick (highest score that fits nominally) leaves no reserve
+    ks = [k for k in by if k not in out and k[1] not in {x[1] for x in out} and k[1] not in ELO
+          and by[k].get("topscore", {}).get("model") and not by[k]["topscore"]["reserve_ok"]]
+    if ks:
+        out.append(max(ks, key=lambda k: (score(k), k)))
+    return out
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--atlas", default=str(F.ROOT / "site/data/atlas.json"))
+    ap.add_argument("--out", default=str(HERE.parent / "generated"))
+    a = ap.parse_args(argv)
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    atlas = json.loads(Path(a.atlas).read_text())
+    F.apply_load_rule(atlas)
+    subs = F.taxonomy()
+    F.apply_hand_resolution(atlas, subs)      # same snapshot state the paper's analyses see
+    nums = F.Numbers(False)
+    nums.set("acl.rq3.atlas.sha", F.sha256(a.atlas)[:12])
+
+    models, metrics, usable = load(atlas, subs)
+    rows = cells(models, metrics, usable)
+    S = summarize(rows, nums)
+    nums.set("acl.rq3.tol", TOL, "{:.0f}")
+    nums.set("acl.rq3.success.pts", SUCCESS, "{:.0f}")
+    nums.set("acl.rq3.tie.pts", TIE, "{:.0f}")
+    nums.set("acl.rq3.buf.gb", BUF_GB, "{:.1f}")
+    nums.set("acl.rq3.elo.cells", len({(r["tier"], r["lic"]) for r in rows if r["elo"]}))
+    nums.set("acl.rq3.cands.median", float(np.median([r["n_feas"] for r in rows if r["strat"] == "atlas"])), "{:.0f}")
+    nums.set("acl.rq3.naivecands.median", float(np.median([r["n_cand"] for r in rows if r["strat"] == "atlas"])), "{:.0f}")
+    nums.set("acl.rq3.models", len({r["model"] for r in rows if r.get("model")}))
+    for t in TIERS:
+        nums.set(f"acl.rq3.usable.{t.replace('_', '')}", usable[t], "{:.1f}")
+
+    # ---- robustness
+    rob = []
+
+    def rob_row(label, key, rr):
+        P = pooled(rr)
+        if not P:
+            return
+        n = len({(r["tier"], r["metric"], r["lic"]) for r in P})
+        sa = [r["success"] for r in P if r["strat"] == "atlas" and r.get("success") is not None]
+        bests = []
+        for s in NAIVE:
+            v = [r["success"] for r in P if r["strat"] == s and r.get("success") is not None]
+            if v:
+                bests.append((100.0 * np.mean(v), s))
+        g = cboot([r for r in P if r["strat"] == "largest"], lambda r: None if r.get("q") is None else
+                  [x for x in P if x["strat"] == "atlas" and (x["tier"], x["metric"], x["lic"]) ==
+                   (r["tier"], r["metric"], r["lic"])][0]["q"] - r["q"])
+        A = 100.0 * np.mean(sa) if sa else None
+        B = max(bests) if bests else (None, None)
+        nums.set(f"acl.rq3.rob.{key}.cells", n)
+        nums.set(f"acl.rq3.rob.{key}.atlas", A, "{:.0f}")
+        nums.set(f"acl.rq3.rob.{key}.bestnaive", B[0], "{:.0f}")
+        nums.set(f"acl.rq3.rob.{key}.bestnaive.name", S_LABEL.get(B[1], "--").lower())
+        nums.set(f"acl.rq3.rob.{key}.gain", g[0], "{:.1f}")
+        if g[1] is not None:
+            nums.set(f"acl.rq3.rob.{key}.gain.lo", g[1], "{:.1f}")
+            nums.set(f"acl.rq3.rob.{key}.gain.hi", g[2], "{:.1f}")
+        gs = _ci(g, "{:.1f}")
+        rob.append((label, (n, "--" if A is None else f"{A:.0f}",
+                            "--" if B[0] is None else f"{B[0]:.0f} ({S_SHORT[B[1]].lower()})", gs)))
+
+    rob_row("Main (reserve = fits with 10\\% headroom)", "main", rows)
+    rob_row("Strict reserve (+1.5\\,GB for text files $\\geq$2\\,GB)", "strict",
+            cells(models, metrics, usable, feas_rule="strict"))
+    rob_row("Naive strategies screen the license", "naivelic", cells(models, metrics, usable, naive_lic=True))
+    rob_row("Naive strategies also keep the reserve and license", "naiveall",
+            cells(models, metrics, usable, naive_rule="reserve", naive_lic=True))
+    rob_row("Atlas ignores speed (TOL = 0)", "tol0", cells(models, metrics, usable, tol=0.0))
+    rob_row("Atlas trades up to 5 pts for speed", "tol5", cells(models, metrics, usable, tol=5.0))
+    m16, mt16, _ = load(atlas, subs, min_bits=16)
+    rob_row("Only 16-bit files fit (lower bound)", "fit16", cells(m16, mt16, usable))
+    # held-out judge: pick by one metric of a task, judge on the other (models scored on both). Each direction is
+    # its own row: the arena judge is an Elo-implied score, never pooled with ratio metrics.
+    by_sub = defaultdict(list)
+    for f in metrics:
+        by_sub[f["sub"]].append(f)
+    pairs = []
+    for sub, fs in by_sub.items():
+        for f in fs:
+            for g in fs:
+                if f is not g:
+                    pairs.append((f, g))
+    npairs = 0
+    for f, g in pairs:
+        ho = cells(models, [f], usable, judge={f["metric"]: g})
+        if not ho:
+            continue
+        npairs += 1
+        for r in ho:
+            r["elo"] = False
+        key = f"ho.{f['metric'].replace('_', '')}.{g['metric'].replace('_', '')}"
+        rob_row(f"Pick by {METRIC_LABEL[f['metric']]}, judge on {METRIC_LABEL[g['metric']]}"
+                + (r"$^\dagger$" if g["metric"] in ELO else ""), key, ho)
+        for s in STRATS:
+            v = [r["q"] for r in ho if r["strat"] == s and r.get("q") is not None]
+            if v:
+                nums.set(f"acl.rq3.{key}.{s}.q", float(np.mean(v)), "{:.0f}")
+    nums.set("acl.rq3.ho.pairs", npairs)
+    # open pool: naive strategies pick from every fitting edge model of the task, scored or not
+    op = cells(models, metrics, usable, pool="open")
+    for s in ("largest", "downloads", "newest"):
+        R = [r for r in pooled(op) if r["strat"] == s]
+        if R:
+            nums.set(f"acl.rq3.open.{s}.unscored", 100.0 * np.mean([r.get("q") is None for r in R]), "{:.0f}")
+            nums.set(f"acl.rq3.open.{s}.n", len(R))
+    # independent judge (decision_gain): pick by leaderboard IFEval, judge on our IFEval re-run
+    dm, _dmt = D.load(atlas, subs, F.ROOT)
+    ij = D.independent_judge(dm, F.ROOT)
+    if ij:
+        nums.set("acl.rq3.ij.models", ij["models"])
+        nums.set("acl.rq3.ij.users", ij["users"])
+        nums.set("acl.rq3.ij.oraclegap", ij["oracle_gap"], "{:.1f}")
+        for p in ("biggest", "downloads", "newest"):
+            nums.set(f"acl.rq3.ij.{p}", ij[p], "{:.1f}")
+            if ij.get(p + ".lo") is not None:
+                nums.set(f"acl.rq3.ij.{p}.lo", ij[p + ".lo"], "{:.1f}")
+                nums.set(f"acl.rq3.ij.{p}.hi", ij[p + ".hi"], "{:.1f}")
+
+    # ---- outputs
+    table_main(S, out / "tab_acl_selection.tex")
+    table_task(rows, out / "tab_acl_rq3_task.tex")
+    table_pertask(rows, nums, out / "tab_acl_rq3_pertask.tex")
+    table_rob(rob, out / "tab_acl_rq3_rob.tex")
+    ex = pick_examples(rows)
+    table_examples(rows, ex, usable, out / "tab_acl_rq3_examples.tex")
+    for i, (t, m, lic) in enumerate(ex, 1):
+        R = {r["strat"]: r for r in rows if (r["tier"], r["metric"], r["lic"]) == (t, m, lic)}
+        nums.set(f"acl.rq3.ex{i}.tier", TIER_LABEL[t])
+        nums.set(f"acl.rq3.ex{i}.metric", METRIC_LABEL.get(m, m))
+        nums.set(f"acl.rq3.ex{i}.lic", "commercial use" if lic == "commercial" else "any license")
+        nums.set(f"acl.rq3.ex{i}.best", R["atlas"]["best_feas"], "{:.0f}")
+        for s, r in R.items():
+            if r.get("model"):
+                nums.set(f"acl.rq3.ex{i}.{s}.model", r["model"].split("/")[-1])
+                nums.set(f"acl.rq3.ex{i}.{s}.q", r["q"], "{:.0f}")
+                if r.get("mem") is not None:
+                    nums.set(f"acl.rq3.ex{i}.{s}.mem", r["mem"], "{:.1f}")
+    plt, st = F.setup_style()
+    fig = draw(plt, st, rows, S)
+    fig.savefig(out / "fig_acl_selection.pdf")
+    fig.savefig(out / "fig_acl_selection.png", dpi=300)
+    plt.close(fig)
+    try:
+        F.embed_fonts(out / "fig_acl_selection.pdf")
+    except Exception as e:  # ghostscript missing locally: fonts stay TrueType (Type 42)
+        print("embed_fonts skipped:", e, file=sys.stderr)
+    nums.write(out / "acl_rq3_numbers.tex")
+    (out / "acl_rq3_numbers.tex").write_text((out / "acl_rq3_numbers.tex").read_text().replace(
+        "Generated by paper/figures.py", "Generated by paper-acl/analyses/rq3_selection.py"))
+    ser = [{k: v for k, v in r.items()} for r in rows]
+    (out / "rq3_cells.json").write_text(json.dumps({"atlas_sha256": F.sha256(a.atlas), "tol": TOL,
+                                                    "success_pts": SUCCESS, "rows": ser}, indent=1, default=str) + "\n")
+    print(f"cells={nums.vals.get('acl.rq3.cells')} numbers={len(nums.vals)} -> {out}")
+    return nums, rows, S
+
+
+if __name__ == "__main__":
+    main()
