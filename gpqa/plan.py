@@ -8,6 +8,7 @@ Filters come from the head commit message, e.g. "[gpqa models=Qwen/Qwen3.5-9B qu
   only=7,12      run only these shard indices (re-run of failed shards)
   pairs=<yaml>   {model_id: repo}: take every precision from this one repository (paired runs)
   revision=pin   pin the repository's current commit for the whole run
+  subset=N       fixed seeded subset of N items (same items for every model and precision)
   limit=N        smoke test: first N questions of each shard (results not committed)
 """
 from __future__ import annotations
@@ -60,7 +61,8 @@ def main() -> int:
                 rev = ""
         print(f"{mid}: {repo}/{file} ({size / 1e9:.1f} GB), {n} shards", file=sys.stderr)
         jobs += [{"model_id": mid, "repo": repo, "file": file, "quant": quant, "shard": f"{k}/{n}",
-                  "budget": int(f.get("budget", 4096)), "limit": int(f.get("limit", 0)), "mode": mode, "revision": rev}
+                  "budget": int(f.get("budget", 4096)), "limit": int(f.get("limit", 0)), "mode": mode, "revision": rev,
+                  "subset": int(f.get("subset", 0))}
                  for k in range(n) if (not only or k in only) for mode in f.get("modes", "think").split(",")]
     out = f"jobs={json.dumps({'include': jobs})}\nhas_jobs={'true' if jobs else 'false'}\n"
     out += f"smoke={'true' if int(f.get('limit', 0)) else 'false'}\n"

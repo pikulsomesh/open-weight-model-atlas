@@ -99,7 +99,7 @@ jobs:
           SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.quant }}_${{ matrix.mode }}_${{ matrix.shard }}" | tr '/' '_')
           python3 gpqa/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --quant "${{ matrix.quant }}" --shard "${{ matrix.shard }}" \
-            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --mode "${{ matrix.mode }}" --revision "${{ matrix.revision || '' }}" --out "results/$SLUG.json"
+            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --subset ${{ matrix.subset || 0 }} --mode "${{ matrix.mode }}" --revision "${{ matrix.revision || '' }}" --out "results/$SLUG.json"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true

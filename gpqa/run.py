@@ -67,6 +67,8 @@ def main() -> int:
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--budget", type=int, default=4096)
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--subset", type=int, default=0,
+                    help="evaluate only a fixed random subset of N items (permutation seed 0, same for every model)")
     ap.add_argument("--parallel", type=int, default=2)
     ap.add_argument("--mode", default="think", choices=["think", "forced", "nothink"],
                     help="think: default thinking, truncated = wrong; forced: at the budget, close the thinking and "
@@ -79,7 +81,14 @@ def main() -> int:
 
     items, source = load_items()
     k, n = map(int, a.shard.split("/"))
-    idx = list(range(len(items)))[k::n]
+    pool = list(range(len(items)))
+    if a.subset:
+        import random
+
+        rng = random.Random(0)
+        rng.shuffle(pool)
+        pool = sorted(pool[: a.subset])
+    idx = pool[k::n]
     if a.limit:
         idx = idx[: a.limit]
     path = retry(lambda: hf_hub_download(a.repo, a.file, revision=a.revision or None, token=os.environ.get("HF_TOKEN") or None))
@@ -164,7 +173,7 @@ def main() -> int:
         except subprocess.TimeoutExpired:
             proc.kill()
     out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard, "revision": a.revision,
-           "budget_tokens": a.budget, "mode": a.mode, "forced": sum(1 for x in rows if x.get("forced")), "parallel": a.parallel, "limit": a.limit, "source": source,
+           "budget_tokens": a.budget, "mode": a.mode, "subset": a.subset, "forced": sum(1 for x in rows if x.get("forced")), "parallel": a.parallel, "limit": a.limit, "source": source,
            "protocol": "simple-evals zero-shot CoT prompt, options shuffled (seed 1000+k), greedy, chat template "
                        f"mode={a.mode} (think: default thinking, truncated = wrong; forced: at the budget the thinking is closed "
                        "and 'Answer:' is forced; nothink: thinking disabled), budget = max generated tokens; no letter = wrong",
