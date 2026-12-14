@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>How to pick a model · Open-Weight Model Atlas</title>
   <meta name="description" content="A plain-language guide to choosing an open-weight model you can run yourself: your device, your task, the license, file size (quantization) and speed, with worked examples.">
+  <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
   <link rel="stylesheet" href="findings.css">
@@ -13,14 +14,14 @@
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html">Find a model</a> <a href="guide.html" aria-current="page">How to pick</a> <a href="kit.html">What your device can run</a> <a href="measured.html">Measured results</a> <a href="findings.html">Findings</a> <a href="demo/">Try it live</a> <a href="about.html">About and license guide</a></nav>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html" aria-current="page">How to pick</a> <a href="kit.html">My device</a> <a href="demo/">Try it live</a> <a href="findings.html">Findings</a> <a href="measured.html">Measured results</a> <a href="about.html">About</a></nav>
   </header>
   <main class="prose">
     <!-- AUTHOR-REWRITE: title and intro are a draft; rework in your own words. -->
     <h1>How to pick a model</h1>
     <p class="lede">
       You do not need to know what a parameter or a GGUF file is to use this atlas. Answer five questions in order.
-      Each one shrinks the list, and the <a href="index.html#quick-finder">quick finder</a> does the rest.
+      Each one shrinks the list, and the <a href="index.html">model finder</a> does the rest.
     </p>
     <nav class="toc small" aria-label="On this page">
       <a href="#device">1. Your device</a> · <a href="#task">2. Your task</a> · <a href="#license">3. Your license need</a> ·
@@ -69,7 +70,7 @@
       <p>
         "Open-weight" means you can download the model. It does not mean you can do anything you like with it. Every model comes
         with a license, and the atlas sorts each one into five tiers. For anything you sell, or use inside a business, look for a model that is
-        <strong>commercially usable (license tier A or B)</strong>. That is what the quick finder's "Commercial use allowed" option shows.
+        <strong>commercially usable (license tier A or B)</strong>. That is what the "A product, no share-alike terms" choice on the Find a model page shows.
       </p>
       <div id="g-lic"></div>
       <p class="small muted">
@@ -119,11 +120,11 @@
     </section>
 
     <section id="examples" aria-labelledby="examples-h">
-      <!-- AUTHOR-REWRITE: example intro. AUTHOR-VERIFY: answers are computed live from data/kits.json (same data as the quick finder). -->
+      <!-- AUTHOR-REWRITE: example intro. AUTHOR-VERIFY: answers are computed live from data/kits.json (same data as the device page). -->
       <h2 id="examples-h">Worked examples</h2>
       <p>
         Six real questions, answered from the current atlas data. These are the same examples the paper uses. Answers change as new
-        models arrive, so open each one in the quick finder to see the full list.
+        models arrive, so open each one in the model finder to see the full list.
       </p>
       <div id="g-examples" class="g-examples"></div>
     </section>
@@ -142,7 +143,7 @@
         <li>No score does not mean a bad model. It means no public benchmark or atlas run covers that model for that task yet.</li>
       </ul>
       <p>
-        Ready? <a class="btn-primary" href="index.html#quick-finder">Open the quick finder</a>
+        Ready? <a class="btn-primary" href="index.html">Open the model finder</a>
         <a class="btn-secondary" href="findings.html">See what the atlas found</a>
       </p>
     </section>

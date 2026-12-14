@@ -47,6 +47,14 @@
   function readHash() {
     const p = new URLSearchParams(location.hash.slice(1));
     const subs = withData();
+    // Guide links: #q=<tier>,<task>,<commercial|any> (commercial = license tier A or B).
+    if (p.get("q")) {
+      const [hw, task, lic] = p.get("q").split(",");
+      p.delete("q");
+      if (task) p.set("task", task);
+      if (hw) p.set("hw", hw);
+      if (lic === "commercial") p.set("lic", "AB"); else st.lic = new Set("ABCDE");
+    }
     st.sub = p.get("task") && subs.includes(p.get("task")) ? p.get("task") : st.sub || subs[0];
     if (p.get("lic")) st.lic = new Set(p.get("lic").split(""));
     st.fitsOnly = p.get("fits") === "1";
@@ -102,27 +110,43 @@
   const shortName = (mid) => mid.split("/").pop();
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
-  // ---------- controls ----------
+  // ---------- controls (left sidebar) ----------
+  // Every filter is a list of plain options; the chosen one is a checked radio button.
+  const radio = (name, value, label, checked, extra = "") =>
+    `<label class="opt"><input type="radio" name="${name}" value="${esc(value)}"${checked ? " checked" : ""}> <span>${label}</span>${extra}</label>`;
+  // Lists are re-rendered on change; put keyboard focus back on the same option.
+  function keepFocus(fn) {
+    const a = document.activeElement, name = a?.name, value = a?.value, area = a?.dataset?.area;
+    fn();
+    if (name && $("filters").contains(a) && !a.isConnected) [...document.querySelectorAll(`#filters input[name="${name}"]`)].find((i) => i.value === value)?.focus();
+    else if (area && !a.isConnected) document.querySelector(`#areas button[data-area="${area}"]`)?.focus();
+  }
   function buildControls() {
     const subs = withData();
-    const areas = st.meta.areas.filter((a) => a.sub_areas.some((s) => subs.includes(s.id)));
-    $("areas").innerHTML = areas.map((a) => `<button type="button" role="tab" data-area="${a.id}">${esc(a.name)}</button>`).join("");
     $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC.tip(t))}"><input type="checkbox" value="${t}"> ${LIC.badge(t)}</label>`).join("");
-    $("lic-legend").innerHTML = `License tiers: ${["A", "B", "C", "D", "E"].map((t) => LIC.badge(t)).join(" ")} <a href="about.html#licenses">What do these mean?</a>`;
-    $("lic-use").innerHTML = LIC.USE_PRESETS.map((u) => `<option value="${u.id}">${esc(u.label)}</option>`).join("") + '<option value="custom" hidden>Custom tiers</option>';
+    $("lic-legend").innerHTML = `${["A", "B", "C", "D", "E"].map((t) => LIC.badge(t)).join(" ")} <a href="about.html#licenses">What do these mean?</a>`;
     $("lic-use").onchange = (e) => { const u = LIC.USE_PRESETS.find((x) => x.id === e.target.value); if (!u) return; st.lic = new Set(u.tiers.split("")); st.limit = 40; syncControls(); render(); };
     $("areas").onclick = (e) => {
-      const b = e.target.closest("[data-area]"); if (!b) return;
+      const b = e.target.closest("button[data-area]"); if (!b) return;
+      if (st.sub.startsWith(b.dataset.area + ".")) return;
       st.sub = subs.find((s) => s.startsWith(b.dataset.area + ".")); st.limit = 40; syncControls(); render();
     };
-    $("sub-area").onchange = (e) => { st.sub = e.target.value; st.limit = 40; render(); };
+    $("areas").onchange = (e) => { if (e.target.name !== "task") return; st.sub = e.target.value; st.limit = 40; syncControls(); render(); };
     $("lic-boxes").onchange = (e) => { e.target.checked ? st.lic.add(e.target.value) : st.lic.delete(e.target.value); st.limit = 40; syncControls(); render(); };
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
-    $("hw").innerHTML = '<option value="all">Compare all hardware</option>' + st.meta.tiers.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
     $("hw").onchange = (e) => { st.hw = e.target.value; st.limit = 40; render(); };
-    $("fam").onchange = (e) => { st.fam = e.target.value; st.limit = 40; render(); };
+    $("fam").onchange = (e) => { if (e.target.name !== "fam") return; st.fam = e.target.value; st.limit = 40; render(); };
+    $("fam").onclick = (e) => { if (e.target.closest("[data-fam-more]")) { st.famOpen = !st.famOpen; fillFamilies(st._famModels || []); } };
+    $("reset").onclick = () => {
+      Object.assign(st, { lic: new Set("ABCDE"), fitsOnly: false, showLarge: false, q: "", hw: defaultHw(), fam: "", evf: "all", limit: 40 });
+      $("search").value = ""; syncControls(); render();
+    };
+    $("filters-toggle").onclick = () => {
+      const open = $("filters").classList.toggle("open");
+      $("filters-toggle").setAttribute("aria-expanded", String(open));
+    };
     $("shortlist").onclick = (e) => {
       const b = e.target.closest("[data-cell]"); if (b) { showDetail(+b.dataset.cell); return; }
       if (e.target.closest("[data-hw-all]")) { st.hw = "all"; syncControls(); render(); }
@@ -133,20 +157,35 @@
     $("matrix").onkeydown = (e) => { if (e.key === "Enter") { const td = e.target.closest("td[data-cell]"); if (td) showDetail(+td.dataset.cell); } };
     syncControls();
   }
-  function syncControls() {
+  function syncControls() { keepFocus(renderControls); syncSummary(); }
+  function renderControls() {
     const subs = withData();
     const area = st.sub.split(".")[0];
-    $("areas").querySelectorAll("button").forEach((b) => b.setAttribute("aria-selected", b.dataset.area === area));
-    const opts = subs.filter((s) => s.startsWith(area + "."));
-    $("sub-area").innerHTML = opts.map((s) => `<option value="${s}">${esc(subMeta(s).name)}</option>`).join("");
-    $("sub-area").value = st.sub;
-    $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
+    // Areas as a short list; the chosen area opens to show its tasks.
+    const areas = st.meta.areas.filter((a) => a.sub_areas.some((s) => subs.includes(s.id)));
+    $("areas").innerHTML = areas.map((a) => {
+      const on = a.id === area;
+      const tasks = on ? `<div class="f-list f-tasks">${subs.filter((s) => s.startsWith(a.id + ".")).map((s) => radio("task", s, esc(subMeta(s).name), s === st.sub)).join("")}</div>` : "";
+      return `<li><button type="button" class="f-area${on ? " on" : ""}" data-area="${a.id}" aria-expanded="${on}">${esc(a.name)}</button>${tasks}</li>`;
+    }).join("");
+    $("hw").innerHTML = st.meta.tiers.map((t) => radio("hw", t.id, esc(t.name), st.hw === t.id, t.representative ? `<span class="opt-hint">${esc(t.representative)}</span>` : "")).join("")
+      + radio("hw", "all", "Compare all devices", st.hw === "all");
     const key = [...st.lic].sort().join("");
-    $("lic-use").value = LIC.USE_PRESETS.find((u) => u.tiers === key)?.id || "custom";
+    const preset = LIC.USE_PRESETS.find((u) => u.tiers === key);
+    $("lic-use").innerHTML = LIC.USE_PRESETS.map((u) => radio("lic-use", u.id, esc(u.label), preset?.id === u.id, u.hint ? `<span class="opt-hint">${esc(u.hint)}</span>` : "")).join("")
+      + (preset ? "" : radio("lic-use", "custom", "My own pick of license types", true, `<span class="opt-hint">${[...st.lic].sort().map((t) => LIC.TIERS[t]?.short || t).join(", ") || "none"}</span>`));
+    $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
     $("fits-only").checked = st.fitsOnly;
     $("show-large").checked = st.showLarge;
     $("ev-filter").value = st.evf;
-    $("hw").value = st.hw;
+  }
+  // Mobile "Filters" button label and the "Clear all filters" link follow the state.
+  function syncSummary() {
+    const key = [...st.lic].sort().join("");
+    const n = (st.fam ? 1 : 0) + (key !== "ABCDE" ? 1 : 0) + (st.fitsOnly ? 1 : 0) + (st.showLarge ? 1 : 0) + (st.evf !== "all" ? 1 : 0) + (st.q ? 1 : 0);
+    $("reset").hidden = !n;
+    const tier = st.meta.tiers.find((t) => t.id === st.hw);
+    $("filters-toggle").textContent = `Filters: ${subMeta(st.sub).name} · ${tier ? tier.name : "all devices"}${n ? ` · ${n} more` : ""}`;
   }
 
   // ---------- matrix ----------
@@ -169,6 +208,7 @@
 
   function draw() {
     writeHash();
+    syncSummary();
     $("detail").hidden = true;
     const sm = subMeta(st.sub);
     const ref = st.atlas.references.filter((r) => r.sub_area === st.sub);
@@ -179,12 +219,13 @@
     $("sub-info").innerHTML = `<h2>${esc(sm.name)} <span class="muted small">${esc(sm.area.name)}</span>
         ${sm.proxy_of ? `<span class="badge warn" title="Scores inherited from ${esc(sm.proxy_of)}">proxy scores</span>` : ""}
         ${sm.benchmark_gap ? '<span class="badge warn" title="No maintained open benchmark covers this task well">benchmark gap</span>' : ""}</h2>
-      <p>${esc(sm.definition || "")}</p>
+      <p class="task-def">${esc(sm.definition || "")}</p>
+      <details class="how-scored"><summary>How the score works for this task</summary>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
       ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best commercially usable model (license tier A or B): <strong>${esc(commercial.model_id)}</strong>` : ""}.</p>` : ""}
       ${edgeRef ? `<p class="small">Best edge model (runs on the edge hardware set): <strong>${esc(edgeRef.model_id)}</strong>.</p>` : ""}
-      ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}`;
+      ${sm.notes ? `<p class="small muted">${esc(sm.notes)}</p>` : ""}</details>`;
 
     const cells = st.atlas.cells.filter((c) => c.sub_area === st.sub);
     const cellAt = new Map(cells.map((c, i) => [c.model_id + "|" + c.compute_tier, i]));
@@ -212,7 +253,7 @@
       });
     }
     // Family list for this task, from the models the other filters leave (counts follow the filters).
-    fillFamilies(models.filter((m) => !m.large));
+    keepFocus(() => fillFamilies(models.filter((m) => !m.large)));
     if (st.fam) models = models.filter((m) => m.fam === st.fam);
     const bestOf = new Map();
     const best = (mid) => {
@@ -231,7 +272,7 @@
 
     drawShortlist(models, hwCell, best);
     $("matrix-title").textContent = st.hw === "all" ? "Compare across hardware" : `All ${models.filter((m) => !m.large).length} models that fit: ${st.meta.tiers.find((t) => t.id === st.hw)?.name || st.hw}`;
-    $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show larger reference models" to compare.` : "";
+    $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show bigger models for comparison" under More options.` : "";
     if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; $("more").hidden = true; return; }
     // Rows = models (best score first), columns = compute tiers. Long lists are paged.
     // Tiers from meta.json, in its order, limited to tiers that have cells; unknown tier ids are appended.
@@ -258,11 +299,12 @@
 
   // Shortlist: top five edge models for the chosen device, as cards. Ranking = the device's
   // score (% of best open model), then speed; models with no score yet come last and say so.
+  const fileUrl = (r, m) => { const repo = r.variant_repo_id || m.id; return repo ? `https://huggingface.co/${repo}${r.variant_file ? "/blob/main/" + r.variant_file : ""}` : ""; };
   function drawShortlist(models, hwCell, best) {
     const box = $("shortlist");
     const sm = subMeta(st.sub);
     if (st.hw === "all") {
-      box.innerHTML = `<p class="small muted">Pick a device under "My hardware" to get a shortlist of the five best models that fit it.</p>`;
+      box.innerHTML = `<p class="small muted">Pick a device under "Your device" to get a shortlist of the five best models that fit it.</p>`;
       return;
     }
     const tier = st.meta.tiers.find((t) => t.id === st.hw) || { name: st.hw };
@@ -278,16 +320,17 @@
           <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
           <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<strong>${Math.round(c.norm_score)}%</strong> of best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> of best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${sp}</dd>
-          <dt>Version</dt><dd>${esc(c.quant_label || "")}${c.feasibility === "tight" ? " · fits only tightly" : ""}${r.disk_gb != null ? ` · ${esc(fmtNum(r.disk_gb))} GB` : ""}</dd>
+          <dt>Memory</dt><dd>${r.min_mem_gb != null ? `about ${esc(fmtNum(r.min_mem_gb))} GB` : "unknown"}${r.disk_gb != null ? ` <span class="muted">· ${esc(fmtNum(r.disk_gb))} GB download</span>` : ""}${c.feasibility === "tight" ? ' <span class="muted">· fits only tightly</span>' : ""}</dd>
+          <dt>Version</dt><dd>${esc(c.quant_label || "")}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
-        <div class="pick-actions"><button type="button" data-cell="${i}">Details, license and how to run</button>${st.demoIds.has(m.id) ? ` <a href="demo/#model=${encodeURIComponent(m.id)}">Try it live</a>` : ""}</div></li>`;
+        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<button type="button" class="link" data-cell="${i}">Details and how to run</button>${st.demoIds.has(m.id) ? ` <a href="demo/#model=${encodeURIComponent(m.id)}">Try it live</a>` : ""}</div></li>`;
     };
     const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
     box.innerHTML = `<h2>Top picks: ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
-      <p class="small muted">${tier.representative ? "Example: " + esc(tier.representative) + ". " : ""}Ranked by quality, then speed, among models that fit${st.fam ? ` from the ${esc(st.fam)} family` : ""}${st.lic.size < 5 ? " under the license choice above" : ""}.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}
+      <p class="small muted">${tier.representative ? "Example: " + esc(tier.representative) + ". " : ""}Ranked by quality, then speed, among models that fit${st.fam ? ` from the ${esc(st.fam)} family` : ""}${st.lic.size < 5 ? " under your license choice" : ""}.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}
       <button type="button" class="link" data-hw-all>Compare all hardware</button></p>
       <ol class="picks">${top.map(card).join("")}</ol>`;
   }
@@ -296,18 +339,23 @@
   // "Family · publisher", without repeating a publisher that is also the family name.
   const orgLine = (m) => { const org = m.id.split("/")[0]; return esc(m.fam) + (FAM.isNamed(m.fam) && m.fam.toLowerCase() !== org.toLowerCase() ? " · " + esc(org) : ""); };
   function fillFamilies(models) {
+    st._famModels = models;
     const n = new Map();
     for (const m of models) n.set(m.fam, (n.get(m.fam) || 0) + 1);
     if (st.fam && !n.has(st.fam)) n.set(st.fam, 0);
-    const opt = ([f, k]) => `<option value="${esc(f)}">${esc(f)} (${k})</option>`;
     const byCount = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]);
     const all = [...n.entries()];
     const named = all.filter(([f]) => FAM.isNamed(f)).sort(byCount);
     const other = all.filter(([f]) => !FAM.isNamed(f)).sort(byCount);
-    $("fam").innerHTML = `<option value="">All families (${models.length})</option>`
-      + (named.length ? `<optgroup label="Model families">${named.map(opt).join("")}</optgroup>` : "")
-      + (other.length ? `<optgroup label="Other publishers">${other.map(opt).join("")}</optgroup>` : "");
-    $("fam").value = st.fam;
+    // Short list first (named families by size); the rest, other publishers included, behind "See more".
+    const SHORT = 8;
+    let list = [...named, ...other];
+    const hidden = Math.max(0, list.length - SHORT);
+    if (!st.famOpen) { list = list.slice(0, SHORT); if (st.fam && !list.some(([f]) => f === st.fam)) list.push([st.fam, n.get(st.fam)]); }
+    const opt = ([f, k]) => radio("fam", f, esc(f), st.fam === f, ` <span class="opt-count">${k}</span>`);
+    $("fam").innerHTML = radio("fam", "", "All families", !st.fam, ` <span class="opt-count">${models.length}</span>`)
+      + list.map(opt).join("")
+      + (hidden ? `<button type="button" class="link f-see" data-fam-more aria-expanded="${!!st.famOpen}">${st.famOpen ? "See fewer" : `See ${hidden} more`}</button>` : "");
   }
 
   function cellHtml(c, i) {
