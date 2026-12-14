@@ -578,7 +578,8 @@
    "vram_gb": null,
    "unified_memory": false,
    "representative": "Raspberry Pi 5, 4 GB (4x Cortex-A76 @ 2.4 GHz)",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 3.0
   },
   {
    "id": "sbc_8g",
@@ -590,7 +591,8 @@
    "vram_gb": null,
    "unified_memory": false,
    "representative": "Raspberry Pi 5, 8 GB (4x Cortex-A76 @ 2.4 GHz)",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 7.0
   },
   {
    "id": "phone_8g",
@@ -602,7 +604,8 @@
    "vram_gb": null,
    "unified_memory": true,
    "representative": "Recent flagship Android phone, 8 GB LPDDR5X (e.g. Snapdragon 8 Gen 3 class)",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 4.0
   },
   {
    "id": "jetson_8g",
@@ -614,7 +617,8 @@
    "vram_gb": null,
    "unified_memory": true,
    "representative": "NVIDIA Jetson Orin Nano 8 GB developer kit",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 6.5
   },
   {
    "id": "cpu_4c_8g",
@@ -626,7 +630,8 @@
    "vram_gb": null,
    "unified_memory": false,
    "representative": "Entry-level laptop, 4 cores, 8 GB dual-channel DDR4-3200",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 4.0
   },
   {
    "id": "apple_8g",
@@ -638,7 +643,8 @@
    "vram_gb": null,
    "unified_memory": true,
    "representative": "Apple M1 MacBook Air, 8 GB",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 5.36
   },
   {
    "id": "cpu_4c_16g",
@@ -652,7 +658,8 @@
    "representative": "GitHub-hosted standard Linux runner for public repos",
    "reference_machines": [
     "gh_ubuntu_x64_4c"
-   ]
+   ],
+   "usable_mem_gb": 12.0
   },
   {
    "id": "apple_16g",
@@ -666,7 +673,8 @@
    "representative": "Apple M2 Mac mini, 16 GB (maintainer-owned, so MEASURED rows are possible)",
    "reference_machines": [
     "maintainer_mac_mini_m2_16g"
-   ]
+   ],
+   "usable_mem_gb": 10.72
   },
   {
    "id": "gpu_8g",
@@ -678,7 +686,8 @@
    "vram_gb": 8,
    "unified_memory": false,
    "representative": "NVIDIA GeForce RTX 4060",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 7.25
   },
   {
    "id": "gpu_16g",
@@ -690,7 +699,8 @@
    "vram_gb": 16,
    "unified_memory": false,
    "representative": "NVIDIA GeForce RTX 4060 Ti 16GB",
-   "reference_machines": []
+   "reference_machines": [],
+   "usable_mem_gb": 15.25
   }
  ],
  "machines": [
@@ -739,6 +749,12 @@
    "os": "macOS"
   }
  ],
+ "memory_model": {
+  "kv_context_tokens": 4096,
+  "kv_bytes_per_elem": 2,
+  "overhead_gb_text": 0.5,
+  "fits_fraction": 0.9
+ },
  "edge": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
