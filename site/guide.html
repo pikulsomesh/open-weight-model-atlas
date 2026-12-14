@@ -70,6 +70,26 @@
         plan for about half of that.
         <!-- AUTHOR-VERIFY: "about half" is a rule of thumb, not an atlas measurement. -->
       </p>
+      <details class="g-more" id="fit-rule">
+        <summary>How the atlas decides that a model fits</summary>
+        <p>
+          A model fits when its file, plus the memory the conversation itself takes (the "KV cache"), plus about 0.5 GB for the
+          program, is less than the memory your device can spare. The atlas sizes the conversation memory for 4,096 tokens
+          (a few pages of text) stored at 16 bits, the default in llama.cpp, from each model's own configuration file.
+          All of this is <span class="ev predicted">PREDICTED</span>, so a very tight fit is worth a quick check on your own machine.
+        </p>
+        <ul>
+          <li><strong>Other programs.</strong> The rule follows llama.cpp, which most local apps (LM Studio, Ollama) build on.
+            MLX on a Mac, vLLM and ONNX Runtime use a little more or less memory.</li>
+          <li><strong>Long conversations and documents</strong> need more. At 128,000 tokens on a 16 GB computer, 208
+            text models still fit. Storing the conversation memory at 8 bits instead of 16, an option in llama.cpp, raises that to
+            286. At 32,000 tokens the gain is small (658 to 681), because the model file still takes most of the memory.
+            <!-- AUTHOR-VERIFY: x.lc.cpu_4c_16g.{128k,32k}.{n,q8} from paper/longctx.py (snapshot 2). --></li>
+          <li><strong>Mixture-of-experts models</strong> (shown as "3B active" and similar) are counted only if the whole file fits in memory.
+            Some programs can keep the unused experts on the SSD and load them as needed, which lets such a model run on less memory than the
+            atlas assumes, usually more slowly. The atlas does not credit that yet.</li>
+        </ul>
+      </details>
     </section>
 
     <section id="task" aria-labelledby="task-h">
@@ -117,6 +137,24 @@
         <!-- AUTHOR-VERIFY: "bigger model at 4 bits usually beats" = paper fixed-memory analysis (6 wins, 2 ties, 2 losses; 0 losses at >=2.5 bits). -->
       </p>
       <p class="small muted" id="g-quant-note"></p>
+      <h3 id="eight-bit">When to take the 8-bit file instead</h3>
+      <p>
+        A typical value hides the worst cases, and the losses do not land evenly. Take the 8-bit file (<code>Q8_0</code>) if it fits and
+        your work is one of these:
+      </p>
+      <ul>
+        <li><strong>Long step-by-step reasoning</strong> (math, science, "thinking" models). In the one reasoning model the atlas has
+          tested this way, the 4-bit file answered 11.9 points fewer science questions (GPQA Diamond) than the 8-bit file of the
+          same model. That is one case, not yet a rule, but it is the largest loss the atlas has seen at 4 bits.
+          <!-- AUTHOR-VERIFY: x.res.gpqadiamond.pair.diff = 11.9 (Qwen3.5-9B, thinking on, CI 5.2-19.1). --></li>
+        <li><strong>Anything where an exact format matters</strong>, such as calling tools or writing JSON. The atlas has not measured
+          tool calling yet. Following instructions moved about 1 point at 4 bits across 24 models, so plain
+          chat is safe at 4 bits.
+          <!-- AUTHOR-VERIFY: qp.if.median = -1.0 over qp.if.n = 24 same-uploader Q4_K_M vs Q8_0 pairs. --></li>
+      </ul>
+      <p>
+        Either way, the atlas is a shortlist. Before you commit, run a few dozen of your own hardest examples through the file you plan to use.
+      </p>
       <p class="small">
         Results differ by model family. <a href="findings.html#family">Does the model family change what 4-bit costs?</a> shows each one.
       </p>
@@ -132,6 +170,10 @@
         <li><strong>Seconds per image</strong> or <strong>per video clip</strong> for generation: lower is better.</li>
         <li><strong>Texts or pairs per second</strong> for search models (embeddings and rerankers).</li>
       </ul>
+      <p>
+        Speeds for chat and writing are measured with a short context (4,096 tokens). A long document or a long conversation
+        makes every reply slower, so treat these numbers as the best case for long inputs.
+      </p>
       <p>
         Bigger is not always better. On the atlas's 16 GB test computer,
         <strong id="g-dominated">most scored models</strong> had another model that was at least as good, at least as fast and no larger.
@@ -155,6 +197,12 @@
       <ul>
         <li><strong>Score</strong> is a percentage of the best open model for that task, of any size. 90% means the model gets 90% of
           the way to the best open model you could download, even one far too large for your device.</li>
+        <li><strong>How it is worked out.</strong> Each task has one or two main public benchmarks (for chat: the LMArena rating and IFEval).
+          On each benchmark, the best score of any open-weight model at full precision counts as 100%, and every other model's score is
+          divided by it (for a rating such as LMArena, a head-to-head win rate is used instead, and for error rates lower is better). When a task has two benchmarks, the score is their weighted average. The benchmarks, weights and the 100% model
+          for each task are under "How the score works for this task" in the <a href="index.html">model finder</a>.</li>
+        <li>A second score compares the model with the best <strong>commercially usable</strong> model (license tier A or B), which is
+          often a fairer bar for business use. Open a model's details to see it.</li>
         <li>Each number carries its <strong>evidence level</strong>, shown as a small tag:
           <span class="ev measured">MEASURED</span> means the atlas ran it itself;
           <span class="ev published">PUBLISHED</span> comes from a public leaderboard or paper;
