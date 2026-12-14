@@ -83,7 +83,7 @@
             MLX on a Mac, vLLM and ONNX Runtime use a little more or less memory.</li>
           <li><strong>Long conversations and documents</strong> need more. At 128,000 tokens on a 16 GB computer, 208
             text models still fit. Storing the conversation memory at 8 bits instead of 16, an option in llama.cpp, raises that to
-            286. At 32,000 tokens the gain is small (658 to 681), because the model file still takes most of the memory.
+            286. At 32,000 tokens the gain is small (658 to 681), because the model file still takes most of the memory. In the <a href="index.html">model finder</a>, "How much text at once?" re-checks the fit for long inputs, with or without the 8-bit option.
             <!-- AUTHOR-VERIFY: x.lc.cpu_4c_16g.{128k,32k}.{n,q8} from paper/longctx.py (snapshot 2). --></li>
           <li><strong>Mixture-of-experts models</strong> (shown as "3B active" and similar) are counted only if the whole file fits in memory.
             Some programs can keep the unused experts on the SSD and load them as needed, which lets such a model run on less memory than the
