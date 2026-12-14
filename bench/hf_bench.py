@@ -52,10 +52,11 @@ def int8(model):
     return torch.ao.quantization.quantize_dynamic(model, {torch.nn.Linear}, dtype=torch.qint8, inplace=True)
 
 
-def w4_rtn(model, block: int = 32):
-    """Simulated 4-bit weights: every nn.Linear weight is rounded to nearest the way llama.cpp's Q4_0 does
-    (blocks of 32 along the input dimension, one scale per block, d = signed absmax / -8, q = 0..15) and
-    stored dequantized in FP32. A quality-retention probe only: compute stays FP32, so no speed rows."""
+def w4_rtn(model, block: int = 32, bits: int = 4):
+    """Simulated low-bit weights: every nn.Linear weight is rounded to nearest the way llama.cpp's Q4_0 / Q8_0 do
+    (blocks of 32 along the input dimension, one scale per block) and stored dequantized in FP32.
+    bits=4: d = signed absmax / -8, q = 0..15 (Q4_0). bits=8: d = absmax / 127, q = -127..127 (Q8_0).
+    A quality-retention probe only: compute stays FP32 (weights only, activations untouched), so no speed rows."""
     import torch
 
     model.float()
@@ -65,11 +66,17 @@ def w4_rtn(model, block: int = 32):
                 w = mod.weight.data
                 o, i = w.shape
                 x = torch.nn.functional.pad(w, (0, (-i) % block)).view(o, -1, block)
-                amax = x.gather(-1, x.abs().argmax(-1, keepdim=True))
-                d = amax / -8
-                inv = torch.where(d != 0, 1 / d, torch.zeros_like(d))
-                q = (x * inv + 8.5).floor().clamp(0, 15)
-                mod.weight.data.copy_(((q - 8) * d).view(o, -1)[:, :i])
+                if bits == 8:
+                    d = x.abs().amax(-1, keepdim=True) / 127
+                    inv = torch.where(d != 0, 1 / d, torch.zeros_like(d))
+                    deq = (x * inv).round().clamp(-127, 127) * d
+                else:
+                    amax = x.gather(-1, x.abs().argmax(-1, keepdim=True))
+                    d = amax / -8
+                    inv = torch.where(d != 0, 1 / d, torch.zeros_like(d))
+                    q = (x * inv + 8.5).floor().clamp(0, 15)
+                    deq = (q - 8) * d
+                mod.weight.data.copy_(deq.view(o, -1)[:, :i])
     return model
 
 
@@ -86,8 +93,8 @@ def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads:
     if variant == "INT8-DYNAMIC":
         m = int8(m)
     rows = []
-    if variant == "W4-RTN":
-        m = w4_rtn(m)
+    if variant in ("W4-RTN", "W8-RTN"):
+        m = w4_rtn(m, bits=8 if variant == "W8-RTN" else 4)
         quality = True
     else:
         rows = timed_embed(m, repeats)
@@ -106,7 +113,9 @@ def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads:
             rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
                          "vals": [ndcg10(q, d, qids, dids, qrels)], "note": "quality row, not speed"
                          + ("; simulated Q4_0-style 4-bit weights (round-to-nearest, block 32), FP32 compute"
-                            if variant == "W4-RTN" else "")})
+                            if variant == "W4-RTN" else "")
+                         + ("; simulated Q8_0-style int8 weights only (round-to-nearest, block 32), FP32 compute"
+                            if variant == "W8-RTN" else "")})
         except Exception as e:  # noqa: BLE001
             rows.append({"test": "ndcg10_scifact_subset", "metric": "ndcg10",
                          "error": f"{type(e).__name__}: {str(e)[:250]}"})

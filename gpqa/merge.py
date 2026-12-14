@@ -49,8 +49,9 @@ def main() -> int:
         w.writerow([key[0], d["repo"], d["file"], key[1], key[2], key[3], n, k, round(k / n, 4) if n else "", round(lo, 4),
                     round(hi, 4), sum(1 for r in rows if r["finish"] == "length"), toks[len(toks) // 2] if toks else "",
                     d["source"], d["protocol"], d["llama_build"], d["machine_id"], d["run_url"], d.get("revision", "")])
-        items["|".join(map(str, key))] = {r["k"]: [int(r["correct"]), r["finish"] == "length", r["tokens"]] for r in rows}
-    if items:   # per-item results for paired tests: {model|quant|budget|mode: {k: [correct, truncated, tokens]}}
+        items["|".join(map(str, key))] = {r["k"]: [int(r["correct"]), r["finish"] == "length", r["tokens"],
+                                                   r.get("pred") is None] for r in rows}
+    if items:   # per-item results for paired tests: {model|quant|budget|mode: {k: [correct, truncated, tokens, no_letter]}}
         dst.with_name(dst.stem.replace("gpqa_run", "gpqa_items_run") + ".json").write_text(json.dumps(items))
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(buf.getvalue())

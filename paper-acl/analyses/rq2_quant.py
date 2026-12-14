@@ -1137,34 +1137,38 @@ def draw(res, st, plt):
     axA, axB, axC, axD = axs.ravel()
 
     # A ---------------------------------------------------------------
-    pts = res["mc"]
-    by_m = defaultdict(lambda: defaultdict(list))
+    # x = actual on-disk bits per weight of each file (GGUF size x 8 / parameters), not the nominal class:
+    # small models keep embeddings/output at higher precision, so their Q4_K_M sits near 5 bpw.
+    pts = [p for p in res["mc"] if p["ret"] is not None]
+    by_m = defaultdict(list)
     for p in pts:
-        if p["ret"] is not None:
-            by_m[p["model"]][p["cls"]].append(p)
-    for m, cl in by_m.items():
-        xs = sorted(cl, reverse=True)
-        bf = next(iter(cl.values()))[0]["stratum"] == "bf16"
-        off = -0.12 if bf else 0.12
-        axA.plot([c + off for c in xs], [max(-5, statistics.median(p["ret"] for p in cl[c])) for c in xs], lw=0.6,
-                 alpha=0.6, color=st.RED_LIGHT if bf else st.BLUE_LIGHT, ls="-" if bf else (0, (2, 1.5)), zorder=1)
-    for stratum, col, mk, lab, off in (("bf16", st.RED, "o", "vs BF16/F16 (<=4B)", -0.12), ("q8", st.BLUE, "s", "vs Q8_0 (7-8B)", 0.12)):
+        by_m[p["model"]].append(p)
+    for m, ps in by_m.items():
+        ps.sort(key=lambda p: -p["bpw"])
+        bf = ps[0]["stratum"] == "bf16"
+        col = st.RED_LIGHT if bf else st.BLUE_LIGHT
+        axA.plot([p["bpw"] for p in ps], [max(-5, p["ret"]) for p in ps], lw=0.6, alpha=0.6, color=col,
+                 ls="-" if bf else (0, (2, 1.5)), zorder=1)
+        axA.scatter([p["bpw"] for p in ps], [max(-5, p["ret"]) for p in ps], s=5, color=col, zorder=2, lw=0,
+                    marker="o" if bf else "s")
+    for stratum, col, mk, lab in (("bf16", st.RED, "o", "<=4B vs BF16"), ("q8", st.BLUE, "s", "7-8B vs Q8_0")):
         xs, ys = [], []
         for c in (8, 6, 5, 4, 3, 2, 1):
             L = res["ladder"].get((stratum, c))
             if L and L["ret"] is not None:
-                xs.append(c + off); ys.append(L["ret"])
+                xs.append(L["bpw"]); ys.append(L["ret"])
                 if not math.isnan(L["rlo"]):
-                    axA.plot([c + off, c + off], [L["rlo"], L["rhi"]], color=col, lw=1.2, zorder=3)
-        axA.plot(xs, ys, color=col, lw=1.8, marker=mk, ms=4.5, zorder=4, label=lab, mec="white", mew=0.5)
+                    axA.plot([L["bpw"]] * 2, [L["rlo"], L["rhi"]], color=col, lw=1.2, zorder=3)
+        axA.plot(xs, ys, color=col, lw=1.8, marker=mk, ms=4.5, zorder=4, label=lab,
+                 mec="white", mew=0.5)
     axA.axhline(95, color=st.GREY, lw=0.8, ls=(0, (4, 2)), zorder=0)
-    axA.text(1.0, 96.5, "95%", fontsize=7.5, color=st.GRAY_DARK, ha="center", va="bottom")
-    axA.set_xlim(8.6, 0.5)
+    axA.text(2.35, 89, "95%", fontsize=7.5, color=st.GRAY_DARK, ha="right", va="bottom")
+    axA.set_xlim(9.6, 2.0)
     axA.set_ylim(-8, 122)
-    axA.set_xticks([8, 6, 5, 4, 3, 2, 1])
-    axA.set_xlabel("Nominal bits per weight")
+    axA.set_xticks([9, 8, 7, 6, 5, 4, 3, 2])
+    axA.set_xlabel("Actual bits per weight (file size / parameters)")
     axA.set_ylabel("MC accuracy retained (%)")
-    axA.legend(loc="lower left", fontsize=7.5, handlelength=1.6, borderaxespad=0.2)
+    axA.legend(loc="lower left", fontsize=7, handlelength=1.6, borderaxespad=0.2)
 
     # B ---------------------------------------------------------------
     tt = res["tasktype"]
@@ -1190,7 +1194,7 @@ def draw(res, st, plt):
     axB.set_xticklabels([short_lab.get(x["task"], x["task"]) for x in tt], fontsize=7.5, rotation=40, ha="right",
                         rotation_mode="anchor")
     axB.set_xlim(-0.6, len(tt) - 0.4)
-    axB.set_ylabel("Q4_K_M minus Q8_0 (points)")
+    axB.set_ylabel("Q4_K_M - Q8_0 (points)")
     lo = min(min(x["v"]) for x in tt) - 1
     axB.set_ylim(max(lo, -22), max(4, max(max(x["v"]) for x in tt) + 1))
 
