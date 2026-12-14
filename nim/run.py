@@ -209,7 +209,7 @@ def main() -> int:
                 "forced": forced, "tokens": ntok, "reasoning_chars": len(reasoning), "served_model": served,
                 "s": round(time.time() - t0, 1), "tail": final[-300:]}
 
-    t0, rows, errors = time.time(), [], []
+    t0, rows, errors, n_items = time.time(), [], [], len(idx)
     try:   # one item alone first, so any request field the endpoint rejects is adapted before the pool starts
         rows.append(one(idx[0]))
     except Exception as e:  # noqa: BLE001
@@ -231,7 +231,7 @@ def main() -> int:
            "mode": a.mode + ("_api" if a.mode == "forced" else ""), "reasoning_model": bool(a.reasoning),
            "thinking_requested": thinking, "thinking_kwargs_sent": cli.kwargs is not None,
            "decoding": cli.decoding, "budget_tokens": a.budget, "shard": a.shard, "rep": a.rep, "limit": a.limit,
-           "parallel": a.parallel, "source": source, "n_items": len(idx), "n": len(rows), "errors": errors,
+           "parallel": a.parallel, "source": source, "n_items": n_items, "n": len(rows), "errors": errors,
            "client_notes": cli.notes, "stats": STATS, "precision": "as served by the provider (not disclosed)",
            "evidence_level": "MEASURED", "machine_id": "nvidia_api_hosted", "run_url": os.environ.get("RUN_URL", ""),
            "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),

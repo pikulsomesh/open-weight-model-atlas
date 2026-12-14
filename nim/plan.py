@@ -70,6 +70,8 @@ def main() -> int:
     for c in cat:
         by_norm.setdefault(norm(c["id"]), []).append(c["id"])
     print(f"live catalog: {len(cat)} models", file=sys.stderr)
+    for c in sorted(cat, key=lambda c: c["id"]):
+        print(f"  catalog: {c['id']} owned_by={c.get('owned_by', '')} created={c.get('created', '')}", file=sys.stderr)
 
     want = f.get("models", "all")
     sel = [m for m in cfg["models"] if want == "all" or m["model_id"] in want.split(",")]
