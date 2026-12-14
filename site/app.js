@@ -271,7 +271,8 @@
     st._cells = cells;
 
     drawShortlist(models, hwCell, best);
-    $("matrix-title").textContent = st.hw === "all" ? "Compare across hardware" : `All ${models.filter((m) => !m.large).length} models that fit: ${st.meta.tiers.find((t) => t.id === st.hw)?.name || st.hw}`;
+    $("matrix-title").textContent = st.hw === "all" ? "Compare all models across devices" : `See all ${models.filter((m) => !m.large).length} models that fit`;
+    if (st.hw === "all") $("all-models").open = true;
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show bigger models for comparison" under More options.` : "";
     if (!models.length) { $("matrix").innerHTML = '<tr><td class="muted">No models match these filters.</td></tr>'; $("more").hidden = true; return; }
     // Rows = models (best score first), columns = compute tiers. Long lists are paged.
@@ -308,30 +309,28 @@
       return;
     }
     const tier = st.meta.tiers.find((t) => t.id === st.hw) || { name: st.hw };
-    const top = models.filter((m) => !m.large).slice(0, 5);
+    const top = models.filter((m) => !m.large).slice(0, 3);
     if (!top.length) { box.innerHTML = `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`; return; }
+    // Three cards, three facts each (quality, speed, license). Everything else is one click away.
     const card = (m, k) => {
       const c = hwCell(m.id), i = st._cells.indexOf(c);
       const r = recById()[c.best_variant_id] || m.rec;
       const ns = r.norm_score?.[st.sub];
-      const sp = c.speed ? `${fmtNum(c.speed.value)}${pm(c.speed)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}` : '<span class="muted">no speed data</span>';
+      const sp = c.speed ? `${fmtNum(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)} ${ev(c.speed.evidence_level)}` : '<span class="muted">not measured yet</span>';
       return `<li class="pick">
         <div class="pick-head"><span class="pick-rank">${k + 1}</span>
           <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
-          <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}</div></div></div>
+          <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${r.min_mem_gb != null ? ` · needs ${esc(r.min_mem_gb >= 10 ? Math.round(r.min_mem_gb) : r.min_mem_gb.toFixed(1))} GB` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> of best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${sp}</dd>
-          <dt>Memory</dt><dd>${r.min_mem_gb != null ? `about ${esc(fmtNum(r.min_mem_gb))} GB` : "unknown"}${r.disk_gb != null ? ` <span class="muted">· ${esc(fmtNum(r.disk_gb))} GB download</span>` : ""}${c.feasibility === "tight" ? ' <span class="muted">· fits only tightly</span>' : ""}</dd>
-          <dt>Version</dt><dd>${esc(c.quant_label || "")}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
-        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<button type="button" class="link" data-cell="${i}">Details and how to run</button>${st.demoIds.has(m.id) ? ` <a href="demo/#model=${encodeURIComponent(m.id)}">Try it live</a>` : ""}</div></li>`;
+        <div class="pick-actions">${fileUrl(r, m) ? `<a href="${esc(fileUrl(r, m))}" target="_blank" rel="noopener">Get the file</a>` : ""}<button type="button" class="link" data-cell="${i}">More details</button></div></li>`;
     };
     const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
-    box.innerHTML = `<h2>Top picks: ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
-      <p class="small muted">${tier.representative ? "Example: " + esc(tier.representative) + ". " : ""}Ranked by quality, then speed, among models that fit${st.fam ? ` from the ${esc(st.fam)} family` : ""}${st.lic.size < 5 ? " under your license choice" : ""}.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}
-      <button type="button" class="link" data-hw-all>Compare all hardware</button></p>
+    box.innerHTML = `<h2>Top 3 for ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
+      <p class="small muted">Quality is % of the best open model for this task. ${ev("MEASURED")} measured here, ${ev("PUBLISHED")} published, ${ev("PREDICTED")} predicted.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}</p>
       <ol class="picks">${top.map(card).join("")}</ol>`;
   }
 

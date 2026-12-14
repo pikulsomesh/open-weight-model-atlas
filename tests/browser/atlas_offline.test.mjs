@@ -28,8 +28,9 @@ try {
   const fitTier = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).edge?.fit_tiers?.[0]);
   if (fitTier && defHw !== fitTier) fail(`default hardware should be ${fitTier}, got ${defHw}`);
   if (fitTier && !(await page.$$("#shortlist .pick")).length && !/No model fits/.test(await page.textContent("#shortlist"))) fail("shortlist should show picks or say none fit");
+  if ((await page.$$("#shortlist .pick")).length > 3) fail("show at most three top picks");
   await page.goto(`http://localhost:${port}/#hw=all`);
-  await page.waitForSelector("#matrix thead th");
+  await page.waitForSelector("#matrix thead th", { state: "attached" });
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
   // Columns = compute tiers, rows = models.
   const nTiers = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).tiers.length);
@@ -89,7 +90,7 @@ try {
   if (!sub.startsWith("speech.")) fail("area tab did not switch: " + sub);
   if (errors.length) fail("page errors: " + errors.join(" | "));
   await page.goto(`http://localhost:${port}/#task=text.chat`);
-  await page.waitForSelector("#matrix thead th");
+  await page.waitForSelector("#matrix thead th", { state: "attached" });
   await page.screenshot({ path: process.env.SHOT || "/tmp/atlas.png", fullPage: true });
   // Sun/moon toggle switches the theme and remembers it across pages.
   const theme0 = await page.getAttribute("html", "data-theme");
@@ -99,10 +100,10 @@ try {
   await page.goto(`http://localhost:${port}/about.html`);
   if ((await page.getAttribute("html", "data-theme")) !== theme1) fail("theme choice should carry to other pages");
   await page.goto(`http://localhost:${port}/#task=text.chat`);
-  await page.waitForSelector("#matrix thead th");
+  await page.waitForSelector("#matrix thead th", { state: "attached" });
   // Guide links (#q=tier,task,lic) set the sidebar.
   await page.goto(`http://localhost:${port}/#q=cpu_4c_8g,speech.asr,commercial`);
-  await page.waitForSelector("#matrix thead th, #matrix td");
+  await page.waitForSelector("#matrix thead th, #matrix td", { state: "attached" });
   if ((await page.$eval('#areas input[name="task"]:checked', (i) => i.value)) !== "speech.asr" || (await hwVal()) !== "cpu_4c_8g") fail("#q= should set task and device");
   if ((await page.$eval("#lic-use input:checked", (i) => i.value)) !== "commercial_ab") fail("#q=...,commercial should pick license tier A or B");
   await page.setViewportSize({ width: 375, height: 800 });
@@ -130,7 +131,7 @@ try {
     const errs = [];
     real.on("pageerror", (e) => errs.push(e.message));
     await real.goto(`http://localhost:${port}/`);
-    await real.waitForSelector("#matrix tbody tr th", { timeout: 60000 });
+    await real.waitForSelector("#matrix tbody tr th", { state: "attached", timeout: 60000 });
     if (await real.isVisible("#sample-banner")) fail("real snapshot present but sample banner shown");
     const defTask = await real.$eval('#areas input[name="task"]:checked', (i) => i.value);
     if (defTask !== "text.chat") fail("default task should be text.chat (taxonomy order), got " + defTask);

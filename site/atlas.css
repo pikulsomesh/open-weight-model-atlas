@@ -198,3 +198,12 @@ details.how-scored summary { cursor: pointer; color: var(--link); }
   .filters.open { display: block; }
 }
 #hw .opt:not(:has(input:checked)) .opt-hint { display: none; }
+/* Top-3 cards stay short: evidence shows as its symbol only (full word in the tooltip and the key above). */
+.pick .ev { font-size: 0; padding: 0 3px; border: 0; }
+.pick .ev::before { font-size: 11px; margin: 0; }
+.pick .lic .lic-code { display: none; }
+ol.picks { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+@media (max-width: 1000px) { ol.picks { grid-template-columns: 1fr; } }
+details.all-models { margin-top: 18px; }
+details.all-models > summary { cursor: pointer; color: var(--link); }
+details.all-models > summary h2 { display: inline; font-size: 1.05em; color: var(--link); }
