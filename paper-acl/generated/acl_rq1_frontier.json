@@ -5159,38 +5159,10 @@
       "params": 3821079552.0,
       "lic": "A",
       "raw": 66.7
-     },
-     "INH-q": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     },
-     "PRED-q": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
      }
     },
     "5B": {
      "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     },
-     "INH-q": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     },
-     "PRED-q": {
       "score": 72.34273318872017,
       "model": "microsoft/Phi-3-mini-128k-instruct",
       "params": 3821079552.0,
@@ -5205,38 +5177,10 @@
       "params": 3821079552.0,
       "lic": "A",
       "raw": 66.7
-     },
-     "INH-q": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     },
-     "PRED-q": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
      }
     },
     "7B": {
      "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     },
-     "INH-q": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     },
-     "PRED-q": {
       "score": 72.34273318872017,
       "model": "microsoft/Phi-3-mini-128k-instruct",
       "params": 3821079552.0,
@@ -5260,11 +5204,11 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
+      "raw": 82.93144000000001
      }
     },
     "9B": {
@@ -5283,11 +5227,11 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
+      "raw": 82.93144000000001
      }
     },
     "10B": {
@@ -5306,112 +5250,22 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
+      "raw": 82.93144000000001
      }
     }
    },
    "tiers": {
     "sbc_4g": {},
-    "sbc_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "phone_8g": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "jetson_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "cpu_4c_8g": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "apple_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "gpu_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
+    "sbc_8g": {},
+    "phone_8g": {},
+    "jetson_8g": {},
+    "cpu_4c_8g": {},
+    "apple_8g": {},
+    "gpu_8g": {},
     "cpu_4c_16g": {
      "INH-q": {
       "score": 91.54013015184381,
@@ -5421,43 +5275,14 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
+      "raw": 82.93144000000001
      }
     },
-    "apple_16g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     }
-    },
+    "apple_16g": {},
     "gpu_16g": {
      "INH-q": {
       "score": 91.54013015184381,
@@ -5472,13 +5297,6 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
      }
     }
    },
@@ -5487,93 +5305,11 @@
     "1.5": {},
     "2": {},
     "3": {},
-    "4": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "5": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "6": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "8": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "10": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     }
-    },
+    "4": {},
+    "5": {},
+    "6": {},
+    "8": {},
+    "10": {},
     "12": {
      "INH-q": {
       "score": 91.54013015184381,
@@ -5583,28 +5319,14 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
+      "raw": 82.93144000000001
      }
     },
     "16": {
-     "PUB-orig": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
      "INH-q": {
       "score": 91.54013015184381,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
@@ -5613,11 +5335,11 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.54013015184381,
+      "score": 91.09158351409978,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 84.4
+      "raw": 83.98644
      }
     }
    },
@@ -5636,198 +5358,18 @@
     },
     "memory.sbc_4g": {},
     "both.sbc_4g": {},
-    "memory.sbc_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "both.sbc_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "memory.phone_8g": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "both.phone_8g": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "memory.jetson_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "both.jetson_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "memory.cpu_4c_8g": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "both.cpu_4c_8g": {
-     "INH-q": {
-      "score": 71.58351409978307,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 66.0
-     },
-     "PRED-q": {
-      "score": 69.68655097613882,
-      "model": "Qwen/Qwen3-4B",
-      "params": 4022468096.0,
-      "lic": "A",
-      "raw": 64.25099999999999
-     }
-    },
-    "memory.apple_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "both.apple_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "memory.gpu_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
-    "both.gpu_8g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     }
-    },
+    "memory.sbc_8g": {},
+    "both.sbc_8g": {},
+    "memory.phone_8g": {},
+    "both.phone_8g": {},
+    "memory.jetson_8g": {},
+    "both.jetson_8g": {},
+    "memory.cpu_4c_8g": {},
+    "both.cpu_4c_8g": {},
+    "memory.apple_8g": {},
+    "both.apple_8g": {},
+    "memory.gpu_8g": {},
+    "both.gpu_8g": {},
     "memory.cpu_4c_16g": {
      "INH-q": {
       "score": 91.54013015184381,
@@ -5837,18 +5379,11 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
+      "raw": 82.93144000000001
      }
     },
     "both.cpu_4c_16g": {
@@ -5860,66 +5395,15 @@
       "raw": 84.4
      },
      "PRED-q": {
-      "score": 91.09158351409978,
+      "score": 89.94733188720174,
       "model": "Qwen/Qwen2.5-7B-Instruct-1M",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
+      "raw": 82.93144000000001
      }
     },
-    "memory.apple_16g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     }
-    },
-    "both.apple_16g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 91.09158351409978,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
-     }
-    },
+    "memory.apple_16g": {},
+    "both.apple_16g": {},
     "memory.gpu_16g": {
      "INH-q": {
       "score": 91.54013015184381,
@@ -5934,13 +5418,6 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
      }
     },
     "both.gpu_16g": {
@@ -5957,13 +5434,6 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 83.98644
-     },
-     "PUB-orig": {
-      "score": 72.34273318872017,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 66.7
      }
     }
    }
@@ -5995,38 +5465,10 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 35.6
-     },
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
      }
     },
     "9B": {
      "PUB-orig": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
       "score": 58.745874587458744,
       "model": "Qwen/Qwen2.5-7B-Instruct",
       "params": 7615616512.0,
@@ -6041,137 +5483,33 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 35.6
-     },
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
      }
     }
    },
    "tiers": {
     "sbc_4g": {},
-    "sbc_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "sbc_8g": {},
     "phone_8g": {},
-    "jetson_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "jetson_8g": {},
     "cpu_4c_8g": {},
-    "apple_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "gpu_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "cpu_4c_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "apple_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "apple_8g": {},
+    "gpu_8g": {},
+    "cpu_4c_16g": {},
+    "apple_16g": {},
     "gpu_16g": {
      "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
+      "score": 50.82508250825082,
+      "model": "zai-org/glm-4-9b-chat-hf",
+      "params": 9399951360.0,
+      "lic": "E",
+      "raw": 30.8
      },
      "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
+      "score": 50.25584158415841,
+      "model": "zai-org/glm-4-9b-chat-hf",
+      "params": 9399951360.0,
+      "lic": "E",
+      "raw": 30.45504
      }
     }
    },
@@ -6181,107 +5519,25 @@
     "2": {},
     "3": {},
     "4": {},
-    "5": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "6": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "8": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "10": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "12": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "5": {},
+    "6": {},
+    "8": {},
+    "10": {},
+    "12": {},
     "16": {
-     "PUB-orig": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
      "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
+      "score": 50.82508250825082,
+      "model": "zai-org/glm-4-9b-chat-hf",
+      "params": 9399951360.0,
+      "lic": "E",
+      "raw": 30.8
      },
      "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
+      "score": 50.25584158415841,
+      "model": "zai-org/glm-4-9b-chat-hf",
+      "params": 9399951360.0,
+      "lic": "E",
+      "raw": 30.45504
      }
     }
    },
@@ -6300,240 +5556,45 @@
     },
     "memory.sbc_4g": {},
     "both.sbc_4g": {},
-    "memory.sbc_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "both.sbc_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "memory.sbc_8g": {},
+    "both.sbc_8g": {},
     "memory.phone_8g": {},
     "both.phone_8g": {},
-    "memory.jetson_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "both.jetson_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "memory.jetson_8g": {},
+    "both.jetson_8g": {},
     "memory.cpu_4c_8g": {},
     "both.cpu_4c_8g": {},
-    "memory.apple_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "both.apple_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "memory.gpu_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "both.gpu_8g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "memory.cpu_4c_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "both.cpu_4c_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "memory.apple_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
-    "both.apple_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    },
+    "memory.apple_8g": {},
+    "both.apple_8g": {},
+    "memory.gpu_8g": {},
+    "both.gpu_8g": {},
+    "memory.cpu_4c_16g": {},
+    "both.cpu_4c_16g": {},
+    "memory.apple_16g": {},
+    "both.apple_16g": {},
     "memory.gpu_16g": {
      "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
+      "score": 50.82508250825082,
+      "model": "zai-org/glm-4-9b-chat-hf",
+      "params": 9399951360.0,
+      "lic": "E",
+      "raw": 30.8
      },
      "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
+      "score": 50.25584158415841,
+      "model": "zai-org/glm-4-9b-chat-hf",
+      "params": 9399951360.0,
+      "lic": "E",
+      "raw": 30.45504
      }
     },
-    "both.gpu_16g": {
-     "INH-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     },
-     "PRED-q": {
-      "score": 58.745874587458744,
-      "model": "Qwen/Qwen2.5-7B-Instruct",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 35.6
-     }
-    }
+    "both.gpu_16g": {}
    }
   },
   {
    "sub": "retrieval.embeddings",
    "metric": "mteb_mean",
-   "cls": "gap",
+   "cls": "edge-ref",
    "n": 97,
    "n_edge": 95,
    "n_big": 2,
@@ -8966,6 +8027,34 @@
    68.69
   ]
  ],
+ "split": {
+  "ifeval": {
+   "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+   "pub": 81.3604569209697,
+   "q8": 81.82000000000001,
+   "q4": 81.08999999999999,
+   "ref": 89.97581971391465,
+   "pub_pct": 90.42480210756825,
+   "measq8_pct": 90.9355427493223,
+   "measq4_pct": 90.12421365854978,
+   "q8_fit": "fits",
+   "q8_mem": 9.35,
+   "q8_fit_how": "cataloged"
+  },
+  "gpqa_diamond": {
+   "model": "Qwen/Qwen3.5-9B",
+   "pub": 78.97727272727273,
+   "q8": 68.69,
+   "q4": 57.07,
+   "ref": 94.1919191919192,
+   "pub_pct": 83.84718498659517,
+   "measq8_pct": 72.9255764075067,
+   "measq4_pct": 60.58906166219839,
+   "q8_fit": "tight",
+   "q8_mem": 11.600359003994564,
+   "q8_fit_how": "extrapolated"
+  }
+ },
  "coverage": {
   "by_metric": {
    "lmarena_text": [
@@ -9281,6 +8370,208 @@
     "base": 0,
     "any": 24
    }
+  },
+  "by_metric_pop": {
+   "lmarena_text|bottom quartile": [
+    274,
+    5
+   ],
+   "ifeval|bottom quartile": [
+    274,
+    45
+   ],
+   "gpqa_diamond|bottom quartile": [
+    274,
+    1
+   ],
+   "aime|bottom quartile": [
+    274,
+    0
+   ],
+   "swebench_verified|bottom quartile": [
+    274,
+    0
+   ],
+   "bigcodebench_complete|bottom quartile": [
+    274,
+    9
+   ],
+   "ruler_128k|bottom quartile": [
+    274,
+    3
+   ],
+   "longbench_v2|bottom quartile": [
+    274,
+    0
+   ],
+   "mteb_mean|bottom quartile": [
+    8,
+    2
+   ],
+   "rerank_ndcg10|bottom quartile": [
+    55,
+    6
+   ],
+   "lmarena_text|2nd quartile": [
+    225,
+    3
+   ],
+   "ifeval|2nd quartile": [
+    225,
+    24
+   ],
+   "gpqa_diamond|2nd quartile": [
+    225,
+    0
+   ],
+   "aime|2nd quartile": [
+    225,
+    0
+   ],
+   "swebench_verified|2nd quartile": [
+    225,
+    0
+   ],
+   "bigcodebench_complete|2nd quartile": [
+    225,
+    3
+   ],
+   "ruler_128k|2nd quartile": [
+    225,
+    0
+   ],
+   "longbench_v2|2nd quartile": [
+    225,
+    0
+   ],
+   "mteb_mean|2nd quartile": [
+    99,
+    13
+   ],
+   "rerank_ndcg10|2nd quartile": [
+    13,
+    3
+   ],
+   "lmarena_text|3rd quartile": [
+    209,
+    9
+   ],
+   "ifeval|3rd quartile": [
+    209,
+    63
+   ],
+   "gpqa_diamond|3rd quartile": [
+    209,
+    0
+   ],
+   "aime|3rd quartile": [
+    209,
+    0
+   ],
+   "swebench_verified|3rd quartile": [
+    209,
+    0
+   ],
+   "bigcodebench_complete|3rd quartile": [
+    209,
+    6
+   ],
+   "ruler_128k|3rd quartile": [
+    209,
+    3
+   ],
+   "longbench_v2|3rd quartile": [
+    209,
+    1
+   ],
+   "mteb_mean|3rd quartile": [
+    108,
+    9
+   ],
+   "rerank_ndcg10|3rd quartile": [
+    20,
+    3
+   ],
+   "lmarena_text|top quartile": [
+    121,
+    11
+   ],
+   "ifeval|top quartile": [
+    121,
+    54
+   ],
+   "gpqa_diamond|top quartile": [
+    121,
+    5
+   ],
+   "aime|top quartile": [
+    121,
+    0
+   ],
+   "swebench_verified|top quartile": [
+    121,
+    0
+   ],
+   "bigcodebench_complete|top quartile": [
+    121,
+    16
+   ],
+   "ruler_128k|top quartile": [
+    121,
+    4
+   ],
+   "longbench_v2|top quartile": [
+    121,
+    2
+   ],
+   "mteb_mean|top quartile": [
+    185,
+    32
+   ],
+   "rerank_ndcg10|top quartile": [
+    31,
+    12
+   ],
+   "lmarena_text|top decile": [
+    40,
+    3
+   ],
+   "ifeval|top decile": [
+    40,
+    20
+   ],
+   "gpqa_diamond|top decile": [
+    40,
+    4
+   ],
+   "aime|top decile": [
+    40,
+    0
+   ],
+   "swebench_verified|top decile": [
+    40,
+    0
+   ],
+   "bigcodebench_complete|top decile": [
+    40,
+    8
+   ],
+   "ruler_128k|top decile": [
+    40,
+    3
+   ],
+   "longbench_v2|top decile": [
+    40,
+    2
+   ],
+   "mteb_mean|top decile": [
+    81,
+    21
+   ],
+   "rerank_ndcg10|top decile": [
+    14,
+    8
+   ]
   }
  },
  "reference_age": [
@@ -9376,7 +8667,7 @@
   },
   {
    "metric": "mteb_mean",
-   "cls": "gap",
+   "cls": "edge-ref",
    "ref": "JCorners/Ingot-8B-R3",
    "ref_y": 75.97950975609756,
    "ref_params": 8000000000.0,
@@ -9408,206 +8699,251 @@
    "group": "Evidence class (16 GB laptop)",
    "label": "original file only",
    "key": "ev.puborig",
-   "n": 5,
+   "n": 3,
    "median": 77.38693467336684,
    "lo": 55.56300268096515,
-   "hi": 98.37972362189178
+   "hi": 88.36206524938694
   },
   {
    "group": "Evidence class (16 GB laptop)",
    "label": "predicted quantized",
    "key": "ev.predq",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Evidence class (16 GB laptop)",
    "label": "inherited, lossless",
    "key": "ev.inhq",
-   "n": 6,
+   "n": 4,
    "median": 88.39988082131555,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
    "group": "Lowest bit width counted (16 GB laptop, predicted)",
    "label": "$\\geq$2.5 bits",
    "key": "bits.25",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Lowest bit width counted (16 GB laptop, predicted)",
    "label": "$\\geq$3.5 bits",
    "key": "bits.35",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Lowest bit width counted (16 GB laptop, predicted)",
    "label": "$\\geq$4.5 bits",
    "key": "bits.45",
-   "n": 6,
-   "median": 87.76340167940208,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 3,
+   "median": 84.6457621440536,
+   "lo": 59.380998659517424,
+   "hi": 91.71965016731717
   },
   {
    "group": "Lowest bit width counted (16 GB laptop, predicted)",
    "label": "$\\geq$6 bits",
    "key": "bits.60",
-   "n": 6,
-   "median": 87.76340167940208,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 3,
+   "median": 84.6457621440536,
+   "lo": 59.380998659517424,
+   "hi": 91.71965016731717
   },
   {
    "group": "Lowest bit width counted (16 GB laptop, predicted)",
    "label": "$\\geq$8 bits",
    "key": "bits.80",
-   "n": 5,
+   "n": 3,
    "median": 77.38693467336684,
    "lo": 55.56300268096515,
-   "hi": 98.37972362189178
+   "hi": 88.36206524938694
   },
   {
    "group": "Fit rule (16 GB laptop, predicted)",
    "label": "fits or tight (default)",
    "key": "fit.default",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Fit rule (16 GB laptop, predicted)",
    "label": "fits only (90\\% of usable memory)",
    "key": "fit.strict",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 3,
+   "median": 84.84185929648243,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Fit rule (16 GB laptop, predicted)",
    "label": "12 GB for the model, +0 GB buffer",
    "key": "fit.buf00",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Fit rule (16 GB laptop, predicted)",
    "label": "12 GB for the model, +1.5 GB buffer",
    "key": "fit.buf15",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 3,
+   "median": 84.84185929648243,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Reference (16 GB laptop, predicted)",
    "label": "best open model (default)",
    "key": "ref.best",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Reference (16 GB laptop, predicted)",
    "label": "second-best open model",
    "key": "ref.second",
-   "n": 6,
-   "median": 90.01443417446907,
+   "n": 4,
+   "median": 89.43220459389511,
    "lo": 60.024695121951225,
-   "hi": 98.38954627943592
+   "hi": 95.41825298779062
   },
   {
    "group": "Reference (16 GB laptop, predicted)",
    "label": "best after dropping the top large model",
    "key": "ref.drop1",
-   "n": 6,
-   "median": 90.01443417446907,
+   "n": 4,
+   "median": 89.43220459389511,
    "lo": 60.024695121951225,
-   "hi": 98.37972362189178
+   "hi": 95.41825298779062
   },
   {
    "group": "Reference (16 GB laptop, predicted)",
    "label": "best after dropping the top 3 large models",
    "key": "ref.drop3",
-   "n": 6,
+   "n": 4,
    "median": 92.4433827435157,
    "lo": 60.89103092783505,
-   "hi": 98.37972362189178
+   "hi": 96.88252336448599
   },
   {
    "group": "Reference (16 GB laptop, predicted)",
    "label": "best open model without hand-resolved rows",
    "key": "ref.nohand",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Score age (16 GB laptop, predicted)",
    "label": "scores at most 24 months old (both sides)",
    "key": "age.le24",
-   "n": 6,
-   "median": 75.2362910868086,
+   "n": 4,
+   "median": 74.66416527335959,
    "lo": 43.092156521739135,
-   "hi": 98.37972362189178
+   "hi": 96.22768906655428
   },
   {
    "group": "Score age (16 GB laptop, predicted)",
    "label": "scores at most 12 months old (both sides)",
    "key": "age.le12",
-   "n": 5,
-   "median": 91.09158351409978,
-   "lo": 58.745874587458744,
+   "n": 3,
+   "median": 89.94733188720174,
+   "lo": 59.380998659517424,
    "hi": 100.0
   },
   {
    "group": "Score source (16 GB laptop, predicted)",
    "label": "self-reported model-card rows included",
    "key": "self",
-   "n": 6,
-   "median": 87.96672140529111,
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
+  },
+  {
+   "group": "Score scale (16 GB laptop, predicted)",
+   "label": "GPQA chance-adjusted (25\\% floor)",
+   "key": "scale.chance",
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 44.70479014598539,
+   "hi": 91.93213525533574
+  },
+  {
+   "group": "Score scale (16 GB laptop, predicted)",
+   "label": "range-normalized (min to reference)",
+   "key": "scale.range",
+   "n": 4,
+   "median": 86.23871420614914,
+   "lo": 46.08225088967971,
+   "hi": 91.37083020140506
+  },
+  {
+   "group": "Reference age (16 GB laptop, predicted)",
+   "label": "only metrics with a reference score $\\leq$12 months old",
+   "key": "freshref",
+   "n": 2,
+   "median": 74.66416527335959,
+   "lo": 59.380998659517424,
+   "hi": 89.94733188720174
+  },
+  {
+   "group": "Long-context KV cache (16 GB laptop, predicted)",
+   "label": "8-bit KV cache at 128k",
+   "key": "kv8",
+   "n": 5,
+   "median": 84.84185929648243,
+   "lo": 50.25584158415841,
+   "hi": 91.93213525533574
+  },
+  {
+   "group": "Long-context KV cache (16 GB laptop, predicted)",
+   "label": "4k-token cache (atlas default, not task-aware)",
+   "key": "kv4k",
+   "n": 5,
+   "median": 84.84185929648243,
    "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "hi": 91.93213525533574
   },
   {
    "group": "Device tier (predicted)",
    "label": "Pi 5 4 GB",
    "key": "tier.sbc4g",
-   "n": 4,
-   "median": 73.86280480776924,
+   "n": 3,
+   "median": 62.60643216080402,
    "lo": 40.3485254691689,
-   "hi": 98.37972362189178
+   "hi": 85.11917745473444
   },
   {
    "group": "Device tier (predicted)",
    "label": "Pi 5 8 GB",
    "key": "tier.sbc8g",
-   "n": 6,
-   "median": 87.96672140529111,
+   "n": 3,
+   "median": 84.84185929648243,
    "lo": 58.573585790884714,
-   "hi": 98.37972362189178
+   "hi": 91.93213525533574
   },
   {
    "group": "Device tier (predicted)",
    "label": "Phone 8 GB",
    "key": "tier.phone8g",
-   "n": 4,
-   "median": 67.19935589007946,
+   "n": 3,
+   "median": 64.7121608040201,
    "lo": 54.090583109919564,
    "hi": 87.9821083688146
   },
@@ -9615,64 +8951,64 @@
    "group": "Device tier (predicted)",
    "label": "Jetson 8 GB",
    "key": "tier.jetson8g",
-   "n": 6,
-   "median": 87.96672140529111,
+   "n": 3,
+   "median": 84.84185929648243,
    "lo": 58.573585790884714,
-   "hi": 98.37972362189178
+   "hi": 91.93213525533574
   },
   {
    "group": "Device tier (predicted)",
    "label": "Laptop 8 GB",
    "key": "tier.cpu4c8g",
-   "n": 5,
-   "median": 69.68655097613882,
+   "n": 3,
+   "median": 64.7121608040201,
    "lo": 54.090583109919564,
-   "hi": 98.37972362189178
+   "hi": 87.9821083688146
   },
   {
    "group": "Device tier (predicted)",
    "label": "Mac 8 GB",
    "key": "tier.apple8g",
-   "n": 6,
-   "median": 87.80959214542386,
+   "n": 3,
+   "median": 84.84185929648243,
    "lo": 54.86290884718498,
-   "hi": 98.37972362189178
+   "hi": 90.77732499436529
   },
   {
    "group": "Device tier (predicted)",
    "label": "GPU 8 GB",
    "key": "tier.gpu8g",
-   "n": 6,
-   "median": 87.96672140529111,
+   "n": 3,
+   "median": 84.84185929648243,
    "lo": 58.573585790884714,
-   "hi": 98.37972362189178
+   "hi": 91.93213525533574
   },
   {
    "group": "Device tier (predicted)",
    "label": "Laptop 16 GB",
    "key": "tier.cpu4c16g",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Device tier (predicted)",
    "label": "Mac 16 GB",
    "key": "tier.apple16g",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 98.37972362189178
+   "n": 3,
+   "median": 84.84185929648243,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
   },
   {
    "group": "Device tier (predicted)",
    "label": "GPU 16 GB",
    "key": "tier.gpu16g",
-   "n": 6,
-   "median": 87.96672140529111,
-   "lo": 58.745874587458744,
-   "hi": 99.99001656383675
+   "n": 5,
+   "median": 84.84185929648243,
+   "lo": 50.25584158415841,
+   "hi": 91.93213525533574
   }
  ]
 }
