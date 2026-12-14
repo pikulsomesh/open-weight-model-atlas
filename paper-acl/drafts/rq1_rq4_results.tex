@@ -1,6 +1,8 @@
 % Draft results text for RQ1 + RQ4 (ACL). Every number is an \AV{acl.rq1.*} key from
 % paper-acl/generated/acl_rq1_numbers.tex (paper-acl/analyses/rq1_frontier.py). Figure: fig_acl_frontier.pdf.
-% Main table: tab_acl_frontier.tex. Appendix tables: tab_acl_rq1_{caps,views,tiers,coverage,refage,sensitivity}.tex.
+% Main table: tab_acl_frontier.tex. Appendix tables: tab_acl_rq1_{caps,views,tiers,coverage,refage,sensitivity,
+% pred,priorcheck,cells}.tex. Round 2: Predicted is a sensitivity label only (prior check, sec:rq1 "Is the retention
+% prior valid?"); headline numbers use Original, Measured and Lossless.
 
 \section{How close do local models get to the open frontier?}\label{sec:rq1}
 
@@ -30,7 +32,23 @@ estimate is never a task metric: it is the \AV{acl.rq1.pred.metric} of the GGUF 
 matches (\AV{acl.rq1.pred.rows.measured} rows), otherwise the median of the measured models in the same size bucket
 and quantization type (\AV{acl.rq1.pred.rows.bucket} rows). No quantized file has a task-metric measurement on
 \AV{acl.rq1.pred.untested}, so predictions there are extrapolated from multiple-choice retention. \emph{Lossless}: the
-fitting quantized file credited with the original's score, an upper bound.
+fitting quantized file credited with the original's score, an upper bound. We report Original (a lower bound, since
+it ignores quantized files), Measured where it exists, and Lossless (an upper bound). Predicted is reported only as a
+sensitivity label, because the check below shows that its retention prior does not rank files on the tasks we can
+test.
+
+\paragraph{Is the retention prior valid?} We compare the prior with measured task retention on the same files: the
+Q4\_K\_M-to-Q8\_0 IFEval ratio for \AV{acl.rq1.prior.ifeval.n} models with a prior (\AV{acl.rq1.prior.ifeval.noprior}
+models below 1B have none) and the GPQA Diamond ratio for \AV{acl.rq1.prior.gpqadiamond.n} model (appendix
+Table~\ref{tab:acl-rq1-priorcheck}). On IFEval the prior is calibrated on average: its median absolute error is
+\AV{acl.rq1.prior.ifeval.mae} points with a signed bias of \AV{acl.rq1.prior.ifeval.bias}, below the item-sampling
+noise of one run (\AV{acl.rq1.prior.ifeval.noise} points), and \AV{acl.rq1.prior.ifeval.within2} of the
+\AV{acl.rq1.prior.ifeval.n} predictions fall within 2 points. It does not rank files, however (Spearman
+$\rho=\AV{acl.rq1.prior.ifeval.rho}$), and its largest miss is \AV{acl.rq1.prior.ifeval.maxerr} points. On GPQA Diamond
+it predicts \AV{acl.rq1.prior.gpqadiamond.predicted.median}\% retention where we measure
+\AV{acl.rq1.prior.gpqadiamond.measured.median}\%, an error of \AV{acl.rq1.prior.gpqadiamond.bias} points, more than
+three times the run noise. A multiple-choice retention prior therefore says little about reasoning under quantization,
+and we keep it out of the headline.
 
 \paragraph{The answer depends on the task.} With no memory limit, the best original checkpoint of at most 4B
 parameters reaches \AV{acl.rq1.cap.4b.ifeval}\% of the reference on IFEval, \AV{acl.rq1.cap.4b.bigcodebenchcomplete}\%
@@ -45,9 +63,14 @@ reasoning needs the largest models in the edge range. Chance-adjusted (25\% floo
 
 \paragraph{Memory, quantization and the harness change the picture.} On a 16\,GB laptop the four labels give
 different answers for the same metric (Figure~\ref{fig:acl-frontier}A, right block; Table~\ref{tab:acl-frontier}).
-For GPQA Diamond the best original file that fits reaches \AV{acl.rq1.tier.cpu4c16g.gpqadiamond.puborig}\%, the best
-predicted quantized file \AV{acl.rq1.tier.cpu4c16g.gpqadiamond.predq}\% and the lossless assumption
-\AV{acl.rq1.tier.cpu4c16g.gpqadiamond.inhq}\%. The lossless value is the published full-precision score of
+For GPQA Diamond the best original file that fits reaches \AV{acl.rq1.tier.cpu4c16g.gpqadiamond.puborig}\%
+(95\% interval \AV{acl.rq1.cell.gpqadiamond.host_puborig.cilo}--\AV{acl.rq1.cell.gpqadiamond.host_puborig.cihi},
+\AV{acl.rq1.cell.gpqadiamond.host_puborig.n} candidates), our measured 4-bit file
+\AV{acl.rq1.tier.cpu4c16g.gpqadiamond.measq}\% (\AV{acl.rq1.cell.gpqadiamond.host_measq.cilo}--\AV{acl.rq1.cell.gpqadiamond.host_measq.cihi})
+and the lossless bound \AV{acl.rq1.tier.cpu4c16g.gpqadiamond.inhq}\%
+(\AV{acl.rq1.cell.gpqadiamond.host_inhq.cilo}--\AV{acl.rq1.cell.gpqadiamond.host_inhq.cihi},
+\AV{acl.rq1.cell.gpqadiamond.host_inhq.n} candidates). Intervals are selection-aware bootstraps over benchmark items
+that redo the choice of the best model in each resample (appendix Table~\ref{tab:acl-rq1-cells}). The lossless value is the published full-precision score of
 \AV{acl.rq1.split.gpqadiamond.model} (\AV{acl.rq1.split.gpqadiamond.pub.raw}\%). Our own runs of that model reach
 \AV{acl.rq1.split.gpqadiamond.measq8.raw}\% at Q8\_0 (\AV{acl.rq1.split.gpqadiamond.measq8}\% of the reference; the
 Q8\_0 file is not cataloged, and its extrapolated need of \AV{acl.rq1.split.gpqadiamond.measq8.mem}\,GB fits as
@@ -59,13 +82,17 @@ precision class) and \AV{acl.rq1.split.gpqadiamond.quant} points of quantization
 IFEval the same decomposition on \AV{acl.rq1.split.ifeval.model} gives \AV{acl.rq1.split.ifeval.pub}\% published,
 \AV{acl.rq1.split.ifeval.measq8}\% at Q8\_0 and \AV{acl.rq1.split.ifeval.measq4}\% at Q4\_K\_M: neither the harness
 (\AV{acl.rq1.split.ifeval.harness} points) nor quantization (\AV{acl.rq1.split.ifeval.quant}) moves it. Over the gap
-metrics, the 16\,GB median is \AV{acl.rq1.tier.cpu4c16g.puborig.median}\% for original files
-(\AV{acl.rq1.tier.cpu4c16g.puborig.n} metrics with a fitting original) and \AV{acl.rq1.tier.cpu4c16g.predq.median}\%
-when predicted quantized files count (\AV{acl.rq1.tier.cpu4c16g.predq.n} metrics). Long context is where memory
-binds hardest. At 128k tokens only \AV{acl.rq1.view.ruler128k.cand.n} RULER-scored model fits the 16\,GB laptop
-(predicted \AV{acl.rq1.tier.cpu4c16g.ruler128k.predq}\%). No LongBench v2-scored model does, because the best
-LongBench model at or below 10B has a 32k native window. With an 8-bit cache, a LongBench model fits at
-\AV{acl.rq1.kv8.longbenchv2.predq}\%. As the memory available to the model shrinks, quantized files keep the frontier
+metrics, the 16\,GB median lies between \AV{acl.rq1.tier.cpu4c16g.puborig.median}\% for original files
+(\AV{acl.rq1.tier.cpu4c16g.puborig.n} metrics with a fitting original) and \AV{acl.rq1.tier.cpu4c16g.inhq.median}\%
+under the lossless bound (\AV{acl.rq1.tier.cpu4c16g.inhq.n} metrics). Because these medians cover different metric
+sets, we also fix the set to the \AV{acl.rq1.fixed.n} metrics scored under every cap and on the laptop
+(\AV{acl.rq1.fixed.names}): the median is \AV{acl.rq1.fixed.cap4b.median}\% at 4B, \AV{acl.rq1.fixed.cap7b.median}\% at
+7B and \AV{acl.rq1.fixed.cap10b.median}\% at 10B, and \AV{acl.rq1.fixed.hostpuborig.median}\% (original) to
+\AV{acl.rq1.fixed.hostinhq.median}\% (lossless) on the laptop. Long context is where memory binds hardest. At 128k
+tokens only \AV{acl.rq1.view.ruler128k.cand.n} RULER-scored model fits the 16\,GB laptop (lossless
+\AV{acl.rq1.tier.cpu4c16g.ruler128k.inhq}\%). No LongBench v2-scored model does, because the best LongBench model at
+or below 10B has a 32k native window. With an 8-bit cache, a LongBench model fits at
+\AV{acl.rq1.kv8.longbenchv2.inhq}\%. As the memory available to the model shrinks, quantized files keep the frontier
 much longer than original files do (Figure~\ref{fig:acl-frontier}B).
 
 \section{How much do hardware and license constraints move the frontier?}\label{sec:rq4}
@@ -77,15 +104,15 @@ appendix Table~\ref{tab:acl-rq1-views}). The license constraint alone costs litt
 of any size has a median of \AV{acl.rq1.view.commercial.median}\% of the unrestricted reference (lowest
 \AV{acl.rq1.view.commercial.min}\%), and it is the reference itself on \AV{acl.rq1.view.commercial.same} gap metrics.
 Memory is the binding constraint. On the 16\,GB laptop, adding the license rule to the memory rule changes the
-predicted frontier on \AV{acl.rq1.view.licensecost.host.predq.changed} of \AV{acl.rq1.view.licensecost.host.predq.n}
-gap metrics, by at most \AV{acl.rq1.view.licensecost.host.predq.max} points. With original files only, IFEval loses
+lossless frontier on \AV{acl.rq1.view.licensecost.host.inhq.changed} of \AV{acl.rq1.view.licensecost.host.inhq.n}
+gap metrics, by at most \AV{acl.rq1.view.licensecost.host.inhq.max} points. With original files only, IFEval loses
 \AV{acl.rq1.view.licensecost.host.puborig.max} points, because its best fitting original model is not commercially
 usable. This finding rests on few candidates for some metrics. Of the scored models with a file that fits the 16\,GB
 laptop, \AV{acl.rq1.view.ifeval.cand.comm} of \AV{acl.rq1.view.ifeval.cand.n} are commercially usable on IFEval,
 \AV{acl.rq1.view.bigcodebenchcomplete.cand.comm} of \AV{acl.rq1.view.bigcodebenchcomplete.cand.n} on BigCodeBench,
 \AV{acl.rq1.view.gpqadiamond.cand.comm} of \AV{acl.rq1.view.gpqadiamond.cand.n} on GPQA Diamond and
 \AV{acl.rq1.view.ruler128k.cand.comm} of \AV{acl.rq1.view.ruler128k.cand.n} on RULER 128k. Across the ten edge device
-tiers the predicted frontier moves mostly with usable memory: its median is \AV{acl.rq1.sens.tier.cpu4c8g.median}\%
+tiers the lossless frontier moves mostly with usable memory: its median is \AV{acl.rq1.sens.tier.cpu4c8g.median}\%
 on an 8\,GB laptop (\AV{acl.rq1.sens.tier.cpu4c8g.n} gap metrics with a fitting scored model) and
 \AV{acl.rq1.sens.tier.cpu4c16g.median}\% on a 16\,GB laptop (\AV{acl.rq1.sens.tier.cpu4c16g.n} metrics; appendix
 Table~\ref{tab:acl-rq1-tiers}).
@@ -108,14 +135,30 @@ newest self-reported IFEval reference (\AV{acl.rq1.age.ifeval.newest.model}), th
 reference score at most 12 months old gives a 16\,GB median of \AV{acl.rq1.sens.freshref.median}\%
 (\AV{acl.rq1.sens.freshref.n} metrics with a fitting model).
 
-\paragraph{Sensitivity.} The 16\,GB predicted median stays between \AV{acl.rq1.sens.robust.min}\% and
+\paragraph{Is the candidate pool stale?} Many candidates are community fine-tunes of older bases. Keeping only
+releases by the developer organization that pretrained the model (no community fine-tunes, merges or re-uploads)
+leaves the 16\,GB medians at \AV{acl.rq1.official.puborig.median}\% for original files and
+\AV{acl.rq1.official.inhq.median}\% under the lossless bound (\AV{acl.rq1.official.inhq.n} metrics), because the best
+fitting model is already an official release on most metrics (IFEval keeps \AV{acl.rq1.official.ifeval.n} of
+\AV{acl.rq1.official.ifeval.nall} candidates and reaches \AV{acl.rq1.official.ifeval.inhq}\%). The newest official
+models are rarely scored: among official releases from the 12 months before the snapshot that fit the laptop, the
+largest one has a GPQA Diamond score (\AV{acl.rq1.recent.gpqadiamond.model}, released
+\AV{acl.rq1.recent.gpqadiamond.rel}, \AV{acl.rq1.recent.gpqadiamond.inhq}\%) and an arena score
+(\AV{acl.rq1.recent.lmarenatext.model}, \AV{acl.rq1.recent.lmarenatext.inhq}\% win rate), but none has a score on
+IFEval, BigCodeBench, RULER 128k or LongBench v2.
+
+\paragraph{Sensitivity.} The 16\,GB lossless median stays between \AV{acl.rq1.sens.robust.min}\% and
 \AV{acl.rq1.sens.robust.max}\% across the fit rule (tight files excluded; a 1.5\,GB buffer), the reference choice
 (second-best model; dropping the top one or three large models; leaving out hand-resolved leaderboard rows), score age,
 self-reported rows and fresh references only (appendix Table~\ref{tab:acl-rq1-sensitivity}). Each variant's median uses
 the gap metrics with a fitting scored model under that variant; the table gives that count. Rescaling does not change
 it much (chance-adjusted GPQA \AV{acl.rq1.sens.scale.chance.median}\%, range-normalized
 \AV{acl.rq1.sens.scale.range.median}\%), though chance adjustment lowers GPQA itself to
-\AV{acl.rq1.scale.chance.gpqadiamond.predq}\%. Lowering the bit floor from 3.5 to 2.5 bits does not change it
+\AV{acl.rq1.scale.chance.gpqadiamond.inhq}\%. Counting predicted instead of lossless quantized files gives
+\AV{acl.rq1.tier.cpu4c16g.predq.median}\% (\AV{acl.rq1.tier.cpu4c16g.predq.n} metrics); the GPQA Diamond cell drops to
+\AV{acl.rq1.tier.cpu4c16g.gpqadiamond.predq}\% because the lossless pick, \AV{acl.rq1.cell.gpqadiamond.inhq.model}, has
+no retention prior, so the predicted cell falls to \AV{acl.rq1.cell.gpqadiamond.predq.model}
+(\AV{acl.rq1.cell.gpqadiamond.predq.file}; appendix Table~\ref{tab:acl-rq1-pred}). Lowering the bit floor from 3.5 to 2.5 bits does not change the lossless median
 (\AV{acl.rq1.sens.bits.25.median}\%); counting only 8-bit and original files gives \AV{acl.rq1.sens.bits.80.median}\%.
 The largest swing comes from score age: keeping only scores at most 24 months old on both sides gives
 \AV{acl.rq1.sens.age.le24.median}\%.
@@ -125,15 +168,15 @@ The largest swing comes from score age: keeping only scores at most 24 months ol
 % \caption{\textbf{How close local language models get to the open frontier depends on the task, the memory budget
 % and the kind of evidence.} \textbf{A}, best model as \% of the best open model of any size, per metric: left, by
 % parameter cap with the original checkpoint's published score; right, on a 16\,GB laptop by evidence label
-% (Original = the 16-bit file fits; Measured = our run on the fitting quantized file; Predicted = quantized file with
-% the atlas retention estimate; Lossless = quantized file credited the original score). Dashes: no scored model, which
+% (Original = the 16-bit file fits, a lower bound; Measured = our run on the fitting quantized file;
+% Lossless = quantized file credited the original score, an upper bound). Dashes: no scored model, which
 % is missing evidence, not a low score. Long-context metrics are fitted at 128k tokens. *Arena: Elo-implied expected win rate (parity = 50). (o) Reranking: our
 % harness only, no large reference. \textbf{B}, IFEval and GPQA Diamond against the memory available to the model, by
 % evidence label; filled dots are our measured quantized runs on cataloged files, the open dot our Q8\_0 GPQA run (file not cataloged, fit extrapolated). \textbf{C}, four frontiers on the 16\,GB laptop: commercially
-% usable at any size, fits, fits and commercially usable (predicted; black ticks = original files only).
+% usable at any size, fits, fits and commercially usable (lossless; black ticks = original files only).
 % \textbf{D}, share of edge-sized language models with any published or measured score, by size and by download
 % quartile. Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
 %
 % Table (tab_acl_frontier.tex): Best model as % of the best open model. Any device = original checkpoint, no memory
-% rule. Fits 16 GB laptop: Orig./Meas./Pred./Lossl. as in Fig. A. Commercial = license tier A or B: any size, and fits
-% 16 GB (predicted). ‡ arena win rate; ° no large reference.
+% rule. Fits 16 GB laptop: Orig./Meas./Lossl. as in Fig. A; n = scored candidates with a fitting file. Commercial =
+% license tier A or B: any size, and fits 16 GB as an original--lossless range ("--/x": no fitting original). ‡ arena win rate; ° no large reference.
