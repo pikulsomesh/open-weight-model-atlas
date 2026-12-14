@@ -12,6 +12,8 @@ Writes, all under --out (paper/ and its outputs are not touched):
   tab_acl_rq3_decomp.tex (appendix or main) why each shortcut fails: success / quality / memory / license / both
   tab_acl_rq3_judges.tex (appendix) judges the picks never saw: our IFEval re-runs (Q8_0, Q4_K_M files), our
                          SciFact nDCG@10 for embedders (FP32, simulated 4-bit), held-out chat metric; model bootstrap
+  tab_acl_rq3_tol.tex    (appendix) success at 1 / 2 / 5 points and at the measured harness noise, as used and screened
+  tab_acl_rq3_sig.tex    (appendix) metric-level sign and sign-flip permutation tests (7 metric clusters)
   tab_acl_rq3_rob.tex    (appendix) sensitivity rows
   rq3_cells.json         one row per cell and strategy (for the rewrite thread and for audits)
 
@@ -92,11 +94,23 @@ ELO = {"lmarena_text"}            # reported, never pooled with ratio metrics
 TIERS = D.TIERS
 TIER_LABEL = D.TIER_LABEL
 HOST = D.HOST
-STRATS = ["largest", "downloads", "newest", "topscore", "atlas"]
-NAIVE = ["largest", "downloads", "newest", "topscore"]
-S_LABEL = {"largest": "Largest that fits", "downloads": "Most downloaded", "newest": "Newest",
+STRATS = ["largest", "recentofficial", "downloads", "newest", "topscore", "atlas"]
+NAIVE = ["largest", "recentofficial", "downloads", "newest", "topscore"]
+# "Official" = released by the lab that trained the base model (no community fine-tunes): the repo's organisation is
+# in this list and the declared base model, if any, comes from the same organisation. Recent = released in the 12
+# months before the snapshot date. Base checkpoints (name ends in -Base/-base or -pt) are skipped.
+OFFICIAL_ORGS = {"Qwen", "google", "meta-llama", "microsoft", "mistralai", "ibm-granite", "LGAI-EXAONE",
+                 "deepseek-ai", "nvidia", "allenai", "01-ai", "zai-org", "THUDM", "HuggingFaceTB", "openbmb",
+                 "internlm", "tiiuae", "CohereLabs", "CohereForAI", "apple", "baidu", "tencent", "moonshotai",
+                 "stepfun-ai", "Snowflake", "BAAI", "intfloat", "nomic-ai", "jinaai", "Alibaba-NLP", "mixedbread-ai",
+                 "infly", "ServiceNow-AI", "LiquidAI", "swiss-ai", "utter-project", "upstage", "xai-org", "openai",
+                 "Salesforce", "answerdotai", "lightonai", "jhu-clsp", "BSC-LT", "sarvamai", "inclusionAI",
+                 "XiaomiMiMo", "MiniMaxAI", "ByteDance-Seed", "arcee-ai", "Motif-Technologies", "kakaocorp",
+                 "naver-hyperclovax", "PleIAs", "AI21Labs", "rednote-hilab", "facebook", "sentence-transformers"}
+RECENT_DAYS = 365
+S_LABEL = {"largest": "Largest that fits", "recentofficial": "Largest recent official", "downloads": "Most downloaded", "newest": "Newest",
            "topscore": "Highest score", "atlas": "Atlas joint"}
-S_SHORT = {"largest": "Largest", "downloads": "Most downl.", "newest": "Newest", "topscore": "Top score",
+S_SHORT = {"largest": "Largest", "recentofficial": "Recent off.", "downloads": "Most downl.", "newest": "Newest", "topscore": "Top score",
            "atlas": "Atlas"}
 LICENSES = {"any": None, "commercial": ("A", "B")}
 MIN_FIT_BITS = 3.5
@@ -166,7 +180,12 @@ def load(atlas, subs, min_bits=MIN_FIT_BITS):
                     if s.get("metric") in SPEED_UNIT and s.get("value"):
                         sp = (s["metric"], float(s["value"]), s.get("evidence_level"))
                     dep[(t, rule)] = {"file": f["id"], "bits": _bits(f), "mem": f.get("min_mem_gb"), "speed": sp}
-        models[mid] = {"model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
+        org = mid.split("/")[0]
+        bm = o.get("base_model") or ""
+        name = mid.split("/")[-1].lower()
+        official = (org in OFFICIAL_ORGS and (not bm or bm.split("/")[0] == org)
+                    and not (name.endswith("-base") or name.endswith("-pt")))
+        models[mid] = {"official": official, "model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
                        "rel": (o.get("release_date") or "")[:10] or None, "params": D._params(o), "dl": dl.get(mid),
                        "dep": dep, "raw": o.get("raw_scores") or {}}
     metrics = []
@@ -223,10 +242,18 @@ def atlas_pick(feas, q, t, rule, tol=TOL):
     return max(near, key=lambda x: (q[x["model"]], -(x["dep"][(t, rule)]["mem"] or 0), x["model"]))
 
 
+SNAP_DATE = [None]   # set in main from atlas generated_at
+
+
 def naive_pick(s, c, q):
     """Ties (fine-tunes share their parent's size and often a release day) go to the more downloaded model, then
     the model id, so a tie never decides the outcome by name order alone."""
     dl = lambda x: x["dl"] or 0
+    if s == "recentofficial":
+        import datetime as _dt
+        cut = (SNAP_DATE[0] - _dt.timedelta(days=RECENT_DAYS)).isoformat()
+        c = [x for x in c if x["official"] and x["rel"] and x["rel"] >= cut]
+        s = "largest"
     key = {"largest": lambda x: None if x["params"] is None else (x["params"], dl(x)),
            "downloads": lambda x: x["dl"],
            "newest": lambda x: None if x["rel"] is None else (x["rel"], dl(x)),
@@ -642,7 +669,7 @@ def draw(plt, st, rows, S):
     ax = fig.subplots(1, 3, gridspec_kw={"width_ratios": [1.25, 1.1, 1.0]})
     P = pooled(rows)
     order = STRATS[::-1]           # atlas on top after invert? keep atlas first from top
-    order = ["atlas", "topscore", "largest", "newest", "downloads"]
+    order = ["atlas", "topscore", "recentofficial", "largest", "newest", "downloads"]
     # A: stacked shares: success | feasible but > SUCCESS below | over reserve | license fails (only)
     cats = [("success", st.RED, "", "Feasible, within 2 pts"),
             ("worse", st.GRAY_LIGHT, "", "Feasible, lower quality"),
@@ -662,7 +689,9 @@ def draw(plt, st, rows, S):
                        label=lab if i == 0 else None)
             left += w
         ax[0].text(101, i, f"{100.0 * c['success'] / n:.0f}%", va="center", ha="left", fontsize=8, color=st.INK)
-    ax[0].set_yticks(range(len(order)), [S_SHORT[s] for s in order], fontsize=8)
+    nro = len([r for r in P if r["strat"] == "recentofficial" and r.get("q") is not None])
+    ax[0].set_yticks(range(len(order)), [S_SHORT[s] + (f" (n={nro})" if s == "recentofficial" else "")
+                                         for s in order], fontsize=8)
     ax[0].invert_yaxis()
     ax[0].set_xlim(0, 112)
     ax[0].set_xticks([0, 50, 100])
@@ -673,15 +702,16 @@ def draw(plt, st, rows, S):
     ms = []
     for sub in LANG_SUBS:
         ms += sorted({r["metric"] for r in P if r["sub"] == sub})
-    col = {"atlas": st.RED, "topscore": st.GRAY_DARK, "largest": st.BLUE, "newest": st.GRAY, "downloads": st.BLUE_LIGHT}
-    mk = {"atlas": "o", "topscore": "D", "largest": "s", "newest": "^", "downloads": "v"}
+    col = {"atlas": st.RED, "recentofficial": st.RED_LIGHT, "topscore": st.GRAY_DARK, "largest": st.BLUE, "newest": st.GRAY, "downloads": st.BLUE_LIGHT}
+    mk = {"atlas": "o", "recentofficial": "P", "topscore": "D", "largest": "s", "newest": "^", "downloads": "v"}
+    seen_lab = set()
     for j, s in enumerate(order):
         for i, m in enumerate(ms):
             R = [r["gap"] for r in P if r["strat"] == s and r["metric"] == m and r.get("gap") is not None]
             if R:
-                ax[1].scatter(np.mean(R), i + (j - 2) * 0.13, marker=mk[s], s=16, color=col[s], lw=0.4,
+                ax[1].scatter(np.mean(R), i + (j - 2.5) * 0.11, marker=mk[s], s=16, color=col[s], lw=0.4,
                               edgecolor="white" if s == "atlas" else col[s], zorder=3 if s == "atlas" else 2,
-                              label=S_SHORT[s] if i == 0 else None)
+                              label=None if s in seen_lab else seen_lab.add(s) or S_SHORT[s])
     ax[1].axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
     ax[1].set_yticks(range(len(ms)), [METRIC_LABEL.get(m, m) for m in ms], fontsize=8)
     ax[1].invert_yaxis()
@@ -750,6 +780,7 @@ def pick_examples(rows):
 
 
 def main(argv=None):
+    global RECENT_DAYS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--atlas", default=str(F.ROOT / "site/data/atlas.json"))
     ap.add_argument("--out", default=str(HERE.parent / "generated"))
@@ -757,6 +788,8 @@ def main(argv=None):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     atlas = json.loads(Path(a.atlas).read_text())
+    import datetime as _dt
+    SNAP_DATE[0] = _dt.date.fromisoformat(str(atlas["generated_at"])[:10])
     F.apply_load_rule(atlas)
     subs = F.taxonomy()
     F.apply_hand_resolution(atlas, subs)      # same snapshot state the paper's analyses see
@@ -882,6 +915,133 @@ def main(argv=None):
             if ij.get(p + ".lo") is not None:
                 nums.set(f"acl.rq3.ij.{p}.lo", ij[p + ".lo"], "{:.1f}")
                 nums.set(f"acl.rq3.ij.{p}.hi", ij[p + ".hi"], "{:.1f}")
+
+    nums.set("acl.rq3.recent.cut", (SNAP_DATE[0] - __import__("datetime").timedelta(days=RECENT_DAYS)).isoformat())
+    nums.set("acl.rq3.recentofficial.cells", len([r for r in pooled(rows) if r["strat"] == "recentofficial"]))
+    nums.set("acl.rq3.officialorgs.n", len(OFFICIAL_ORGS))
+
+    # success at other tolerances, incl. the measured harness noise: p10-p90 spread of (published - own) IFEval on
+    # the Q8_0 re-run (the same files, the same metric), in points
+    import csv as _csv
+    d = [float(r["delta_pts"]) for r in _csv.DictReader(open(F.ROOT / "docs/reports/ifeval_recheck_run47686575302.csv"))
+         if r["source"] == "leaderboard" and r.get("delta_pts")]
+    noise = float(np.percentile(d, 90) - np.percentile(d, 10))
+    nums.set("acl.rq3.noise.pts", noise, "{:.1f}")
+    nums.set("acl.rq3.noise.n", len(d))
+    tols = [("1", 1.0), ("2", 2.0), ("5", 5.0), ("noise", noise)]
+    tolrows = []
+    for tk, tv in tols:
+        line = []
+        for s_ in STRATS:
+            R = [r for r in pooled(rows) if r["strat"] == s_ and r.get("q") is not None]
+            v = 100.0 * np.mean([r["feasible"] and r["best_feas"] - r["q"] <= tv for r in R]) if R else None
+            nums.set(f"acl.rq3.tol{tk}.{s_}.success", v, "{:.0f}")
+            line.append(v)
+        tolrows.append((tk, tv, line))
+
+    # shortcuts given the reserve and the license screen: what is left is ranking
+    scr = cells(models, metrics, usable, naive_rule="reserve", naive_lic=True)
+    PS = pooled(scr)
+    for s_ in STRATS:
+        R = [r for r in PS if r["strat"] == s_ and r.get("q") is not None]
+        if not R:
+            continue
+        nums.set(f"acl.rq3.screened.{s_}.success", 100.0 * np.mean([bool(r["success"]) for r in R]), "{:.0f}")
+        nums.set(f"acl.rq3.screened.{s_}.gap", float(np.mean([r["gap"] for r in R])), "{:.1f}")
+        nums.set(f"acl.rq3.screened.{s_}.n", len(R))
+        for tk, tv in tols:
+            nums.set(f"acl.rq3.screened.tol{tk}.{s_}.success",
+                     100.0 * np.mean([r["best_feas"] - r["q"] <= tv for r in R]), "{:.0f}")
+
+    # official instruct models of any age (coverage check for the recent-official baseline)
+    _rd = RECENT_DAYS
+    RECENT_DAYS = 100000
+    try:
+        oa = [r for r in pooled(cells(models, metrics, usable)) if r["strat"] == "recentofficial" and r.get("q") is not None]
+    finally:
+        RECENT_DAYS = _rd
+    if oa:
+        nums.set("acl.rq3.officialany.cells", len(oa))
+        nums.set("acl.rq3.officialany.success", 100.0 * np.mean([bool(r["success"]) for r in oa]), "{:.0f}")
+        nums.set("acl.rq3.officialany.gap", float(np.mean([r["gap"] for r in oa])), "{:.1f}")
+        nums.set("acl.rq3.officialany.reservefail", 100.0 * np.mean([not r["reserve_ok"] for r in oa]), "{:.0f}")
+        nums.set("acl.rq3.officialany.quality", 100.0 * np.mean([r["feasible"] and not r["success"] for r in oa]), "{:.0f}")
+        com = [r for r in oa if r["lic"] == "commercial"]
+        nums.set("acl.rq3.officialany.licfail", 100.0 * np.mean([not r["lic_ok"] for r in com]) if com else None, "{:.0f}")
+        nums.set("acl.rq3.officialany.distinct", len({r["model"] for r in oa}))
+        nums.set("acl.rq3.officialany.tolnoise.success",
+                 100.0 * np.mean([r["feasible"] and r["best_feas"] - r["q"] <= noise for r in oa]), "{:.0f}")
+
+    # metric-level inference (7 clusters are too few for a cluster bootstrap): per metric, the mean over its cells of
+    # (joint - strategy) quality and of the success difference; exact two-sided sign test and exact sign-flip
+    # permutation test of the mean over metrics. Main (unscreened) and screened.
+    from math import comb
+    def sign_p(pos, neg):
+        n = pos + neg
+        if n == 0:
+            return None
+        k = min(pos, neg)
+        return min(1.0, 2 * sum(comb(n, i) for i in range(k + 1)) / 2 ** n)
+
+    def flip_p(v):
+        v = np.asarray(v, float)
+        if len(v) == 0:
+            return None
+        obs = abs(v.mean())
+        import itertools
+        hits = sum(abs((v * np.array(sg)).mean()) >= obs - 1e-12 for sg in itertools.product((1, -1), repeat=len(v)))
+        return hits / 2 ** len(v)
+
+    sigrows = []
+    for tag, RR in (("main", pooled(rows)), ("screened", PS)):
+        for s_ in NAIVE:
+            per_q, per_s = [], []
+            for m in sorted({r["metric"] for r in RR}):
+                A = {(r["tier"], r["lic"]): r for r in RR if r["metric"] == m and r["strat"] == "atlas"}
+                B = [r for r in RR if r["metric"] == m and r["strat"] == s_ and r.get("q") is not None
+                     and (r["tier"], r["lic"]) in A]
+                if not B:
+                    continue
+                per_q.append(float(np.mean([A[(r["tier"], r["lic"])]["q"] - r["q"] for r in B])))
+                per_s.append(100.0 * float(np.mean([bool(A[(r["tier"], r["lic"])]["success"]) - bool(r["success"])
+                                                     for r in B])))
+            k = f"acl.rq3.sig.{tag}.{s_}"
+            for nm, v in (("q", per_q), ("succ", per_s)):
+                pos, neg = sum(x > 1e-9 for x in v), sum(x < -1e-9 for x in v)
+                nums.set(f"{k}.{nm}.pos", pos)
+                nums.set(f"{k}.{nm}.neg", neg)
+                nums.set(f"{k}.{nm}.zero", len(v) - pos - neg)
+                ps, pf = sign_p(pos, neg), flip_p(v)
+                nums.set(f"{k}.{nm}.signp", ps, "{:.3f}")
+                nums.set(f"{k}.{nm}.permp", pf, "{:.3f}")
+                nums.set(f"{k}.{nm}.mean", float(np.mean(v)) if v else None, "{:.1f}")
+                sigrows.append((tag, s_, nm, len(v), pos, neg, float(np.mean(v)) if v else None, ps, pf))
+
+    L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
+         r"Strategy & 1 pt & 2 pts & 5 pts & " + f"{noise:.1f}" + r" pts (noise) \\", r"\midrule",
+         r"\multicolumn{5}{@{}l}{\emph{As used: nominal fit, license not checked}} \\"]
+    for i, s_ in enumerate(STRATS):
+        L.append(f"{S_LABEL[s_]} & " + " & ".join("--" if t[2][i] is None else f"{t[2][i]:.0f}" for t in tolrows)
+                 + r" \\")
+    L += [r"\midrule", r"\multicolumn{5}{@{}l}{\emph{Given the reserve and the license screen}} \\"]
+    for s_ in NAIVE:
+        L.append(f"{S_LABEL[s_]} & " + " & ".join(nums.vals.get(f"acl.rq3.screened.tol{tk}.{s_}.success", "--")
+                                                   for tk, _ in tols) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq3_tol.tex").write_text("\n".join(L) + "\n")
+
+    def fp(x):
+        return "--" if x is None else ("$<$0.001" if x < 0.001 else f"{x:.3f}")
+    L = [r"\begin{tabular}{@{}llrrrrr@{}}", r"\toprule",
+         r"Shortcuts & Joint vs. & Metrics & Joint better / worse & Mean (pts) & Sign test $p$ & Sign-flip $p$ \\",
+         r"\midrule"]
+    for tag, s_, nm, n, pos, neg, mean, ps, pf in sigrows:
+        if nm != "q":
+            continue
+        L.append(f"{'As used' if tag == 'main' else 'Screened'} & {S_LABEL[s_]} & {n} & {pos} / {neg} & "
+                 f"{'--' if mean is None else f'{mean:.1f}'.replace('-', '$-$')} & {fp(ps)} & {fp(pf)} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq3_sig.tex").write_text("\n".join(L) + "\n")
 
     # own-harness judges (the picks never saw these scores)
     fmap = {f["metric"]: f for f in metrics}

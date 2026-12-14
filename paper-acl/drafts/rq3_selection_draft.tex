@@ -79,6 +79,68 @@ So the joint selection adds no ranking skill beyond the score itself. It changes
 the score, memory with a reserve and the license in one place. At least one of the four heuristics succeeds in
 \AV{acl.rq3.anynaive.success}\% of cells, but a practitioner cannot tell in advance which one.
 
+
+\paragraph{Constraints or ranking?}
+Two of the heuristics' failures, leaving no reserve and failing the license need, happen by definition:
+the heuristics do not check either. To separate ``ignores constraints'' from ``ranks worse'', we give every
+heuristic the reserve and the license screen and leave only its ranking rule
+(Table~\ref{tab:rq3-tol}, lower block). Screened, the success rates are as follows:
+\begin{itemize}
+  \item largest that fits: \AV{acl.rq3.screened.largest.success}\%;
+  \item most downloaded: \AV{acl.rq3.screened.downloads.success}\%;
+  \item newest: \AV{acl.rq3.screened.newest.success}\%;
+  \item highest score: \AV{acl.rq3.screened.topscore.success}\%.
+\end{itemize}
+Size, popularity and recency therefore rank worse even when they respect the constraints. The highest-score
+heuristic fails only through the constraints.
+
+\paragraph{A stronger baseline.}
+The size heuristic often lands on community fine-tunes of older parents. We therefore add the \emph{largest
+recent official} model that fits. It considers only releases from the lab that trained the base model
+(\AV{acl.rq3.officialorgs.n} organisations, no community fine-tunes, no base checkpoints) published after
+\AV{acl.rq3.recent.cut}.
+\begin{itemize}
+  \item Such a model has a score in only \AV{acl.rq3.recentofficial.cells} of the \AV{acl.rq3.cells} cells, so
+  scoring lags releases.
+  \item Where it exists, it is close to the best feasible model (gap \AV{acl.rq3.recentofficial.gap} points). It
+  fails the license need in \AV{acl.rq3.recentofficial.licfail}\% of its commercial cells and succeeds in
+  \AV{acl.rq3.recentofficial.success}\% of cells.
+  \item Official models of any age cover all \AV{acl.rq3.officialany.cells} cells but succeed in only
+  \AV{acl.rq3.officialany.success}\% of them. They leave no reserve in \AV{acl.rq3.officialany.reservefail}\% of
+  cells, and their gap is \AV{acl.rq3.officialany.gap} points.
+\end{itemize}
+
+\paragraph{Tolerance and harness noise.}
+Our IFEval re-run differs from the published scores of the same models by \AV{acl.rq3.noise.pts} points between
+the 10th and the 90th percentile (\AV{acl.rq3.noise.n} models). We therefore also report success within 1, 2 and
+5 points and within this noise level (Table~\ref{tab:rq3-tol}). At the noise level the success rates are:
+\begin{itemize}
+  \item largest that fits: \AV{acl.rq3.tolnoise.largest.success}\%;
+  \item largest recent official: \AV{acl.rq3.tolnoise.recentofficial.success}\%;
+  \item most downloaded: \AV{acl.rq3.tolnoise.downloads.success}\%;
+  \item newest: \AV{acl.rq3.tolnoise.newest.success}\%;
+  \item highest score: \AV{acl.rq3.tolnoise.topscore.success}\%.
+\end{itemize}
+The ordering of the heuristics does not change.
+
+\paragraph{Metric-level tests.}
+Seven metric clusters are too few for a reliable cluster bootstrap. We therefore also test at the metric level
+(Table~\ref{tab:rq3-sig}): per metric, we average the quality difference between the joint pick and the
+heuristic's pick over the metric's cells. With 7 metrics, the smallest possible two-sided $p$ is 0.016 for a
+sign-flip test and 0.016 for a sign test.
+\begin{itemize}
+  \item Against \emph{most downloaded}, the joint pick is better on \AV{acl.rq3.sig.main.downloads.q.pos} of 7
+  metrics and worse on none (sign test $p=\AV{acl.rq3.sig.main.downloads.q.signp}$).
+  \item Against \emph{largest that fits}, it is better on \AV{acl.rq3.sig.main.largest.q.pos} and worse on
+  \AV{acl.rq3.sig.main.largest.q.neg} (sign test $p=\AV{acl.rq3.sig.main.largest.q.signp}$; sign-flip
+  $p=\AV{acl.rq3.sig.main.largest.q.permp}$).
+  \item Against \emph{newest}, the sign test gives $p=\AV{acl.rq3.sig.main.newest.q.signp}$ and the sign-flip
+  test gives $p=\AV{acl.rq3.sig.main.newest.q.permp}$.
+  \item Against \emph{highest score}, the joint pick is never better; it is worse on
+  \AV{acl.rq3.sig.main.topscore.q.neg} metrics, where the heuristic's pick is infeasible.
+\end{itemize}
+These tests support a difference from the popularity heuristic. For size and recency they are borderline.
+
 \paragraph{Speed rarely decides.}
 Most near-best candidates are 7--8B models at 4 bits. The largest pick decodes at a median
 \AV{acl.rq3.largest.speed.meas}$\times$ the joint pick's speed where both are MEASURED
@@ -215,6 +277,26 @@ task, many picks have no score on the task at all, so the user could not even ch
   largest-that-fits pick (points; 95\% cluster-bootstrap interval where there is more than one metric).}
   \label{tab:rq3-rob}
   \input{generated/tab_acl_rq3_rob.tex}
+\end{table*}
+
+\begin{table}[t]
+  \centering\small
+  \caption{\textbf{Success at other tolerances.} Share of cells (\%) where the pick is feasible and within the
+  tolerance of the best feasible model. The last column uses the measured harness noise (10th--90th percentile
+  spread of published minus own IFEval). Upper block: heuristics as used. Lower block: heuristics given the
+  reserve and the license screen. Largest recent official: only the \AV{acl.rq3.recentofficial.cells} cells where
+  such a model is scored.}
+  \label{tab:rq3-tol}
+  \resizebox{\columnwidth}{!}{\input{generated/tab_acl_rq3_tol.tex}}
+\end{table}
+
+\begin{table*}[t]
+  \centering\small
+  \caption{\textbf{Metric-level tests} of the joint pick against each heuristic. Per metric: mean over its cells
+  of the joint pick's quality minus the heuristic's (points). Exact two-sided sign test and exact sign-flip
+  permutation test over metrics. Screened: heuristics given the reserve and the license screen.}
+  \label{tab:rq3-sig}
+  \input{generated/tab_acl_rq3_sig.tex}
 \end{table*}
 
 % Per task and strategy (keys acl.rq3.t.<task>.<strategy>.*).
