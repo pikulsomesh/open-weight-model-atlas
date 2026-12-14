@@ -34,6 +34,12 @@ exclude:
   - paper/OUTLINE.md
   - paper/README.md
   - paper/related_work_draft.md
+  # Venue-specific setup notes and planning: the copy must not name a venue.
+  - submission/README.md
+  - submission/anon-org-host/*
+  - submission/reproducibility_checklist.md
+  - .github/workflows/paper.yml
+  - docs/project-knowledge/00_plan.md
 
 # Moved paths (prefix -> prefix). The sync workflow pushes with the Actions token,
 # which may not write .github/workflows, so the CI definitions ship under ci/.
@@ -62,6 +68,12 @@ replace:
   - ['pikulsomesh', 'anonymous']
   - ['(?i)\bsomesh''s\b', 'the author''s']
   - ['(?i)\bsomesh\b', 'the author']
+  # Venue wording left in code comments and data notes.
+  - ['\bICML snapshot\b', 'v1 snapshot']
+  - ['\bone ICML column\b', 'one column']
+  - ['\bICML critical path\b', 'paper critical path']
+  - ['icml2027-submission', 'anonymous-submission']
+  - ['paper/icml2027\.\*', 'paper/venue-style.*']
 
 placeholders:
   repo: https://anonymous.4open.science/r/edge-atlas
@@ -75,4 +87,6 @@ forbid:
   - '(?i)pikulsomesh'
   - '(?i)open-weight-model-atlas'
   - '(?i)somesh'
+  - '(?i)icml.?2027'
+  - '\bICML (?:snapshot|column|critical path)\b'
   - '(?i)claude\.ai/code/(?:session|project)'
