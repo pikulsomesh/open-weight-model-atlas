@@ -163,6 +163,7 @@ try {
     };
     await mp.route(/\/data\/atlas\/measured\.json$/, (r) => r.fulfill({ json: fx }));
     await mp.goto(`http://localhost:${port}/measured.html`);
+    await mp.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
     await mp.waitForSelector("#speed .viz-wrap svg circle", { state: "attached" });
     const nPts = await mp.$$eval("#speed .viz-wrap svg .pt", (e) => e.length);
     if (nPts !== 2) fail("speed chart should plot the 2 Q4_K_M points by default, got " + nPts);

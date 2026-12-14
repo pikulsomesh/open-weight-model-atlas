@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Why this atlas exists · Open-Weight Model Atlas</title>
+  <title>Research · Open-Weight Model Atlas</title>
   <script src="theme.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
@@ -11,11 +11,26 @@
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="kit.html">My device</a> <a href="demo/">Try it live</a> <a href="findings.html">Findings</a> <a href="measured.html">Measured results</a> <a href="about.html" aria-current="page">About</a></nav>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="kit.html">My device</a> <a href="demo/">Try it live</a> <a href="about.html" aria-current="page">Research</a></nav>
   </header>
   <main class="prose">
     <!-- AUTHOR-REWRITE: this page's opening two paragraphs are a draft; rework in your own words. -->
-    <h1>Why this atlas exists</h1>
+    <!-- AUTHOR-REWRITE: this page's headings and intros are a draft; rework in your own words. -->
+    <h1>Research</h1>
+    <p class="lede">For the full details, read the paper. The pages below are short summaries.</p>
+    <!-- AUTHOR-REWRITE: research box copy is a draft. -->
+    <section id="research" class="research-box" aria-labelledby="research-h">
+      <h2 id="research-h">The paper</h2>
+      <p>All the details are in the paper: how every model is scored, measured and license-checked, and what the data shows.</p>
+      <p><a id="paper-link" class="btn-primary" href="#research" hidden>Read the paper</a><span id="paper-soon" class="muted">The paper will be linked here once it is public.</span></p>
+    </section>
+    <div class="research-links">
+      <a class="research-card" href="findings.html"><strong>Findings</strong><span>Five questions the data answers, such as how fast small models catch up with the best.</span></a>
+      <a class="research-card" href="measured.html"><strong>Measured results</strong><span>Speed and quality we measured ourselves on an ordinary 16 GB computer.</span></a>
+    </div>
+
+    <details class="q-section" id="why">
+      <summary><h2>Why this atlas exists</h2><span class="q-sub">What it adds, and how it differs from existing leaderboards and tools.</span></summary>
     <p class="lede">
       If you want to run a model on a laptop, a phone-class board or a single small GPU, the question is narrow:
       which open-weight model, at which quantization, fits my memory, runs fast enough, does the task well, and
@@ -28,7 +43,6 @@
       and they get measured speed. Larger models appear
       as reference ceilings, so you can see how close a small model gets to the best open model for the same task.
     </p>
-
     <h2>What it adds</h2>
     <ul>
       <li><strong>Hardware rows, not one GPU.</strong> Each task gets a matrix of compute tiers (4-core CPU with 16 GB, Apple Silicon, 8–24 GB GPUs) against models. A cell shows the best quantization that fits that memory.</li>
@@ -38,19 +52,6 @@
       <li><strong>Evidence level on every number.</strong> MEASURED (run by this project on GitHub-hosted runners or by a community submitter), PUBLISHED (paper, model card, leaderboard), or PREDICTED (computed by us). They are never mixed silently.</li>
       <li><strong>Refreshed monthly and versioned</strong>, with the data under CC BY 4.0 and the code under MIT.</li>
     </ul>
-
-    <h2 id="licenses">License tiers in plain language</h2>
-    <p>
-      Every model gets one of five license tiers, read from the license text itself. The site shows each tier by
-      name and icon, with the letter as a short code. Open any model's details to see what it allows for five common
-      uses and the clause that set its tier. Where a license can be read two ways, the atlas picks the stricter tier
-      and marks it with an asterisk (*).
-    </p>
-    <section id="lic-guide"></section>
-    <p class="small">The five uses checked for each model: internal tool for your own staff; inside a product or web
-      service you run; shipped inside an app on users' devices; fine-tuned or quantized and published; access sold as an API.</p>
-    <p class="small muted"><strong>Not legal advice.</strong> Tiers summarise our reading of each license and always quote
-      the clause behind the decision. Read the license yourself, and ask a lawyer about your own situation, before you rely on it.</p>
 
     <h2>How it differs from existing tools</h2>
     <!-- AUTHOR-VERIFY: every cell comes from docs/project-knowledge/11_related_work_notes.md (coverage matrix, read 2026-11-30; open-weight-models list read 2026-12-01). Re-check the linked pages before publishing. -->
@@ -78,9 +79,6 @@
       question someone deploying a small model has to answer.
     </p>
 
-    <h2>Coverage by size and modality</h2>
-    <section id="coverage" class="viz-root"></section>
-
     <h2>Who it is for</h2>
     <!-- AUTHOR-STORY: a first-hand example of why you needed this (for example choosing models for your own 16 GB Mac) would make this section stronger. -->
     <ul>
@@ -96,12 +94,36 @@
       <li>Published benchmark scores can be contaminated or use differing settings; the settings are recorded where known.</li>
       <li>Measured speed comes from GitHub-hosted runners and a reference Mac; other hardware is predicted and labelled so.</li>
     </ul>
+    </details>
+
+    <details class="q-section" id="licenses">
+      <summary><h2>License types explained</h2><span class="q-sub">The five license types, what each allows, in plain language. Not legal advice.</span></summary>
+    <p>
+      Every model gets one of five license tiers, read from the license text itself. The site shows each tier by
+      name and icon, with the letter as a short code. Open any model's details to see what it allows for five common
+      uses and the clause that set its tier. Where a license can be read two ways, the atlas picks the stricter tier
+      and marks it with an asterisk (*).
+    </p>
+    <section id="lic-guide"></section>
+    <p class="small">The five uses checked for each model: internal tool for your own staff; inside a product or web
+      service you run; shipped inside an app on users' devices; fine-tuned or quantized and published; access sold as an API.</p>
+    <p class="small muted"><strong>Not legal advice.</strong> Tiers summarise our reading of each license and always quote
+      the clause behind the decision. Read the license yourself, and ask a lawyer about your own situation, before you rely on it.</p>
+
+    </details>
+
+    <details class="q-section" id="coverage-sec">
+      <summary><h2>What the atlas covers</h2><span class="q-sub">Models by size and type.</span></summary>
+    <section id="coverage" class="viz-root"></section>
+
+    </details>
   </main>
   <footer id="footer">
     License tiers are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.
     <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
   </footer>
   <script src="config.js"></script>
+  <script>(function () { const u = window.ATLAS_CONFIG && window.ATLAS_CONFIG.paperUrl; if (!u) return; const a = document.getElementById("paper-link"); a.href = u; a.hidden = false; document.getElementById("paper-soon").hidden = true; })();</script>
   <script src="coverage.js"></script>
   <script src="license.js"></script>
   <script>document.getElementById("lic-guide").innerHTML = window.ATLAS_LIC.guide();</script>

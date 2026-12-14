@@ -39,4 +39,14 @@
     head.appendChild(b);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mount); else mount();
+
+  // Folded sections: charts that size to their box redraw when opened, and a link to
+  // an id inside a folded section opens it.
+  document.addEventListener("toggle", (e) => { if (e.target.open) window.dispatchEvent(new Event("resize")); }, true);
+  const openHash = () => {
+    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    for (let d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
+  };
+  window.addEventListener("hashchange", openHash);
+  document.addEventListener("DOMContentLoaded", openHash);
 })();

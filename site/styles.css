@@ -83,3 +83,4 @@ h1 { border-left: 4px solid var(--accent); padding-left: 12px; }
 .table-wrap { overflow-x: auto; max-width: 100%; }
 .ai-note { display: block; margin-top: 6px; }
 [hidden] { display: none !important; }
+.foot-nav { margin-bottom: 8px; } .foot-nav a { white-space: nowrap; }
