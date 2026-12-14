@@ -49,24 +49,24 @@ jobs:
     needs: plan
     if: needs.plan.outputs.has_jobs == 'true'
     strategy:
+      fail-fast: false
       matrix:
-        include:
-          - {arch: x64, runs_on: ubuntu-24.04}
-          - {arch: arm64, runs_on: ubuntu-24.04-arm}
+        include:   # arm64 runners are one SKU (Neoverse-N2): native build; x64 mixes SKUs: portable runtime dispatch
+          - {arch: x64, runs_on: ubuntu-24.04, cpu_flags: '-DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON'}
+          - {arch: arm64, runs_on: ubuntu-24.04-arm, cpu_flags: '-DGGML_NATIVE=ON'}
     runs-on: ${{ matrix.runs_on }}
     steps:
       - uses: actions/cache@v4
         id: cache
         with:
           path: llama-bin
-          key: qeval-llama-${{ matrix.arch }}-portable-${{ needs.plan.outputs.llama_sha }}
+          key: qeval-llama-${{ matrix.arch }}-v2-${{ needs.plan.outputs.llama_sha }}
       - name: Build llama-server + llama-bench (portable, runtime CPU dispatch)
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
           git clone --filter=blob:none https://github.com/ggml-org/llama.cpp src
           git -C src checkout -q --detach ${{ needs.plan.outputs.llama_sha }}
-          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
-            -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cpu_flags }} -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
             -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON
           CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
           cmake --build build -j $(nproc) --target llama-server llama-bench $CPU_TARGETS
@@ -77,6 +77,7 @@ jobs:
 
   eval:
     needs: [plan, build]
+    if: always() && needs.plan.outputs.has_jobs == 'true'
     name: ${{ matrix.task }} ${{ matrix.id }} ${{ matrix.quants }} ${{ matrix.mode }} ${{ matrix.shard }} ${{ matrix.machine_id }}
     runs-on: ${{ matrix.runs_on }}
     timeout-minutes: 340
