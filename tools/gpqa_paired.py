@@ -54,10 +54,20 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--q8", required=True)
     ap.add_argument("--q4", required=True)
+    ap.add_argument("--q4-extra", default="", help="run id of a shard re-run that fills items missing from --q4")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     i8, i4 = items(a.q8), items(a.q4)
-    out = {"q8_run": a.q8, "q4_run": a.q4, "modes": {}}
+    rerun_check = {}
+    if a.q4_extra:
+        for mode, d in items(a.q4_extra).items():
+            base = i4.setdefault(mode, {})
+            same = [k for k in d if k in base]
+            rerun_check[mode] = {"overlap": len(same), "identical": sum(base[k] == d[k] for k in same),
+                                 "filled": sorted(k for k in d if k not in base)}
+            for k, v in d.items():
+                base.setdefault(k, v)
+    out = {"q8_run": a.q8, "q4_run": a.q4, "q4_extra": a.q4_extra or None, "rerun_check": rerun_check, "modes": {}}
     for mode in sorted(set(i8) & set(i4)):
         out["modes"][mode] = {**paired(i8[mode], i4[mode]), "items_q8": i8[mode], "items_q4": i4[mode]}
     open(a.out, "w").write(json.dumps(out, indent=1) + "\n")
