@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures paper croissant quant-pairs
+.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures paper croissant quant-pairs acl-rq2
 
 help:
 	@echo "install   install the package and dev deps"
@@ -72,3 +72,6 @@ paper: figures
 
 clean:
 	rm -rf raw cache
+
+acl-rq2:  ## ACL RQ2 quantization study (existing data only) -> paper-acl/generated/
+	$(PY) paper-acl/analyses/rq2_quant.py
