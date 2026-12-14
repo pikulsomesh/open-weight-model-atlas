@@ -1303,8 +1303,9 @@ def main(argv=None):
                      ("fig_acl_rq2_app_ifeval", lambda: rq2_figs.draw_app_ifeval(res, st, plt)),
                      ("fig_acl_rq2_app_ladder", lambda: rq2_figs.draw_app_ladder(res, st, plt))):
         fig = fn()
-        fig.savefig(out / f"{name}.pdf")
-        fig.savefig(out / f"{name}.png", dpi=300)
+        with plt.rc_context({"savefig.bbox": "standard"}):   # keep the exact design size (no tight crop)
+            fig.savefig(out / f"{name}.pdf")
+            fig.savefig(out / f"{name}.png", dpi=300)
         plt.close(fig)
         embed_fonts(out / f"{name}.pdf")
     import hashlib
