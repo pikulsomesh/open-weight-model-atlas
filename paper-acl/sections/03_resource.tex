@@ -9,7 +9,7 @@
 \centering\small
 \setlength{\tabcolsep}{3pt}
 \resizebox{\columnwidth}{!}{\gentab{tab_acl_coverage}}
-\caption{Scored edge models (at most 10B parameters) per language metric, of \AV{acl.cov.pop.text.n} edge text models (\AV{acl.cov.pop.emb.n} embedding models, \AV{acl.cov.pop.rerank.n} rerankers), by size. Coverage is low and skewed to 4--10B models on generative metrics. Our IFEval re-runs (\AV{ifeval.lb.n} models) and quantization runs (\S\ref{sec:quant}) are \lev{measured} but kept outside the snapshot scores.}
+\caption{Scored edge models (at most 10B parameters) per language metric, of \AV{acl.cov.pop.text.n} edge text models (\AV{acl.cov.pop.emb.n} embedding models, \AV{acl.cov.pop.rerank.n} rerankers), by size. Metrics: IFEval \citep{zhou2023ifeval}, LMArena text \citep{chiang2024arena}, GPQA Diamond \citep{rein2024gpqa}, BigCodeBench \citep{zhuo2025bigcodebench}, RULER at 128k \citep{hsieh2024ruler}, LongBench v2 \citep{bai2024longbench2}, MTEB \citep{muennighoff2023mteb} and reranking nDCG@10 on SciFact \citep{wadden2020scifact}. Coverage is low and skewed to 4--10B models on generative metrics. Our IFEval re-runs (\AV{ifeval.lb.n} models) and quantization runs (\S\ref{sec:quant}) are \lev{measured} but kept outside the snapshot scores.}
 \label{tab:coverage}
 \end{table}
 
