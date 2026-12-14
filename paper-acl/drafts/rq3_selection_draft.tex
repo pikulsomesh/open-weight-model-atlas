@@ -281,16 +281,19 @@ task, many picks have no score on the task at all, so the user could not even ch
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{generated/fig_acl_selection.pdf}
-  \caption{\textbf{Heuristics fail on constraints or on quality; the joint selection keeps both.}
-  \textbf{A} Outcome of each strategy's pick over \AV{acl.rq3.cells} cells (device tier $\times$ language ratio
-  metric $\times$ license need). The outcomes are: feasible and within \AV{acl.rq3.success.pts} points of the best
-  feasible model; feasible but lower; no memory reserve left; or a license that fails the need. The joint
-  selection succeeds by construction.
-  \textbf{B} Mean gap to the best feasible model per metric, in points of the best open model. A negative gap is an
-  infeasible pick that scores above every feasible model. LMArena is not shown (Elo scale).
-  \textbf{C} Decode speed of the deployed file relative to the joint pick, one marker per cell. Filled markers are
-  MEASURED on the 16\,GB CPU tier, hollow markers are PREDICTED, and bars are medians.
-  Snapshot \AV{acl.rq3.atlas.sha}. Quality is PUBLISHED or MEASURED; memory is PREDICTED.}
+  \caption{\textbf{Simple heuristics break memory or license constraints, or lose quality; the joint selection keeps both.}
+  \textbf{A} Constraint audit over \AV{acl.rq3.audit.open.cells} cells (device tier $\times$ language ratio metric
+  $\times$ license need), with no quality judge: share of each strategy's picks that leave less than 10\% of usable
+  memory free (reserve), fail a commercial need (license), or either.
+  \textbf{B} Coverage: share of picks with no published or measured score on the cell's metric (drawn apart from A,
+  because a missing score is not a constraint break).
+  \textbf{C} Success among scored cells: feasible and within \AV{acl.rq3.success.pts} points of the best feasible
+  model. The joint selection succeeds by construction.
+  \textbf{D} Mean gap to the best feasible model per metric, in points. A negative gap is an infeasible pick that
+  scores above every feasible model. LMArena is not shown (Elo scale).
+  \textbf{E} Gain of the joint pick over three heuristics under judges the picks never saw (our own IFEval re-runs of
+  the Q8\_0 and Q4\_K\_M files, our own SciFact nDCG@10, and held-out chat metrics). Whiskers are leave-one-model-out
+  ranges. Snapshot \AV{acl.rq3.atlas.sha}. Quality is PUBLISHED or MEASURED; memory is PREDICTED.}
   \label{fig:rq3}
 \end{figure*}
 
@@ -413,3 +416,25 @@ task, many picks have no score on the task at all, so the user could not even ch
   \label{tab:rq3-pertask}
   \input{generated/tab_acl_rq3_pertask.tex}
 \end{table*}
+
+% ---- Appendix figures (RQ3) ----
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{generated/fig_acl_rq3_app_audit_tier.pdf}
+  \caption{\textbf{Memory reserve breaks peak on the 8\,GB Mac tier; license breaks occur on every tier.} Share of picks (\%) per strategy and device
+  tier that break the memory reserve (\textbf{A}), fail a commercial license need (\textbf{B}, commercial cells only),
+  or either (\textbf{C}). Open candidate pool, no quality judge. Memory is PREDICTED.}
+  \label{fig:rq3-app-audit-tier}
+\end{figure*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{generated/fig_acl_rq3_app_tolerance.pdf}
+  \caption{\textbf{The ranking of strategies does not depend on the success tolerance.} \textbf{A} Success (\%) of
+  each strategy as used, against the tolerance in points below the best feasible model; grey lines mark 1, 2 and 5
+  points, the dashed line the measured IFEval harness noise (\AV{acl.rq3.noise.pts} points).
+  \textbf{B} The same after screening every strategy's candidates for reserve and license (top score then equals the
+  joint selection). \textbf{C} Success at \AV{acl.rq3.success.pts} points under three judges of the deployed file:
+  lossless, retention-adjusted, and 16-bit files only.}
+  \label{fig:rq3-app-tolerance}
+\end{figure*}

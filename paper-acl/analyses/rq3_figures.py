@@ -1,0 +1,254 @@
+"""Figures for ACL RQ3 (called from rq3_selection.main). Atlas-figures style via paper/style.py: palette, 9/11 pt,
+uppercase bold panel letters top-left (style.panel_labels), ASCII-only text (core Helvetica has no U+2212 etc.).
+
+fig_acl_selection             main: A constraint audit, B no-score coverage, C success (shared y);
+                              D gap per metric, E gains on judges the selection never saw
+fig_acl_rq3_app_speed         appendix: the earlier 3-panel figure (outcomes, gap, decode speed)
+fig_acl_rq3_app_audit_tier    appendix, 1 x 3 heatmaps (strategy x device tier): reserve, license, either
+fig_acl_rq3_app_tolerance     appendix, 1 x 3: success vs tolerance as used, screened, and under three judges
+"""
+from __future__ import annotations
+
+import numpy as np
+
+AUD_ORDER = ["largest", "recentofficial", "topscore", "newest", "downloads", "atlas"]
+OUT_ORDER = ["atlas", "topscore", "recentofficial", "largest", "newest", "downloads"]
+JUDGE_ORDER = ["ifevalq8", "ifevalq4", "ndcgfp32", "ndcgw4", "hoarenaifeval", "hoifevalarena"]
+JUDGE_LABEL = {"ifevalq8": "IFEval re-run, Q8_0", "ifevalq4": "IFEval re-run, Q4_K_M",
+               "ndcgfp32": "SciFact nDCG, FP32", "ndcgw4": "SciFact nDCG, 4-bit",
+               "hoarenaifeval": "Arena -> IFEval", "hoifevalarena": "IFEval -> Arena"}
+
+
+def _style(st):
+    col = {"atlas": st.RED, "recentofficial": st.RED_LIGHT, "topscore": st.GRAY_DARK, "largest": st.BLUE,
+           "newest": st.GRAY, "downloads": st.BLUE_LIGHT}
+    mk = {"atlas": "o", "recentofficial": "P", "topscore": "D", "largest": "s", "newest": "^", "downloads": "v"}
+    return col, mk
+
+
+def _rate(R, f):
+    v = [f(r) for r in R]
+    v = [x for x in v if x is not None]
+    return (100.0 * np.mean(v), len(v)) if v else (None, 0)
+
+
+def _audit_vals(op_rows, s):
+    R = [r for r in op_rows if r["strat"] == s and r.get("model") is not None and not r["elo"]]
+    com = [r for r in R if r["lic"] == "commercial"]
+    return {"reserve": _rate(R, lambda r: not r["reserve_ok"]),
+            "license": _rate(com, lambda r: not r["lic_ok"]),
+            "either": _rate(R, lambda r: (not r["reserve_ok"]) or (not r["lic_ok"])),
+            "noscore": _rate(R, lambda r: r.get("q") is None), "n": len(R)}
+
+
+def draw_main(plt, st, M, rows, op_rows, jt):
+    """M: the rq3_selection module (labels, TIERS, pooled, LANG_SUBS ...)."""
+    plt.rcParams["axes.unicode_minus"] = False
+    col, mk = _style(st)
+    fig = plt.figure(figsize=(st.FULL, 5.0), layout="constrained")
+    top, bot = fig.subfigures(2, 1, height_ratios=[1.0, 1.12])
+    axA, axB, axC = top.subplots(1, 3, sharey=True, gridspec_kw={"width_ratios": [1.3, 0.7, 1.0]})
+    axD, axE = bot.subplots(1, 2, gridspec_kw={"width_ratios": [1.0, 1.25]})
+    P = M.pooled(rows)
+    lab = lambda s: M.S_SHORT[s]
+    order = AUD_ORDER
+    ylab = [lab(s) + (f" (n={_audit_vals(op_rows, s)['n']})" if s == "recentofficial" else "") for s in order]
+
+    # A: constraint audit (no quality judge), grouped bars per strategy
+    bars = [("reserve", st.BLUE, "////", "Breaks reserve (% of cells)"),
+            ("license", st.BLUE_LIGHT, "....", "Breaks license (% of commercial cells)"),
+            ("either", st.GRAY_DARK, "", "Breaks either (% of cells)")]
+    h = 0.26
+    for i, s in enumerate(order):
+        v = _audit_vals(op_rows, s)
+        for j, (k, c, hatch, lb) in enumerate(bars):
+            x = v[k][0]
+            if x is None:
+                continue
+            y = i + (j - 1) * h
+            axA.barh(y, x, height=h * 0.95, color=c, hatch=hatch, edgecolor="white", lw=0.4,
+                     label=lb if i == 0 else None)
+            if k == "either":
+                axA.text(x + 1.2, y, f"{x:.0f}", va="center", ha="left", fontsize=7, color=st.INK)
+    axA.set_yticks(range(len(order)), ylab, fontsize=8)
+    axA.set_ylim(len(order) - 0.5, -0.5)
+    axA.set_xlim(0, 62)
+    axA.set_xticks([0, 20, 40, 60])
+    axA.set_xlabel("Picks breaking it (%)")
+    axA.set_title("Constraints broken", fontsize=9, loc="right")
+
+    # B: coverage, picks with no score on the task (not a constraint)
+    for i, s in enumerate(order):
+        v = _audit_vals(op_rows, s)["noscore"][0]
+        if v is None:
+            continue
+        axB.hlines(i, 0, v, color=st.GRAY_LIGHT, lw=2.2)
+        axB.plot(v, i, marker=mk[s], ms=5, color=col[s], mec="white" if s == "atlas" else col[s], ls="")
+        axB.text(v + 6, i, f"{v:.0f}", va="center", ha="left", fontsize=7, color=st.INK)
+    axB.set_xlim(0, 120)
+    axB.set_xticks([0, 50, 100])
+    axB.set_xlabel("No score (%)")
+    axB.set_title("Unscored picks", fontsize=9, loc="right")
+
+    # C: outcome mix on the scored pool (success = feasible and within 2 pts of the best feasible model)
+    cats = [("success", st.RED, "", "Feasible, within 2 pts of best"), ("worse", st.GRAY_LIGHT, "", "Feasible, lower"),
+            ("reserve", st.BLUE, "////", None), ("license", st.BLUE_LIGHT, "....", None)]
+    for i, s in enumerate(order):
+        R = [r for r in P if r["strat"] == s and r.get("q") is not None]
+        n = len(R)
+        if not n:
+            continue
+        c = {"success": sum(r["success"] for r in R), "worse": sum(r["feasible"] and not r["success"] for r in R),
+             "reserve": sum(not r["reserve_ok"] for r in R),
+             "license": sum(r["reserve_ok"] and not r["lic_ok"] for r in R)}
+        left = 0.0
+        for k, cc, hatch, lb in cats:
+            w = 100.0 * c[k] / n
+            axC.barh(i, w, left=left, color=cc, hatch=hatch, edgecolor="white", lw=0.4, height=0.68,
+                     label=lb if (i == 0 and lb) else None)
+            left += w
+        axC.text(102, i, f"{100.0 * c['success'] / n:.0f}", va="center", ha="left", fontsize=7, color=st.INK)
+    axC.set_xlim(0, 118)
+    axC.set_xticks([0, 50, 100])
+    axC.set_xlabel("Success, scored cells (%)")
+    axC.set_title("Success", fontsize=9, loc="right")
+    hA, lA = axA.get_legend_handles_labels()
+    hC, lC = axC.get_legend_handles_labels()
+    top.legend(hA + hC, lA + lC, loc="outside lower center", ncol=3, fontsize=6.5, frameon=False,
+               handlelength=1.2, columnspacing=0.9)
+
+    # D: mean gap to the best feasible model per metric
+    ms = []
+    for sub in M.LANG_SUBS:
+        ms += sorted({r["metric"] for r in P if r["sub"] == sub})
+    dorder = ["atlas", "topscore", "recentofficial", "largest", "newest", "downloads"]
+    seen = set()
+    for j, s in enumerate(dorder):
+        for i, m in enumerate(ms):
+            R = [r["gap"] for r in P if r["strat"] == s and r["metric"] == m and r.get("gap") is not None]
+            if R:
+                axD.scatter(np.mean(R), i + (j - 2.5) * 0.11, marker=mk[s], s=15, color=col[s], lw=0.4,
+                            edgecolor="white" if s == "atlas" else col[s], zorder=3 if s == "atlas" else 2,
+                            label=None if s in seen else seen.add(s) or lab(s))
+    axD.axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
+    axD.set_yticks(range(len(ms)), [M.METRIC_LABEL.get(m, m) for m in ms], fontsize=8)
+    axD.invert_yaxis()
+    axD.set_xlim(-10, 70)
+    axD.set_xticks([0, 20, 40, 60])
+    axD.set_xlabel("Gap to best feasible (pts)")
+    axD.set_title("Quality lost", fontsize=9, loc="right")
+
+    # E: joint pick minus heuristic pick on judges the selection never saw; bars = leave-one-model-out range
+    res = dict(jt)
+    js = [k for k in JUDGE_ORDER if k in res]
+    vs = [("largest", -0.22), ("downloads", 0.0), ("topscore", 0.22)]
+    for i, k in enumerate(js):
+        r = res[k]
+        if i % 2 == 0:
+            axE.axhspan(i - 0.5, i + 0.5, color=st.GRAY_BG, lw=0, zorder=0)
+        for s, dy in vs:
+            g = r.get(s + ".gain")
+            if g is None:
+                continue
+            lo, hi = r.get(s + ".gain.lo"), r.get(s + ".gain.hi")
+            if lo is not None:
+                axE.hlines(i + dy, lo, hi, color=col[s], lw=1.1, zorder=2)
+            axE.plot(g, i + dy, marker=mk[s], ms=4.5, color=col[s], ls="", zorder=3)
+    axE.axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
+    axE.set_yticks(range(len(js)), [JUDGE_LABEL[k] + f" (n={res[k]['models']})" for k in js], fontsize=8)
+    axE.set_ylim(len(js) - 0.5, -0.5)
+    axE.set_xlabel("Joint minus heuristic (pts)")
+    axE.set_title("Unseen judges", fontsize=9, loc="right")
+    hD, lD = axD.get_legend_handles_labels()
+    bot.legend(hD, lD, loc="outside lower center", ncol=6, fontsize=6.5, frameon=False, handletextpad=0.2,
+               columnspacing=0.9)
+    st.panel_labels([axA, axB, axC, axD, axE])
+    return fig
+
+
+def draw_audit_tier(plt, st, M, op_rows):
+    plt.rcParams["axes.unicode_minus"] = False
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.6), layout="constrained", sharey=True)
+    cmap = st.seq_cmap()
+    tiers = M.TIERS
+    for ax, (k, title) in zip(axes, (("reserve", "Reserve"),
+                                      ("license", "License (commerc.)"),
+                                      ("either", "Either"))):
+        Z = np.full((len(AUD_ORDER), len(tiers)), np.nan)
+        for i, s in enumerate(AUD_ORDER):
+            for j, t in enumerate(tiers):
+                R = [r for r in op_rows if r["strat"] == s and r["tier"] == t and r.get("model") is not None
+                     and not r["elo"]]
+                v = _audit_vals(R, s)[k][0]
+                Z[i, j] = np.nan if v is None else v
+        im = ax.imshow(Z, cmap=cmap, vmin=0, vmax=100, aspect="auto")
+        for i in range(Z.shape[0]):
+            for j in range(Z.shape[1]):
+                if not np.isnan(Z[i, j]):
+                    ax.text(j, i, f"{Z[i, j]:.0f}", ha="center", va="center", fontsize=6.5,
+                            color="white" if Z[i, j] > 55 else st.INK)
+        ax.set_xticks(range(len(tiers)), [M.TIER_LABEL[t].replace(" GB", "G") for t in tiers], fontsize=7,
+                      rotation=45, ha="right", rotation_mode="anchor")
+        ax.set_title(title, fontsize=8.5, loc="right")
+        ax.tick_params(length=0)
+        for sp in ax.spines.values():
+            sp.set_visible(False)
+    axes[0].set_yticks(range(len(AUD_ORDER)), [M.S_SHORT[s] for s in AUD_ORDER], fontsize=8)
+    fig.colorbar(im, ax=list(axes), shrink=0.8, label="% of picks", pad=0.01)
+    st.panel_labels(list(axes))
+    return fig
+
+
+def draw_tolerance(plt, st, M, rows, scr, ev_rows, noise):
+    plt.rcParams["axes.unicode_minus"] = False
+    col, mk = _style(st)
+    fig, axes = plt.subplots(1, 3, figsize=(st.FULL, 2.9), layout="constrained")
+    grid = np.linspace(0, 10, 41)
+    order = ["atlas", "topscore", "recentofficial", "largest", "newest", "downloads"]
+
+    def curve(RR, s, screened=False):
+        R = [r for r in M.pooled(RR) if r["strat"] == s and r.get("q") is not None]
+        if not R:
+            return None
+        return [100.0 * np.mean([(screened or r["feasible"]) and r["best_feas"] - r["q"] <= g for r in R])
+                for g in grid]
+    for ax, RR, scrn, title in ((axes[0], rows, False, "As used"), (axes[1], scr, True, "Given reserve + license")):
+        for s in order:
+            if scrn and s == "atlas":
+                continue
+            c = curve(RR, s, scrn)
+            if c is None:
+                continue
+            ax.plot(grid, c, color=col[s], lw=1.4, label=M.S_SHORT[s],
+                    ls="--" if s == "recentofficial" else "-")
+            ax.plot(grid[::8], c[::8], marker=mk[s], ls="", color=col[s], ms=3.5)
+        for x in (1, 2, 5):
+            ax.axvline(x, color=st.GRAY_LIGHT, lw=0.6, zorder=0)
+        ax.axvline(noise, color=st.GREY, lw=0.9, ls=(0, (4, 2)))
+        ax.text(noise + 0.15, 55, "IFEval noise", fontsize=6.5, color=st.GRAY_DARK, rotation=90, va="bottom")
+        ax.set_xlim(0, 10)
+        ax.set_ylim(0, 104)
+        ax.set_xlabel("Tolerance (pts)")
+        ax.set_title(title, fontsize=9, loc="right")
+    axes[0].set_ylabel("Success (% of cells)")
+    axes[1].set_yticklabels([])
+    h0, l0 = axes[0].get_legend_handles_labels()
+    fig.legend(h0, l0, loc="outside lower center", ncol=6, fontsize=7, frameon=False, columnspacing=1.0,
+               handlelength=1.6)
+    # C: success under three judges of the deployed file
+    labs = [("lossless", "Lossless"), ("adj", "Ret.-adj."), ("original", "16-bit")]
+    w = 0.13
+    for j, s in enumerate(order):
+        vals = []
+        for lb, _ in labs:
+            R = [r for r in M.pooled(ev_rows[lb]) if r["strat"] == s and r.get("q") is not None]
+            vals.append(100.0 * np.mean([bool(r["success"]) for r in R]) if R else np.nan)
+        axes[2].bar(np.arange(len(labs)) + (j - 2.5) * w, vals, width=w * 0.95, color=col[s], edgecolor="white",
+                    lw=0.3, hatch="////" if s == "recentofficial" else "")
+    axes[2].set_xticks(range(len(labs)), [b for _, b in labs], fontsize=8)
+    axes[2].set_ylim(0, 104)
+    axes[2].set_ylabel("Success (% of cells)")
+    axes[2].set_title("By quality judge", fontsize=9, loc="right")
+    axes[2].set_xlabel("Judge of deployed file")
+    st.panel_labels(list(axes))
+    return fig
