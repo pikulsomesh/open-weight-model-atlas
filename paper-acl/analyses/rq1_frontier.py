@@ -1,0 +1,1082 @@
+"""The local language-model frontier under deployment constraints (ACL version, RQ1 and RQ4; existing data only).
+
+Language-centric tasks of the atlas (chat / instruction following, science QA and reasoning, coding, long context,
+embeddings, reranking), each on its own primary metric. For every metric we ask: how close does the best model that
+is allowed by a constraint get to the best open-weight model of any size (the reference), and what kind of evidence
+supports that number?
+
+Constraints
+  size cap        parameters <= 1, 2, 4, 7, 10 B (no memory rule; every score is for the original checkpoint)
+  memory budget   memory available to the model, 1-16 GB, on the CPU path (formats and quantization methods that
+                  run on a CPU; GPU-only AWQ/GPTQ/EXL2/FP8/bitsandbytes files excluded); a file fits when its
+                  predicted peak memory (record min_mem_gb: weights + 4k-token cache + runtime) is within the budget
+  device tier     the atlas's own fit labels (compute_fit: fits or tight) for three named edge tiers:
+                  4 GB single-board computer, 8 GB and 16 GB 4-core CPU laptops
+  license         commercially usable = license tier A or B (atlas classification, not legal advice)
+
+Evidence classes (never pooled; every table and figure keeps them apart)
+  PUB-orig   PUBLISHED or MEASURED score of the original (16/32-bit) checkpoint, and that same file fits
+  PRED-q     a quantized file (>= 3.5 bits) fits; its score is PREDICTED = original score x the variant's retention
+             (record quality_retained_pct; measured on a multiple-choice proxy or predicted by the pipeline)
+  INH-q      a quantized file (>= 3.5 bits) fits and is credited the original's score as if lossless (the ICML
+             paper's upper bound, kept for continuity)
+  MEAS-q     our own run of the task metric on the exact quantized file (IFEval Q4_K_M / Q8_0, GPQA Diamond
+             Q4_K_M / Q8_0 with thinking closed at 4,096 tokens), and that file fits
+
+Reference = the best open model of any size and license with a PUBLISHED or MEASURED score on the metric (model-card
+self-reports excluded; hand-resolved leaderboard rows joined as in the ICML paper). Score = figures.per_metric_score
+(100 = matches the reference). LMArena is reported as an Elo-implied expected win rate (score / 2) and never pooled.
+Metrics where no model above 10B is scored ("by design", e.g. our reranking harness) are shown but left out of medians.
+
+Outputs (paper-acl/generated/; nothing under paper/ is written):
+  acl_rq1_numbers.tex        \\AtlasSet{acl.rq1.*}{...} lines, read with \\AV{acl.rq1.*}
+  fig_acl_frontier.{pdf,png} main figure (ACL Fig. 1 candidate); tab_acl_frontier.tex main table
+  tab_acl_rq1_*.tex          appendix tables; acl_rq1_frontier.json every result with model names
+Run: python paper-acl/analyses/rq1_frontier.py [--atlas site/data/atlas.json]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import json
+import math
+import sys
+from collections import defaultdict
+from datetime import date
+from pathlib import Path
+
+import numpy as np
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "paper"))   # reuse the ICML paper's helpers and style; nothing under paper/ is written
+import figures as F  # noqa: E402
+
+OUT = ROOT / "paper-acl" / "generated"
+
+LANG_SUBS = ["text.chat", "text.reasoning", "text.coding", "text.long_context", "retrieval.embeddings",
+             "retrieval.reranking"]
+TASK_LABEL = {"text.chat": "Chat / instr.", "text.reasoning": "Reasoning / sci. QA", "text.coding": "Coding",
+              "text.long_context": "Long context", "retrieval.embeddings": "Embeddings",
+              "retrieval.reranking": "Reranking"}
+MLABEL = {"ifeval": "IFEval", "lmarena_text": "LMArena", "gpqa_diamond": "GPQA Diamond", "aime": "AIME",
+          "bigcodebench_complete": "BigCodeBench", "swebench_verified": "SWE-bench Verified",
+          "ruler_128k": "RULER 128k", "longbench_v2": "LongBench v2", "mteb_mean": "MTEB mean",
+          "rerank_ndcg10": "Rerank nDCG@10"}
+CAPS = [1e9, 2e9, 4e9, 7e9, 10e9]
+CAP_GRID = [0.5e9, 0.75e9, 1e9, 1.5e9, 2e9, 3e9, 4e9, 5e9, 6e9, 7e9, 8e9, 9e9, 10e9]
+MEM_GRID = [1, 1.5, 2, 3, 4, 5, 6, 8, 10, 12, 16]
+TIERS = [("sbc_4g", "4 GB board"), ("cpu_4c_8g", "8 GB laptop"), ("cpu_4c_16g", "16 GB laptop")]   # main table
+TIERS_ALL = [("sbc_4g", "Pi 5 4 GB"), ("sbc_8g", "Pi 5 8 GB"), ("phone_8g", "Phone 8 GB"), ("jetson_8g", "Jetson 8 GB"),
+             ("cpu_4c_8g", "Laptop 8 GB"), ("apple_8g", "Mac 8 GB"), ("gpu_8g", "GPU 8 GB"), ("cpu_4c_16g", "Laptop 16 GB"),
+             ("apple_16g", "Mac 16 GB"), ("gpu_16g", "GPU 16 GB")]   # the 10 edge tiers (<= 16 GB, not retired)
+HOST = "cpu_4c_16g"
+FEASIBLE = {"fits", "tight"}
+CPU_FORMATS = {"safetensors", "gguf", "onnx", "pytorch_bin"}
+GPU_ONLY = {"awq", "gptq", "exl2", "fp8", "bnb"}
+MIN_BITS = 3.5
+STALE_MONTHS = 12
+COMMERCIAL = ("A", "B")
+BANDS = [("<=1B", 0, 1e9), ("1-2B", 1e9, 2e9), ("2-4B", 2e9, 4e9), ("4-7B", 4e9, 7e9), ("7-10B", 7e9, 1.0001e10)]
+EV_ORDER = ["PUB-orig", "MEAS-q", "PRED-q", "INH-q"]
+
+
+# --------------------------------------------------------------------------- numbers
+
+class Nums:
+    def __init__(self):
+        self.v = {}
+
+    def set(self, k, val, fmt="{:.0f}"):
+        if val is None or (isinstance(val, float) and math.isnan(val)):
+            return
+        s = val if isinstance(val, str) else fmt.format(val)
+        self.v["acl.rq1." + k] = s.replace("%", r"\%").replace("_", r"\_").replace("&", r"\&")
+
+    def write(self, p):
+        p.write_text("% Generated by paper-acl/analyses/rq1_frontier.py. Do not edit.\n"
+                     + "\n".join(f"\\AtlasSet{{{k}}}{{{v}}}" for k, v in sorted(self.v.items())) + "\n")
+
+
+def esc(s):
+    return str(s).replace("_", r"\_").replace("&", r"\&").replace("%", r"\%")
+
+
+def kslug(s):
+    return "".join(ch for ch in s if ch.isalnum())
+
+
+def short(mid):
+    return mid.replace("leaderboard:", "").split("/")[-1]
+
+
+def months(d0, d1):
+    return (d1 - d0).days / 30.44
+
+
+def to_date(s):
+    try:
+        return date.fromisoformat(str(s)[:10])
+    except ValueError:
+        return None
+
+
+# --------------------------------------------------------------------------- data
+
+def load(atlas_path):
+    atlas = json.loads(Path(atlas_path).read_text())
+    F.apply_load_rule(atlas)
+    subs = F.taxonomy()
+    F.apply_hand_resolution(atlas, subs)
+    return atlas, subs
+
+
+def files_by_model(atlas):
+    """model_id -> list of files (original + variants) with what the fit rules need."""
+    out = defaultdict(list)
+    for r in atlas["records"]:
+        if r.get("hand_resolved"):
+            continue
+        ret = r.get("quality_retained_pct")
+        rv = ret.get("value") if isinstance(ret, dict) else (ret if isinstance(ret, (int, float)) else None)
+        out[r["model_id"]].append(dict(
+            id=r["id"], orig=r.get("quant_method") == "none", qm=r.get("quant_method"), qt=r.get("quant_type"),
+            bits=F.bits_of(r) or 16, fmt=r.get("format"), mem=r.get("min_mem_gb"), fit=r.get("compute_fit") or {},
+            ret=rv, ret_ev=(ret or {}).get("evidence_level") if isinstance(ret, dict) else None,
+            repo=r.get("variant_repo_id"), file=r.get("variant_file")))
+    return out
+
+
+def measured_quant():
+    """(model_id, metric) -> list of our own runs on a quantized file: dict(value %, quant, repo, file, lo, hi)."""
+    out = defaultdict(list)
+    for p in ("docs/reports/ifeval_recheck_run47686575302.csv", "docs/reports/ifeval_recheck_run48226983155.csv"):
+        f = ROOT / p
+        if not f.exists():
+            continue
+        for r in csv.DictReader(open(f)):
+            if not r.get("measured"):
+                continue
+            out[(r["model_id"], "ifeval")].append(dict(
+                value=100 * float(r["measured"]), quant=r["quant"], repo=r["variant_repo"], file=r["variant_file"],
+                lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=""))
+    for f in sorted((ROOT / "docs/reports").glob("gpqa_run*.csv")):
+        for r in csv.DictReader(open(f)):
+            if not r.get("n") or int(r["n"]) < 150 or r.get("mode") != "forced":
+                continue   # forced = thinking closed at the budget: the protocol reported in the paper
+            out[(r["model_id"], "gpqa_diamond")].append(dict(
+                value=100 * float(r["accuracy"]), quant=r["quant"], repo=r["repo"], file=r["file"],
+                lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=r["mode"]))
+    return out
+
+
+def metric_pools(atlas, subs, include_self=False):
+    """Per language (task, metric): every scored original, as in figures.frontier_table (pool = originals whose
+    norm_score for the task is PUBLISHED or MEASURED)."""
+    recs = F.originals(atlas["records"])
+    pools = []
+    for s in subs:
+        if s["id"] not in LANG_SUBS or s["scope"] != "v1":
+            continue
+        sid = s["id"]
+        pool = [r for r in recs if (((r.get("norm_score") or {}).get(sid) or {}).get("evidence_level")
+                                    in ("MEASURED", "PUBLISHED"))]
+        for m in s.get("primary_metrics") or []:
+            pts = []
+            for r in pool:
+                v = (r.get("raw_scores") or {}).get(m["id"]) or {}
+                if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                    continue
+                selfrep = (v.get("settings") or "").lower().startswith("self-reported")
+                if selfrep and not include_self:
+                    continue
+                sc = 100.0 if v.get("unit") == "fraction" else 1.0
+                pts.append(dict(model=r["model_id"], y=float(v["value"]) * sc, params=F.model_params(r),
+                                lic=r.get("license_tier"), ev=v["evidence_level"], role=r.get("role"),
+                                hand=bool(r.get("hand_resolved")) or (v.get("settings") or "").startswith("hand-resolved"),
+                                rel=(r.get("release_date") or "")[:10], asof=(v.get("as_of") or "")[:10],
+                                selfrep=selfrep))
+            if pts:
+                pools.append(dict(sub=sid, metric=m["id"], kind=m.get("kind"), hib=m.get("higher_is_better", True),
+                                  pts=pts))
+    return pools
+
+
+# --------------------------------------------------------------------------- feasibility
+
+def file_ok_tier(f, tier, files, strict=False, min_bits=MIN_BITS):
+    ok = {"fits"} if strict else FEASIBLE
+    if f["fit"].get(tier) not in ok or (not f["orig"] and f["bits"] < min_bits):
+        return False
+    if f["qm"] == "torch_dynamic":
+        return any(g["orig"] and g["fit"].get(tier) in ok for g in files)
+    return True
+
+
+def file_ok_mem(f, gb, files, min_bits=MIN_BITS, buffer=0.0):
+    if f["mem"] is None or f["fmt"] not in CPU_FORMATS or f["qm"] in GPU_ONLY:
+        return False
+    if not f["orig"] and f["bits"] < min_bits:
+        return False
+    if f["mem"] + buffer > gb:
+        return False
+    if f["qm"] == "torch_dynamic":
+        return any(g["orig"] and g["mem"] is not None and g["mem"] + buffer <= gb for g in files)
+    return True
+
+
+def model_scores(p, files, meas, metric, ok):
+    """Score of one scored model under a constraint `ok(file)`, per evidence class (None = not available)."""
+    fs = files.get(p["model"], [])
+    s = {}
+    if p["hand"] and not fs:
+        return s   # leaderboard-only row (no files): can be a reference, never a local pick
+    orig_fit = any(f["orig"] and ok(f) for f in fs)
+    q = [f for f in fs if not f["orig"] and ok(f)]
+    if orig_fit:
+        s["PUB-orig"] = p["y"]
+    if orig_fit or q:
+        s["INH-q"] = p["y"]
+    preds = [p["y"] * min(f["ret"], 100.0) / 100 for f in q if f["ret"] is not None]
+    if orig_fit:
+        preds.append(p["y"])
+    if preds:
+        s["PRED-q"] = max(preds)
+    mq = []
+    for run in meas.get((p["model"], metric), []):
+        f = next((f for f in fs if f["repo"] == run["repo"] and f["file"] == run["file"]), None)
+        if f is None:   # the run's file is not a cataloged variant: match by quant type
+            f = next((f for f in fs if (f["qt"] or "").upper() == run["quant"].upper()), None)
+        if f is not None and ok(f):
+            mq.append(run["value"])
+    if mq:
+        s["MEAS-q"] = max(mq)
+    return s
+
+
+def reference(pool, ref_ok=None, drop_top=0, rank=1):
+    key = (lambda x: x["y"]) if pool["hib"] else (lambda x: -x["y"])
+    pts = sorted([x for x in pool["pts"] if (ref_ok or (lambda x: True))(x)],
+                 key=lambda x: (key(x), -(x["params"] or 1e15)), reverse=True)
+    if drop_top:
+        gone = {x["model"] for x in [x for x in pts if (x["params"] or 1e15) > 1e10][:drop_top]}
+        pts = [x for x in pts if x["model"] not in gone]
+    return pts[rank - 1] if len(pts) >= rank else None
+
+
+def score(pool, y, ref):
+    return F.per_metric_score(y, ref["y"], pool["kind"], pool["hib"])
+
+
+def best_under(pool, files, meas, cand_ok, file_ok, ref, classes=EV_ORDER):
+    """Best model per evidence class among candidates (cand_ok on the point, file_ok on its files)."""
+    out = {}
+    for x in pool["pts"]:
+        if not cand_ok(x):
+            continue
+        for ev, y in model_scores(x, files, meas, pool["metric"], file_ok).items():
+            if ev not in classes:
+                continue
+            sc = score(pool, y, ref)
+            if sc is not None and (ev not in out or sc > out[ev]["score"] + 1e-9):
+                out[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
+    return out
+
+
+def best_capped(pool, files, meas, cap, ref, lic_ok=None, host_file=True):
+    """Size-cap view: PUB-orig = best original checkpoint <= cap (no memory rule); MEAS-q / PRED-q = best <= cap
+    through a 4-5-bit or 8-bit file that fits the 16 GB host tier."""
+    lic_ok = lic_ok or (lambda x: True)
+    out = {}
+    for x in pool["pts"]:
+        if not (x["params"] and x["params"] <= cap and lic_ok(x)) or (x["hand"] and not files.get(x["model"])):
+            continue
+        sc = score(pool, x["y"], ref)
+        if sc is not None and ("PUB-orig" not in out or sc > out["PUB-orig"]["score"] + 1e-9):
+            out["PUB-orig"] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=x["y"])
+    host_ok = lambda f, x=None: True  # noqa: E731
+    for x in pool["pts"]:
+        if not (x["params"] and x["params"] <= cap and lic_ok(x)):
+            continue
+        fs = files.get(x["model"], [])
+        ok = (lambda f, fs=fs: file_ok_tier(f, HOST, fs)) if host_file else host_ok
+        for ev, y in model_scores(x, files, meas, pool["metric"], ok).items():
+            if ev in ("MEAS-q", "PRED-q", "INH-q"):
+                sc = score(pool, y, ref)
+                if sc is not None and (ev not in out or sc > out[ev]["score"] + 1e-9):
+                    out[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
+    return out
+
+
+def klass(pool):
+    nbig = sum(1 for x in pool["pts"] if (x["params"] or 0) > 1e10)
+    harness_only = all(x["ev"] == "MEASURED" for x in pool["pts"])
+    if pool["metric"] == "lmarena_text":
+        return "arena"
+    if not nbig or harness_only:
+        return "by-design"
+    return "gap"
+
+
+# --------------------------------------------------------------------------- analyses
+
+def run(atlas_path, out=OUT, make_fig=True):
+    out.mkdir(parents=True, exist_ok=True)
+    atlas, subs = load(atlas_path)
+    snap = to_date(atlas.get("generated_at", "")) or date.today()
+    files = files_by_model(atlas)
+    meas = measured_quant()
+    pools = metric_pools(atlas, subs)
+    nums = Nums()
+    res = dict(snapshot=str(snap), atlas_version=atlas.get("atlas_version"), metrics=[])
+    nums.set("snapshot", str(snap))
+
+    for pool in pools:
+        pool["class"] = klass(pool)
+        pool["ref"] = reference(pool)
+        pool["n"] = len(pool["pts"])
+        pool["nedge"] = sum(1 for x in pool["pts"] if x["params"] and x["params"] <= 1e10)
+        pool["nbig"] = sum(1 for x in pool["pts"] if (x["params"] or 0) > 1e10)
+    shown = [p for p in pools if p["nedge"] > 0]
+    gap = [p for p in shown if p["class"] == "gap"]
+    for p in shown:
+        REFS[p["metric"]] = p["ref"]["y"]
+    res["no_edge"] = [p["metric"] for p in pools if p["nedge"] == 0]
+    nums.set("metrics.noedge.names", ", ".join(MLABEL.get(m, m) for m in res["no_edge"]) or "none")
+    nums.set("metrics.n", len(shown))
+    nums.set("metrics.gap.n", len(gap))
+    nums.set("metrics.gap.names", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in gap))
+    nums.set("metrics.design.names", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in shown
+                                               if p["class"] == "by-design"))
+
+    def med(v):
+        v = [x for x in v if x is not None]
+        return float(np.median(v)) if v else None
+
+    # measured quantized runs whose file is not a cataloged variant (fit unknown, so never credited)
+    unc = []
+    for (mid, m), runs in meas.items():
+        fs = files.get(mid, [])
+        for r_ in runs:
+            if not any(f["repo"] == r_["repo"] and f["file"] == r_["file"] for f in fs) and \
+                    not any((f["qt"] or "").upper() == r_["quant"].upper() for f in fs):
+                unc.append((mid, m, r_["quant"], r_["value"]))
+    res["measured_uncataloged"] = unc
+    nums.set("meas.runs.n", sum(len(v) for v in meas.values()))
+    nums.set("meas.uncataloged.n", len(unc))
+    for mid, m, q, v in unc:
+        if m == "gpqa_diamond":
+            nums.set(f"meas.uncataloged.{kslug(short(mid))}.{q.lower().replace('_', '')}", v, "{:.1f}")
+
+    # (1) size caps x evidence class -------------------------------------------------------------------------
+    caps = {}
+    for p in shown:
+        caps[p["metric"]] = {c: best_capped(p, files, meas, c, p["ref"]) for c in CAP_GRID}
+    cap_rows = []
+    for p in shown:
+        row = dict(metric=p["metric"], sub=p["sub"], cls=p["class"], ref=p["ref"]["model"], n=p["n"])
+        for c in CAPS:
+            row[c] = caps[p["metric"]][c]
+        cap_rows.append(row)
+    for c in CAPS:
+        cn = f"{c / 1e9:g}b".replace(".", "p")
+        for ev in ("PUB-orig", "PRED-q", "MEAS-q"):
+            v = [caps[p["metric"]][c].get(ev, {}).get("score") for p in gap]
+            m = med(v)
+            if m is not None:
+                nums.set(f"cap.{cn}.{kslug(ev).lower()}.median", m)
+                vv = [x for x in v if x is not None]
+                nums.set(f"cap.{cn}.{kslug(ev).lower()}.min", min(vv))
+                nums.set(f"cap.{cn}.{kslug(ev).lower()}.max", max(vv))
+                nums.set(f"cap.{cn}.{kslug(ev).lower()}.n", len(vv))
+        for p in shown:
+            b = caps[p["metric"]][c].get("PUB-orig")
+            if b:
+                k = kslug(p["metric"])
+                val = b["score"] / 2 if p["class"] == "arena" else b["score"]
+                nums.set(f"cap.{cn}.{k}", val)
+                nums.set(f"cap.{cn}.{k}.model", short(b["model"]))
+    # smallest cap within 5 / 10 points of the 10B-cap best (original precision)
+    for p in shown:
+        k = kslug(p["metric"])
+        top = (caps[p["metric"]][10e9].get("PUB-orig") or {}).get("score")
+        if top is None:
+            continue
+        for tol in (5, 10):
+            c = next((c for c in CAP_GRID if (caps[p["metric"]][c].get("PUB-orig") or {}).get("score", -1) >= top - tol), None)
+            if c:
+                nums.set(f"within{tol}.{k}", f"{c / 1e9:g}")
+                p.setdefault("within", {})[tol] = c
+
+    # (2) device tiers and memory budgets x evidence class --------------------------------------------------------
+    tiers = {}
+    for p in shown:
+        tiers[p["metric"]] = {}
+        for t, _ in TIERS_ALL:
+            per = {}
+            for x in p["pts"]:
+                fs = files.get(x["model"], [])
+                ok = (lambda f, fs=fs, t=t: file_ok_tier(f, t, fs))
+                for ev, y in model_scores(x, files, meas, p["metric"], ok).items():
+                    sc = score(p, y, p["ref"])
+                    if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
+                        per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
+            tiers[p["metric"]][t] = per
+    for t, _ in TIERS_ALL:
+        tn = t.replace("_", "")
+        for ev in EV_ORDER:
+            v = [tiers[p["metric"]][t].get(ev, {}).get("score") for p in gap]
+            vv = [x for x in v if x is not None]
+            if vv:
+                nums.set(f"tier.{tn}.{kslug(ev).lower()}.median", med(vv))
+                nums.set(f"tier.{tn}.{kslug(ev).lower()}.min", min(vv))
+                nums.set(f"tier.{tn}.{kslug(ev).lower()}.max", max(vv))
+                nums.set(f"tier.{tn}.{kslug(ev).lower()}.n", len(vv))
+        for p in shown:
+            k = kslug(p["metric"])
+            for ev, b in tiers[p["metric"]][t].items():
+                val = b["score"] / 2 if p["class"] == "arena" else b["score"]
+                nums.set(f"tier.{tn}.{k}.{kslug(ev).lower()}", val)
+                nums.set(f"tier.{tn}.{k}.{kslug(ev).lower()}.model", short(b["model"]))
+
+    mem = {}
+    for p in shown:
+        mem[p["metric"]] = {}
+        for gb in MEM_GRID:
+            per = {}
+            for x in p["pts"]:
+                fs = files.get(x["model"], [])
+                ok = (lambda f, fs=fs, gb=gb: file_ok_mem(f, gb, fs))
+                for ev, y in model_scores(x, files, meas, p["metric"], ok).items():
+                    sc = score(p, y, p["ref"])
+                    if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
+                        per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
+            mem[p["metric"]][gb] = per
+    for gb in (2, 4, 8, 12):
+        for ev in EV_ORDER:
+            vv = [mem[p["metric"]][gb].get(ev, {}).get("score") for p in gap]
+            vv = [x for x in vv if x is not None]
+            if vv:
+                nums.set(f"mem.{gb}gb.{kslug(ev).lower()}.median", med(vv))
+                nums.set(f"mem.{gb}gb.{kslug(ev).lower()}.n", len(vv))
+
+    for p in shown:   # how far the lossless assumption sits above the best measured quantized file (host tier)
+        t = tiers[p["metric"]][HOST]
+        if "MEAS-q" in t and "INH-q" in t:
+            nums.set(f"tier.cpu4c16g.{kslug(p['metric'])}.overstate", t["INH-q"]["score"] - t["MEAS-q"]["score"])
+
+    # (3) four views: unrestricted / memory / commercial / both, at each tier ---------------------------------------
+    views = {}
+    com = lambda x: x["lic"] in COMMERCIAL  # noqa: E731
+    for p in shown:
+        v = dict(unrestricted=dict(score=100.0, model=p["ref"]["model"], params=p["ref"]["params"], lic=p["ref"]["lic"]))
+        cref = reference(p, ref_ok=lambda x: com(x) and not (x["hand"] and not files.get(x["model"])) or (com(x)))
+        if cref:
+            v["commercial"] = dict(score=score(p, cref["y"], p["ref"]), model=cref["model"], params=cref["params"],
+                                   lic=cref["lic"])
+        for t, _ in TIERS_ALL:
+            for name, cand in (("memory", lambda x: True), ("both", com)):
+                per = {}
+                for x in p["pts"]:
+                    if not cand(x):
+                        continue
+                    fs = files.get(x["model"], [])
+                    ok = (lambda f, fs=fs, t=t: file_ok_tier(f, t, fs))
+                    for ev, y in model_scores(x, files, meas, p["metric"], ok).items():
+                        sc = score(p, y, p["ref"])
+                        if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
+                            per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
+                v[f"{name}.{t}"] = per
+        views[p["metric"]] = v
+    for t, _ in TIERS_ALL:
+        tn = t.replace("_", "")
+        for name in ("memory", "both"):
+            for ev in ("PUB-orig", "PRED-q", "INH-q"):
+                vv = [(views[p["metric"]].get(f"{name}.{t}") or {}).get(ev, {}).get("score") for p in gap]
+                vv = [x for x in vv if x is not None]
+                if vv:
+                    nums.set(f"view.{name}.{tn}.{kslug(ev).lower()}.median", med(vv))
+    vc = [views[p["metric"]].get("commercial", {}).get("score") for p in gap]
+    nums.set("view.commercial.median", med(vc))
+    nums.set("view.commercial.min", min(x for x in vc if x is not None))
+    nums.set("view.commercial.same", sum(1 for x in vc if x is not None and x >= 99.95))
+    # license cost on top of memory (host tier, upper and predicted bounds): points lost by adding the license rule
+    for ev in ("PUB-orig", "PRED-q", "INH-q"):
+        d = []
+        for p in gap:
+            a = (views[p["metric"]].get(f"memory.{HOST}") or {}).get(ev, {}).get("score")
+            b = (views[p["metric"]].get(f"both.{HOST}") or {}).get(ev, {}).get("score")
+            if a is not None and b is not None:
+                d.append(a - b)
+        if d:
+            nums.set(f"view.licensecost.host.{kslug(ev).lower()}.median", med(d), "{:.1f}")
+            nums.set(f"view.licensecost.host.{kslug(ev).lower()}.max", max(d), "{:.1f}")
+            nums.set(f"view.licensecost.host.{kslug(ev).lower()}.zero", sum(1 for x in d if x < 0.05))
+            nums.set(f"view.licensecost.host.{kslug(ev).lower()}.changed", sum(1 for x in d if x >= 0.05))
+            nums.set(f"view.licensecost.host.{kslug(ev).lower()}.n", len(d))
+    for p in shown:
+        k = kslug(p["metric"])
+        v = views[p["metric"]]
+        arena = p["class"] == "arena"
+        if "commercial" in v:
+            nums.set(f"view.{k}.commercial", v["commercial"]["score"] / (2 if arena else 1))
+            nums.set(f"view.{k}.commercial.model", short(v["commercial"]["model"]))
+        for name in ("memory", "both"):
+            for ev in ("PUB-orig", "PRED-q", "INH-q", "MEAS-q"):
+                b = (v.get(f"{name}.{HOST}") or {}).get(ev)
+                if b:
+                    nums.set(f"view.{k}.{name}.{kslug(ev).lower()}", b["score"] / (2 if arena else 1))
+                    nums.set(f"view.{k}.{name}.{kslug(ev).lower()}.model", short(b["model"]))
+
+    # (4) coverage by task, size, popularity; reference age -------------------------------------------------------
+    cov = coverage(atlas, subs, nums)
+    age = ref_age(pools, shown, snap, files, meas, nums)
+
+    # (5) sensitivity ------------------------------------------------------------------------------------------------
+    sens = sensitivity(atlas, subs, pools, gap, files, meas, nums)
+
+    # tables -----------------------------------------------------------------------------------------------------
+    write_tables(out, shown, caps, tiers, views, cov, age, sens)
+    res["metrics"] = [dict(sub=p["sub"], metric=p["metric"], cls=p["class"], n=p["n"], n_edge=p["nedge"],
+                           n_big=p["nbig"], ref=p["ref"]["model"], ref_raw=p["ref"]["y"],
+                           caps={f"{c / 1e9:g}B": caps[p["metric"]][c] for c in CAP_GRID},
+                           tiers=tiers[p["metric"]], memory={str(g): mem[p["metric"]][g] for g in MEM_GRID},
+                           views=views[p["metric"]]) for p in shown]
+    res["coverage"] = cov
+    res["reference_age"] = age
+    res["sensitivity"] = sens
+    (out / "acl_rq1_frontier.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
+    nums.write(out / "acl_rq1_numbers.tex")
+    if make_fig:
+        figure(out, shown, caps, mem, views, cov, tiers, meas_points(meas, files))
+    print(f"rq1_frontier: {len(nums.v)} keys, {len(shown)} metrics ({len(gap)} gap) -> {out}")
+    return res, nums
+
+
+# --------------------------------------------------------------------------- coverage
+
+def coverage(atlas, subs, nums):
+    """Share of edge models (pipeline role=edge, original records) with a PUBLISHED or MEASURED score (model-card
+    self-reports excluded), per language metric, by size band and by download quartile (bench/catalog.json, 30-day
+    downloads at harvest). Denominator per metric = the edge models that could carry it: every text-area model for the
+    text metrics (chat, reasoning, coding and long-context scores all sit on chat-capable LLM records), the task's own
+    models for embeddings and reranking. Base (pretrained) checkpoints are counted separately: the pipeline lists them
+    but never scores them for chat."""
+    cat = ROOT / "bench" / "catalog.json"
+    dl = {}
+    if cat.exists():
+        dl = {m["model_id"]: m.get("hf_downloads") for m in json.loads(cat.read_text())["models"]}
+    metric_pool = {"text": [m["id"] for s in subs if s["id"] in LANG_SUBS and s["id"].startswith("text.")
+                            for m in (s.get("primary_metrics") or [])],
+                   "retrieval.embeddings": ["mteb_mean"], "retrieval.reranking": ["rerank_ndcg10"]}
+    rows = []
+    for r in F.originals(atlas["records"]):
+        if r.get("hand_resolved") or r.get("role") != "edge":
+            continue
+        grp = "text" if r.get("area") == "text" else r.get("sub_area")
+        if grp not in metric_pool:
+            continue
+        ns = ((r.get("norm_score") or {}).get(r.get("sub_area")) or {})
+        sc = {}
+        for m in metric_pool[grp]:
+            v = (r.get("raw_scores") or {}).get(m) or {}
+            sc[m] = (v.get("value") is not None and v.get("evidence_level") in ("MEASURED", "PUBLISHED")
+                     and not (v.get("settings") or "").lower().startswith("self-reported"))
+        rows.append(dict(grp=grp, model=r["model_id"], params=F.model_params(r), sc=sc, any=any(sc.values()),
+                         dl=dl.get(r["model_id"]), base="base_checkpoint" in (ns.get("method") or "")))
+    out = dict(by_metric={}, by_metric_band={}, by_band={}, by_pop={}, groups={})
+    for grp, ms in metric_pool.items():
+        g = [x for x in rows if x["grp"] == grp]
+        out["groups"][grp] = dict(n=len(g), base=sum(x["base"] for x in g), any=sum(x["any"] for x in g))
+        nums.set(f"cov.{kslug(grp)}.n", len(g), "{:,}")
+        nums.set(f"cov.{kslug(grp)}.base", sum(x["base"] for x in g), "{:,}")
+        nums.set(f"cov.{kslug(grp)}.any", sum(x["any"] for x in g), "{:,}")
+        nums.set(f"cov.{kslug(grp)}.any.pct", 100 * sum(x["any"] for x in g) / max(1, len(g)))
+        for m in ms:
+            k = sum(x["sc"][m] for x in g)
+            out["by_metric"][m] = (grp, len(g), k)
+            nums.set(f"cov.m.{kslug(m)}.scored", k, "{:,}")
+            nums.set(f"cov.m.{kslug(m)}.pct", 100 * k / max(1, len(g)), "{:.1f}")
+            for lab, lo, hi in BANDS:
+                b = [x for x in g if x["params"] and lo < x["params"] <= hi]
+                if b:
+                    out["by_metric_band"][f"{m}|{lab}"] = (len(b), sum(x["sc"][m] for x in b))
+    nums.set("cov.all.n", len(rows), "{:,}")
+    nums.set("cov.all.scored", sum(x["any"] for x in rows), "{:,}")
+    nums.set("cov.all.pct", 100 * sum(x["any"] for x in rows) / max(1, len(rows)))
+    for lab, lo, hi in BANDS:
+        b = [x for x in rows if x["params"] and lo < x["params"] <= hi]
+        if b:
+            out["by_band"][lab] = (len(b), sum(x["any"] for x in b))
+            nums.set(f"cov.band.{kslug(lab)}.pct", 100 * sum(x["any"] for x in b) / len(b))
+            nums.set(f"cov.band.{kslug(lab)}.n", len(b), "{:,}")
+    withdl = [x for x in rows if x["dl"] is not None]
+    if withdl:
+        qs = np.percentile([x["dl"] for x in withdl], [25, 50, 75, 90])
+        groups = [("bottom quartile", lambda d: d <= qs[0]), ("2nd quartile", lambda d: qs[0] < d <= qs[1]),
+                  ("3rd quartile", lambda d: qs[1] < d <= qs[2]), ("top quartile", lambda d: d > qs[2]),
+                  ("top decile", lambda d: d > qs[3])]
+        for lab, f in groups:
+            g = [x for x in withdl if f(x["dl"])]
+            if g:
+                out["by_pop"][lab] = (len(g), sum(x["any"] for x in g))
+                nums.set(f"cov.pop.{kslug(lab)}.pct", 100 * sum(x["any"] for x in g) / len(g))
+        nums.set("cov.pop.n", len(withdl), "{:,}")
+        sc = [x["dl"] for x in withdl if x["any"]]
+        un = [x["dl"] for x in withdl if not x["any"]]
+        if sc and un:
+            nums.set("cov.pop.dl.scored.median", float(np.median(sc)), "{:,.0f}")
+            nums.set("cov.pop.dl.unscored.median", float(np.median(un)), "{:,.0f}")
+    nb = [x for x in rows if x["base"]]
+    nums.set("cov.base.n", len(nb), "{:,}")
+    nums.set("cov.base.scored", sum(x["any"] for x in nb), "{:,}")
+    return out
+
+
+def ref_age(pools, shown, snap, files, meas, nums):
+    """Age of each reference score (as_of) and of the reference model (release), stale flag, and the best 16 GB
+    model's score against the newest self-reported reference (curated/current_frontier_refs.csv)."""
+    cur = defaultdict(list)
+    p = ROOT / "curated" / "current_frontier_refs.csv"
+    if p.exists():
+        for r in csv.DictReader(open(p)):
+            cur[r["metric"]].append(r)
+    rows = []
+    nstale = 0
+    for pool in shown:
+        ref = pool["ref"]
+        a = to_date(ref["asof"])
+        if a is not None and a >= snap:
+            a = None      # as_of = the harvest date (live leaderboard pulled at build time): no score date of its own
+        rel = to_date(ref["rel"])
+        age = months(a, snap) if a else None
+        model_age = months(rel, snap) if rel else None
+        stale = age is not None and age > STALE_MONTHS
+        nstale += bool(stale) and pool["class"] == "gap"
+        newest = None
+        if cur.get(pool["metric"]):
+            c = max(cur[pool["metric"]], key=lambda r: float(r["value"]) / (100 if r["unit"] == "percent" and pool["metric"] != "lmarena_text" else 1))
+            cv = float(c["value"]) * (1 if c["unit"] == "percent" else 100)
+            if cv > ref["y"]:
+                newest = dict(model=c["model_id"], value=cv, released=c["released"])
+        row = dict(metric=pool["metric"], cls=pool["class"], ref=ref["model"], ref_y=ref["y"], ref_params=ref["params"],
+                   asof=ref["asof"], released=ref["rel"], age_months=age, model_age_months=model_age, stale=stale,
+                   newest=newest,
+                   n_after=(sum(1 for x in pool["pts"] if x["rel"] and to_date(x["rel"]) and to_date(x["rel"]) > a) if a else None))
+        if newest:
+            hostbest = None
+            for x in pool["pts"]:
+                fs = files.get(x["model"], [])
+                s = model_scores(x, files, meas, pool["metric"], lambda f, fs=fs: file_ok_tier(f, HOST, fs))
+                for ev in ("PUB-orig", "INH-q"):
+                    if ev in s:
+                        sc = F.per_metric_score(s[ev], newest["value"], pool["kind"], pool["hib"])
+                        row.setdefault(f"vs_newest_{ev}", -1)
+                        row[f"vs_newest_{ev}"] = max(row[f"vs_newest_{ev}"], sc)
+            k = kslug(pool["metric"])
+            for ev in ("PUB-orig", "INH-q"):
+                if row.get(f"vs_newest_{ev}", -1) >= 0:
+                    nums.set(f"age.{k}.newest.{kslug(ev).lower()}", row[f"vs_newest_{ev}"])
+            nums.set(f"age.{k}.newest.model", short(newest["model"]))
+        k = kslug(pool["metric"])
+        if age is not None:
+            nums.set(f"age.{k}.months", age)
+        if model_age is not None:
+            nums.set(f"age.{k}.modelmonths", model_age)
+        nums.set(f"age.{k}.ref", short(ref["model"]))
+        nums.set(f"age.{k}.stale", "yes" if stale else "no")
+        rows.append(row)
+    nums.set("age.stale.n", nstale)
+    st = [r for r in rows if r["stale"] and r["cls"] == "gap"]
+    nums.set("age.stale.names", ", ".join(MLABEL.get(r["metric"], r["metric"]) for r in st) or "none")
+    ages = [r["age_months"] for r in rows if r["cls"] == "gap" and r["age_months"] is not None]
+    if ages:
+        nums.set("age.min", min(ages)); nums.set("age.max", max(ages))
+    return rows
+
+
+# --------------------------------------------------------------------------- sensitivity
+
+def sensitivity(atlas, subs, pools, gap, files, meas, nums):
+    """Median (and range) over the gap metrics of the best host-tier model's score, as each threshold moves."""
+    def host_score(p, ev="INH-q", ref=None, min_bits=MIN_BITS, strict=False, cand=lambda x: True, tier=HOST,
+                   mem_gb=None, buffer=0.0):
+        ref = ref or p["ref"]
+        best = None
+        for x in p["pts"]:
+            if not cand(x):
+                continue
+            fs = files.get(x["model"], [])
+            if mem_gb is None:
+                ok = (lambda f, fs=fs: file_ok_tier(f, tier, fs, strict=strict, min_bits=min_bits))
+            else:
+                ok = (lambda f, fs=fs: file_ok_mem(f, mem_gb, fs, min_bits=min_bits, buffer=buffer))
+            s = model_scores(x, files, meas, p["metric"], ok)
+            if ev in s:
+                sc = score(p, s[ev], ref)
+                best = sc if best is None else max(best, sc)
+        return best
+
+    R = []
+
+    def row(group, label, key, vals):
+        v = [x for x in vals if x is not None]
+        R.append(dict(group=group, label=label, key=key, n=len(v), median=float(np.median(v)) if v else None,
+                      lo=min(v) if v else None, hi=max(v) if v else None))
+
+    for ev, lab in (("PUB-orig", "original file only"), ("PRED-q", "predicted quantized"), ("INH-q", "inherited, lossless")):
+        row("Evidence class (16 GB laptop)", lab, f"ev.{kslug(ev).lower()}", [host_score(p, ev) for p in gap])
+    for b in (2.5, 3.5, 4.5, 6.0, 8.0):
+        row("Lowest bit width counted (16 GB laptop, predicted)", f"$\\geq${b:g} bits", f"bits.{kslug(str(b))}",
+            [host_score(p, "PRED-q", min_bits=b) for p in gap])
+    row("Fit rule (16 GB laptop, predicted)", "fits or tight (default)", "fit.default", [host_score(p, "PRED-q") for p in gap])
+    row("Fit rule (16 GB laptop, predicted)", "fits only (90\\% of usable memory)", "fit.strict",
+        [host_score(p, "PRED-q", strict=True) for p in gap])
+    for buf in (0.0, 1.5):
+        row("Fit rule (16 GB laptop, predicted)", f"12 GB for the model, +{buf:g} GB buffer", f"fit.buf{kslug(str(buf))}",
+            [host_score(p, "PRED-q", mem_gb=12, buffer=buf) for p in gap])
+    for lab, kw, k in (("best open model (default)", {}, "ref.best"), ("second-best open model", dict(rank=2), "ref.second"),
+                       ("best after dropping the top large model", dict(drop_top=1), "ref.drop1"),
+                       ("best after dropping the top 3 large models", dict(drop_top=3), "ref.drop3"),
+                       ("best open model without hand-resolved rows", dict(ref_ok=lambda x: not x["hand"]), "ref.nohand")):
+        row("Reference (16 GB laptop, predicted)", lab, k,
+            [host_score(p, "PRED-q", ref=reference(p, **kw)) if reference(p, **kw) else None for p in gap])
+    snapd = to_date(atlas.get("generated_at", "")) or date.today()
+    for mo in (24, 12):
+        def recent(x, mo=mo):
+            a = to_date(x["asof"])
+            return a is not None and months(a, snapd) <= mo
+        vals = []
+        for p in gap:
+            r_ = reference(p, ref_ok=recent)
+            vals.append(host_score(p, "PRED-q", ref=r_, cand=recent) if r_ else None)
+        row("Score age (16 GB laptop, predicted)", f"scores at most {mo} months old (both sides)", f"age.le{mo}", vals)
+    pools_self = {p["metric"]: p for p in metric_pools(atlas, subs, include_self=True)}
+    vals = []
+    for p in gap:
+        q = dict(pools_self[p["metric"]])
+        q["ref"] = reference(q)
+        vals.append(host_score(q, "PRED-q", ref=q["ref"]))
+    row("Score source (16 GB laptop, predicted)", "self-reported model-card rows included", "self", vals)
+    for t, lab in TIERS_ALL:
+        row("Device tier (predicted)", lab, f"tier.{t.replace('_', '')}", [host_score(p, "PRED-q", tier=t) for p in gap])
+    for r in R:
+        if r["median"] is not None:
+            nums.set(f"sens.{r['key']}.median", r["median"])
+            nums.set(f"sens.{r['key']}.n", r["n"])
+            nums.set(f"sens.{r['key']}.min", r["lo"])
+            nums.set(f"sens.{r['key']}.max", r["hi"])
+    meds = [r["median"] for r in R if r["median"] is not None and not r["group"].startswith(("Device", "Evidence", "Lowest"))]
+    nums.set("sens.robust.min", min(meds)); nums.set("sens.robust.max", max(meds))
+    return R
+
+
+# --------------------------------------------------------------------------- tables
+
+def fmt(b, arena=False):
+    if not b:
+        return "--"
+    return f"{b['score'] / (2 if arena else 1):.0f}"
+
+
+def write_tables(out, shown, caps, tiers, views, cov, age, sens):
+    head = "% Generated by paper-acl/analyses/rq1_frontier.py. Do not edit.\n"
+    # T1: size caps (published, original precision) + 16 GB evidence split
+    L = [r"\begin{tabular}{@{}ll" + "r" * len(CAPS) + "rrrr@{}}", r"\toprule",
+         r" & & \multicolumn{" + str(len(CAPS)) + r"}{c}{Size cap, PUB-orig} & \multicolumn{4}{c}{16 GB laptop} \\",
+         r"\cmidrule(lr){3-" + str(2 + len(CAPS)) + r"}\cmidrule(l){" + f"{3 + len(CAPS)}-{6 + len(CAPS)}" + "}",
+         r"Task & Metric & " + " & ".join(f"$\\leq${c / 1e9:g}B" for c in CAPS) + r" & PUB & MEAS & PRED & INH \\",
+         r"\midrule"]
+    for p in shown:
+        ar = p["class"] == "arena"
+        mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] == "by-design" else "")
+        cells = [fmt(caps[p["metric"]][c].get("PUB-orig"), ar) for c in CAPS]
+        tt = tiers[p["metric"]][HOST]
+        cells += [fmt(tt.get(ev), ar) for ev in EV_ORDER]
+        L.append(f"{TASK_LABEL[p['sub']]} & {MLABEL.get(p['metric'], p['metric'])}{mark} & " + " & ".join(cells) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_caps.tex").write_text(head + "\n".join(L) + "\n")
+
+    # T2: four views at three tiers
+    L = [r"\begin{tabular}{@{}l" + "r" * (1 + 2 * len(TIERS)) + "@{}}", r"\toprule",
+         r" & & " + " & ".join(r"\multicolumn{2}{c}{" + lab + "}" for _, lab in TIERS) + r" \\",
+         "".join(r"\cmidrule(lr){" + f"{3 + 2 * i}-{4 + 2 * i}" + "}" for i in range(len(TIERS))),
+         r"Metric & Comm. & " + " & ".join(["Mem. & Both"] * len(TIERS)) + r" \\", r"\midrule"]
+    for p in shown:
+        ar = p["class"] == "arena"
+        v = views[p["metric"]]
+        cells = [fmt(v.get("commercial"), ar)]
+        for t, _ in TIERS:
+            for name in ("memory", "both"):
+                d = v.get(f"{name}.{t}") or {}
+                lo, up = d.get("PUB-orig"), d.get("PRED-q")
+                cells.append((fmt(lo, ar) + "/" + fmt(up, ar)) if (lo or up) else "--")
+        mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] == "by-design" else "")
+        L.append(f"{MLABEL.get(p['metric'], p['metric'])}{mark} & " + " & ".join(cells) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_views.tex").write_text(head + "\n".join(L) + "\n")
+
+    # T3: coverage by metric x size band
+    L = [r"\begin{tabular}{@{}l" + "r" * (len(BANDS) + 1) + "@{}}", r"\toprule",
+         r"Metric & " + " & ".join(b[0].replace("<=", "$\\leq$") for b in BANDS) + r" & All \\", r"\midrule"]
+    grp_lab = {"text": "Text LLMs", "retrieval.embeddings": "Embedding models", "retrieval.reranking": "Rerankers"}
+    cur = None
+    for m, (grp, n, k) in cov["by_metric"].items():
+        if grp != cur:
+            cur = grp
+            L.append(r"\multicolumn{" + str(len(BANDS) + 2) + r"}{@{}l}{\emph{" + grp_lab[grp]
+                     + f" ({n:,} edge models)" + r"}} \\")
+        cells = []
+        for lab, _, _ in BANDS:
+            nb, kb = cov["by_metric_band"].get(f"{m}|{lab}", (0, 0))
+            cells.append(f"{100 * kb / nb:.0f}" if nb else "--")
+        cells.append(f"{100 * k / n:.1f} ({k})")
+        L.append(f"\\quad {MLABEL.get(m, m)} & " + " & ".join(cells) + r" \\")
+    L.append(r"\midrule")
+    L.append(r"Edge models in band & " + " & ".join(f"{cov['by_band'].get(b[0], (0, 0))[0]:,}" for b in BANDS)
+             + f" & {sum(v[0] for v in cov['by_band'].values()):,}" + r" \\")
+    L.append(r"Scored on any metric (\%) & " + " & ".join(
+        f"{100 * cov['by_band'][b[0]][1] / cov['by_band'][b[0]][0]:.0f}" if b[0] in cov["by_band"] else "--" for b in BANDS)
+             + f" & {100 * sum(v[1] for v in cov['by_band'].values()) / max(1, sum(v[0] for v in cov['by_band'].values())):.0f}" + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_coverage.tex").write_text(head + "\n".join(L) + "\n")
+
+    # T4: reference age
+    L = [r"\begin{tabular}{@{}llrrrl@{}}", r"\toprule",
+         r"Metric & Reference model & Score age & Model age & Later models & Newer self-reported ref. \\", r"\midrule"]
+    for r in age:
+        nw = r["newest"]
+        nwt = f"{esc(short(nw['model']))} ({nw['value']:.1f})" if nw else "--"
+        flag = r" $^\S$" if r["stale"] else ""
+        a = f"{r['age_months']:.0f}" if r["age_months"] is not None else "live"
+        ma = f"{r['model_age_months']:.0f}" if r.get("model_age_months") is not None else "--"
+        L.append(f"{MLABEL.get(r['metric'], r['metric'])}{flag} & {esc(short(r['ref']))} & {a} & {ma} & {r['n_after'] if r['n_after'] is not None else '--'} & {nwt} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_refage.tex").write_text(head + "\n".join(L) + "\n")
+
+    # Main table: one row per metric, RQ1 (size cap, evidence at 16 GB) and RQ4 (license) together
+    L = [r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
+         r" & \multicolumn{2}{c}{Any device} & \multicolumn{4}{c}{Fits 16 GB laptop} & \multicolumn{2}{c}{Commercial} \\",
+         r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-9}",
+         r"Metric & $\leq$4B & $\leq$10B & Orig. & Meas. & Pred. & Lossl. & Any size & 16 GB \\", r"\midrule"]
+    for p in shown:
+        ar = p["class"] == "arena"
+        mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] == "by-design" else "")
+        tt = tiers[p["metric"]][HOST]
+        v = views[p["metric"]]
+        cells = [fmt(caps[p["metric"]][4e9].get("PUB-orig"), ar), fmt(caps[p["metric"]][10e9].get("PUB-orig"), ar)]
+        cells += [fmt(tt.get(ev), ar) for ev in ("PUB-orig", "MEAS-q", "PRED-q", "INH-q")]
+        cells += [fmt(v.get("commercial"), ar), fmt((v.get(f"both.{HOST}") or {}).get("PRED-q"), ar)]
+        L.append(f"{MLABEL.get(p['metric'], p['metric'])}{mark} & " + " & ".join(cells) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_frontier.tex").write_text(head + "\n".join(L) + "\n")
+
+    # Appendix: all 10 edge tiers, best model per metric by evidence class (Orig./Pred./Lossless)
+    L = [r"\begin{tabular}{@{}l" + "r" * len(shown) + "@{}}", r"\toprule",
+         r"Tier & " + " & ".join(MLABEL.get(p["metric"], p["metric"]) + ("$^\\ddagger$" if p["class"] == "arena" else "")
+                                 for p in shown) + r" \\", r"\midrule"]
+    for t, lab in TIERS_ALL:
+        cells = []
+        for p in shown:
+            ar = p["class"] == "arena"
+            tt = tiers[p["metric"]][t]
+            cells.append("/".join(fmt(tt.get(ev), ar) for ev in ("PUB-orig", "PRED-q", "INH-q")))
+        L.append(f"{lab} & " + " & ".join(cells) + r" \\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_tiers.tex").write_text(head + "\n".join(L) + "\n")
+
+    # T5: sensitivity
+    L = [r"\begin{tabular}{@{}lrrl@{}}", r"\toprule", r"Variant & Metrics & Median & Range \\", r"\midrule"]
+    grp = None
+    for r in sens:
+        if r["group"] != grp:
+            grp = r["group"]
+            L.append(r"\multicolumn{4}{@{}l}{\emph{" + grp + r"}} \\")
+        if r["median"] is None:
+            L.append(f"\\quad {r['label']} & 0 & -- & -- \\\\")
+        else:
+            L.append(f"\\quad {r['label']} & {r['n']} & {r['median']:.0f} & {r['lo']:.0f}--{r['hi']:.0f} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_sensitivity.tex").write_text(head + "\n".join(L) + "\n")
+
+
+# --------------------------------------------------------------------------- figure
+
+def meas_points(meas, files):
+    """Our measured quantized runs placed at their file's predicted memory (cataloged files only), as % of the
+    reference (filled in run(): REFS[metric] = reference raw value)."""
+    out = defaultdict(list)
+    for (mid, m), runs in meas.items():
+        ref = REFS.get(m)
+        if ref is None:
+            continue
+        fs = files.get(mid, [])
+        for r in runs:
+            f = next((f for f in fs if f["repo"] == r["repo"] and f["file"] == r["file"]), None) or \
+                next((f for f in fs if (f["qt"] or "").upper() == r["quant"].upper()), None)
+            if f is None or f["mem"] is None:
+                continue
+            out[m].append((f["mem"], 100 * r["value"] / ref, 100 * r["lo"] / ref, 100 * min(r["hi"], ref) / ref, r["quant"]))
+    # only the best measured file per metric and memory step is informative; keep the top run per model
+    return out
+
+
+REFS = {}
+
+def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None):
+    import matplotlib
+    matplotlib.use("Agg")
+    import style as st
+    st.apply()
+    import matplotlib.pyplot as plt
+    W = 6.3   # ACL two-column text width (16 cm)
+    fig = plt.figure(figsize=(W, 5.6), constrained_layout=True)
+    gs = fig.add_gridspec(2, 5, height_ratios=[1.05, 1])
+    axA = fig.add_subplot(gs[0, 0:3])
+    axB = fig.add_subplot(gs[0, 3:5])
+    axC = fig.add_subplot(gs[1, 0:3])
+    axD = fig.add_subplot(gs[1, 3:5])
+    cmap = st.seq_cmap()
+    # A: heatmap, metric x (size cap, original checkpoint | 16 GB laptop by evidence class)
+    cols = [(f"\u2264{c / 1e9:g}", lambda p, c=c: caps[p["metric"]][c].get("PUB-orig")) for c in CAPS]
+    cols += [(lab, lambda p, ev=ev: tiers[p["metric"]][HOST].get(ev))
+             for ev, lab in (("PUB-orig", "Original"), ("MEAS-q", "Measured"), ("PRED-q", "Predicted"), ("INH-q", "Lossless"))]
+    rows = shown
+    M = np.full((len(rows), len(cols)), np.nan)
+    for i, p in enumerate(rows):
+        for j, (_, f) in enumerate(cols):
+            b = f(p)
+            if b:
+                M[i, j] = b["score"] / (2 if p["class"] == "arena" else 1)
+    axA.imshow(np.ma.masked_invalid(M), cmap=cmap, vmin=0, vmax=100, aspect="auto")
+    axA.set_facecolor("white")
+    for i in range(len(rows)):
+        for j in range(len(cols)):
+            v = M[i, j]
+            if np.isnan(v):
+                axA.text(j, i, "\u2013", ha="center", va="center", fontsize=7.5, color=st.GRAY)
+            else:
+                axA.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=6.8,
+                         color="white" if v >= 70 else st.INK)
+    axA.axvline(len(CAPS) - 0.5, color="white", linewidth=3)
+    axA.set_xticks(range(len(cols)))
+    axA.set_xticklabels([c[0] for c in cols], fontsize=7.5)
+    for lab in axA.get_xticklabels()[len(CAPS):]:
+        lab.set_rotation(40)
+        lab.set_ha("right")
+        lab.set_rotation_mode("anchor")
+    axA.tick_params(axis="x", length=0, pad=2)
+    axA.set_yticks(range(len(rows)))
+    axA.set_yticklabels([MLABEL.get(p["metric"], p["metric"]) + ("*" if p["class"] == "arena" else
+                         ("\u00b0" if p["class"] == "by-design" else "")) for p in rows], fontsize=8)
+    axA.tick_params(axis="y", length=0)
+    for sp in axA.spines.values():
+        sp.set_visible(False)
+    axA.text((len(CAPS) - 1) / 2, -0.62, "Size cap (B)", ha="center", va="bottom",
+             fontsize=7.5, color=st.GRAY_DARK)
+    axA.text(len(CAPS) + 1.5, -0.62, "Fits 16 GB laptop", ha="center", va="bottom", fontsize=7.5,
+             color=st.GRAY_DARK)
+    # B: memory curves for the two metrics with measured quantized runs
+    sty = {"PUB-orig": ("-", "Original file"), "PRED-q": ("--", "Quantized, predicted"),
+           "INH-q": (":", "Quantized, if lossless")}
+    mcol = {"ifeval": st.RED, "gpqa_diamond": st.BLUE}
+    for m in ("ifeval", "gpqa_diamond"):
+        if m not in mem:
+            continue
+        for ev, (ls, _) in sty.items():
+            pts = [(gb, (mem[m][gb].get(ev) or {}).get("score")) for gb in MEM_GRID]
+            pts = [(x, y) for x, y in pts if y is not None]
+            if pts:
+                axB.plot(*zip(*pts), drawstyle="steps-post", linestyle=ls, color=mcol[m], linewidth=1.3)
+        mp = [(gb, (mem[m][gb].get("MEAS-q") or {}).get("score")) for gb in MEM_GRID]
+        mp = [(x, y) for x, y in mp if y is not None]
+        if mp:
+            axB.plot(*zip(*mp), linestyle="none", marker="o", markersize=3.5, color=mcol[m], zorder=5)
+        last = [(mem[m][16].get(ev) or {}).get("score") for ev in ("PUB-orig", "INH-q")]
+        axB.text(17.5, max(x for x in last if x is not None), MLABEL[m].split()[0], color=mcol[m], fontsize=8, va="center")
+    from matplotlib.lines import Line2D
+    hs = [Line2D([], [], color=st.GRAY_DARK, linestyle=ls, linewidth=1.3, label=lab) for ls, lab in sty.values()]
+    hs.append(Line2D([], [], color=st.GRAY_DARK, marker="o", linestyle="none", markersize=3.5, label="Measured (ours)"))
+    axB.legend(handles=hs, loc="lower right", fontsize=7, handlelength=2.0)
+    axB.set_xscale("log")
+    axB.set_xticks([1, 2, 4, 8, 16])
+    axB.set_xticklabels(["1", "2", "4", "8", "16"])
+    axB.minorticks_off()
+    axB.set_xlim(0.9, 30)
+    axB.set_ylim(0, 102)
+    axB.set_xlabel("Memory for the model (GB)", fontsize=10)
+    axB.set_ylabel("% of best open model", fontsize=10)
+    # C: four views at the 16 GB laptop
+    names = [p for p in shown if p["class"] in ("gap", "arena")]
+    x = np.arange(len(names))
+    w = 0.27
+
+    def val(p, key, ev=None):
+        v = views[p["metric"]].get(key) or {}
+        b = v.get(ev) if ev else v
+        if not b:
+            return np.nan
+        return b["score"] / (2 if p["class"] == "arena" else 1)
+    series = [("Commercial, any size", lambda p: val(p, "commercial"), st.BLUE_LIGHT, ""),
+              ("Fits 16 GB", lambda p: val(p, f"memory.{HOST}", "PRED-q"), st.RED, ""),
+              ("Fits 16 GB and commercial", lambda p: val(p, f"both.{HOST}", "PRED-q"), st.RED_LIGHT, "////")]
+    for i, (lab, f, col, h) in enumerate(series):
+        axC.bar(x + (i - 1) * w, [f(p) for p in names], w * 0.95, color=col, hatch=h,
+                edgecolor=st.GRAY_DARK if h else col, linewidth=0.4, label=lab)
+    for i, p in enumerate(names):   # original-file lower bound as a black tick on the memory bars
+        for j, key in ((1, f"memory.{HOST}"), (2, f"both.{HOST}")):
+            lo = val(p, key, "PUB-orig")
+            if not np.isnan(lo):
+                axC.plot([x[i] + (j - 1) * w - w * 0.45, x[i] + (j - 1) * w + w * 0.45], [lo, lo], color=st.INK,
+                         linewidth=1.1)
+    axC.plot([], [], color=st.INK, linewidth=1.1, label="Original file only")
+    axC.axhline(100, color=st.GRAY, linewidth=0.9, linestyle=(0, (4, 2)))
+    axC.set_xticks(x)
+    axC.set_xticklabels([MLABEL.get(p["metric"], p["metric"]) + ("*" if p["class"] == "arena" else "") for p in names],
+                        rotation=30, ha="right", fontsize=7.5, rotation_mode="anchor")
+    axC.set_ylim(0, 135)
+    axC.set_yticks([0, 25, 50, 75, 100])
+    axC.set_ylabel("% of best open model", fontsize=10)
+    axC.legend(loc="upper left", ncol=2, fontsize=7, columnspacing=1.0, handlelength=1.6)
+    # D: coverage by size band and by download quartile (any language metric)
+    labs = [b[0] for b in BANDS if b[0] in cov["by_band"]]
+    pct = [100 * cov["by_band"][l][1] / cov["by_band"][l][0] for l in labs]
+    qlab = {"bottom quartile": "Q1 (fewest)", "2nd quartile": "Q2", "3rd quartile": "Q3", "top quartile": "Q4 (most)"}
+    pop = [(qlab[k], 100 * v[1] / v[0]) for k, v in cov["by_pop"].items() if k in qlab]
+    yy = np.arange(len(labs))
+    axD.barh(yy, pct, color=st.GRAY_LIGHT, edgecolor=st.GRAY_LIGHT, height=0.75)
+    for i, l in enumerate(labs):
+        axD.text(pct[i] + 1, yy[i], f"{pct[i]:.0f}% of {cov['by_band'][l][0]:,}", va="center", fontsize=7,
+                 color=st.GRAY_DARK)
+    yp = np.arange(len(pop)) + len(labs) + 1.0
+    axD.barh(yp, [v for _, v in pop], color=st.RED_LIGHT, edgecolor=st.RED_LIGHT, height=0.75)
+    for i, (k, v) in enumerate(pop):
+        axD.text(v + 1, yp[i], f"{v:.0f}%", va="center", fontsize=7, color=st.GRAY_DARK)
+    axD.set_yticks(list(yy) + list(yp))
+    axD.set_yticklabels([l.replace("<=", "\u2264") for l in labs] + [k for k, _ in pop], fontsize=8)
+    axD.tick_params(axis="y", length=0)
+    axD.text(-0.02, -0.75, "Size", transform=axD.get_yaxis_transform(), ha="right", va="center", fontsize=7.5,
+             color=st.GRAY_DARK, fontweight="bold")
+    axD.text(-0.02, len(labs) + 0.25, "Downloads", transform=axD.get_yaxis_transform(), ha="right", va="center",
+             fontsize=7.5, color=st.GRAY_DARK, fontweight="bold")
+    axD.invert_yaxis()
+    axD.set_xlim(0, 75)
+    axD.set_xticks([0, 25, 50])
+    axD.set_xlabel("Edge models with a score (%)", fontsize=10)
+    st.panel_labels([axA, axB, axC, axD])
+    for ext in ("pdf", "png"):
+        fig.savefig(out / f"fig_acl_frontier.{ext}", dpi=300 if ext == "png" else None)
+    plt.close(fig)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--atlas", default=str(ROOT / "site/data/atlas.json"))
+    ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--no-figure", action="store_true")
+    a = ap.parse_args(argv)
+    run(a.atlas, Path(a.out), make_fig=not a.no_figure)
+
+
+if __name__ == "__main__":
+    main()
