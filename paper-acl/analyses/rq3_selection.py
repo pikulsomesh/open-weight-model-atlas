@@ -1332,8 +1332,9 @@ def main(argv=None):
             ("fig_acl_rq3_app_tolerance", RF.draw_tolerance(plt, st, this, rows, scr, ev_rows, noise)),
             ("fig_acl_rq3_app_speed", draw(plt, st, rows, S))]     # previous 3-panel figure, keeps speed
     for name, fig in figs:
-        fig.savefig(out / f"{name}.pdf")
-        fig.savefig(out / f"{name}.png", dpi=300)
+        kw = {"bbox_inches": fig.bbox_inches, "pad_inches": 0} if name == "fig_acl_selection" else {}   # exact 6.3 x 3.6 in, printed at 100%
+        fig.savefig(out / f"{name}.pdf", **kw)
+        fig.savefig(out / f"{name}.png", dpi=300, **kw)
         plt.close(fig)
         try:
             F.embed_fonts(out / f"{name}.pdf")
