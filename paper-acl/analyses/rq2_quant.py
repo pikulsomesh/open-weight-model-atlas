@@ -169,6 +169,33 @@ def rank_stats(name, key, ref, q, half=None, k=(1, 3, 5, 10)):
     return out
 
 
+def boot_ci90(x, stat=np.median, iters=BOOT, seed=SEED):
+    x = np.asarray(x, float)
+    if len(x) < 2:
+        return (float("nan"), float("nan"))
+    rng = np.random.default_rng(seed)
+    b = stat(x[rng.integers(0, len(x), (iters, len(x)))], axis=1)
+    return float(np.percentile(b, 5)), float(np.percentile(b, 95))
+
+
+def equivalence(S, key, x, margins=(1.0, 2.0), stat=np.median):
+    """Two one-sided tests at alpha = 0.05, done as the 90% bootstrap CI of the statistic lying inside +-margin.
+    Also the equivalence bound: the smallest symmetric margin the data support (max |90% CI end|)."""
+    lo, hi = boot_ci90(x, stat)
+    if math.isnan(lo):
+        return None
+    S(key + ".lo90", sg(lo)); S(key + ".hi90", sg(hi))
+    S(key + ".eqbound", max(abs(lo), abs(hi)), "{:.1f}")
+    for m in margins:
+        S(key + f".equiv{int(m)}", "yes" if (lo > -m and hi < m) else "no")
+    return lo, hi
+
+
+def mde_rho(n, power_z=0.8416, alpha_z=1.96):
+    """Smallest |Spearman rho| detectable with 80% power at alpha = 0.05 (two-sided), Fisher z approximation."""
+    return math.tanh((alpha_z + power_z) / math.sqrt(n - 3)) if n > 3 else float("nan")
+
+
 # ----------------------------------------------------------------------------------------------- loaders
 def params_map(atlas):
     out = {}
@@ -620,6 +647,35 @@ def analyse(root, nums, atlas):
         if not math.isnan(x.get("lo", float("nan"))):
             S(f"acl.rq2.tt.{key}.lo", sg(x["lo"])); S(f"acl.rq2.tt.{key}.hi", sg(x["hi"]))
     res["tasktype"] = tt
+
+    # ------------------------------------------------------------ equivalence (TOST) instead of "no difference"
+    for x in tt:
+        key = "acl.rq2.eq.tt." + re.sub(r"[^a-z]", "", x["task"].lower())
+        if len(x["v"]) >= 3:
+            equivalence(S, key, x["v"])
+    for c in (8, 4):
+        per = defaultdict(list)
+        for p in pts:
+            if p["stratum"] == "bf16" and p["cls"] == c:
+                per[p["model"]].append(p["abs"])
+        equivalence(S, f"acl.rq2.eq.mc.bf16.b{c}", [statistics.median(v) for v in per.values()])
+    equivalence(S, "acl.rq2.eq.emb.w4", [x["abs"] for x in ep["w4"]])
+    equivalence(S, "acl.rq2.eq.emb.ggufqfour", [x["Q4_K_M"] - x["ref"] for x in ep["gguf"] if "Q4_K_M" in x])
+    if rk:
+        equivalence(S, "acl.rq2.eq.rr", [v["int8dyn"]["v"] - v["fp32"]["v"] for v in rk.values()])
+    if gp:   # item-level paired bootstrap of the accuracy difference (Q4 - Q8), 90% CI
+        for mode in ("nothink", "forced"):
+            m_ = gp["summary"]["modes"].get(mode)
+            if not m_:
+                continue
+            ks = sorted(set(m_["items_q8"]) & set(m_["items_q4"]))
+            d_ = [100 * (m_["items_q4"][k] - m_["items_q8"][k]) for k in ks]
+            equivalence(S, f"acl.rq2.eq.gpqa.{mode}", d_, margins=(2.0, 5.0), stat=np.mean)
+    # minimum detectable correlation for the size / quality / family analyses
+    S("acl.rq2.mde.if", mde_rho(len(pairs)), "{:.2f}")
+    S("acl.rq2.mde.mcbfour", mde_rho(len({p["model"] for p in pts if p["stratum"] == "bf16" and p["cls"] == 4})), "{:.2f}")
+    S("acl.rq2.mde.mcbtwo", mde_rho(len({p["model"] for p in pts if p["stratum"] == "bf16" and p["cls"] == 2})), "{:.2f}")
+    S("acl.rq2.mde.emb", mde_rho(len(ep["int8"])), "{:.2f}")
 
     # ------------------------------------------------------------ ranking stability
     ranks = []
