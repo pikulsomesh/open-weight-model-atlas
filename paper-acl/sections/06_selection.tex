@@ -10,12 +10,12 @@
 \label{fig:acl-selection}
 \end{figure*}
 
-\paragraph{Shortcuts break constraints (audit, no judge).} We first ask only whether each pick is deployable, using the full pool of fitting edge models (median \AV{acl.rq3.audit.open.median.cands} candidates per cell). Table~\ref{tab:acl-audit} counts picks that leave no memory reserve, fail the license need of a commercial cell, or have no score on the task, so a user could not check them. The largest model that fits breaks at least one of these in \AV{acl.rq3.audit.open.largest.any}\% of cells (reserve \AV{acl.rq3.audit.open.largest.reserve}\%, license \AV{acl.rq3.audit.open.largest.license}\%, unscored \AV{acl.rq3.audit.open.largest.noscore}\%), the newest in \AV{acl.rq3.audit.open.newest.any}\%, the most downloaded in \AV{acl.rq3.audit.open.downloads.any}\% and the highest score in \AV{acl.rq3.audit.open.topscore.any}\%, mostly through licenses. The largest recent official release, a strong-looking default, is unscored in \AV{acl.rq3.audit.open.recentofficial.noscore}\% of cells: evaluation lags releases.
+\paragraph{Shortcuts break constraints (audit, no judge).} We first ask only whether each pick is deployable, using the full pool of models that fit nominally (median \AV{acl.rq3.cands.open.median} per cell). The largest model that fits leaves no memory reserve in \AV{acl.rq3.audit.open.largest.reserve.count} of \AV{acl.rq3.audit.open.largest.reserve.den} cells and fails the license need in \AV{acl.rq3.audit.open.largest.license.count} of \AV{acl.rq3.audit.open.largest.license.den} commercial cells, all of them models whose license is not yet audited (tier E); it breaks one of the two in \AV{acl.rq3.audit.open.largest.anyconstraint}\% of cells, against \AV{acl.rq3.audit.open.topscore.anyconstraint}\% for the highest score, \AV{acl.rq3.audit.open.newest.anyconstraint}\% for the newest and \AV{acl.rq3.audit.open.downloads.anyconstraint}\% for the most downloaded (Table~\ref{tab:acl-audit}, Appendix Table~\ref{tab:rq3-recon}). Separately, the largest pick has no score on the task in \AV{acl.rq3.audit.open.largest.noscore}\% of cells and the largest recent official release in \AV{acl.rq3.audit.open.recentofficial.noscore}\%: evaluation lags releases.
 
 \begin{table}[t]
 \centering
 \begin{adjustbox}{max width=\columnwidth}\gentab{tab_acl_rq3_audit}\end{adjustbox}
-\caption{Constraint audit of each strategy's pick over \AV{acl.rq3.cells} cells, no quality judge (\%, 95\% cluster-bootstrap over metrics). License: commercial cells only. Atlas picks satisfy all three by construction.}
+\caption{Constraint audit of each strategy's pick over \AV{acl.rq3.cells} cells, no quality judge (\%, 95\% cluster bootstrap over metrics). Reserve: of all cells; license: of commercial cells; no score is a coverage statistic, not a constraint. Atlas picks satisfy the constraints by construction.}
 \label{tab:acl-audit}
 \end{table}
 
