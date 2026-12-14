@@ -1,0 +1,29 @@
+% RQ2 add-on: pairwise LLM-judge comparison of Q4_K_M vs Q8_0 answers. Numbers: generated/acl_qj_numbers.tex
+% Figure: generated/fig_acl_qjudge.pdf. Code: analyses/qjudge/ (runs on GitHub Actions, workflow qjudge.yml).
+\paragraph{Does 4-bit change answers that a checker cannot score?}
+IFEval's checker only verifies formatting constraints, so it can miss changes in content.
+We therefore compared Q4\_K\_M and Q8\_0 answers from the same GGUF repository head to head for the
+\AV{acl.qj.n.models} models in the IFEval set, using greedy decoding and the same prompts.
+Quantization almost always changes the text: the two answers are byte-identical on only
+\AV{acl.qj.share.identical}\% of \AV{acl.qj.n.prompts.matched} prompts.
+On \AV{acl.qj.n.pairs} sampled prompts where the answers differ (80 per model), a pairwise judge
+(\AV{acl.qj.judge.model}, Arena-Hard five-point verdicts, blind to model and quantization) preferred the Q4 answer in
+\AV{acl.qj.wr.differ}\% of games (95\% CI \AV{acl.qj.wr.differ.lo}--\AV{acl.qj.wr.differ.hi}; ties count one half; each model
+weighted equally). When identical answers are counted as ties, the rate is \AV{acl.qj.wr.all}\% over all prompts.
+Large differences are rare: the Q8 answer was judged much better in \AV{acl.qj.share.q8.much}\% of games and the Q4
+answer in \AV{acl.qj.share.q4.much}\%. A length-controlled logistic model gives \AV{acl.qj.lc.wr}\%
+(\AV{acl.qj.lc.wr.lo}--\AV{acl.qj.lc.wr.hi}), so the result is not a length effect.
+In other words, 4-bit has a small but consistent cost, which matches the
+\(-1\)-point IFEval change. Three of the 24 models (Qwen2.5-1.5B, Falcon3-3B, EXAONE-3.5-7.8B) lose clearly, with
+confidence intervals that stay below 50\%. Per-model judge win rates track the IFEval changes only weakly
+(Spearman \AV{acl.qj.rho.ifeval}), so the two measures capture partly different failures.
+
+\paragraph{Judge checks.}
+Each differing pair was judged in both presentation orders. The response shown first won \AV{acl.qj.pos.first.win}\% of non-tie
+games (no position bias), and the winner stayed the same after the swap in \AV{acl.qj.swap.consistent}\% of pairs. A repeated judgment
+of \AV{acl.qj.self.n} pairs gave the same verdict in \AV{acl.qj.self.exact}\% of cases (linear-weighted
+\(\kappa=\)\AV{acl.qj.self.kappa}). All \AV{acl.qj.placebo.n} placebo pairs with identical answers were judged ties
+(\AV{acl.qj.placebo.tie}\%). On pairs where exactly one answer passes IFEval's strict checker, the judge preferred the
+passing answer in \AV{acl.qj.valid.agree}\% of non-tie games (\(n=\)\AV{acl.qj.valid.n}).
+Judging used the Message Batches API at a total cost of about \$\AV{acl.qj.cost.usd}.
+Remaining confound: the Q8 and Q4 runs used different llama.cpp builds (b13035 vs.\ b13119).

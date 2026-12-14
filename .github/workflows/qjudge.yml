@@ -1,0 +1,110 @@
+# Pairwise Claude judge of Q4_K_M vs Q8_0 IFEval responses (ACL RQ2). Code: paper-acl/analyses/qjudge/.
+# Trigger: push to claude/** whose head commit message contains "[qjudge stage=<s> ...]", or dispatch.
+#   stage=prepare  build pairs from the two existing ifeval runs' artifacts + free token-count estimate (no paid call)
+#   stage=submit   PAID: create one Message Batch; needs max_usd=<cap>; refuses if the worst-case estimate is above it
+#   stage=collect  wait for the batch, write judgments + analysis + \AtlasSet keys
+# Outputs are committed to paper-acl/generated/qjudge/ on the pushing branch.
+name: qjudge
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage: {description: 'prepare | submit | collect', default: prepare}
+      max_usd: {description: 'spend cap for submit', default: '0'}
+      per_model: {description: 'differing pairs sampled per model', default: '80'}
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  Q8_RUN: '47686575302'
+  Q4_RUN: '48226983155'
+  OUT: paper-acl/generated/qjudge
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  qjudge:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[qjudge')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - id: args
+        env:
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[qjudge stage={0} max_usd={1} per_model={2}]', inputs.stage, inputs.max_usd, inputs.per_model) }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import os, re
+          m = re.search(r"\[qjudge([^\]]*)\]", os.environ["MSG"])
+          kv = dict(x.split("=", 1) for x in m.group(1).split() if "=" in x)
+          print(f"stage={kv.get('stage', 'prepare')}")
+          print(f"max_usd={kv.get('max_usd', '0')}")
+          print(f"per_model={kv.get('per_model', '80')}")
+          PY
+      - run: pip install -q anthropic numpy datasets
+      - name: Which judge keys are configured (names only, never values)
+        env:
+          K1: ${{ secrets.ANTHROPIC_API_KEY }}
+          K2: ${{ secrets.CLAUDE_API_KEY }}
+          K3: ${{ secrets.ANTHROPIC_KEY }}
+          K4: ${{ secrets.NVIDIA_API_KEY }}
+          K5: ${{ secrets.NGC_API_KEY }}
+          K6: ${{ secrets.NIM_API_KEY }}
+        run: |
+          mkdir -p "$OUT"
+          python3 - <<'PY'
+          import json, os
+          names = {"K1": "ANTHROPIC_API_KEY", "K2": "CLAUDE_API_KEY", "K3": "ANTHROPIC_KEY",
+                   "K4": "NVIDIA_API_KEY", "K5": "NGC_API_KEY", "K6": "NIM_API_KEY"}
+          probe = {n: bool(os.environ.get(k)) for k, n in names.items()}
+          print(probe)
+          json.dump(probe, open(os.environ["OUT"] + "/secrets_probe.json", "w"), indent=1)
+          PY
+      - name: Download existing IFEval responses
+        if: steps.args.outputs.stage == 'prepare'
+        uses: actions/download-artifact@v4
+        with: {pattern: 'res-*', path: q8, merge-multiple: true, run-id: '47686575302', github-token: '${{ github.token }}'}
+      - name: Download existing IFEval responses (Q4)
+        if: steps.args.outputs.stage == 'prepare'
+        uses: actions/download-artifact@v4
+        with: {pattern: 'res-*', path: q4, merge-multiple: true, run-id: '48226983155', github-token: '${{ github.token }}'}
+      - name: Run stage
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY || secrets.CLAUDE_API_KEY || secrets.ANTHROPIC_KEY }}
+          STAGE: ${{ steps.args.outputs.stage }}
+          MAX_USD: ${{ steps.args.outputs.max_usd }}
+          PER_MODEL: ${{ steps.args.outputs.per_model }}
+        run: |
+          D=paper-acl/analyses/qjudge
+          case "$STAGE" in
+            prepare)
+              ls q8 | wc -l; ls q4 | wc -l
+              python3 $D/build_pairs.py --q8 q8 --q4 q4 --out "$OUT" --per-model "$PER_MODEL"
+              python3 $D/judge.py plan --pairs "$OUT/pairs.jsonl.gz" --out "$OUT" | tee "$OUT/plan.json"
+              if [ -n "$ANTHROPIC_API_KEY" ]; then
+                python3 $D/judge.py estimate --pairs "$OUT/pairs.jsonl.gz" --out "$OUT"   # count_tokens only (free)
+              else
+                echo "no Anthropic key configured: skipping the token-count estimate"
+              fi ;;
+            submit)
+              python3 $D/judge.py submit --pairs "$OUT/pairs.jsonl.gz" --out "$OUT" --max-usd "$MAX_USD" ;;
+            collect)
+              python3 $D/judge.py collect --out "$OUT" --wait-s 19000
+              if [ -f "$OUT/judgments.jsonl.gz" ]; then
+                python3 $D/analyze.py --dir "$OUT" --tex paper-acl/generated/acl_qj_numbers.tex
+              fi ;;
+          esac
+      - name: Commit outputs
+        if: always() && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$OUT" paper-acl/generated/acl_qj_numbers.tex 2>/dev/null || git add "$OUT"
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "qjudge: ${{ steps.args.outputs.stage }} outputs from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

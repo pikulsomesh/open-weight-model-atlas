@@ -41,3 +41,12 @@ kit/.venv/
 
 # local scratch
 rebuttal/
+# ACL paper build outputs (sources and generated/ stay tracked; PDFs go to paper-acl/pdf/)
+paper-acl/*.aux
+paper-acl/*.bbl
+paper-acl/*.blg
+paper-acl/*.log
+paper-acl/*.out
+paper-acl/*.fls
+paper-acl/*.fdb_latexmk
+paper-acl/*.pdf
