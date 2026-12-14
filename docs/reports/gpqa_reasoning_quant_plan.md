@@ -13,3 +13,4 @@ Pairing: tools/gpqa_paired.py on the Q8_0 and Q4_K_M runs (exact McNemar, paired
 
 Run log (appended per trigger commit):
 - smoke Q8_0, 2 shards x 1 item, all four models, forced
+- gguf header metadata (imatrix flags) for every file in the study: tools/gguf_meta.py via gguf-meta.yml
