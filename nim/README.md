@@ -13,3 +13,8 @@ scores can then be divided by a reference that is measured with the same protoco
 - Differences from the runner protocol: thinking is toggled with `chat_template_kwargs` (recorded per item:
   `think_seen`); `forced` mode (`forced_api`) asks for the letter in a follow-up turn because a chat API cannot
   prefill the assistant turn; endpoints that reject `temperature: 0` fall back to 0.01/top_p 0.01 (recorded).
+
+## Runs
+- 2026-12-14 ~05:40 UTC: full run `[nim ref_repeats=3]` (10 models, IFEval + GPQA nothink/forced; GPQA think
+  at 16,384 tokens for Kimi K3.1 Pro only; 3 repeats for Kimi, 1 for the rest). The key is shared with another
+  job, so throughput is lower than the endpoint's best case.
