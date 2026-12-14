@@ -26,8 +26,19 @@ def run(t: dict, out_dir: Path, parallel: int, deadline: float) -> tuple[str, in
            str(parallel), "--deadline-min", str(deadline), "--out", str(out_dir / f"{slug}.json")]
     with open(out_dir / f"{slug}.log", "w") as log:
         rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT).returncode
-    tail = (out_dir / f"{slug}.log").read_text().splitlines()[-3:]
-    print(f"[{'ok' if rc == 0 else 'FAIL'}] {slug}: " + " | ".join(tail)[-400:], flush=True)
+    lines = (out_dir / f"{slug}.log").read_text().splitlines()
+    summ = ""
+    for k, ln in enumerate(lines):
+        if ln == "NIM_JSON_BEGIN" and k + 1 < len(lines):
+            try:
+                d = json.loads(lines[k + 1])
+                summ = (f"n={d['n']}/{d['n_items']} score={d.get('acc', d.get('prompt_strict'))} "
+                        f"trunc={d['truncated']} think_seen={d['think_seen']} retries={d['stats']['http_retries']} "
+                        f"errors={len(d['errors'])} first_error={(d['errors'] or [{}])[0].get('error', '')[:200]!r} "
+                        f"notes={d['client_notes']}")
+            except Exception:  # noqa: BLE001
+                pass
+    print(f"[{'ok' if rc == 0 else 'FAIL'}] {slug}: " + (summ or " | ".join(lines[-3:])[-400:]), flush=True)
     return slug, rc
 
 
