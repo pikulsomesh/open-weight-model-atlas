@@ -5,7 +5,7 @@
 
 \begin{figure*}[!t]
 \centering
-\genfig[0.92\textwidth]{fig_acl_selection}
+\genfig[0.78\textwidth]{fig_acl_selection}
 \caption{\textbf{Size, popularity and recency rarely find the best feasible language model; a leaderboard score does better but breaks memory and license constraints.} \textbf{A}~Outcome of each strategy's pick over \AV{acl.rq3.cells} cells (device tier $\times$ language metric $\times$ license need): feasible and within \AV{acl.rq3.success.pts} points of the best feasible model, feasible but lower, over the memory reserve, or license fails the need. The atlas succeeds by construction (see the circularity checks). \textbf{B}~Mean gap to the best feasible model per metric, in points of the best open model; negative: an infeasible pick scoring above every feasible model. \textbf{C}~Decode speed of the deployed file relative to the atlas pick, per cell; filled \lev{measured} on the 16\,GB CPU tier, hollow \lev{predicted}; bars: medians.}
 \label{fig:acl-selection}
 \end{figure*}
