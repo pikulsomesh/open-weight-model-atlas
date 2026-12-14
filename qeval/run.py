@@ -183,7 +183,7 @@ def pmap(fn, idx: list[int], parallel: int, label: str) -> list[dict]:
         for j, r in enumerate(ex.map(fn, idx)):
             rows.append(r)
             if j % 10 == 0 or j == len(idx) - 1:
-                acc = sum(x.get("score", 0) for x in rows) / len(rows)
+                acc = sum((x.get("score") or 0) for x in rows) / len(rows)
                 print(f"[{label} {j + 1}/{len(idx)}] mean={acc:.3f} tokens={r.get('tokens')} "
                       f"elapsed={time.time() - t0:.0f}s", flush=True)
     return rows
@@ -351,8 +351,11 @@ class HumanEvalPlus:
             for tid in self.ids:
                 fh.write(json.dumps({"task_id": tid, "solution": have.get(tid, "")}) + "\n")
         env = {k: v for k, v in os.environ.items() if not re.search(r"TOKEN|SECRET|KEY|PASSWORD", k, re.I)}
+        # evalplus allows 4 GB per test process by default; 4 workers x 4 GB took down 16 GB runners (run
+        # 49212729699 lost 3 jobs in evaluation). 2 workers x 2 GB stays well inside the runner.
+        env["EVALPLUS_MAX_MEMORY_BYTES"] = str(2 * 1024 ** 3)
         subprocess.run([sys.executable, "-m", "evalplus.evaluate", "--dataset", "humaneval", "--samples", str(samples),
-                        "--parallel", str(os.cpu_count() or 4), "--i-just-wanna-run"], check=True, env=env)
+                        "--parallel", "2", "--i-just-wanna-run"], check=True, env=env)
         res = json.loads((work / "samples_eval_results.json").read_text())["eval"]
         for r in rows:
             e = (res.get(r["item"]) or [{}])[0]
@@ -389,10 +392,21 @@ class GlobalMMLULite:
         return len(self.qs)
 
     def ctx(self):
-        return self.parallel * 2048
+        # per slot 8k tokens: some Global-MMLU-Lite items tokenize to >2k tokens in low-resource scripts
+        # (2k per slot returned HTTP 400 in run 49212729699)
+        return self.parallel * 8192
 
     def run(self, srv, job, mode, idx):
         def one(i):
+            try:
+                return one_(i)
+            except urllib.error.HTTPError as e:  # keep the shard going; the item is flagged and dropped from pairs
+                it = self.qs[i]
+                print(f"gmmlu item {it['lang']}:{it['id']} HTTP {e.code}", flush=True)
+                return {"item": f"{it['lang']}:{it['id']}", "lang": it["lang"], "cs": it["cs"], "subject": it["subject"],
+                        "gold": it["gold"], "pred": None, "score": None, "error": f"HTTP {e.code}", "tokens": 0}
+
+        def one_(i):
             it = self.qs[i]
             t0 = time.time()
             prompt = self.PROMPT.format(q=it["q"], a=it["opts"][0], b=it["opts"][1], c=it["opts"][2], d=it["opts"][3])
@@ -490,7 +504,7 @@ def main() -> int:
                    "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
                    "wall_s": round(time.time() - t_start, 1), "n": len(rows), "rows": rows}
             (out / f"{slug}.json").write_text(json.dumps(rec))
-            summ = sum(r.get("score", 0) for r in rows) / max(1, len(rows))
+            summ = sum((r.get("score") or 0) for r in rows) / max(1, len(rows))
             print(f"QEVAL_DONE {slug} n={len(rows)} mean={summ:.4f} wall={rec['wall_s']}s", flush=True)
         except Exception as e:  # noqa: BLE001 - keep the other quants of the job
             ok = False

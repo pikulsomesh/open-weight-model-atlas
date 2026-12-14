@@ -47,6 +47,11 @@ sets:
     models: [llama-3.2-1b-it, qwen2.5-1.5b-it, qwen3-1.7b, granite-3.3-2b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b, qwen2.5-7b-it, llama-3.1-8b-it, qwen3-8b]
     quants: [Q8_0, Q4_K_M]
     modes: [nothink]
+  code_rest:  # HumanEval+ models not finished in run 49212729699 (3 runner losses in evaluation + 1 cancelled)
+    task: humanevalplus
+    models: [granite-3.3-2b, gemma-3-4b-it, qwen3-4b, llama-3.1-8b-it]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink]
   mling:    # Global-MMLU-Lite Q4 vs Q8 (letter choice from next-token log-probabilities)
     task: gmmlu
     models: [llama-3.2-1b-it, gemma-3-1b-it, qwen2.5-1.5b-it, qwen3-1.7b, qwen3.5-2b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b, qwen3.5-4b, llama-3.1-8b-it]

@@ -101,6 +101,8 @@ def main() -> int:
             if d.get("limit"):
                 continue
             for r in d["rows"]:
+                if r.get("score") is None:  # request error (flagged in the JSON); dropped from every pair
+                    continue
                 items[(d["id"], d["quant"], d["mode"], str(r["item"]))] = r
             meta[(d["id"], d["quant"], d["mode"])] = d
         with gzip.open(dst / f"{task}_run{run_id}_items.csv.gz", "wt", newline="") as fh:
