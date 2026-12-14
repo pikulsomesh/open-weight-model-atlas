@@ -79,58 +79,64 @@ def main() -> int:
     a = ap.parse_args()
     f = filters(a.commit_message)
     cfg = yaml.safe_load((HERE / "models.yaml").read_text())
-    st = cfg["sets"].get(f.get("set", ""), {})
-    task = f.get("task") or st.get("task")
-    ids = f["models"].split(",") if f.get("models") else st.get("models", [])
-    quants = f["quants"].split(",") if f.get("quants") else st.get("quants", ["Q8_0", "Q4_K_M"])
-    modes = f["modes"].split(",") if f.get("modes") else st.get("modes", ["nothink"])
     only = {int(x) for x in f.get("only", "").split(",") if x}
     limit = int(f.get("limit", 0))
     from huggingface_hub import HfApi
 
     api = HfApi(token=os.environ.get("HF_TOKEN") or None)
     jobs, manifest = [], {}
-    for mid in ids:
-        m = cfg["models"].get(mid)
-        if not m or not task:
-            print(f"::warning::unknown model {mid} or no task; skipped", file=sys.stderr)
-            continue
-        r = resolve(api, m, quants)
-        if not r or not r["files"]:
-            continue
-        manifest[mid] = {**m, **r}
-        for mode in modes:
-            if task != "speed" and ((mode == "nothink" and m["think"] == "always") or
-                                    (mode in ("think", "forced") and m["think"] == "none")):
-                print(f"  {mid}: mode {mode} does not apply (think={m['think']}); skipped", file=sys.stderr)
-                continue
-            key = f"gpqa_{mode}" if task == "gpqa" else task
-            hours = m["params_b"] * cfg["task_hours_per_b"][key] * sum(cfg["cost"].get(x["quant"], 1.0) for x in r["files"])
-            n = int(f.get("shards") or max(1, math.ceil(hours / cfg["max_job_hours"])))
-            # speed: one job per quant (16k-token prefill of a 9B Q8_0 takes ~1 h per repeat set)
-            groups = [[x] for x in r["files"]] if task == "speed" else [r["files"]]
-            if task == "speed":
-                n = 1
-            runners = f.get("runners", "x64,arm64").split(",") if task == "speed" else ["x64"]
-            for rn in runners:
-              for files in groups:
-                for k in range(n):
-                    if only and k not in only:
-                        continue
-                    jobs.append({"task": task, "id": mid, "model_id": m["model_id"], "repo": r["repo"],
-                                 "revision": r["revision"], "base_revision": r["base_revision"] or "",
-                                 "files": json.dumps(files), "quants": ",".join(x["quant"] for x in files),
-                                 "mode": mode, "shard": f"{k}/{n}", "limit": limit, "think": m["think"],
-                                 "budget": int(f.get("budget", 4096)), "langs": f.get("langs", ",".join(cfg["gmmlu_languages"])),
-                                 "runs_on": RUNNERS[rn][0], "machine_id": RUNNERS[rn][1]})
-            print(f"{mid} {mode}: {r['repo']}@{r['revision'][:8]} {[x['quant'] for x in r['files']]} "
-                  f"~{hours:.1f} runner-h -> {n} shard(s)", file=sys.stderr)
+    # set=a,b runs several named sets in one workflow run (one max-parallel cap); without set=, task= + models=
+    runs = []
+    for name in [x for x in f.get("set", "").split(",") if x] or [""]:
+        st = cfg["sets"].get(name, {})
+        runs.append((f.get("task") or st.get("task"),
+                     f["models"].split(",") if f.get("models") else st.get("models", []),
+                     f["quants"].split(",") if f.get("quants") else st.get("quants", ["Q8_0", "Q4_K_M"]),
+                     f["modes"].split(",") if f.get("modes") else st.get("modes", ["nothink"])))
+    tasks = []
+    for task, ids, quants, modes in runs:
+      tasks.append(task)
+      for mid in ids:
+          m = cfg["models"].get(mid)
+          if not m or not task:
+              print(f"::warning::unknown model {mid} or no task; skipped", file=sys.stderr)
+              continue
+          r = resolve(api, m, quants)
+          if not r or not r["files"]:
+              continue
+          manifest[f"{task}:{mid}"] = {**m, **r}
+          for mode in modes:
+              if task != "speed" and ((mode == "nothink" and m["think"] == "always") or
+                                      (mode in ("think", "forced") and m["think"] == "none")):
+                  print(f"  {mid}: mode {mode} does not apply (think={m['think']}); skipped", file=sys.stderr)
+                  continue
+              key = f"gpqa_{mode}" if task == "gpqa" else task
+              hours = m["params_b"] * cfg["task_hours_per_b"][key] * sum(cfg["cost"].get(x["quant"], 1.0) for x in r["files"])
+              n = int(f.get("shards") or max(1, math.ceil(hours / cfg["max_job_hours"])))
+              # speed: one job per quant (16k-token prefill of a 9B Q8_0 takes ~1 h per repeat set)
+              groups = [[x] for x in r["files"]] if task == "speed" else [r["files"]]
+              if task == "speed":
+                  n = 1
+              runners = f.get("runners", "x64,arm64").split(",") if task == "speed" else ["x64"]
+              for rn in runners:
+                for files in groups:
+                  for k in range(n):
+                      if only and k not in only:
+                          continue
+                      jobs.append({"task": task, "id": mid, "model_id": m["model_id"], "repo": r["repo"],
+                                   "revision": r["revision"], "base_revision": r["base_revision"] or "",
+                                   "files": json.dumps(files), "quants": ",".join(x["quant"] for x in files),
+                                   "mode": mode, "shard": f"{k}/{n}", "limit": limit, "think": m["think"],
+                                   "budget": int(f.get("budget", 4096)), "langs": f.get("langs", ",".join(cfg["gmmlu_languages"])),
+                                   "runs_on": RUNNERS[rn][0], "machine_id": RUNNERS[rn][1]})
+              print(f"{mid} {mode}: {r['repo']}@{r['revision'][:8]} {[x['quant'] for x in r['files']]} "
+                    f"~{hours:.1f} runner-h -> {n} shard(s)", file=sys.stderr)
     if len(jobs) > 256:
         print(f"::warning::{len(jobs)} jobs; only the first 256 run (use only= / models= for the rest)", file=sys.stderr)
         jobs = jobs[:256]
     Path("qeval-manifest.json").write_text(json.dumps(manifest, indent=1))
     out = f"jobs={json.dumps({'include': jobs})}\nhas_jobs={'true' if jobs else 'false'}\nsmoke={'true' if limit else 'false'}\n"
-    out += f"task={task}\n"
+    out += f"task={'+'.join(t for t in tasks if t)}\n"
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(out)
