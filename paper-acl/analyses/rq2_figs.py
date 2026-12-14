@@ -75,12 +75,14 @@ def draw_main(res, st, plt, eq):
     plt.rcParams["axes.unicode_minus"] = False
     # six panels at 6.3 in: labels one step down from the atlas default (9 pt labels, 8 pt ticks) so that every
     # panel keeps its plot area; panel letters stay at the style's size
-    plt.rcParams.update({"axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 7})
-    fig = plt.figure(figsize=(6.3, 4.9), layout="constrained")
+    plt.rcParams.update({"axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8})
+    # exactly 6.3 x 3.9 in (saved without tight bbox): the paper includes it at \textwidth, so 9/8 pt print true
+    fig = plt.figure(figsize=(6.3, 3.9), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.04, h_pad=0.02, wspace=0.02, hspace=0.04, rect=(0, 0, 0.985, 1))
     gs = fig.add_gridspec(2, 3, width_ratios=[1, 1, 1])
     axA, axB, axC = (fig.add_subplot(gs[0, i]) for i in range(3))
     axD, axE, axF = (fig.add_subplot(gs[1, i]) for i in range(3))
-    small = 7
+    small = 8
 
     # A: MC retention against actual bits per weight -----------------------------------------------
     pts = [p for p in res["mc"] if p["ret"] is not None]
@@ -108,8 +110,9 @@ def draw_main(res, st, plt, eq):
     axA.set_xlim(9.4, 2.0); axA.set_ylim(-8, 120)
     axA.set_xticks([8, 6, 4, 3, 2])
     axA.set_xlabel("Actual bits per weight")
-    axA.set_ylabel("MC accuracy retained (%)")
-    axA.legend(loc="lower left", fontsize=small, handlelength=1.4, borderaxespad=0.1, labelspacing=0.3)
+    axA.set_ylabel("MC retained (%)")
+    axA.legend(loc="lower left", fontsize=small, handlelength=1.2, borderaxespad=0.1, labelspacing=0.2,
+               handletextpad=0.3, frameon=False)
 
     # B: Q4_K_M - Q8_0 by task -------------------------------------------------------------------
     tt = res["tasktype"]
@@ -131,16 +134,17 @@ def draw_main(res, st, plt, eq):
     lab = {"ARC-C": "ARC-C", "HellaSwag": "HSwag", "WinoGrande": "Wino", "IFEval": "IFEval",
            "SciFact nDCG": "SciFact", "GPQA no think": "GPQA off", "GPQA think": "GPQA on"}
     axB.set_xticks(range(len(tt)))
-    axB.set_xticklabels([lab.get(x["task"], x["task"]) for x in tt], fontsize=small, rotation=90)
+    axB.set_xticklabels([lab.get(x["task"], x["task"]) for x in tt], fontsize=small, rotation=40, ha="right",
+                        rotation_mode="anchor")
     axB.set_xlim(-0.6, len(tt) - 0.4)
-    axB.set_ylabel("Q4_K_M - Q8_0 (points)")
+    axB.set_ylabel("Q4 - Q8 (points)")
     lo = min(min(x["v"]) for x in tt) - 1
     axB.set_ylim(max(lo, -22), max(4, max(max(x["v"]) for x in tt) + 1))
 
     # C: embedding retention curves --------------------------------------------------------------
     emb = res["emb"]
-    curves = [("int8", st.BLUE, "-", "int8 dynamic"), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8 weights"),
-              ("w4", st.RED, "--", "W4 weights"), ("gguf", st.RED_DARK, "-", "GGUF Q4_K_M")]
+    curves = [("int8", st.BLUE, "-", "int8"), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8"),
+              ("w4", st.RED, "--", "W4"), ("gguf", st.RED_DARK, "-", "GGUF")]
     xs = np.linspace(50, 105, 400)
     for key, col, ls, name in curves:
         if key == "gguf":
@@ -154,10 +158,11 @@ def draw_main(res, st, plt, eq):
                  label=f"{name} ({len(r)})", zorder=3)
     axC.axvline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
     axC.set_xlim(50, 105); axC.set_ylim(0, 102)
-    axC.set_xticks([50, 60, 70, 80, 90, 100])
-    axC.set_xlabel("nDCG@10 retained, x (%)")
-    axC.set_ylabel("Models retaining >= x (%)")
-    axC.legend(loc="lower left", fontsize=small - 1, handlelength=1.8, borderaxespad=0.1, labelspacing=0.25)
+    axC.set_xticks([50, 70, 90])
+    axC.set_xlabel("x: nDCG kept (%)")
+    axC.set_ylabel("Models >= x (%)")
+    axC.legend(loc="lower left", fontsize=small, handlelength=1.5, borderaxespad=0.1, labelspacing=0.15,
+               handletextpad=0.3, frameon=False)
 
     # D: ranking agreement -----------------------------------------------------------------------
     rk = res["ranks"]
@@ -167,7 +172,7 @@ def draw_main(res, st, plt, eq):
         col = st.BLUE if e else st.RED
         axD.plot([r["lo"], r["hi"]], [yi, yi], color=col, lw=1.2, zorder=2)
         axD.scatter(r["tau"], yi, s=16, color=col, marker="s" if e else "o", edgecolor="white", lw=0.5, zorder=3)
-        axD.text(1.01, yi, f"{r['n']}", fontsize=small - 1, va="center", ha="left", color=st.GRAY_DARK,
+        axD.text(1.01, yi, f"{r['n']}", fontsize=small, va="center", ha="left", color=st.GRAY_DARK,
                  transform=axD.get_yaxis_transform())
     names = {"IFEval Q8_0 to Q4_K_M": "IFEval Q8->Q4", "MC BF16 to Q4_K_M": "MC BF16->Q4",
              "MC BF16 to Q2_K": "MC BF16->Q2", "MC Q8_0 to Q4_K_M": "MC Q8->Q4", "MC Q8_0 to Q2_K": "MC Q8->Q2"}
@@ -185,7 +190,7 @@ def draw_main(res, st, plt, eq):
     axD.tick_params(axis="y", length=0)
     axD.axvline(1, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
     axD.set_xlim(min(0.0, min(r["lo"] for r in rk) - 0.05), 1.0)
-    axD.set_xlabel("Kendall tau-b (n right)")
+    axD.set_xlabel("Kendall tau-b (n at right)")
 
     # E: judge win rate per model ----------------------------------------------------------------
     jm = judge_per_model()
@@ -208,7 +213,7 @@ def draw_main(res, st, plt, eq):
         axE.set_xticks([])
         axE.set_xlim(-0.8, len(rr) - 0.2)
         axE.set_xlabel(f"{len(rr)} IFEval models, sorted")
-        axE.set_ylabel("Judge: Q4_K_M wins (%)")
+        axE.set_ylabel("Judge: Q4 wins (%)")
 
     # F: equivalence -----------------------------------------------------------------------------
     sel = [("acl.rq2.eq.mc.bf16.b8", "MC 8-bit"), ("acl.rq2.eq.mc.bf16.b4", "MC 4-bit"),
@@ -231,8 +236,8 @@ def draw_main(res, st, plt, eq):
     axF.set_yticklabels([l for _, l in sel], fontsize=small)
     axF.tick_params(axis="y", length=0)
     axF.set_xlim(-8, 4)
-    axF.set_xticks([-8, -4, -2, 0, 2, 4])
-    axF.set_xlabel("Change, 90% CI (points)")
+    axF.set_xticks([-8, -4, -2, 0, 2])
+    axF.set_xlabel("Change (points)")
     for ax in (axA, axB, axC, axD, axE, axF):
         ax.grid(False)
     st.panel_labels([axA, axB, axC, axD, axE, axF])
