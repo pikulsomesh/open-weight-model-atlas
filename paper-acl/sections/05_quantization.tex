@@ -1,7 +1,7 @@
 \section{RQ2: What Does Quantization Cost?}
 \label{sec:quant}
 
-\paragraph{Design.} We use only \lev{measured} comparisons \emph{within a model}: the same weights, items, prompts and scoring, with only the precision of the file changed. They cover \AV{acl.rq2.llm.models} language models of 0.5--9B, \AV{acl.rq2.emb.models.used} embedding models and \AV{acl.rq2.rank.rr.n} rerankers, chosen for coverage of families and sizes rather than sampled from the catalog, so the results describe these models and files and are not extended to the rest. We report the absolute change in points beside relative retention, because keeping 98\% of a weak score can still be the wrong choice. Intervals are bootstrap 95\% CIs over models unless stated; per-comparison provenance is in Appendix~\ref{app:acl-rq2}.
+\paragraph{Design.} We use only \lev{measured} comparisons \emph{within a model}: the same weights, items, prompts and scoring, with the file's precision as the intended difference. They cover \AV{acl.rq2.llm.models} language models of 0.5--9B, \AV{acl.rq2.emb.models.used} embedding models and \AV{acl.rq2.rank.rr.n} rerankers, chosen for coverage of families and sizes, not sampled from the catalog. We report absolute change in points beside relative retention. Intervals are bootstrap 95\% CIs over models unless stated; per-comparison provenance is in Appendix~\ref{app:acl-rq2}.
 
 \begin{figure*}[!t]
 \centering
