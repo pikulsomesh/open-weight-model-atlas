@@ -1468,21 +1468,21 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "INH-q": {
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -1498,21 +1498,21 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "INH-q": {
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -1560,14 +1560,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -1613,14 +1613,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -1673,14 +1673,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 90.77732499436529,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 81.67764227804449
      },
      "PUB-orig": {
@@ -1703,14 +1703,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -1733,14 +1733,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -1763,14 +1763,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -1800,14 +1800,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2005,14 +2005,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2035,14 +2035,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2065,14 +2065,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2095,14 +2095,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2132,14 +2132,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2229,14 +2229,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2259,14 +2259,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2335,14 +2335,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2365,14 +2365,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2455,14 +2455,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 90.77732499436529,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 81.67764227804449
      },
      "PUB-orig": {
@@ -2485,14 +2485,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 90.77732499436529,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 81.67764227804449
      },
      "PUB-orig": {
@@ -2515,14 +2515,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2545,14 +2545,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2575,14 +2575,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2605,14 +2605,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2635,14 +2635,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2665,14 +2665,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "PUB-orig": {
@@ -2702,14 +2702,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -2732,14 +2732,14 @@
       "score": 92.38482087763614,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 83.12399987588488
      },
      "PRED-q": {
       "score": 91.93213525533574,
       "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
       "params": 8030261248.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 82.71669227649305
      },
      "MEAS-q": {
@@ -6858,21 +6858,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -6881,21 +6881,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -6904,21 +6904,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -6927,21 +6927,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -6950,21 +6950,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -6973,21 +6973,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -6996,21 +6996,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7019,21 +7019,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7042,21 +7042,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7065,21 +7065,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7088,21 +7088,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     }
@@ -7113,21 +7113,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7136,21 +7136,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7160,21 +7160,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7183,21 +7183,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7206,21 +7206,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7229,21 +7229,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7252,21 +7252,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7275,21 +7275,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7298,21 +7298,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     }
@@ -7369,21 +7369,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7392,21 +7392,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7415,21 +7415,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7438,21 +7438,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7461,21 +7461,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7484,21 +7484,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7507,21 +7507,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7530,21 +7530,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7553,21 +7553,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     }
@@ -7577,34 +7577,34 @@
      "score": 100.0,
      "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
      "params": 786029296.0,
-     "lic": "A"
+     "lic": "B"
     },
     "commercial": {
      "score": 100.0,
      "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
      "params": 786029296.0,
-     "lic": "A"
+     "lic": "B"
     },
     "memory.sbc_4g": {
      "PUB-orig": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7613,21 +7613,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7636,21 +7636,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7659,21 +7659,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7684,21 +7684,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7707,21 +7707,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7730,21 +7730,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7753,21 +7753,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7776,21 +7776,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7799,21 +7799,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7822,21 +7822,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7845,21 +7845,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7868,21 +7868,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7891,21 +7891,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7914,21 +7914,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7937,21 +7937,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7960,21 +7960,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     },
@@ -7983,21 +7983,21 @@
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "INH-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      },
      "PRED-q": {
       "score": 100.0,
       "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
       "params": 786029296.0,
-      "lic": "A",
+      "lic": "B",
       "raw": 0.559498
      }
     }
@@ -8674,6 +8674,155 @@
    "bigcodebench_complete"
   ]
  },
+ "nocap": {
+  "lmarena_text": {
+   "INH-q": {
+    "score": 57.25548889952211,
+    "model": "google/gemma-3-12b-it",
+    "params": 12187325040.0,
+    "raw": 1334.172807526168
+   },
+   "PRED-q": {
+    "score": 52.20070119109736,
+    "model": "ibm-granite/granite-4.2-8b",
+    "params": 8791592960.0,
+    "raw": 1312.0713087760785
+   },
+   "PUB-orig": {
+    "score": 47.996069332774326,
+    "model": "ibm-granite/granite-4.2-3b",
+    "params": 3659737600.0,
+    "raw": 1292.6100649566467
+   }
+  },
+  "ifeval": {
+   "INH-q": {
+    "score": 93.50917750399972,
+    "model": "Qwen/Qwen2.5-14B-Instruct-1M",
+    "params": 14770033664.0,
+    "raw": 84.13564896696322
+   },
+   "PRED-q": {
+    "score": 91.93213525533574,
+    "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
+    "params": 8030261248.0,
+    "raw": 82.71669227649305
+   },
+   "PUB-orig": {
+    "score": 88.36206524938694,
+    "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+    "params": 2405327360.0,
+    "raw": 79.50449252428002
+   },
+   "MEAS-q": {
+    "score": 90.9355427493223,
+    "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+    "params": 7818448896.0,
+    "raw": 81.82000000000001
+   }
+  },
+  "gpqa_diamond": {
+   "INH-q": {
+    "score": 83.84718498659517,
+    "model": "Qwen/Qwen3.5-9B",
+    "params": 9653104368.0,
+    "raw": 78.97727272727273
+   },
+   "PRED-q": {
+    "score": 59.380998659517424,
+    "model": "Qwen/Qwen3-8B",
+    "params": 8190735360.0,
+    "raw": 55.93210227272727
+   },
+   "PUB-orig": {
+    "score": 55.56300268096515,
+    "model": "Qwen/Qwen3-4B",
+    "params": 4022468096.0,
+    "raw": 52.33585858585859
+   },
+   "MEAS-q": {
+    "score": 60.58906166219839,
+    "model": "Qwen/Qwen3.5-9B",
+    "params": 9653104368.0,
+    "raw": 57.07
+   }
+  },
+  "bigcodebench_complete": {
+   "INH-q": {
+    "score": 94.9748743718593,
+    "model": "Qwen/Qwen2.5-Coder-14B-Instruct",
+    "params": 14770033664.0,
+    "raw": 56.7
+   },
+   "PRED-q": {
+    "score": 84.84185929648243,
+    "model": "infly/OpenCoder-8B-Instruct",
+    "params": 7771262976.0,
+    "raw": 50.65059
+   },
+   "PUB-orig": {
+    "score": 77.38693467336684,
+    "model": "microsoft/Phi-3-mini-128k-instruct",
+    "params": 3821079552.0,
+    "raw": 46.2
+   }
+  },
+  "ruler_128k": {
+   "INH-q": {
+    "score": 91.54013015184381,
+    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "params": 7615616512.0,
+    "raw": 84.4
+   },
+   "PRED-q": {
+    "score": 89.94733188720174,
+    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "params": 7615616512.0,
+    "raw": 82.93144000000001
+   }
+  },
+  "longbench_v2": {},
+  "mteb_mean": {
+   "PUB-orig": {
+    "score": 98.37972362189178,
+    "model": "infgrad/Jasper-Token-Compression-600M",
+    "params": 607312896.0,
+    "raw": 74.74843170731708
+   },
+   "INH-q": {
+    "score": 98.37972362189178,
+    "model": "infgrad/Jasper-Token-Compression-600M",
+    "params": 607312896.0,
+    "raw": 74.74843170731708
+   },
+   "PRED-q": {
+    "score": 98.37972362189178,
+    "model": "infgrad/Jasper-Token-Compression-600M",
+    "params": 607312896.0,
+    "raw": 74.74843170731708
+   }
+  },
+  "rerank_ndcg10": {
+   "PUB-orig": {
+    "score": 100.0,
+    "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+    "params": 786029296.0,
+    "raw": 0.559498
+   },
+   "INH-q": {
+    "score": 100.0,
+    "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+    "params": 786029296.0,
+    "raw": 0.559498
+   },
+   "PRED-q": {
+    "score": 100.0,
+    "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+    "params": 786029296.0,
+    "raw": 0.559498
+   }
+  }
+ },
  "coverage": {
   "by_metric": {
    "lmarena_text": [
@@ -9316,318 +9465,1216 @@
  "sensitivity": [
   {
    "group": "Evidence class (16 GB laptop)",
-   "label": "original file only",
-   "key": "ev.puborig",
-   "n": 3,
-   "median": 77.38693467336684,
-   "lo": 55.56300268096515,
-   "hi": 88.36206524938694
-  },
-  {
-   "group": "Evidence class (16 GB laptop)",
-   "label": "quantized, lossless",
-   "key": "ev.inhq",
-   "n": 4,
-   "median": 88.39988082131555,
-   "lo": 83.84718498659517,
-   "hi": 92.38482087763614
-  },
-  {
-   "group": "Evidence class (16 GB laptop)",
-   "label": "quantized, predicted (MC prior)",
+   "label": "quantized, predicted (MC prior; not in the headline)",
    "key": "ev.predq",
    "n": 4,
    "median": 87.39459559184209,
    "lo": 59.380998659517424,
-   "hi": 91.93213525533574
+   "hi": 91.93213525533574,
+   "orig": {
+    "n": 0,
+    "median": null,
+    "lo": null,
+    "hi": null
+   },
+   "per": {
+    "ifeval": [
+     null,
+     91.93213525533574
+    ],
+    "gpqa_diamond": [
+     null,
+     59.380998659517424
+    ],
+    "bigcodebench_complete": [
+     null,
+     84.84185929648243
+    ],
+    "ruler_128k": [
+     null,
+     89.94733188720174
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, lossless)",
+   "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$2.5 bits",
    "key": "bits.25",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, lossless)",
+   "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$3.5 bits",
    "key": "bits.35",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, lossless)",
+   "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$4.5 bits",
    "key": "bits.45",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, lossless)",
+   "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$6 bits",
    "key": "bits.60",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, lossless)",
+   "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$8 bits",
    "key": "bits.80",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 60.25469168900804,
-   "hi": 91.87677277995296
+   "hi": 91.87677277995296,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     91.87677277995296
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     60.25469168900804
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Fit rule (16 GB laptop, lossless)",
+   "group": "Fit rule (16 GB laptop)",
    "label": "fits or tight (default)",
    "key": "fit.default",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Fit rule (16 GB laptop, lossless)",
+   "group": "Fit rule (16 GB laptop)",
    "label": "fits only (90\\% of usable memory)",
    "key": "fit.strict",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Fit rule (16 GB laptop, lossless)",
+   "group": "Fit rule (16 GB laptop)",
    "label": "12 GB for the model, +0 GB buffer",
    "key": "fit.buf00",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Fit rule (16 GB laptop, lossless)",
+   "group": "Fit rule (16 GB laptop)",
    "label": "12 GB for the model, +1.5 GB buffer",
    "key": "fit.buf15",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Reference (16 GB laptop, lossless)",
+   "group": "Reference (16 GB laptop)",
    "label": "best open model (default)",
    "key": "ref.best",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Reference (16 GB laptop, lossless)",
+   "group": "Reference (16 GB laptop)",
    "label": "second-best open model",
    "key": "ref.second",
    "n": 4,
    "median": 90.4576767907437,
    "lo": 84.75609756097562,
-   "hi": 95.88810470082466
+   "hi": 95.88810470082466,
+   "orig": {
+    "n": 3,
+    "median": 79.65517241379311,
+    "lo": 56.16531165311654,
+    "hi": 91.71280394034261
+   },
+   "per": {
+    "ifeval": [
+     91.71280394034261,
+     95.88810470082466
+    ],
+    "gpqa_diamond": [
+     56.16531165311654,
+     84.75609756097562
+    ],
+    "bigcodebench_complete": [
+     79.65517241379311,
+     87.75862068965519
+    ],
+    "ruler_128k": [
+     null,
+     93.15673289183223
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Reference (16 GB laptop, lossless)",
+   "group": "Reference (16 GB laptop)",
    "label": "best after dropping the top large model",
    "key": "ref.drop1",
    "n": 4,
    "median": 90.4576767907437,
    "lo": 84.75609756097562,
-   "hi": 95.88810470082466
+   "hi": 95.88810470082466,
+   "orig": {
+    "n": 3,
+    "median": 79.65517241379311,
+    "lo": 56.16531165311654,
+    "hi": 91.71280394034261
+   },
+   "per": {
+    "ifeval": [
+     91.71280394034261,
+     95.88810470082466
+    ],
+    "gpqa_diamond": [
+     56.16531165311654,
+     84.75609756097562
+    ],
+    "bigcodebench_complete": [
+     79.65517241379311,
+     87.75862068965519
+    ],
+    "ruler_128k": [
+     null,
+     93.15673289183223
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Reference (16 GB laptop, lossless)",
+   "group": "Reference (16 GB laptop)",
    "label": "best after dropping the top 3 large models",
    "key": "ref.drop3",
    "n": 4,
    "median": 92.8985858140043,
    "lo": 85.97938144329896,
-   "hi": 98.5981308411215
+   "hi": 98.5981308411215,
+   "orig": {
+    "n": 3,
+    "median": 81.48148148148148,
+    "lo": 56.97594501718213,
+    "hi": 91.84512379343012
+   },
+   "per": {
+    "ifeval": [
+     91.84512379343012,
+     96.02644852395218
+    ],
+    "gpqa_diamond": [
+     56.97594501718213,
+     85.97938144329896
+    ],
+    "bigcodebench_complete": [
+     81.48148148148148,
+     89.77072310405643
+    ],
+    "ruler_128k": [
+     null,
+     98.5981308411215
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Reference (16 GB laptop, lossless)",
+   "group": "Reference (16 GB laptop)",
    "label": "best open model without hand-resolved rows",
    "key": "ref.nohand",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Score age (16 GB laptop, lossless)",
+   "group": "Score age (16 GB laptop)",
    "label": "scores at most 24 months old (both sides)",
    "key": "age.le24",
    "n": 4,
    "median": 87.69365756921948,
    "lo": 43.30434782608696,
-   "hi": 96.70152654663278
+   "hi": 96.70152654663278,
+   "orig": {
+    "n": 3,
+    "median": 55.56300268096515,
+    "lo": 13.739130434782611,
+    "hi": 94.49560739169948
+   },
+   "per": {
+    "ifeval": [
+     94.49560739169948,
+     96.70152654663278
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     13.739130434782611,
+     43.30434782608696
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Score age (16 GB laptop, lossless)",
+   "group": "Score age (16 GB laptop)",
    "label": "scores at most 12 months old (both sides)",
    "key": "age.le12",
    "n": 3,
    "median": 91.54013015184381,
    "lo": 83.84718498659517,
-   "hi": 100.0
+   "hi": 100.0,
+   "orig": {
+    "n": 2,
+    "median": 77.78150134048258,
+    "lo": 55.56300268096515,
+    "hi": 100.0
+   },
+   "per": {
+    "ifeval": [
+     100.0,
+     100.0
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     null,
+     null
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Score source (16 GB laptop, lossless)",
+   "group": "Score source (16 GB laptop)",
    "label": "self-reported model-card rows included",
    "key": "self",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 100.0,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 100.0
+   },
+   "per": {
+    "ifeval": [
+     100.0,
+     100.0
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Score scale (16 GB laptop, lossless)",
+   "group": "Score scale (16 GB laptop)",
    "label": "GPQA chance-adjusted (25\\% floor)",
    "key": "scale.chance",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 78.01094890510949,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 39.50729927007299,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     39.50729927007299,
+     78.01094890510949
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Score scale (16 GB laptop, lossless)",
+   "group": "Score scale (16 GB laptop)",
    "label": "range-normalized (min to reference)",
    "key": "scale.range",
    "n": 4,
    "median": 87.27585658171341,
    "lo": 78.55871886120998,
-   "hi": 91.85501049245372
+   "hi": 91.85501049245372,
+   "orig": {
+    "n": 3,
+    "median": 73.93822393822396,
+    "lo": 41.01423487544485,
+    "hi": 87.55237993616267
+   },
+   "per": {
+    "ifeval": [
+     87.55237993616267,
+     91.85501049245372
+    ],
+    "gpqa_diamond": [
+     41.01423487544485,
+     78.55871886120998
+    ],
+    "bigcodebench_complete": [
+     73.93822393822396,
+     83.01158301158301
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Reference age (16 GB laptop, lossless)",
+   "group": "Reference age (16 GB laptop)",
    "label": "only metrics with a reference score $\\leq$12 months old",
    "key": "freshref",
    "n": 2,
    "median": 87.69365756921948,
    "lo": 83.84718498659517,
-   "hi": 91.54013015184381
+   "hi": 91.54013015184381,
+   "orig": {
+    "n": 1,
+    "median": 55.56300268096515,
+    "lo": 55.56300268096515,
+    "hi": 55.56300268096515
+   },
+   "per": {
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Long-context KV cache (16 GB laptop, lossless)",
+   "group": "Long-context KV cache (16 GB laptop)",
    "label": "8-bit KV cache at 128k",
    "key": "kv8",
    "n": 5,
    "median": 85.25963149078727,
    "lo": 50.82508250825082,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     50.82508250825082
+    ]
+   }
   },
   {
-   "group": "Long-context KV cache (16 GB laptop, lossless)",
+   "group": "Long-context KV cache (16 GB laptop)",
    "label": "4k-token cache (atlas default, not task-aware)",
    "key": "kv4k",
    "n": 5,
    "median": 85.25963149078727,
    "lo": 58.745874587458744,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 4,
+    "median": 74.8648339310435,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     72.34273318872017,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     58.745874587458744
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Pi 5 4 GB",
    "key": "tier.sbc4g",
    "n": 3,
    "median": 64.99162479061977,
    "lo": 40.3485254691689,
-   "hi": 88.36206524938694
+   "hi": 88.36206524938694,
+   "orig": {
+    "n": 2,
+    "median": 30.811921337961717,
+    "lo": 18.927973199329983,
+    "hi": 42.69586947659345
+   },
+   "per": {
+    "ifeval": [
+     42.69586947659345,
+     88.36206524938694
+    ],
+    "gpqa_diamond": [
+     null,
+     40.3485254691689
+    ],
+    "bigcodebench_complete": [
+     18.927973199329983,
+     64.99162479061977
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Pi 5 8 GB",
    "key": "tier.sbc8g",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 64.99162479061977,
+    "lo": 40.3485254691689,
+    "hi": 71.96288847204995
+   },
+   "per": {
+    "ifeval": [
+     71.96288847204995,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     40.3485254691689,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     64.99162479061977,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Phone 8 GB",
    "key": "tier.phone8g",
    "n": 3,
    "median": 64.99162479061977,
    "lo": 55.56300268096515,
-   "hi": 88.36206524938694
+   "hi": 88.36206524938694,
+   "orig": {
+    "n": 0,
+    "median": null,
+    "lo": null,
+    "hi": null
+   },
+   "per": {
+    "ifeval": [
+     null,
+     88.36206524938694
+    ],
+    "gpqa_diamond": [
+     null,
+     55.56300268096515
+    ],
+    "bigcodebench_complete": [
+     null,
+     64.99162479061977
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Jetson 8 GB",
    "key": "tier.jetson8g",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 64.99162479061977,
+    "lo": 40.3485254691689,
+    "hi": 69.85852246065242
+   },
+   "per": {
+    "ifeval": [
+     69.85852246065242,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     40.3485254691689,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     64.99162479061977,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Laptop 8 GB",
    "key": "tier.cpu4c8g",
    "n": 3,
    "median": 64.99162479061977,
    "lo": 55.56300268096515,
-   "hi": 88.36206524938694
+   "hi": 88.36206524938694,
+   "orig": {
+    "n": 2,
+    "median": 60.779550548361144,
+    "lo": 54.77386934673368,
+    "hi": 66.78523174998861
+   },
+   "per": {
+    "ifeval": [
+     66.78523174998861,
+     88.36206524938694
+    ],
+    "gpqa_diamond": [
+     null,
+     55.56300268096515
+    ],
+    "bigcodebench_complete": [
+     54.77386934673368,
+     64.99162479061977
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Mac 8 GB",
    "key": "tier.apple8g",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 60.25469168900804,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 64.99162479061977,
+    "lo": 40.3485254691689,
+    "hi": 66.78523174998861
+   },
+   "per": {
+    "ifeval": [
+     66.78523174998861,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     40.3485254691689,
+     60.25469168900804
+    ],
+    "bigcodebench_complete": [
+     64.99162479061977,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "GPU 8 GB",
    "key": "tier.gpu8g",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 64.99162479061977,
+    "lo": 40.3485254691689,
+    "hi": 71.96288847204995
+   },
+   "per": {
+    "ifeval": [
+     71.96288847204995,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     40.3485254691689,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     64.99162479061977,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Laptop 16 GB",
    "key": "tier.cpu4c16g",
    "n": 4,
    "median": 88.39988082131555,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "Mac 16 GB",
    "key": "tier.apple16g",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
   },
   {
-   "group": "Device tier (lossless)",
+   "group": "Device tier",
    "label": "GPU 16 GB",
    "key": "tier.gpu16g",
    "n": 5,
    "median": 85.25963149078727,
    "lo": 50.82508250825082,
-   "hi": 92.38482087763614
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
+    ],
+    "longbench_v2": [
+     null,
+     50.82508250825082
+    ]
+   }
   }
  ]
 }

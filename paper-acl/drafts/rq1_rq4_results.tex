@@ -84,7 +84,9 @@ IFEval the same decomposition on \AV{acl.rq1.split.ifeval.model} gives \AV{acl.r
 (\AV{acl.rq1.split.ifeval.harness} points) nor quantization (\AV{acl.rq1.split.ifeval.quant}) moves it. Over the gap
 metrics, the 16\,GB median lies between \AV{acl.rq1.tier.cpu4c16g.puborig.median}\% for original files
 (\AV{acl.rq1.tier.cpu4c16g.puborig.n} metrics with a fitting original) and \AV{acl.rq1.tier.cpu4c16g.inhq.median}\%
-under the lossless bound (\AV{acl.rq1.tier.cpu4c16g.inhq.n} metrics). Because these medians cover different metric
+under the lossless bound (\AV{acl.rq1.tier.cpu4c16g.inhq.n} metrics). The measured IFEval cell is our run of
+\AV{acl.rq1.cell.ifeval.host_measq.model} at \AV{acl.rq1.cell.ifeval.host_measq.quant}
+(\AV{acl.rq1.cell.ifeval.host_measq.raw}\%; file \texttt{\AV{acl.rq1.cell.ifeval.host_measq.file}}). Because these medians cover different metric
 sets, we also fix the set to the \AV{acl.rq1.fixed.n} metrics scored under every cap and on the laptop
 (\AV{acl.rq1.fixed.names}): the median is \AV{acl.rq1.fixed.cap4b.median}\% at 4B, \AV{acl.rq1.fixed.cap7b.median}\% at
 7B and \AV{acl.rq1.fixed.cap10b.median}\% at 10B, and \AV{acl.rq1.fixed.hostpuborig.median}\% (original) to
@@ -94,6 +96,19 @@ tokens only \AV{acl.rq1.view.ruler128k.cand.n} RULER-scored model fits the 16\,G
 or below 10B has a 32k native window. With an 8-bit cache, a LongBench model fits at
 \AV{acl.rq1.kv8.longbenchv2.inhq}\%. As the memory available to the model shrinks, quantized files keep the frontier
 much longer than original files do (Figure~\ref{fig:acl-frontier}B).
+
+\paragraph{Is the 10B cap binding?} A 4-bit file of a 12--15B model also fits the 12\,GB that the 16\,GB laptop leaves
+for the model. The atlas catalogs no quantized files above 10B, so we extrapolate Q4\_K\_M and Q8\_0 GGUF sizes for
+the \AV{acl.rq1.nocap.models} scored models above 10B (bits per weight measured on cataloged files; the same memory
+rule) and choose candidates by fit alone (appendix Table~\ref{tab:acl-rq1-nocap}). This moves
+\AV{acl.rq1.nocap.changed.n} metrics (\AV{acl.rq1.nocap.changed}), all under the lossless bound: IFEval to
+\AV{acl.rq1.nocap.ifeval.inhq}\% (\AV{acl.rq1.nocap.ifeval.inhq.model}), BigCodeBench to
+\AV{acl.rq1.nocap.bigcodebenchcomplete.inhq}\% (\AV{acl.rq1.nocap.bigcodebenchcomplete.inhq.model}) and the arena
+win rate to \AV{acl.rq1.nocap.lmarenatext.inhq}\% (\AV{acl.rq1.nocap.lmarenatext.inhq.model}). The lossless median
+rises to \AV{acl.rq1.nocap.inhq.median}\%, while the original-file median stays at \AV{acl.rq1.nocap.puborig.median}\%.
+RULER 128k does not move: the 14B reference model's 128k cache does not fit. The 10B cap therefore understates the
+laptop's upper bound by a few points on chat and coding, and these 12--15B picks rest on extrapolated files that
+nobody has measured.
 
 \section{How much do hardware and license constraints move the frontier?}\label{sec:rq4}
 
@@ -112,10 +127,20 @@ laptop, \AV{acl.rq1.view.ifeval.cand.comm} of \AV{acl.rq1.view.ifeval.cand.n} ar
 \AV{acl.rq1.view.bigcodebenchcomplete.cand.comm} of \AV{acl.rq1.view.bigcodebenchcomplete.cand.n} on BigCodeBench,
 \AV{acl.rq1.view.gpqadiamond.cand.comm} of \AV{acl.rq1.view.gpqadiamond.cand.n} on GPQA Diamond and
 \AV{acl.rq1.view.ruler128k.cand.comm} of \AV{acl.rq1.view.ruler128k.cand.n} on RULER 128k. Across the ten edge device
-tiers the lossless frontier moves mostly with usable memory: its median is \AV{acl.rq1.sens.tier.cpu4c8g.median}\%
+tiers the frontier moves mostly with usable memory: the lossless median is \AV{acl.rq1.sens.tier.cpu4c8g.median}\%
 on an 8\,GB laptop (\AV{acl.rq1.sens.tier.cpu4c8g.n} gap metrics with a fitting scored model) and
-\AV{acl.rq1.sens.tier.cpu4c16g.median}\% on a 16\,GB laptop (\AV{acl.rq1.sens.tier.cpu4c16g.n} metrics; appendix
+\AV{acl.rq1.sens.tier.cpu4c16g.median}\% on a 16\,GB laptop (\AV{acl.rq1.sens.tier.cpu4c16g.n} metrics); with original
+files only it is \AV{acl.rq1.sens.tier.cpu4c8g.orig.median}\% (\AV{acl.rq1.sens.tier.cpu4c8g.orig.n} metrics) and
+\AV{acl.rq1.sens.tier.cpu4c16g.orig.median}\% (\AV{acl.rq1.sens.tier.cpu4c16g.orig.n}; appendix
 Table~\ref{tab:acl-rq1-tiers}).
+
+\paragraph{License tiers of derivatives.} A fine-tune must keep the license of its base model, whatever its own
+repository declares. We therefore give each derivative the stricter of its declared tier and its base family's tier,
+identified from the Hub \texttt{base\_model} field or the model name (Llama~2 and Code Llama: E; Llama~3.x and Gemma:
+B; Qwen2.5-3B: D). The rule changes the tier of \AV{acl.rq1.lic.changed.models} scored models (for example,
+Configurable-Llama-3.1-8B-Instruct declares Apache-2.0, tier \AV{acl.rq1.lic.configurable.declared}, and becomes tier
+\AV{acl.rq1.lic.configurable.inherited}). It moves \AV{acl.rq1.lic.flipped.models} models between commercially usable
+and not, and \AV{acl.rq1.lic.cells.moved} of the \AV{acl.rq1.lic.cells} commercial cells, so no headline changes.
 
 \paragraph{Coverage and reference age.} These answers rest on thin evidence for most models. Of
 \AV{acl.rq1.cov.all.n} edge-sized language models (text LLMs, embedding models and rerankers) in the snapshot, only
@@ -132,8 +157,9 @@ the second). The references themselves differ in age: \AV{acl.rq1.age.stale.n} g
 \AV{acl.rq1.age.bigcodebenchcomplete.months} months), so their percentages are relative to an old ceiling. Against the
 newest self-reported IFEval reference (\AV{acl.rq1.age.ifeval.newest.model}), the best 16\,GB model falls from
 \AV{acl.rq1.tier.cpu4c16g.ifeval.inhq}\% to \AV{acl.rq1.age.ifeval.newest.inhq}\%. Keeping only the gap metrics with a
-reference score at most 12 months old gives a 16\,GB median of \AV{acl.rq1.sens.freshref.median}\%
-(\AV{acl.rq1.sens.freshref.n} metrics with a fitting model).
+reference score at most 12 months old gives a 16\,GB median of \AV{acl.rq1.sens.freshref.median}\% lossless
+(\AV{acl.rq1.sens.freshref.n} metrics with a fitting model) and \AV{acl.rq1.sens.freshref.orig.median}\% for original
+files (\AV{acl.rq1.sens.freshref.orig.n} metric).
 
 \paragraph{Is the candidate pool stale?} Many candidates are community fine-tunes of older bases. Keeping only
 releases by the developer organization that pretrained the model (no community fine-tunes, merges or re-uploads)
@@ -148,7 +174,8 @@ largest one has a GPQA Diamond score (\AV{acl.rq1.recent.gpqadiamond.model}, rel
 IFEval, BigCodeBench, RULER 128k or LongBench v2.
 
 \paragraph{Sensitivity.} The 16\,GB lossless median stays between \AV{acl.rq1.sens.robust.min}\% and
-\AV{acl.rq1.sens.robust.max}\% across the fit rule (tight files excluded; a 1.5\,GB buffer), the reference choice
+\AV{acl.rq1.sens.robust.max}\%, and the original-file median between \AV{acl.rq1.sens.robust.orig.min}\% and
+\AV{acl.rq1.sens.robust.orig.max}\%, across the fit rule (tight files excluded; a 1.5\,GB buffer), the reference choice
 (second-best model; dropping the top one or three large models; leaving out hand-resolved leaderboard rows), score age,
 self-reported rows and fresh references only (appendix Table~\ref{tab:acl-rq1-sensitivity}). Each variant's median uses
 the gap metrics with a fitting scored model under that variant; the table gives that count. Rescaling does not change
@@ -160,8 +187,20 @@ it much (chance-adjusted GPQA \AV{acl.rq1.sens.scale.chance.median}\%, range-nor
 no retention prior, so the predicted cell falls to \AV{acl.rq1.cell.gpqadiamond.predq.model}
 (\AV{acl.rq1.cell.gpqadiamond.predq.file}; appendix Table~\ref{tab:acl-rq1-pred}). Lowering the bit floor from 3.5 to 2.5 bits does not change the lossless median
 (\AV{acl.rq1.sens.bits.25.median}\%); counting only 8-bit and original files gives \AV{acl.rq1.sens.bits.80.median}\%.
-The largest swing comes from score age: keeping only scores at most 24 months old on both sides gives
-\AV{acl.rq1.sens.age.le24.median}\%.
+
+Score age moves single metrics more than any median shows. Keeping only scores at most 24 months old on both sides
+leaves the lossless median at \AV{acl.rq1.sens.age.le24.median}\% but widens its range from
+\AV{acl.rq1.tier.cpu4c16g.inhq.min}--\AV{acl.rq1.tier.cpu4c16g.inhq.max} to
+\AV{acl.rq1.sens.age.le24.min}--\AV{acl.rq1.sens.age.le24.max}: BigCodeBench falls to
+\AV{acl.rq1.sens.age.le24.bigcodebenchcomplete.inhq}\% (original \AV{acl.rq1.sens.age.le24.bigcodebenchcomplete.puborig}\%),
+because only \AV{acl.rq1.sens.age.le24.bigcodebenchcomplete.pool} of its \AV{acl.rq1.sens.age.le24.bigcodebenchcomplete.poolall}
+scores are that recent and none of them is a strong edge coder, while IFEval rises to \AV{acl.rq1.sens.age.le24.ifeval.inhq}\%
+against a weaker recent reference. The original-file median falls to \AV{acl.rq1.sens.age.le24.orig.median}\%.
+At 12 months BigCodeBench has no fitting scored model left (\AV{acl.rq1.sens.age.le12.lost}). Self-reported
+model-card scores never enter a numerator or a reference (\AV{acl.rq1.self.rows} such rows on these metrics,
+\AV{acl.rq1.self.rows.edge} of them for edge models). Admitting them would change \AV{acl.rq1.self.cells.changed}
+16\,GB cells, both on \AV{acl.rq1.self.cells.changed.names}, where an unverified model-card claim would match the
+reference.
 
 % ---------------------------------------------------------------- figure and table captions (draft)
 % \begin{figure*}[t]\centering\includegraphics{generated/fig_acl_frontier.pdf}
@@ -177,6 +216,7 @@ The largest swing comes from score age: keeping only scores at most 24 months ol
 % \textbf{D}, share of edge-sized language models with any published or measured score, by size and by download
 % quartile. Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
 %
+% Appendix tables added in round 3: tab_acl_rq1_nocap.tex (16 GB laptop by fit only; label tab:acl-rq1-nocap).
 % Table (tab_acl_frontier.tex): Best model as % of the best open model. Any device = original checkpoint, no memory
 % rule. Fits 16 GB laptop: Orig./Meas./Lossl. as in Fig. A; n = scored candidates with a fitting file. Commercial =
 % license tier A or B: any size, and fits 16 GB as an original--lossless range ("--/x": no fitting original). ‡ arena win rate; ° no large reference.

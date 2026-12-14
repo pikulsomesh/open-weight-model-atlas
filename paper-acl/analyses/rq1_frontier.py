@@ -160,15 +160,19 @@ def measured_quant():
                 continue
             out[(r["model_id"], "ifeval")].append(dict(
                 value=100 * float(r["measured"]), quant=r["quant"], repo=r["variant_repo"], file=r["variant_file"],
-                lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=""))
+                lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode="", src=p))
     for f in sorted((ROOT / "docs/reports").glob("gpqa_run*.csv")):
         for r in csv.DictReader(open(f)):
             if not r.get("n") or int(r["n"]) < 150 or r.get("mode") != "forced":
                 continue   # forced = thinking closed at the budget: the protocol reported in the paper
             out[(r["model_id"], "gpqa_diamond")].append(dict(
                 value=100 * float(r["accuracy"]), quant=r["quant"], repo=r["repo"], file=r["file"],
-                lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=r["mode"]))
+                lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=r["mode"],
+                src=str(f.relative_to(ROOT))))
     return out
+
+
+LIC_RULE = ["inherited"]   # inherited (default): a derivative takes the stricter of its own and its base's tier
 
 
 def metric_pools(atlas, subs, include_self=False):
@@ -180,8 +184,12 @@ def metric_pools(atlas, subs, include_self=False):
         if s["id"] not in LANG_SUBS or s["scope"] != "v1":
             continue
         sid = s["id"]
+        def selfrow(r):   # a model-card row: its record's norm_score is PREDICTED, so admit it explicitly
+            return include_self and any((v.get("settings") or "").lower().startswith("self-reported")
+                                        for k_, v in (r.get("raw_scores") or {}).items()
+                                        if k_ in {m["id"] for m in s.get("primary_metrics") or []})
         pool = [r for r in recs if (((r.get("norm_score") or {}).get(sid) or {}).get("evidence_level")
-                                    in ("MEASURED", "PUBLISHED"))]
+                                    in ("MEASURED", "PUBLISHED")) or selfrow(r)]
         for m in s.get("primary_metrics") or []:
             pts = []
             for r in pool:
@@ -192,8 +200,10 @@ def metric_pools(atlas, subs, include_self=False):
                 if selfrep and not include_self:
                     continue
                 sc = 100.0 if v.get("unit") == "fraction" else 1.0
+                lt, blic = inherited_tier(r["model_id"], r.get("license_tier"), r.get("base_model"))
                 pts.append(dict(model=r["model_id"], y=float(v["value"]) * sc, params=F.model_params(r),
-                                lic=r.get("license_tier"), ev=v["evidence_level"], role=r.get("role"),
+                                lic=lt if LIC_RULE[0] == "inherited" else r.get("license_tier"),
+                                lic_declared=r.get("license_tier"), lic_inherited=lt, lic_base=blic, ev=v["evidence_level"], role=r.get("role"),
                                 hand=bool(r.get("hand_resolved")) or (v.get("settings") or "").startswith("hand-resolved"),
                                 rel=(r.get("release_date") or "")[:10], asof=(v.get("as_of") or "")[:10],
                                 selfrep=selfrep, base=r.get("base_model")))
@@ -715,6 +725,10 @@ def run(atlas_path, out=OUT, make_fig=True):
     # (6) round-2 checks: predicted-cell provenance, prior validation, intervals, fixed-set medians, official pool
     res["round2"] = round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out)
 
+    # (7) round-3 checks: no parameter cap on the 16 GB laptop; license tiers of derivatives
+    res["nocap"] = nocap(shown, gap, files, meas, pools, tiers, nums, out)
+    license_check(atlas, subs, shown, gap, files, meas, views, nums)
+
     # tables -----------------------------------------------------------------------------------------------------
     write_tables(out, shown, caps, tiers, views, cov, age, sens, res["round2"])
     res["metrics"] = [dict(sub=p["sub"], metric=p["metric"], cls=p["class"], n=p["n"], n_edge=p["nedge"],
@@ -883,7 +897,9 @@ def ref_age(pools, shown, snap, files, meas, nums):
 # --------------------------------------------------------------------------- sensitivity
 
 def sensitivity(atlas, subs, pools, gap, files, meas, nums):
-    """Median (and range) over the gap metrics of the best host-tier model's score, as each threshold moves."""
+    """Median (and range) over the gap metrics of the best host-tier model's score, as each threshold moves.
+    Every variant is computed twice: under the lossless bound (INH-q, default) and for original files only
+    (PUB-orig), with per-metric values, so the text can quote either bound."""
     def host_score(p, ev="INH-q", ref=None, min_bits=MIN_BITS, strict=False, cand=lambda x: True, tier=HOST,
                    mem_gb=None, buffer=0.0):
         ref = ref or p["ref"]
@@ -904,49 +920,64 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
 
     R = []
 
-    def row(group, label, key, vals):
-        v = [x for x in vals if x is not None]
-        R.append(dict(group=group, label=label, key=key, n=len(v), median=float(np.median(v)) if v else None,
-                      lo=min(v) if v else None, hi=max(v) if v else None))
+    def stats(v):
+        v = [x for x in v if x is not None]
+        return dict(n=len(v), median=float(np.median(v)) if v else None, lo=min(v) if v else None,
+                    hi=max(v) if v else None)
 
-    for ev, lab in (("PUB-orig", "original file only"), ("INH-q", "quantized, lossless"), ("PRED-q", "quantized, predicted (MC prior)")):
-        row("Evidence class (16 GB laptop)", lab, f"ev.{kslug(ev).lower()}", [host_score(p, ev) for p in gap])
+    def row(group, label, key, fn, metrics=None, twin=True):
+        """fn(ev) -> values per metric in `metrics` (default: the gap metrics)."""
+        ms = metrics if metrics is not None else gap
+        vi = fn("INH-q")
+        vo = fn("PUB-orig") if twin else [None] * len(ms)
+        r = dict(group=group, label=label, key=key, **stats(vi), orig=stats(vo),
+                 per={pm["metric"]: (o, i) for pm, o, i in zip(ms, vo, vi)})
+        R.append(r)
+
+    row("Evidence class (16 GB laptop)", "quantized, predicted (MC prior; not in the headline)", "ev.predq",
+        lambda ev: [host_score(p, "PRED-q") for p in gap], twin=False)
     for b in (2.5, 3.5, 4.5, 6.0, 8.0):
-        row("Lowest bit width counted (16 GB laptop, lossless)", f"$\\geq${b:g} bits", f"bits.{kslug(str(b))}",
-            [host_score(p, "INH-q", min_bits=b) for p in gap])
-    row("Fit rule (16 GB laptop, lossless)", "fits or tight (default)", "fit.default", [host_score(p, "INH-q") for p in gap])
-    row("Fit rule (16 GB laptop, lossless)", "fits only (90\\% of usable memory)", "fit.strict",
-        [host_score(p, "INH-q", strict=True) for p in gap])
+        row("Lowest bit width counted (16 GB laptop)", f"$\\geq${b:g} bits", f"bits.{kslug(str(b))}",
+            lambda ev, b=b: [host_score(p, ev, min_bits=b) for p in gap])
+    row("Fit rule (16 GB laptop)", "fits or tight (default)", "fit.default", lambda ev: [host_score(p, ev) for p in gap])
+    row("Fit rule (16 GB laptop)", "fits only (90\\% of usable memory)", "fit.strict",
+        lambda ev: [host_score(p, ev, strict=True) for p in gap])
     for buf in (0.0, 1.5):
-        row("Fit rule (16 GB laptop, lossless)", f"12 GB for the model, +{buf:g} GB buffer", f"fit.buf{kslug(str(buf))}",
-            [host_score(p, "INH-q", mem_gb=12, buffer=buf) for p in gap])
+        row("Fit rule (16 GB laptop)", f"12 GB for the model, +{buf:g} GB buffer", f"fit.buf{kslug(str(buf))}",
+            lambda ev, buf=buf: [host_score(p, ev, mem_gb=12, buffer=buf) for p in gap])
     for lab, kw, k in (("best open model (default)", {}, "ref.best"), ("second-best open model", dict(rank=2), "ref.second"),
                        ("best after dropping the top large model", dict(drop_top=1), "ref.drop1"),
                        ("best after dropping the top 3 large models", dict(drop_top=3), "ref.drop3"),
                        ("best open model without hand-resolved rows", dict(ref_ok=lambda x: not x["hand"]), "ref.nohand")):
-        row("Reference (16 GB laptop, lossless)", lab, k,
-            [host_score(p, "INH-q", ref=reference(p, **kw)) if reference(p, **kw) else None for p in gap])
+        row("Reference (16 GB laptop)", lab, k,
+            lambda ev, kw=kw: [host_score(p, ev, ref=reference(p, **kw)) if reference(p, **kw) else None for p in gap])
     snapd = to_date(atlas.get("generated_at", "")) or date.today()
     for mo in (24, 12):
         def recent(x, mo=mo):
             a = to_date(x["asof"])
             return a is not None and months(a, snapd) <= mo
-        vals = []
-        for p in gap:
-            r_ = reference(p, ref_ok=recent)
-            vals.append(host_score(p, "INH-q", ref=r_, cand=recent) if r_ else None)
-        row("Score age (16 GB laptop, lossless)", f"scores at most {mo} months old (both sides)", f"age.le{mo}", vals)
+
+        def fn(ev, recent=recent):
+            out_ = []
+            for p in gap:
+                r_ = reference(p, ref_ok=recent)
+                out_.append(host_score(p, ev, ref=r_, cand=recent) if r_ else None)
+            return out_
+        row("Score age (16 GB laptop)", f"scores at most {mo} months old (both sides)", f"age.le{mo}", fn)
     pools_self = {p["metric"]: p for p in metric_pools(atlas, subs, include_self=True)}
-    vals = []
-    for p in gap:
-        q = dict(pools_self[p["metric"]])
-        q["ref"] = reference(q)
-        vals.append(host_score(q, "INH-q", ref=q["ref"]))
-    row("Score source (16 GB laptop, lossless)", "self-reported model-card rows included", "self", vals)
+
+    def fn_self(ev):
+        out_ = []
+        for p in gap:
+            q = dict(pools_self[p["metric"]])
+            q["ref"] = reference(q)
+            out_.append(host_score(q, ev, ref=q["ref"]))
+        return out_
+    row("Score source (16 GB laptop)", "self-reported model-card rows included", "self", fn_self)
     for mode, lab in (("chance", "GPQA chance-adjusted (25\\% floor)"), ("range", "range-normalized (min to reference)")):
         SCORE_MODE[0] = mode
-        row("Score scale (16 GB laptop, lossless)", lab, f"scale.{mode}", [host_score(p, "INH-q") for p in gap])
-        for ev in ("PUB-orig", "INH-q", "MEAS-q", "INH-q"):
+        row("Score scale (16 GB laptop)", lab, f"scale.{mode}", lambda ev: [host_score(p, ev) for p in gap])
+        for ev in ("PUB-orig", "INH-q", "MEAS-q"):
             for p in gap:
                 v = host_score(p, ev)
                 if v is not None:
@@ -960,34 +991,242 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
     snapd0 = to_date(atlas.get("generated_at", "")) or date.today()
     fresh = [p for p in gap if to_date(p["ref"]["asof"]) and months(to_date(p["ref"]["asof"]), snapd0) <= STALE_MONTHS
              or (to_date(p["ref"]["asof"]) and to_date(p["ref"]["asof"]) >= snapd0)]
-    row("Reference age (16 GB laptop, lossless)", "only metrics with a reference score $\\leq$12 months old",
-        "freshref", [host_score(p, "INH-q") for p in fresh])
+    row("Reference age (16 GB laptop)", "only metrics with a reference score $\\leq$12 months old",
+        "freshref", lambda ev: [host_score(p, ev) for p in fresh], metrics=fresh)
     nums.set("sens.freshref.names", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in fresh))
     set_context(files, 1)
-    row("Long-context KV cache (16 GB laptop, lossless)", "8-bit KV cache at 128k", "kv8",
-        [host_score(p, "INH-q") for p in gap])
+    row("Long-context KV cache (16 GB laptop)", "8-bit KV cache at 128k", "kv8", lambda ev: [host_score(p, ev) for p in gap])
     for p in gap:
         if p["metric"] in LC_CTX:
-            for ev in ("PUB-orig", "INH-q", "INH-q"):
+            for ev in ("PUB-orig", "INH-q"):
                 v = host_score(p, ev)
                 if v is not None:
                     nums.set(f"kv8.{kslug(p['metric'])}.{kslug(ev).lower()}", v)
     CTX_FILES.clear()
-    row("Long-context KV cache (16 GB laptop, lossless)", "4k-token cache (atlas default, not task-aware)", "kv4k",
-        [host_score(p, "INH-q") for p in gap])
+    row("Long-context KV cache (16 GB laptop)", "4k-token cache (atlas default, not task-aware)", "kv4k",
+        lambda ev: [host_score(p, ev) for p in gap])
     set_context(files, 2)
     for t, lab in TIERS_ALL:
-        row("Device tier (lossless)", lab, f"tier.{t.replace('_', '')}", [host_score(p, "INH-q", tier=t) for p in gap])
+        row("Device tier", lab, f"tier.{t.replace('_', '')}", lambda ev, t=t: [host_score(p, ev, tier=t) for p in gap])
     for r in R:
-        if r["median"] is not None:
-            nums.set(f"sens.{r['key']}.median", r["median"])
-            nums.set(f"sens.{r['key']}.n", r["n"])
-            nums.set(f"sens.{r['key']}.min", r["lo"])
-            nums.set(f"sens.{r['key']}.max", r["hi"])
-    meds = [r["median"] for r in R if r["median"] is not None
-            and not r["group"].startswith(("Device", "Evidence", "Lowest", "Score scale", "Long-context"))]
-    nums.set("sens.robust.min", min(meds)); nums.set("sens.robust.max", max(meds))
+        for suffix, st in (("", r), (".orig", r["orig"])):
+            if st["median"] is not None:
+                nums.set(f"sens.{r['key']}{suffix}.median", st["median"])
+                nums.set(f"sens.{r['key']}{suffix}.n", st["n"])
+                nums.set(f"sens.{r['key']}{suffix}.min", st["lo"])
+                nums.set(f"sens.{r['key']}{suffix}.max", st["hi"])
+        for m, (o, i) in r["per"].items():   # per-metric values: sens.<key>.<metric>.{inhq,puborig}
+            if i is not None:
+                nums.set(f"sens.{r['key']}.{kslug(m)}.inhq", i)
+            if o is not None:
+                nums.set(f"sens.{r['key']}.{kslug(m)}.puborig", o)
+    for bound, get in (("", lambda r: r["median"]), (".orig", lambda r: r["orig"]["median"])):
+        meds = [get(r) for r in R if get(r) is not None
+                and not r["group"].startswith(("Device", "Evidence", "Lowest", "Score scale", "Long-context"))]
+        nums.set(f"sens.robust{bound}.min", min(meds)); nums.set(f"sens.robust{bound}.max", max(meds))
+    # per-metric score-age effect: how far each metric moves when only scores <= 24 / 12 months old count
+    for mo in (24, 12):
+        r = next(r for r in R if r["key"] == f"age.le{mo}")
+        base = next(r for r in R if r["key"] == "fit.default")
+        moved = [m for m in r["per"] if r["per"][m][1] is not None and base["per"][m][1] is not None
+                 and abs(r["per"][m][1] - base["per"][m][1]) >= 0.5]
+        lost = [m for m in r["per"] if r["per"][m][1] is None and base["per"][m][1] is not None]
+        nums.set(f"sens.age.le{mo}.moved", ", ".join(MLABEL.get(m, m) for m in moved) or "none")
+        nums.set(f"sens.age.le{mo}.moved.n", len(moved))
+        nums.set(f"sens.age.le{mo}.lost", ", ".join(MLABEL.get(m, m) for m in lost) or "none")
+        nums.set(f"sens.age.le{mo}.lost.n", len(lost))
+        for p in gap:   # how many of the metric's scores are that recent
+            nums.set(f"sens.age.le{mo}.{kslug(p['metric'])}.pool",
+                     sum(1 for x in p["pts"] if to_date(x["asof"]) and months(to_date(x["asof"]), snapd) <= mo))
+            nums.set(f"sens.age.le{mo}.{kslug(p['metric'])}.poolall", len(p["pts"]))
+    # self-reported scores: excluded from every numerator and reference by default; count cells they would change
+    r = next(r for r in R if r["key"] == "self")
+    base = next(r for r in R if r["key"] == "fit.default")
+    nums.set("self.numerator", "no")
+    nums.set("self.rows", sum(1 for p in pools_self.values() for x in p["pts"] if x["selfrep"]))
+    nums.set("self.rows.edge", sum(1 for p in pools_self.values() for x in p["pts"]
+                                   if x["selfrep"] and (x["params"] or 1e15) <= 1e10))
+    ch = [m for m in r["per"] for j in (0, 1)
+          if (r["per"][m][j] is None) != (base["per"][m][j] is None)
+          or (r["per"][m][j] is not None and abs(r["per"][m][j] - base["per"][m][j]) >= 0.5)]
+    nums.set("self.cells.changed", len(ch))
+    nums.set("self.cells.changed.names", ", ".join(sorted({MLABEL.get(m, m) for m in ch})) or "none")
     return R
+
+
+# --------------------------------------------------------------------------- round-3 checks
+
+# Bits per weight of llama.cpp GGUF files, measured on Qwen3-8B in the snapshot (disk_gb x 8 / params_total).
+SYNTH_BPW = {"Q4_K_M": 4.91, "Q8_0": 8.51}
+
+
+def synth_files(files, pools):
+    """No-parameter-cap variant: models above 10B are reference ceilings in the atlas and carry no quantized files.
+    For each scored text or vision-language model above 10B with an original file but no quantized one, add EXTRAPOLATED Q4_K_M and
+    Q8_0 GGUF files: disk = params x bpw / 8, need = disk + 0.5 GB runtime + KV(4k) from the original's record,
+    tier fit by the pipeline rule (fits <= 0.9 x usable, tight <= usable). Marked synth=True."""
+    import longctx as LC
+    import yaml
+    pipe = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())
+    fmt_ok = pipe["format_support"]
+    tl = LC.tiers(ROOT)
+    out = {k: list(v) for k, v in files.items()}
+    params = {x["model"]: x["params"] for p in pools for x in p["pts"]}
+    for mid, fs in files.items():
+        pr = params.get(mid)
+        if not pr or pr <= 1e10 or not fs or any(not f["orig"] for f in fs) or fs[0]["area"] not in ("text", "vision"):
+            continue
+        oh = pipe["memory_model"]["overhead_gb"][fs[0]["area"]]
+        o = next((f for f in fs if f["orig"]), None)
+        if o is None or o["mem"] is None or o["disk"] is None:
+            continue
+        kv4k = max(0.0, o["mem"] - o["disk"] - oh)
+        for qt, bpw in SYNTH_BPW.items():
+            disk = pr * bpw / 8 / 1e9
+            need = disk + oh + kv4k
+            fit = {t: ("no" if "gguf" not in fmt_ok.get(cls, []) else
+                       ("fits" if need <= 0.9 * usable else ("tight" if need <= usable else "no"))) for t, cls, usable in tl}
+            out[mid].append(dict(id=f"{mid}::{qt}-extrapolated", orig=False, qm="gguf", qt=qt, bits=bpw, fmt="gguf",
+                                 mem=need, fit=fit, disk=disk, ctx=o["ctx"], area=fs[0]["area"], ret=None, ret_ev=None,
+                                 repo=None, file=None, synth=True))
+    return out
+
+
+def nocap(shown, gap, files, meas, pools, tiers, nums, out=OUT):
+    """16 GB laptop frontier with candidates chosen by fit alone (no 10B cap), using extrapolated GGUF files for
+    models above 10B. Keys nocap.<metric>.{puborig,measq,inhq}[.model|.synth], nocap.<ev>.median/.n,
+    nocap.changed(.n): metrics whose lossless cell moves."""
+    sf = synth_files(files, pools)
+    saved = dict(CTX_FILES)
+    CTX_FILES.clear()
+    for m, ctx in LC_CTX.items():
+        CTX_FILES[m] = context_files(sf, ctx, 2)
+    res = {}
+    for p in shown:
+        per = {}
+        for x in p["pts"]:
+            fs = (CTX_FILES.get(p["metric"]) or sf).get(x["model"], [])
+            ok = (lambda f, fs=fs: file_ok_tier(f, HOST, fs))
+            for ev, y in model_scores(x, sf, meas, p["metric"], ok).items():
+                sc = score(p, y, p["ref"])
+                if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
+                    per[ev] = dict(score=sc, model=x["model"], params=x["params"], raw=y)
+        res[p["metric"]] = per
+    CTX_FILES.clear(); CTX_FILES.update(saved)
+    nsynth = sum(1 for fs in sf.values() for f in fs if f.get("synth")) // len(SYNTH_BPW)
+    nums.set("nocap.models", nsynth)
+    changed = []
+    for p in shown:
+        k = kslug(p["metric"]); ar = p["class"] == "arena"
+        for ev in ("PUB-orig", "MEAS-q", "INH-q"):
+            b = res[p["metric"]].get(ev)
+            if b:
+                nums.set(f"nocap.{k}.{kslug(ev).lower()}", b["score"] / (2 if ar else 1))
+                nums.set(f"nocap.{k}.{kslug(ev).lower()}.model", short(b["model"]))
+                nums.set(f"nocap.{k}.{kslug(ev).lower()}.params", (b["params"] or 0) / 1e9, "{:.1f}")
+                nums.set(f"nocap.{k}.{kslug(ev).lower()}.synth", "yes" if (b["params"] or 0) > 1e10 else "no")
+    for p in shown:   # which cells move against the capped (cataloged-files) 16 GB laptop
+        for ev in ("PUB-orig", "MEAS-q", "INH-q"):
+            a = (tiers[p["metric"]][HOST].get(ev) or {}).get("score")
+            b = (res[p["metric"]].get(ev) or {}).get("score")
+            if (a is None) != (b is None) or (a is not None and abs(a - b) >= 0.5):
+                changed.append((p["metric"], ev))
+    cm = sorted({m for m, _ in changed}, key=lambda m: [q["metric"] for q in shown].index(m))
+    nums.set("nocap.changed", ", ".join(MLABEL.get(m, m) for m in cm) or "none")
+    nums.set("nocap.changed.n", len(cm))
+    for ev in ("PUB-orig", "MEAS-q", "INH-q"):
+        v = [res[p["metric"]].get(ev, {}).get("score") for p in gap]
+        v = [x for x in v if x is not None]
+        if v:
+            nums.set(f"nocap.{kslug(ev).lower()}.median", float(np.median(v)))
+            nums.set(f"nocap.{kslug(ev).lower()}.n", len(v))
+    # appendix table: 16 GB laptop with and without the 10B cap, both bounds labeled
+    L = [r"\begin{tabular}{@{}lrrrrrrl@{}}", r"\toprule",
+         r" & \multicolumn{3}{c}{Cataloged files ($\leq$10B)} & \multicolumn{4}{c}{By fit only, any size} \\",
+         r"\cmidrule(lr){2-4}\cmidrule(l){5-8}",
+         r"Metric & Orig. & Meas. & Lossl. & Orig. & Meas. & Lossl. & Lossless pick \\", r"\midrule"]
+    for p in shown:
+        ar = p["class"] == "arena"
+        tt, nn = tiers[p["metric"]][HOST], res[p["metric"]]
+        cells = [fmt(tt.get(ev), ar) for ev in ("PUB-orig", "MEAS-q", "INH-q")]
+        cells += [fmt(nn.get(ev), ar) for ev in ("PUB-orig", "MEAS-q", "INH-q")]
+        b = nn.get("INH-q")
+        pick = (esc(short(b["model"])) + f" ({(b['params'] or 0) / 1e9:.1f}B" + (", extrap." if (b["params"] or 0) > 1e10 else "")
+                + ")") if b else "--"
+        L.append(f"{MLABEL.get(p['metric'], p['metric'])} & " + " & ".join(cells) + f" & {pick} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_nocap.tex").write_text("% Generated by paper-acl/analyses/rq1_frontier.py. Do not edit.\n"
+                                               + "\n".join(L) + "\n")
+    return res
+
+
+# License tiers of derivatives. A fine-tune of a model under a community license (Llama, Gemma, Qwen research)
+# must carry that license, whatever its own repository declares. Tier order A (most permissive) .. E.
+TIER_ORDER = "ABCDE"
+INHERIT = [   # (lowercase token in the model id or Hub base_model, base license, its tier in the atlas)
+    ("llama-2", "Llama 2 Community License", "E"), ("llama2", "Llama 2 Community License", "E"),
+    ("codellama", "Llama 2 Community License", "E"),
+    ("llama-3", "Llama 3.x Community License", "B"), ("llama3", "Llama 3.x Community License", "B"),
+    ("gemma", "Gemma Terms of Use", "B"),
+    ("qwen2.5-3b", "Qwen Research License", "D"),
+]
+BASE_ORGS = {"meta-llama", "codellama", "google", "Qwen"}
+
+
+def inherited_tier(mid, declared, base):
+    """(tier, base license or None): the stricter of the declared tier and the base family's tier."""
+    if mid.split("/")[0] in BASE_ORGS or not declared:
+        return declared, None
+    hay = " ".join([mid.lower()] + [str(b).lower() for b in (base if isinstance(base, list) else [base] if base else [])])
+    for tok, lic, t in INHERIT:
+        if tok in hay and TIER_ORDER.index(t) > TIER_ORDER.index(declared):
+            return t, lic
+    return declared, None
+
+
+def license_check(atlas, subs, shown, gap, files, meas, views, nums):
+    """How many scored points and frontier cells the inheritance rule changes, against the declared tiers."""
+    pools = {p["metric"]: p for p in shown}
+    pts = [x for p in shown for x in p["pts"]]
+    ch = [x for x in pts if x["lic_inherited"] != x["lic_declared"]]
+    flip = [x for x in ch if (x["lic_declared"] in COMMERCIAL) != (x["lic_inherited"] in COMMERCIAL)]
+    nums.set("lic.rule", "a derivative takes the stricter of its declared tier and its base model's tier")
+    nums.set("lic.changed.models", len({x["model"] for x in ch}))
+    nums.set("lic.changed.points", len(ch))
+    nums.set("lic.flipped.models", len({x["model"] for x in flip}))
+    nums.set("lic.flipped.points", len(flip))
+    nums.set("lic.flipped.names", ", ".join(sorted({short(x["model"]) for x in flip})[:6]) or "none")
+    for x in ch:
+        if "Configurable-Llama" in x["model"]:
+            nums.set("lic.configurable.declared", x["lic_declared"]); nums.set("lic.configurable.inherited", x["lic_inherited"])
+    # recompute the commercial and commercial+16 GB cells with declared tiers and compare
+    cells = moved = 0
+    names = set()
+    for p in shown:
+        v = views[p["metric"]]
+        dec = [dict(x, lic=x["lic_declared"]) for x in p["pts"]]
+        com = [x for x in dec if x["lic"] in COMMERCIAL]
+        cref = max((score(p, x["y"], p["ref"]) for x in com if score(p, x["y"], p["ref"]) is not None), default=None)
+        pairs = [((v.get("commercial") or {}).get("score"), cref)]
+        for ev in ("PUB-orig", "INH-q", "MEAS-q"):
+            best = None
+            for x in com:
+                fs = files.get(x["model"], [])
+                sc_ = model_scores(x, files, meas, p["metric"], lambda f, fs=fs: file_ok_tier(f, HOST, fs))
+                if ev in sc_:
+                    s_ = score(p, sc_[ev], p["ref"])
+                    best = s_ if best is None else max(best, s_)
+            pairs.append((((v.get(f"both.{HOST}") or {}).get(ev) or {}).get("score"), best))
+        for a, b in pairs:
+            if a is None and b is None:
+                continue
+            cells += 1
+            if (a is None) != (b is None) or abs(a - b) >= 0.5:
+                moved += 1
+                names.add(MLABEL.get(p["metric"], p["metric"]))
+    nums.set("lic.cells", cells)
+    nums.set("lic.cells.moved", moved)
+    nums.set("lic.cells.moved.names", ", ".join(sorted(names)) or "none")
 
 
 # --------------------------------------------------------------------------- round-2 checks
@@ -1196,6 +1435,11 @@ def round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out):
                 lo, hi = score(p, run["lo"], p["ref"]), score(p, run["hi"], p["ref"])
                 nums.set(f"cell.{k}.host_measq.cilo", lo); nums.set(f"cell.{k}.host_measq.cihi", hi)
                 nums.set(f"cell.{k}.host_measq.quant", run["quant"].replace("_", "\\_"))
+                nums.set(f"cell.{k}.host_measq.model", short(mq["model"]))
+                nums.set(f"cell.{k}.host_measq.file", esc(run["file"]))
+                nums.set(f"cell.{k}.host_measq.repo", esc(run["repo"]))
+                nums.set(f"cell.{k}.host_measq.raw", run["value"], "{:.1f}")
+                nums.set(f"cell.{k}.host_measq.src", esc(run["src"]))
                 cells[f"{p['metric']}|host_measq"] = dict(n=1, ci=(lo, hi))
         nmeas = sum(1 for x in p["pts"] for r_ in meas.get((x["model"], p["metric"]), []))
         nums.set(f"cell.{k}.host_measq.runs", nmeas)
@@ -1291,7 +1535,7 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
     L = [r"\begin{tabular}{@{}ll" + "r" * len(CAPS) + "rrrr@{}}", r"\toprule",
          r" & & \multicolumn{" + str(len(CAPS)) + r"}{c}{Size cap, PUB-orig} & \multicolumn{4}{c}{16 GB laptop} \\",
          r"\cmidrule(lr){3-" + str(2 + len(CAPS)) + r"}\cmidrule(l){" + f"{3 + len(CAPS)}-{6 + len(CAPS)}" + "}",
-         r"Task & Metric & " + " & ".join(f"$\\leq${c / 1e9:g}B" for c in CAPS) + r" & PUB & MEAS & PRED & INH \\",
+         r"Task & Metric & " + " & ".join(f"$\\leq${c / 1e9:g}B" for c in CAPS) + r" & Orig. & Meas. & Pred. & Lossl. \\",
          r"\midrule"]
     for p in shown:
         ar = p["class"] == "arena"
@@ -1307,7 +1551,9 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
     L = [r"\begin{tabular}{@{}l" + "r" * (1 + 2 * len(TIERS)) + "@{}}", r"\toprule",
          r" & & " + " & ".join(r"\multicolumn{2}{c}{" + lab + "}" for _, lab in TIERS) + r" \\",
          "".join(r"\cmidrule(lr){" + f"{3 + 2 * i}-{4 + 2 * i}" + "}" for i in range(len(TIERS))),
-         r"Metric & Comm. & " + " & ".join(["Mem. & Both"] * len(TIERS)) + r" \\", r"\midrule"]
+         r"Metric & Comm. & " + " & ".join(["Mem. & Both"] * len(TIERS)) + r" \\", r"\midrule",
+         r"\multicolumn{" + str(2 + 2 * len(TIERS)) + r"}{@{}l}{\footnotesize Comm.: commercially usable, any size, "
+         r"original checkpoint. Mem./Both cells: Original / Lossless.} \\", r"\midrule"]
     for p in shown:
         ar = p["class"] == "arena"
         v = views[p["metric"]]
@@ -1315,7 +1561,7 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         for t, _ in TIERS:
             for name in ("memory", "both"):
                 d = v.get(f"{name}.{t}") or {}
-                lo, up = d.get("PUB-orig"), d.get("PRED-q")
+                lo, up = d.get("PUB-orig"), d.get("INH-q")
                 cells.append((fmt(lo, ar) + "/" + fmt(up, ar)) if (lo or up) else "--")
         mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] == "by-design" else "")
         L.append(f"{MLABEL.get(p['metric'], p['metric'])}{mark} & " + " & ".join(cells) + r" \\")
@@ -1445,6 +1691,8 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
 
     # Appendix: all 10 edge tiers, best model per metric by evidence class (Orig./Pred./Lossless)
     L = [r"\begin{tabular}{@{}l" + "r" * len(shown) + "@{}}", r"\toprule",
+         r"\multicolumn{" + str(1 + len(shown)) + r"}{@{}l}{\footnotesize Each cell: Original (16-bit file fits) / "
+         r"Lossless (quantized file credited the original score).} \\", r"\midrule",
          r"Tier & " + " & ".join(MLABEL.get(p["metric"], p["metric"]) + ("$^\\ddagger$" if p["class"] == "arena" else "")
                                  for p in shown) + r" \\", r"\midrule"]
     for t, lab in TIERS_ALL:
@@ -1452,22 +1700,29 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         for p in shown:
             ar = p["class"] == "arena"
             tt = tiers[p["metric"]][t]
-            cells.append("/".join(fmt(tt.get(ev), ar) for ev in ("PUB-orig", "PRED-q", "INH-q")))
+            cells.append("/".join(fmt(tt.get(ev), ar) for ev in ("PUB-orig", "INH-q")))
         L.append(f"{lab} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq1_tiers.tex").write_text(head + "\n".join(L) + "\n")
 
-    # T5: sensitivity
-    L = [r"\begin{tabular}{@{}lrrl@{}}", r"\toprule", r"Variant & Metrics & Median & Range \\", r"\midrule"]
+    # T5: sensitivity, both bounds labeled
+    L = [r"\begin{tabular}{@{}lrrlrrl@{}}", r"\toprule",
+         r" & \multicolumn{3}{c}{Original file only (lower)} & \multicolumn{3}{c}{Quantized, lossless (upper)} \\",
+         r"\cmidrule(lr){2-4}\cmidrule(l){5-7}",
+         r"Variant & $n$ & Median & Range & $n$ & Median & Range \\", r"\midrule"]
     grp = None
+
+    def trip(st):
+        return (f"{st['n']} & {st['median']:.0f} & {st['lo']:.0f}--{st['hi']:.0f}" if st["median"] is not None
+                else "0 & -- & --")
     for r in sens:
         if r["group"] != grp:
             grp = r["group"]
-            L.append(r"\multicolumn{4}{@{}l}{\emph{" + grp + r"}} \\")
-        if r["median"] is None:
-            L.append(f"\\quad {r['label']} & 0 & -- & -- \\\\")
-        else:
-            L.append(f"\\quad {r['label']} & {r['n']} & {r['median']:.0f} & {r['lo']:.0f}--{r['hi']:.0f} \\\\")
+            L.append(r"\multicolumn{7}{@{}l}{\emph{" + grp + r"}} \\")
+        if r["key"] == "ev.predq":
+            L.append(f"\\quad {r['label']} & \\multicolumn{{3}}{{c}}{{--}} & {trip(r)} \\\\")
+            continue
+        L.append(f"\\quad {r['label']} & {trip(r['orig'])} & {trip(r)} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq1_sensitivity.tex").write_text(head + "\n".join(L) + "\n")
 
