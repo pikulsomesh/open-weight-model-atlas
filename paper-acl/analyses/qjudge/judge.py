@@ -30,7 +30,7 @@ PRICE = {"claude-opus-5-5": (4.0, 20.0), "claude-fable-5-2": (8.0, 40.0), "claud
 BATCH_DISCOUNT = 0.5
 REPEAT_SHARE = 0.15
 SEED = 20261214
-MAX_TOKENS = 4000
+MAX_TOKENS = int(os.environ.get("QJUDGE_MAX_TOKENS", "750"))  # hard ceiling: worst case = every call hits it
 
 SYSTEM = """You are an impartial judge. You compare two AI assistant responses to the same user prompt and decide which one is better.
 
@@ -118,13 +118,14 @@ def cmd_submit(a) -> None:
     from anthropic.types.message_create_params import MessageCreateParamsNonStreaming
     from anthropic.types.messages.batch_create_params import Request
     est = json.loads(Path(a.out, "estimate.json").read_text())
-    worst = est["scenarios_usd"]["out1000"]
+    worst = round(cost(est["total_input_tokens"], est["n_requests"] * MAX_TOKENS), 2)
+    print(f"worst case with max_tokens={MAX_TOKENS}: ${worst}")
     if worst > a.max_usd:
         sys.exit(f"refusing: worst-case estimate ${worst} exceeds --max-usd {a.max_usd}")
     client = anthropic.Anthropic()
     reqs = requests(load_pairs(a.pairs))
     batch = client.messages.batches.create(requests=[Request(custom_id=r["custom_id"], params=MessageCreateParamsNonStreaming(**r["params"])) for r in reqs])
-    state = {"batch_id": batch.id, "n_requests": len(reqs), "model": MODEL, "effort": EFFORT,
+    state = {"batch_id": batch.id, "max_tokens": MAX_TOKENS, "worst_case_usd": worst, "n_requests": len(reqs), "model": MODEL, "effort": EFFORT,
              "submitted_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "max_usd": a.max_usd}
     Path(a.out, "batch_state.json").write_text(json.dumps(state, indent=1))
     print(json.dumps(state))
