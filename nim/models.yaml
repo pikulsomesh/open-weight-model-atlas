@@ -1,0 +1,33 @@
+# Large open-weight reference models measured through NVIDIA's hosted API (build.nvidia.com,
+# OpenAI-compatible endpoint https://integrate.api.nvidia.com/v1), with the SAME prompts, decoding and
+# scoring as the atlas's edge runs (ifeval/run.py, gpqa/run.py).
+#
+# model_id = the atlas record (Hugging Face id). nim = candidate API ids, tried in order against the live
+# /v1/models list at plan time; when none is listed, plan.py also tries a normalized-name match and logs it.
+# A model the catalog does not list is skipped with a warning (never guessed).
+# benches = which benchmarks to run. thinking: how to ask for the model's thinking mode (see run.py).
+# Evidence label of every result: MEASURED (hosted API, served precision unknown/as served).
+defaults: {ifeval_max_tokens: 1280, gpqa_budget: 4096, gpqa_think_budget: 32768}
+models:
+  # IFEval reference (best PUBLISHED IFEval in snapshot 2) and its nearest rivals
+  - {model_id: meta-llama/Llama-3.3-70B-Instruct, nim: [meta/llama-3.3-70b-instruct], benches: [ifeval, gpqa], reasoning: false}
+  - {model_id: meta-llama/Llama-3.1-70B-Instruct, nim: [meta/llama-3.1-70b-instruct], benches: [ifeval], reasoning: false}
+  - {model_id: meta-llama/Llama-3.1-405B-Instruct, nim: [meta/llama-3.1-405b-instruct], benches: [ifeval, gpqa], reasoning: false}
+  - {model_id: Qwen/Qwen2.5-72B-Instruct, nim: [qwen/qwen2.5-72b-instruct], benches: [ifeval], reasoning: false}
+  - {model_id: google/gemma-2-27b-it, nim: [google/gemma-2-27b-it], benches: [ifeval], reasoning: false}
+  # GPQA Diamond reference (Kimi K3.1 Pro) and the other current best open models
+  - {model_id: moonshotai/Kimi-K3.1-Pro, nim: [moonshotai/kimi-k3.1-pro, moonshotai/kimi-k3_1-pro], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: deepseek-ai/DeepSeek-V4.1-Flash-1017, nim: [deepseek-ai/deepseek-v4.1-flash, deepseek-ai/deepseek-v4.1-flash-1017], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: zai-org/GLM-5.2, nim: [z-ai/glm-5.2, zai-org/glm-5.2, thudm/glm-5.2], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: MiniMaxAI/MiniMax-M3, nim: [minimaxai/minimax-m3], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: moonshotai/Kimi-K2.6, nim: [moonshotai/kimi-k2.6], benches: [gpqa], reasoning: true}
+  - {model_id: moonshotai/Kimi-K2-Thinking, nim: [moonshotai/kimi-k2-thinking], benches: [gpqa], reasoning: true}
+  - {model_id: Qwen/Qwen3.5-397B-A17B, nim: [qwen/qwen3.5-397b-a17b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: Qwen/Qwen3-235B-A22B, nim: [qwen/qwen3-235b-a22b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: deepseek-ai/DeepSeek-R1, nim: [deepseek-ai/deepseek-r1, deepseek-ai/deepseek-r1-0528], benches: [gpqa], reasoning: true}
+  - {model_id: Qwen/Qwen3-32B, nim: [qwen/qwen3-32b], benches: [gpqa], reasoning: true}
+  # same-protocol anchor: an edge model already measured on our runners (llama.cpp Q8_0), re-measured via the
+  # API so runner-vs-API serving differences can be separated from model differences
+  - {model_id: Qwen/Qwen3.5-9B, nim: [qwen/qwen3.5-9b], benches: [gpqa, ifeval], reasoning: true, anchor: true}
+  - {model_id: meta-llama/Llama-3.2-3B-Instruct, nim: [meta/llama-3.2-3b-instruct], benches: [ifeval], reasoning: false, anchor: true}
+  - {model_id: Qwen/Qwen2.5-7B-Instruct, nim: [qwen/qwen2.5-7b-instruct], benches: [ifeval], reasoning: false, anchor: true}
