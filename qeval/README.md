@@ -25,3 +25,6 @@ body (workflows match it anywhere in the message).
 
 Evidence level: MEASURED (project-run, GitHub-hosted 4 vCPU / 16 GB runners). x64 runners mix CPU SKUs; quality is
 paired within a job, and speed rows carry the CPU model.
+
+Run log (Dec 2026, ACL RQ2 support): smoke tests per task first (limit=, not committed), then the named sets
+`code`, `mling`, `ladder`, `speed`. GPQA pairs are run by the RQ2 thread with `gpqa/` and are not duplicated here.
