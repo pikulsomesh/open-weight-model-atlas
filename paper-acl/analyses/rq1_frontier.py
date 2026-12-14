@@ -2177,8 +2177,8 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     axC.set_ylim(0, 104)
     axC.set_yticks([0, 25, 50, 75, 100])
     axC.set_ylabel("% of best open model", fontsize=9)
-    axC.legend(loc="lower left", bbox_to_anchor=(0.06, 1.0), ncol=2, fontsize=6.5, columnspacing=0.9, handlelength=1.5,
-               frameon=False, borderaxespad=0.1, labelspacing=0.2)
+    axC.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=4, fontsize=5.6, columnspacing=0.6, handlelength=1.2,
+               handletextpad=0.3, frameon=False, borderaxespad=0.1)
     # D: coverage by size band and by download quartile (any language metric)
     labs = [b[0] for b in BANDS if b[0] in cov["by_band"]]
     pct = [100 * cov["by_band"][l][1] / cov["by_band"][l][0] for l in labs]
@@ -2230,8 +2230,8 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     axE.tick_params(axis="y", length=0)
     axE.set_xlim(0, max(12, np.nanmax(max_) + 1))
     axE.set_xlabel("Points lost to license rule", fontsize=9)
-    axE.legend(loc="lower right", fontsize=5.8, handlelength=1.0, borderaxespad=0.1, labelspacing=0.2,
-               handletextpad=0.4)
+    axE.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=3, fontsize=5.6, handlelength=1.0,
+               borderaxespad=0.1, columnspacing=0.6, handletextpad=0.3, frameon=False)
     # F: no parameter cap vs the 10B cap on the 16 GB laptop, lossless bound
     nc = extra.get("nocap") or {}
     fm = [p for p in shown if p["class"] in ("gap", "arena") and tiers[p["metric"]][HOST].get("INH-q")]
