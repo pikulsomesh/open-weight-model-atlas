@@ -153,8 +153,11 @@ def main() -> int:
     ap.add_argument("--budget", type=int, default=1280)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--parallel", type=int, default=4)
+    ap.add_argument("--deadline-min", type=float, default=300,
+                    help="stop starting new items after this many minutes so the shard is saved before the job limit")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    deadline = time.time() + 60 * a.deadline_min
     KEY = api_key()
 
     thinking = None if not a.reasoning else (a.mode != "nothink")
@@ -176,6 +179,8 @@ def main() -> int:
 
     def one(i: int) -> dict:
         t0 = time.time()
+        if t0 > deadline:
+            raise TimeoutError("deadline: item not started")
         if a.bench == "ifeval":
             d = items[i]
             r = cli.ask([{"role": "user", "content": d["prompt"]}], a.budget)

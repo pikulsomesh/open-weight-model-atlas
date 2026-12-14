@@ -2,32 +2,26 @@
 # OpenAI-compatible endpoint https://integrate.api.nvidia.com/v1), with the SAME prompts, decoding and
 # scoring as the atlas's edge runs (ifeval/run.py, gpqa/run.py).
 #
-# model_id = the atlas record (Hugging Face id). nim = candidate API ids, tried in order against the live
-# /v1/models list at plan time; when none is listed, plan.py also tries a normalized-name match and logs it.
-# A model the catalog does not list is skipped with a warning (never guessed).
-# benches = which benchmarks to run. thinking: how to ask for the model's thinking mode (see run.py).
-# Evidence label of every result: MEASURED (hosted API, served precision unknown/as served).
-defaults: {ifeval_max_tokens: 1280, gpqa_budget: 4096, gpqa_think_budget: 32768}
+# model_id = the atlas record (Hugging Face id); only models cataloged in the atlas (open weights) are listed.
+# nim = candidate API ids, tried in order against the live /v1/models list at plan time; if none is listed,
+# plan.py tries a normalized-name match and logs it. A model the live catalog does not list is skipped with a
+# warning (never guessed). The live catalog on 2026-12-14 had 33 models (printed in the plan log): Llama-3.3-70B
+# (the atlas's IFEval reference), Qwen3, DeepSeek and Llama 3.x chat models were NOT served, so the IFEval
+# reference can only be re-measured as "best measured frontier model", not the same model.
+# reasoning = the model has a thinking mode to switch (chat_template_kwargs). anchor = an edge model, measured
+# here too so API-vs-runner serving effects can be separated from model effects.
+defaults: {ifeval_max_tokens: 1280, gpqa_budget: 4096, gpqa_think_budget: 16384}
 models:
-  # IFEval reference (best PUBLISHED IFEval in snapshot 2) and its nearest rivals
-  - {model_id: meta-llama/Llama-3.3-70B-Instruct, nim: [meta/llama-3.3-70b-instruct], benches: [ifeval, gpqa], reasoning: false}
-  - {model_id: meta-llama/Llama-3.1-70B-Instruct, nim: [meta/llama-3.1-70b-instruct], benches: [ifeval], reasoning: false}
-  - {model_id: meta-llama/Llama-3.1-405B-Instruct, nim: [meta/llama-3.1-405b-instruct], benches: [ifeval, gpqa], reasoning: false}
-  - {model_id: Qwen/Qwen2.5-72B-Instruct, nim: [qwen/qwen2.5-72b-instruct], benches: [ifeval], reasoning: false}
-  - {model_id: google/gemma-2-27b-it, nim: [google/gemma-2-27b-it], benches: [ifeval], reasoning: false}
-  # GPQA Diamond reference (Kimi K3.1 Pro) and the other current best open models
-  - {model_id: moonshotai/Kimi-K3.1-Pro, nim: [moonshotai/kimi-k3.1-pro, moonshotai/kimi-k3_1-pro], benches: [gpqa, ifeval], reasoning: true}
-  - {model_id: deepseek-ai/DeepSeek-V4.1-Flash-1017, nim: [deepseek-ai/deepseek-v4.1-flash, deepseek-ai/deepseek-v4.1-flash-1017], benches: [gpqa, ifeval], reasoning: true}
-  - {model_id: zai-org/GLM-5.2, nim: [z-ai/glm-5.2, zai-org/glm-5.2, thudm/glm-5.2], benches: [gpqa, ifeval], reasoning: true}
-  - {model_id: MiniMaxAI/MiniMax-M3, nim: [minimaxai/minimax-m3], benches: [gpqa, ifeval], reasoning: true}
-  - {model_id: moonshotai/Kimi-K2.6, nim: [moonshotai/kimi-k2.6], benches: [gpqa], reasoning: true}
-  - {model_id: moonshotai/Kimi-K2-Thinking, nim: [moonshotai/kimi-k2-thinking], benches: [gpqa], reasoning: true}
-  - {model_id: Qwen/Qwen3.5-397B-A17B, nim: [qwen/qwen3.5-397b-a17b], benches: [gpqa, ifeval], reasoning: true}
-  - {model_id: Qwen/Qwen3-235B-A22B, nim: [qwen/qwen3-235b-a22b], benches: [gpqa, ifeval], reasoning: true}
-  - {model_id: deepseek-ai/DeepSeek-R1, nim: [deepseek-ai/deepseek-r1, deepseek-ai/deepseek-r1-0528], benches: [gpqa], reasoning: true}
-  - {model_id: Qwen/Qwen3-32B, nim: [qwen/qwen3-32b], benches: [gpqa], reasoning: true}
-  # same-protocol anchor: an edge model already measured on our runners (llama.cpp Q8_0), re-measured via the
-  # API so runner-vs-API serving differences can be separated from model differences
-  - {model_id: Qwen/Qwen3.5-9B, nim: [qwen/qwen3.5-9b], benches: [gpqa, ifeval], reasoning: true, anchor: true}
-  - {model_id: meta-llama/Llama-3.2-3B-Instruct, nim: [meta/llama-3.2-3b-instruct], benches: [ifeval], reasoning: false, anchor: true}
-  - {model_id: Qwen/Qwen2.5-7B-Instruct, nim: [qwen/qwen2.5-7b-instruct], benches: [ifeval], reasoning: false, anchor: true}
+  # GPQA Diamond reference (best PUBLISHED GPQA-D in snapshot 2: 94.2, Epoch AI run)
+  - {model_id: moonshotai/Kimi-K3.1-Pro, nim: [moonshotai/kimi-k3.1-pro], benches: [gpqa, ifeval], reasoning: true}
+  # other current open frontier models served by the API
+  - {model_id: mistralai/Mistral-Large-4-1T-A52B, nim: [mistralai/mistral-large-4-1t-a52b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16, nim: [nvidia/nemotron-3-ultra-550b-a55b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: zai-org/GLM-5.3-Flash-BF16, nim: [z-ai/glm-5.3-flash], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16, nim: [nvidia/nemotron-3.5-super-vl-120b-a12b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: thinkingmachines/Inkling-2-Mini, nim: [thinkingmachines/inkling-2-mini], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, nim: [nvidia/nemotron-3.5-lightning-30b-a3b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: google/gemma-3-12b-it, nim: [google/gemma-3-12b-it], benches: [gpqa, ifeval], reasoning: false}
+  # edge anchors (fit the 16 GB tier): same model through the API, for runner-vs-API comparisons
+  - {model_id: google/gemma-3-4b-it, nim: [google/gemma-3-4b-it], benches: [gpqa, ifeval], reasoning: false, anchor: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16, nim: [nvidia/nemotron-3.5-bolt-e4b], benches: [gpqa, ifeval], reasoning: true, anchor: true}

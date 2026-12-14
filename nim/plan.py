@@ -9,7 +9,9 @@ Filters come from the head commit message, e.g.
                                non-reasoning models run one plain mode ("nothink") whatever is asked
   ifeval_modes=nothink         nothink (default, as the edge runs) and/or think
   repeats=N                    independent repeats of the same greedy request (serving determinism), default 1
-  shards=N                     item shards per (model, bench, mode, repeat), default 2; think mode x2
+  shards=N                     item shards per (model, bench, mode, repeat), default 4
+  think_shards=N               shards for GPQA think mode (long generations), default 8
+  think_models=<hf ids>|all    models that run GPQA think mode (default: the GPQA reference only)
   limit=N                      smoke test: first N items of each shard (results not committed)
   ref_repeats=N                repeats for the two reference models (IFEval and GPQA refs), default = repeats
 
@@ -76,7 +78,7 @@ def main() -> int:
     want = f.get("models", "all")
     sel = [m for m in cfg["models"] if want == "all" or m["model_id"] in want.split(",")]
     benches = f.get("benches", "ifeval,gpqa").split(",")
-    reps, shards, limit = int(f.get("repeats", 1)), int(f.get("shards", 2)), int(f.get("limit", 0))
+    reps, shards, limit = int(f.get("repeats", 1)), int(f.get("shards", 4)), int(f.get("limit", 0))
     ref_reps = int(f.get("ref_repeats", reps))
     jobs, resolved = [], {}
     for m in sel:
@@ -97,14 +99,17 @@ def main() -> int:
             if bench not in m.get("benches", []):
                 continue
             if bench == "gpqa":
-                modes = f.get("gpqa_modes", "nothink,forced").split(",") if m.get("reasoning") else ["nothink"]
+                modes = f.get("gpqa_modes", "nothink,forced,think").split(",") if m.get("reasoning") else ["nothink"]
+                tm = f.get("think_models", "moonshotai/Kimi-K3.1-Pro")
+                if tm != "all" and m["model_id"] not in tm.split(","):
+                    modes = [x for x in modes if x != "think"]
             else:
                 modes = f.get("ifeval_modes", "nothink").split(",") if m.get("reasoning") else ["nothink"]
             for mode in dict.fromkeys(modes):
-                n = shards * (2 if mode == "think" else 1)
+                n = int(f.get("think_shards", 8)) if mode == "think" else shards
                 budget = (d["ifeval_max_tokens"] if bench == "ifeval" else
                           d["gpqa_think_budget"] if mode == "think" else d["gpqa_budget"])
-                for rep in range(r):
+                for rep in range(1 if mode == "think" else r):   # think mode: one repeat (cost)
                     jobs += [{"model_id": m["model_id"], "api_id": api_id, "bench": bench, "mode": mode,
                               "rep": rep, "shard": f"{k}/{n}", "budget": budget, "limit": limit,
                               "reasoning": bool(m.get("reasoning")), "anchor": bool(m.get("anchor"))}
