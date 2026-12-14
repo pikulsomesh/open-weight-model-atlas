@@ -169,6 +169,33 @@ def rank_stats(name, key, ref, q, half=None, k=(1, 3, 5, 10)):
     return out
 
 
+def boot_ci90(x, stat=np.median, iters=BOOT, seed=SEED):
+    x = np.asarray(x, float)
+    if len(x) < 2:
+        return (float("nan"), float("nan"))
+    rng = np.random.default_rng(seed)
+    b = stat(x[rng.integers(0, len(x), (iters, len(x)))], axis=1)
+    return float(np.percentile(b, 5)), float(np.percentile(b, 95))
+
+
+def equivalence(S, key, x, margins=(1.0, 2.0), stat=np.median):
+    """Two one-sided tests at alpha = 0.05, done as the 90% bootstrap CI of the statistic lying inside +-margin.
+    Also the equivalence bound: the smallest symmetric margin the data support (max |90% CI end|)."""
+    lo, hi = boot_ci90(x, stat)
+    if math.isnan(lo):
+        return None
+    S(key + ".lo90", sg(lo)); S(key + ".hi90", sg(hi))
+    S(key + ".eqbound", max(abs(lo), abs(hi)), "{:.1f}")
+    for m in margins:
+        S(key + f".equiv{int(m)}", "yes" if (lo > -m and hi < m) else "no")
+    return lo, hi
+
+
+def mde_rho(n, power_z=0.8416, alpha_z=1.96):
+    """Smallest |Spearman rho| detectable with 80% power at alpha = 0.05 (two-sided), Fisher z approximation."""
+    return math.tanh((alpha_z + power_z) / math.sqrt(n - 3)) if n > 3 else float("nan")
+
+
 # ----------------------------------------------------------------------------------------------- loaders
 def params_map(atlas):
     out = {}
@@ -304,6 +331,25 @@ def load_gpqa(root):
     return dict(summary=d, rows=rows, file=p[-1].name)
 
 
+def load_gguf_meta(root):
+    """{(repo, file): row} from docs/reports/gguf_meta_run*.csv (tools/gguf_meta.py, GGUF header by range request)."""
+    out = {}
+    for p in sorted((root / "docs" / "reports").glob("gguf_meta_run*.csv")):
+        for r in csv.DictReader(p.open()):
+            if r["status"] == "ok":
+                out[(r["repo"], r["file"])] = r
+    return out
+
+
+def imatrix_label(row):
+    if row is None:
+        return "not read"
+    if row.get("has_imatrix") != "True":
+        return "none"
+    d = (row.get("imatrix_dataset") or row.get("imatrix_file") or "yes").split("/")[-1]
+    return d
+
+
 # ----------------------------------------------------------------------------------------------- analysis
 def analyse(root, nums, atlas):
     pm = params_map(atlas)
@@ -417,6 +463,11 @@ def analyse(root, nums, atlas):
 
     # ------------------------------------------------------------ C2 IFEval Q4_K_M vs Q8_0 (same repo)
     pairs, n_models, n_both = qp.ifeval_pairs(root)
+    ifl = qp.load_ifeval(root)
+    for p in pairs:
+        p["repo"] = ifl[p["model"]]["Q8_0"]["variant_repo"]
+        p["file8"] = ifl[p["model"]]["Q8_0"]["variant_file"]
+        p["file4"] = ifl[p["model"]]["Q4_K_M"]["variant_file"]
     for p in pairs:
         p["size"] = size_of(p["model"], pm)
         p["fam"] = family(p["model"])
@@ -597,6 +648,35 @@ def analyse(root, nums, atlas):
             S(f"acl.rq2.tt.{key}.lo", sg(x["lo"])); S(f"acl.rq2.tt.{key}.hi", sg(x["hi"]))
     res["tasktype"] = tt
 
+    # ------------------------------------------------------------ equivalence (TOST) instead of "no difference"
+    for x in tt:
+        key = "acl.rq2.eq.tt." + re.sub(r"[^a-z]", "", x["task"].lower())
+        if len(x["v"]) >= 3:
+            equivalence(S, key, x["v"])
+    for c in (8, 4):
+        per = defaultdict(list)
+        for p in pts:
+            if p["stratum"] == "bf16" and p["cls"] == c:
+                per[p["model"]].append(p["abs"])
+        equivalence(S, f"acl.rq2.eq.mc.bf16.b{c}", [statistics.median(v) for v in per.values()])
+    equivalence(S, "acl.rq2.eq.emb.w4", [x["abs"] for x in ep["w4"]])
+    equivalence(S, "acl.rq2.eq.emb.ggufqfour", [x["Q4_K_M"] - x["ref"] for x in ep["gguf"] if "Q4_K_M" in x])
+    if rk:
+        equivalence(S, "acl.rq2.eq.rr", [v["int8dyn"]["v"] - v["fp32"]["v"] for v in rk.values()])
+    if gp:   # item-level paired bootstrap of the accuracy difference (Q4 - Q8), 90% CI
+        for mode in ("nothink", "forced"):
+            m_ = gp["summary"]["modes"].get(mode)
+            if not m_:
+                continue
+            ks = sorted(set(m_["items_q8"]) & set(m_["items_q4"]))
+            d_ = [100 * (m_["items_q4"][k] - m_["items_q8"][k]) for k in ks]
+            equivalence(S, f"acl.rq2.eq.gpqa.{mode}", d_, margins=(2.0, 5.0), stat=np.mean)
+    # minimum detectable correlation for the size / quality / family analyses
+    S("acl.rq2.mde.if", mde_rho(len(pairs)), "{:.2f}")
+    S("acl.rq2.mde.mcbfour", mde_rho(len({p["model"] for p in pts if p["stratum"] == "bf16" and p["cls"] == 4})), "{:.2f}")
+    S("acl.rq2.mde.mcbtwo", mde_rho(len({p["model"] for p in pts if p["stratum"] == "bf16" and p["cls"] == 2})), "{:.2f}")
+    S("acl.rq2.mde.emb", mde_rho(len(ep["int8"])), "{:.2f}")
+
     # ------------------------------------------------------------ ranking stability
     ranks = []
     ifr = {p["model"]: p["q8"] for p in pairs}
@@ -661,6 +741,30 @@ def analyse(root, nums, atlas):
     except Exception as e:  # noqa: BLE001  (the memory block is optional; report and continue)
         print(f"[acl_quant] long-context block skipped: {e}", file=sys.stderr)
     res["mem"] = memcheck(root, nums)
+
+    # ------------------------------------------------------------ importance-matrix calibration (GGUF headers)
+    gm = load_gguf_meta(root)
+    res["gguf_meta"] = gm
+    if gm:
+        mcf = [(qs[q]["row"]["variant_repo_id"], qs[q]["row"]["variant_file"]) for m, qs in by.items() for q in qs
+               if q not in ("BF16", "F16", "Q8_0") and m in {p["model"] for p in pts}]
+        mcr = [gm.get(k) for k in mcf]
+        S("acl.rq2.imx.mc.files", len(mcf))
+        S("acl.rq2.imx.mc.read", sum(r is not None for r in mcr))
+        S("acl.rq2.imx.mc.with", sum(1 for r in mcr if r and r["has_imatrix"] == "True"))
+        ifq4 = [gm.get((p["repo"], p["file4"])) for p in pairs]
+        ifq8 = [gm.get((p["repo"], p["file8"])) for p in pairs]
+        S("acl.rq2.imx.if.qfour.read", sum(r is not None for r in ifq4))
+        S("acl.rq2.imx.if.qfour.with", sum(1 for r in ifq4 if r and r["has_imatrix"] == "True"))
+        S("acl.rq2.imx.if.qeight.with", sum(1 for r in ifq8 if r and r["has_imatrix"] == "True"))
+        w = [p["d"] for p, r in zip(pairs, ifq4) if r and r["has_imatrix"] == "True"]
+        wo = [p["d"] for p, r in zip(pairs, ifq4) if r and r["has_imatrix"] != "True"]
+        if w:
+            S("acl.rq2.imx.if.with.abs", sg(statistics.median(w))); S("acl.rq2.imx.if.with.n", len(w))
+        if wo:
+            S("acl.rq2.imx.if.without.abs", sg(statistics.median(wo))); S("acl.rq2.imx.if.without.n", len(wo))
+        S("acl.rq2.imx.datasets", len({imatrix_label(r) for r in gm.values() if r["has_imatrix"] == "True"}))
+        S("acl.rq2.imx.files.read", len(gm))
 
     # ------------------------------------------------------------ populations (each n with its reason)
     mc_acc = {p["model"] for p in pts}
@@ -796,6 +900,7 @@ MISSING = "not logged"
 
 
 def provenance(root, res):
+    gm = res.get("gguf_meta") or {}
     """One row per (model, comparison). Fields named in the ACL plan; anything the logs do not hold is "not logged"
     and listed in the `missing` column."""
     rows = []
@@ -812,7 +917,9 @@ def provenance(root, res):
         rows.append(dict(
             model=m, comparison="MC ladder + KLD (C1)", evidence="MEASURED", repo=any_row["variant_repo_id"],
             revision=MISSING, ref_file=refrow.get("variant_file") or f"{ref} (same repo)",
-            files=";".join(sorted(qs)), quant_method="llama.cpp k-/i-quants (publisher's files, imatrix as published)",
+            files=";".join(sorted(qs)), quant_method="llama.cpp k-/i-quants (publisher's files)",
+            calibration="; ".join(sorted({imatrix_label(gm.get((d["row"]["variant_repo_id"], d["row"]["variant_file"])))
+                                           for q, d in qs.items() if q not in ("BF16", "F16", "Q8_0")})),
             runtime=f"llama.cpp {any_row['llama_cpp_sha'][:7]}", hardware=any_row["runner"] + " (4 vCPU, 16 GB)",
             benchmark="ARC-C val, HellaSwag val, WinoGrande debiased; WikiText-2 test (KLD)",
             n_items="/".join(map(str, n_items)) if n_items else "KLD only: 32x512 tokens",
@@ -825,6 +932,7 @@ def provenance(root, res):
         rows.append(dict(
             model=p["model"], comparison="IFEval Q4_K_M vs Q8_0 (C2)", evidence="MEASURED", repo=a["variant_repo"],
             revision=MISSING, ref_file=a["variant_file"], files=b["variant_file"], quant_method="GGUF Q8_0 / Q4_K_M (same repo)",
+            calibration=imatrix_label(gm.get((b["variant_repo"], b["variant_file"]))),
             runtime=f"llama.cpp {a['llama_build']} / {b['llama_build']}", hardware=f"{a['machine_id']} / {b['machine_id']}",
             benchmark="google/IFEval train (541 prompts)", n_items=a["n_prompts"],
             prompt=f"0-shot, model chat template {a['chat_template']}", decoding=f"greedy, max {a['max_tokens']} tokens",
@@ -837,6 +945,7 @@ def provenance(root, res):
             rows.append(dict(
                 model=r8["model_id"], comparison="GPQA Q4_K_M vs Q8_0, think/no think (C3)", evidence="MEASURED",
                 repo=r8["repo"], revision=MISSING, ref_file=r8["file"], files=r4["file"], quant_method="GGUF Q8_0 / Q4_K_M (same repo)",
+                calibration=imatrix_label(gm.get((r4["repo"], r4["file"]))),
                 runtime=f"llama.cpp {r8['llama_build']} / {r4['llama_build']}", hardware=r8["machine_id"],
                 benchmark="GPQA Diamond (198 items)", n_items=r8["n"],
                 prompt="simple-evals zero-shot CoT, options shuffled", decoding=f"greedy, budget {r8['budget_tokens']} tokens",
@@ -861,6 +970,7 @@ def provenance(root, res):
                 model=m, comparison=lab, evidence="MEASURED" if "W4-RTN" not in ks else "MEASURED (W4 simulated)",
                 repo=rr[0].get("variant_repo") or m, revision=MISSING, ref_file="FP32 weights" if "FP32" in ks else "converted F16",
                 files=";".join(k.replace("GGUF:", "") for k in ks), quant_method=method,
+                calibration="none (round-to-nearest / dynamic)" if "W4-RTN" in ks or "INT8-DYNAMIC" in ks else "none (in-job llama-quantize)",
                 runtime="; ".join(vers) or MISSING, hardware="; ".join(mach),
                 benchmark="SciFact (mteb/scifact) test qrels, fixed corpus subset", n_items="300 queries / 1,000 docs",
                 prompt="model's default query/passage formatting (sentence-transformers)", decoding="n/a (embedding)",
@@ -869,12 +979,12 @@ def provenance(root, res):
     for m, v in sorted(res["rerank"].items()):
         rows.append(dict(
             model=m, comparison="Rerankers int8 vs FP32 (C5)", evidence="MEASURED", repo=m, revision=MISSING,
-            ref_file="FP32 weights", files="int8dyn", quant_method="PyTorch dynamic int8",
+            ref_file="FP32 weights", files="int8dyn", quant_method="PyTorch dynamic int8", calibration="none (dynamic)",
             runtime=MISSING, hardware=v["fp32"]["machine"] or MISSING, benchmark="BEIR SciFact + NFCorpus test, BM25 top-30",
             n_items=v["fp32"]["n"] or MISSING, prompt="cross-encoder (query, passage), max length 512",
             decoding="n/a (scoring)", seed="deterministic", repetitions="1 per precision",
             run=f"{v['fp32']['url']} ; {v['int8dyn']['url']}"))
-    fields = ["repo", "revision", "ref_file", "files", "quant_method", "runtime", "hardware", "benchmark", "n_items",
+    fields = ["repo", "revision", "ref_file", "files", "quant_method", "calibration", "runtime", "hardware", "benchmark", "n_items",
               "prompt", "decoding", "seed", "repetitions"]
     def scrub(x):
         return re.sub(r"https://github\.com/[^/\s]+/[^/\s]+/actions/runs/(\d+)", r"run \1", str(x))
@@ -886,7 +996,7 @@ def provenance(root, res):
 
 
 def write_provenance(rows, out, nums):
-    cols = ["model", "comparison", "evidence", "repo", "revision", "ref_file", "files", "quant_method", "runtime",
+    cols = ["model", "comparison", "evidence", "repo", "revision", "ref_file", "files", "quant_method", "calibration", "runtime",
             "hardware", "benchmark", "n_items", "prompt", "decoding", "seed", "repetitions", "run", "missing"]
     with (out / "acl_rq2_provenance.csv").open("w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=cols)
@@ -899,7 +1009,7 @@ def write_provenance(rows, out, nums):
     for f, c in miss.items():
         nums.set(f"acl.rq2.prov.miss.{f.replace('_', '')}", c)
     # compact LaTeX: one row per comparison block, field status (logged / partly / not logged)
-    fields = [("revision", "Rev."), ("files", "Files"), ("quant_method", "Method"), ("runtime", "Runtime"),
+    fields = [("revision", "Rev."), ("files", "Files"), ("quant_method", "Method"), ("calibration", "Calib."), ("runtime", "Runtime"),
               ("hardware", "HW"), ("benchmark", "Split"), ("n_items", "Items"), ("prompt", "Prompt"),
               ("decoding", "Decoding"), ("seed", "Seed"), ("repetitions", "Reps")]
     blocks = defaultdict(list)

@@ -1,0 +1,5 @@
+# ACL RQ2 paired GPQA Diamond (Q8_0 vs Q4_K_M): one repository per model for both precisions.
+Qwen/Qwen3-1.7B: bartowski/Qwen_Qwen3-1.7B-GGUF
+Qwen/Qwen3-4B: bartowski/Qwen_Qwen3-4B-GGUF
+deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B: bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF
+microsoft/Phi-4-mini-reasoning: bartowski/microsoft_Phi-4-mini-reasoning-GGUF

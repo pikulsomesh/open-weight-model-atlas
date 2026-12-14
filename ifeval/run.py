@@ -70,6 +70,7 @@ def write_out(a, rows: list[dict], build: str, t0: float, quant: str) -> int:
     import lm_eval
 
     out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": quant, "shard": a.shard,
+           "revision": getattr(a, "revision", ""),
            "chat_template": bool(a.chat), "max_tokens": a.max_tokens, "limit": a.limit, "n_prompts": len(rows),
            "llama_build": build, "lm_eval": getattr(lm_eval, "__version__", ""),
            "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),
@@ -136,6 +137,7 @@ def main() -> int:
                     help="hf: transformers generate, for models llama.cpp cannot convert")
     ap.add_argument("--dtype", default="float32", help="hf backend weights/compute dtype")
     ap.add_argument("--quant", default="Q8_0", help="GGUF quant type of --file (recorded in the output)")
+    ap.add_argument("--revision", default="", help="Hugging Face commit of --repo to download (pinned by plan.py)")
     a = ap.parse_args()
 
     from datasets import load_dataset
@@ -150,7 +152,7 @@ def main() -> int:
     if a.backend == "hf":
         return run_hf(a, docs, idx, process_results)
     if a.file:
-        path = retry(lambda: hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None))
+        path = retry(lambda: hf_hub_download(a.repo, a.file, revision=a.revision or None, token=os.environ.get("HF_TOKEN") or None))
     else:  # no Q8_0 GGUF published: convert the original weights with llama.cpp's converter
         from huggingface_hub import snapshot_download
 
@@ -220,6 +222,7 @@ def main() -> int:
     import lm_eval
 
     out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard,
+           "revision": getattr(a, "revision", ""),
            "chat_template": bool(a.chat), "max_tokens": a.max_tokens, "limit": a.limit, "n_prompts": len(rows),
            "llama_build": build, "lm_eval": lm_eval.__version__ if hasattr(lm_eval, "__version__") else "",
            "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),

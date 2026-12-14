@@ -39,7 +39,12 @@ jobs:
           MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[gpqa {0}]', inputs.filters) }}
         run: python3 gpqa/plan.py --commit-message "$MSG"
       - id: refs
-        run: echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp '${{ inputs.llama_ref || 'master' }}' | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+        env: {REF: "${{ inputs.llama_ref || 'master' }}"}
+        run: |
+          # a full commit sha is used as is (ls-remote only matches ref names)
+          if [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then sha=$REF; else sha=$(git ls-remote https://github.com/ggml-org/llama.cpp "$REF" | head -1 | cut -f1); fi
+          test -n "$sha" || { echo "::error::llama.cpp ref $REF not found"; exit 1; }
+          echo "llama_sha=$sha" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
@@ -94,7 +99,7 @@ jobs:
           SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.quant }}_${{ matrix.mode }}_${{ matrix.shard }}" | tr '/' '_')
           python3 gpqa/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --quant "${{ matrix.quant }}" --shard "${{ matrix.shard }}" \
-            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --mode "${{ matrix.mode }}" --out "results/$SLUG.json"
+            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --mode "${{ matrix.mode }}" --revision "${{ matrix.revision || '' }}" --out "results/$SLUG.json"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true
@@ -124,7 +129,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/gpqa_run${{ github.run_id }}.csv
+          git add docs/reports/gpqa_run${{ github.run_id }}.csv docs/reports/gpqa_items_run${{ github.run_id }}.json 2>/dev/null || git add docs/reports/gpqa_run${{ github.run_id }}.csv
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "gpqa: GPQA Diamond on GGUF files from run ${{ github.run_id }}"
           for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done
