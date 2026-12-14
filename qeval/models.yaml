@@ -33,6 +33,9 @@ sets:
     models: [llama-3.2-1b-it, gemma-3-1b-it, qwen3-1.7b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b]
     quants: [BF16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
     modes: [nothink]
+    repos:   # bartowski's Llama-3.2 1B/3B repos ship no Q2_K / Q3_K_M / BF16: use a repo with the whole ladder
+      llama-3.2-1b-it: unsloth/Llama-3.2-1B-Instruct-GGUF
+      llama-3.2-3b-it: unsloth/Llama-3.2-3B-Instruct-GGUF
   gpqa:     # paired GPQA Diamond Q4 vs Q8, thinking on (budget forcing) and off. NOT launched from qeval in
             # Dec 2026: the RQ2 thread runs GPQA pairs with gpqa/ (16k budget) for these models.
     task: gpqa

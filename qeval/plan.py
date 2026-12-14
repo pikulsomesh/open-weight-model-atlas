@@ -42,8 +42,13 @@ def retry(fn, tries: int = 6):
             time.sleep(min(120, 10 * 2 ** k))
 
 
+ALIASES = {"BF16": ["F16"], "Q3_K_M": ["Q3_K_L"]}  # same-repo stand-ins when a repo lacks the rung
+
+
 def resolve(api, m: dict, quants: list[str]) -> dict | None:
-    """Pin the GGUF repo to its current commit and find one file per quant there (no mixing of repos)."""
+    """Pin the GGUF repo to its current commit and find one file per quant there (no mixing of repos).
+    A missing rung may be replaced by its same-repo alias (BF16 -> F16, Q3_K_M -> Q3_K_L); the file's real
+    quant label is what gets recorded."""
     try:
         info = retry(lambda: api.model_info(m["repo"], files_metadata=True))
     except Exception as e:  # noqa: BLE001
@@ -54,13 +59,18 @@ def resolve(api, m: dict, quants: list[str]) -> dict | None:
         name = s.rfilename
         if not name.lower().endswith(".gguf") or SPLIT.search(name) or "mmproj" in name.lower():
             continue
-        for q in quants:
+        for q in {x for q in quants for x in [q, *ALIASES.get(q, [])]}:
             if re.search(rf"[-_.]{re.escape(q.lower())}\.gguf$", name.lower()):
                 prev = files.get(q)
                 if prev is None or ("/" in prev["file"], len(prev["file"])) > ("/" in name, len(name)):
                     lfs = getattr(s, "lfs", None)
                     files[q] = {"quant": q, "file": name, "size": getattr(s, "size", None) or (lfs.size if lfs else None),
                                 "sha256": (lfs.sha256 if lfs else None) or getattr(s, "blob_id", None)}
+    for q in quants:
+        if q not in files:
+            alt = next((x for x in ALIASES.get(q, []) if x in files), None)
+            if alt:
+                files[q] = files[alt]
     missing = [q for q in quants if q not in files]
     if missing:
         print(f"::warning::{m['repo']}@{info.sha[:8]}: no file for {missing}; those quants are skipped", file=sys.stderr)
@@ -70,7 +80,7 @@ def resolve(api, m: dict, quants: list[str]) -> dict | None:
     except Exception as e:  # noqa: BLE001 - gated originals (meta-llama) may refuse
         print(f"  {m['model_id']}: base revision unavailable ({type(e).__name__})", file=sys.stderr)
     return {"repo": m["repo"], "revision": info.sha, "base_revision": base_rev,
-            "files": [files[q] for q in quants if q in files]}
+            "files": list({files[q]["file"]: files[q] for q in quants if q in files}.values())}
 
 
 def main() -> int:
@@ -92,15 +102,17 @@ def main() -> int:
         runs.append((f.get("task") or st.get("task"),
                      f["models"].split(",") if f.get("models") else st.get("models", []),
                      f["quants"].split(",") if f.get("quants") else st.get("quants", ["Q8_0", "Q4_K_M"]),
-                     f["modes"].split(",") if f.get("modes") else st.get("modes", ["nothink"])))
+                     f["modes"].split(",") if f.get("modes") else st.get("modes", ["nothink"]), st.get("repos", {})))
     tasks = []
-    for task, ids, quants, modes in runs:
+    for task, ids, quants, modes, repos in runs:
       tasks.append(task)
       for mid in ids:
           m = cfg["models"].get(mid)
           if not m or not task:
               print(f"::warning::unknown model {mid} or no task; skipped", file=sys.stderr)
               continue
+          if m and mid in repos:  # per-set repo (a repo that ships the whole ladder)
+              m = {**m, "repo": repos[mid]}
           r = resolve(api, m, quants)
           if not r or not r["files"]:
               continue
