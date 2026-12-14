@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-13T01:11:26Z",
+ "generated_at": "2026-12-14T01:27:52Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -4491,6 +4491,27 @@
      "quant_method": "none",
      "disk_gb": 0.158,
      "min_mem_gb": 1.66
+    }
+   ]
+  },
+  {
+   "model_id": "kandinskylab/KVAE-2D-3.0",
+   "sub_area": "imagegen.editing",
+   "params_total": 85568323.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 456,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "kandinskylab/KVAE-2D-3.0::f32",
+     "repo": "kandinskylab/KVAE-2D-3.0",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.342,
+     "min_mem_gb": 1.84
     }
    ]
   },
@@ -108269,6 +108290,27 @@
    ]
   },
   {
+   "model_id": "SupraLabs/Supra2.6-Pro-Base",
+   "sub_area": "text.chat",
+   "params_total": 85135291.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 268,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "SupraLabs/Supra2.6-Pro-Base::bf16",
+     "repo": "SupraLabs/Supra2.6-Pro-Base",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.17,
+     "min_mem_gb": null
+    }
+   ]
+  },
+  {
    "model_id": "teknium/OpenHermes-2-Mistral-7B",
    "sub_area": "text.chat",
    "params_total": 7241798229.5,
@@ -125918,6 +125960,27 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 6.658,
      "min_mem_gb": 2.46
+    }
+   ]
+  },
+  {
+   "model_id": "iw4p/ketab-ocr",
+   "sub_area": "vision.ocr_document",
+   "params_total": 90193312.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 7732,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "iw4p/ketab-ocr::original",
+     "repo": "iw4p/ketab-ocr",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.18,
+     "min_mem_gb": 0.98
     }
    ]
   },
