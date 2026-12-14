@@ -1,0 +1,52 @@
+name: gpqa-remerge
+# Re-merge the per-job results of an earlier GPQA run with the current gpqa/merge.py (e.g. to add per-item
+# fields such as no_letter that the run's own merge step predates). Commits gpqa_items_run<id>.json only.
+# Trigger: a push to a claude/** branch whose head commit message holds "[gpqa-remerge <run_id>,<run_id>...]".
+on:
+  push:
+    branches: ['claude/**']
+jobs:
+  plan:
+    if: contains(github.event.head_commit.message, '[gpqa-remerge ')
+    runs-on: ubuntu-24.04
+    outputs:
+      ids: ${{ steps.p.outputs.ids }}
+    steps:
+      - id: p
+        env: {MSG: "${{ github.event.head_commit.message }}"}
+        run: |
+          ids=$(python3 -c "import json,os,re; m=re.search(r'\[gpqa-remerge ([0-9, ]+)\]', os.environ['MSG']); print(json.dumps([x.strip() for x in m.group(1).split(',') if x.strip()]))")
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+  remerge:
+    needs: plan
+    strategy:
+      max-parallel: 1
+      matrix: {run_id: "${{ fromJSON(needs.plan.outputs.ids) }}"}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: 'res-*'
+          path: all-results
+          merge-multiple: true
+          run-id: ${{ matrix.run_id }}
+          github-token: ${{ github.token }}
+      - name: Merge
+        run: |
+          python3 gpqa/merge.py all-results "/tmp/gpqa_run${{ matrix.run_id }}.csv"
+          cp /tmp/gpqa_items_run${{ matrix.run_id }}.json docs/reports/
+      - name: Commit items
+        if: startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/gpqa_items_run${{ matrix.run_id }}.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "gpqa: per-item re-merge of run ${{ matrix.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done
