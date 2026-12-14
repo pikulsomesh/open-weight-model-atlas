@@ -15,7 +15,13 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     const errors = []; page.on("pageerror", (e) => errors.push(e.message));
     await page.goto(`http://localhost:${port}/guide.html`);
-    await page.waitForSelector("#g-examples .g-ex");
+    await page.waitForSelector("#g-examples .g-ex", { state: "attached" });
+    // Docs layout: one section at a time; the start page shows first.
+    if (!(await page.isVisible("#start")) || await page.isVisible("#device")) fail("start section should show alone");
+    await page.click('.doc-nav a[href="#license"]', { force: true }).catch(() => page.evaluate(() => { location.hash = "license"; }));
+    if (width === 375) await page.evaluate(() => { location.hash = "license"; });
+    await page.waitForSelector("#license.on");
+    if (await page.isVisible("#start")) fail("start should hide when a section opens");
     const meta = await page.evaluate(async () => (await fetch("data/meta.json")).json());
     if ((await page.$$eval("#g-devices tbody tr", (r) => r.length)) !== meta.tiers.length) fail("one device row per tier");
     if ((await page.$$eval("#g-examples .g-ex", (r) => r.length)) !== 6) fail("six worked examples");
@@ -33,6 +39,8 @@ try {
     if (over > 2) fail(`page scrolls sideways by ${over}px at ${width}px`);
     // The first example opens the model finder on the same device, task and license.
     if (width === 1200) {
+      await page.evaluate(() => { location.hash = "examples"; });
+      await page.waitForSelector("#examples.on");
       await page.click("#g-examples .g-ex:first-child .open a");
       await page.waitForSelector("#areas input:checked");
       const q = links[0].split("#q=")[1].split(",");

@@ -17,7 +17,7 @@ table.kit .alt { font-size: 0.85em; color: var(--muted); }
 pre.cmd { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow-x: auto; }
 @media (max-width: 760px) { table.kit .alt, table.kit .mem { display: none; } table.kit { table-layout: auto; } }
 /* Device check (detect.js): guess, then confirm or pick another. */
-.confirm { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 6px 16px 14px; margin: 14px 0; background: var(--panel); max-width: 820px; }
+.confirm { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 10px; padding: 6px 16px 14px; margin: 14px 0; background: var(--panel); }
 .confirm h2 { font-size: 1.15em; margin: 8px 0 6px; }
 .confirm .guess { font-size: 1.05em; margin: 4px 0; }
 .confirm-actions { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin-top: 10px; }
