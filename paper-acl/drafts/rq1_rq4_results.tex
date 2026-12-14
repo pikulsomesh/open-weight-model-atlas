@@ -254,22 +254,24 @@ model-card scores never enter a numerator or a reference (\AV{acl.rq1.self.rows}
 reference.
 
 % ---------------------------------------------------------------- figure and table captions (draft)
-% \begin{figure*}[t]\centering\includegraphics{generated/fig_acl_frontier.pdf}
+% \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{generated/fig_acl_frontier.pdf}
+% (printed at its true size: 6.3 x 4.0 in; ticks 8 pt, labels 9 pt)
 % \caption{\textbf{How close local language models get to the open frontier depends on the task, the memory budget
 % and the kind of evidence.} \textbf{A}, best model as \% of the best open model of any size, per metric: left, by
-% parameter cap with the original checkpoint's published score; right, on a 16\,GB laptop by evidence label
-% (Original = the 16-bit file fits, a lower bound; Measured = our run on the fitting quantized file;
-% Lossless = quantized file credited the original score, an upper bound). Dashes: no scored model, which
-% is missing evidence, not a low score. Long-context metrics are fitted at 128k tokens. *Arena: Elo-implied expected win rate (parity = 50). (o) Reranking: our
-% harness only, no large reference. \textbf{B}, IFEval and GPQA Diamond against the memory available to the model, by
-% evidence label; filled dots are our measured quantized runs on cataloged files, the open dot our Q8\_0 GPQA run (file not cataloged, fit extrapolated). \textbf{C}, four frontiers on the 16\,GB laptop: commercially
-% usable at any size, fits, fits and commercially usable (lossless; black ticks = original files only).
-% \textbf{D}, points lost when the license rule (commercially usable, tier A or B) is added to the memory rule, per
-% device tier, over the gap metrics: bar = lossless median, tick = lossless maximum, open circle = original-file median.
-% \textbf{E}, best model on the 16\,GB laptop under the lossless bound with the 10B cap (gray) and with candidates
-% chosen by fit alone (red; open = a model above 10B whose 4- or 8-bit file size is extrapolated, unmeasured).
-% \textbf{F}, share of edge-sized language models with any published or measured score, by size and by download
-% quartile. Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
+% parameter cap (B) with the original checkpoint's published score; right, on a 16\,GB laptop: O = Original (the
+% 16-bit file fits; lower bound), M = Measured (our harness on the fitting quantized file divided by the published
+% reference), L = Lossless (any fitting file of at least 3.5 bits credited the original score; upper bound). Dashes:
+% no scored model, which is missing evidence, not a low score. Long-context metrics are fitted at 128k tokens.
+% *Arena: Elo-implied expected win rate (parity = 50). (o) Reranking: our harness only, no large reference.
+% \textbf{B}, IFEval and GPQA Diamond against the memory available to the model: solid = original files, dotted =
+% lossless; filled dots are our measured quantized runs, the open dot our Q8\_0 GPQA run (file not cataloged, fit
+% extrapolated). \textbf{C}, four frontiers on the 16\,GB laptop (lossless): best commercially usable model of any size
+% (square), best fitting model (filled circle), best fitting commercially usable model (open circle); the black tick
+% is the best fitting original file. \textbf{D}, points lost when the license rule is added to the memory rule, per
+% device tier, over the gap metrics (bar = median, tick = maximum; lossless). \textbf{E}, best model on the 16\,GB
+% laptop (lossless) with the 10B cap (gray) and with candidates chosen by fit alone (red; open = a model above 10B
+% whose 4- or 8-bit file size is extrapolated). \textbf{F}, share of edge-sized language models with any published
+% or measured score, by size band and by download quartile (DL Q1 = fewest). Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
 %
 % Appendix tables added in round 3: tab_acl_rq1_nocap.tex (16 GB laptop by fit only; label tab:acl-rq1-nocap).
 % LinkedIn round: tab_acl_rq1_kvcount.tex (tab:acl-rq1-kvcount), tab_acl_rq1_offload.tex (tab:acl-rq1-offload).
