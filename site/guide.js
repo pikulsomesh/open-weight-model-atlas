@@ -48,6 +48,11 @@
   const fmtB = (p) => (p >= 1e9 ? `${+(p / 1e9).toFixed(1)}B` : `${Math.round(p / 1e6)}M`);
   const num = (v) => (v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toFixed(2));
   const pct = (v) => `${Math.round(v)}%`;
+  // p-th percentile (0-100), linear between ranks; used to show the spread, not only the median.
+  const pctl = (a, p) => { const s = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); if (!s.length) return null;
+    const k = (s.length - 1) * p / 100, lo = Math.floor(k), hi = Math.ceil(k); return s[lo] + (s[hi] - s[lo]) * (k - lo); };
+  // "most between 95% and 101%, lowest 88%": 10th-90th percentile and the minimum.
+  const spread = (a) => (a.length >= 5 ? `; most between ${pct(pctl(a, 10))} and ${pct(pctl(a, 90))}, lowest ${pct(Math.min(...a))}` : "");
   const median = (a) => { const s = a.filter((x) => x != null && isFinite(x)).sort((x, y) => x - y); const n = s.length;
     return n ? (n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2) : null; };
   const isFull = (q) => !q || /^(none|bf16|f32|fp16|f16|fp32)$/i.test(q);
@@ -128,9 +133,9 @@
     const e4 = F.embeddings.map((m) => m.w4).filter((v) => v != null);
     const a4 = F.asr.map((m) => m.w4).filter((v) => v != null);
     const tiles = [];
-    if (t4.length) tiles.push([pct(median(t4)), `Chat models at 4 bits (Q4_K_M): typical share of the 16-bit model's task score kept (${t4.length} models)`]);
-    if (t3.length) tiles.push([pct(median(t3)), `The same models at 3 bits (Q3_K_M): the loss becomes visible (${t3.length} models)`]);
-    if (e4.length) tiles.push([pct(median(e4)), `Search (embedding) models at 4 bits: typical search quality kept; ${e4.filter((v) => v >= 95).length} of ${e4.length} keep 95% or more`]);
+    if (t4.length) tiles.push([pct(median(t4)), `Chat models at 4 bits (Q4_K_M): typical share of the 16-bit model's task score kept (${t4.length} models${spread(t4)})`]);
+    if (t3.length) tiles.push([pct(median(t3)), `The same models at 3 bits (Q3_K_M): the loss becomes visible (${t3.length} models${spread(t3)})`]);
+    if (e4.length) tiles.push([pct(median(e4)), `Search (embedding) models at 4 bits: typical search quality kept; ${e4.filter((v) => v >= 95).length} of ${e4.length} keep 95% or more, lowest ${pct(Math.min(...e4))}`]);
     if (a4.length) { const m = median(a4); tiles.push([`${m >= 0 ? "+" : ""}${m.toFixed(2)}`, `Speech recognition at 4 bits: typical change in word error rate, in percentage points (${a4.length} models)`]); }
     $("g-quant-tiles").innerHTML = tiles.map(([n, l]) => `<div class="tile"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
     $("g-quant-note").textContent = "All MEASURED by the atlas. Chat: llama.cpp files against the 16-bit original on three tasks; models whose only reference was an 8-bit file are left out. " +

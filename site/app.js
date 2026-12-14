@@ -256,6 +256,7 @@
         ${sm.benchmark_gap ? '<span class="badge warn" title="No maintained open benchmark covers this task well">benchmark gap</span>' : ""}</h2>
       <p class="task-def">${esc(sm.definition || "")}</p>
       <details class="how-scored"><summary>How the score works for this task</summary>
+      <p class="small">On each benchmark below, the best open-weight model at full precision counts as 100% and every other model is a share of it. With two benchmarks, the score is their weighted average. <a href="guide.html#scores">More on reading a score</a>.</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
       ${overall && overall.reference_scope === "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best edge model this project measured (as of ${esc(overall.as_of)}). No open state-of-the-art score is available for this task, so scores here are <strong>% of the best measured edge model</strong>.</p>` : ""}
       ${overall && overall.reference_scope !== "measured_edge" ? `<p class="small">100% = <strong>${esc(overall.model_id)}</strong>, the best open-weight model for this task as of ${esc(overall.as_of)}${commercial && commercial.model_id !== overall.model_id ? `; best commercially usable model (license tier A or B): <strong>${esc(commercial.model_id)}</strong>` : ""}.</p>` : ""}
@@ -336,6 +337,8 @@
   // Shortlist: top five edge models for the chosen device, as cards. Ranking = the device's
   // score (% of best open model), then speed; models with no score yet come last and say so.
   const fileUrl = (r, m) => { const repo = r.variant_repo_id || m.id; return repo ? `https://huggingface.co/${repo}${r.variant_file ? "/blob/main/" + r.variant_file : ""}` : ""; };
+  // Tasks where the guide advises the 8-bit file when it fits (one measured GPQA pair, guide.html#eight-bit).
+  const EIGHT_BIT_TASKS = new Set(["text.reasoning"]);
   function drawShortlist(models, hwCell, best) {
     const box = $("shortlist");
     const sm = subMeta(st.sub);
@@ -355,7 +358,7 @@
       return `<li class="pick">
         <div class="pick-head"><span class="pick-rank">${k + 1}</span>
           <div><a class="pick-name" href="https://huggingface.co/${esc(m.id)}" target="_blank" rel="noopener">${esc(shortName(m.id))}</a>
-          <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${r.min_mem_gb != null ? ` · needs ${esc(r.min_mem_gb >= 10 ? Math.round(r.min_mem_gb) : r.min_mem_gb.toFixed(1))} GB` : ""}</div></div></div>
+          <div class="small muted">${esc(m.fam)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` <span title="Mixture of experts: only part of the model works on each word. Counted as fitting only if the whole file fits; with expert offloading it can run on less memory, more slowly.">(${fmtParams(m.active)} active)</span>` : ""}${r.min_mem_gb != null ? ` · needs ${esc(r.min_mem_gb >= 10 ? Math.round(r.min_mem_gb) : r.min_mem_gb.toFixed(1))} GB` : ""}</div></div></div>
         <dl class="pick-facts">
           <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> ${ev(ns?.evidence_level || c.evidence_level)}` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${sp}</dd>
@@ -366,6 +369,7 @@
     const unscored = top.filter((m) => hwCell(m.id)?.norm_score == null).length;
     box.innerHTML = `<h2>Top 3 for ${esc(sm.name.toLowerCase())} on ${esc(tier.name)}</h2>
       <p class="small muted">Quality is % of the best open model for this task. ${ev("MEASURED")} measured here, ${ev("PUBLISHED")} published, ${ev("PREDICTED")} predicted.${unscored ? ` ${unscored === top.length ? "None of these has" : unscored + " of these have"} a quality score yet, so ${unscored === top.length ? "they are" : "those are"} ordered by speed.` : ""}</p>
+      ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>`;
   }
 
