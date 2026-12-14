@@ -49,26 +49,23 @@ jobs:
   eval:
     needs: plan
     if: needs.plan.outputs.has_jobs == 'true'
-    name: nim ${{ matrix.bench }} ${{ matrix.api_id }} ${{ matrix.mode }} r${{ matrix.rep }} ${{ matrix.shard }}
+    name: nim ${{ matrix.api_id }} r${{ matrix.rep }} (${{ matrix.n_tasks }} tasks)
     runs-on: ubuntu-24.04
     timeout-minutes: 330
     strategy:
       fail-fast: false
-      max-parallel: 6   # API rate limits, and the 20-job account pool shared with the other harnesses
+      max-parallel: 6   # one job per (model, repeat); requests in flight = jobs x tasks x parallel (2)
       matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -q -r ifeval/requirements.txt
-      - name: Ask and score
+      - name: Ask and score (all tasks of this model and repeat, concurrently)
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          SLUG=$(echo "${{ matrix.bench }}_${{ matrix.model_id }}_${{ matrix.mode }}_r${{ matrix.rep }}_${{ matrix.shard }}" | tr '/' '_')
-          python3 nim/run.py --bench ${{ matrix.bench }} --api-id "${{ matrix.api_id }}" --model-id "${{ matrix.model_id }}" \
-            --mode ${{ matrix.mode }} --reasoning ${{ matrix.reasoning && 1 || 0 }} --shard "${{ matrix.shard }}" \
-            --rep ${{ matrix.rep }} --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --out "results/$SLUG.json"
+          TASKS: ${{ toJSON(matrix.tasks) }}
+        run: python3 nim/run_pack.py --max-tasks 64 --parallel 2 --deadline-min 290 --out-dir results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

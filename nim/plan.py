@@ -114,6 +114,12 @@ def main() -> int:
                               "rep": rep, "shard": f"{k}/{n}", "budget": budget, "limit": limit,
                               "reasoning": bool(m.get("reasoning")), "anchor": bool(m.get("anchor"))}
                              for k in range(n)]
+    # pack: one runner job per (model, repeat) runs all its tasks concurrently (nim/run_pack.py)
+    packs = {}
+    for j in jobs:
+        packs.setdefault((j["model_id"], j["rep"]), []).append(j)
+    jobs = [{"model_id": m, "api_id": ts[0]["api_id"], "rep": r, "n_tasks": len(ts), "tasks": ts}
+            for (m, r), ts in packs.items()]
     if len(jobs) > 256:
         print(f"::error::{len(jobs)} jobs > 256 matrix limit: narrow models= or benches=", file=sys.stderr)
         return 1
@@ -122,7 +128,7 @@ def main() -> int:
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(out)
-    print(f"{len(jobs)} jobs; resolved {len(resolved)}/{len(sel)} models")
+    print(f"{len(jobs)} packed jobs ({sum(j['n_tasks'] for j in jobs)} tasks); resolved {len(resolved)}/{len(sel)} models")
     print(json.dumps(resolved, indent=1))
     return 0
 
