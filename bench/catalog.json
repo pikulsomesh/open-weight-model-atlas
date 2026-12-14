@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T01:27:52Z",
+ "generated_at": "2026-12-14T14:51:01Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -34256,6 +34256,27 @@
    ]
   },
   {
+   "model_id": "VoVanPhuc/HarmoChrono",
+   "sub_area": "speech.s2s",
+   "params_total": 136068158.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "lt1b",
+   "hf_downloads": 2987,
+   "license_tier": "D",
+   "variants": [
+    {
+     "record_id": "VoVanPhuc/HarmoChrono::original",
+     "repo": "VoVanPhuc/HarmoChrono",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 0.272,
+     "min_mem_gb": 0.57
+    }
+   ]
+  },
+  {
    "model_id": "JusperLee/TIGER-speech",
    "sub_area": "speech.s2s",
    "params_total": 821932.0,
@@ -34503,27 +34524,6 @@
      "quant_method": "none",
      "disk_gb": 0.113,
      "min_mem_gb": 0.41
-    }
-   ]
-  },
-  {
-   "model_id": "RightNowAI/duplex-v0",
-   "sub_area": "speech.s2s",
-   "params_total": 255549616.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 1521,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "RightNowAI/duplex-v0::original",
-     "repo": "RightNowAI/duplex-v0",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.511,
-     "min_mem_gb": 0.81
     }
    ]
   },
@@ -101990,6 +101990,87 @@
    ]
   },
   {
+   "model_id": "iBimo-o/Bimo-7B-CyberAgent",
+   "sub_area": "text.chat",
+   "params_total": 7615616512.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1000,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-q8_0",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.099,
+     "min_mem_gb": 8.83
+    },
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-q6_k",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.254,
+     "min_mem_gb": 6.99
+    },
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-q5_k_m",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.445,
+     "min_mem_gb": 6.18
+    },
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-q4_k_m",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.683,
+     "min_mem_gb": 5.42
+    },
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-iq4_xs",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 4.25,
+     "min_mem_gb": 4.99
+    },
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-q3_k_m",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.808,
+     "min_mem_gb": 4.54
+    },
+    {
+     "record_id": "iBimo-o/Bimo-7B-CyberAgent::gguf-q2_k",
+     "repo": "mradermacher/Bimo-7B-CyberAgent-GGUF",
+     "file": "Bimo-7B-CyberAgent.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.016,
+     "min_mem_gb": 3.75
+    }
+   ]
+  },
+  {
    "model_id": "qvac/MedPsy-4B",
    "sub_area": "text.chat",
    "params_total": 4411424256.0,
@@ -103109,6 +103190,117 @@
      "quant_method": "gguf",
      "disk_gb": 0.105,
      "min_mem_gb": 1.01
+    }
+   ]
+  },
+  {
+   "model_id": "Lythri/Lythri-Gala-7B",
+   "sub_area": "text.chat",
+   "params_total": 7463013418.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 965,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-q6_k",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.172,
+     "min_mem_gb": 7.02
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-q5_k_m",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.724,
+     "min_mem_gb": 6.58
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-q4_k_m",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.302,
+     "min_mem_gb": 6.15
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-iq4_xs",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 5.037,
+     "min_mem_gb": 5.89
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-q3_k_m",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.823,
+     "min_mem_gb": 5.68
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-iq2_m",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.787,
+     "min_mem_gb": 4.64
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-q2_k",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 4.377,
+     "min_mem_gb": 5.23
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-iq2_xxs",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-IQ2_XXS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_XXS",
+     "quant_method": "gguf",
+     "disk_gb": 3.51,
+     "min_mem_gb": 4.36
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-iq1_m",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-IQ1_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.372,
+     "min_mem_gb": 4.22
+    },
+    {
+     "record_id": "Lythri/Lythri-Gala-7B::gguf-iq1_s",
+     "repo": "mradermacher/Lythri-Gala-7B-i1-GGUF",
+     "file": "Lythri-Gala-7B.i1-IQ1_S.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_S",
+     "quant_method": "gguf",
+     "disk_gb": 3.29,
+     "min_mem_gb": 4.14
     }
    ]
   },
@@ -104353,6 +104545,137 @@
      "quant_method": "gguf",
      "disk_gb": 1.738,
      "min_mem_gb": 2.84
+    }
+   ]
+  },
+  {
+   "model_id": "occ-ai/OCC-RAG-2B",
+   "sub_area": "text.chat",
+   "params_total": 2213241664.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 822,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::bf16",
+     "repo": "occ-ai/OCC-RAG-2B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 4.427,
+     "min_mem_gb": 5.13
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::mlx-8bit",
+     "repo": "yfrtn/OCC-RAG-2B-MLX-8bit",
+     "file": null,
+     "format": "mlx",
+     "quant_type": "8bit",
+     "quant_method": "mlx",
+     "disk_gb": 2.0,
+     "min_mem_gb": 2.7
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-q6_k",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.556,
+     "min_mem_gb": 2.26
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-q5_k_m",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.417,
+     "min_mem_gb": 2.12
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-q4_k_m",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.285,
+     "min_mem_gb": 1.99
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-iq4_xs",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 1.208,
+     "min_mem_gb": 1.91
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-q3_k_m",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.11,
+     "min_mem_gb": 1.81
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-iq2_m",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.884,
+     "min_mem_gb": 1.59
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-q2_k",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.986,
+     "min_mem_gb": 1.69
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-iq2_xxs",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-IQ2_XXS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_XXS",
+     "quant_method": "gguf",
+     "disk_gb": 0.813,
+     "min_mem_gb": 1.51
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-iq1_m",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-IQ1_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.774,
+     "min_mem_gb": 1.48
+    },
+    {
+     "record_id": "occ-ai/OCC-RAG-2B::gguf-iq1_s",
+     "repo": "mradermacher/OCC-RAG-2B-i1-GGUF",
+     "file": "OCC-RAG-2B.i1-IQ1_S.gguf",
+     "format": "gguf",
+     "quant_type": "IQ1_S",
+     "quant_method": "gguf",
+     "disk_gb": 0.751,
+     "min_mem_gb": 1.45
     }
    ]
   },
@@ -108133,6 +108456,37 @@
      "quant_method": "gguf",
      "disk_gb": 2.598,
      "min_mem_gb": 3.22
+    }
+   ]
+  },
+  {
+   "model_id": "AuroraAI-Research/Aurora2.5-400M-A20M-SFT",
+   "sub_area": "text.chat",
+   "params_total": 399325182.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 310,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "AuroraAI-Research/Aurora2.5-400M-A20M-SFT::f32",
+     "repo": "AuroraAI-Research/Aurora2.5-400M-A20M-SFT",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 1.597,
+     "min_mem_gb": 2.11
+    },
+    {
+     "record_id": "AuroraAI-Research/Aurora2.5-400M-A20M-SFT::gguf-q8_0",
+     "repo": "AuroraAI-Research/Aurora2.5-400M-A20M-SFT-GGUF",
+     "file": "Aurora2.5-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.548,
+     "min_mem_gb": 1.06
     }
    ]
   },
@@ -158402,6 +158756,97 @@
    ]
   },
   {
+   "model_id": "allenai/molmoweb2_9B",
+   "sub_area": "vision.vqa",
+   "params_total": 9409813744.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1770,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "allenai/molmoweb2_9B::torch-int8-dynamic",
+     "repo": "allenai/molmoweb2_9B",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 18.82,
+     "min_mem_gb": 10.75
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-q6_k",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 7.79,
+     "min_mem_gb": 9.13
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-q5_k_m",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 6.886,
+     "min_mem_gb": 8.22
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-q4_k_m",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.8,
+     "min_mem_gb": 7.14
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-iq4_xs",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 5.228,
+     "min_mem_gb": 6.56
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-q3_k_m",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.459,
+     "min_mem_gb": 5.8
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-iq2_m",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.529,
+     "min_mem_gb": 4.87
+    },
+    {
+     "record_id": "allenai/molmoweb2_9B::gguf-q2_k",
+     "repo": "bartowski/allenai_molmoweb2_9B-GGUF",
+     "file": "allenai_molmoweb2_9B-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.637,
+     "min_mem_gb": 4.97
+    }
+   ]
+  },
+  {
    "model_id": "lmms-lab-encoder/LLaVA-OneVision-2.5-4B-Instruct",
    "sub_area": "vision.vqa",
    "params_total": 5253089792.0,
@@ -160139,87 +160584,6 @@
      "quant_method": "gguf",
      "disk_gb": 0.938,
      "min_mem_gb": 2.17
-    }
-   ]
-  },
-  {
-   "model_id": "lightonai/LightOnOCR-2-1B-bbox-soup",
-   "sub_area": "vision.vqa",
-   "params_total": 1005647872.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "1-2b",
-   "hf_downloads": 1369,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::bf16",
-     "repo": "lightonai/LightOnOCR-2-1B-bbox-soup",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 2.011,
-     "min_mem_gb": 3.28
-    },
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::gguf-q8_0",
-     "repo": "noctrex/LightOnOCR-2-1B-bbox-soup-GGUF",
-     "file": "LightOnOCR-2-1B-bbox-soup-Q8_0.gguf",
-     "format": "gguf",
-     "quant_type": "Q8_0",
-     "quant_method": "gguf",
-     "disk_gb": 0.639,
-     "min_mem_gb": 1.91
-    },
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::torch-int8-dynamic",
-     "repo": "lightonai/LightOnOCR-2-1B-bbox-soup",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 2.011,
-     "min_mem_gb": 2.28
-    },
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::gguf-q6_k",
-     "repo": "noctrex/LightOnOCR-2-1B-bbox-soup-GGUF",
-     "file": "LightOnOCR-2-1B-bbox-soup-Q6_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q6_K",
-     "quant_method": "gguf",
-     "disk_gb": 0.495,
-     "min_mem_gb": 1.76
-    },
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::gguf-q5_k_m",
-     "repo": "noctrex/LightOnOCR-2-1B-bbox-soup-GGUF",
-     "file": "LightOnOCR-2-1B-bbox-soup-Q5_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q5_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 0.444,
-     "min_mem_gb": 1.71
-    },
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::gguf-q4_k_m",
-     "repo": "noctrex/LightOnOCR-2-1B-bbox-soup-GGUF",
-     "file": "LightOnOCR-2-1B-bbox-soup-Q4_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q4_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 0.397,
-     "min_mem_gb": 1.67
-    },
-    {
-     "record_id": "lightonai/LightOnOCR-2-1B-bbox-soup::gguf-iq4_xs",
-     "repo": "noctrex/LightOnOCR-2-1B-bbox-soup-GGUF",
-     "file": "LightOnOCR-2-1B-bbox-soup-IQ4_XS.gguf",
-     "format": "gguf",
-     "quant_type": "IQ4_XS",
-     "quant_method": "gguf",
-     "disk_gb": 0.368,
-     "min_mem_gb": 1.64
     }
    ]
   }
