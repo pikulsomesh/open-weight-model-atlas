@@ -29,6 +29,10 @@ try {
   if (fitTier && defHw !== fitTier) fail(`default hardware should be ${fitTier}, got ${defHw}`);
   if (fitTier && !(await page.$$("#shortlist .pick")).length && !/No model fits/.test(await page.textContent("#shortlist"))) fail("shortlist should show picks or say none fit");
   if ((await page.$$("#shortlist .pick")).length > 3) fail("show at most three top picks");
+  // First visit: the guessed device is shown for confirmation; Yes keeps it and hides the question.
+  if (!(await page.isVisible("#device-check"))) fail("first visit should ask to confirm the device");
+  await page.click('#device-check button.primary');
+  if (await page.isVisible("#device-check")) fail("confirming should hide the device question");
   await page.goto(`http://localhost:${port}/#hw=all`);
   await page.waitForSelector("#matrix thead th", { state: "attached" });
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");

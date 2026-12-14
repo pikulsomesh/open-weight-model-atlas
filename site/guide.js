@@ -1,3 +1,39 @@
+// Docs-style navigation: one section at a time, chosen from the left menu or the URL hash.
+(() => {
+  document.documentElement.classList.add("js");
+  const main = document.querySelector(".doc-main");
+  if (!main) return;
+  const secs = [...main.querySelectorAll(":scope > section")];
+  const links = [...document.querySelectorAll(".doc-nav a")];
+  const title = (s) => links.find((a) => a.getAttribute("href") === "#" + s.id)?.textContent.replace(/^\d+/, "") || s.id;
+  secs.forEach((s, i) => {
+    const prev = secs[i - 1], next = secs[i + 1];
+    const nav = document.createElement("nav");
+    nav.className = "doc-pager"; nav.setAttribute("aria-label", "Previous and next");
+    nav.innerHTML = (prev ? `<a class="prev" href="#${prev.id}"><small>Previous</small>${title(prev)}</a>` : "") +
+      (next ? `<a class="next" href="#${next.id}"><small>Next</small>${title(next)}</a>` : "");
+    s.appendChild(nav);
+  });
+  const toc = document.getElementById("doc-toc");
+  const wide = matchMedia("(min-width: 861px)");
+  const fitToc = () => { if (toc) toc.open = wide.matches; };
+  fitToc(); wide.addEventListener?.("change", fitToc);
+  const show = (scroll) => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const target = id && document.getElementById(id);
+    const sec = (target && secs.find((s) => s.contains(target))) || secs[0];
+    secs.forEach((s) => s.classList.toggle("on", s === sec));
+    links.forEach((a) => a.setAttribute("aria-current", a.getAttribute("href") === "#" + sec.id ? "true" : "false"));
+    if (scroll) {
+      if (target && target !== sec) target.scrollIntoView();
+      else window.scrollTo(0, 0);
+      if (!wide.matches && toc) toc.open = false;
+    }
+  };
+  show(false);
+  addEventListener("hashchange", () => show(true));
+})();
+
 // "How to pick a model" (guide.html). Every number on the page is read from the published site data:
 // data/meta.json (devices, tasks, edge limit), data/kits.json (top picks per device, task and license; the quick
 // finder's data), data/family.json (measured quantization cost) and data/pareto.json (dominated models).
@@ -52,7 +88,7 @@
         <td class="num">${a ? `${a.covered} of ${a.of}` : "?"}</td>
         <td class="num">${c ? `${c.covered} of ${c.of}` : "?"}</td>
         <td class="num">${c?.median_best != null ? pct(c.median_best) : "–"}</td>
-        <td class="nowrap"><a href="kit.html#tier=${encodeURIComponent(t.id)}&lic=commercial">see picks</a></td></tr>`;
+        <td class="nowrap"><a class="pill" href="kit.html#tier=${encodeURIComponent(t.id)}&lic=commercial">See picks</a></td></tr>`;
     }).join("");
     $("g-devices").innerHTML = `<thead><tr><th scope="col">Device</th><th scope="col" class="rep">For example</th>
       <th scope="col" class="num">Tasks with a model that fits</th><th scope="col" class="num">…that is commercially usable (license tier A or B)</th>
@@ -62,7 +98,8 @@
     const e = META.edge || {};
     const et = tierById[(e.fit_tiers || [])[0]];
     if (et) $("g-edge-tier").textContent = et.name.charAt(0).toLowerCase() + et.name.slice(1);
-    if (e.max_params) $("g-edge-size").textContent = `about ${fmtB(e.max_params)} parameters`;
+    // A fit-tier edge set: max_params is only a hard ceiling; the practical size at 4-bit is about 9B.
+    if (e.max_params && !e.fit_tiers?.length) $("g-edge-size").textContent = `about ${fmtB(e.max_params)} parameters`;
   }
 
   function tasks() {

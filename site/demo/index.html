@@ -23,7 +23,7 @@
 <body>
   <header class="top">
     <a href="../index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="../index.html">Find a model</a> <a href="../guide.html">How to pick</a> <a href="../kit.html">My device</a> <a href="./" aria-current="page">Try it live</a> <a href="../about.html">Research</a></nav>
+    <nav><a href="../index.html">Find a model</a> <a href="../guide.html">How to pick</a> <a href="./" aria-current="page">Try it live</a> <a href="../about.html">Research</a></nav>
   </header>
 
   <main>
@@ -160,8 +160,8 @@
       </form>
     </details>
 
-    <section class="panel">
-      <h2>Models in this demo</h2>
+    <details class="panel fold">
+      <summary><h2>Models in this demo</h2> <span class="muted small">which models, their size and license</span></summary>
       <div class="table-wrap"><table id="catalog">
         <thead><tr><th>Task</th><th>Model</th><th>Params</th><th>License</th><th>Download</th><th>Status</th></tr></thead>
         <tbody></tbody>
@@ -170,30 +170,28 @@
         Parameter counts and licenses come from the model cards (PUBLISHED). Download sizes come from the
         Hugging Face API for the weights this page loads. Runtime: transformers.js with WebGPU when available, else WebAssembly.
       </p>
-    </section>
+    </details>
 
-    <div class="cols">
-      <section class="panel">
-        <h2>Your device</h2>
-        <dl id="device"></dl>
-        <button type="button" id="clear-cache">Clear downloaded models</button>
-        <p class="muted small">
-          Evidence labels: <span class="ev measured">MEASURED</span> on this device,
-          <span class="ev published">PUBLISHED</span> by the model host,
-          <span class="ev predicted">PREDICTED</span> by this page.
-        </p>
-      </section>
-      <section class="panel" id="kit">
-        <h2>Run it on your own machine</h2>
-        <p>The local kit is the same idea with bigger models: a router stays loaded and specialist
-          models (GGUF via llama.cpp, plus speech, image and video models) load and unload on demand within 16 GB.
-          It serves this page and an OpenAI-compatible API on <code>127.0.0.1</code>.</p>
-        <pre id="kit-cmd"><code>git clone &lt;repository&gt;
+    <details class="panel fold">
+      <summary><h2>Your device</h2> <span class="muted small">what this browser can use, and clearing downloaded models</span></summary>
+      <dl id="device"></dl>
+      <button type="button" id="clear-cache">Clear downloaded models</button>
+      <p class="muted small">
+        Evidence labels: <span class="ev measured">MEASURED</span> on this device,
+        <span class="ev published">PUBLISHED</span> by the model host,
+        <span class="ev predicted">PREDICTED</span> by this page.
+      </p>
+    </details>
+
+    <details class="kit-strip" id="kit">
+      <summary><strong>Run it on your own machine</strong> <span class="muted">bigger models and video, within 16 GB</span></summary>
+      <p class="small">The local kit keeps a router loaded and loads specialist models (GGUF via llama.cpp, plus speech, image and video)
+        on demand. It serves this page and an OpenAI-compatible API on <code>127.0.0.1</code>.</p>
+      <pre id="kit-cmd"><code>git clone &lt;repository&gt;
 cd &lt;repository folder&gt;
 ./kit/atlas-local up</code></pre>
-        <p class="muted small" id="kit-more">Needs Python 3.10+, about 2 GB of disk to start and more as models are pulled. Models download on first use.</p>
-      </section>
-    </div>
+      <p class="muted small" id="kit-more">Needs Python 3.10+, about 2 GB of disk to start and more as models are pulled. Models download on first use.</p>
+    </details>
   </main>
 
   <footer id="footer">
