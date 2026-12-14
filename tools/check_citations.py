@@ -97,6 +97,9 @@ def arxiv_batch(ids):
                 "title": re.sub(r"\s+", " ", ent.findtext("a:title", "", ns)).strip(),
                 "authors": [a.findtext("a:name", "", ns) for a in ent.findall("a:author", ns)],
                 "published": ent.findtext("a:published", "", ns)[:10],
+                "summary": re.sub(r"\s+", " ", ent.findtext("a:summary", "", ns)).strip(),
+                "comment": re.sub(r"\s+", " ", ent.findtext("{http://arxiv.org/schemas/atom}comment", "", ns) or "").strip(),
+                "journal_ref": (ent.findtext("{http://arxiv.org/schemas/atom}journal_ref", "", ns) or "").strip(),
             }
         time.sleep(3)
     return res
@@ -134,7 +137,10 @@ def url_status(u):
         with urllib.request.urlopen(req, timeout=30) as r:
             body = r.read(200000).decode("utf-8", "replace")
             tm = re.search(r"<title[^>]*>(.*?)</title>", body, re.S | re.I)
-            return {"status": r.status, "final": r.url, "page_title": re.sub(r"\s+", " ", tm.group(1)).strip()[:150] if tm else ""}
+            text = re.sub(r"<script.*?</script>|<style.*?</style>", " ", body, flags=re.S | re.I)
+            text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", text)).strip()
+            return {"status": r.status, "final": r.url, "page_title": re.sub(r"\s+", " ", tm.group(1)).strip()[:150] if tm else "",
+                    "text": text[:6000]}
     except urllib.error.HTTPError as ex:
         return {"status": ex.code}
     except Exception as ex:  # noqa: BLE001
