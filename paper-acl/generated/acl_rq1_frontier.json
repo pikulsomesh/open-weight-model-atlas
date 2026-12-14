@@ -8055,6 +8055,625 @@
    "q8_fit_how": "extrapolated"
   }
  },
+ "round2": {
+  "predicted_cells": [
+   {
+    "metric": "lmarena_text",
+    "col": "predq",
+    "model": "ibm-granite/granite-4.2-8b",
+    "file": "ibm-granite/granite-4.2-8b::gguf-iq4_xs",
+    "qt": "IQ4_XS",
+    "ret": 99.51,
+    "retev": "predicted",
+    "score": 52.20070119109736
+   },
+   {
+    "metric": "lmarena_text",
+    "col": "bothpredq",
+    "model": "ibm-granite/granite-4.2-8b",
+    "file": "ibm-granite/granite-4.2-8b::gguf-iq4_xs",
+    "qt": "IQ4_XS",
+    "ret": 99.51,
+    "retev": "predicted",
+    "score": 52.20070119109736
+   },
+   {
+    "metric": "ifeval",
+    "col": "predq",
+    "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
+    "file": "vicgalle/Configurable-Llama-3.1-8B-Instruct::gguf-iq4_xs",
+    "qt": "IQ4_XS",
+    "ret": 99.51,
+    "retev": "predicted",
+    "score": 91.93213525533574
+   },
+   {
+    "metric": "ifeval",
+    "col": "bothpredq",
+    "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
+    "file": "vicgalle/Configurable-Llama-3.1-8B-Instruct::gguf-iq4_xs",
+    "qt": "IQ4_XS",
+    "ret": 99.51,
+    "retev": "predicted",
+    "score": 91.93213525533574
+   },
+   {
+    "metric": "gpqa_diamond",
+    "col": "predq",
+    "model": "Qwen/Qwen3-8B",
+    "file": "Qwen/Qwen3-8B::gguf-q6_k",
+    "qt": "Q6_K",
+    "ret": 98.55,
+    "retev": "measured",
+    "score": 59.380998659517424
+   },
+   {
+    "metric": "gpqa_diamond",
+    "col": "bothpredq",
+    "model": "Qwen/Qwen3-8B",
+    "file": "Qwen/Qwen3-8B::gguf-q6_k",
+    "qt": "Q6_K",
+    "ret": 98.55,
+    "retev": "measured",
+    "score": 59.380998659517424
+   },
+   {
+    "metric": "bigcodebench_complete",
+    "col": "predq",
+    "model": "infly/OpenCoder-8B-Instruct",
+    "file": "infly/OpenCoder-8B-Instruct::gguf-iq4_xs",
+    "qt": "IQ4_XS",
+    "ret": 99.51,
+    "retev": "predicted",
+    "score": 84.84185929648243
+   },
+   {
+    "metric": "bigcodebench_complete",
+    "col": "bothpredq",
+    "model": "01-ai/Yi-Coder-9B-Chat",
+    "file": "01-ai/Yi-Coder-9B-Chat::gguf-iq4_xs",
+    "qt": "IQ4_XS",
+    "ret": 99.51,
+    "retev": "predicted",
+    "score": 81.67487437185932
+   },
+   {
+    "metric": "ruler_128k",
+    "col": "predq",
+    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "file": "Qwen/Qwen2.5-7B-Instruct-1M::gguf-q3_k_m",
+    "qt": "Q3_K_M",
+    "ret": 98.26,
+    "retev": "predicted",
+    "score": 89.94733188720174
+   },
+   {
+    "metric": "ruler_128k",
+    "col": "bothpredq",
+    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
+    "file": "Qwen/Qwen2.5-7B-Instruct-1M::gguf-q3_k_m",
+    "qt": "Q3_K_M",
+    "ret": 98.26,
+    "retev": "predicted",
+    "score": 89.94733188720174
+   },
+   {
+    "metric": "mteb_mean",
+    "col": "predq",
+    "model": "infgrad/Jasper-Token-Compression-600M",
+    "file": "original 16-bit file",
+    "qt": "--",
+    "ret": 100.0,
+    "retev": "original",
+    "score": 98.37972362189178
+   },
+   {
+    "metric": "mteb_mean",
+    "col": "bothpredq",
+    "model": "infgrad/Jasper-Token-Compression-600M",
+    "file": "original 16-bit file",
+    "qt": "--",
+    "ret": 100.0,
+    "retev": "original",
+    "score": 98.37972362189178
+   },
+   {
+    "metric": "rerank_ndcg10",
+    "col": "predq",
+    "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+    "file": "original 16-bit file",
+    "qt": "--",
+    "ret": 100.0,
+    "retev": "original",
+    "score": 100.0
+   },
+   {
+    "metric": "rerank_ndcg10",
+    "col": "bothpredq",
+    "model": "KaLM-Embedding/KaLM-Reranker-V1-Nano-R2",
+    "file": "original 16-bit file",
+    "qt": "--",
+    "ret": 100.0,
+    "retev": "original",
+    "score": 100.0
+   }
+  ],
+  "prior_check": [
+   {
+    "model": "DeepMount00/Llama-3-8b-Ita",
+    "metric": "ifeval",
+    "measured": 95.26238088847134,
+    "predicted": 98.88,
+    "noise": 2.1542797143154595,
+    "how": "bucket 4-15b median",
+    "q4": 70.98,
+    "q8": 74.51
+   },
+   {
+    "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+    "metric": "ifeval",
+    "measured": 100.65451745379877,
+    "predicted": 96.74600783368486,
+    "noise": 1.9893074470520544,
+    "how": "bucket 1-4b median",
+    "q4": 78.43,
+    "q8": 77.92
+   },
+   {
+    "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
+    "metric": "ifeval",
+    "measured": 99.10779760449766,
+    "predicted": 98.88,
+    "noise": 1.7993526019538484,
+    "how": "bucket 4-15b median",
+    "q4": 81.08999999999999,
+    "q8": 81.82000000000001
+   },
+   {
+    "model": "NousResearch/Hermes-3-Llama-3.1-8B",
+    "metric": "ifeval",
+    "measured": 93.38138925294886,
+    "predicted": 98.88,
+    "noise": 2.892434823169333,
+    "how": "bucket 4-15b median",
+    "q4": 56.99999999999999,
+    "q8": 61.040000000000006
+   },
+   {
+    "model": "Qwen/Qwen2-1.5B-Instruct",
+    "metric": "ifeval",
+    "measured": 94.05997693194924,
+    "predicted": 96.74600783368486,
+    "noise": 4.656838702506166,
+    "how": "bucket 1-4b median",
+    "q4": 32.62,
+    "q8": 34.68
+   },
+   {
+    "model": "Qwen/Qwen2.5-0.5B-Instruct",
+    "metric": "ifeval",
+    "measured": 99.40902021772939,
+    "predicted": null,
+    "how": "no prior (size bucket without rows)"
+   },
+   {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "metric": "ifeval",
+    "measured": 88.96061975468044,
+    "predicted": 96.74600783368486,
+    "noise": 3.6727373078893186,
+    "how": "bucket 1-4b median",
+    "q4": 41.339999999999996,
+    "q8": 46.47
+   },
+   {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "metric": "ifeval",
+    "measured": 97.2,
+    "predicted": 96.74600783368486,
+    "noise": 2.721658194403832,
+    "how": "bucket 1-4b median",
+    "q4": 63.18,
+    "q8": 65.0
+   },
+   {
+    "model": "Qwen/Qwen2.5-7B-Instruct",
+    "metric": "ifeval",
+    "measured": 103.41787603417878,
+    "predicted": 98.38,
+    "noise": 2.1972650593546743,
+    "how": "same model",
+    "q4": 76.25,
+    "q8": 73.72999999999999
+   },
+   {
+    "model": "VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct",
+    "metric": "ifeval",
+    "measured": 100.69717327924958,
+    "predicted": 98.88,
+    "noise": 1.8971461343017584,
+    "how": "bucket 4-15b median",
+    "q4": 79.44,
+    "q8": 78.89
+   },
+   {
+    "model": "allenai/Llama-3.1-Tulu-3-8B",
+    "metric": "ifeval",
+    "measured": 99.80156269378644,
+    "predicted": 98.88,
+    "noise": 1.8077712205394219,
+    "how": "bucket 4-15b median",
+    "q4": 80.47,
+    "q8": 80.63
+   },
+   {
+    "model": "allenai/Llama-3.1-Tulu-3-8B-DPO",
+    "metric": "ifeval",
+    "measured": 97.41075917546506,
+    "predicted": 98.88,
+    "noise": 1.8917210285256292,
+    "how": "bucket 4-15b median",
+    "q4": 77.5,
+    "q8": 79.56
+   },
+   {
+    "model": "google/gemma-2-2b-it",
+    "metric": "ifeval",
+    "measured": 99.30115390866246,
+    "predicted": 96.74600783368486,
+    "noise": 2.8776847361680815,
+    "how": "bucket 1-4b median",
+    "q4": 61.1,
+    "q8": 61.529999999999994
+   },
+   {
+    "model": "h2oai/h2o-danube3-500m-chat",
+    "metric": "ifeval",
+    "measured": 101.53034300791556,
+    "predicted": null,
+    "how": "no prior (size bucket without rows)"
+   },
+   {
+    "model": "ibm-granite/granite-3.1-1b-a400m-instruct",
+    "metric": "ifeval",
+    "measured": 94.76818375159506,
+    "predicted": 96.74600783368486,
+    "noise": 3.6744342924453464,
+    "how": "bucket 1-4b median",
+    "q4": 44.56,
+    "q8": 47.02
+   },
+   {
+    "model": "meta-llama/Llama-3.2-1B-Instruct",
+    "metric": "ifeval",
+    "measured": 97.76925758103872,
+    "predicted": 86.64,
+    "noise": 3.0810475763395346,
+    "how": "same model",
+    "q4": 56.10000000000001,
+    "q8": 57.379999999999995
+   },
+   {
+    "model": "meta-llama/Llama-3.2-3B-Instruct",
+    "metric": "ifeval",
+    "measured": 99.7162928938125,
+    "predicted": 97.14602662363856,
+    "noise": 2.182890010767066,
+    "how": "same model",
+    "q4": 73.81,
+    "q8": 74.02
+   },
+   {
+    "model": "microsoft/Phi-3.5-mini-instruct",
+    "metric": "ifeval",
+    "measured": 96.73155920700125,
+    "predicted": 96.74600783368486,
+    "noise": 3.0990211711588898,
+    "how": "bucket 1-4b median",
+    "q4": 54.16,
+    "q8": 55.989999999999995
+   },
+   {
+    "model": "microsoft/Phi-4-mini-instruct",
+    "metric": "ifeval",
+    "measured": 101.04406779661016,
+    "predicted": 97.6019427299403,
+    "noise": 2.215623489130948,
+    "how": "same model",
+    "q4": 74.52,
+    "q8": 73.75
+   },
+   {
+    "model": "mistralai/Mistral-7B-Instruct-v0.1",
+    "metric": "ifeval",
+    "measured": 98.50299401197604,
+    "predicted": 98.88,
+    "noise": 3.8176802768370313,
+    "how": "bucket 4-15b median",
+    "q4": 46.06,
+    "q8": 46.760000000000005
+   },
+   {
+    "model": "nvidia/Nemotron-Mini-4B-Instruct",
+    "metric": "ifeval",
+    "measured": 94.05819829238544,
+    "predicted": 98.88,
+    "noise": 3.1313616052479576,
+    "how": "bucket 4-15b median",
+    "q4": 53.98,
+    "q8": 57.38999999999999
+   },
+   {
+    "model": "tiiuae/Falcon3-1B-Instruct",
+    "metric": "ifeval",
+    "measured": 96.24260919321001,
+    "predicted": 96.74600783368486,
+    "noise": 3.4278784914711267,
+    "how": "bucket 1-4b median",
+    "q4": 50.46000000000001,
+    "q8": 52.43
+   },
+   {
+    "model": "tiiuae/Falcon3-3B-Instruct",
+    "metric": "ifeval",
+    "measured": 96.8465909090909,
+    "predicted": 96.74600783368486,
+    "noise": 2.3505916619577474,
+    "how": "bucket 1-4b median",
+    "q4": 68.17999999999999,
+    "q8": 70.39999999999999
+   },
+   {
+    "model": "tiiuae/Falcon3-7B-Instruct",
+    "metric": "ifeval",
+    "measured": 99.88206001834622,
+    "predicted": 98.88,
+    "noise": 2.0504308668394446,
+    "how": "bucket 4-15b median",
+    "q4": 76.22,
+    "q8": 76.31
+   },
+   {
+    "model": "Qwen/Qwen3.5-9B",
+    "metric": "gpqa_diamond",
+    "measured": 83.08341825593246,
+    "predicted": 98.88,
+    "noise": 4.69271043198991,
+    "how": "bucket 4-15b median",
+    "q4": 57.07,
+    "q8": 68.69
+   }
+  ],
+  "cells": {
+   "lmarena_text|cap4b": {
+    "n": 9,
+    "ci": null
+   },
+   "lmarena_text|cap10b": {
+    "n": 36,
+    "ci": null
+   },
+   "lmarena_text|host_puborig": {
+    "n": 10,
+    "ci": null
+   },
+   "lmarena_text|host_inhq": {
+    "n": 31,
+    "ci": null
+   },
+   "lmarena_text|host_predq": {
+    "n": 28,
+    "ci": null
+   },
+   "ifeval|cap4b": {
+    "n": 68,
+    "ci": [
+     84.0398037754595,
+     92.60878427346297
+    ]
+   },
+   "ifeval|cap10b": {
+    "n": 202,
+    "ci": [
+     90.10096009600962,
+     97.07739648573416
+    ]
+   },
+   "ifeval|host_puborig": {
+    "n": 69,
+    "ci": [
+     84.0398037754595,
+     92.60878427346297
+    ]
+   },
+   "ifeval|host_inhq": {
+    "n": 185,
+    "ci": [
+     90.10096009600962,
+     97.07739648573416
+    ]
+   },
+   "ifeval|host_predq": {
+    "n": 182,
+    "ci": [
+     89.65946539153914,
+     96.60171724295405
+    ]
+   },
+   "ifeval|host_measq": {
+    "n": 1,
+    "ci": [
+     87.39014576361784,
+     94.15863091814451
+    ]
+   },
+   "gpqa_diamond|cap4b": {
+    "n": 2,
+    "ci": [
+     34.224598930481285,
+     47.08994708994709
+    ]
+   },
+   "gpqa_diamond|cap10b": {
+    "n": 8,
+    "ci": [
+     76.68173299525962,
+     88.82978723404256
+    ]
+   },
+   "gpqa_diamond|host_puborig": {
+    "n": 4,
+    "ci": [
+     47.89473684210526,
+     62.365591397849464
+    ]
+   },
+   "gpqa_diamond|host_inhq": {
+    "n": 8,
+    "ci": [
+     76.68173299525962,
+     88.82978723404256
+    ]
+   },
+   "gpqa_diamond|host_predq": {
+    "n": 7,
+    "ci": [
+     53.46788043172352,
+     65.95772529798374
+    ]
+   },
+   "gpqa_diamond|host_measq": {
+    "n": 1,
+    "ci": [
+     53.199892761394096,
+     67.70219839142091
+    ]
+   },
+   "bigcodebench_complete|cap4b": {
+    "n": 11,
+    "ci": [
+     71.40772617765316,
+     82.79122415614357
+    ]
+   },
+   "bigcodebench_complete|cap10b": {
+    "n": 37,
+    "ci": [
+     80.82951067934322,
+     90.51285730313803
+    ]
+   },
+   "bigcodebench_complete|host_puborig": {
+    "n": 11,
+    "ci": [
+     71.40772617765316,
+     82.79122415614357
+    ]
+   },
+   "bigcodebench_complete|host_inhq": {
+    "n": 34,
+    "ci": [
+     80.82951067934322,
+     90.51285730313803
+    ]
+   },
+   "bigcodebench_complete|host_predq": {
+    "n": 34,
+    "ci": [
+     80.43300773823432,
+     90.06934430235266
+    ]
+   },
+   "ruler_128k|cap4b": {
+    "n": 1,
+    "ci": null
+   },
+   "ruler_128k|cap10b": {
+    "n": 11,
+    "ci": null
+   },
+   "ruler_128k|host_puborig": {
+    "n": 0,
+    "ci": null
+   },
+   "ruler_128k|host_inhq": {
+    "n": 1,
+    "ci": null
+   },
+   "ruler_128k|host_predq": {
+    "n": 1,
+    "ci": null
+   },
+   "longbench_v2|cap4b": {
+    "n": 0,
+    "ci": null
+   },
+   "longbench_v2|cap10b": {
+    "n": 4,
+    "ci": [
+     52.33644859813083,
+     66.11542299275452
+    ]
+   },
+   "longbench_v2|host_puborig": {
+    "n": 0,
+    "ci": null
+   },
+   "longbench_v2|host_inhq": {
+    "n": 0,
+    "ci": null
+   },
+   "longbench_v2|host_predq": {
+    "n": 0,
+    "ci": null
+   },
+   "mteb_mean|cap4b": {
+    "n": 80,
+    "ci": null
+   },
+   "mteb_mean|cap10b": {
+    "n": 95,
+    "ci": null
+   },
+   "mteb_mean|host_puborig": {
+    "n": 83,
+    "ci": null
+   },
+   "mteb_mean|host_inhq": {
+    "n": 84,
+    "ci": null
+   },
+   "mteb_mean|host_predq": {
+    "n": 84,
+    "ci": null
+   },
+   "rerank_ndcg10|cap4b": {
+    "n": 25,
+    "ci": null
+   },
+   "rerank_ndcg10|cap10b": {
+    "n": 25,
+    "ci": null
+   },
+   "rerank_ndcg10|host_puborig": {
+    "n": 25,
+    "ci": null
+   },
+   "rerank_ndcg10|host_inhq": {
+    "n": 25,
+    "ci": null
+   },
+   "rerank_ndcg10|host_predq": {
+    "n": 25,
+    "ci": null
+   }
+  },
+  "fixed": [
+   "ifeval",
+   "gpqa_diamond",
+   "bigcodebench_complete"
+  ]
+ },
  "coverage": {
   "by_metric": {
    "lmarena_text": [
@@ -8706,16 +9325,7 @@
   },
   {
    "group": "Evidence class (16 GB laptop)",
-   "label": "predicted quantized",
-   "key": "ev.predq",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Evidence class (16 GB laptop)",
-   "label": "inherited, lossless",
+   "label": "quantized, lossless",
    "key": "ev.inhq",
    "n": 4,
    "median": 88.39988082131555,
@@ -8723,292 +9333,301 @@
    "hi": 92.38482087763614
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, predicted)",
+   "group": "Evidence class (16 GB laptop)",
+   "label": "quantized, predicted (MC prior)",
+   "key": "ev.predq",
+   "n": 4,
+   "median": 87.39459559184209,
+   "lo": 59.380998659517424,
+   "hi": 91.93213525533574
+  },
+  {
+   "group": "Lowest bit width counted (16 GB laptop, lossless)",
    "label": "$\\geq$2.5 bits",
    "key": "bits.25",
    "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, predicted)",
+   "group": "Lowest bit width counted (16 GB laptop, lossless)",
    "label": "$\\geq$3.5 bits",
    "key": "bits.35",
    "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, predicted)",
+   "group": "Lowest bit width counted (16 GB laptop, lossless)",
    "label": "$\\geq$4.5 bits",
    "key": "bits.45",
    "n": 3,
-   "median": 84.6457621440536,
-   "lo": 59.380998659517424,
-   "hi": 91.71965016731717
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, predicted)",
+   "group": "Lowest bit width counted (16 GB laptop, lossless)",
    "label": "$\\geq$6 bits",
    "key": "bits.60",
    "n": 3,
-   "median": 84.6457621440536,
-   "lo": 59.380998659517424,
-   "hi": 91.71965016731717
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Lowest bit width counted (16 GB laptop, predicted)",
+   "group": "Lowest bit width counted (16 GB laptop, lossless)",
    "label": "$\\geq$8 bits",
    "key": "bits.80",
    "n": 3,
-   "median": 77.38693467336684,
+   "median": 85.25963149078727,
+   "lo": 60.25469168900804,
+   "hi": 91.87677277995296
+  },
+  {
+   "group": "Fit rule (16 GB laptop, lossless)",
+   "label": "fits or tight (default)",
+   "key": "fit.default",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Fit rule (16 GB laptop, lossless)",
+   "label": "fits only (90\\% of usable memory)",
+   "key": "fit.strict",
+   "n": 3,
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Fit rule (16 GB laptop, lossless)",
+   "label": "12 GB for the model, +0 GB buffer",
+   "key": "fit.buf00",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Fit rule (16 GB laptop, lossless)",
+   "label": "12 GB for the model, +1.5 GB buffer",
+   "key": "fit.buf15",
+   "n": 3,
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Reference (16 GB laptop, lossless)",
+   "label": "best open model (default)",
+   "key": "ref.best",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Reference (16 GB laptop, lossless)",
+   "label": "second-best open model",
+   "key": "ref.second",
+   "n": 4,
+   "median": 90.4576767907437,
+   "lo": 84.75609756097562,
+   "hi": 95.88810470082466
+  },
+  {
+   "group": "Reference (16 GB laptop, lossless)",
+   "label": "best after dropping the top large model",
+   "key": "ref.drop1",
+   "n": 4,
+   "median": 90.4576767907437,
+   "lo": 84.75609756097562,
+   "hi": 95.88810470082466
+  },
+  {
+   "group": "Reference (16 GB laptop, lossless)",
+   "label": "best after dropping the top 3 large models",
+   "key": "ref.drop3",
+   "n": 4,
+   "median": 92.8985858140043,
+   "lo": 85.97938144329896,
+   "hi": 98.5981308411215
+  },
+  {
+   "group": "Reference (16 GB laptop, lossless)",
+   "label": "best open model without hand-resolved rows",
+   "key": "ref.nohand",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Score age (16 GB laptop, lossless)",
+   "label": "scores at most 24 months old (both sides)",
+   "key": "age.le24",
+   "n": 4,
+   "median": 87.69365756921948,
+   "lo": 43.30434782608696,
+   "hi": 96.70152654663278
+  },
+  {
+   "group": "Score age (16 GB laptop, lossless)",
+   "label": "scores at most 12 months old (both sides)",
+   "key": "age.le12",
+   "n": 3,
+   "median": 91.54013015184381,
+   "lo": 83.84718498659517,
+   "hi": 100.0
+  },
+  {
+   "group": "Score source (16 GB laptop, lossless)",
+   "label": "self-reported model-card rows included",
+   "key": "self",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Score scale (16 GB laptop, lossless)",
+   "label": "GPQA chance-adjusted (25\\% floor)",
+   "key": "scale.chance",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 78.01094890510949,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Score scale (16 GB laptop, lossless)",
+   "label": "range-normalized (min to reference)",
+   "key": "scale.range",
+   "n": 4,
+   "median": 87.27585658171341,
+   "lo": 78.55871886120998,
+   "hi": 91.85501049245372
+  },
+  {
+   "group": "Reference age (16 GB laptop, lossless)",
+   "label": "only metrics with a reference score $\\leq$12 months old",
+   "key": "freshref",
+   "n": 2,
+   "median": 87.69365756921948,
+   "lo": 83.84718498659517,
+   "hi": 91.54013015184381
+  },
+  {
+   "group": "Long-context KV cache (16 GB laptop, lossless)",
+   "label": "8-bit KV cache at 128k",
+   "key": "kv8",
+   "n": 5,
+   "median": 85.25963149078727,
+   "lo": 50.82508250825082,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Long-context KV cache (16 GB laptop, lossless)",
+   "label": "4k-token cache (atlas default, not task-aware)",
+   "key": "kv4k",
+   "n": 5,
+   "median": 85.25963149078727,
+   "lo": 58.745874587458744,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Device tier (lossless)",
+   "label": "Pi 5 4 GB",
+   "key": "tier.sbc4g",
+   "n": 3,
+   "median": 64.99162479061977,
+   "lo": 40.3485254691689,
+   "hi": 88.36206524938694
+  },
+  {
+   "group": "Device tier (lossless)",
+   "label": "Pi 5 8 GB",
+   "key": "tier.sbc8g",
+   "n": 3,
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
+  },
+  {
+   "group": "Device tier (lossless)",
+   "label": "Phone 8 GB",
+   "key": "tier.phone8g",
+   "n": 3,
+   "median": 64.99162479061977,
    "lo": 55.56300268096515,
    "hi": 88.36206524938694
   },
   {
-   "group": "Fit rule (16 GB laptop, predicted)",
-   "label": "fits or tight (default)",
-   "key": "fit.default",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Fit rule (16 GB laptop, predicted)",
-   "label": "fits only (90\\% of usable memory)",
-   "key": "fit.strict",
-   "n": 3,
-   "median": 84.84185929648243,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Fit rule (16 GB laptop, predicted)",
-   "label": "12 GB for the model, +0 GB buffer",
-   "key": "fit.buf00",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Fit rule (16 GB laptop, predicted)",
-   "label": "12 GB for the model, +1.5 GB buffer",
-   "key": "fit.buf15",
-   "n": 3,
-   "median": 84.84185929648243,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Reference (16 GB laptop, predicted)",
-   "label": "best open model (default)",
-   "key": "ref.best",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Reference (16 GB laptop, predicted)",
-   "label": "second-best open model",
-   "key": "ref.second",
-   "n": 4,
-   "median": 89.43220459389511,
-   "lo": 60.024695121951225,
-   "hi": 95.41825298779062
-  },
-  {
-   "group": "Reference (16 GB laptop, predicted)",
-   "label": "best after dropping the top large model",
-   "key": "ref.drop1",
-   "n": 4,
-   "median": 89.43220459389511,
-   "lo": 60.024695121951225,
-   "hi": 95.41825298779062
-  },
-  {
-   "group": "Reference (16 GB laptop, predicted)",
-   "label": "best after dropping the top 3 large models",
-   "key": "ref.drop3",
-   "n": 4,
-   "median": 92.4433827435157,
-   "lo": 60.89103092783505,
-   "hi": 96.88252336448599
-  },
-  {
-   "group": "Reference (16 GB laptop, predicted)",
-   "label": "best open model without hand-resolved rows",
-   "key": "ref.nohand",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Score age (16 GB laptop, predicted)",
-   "label": "scores at most 24 months old (both sides)",
-   "key": "age.le24",
-   "n": 4,
-   "median": 74.66416527335959,
-   "lo": 43.092156521739135,
-   "hi": 96.22768906655428
-  },
-  {
-   "group": "Score age (16 GB laptop, predicted)",
-   "label": "scores at most 12 months old (both sides)",
-   "key": "age.le12",
-   "n": 3,
-   "median": 89.94733188720174,
-   "lo": 59.380998659517424,
-   "hi": 100.0
-  },
-  {
-   "group": "Score source (16 GB laptop, predicted)",
-   "label": "self-reported model-card rows included",
-   "key": "self",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Score scale (16 GB laptop, predicted)",
-   "label": "GPQA chance-adjusted (25\\% floor)",
-   "key": "scale.chance",
-   "n": 4,
-   "median": 87.39459559184209,
-   "lo": 44.70479014598539,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Score scale (16 GB laptop, predicted)",
-   "label": "range-normalized (min to reference)",
-   "key": "scale.range",
-   "n": 4,
-   "median": 86.23871420614914,
-   "lo": 46.08225088967971,
-   "hi": 91.37083020140506
-  },
-  {
-   "group": "Reference age (16 GB laptop, predicted)",
-   "label": "only metrics with a reference score $\\leq$12 months old",
-   "key": "freshref",
-   "n": 2,
-   "median": 74.66416527335959,
-   "lo": 59.380998659517424,
-   "hi": 89.94733188720174
-  },
-  {
-   "group": "Long-context KV cache (16 GB laptop, predicted)",
-   "label": "8-bit KV cache at 128k",
-   "key": "kv8",
-   "n": 5,
-   "median": 84.84185929648243,
-   "lo": 50.25584158415841,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Long-context KV cache (16 GB laptop, predicted)",
-   "label": "4k-token cache (atlas default, not task-aware)",
-   "key": "kv4k",
-   "n": 5,
-   "median": 84.84185929648243,
-   "lo": 58.745874587458744,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Device tier (predicted)",
-   "label": "Pi 5 4 GB",
-   "key": "tier.sbc4g",
-   "n": 3,
-   "median": 62.60643216080402,
-   "lo": 40.3485254691689,
-   "hi": 85.11917745473444
-  },
-  {
-   "group": "Device tier (predicted)",
-   "label": "Pi 5 8 GB",
-   "key": "tier.sbc8g",
-   "n": 3,
-   "median": 84.84185929648243,
-   "lo": 58.573585790884714,
-   "hi": 91.93213525533574
-  },
-  {
-   "group": "Device tier (predicted)",
-   "label": "Phone 8 GB",
-   "key": "tier.phone8g",
-   "n": 3,
-   "median": 64.7121608040201,
-   "lo": 54.090583109919564,
-   "hi": 87.9821083688146
-  },
-  {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "Jetson 8 GB",
    "key": "tier.jetson8g",
    "n": 3,
-   "median": 84.84185929648243,
-   "lo": 58.573585790884714,
-   "hi": 91.93213525533574
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "Laptop 8 GB",
    "key": "tier.cpu4c8g",
    "n": 3,
-   "median": 64.7121608040201,
-   "lo": 54.090583109919564,
-   "hi": 87.9821083688146
+   "median": 64.99162479061977,
+   "lo": 55.56300268096515,
+   "hi": 88.36206524938694
   },
   {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "Mac 8 GB",
    "key": "tier.apple8g",
    "n": 3,
-   "median": 84.84185929648243,
-   "lo": 54.86290884718498,
-   "hi": 90.77732499436529
+   "median": 85.25963149078727,
+   "lo": 60.25469168900804,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "GPU 8 GB",
    "key": "tier.gpu8g",
    "n": 3,
-   "median": 84.84185929648243,
-   "lo": 58.573585790884714,
-   "hi": 91.93213525533574
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "Laptop 16 GB",
    "key": "tier.cpu4c16g",
    "n": 4,
-   "median": 87.39459559184209,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "Mac 16 GB",
    "key": "tier.apple16g",
    "n": 3,
-   "median": 84.84185929648243,
-   "lo": 59.380998659517424,
-   "hi": 91.93213525533574
+   "median": 85.25963149078727,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614
   },
   {
-   "group": "Device tier (predicted)",
+   "group": "Device tier (lossless)",
    "label": "GPU 16 GB",
    "key": "tier.gpu16g",
    "n": 5,
-   "median": 84.84185929648243,
-   "lo": 50.25584158415841,
-   "hi": 91.93213525533574
+   "median": 85.25963149078727,
+   "lo": 50.82508250825082,
+   "hi": 92.38482087763614
   }
  ]
 }
