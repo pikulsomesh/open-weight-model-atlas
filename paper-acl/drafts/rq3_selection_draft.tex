@@ -25,8 +25,10 @@ its license need. This gives \AV{acl.rq3.cells.all} cells, of which \AV{acl.rq3.
 \AV{acl.rq3.metrics} ratio metrics; the other \AV{acl.rq3.elo.cells} use LMArena, whose Elo-implied score is
 reported per metric (Table~\ref{tab:rq3-task}) but never pooled. All pooled numbers refer to the
 \AV{acl.rq3.cells} cells.
-The cells are not independent. They share \AV{acl.rq3.metricclusters} metrics and \AV{acl.rq3.models.pooled}
-distinct models. The best feasible model is one of only \AV{acl.rq3.bestfeas.distinct} distinct models, and the
+The cells are not independent. They share \AV{acl.rq3.metricclusters} metrics. Across all strategies and cells, only
+\AV{acl.rq3.models.pooled} distinct models are ever picked, out of \AV{acl.rq3.models.scoredpool} scored edge models
+(the per-cell candidate counts are in \S\ref{sec:rq3}: a median of \AV{acl.rq3.cands.median} scored feasible
+models and \AV{acl.rq3.cands.open.median} fitting models, scored or not). The best feasible model is one of only \AV{acl.rq3.bestfeas.distinct} distinct models, and the
 shortcuts pick \AV{acl.rq3.largest.distinct} (largest), \AV{acl.rq3.downloads.distinct} (most downloaded),
 \AV{acl.rq3.newest.distinct} (newest) and \AV{acl.rq3.topscore.distinct} (highest score) distinct models.
 Intervals are therefore a cluster bootstrap over metrics. We read the results as a description of these
@@ -57,22 +59,34 @@ measure is how each heuristic fails.
 
 \paragraph{Constraint audit (no quality judge).}
 The first question needs no quality score: does a heuristic's pick run on the device with a working margin,
-may it be used as needed, and can the user check its quality at all? Table~\ref{tab:rq3-audit} audits each
-heuristic as it is used. It chooses from every edge model of the task that fits nominally, scored or not
-(median \AV{acl.rq3.audit.open.median.cands} candidates per cell).
+and may it be used as needed? Table~\ref{tab:rq3-audit} audits each heuristic as it is used. The heuristic
+chooses from every edge model of the task that fits nominally, scored or not; a cell offers a median of
+\AV{acl.rq3.cands.open.median} such candidates. Reserve breaks are counted over all \AV{acl.rq3.audit.open.cells}
+cells. License breaks are counted over the \AV{acl.rq3.audit.open.largest.license.den} commercial cells.
 \begin{itemize}
-  \item \emph{Largest that fits}: \AV{acl.rq3.audit.open.largest.any}\% of picks
-  [\AV{acl.rq3.audit.open.largest.any.lo}, \AV{acl.rq3.audit.open.largest.any.hi}] break at least one check. It
-  breaks the reserve in \AV{acl.rq3.audit.open.largest.reserve}\% of cells and the license need in
-  \AV{acl.rq3.audit.open.largest.license}\% of commercial cells; \AV{acl.rq3.audit.open.largest.noscore}\% of its
-  picks have no score on the task.
-  \item \emph{Newest}: \AV{acl.rq3.audit.open.newest.any}\% break at least one check, mostly because the pick has
-  no score (\AV{acl.rq3.audit.open.newest.noscore}\%).
-  \item \emph{Most downloaded}: \AV{acl.rq3.audit.open.downloads.any}\% break at least one check.
-  \item \emph{Highest score}: \AV{acl.rq3.audit.open.topscore.any}\% break at least one check. It is scored by
-  definition, and all of its failures are reserve or license failures.
+  \item \emph{Largest that fits} breaks at least one constraint in \AV{acl.rq3.audit.open.largest.anyconstraint}\% of
+  cells [\AV{acl.rq3.audit.open.largest.anyconstraint.lo}, \AV{acl.rq3.audit.open.largest.anyconstraint.hi}]:
+  \begin{itemize}
+    \item the reserve in \AV{acl.rq3.audit.open.largest.reserve.count} of \AV{acl.rq3.audit.open.largest.reserve.den}
+    cells;
+    \item the license need in \AV{acl.rq3.audit.open.largest.license.count} of
+    \AV{acl.rq3.audit.open.largest.license.den} commercial cells.
+  \end{itemize}
+  \item \emph{Highest score}: \AV{acl.rq3.audit.open.topscore.anyconstraint}\%.
+  \item \emph{Newest}: \AV{acl.rq3.audit.open.newest.anyconstraint}\%.
+  \item \emph{Most downloaded}: \AV{acl.rq3.audit.open.downloads.anyconstraint}\%.
 \end{itemize}
-These shares hold whatever quality judge is used. The quality comparisons that follow are secondary.
+Most license breaks come from license tier E entries that are not yet audited, that is a catch-all or missing
+license tag: \AV{acl.rq3.audit.open.largest.license.Eunaudited.count} of the largest-that-fits breaks and
+\AV{acl.rq3.audit.open.topscore.license.Eunaudited.count} of the highest-score breaks. The remaining
+\AV{acl.rq3.audit.open.topscore.license.D.count} highest-score breaks are non-commercial licenses (tier D). No break
+comes from an audited but unclear license. A tier-E break therefore means ``not shown to be commercially usable'',
+which is not the same as ``not allowed''.
+
+Separately from the constraints, many picks cannot be checked at all, because the model has no score on the
+task: \AV{acl.rq3.audit.open.largest.noscore}\% of largest picks, \AV{acl.rq3.audit.open.newest.noscore}\% of newest
+picks and \AV{acl.rq3.audit.open.downloads.noscore}\% of most-downloaded picks. These shares hold whatever quality
+judge is used. The quality comparisons below are secondary.
 
 \paragraph{Why heuristics fail.}
 Table~\ref{tab:rq3-decomp} and Figure~\ref{fig:rq3}A give one failure cause per cell.
@@ -284,9 +298,9 @@ task, many picks have no score on the task at all, so the user could not even ch
   \centering\small
   \caption{\textbf{Constraint audit, no quality judge.} Share of each strategy's picks (\%) over
   \AV{acl.rq3.audit.open.cells} cells that leave less than 10\% of usable memory free, fail the license need
-  (commercial cells only) or have no score on the task. Each heuristic chooses from every edge model of the task
-  that fits nominally, scored or not. Brackets: cluster bootstrap over metrics. Largest recent official: the
-  \AV{acl.rq3.audit.open.recentofficial.n} cells where one exists.}
+  (commercial cells only), or either. ``No score'' is a coverage statistic, not a constraint. Each heuristic
+  chooses from every edge model of the task that fits nominally, scored or not. Brackets: cluster bootstrap over
+  metrics. Largest recent official: the \AV{acl.rq3.audit.open.recentofficial.n} cells where one exists.}
   \label{tab:rq3-audit}
   \resizebox{\columnwidth}{!}{\input{generated/tab_acl_rq3_audit.tex}}
 \end{table}
@@ -300,12 +314,24 @@ task, many picks have no score on the task at all, so the user could not even ch
   \input{generated/tab_acl_rq3_evidence.tex}
 \end{table*}
 
+\begin{table*}[t]
+  \centering\small
+  \caption{\textbf{Reconciling the constraint counts across tables.} The constraint audit lets each heuristic choose
+  from every fitting model; the outcome, per-task and failure-cause tables use scored models only. Failure causes are
+  exclusive categories over all cells, so ``license only'' plus ``both'' over all cells equals ``breaks license'' over
+  commercial cells times one half.}
+  \label{tab:rq3-recon}
+  \input{generated/tab_acl_rq3_recon.tex}
+\end{table*}
+
 % Main-paper table: either tab_acl_selection (outcomes with CIs) or tab_acl_rq3_decomp (failure causes).
 \begin{table}[t]
   \centering\small
   \caption{\textbf{Why each heuristic fails}, as a share of \AV{acl.rq3.cells} cells (\%), with one cause per cell.
   Lower quality: the pick is feasible but more than \AV{acl.rq3.success.pts} points below the best feasible model.
-  The last column gives the mean gap for those picks.}
+  The last column gives the mean gap for those picks. Largest recent official: share of the
+  \AV{acl.rq3.recentofficial.cells} cells where such a model is scored. Table~\ref{tab:rq3-recon} reconciles these
+  counts with the constraint audit, which uses a wider pool.}
   \label{tab:rq3-decomp}
   \resizebox{\columnwidth}{!}{\input{generated/tab_acl_rq3_decomp.tex}}
 \end{table}

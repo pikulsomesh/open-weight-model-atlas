@@ -196,7 +196,7 @@ def load(atlas, subs, min_bits=MIN_FIT_BITS):
         name = mid.split("/")[-1].lower()
         official = (org in OFFICIAL_ORGS and (not bm or bm.split("/")[0] == org)
                     and not (name.endswith("-base") or name.endswith("-pt")))
-        models[mid] = {"official": official, "subs": {o.get("sub_area")} | set(o.get("secondary_sub_areas") or []),
+        models[mid] = {"licdec": o.get("license_decision"), "official": official, "subs": {o.get("sub_area")} | set(o.get("secondary_sub_areas") or []),
                        "model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
                        "rel": (o.get("release_date") or "")[:10] or None, "params": D._params(o), "dl": dl.get(mid),
                        "dep": dep, "raw": o.get("raw_scores") or {}}
@@ -323,7 +323,8 @@ def cells(models, metrics, usable, feas_rule="reserve", naive_rule="nominal", na
                     row["ret_ev"] = (d["ret"] or (None, "NONE"))[1]
                     res = (t, feas_rule) in x["dep"]
                     lo = lic_ok(x, need)
-                    row.update(q=qq, gap=None if qq is None else best_f - qq, reserve_ok=res, lic_ok=lo,
+                    row.update(licdec=x.get("licdec"),
+                               q=qq, gap=None if qq is None else best_f - qq, reserve_ok=res, lic_ok=lo,
                                feasible=res and lo, commercial=x["lic"] in ("A", "B"), license_tier=x["lic"],
                                params=x["params"], dl=x["dl"], rel=x["rel"], file=d["file"], bits=d["bits"],
                                mem=d["mem"], mem_frac=None if d["mem"] is None else d["mem"] / usable[t],
@@ -544,7 +545,8 @@ def decomposition(rows, nums, path):
             nums.set(f"acl.rq3.dec.{s}.{k}.n", len(v))
         gl = [r["gap"] for r in c["quality"]]
         nums.set(f"acl.rq3.dec.{s}.qualitygap", float(np.mean(gl)) if gl else None, "{:.1f}")
-        L.append(f"{S_LABEL[s]} & " + " & ".join(f"{100.0 * len(c[k]) / n:.0f}" for k, _ in cats)
+        lab_ = S_LABEL[s] + (f" (n={n})" if s == "recentofficial" else "")
+        L.append(f"{lab_} & " + " & ".join(f"{100.0 * len(c[k]) / n:.0f}" for k, _ in cats)
                  + f" & {np.mean(gl):.1f}" * bool(gl) + (" & --" if not gl else "") + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
@@ -1160,6 +1162,27 @@ def main(argv=None):
                 "noscore": cboot(R_, lambda r: 100.0 * (r.get("q") is None)),
                 "any": cboot(R_, lambda r: 100.0 * ((not r["reserve_ok"]) or (not r["lic_ok"]) or r.get("q") is None)),
             }
+            vals["anyconstraint"] = cboot(R_, lambda r: 100.0 * ((not r["reserve_ok"]) or (not r["lic_ok"])))
+            com_ = [r for r in R_ if r["lic"] == "commercial"]
+            # counts and denominators: reserve and any* over all cells, license over commercial cells
+            nums.set(k + ".reserve.count", sum(not r["reserve_ok"] for r in R_))
+            nums.set(k + ".reserve.den", len(R_))
+            nums.set(k + ".license.count", sum(not r["lic_ok"] for r in com_))
+            nums.set(k + ".license.den", len(com_))
+            nums.set(k + ".noscore.count", sum(r.get("q") is None for r in R_))
+            nums.set(k + ".anyconstraint.count", sum((not r["reserve_ok"]) or (not r["lic_ok"]) for r in R_))
+            nums.set(k + ".any.count", sum((not r["reserve_ok"]) or (not r["lic_ok"]) or r.get("q") is None for r in R_))
+            # license breaks by kind: D non-commercial, C copyleft, E split into not yet audited (catch-all or
+            # missing tag: decision rule/default_e) and audited but unclear (decision curated)
+            kinds = Counter()
+            for r in com_:
+                if r["lic_ok"]:
+                    continue
+                t_ = r.get("license_tier")
+                kinds["E.audited" if t_ == "E" and r.get("licdec") == "curated" else
+                      "E.unaudited" if t_ == "E" else str(t_)] += 1
+            for kk in ("C", "D", "E.unaudited", "E.audited"):
+                nums.set(f"{k}.license.{kk.replace('.', '')}.count", kinds.get(kk, 0))
             for nm, e in vals.items():
                 nums.set(f"{k}.{nm}", e[0], "{:.0f}")
                 if e[1] is not None:
@@ -1179,14 +1202,56 @@ def main(argv=None):
             return "--"
         return f"{e[0]:.0f}" + (f" [{e[1]:.0f}, {e[2]:.0f}]" if e[1] is not None else "")
     L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
-         r"Strategy & Breaks reserve (\%) & Breaks license need (\%) & No score on task (\%) & Any of these (\%) \\",
+         r"Strategy & Breaks reserve & Breaks license need & Breaks either & No score on task \\",
+         r" & (\% of cells) & (\% of commercial cells) & (\% of cells) & (coverage, \% of cells) \\",
          r"\midrule"]
     for s_ in STRATS:
         if s_ in au_open:
             v = au_open[s_]
-            L.append(f"{S_LABEL[s_]} & {ci_(v['reserve'])} & {ci_(v['license'])} & {ci_(v['noscore'])} & {ci_(v['any'])} \\\\")
+            L.append(f"{S_LABEL[s_]} & {ci_(v['reserve'])} & {ci_(v['license'])} & {ci_(v['anyconstraint'])} & "
+                     f"{ci_(v['noscore'])} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq3_audit.tex").write_text("\n".join(L) + "\n")
+
+    # one definition of "candidates": per cell, the models a heuristic chooses from
+    nums.set("acl.rq3.cands.open.median", float(np.median([r["n_cand"] for r in op_rows
+                                                           if r["strat"] == "atlas" and not r["elo"]])), "{:.0f}")
+    nums.set("acl.rq3.models.scoredpool", len({m for f in metrics if not f["elo"] for m in f["q"] if m in models}))
+
+    # reconciliation of the tables that report reserve / license failures: pool, category, denominator, counts
+    PR = pooled(rows)
+
+    def cnt(RR, s_, what):
+        R_ = [r for r in RR if r["strat"] == s_ and r.get("model") is not None and not r["elo"]]
+        if what == "reserve":
+            return sum(not r["reserve_ok"] for r in R_), len(R_)
+        com_ = [r for r in R_ if r["lic"] == "commercial"]
+        return sum(not r["lic_ok"] for r in com_), len(com_)
+
+    def frac(c):
+        return f"{c[0]}/{c[1]} ({100.0 * c[0] / c[1]:.0f}\\%)" if c[1] else "--"
+
+    def excl(s_, res_ok, lic_ok_):
+        R_ = [r for r in PR if r["strat"] == s_ and r.get("q") is not None]
+        return sum((r["reserve_ok"] == res_ok) and (r["lic_ok"] == lic_ok_) for r in R_), len(R_)
+
+    RS = ("largest", "newest", "topscore")
+    L = [r"\begin{tabular}{@{}lllll" + "r" * len(RS) + r"@{}}", r"\toprule",
+         r"Table & Pool & Category & Denominator & & " + " & ".join(S_SHORT[x] for x in RS) + r" \\", r"\midrule"]
+    for lab, pool_, RR in (("Constraint audit", "every fitting model", op_rows),
+                           ("Outcomes / per task", "scored models", PR)):
+        L.append(f"{lab} & {pool_} & breaks reserve & all cells & & " +
+                 " & ".join(frac(cnt(RR, x, 'reserve')) for x in RS) + r" \\")
+        L.append(f"{lab} & {pool_} & breaks license & commercial cells & & " +
+                 " & ".join(frac(cnt(RR, x, 'license')) for x in RS) + r" \\")
+    for cat, a_, b_ in (("reserve only", False, True), ("license only", True, False), ("both", False, False)):
+        L.append(f"Failure causes & scored models & {cat} & all cells & & " +
+                 " & ".join(frac(excl(x, a_, b_)) for x in RS) + r" \\")
+        for x in RS:
+            c_ = excl(x, a_, b_)
+            nums.set(f"acl.rq3.recon.{x}.{cat.replace(' only', 'only').replace(' ', '')}", c_[0])
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq3_recon.tex").write_text("\n".join(L) + "\n")
 
     # own-harness judges (the picks never saw these scores)
     fmap = {f["metric"]: f for f in metrics}
