@@ -1,0 +1,74 @@
+%% ACL 2027 (ARR January 2027 cycle) long paper: the language-model refocus of the Open-Weight Model Atlas.
+%% Formatting comes only from the official ACL style (acl_style/, vendored unmodified; see SOURCE.txt, SHA256SUMS).
+%% Build from paper-acl/:  bash build.sh   (figures + numbers, then latexmk; see README.md)
+%% Numbers: \AV{key} reads generated/*.tex (paper-acl analyses) and ../paper/generated/numbers.tex (shared ICML
+%% generators, snapshot 2). Never type a number into the text.
+
+\documentclass[11pt]{article}
+\usepackage[review]{acl}
+\usepackage{times}
+\usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
+\usepackage{inconsolata}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{xcolor}
+
+%% ---- generated numbers and placeholders ------------------------------------------
+\newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\AtlasSet}[2]{\expandafter\def\csname atlasv@#1\endcsname{#2}}
+\newcommand{\AV}[1]{\ifcsname atlasv@#1\endcsname\csname atlasv@#1\endcsname\else\PH{\texttt{\detokenize{#1}}}\fi}
+%% \REMAIN{...}: text that still depends on work in progress (red in the draft, black in the submission build).
+\newcommand{\REMAIN}[1]{\textcolor{red}{#1}}
+\ifdefined\ATLASSUBMISSION
+  \renewcommand{\REMAIN}[1]{#1}
+\fi
+\IfFileExists{../paper/generated/numbers.tex}{\input{../paper/generated/numbers.tex}}{}
+\IfFileExists{generated/acl_cov_numbers.tex}{\input{generated/acl_cov_numbers.tex}}{}
+\IfFileExists{generated/acl_rq1_numbers.tex}{\input{generated/acl_rq1_numbers.tex}}{}
+\IfFileExists{generated/acl_rq2_numbers.tex}{\input{generated/acl_rq2_numbers.tex}}{}
+\IfFileExists{generated/acl_rq3_numbers.tex}{\input{generated/acl_rq3_numbers.tex}}{}
+%% Figures and tables: paper-acl/generated first, then the shared ICML generators.
+\newcommand{\genfile}[1]{\IfFileExists{generated/#1}{generated/#1}{../paper/generated/#1}}
+\newcommand{\genfig}[2][\columnwidth]{\IfFileExists{\genfile{#2.pdf}}{\includegraphics[width=#1]{\genfile{#2.pdf}}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run build.sh}}}}}
+\newcommand{\gentab}[1]{\IfFileExists{\genfile{#1.tex}}{\input{\genfile{#1.tex}}}{\PH{#1.tex missing: run build.sh}}}
+
+\newcommand{\atlas}{the Atlas\xspace}
+\newcommand{\Atlas}{The Atlas\xspace}
+\newcommand{\lev}[1]{\textsc{#1}}
+%% Anonymous code mirror and anonymous site (see submission/anonymize.yaml). Refresh the mirror by hand before submitting.
+\newcommand{\anonrepourl}{https://anonymous.4open.science/r/edge-atlas/}
+\newcommand{\anonsiteurl}{https://small-model-edge-atlas.github.io/atlas/}
+\newcommand{\anonurl}{\expandafter\url\expandafter{\anonrepourl}}
+\newcommand{\anondata}{\expandafter\url\expandafter{\anonsiteurl}}
+
+% Working title; options for the author in README.md.
+\title{The Local Language Model Frontier: Quality, Quantization and Licensing\\ of Open-Weight Models Under Deployment Constraints}
+
+\author{Anonymous ACL submission}
+
+\begin{document}
+\maketitle
+\input{sections/00_abstract}
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_resource}
+\input{sections/04_frontier}
+\input{sections/05_quantization}
+\input{sections/06_selection}
+\input{sections/07_discussion}
+\input{sections/08_limitations}
+
+\bibliography{refs}
+
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

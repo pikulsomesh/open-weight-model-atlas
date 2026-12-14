@@ -1,0 +1,23 @@
+\section{Introduction}
+\label{sec:intro}
+
+Consider a developer who must answer customer questions on a laptop with 16\,GB of memory, without sending text to a hosted API, and who will ship the product commercially. The best open model on a graduate-level science benchmark, \AV{x.res.gpqadiamond.ref}, does not fit. The largest model that fits may not score best on the task. A 4-bit file of a stronger model may fit but lose accuracy, and the best model under a commercially usable license may be weaker still. Each of these facts lives in a different place: leaderboards report quality at full precision, fit calculators report memory, quantization studies report losses for a few models, and licenses must be read one by one. None of them says which model this developer should run, or how much quality the constraints cost.
+
+We study that decision for open-weight language models. We build a resource that joins task quality, quantization retention, memory fit, decode speed and license terms at the level of individual model files, with an evidence label on every value (\S\ref{sec:resource}), and use its language subset to answer four research questions:
+\begin{enumerate}[leftmargin=*,label=\textbf{RQ\arabic*},itemsep=1pt,topsep=2pt]
+\item How close do locally deployable open-weight models come to the best open model on each language task, and how does this change with model size and memory budget? (\S\ref{sec:frontier})
+\item How much capability is lost when these models are quantized, and does the loss depend on the task, the model size and the family? (\S\ref{sec:quant})
+\item Does the largest model that fits, the most downloaded or the newest give the best deployment choice? (\S\ref{sec:selection})
+\item How much do memory and license constraints, alone and together, move the reachable frontier? (\S\ref{sec:frontier})
+\end{enumerate}
+
+Three choices keep the answers honest. Every value is \lev{measured} (our own runs), \lev{published} (a leaderboard, model card or paper) or \lev{predicted} (a formula), and values of different levels are never averaged. A file that fits in memory is not assumed to keep its original quality: where we have not run the quantized file, we report a lower bound (only unquantized files count) and an upper bound (quantized files count at their original score) and say which one a claim uses. And we report results per task, because a single aggregate hides a spread of \AV{frontier.large.robust.ratio.min}--\AV{frontier.large.robust.ratio.max}\% across the metrics where a larger model leads.
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{A resource with evidence provenance} (\S\ref{sec:resource}): \AV{models.total} open-weight models and \AV{catalog.variants} files across \AV{subareas.v1} tasks, each with a frontier-relative score, a license tier that quotes the governing clause, memory fit on \AV{tiers.edge.n} edge hardware tiers, and speed and retention where measured. This paper analyses its language subset; the release covers all tasks.
+\item \textbf{The local frontier per task} (RQ1, RQ4): where the best open model does not fit, the best model that does reaches \AV{x.res.gpqadiamond.lo}--\AV{x.res.gpqadiamond.up}\% of it on GPQA Diamond and \AV{frontier.m.textchatifeval.lo}--\AV{frontier.m.textchatifeval.ratio}\% on IFEval, while a commercially usable license costs nothing on \AV{gap.nzero} of \AV{gap.nmetrics} metrics.
+\item \textbf{Within-model quantization evidence} (RQ2): same-repository 4- and 8-bit files of \AV{ifeval.q4.n} instruction-tuned models, full bit ladders for \AV{retention.text.nmodels} text models, and a paired GPQA test showing a \AV{x.res.gpqadiamond.pair.diff}-point 4-bit loss with long reasoning and none without it.
+\item \textbf{A test of selection heuristics} (RQ3): across \AV{acl.rq3.cells} device--task--license cases the largest model that fits is within \AV{acl.rq3.success.pts} points of the best feasible model in \AV{acl.rq3.largest.success}\% of them, the most downloaded in \AV{acl.rq3.downloads.success}\%; a leaderboard plus a fit check does well on ranking but breaks memory or license constraints.
+\end{enumerate}
+\Atlas introduces no new benchmark. It places existing results on one scale per task, adds our own retention and speed measurements, and records which of its values were run.
