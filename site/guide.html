@@ -14,21 +14,42 @@
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html">Find a model</a> <a href="guide.html" aria-current="page">How to pick</a> <a href="kit.html">My device</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html" aria-current="page">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
   </header>
-  <main class="prose">
+  <div class="doc">
+    <aside class="doc-nav" aria-label="Guide sections">
+      <details id="doc-toc" open>
+        <summary>Contents</summary>
+        <ol>
+          <li><a href="#start">Start here</a></li>
+          <li><a href="#device"><span>1</span>Your device</a></li>
+          <li><a href="#task"><span>2</span>Your task</a></li>
+          <li><a href="#license"><span>3</span>Your license need</a></li>
+          <li><a href="#quant"><span>4</span>File size</a></li>
+          <li><a href="#speed"><span>5</span>Speed</a></li>
+          <li class="sep"><a href="#examples">Worked examples</a></li>
+          <li><a href="#scores">Reading a score</a></li>
+        </ol>
+      </details>
+    </aside>
+  <main class="doc-main">
+    <section id="start" aria-labelledby="start-h">
     <!-- AUTHOR-REWRITE: title and intro are a draft; rework in your own words. -->
-    <h1>How to pick a model</h1>
+    <h1 id="start-h">How to pick a model</h1>
     <p class="lede">
       You do not need to know what a parameter or a GGUF file is to use this atlas. Answer five questions in order.
       Each one shrinks the list, and the <a href="index.html">model finder</a> does the rest.
     </p>
-    <nav class="toc small" aria-label="On this page">
-      <a href="#device">1. Your device</a> · <a href="#task">2. Your task</a> · <a href="#license">3. Your license need</a> ·
-      <a href="#quant">4. File size</a> · <a href="#speed">5. Speed</a> · <a href="#examples">Worked examples</a> ·
-      <a href="#scores">Reading a score</a>
-    </nav>
+    <ol class="doc-steps">
+      <li><a href="#device">What will it run on?</a></li>
+      <li><a href="#task">What do you need it to do?</a></li>
+      <li><a href="#license">What are you allowed to do with it?</a></li>
+      <li><a href="#quant">Which file should you download?</a></li>
+      <li><a href="#speed">Is it fast enough?</a></li>
+    </ol>
+    <p>Then see six <a href="#examples">worked examples</a>, or learn <a href="#scores">how to read a score</a>.</p>
     <p id="g-status" class="muted small">Loading the atlas data…</p>
+    </section>
 
     <section id="device" aria-labelledby="device-h">
       <h2 id="device-h"><span class="step" aria-hidden="true">1</span> What will it run on?</h2>
@@ -148,6 +169,7 @@
       </p>
     </section>
   </main>
+  </div>
   <footer id="footer">
     <span id="snapshot"></span>
     Every number shows its evidence level. License tiers are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.

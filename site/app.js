@@ -37,8 +37,12 @@
     $("sample-banner").hidden = !st.sample;
     $("snapshot").textContent = `Snapshot ${st.atlas.atlas_version}, built ${String(st.atlas.generated_at).slice(0, 10)}.`;
     if (window.ATLAS_CONFIG && window.ATLAS_CONFIG.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(window.ATLAS_CONFIG.repoUrl)}">Source code</a>.`);
+    // First visit without a device in the link: guess the device and ask once (detect.js).
+    const hashHw = new URLSearchParams(location.hash.slice(1)).get("hw") || new URLSearchParams(location.hash.slice(1)).get("q");
+    if (window.ATLAS_DEVICE && !window.ATLAS_DEVICE.saved() && !hashHw) st.guess = window.ATLAS_DEVICE.guess();
     readHash();
     buildControls();
+    askDevice();
     render();
     window.addEventListener("hashchange", () => { readHash(); syncControls(); render(); });
   }
@@ -69,7 +73,7 @@
     if (st.fitsOnly) p.set("fits", "1");
     if (st.showLarge) p.set("large", "1");
     if (st.evf !== "all") p.set("ev", st.evf);
-    if (st.hw !== defaultHw()) p.set("hw", st.hw);
+    p.set("hw", st.hw);
     if (st.fam) p.set("fam", st.fam);
     history.replaceState(null, "", "#" + p.toString());
   }
@@ -81,6 +85,7 @@
   const defaultHw = () => {
     const ok = (id) => id && st.meta.tiers.some((x) => x.id === id);
     const mine = window.ATLAS_DEVICE?.saved(); if (ok(mine)) return mine;
+    if (st.guess && ok(st.guess.tier)) return st.guess.tier;
     const t = st.meta.edge?.fit_tiers?.[0]; return ok(t) ? t : "all";
   };
   const subMeta = (id) => { for (const a of st.meta.areas) for (const s of a.sub_areas) if (s.id === id) return { ...s, area: a }; return { id, name: id, area: { id: id.split(".")[0], name: id.split(".")[0] } }; };
@@ -143,7 +148,7 @@
     $("fits-only").onchange = (e) => { st.fitsOnly = e.target.checked; render(); };
     $("show-large").onchange = (e) => { st.showLarge = e.target.checked; render(); };
     $("ev-filter").onchange = (e) => { st.evf = e.target.value; st.limit = 40; render(); };
-    $("hw").onchange = (e) => { st.hw = e.target.value; st.limit = 40; render(); };
+    $("hw").onchange = (e) => { st.hw = e.target.value; if (st.hw !== "all") window.ATLAS_DEVICE?.save(st.hw); if ($("device-check")) $("device-check").hidden = true; st.limit = 40; render(); };
     $("fam").onchange = (e) => { if (e.target.name !== "fam") return; st.fam = e.target.value; st.limit = 40; render(); };
     $("fam").onclick = (e) => { if (e.target.closest("[data-fam-more]")) { st.famOpen = !st.famOpen; fillFamilies(st._famModels || []); } };
     $("reset").onclick = () => {
@@ -193,6 +198,29 @@
     $("reset").hidden = !n;
     const tier = st.meta.tiers.find((t) => t.id === st.hw);
     $("filters-toggle").textContent = `Filters: ${subMeta(st.sub).name} · ${tier ? tier.name : "all devices"}${n ? ` · ${n} more` : ""}`;
+  }
+
+  // Device check: show the guess with what it is based on; confirm, pick the other memory size, or use the sidebar.
+  function askDevice() {
+    const g = st.guess, box = $("device-check");
+    if (!g || !box) return;
+    const name = (id) => st.meta.tiers.find((t) => t.id === id)?.name || id;
+    const alts = (g.alts || []).filter((a) => a !== st.hw && st.meta.tiers.some((t) => t.id === a));
+    box.innerHTML = `<p><strong>Is this your device?</strong> It looks like ${esc(g.kind || "this device")}: <strong>${esc(name(st.hw))}</strong>.
+      <span class="small muted">Websites cannot see exact memory, so please check.</span></p>
+      <div class="dc-actions"><button type="button" class="primary" data-dev="${esc(st.hw)}">Yes</button>
+      ${alts.map((a) => `<button type="button" data-dev="${esc(a)}">No, ${esc(name(a))}</button>`).join("")}
+      <button type="button" class="link" data-dev-other>Pick another</button></div>`;
+    box.hidden = false;
+    box.onclick = (e) => {
+      const b = e.target.closest("[data-dev]");
+      if (b) { st.hw = b.dataset.dev; window.ATLAS_DEVICE.save(st.hw); box.hidden = true; st.limit = 40; syncControls(); render(); return; }
+      if (e.target.closest("[data-dev-other]")) {
+        box.hidden = true;
+        if (matchMedia("(max-width: 860px)").matches) { $("filters").classList.add("open"); $("filters-toggle").setAttribute("aria-expanded", "true"); }
+        document.querySelector("#hw input:checked")?.focus();
+      }
+    };
   }
 
   // ---------- matrix ----------

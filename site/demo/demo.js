@@ -10,7 +10,7 @@ const LIC = window.ATLAS_LIC;
 const $ = (id) => document.getElementById(id);
 const fmtMb = (b) => (b / 1048576).toFixed(b > 1048576 * 100 ? 0 : 1) + " MB";
 const fmtMs = (ms) => (ms >= 1000 ? (ms / 1000).toFixed(1) + " s" : Math.round(ms) + " ms");
-const ev = (kind) => `<span class="ev ${kind}">${kind.toUpperCase()}</span>`;
+const ev = (kind) => `<span class="ev ${kind}" title="${kind.toUpperCase()}">${kind.toUpperCase()}</span>`;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const lic = (t) => (LIC && t ? LIC.badge(t) : "");
 const PREFETCH_CAP_MB = 400;
@@ -56,7 +56,7 @@ async function renderDevice() {
   rows.push(["Model weights in memory", `${fmtMb(engine.usedMb() * 1048576)} (${engine.res.size} model${engine.res.size === 1 ? "" : "s"}, router included); runtime overhead comes on top`, "predicted"]);
   if (performance.memory) rows.push(["Page JS heap", `${fmtMb(performance.memory.usedJSHeapSize)} (excludes model workers and GPU memory)`, "measured"]);
   rows.push(["Runtime", `transformers.js ${esc(engine.libVersion || state.runtime?.version || "")}`, "measured"]);
-  $("device").innerHTML = rows.map(([k, v, e]) => `<dt>${k} ${ev(e)}</dt><dd>${v}</dd>`).join("");
+  $("device").innerHTML = rows.map(([k, v, e]) => `<dt><span>${k}</span>${ev(e)}</dt><dd>${v}</dd>`).join("");
 }
 
 // ---------- engine side panels ----------
