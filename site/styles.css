@@ -58,8 +58,8 @@ header.top nav { flex: 1; text-align: right; }
 header.top nav a { display: inline-block; white-space: nowrap; }
 @media (max-width: 640px) {
   header.top .brand { flex: 1; }
-  header.top nav { order: 3; flex-basis: 100%; text-align: left; }
-  header.top nav a { margin: 2px 14px 2px 0; }
+  header.top nav { order: 3; flex-basis: 100%; text-align: left; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+  header.top nav a { margin: 0; }
   h1 { font-size: 1.5em; }
 }
 footer { margin-top: 48px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.85em; color: var(--muted); }

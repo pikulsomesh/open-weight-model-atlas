@@ -48,7 +48,7 @@
     const rows = [...META.tiers].sort((a, b) => mem(a) - mem(b) || a.name.localeCompare(b.name)).map((t) => {
       const c = K.kits[`${t.id}|commercial`], a = K.kits[`${t.id}|any`];
       return `<tr class="${fit.has(t.id) ? "edge-row" : ""}"><th scope="row">${esc(t.name)}</th>
-        <td class="small muted rep">${esc(t.representative || "")}</td>
+        <td class="small muted rep">${esc(window.ATLAS_DEVICE ? window.ATLAS_DEVICE.example(t) : t.representative || "")}</td>
         <td class="num">${a ? `${a.covered} of ${a.of}` : "?"}</td>
         <td class="num">${c ? `${c.covered} of ${c.of}` : "?"}</td>
         <td class="num">${c?.median_best != null ? pct(c.median_best) : "–"}</td>

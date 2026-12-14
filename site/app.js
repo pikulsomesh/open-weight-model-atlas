@@ -127,6 +127,7 @@
     if (name && $("filters").contains(a) && !a.isConnected) [...document.querySelectorAll(`#filters input[name="${name}"]`)].find((i) => i.value === value)?.focus();
     else if (area && !a.isConnected) document.querySelector(`#areas button[data-area="${area}"]`)?.focus();
   }
+  const devExample = (t) => (window.ATLAS_DEVICE ? window.ATLAS_DEVICE.example(t) : t.representative || "");
   function buildControls() {
     const subs = withData();
     $("lic-boxes").innerHTML = ["A", "B", "C", "D", "E"].map((t) => `<label title="${esc(LIC.tip(t))}"><input type="checkbox" value="${t}"> ${LIC.badge(t)}</label>`).join("");
@@ -174,7 +175,7 @@
       const tasks = on ? `<div class="f-list f-tasks">${subs.filter((s) => s.startsWith(a.id + ".")).map((s) => radio("task", s, esc(subMeta(s).name), s === st.sub)).join("")}</div>` : "";
       return `<li><button type="button" class="f-area${on ? " on" : ""}" data-area="${a.id}" aria-expanded="${on}">${esc(a.name)}</button>${tasks}</li>`;
     }).join("");
-    $("hw").innerHTML = st.meta.tiers.map((t) => radio("hw", t.id, esc(t.name), st.hw === t.id, t.representative ? `<span class="opt-hint">${esc(t.representative)}</span>` : "")).join("")
+    $("hw").innerHTML = st.meta.tiers.map((t) => radio("hw", t.id, esc(t.name), st.hw === t.id, devExample(t) ? `<span class="opt-hint">${esc(devExample(t))}</span>` : "")).join("")
       + radio("hw", "all", "Compare all devices", st.hw === "all");
     const key = [...st.lic].sort().join("");
     const preset = LIC.USE_PRESETS.find((u) => u.tiers === key);

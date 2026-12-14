@@ -17,7 +17,7 @@
     const tier = $("tier").value, lic = $("lic").value;
     history.replaceState(null, "", `#tier=${tier}&lic=${lic}`);
     const t = META.tiers.find((x) => x.id === tier);
-    $("tier-note").textContent = t ? `${t.name}. Example: ${t.representative}.` : "";
+    $("tier-note").textContent = t ? `For example: ${window.ATLAS_DEVICE ? window.ATLAS_DEVICE.example(t) : t.representative}.` : "";
     const kit = K.kits[`${tier}|${lic}`];
     if (!kit) { $("kit-tables").innerHTML = '<p class="muted">No data for this device.</p>'; return; }
     const firsts = Object.values(kit.routes).map((c) => c[0]);

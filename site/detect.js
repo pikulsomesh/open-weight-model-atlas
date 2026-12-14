@@ -31,5 +31,9 @@
   }
   const saved = () => { try { return localStorage.getItem(KEY); } catch { return null; } };
   const save = (t) => { try { localStorage.setItem(KEY, t); } catch { /* storage blocked */ } };
-  window.ATLAS_DEVICE = { guess, saved, save };
+  // Plain example for a device class. The data's own example for the 4-core, 16 GB tier names the
+  // benchmark runner, which means little to a visitor, so it gets an everyday description here.
+  const PLAIN = { cpu_4c_16g: "A typical laptop or desktop with 16 GB of memory" };
+  const example = (t) => (t ? PLAIN[t.id] || t.representative || "" : "");
+  window.ATLAS_DEVICE = { guess, saved, save, example };
 })();
