@@ -108,7 +108,7 @@ jobs:
           python3 ifeval/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --shard "${{ matrix.shard }}" --chat ${{ matrix.chat }} \
             --max-tokens ${{ matrix.max_tokens }} --limit ${{ matrix.limit }} --out "results/$SLUG.json" \
-            ${CONVERT:+--convert "$CONVERT"} --backend "${{ matrix.backend || 'llama' }}" --dtype "${{ matrix.dtype || 'float32' }}" --quant "${{ matrix.quant || 'Q8_0' }}"
+            ${CONVERT:+--convert "$CONVERT"} --backend "${{ matrix.backend || 'llama' }}" --dtype "${{ matrix.dtype || 'float32' }}" --quant "${{ matrix.quant || 'Q8_0' }}" --revision "${{ matrix.revision || '' }}"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true
@@ -139,7 +139,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/ifeval_recheck_run${{ github.run_id }}.csv
+          git add docs/reports/ifeval_recheck_run${{ github.run_id }}.csv docs/reports/ifeval_items_run${{ github.run_id }}.json.gz 2>/dev/null || git add docs/reports/ifeval_recheck_run${{ github.run_id }}.csv
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "ifeval: re-measured IFEval from run ${{ github.run_id }}"
           for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

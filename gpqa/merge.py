@@ -38,7 +38,8 @@ def main() -> int:
     buf = io.StringIO()
     w = csv.writer(buf)
     w.writerow(["model_id", "repo", "file", "quant", "budget_tokens", "mode", "n", "correct", "accuracy", "ci95_lo", "ci95_hi",
-                "truncated", "median_tokens", "source", "protocol", "llama_build", "machine_id", "run_url"])
+                "truncated", "median_tokens", "source", "protocol", "llama_build", "machine_id", "run_url", "revision"])
+    items = {}
     for key, rows in sorted(g.items()):
         rows = {r["k"]: r for r in rows}.values()
         n, k = len(rows), sum(r["correct"] for r in rows)
@@ -47,7 +48,10 @@ def main() -> int:
         d = meta[key]
         w.writerow([key[0], d["repo"], d["file"], key[1], key[2], key[3], n, k, round(k / n, 4) if n else "", round(lo, 4),
                     round(hi, 4), sum(1 for r in rows if r["finish"] == "length"), toks[len(toks) // 2] if toks else "",
-                    d["source"], d["protocol"], d["llama_build"], d["machine_id"], d["run_url"]])
+                    d["source"], d["protocol"], d["llama_build"], d["machine_id"], d["run_url"], d.get("revision", "")])
+        items["|".join(map(str, key))] = {r["k"]: [int(r["correct"]), r["finish"] == "length", r["tokens"]] for r in rows}
+    if items:   # per-item results for paired tests: {model|quant|budget|mode: {k: [correct, truncated, tokens]}}
+        dst.with_name(dst.stem.replace("gpqa_run", "gpqa_items_run") + ".json").write_text(json.dumps(items))
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(buf.getvalue())
     print("GPQA_CSV_BEGIN")

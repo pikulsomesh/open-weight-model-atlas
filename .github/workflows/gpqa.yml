@@ -94,7 +94,7 @@ jobs:
           SLUG=$(echo "${{ matrix.model_id }}_${{ matrix.quant }}_${{ matrix.mode }}_${{ matrix.shard }}" | tr '/' '_')
           python3 gpqa/run.py --server llama-bin/llama-server --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" \
             --model-id "${{ matrix.model_id }}" --quant "${{ matrix.quant }}" --shard "${{ matrix.shard }}" \
-            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --mode "${{ matrix.mode }}" --out "results/$SLUG.json"
+            --budget ${{ matrix.budget }} --limit ${{ matrix.limit }} --mode "${{ matrix.mode }}" --revision "${{ matrix.revision || '' }}" --out "results/$SLUG.json"
       - name: Server log tail
         if: failure()
         run: tail -50 results/*.server.log || true
@@ -124,7 +124,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/reports/gpqa_run${{ github.run_id }}.csv
+          git add docs/reports/gpqa_run${{ github.run_id }}.csv docs/reports/gpqa_items_run${{ github.run_id }}.json 2>/dev/null || git add docs/reports/gpqa_run${{ github.run_id }}.csv
           if git diff --cached --quiet; then echo "no changes"; exit 0; fi
           git commit -m "gpqa: GPQA Diamond on GGUF files from run ${{ github.run_id }}"
           for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

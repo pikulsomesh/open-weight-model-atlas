@@ -82,11 +82,28 @@ def main() -> int:
 
     api = HfApi(token=os.environ.get("HF_TOKEN") or None)
     jobs = []
+    # pairs=<yaml>: {model_id: repo} so both precisions of a pair come from one repository (same-build re-runs)
+    pin_repo = yaml.safe_load((HERE.parent / f["pairs"]).read_text()) if f.get("pairs") else {}
+    if pin_repo:
+        want = set(pin_repo) if want is None else want & set(pin_repo)
+    revs = {}
+
+    def revision(repo):
+        if f.get("revision") != "pin" or not repo or repo in revs:
+            return revs.get(repo, "")
+        try:
+            revs[repo] = api.model_info(repo).sha or ""
+        except Exception:  # noqa: BLE001
+            revs[repo] = ""
+        return revs[repo]
     for m in cfg["models"]:
         if want and m["model_id"] not in want:
             continue
         g = (m["model_id"], "", int(m["params_b"] * (2e9 if m.get("dtype") == "bfloat16" else 4e9))) if m.get("backend") == "hf" else \
-            find_gguf(api, m["model_id"], m.get("gguf"), quant)
+            find_gguf(api, m["model_id"], pin_repo.get(m["model_id"]) or m.get("gguf"), quant)
+        if g and pin_repo.get(m["model_id"]) and g[0] != pin_repo[m["model_id"]]:
+            print(f"::warning::{m['model_id']}: {quant} not in pinned repo {pin_repo[m['model_id']]}; skipped", file=sys.stderr)
+            continue
         if not g and quant != "Q8_0":
             print(f"::warning::{m['model_id']}: no published {quant} GGUF; skipped", file=sys.stderr)
             continue
@@ -104,7 +121,7 @@ def main() -> int:
             jobs.append({"model_id": m["model_id"], "repo": repo, "file": file, "shard": f"{k}/{n}",
                          "max_tokens": mt, "chat": int(m.get("chat", cfg["defaults"]["chat"])),
                          "limit": int(f.get("limit", 0)), "backend": m.get("backend", "llama"),
-                         "dtype": m.get("dtype", "float32"), "quant": quant})
+                         "dtype": m.get("dtype", "float32"), "quant": quant, "revision": revision(repo) if file else ""})
     if len(jobs) > 256:
         print(f"::warning::{len(jobs)} jobs; only the first 256 run", file=sys.stderr)
         jobs = jobs[:256]

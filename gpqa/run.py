@@ -71,6 +71,7 @@ def main() -> int:
     ap.add_argument("--mode", default="think", choices=["think", "forced", "nothink"],
                     help="think: default thinking, truncated = wrong; forced: at the budget, close the thinking and "
                          "force 'Answer:' (budget forcing); nothink: thinking disabled in the chat template")
+    ap.add_argument("--revision", default="", help="Hugging Face commit of --repo (pinned by plan.py)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -81,7 +82,7 @@ def main() -> int:
     idx = list(range(len(items)))[k::n]
     if a.limit:
         idx = idx[: a.limit]
-    path = retry(lambda: hf_hub_download(a.repo, a.file, token=os.environ.get("HF_TOKEN") or None))
+    path = retry(lambda: hf_hub_download(a.repo, a.file, revision=a.revision or None, token=os.environ.get("HF_TOKEN") or None))
     # Per slot: the budget plus room for the longest GPQA prompt and the forced answer tail (1024 was too
     # small for long questions in forced mode: run 48671266704 shard 7 hit HTTP 400 on the tail call).
     ctx = a.parallel * (a.budget + 2048)
@@ -162,7 +163,7 @@ def main() -> int:
             proc.wait(30)
         except subprocess.TimeoutExpired:
             proc.kill()
-    out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard,
+    out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard, "revision": a.revision,
            "budget_tokens": a.budget, "mode": a.mode, "forced": sum(1 for x in rows if x.get("forced")), "parallel": a.parallel, "limit": a.limit, "source": source,
            "protocol": "simple-evals zero-shot CoT prompt, options shuffled (seed 1000+k), greedy, chat template "
                        f"mode={a.mode} (think: default thinking, truncated = wrong; forced: at the budget the thinking is closed "

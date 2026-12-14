@@ -44,7 +44,8 @@ def main() -> int:
     fields = ["model_id", "source", "published", "measured", "ci95_lo", "ci95_hi", "delta_pts",
               "prompt_strict", "inst_strict", "prompt_loose", "inst_loose", "n_prompts", "truncated_pct",
               "mean_tokens", "variant_repo", "variant_file", "quant", "chat_template", "max_tokens",
-              "llama_build", "machine_id", "date_utc", "run_url", "evidence_level", "settings"]
+              "llama_build", "machine_id", "date_utc", "run_url", "evidence_level", "settings", "revision"]
+    items = {}
     rows_out = []
     for mid, parts in sorted(by.items()):
         n = int(parts[0]["shard"].split("/")[1])
@@ -69,11 +70,19 @@ def main() -> int:
             "variant_repo": p0["repo"], "variant_file": p0["file"], "quant": p0["quant"],
             "chat_template": "on" if p0["chat_template"] else "off", "max_tokens": p0["max_tokens"],
             "llama_build": p0["llama_build"], "machine_id": p0["machine_id"], "date_utc": max(p["date_utc"] for p in parts),
-            "run_url": p0["run_url"], "evidence_level": "MEASURED",
+            "run_url": p0["run_url"], "evidence_level": "MEASURED", "revision": p0.get("revision", ""),
             "settings": "google/IFEval 541 prompts, 0-shot, greedy, "
                         + (f"transformers {p0['quant']} generate" if p0["quant"] in ("FP32", "BF16") else f"llama.cpp llama-server {p0['quant']}")
                         + ", lm-eval IFEval checker; score = mean(prompt strict, instruction strict)"})
     out.parent.mkdir(parents=True, exist_ok=True)
+    for mid, parts in sorted(by.items()):
+        rows = sorted((r for p in parts for r in p["rows"]), key=lambda r: r["i"])
+        items[mid] = [[r["i"], int(r["prompt_strict"]), sum(r["inst_strict"]), len(r["inst_strict"]), r["finish"] == "length",
+                       r["tokens"]] for r in rows]
+    if items:   # per-prompt results for paired tests: [i, prompt_strict, inst_strict_correct, n_inst, truncated, tokens]
+        import gzip
+        with gzip.open(out.with_name(out.stem.replace("ifeval_recheck", "ifeval_items") + ".json.gz"), "wt") as fh:
+            json.dump(items, fh)
     with open(out, "w", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=fields)
         w.writeheader()

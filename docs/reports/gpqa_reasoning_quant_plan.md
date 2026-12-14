@@ -14,3 +14,10 @@ Pairing: tools/gpqa_paired.py on the Q8_0 and Q4_K_M runs (exact McNemar, paired
 Run log (appended per trigger commit):
 - smoke Q8_0, 2 shards x 1 item, all four models, forced
 - gguf header metadata (imatrix flags) for every file in the study: tools/gguf_meta.py via gguf-meta.yml
+- smoke Q8_0 run 49210021017: Qwen3-1.7B answered in ~5 min/question at 16k budget (llama.cpp b13258-0f8f3d7b9)
+- full runs: workflow_dispatch with llama_ref=0f8f3d7b93ffb4db5b0ab5b159fe94b13d6593c9 for both precisions (one pinned
+  build), revision=pin (Hugging Face commit of each GGUF repo recorded per row), shards=40, budget=16384
+  - Qwen/Qwen3-1.7B,Qwen/Qwen3-4B: modes=forced,nothink; Q8_0 and Q4_K_M
+  - deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B,microsoft/Phi-4-mini-reasoning: modes=forced; Q8_0 and Q4_K_M
+- IFEval same-build re-run of the 24 pairs: ifeval/pairs_same_build.yaml, same llama_ref, revision=pin, Q8_0 and Q4_K_M;
+  per-prompt results in docs/reports/ifeval_items_run*.json.gz
