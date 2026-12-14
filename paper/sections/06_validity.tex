@@ -1,7 +1,7 @@
 \section{Does the Resource Measure What It Claims?}
 \label{sec:validity}
 
-\paragraph{Sensitivity of normalized scores.} We recompute every score under five alternatives (S1--S5: top-three reference, chance floor, geometric mean, one metric left out, linear Elo; Appendix Table~\ref{tab:sensitivity}). Dropping one metric (S4) gives a median Kendall's $\tau$ of \AV{sens.S4.taumedian} and a minimum of \AV{sens.S4.taumin} (\texttt{\AV{sens.all.tauminsub}}); two metrics on the same models agree only at $\tau_b$ \AV{rob.metric.tau.min}--\AV{rob.metric.tau.max} (Appendix~\ref{app:x-ranks}). Top picks can move even when $\tau$ is high: \AV{sens.top5.minalt} in \texttt{\AV{sens.top5.minsub}} keeps only \AV{sens.top5.min} of the top five.
+\paragraph{Sensitivity of normalized scores.} We recompute every score under five alternatives (S1--S5: top-three reference, chance floor, geometric mean, one metric left out, linear Elo; Appendix Table~\ref{tab:sensitivity}). Dropping one metric (S4) gives a median Kendall's $\tau$ of \AV{sens.S4.taumedian} and a minimum of \AV{sens.S4.taumin} (\texttt{\AV{sens.all.tauminsub}}); two metrics on the same models agree only at $\tau_b$ \AV{rob.metric.tau.min}--\AV{rob.metric.tau.max} (Appendix~\ref{app:x-ranks}).
 
 \paragraph{Do published scores reproduce?} We re-ran IFEval with our harness (Q8\_0 files) on \AV{ifeval.lb.n} leaderboard-scored models of 0.5--8B. Measured minus published has a median of \AV{ifeval.lb.median} points (median absolute \AV{ifeval.lb.mad}); the published value lies in our 95\% interval for \AV{ifeval.lb.inside} of \AV{ifeval.lb.n}.
 
