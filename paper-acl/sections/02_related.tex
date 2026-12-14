@@ -1,0 +1,12 @@
+\section{Related Work}
+\label{sec:related}
+
+\paragraph{Leaderboards and evaluation suites.} Public leaderboards rank language models by quality within one benchmark family: chat preference \citep{chiang2024arena}, the archived Open LLM Leaderboard \citep{openllmlb}, embeddings \citep{enevoldsen2025mmteb}, and holistic or contamination-limited suites \citep{liang2022helm,white2025livebench}. Arena rankings shift with selective disclosure and with the prompt slice a user cares about \citep{singh2025illusion,jung2026best}. These resources report full-precision quality and carry no memory, quantization or license information; we take their scores as \lev{published} inputs.
+
+\paragraph{Quantization of language models.} Post-training quantization has been evaluated across methods, sizes from 1B to 405B, long contexts and the llama.cpp GGUF formats that people run locally \citep{li2024quantllm,jin2024quant,lee2025tradeoffs,mekala2025longctx,kurt2026quant}. Small models lose more below 4 bits, and an audit finds public low-bit GGUF files of small models that do not work \citep{patodiya2026broken}. These studies quantize a chosen set of models with one protocol. We use same-repository file pairs that people actually download, keep the reference precision explicit, and connect the loss to whether the file fits a device.
+
+\paragraph{On-device inference and model-fit tools.} Benchmarks measure throughput and energy on phones, laptops and edge boards \citep{li2025palmbench,murthy2024mobileaibench,laskaridis2024melting}, and community tools collect speed or list the models that fit a user's memory \citep{localscore,llmperf,whichllm,llmfit}. They do not score models against the best open model of a task or filter by license. Routing work chooses among models per query to trade cost against quality \citep{ong2024routellm,chen2023frugalgpt}; we study the earlier, offline choice of which models to install.
+
+\paragraph{Licenses and openness.} Openness frameworks grade how much of a release is open \citep{white2024mof,liesenfeld2024open}, and audits show license labels drifting between parent models and derivatives \citep{stalnaker2026hf,jewitt2025drift}. We grade what a deployer may do with the weights, quote the clause, and measure how much quality the restriction costs.
+
+Table~\ref{tab:gap} compares the closest resources dimension by dimension. The contribution here is not any one dimension but their join at the level of files, with provenance, and what the join shows about model choice.
