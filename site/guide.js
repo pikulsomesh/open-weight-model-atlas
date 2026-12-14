@@ -36,11 +36,11 @@
     return `${esc(num(sp.v))} ${esc(UNIT[sp.u] || sp.u || "")}${isFull(sp.q) ? "" : ` <span class="muted">(${esc(sp.q)} file)</span>`} ${ev(sp.ev)}`;
   }
 
-  // Tasks the quick finder does not rank (tools/build_kits.py ROUTABLE_SKIP), so "of N" can differ from the task count.
+  // Tasks the device picks do not rank (tools/build_kits.py ROUTABLE_SKIP), so "of N" can differ from the task count.
   function skipped() {
     const inKit = new Set(K.sub_areas);
     const out = META.areas.flatMap((a) => a.sub_areas).filter((s) => s.scope === "v1" && !inKit.has(s.id)).map((s) => s.name);
-    return out.length ? ` The quick finder does not rank ${esc(out.join(", "))}, so the table counts ${K.sub_areas.length} tasks.` : "";
+    return out.length ? ` The device picks do not rank ${esc(out.join(", "))}, so the table counts ${K.sub_areas.length} tasks.` : "";
   }
 
   function devices() {
@@ -48,7 +48,7 @@
     const rows = [...META.tiers].sort((a, b) => mem(a) - mem(b) || a.name.localeCompare(b.name)).map((t) => {
       const c = K.kits[`${t.id}|commercial`], a = K.kits[`${t.id}|any`];
       return `<tr class="${fit.has(t.id) ? "edge-row" : ""}"><th scope="row">${esc(t.name)}</th>
-        <td class="small muted rep">${esc(t.representative || "")}</td>
+        <td class="small muted rep">${esc(window.ATLAS_DEVICE ? window.ATLAS_DEVICE.example(t) : t.representative || "")}</td>
         <td class="num">${a ? `${a.covered} of ${a.of}` : "?"}</td>
         <td class="num">${c ? `${c.covered} of ${c.of}` : "?"}</td>
         <td class="num">${c?.median_best != null ? pct(c.median_best) : "–"}</td>
@@ -116,7 +116,7 @@
       const licNeed = x.lic === "commercial" ? "commercially usable (license tier A or B)" : "any license";
       if (!picks.length) return `<article class="g-ex">${head}<p class="ans">No scored model fits yet.</p>
         <p class="why">Nothing in the atlas has a score for this task, fits this device and has ${esc(licNeed)}.</p>
-        <p class="open"><a href="${link}">Open in the quick finder</a></p></article>`;
+        <p class="open"><a href="${link}">Open in the model finder</a></p></article>`;
       const b = picks[0], name = b.m.split("/").pop();
       const file = isFull(b.q) ? "full-size file" : `${b.q} file`;
       const alt = picks[1] ? ` Runner-up: ${esc(picks[1].m.split("/").pop())} at ${esc(pct(picks[1].s))}.` : "";
@@ -127,7 +127,7 @@
           <dt>Speed</dt><dd>${speed(b.sp)}</dd>
           <dt>License</dt><dd>${LIC ? LIC.badge(b.lic) : esc(b.lic)}</dd></dl>
         <p class="why">Steps: ${esc(t.name)} → ${esc(subName[x.task] || x.task)} → ${esc(licNeed)} → the highest score among files of 4 bits or more that fit.${alt}</p>
-        <p class="open"><a href="${link}">See all picks in the quick finder</a></p></article>`;
+        <p class="open"><a href="${link}">See all picks in the model finder</a></p></article>`;
     });
     $("g-examples").innerHTML = out.join("");
   }

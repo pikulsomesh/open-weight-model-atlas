@@ -43,10 +43,11 @@
   };
   // Use filter presets: what a visitor wants to do, mapped to tiers.
   const USE_PRESETS = [
-    { id: "any", label: "Any license", tiers: "ABCDE" },
-    { id: "commercial", label: "A product I sell (A, B, C)", tiers: "ABC" },
-    { id: "permissive", label: "No strings attached (A only)", tiers: "A" },
-    { id: "research", label: "Research only (A–D)", tiers: "ABCD" },
+    { id: "any", label: "Anything, show every license", hint: "Includes licenses not reviewed yet", tiers: "ABCDE" },
+    { id: "research", label: "Personal use or research", hint: "License types A to D", tiers: "ABCD" },
+    { id: "commercial", label: "A product I sell", hint: "License types A, B and C", tiers: "ABC" },
+    { id: "commercial_ab", label: "A product, no share-alike terms", hint: "Commercially usable (license tier A or B)", tiers: "AB" },
+    { id: "permissive", label: "No strings attached", hint: "License type A only", tiers: "A" },
   ];
 
   const tip = (t, note) => `Tier ${t}: ${TIERS[t]?.name || "unknown"}. ${TIERS[t]?.can || ""}${note ? " " + note.replace(/^\*\s*/, "* ") : ""} Guidance, not legal advice.`;
