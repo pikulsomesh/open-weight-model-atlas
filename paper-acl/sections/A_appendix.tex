@@ -95,11 +95,18 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 \paragraph{Pinning.} Each measured run records the runtime build, repository and file name; Hugging Face commit hashes were not logged for the runs in this snapshot (Appendix~\ref{app:acl-rq2}), so a re-download may fetch a re-uploaded file. Future snapshots log the revision.
 
 \FloatBarrier
-\section{Frontier: Additional Tables}
+\section{Frontier: Additional Figures and Tables}
 \label{app:acl-rq1}
 
 Figures~\ref{fig:acl-rq1-app-tiers} and~\ref{fig:acl-rq1-app-ci} and Tables~\ref{tab:acl-rq1-caps}--\ref{tab:acl-rq1-coverage} expand \S\ref{sec:frontier}. The parameter-cap table ignores memory and shows how fast each metric saturates with size among original checkpoints. The views table separates the license rule from the memory rule on the 16\,GB laptop for each evidence label. The tier table repeats the \lev{predicted} frontier on all ten edge tiers. The reference-age table flags references older than 12 months and the newest self-reported score that would replace them if self-reports were allowed (they are not). The sensitivity table varies one analysis choice at a time and reports the 16\,GB median; the coverage table shows that scored models are concentrated among the most downloaded 4--10B models.
 
+\begin{table}[!tbp]
+\centering\small
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\columnwidth}{!}{\gentab{tab_acl_frontier}}
+\caption{Best model as \% of the best open model. Any device: original checkpoints by size cap. Fits 16\,GB laptop: by evidence label (Fig.~\ref{fig:acl-frontier}A). $n$: scored models with a fitting file. Commercial: license tier A or B, at any size and fitting 16\,GB (original--lossless). Meas.: our harness divided by the \lev{published} reference; on \AV{acl.rq1.measprov.ifeval.n} re-run IFEval models, published minus ours has median \AV{acl.rq1.measprov.ifeval.diff.median} (MAD \AV{acl.rq1.measprov.ifeval.diff.mad}). $^\ddagger$Arena expected win rate; $^\circ$no large reference.}
+\label{tab:acl-frontier}
+\end{table}
 \begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq1_app_tiers}
 \caption{\textbf{Quantized files are what put a scored model on most small devices.} Best model per metric on each of the ten edge device tiers, as \% of the best open model. \textbf{A}~Original 16-bit files only (lower bound). \textbf{B}~Any file of at least 3.5 bits credited its original score (upper bound). \textbf{C}~Gain, B minus A (where no original fits, the gain is the whole lossless value). Dash: no scored model fits. Long-context metrics at 128k tokens; $^*$arena win rate.}\label{fig:acl-rq1-app-tiers}\end{figure*}
 \begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq1_app_ci}
@@ -155,11 +162,30 @@ and we do not count it in the headline.
 \begin{figure*}[!htbp]\centering\genfig[0.85\textwidth]{fig_acl_qjudge}\caption{Blind pairwise judgments of Q4\_K\_M vs Q8\_0 answers from the same repository. \textbf{A}~Per-model share of games the 4-bit answer wins (50 = parity), 95\% CI. \textbf{B}~Judge checks: placebo ties, position bias, swap consistency, repeat agreement. \textbf{C}~Per-model judge win rate against the IFEval change.}\label{fig:acl-qjudge}\end{figure*}
 
 \FloatBarrier
-\section{Selection: Additional Tables}
+\section{Selection: Additional Figures and Tables}
 \label{app:acl-rq3}
 
-Tables~\ref{tab:rq3-task}--\ref{tab:rq3-pertask} and Table~\ref{tab:rq3-decomp} expand \S\ref{sec:selection}. A cell is one device tier, one language metric and one license requirement (any, or commercially usable); there are \AV{acl.rq3.cells} cells with a median of \AV{acl.rq3.cands.median} scored candidates each. Cells share models, so every interval is a bootstrap over metrics (clusters), not over cells. The robustness table changes one setting at a time; its held-out rows pick by one chat metric and judge on the other, and there the atlas does not beat the largest model that fits.
+Figures~\ref{fig:rq3-app-audit-tier} and~\ref{fig:rq3-app-tolerance} and Tables~\ref{tab:rq3-task}--\ref{tab:rq3-pertask} expand \S\ref{sec:selection}. A cell is one device tier, one language metric and one license requirement (any, or commercially usable); there are \AV{acl.rq3.cells} cells with a median of \AV{acl.rq3.cands.median} scored candidates each. Cells share models, so every interval is a bootstrap over metrics (clusters), not over cells. The robustness table changes one setting at a time; its held-out rows pick by one chat metric and judge on the other, and there the atlas does not beat the largest model that fits.
 
+\begin{figure*}[!tbp]
+  \centering
+  \genfig[\textwidth]{fig_acl_rq3_app_audit_tier}
+  \caption{\textbf{Memory reserve breaks peak on the 8\,GB Mac tier; license breaks occur on every tier.} Share of picks (\%) per strategy and device
+  tier that break the memory reserve (\textbf{A}), fail a commercial license need (\textbf{B}, commercial cells only),
+  or either (\textbf{C}). Open candidate pool, no quality judge. Memory is \lev{predicted}.}
+  \label{fig:rq3-app-audit-tier}
+\end{figure*}
+\begin{figure*}[!tbp]
+  \centering
+  \genfig[\textwidth]{fig_acl_rq3_app_tolerance}
+  \caption{\textbf{The ranking of strategies does not depend on the success tolerance.} \textbf{A} Success (\%) of
+  each strategy as used, against the tolerance in points below the best feasible model; grey lines mark 1, 2 and 5
+  points, the dashed line the measured IFEval harness noise (\AV{acl.rq3.noise.pts} points).
+  \textbf{B} The same after screening every strategy's candidates for reserve and license (top score then equals the
+  joint selection). \textbf{C} Success at \AV{acl.rq3.success.pts} points under three judges of the deployed file:
+  lossless, retention-adjusted, and 16-bit files only.}
+  \label{fig:rq3-app-tolerance}
+\end{figure*}
 \autotab{tab_acl_rq3_task}{Gap to the best feasible model per metric (mean points). $^\dagger$Elo-implied, not pooled.}{tab:rq3-task}
 \begin{table}[!htbp]
 \centering
