@@ -1,0 +1,64 @@
+# Paired quantization evaluations on GitHub-hosted runners (qeval/, .github/workflows/qeval.yml).
+# Every quant of a model comes from ONE GGUF repo (the same files as the speed and MC/KLD retention
+# harnesses where the model is listed there: retention/models.yaml), pinned to one Hub revision for the
+# whole run, and every quant of a (model, shard) is scored in the SAME job, so pairs share the machine,
+# the llama.cpp build, the prompts and the decoding settings.
+#
+# think: toggle = chat template has enable_thinking (used per mode); always = reasoning-only model;
+#        none = no thinking mode.
+models:
+  llama-3.2-1b-it:  {model_id: meta-llama/Llama-3.2-1B-Instruct,    repo: bartowski/Llama-3.2-1B-Instruct-GGUF,          params_b: 1.24, think: none}
+  gemma-3-1b-it:    {model_id: google/gemma-3-1b-it,                repo: bartowski/google_gemma-3-1b-it-GGUF,           params_b: 1.0,  think: none}
+  qwen2.5-1.5b-it:  {model_id: Qwen/Qwen2.5-1.5B-Instruct,          repo: bartowski/Qwen2.5-1.5B-Instruct-GGUF,          params_b: 1.54, think: none}
+  qwen3-1.7b:       {model_id: Qwen/Qwen3-1.7B,                     repo: unsloth/Qwen3-1.7B-GGUF,                       params_b: 1.7,  think: toggle}
+  qwen3.5-2b:       {model_id: Qwen/Qwen3.5-2B,                     repo: bartowski/Qwen_Qwen3.5-2B-GGUF,                params_b: 2.0,  think: toggle}
+  granite-3.3-2b:   {model_id: ibm-granite/granite-3.3-2b-instruct, repo: bartowski/ibm-granite_granite-3.3-2b-instruct-GGUF, params_b: 2.5, think: none}
+  smollm3-3b:       {model_id: HuggingFaceTB/SmolLM3-3B,            repo: bartowski/HuggingFaceTB_SmolLM3-3B-GGUF,       params_b: 3.1,  think: toggle}
+  llama-3.2-3b-it:  {model_id: meta-llama/Llama-3.2-3B-Instruct,    repo: bartowski/Llama-3.2-3B-Instruct-GGUF,          params_b: 3.2,  think: none}
+  phi-4-mini-it:    {model_id: microsoft/Phi-4-mini-instruct,       repo: bartowski/microsoft_Phi-4-mini-instruct-GGUF,  params_b: 3.8,  think: none}
+  gemma-3-4b-it:    {model_id: google/gemma-3-4b-it,                repo: bartowski/google_gemma-3-4b-it-GGUF,           params_b: 3.9,  think: none}
+  qwen3-4b:         {model_id: Qwen/Qwen3-4B,                       repo: unsloth/Qwen3-4B-GGUF,                         params_b: 4.0,  think: toggle}
+  qwen3.5-4b:       {model_id: Qwen/Qwen3.5-4B,                     repo: bartowski/Qwen_Qwen3.5-4B-GGUF,                params_b: 4.0,  think: toggle}
+  phi-4-mini-reasoning: {model_id: microsoft/Phi-4-mini-reasoning,  repo: bartowski/microsoft_Phi-4-mini-reasoning-GGUF, params_b: 3.8,  think: always}
+  r1-distill-qwen-1.5b: {model_id: deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B, repo: bartowski/DeepSeek-R1-Distill-Qwen-1.5B-GGUF, params_b: 1.8, think: always}
+  qwen2.5-7b-it:    {model_id: Qwen/Qwen2.5-7B-Instruct,            repo: bartowski/Qwen2.5-7B-Instruct-GGUF,            params_b: 7.6,  think: none}
+  llama-3.1-8b-it:  {model_id: meta-llama/Llama-3.1-8B-Instruct,    repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,     params_b: 8.0,  think: none}
+  qwen3-8b:         {model_id: Qwen/Qwen3-8B,                       repo: unsloth/Qwen3-8B-GGUF,                         params_b: 8.2,  think: toggle}
+  qwen3.5-9b:       {model_id: Qwen/Qwen3.5-9B,                     repo: bartowski/Qwen_Qwen3.5-9B-GGUF,                params_b: 9.0,  think: toggle}
+
+# Named sets used by "[qeval task=<t> set=<name>]"; models=/quants=/modes= in the trigger override them.
+sets:
+  ladder:   # IFEval across the full ladder, <=4B (same repos as the MC/KLD retention ladders)
+    task: ifeval
+    models: [llama-3.2-1b-it, gemma-3-1b-it, qwen3-1.7b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b]
+    quants: [BF16, Q8_0, Q6_K, Q5_K_M, Q4_K_M, Q3_K_M, Q2_K]
+    modes: [nothink]
+  gpqa:     # paired GPQA Diamond Q4 vs Q8, thinking on (budget forcing) and off
+    task: gpqa
+    models: [qwen3-1.7b, qwen3.5-2b, smollm3-3b, qwen3-4b, qwen3.5-4b, phi-4-mini-reasoning, r1-distill-qwen-1.5b]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink, forced]
+  code:     # HumanEval+ Q4 vs Q8
+    task: humanevalplus
+    models: [llama-3.2-1b-it, qwen2.5-1.5b-it, qwen3-1.7b, granite-3.3-2b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b, qwen2.5-7b-it, llama-3.1-8b-it, qwen3-8b]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink]
+  mling:    # Global-MMLU-Lite Q4 vs Q8 (letter choice from next-token log-probabilities)
+    task: gmmlu
+    models: [llama-3.2-1b-it, gemma-3-1b-it, qwen2.5-1.5b-it, qwen3-1.7b, qwen3.5-2b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b, qwen3.5-4b, llama-3.1-8b-it]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink]
+  speed:    # prefill (= time to first token) at 4k/16k and decode after 4k/16k of context, 3 repeats
+    task: speed
+    models: [llama-3.2-1b-it, qwen3-1.7b, qwen3.5-2b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b, qwen3.5-4b, llama-3.1-8b-it, qwen3-8b, qwen3.5-9b]
+    quants: [Q8_0, Q4_K_M]
+    modes: [none]
+
+# Global-MMLU-Lite languages (CohereLabs/Global-MMLU-Lite configs), high to low resource.
+gmmlu_languages: [en, zh, ar, hi, bn, sw, yo, de, ja, id]
+
+# Relative cost of one quant vs Q8_0 (CPU decode is memory-bound, so ~ file size); used for sharding.
+cost: {BF16: 1.9, F16: 1.9, Q8_0: 1.0, Q6_K: 0.8, Q5_K_M: 0.7, Q4_K_M: 0.6, Q4_0: 0.55, IQ4_XS: 0.55, Q3_K_M: 0.5, Q2_K: 0.42, IQ2_M: 0.4}
+# Q8_0 runner-hours per billion parameters for the whole task, one mode (calibrated: IFEval 8B Q8_0 ~7 h).
+task_hours_per_b: {ifeval: 0.9, humanevalplus: 0.25, gmmlu: 0.9, gpqa_nothink: 1.6, gpqa_forced: 3.2, gpqa_think: 3.2, speed: 0.12}
+max_job_hours: 3.5

@@ -1,0 +1,509 @@
+"""One paired quantization-evaluation job: every quant of one model on one shard of one task, same machine.
+
+  python qeval/run.py --job '<matrix job json>' --bin llama-bin --out results/
+
+For each quant (in the planned order) the job downloads the GGUF at the pinned Hub revision, checks its SHA-256
+against the Hub's LFS record, serves it with llama-server (or times it with llama-bench for task=speed), scores the
+shard's items, deletes the file, and writes one JSON per quant with per-item rows and full provenance (model and GGUF
+repo revisions, file hash, dataset revision, llama.cpp commit and build, CPU model, runner image, package versions,
+decoding settings, prompt-template hash, run/job ids).
+
+Tasks
+  ifeval         google/IFEval (541), greedy, max 1280 new tokens, lm-eval's IFEval checker; score = mean of
+                 prompt-level and instruction-level strict accuracy (as the atlas's IFEval rows).
+  gpqa           GPQA Diamond (198), the simple-evals zero-shot CoT prompt, options shuffled with seed 1000+k
+                 (identical to gpqa/run.py), greedy, budget 4096 tokens; modes nothink / forced / think.
+  humanevalplus  HumanEval+ (164, EvalPlus), greedy, max 1024 new tokens; pass@1 on base and plus tests.
+  gmmlu          Global-MMLU-Lite (CohereLabs), 0-shot, letter chosen from next-token log-probabilities after
+                 "Answer:" (no generation, so no format failures).
+  speed          llama-bench: prefill of 512/4096/16384 tokens (= time to first token) and 64-token decode
+                 after 0/4096/16384 tokens of context, 3 timed repeats after one warm-up.
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures as cf
+import datetime as dt
+import hashlib
+import json
+import os
+import platform
+import random
+import re
+import shutil
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from importlib import metadata
+from pathlib import Path
+
+THINK = re.compile(r"<think>.*?(</think>|$)", re.S)
+TOKEN = os.environ.get("HF_TOKEN") or None
+
+
+# ---------------------------------------------------------------- helpers
+def post(url: str, body: dict, timeout: int = 7200) -> dict:
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return json.loads(r.read())
+
+
+def retry(fn, tries: int = 8):
+    """The shared HF_TOKEN hits the Hub's rate limit when many jobs start together: back off and retry."""
+    for k in range(tries):
+        try:
+            return fn()
+        except Exception as e:  # noqa: BLE001
+            if k == tries - 1:
+                raise
+            wait = min(300, 20 * 2 ** k)
+            print(f"retry in {wait}s after {type(e).__name__}: {str(e)[:160]}", flush=True)
+            time.sleep(wait)
+
+
+def sha256(path: str) -> str:
+    h = hashlib.sha256()
+    with open(path, "rb") as fh:
+        for b in iter(lambda: fh.read(1 << 24), b""):
+            h.update(b)
+    return h.hexdigest()
+
+
+def pkg(name: str) -> str:
+    try:
+        return metadata.version(name)
+    except metadata.PackageNotFoundError:
+        return ""
+
+
+def environment() -> dict:
+    cpu = ""
+    try:
+        cpu = next((ln.split(":", 1)[1].strip() for ln in open("/proc/cpuinfo") if ln.lower().startswith("model name")), "")
+        if not cpu:  # arm64 /proc/cpuinfo has no model name
+            cpu = subprocess.run(["lscpu"], capture_output=True, text=True).stdout
+            cpu = next((ln.split(":", 1)[1].strip() for ln in cpu.splitlines() if ln.startswith("Model name")), "")
+    except Exception:  # noqa: BLE001
+        pass
+    mem = 0
+    try:
+        mem = int(next(ln.split()[1] for ln in open("/proc/meminfo") if ln.startswith("MemTotal"))) // 1024
+    except Exception:  # noqa: BLE001
+        pass
+    return {"cpu_model": cpu, "n_cpu": os.cpu_count(), "mem_mb": mem, "arch": platform.machine(),
+            "kernel": platform.release(), "python": platform.python_version(),
+            "runner_image": f"{os.environ.get('ImageOS', '')} {os.environ.get('ImageVersion', '')}".strip(),
+            "machine_id": os.environ.get("RUNNER_DESC", ""), "llama_sha": os.environ.get("LLAMA_SHA", ""),
+            "packages": {p: pkg(p) for p in ("datasets", "huggingface_hub", "lm_eval", "evalplus", "langdetect",
+                                              "immutabledict", "nltk") if pkg(p)},
+            "run": {"repository": os.environ.get("GITHUB_REPOSITORY", ""), "run_id": os.environ.get("GITHUB_RUN_ID", ""),
+                    "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""), "job": os.environ.get("JOB_NAME", ""),
+                    "commit": os.environ.get("GITHUB_SHA", ""), "ref": os.environ.get("GITHUB_REF_NAME", "")}}
+
+
+def dataset(repo: str, config: str | None, split: str):
+    """Load a Hub dataset pinned to the commit it has now; return (rows, provenance)."""
+    from datasets import load_dataset
+    from huggingface_hub import HfApi
+
+    rev = retry(lambda: HfApi(token=TOKEN).dataset_info(repo).sha)
+    ds = retry(lambda: load_dataset(repo, config, split=split, revision=rev, token=TOKEN))
+    return list(ds), {"repo": repo, "config": config, "split": split, "revision": rev, "n_total": len(ds)}
+
+
+class Server:
+    def __init__(self, bin_dir: str, model: str, ctx: int, parallel: int, log: Path, port: int = 8093):
+        self.base = f"http://127.0.0.1:{port}"
+        self.cmd = [f"{bin_dir}/llama-server", "-m", model, "--host", "127.0.0.1", "--port", str(port), "-c", str(ctx),
+                    "-np", str(parallel), "-t", str(os.cpu_count() or 4), "--jinja", "-ngl", "0"]
+        self.log = open(log, "w")
+
+    def __enter__(self):
+        print(" ".join(self.cmd), flush=True)
+        self.proc = subprocess.Popen(self.cmd, stdout=self.log, stderr=subprocess.STDOUT)
+        t0 = time.time()
+        while time.time() - t0 < 900:
+            if self.proc.poll() is not None:
+                raise RuntimeError(f"llama-server exited with {self.proc.returncode}")
+            try:
+                with urllib.request.urlopen(self.base + "/health", timeout=5) as r:
+                    if r.status == 200:
+                        break
+            except Exception:  # noqa: BLE001
+                pass
+            time.sleep(3)
+        else:
+            raise TimeoutError("llama-server did not become ready")
+        try:
+            self.props = json.loads(urllib.request.urlopen(self.base + "/props", timeout=10).read())
+        except Exception:  # noqa: BLE001
+            self.props = {}
+        return self
+
+    def __exit__(self, *exc):
+        self.proc.terminate()
+        try:
+            self.proc.wait(30)
+        except subprocess.TimeoutExpired:
+            self.proc.kill()
+        self.log.close()
+
+    def template_hash(self) -> str:
+        t = self.props.get("chat_template") or ""
+        return hashlib.sha256(t.encode()).hexdigest()[:16] if t else ""
+
+
+def think_kwargs(job: dict, mode: str) -> dict:
+    """Thinking off for mode nothink on models with a template switch; default otherwise."""
+    if job["think"] == "toggle" and mode == "nothink":
+        return {"chat_template_kwargs": {"enable_thinking": False}}
+    return {}
+
+
+def chat(srv: Server, job: dict, mode: str, prompt: str, max_tokens: int) -> dict:
+    r = post(srv.base + "/v1/chat/completions", {"messages": [{"role": "user", "content": prompt}], "temperature": 0,
+                                                  "top_k": 1, "max_tokens": max_tokens, "seed": 0,
+                                                  **think_kwargs(job, mode)})
+    ch = r["choices"][0]
+    return {"text": ch["message"].get("content") or "", "reasoning": ch["message"].get("reasoning_content") or "",
+            "finish": ch.get("finish_reason"), "tokens": r["usage"]["completion_tokens"]}
+
+
+def shard(n_items: int, spec: str, limit: int) -> list[int]:
+    k, n = map(int, spec.split("/"))
+    idx = list(range(n_items))[k::n]
+    return idx[:limit] if limit else idx
+
+
+def pmap(fn, idx: list[int], parallel: int, label: str) -> list[dict]:
+    rows, t0 = [], time.time()
+    with cf.ThreadPoolExecutor(parallel) as ex:
+        for j, r in enumerate(ex.map(fn, idx)):
+            rows.append(r)
+            if j % 10 == 0 or j == len(idx) - 1:
+                acc = sum(x.get("score", 0) for x in rows) / len(rows)
+                print(f"[{label} {j + 1}/{len(idx)}] mean={acc:.3f} tokens={r.get('tokens')} "
+                      f"elapsed={time.time() - t0:.0f}s", flush=True)
+    return rows
+
+
+# ---------------------------------------------------------------- tasks
+class IFEval:
+    max_tokens, parallel = 1280, 4
+
+    def __init__(self, job):
+        self.docs, self.data = dataset("google/IFEval", None, "train")
+        from lm_eval.tasks.ifeval.utils import process_results
+
+        self.score_fn = process_results
+        self.settings = {"max_tokens": self.max_tokens, "chat_template": True, "decoding": "greedy (temperature 0, top_k 1)",
+                         "scored_text": "reply with <think> blocks removed", "parallel_slots": self.parallel,
+                         "score": "mean(prompt_level_strict, inst_level_strict)"}
+
+    def items(self):
+        return len(self.docs)
+
+    def ctx(self):
+        return self.parallel * (self.max_tokens + 1024)
+
+    def run(self, srv, job, mode, idx):
+        def one(i):
+            d = self.docs[i]
+            t0 = time.time()
+            r = chat(srv, job, mode, d["prompt"], self.max_tokens)
+            res = self.score_fn(d, [THINK.sub("", r["text"]).strip()])
+            inst = [bool(x) for x in res["inst_level_strict_acc"]]
+            ps = bool(res["prompt_level_strict_acc"])
+            return {"item": d["key"], "score": (ps + sum(inst) / max(1, len(inst))) / 2, "prompt_strict": ps,
+                    "inst_strict": inst, "prompt_loose": bool(res["prompt_level_loose_acc"]),
+                    "inst_loose": [bool(x) for x in res["inst_level_loose_acc"]], "finish": r["finish"],
+                    "tokens": r["tokens"], "reasoning_chars": len(r["reasoning"]), "s": round(time.time() - t0, 1),
+                    "response": r["text"]}
+        return pmap(one, idx, self.parallel, "ifeval")
+
+
+class GPQA:
+    parallel = 2
+    TEMPLATE = ("Answer the following multiple choice question. The last line of your response should be of the "
+                "following format: 'Answer: $LETTER' (without quotes) where LETTER is one of ABCD. Think step by step "
+                "before answering.\n\n{q}\n\nA) {a}\nB) {b}\nC) {c}\nD) {d}")
+    ANSWER = re.compile(r"(?i)answer\s*[:：]\s*\(?\s*([ABCD])\b")
+
+    def __init__(self, job):
+        rows, self.data = dataset("Idavidrein/gpqa", "gpqa_diamond", "train")
+        self.budget = int(job["budget"])
+        self.qs = []
+        for k, r in enumerate(rows):
+            opts = [r["Correct Answer"], r["Incorrect Answer 1"], r["Incorrect Answer 2"], r["Incorrect Answer 3"]]
+            order = list(range(4))
+            random.Random(1000 + k).shuffle(order)
+            self.qs.append({"k": k, "q": r["Question"].strip(), "opts": [opts[i].strip() for i in order],
+                            "gold": "ABCD"[order.index(0)], "id": r.get("Record ID", str(k))})
+        self.settings = {"budget_tokens": self.budget, "prompt": "simple-evals zero-shot CoT", "option_shuffle_seed": "1000+k",
+                         "decoding": "greedy (temperature 0, top_k 1, seed 0)", "parallel_slots": self.parallel,
+                         "modes": "nothink: thinking disabled in the chat template; forced: default thinking, at the "
+                                  "budget the thinking block is closed and 'Answer:' is forced (6 tokens); think: "
+                                  "default thinking, truncated = wrong", "unanswered": "wrong"}
+
+    def items(self):
+        return len(self.qs)
+
+    def ctx(self):
+        return self.parallel * (self.budget + 2048)
+
+    def run(self, srv, job, mode, idx):
+        b = self.budget
+
+        def one(i):
+            it = self.qs[i]
+            prompt = self.TEMPLATE.format(q=it["q"], a=it["opts"][0], b=it["opts"][1], c=it["opts"][2], d=it["opts"][3])
+            t0 = time.time()
+            forced = ""
+            if mode == "forced":
+                raw = post(srv.base + "/apply-template", {"messages": [{"role": "user", "content": prompt}]})["prompt"]
+                r = post(srv.base + "/completion", {"prompt": raw, "n_predict": b, "temperature": 0, "top_k": 1,
+                                                     "seed": 0, "cache_prompt": True})
+                text, reasoning = r.get("content") or "", ""
+                limited = r.get("stop_type") == "limit" or bool(r.get("stopped_limit"))
+                used = int(r.get("tokens_predicted") or 0)
+                if limited:
+                    tail = ("\n</think>\n\n" if "<think>" in raw + text and "</think>" not in text else "\n") + "Answer:"
+                    try:
+                        r2 = post(srv.base + "/completion", {"prompt": raw + text + tail, "n_predict": 6, "temperature": 0,
+                                                              "top_k": 1, "seed": 0, "cache_prompt": True})
+                    except urllib.error.HTTPError as e:
+                        print(f"forced tail failed for item {it['k']}: HTTP {e.code}", flush=True)
+                        r2 = {"content": ""}
+                    forced = tail + (r2.get("content") or "")
+                    used += int(r2.get("tokens_predicted") or 0)
+                full = text + forced
+                final = THINK.sub("", full) if "</think>" in full else full.split("</think>")[-1]
+                fin = "length" if limited else "stop"
+            else:
+                r = chat(srv, job, mode, prompt, b)
+                final, reasoning, fin, used = THINK.sub("", r["text"]), r["reasoning"], r["finish"], r["tokens"]
+                text = r["text"]
+            hits = self.ANSWER.findall(final)
+            pred = hits[-1].upper() if hits else None
+            return {"item": it["k"], "record_id": it["id"], "gold": it["gold"], "pred": pred,
+                    "score": float(pred == it["gold"]), "finish": fin, "forced": bool(forced), "tokens": used,
+                    "reasoning_chars": len(reasoning) or len(text), "s": round(time.time() - t0, 1),
+                    "tail": final[-300:]}
+        return pmap(one, idx, self.parallel, f"gpqa-{mode}")
+
+
+class HumanEvalPlus:
+    max_tokens, parallel = 1024, 4
+    PROMPT = ("Complete the following Python function. Reply with the complete function, including its signature and "
+              "any imports it needs, in a single ```python code block.\n\n```python\n{p}\n```")
+
+    def __init__(self, job):
+        from evalplus.data import get_human_eval_plus
+
+        self.problems = get_human_eval_plus()
+        self.ids = sorted(self.problems, key=lambda t: int(t.split("/")[-1]))
+        self.data = {"repo": "evalplus/HumanEvalPlus", "version": f"evalplus {pkg('evalplus')} default",
+                     "n_total": len(self.ids)}
+        self.settings = {"max_tokens": self.max_tokens, "prompt": self.PROMPT, "decoding": "greedy (temperature 0, top_k 1)",
+                         "extraction": "last ```python block, evalplus.sanitize with the entry point; prompt prepended "
+                                       "if the function is missing", "scoring": "evalplus.evaluate pass@1, base and plus "
+                                       "tests, run without secrets in the environment", "parallel_slots": self.parallel}
+
+    def items(self):
+        return len(self.ids)
+
+    def ctx(self):
+        return self.parallel * (self.max_tokens + 1024)
+
+    def extract(self, tid: str, text: str) -> str:
+        p = self.problems[tid]
+        blocks = re.findall(r"```(?:python|py)?\s*\n(.*?)```", text, re.S)
+        code = blocks[-1] if blocks else text
+        if f"def {p['entry_point']}" not in code:
+            code = p["prompt"] + code
+        try:
+            from evalplus.sanitize import sanitize
+
+            code = sanitize(code, p["entry_point"]) or code
+        except Exception:  # noqa: BLE001
+            pass
+        return code
+
+    def run(self, srv, job, mode, idx):
+        def one(i):
+            tid = self.ids[i]
+            t0 = time.time()
+            r = chat(srv, job, mode, self.PROMPT.format(p=self.problems[tid]["prompt"].strip()), self.max_tokens)
+            text = THINK.sub("", r["text"])
+            return {"item": tid, "solution": self.extract(tid, text), "finish": r["finish"], "tokens": r["tokens"],
+                    "reasoning_chars": len(r["reasoning"]), "s": round(time.time() - t0, 1), "response": r["text"]}
+        rows = pmap(one, idx, self.parallel, "humaneval+")
+        return self.score(rows)
+
+    def score(self, rows):
+        work = Path(f"he_{time.time_ns()}")
+        work.mkdir()
+        samples = work / "samples.jsonl"
+        have = {r["item"]: r["solution"] for r in rows}
+        with open(samples, "w") as fh:  # evalplus wants every task: the rest of the shard gets an empty solution
+            for tid in self.ids:
+                fh.write(json.dumps({"task_id": tid, "solution": have.get(tid, "")}) + "\n")
+        env = {k: v for k, v in os.environ.items() if not re.search(r"TOKEN|SECRET|KEY|PASSWORD", k, re.I)}
+        subprocess.run([sys.executable, "-m", "evalplus.evaluate", "--dataset", "humaneval", "--samples", str(samples),
+                        "--parallel", str(os.cpu_count() or 4), "--i-just-wanna-run"], check=True, env=env)
+        res = json.loads((work / "samples_eval_results.json").read_text())["eval"]
+        for r in rows:
+            e = (res.get(r["item"]) or [{}])[0]
+            r["base_pass"] = e.get("base_status") == "pass"
+            r["plus_pass"] = e.get("plus_status") == "pass" and r["base_pass"]
+            r["score"] = float(r["plus_pass"])
+        shutil.rmtree(work, ignore_errors=True)
+        return rows
+
+
+class GlobalMMLULite:
+    parallel = 4
+    PROMPT = ("The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct "
+              "answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d}")
+
+    def __init__(self, job):
+        self.langs = [x for x in job["langs"].split(",") if x]
+        self.qs, self.data = [], {"repo": "CohereLabs/Global-MMLU-Lite", "split": "test", "languages": {}}
+        for lang in self.langs:
+            rows, prov = dataset("CohereLabs/Global-MMLU-Lite", lang, "test")
+            self.data["languages"][lang] = {"revision": prov["revision"], "n": len(rows)}
+            self.data["revision"] = prov["revision"]
+            for r in rows:
+                self.qs.append({"lang": lang, "id": r["sample_id"], "q": r["question"],
+                                "opts": [r["option_a"], r["option_b"], r["option_c"], r["option_d"]],
+                                "gold": str(r["answer"]).strip().upper()[:1],
+                                "cs": r.get("cultural_sensitivity_label", ""), "subject": r.get("subject", "")})
+        self.settings = {"prompt": self.PROMPT + " (English instruction for every language)",
+                         "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token "
+                                   "log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+                         "thinking": "disabled where the template allows", "parallel_slots": self.parallel}
+
+    def items(self):
+        return len(self.qs)
+
+    def ctx(self):
+        return self.parallel * 2048
+
+    def run(self, srv, job, mode, idx):
+        def one(i):
+            it = self.qs[i]
+            t0 = time.time()
+            prompt = self.PROMPT.format(q=it["q"], a=it["opts"][0], b=it["opts"][1], c=it["opts"][2], d=it["opts"][3])
+            raw = post(srv.base + "/apply-template", {"messages": [{"role": "user", "content": prompt}],
+                                                       **think_kwargs(job, mode)})["prompt"]
+            r = post(srv.base + "/completion", {"prompt": raw + "Answer:", "n_predict": 1, "n_probs": 40,
+                                                 "temperature": 0, "top_k": 1, "seed": 0})
+            cand = {}
+            for step in (r.get("completion_probabilities") or [])[:1]:
+                for t in step.get("top_logprobs") or step.get("probs") or []:
+                    s = (t.get("token") if "token" in t else t.get("tok_str", "")).strip().strip("(").upper()
+                    lp = t["logprob"] if "logprob" in t else __import__("math").log(max(t.get("prob", 0), 1e-12))
+                    if s in ("A", "B", "C", "D") and (s not in cand or lp > cand[s]):
+                        cand[s] = lp
+            pred = max(cand, key=cand.get) if cand else None
+            return {"item": f"{it['lang']}:{it['id']}", "lang": it["lang"], "cs": it["cs"], "subject": it["subject"],
+                    "gold": it["gold"], "pred": pred, "score": float(pred == it["gold"]),
+                    "letter_logprobs": {k: round(v, 4) for k, v in cand.items()}, "tokens": 0,
+                    "s": round(time.time() - t0, 2)}
+        return pmap(one, idx, self.parallel, "gmmlu")
+
+
+TASKS = {"ifeval": IFEval, "gpqa": GPQA, "humanevalplus": HumanEvalPlus, "gmmlu": GlobalMMLULite}
+
+
+def run_speed(job: dict, path: str, bin_dir: str, limit: int) -> list[dict]:
+    reps = "1" if limit else "3"
+    plan = [["-p", "512,4096" if limit else "512,4096,16384", "-n", "0"],
+            ["-p", "0", "-n", "64", "-d", "0,4096" if limit else "0,4096,16384"]]
+    rows = []
+    for args in plan:
+        cmd = [f"{bin_dir}/llama-bench", "-m", path, "-t", str(os.cpu_count() or 4), "-r", reps, "-o", "json", *args]
+        print(" ".join(cmd), flush=True)
+        p = subprocess.run(cmd, capture_output=True, text=True)
+        if p.returncode:
+            print(p.stderr[-2000:], flush=True)
+            raise RuntimeError(f"llama-bench exit {p.returncode}")
+        for res in json.loads(p.stdout):
+            n_p, n_g, d = res.get("n_prompt", 0), res.get("n_gen", 0), res.get("n_depth", 0)
+            test = f"pp{n_p}" if n_p else f"tg{n_g}" + (f"@d{d}" if d else "")
+            samples_ns = res.get("samples_ns") or []
+            rows.append({"item": test, "test": test, "n_prompt": n_p, "n_gen": n_g, "depth": d,
+                         "tok_s_mean": res.get("avg_ts"), "tok_s_sd": res.get("stddev_ts"),
+                         "tok_s_samples": res.get("samples_ts"),
+                         # prefill time of n_prompt tokens = time to first token (template/tokenizer time excluded)
+                         "ttft_s_samples": [round(ns / 1e9, 3) for ns in samples_ns] if n_p else None,
+                         "build": f"{res.get('build_number', '')}-{res.get('build_commit', '')}",
+                         "flash_attn": res.get("flash_attn"), "n_threads": res.get("n_threads"),
+                         "n_batch": res.get("n_batch"), "n_ubatch": res.get("n_ubatch"), "type_k": res.get("type_k"),
+                         "cpu_info": res.get("cpu_info"), "score": 0})
+    return rows
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--job", required=True)
+    ap.add_argument("--bin", default="llama-bin")
+    ap.add_argument("--out", default="results")
+    a = ap.parse_args()
+    job = json.loads(a.job)
+    from huggingface_hub import hf_hub_download
+
+    out = Path(a.out)
+    out.mkdir(parents=True, exist_ok=True)
+    env = environment()
+    limit, mode = int(job.get("limit") or 0), job["mode"]
+    task = None if job["task"] == "speed" else TASKS[job["task"]](job)
+    files = json.loads(job["files"])
+    ok = True
+    for f in files:
+        t_start = time.time()
+        q = f["quant"]
+        slug = re.sub(r"[^A-Za-z0-9_.-]+", "_", f"{job['task']}_{job['id']}_{q}_{mode}_{job['shard']}_{env['machine_id']}")
+        try:
+            path = retry(lambda: hf_hub_download(job["repo"], f["file"], revision=job["revision"], token=TOKEN))
+            digest = sha256(path)
+            if f.get("sha256") and len(f["sha256"]) == 64 and digest != f["sha256"]:
+                raise RuntimeError(f"sha256 mismatch for {f['file']}: {digest} vs Hub {f['sha256']}")
+            if task is None:
+                rows, extra = run_speed(job, path, a.bin, limit), {"settings": {"repeats": 1 if limit else 3,
+                                                                              "warmup": "1 (llama-bench default)",
+                                                                              "threads": os.cpu_count()}}
+                build, tmpl = rows[0]["build"] if rows else "", ""
+            else:
+                idx = shard(task.items(), job["shard"], limit)
+                with Server(a.bin, path, task.ctx(), task.parallel, out / f"{slug}.server.log") as srv:
+                    build, tmpl = srv.props.get("build_info", ""), srv.template_hash()
+                    rows = task.run(srv, job, mode, idx)
+                extra = {"settings": task.settings, "dataset": task.data}
+            rec = {"task": job["task"], "id": job["id"], "model_id": job["model_id"],
+                   "base_revision": job.get("base_revision", ""), "repo": job["repo"], "revision": job["revision"],
+                   "file": f["file"], "file_size": f.get("size") or os.path.getsize(path), "file_sha256": digest,
+                   "quant": q, "mode": mode, "think": job["think"], "shard": job["shard"], "limit": limit,
+                   "llama_build": build, "chat_template_sha": tmpl, "env": env, **extra,
+                   "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+                   "wall_s": round(time.time() - t_start, 1), "n": len(rows), "rows": rows}
+            (out / f"{slug}.json").write_text(json.dumps(rec))
+            summ = sum(r.get("score", 0) for r in rows) / max(1, len(rows))
+            print(f"QEVAL_DONE {slug} n={len(rows)} mean={summ:.4f} wall={rec['wall_s']}s", flush=True)
+        except Exception as e:  # noqa: BLE001 - keep the other quants of the job
+            ok = False
+            print(f"::error::{slug}: {type(e).__name__}: {str(e)[:400]}", flush=True)
+        finally:
+            try:  # free the runner disk before the next quant (BF16 4B = 8 GB)
+                cache = Path(path).resolve() if "path" in locals() else None
+                if cache and cache.exists():
+                    cache.unlink()
+            except Exception:  # noqa: BLE001
+                pass
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
