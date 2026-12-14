@@ -192,6 +192,24 @@ largest one has a GPQA Diamond score (\AV{acl.rq1.recent.gpqadiamond.model}, rel
 (\AV{acl.rq1.recent.lmarenatext.model}, \AV{acl.rq1.recent.lmarenatext.inhq}\% win rate), but none has a score on
 IFEval, BigCodeBench, RULER 128k or LongBench v2.
 
+\paragraph{Cache precision and expert offload.} Two runtime options change what fits without changing any score.
+An 8-bit key-value cache halves the cache: of the \AV{acl.rq1.kvcount.models} edge language models, the number that
+fit the 16\,GB laptop rises from \AV{acl.rq1.kvcount.32k.kv16} to \AV{acl.rq1.kvcount.32k.kv8} at 32k tokens and from
+\AV{acl.rq1.kvcount.128k.kv16} to \AV{acl.rq1.kvcount.128k.kv8} at 128k (appendix Table~\ref{tab:acl-rq1-kvcount}).
+In the frontier it only fills the LongBench v2 cell (\AV{acl.rq1.kv8.longbenchv2.inhq}\%, lossless); RULER 128k stays
+at \AV{acl.rq1.kv8.ruler128k.inhq}\%. Mixture-of-experts models can also keep their experts memory-mapped on disk and
+only the active parameters resident. We add this as a PREDICTED, unmeasured fit variant (resident memory = file size
+$\times$ active/total parameters + runtime + cache; GGUF files only; speed under offload is not modelled). It adds
+\AV{acl.rq1.offload.cpu4c8g.added} of \AV{acl.rq1.offload.moe} mixture-of-experts language models on the 8\,GB laptop
+and none of the cataloged files on the 16\,GB laptop, where \AV{acl.rq1.offload.cpu4c16g.base} already fit whole
+(\AV{acl.rq1.offload.cpu4c16g.added.extrap} more with extrapolated files of models above 10B). One 16\,GB frontier
+cell moves (\AV{acl.rq1.offload.changed}): \AV{acl.rq1.offload.lmarenatext.inhq.model} (\AV{acl.rq1.offload.lmarenatext.active}B
+of \AV{acl.rq1.offload.lmarenatext.total}B active, a \AV{acl.rq1.offload.lmarenatext.disk}\,GB file with about
+\AV{acl.rq1.offload.lmarenatext.resident}\,GB resident) raises the arena win rate from
+\AV{acl.rq1.tier.cpu4c16g.lmarenatext.inhq}\% to \AV{acl.rq1.offload.lmarenatext.inhq}\% (appendix
+Table~\ref{tab:acl-rq1-offload}). Because every token can touch different experts on disk, we expect it to be slow,
+and we do not count it in the headline.
+
 \paragraph{Selection effects and audit scope.} Picking the best of many noisy scores inflates the winner. A
 parametric split-half check (choose the best candidate on half of the items, score it on the other half) puts this
 optimism on the 16\,GB laptop at \AV{acl.rq1.wc.ifeval.optimism} points for IFEval (\AV{acl.rq1.wc.ifeval.n}
@@ -249,6 +267,7 @@ reference.
 % quartile. Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
 %
 % Appendix tables added in round 3: tab_acl_rq1_nocap.tex (16 GB laptop by fit only; label tab:acl-rq1-nocap).
+% LinkedIn round: tab_acl_rq1_kvcount.tex (tab:acl-rq1-kvcount), tab_acl_rq1_offload.tex (tab:acl-rq1-offload).
 % Round 4: tab_acl_rq1_funnel.tex (label tab:acl-rq1-funnel): why n differs between coverage, frontier and cells tables.
 %
 % Caption, tab_acl_rq1_tiers: Best model per metric on each of the ten edge device tiers, as % of the best open model.
