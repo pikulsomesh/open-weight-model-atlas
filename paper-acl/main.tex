@@ -46,6 +46,14 @@
 %% Figures and tables: paper-acl/generated first, then the shared ICML generators.
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\IfFileExists{../paper/generated/#2.pdf}{\includegraphics[width=#1]{../paper/generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run build.sh}}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\IfFileExists{../paper/generated/#1.tex}{\input{../paper/generated/#1.tex}}{\PH{#1.tex missing: run build.sh}}}}
+%% Appendix tables: one-column float when the table fits a column (at most 8% shrink), else two-column.
+\newsavebox{\atbox}
+\newcommand{\autotab}[3]{\sbox{\atbox}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#1}}%
+  \ifdim\wd\atbox>1.08\columnwidth
+    \begin{table*}[!htbp]\centering\begin{adjustbox}{max width=\textwidth}\usebox{\atbox}\end{adjustbox}\caption{#2}\label{#3}\end{table*}%
+  \else
+    \begin{table}[!htbp]\centering\begin{adjustbox}{max width=\columnwidth}\usebox{\atbox}\end{adjustbox}\caption{#2}\label{#3}\end{table}%
+  \fi}
 
 \newcommand{\atlas}{the Atlas\xspace}
 \newcommand{\Atlas}{The Atlas\xspace}
@@ -78,6 +86,9 @@
 \appendix
 %% Appendix tables: zebra rows and palette-coloured rules for readability.
 \AtBeginEnvironment{tabular}{\rowcolors{2}{atlasrow}{white}\arrayrulecolor{atlasred}}
+\setcounter{topnumber}{5}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{9}\setcounter{dbltopnumber}{5}%
+\renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.95}\renewcommand{\textfraction}{.04}%
+\renewcommand{\floatpagefraction}{.6}\renewcommand{\dbltopfraction}{.95}\renewcommand{\dblfloatpagefraction}{.6}%
 \input{sections/A_appendix}
 
 \end{document}
