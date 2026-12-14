@@ -39,7 +39,12 @@ jobs:
           MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[gpqa {0}]', inputs.filters) }}
         run: python3 gpqa/plan.py --commit-message "$MSG"
       - id: refs
-        run: echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp '${{ inputs.llama_ref || 'master' }}' | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+        env: {REF: "${{ inputs.llama_ref || 'master' }}"}
+        run: |
+          # a full commit sha is used as is (ls-remote only matches ref names)
+          if [[ "$REF" =~ ^[0-9a-f]{40}$ ]]; then sha=$REF; else sha=$(git ls-remote https://github.com/ggml-org/llama.cpp "$REF" | head -1 | cut -f1); fi
+          test -n "$sha" || { echo "::error::llama.cpp ref $REF not found"; exit 1; }
+          echo "llama_sha=$sha" >> "$GITHUB_OUTPUT"
 
   build:
     needs: plan
