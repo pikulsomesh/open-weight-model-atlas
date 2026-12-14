@@ -14,6 +14,8 @@ try {
   const page = await browser.newPage({ viewport: { width: 1200, height: 900 } });
   const errors = []; page.on("pageerror", (e) => errors.push(e.message));
   await page.goto(`http://localhost:${port}/findings.html`);
+  // Sections are folded questions; open them all to check every chart and table.
+  await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   await page.waitForSelector(".cu-chart svg");
   const d = await page.evaluate(async () => (await fetch("data/catchup.json")).json());
   const rows = await page.$$eval("#cu-table tbody tr", (r) => r.length);
@@ -25,7 +27,7 @@ try {
   if (bad) fail(bad + " charts lack a frontier line or table view");
   const tiles = await page.$$eval("#cu-tiles .tile", (t) => t.length);
   if (tiles < 2) fail("expected headline tiles");
-  if (!/findings\.html/.test(await page.getAttribute("nav a[aria-current]", "href"))) fail("nav should mark Findings");
+  if (!(await page.$("nav a[href=\"about.html\"]"))) fail("nav should link Research");
   // Pareto: chart redraws per benchmark; joint-front points match the data.
   await page.waitForSelector("#par-chart svg");
   const par = await page.evaluate(async () => (await fetch("data/pareto.json")).json());

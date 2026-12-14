@@ -1,4 +1,4 @@
-# License batches for the Phase 4 audit (2026-12-13)
+# License batches for the Phase 4 audit (2026-12-14)
 
 Raw license texts exported by `pipeline/export_license_batch.py`. Not audit decisions; not legal advice.
 
@@ -135,4 +135,4 @@ Paste one batch into an audit chat with this prompt:
 | [batch_125.md](batch_125.md) | `finetrainers/cakeify`, `joeygambino/joyai-echo-ltx23-echovid-ltxaud-surgical-int8`, `dphn/dolphin-2.9.4-gemma2`, `manu/sentence-croissant-alpha-v0.3`, `vita-mllm/vita-1.5`, `guoyww/animatediff-motion-adapter-v1-4`, `nvidia/cosmos-1.0-diffusion`, `matthijs/mms-tts-eng`, `abacusai/dracarys`, `yaolily/timechat-captioner-grpo` |
 | [batch_126.md](batch_126.md) | `abacusai/smaug-qwen2`, `nekochu/stable-audio-open-1.0-music`, `nvidia/anyflow-far-wan2.1`, `alibaba-pai/cogvideox-fun-v1.5-reward-loras`, `finetrainers/pika-dissolve`, `duoneural/cosmos3-nano-abliterated`, `yifanzhang114/slime-vicuna`, `argilla-warehouse/llama-3.1`, `sentientagi/dobby-mini-leashed-llama-3.1`, `artigenz/artigenz-coder-ds` |
 | [batch_127.md](batch_127.md) | `maziyarpanahi/calme-2.1-qwen2.5`, `syzygyresearch/miniac-embed`, `orcarouter/gigachat4`, `google/codegemma-1.1`, `zero-vision/llama-3-mixsensev1-1`, `yifanzhang114/slime-llama3`, `ace-music/ace-music-v1-flash`, `caskcsg/llama-3`, `jcorners/ingot`, `apple/fastframes-l` |
-| [batch_128.md](batch_128.md) | `apple/fastframes-s`, `literal-labs/whittle`, `rain1011/pyramid-flow-sd3`, `mehdi-hf/chatterbox-farsi` |
+| [batch_128.md](batch_128.md) | `apple/fastframes-s`, `literal-labs/whittle`, `rain1011/pyramid-flow-sd3`, `mehdi-hf/chatterbox-farsi`, `kandinskylab/kandinsky-wm-1.5-av` |

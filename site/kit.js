@@ -17,7 +17,7 @@
     const tier = $("tier").value, lic = $("lic").value;
     history.replaceState(null, "", `#tier=${tier}&lic=${lic}`);
     const t = META.tiers.find((x) => x.id === tier);
-    $("tier-note").textContent = t ? `${t.name}. Example: ${t.representative}.` : "";
+    $("tier-note").textContent = t ? `For example: ${window.ATLAS_DEVICE ? window.ATLAS_DEVICE.example(t) : t.representative}.` : "";
     const kit = K.kits[`${tier}|${lic}`];
     if (!kit) { $("kit-tables").innerHTML = '<p class="muted">No data for this device.</p>'; return; }
     const firsts = Object.values(kit.routes).map((c) => c[0]);
@@ -60,18 +60,49 @@
     };
   }
 
+  const DEV = window.ATLAS_DEVICE;
+  const tierName = (id) => META.tiers.find((t) => t.id === id)?.name || id;
+  function show() {
+    // After confirming, the device and license stay changeable from the two menus.
+    $("confirm").hidden = true; $("results").hidden = false; $("controls").hidden = false; $("tier-note").hidden = false;
+    render();
+  }
+  // Step 1: show the guess, say what it is based on, and let the visitor confirm or pick another.
+  function ask(g, def) {
+    const ok = (id) => META.tiers.some((t) => t.id === id);
+    const tier = ok(g.tier) ? g.tier : def;
+    const alts = (g.alts || []).filter((a) => ok(a) && a !== tier);
+    $("confirm").hidden = false; $("results").hidden = true; $("controls").hidden = true; $("tier-note").hidden = true;
+    $("confirm").innerHTML = `<h2>Is this your device?</h2>
+      <p class="guess">It looks like you are on ${esc(g.kind || "this kind of device")}: <strong>${esc(tierName(tier))}</strong>.</p>
+      <p class="small muted">Based on what your browser shares${g.seen?.length ? ": " + esc(g.seen.join(", ")) : ""}. Websites cannot see exactly how much memory a device has, so please check.</p>
+      <div class="confirm-actions">
+        <button type="button" class="primary" data-pick="${esc(tier)}" id="dev-yes">Yes, show what fits</button>
+        ${alts.map((a) => `<button type="button" data-pick="${esc(a)}">No, it is ${esc(tierName(a))}</button>`).join("")}
+        <button type="button" class="link" id="dev-other">Pick another device</button>
+      </div>`;
+    $("confirm").onclick = (e) => {
+      const b = e.target.closest("[data-pick]");
+      if (b) { $("tier").value = b.dataset.pick; DEV?.save(b.dataset.pick); show(); return; }
+      if (e.target.closest("#dev-other")) { $("tier").value = tier; show(); $("tier").focus(); }
+    };
+  }
+
   async function init() {
     [K, META] = await Promise.all(["data/kits.json", "data/meta.json"].map((u) => fetch(u).then((r) => r.json())));
     for (const a of META.areas) for (const s of a.sub_areas) { subName[s.id] = s.name; areaOf[s.id] = a; }
     const def = META.edge?.fit_tiers?.[0] || "cpu_4c_16g";
     $("tier").innerHTML = META.tiers.map((t) => `<option value="${esc(t.id)}">${esc(t.name)}</option>`).join("");
     const h = readHash();
-    $("tier").value = h.tier && META.tiers.some((t) => t.id === h.tier) ? h.tier : def;
+    const known = (id) => id && META.tiers.some((t) => t.id === id);
     if (h.lic === "any") $("lic").value = "any";
-    $("tier").onchange = render; $("lic").onchange = render;
+    $("tier").onchange = () => { DEV?.save($("tier").value); show(); }; $("lic").onchange = render;
+    // A shared link or an earlier confirmation goes straight to the list; otherwise guess and ask.
+    const start = known(h.tier) ? h.tier : known(DEV?.saved()) ? DEV.saved() : null;
+    if (start) { $("tier").value = start; show(); }
+    else ask(DEV ? DEV.guess() : { tier: def, alts: [], seen: [] }, def);
     $("footer").insertAdjacentHTML("afterbegin", `Atlas snapshot ${esc(K.atlas_snapshot)}. `);
     if (CFG.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(CFG.repoUrl)}">Source code</a>.`);
-    render();
   }
   init().catch((e) => { $("kit-tables").innerHTML = `<p class="error">Could not load the kit data: ${esc(e.message)}</p>`; });
 })();

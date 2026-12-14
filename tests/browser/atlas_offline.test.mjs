@@ -22,12 +22,15 @@ try {
   // Default view: a shortlist for the edge device tier (meta.edge.fit_tiers), one matrix column.
   await page.goto(`http://localhost:${port}/`);
   await page.waitForSelector("#shortlist h2, #shortlist p");
-  const defHw = await page.inputValue("#hw");
+  const hwVal = () => page.$eval('#hw input:checked', (i) => i.value);
+  const pickHw = (v) => page.check(`#hw input[value="${v}"]`);
+  const defHw = await hwVal();
   const fitTier = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).edge?.fit_tiers?.[0]);
   if (fitTier && defHw !== fitTier) fail(`default hardware should be ${fitTier}, got ${defHw}`);
   if (fitTier && !(await page.$$("#shortlist .pick")).length && !/No model fits/.test(await page.textContent("#shortlist"))) fail("shortlist should show picks or say none fit");
+  if ((await page.$$("#shortlist .pick")).length > 3) fail("show at most three top picks");
   await page.goto(`http://localhost:${port}/#hw=all`);
-  await page.waitForSelector("#matrix thead th");
+  await page.waitForSelector("#matrix thead th", { state: "attached" });
   if (await page.isHidden("#sample-banner")) fail("sample banner should show when atlas.json is missing");
   // Columns = compute tiers, rows = models.
   const nTiers = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).tiers.length);
@@ -36,18 +39,19 @@ try {
   const nRows = () => page.$$eval("#matrix tbody tr", (r) => r.length);
   const rows = await nRows();
   if (rows < 2) fail("expected models as rows, got " + rows);
+  await page.click("details.f-more summary");
   await page.check("#show-large");
   const rowsAll = await nRows();
   if (!(rowsAll > rows)) fail("show-large should add reference rows");
   // License tiers show plain-language names, not bare letters.
   const legend = await page.textContent("#lic-legend");
   for (const w of ["Commercial OK", "Non-commercial", "Not reviewed"]) if (!legend.includes(w)) fail("license legend missing " + w);
-  await page.selectOption("#lic-use", "permissive");
+  await page.check('#lic-use input[value="permissive"]');
   if (!page.url().includes("lic=A")) fail("use preset should set the tiers in the URL");
-  await page.selectOption("#lic-use", "any");
+  await page.check('#lic-use input[value="any"]');
   await page.click("details.lic-more summary");
   await page.uncheck('#lic-boxes input[value="D"]');
-  if (await page.inputValue("#lic-use") !== "custom") fail("custom tier pick should show as custom");
+  if (await page.$eval("#lic-use input:checked", (i) => i.value) !== "custom") fail("custom tier pick should show as custom");
   const rows2 = await nRows();
   if (!(rows2 < rowsAll)) fail("license filter did not remove a row");
   if (!page.url().includes("lic=")) fail("filters should be kept in the URL");
@@ -64,31 +68,48 @@ try {
   await page.selectOption("#ev-filter", "all");
   // Hardware: one device = one column, kept in the URL.
   // A non-default device goes into the URL; the default (edge tier) is left out of it.
-  const hwOpts = await page.$$eval("#hw option", (o) => o.map((x) => x.value).filter((v) => v !== "all"));
+  const hwOpts = await page.$$eval("#hw input", (o) => o.map((x) => x.value).filter((v) => v !== "all"));
   const hwId = hwOpts.includes("gpu_16g") ? "gpu_16g" : hwOpts[hwOpts.length - 1];
-  await page.selectOption("#hw", hwId);
+  await pickHw(hwId);
   const oneCol = await page.$$eval("#matrix thead th", (t) => t.length - 1);
   if (oneCol !== 1 && !/No models match/.test(await page.textContent("#matrix"))) fail("one device should show one column, got " + oneCol);
   if (!page.url().includes("hw=" + hwId)) fail("hardware should be kept in the URL");
-  await page.selectOption("#hw", "all");
+  await pickHw("all");
   if (!page.url().includes("hw=all")) fail("compare-all should be kept in the URL");
   // Family filter: options come from the data; picking one keeps only that family.
-  const fams = await page.$$eval("#fam option", (o) => o.map((x) => x.value).filter(Boolean));
+  const fams = await page.$$eval("#fam input", (o) => o.map((x) => x.value).filter(Boolean));
   if (!fams.length) fail("family dropdown is empty");
-  await page.selectOption("#fam", fams[0]);
+  await page.check(`#fam input[value="${fams[0]}"]`);
   const famRows = await page.$$eval("#matrix tbody th .muted", (t) => t.map((x) => x.textContent));
   if (!famRows.length || famRows.some((t) => !t.includes(fams[0]))) fail("family filter kept other families: " + famRows.join(" | "));
   if (!page.url().includes("fam=")) fail("family should be kept in the URL");
-  await page.selectOption("#fam", "");
+  await page.check('#fam input[value=""]');
   // Area switch.
   await page.click('#areas button[data-area="speech"]');
-  const sub = await page.inputValue("#sub-area");
+  const sub = await page.$eval('#areas input[name="task"]:checked', (i) => i.value);
   if (!sub.startsWith("speech.")) fail("area tab did not switch: " + sub);
   if (errors.length) fail("page errors: " + errors.join(" | "));
   await page.goto(`http://localhost:${port}/#task=text.chat`);
-  await page.waitForSelector("#matrix thead th");
+  await page.waitForSelector("#matrix thead th", { state: "attached" });
   await page.screenshot({ path: process.env.SHOT || "/tmp/atlas.png", fullPage: true });
+  // Sun/moon toggle switches the theme and remembers it across pages.
+  const theme0 = await page.getAttribute("html", "data-theme");
+  await page.click("#theme-toggle");
+  const theme1 = await page.getAttribute("html", "data-theme");
+  if (!theme1 || theme1 === theme0) fail(`theme toggle did not switch (${theme0} -> ${theme1})`);
+  await page.goto(`http://localhost:${port}/about.html`);
+  if ((await page.getAttribute("html", "data-theme")) !== theme1) fail("theme choice should carry to other pages");
+  await page.goto(`http://localhost:${port}/#task=text.chat`);
+  await page.waitForSelector("#matrix thead th", { state: "attached" });
+  // Guide links (#q=tier,task,lic) set the sidebar.
+  await page.goto(`http://localhost:${port}/#q=cpu_4c_8g,speech.asr,commercial`);
+  await page.waitForSelector("#matrix thead th, #matrix td", { state: "attached" });
+  if ((await page.$eval('#areas input[name="task"]:checked', (i) => i.value)) !== "speech.asr" || (await hwVal()) !== "cpu_4c_8g") fail("#q= should set task and device");
+  if ((await page.$eval("#lic-use input:checked", (i) => i.value)) !== "commercial_ab") fail("#q=...,commercial should pick license tier A or B");
   await page.setViewportSize({ width: 375, height: 800 });
+  if (await page.isVisible("#filters")) fail("filters should fold behind a button on a phone");
+  await page.click("#filters-toggle");
+  if (!(await page.isVisible("#filters"))) fail("filters button should open the filters");
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
   if (sw > 375) fail("horizontal page scroll at phone width: " + sw);
   // The edge bound comes from meta.json (taxonomy edge.max_params), not from code.
@@ -110,9 +131,9 @@ try {
     const errs = [];
     real.on("pageerror", (e) => errs.push(e.message));
     await real.goto(`http://localhost:${port}/`);
-    await real.waitForSelector("#matrix tbody tr th", { timeout: 60000 });
+    await real.waitForSelector("#matrix tbody tr th", { state: "attached", timeout: 60000 });
     if (await real.isVisible("#sample-banner")) fail("real snapshot present but sample banner shown");
-    const defTask = await real.inputValue("#sub-area");
+    const defTask = await real.$eval('#areas input[name="task"]:checked', (i) => i.value);
     if (defTask !== "text.chat") fail("default task should be text.chat (taxonomy order), got " + defTask);
     const n = await real.$$eval("#matrix tbody tr", (r) => r.length);
     console.log("real snapshot:", await real.textContent("#snapshot"), "rows shown:", n);
@@ -142,6 +163,7 @@ try {
     };
     await mp.route(/\/data\/atlas\/measured\.json$/, (r) => r.fulfill({ json: fx }));
     await mp.goto(`http://localhost:${port}/measured.html`);
+    await mp.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
     await mp.waitForSelector("#speed .viz-wrap svg circle", { state: "attached" });
     const nPts = await mp.$$eval("#speed .viz-wrap svg .pt", (e) => e.length);
     if (nPts !== 2) fail("speed chart should plot the 2 Q4_K_M points by default, got " + nPts);

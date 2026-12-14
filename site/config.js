@@ -5,4 +5,6 @@ window.ATLAS_CONFIG = {
   anonymous: true,
   repoUrl: "",   // fill with the anonymous mirror URL if one exists
   issueUrl: "",
+  // The paper (arXiv page) behind the atlas. Empty string = "coming soon" on the About page.
+  paperUrl: "",
 };
