@@ -41,7 +41,7 @@ import csv
 import json
 import math
 import sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
 
@@ -728,6 +728,7 @@ def run(atlas_path, out=OUT, make_fig=True):
     # (7) round-3 checks: no parameter cap on the 16 GB laptop; license tiers of derivatives
     res["nocap"] = nocap(shown, gap, files, meas, pools, tiers, nums, out)
     license_check(atlas, subs, shown, gap, files, meas, views, nums)
+    round4(atlas, subs, shown, gap, files, meas, caps, tiers, views, nums, out)
 
     # tables -----------------------------------------------------------------------------------------------------
     write_tables(out, shown, caps, tiers, views, cov, age, sens, res["round2"])
@@ -1229,6 +1230,154 @@ def license_check(atlas, subs, shown, gap, files, meas, views, nums):
     nums.set("lic.cells.moved.names", ", ".join(sorted(names)) or "none")
 
 
+# --------------------------------------------------------------------------- round-4 checks
+
+def round4(atlas, subs, shown, gap, files, meas, caps, tiers, views, nums, out):
+    """Measured-value provenance, license cost per tier, scored-model funnel, audit/memory-check scope, and a
+    parametric split-half winner's-curse check."""
+    import glob
+    # 1. Measured provenance: published (leaderboard) minus our Q8_0 re-run on the same models, IFEval
+    rows = list(csv.DictReader(open(ROOT / "docs/reports/ifeval_recheck_run47686575302.csv")))
+    lb = [r for r in rows if r["source"] == "leaderboard" and r["published"] and r["measured"]]
+    d = [100 * (float(r["published"]) - float(r["measured"])) for r in lb]
+    nums.set("measprov.ifeval.n", len(d))
+    nums.set("measprov.ifeval.diff.mean", float(np.mean(d)), "{:+.1f}")
+    md = float(np.median(d))
+    nums.set("measprov.ifeval.diff.median", 0.0 if abs(md) < 0.05 else md, "{:+.1f}")
+    nums.set("measprov.ifeval.diff.mad", float(np.median(np.abs(np.array(d) - np.median(d)))), "{:.1f}")
+    nums.set("measprov.ifeval.pubhigher", sum(1 for x in d if x > 0))
+    nums.set("measprov.ifeval.ourshigher", sum(1 for x in d if x < 0))
+    nums.set("measprov.ifeval.agg", "mean of prompt-level and instruction-level strict accuracy")
+    nums.set("measprov.ifeval.ourtemplate", "on" if all(r["chat_template"] == "on" for r in rows) else "mixed")
+    # aggregate used by every PUBLISHED IFEval row that can enter a cell (self-reports excluded)
+    agg = Counter()
+    tmpl = Counter()
+    for r in F.originals(atlas["records"]):
+        v = (r.get("raw_scores") or {}).get("ifeval") or {}
+        st = v.get("settings") or ""
+        if v.get("value") is None or v.get("evidence_level") != "PUBLISHED" or st.lower().startswith("self-reported"):
+            continue
+        agg["oll" if st.startswith("Open LLM Leaderboard v2") else "other"] += 1
+        tmpl["on" if "chat template on" in st else "off"] += 1
+    nums.set("measprov.ifeval.pub.n", sum(agg.values()))
+    nums.set("measprov.ifeval.pub.oll", agg["oll"])
+    nums.set("measprov.ifeval.pub.same", "yes" if agg["other"] == 0 else "no")
+    nums.set("measprov.ifeval.pub.tmplon", tmpl["on"]); nums.set("measprov.ifeval.pub.tmploff", tmpl["off"])
+    # 2. phone tier: why its cells are empty
+    import longctx as LC
+    import yaml
+    pipe = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())
+    us = {t: u for t, _, u in LC.tiers(ROOT)}
+    nums.set("phone.usable", us.get("phone_8g"), "{:.1f}")
+    nums.set("phone.formats", ", ".join(pipe["format_support"]["mobile"]).upper())
+    # funnel of scored models per metric: coverage (edge records) -> chat-scored edge -> <=10B pool -> fits 16 GB
+    pools = {p["metric"]: p for p in shown}
+    L = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
+         r"Metric & Edge, scored & of which base & Frontier pool, edge & Pool $\leq$10B & Fits 16 GB \\", r"\midrule"]
+    for p in shown:
+        m = p["metric"]
+        grp_text = p["sub"].startswith("text.")
+        cov = base = 0
+        for r in F.originals(atlas["records"]):
+            if r.get("hand_resolved") or r.get("role") != "edge":
+                continue
+            if grp_text and r.get("area") != "text" or (not grp_text and r.get("sub_area") != p["sub"]):
+                continue
+            v = (r.get("raw_scores") or {}).get(m) or {}
+            if v.get("value") is None or v.get("evidence_level") not in ("MEASURED", "PUBLISHED") \
+                    or (v.get("settings") or "").lower().startswith("self-reported"):
+                continue
+            cov += 1
+            ns = (r.get("norm_score") or {}).get(r.get("sub_area")) or {}
+            base += "base_check" in (ns.get("method") or "")
+        pe = sum(1 for x in p["pts"] if x["role"] == "edge")
+        p10 = sum(1 for x in p["pts"] if (x["params"] or 1e15) <= 1e10)
+        fit = p.get("cand", ("--",))[0]
+        k = kslug(m)
+        for nm, v in (("cov", cov), ("base", base), ("pooledge", pe), ("pool10b", p10), ("fit16", fit)):
+            nums.set(f"funnel.{k}.{nm}", v)
+        L.append(f"{MLABEL.get(m, m)} & {cov} & {base} & {pe} & {p10} & {fit} \\\\")
+    L += [r"\midrule", r"\multicolumn{6}{@{}p{0.95\linewidth}@{}}{\footnotesize Edge, scored: edge models with a "
+          r"published or measured score (coverage table). Base checkpoints are counted there but never enter a frontier. "
+          r"The frontier pool adds hand-resolved leaderboard rows and models of 9.8--10B that the pipeline classes as "
+          r"reference; Fits 16 GB is the $n$ of the frontier table.} \\", r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_funnel.tex").write_text("% Generated by paper-acl/analyses/rq1_frontier.py. Do not edit.\n"
+                                                + "\n".join(L) + "\n")
+    # 3. license cost per tier (memory view minus memory+commercial view), both bounds, over the gap metrics
+    for t, _ in TIERS_ALL:
+        tn = t.replace("_", "")
+        for ev in ("PUB-orig", "INH-q"):
+            dd = []
+            for p in gap:
+                a = ((views[p["metric"]].get(f"memory.{t}") or {}).get(ev) or {}).get("score")
+                b = ((views[p["metric"]].get(f"both.{t}") or {}).get(ev) or {}).get("score")
+                if a is not None:
+                    dd.append((p["metric"], a - b if b is not None else None))
+            vals = [x for _, x in dd if x is not None]
+            e = kslug(ev).lower()
+            if vals:
+                nums.set(f"licensecost.{tn}.{e}.median", float(np.median(vals)), "{:.1f}")
+                nums.set(f"licensecost.{tn}.{e}.max", max(vals), "{:.1f}")
+                mx = max(dd, key=lambda z: -1 if z[1] is None else z[1])
+                nums.set(f"licensecost.{tn}.{e}.maxmetric", MLABEL.get(mx[0], mx[0]))
+                nums.set(f"licensecost.{tn}.{e}.changed", sum(1 for x in vals if x >= 0.5))
+                nums.set(f"licensecost.{tn}.{e}.n", len(vals))
+            nums.set(f"licensecost.{tn}.{e}.nocomm", sum(1 for _, x in dd if x is None))
+    # 5. scope of the memory check and of the two audits
+    mrows = []
+    for f in sorted(glob.glob(str(ROOT / "docs/reports/memcheck_run*.csv"))):
+        mrows = list(csv.DictReader(open(f)))   # the last run, as paper/figures.memcheck_data
+    ok = [r for r in mrows if r.get("peak_rss_gb") and r.get("exit") in ("0", 0)]
+    nums.set("scope.mem.n", len(ok)); nums.set("scope.mem.nall", len(mrows))
+    nums.set("scope.mem.backend", "llama.cpp llama-bench, CPU only, no mmap, 4,096-token context")
+    nums.set("scope.mem.hardware", "GitHub-hosted ubuntu-24.04 x64 runners (4 vCPU, 16 GB)")
+    cpus = Counter(r["cpu"] for r in ok)
+    nums.set("scope.mem.cpus", len(cpus))
+    nums.set("scope.mem.format", "GGUF text models only")
+    nums.set("scope.mem.quants", ", ".join(q for q, _ in Counter(r["quant"] for r in ok).most_common()).replace("_", "\\_"))
+    mp = list(csv.DictReader(open(ROOT / "curated/audit/match_precision.csv")))
+    lang = {"ifeval", "gpqa_diamond", "lmarena_text", "mteb_mean", "livecodebench", "swebench_verified",
+            "bigcodebench_complete", "ruler_128k", "longbench_v2", "rerank_ndcg10"}
+    ml = [r for r in mp if r["metric"] in lang]
+    nums.set("scope.match.n", len(mp)); nums.set("scope.match.lang", len(ml))
+    cm = Counter(r["metric"] for r in ml)
+    nums.set("scope.match.langmetrics", ", ".join(f"{MLABEL.get(k, k)} {v}" for k, v in cm.most_common()))
+    nums.set("scope.match.gapcovered", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in gap if cm.get(p["metric"])))
+    nums.set("scope.match.gapuncovered", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in gap if not cm.get(p["metric"])))
+    lc = list(csv.DictReader(open(ROOT / "curated/audit/license_second_coding.csv")))
+    nums.set("scope.kappa.n", len(lc))
+    ca = Counter(r["area"] for r in lc)
+    nums.set("scope.kappa.areas", ", ".join(f"{k} {v}" for k, v in sorted(ca.items())))
+    nums.set("scope.kappa.text", ca.get("text", 0) + ca.get("retrieval", 0))
+    # 6. winner's curse, parametric split-half: draw two independent halves of the items for every candidate, pick
+    # the best on half A, score it on half B; optimism = A minus B, in points of the reference, on the 16 GB laptop
+    rng = np.random.default_rng(1)
+    for p in gap:
+        N = N_ITEMS.get(p["metric"])
+        if not N:
+            continue
+        el = []
+        for x in p["pts"]:
+            fs = (CTX_FILES.get(p["metric"]) or files).get(x["model"], [])
+            if "INH-q" in model_scores(x, files, meas, p["metric"], lambda f, fs=fs: file_ok_tier(f, HOST, fs)):
+                el.append(x["y"] / 100)
+        if len(el) < 2:
+            nums.set(f"wc.{kslug(p['metric'])}.n", len(el))
+            continue
+        h = N // 2
+        ys = np.clip(np.array(el), 0, 1)
+        A = rng.binomial(h, np.tile(ys, (4000, 1))) / h
+        B = rng.binomial(h, np.tile(ys, (4000, 1))) / h
+        w = A.argmax(axis=1)
+        opt = 100 * (A[np.arange(len(w)), w] - B[np.arange(len(w)), w]) / (p["ref"]["y"] / 100)
+        same = float(np.mean(ys[w] >= ys.max() - 1e-12))
+        k = kslug(p["metric"])
+        nums.set(f"wc.{k}.n", len(el))
+        nums.set(f"wc.{k}.optimism", float(np.mean(opt)), "{:.1f}")
+        nums.set(f"wc.{k}.optimism.hi", float(np.percentile(opt, 97.5)), "{:.1f}")
+        nums.set(f"wc.{k}.sametop", 100 * same)
+
+
 # --------------------------------------------------------------------------- round-2 checks
 
 N_ITEMS = {"ifeval": 541, "gpqa_diamond": 198, "bigcodebench_complete": 1140, "longbench_v2": 503}
@@ -1458,6 +1607,17 @@ def round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out):
         if fixed:
             nums.set(f"fixed.{name}.median", float(np.median([f(p)["score"] for p in fixed])))
     R["fixed"] = [p["metric"] for p in fixed]
+    # size curve on one fixed set from 2B up (the 1B cap has only IFEval and BigCodeBench; listed per metric)
+    capcols = {f"cap{c / 1e9:g}b": (lambda p, c=c: caps[p["metric"]][c].get("PUB-orig")) for c in CAPS if c >= 2e9}
+    fixed2 = [p for p in gap if all(f(p) for f in capcols.values())]
+    nums.set("fixedcap.n", len(fixed2))
+    nums.set("fixedcap.names", ", ".join(MLABEL.get(p["metric"], p["metric"]) for p in fixed2))
+    for name, f in capcols.items():
+        if fixed2:
+            nums.set(f"fixedcap.{name}.median", float(np.median([f(p)["score"] for p in fixed2])))
+    one = [p for p in gap if caps[p["metric"]][1e9].get("PUB-orig")]
+    nums.set("cap.1b.names", ", ".join(f"{MLABEL.get(p['metric'], p['metric'])} {caps[p['metric']][1e9]['PUB-orig']['score']:.0f}"
+                                        for p in one))
 
     # 4. stale candidate pool: official releases only; largest recent official model on the 16 GB laptop
     def host_best(p, cand, ev):
@@ -1625,7 +1785,7 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
     L = [r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
          r" & \multicolumn{2}{c}{Any device} & \multicolumn{4}{c}{Fits 16 GB laptop} & \multicolumn{2}{c}{Commercial} \\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-9}",
-         r"Metric & $\leq$4B & $\leq$10B & Orig. & Meas. & Lossl. & $n$ & Any size & 16 GB \\", r"\midrule"]
+         r"Metric & $\leq$4B & $\leq$10B & Orig. & Meas.$^\ast$ & Lossl. & $n$ & Any size & 16 GB \\", r"\midrule"]
     for p in shown:
         ar = p["class"] == "arena"
         mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] in ("by-design", "edge-ref") else "")
