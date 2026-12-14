@@ -288,15 +288,18 @@ def load_rerank(root):
 
 
 def load_gpqa(root):
-    p = sorted((root / "docs" / "reports").glob("gpqa_paired_*.json"))
+    """The paired Qwen3.5-9B file with the most paired items (the one that fills the 4 forced-mode items lost to a
+    failed shard from its documented re-run, tools/gpqa_paired.py --q4-extra)."""
+    p = sorted((root / "docs" / "reports").glob("gpqa_paired_run48740315601_vs_48671266704*.json"))
     if not p:
         return None
-    d = json.loads(p[-1].read_text())
+    cand = [(json.loads(x.read_text()), x) for x in p]
+    d, best = max(cand, key=lambda c: c[0]["modes"].get("forced", {}).get("n", 0))
+    p = [best]
     rows = {}
     for f in (root / "docs" / "reports").glob("gpqa_run*.csv"):
         for r in csv.DictReader(f.open()):
-            if r["run_url"].split("/")[-1].split()[0] in (d["q8_run"], d["q4_run"]) or d["q4_run"] in r["run_url"] \
-                    or d["q8_run"] in r["run_url"]:
+            if r.get("mode") and r.get("n") == "198" and (d["q4_run"] in r["run_url"] or d["q8_run"] in r["run_url"]):
                 rows[(r["quant"], r["mode"])] = r
     return dict(summary=d, rows=rows, file=p[-1].name)
 
@@ -343,7 +346,7 @@ def analyse(root, nums, atlas):
                                         ret=statistics.median(rr) if rr else None, rlo=rlo, rhi=rhi,
                                         kld=statistics.median(kk) if kk else None,
                                         beyond=sum(1 for v in per.values() for x in v if abs(x["abs"]) > x["half"] and x["abs"] < 0),
-                                        nfiles=len(g))
+                                        nfiles=len(g), bpw=statistics.median(x["bpw"] for x in g))
             k = f"acl.rq2.mc.{stratum}.b{c}"
             L = ladder[(stratum, c)]
             S(k + ".n", L["n"])
@@ -358,11 +361,15 @@ def analyse(root, nums, atlas):
             if L["kld"] is not None:
                 S(k + ".kld", L["kld"], "{:.3f}")
             S(k + ".beyond", L["beyond"])
+            S(k + ".bpw", L["bpw"], "{:.1f}")
     res["ladder"] = ladder
 
     # KLD (all 13 models incl. SmolLM2) at Q4_K_M and Q8_0, by size and family
     kld = {}
+    mc_bf16 = {p["model"] for p in pts if p["stratum"] == "bf16"}
     for m, qs in by.items():
+        if m not in mc_bf16:
+            continue
         for q in ("Q8_0", "Q4_K_M", "Q2_K"):
             if q in qs and qs[q].get("kld") is not None and qs[q]["ref"] in ("BF16", "F16"):
                 kld.setdefault(q, {})[m] = qs[q]["kld"]
@@ -452,6 +459,10 @@ def analyse(root, nums, atlas):
         if g:
             S(f"acl.rq2.if.qual.{lab}.n", len(g)); S(f"acl.rq2.if.qual.{lab}.abs", sg(statistics.median(g)))
     S("acl.rq2.if.builds", len({p["build8"] for p in pairs} | {p["build4"] for p in pairs}))
+    S("acl.rq2.if.samebuild.n", sum(p["build8"] == p["build4"] for p in pairs))
+    S("acl.rq2.if.build.qeight", " / ".join(sorted({p["build8"] for p in pairs})))
+    S("acl.rq2.if.build.qfour", " / ".join(sorted({p["build4"] for p in pairs})))
+    S("acl.rq2.if.samemachine.n", sum(p["machine8"] == p["machine4"] for p in pairs))
     worst = min(pairs, key=lambda p: p["d"])
     S("acl.rq2.if.worst", sg(worst["d"])); S("acl.rq2.if.worstname", short(worst["model"]))
 
@@ -468,7 +479,17 @@ def analyse(root, nums, atlas):
             S(k + ".p", v["mcnemar_p"], "{:.3f}")
             S(k + ".discq8", v["q8_only"]); S(k + ".discq4", v["q4_only"])
         for (q, mode), r in gp["rows"].items():
-            S(f"acl.rq2.gpqa.{mode}.{q.replace('_', '').lower()}.trunc", r["truncated"])
+            k = f"acl.rq2.gpqa.{mode}.{q.replace('_', '').lower()}"
+            S(k + ".trunc", r["truncated"])
+            S(k + ".truncpct", 100 * int(r["truncated"]) / int(r["n"]))
+            S(k + ".medtok", int(float(r["median_tokens"])), "{:,}")
+            S(k + ".build", r["llama_build"])
+        rc = gp["summary"].get("rerun_check") or {}
+        if rc.get("forced"):
+            S("acl.rq2.gpqa.forced.filled", len(rc["forced"]["filled"]))
+            S("acl.rq2.gpqa.forced.rerun.overlap", rc["forced"]["overlap"])
+            S("acl.rq2.gpqa.forced.rerun.identical", rc["forced"]["identical"])
+        S("acl.rq2.gpqa.file", gp["file"])
         S("acl.rq2.gpqa.model", gp["rows"][next(iter(gp["rows"]))]["model_id"].split("/")[-1])
         S("acl.rq2.gpqa.budget", gp["rows"][next(iter(gp["rows"]))]["budget_tokens"], "{:,}")
 
@@ -641,6 +662,61 @@ def analyse(root, nums, atlas):
         print(f"[acl_quant] long-context block skipped: {e}", file=sys.stderr)
     res["mem"] = memcheck(root, nums)
 
+    # ------------------------------------------------------------ populations (each n with its reason)
+    mc_acc = {p["model"] for p in pts}
+    kld_only = set(by) - mc_acc
+    if_m = {p["model"] for p in pairs}
+    gp_m = {r["model_id"] for r in gp["rows"].values()} if gp else set()
+    S("acl.rq2.pop.lm.mc", len(mc_acc))
+    S("acl.rq2.pop.lm.mc.bf16", len({p["model"] for p in pts if p["stratum"] == "bf16"}))
+    S("acl.rq2.pop.lm.mc.qeight", len({p["model"] for p in pts if p["stratum"] == "q8"}))
+    S("acl.rq2.pop.lm.kldonly", len(kld_only))
+    S("acl.rq2.pop.lm.kldonly.name", ", ".join(short(m) for m in sorted(kld_only)))
+    S("acl.rq2.pop.lm.if", len(if_m))
+    S("acl.rq2.pop.lm.if.withq8", n_models)
+    S("acl.rq2.pop.lm.if.both", n_both)
+    S("acl.rq2.pop.lm.gpqa", len(gp_m))
+    S("acl.rq2.pop.lm.mcif", len(mc_acc & if_m))
+    S("acl.rq2.pop.lm.union", len(mc_acc | if_m | gp_m))
+    S("acl.rq2.pop.lm.unionkld", len(mc_acc | kld_only | if_m | gp_m))
+    allemb = set(eby)
+    fp = {m for m, d in eby.items() if "FP32" in d}
+    lowref = {m for m in fp if emb_value(eby[m]["FP32"]) < 5}
+    conv = {m for m, d in eby.items() if "GGUF:F16" in d}
+    S("acl.rq2.pop.emb.any", len(allemb))
+    S("acl.rq2.pop.emb.fp32", len(fp))
+    S("acl.rq2.pop.emb.lowref", len(lowref))
+    S("acl.rq2.pop.emb.int8", len(ep["int8"]))
+    S("acl.rq2.pop.emb.int8.noint8", len(fp - lowref) - len(ep["int8"]))
+    S("acl.rq2.pop.emb.w4", len(ep["w4"]))
+    S("acl.rq2.pop.emb.w4.notrun", len(fp - lowref) - len(ep["w4"]))
+    S("acl.rq2.pop.emb.gguf.converted", len(conv))
+    S("acl.rq2.pop.emb.gguf.used", len(ep["gguf"]))
+    S("acl.rq2.pop.emb.gguf.failtol", len(conv) - len(ep["gguf"]))
+    S("acl.rq2.pop.emb.gguf.tol", PIPE_TOL, "{:.0f}")
+    S("acl.rq2.pop.emb.gguf.q4vq8", len(res.get("emb_q4q8") or []))
+    S("acl.rq2.pop.rr", len(rk))
+
+    # ------------------------------------------------------------ int8 collapse (PyTorch dynamic int8 path only)
+    dec_re = re.compile(r"qwen|gemma|llama|mistral|phi-|lfm|smollm|nemotron|f2llm|e5-mistral|sfr-embedding|nv-embed|kalm|octen|linq", re.I)
+    w4r = {x["model"]: x["ret"] for x in ep["w4"]}
+    col = sorted([x for x in ep["int8"] if x["ret"] < 50], key=lambda x: x["ret"])
+    res["collapse"] = [dict(model=x["model"], size=x["size"], ref=x["ref"], q=x["q"], ret=x["ret"], w4=w4r.get(x["model"]),
+                            arch="decoder" if dec_re.search(x["model"]) else "encoder") for x in col]
+    S("acl.rq2.emb.int8.collapse.n", len(col))
+    S("acl.rq2.emb.int8.collapse.decoder", sum(1 for c in res["collapse"] if c["arch"] == "decoder"))
+    n_dec = sum(1 for x in ep["int8"] if dec_re.search(x["model"]))
+    S("acl.rq2.emb.int8.decoder.n", n_dec)
+    dec = [x["ret"] for x in ep["int8"] if dec_re.search(x["model"])]
+    enc = [x["ret"] for x in ep["int8"] if not dec_re.search(x["model"])]
+    if dec:
+        S("acl.rq2.emb.int8.decoder.ret", f1(statistics.median(dec)))
+    S("acl.rq2.emb.int8.encoder.ret", f1(statistics.median(enc)))
+    S("acl.rq2.emb.int8.encoder.n", len(enc))
+    cw = [c["w4"] for c in res["collapse"] if c["w4"] is not None]
+    if cw:
+        S("acl.rq2.emb.int8.collapse.w4.n", len(cw)); S("acl.rq2.emb.int8.collapse.w4.ret", f1(statistics.median(cw)))
+
     # ------------------------------------------------------------ totals for the paper
     llm_models = {p["model"] for p in pts} | {m for m in by} | {p["model"] for p in pairs}
     if gp:
@@ -767,8 +843,9 @@ def provenance(root, res):
                 seed="option shuffle 1000+k", repetitions="1 per file x mode", run=f"{r8['run_url']} ; {r4['run_url']}"))
     eby = load_embed(root)
     used = res["emb_models"]
+    gguf_used = {x["model"] for x in res["emb"]["gguf"]}
     for m in sorted(used):
-        d = eby[m]
+        d = {k: v for k, v in eby[m].items() if not k.startswith("GGUF:") or m in gguf_used}
         for key_set, lab, method in ((("FP32", "INT8-DYNAMIC", "W4-RTN"), "Embeddings PyTorch (C4a/b)",
                                       "PyTorch dynamic int8 (deployed); W4 round-to-nearest, blocks of 32 (simulated)"),
                                      (tuple(k for k in d if k.startswith("GGUF:")), "Embeddings GGUF converted (C4c)",
@@ -799,7 +876,10 @@ def provenance(root, res):
             run=f"{v['fp32']['url']} ; {v['int8dyn']['url']}"))
     fields = ["repo", "revision", "ref_file", "files", "quant_method", "runtime", "hardware", "benchmark", "n_items",
               "prompt", "decoding", "seed", "repetitions"]
+    def scrub(x):
+        return re.sub(r"https://github\.com/[^/\s]+/[^/\s]+/actions/runs/(\d+)", r"run \1", str(x))
     for r in rows:
+        r["run"] = scrub(r.get("run", ""))
         miss = [f for f in fields if str(r.get(f)) in (MISSING, "", "None") or MISSING in str(r.get(f))]
         r["missing"] = ";".join(miss)
     return rows
@@ -854,8 +934,8 @@ def write_provenance(rows, out, nums):
 def write_tables(res, out):
     esc = lambda s: str(s).replace("_", r"\_").replace("%", r"\%")  # noqa: E731
     lad = res["ladder"]
-    L = [r"% Generated by paper-acl/analyses/rq2_quant.py. Do not edit.", r"\begin{tabular}{@{}l r r l r l r@{}}", r"\toprule",
-         r"Reference & Bits & Models & $\Delta$ acc.\ (pts) [95\% CI] & Retained (\%) & [95\% CI] & KLD \\", r"\midrule"]
+    L = [r"% Generated by paper-acl/analyses/rq2_quant.py. Do not edit.", r"\begin{tabular}{@{}l r r r l r l r@{}}", r"\toprule",
+         r"Reference & Bits & On-disk bpw & Models & $\Delta$ acc.\ (pts) [95\% CI] & Retained (\%) & [95\% CI] & KLD \\", r"\midrule"]
     for st_, lab in (("bf16", r"BF16/F16, $\le$4B"), ("q8", "Q8\\_0, 7--8B")):
         first = True
         for c in (8, 6, 5, 4, 3, 2, 1):
@@ -864,9 +944,9 @@ def write_tables(res, out):
                 continue
             ci = f"[{sg(x['alo'])}, {sg(x['ahi'])}]" if not math.isnan(x["alo"]) else ""
             rci = f"[{x['rlo']:.0f}, {x['rhi']:.0f}]" if x["ret"] is not None and not math.isnan(x["rlo"]) else ""
-            L.append(f"{lab if first else ''} & {c} & {x['n']} & {sg(x['abs'])} {ci} & "
+            L.append(f"{lab if first else ''} & {c} & {x['bpw']:.1f} & {x['n']} & {sg(x['abs'])} {ci} & "
                      f"{x['ret']:.0f} & {rci} & {x['kld']:.3f} \\\\" if x["ret"] is not None and x["kld"] is not None
-                     else f"{lab if first else ''} & {c} & {x['n']} & {sg(x['abs'])} {ci} & -- & & -- \\\\")
+                     else f"{lab if first else ''} & {c} & {x['bpw']:.1f} & {x['n']} & {sg(x['abs'])} {ci} & -- & & -- \\\\")
             first = False
         L.append(r"\midrule" if st_ == "bf16" else "")
     L += [r"\bottomrule", r"\end{tabular}"]
@@ -879,6 +959,15 @@ def write_tables(res, out):
                  f"{r['disc']}/{r['pairs']} & {'--' if r['real'] is None else r['real']} & {'yes' if r['top1same'] else 'no'} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq2_ranks.tex").write_text("\n".join(L) + "\n")
+
+    L = [r"% Generated by paper-acl/analyses/rq2_quant.py. Do not edit.", r"\begin{tabular}{@{}l l r r r r r@{}}", r"\toprule",
+         r"Embedding model & Arch. & Params (B) & FP32 & int8 & int8 kept (\%) & W4 kept (\%) \\", r"\midrule"]
+    for c in res.get("collapse", []):
+        size = "--" if not c["size"] else f"{c['size']:.2f}"
+        w4 = "--" if c["w4"] is None else f"{c['w4']:.0f}"
+        L.append(f"{esc(c['model'])} & {c['arch']} & {size} & {c['ref']:.1f} & {c['q']:.1f} & {c['ret']:.0f} & {w4} \\\\")
+    L += [r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq2_int8collapse.tex").write_text("\n".join(L) + "\n")
 
     L = [r"% Generated by paper-acl/analyses/rq2_quant.py. Do not edit.", r"\begin{tabular}{@{}l l r l@{}}", r"\toprule",
          r"Task & Type & $n$ & Q4\_K\_M $-$ Q8\_0, median [95\% CI] \\", r"\midrule"]
@@ -909,7 +998,7 @@ def write_main_table(res, nums, out):
         (r"\textit{Text, generation; Q4\_K\_M vs.\ Q8\_0, same repository}", None),
         ("~~IFEval (0.5--8B)", ("if.n", "if.abs", ci("if.abslo", "if.abshi"), "if.ret", ci("if.retlo", "if.rethi"), tau("ifeval"))),
         ("~~GPQA, thinking off (1 model, 198 items)", ("one", "gpqa.nothink.abs", ci("gpqa.nothink.abslo", "gpqa.nothink.abshi"), "gpqa.nothink.ret", "", "--")),
-        ("~~GPQA, thinking on (1 model, 194 items)", ("one", "gpqa.forced.abs", ci("gpqa.forced.abslo", "gpqa.forced.abshi"), "gpqa.forced.ret", "", "--")),
+        ("~~GPQA, thinking on (1 model, 198 items)", ("one", "gpqa.forced.abs", ci("gpqa.forced.abslo", "gpqa.forced.abshi"), "gpqa.forced.ret", "", "--")),
         (r"\textit{Retrieval, nDCG@10}", None),
         ("~~Embeddings, GGUF Q4\\_K\\_M vs.\\ F16", ("emb.gguf.q4km.n", "emb.gguf.q4km.abs", ci("emb.gguf.q4km.abslo", "emb.gguf.q4km.abshi"), "emb.gguf.q4km.ret", "", tau("emb.gguf"))),
         ("~~Embeddings, W4 simulated vs.\\ FP32", ("emb.w4.n", "emb.w4.abs", ci("emb.w4.abslo", "emb.w4.abshi"), "emb.w4.ret", ci("emb.w4.retlo", "emb.w4.rethi"), tau("emb.w4"))),
@@ -933,6 +1022,7 @@ def draw(res, st, plt):
     """2 x 2, ACL full width (6.3 in). A: MC ladder, relative retention vs bits. B: absolute change at Q4_K_M vs
     Q8_0 by task type. C: embeddings, relative retention vs original quality (int8 deployed, W4 simulated).
     D: ranking stability (Kendall tau_b with CI)."""
+    plt.rcParams["axes.unicode_minus"] = False      # PDF core fonts have no U+2212; keep every glyph ASCII
     fig, axs = plt.subplots(2, 2, figsize=(6.3, 5.3), layout="constrained")
     axA, axB, axC, axD = axs.ravel()
 
@@ -948,7 +1038,7 @@ def draw(res, st, plt):
         off = -0.12 if bf else 0.12
         axA.plot([c + off for c in xs], [max(-5, statistics.median(p["ret"] for p in cl[c])) for c in xs], lw=0.6,
                  alpha=0.6, color=st.RED_LIGHT if bf else st.BLUE_LIGHT, ls="-" if bf else (0, (2, 1.5)), zorder=1)
-    for stratum, col, mk, lab, off in (("bf16", st.RED, "o", "vs BF16/F16 (≤4B)", -0.12), ("q8", st.BLUE, "s", "vs Q8_0 (7–8B)", 0.12)):
+    for stratum, col, mk, lab, off in (("bf16", st.RED, "o", "vs BF16/F16 (<=4B)", -0.12), ("q8", st.BLUE, "s", "vs Q8_0 (7-8B)", 0.12)):
         xs, ys = [], []
         for c in (8, 6, 5, 4, 3, 2, 1):
             L = res["ladder"].get((stratum, c))
@@ -990,7 +1080,7 @@ def draw(res, st, plt):
     axB.set_xticklabels([short_lab.get(x["task"], x["task"]) for x in tt], fontsize=7.5, rotation=40, ha="right",
                         rotation_mode="anchor")
     axB.set_xlim(-0.6, len(tt) - 0.4)
-    axB.set_ylabel("Q4_K_M − Q8_0 (points)")
+    axB.set_ylabel("Q4_K_M minus Q8_0 (points)")
     lo = min(min(x["v"]) for x in tt) - 1
     axB.set_ylim(max(lo, -22), max(4, max(max(x["v"]) for x in tt) + 1))
 
@@ -1017,12 +1107,12 @@ def draw(res, st, plt):
         axD.text(1.02, yi, f"n={r['n']}", fontsize=7, va="center", ha="left", color=st.GRAY_DARK,
                  transform=axD.get_yaxis_transform())
     axD.set_yticks(y)
-    axD.set_yticklabels([r["name"].replace(" to ", " → ").replace("Embeddings", "Emb.").replace("Rerankers", "Rerank")
+    axD.set_yticklabels([r["name"].replace(" to ", " -> ").replace("Embeddings", "Emb.").replace("Rerankers", "Rerank")
                          for r in rk], fontsize=7)
     axD.tick_params(axis="y", length=0)
     axD.axvline(1, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
     axD.set_xlim(min(0.3, min(r["lo"] for r in rk) - 0.05), 1.0)
-    axD.set_xlabel(r"Kendall $\tau_b$ (reference vs quantized)")
+    axD.set_xlabel("Kendall tau-b (reference vs quantized)")
     for ax in (axA, axB, axC, axD):
         ax.grid(False)
     st.panel_labels([axA, axB, axC, axD])
