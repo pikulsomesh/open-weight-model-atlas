@@ -20,7 +20,13 @@
 \usepackage{xspace}
 \usepackage{enumitem}
 \usepackage{tabularx}
-\usepackage{xcolor}
+\usepackage[table]{xcolor}
+\usepackage{etoolbox}
+\usepackage{placeins}
+%% atlas palette (same as figures)
+\definecolor{atlasred}{HTML}{A31F34}\definecolor{atlasredlight}{HTML}{D88A96}
+\definecolor{atlasgray}{HTML}{EDEDED}\definecolor{atlasblue}{HTML}{1F5A96}\definecolor{atlasbluelight}{HTML}{8FB3D9}
+\definecolor{atlasrow}{HTML}{F6EEF0}
 
 %% ---- generated numbers and placeholders ------------------------------------------
 \newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
@@ -70,6 +76,8 @@
 \bibliography{refs}
 
 \appendix
+%% Appendix tables: zebra rows and palette-coloured rules for readability.
+\AtBeginEnvironment{tabular}{\rowcolors{2}{atlasrow}{white}\arrayrulecolor{atlasred}}
 \input{sections/A_appendix}
 
 \end{document}

@@ -3,6 +3,7 @@
 \section*{Appendix Overview}
 Appendix~\ref{app:resources} compares \atlas with the closest existing resources, and Appendix~\ref{app:datacard} gives its schema and release terms. Appendix~\ref{app:acl-rq1} adds the frontier tables behind RQ1 and RQ4: parameter caps, the four license and memory views, all ten edge tiers, reference ages and sensitivity checks. Appendix~\ref{app:acl-rq2} gives the provenance of every quantization comparison and the per-task, ladder and ranking tables for RQ2. Appendix~\ref{app:acl-rq3} gives the per-metric, per-task and robustness tables for RQ3 and three worked cells.
 
+\FloatBarrier
 \section{Comparison with Existing Resources}
 \label{app:resources}
 
@@ -34,6 +35,7 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 \label{tab:gap}
 \end{table*}
 
+\FloatBarrier
 \section{Data Card and Release}
 \label{app:datacard}
 
@@ -43,7 +45,7 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 
 \paragraph{Pinning.} Each measured run records the runtime build, repository and file name; Hugging Face commit hashes were not logged for the runs in this snapshot (Appendix~\ref{app:acl-rq2}), so a re-download may fetch a re-uploaded file. Future snapshots log the revision.
 
-\clearpage
+\FloatBarrier
 \section{Frontier: Additional Tables}
 \label{app:acl-rq1}
 
@@ -61,7 +63,7 @@ Tables~\ref{tab:acl-rq1-caps}--\ref{tab:acl-rq1-coverage} expand \S\ref{sec:fron
 \begin{table*}[!htbp]\centering\scriptsize\begin{adjustbox}{max width=\textwidth}\gentab{tab_acl_rq1_priorcheck}\end{adjustbox}\caption{Check of the multiple-choice retention prior against measured task retention on the same files (IFEval Q4\_K\_M vs Q8\_0; GPQA Diamond Q4\_K\_M vs Q8\_0).}\label{tab:acl-rq1-priorcheck}\end{table*}
 \begin{table*}[!htbp]\centering\scriptsize\begin{adjustbox}{max width=\textwidth}\gentab{tab_acl_rq1_cells}\end{adjustbox}\caption{Headline cells with the number of candidates and item-bootstrap 95\% intervals that re-select the best model in each resample.}\label{tab:acl-rq1-cells}\end{table*}
 
-\clearpage
+\FloatBarrier
 \section{Quantization: Provenance and Additional Tables}
 \label{app:acl-rq2}
 
@@ -78,7 +80,7 @@ Tables~\ref{tab:acl-rq1-caps}--\ref{tab:acl-rq1-coverage} expand \S\ref{sec:fron
 
 \begin{figure*}[!htbp]\centering\genfig[0.85\textwidth]{fig_acl_qjudge}\caption{Blind pairwise judgments of Q4\_K\_M vs Q8\_0 answers from the same repository. \textbf{A}~Per-model share of games the 4-bit answer wins (50 = parity), 95\% CI. \textbf{B}~Judge checks: placebo ties, position bias, swap consistency, repeat agreement. \textbf{C}~Per-model judge win rate against the IFEval change.}\label{fig:acl-qjudge}\end{figure*}
 
-\clearpage
+\FloatBarrier
 \section{Selection: Additional Tables}
 \label{app:acl-rq3}
 
