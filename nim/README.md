@@ -1,0 +1,22 @@
+# Frontier reference models on NVIDIA's hosted API
+
+Measures IFEval and GPQA Diamond on large open-weight reference models served by NVIDIA's OpenAI-compatible API
+(build.nvidia.com), with the prompts, decoding and scoring of the edge runs (`ifeval/run.py`, `gpqa/run.py`). Edge
+scores can then be divided by a reference that is measured with the same protocol, not only the published one.
+
+- Models: `models.yaml` (atlas id -> candidate API ids; resolved against the live `/v1/models` list, never guessed).
+- Trigger: push to `claude/**` with `[nim ...]` in the head commit message (filters in `plan.py`), or dispatch
+  `.github/workflows/nim-eval.yml`. Results: `docs/reports/nim_run<id>.csv`, `_items.csv`, `nim_catalog_run<id>.json`.
+- Key: the repo secret `NVIDIA_API_KEY` (added 2026-12-14; plan.py also accepts the other names in KEY_NAMES); only secret names are logged.
+- Evidence label: MEASURED, hosted API, precision as served. The provider does not disclose precision or serving
+  stack per request, and greedy decoding on batched GPU servers is not bit-deterministic: `repeats=` measures that.
+- Differences from the runner protocol: thinking is toggled with `chat_template_kwargs` (recorded per item:
+  `think_seen`); `forced` mode (`forced_api`) asks for the letter in a follow-up turn because a chat API cannot
+  prefill the assistant turn; endpoints that reject `temperature: 0` fall back to 0.01/top_p 0.01 (recorded).
+
+## Runs
+- 2026-12-14 ~05:40 UTC: first full run (run 49220633886) cancelled after 2 h: one job per shard queued behind the shared runner pool (3 of 144 jobs started). Re-launched ~07:50 UTC with one packed job per (model, repeat). Config: `[nim ref_repeats=3]` (10 models, IFEval + GPQA nothink/forced; GPQA think
+  at 16,384 tokens for Kimi K3.1 Pro only; 3 repeats for Kimi, 1 for the rest). The key is shared with another
+  job, so throughput is lower than the endpoint's best case.
+- 2026-12-14 ~19:45 UTC: Gemma-3-4B/12B re-launched alone (every request failed in run 49237335621; the pack log
+  now prints the first error).

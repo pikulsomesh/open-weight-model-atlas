@@ -1,0 +1,27 @@
+# Large open-weight reference models measured through NVIDIA's hosted API (build.nvidia.com,
+# OpenAI-compatible endpoint https://integrate.api.nvidia.com/v1), with the SAME prompts, decoding and
+# scoring as the atlas's edge runs (ifeval/run.py, gpqa/run.py).
+#
+# model_id = the atlas record (Hugging Face id); only models cataloged in the atlas (open weights) are listed.
+# nim = candidate API ids, tried in order against the live /v1/models list at plan time; if none is listed,
+# plan.py tries a normalized-name match and logs it. A model the live catalog does not list is skipped with a
+# warning (never guessed). The live catalog on 2026-12-14 had 33 models (printed in the plan log): Llama-3.3-70B
+# (the atlas's IFEval reference), Qwen3, DeepSeek and Llama 3.x chat models were NOT served, so the IFEval
+# reference can only be re-measured as "best measured frontier model", not the same model.
+# reasoning = the model has a thinking mode to switch (chat_template_kwargs). anchor = an edge model, measured
+# here too so API-vs-runner serving effects can be separated from model effects.
+defaults: {ifeval_max_tokens: 1280, gpqa_budget: 4096, gpqa_think_budget: 16384}
+models:
+  # GPQA Diamond reference (best PUBLISHED GPQA-D in snapshot 2: 94.2, Epoch AI run)
+  - {model_id: moonshotai/Kimi-K3.1-Pro, nim: [moonshotai/kimi-k3.1-pro], benches: [gpqa, ifeval], reasoning: true}
+  # other current open frontier models served by the API
+  - {model_id: mistralai/Mistral-Large-4-1T-A52B, nim: [mistralai/mistral-large-4-1t-a52b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16, nim: [nvidia/nemotron-3-ultra-550b-a55b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: zai-org/GLM-5.3-Flash-BF16, nim: [z-ai/glm-5.3-flash], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Super-VL-120B-A12B-BF16, nim: [nvidia/nemotron-3.5-super-vl-120b-a12b], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: thinkingmachines/Inkling-2-Mini, nim: [thinkingmachines/inkling-2-mini], benches: [gpqa, ifeval], reasoning: true}
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16, nim: [nvidia/nemotron-3.5-lightning-30b-a3b], benches: [gpqa, ifeval], reasoning: true}
+  # google/gemma-3-12b-it and gemma-3-4b-it are listed in /v1/models but the endpoint returns HTTP 404
+  # "Function ... Not found for account" (run 49375500958, 2026-12-14): not served to this key, dropped.
+  # edge anchors (fit the 16 GB tier): same model through the API, for runner-vs-API comparisons
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16, nim: [nvidia/nemotron-3.5-bolt-e4b], benches: [gpqa, ifeval], reasoning: true, anchor: true}

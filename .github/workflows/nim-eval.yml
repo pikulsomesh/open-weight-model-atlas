@@ -1,0 +1,102 @@
+# IFEval and GPQA Diamond on large open-weight reference models hosted on NVIDIA's API (build.nvidia.com),
+# with the same prompts, decoding and scoring as the edge runs. Code: nim/. Results: MEASURED (hosted, precision as served).
+# Trigger: push to claude/** whose head commit message contains "[nim ...]" (filters in nim/plan.py), or dispatch.
+# The merged CSVs are committed to docs/reports/nim_run<run>.csv (+ _items.csv, nim_catalog_run<run>.json) on the
+# pushing branch and printed in the merge log between NIM_CSV_BEGIN/END. The API key is a repo secret and never printed.
+name: nim-eval
+
+on:
+  workflow_dispatch:
+    inputs:
+      filters: {description: 'Filters as inside "[nim ...]"', type: string, default: ''}
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+  # whichever of these the repository defines is used (first set wins); names only are logged
+  NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+  NVIDIA_KEY: ${{ secrets.NVIDIA_KEY }}
+  NIM_API_KEY: ${{ secrets.NIM_API_KEY }}
+  NVIDIA_NIM_API_KEY: ${{ secrets.NVIDIA_NIM_API_KEY }}
+  NGC_API_KEY: ${{ secrets.NGC_API_KEY }}
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[nim')
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+      has_jobs: ${{ steps.m.outputs.has_jobs }}
+      smoke: ${{ steps.m.outputs.smoke }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pyyaml
+      - id: m
+        env:
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[nim {0}]', inputs.filters) }}
+        run: python3 nim/plan.py --commit-message "$MSG" --catalog-out nim_catalog.json
+      - uses: actions/upload-artifact@v4
+        with: {name: nim-catalog, path: nim_catalog.json, retention-days: 7}
+
+  eval:
+    needs: plan
+    if: needs.plan.outputs.has_jobs == 'true'
+    name: nim ${{ matrix.api_id }} r${{ matrix.rep }} (${{ matrix.n_tasks }} tasks)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 6   # one job per (model, repeat); requests in flight = jobs x tasks x parallel (2)
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12', cache: pip}
+      - run: pip install -q -r ifeval/requirements.txt
+      - name: Ask and score (all tasks of this model and repeat, concurrently)
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TASKS: ${{ toJSON(matrix.tasks) }}
+        run: python3 nim/run_pack.py --max-tasks 64 --parallel 2 --deadline-min 290 --out-dir results
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: res-${{ strategy.job-index }}
+          path: results/*.json
+          if-no-files-found: ignore
+
+  merge:
+    needs: [plan, eval]
+    if: always() && needs.plan.outputs.has_jobs == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'res-*', path: all-results, merge-multiple: true}
+      - uses: actions/download-artifact@v4
+        with: {name: nim-catalog, path: cat}
+      - name: Merge
+        run: |
+          python3 nim/merge.py all-results "docs/reports/nim_run${{ github.run_id }}.csv" cat/nim_catalog.json
+          cp cat/nim_catalog.json "docs/reports/nim_catalog_run${{ github.run_id }}.json"
+      - name: Commit results
+        if: needs.plan.outputs.smoke != 'true' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/nim_run${{ github.run_id }}.csv docs/reports/nim_run${{ github.run_id }}_items.csv docs/reports/nim_catalog_run${{ github.run_id }}.json
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "nim: hosted-API IFEval/GPQA from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

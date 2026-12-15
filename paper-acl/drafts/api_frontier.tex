@@ -1,0 +1,26 @@
+% Draft appendix paragraph: frontier references re-measured through a hosted API (paper-acl/analyses/frontier_api.py).
+% INTERIM (2026-12-14 run): reference runs are partial (rate limits); every number is an \AV key and regenerates.
+\paragraph{Re-measuring the references.}
+The frontier ratios in the main text divide our runner measurements by the best \emph{published} open-model score.
+To test that denominator, we re-ran IFEval and GPQA Diamond on large open-weight models served by NVIDIA's hosted
+API, using the edge protocol unchanged (same prompts, greedy decoding, scorer and token budgets: 1{,}280 tokens for
+IFEval and 4{,}096 for GPQA). These runs are MEASURED, but the provider does not disclose serving precision, so we
+never pool them with runner measurements. The GPQA reference, Kimi-K3.1-Pro, reaches \AV{acl.api.gpqa.kimik31pro.think}\%
+with a 16{,}384-token budget ($n=\AV{acl.api.gpqa.kimik31pro.think.n}$ questions), consistent with its published
+\AV{acl.api.gpqa.kimik31pro.think.pub}\%. Under the edge budget it scores \AV{acl.api.ratio.gpqa.nothink.refscore}\%
+with thinking off and \AV{acl.api.ratio.gpqa.forcedapi.refscore}\% with budget forcing. Matched against the best edge
+run under the same protocol (\AV{acl.api.ratio.gpqa.forcedapi.edge}, \AV{acl.api.ratio.gpqa.forcedapi.edgescore}\%),
+the GPQA ratio rises from \AV{acl.api.ratio.gpqa.forcedapi.pubref}\% (published reference) to
+\AV{acl.api.ratio.gpqa.forcedapi}\% (thinking off: \AV{acl.api.ratio.gpqa.nothink.pubref}\% to
+\AV{acl.api.ratio.gpqa.nothink}\%). The published reference is the API's unconstrained ceiling, not what the same
+model achieves under the budget the edge models get. The IFEval reference (Llama-3.3-70B) is not served by the API.
+Among the served models, the best is \AV{acl.api.ratio.ifeval.nothink.ref} at
+\AV{acl.api.ratio.ifeval.nothink.refscore}, and the best edge model on our runners
+(\AV{acl.api.ratio.ifeval.nothink.edge}, \AV{acl.api.ratio.ifeval.nothink.edgequant},
+\AV{acl.api.ratio.ifeval.nothink.edgescore}) already exceeds it (ratio \AV{acl.api.ratio.ifeval.nothink}\%).
+Three served models (Mistral-Large-4, GLM-5.3-Flash, Inkling-2-Mini) ignored the request to disable thinking.
+Under the 1{,}280-token IFEval budget, \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored.trunc}\% of
+Mistral-Large-4's replies were truncated, and its score fell to \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored}.
+Fixed edge budgets are therefore not neutral for frontier reasoning models, and we report those rows separately.
+% TODO(interim): reference runs cover 65-87% of items (Kimi GPQA nothink n=172, forced n=129; IFEval ref n=419);
+% a resume run fills the rest. Say "interim" in the text, or wait for the completed run.

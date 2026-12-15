@@ -48,3 +48,6 @@ models:
   - {model_id: allenai/Llama-3.1-Tulu-3-8B, params_b: 8.03, published: 0.8267, source: leaderboard}
   - {model_id: allenai/Llama-3.1-Tulu-3-8B-DPO, params_b: 8.03, published: 0.8029, source: leaderboard}
   - {model_id: VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct, params_b: 8.03, published: 0.8017, source: leaderboard}
+  # added for the NVIDIA-API anchor comparison (nim/): edge models also measured through the hosted API
+  - {model_id: google/gemma-3-4b-it, params_b: 4.3, published: null, source: none}
+  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16, params_b: 8.0, published: null, source: none}
