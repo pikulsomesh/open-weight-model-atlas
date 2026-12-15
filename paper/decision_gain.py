@@ -496,8 +496,10 @@ def independent_judge(models, root, iters=BOOT, seed=0):
     (docs/reports/ifeval_recheck_run*.csv, leaderboard rows only). The judge never saw the scores the pick
     was made on, so this is an out-of-sample check that the atlas pick beats the naive picks."""
     import csv
-    f = sorted((Path(root) / "docs" / "reports").glob("ifeval_recheck_run*.csv"))
-    if not f:
+    # Pinned to the file this judge has always read (the last report before the same-build re-runs were added),
+    # so new IFEval reports cannot change the judge silently.
+    f = [Path(root) / "docs" / "reports" / "ifeval_recheck_run48226983155.csv"]
+    if not f[0].exists():
         return None
     rows = [r for r in csv.DictReader(open(f[-1])) if r["source"] == "leaderboard" and r["model_id"] in models
             and r.get("measured")]

@@ -115,7 +115,7 @@ def draw_main(res, st, plt, eq):
                handletextpad=0.3, frameon=False)
 
     # B: Q4_K_M - Q8_0 by task (horizontal): model-level paired changes, median + bootstrap 95% CI, n per task -------
-    tt = res["tasktype"]
+    tt = [x for x in res["tasktype"] if x.get("fig", True)]
     rng = np.random.default_rng(1)
     yB = np.arange(len(tt))[::-1]
     for yi, x in zip(yB, tt):
@@ -174,7 +174,7 @@ def draw_main(res, st, plt, eq):
                handletextpad=0.3, frameon=False)
 
     # D: ranking agreement -----------------------------------------------------------------------
-    rk = res["ranks"]
+    rk = [r for r in res["ranks"] if r.get("fig", True)]
     y = np.arange(len(rk))[::-1]
     for yi, r in zip(y, rk):
         e = r["name"].startswith(("Emb", "Rer"))
@@ -225,10 +225,10 @@ def draw_main(res, st, plt, eq):
         axE.set_ylabel("Judge: Q4 wins (%)")
 
     # F: IFEval paired change against model size ------------------------------------------------------------
-    pr = [q for q in res["if"] if q.get("size")]
+    pr = [q for q in (res.get("if_same") or res["if"]) if q.get("size")]
     xs_ = np.array([q["size"] for q in pr]); ys_ = np.array([q["d"] for q in pr])
     for q in pr:
-        axF.plot([q["size"]] * 2, [q["d"] - q["half"], q["d"] + q["half"]], color=st.GRAY_LIGHT, lw=0.9, zorder=1)
+        axF.plot([q["size"]] * 2, [q.get("lo", q["d"] - q["half"]), q.get("hi", q["d"] + q["half"])], color=st.GRAY_LIGHT, lw=0.9, zorder=1)
     axF.scatter(xs_, ys_, s=14, color=st.RED, edgecolor="white", lw=0.4, zorder=3)
     axF.axhline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=0)
     for lo_b, hi_b in ((0, 2), (2, 4), (4, 99)):     # size-band medians (keys acl.rq2.if.size.*)
@@ -257,7 +257,7 @@ def draw_main(res, st, plt, eq):
 def draw_app_ifeval(res, st, plt):
     plt.rcParams["axes.unicode_minus"] = False
     plt.rcParams.update({"axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 7})
-    pairs = sorted(res["if"], key=lambda p: -p["d"])     # largest loss at the top
+    pairs = sorted(res.get("if_same") or res["if"], key=lambda p: -p["d"])     # largest loss at the top
     jm = judge_per_model()
     jrows = jm[0] if jm else {}
     fig = plt.figure(figsize=(6.3, 4.6), layout="constrained")
@@ -281,9 +281,10 @@ def draw_app_ifeval(res, st, plt):
     axA.set_xlabel("IFEval score (%)")
     for yi, p in zip(y, pairs):
         d, h = p["d"], p["half"]
-        beyond = abs(d) > h
+        lo_, hi_ = p.get("lo", d - h), p.get("hi", d + h)
+        beyond = lo_ > 0 or hi_ < 0
         col = st.RED if d < 0 else st.BLUE
-        axB.plot([d - h, d + h], [yi, yi], color=col if beyond else st.GRAY_LIGHT, lw=1.1, zorder=2)
+        axB.plot([lo_, hi_], [yi, yi], color=col if beyond else st.GRAY_LIGHT, lw=1.1, zorder=2)
         axB.plot(d, yi, "o", ms=3.4, color=col, mfc=col if beyond else "white", mew=0.8, zorder=3)
     axB.axvline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
     med = statistics.median(p["d"] for p in pairs)
