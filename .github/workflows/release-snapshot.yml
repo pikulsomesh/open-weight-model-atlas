@@ -17,6 +17,13 @@ on:
       build_run:
         description: "Data-build run whose raw/ artifact holds the ingest inputs"
         default: "48736974820"
+      code_ref:
+        description: "Commit whose paper-dmlr/ code and numbers built the paper (the release tag points here)"
+        default: "5cf8bc44bde014688fc771308fd5993b73062ed5"
+      create_github_release:
+        description: "Create the public GitHub release atlas-<snapshot> with the snapshot files"
+        type: boolean
+        default: false
       upload_to_zenodo:
         description: "Create a Zenodo draft with a reserved DOI (not published)"
         type: boolean
@@ -26,7 +33,7 @@ on:
         type: boolean
         default: true
 permissions:
-  contents: read
+  contents: write   # only used by the create_github_release step
   actions: read
 jobs:
   archive:
@@ -35,6 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ inputs.code_ref }}
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
@@ -52,7 +60,8 @@ jobs:
           out="dist/atlas-$SNAP"; mkdir -p "$out"
           sudo apt-get install -y -qq pandoc > /dev/null
           # snapshot JSON, Croissant record and datasheet for this snapshot (checks the paper's checksum)
-          python3 paper-dmlr/release_assets.py "$out"
+          python3 paper-dmlr/release_assets.py "dist/release"
+          cp dist/release/* "$out/"
           git archive --format=tar.gz --prefix="open-weight-model-atlas-$SNAP/" "$SNAP_COMMIT" > "$out/source-$SNAP.tar.gz"
           tar -czf "$out/raw-inputs-$SNAP.tar.gz" -C raw .
           for f in "docs/reports/raw_manifest_run$RUN.tsv" "docs/reports/offline_rebuild_run$RUN.json"; do
@@ -61,6 +70,27 @@ jobs:
           cp CITATION.cff LICENSE DATA_LICENSE "$out/" 2>/dev/null || true
           (cd "$out" && sha256sum $(ls | grep -v SHA256SUMS) > SHA256SUMS)
           cat "$out/SHA256SUMS"
+      - name: GitHub release atlas-${{ inputs.snapshot }}
+        if: ${{ inputs.create_github_release }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SNAP: ${{ inputs.snapshot }}
+        run: |
+          set -euo pipefail
+          cat > /tmp/notes.md <<NOTES
+          Snapshot $SNAP of the Open-Weight Model Atlas, as analysed in the data paper "Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models".
+
+          - \`atlas-$SNAP.json\`: the snapshot, identical to \`site/data/atlas.json\` at commit ${{ inputs.snapshot_commit }}.
+          - \`croissant-$SNAP.json\`: Croissant 1.0 record with Responsible-AI fields.
+          - \`datasheet-$SNAP.md\`: datasheet answers for this snapshot.
+          - \`SHA256SUMS\`: checksums of the files above.
+
+          The tagged commit holds the code that regenerates every number in the paper (\`paper-dmlr/build_generated.sh\`). Data: CC BY 4.0. Code: MIT. License tiers are guidance, not legal advice. A Zenodo archive with a DOI will follow.
+          NOTES
+          sed -i 's/^          //' /tmp/notes.md
+          gh release create "atlas-$SNAP" dist/release/* --target "${{ inputs.code_ref }}" \
+            --title "Atlas snapshot $SNAP" --notes-file /tmp/notes.md
+          echo "Release: https://github.com/${{ github.repository }}/releases/tag/atlas-$SNAP" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: atlas-${{ inputs.snapshot }}-archive
