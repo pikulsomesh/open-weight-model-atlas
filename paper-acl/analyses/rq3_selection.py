@@ -554,10 +554,23 @@ def decomposition(rows, nums, path):
 
 # --------------------------------------------------------------------------- outputs
 
-def _ci(t, fmt="{:.0f}"):
+def degenerate(e, lo, hi, n, fmt="{:.0f}", pct=False):
+    """A bootstrap interval with no spread ([0, 0], [100, 100]) says nothing; print the count instead:
+    k/n for a share, "all n equal" for a mean gap or quality. None when the interval is not degenerate."""
+    if e is None or lo is None or hi is None or abs(hi - lo) > 1e-9 or not n:
+        return None
+    if pct:
+        return f"{int(round(e * n / 100.0))}/{n}"
+    return fmt.format(e) + f" (all {n} equal)"
+
+
+def _ci(t, fmt="{:.0f}", pct=False):
     e, lo, hi, _n = t
     if e is None:
         return "--"
+    d = degenerate(e, lo, hi, _n, fmt, pct)
+    if d is not None:
+        return d.replace("-", "$-$")
     s = fmt.format(e) + (f" [{fmt.format(lo)}, {fmt.format(hi)}]" if lo is not None else "")
     return s.replace("-", "$-$")
 
@@ -569,8 +582,8 @@ def table_main(S, path):
     for s in STRATS:
         o = S[s]
         wtl = "--" if s == "atlas" else f"{o['win']}/{o['tie']}/{o['loss']}"
-        L.append(f"{S_LABEL[s]} & {_ci(o['q'])} & {_ci(o['gap'], '{:.1f}')} & {_ci(o['success'])} & "
-                 f"{_ci(o['reserve_fail'])} & {_ci(o['lic_fail'])} & {wtl} \\\\")
+        L.append(f"{S_LABEL[s]} & {_ci(o['q'])} & {_ci(o['gap'], '{:.1f}')} & {_ci(o['success'], pct=True)} & "
+                 f"{_ci(o['reserve_fail'], pct=True)} & {_ci(o['lic_fail'], pct=True)} & {wtl} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     path.write_text("\n".join(L) + "\n")
 
@@ -679,7 +692,8 @@ def table_pertask(rows, nums, path):
             nums.set(k + ".commercial", com, "{:.0f}")
             nums.set(k + ".toks.meas", float(np.median(sp)) if sp else None, "{:.1f}")
             nums.set(k + ".n", len(R))
-            gs = (f"{g[0]:.1f} [{g[1]:.1f}, {g[2]:.1f}]").replace("-", "$-$")
+            gs = (degenerate(g[0], g[1], g[2], len(R), "{:.1f}") or
+                  f"{g[0]:.1f} [{g[1]:.1f}, {g[2]:.1f}]").replace("-", "$-$")
             L.append(f"{SUB_LABEL[sub] if i == 0 else ''} & {S_SHORT[s]} & {q[0]:.0f} & {gs} & "
                      f"{np.median(mem):.1f} & {res:.0f} & {com:.0f} & "
                      f"{f'{np.median(sp):.1f}' if sp else '--'} \\\\")
@@ -825,6 +839,10 @@ def main(argv=None):
     models, metrics, usable = load(atlas, subs)
     rows = cells(models, metrics, usable)
     S = summarize(rows, nums)
+    for s_ in STRATS:     # scored-pool license counts (the audit's open-pool counts are acl.rq3.audit.open.*)
+        com_ = [r for r in pooled(rows) if r["strat"] == s_ and r["lic"] == "commercial" and r.get("q") is not None]
+        nums.set(f"acl.rq3.{s_}.licfail.count", sum(not r["lic_ok"] for r in com_))
+        nums.set(f"acl.rq3.{s_}.licfail.den", len(com_))
     nums.set("acl.rq3.tol", TOL, "{:.0f}")
     nums.set("acl.rq3.success.pts", SUCCESS, "{:.0f}")
     nums.set("acl.rq3.tie.pts", TIE, "{:.0f}")
@@ -1200,6 +1218,9 @@ def main(argv=None):
     def ci_(e):
         if e[0] is None:
             return "--"
+        d = degenerate(e[0], e[1], e[2], e[3], pct=True)
+        if d is not None:
+            return d
         return f"{e[0]:.0f}" + (f" [{e[1]:.0f}, {e[2]:.0f}]" if e[1] is not None else "")
     def kv(k):
         v = nums.vals.get(k)

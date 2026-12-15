@@ -71,6 +71,7 @@ def run(M, models, metrics, nums, out, min_models=MIN_MODELS):
             pr["native"] = 100.0 * np.mean([r["native"] for r in X]) if X else None
             pr["success"] = 100.0 * np.mean([r["gap"] <= M.SUCCESS for r in X]) if X else None
             pr["distinct"] = len({r["model"] for r in X})
+            pr["nx"] = len(X)
             pairs.append(pr)
             rows += prow
             key = f"acl.rq3.xfer.{tok(fs['metric'])}.{tok(ft['metric'])}"
@@ -167,7 +168,8 @@ def table(M, pairs, path, path_pairs):
         if p["cells"] == 0:       # listed only as a count under the table
             continue
         e, lo, hi = p["xfer"]
-        ci = _f(e) + ("" if lo is None else f" [{lo:.1f}, {hi:.1f}]")
+        d = M.degenerate(e, lo, hi, p["nx"], "{:.1f}")
+        ci = d or (_f(e) + ("" if lo is None else f" [{lo:.1f}, {hi:.1f}]"))
         thin = "" if p["ok"] else r"$^\dagger$"
         L.append(f"{lab(p['s'])} & {lab(p['t'])} & {p['models']}{thin} & {p['cells']} & {ci} & {_f(p['largest'][0])} & "
                  f"{_f(p['downloads'][0])} & {_f(p['newest'][0])} & {_f(p['native'], '{:.0f}')} \\\\")
