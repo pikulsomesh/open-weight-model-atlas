@@ -9,6 +9,7 @@ Writes docs/reports/citation_check.json and .md. Run in CI (the sandbox cannot r
 """
 import difflib
 import json
+import os
 import re
 import sys
 import time
@@ -18,6 +19,8 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+PAPER = os.environ.get("CITE_PAPER", "paper")          # e.g. paper-acl
+SUFFIX = "" if PAPER == "paper" else "_" + PAPER.replace("-", "_").removeprefix("paper_")
 UA = {"User-Agent": "atlas-citation-check/1.0 (open-weight model atlas; contact via GitHub issues)"}
 
 
@@ -65,16 +68,16 @@ def parse_bib(text):
 
 def cited_keys():
     keys = set()
-    for p in list((ROOT / "paper/sections").glob("*.tex")) + [ROOT / "paper/main.tex"]:
+    for p in list((ROOT / PAPER / "sections").glob("*.tex")) + [ROOT / PAPER / "main.tex"]:
         for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}", p.read_text()):
             keys.update(k.strip() for k in m.group(1).split(","))
-    gen = ROOT / "paper/generated"
+    gen = ROOT / PAPER / "generated"
     if gen.exists():
         for p in gen.glob("*.tex"):
             for m in re.finditer(r"\\cite[a-zA-Z]*\*?(?:\[[^\]]*\])*\{([^}]*)\}", p.read_text()):
                 keys.update(k.strip() for k in m.group(1).split(","))
     # figures.py / analyses write tables with \cite too
-    for p in (ROOT / "paper").glob("*.py"):
+    for p in (ROOT / PAPER).glob("*.py"):
         for m in re.finditer(r"\\\\?cite[a-zA-Z]*\{([a-zA-Z0-9_:\-]+(?:,[a-zA-Z0-9_:\-]+)*)\}", p.read_text()):
             keys.update(k.strip() for k in m.group(1).split(","))
     return keys
@@ -148,7 +151,7 @@ def url_status(u):
 
 
 def main():
-    bib = parse_bib((ROOT / "paper/refs.bib").read_text())
+    bib = parse_bib((ROOT / PAPER / "refs.bib").read_text())
     keys = sorted(k for k in cited_keys() if k in bib)
     missing = sorted(k for k in cited_keys() if k not in bib)
     ax = arxiv_batch(sorted({bib[k]["arxiv"] for k in keys if bib[k]["arxiv"]}))
@@ -200,12 +203,26 @@ def main():
         rows.append(r)
     out = ROOT / "docs/reports"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "citation_check.json").write_text(json.dumps({"missing_in_bib": missing, "rows": rows}, indent=1, ensure_ascii=False))
+    (out / f"citation_check{SUFFIX}.json").write_text(json.dumps({"missing_in_bib": missing, "rows": rows}, indent=1, ensure_ascii=False))
     lines = [f"# Citation check ({len(rows)} cited entries; missing in bib: {missing or 'none'})", ""]
     for r in rows:
         if r["flags"]:
             lines.append(f"- **{r['key']}**: {', '.join(r['flags'])}")
-    (out / "citation_check.md").write_text("\n".join(lines) + "\n")
+    focus = [k.strip() for k in os.environ.get("CITE_FOCUS", "").split(",") if k.strip()]
+    if focus:
+        lines += ["", "## Focus keys (full record)", ""]
+        byk = {r["key"]: r for r in rows}
+        for k in focus:
+            r = byk.get(k)
+            if not r:
+                lines.append(f"- {k}: NOT CITED or NOT IN BIB")
+                continue
+            got = (r.get("arxiv_record") or r.get("doi_record") or r.get("search_record") or {})
+            lines.append(f"- {k}: flags={r['flags'] or 'none'}; arxiv={r['arxiv'] or '-'} sim={r.get('arxiv_title_sim')} "
+                         f"first_author_ok={r.get('arxiv_first_author_ok')}; doi={r['doi'] or '-'} sim={r.get('doi_title_sim')}; "
+                         f"url={r.get('url')}; record_title={got.get('title')!r}; record_first_author="
+                         f"{(got.get('authors') or ['-'])[0]!r}; bib_title={r['bib_title']!r}")
+    (out / f"citation_check{SUFFIX}.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
 
