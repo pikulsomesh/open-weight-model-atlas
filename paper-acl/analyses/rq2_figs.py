@@ -131,6 +131,9 @@ def draw_main(res, st, plt, eq):
                                             alpha=0.5, lw=0, zorder=2))
             axB.plot([j - 0.32, j + 0.32], [x["med"]] * 2, color=st.RED_DARK if gen else st.INK, lw=1.6, zorder=5)
     axB.axhline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
+    for j, x in enumerate(tt):      # number of models per column (GPQA: one model, 198 paired items)
+        axB.text(j, 1.0, str(len(x["v"])) if len(x["v"]) > 1 else "1", transform=axB.get_xaxis_transform(),
+                 fontsize=small, ha="center", va="bottom", color=st.GRAY_DARK)
     lab = {"ARC-C": "ARC-C", "HellaSwag": "HSwag", "WinoGrande": "Wino", "IFEval": "IFEval",
            "SciFact nDCG": "SciFact", "GPQA no think": "GPQA off", "GPQA think": "GPQA on"}
     axB.set_xticks(range(len(tt)))
@@ -278,9 +281,12 @@ def draw_app_ifeval(res, st, plt):
         axB.plot(d, yi, "o", ms=3.4, color=col, mfc=col if beyond else "white", mew=0.8, zorder=3)
     axB.axvline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
     med = statistics.median(p["d"] for p in pairs)
+    tif = next((x for x in res["tasktype"] if x["task"] == "IFEval"), {})
+    if tif.get("lo") is not None and not math.isnan(tif["lo"]):
+        axB.axvspan(tif["lo"], tif["hi"], color=st.RED_LIGHT, alpha=0.35, lw=0, zorder=0)
     axB.axvline(med, color=st.RED_DARK, lw=1.0)
-    axB.text(med - 0.3, -0.6, f"median {med:+.1f}", color=st.RED_DARK, fontsize=7, ha="right", va="center")
-    axB.set_xlabel("Q4 - Q8 (points)")
+    ci = f" [{tif['lo']:+.1f}, {tif['hi']:+.1f}]" if tif.get("lo") is not None else ""
+    axB.set_xlabel(f"Q4 - Q8 (points)\nmedian {med:+.1f}{ci}, n = {len(pairs)}")
     axB.tick_params(axis="y", labelleft=False, length=0)
     for yi, p in zip(y, pairs):
         r = jrows.get(p["model"])
@@ -294,7 +300,7 @@ def draw_app_ifeval(res, st, plt):
     axC.axvline(50, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
     axC.set_xlabel("Judge: Q4 wins (%)")
     axC.tick_params(axis="y", labelleft=False, length=0)
-    axA.set_ylim(-1.0, len(pairs) - 0.4)
+    axA.set_ylim(-0.6, len(pairs) - 0.4)
     for ax in (axA, axB, axC):
         ax.grid(False)
     st.panel_labels([axA, axB, axC])

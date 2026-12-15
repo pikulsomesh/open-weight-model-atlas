@@ -72,7 +72,7 @@ def artifacts(root: Path, res: dict | None = None) -> list[dict]:
             continue
         base = dict(family="MC", model=r["model_id"], repo=r["variant_repo_id"], runtime="llama.cpp llama-perplexity",
                     build=r["llama_cpp_sha"][:9], runner=r["runner"], date=r["date"], run=run_id(r["run_url"]),
-                    template="none (log-likelihood scoring)", ctx="n_ctx 512 (KLD 32x512 tokens)", gen="none (scoring)",
+                    template="none (log-likelihood scoring)", ctx="n_ctx 1024 (HellaSwag 2048); KLD 32 chunks x 512", gen="none (scoring)",
                     seed="task shuffle seed not logged", logged_revision="")
         rows.append(base | dict(file=r["variant_file"], quant=r["quant_type"], nominal=r["quant_bits"],
                                 bpw=r["bits_per_weight"]))
@@ -136,7 +136,7 @@ def artifacts(root: Path, res: dict | None = None) -> list[dict]:
                              ctx="max 1,200 characters per document", gen="none (embedding)",
                              seed="deterministic (no sampling)", logged_revision=""))
     # ---- Rerankers (PyTorch FP32 / int8 dynamic)
-    rr_models = set(res["rr"]) if res and res.get("rr") else None
+    rr_models = set(res["rerank"]) if res and res.get("rerank") else None
     for f in sorted((root / "data/measured/quality").glob("rerank_*.csv")):
         for r in csv.DictReader(f.open()):
             if r.get("evidence_level") != "MEASURED":

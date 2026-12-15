@@ -1295,6 +1295,9 @@ def main(argv=None):
     res = analyse(ROOT, nums, atlas)
     rows = provenance(ROOT, res)
     write_provenance(rows, out, nums)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import rq2_pin
+    rq2_pin.build(ROOT, res, out, nums.set)
     write_tables(res, out)
     write_main_table(res, nums, out)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
