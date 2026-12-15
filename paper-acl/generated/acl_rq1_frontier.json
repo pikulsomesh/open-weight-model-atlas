@@ -249,18 +249,18 @@
    "tiers": {
     "sbc_4g": {
      "INH-q": {
-      "score": 47.996069332774326,
-      "model": "ibm-granite/granite-4.2-3b",
-      "params": 3659737600.0,
+      "score": 21.745461025800843,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
       "lic": "A",
-      "raw": 1292.6100649566467
+      "raw": 1127.4009324634405
      },
      "PRED-q": {
-      "score": 38.632598680250055,
-      "model": "ibm-granite/granite-4.2-3b",
-      "params": 3659737600.0,
+      "score": 17.54099736460745,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
       "lic": "A",
-      "raw": 1244.5249705402596
+      "raw": 1086.0253182420322
      }
     },
     "sbc_8g": {
@@ -295,11 +295,11 @@
       "raw": 1292.6100649566467
      },
      "PRED-q": {
-      "score": 44.65985771479885,
+      "score": 38.748697692394096,
       "model": "ibm-granite/granite-4.2-3b",
       "params": 3659737600.0,
       "lic": "A",
-      "raw": 1276.3231781381928
+      "raw": 1245.1712755727378
      }
     },
     "jetson_8g": {
@@ -311,18 +311,18 @@
       "raw": 1318.5321161451898
      },
      "PRED-q": {
-      "score": 52.20070119109736,
+      "score": 48.624523433277695,
       "model": "ibm-granite/granite-4.2-8b",
       "params": 8791592960.0,
       "lic": "A",
-      "raw": 1312.0713087760785
+      "raw": 1295.5896573242635
      },
      "PUB-orig": {
-      "score": 21.745461025800843,
-      "model": "ibm-granite/granite-3.1-2b-instruct",
-      "params": 2533531648.0,
-      "lic": "A",
-      "raw": 1127.4009324634405
+      "score": 14.85605532050357,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 1054.6273216977606
      }
     },
     "cpu_4c_8g": {
@@ -334,11 +334,11 @@
       "raw": 1292.6100649566467
      },
      "PRED-q": {
-      "score": 44.65985771479885,
+      "score": 38.748697692394096,
       "model": "ibm-granite/granite-4.2-3b",
       "params": 3659737600.0,
       "lic": "A",
-      "raw": 1276.3231781381928
+      "raw": 1245.1712755727378
      },
      "PUB-orig": {
       "score": 14.85605532050357,
@@ -691,34 +691,34 @@
     },
     "memory.sbc_4g": {
      "INH-q": {
-      "score": 47.996069332774326,
-      "model": "ibm-granite/granite-4.2-3b",
-      "params": 3659737600.0,
+      "score": 21.745461025800843,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
       "lic": "A",
-      "raw": 1292.6100649566467
+      "raw": 1127.4009324634405
      },
      "PRED-q": {
-      "score": 38.632598680250055,
-      "model": "ibm-granite/granite-4.2-3b",
-      "params": 3659737600.0,
+      "score": 17.54099736460745,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
       "lic": "A",
-      "raw": 1244.5249705402596
+      "raw": 1086.0253182420322
      }
     },
     "both.sbc_4g": {
      "INH-q": {
-      "score": 47.996069332774326,
-      "model": "ibm-granite/granite-4.2-3b",
-      "params": 3659737600.0,
+      "score": 21.745461025800843,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
       "lic": "A",
-      "raw": 1292.6100649566467
+      "raw": 1127.4009324634405
      },
      "PRED-q": {
-      "score": 38.632598680250055,
-      "model": "ibm-granite/granite-4.2-3b",
-      "params": 3659737600.0,
+      "score": 17.54099736460745,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
       "lic": "A",
-      "raw": 1244.5249705402596
+      "raw": 1086.0253182420322
      }
     },
     "memory.sbc_8g": {
@@ -776,11 +776,11 @@
       "raw": 1292.6100649566467
      },
      "PRED-q": {
-      "score": 44.65985771479885,
+      "score": 38.748697692394096,
       "model": "ibm-granite/granite-4.2-3b",
       "params": 3659737600.0,
       "lic": "A",
-      "raw": 1276.3231781381928
+      "raw": 1245.1712755727378
      }
     },
     "both.phone_8g": {
@@ -792,11 +792,11 @@
       "raw": 1292.6100649566467
      },
      "PRED-q": {
-      "score": 44.65985771479885,
+      "score": 38.748697692394096,
       "model": "ibm-granite/granite-4.2-3b",
       "params": 3659737600.0,
       "lic": "A",
-      "raw": 1276.3231781381928
+      "raw": 1245.1712755727378
      }
     },
     "memory.jetson_8g": {
@@ -808,18 +808,18 @@
       "raw": 1318.5321161451898
      },
      "PRED-q": {
-      "score": 52.20070119109736,
+      "score": 48.624523433277695,
       "model": "ibm-granite/granite-4.2-8b",
       "params": 8791592960.0,
       "lic": "A",
-      "raw": 1312.0713087760785
+      "raw": 1295.5896573242635
      },
      "PUB-orig": {
-      "score": 21.745461025800843,
-      "model": "ibm-granite/granite-3.1-2b-instruct",
-      "params": 2533531648.0,
-      "lic": "A",
-      "raw": 1127.4009324634405
+      "score": 14.85605532050357,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 1054.6273216977606
      }
     },
     "both.jetson_8g": {
@@ -831,18 +831,18 @@
       "raw": 1318.5321161451898
      },
      "PRED-q": {
-      "score": 52.20070119109736,
+      "score": 48.624523433277695,
       "model": "ibm-granite/granite-4.2-8b",
       "params": 8791592960.0,
       "lic": "A",
-      "raw": 1312.0713087760785
+      "raw": 1295.5896573242635
      },
      "PUB-orig": {
-      "score": 21.745461025800843,
-      "model": "ibm-granite/granite-3.1-2b-instruct",
-      "params": 2533531648.0,
-      "lic": "A",
-      "raw": 1127.4009324634405
+      "score": 14.85605532050357,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 1054.6273216977606
      }
     },
     "memory.cpu_4c_8g": {
@@ -854,11 +854,11 @@
       "raw": 1292.6100649566467
      },
      "PRED-q": {
-      "score": 44.65985771479885,
+      "score": 38.748697692394096,
       "model": "ibm-granite/granite-4.2-3b",
       "params": 3659737600.0,
       "lic": "A",
-      "raw": 1276.3231781381928
+      "raw": 1245.1712755727378
      },
      "PUB-orig": {
       "score": 14.85605532050357,
@@ -877,11 +877,11 @@
       "raw": 1292.6100649566467
      },
      "PRED-q": {
-      "score": 44.65985771479885,
+      "score": 38.748697692394096,
       "model": "ibm-granite/granite-4.2-3b",
       "params": 3659737600.0,
       "lic": "A",
-      "raw": 1276.3231781381928
+      "raw": 1245.1712755727378
      },
      "PUB-orig": {
       "score": 14.85605532050357,
@@ -1578,11 +1578,11 @@
       "raw": 81.08999999999999
      },
      "PUB-orig": {
-      "score": 71.96288847204995,
-      "model": "Qwen/Qwen2.5-3B-Instruct",
-      "params": 3085938688.0,
-      "lic": "D",
-      "raw": 64.74919879253713
+      "score": 69.85852246065242,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
+      "lic": "A",
+      "raw": 62.8557782240012
      }
     },
     "phone_8g": {
@@ -1594,11 +1594,11 @@
       "raw": 79.50449252428002
      },
      "PRED-q": {
-      "score": 87.9821083688146,
+      "score": 87.24870322724466,
       "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
       "params": 2405327360.0,
       "lic": "D",
-      "raw": 79.16262320642562
+      "raw": 78.50273591847409
      },
      "MEAS-q": {
       "score": 87.16786382094045,
@@ -1623,22 +1623,52 @@
       "lic": "B",
       "raw": 82.71669227649305
      },
+     "PUB-orig": {
+      "score": 66.78523174998861,
+      "model": "nvidia/Hymba-1.5B-Instruct",
+      "params": 1522797824.0,
+      "lic": "E",
+      "raw": 60.090559714889835
+     },
      "MEAS-q": {
       "score": 90.12421365854978,
       "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
       "params": 7818448896.0,
       "lic": "D",
       "raw": 81.08999999999999
-     },
-     "PUB-orig": {
-      "score": 69.85852246065242,
-      "model": "ibm-granite/granite-3.1-2b-instruct",
-      "params": 2533531648.0,
-      "lic": "A",
-      "raw": 62.8557782240012
      }
     },
     "cpu_4c_8g": {
+     "INH-q": {
+      "score": 88.36206524938694,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 79.50449252428002
+     },
+     "PRED-q": {
+      "score": 87.24870322724466,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 78.50273591847409
+     },
+     "PUB-orig": {
+      "score": 63.33161315431975,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 56.98313807364459
+     },
+     "MEAS-q": {
+      "score": 87.16786382094045,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 78.43
+     }
+    },
+    "apple_8g": {
      "INH-q": {
       "score": 88.36206524938694,
       "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
@@ -1652,36 +1682,6 @@
       "params": 2405327360.0,
       "lic": "D",
       "raw": 79.16262320642562
-     },
-     "PUB-orig": {
-      "score": 66.78523174998861,
-      "model": "nvidia/Hymba-1.5B-Instruct",
-      "params": 1522797824.0,
-      "lic": "E",
-      "raw": 60.090559714889835
-     },
-     "MEAS-q": {
-      "score": 87.16786382094045,
-      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-      "params": 2405327360.0,
-      "lic": "D",
-      "raw": 78.43
-     }
-    },
-    "apple_8g": {
-     "INH-q": {
-      "score": 92.38482087763614,
-      "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
-      "params": 8030261248.0,
-      "lic": "B",
-      "raw": 83.12399987588488
-     },
-     "PRED-q": {
-      "score": 90.77732499436529,
-      "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
-      "params": 8030261248.0,
-      "lic": "B",
-      "raw": 81.67764227804449
      },
      "PUB-orig": {
       "score": 66.78523174998861,
@@ -1721,11 +1721,11 @@
       "raw": 81.08999999999999
      },
      "PUB-orig": {
-      "score": 71.96288847204995,
-      "model": "Qwen/Qwen2.5-3B-Instruct",
-      "params": 3085938688.0,
-      "lic": "D",
-      "raw": 64.74919879253713
+      "score": 69.85852246065242,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
+      "lic": "A",
+      "raw": 62.8557782240012
      }
     },
     "cpu_4c_16g": {
@@ -1743,19 +1743,19 @@
       "lic": "B",
       "raw": 82.71669227649305
      },
-     "PUB-orig": {
-      "score": 88.36206524938694,
-      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-      "params": 2405327360.0,
-      "lic": "D",
-      "raw": 79.50449252428002
-     },
      "MEAS-q": {
       "score": 90.9355427493223,
       "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
       "params": 7818448896.0,
       "lic": "D",
       "raw": 81.82000000000001
+     },
+     "PUB-orig": {
+      "score": 88.36206524938694,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 79.50449252428002
      }
     },
     "apple_16g": {
@@ -1781,11 +1781,11 @@
       "raw": 81.82000000000001
      },
      "PUB-orig": {
-      "score": 88.36206524938694,
-      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-      "params": 2405327360.0,
-      "lic": "D",
-      "raw": 79.50449252428002
+      "score": 82.16831233195924,
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "params": 3212749824.0,
+      "lic": "B",
+      "raw": 73.93161256576994
      }
     },
     "gpu_16g": {
@@ -2196,18 +2196,18 @@
     },
     "both.sbc_4g": {
      "INH-q": {
-      "score": 82.16831233195924,
-      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "score": 71.21885973069138,
+      "model": "Lyte/Llama-3.2-3B-Overthinker",
       "params": 3212749824.0,
       "lic": "B",
-      "raw": 73.93161256576994
+      "raw": 64.07975283359264
      },
      "PRED-q": {
-      "score": 80.68928270998397,
-      "model": "meta-llama/Llama-3.2-3B-Instruct",
-      "params": 3212749824.0,
-      "lic": "B",
-      "raw": 72.60084353958608
+      "score": 67.29471468634648,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
+      "lic": "A",
+      "raw": 60.54897116318035
      },
      "PUB-orig": {
       "score": 42.69586947659345,
@@ -2217,11 +2217,11 @@
       "raw": 38.41595854554804
      },
      "MEAS-q": {
-      "score": 82.03315094509261,
-      "model": "meta-llama/Llama-3.2-3B-Instruct",
-      "params": 3212749824.0,
+      "score": 67.90713348794417,
+      "model": "google/gemma-2-2b-it",
+      "params": 2614341888.0,
       "lic": "B",
-      "raw": 73.81
+      "raw": 61.1
      }
     },
     "memory.sbc_8g": {
@@ -2247,11 +2247,11 @@
       "raw": 81.08999999999999
      },
      "PUB-orig": {
-      "score": 71.96288847204995,
-      "model": "Qwen/Qwen2.5-3B-Instruct",
-      "params": 3085938688.0,
-      "lic": "D",
-      "raw": 64.74919879253713
+      "score": 69.85852246065242,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
+      "lic": "A",
+      "raw": 62.8557782240012
      }
     },
     "both.sbc_8g": {
@@ -2293,11 +2293,11 @@
       "raw": 79.50449252428002
      },
      "PRED-q": {
-      "score": 87.9821083688146,
+      "score": 87.24870322724466,
       "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
       "params": 2405327360.0,
       "lic": "D",
-      "raw": 79.16262320642562
+      "raw": 78.50273591847409
      },
      "MEAS-q": {
       "score": 87.16786382094045,
@@ -2316,11 +2316,11 @@
       "raw": 73.93161256576994
      },
      "PRED-q": {
-      "score": 82.16831233195924,
-      "model": "meta-llama/Llama-3.2-3B-Instruct",
-      "params": 3212749824.0,
-      "lic": "B",
-      "raw": 73.93161256576994
+      "score": 81.99896296606484,
+      "model": "microsoft/Phi-4-mini-instruct",
+      "params": 3836021760.0,
+      "lic": "A",
+      "raw": 73.77923908562613
      },
      "MEAS-q": {
       "score": 82.82225184159736,
@@ -2345,19 +2345,19 @@
       "lic": "B",
       "raw": 82.71669227649305
      },
+     "PUB-orig": {
+      "score": 66.78523174998861,
+      "model": "nvidia/Hymba-1.5B-Instruct",
+      "params": 1522797824.0,
+      "lic": "E",
+      "raw": 60.090559714889835
+     },
      "MEAS-q": {
       "score": 90.12421365854978,
       "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
       "params": 7818448896.0,
       "lic": "D",
       "raw": 81.08999999999999
-     },
-     "PUB-orig": {
-      "score": 69.85852246065242,
-      "model": "ibm-granite/granite-3.1-2b-instruct",
-      "params": 2533531648.0,
-      "lic": "A",
-      "raw": 62.8557782240012
      }
     },
     "both.jetson_8g": {
@@ -2376,11 +2376,11 @@
       "raw": 82.71669227649305
      },
      "PUB-orig": {
-      "score": 69.85852246065242,
-      "model": "ibm-granite/granite-3.1-2b-instruct",
-      "params": 2533531648.0,
-      "lic": "A",
-      "raw": 62.8557782240012
+      "score": 63.33161315431975,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 56.98313807364459
      },
      "MEAS-q": {
       "score": 84.74499064575683,
@@ -2391,6 +2391,66 @@
      }
     },
     "memory.cpu_4c_8g": {
+     "INH-q": {
+      "score": 88.36206524938694,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 79.50449252428002
+     },
+     "PRED-q": {
+      "score": 87.24870322724466,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 78.50273591847409
+     },
+     "PUB-orig": {
+      "score": 63.33161315431975,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 56.98313807364459
+     },
+     "MEAS-q": {
+      "score": 87.16786382094045,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 78.43
+     }
+    },
+    "both.cpu_4c_8g": {
+     "INH-q": {
+      "score": 82.16831233195924,
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "params": 3212749824.0,
+      "lic": "B",
+      "raw": 73.93161256576994
+     },
+     "PRED-q": {
+      "score": 81.99896296606484,
+      "model": "microsoft/Phi-4-mini-instruct",
+      "params": 3836021760.0,
+      "lic": "A",
+      "raw": 73.77923908562613
+     },
+     "PUB-orig": {
+      "score": 63.33161315431975,
+      "model": "meta-llama/Llama-3.2-1B-Instruct",
+      "params": 1235814400.0,
+      "lic": "B",
+      "raw": 56.98313807364459
+     },
+     "MEAS-q": {
+      "score": 82.82225184159736,
+      "model": "microsoft/Phi-4-mini-instruct",
+      "params": 3836021760.0,
+      "lic": "A",
+      "raw": 74.52
+     }
+    },
+    "memory.apple_8g": {
      "INH-q": {
       "score": 88.36206524938694,
       "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
@@ -2420,80 +2480,20 @@
       "raw": 78.43
      }
     },
-    "both.cpu_4c_8g": {
-     "INH-q": {
-      "score": 82.16831233195924,
-      "model": "meta-llama/Llama-3.2-3B-Instruct",
-      "params": 3212749824.0,
-      "lic": "B",
-      "raw": 73.93161256576994
-     },
-     "PRED-q": {
-      "score": 82.16831233195924,
-      "model": "meta-llama/Llama-3.2-3B-Instruct",
-      "params": 3212749824.0,
-      "lic": "B",
-      "raw": 73.93161256576994
-     },
-     "PUB-orig": {
-      "score": 63.33161315431975,
-      "model": "meta-llama/Llama-3.2-1B-Instruct",
-      "params": 1235814400.0,
-      "lic": "B",
-      "raw": 56.98313807364459
-     },
-     "MEAS-q": {
-      "score": 82.82225184159736,
-      "model": "microsoft/Phi-4-mini-instruct",
-      "params": 3836021760.0,
-      "lic": "A",
-      "raw": 74.52
-     }
-    },
-    "memory.apple_8g": {
-     "INH-q": {
-      "score": 92.38482087763614,
-      "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
-      "params": 8030261248.0,
-      "lic": "B",
-      "raw": 83.12399987588488
-     },
-     "PRED-q": {
-      "score": 90.77732499436529,
-      "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
-      "params": 8030261248.0,
-      "lic": "B",
-      "raw": 81.67764227804449
-     },
-     "PUB-orig": {
-      "score": 66.78523174998861,
-      "model": "nvidia/Hymba-1.5B-Instruct",
-      "params": 1522797824.0,
-      "lic": "E",
-      "raw": 60.090559714889835
-     },
-     "MEAS-q": {
-      "score": 87.16786382094045,
-      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-      "params": 2405327360.0,
-      "lic": "D",
-      "raw": 78.43
-     }
-    },
     "both.apple_8g": {
      "INH-q": {
-      "score": 92.38482087763614,
-      "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
-      "params": 8030261248.0,
-      "lic": "B",
-      "raw": 83.12399987588488
+      "score": 87.0794439428966,
+      "model": "ZeroXClem/Qwen2.5-7B-HomerCreative-Mix",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 78.35044348994002
      },
      "PRED-q": {
-      "score": 90.77732499436529,
-      "model": "vicgalle/Configurable-Llama-3.1-8B-Instruct",
-      "params": 8030261248.0,
-      "lic": "B",
-      "raw": 81.67764227804449
+      "score": 85.56426161829023,
+      "model": "ZeroXClem/Qwen2.5-7B-HomerCreative-Mix",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 76.98714577321508
      },
      "PUB-orig": {
       "score": 63.33161315431975,
@@ -2533,11 +2533,11 @@
       "raw": 81.08999999999999
      },
      "PUB-orig": {
-      "score": 71.96288847204995,
-      "model": "Qwen/Qwen2.5-3B-Instruct",
-      "params": 3085938688.0,
-      "lic": "D",
-      "raw": 64.74919879253713
+      "score": 69.85852246065242,
+      "model": "ibm-granite/granite-3.1-2b-instruct",
+      "params": 2533531648.0,
+      "lic": "A",
+      "raw": 62.8557782240012
      }
     },
     "both.gpu_8g": {
@@ -2585,19 +2585,19 @@
       "lic": "B",
       "raw": 82.71669227649305
      },
-     "PUB-orig": {
-      "score": 88.36206524938694,
-      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-      "params": 2405327360.0,
-      "lic": "D",
-      "raw": 79.50449252428002
-     },
      "MEAS-q": {
       "score": 90.9355427493223,
       "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
       "params": 7818448896.0,
       "lic": "D",
       "raw": 81.82000000000001
+     },
+     "PUB-orig": {
+      "score": 88.36206524938694,
+      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+      "params": 2405327360.0,
+      "lic": "D",
+      "raw": 79.50449252428002
      }
     },
     "both.cpu_4c_16g": {
@@ -2653,11 +2653,11 @@
       "raw": 81.82000000000001
      },
      "PUB-orig": {
-      "score": 88.36206524938694,
-      "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-      "params": 2405327360.0,
-      "lic": "D",
-      "raw": 79.50449252428002
+      "score": 82.16831233195924,
+      "model": "meta-llama/Llama-3.2-3B-Instruct",
+      "params": 3212749824.0,
+      "lic": "B",
+      "raw": 73.93161256576994
      }
     },
     "both.apple_16g": {
@@ -2858,11 +2858,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "6B": {
@@ -2888,11 +2888,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "7B": {
@@ -2918,11 +2918,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "8B": {
@@ -2948,11 +2948,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "9B": {
@@ -2978,11 +2978,11 @@
       "raw": 55.93210227272727
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "10B": {
@@ -3008,11 +3008,11 @@
       "raw": 55.93210227272727
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     }
    },
@@ -3056,11 +3056,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "phone_8g": {
@@ -3072,11 +3072,11 @@
       "raw": 52.33585858585859
      },
      "PRED-q": {
-      "score": 54.090583109919564,
+      "score": 50.62900804289544,
       "model": "Qwen/Qwen3-4B",
       "params": 4022468096.0,
       "lic": "A",
-      "raw": 50.94895833333333
+      "raw": 47.688434343434345
      }
     },
     "jetson_8g": {
@@ -3102,11 +3102,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "cpu_4c_8g": {
@@ -3118,20 +3118,20 @@
       "raw": 52.33585858585859
      },
      "PRED-q": {
-      "score": 54.090583109919564,
+      "score": 50.62900804289544,
       "model": "Qwen/Qwen3-4B",
       "params": 4022468096.0,
       "lic": "A",
-      "raw": 50.94895833333333
+      "raw": 47.688434343434345
      }
     },
     "apple_8g": {
      "INH-q": {
-      "score": 60.25469168900804,
-      "model": "Qwen/Qwen3-8B",
-      "params": 8190735360.0,
+      "score": 55.56300268096515,
+      "model": "Qwen/Qwen3-4B",
+      "params": 4022468096.0,
       "lic": "A",
-      "raw": 56.755050505050505
+      "raw": 52.33585858585859
      },
      "PRED-q": {
       "score": 54.86290884718498,
@@ -3141,11 +3141,11 @@
       "raw": 51.676426767676766
      },
      "PUB-orig": {
-      "score": 40.3485254691689,
-      "model": "Qwen/Qwen3-1.7B",
-      "params": 2031739904.0,
+      "score": 35.656836461126005,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "params": 1777088000.0,
       "lic": "A",
-      "raw": 38.005050505050505
+      "raw": 33.58585858585859
      }
     },
     "gpu_8g": {
@@ -3171,11 +3171,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "cpu_4c_16g": {
@@ -3201,11 +3201,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "apple_16g": {
@@ -3231,11 +3231,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "gpu_16g": {
@@ -3261,11 +3261,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     }
    },
@@ -3366,11 +3366,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "8": {
@@ -3396,11 +3396,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "10": {
@@ -3426,11 +3426,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "12": {
@@ -3456,11 +3456,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "16": {
@@ -3486,11 +3486,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     }
    },
@@ -3562,11 +3562,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "both.sbc_8g": {
@@ -3592,11 +3592,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "memory.phone_8g": {
@@ -3608,11 +3608,11 @@
       "raw": 52.33585858585859
      },
      "PRED-q": {
-      "score": 54.090583109919564,
+      "score": 50.62900804289544,
       "model": "Qwen/Qwen3-4B",
       "params": 4022468096.0,
       "lic": "A",
-      "raw": 50.94895833333333
+      "raw": 47.688434343434345
      }
     },
     "both.phone_8g": {
@@ -3624,11 +3624,11 @@
       "raw": 52.33585858585859
      },
      "PRED-q": {
-      "score": 54.090583109919564,
+      "score": 50.62900804289544,
       "model": "Qwen/Qwen3-4B",
       "params": 4022468096.0,
       "lic": "A",
-      "raw": 50.94895833333333
+      "raw": 47.688434343434345
      }
     },
     "memory.jetson_8g": {
@@ -3654,11 +3654,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "both.jetson_8g": {
@@ -3684,11 +3684,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "memory.cpu_4c_8g": {
@@ -3700,11 +3700,11 @@
       "raw": 52.33585858585859
      },
      "PRED-q": {
-      "score": 54.090583109919564,
+      "score": 50.62900804289544,
       "model": "Qwen/Qwen3-4B",
       "params": 4022468096.0,
       "lic": "A",
-      "raw": 50.94895833333333
+      "raw": 47.688434343434345
      }
     },
     "both.cpu_4c_8g": {
@@ -3716,20 +3716,20 @@
       "raw": 52.33585858585859
      },
      "PRED-q": {
-      "score": 54.090583109919564,
+      "score": 50.62900804289544,
       "model": "Qwen/Qwen3-4B",
       "params": 4022468096.0,
       "lic": "A",
-      "raw": 50.94895833333333
+      "raw": 47.688434343434345
      }
     },
     "memory.apple_8g": {
      "INH-q": {
-      "score": 60.25469168900804,
-      "model": "Qwen/Qwen3-8B",
-      "params": 8190735360.0,
+      "score": 55.56300268096515,
+      "model": "Qwen/Qwen3-4B",
+      "params": 4022468096.0,
       "lic": "A",
-      "raw": 56.755050505050505
+      "raw": 52.33585858585859
      },
      "PRED-q": {
       "score": 54.86290884718498,
@@ -3739,20 +3739,20 @@
       "raw": 51.676426767676766
      },
      "PUB-orig": {
-      "score": 40.3485254691689,
-      "model": "Qwen/Qwen3-1.7B",
-      "params": 2031739904.0,
+      "score": 35.656836461126005,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "params": 1777088000.0,
       "lic": "A",
-      "raw": 38.005050505050505
+      "raw": 33.58585858585859
      }
     },
     "both.apple_8g": {
      "INH-q": {
-      "score": 60.25469168900804,
-      "model": "Qwen/Qwen3-8B",
-      "params": 8190735360.0,
+      "score": 55.56300268096515,
+      "model": "Qwen/Qwen3-4B",
+      "params": 4022468096.0,
       "lic": "A",
-      "raw": 56.755050505050505
+      "raw": 52.33585858585859
      },
      "PRED-q": {
       "score": 54.86290884718498,
@@ -3762,11 +3762,11 @@
       "raw": 51.676426767676766
      },
      "PUB-orig": {
-      "score": 40.3485254691689,
-      "model": "Qwen/Qwen3-1.7B",
-      "params": 2031739904.0,
+      "score": 35.656836461126005,
+      "model": "deepseek-ai/DeepSeek-R1-Distill-Qwen-1.5B",
+      "params": 1777088000.0,
       "lic": "A",
-      "raw": 38.005050505050505
+      "raw": 33.58585858585859
      }
     },
     "memory.gpu_8g": {
@@ -3792,11 +3792,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "both.gpu_8g": {
@@ -3822,11 +3822,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 35.38520107238606,
+      "score": 30.02380697050938,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 33.33
+      "raw": 28.28
      }
     },
     "memory.cpu_4c_16g": {
@@ -3852,11 +3852,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "both.cpu_4c_16g": {
@@ -3882,11 +3882,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "memory.apple_16g": {
@@ -3912,11 +3912,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "both.apple_16g": {
@@ -3942,11 +3942,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "memory.gpu_16g": {
@@ -3972,11 +3972,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     },
     "both.gpu_16g": {
@@ -4002,11 +4002,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 60.58906166219839,
+      "score": 64.34734584450402,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 57.07
+      "raw": 60.61
      }
     }
    }
@@ -4331,18 +4331,18 @@
       "raw": 11.3
      },
      "INH-q": {
-      "score": 64.99162479061977,
-      "model": "infly/OpenCoder-1.5B-Instruct",
-      "params": 1905650880.0,
-      "lic": "E",
-      "raw": 38.8
+      "score": 54.77386934673368,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
+      "lic": "A",
+      "raw": 32.7
      },
      "PRED-q": {
-      "score": 62.60643216080402,
-      "model": "infly/OpenCoder-1.5B-Instruct",
-      "params": 1905650880.0,
-      "lic": "E",
-      "raw": 37.376039999999996
+      "score": 54.53834170854272,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
+      "lic": "A",
+      "raw": 32.55939
      }
     },
     "sbc_8g": {
@@ -4409,11 +4409,11 @@
     },
     "cpu_4c_8g": {
      "PUB-orig": {
-      "score": 54.77386934673368,
-      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-      "params": 1543714304.0,
+      "score": 18.927973199329983,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "params": 494032768.0,
       "lic": "A",
-      "raw": 32.7
+      "raw": 11.3
      },
      "INH-q": {
       "score": 64.99162479061977,
@@ -4432,25 +4432,25 @@
     },
     "apple_8g": {
      "INH-q": {
-      "score": 85.25963149078727,
-      "model": "infly/OpenCoder-8B-Instruct",
-      "params": 7771262976.0,
-      "lic": "E",
-      "raw": 50.9
+      "score": 81.74204355108878,
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 48.8
      },
      "PRED-q": {
-      "score": 84.84185929648243,
-      "model": "infly/OpenCoder-8B-Instruct",
-      "params": 7771262976.0,
-      "lic": "E",
-      "raw": 50.65059
+      "score": 80.31973199329984,
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 47.95088
      },
      "PUB-orig": {
-      "score": 64.99162479061977,
-      "model": "infly/OpenCoder-1.5B-Instruct",
-      "params": 1905650880.0,
-      "lic": "E",
-      "raw": 38.8
+      "score": 54.77386934673368,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
+      "lic": "A",
+      "raw": 32.7
      }
     },
     "gpu_8g": {
@@ -4515,11 +4515,11 @@
       "raw": 50.65059
      },
      "PUB-orig": {
-      "score": 77.38693467336684,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 46.2
+      "score": 64.99162479061977,
+      "model": "infly/OpenCoder-1.5B-Instruct",
+      "params": 1905650880.0,
+      "lic": "E",
+      "raw": 38.8
      }
     },
     "gpu_16g": {
@@ -4802,18 +4802,18 @@
       "raw": 11.3
      },
      "INH-q": {
-      "score": 64.99162479061977,
-      "model": "infly/OpenCoder-1.5B-Instruct",
-      "params": 1905650880.0,
-      "lic": "E",
-      "raw": 38.8
+      "score": 54.77386934673368,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
+      "lic": "A",
+      "raw": 32.7
      },
      "PRED-q": {
-      "score": 62.60643216080402,
-      "model": "infly/OpenCoder-1.5B-Instruct",
-      "params": 1905650880.0,
-      "lic": "E",
-      "raw": 37.376039999999996
+      "score": 54.53834170854272,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
+      "lic": "A",
+      "raw": 32.55939
      }
     },
     "both.sbc_4g": {
@@ -4965,11 +4965,11 @@
     },
     "memory.cpu_4c_8g": {
      "PUB-orig": {
-      "score": 54.77386934673368,
-      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-      "params": 1543714304.0,
+      "score": 18.927973199329983,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "params": 494032768.0,
       "lic": "A",
-      "raw": 32.7
+      "raw": 11.3
      },
      "INH-q": {
       "score": 64.99162479061977,
@@ -4988,11 +4988,11 @@
     },
     "both.cpu_4c_8g": {
      "PUB-orig": {
-      "score": 54.77386934673368,
-      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
-      "params": 1543714304.0,
+      "score": 18.927973199329983,
+      "model": "Qwen/Qwen2.5-0.5B-Instruct",
+      "params": 494032768.0,
       "lic": "A",
-      "raw": 32.7
+      "raw": 11.3
      },
      "INH-q": {
       "score": 54.77386934673368,
@@ -5002,50 +5002,50 @@
       "raw": 32.7
      },
      "PRED-q": {
-      "score": 54.77386934673368,
+      "score": 54.53834170854272,
       "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
       "params": 1543714304.0,
       "lic": "A",
-      "raw": 32.7
+      "raw": 32.55939
      }
     },
     "memory.apple_8g": {
      "INH-q": {
-      "score": 85.25963149078727,
-      "model": "infly/OpenCoder-8B-Instruct",
-      "params": 7771262976.0,
-      "lic": "E",
-      "raw": 50.9
+      "score": 81.74204355108878,
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 48.8
      },
      "PRED-q": {
-      "score": 84.84185929648243,
-      "model": "infly/OpenCoder-8B-Instruct",
-      "params": 7771262976.0,
-      "lic": "E",
-      "raw": 50.65059
+      "score": 80.31973199329984,
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 47.95088
      },
      "PUB-orig": {
-      "score": 64.99162479061977,
-      "model": "infly/OpenCoder-1.5B-Instruct",
-      "params": 1905650880.0,
-      "lic": "E",
-      "raw": 38.8
+      "score": 54.77386934673368,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
+      "lic": "A",
+      "raw": 32.7
      }
     },
     "both.apple_8g": {
      "INH-q": {
-      "score": 82.07705192629817,
-      "model": "01-ai/Yi-Coder-9B-Chat",
-      "params": 8829407232.0,
-      "lic": "A",
-      "raw": 49.0
-     },
-     "PRED-q": {
-      "score": 81.34150753768844,
+      "score": 81.74204355108878,
       "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
       "params": 7615616512.0,
       "lic": "A",
-      "raw": 48.56088
+      "raw": 48.8
+     },
+     "PRED-q": {
+      "score": 80.31973199329984,
+      "model": "Qwen/Qwen2.5-Coder-7B-Instruct",
+      "params": 7615616512.0,
+      "lic": "A",
+      "raw": 47.95088
      },
      "PUB-orig": {
       "score": 54.77386934673368,
@@ -5163,11 +5163,11 @@
       "raw": 50.65059
      },
      "PUB-orig": {
-      "score": 77.38693467336684,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
-      "lic": "A",
-      "raw": 46.2
+      "score": 64.99162479061977,
+      "model": "infly/OpenCoder-1.5B-Instruct",
+      "params": 1905650880.0,
+      "lic": "E",
+      "raw": 38.8
      }
     },
     "both.apple_16g": {
@@ -5186,11 +5186,11 @@
       "raw": 48.75990000000001
      },
      "PUB-orig": {
-      "score": 77.38693467336684,
-      "model": "microsoft/Phi-3-mini-128k-instruct",
-      "params": 3821079552.0,
+      "score": 54.77386934673368,
+      "model": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": 1543714304.0,
       "lic": "A",
-      "raw": 46.2
+      "raw": 32.7
      }
     },
     "memory.gpu_16g": {
@@ -5300,20 +5300,6 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 84.4
-     },
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 89.94733188720174,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 82.93144000000001
      }
     },
     "9B": {
@@ -5323,20 +5309,6 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 84.4
-     },
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 89.94733188720174,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 82.93144000000001
      }
     },
     "10B": {
@@ -5346,20 +5318,6 @@
       "params": 7615616512.0,
       "lic": "A",
       "raw": 84.4
-     },
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 89.94733188720174,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 82.93144000000001
      }
     }
    },
@@ -5371,22 +5329,7 @@
     "cpu_4c_8g": {},
     "apple_8g": {},
     "gpu_8g": {},
-    "cpu_4c_16g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 89.94733188720174,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 82.93144000000001
-     }
-    },
+    "cpu_4c_16g": {},
     "apple_16g": {},
     "gpu_16g": {
      "INH-q": {
@@ -5475,38 +5418,8 @@
     "both.apple_8g": {},
     "memory.gpu_8g": {},
     "both.gpu_8g": {},
-    "memory.cpu_4c_16g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 89.94733188720174,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 82.93144000000001
-     }
-    },
-    "both.cpu_4c_16g": {
-     "INH-q": {
-      "score": 91.54013015184381,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 84.4
-     },
-     "PRED-q": {
-      "score": 89.94733188720174,
-      "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-      "params": 7615616512.0,
-      "lic": "A",
-      "raw": 82.93144000000001
-     }
-    },
+    "memory.cpu_4c_16g": {},
+    "both.cpu_4c_16g": {},
     "memory.apple_16g": {},
     "both.apple_16g": {},
     "memory.gpu_16g": {
@@ -6194,25 +6107,25 @@
     },
     "gpu_16g": {
      "PUB-orig": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      },
      "INH-q": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      },
      "PRED-q": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      }
     }
    },
@@ -6856,48 +6769,48 @@
     },
     "memory.gpu_16g": {
      "PUB-orig": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      },
      "INH-q": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      },
      "PRED-q": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      }
     },
     "both.gpu_16g": {
      "PUB-orig": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      },
      "INH-q": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      },
      "PRED-q": {
-      "score": 99.99001656383675,
-      "model": "Kingsoft-LLM/QZhou-Embedding",
-      "params": 7070619136.0,
+      "score": 98.37972362189178,
+      "model": "infgrad/Jasper-Token-Compression-600M",
+      "params": 607312896.0,
       "lic": "A",
-      "raw": 75.9719243902439
+      "raw": 74.74843170731708
      }
     }
    }
@@ -8129,7 +8042,7 @@
    "Qwen/Qwen3.5-9B",
    "gpqa_diamond",
    "Q8_0",
-   68.69
+   58.589999999999996
   ]
  ],
  "split": {
@@ -8149,12 +8062,12 @@
   "gpqa_diamond": {
    "model": "Qwen/Qwen3.5-9B",
    "pub": 78.97727272727273,
-   "q8": 68.69,
-   "q4": 57.07,
+   "q8": 58.589999999999996,
+   "q4": 60.61,
    "ref": 94.1919191919192,
    "pub_pct": 83.84718498659517,
-   "measq8_pct": 72.9255764075067,
-   "measq4_pct": 60.58906166219839,
+   "measq8_pct": 62.20278820375335,
+   "measq4_pct": 64.34734584450402,
    "q8_fit": "tight",
    "q8_mem": 11.600359003994564,
    "q8_fit_how": "extrapolated"
@@ -8241,26 +8154,6 @@
     "ret": 99.51,
     "retev": "predicted",
     "score": 81.67487437185932
-   },
-   {
-    "metric": "ruler_128k",
-    "col": "predq",
-    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-    "file": "Qwen/Qwen2.5-7B-Instruct-1M::gguf-q3_k_m",
-    "qt": "Q3_K_M",
-    "ret": 98.26,
-    "retev": "predicted",
-    "score": 89.94733188720174
-   },
-   {
-    "metric": "ruler_128k",
-    "col": "bothpredq",
-    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-    "file": "Qwen/Qwen2.5-7B-Instruct-1M::gguf-q3_k_m",
-    "qt": "Q3_K_M",
-    "ret": 98.26,
-    "retev": "predicted",
-    "score": 89.94733188720174
    },
    {
     "metric": "mteb_mean",
@@ -8541,12 +8434,12 @@
    {
     "model": "Qwen/Qwen3.5-9B",
     "metric": "gpqa_diamond",
-    "measured": 83.08341825593246,
+    "measured": 103.44768731865507,
     "predicted": 98.88,
-    "noise": 4.69271043198991,
+    "noise": 5.6256146038704244,
     "how": "bucket 4-15b median",
-    "q4": 57.07,
-    "q8": 68.69
+    "q4": 60.61,
+    "q8": 58.589999999999996
    }
   ],
   "cells": {
@@ -8585,21 +8478,21 @@
     ]
    },
    "ifeval|host_puborig": {
-    "n": 69,
+    "n": 68,
     "ci": [
      84.0398037754595,
      92.60878427346297
     ]
    },
    "ifeval|host_inhq": {
-    "n": 185,
+    "n": 184,
     "ci": [
      90.10096009600962,
      97.07739648573416
     ]
    },
    "ifeval|host_predq": {
-    "n": 182,
+    "n": 181,
     "ci": [
      89.65946539153914,
      96.60171724295405
@@ -8650,8 +8543,8 @@
    "gpqa_diamond|host_measq": {
     "n": 1,
     "ci": [
-     53.199892761394096,
-     67.70219839142091
+     56.96879356568364,
+     71.29061662198392
     ]
    },
    "bigcodebench_complete|cap4b": {
@@ -8702,11 +8595,11 @@
     "ci": null
    },
    "ruler_128k|host_inhq": {
-    "n": 1,
+    "n": 0,
     "ci": null
    },
    "ruler_128k|host_predq": {
-    "n": 1,
+    "n": 0,
     "ci": null
    },
    "longbench_v2|cap4b": {
@@ -8813,17 +8706,17 @@
     "params": 8030261248.0,
     "raw": 82.71669227649305
    },
-   "PUB-orig": {
-    "score": 88.36206524938694,
-    "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
-    "params": 2405327360.0,
-    "raw": 79.50449252428002
-   },
    "MEAS-q": {
     "score": 90.9355427493223,
     "model": "LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct",
     "params": 7818448896.0,
     "raw": 81.82000000000001
+   },
+   "PUB-orig": {
+    "score": 88.36206524938694,
+    "model": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+    "params": 2405327360.0,
+    "raw": 79.50449252428002
    }
   },
   "gpqa_diamond": {
@@ -8846,10 +8739,10 @@
     "raw": 52.33585858585859
    },
    "MEAS-q": {
-    "score": 60.58906166219839,
+    "score": 64.34734584450402,
     "model": "Qwen/Qwen3.5-9B",
     "params": 9653104368.0,
-    "raw": 57.07
+    "raw": 60.61
    }
   },
   "bigcodebench_complete": {
@@ -8872,20 +8765,7 @@
     "raw": 46.2
    }
   },
-  "ruler_128k": {
-   "INH-q": {
-    "score": 91.54013015184381,
-    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-    "params": 7615616512.0,
-    "raw": 84.4
-   },
-   "PRED-q": {
-    "score": 89.94733188720174,
-    "model": "Qwen/Qwen2.5-7B-Instruct-1M",
-    "params": 7615616512.0,
-    "raw": 82.93144000000001
-   }
-  },
+  "ruler_128k": {},
   "longbench_v2": {},
   "mteb_mean": {
    "PUB-orig": {
@@ -9605,10 +9485,10 @@
  "sensitivity": [
   {
    "group": "Evidence class (16 GB laptop)",
-   "label": "quantized, predicted (MC prior; not in the headline)",
+   "label": "quantized, predicted (MC prior; not in the headline; GPQA Diamond: Qwen3-8B, a different model from the lossless pick)",
    "key": "ev.predq",
-   "n": 4,
-   "median": 87.39459559184209,
+   "n": 3,
+   "median": 84.84185929648243,
    "lo": 59.380998659517424,
    "hi": 91.93213525533574,
    "orig": {
@@ -9632,7 +9512,7 @@
     ],
     "ruler_128k": [
      null,
-     89.94733188720174
+     null
     ],
     "longbench_v2": [
      null,
@@ -9644,8 +9524,8 @@
    "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$2.5 bits",
    "key": "bits.25",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 83.84718498659517,
    "hi": 92.38482087763614,
    "orig": {
@@ -9669,7 +9549,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -9681,8 +9561,8 @@
    "group": "Lowest bit width counted (16 GB laptop)",
    "label": "$\\geq$3.5 bits",
    "key": "bits.35",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 83.84718498659517,
    "hi": 92.38482087763614,
    "orig": {
@@ -9706,7 +9586,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -9827,45 +9707,8 @@
   },
   {
    "group": "Fit rule (16 GB laptop)",
-   "label": "fits or tight (default)",
+   "label": "fits with the 10\\% reserve (default)",
    "key": "fit.default",
-   "n": 4,
-   "median": 88.39988082131555,
-   "lo": 83.84718498659517,
-   "hi": 92.38482087763614,
-   "orig": {
-    "n": 3,
-    "median": 77.38693467336684,
-    "lo": 55.56300268096515,
-    "hi": 88.36206524938694
-   },
-   "per": {
-    "ifeval": [
-     88.36206524938694,
-     92.38482087763614
-    ],
-    "gpqa_diamond": [
-     55.56300268096515,
-     83.84718498659517
-    ],
-    "bigcodebench_complete": [
-     77.38693467336684,
-     85.25963149078727
-    ],
-    "ruler_128k": [
-     null,
-     91.54013015184381
-    ],
-    "longbench_v2": [
-     null,
-     null
-    ]
-   }
-  },
-  {
-   "group": "Fit rule (16 GB laptop)",
-   "label": "fits only (90\\% of usable memory)",
-   "key": "fit.strict",
    "n": 3,
    "median": 85.25963149078727,
    "lo": 83.84718498659517,
@@ -9892,6 +9735,43 @@
     "ruler_128k": [
      null,
      null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "group": "Fit rule (16 GB laptop)",
+   "label": "no reserve (up to 100\\% of usable memory)",
+   "key": "fit.noreserve",
+   "n": 4,
+   "median": 88.39988082131555,
+   "lo": 83.84718498659517,
+   "hi": 92.38482087763614,
+   "orig": {
+    "n": 3,
+    "median": 77.38693467336684,
+    "lo": 55.56300268096515,
+    "hi": 88.36206524938694
+   },
+   "per": {
+    "ifeval": [
+     88.36206524938694,
+     92.38482087763614
+    ],
+    "gpqa_diamond": [
+     55.56300268096515,
+     83.84718498659517
+    ],
+    "bigcodebench_complete": [
+     77.38693467336684,
+     85.25963149078727
+    ],
+    "ruler_128k": [
+     null,
+     91.54013015184381
     ],
     "longbench_v2": [
      null,
@@ -9977,8 +9857,8 @@
    "group": "Reference (16 GB laptop)",
    "label": "best open model (default)",
    "key": "ref.best",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 83.84718498659517,
    "hi": 92.38482087763614,
    "orig": {
@@ -10002,7 +9882,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10014,8 +9894,8 @@
    "group": "Reference (16 GB laptop)",
    "label": "second-best open model",
    "key": "ref.second",
-   "n": 4,
-   "median": 90.4576767907437,
+   "n": 3,
+   "median": 87.75862068965519,
    "lo": 84.75609756097562,
    "hi": 95.88810470082466,
    "orig": {
@@ -10039,7 +9919,7 @@
     ],
     "ruler_128k": [
      null,
-     93.15673289183223
+     null
     ],
     "longbench_v2": [
      null,
@@ -10051,8 +9931,8 @@
    "group": "Reference (16 GB laptop)",
    "label": "best after dropping the top large model",
    "key": "ref.drop1",
-   "n": 4,
-   "median": 90.4576767907437,
+   "n": 3,
+   "median": 87.75862068965519,
    "lo": 84.75609756097562,
    "hi": 95.88810470082466,
    "orig": {
@@ -10076,7 +9956,7 @@
     ],
     "ruler_128k": [
      null,
-     93.15673289183223
+     null
     ],
     "longbench_v2": [
      null,
@@ -10088,10 +9968,10 @@
    "group": "Reference (16 GB laptop)",
    "label": "best after dropping the top 3 large models",
    "key": "ref.drop3",
-   "n": 4,
-   "median": 92.8985858140043,
+   "n": 3,
+   "median": 89.77072310405643,
    "lo": 85.97938144329896,
-   "hi": 98.5981308411215,
+   "hi": 96.02644852395218,
    "orig": {
     "n": 3,
     "median": 81.48148148148148,
@@ -10113,7 +9993,7 @@
     ],
     "ruler_128k": [
      null,
-     98.5981308411215
+     null
     ],
     "longbench_v2": [
      null,
@@ -10125,8 +10005,8 @@
    "group": "Reference (16 GB laptop)",
    "label": "best open model without hand-resolved rows",
    "key": "ref.nohand",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 83.84718498659517,
    "hi": 92.38482087763614,
    "orig": {
@@ -10150,7 +10030,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10162,8 +10042,8 @@
    "group": "Score age (16 GB laptop)",
    "label": "scores at most 24 months old (both sides)",
    "key": "age.le24",
-   "n": 4,
-   "median": 87.69365756921948,
+   "n": 3,
+   "median": 83.84718498659517,
    "lo": 43.30434782608696,
    "hi": 96.70152654663278,
    "orig": {
@@ -10187,7 +10067,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10199,8 +10079,8 @@
    "group": "Score age (16 GB laptop)",
    "label": "scores at most 12 months old (both sides)",
    "key": "age.le12",
-   "n": 3,
-   "median": 91.54013015184381,
+   "n": 2,
+   "median": 91.92359249329758,
    "lo": 83.84718498659517,
    "hi": 100.0,
    "orig": {
@@ -10224,7 +10104,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10236,8 +10116,8 @@
    "group": "Score source (16 GB laptop)",
    "label": "self-reported model-card rows included",
    "key": "self",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 83.84718498659517,
    "hi": 100.0,
    "orig": {
@@ -10261,7 +10141,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10273,8 +10153,8 @@
    "group": "Score scale (16 GB laptop)",
    "label": "GPQA chance-adjusted (25\\% floor)",
    "key": "scale.chance",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 78.01094890510949,
    "hi": 92.38482087763614,
    "orig": {
@@ -10298,7 +10178,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10310,8 +10190,8 @@
    "group": "Score scale (16 GB laptop)",
    "label": "range-normalized (min to reference)",
    "key": "scale.range",
-   "n": 4,
-   "median": 87.27585658171341,
+   "n": 3,
+   "median": 83.01158301158301,
    "lo": 78.55871886120998,
    "hi": 91.85501049245372,
    "orig": {
@@ -10335,7 +10215,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10347,10 +10227,10 @@
    "group": "Reference age (16 GB laptop)",
    "label": "only metrics with a reference score $\\leq$12 months old",
    "key": "freshref",
-   "n": 2,
-   "median": 87.69365756921948,
+   "n": 1,
+   "median": 83.84718498659517,
    "lo": 83.84718498659517,
-   "hi": 91.54013015184381,
+   "hi": 83.84718498659517,
    "orig": {
     "n": 1,
     "median": 55.56300268096515,
@@ -10364,7 +10244,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10451,7 +10331,7 @@
    "label": "Pi 5 4 GB",
    "key": "tier.sbc4g",
    "n": 3,
-   "median": 64.99162479061977,
+   "median": 54.77386934673368,
    "lo": 40.3485254691689,
    "hi": 88.36206524938694,
    "orig": {
@@ -10471,7 +10351,7 @@
     ],
     "bigcodebench_complete": [
      18.927973199329983,
-     64.99162479061977
+     54.77386934673368
     ],
     "ruler_128k": [
      null,
@@ -10495,11 +10375,11 @@
     "n": 3,
     "median": 64.99162479061977,
     "lo": 40.3485254691689,
-    "hi": 71.96288847204995
+    "hi": 69.85852246065242
    },
    "per": {
     "ifeval": [
-     71.96288847204995,
+     69.85852246065242,
      92.38482087763614
     ],
     "gpqa_diamond": [
@@ -10569,11 +10449,11 @@
     "n": 3,
     "median": 64.99162479061977,
     "lo": 40.3485254691689,
-    "hi": 69.85852246065242
+    "hi": 66.78523174998861
    },
    "per": {
     "ifeval": [
-     69.85852246065242,
+     66.78523174998861,
      92.38482087763614
     ],
     "gpqa_diamond": [
@@ -10604,13 +10484,13 @@
    "hi": 88.36206524938694,
    "orig": {
     "n": 2,
-    "median": 60.779550548361144,
-    "lo": 54.77386934673368,
-    "hi": 66.78523174998861
+    "median": 41.12979317682486,
+    "lo": 18.927973199329983,
+    "hi": 63.33161315431975
    },
    "per": {
     "ifeval": [
-     66.78523174998861,
+     63.33161315431975,
      88.36206524938694
     ],
     "gpqa_diamond": [
@@ -10618,7 +10498,7 @@
      55.56300268096515
     ],
     "bigcodebench_complete": [
-     54.77386934673368,
+     18.927973199329983,
      64.99162479061977
     ],
     "ruler_128k": [
@@ -10636,27 +10516,27 @@
    "label": "Mac 8 GB",
    "key": "tier.apple8g",
    "n": 3,
-   "median": 85.25963149078727,
-   "lo": 60.25469168900804,
-   "hi": 92.38482087763614,
+   "median": 81.74204355108878,
+   "lo": 55.56300268096515,
+   "hi": 88.36206524938694,
    "orig": {
     "n": 3,
-    "median": 64.99162479061977,
-    "lo": 40.3485254691689,
+    "median": 54.77386934673368,
+    "lo": 35.656836461126005,
     "hi": 66.78523174998861
    },
    "per": {
     "ifeval": [
      66.78523174998861,
-     92.38482087763614
+     88.36206524938694
     ],
     "gpqa_diamond": [
-     40.3485254691689,
-     60.25469168900804
+     35.656836461126005,
+     55.56300268096515
     ],
     "bigcodebench_complete": [
-     64.99162479061977,
-     85.25963149078727
+     54.77386934673368,
+     81.74204355108878
     ],
     "ruler_128k": [
      null,
@@ -10680,11 +10560,11 @@
     "n": 3,
     "median": 64.99162479061977,
     "lo": 40.3485254691689,
-    "hi": 71.96288847204995
+    "hi": 69.85852246065242
    },
    "per": {
     "ifeval": [
-     71.96288847204995,
+     69.85852246065242,
      92.38482087763614
     ],
     "gpqa_diamond": [
@@ -10709,8 +10589,8 @@
    "group": "Device tier",
    "label": "Laptop 16 GB",
    "key": "tier.cpu4c16g",
-   "n": 4,
-   "median": 88.39988082131555,
+   "n": 3,
+   "median": 85.25963149078727,
    "lo": 83.84718498659517,
    "hi": 92.38482087763614,
    "orig": {
@@ -10734,7 +10614,7 @@
     ],
     "ruler_128k": [
      null,
-     91.54013015184381
+     null
     ],
     "longbench_v2": [
      null,
@@ -10752,13 +10632,13 @@
    "hi": 92.38482087763614,
    "orig": {
     "n": 3,
-    "median": 77.38693467336684,
+    "median": 64.99162479061977,
     "lo": 55.56300268096515,
-    "hi": 88.36206524938694
+    "hi": 82.16831233195924
    },
    "per": {
     "ifeval": [
-     88.36206524938694,
+     82.16831233195924,
      92.38482087763614
     ],
     "gpqa_diamond": [
@@ -10766,7 +10646,7 @@
      83.84718498659517
     ],
     "bigcodebench_complete": [
-     77.38693467336684,
+     64.99162479061977,
      85.25963149078727
     ],
     "ruler_128k": [

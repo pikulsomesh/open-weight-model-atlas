@@ -92,7 +92,7 @@ def main(argv=None):
                         ("sub1b", bands["sub1b"]), ("b1to4", bands["b1to4"]), ("b4to10", bands["b4to10"]),
                         ("meas", lev["MEASURED"]), ("pub", lev["PUBLISHED"])]:
             lines.append(f"\\AtlasSet{{acl.cov.{k}.{name}}}{{{v}}}")
-        ev = "\\lev{meas.}" if lev["MEASURED"] and not lev["PUBLISHED"] else ("\\lev{pub.}" if not lev["MEASURED"] else "mixed")
+        ev = "catalog harness" if lev["MEASURED"] and not lev["PUBLISHED"] else ("\\lev{pub.}" if not lev["MEASURED"] else "mixed")
         rows.append(f"{label} & {len(sc):,} & {lines[-6].split('{')[-1][:-1]}\\% & {bands['sub1b']} & {bands['b1to4']} & "
                     f"{bands['b4to10']} & {ev} \\\\")
     OUT.mkdir(parents=True, exist_ok=True)
