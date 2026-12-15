@@ -30,9 +30,9 @@ epoch_benchmarks	QwQ-32B
 epoch_benchmarks	Qwen1.5-32B
 epoch_benchmarks	Qwen1.5-72B
 epoch_benchmarks	Qwen2-72B
+epoch_benchmarks	Tencent Hy4
 epoch_benchmarks	Tulu 3 (Tülu 3) 70B
 epoch_benchmarks	WizardLM-2 8x22B
-epoch_benchmarks	Yi-1.5-34B
 epoch_benchmarks	gpt-oss-120b
 epoch_benchmarks	phi-3-medium 14B
 livecodebench	Claude-3-Haiku
@@ -161,7 +161,6 @@ lmarena	Vicuna 33B
 lmarena	Vicuna 7B
 lmarena	WizardLM 13B
 lmarena	WizardLM 70B
-lmarena	Yi 1.5 34B Chat
 lmarena	Yi 34B Chat
 lmarena	Zephyr ORPO 141B A35B v0.1
 lmarena	gpt-oss-120b
