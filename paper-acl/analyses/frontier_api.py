@@ -25,6 +25,7 @@ import csv
 import json
 import math
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -167,14 +168,67 @@ def item_agreement():
     return out
 
 
-def runner_runs():
-    """(model, metric, mode) -> best runner measurement in % (max over quant files), with file details."""
+FIT_TIER = "cpu_4c_16g"   # the 16 GB tier; a run counts only if its file fits WITH the 10% reserve (RQ3 "reserve")
+
+
+# Runner files that the atlas does not catalog: size from the runners' plan logs (HfApi file size, decimal GB).
+# gpqa plan run 48740315601, ifeval/gpqa plan runs 49211972352 / 49211972410.
+UNCATALOGED_GB = {
+    ("Qwen/Qwen3.5-9B", "bartowski/Qwen_Qwen3.5-9B-GGUF", "Qwen_Qwen3.5-9B-Q8_0.gguf"): 9.8,
+    ("nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16", "mradermacher/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16-GGUF",
+     "NVIDIA-Nemotron-3.5-Bolt-E4B-BF16.Q8_0.gguf"): 8.0,
+    ("google/gemma-3-4b-it", "bartowski/google_gemma-3-4b-it-GGUF", "google_gemma-3-4b-it-Q8_0.gguf"): 4.1,
+}
+
+
+def usable_gb():
+    import yaml
+    sys.path.insert(0, str(ROOT))
+    from pipeline.classify import usable_mem
+    tiers = {t["id"]: t for t in yaml.safe_load((ROOT / "config/compute_tiers.yaml").read_text())["tiers"]}
+    fb = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())["fit_fallback"]
+    return usable_mem(tiers[FIT_TIER], fb)
+
+
+def fit_index(atlas):
+    """Returns ok(model, repo, file) -> True when the run's file fits FIT_TIER with the 10% reserve (RQ3 "reserve"):
+    cataloged file (exact repo + file) -> atlas compute_fit == "fits"; uncataloged file of known size -> predicted
+    memory = file size + the model's median (min_mem_gb - disk_gb) over its cataloged GGUF files, <= 0.9 x usable.
+    Anything else (unknown file) is not credited. No quant-type fallback: a same-named quant can be another file."""
+    exact, over = {}, defaultdict(list)
+    for r in atlas["records"]:
+        if r.get("variant_repo_id") and r.get("variant_file"):
+            exact[(r["model_id"], r["variant_repo_id"], r["variant_file"])] = (r.get("compute_fit") or {}).get(FIT_TIER)
+            if r.get("min_mem_gb") is not None and r.get("disk_gb") and str(r["variant_file"]).endswith(".gguf"):
+                over[r["model_id"]].append(r["min_mem_gb"] - r["disk_gb"])
+    cap = 0.9 * usable_gb()
+
+    def ok(mid, repo, file):
+        if (mid, repo, file) in exact:
+            return exact[(mid, repo, file)] == "fits"
+        gb = UNCATALOGED_GB.get((mid, repo, file))
+        if gb is None or not over.get(mid):
+            return False
+        o = sorted(over[mid])[len(over[mid]) // 2]
+        return gb + o <= cap
+    return ok
+
+
+def runner_runs(fits):
+    """(model, metric, mode) -> best runner measurement in % among files that FIT the 16 GB tier with the reserve
+    (atlas compute_fit == "fits"); uncataloged files (fit unknown) are never credited, as in rq1."""
     out = {}
+
+    def ok(mid, repo, file, quant):
+        return fits(mid, repo, file)
+
     for f in sorted(REP.glob("ifeval_recheck_run*.csv")):
         for r in csv.DictReader(open(f)):
             if not r.get("measured"):
                 continue
             k = (r["model_id"], "ifeval", "chat")
+            if not ok(r["model_id"], r.get("variant_repo"), r.get("variant_file"), r.get("quant")):
+                continue
             v = 100 * float(r["measured"])
             if k not in out or v > out[k]["score"]:
                 out[k] = dict(score=v, quant=r["quant"], lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]))
@@ -183,6 +237,8 @@ def runner_runs():
             if not r.get("n") or not r["n"].isdigit() or int(r["n"]) < 150 or r.get("mode") not in ("forced", "nothink"):
                 continue
             k = (r["model_id"], "gpqa_diamond", r["mode"])
+            if not ok(r["model_id"], r.get("repo"), r.get("file"), r.get("quant")):
+                continue
             v = 100 * float(r["accuracy"])
             if k not in out or v > out[k]["score"]:
                 out[k] = dict(score=v, quant=r["quant"], lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]))
@@ -195,7 +251,7 @@ def main() -> int:
     a = ap.parse_args()
     atlas = json.loads(Path(a.atlas).read_text())
     pub, role = published(atlas)
-    api, agree, run = api_runs(), item_agreement(), runner_runs()
+    api, agree, run = api_runs(), item_agreement(), runner_runs(fit_index(atlas))
     xagree = gpqa_pooled(api)
     nums, res = Nums(), {"api": [], "matched": []}
     nums.set("n.models", len({k[1] for k in api}), "{:d}")

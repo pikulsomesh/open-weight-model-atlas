@@ -463,10 +463,10 @@
    "ref_n": 198,
    "ref_partial": false,
    "edge": "Qwen/Qwen3.5-9B",
-   "edge_quant": "Q8_0",
-   "edge_score": 68.69,
-   "ratio": 77.27625,
-   "ratio_published_ref": 72.9255764075067,
+   "edge_quant": "Q4_K_M",
+   "edge_score": 57.07,
+   "ratio": 64.20375,
+   "ratio_published_ref": 60.58906166219839,
    "published_ref": 94.1919191919192
   },
   {
