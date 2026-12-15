@@ -173,6 +173,7 @@ def measured_quant():
     return out
 
 
+ELIG = {}   # (tier or capXb, metric) -> eligible counts, for the main table
 LIC_RULE = ["inherited"]   # inherited (default): a derivative takes the stricter of its own and its base's tier
 
 
@@ -740,6 +741,9 @@ def run(atlas_path, out=OUT, make_fig=True):
     round4(atlas, subs, shown, gap, files, meas, caps, tiers, views, nums, out)
     kvcount(atlas, nums)
     offload(atlas, subs, shown, files, meas, tiers, nums, out)
+    res["harness"] = harness_check(nums, out)
+    res["memerr"] = memerr(atlas, files, nums, out)
+    ELIG.clear(); ELIG.update(eligible(shown, files, meas, caps, nums))
 
     # tables -----------------------------------------------------------------------------------------------------
     write_tables(out, shown, caps, tiers, views, cov, age, sens, res["round2"])
@@ -1585,6 +1589,166 @@ def offload(atlas, subs, shown, files, meas, tiers, nums, out):
     nums.set("offload.changed.n", len(changed))
 
 
+# --------------------------------------------------------------------------- outside-review checks (r5e)
+
+def kendall_tau(a, b):
+    n = len(a); c = d = 0
+    for i in range(n):
+        for j in range(i + 1, n):
+            s_ = np.sign(a[i] - a[j]) * np.sign(b[i] - b[j])
+            c += s_ > 0; d += s_ < 0
+    return (c - d) / max(1, n * (n - 1) / 2)
+
+
+def spearman_r(a, b):
+    ra, rb = np.argsort(np.argsort(a)), np.argsort(np.argsort(b))
+    return float(np.corrcoef(ra, rb)[0, 1])
+
+
+def harness_check(nums, out):
+    """Does our harness order models like the published scores? IFEval Q8_0 re-runs (run 47686575302, llama.cpp
+    b13035; no same-build re-run exists yet) against the Open LLM Leaderboard v2 value of the same model."""
+    import yaml
+    rows = list(csv.DictReader(open(ROOT / "docs/reports/ifeval_recheck_run47686575302.csv")))
+    lb = [r for r in rows if r["source"] == "leaderboard" and r["published"] and r["measured"]]
+    pub = np.array([float(r["published"]) for r in lb]); ours = np.array([float(r["measured"]) for r in lb])
+    n = len(lb)
+    tau, rho = kendall_tau(pub, ours), spearman_r(pub, ours)
+    rng = np.random.default_rng(3)
+    bt, br = [], []
+    for _ in range(2000):
+        ix = rng.integers(0, n, n)
+        if len(set(ix)) < 3:
+            continue
+        bt.append(kendall_tau(pub[ix], ours[ix])); br.append(spearman_r(pub[ix], ours[ix]))
+    nums.set("harness.ifeval.n", n)
+    nums.set("harness.ifeval.run", "47686575302 (llama.cpp b13035, Q8\\_0); no same-build re-run yet")
+    nums.set("harness.ifeval.tau", tau, "{:.2f}")
+    nums.set("harness.ifeval.tau.lo", float(np.percentile(bt, 2.5)), "{:.2f}")
+    nums.set("harness.ifeval.tau.hi", float(np.percentile(bt, 97.5)), "{:.2f}")
+    nums.set("harness.ifeval.rho", rho, "{:.2f}")
+    nums.set("harness.ifeval.rho.lo", float(np.percentile(br, 2.5)), "{:.2f}")
+    nums.set("harness.ifeval.rho.hi", float(np.percentile(br, 97.5)), "{:.2f}")
+    top = np.argsort(-pub)[:5]
+    disc = sum(1 for i in range(5) for j in range(i + 1, 5)
+               if np.sign(pub[top[i]] - pub[top[j]]) * np.sign(ours[top[i]] - ours[top[j]]) < 0)
+    nums.set("harness.ifeval.top5.swaps", disc)
+    nums.set("harness.ifeval.top5.pairs", 10)
+    nums.set("harness.ifeval.top5.kept", len(set(top) & set(np.argsort(-ours)[:5])))
+    # failure to run: models listed for the re-run that produced no score
+    plan = yaml.safe_load(open(ROOT / "ifeval/models.yaml"))["models"]
+    done = {r["model_id"] for r in rows if r["measured"]}
+    tried = [m["model_id"] for m in plan]
+    fail = [m for m in tried if m not in done]
+    nums.set("harness.ifeval.tried", len(tried)); nums.set("harness.ifeval.failed", len(fail))
+    nums.set("harness.ifeval.failrate", 100 * len(fail) / max(1, len(tried)), "{:.0f}")
+    nums.set("harness.ifeval.failed.names", ", ".join(short(m) for m in fail) or "none")
+    # GPQA: our Q4_K_M forced-mode runs cover one model, too few for a rank statistic
+    g = set()
+    for f in (ROOT / "docs/reports").glob("gpqa_run*.csv"):
+        for r in csv.DictReader(open(f)):
+            if r.get("mode") == "forced" and r.get("n") and int(r["n"]) >= 150:
+                g.add(r["model_id"])
+    nums.set("harness.gpqa.n", len(g))
+    nums.set("harness.gpqa.ranked", "no" if len(g) < 5 else "yes")
+    return dict(pub=pub, ours=ours, names=[short(r["model_id"]) for r in lb])
+
+
+def memerr(atlas, files, nums, out):
+    """Observed peak memory minus the atlas estimate on the memory-check sample (last run, as paper/figures.py), what
+    goes with larger errors, and how many tier-boundary files flip if the 90th-percentile error is added."""
+    import glob
+    import longctx as LC
+    rows = []
+    for f in sorted(glob.glob(str(ROOT / "docs/reports/memcheck_run*.csv"))):
+        rows = list(csv.DictReader(open(f)))
+    ok = [r for r in rows if r.get("peak_rss_gb") and r.get("exit") in ("0", 0)]
+    err = np.array([float(r["peak_rss_gb"]) - float(r["predicted_gb"]) for r in ok])
+    disk = np.array([float(r["disk_gb"]) for r in ok])
+    kv = np.array([float(r["predicted_gb"]) - float(r["disk_gb"]) - 0.5 for r in ok])
+    nums.set("memerr.n", len(ok))
+    nums.set("memerr.median", float(np.median(err)), "{:+.2f}")
+    nums.set("memerr.p90", float(np.percentile(err, 90)), "{:+.2f}")
+    nums.set("memerr.max", float(err.max()), "{:+.2f}")
+    nums.set("memerr.min", float(err.min()), "{:+.2f}")
+    nums.set("memerr.under.n", int((err > 0).sum()))
+    nums.set("memerr.under.pct", 100 * float((err > 0).mean()), "{:.0f}")
+    rel = err / np.array([float(r["predicted_gb"]) for r in ok])
+    nums.set("memerr.rel.median", 100 * float(np.median(rel)), "{:+.0f}")
+    # what goes with the error: file size, KV share (architecture proxy), low-bit quant, MoE
+    nums.set("memerr.rho.disk", spearman_r(disk, err), "{:+.2f}")
+    nums.set("memerr.rho.kv", spearman_r(kv, err), "{:+.2f}")
+    big = disk >= 2.0
+    nums.set("memerr.big.n", int(big.sum()))
+    nums.set("memerr.big.median", float(np.median(err[big])), "{:+.2f}")
+    nums.set("memerr.small.median", float(np.median(err[~big])), "{:+.2f}")
+    lowbit = np.array([(r["quant"] or "").upper().startswith(("IQ1", "IQ2", "Q2")) for r in ok])
+    nums.set("memerr.lowbit.n", int(lowbit.sum()))
+    if lowbit.any():
+        nums.set("memerr.lowbit.median", float(np.median(err[lowbit])), "{:+.2f}")
+    recs = {r["model_id"]: r for r in F.originals(atlas["records"])}
+    moe = np.array([bool(recs.get(r["model_id"]) and active_params(recs[r["model_id"]])) for r in ok])
+    nums.set("memerr.moe.n", int(moe.sum()))
+    nums.set("memerr.ctx", "4,096 tokens for every file (context not varied)")
+    nums.set("memerr.vocab", "not recorded in the snapshot")
+    # flips: text GGUF files whose fit changes from fits/tight to no when the p90 error is added
+    p90 = float(np.percentile(err, 90))
+    tl = LC.tiers(ROOT)
+    flips, host_flips, n_files, feas = 0, 0, 0, 0
+    for mid, fs in files.items():
+        for f in fs:
+            if f["fmt"] != "gguf" or f["area"] != "text" or f["mem"] is None or (not f["orig"] and f["bits"] < MIN_BITS):
+                continue
+            n_files += 1
+            for t, cls, usable in tl:
+                feas += f["fit"].get(t) in FEASIBLE
+                if f["fit"].get(t) in FEASIBLE and f["mem"] <= usable < f["mem"] + p90:
+                    flips += 1
+                    host_flips += t == HOST
+    nums.set("memerr.flip.files", n_files, "{:,}")
+    nums.set("memerr.flip.cells", flips, "{:,}")
+    nums.set("memerr.flip.feasible", feas, "{:,}")
+    nums.set("memerr.flip.pct", 100 * flips / max(1, feas), "{:.0f}")
+    nums.set("memerr.flip.host", host_flips, "{:,}")
+    nums.set("memerr.flip.host.of", sum(1 for fs in files.values() for f in fs if f["fmt"] == "gguf" and f["area"] == "text"
+                                        and f["fit"].get(HOST) in FEASIBLE and (f["orig"] or f["bits"] >= MIN_BITS)), "{:,}")
+    # small table
+    L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule", r"Files & $n$ & Median & p90 & Max \\", r"\midrule"]
+    for lab, m in (("All", np.ones(len(ok), bool)), (r"File $\geq$2 GB", big), (r"File $<$2 GB", ~big),
+                   ("IQ1/IQ2/Q2 quant", lowbit)):
+        if m.any():
+            e = err[m]
+            L.append(f"{lab} & {int(m.sum())} & {np.median(e):+.2f} & {np.percentile(e, 90):+.2f} & {e.max():+.2f} \\\\")
+    L += [r"\midrule", r"\multicolumn{5}{@{}p{0.95\linewidth}@{}}{\footnotesize Observed peak resident memory minus the "
+          r"atlas estimate (GB), llama-bench on CPU, 4,096-token context. Positive = the estimate is too low.} \\",
+          r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_memerr.tex").write_text("% Generated by paper-acl/analyses/rq1_frontier.py. Do not edit.\n"
+                                                + "\n".join(L) + "\n")
+    return dict(err=err, disk=disk, lowbit=lowbit)
+
+
+def eligible(shown, files, meas, caps, nums):
+    """Eligible scored models per (tier, metric) cell and per size-cap cell, by bound."""
+    import longctx as LC
+    E = {}
+    for p in shown:
+        k = kslug(p["metric"])
+        for t, _, _ in LC.tiers(ROOT):
+            no = nl = 0
+            for x in p["pts"]:
+                fs = (CTX_FILES.get(p["metric"]) or files).get(x["model"], [])
+                sc_ = model_scores(x, files, meas, p["metric"], lambda f, fs=fs, t=t: file_ok_tier(f, t, fs))
+                no += "PUB-orig" in sc_; nl += "INH-q" in sc_
+            tn = t.replace("_", "")
+            nums.set(f"elig.{tn}.{k}.orig", no); nums.set(f"elig.{tn}.{k}.lossless", nl)
+            E[(t, p["metric"])] = (no, nl)
+        for c in CAPS:
+            nc = sum(1 for x in p["pts"] if x["params"] and x["params"] <= c and not (x["hand"] and not files.get(x["model"])))
+            nums.set(f"elig.cap{c / 1e9:g}b.{k}", nc)
+            E[(f"cap{c / 1e9:g}b", p["metric"])] = nc
+    return E
+
+
 # --------------------------------------------------------------------------- round-2 checks
 
 N_ITEMS = {"ifeval": 541, "gpqa_diamond": 198, "bigcodebench_complete": 1140, "longbench_v2": 503}
@@ -1992,7 +2156,7 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
     L = [r"\begin{tabular}{@{}lrrrrrrrr@{}}", r"\toprule",
          r" & \multicolumn{2}{c}{Any device} & \multicolumn{4}{c}{Fits 16 GB laptop} & \multicolumn{2}{c}{Commercial} \\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-9}",
-         r"Metric & $\leq$4B & $\leq$10B & Orig. & Meas.$^\ast$ & Lossl. & $n$ & Any size & 16 GB \\", r"\midrule"]
+         r"Metric & $\leq$4B & $\leq$10B & Orig. & Meas.$^\ast$ & Lossl. & $n_o$/$n_l$ & Any size & 16 GB \\", r"\midrule"]
     for p in shown:
         ar = p["class"] == "arena"
         mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] in ("by-design", "edge-ref") else "")
@@ -2000,12 +2164,14 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         v = views[p["metric"]]
         cells = [fmt(caps[p["metric"]][4e9].get("PUB-orig"), ar), fmt(caps[p["metric"]][10e9].get("PUB-orig"), ar)]
         cells += [fmt(tt.get(ev), ar) for ev in ("PUB-orig", "MEAS-q", "INH-q")]
-        cells.append(str(p.get("cand", ("--",))[0]))
+        eo, el = ELIG.get((HOST, p["metric"]), (None, None))
+        cells.append(f"{eo}/{el}" if el is not None else str(p.get("cand", ("--",))[0]))
         both = v.get(f"both.{HOST}") or {}
         lo, up = fmt(both.get("PUB-orig"), ar), fmt(both.get("INH-q"), ar)
         rng = up if lo == up else (f"--/{up}" if lo == "--" else f"{lo}--{up}")
         cells += [fmt(v.get("commercial"), ar), rng]
-        L.append(f"{MLABEL.get(p['metric'], p['metric'])}{mark} & " + " & ".join(cells) + r" \\")
+        stale = r"$^\S$" if any(a_["metric"] == p["metric"] and a_["stale"] for a_ in age) else ""
+        L.append(f"{MLABEL.get(p['metric'], p['metric'])}{mark}{stale} & " + " & ".join(cells) + r" \\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_frontier.tex").write_text(head + "\n".join(L) + "\n")
 

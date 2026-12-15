@@ -195,6 +195,30 @@ largest one has a GPQA Diamond score (\AV{acl.rq1.recent.gpqadiamond.model}, rel
 (\AV{acl.rq1.recent.lmarenatext.model}, \AV{acl.rq1.recent.lmarenatext.inhq}\% win rate), but none has a score on
 IFEval, BigCodeBench, RULER 128k or LongBench v2.
 
+\paragraph{Does our harness rank models like the published scores?} On the \AV{acl.rq1.harness.ifeval.n} models
+whose leaderboard IFEval score we re-ran (\AV{acl.rq1.harness.ifeval.run}), our scores order the models almost as the
+published ones do: Kendall $\tau=\AV{acl.rq1.harness.ifeval.tau}$ (95\% bootstrap interval
+\AV{acl.rq1.harness.ifeval.tau.lo}--\AV{acl.rq1.harness.ifeval.tau.hi}) and Spearman
+$\rho=\AV{acl.rq1.harness.ifeval.rho}$ (\AV{acl.rq1.harness.ifeval.rho.lo}--\AV{acl.rq1.harness.ifeval.rho.hi}).
+The published top five stay our top five, with \AV{acl.rq1.harness.ifeval.top5.swaps} of the
+\AV{acl.rq1.harness.ifeval.top5.pairs} pairs among them in the opposite order. \AV{acl.rq1.harness.ifeval.failed} of
+the \AV{acl.rq1.harness.ifeval.tried} models we tried (\AV{acl.rq1.harness.ifeval.failrate}\%) produced no score
+(\AV{acl.rq1.harness.ifeval.failed.names}); for three of them llama.cpp cannot convert the architecture or
+tokenizer. Our GPQA Diamond runs cover
+\AV{acl.rq1.harness.gpqa.n} model, too few for a rank statistic.
+
+\paragraph{How wrong is the memory estimate?} On the \AV{acl.rq1.memerr.n} files of the peak-memory check, observed
+peak minus the atlas estimate has a median of \AV{acl.rq1.memerr.median}\,GB, a 90th percentile of
+\AV{acl.rq1.memerr.p90}\,GB and a maximum of \AV{acl.rq1.memerr.max}\,GB; the estimate is too low for
+\AV{acl.rq1.memerr.under.n} files (\AV{acl.rq1.memerr.under.pct}\%; appendix Table~\ref{tab:acl-rq1-memerr}). The error
+grows with file size (Spearman \AV{acl.rq1.memerr.rho.disk}; median \AV{acl.rq1.memerr.big.median}\,GB for files of at
+least 2\,GB, \AV{acl.rq1.memerr.small.median}\,GB below) and with the cache share of the estimate
+(\AV{acl.rq1.memerr.rho.kv}). The sample has no mixture-of-experts file, every file ran at
+\AV{acl.rq1.memerr.ctx}, and vocabulary size is \AV{acl.rq1.memerr.vocab}, so we cannot test those factors. Adding the
+90th-percentile error to every estimate would flip \AV{acl.rq1.memerr.flip.cells} of \AV{acl.rq1.memerr.flip.feasible}
+fitting (file, tier) cells (\AV{acl.rq1.memerr.flip.pct}\%) to not fitting across the ten tiers; on the
+16\,GB laptop it flips \AV{acl.rq1.memerr.flip.host} file.
+
 \paragraph{Cache precision and expert offload.} Two runtime options change what fits without changing any score.
 An 8-bit key-value cache halves the cache: of the \AV{acl.rq1.kvcount.models} edge language models, the number that
 fit the 16\,GB laptop rises from \AV{acl.rq1.kvcount.32k.kv16} to \AV{acl.rq1.kvcount.32k.kv8} at 32k tokens and from
@@ -287,6 +311,8 @@ reference.
 % the 16 GB laptop, unmeasured and never pooled with measured speeds. The lower bound streams every token's active
 % weights from SSD; the upper bound keeps all active experts in RAM. The expert eviction policy decides where real
 % speed falls within the range.
+% Caption, tab_acl_rq1_memerr (tab:acl-rq1-memerr): observed peak memory minus the atlas estimate on the memory-check
+% files, by file size and quantization.
 % LinkedIn round: tab_acl_rq1_kvcount.tex (tab:acl-rq1-kvcount), tab_acl_rq1_offload.tex (tab:acl-rq1-offload).
 % Round 4: tab_acl_rq1_funnel.tex (label tab:acl-rq1-funnel): why n differs between coverage, frontier and cells tables.
 %
@@ -316,7 +342,9 @@ reference.
 % size. Mem. = best model that fits the tier; Both = fits and is commercially usable; each cell Original / Lossless.
 % Caption, tab_acl_rq1_funnel: Number of scored models per metric at each filtering step, from the coverage table to
 % the frontier table's n.
-% Table note for the main table: * Measured = our harness on the fitting quantized file divided by the PUBLISHED
+% Table note for the main table: n_o/n_l = scored models eligible for the 16 GB cell with an original file that fits
+% / with any fitting file (keys elig.<tier>.<metric>.{orig,lossless}; size-cap cells elig.cap<x>b.<metric>).
+% § = reference score older than 12 months. * Measured = our harness on the fitting quantized file divided by the PUBLISHED
 % reference score.
 % Table (tab_acl_frontier.tex): Best model as % of the best open model. Any device = original checkpoint, no memory
 % rule. Fits 16 GB laptop: Orig./Meas./Lossl. as in Fig. A; n = scored candidates with a fitting file. Commercial =
