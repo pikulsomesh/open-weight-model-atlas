@@ -96,7 +96,7 @@ def environment() -> dict:
             "kernel": platform.release(), "python": platform.python_version(),
             "runner_image": f"{os.environ.get('ImageOS', '')} {os.environ.get('ImageVersion', '')}".strip(),
             "machine_id": os.environ.get("RUNNER_DESC", ""), "llama_sha": os.environ.get("LLAMA_SHA", ""),
-            "packages": {p: pkg(p) for p in ("datasets", "huggingface_hub", "lm_eval", "evalplus", "langdetect",
+            "packages": {p: pkg(p) for p in ("datasets", "huggingface_hub", "lm_eval", "evalplus", "bfcl-eval", "jsonschema", "langdetect",
                                               "immutabledict", "nltk") if pkg(p)},
             "run": {"repository": os.environ.get("GITHUB_REPOSITORY", ""), "run_id": os.environ.get("GITHUB_RUN_ID", ""),
                     "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT", ""), "job": os.environ.get("JOB_NAME", ""),
@@ -429,7 +429,211 @@ class GlobalMMLULite:
         return pmap(one, idx, self.parallel, "gmmlu")
 
 
-TASKS = {"ifeval": IFEval, "gpqa": GPQA, "humanevalplus": HumanEvalPlus, "gmmlu": GlobalMMLULite}
+class BFCL:
+    """Berkeley Function Calling Leaderboard (bfcl-eval package data), AST categories simple_python and multiple,
+    scored offline with BFCL's own ast_checker. Tools go through llama-server's OpenAI tool interface with the GGUF's
+    embedded chat template (--jinja)."""
+    max_tokens, parallel = 512, 4
+    N = {"simple_python": 150, "multiple": 100}   # fixed random subsets (seed 0) of 400 and 200 items
+
+    def __init__(self, job):
+        import types
+        from collections import defaultdict
+
+        # the checker imports BFCL's model registry, which pulls every API client; it only needs underscore_to_dot
+        stub = types.ModuleType("bfcl_eval.constants.model_config")
+        stub.MODEL_CONFIG_MAPPING = defaultdict(lambda: types.SimpleNamespace(underscore_to_dot=False))
+        sys.modules["bfcl_eval.constants.model_config"] = stub
+        import bfcl_eval
+        from bfcl_eval.constants.enums import Language
+        from bfcl_eval.eval_checker.ast_eval.ast_checker import ast_checker
+
+        self.check, self.lang = ast_checker, Language.PYTHON
+        root = Path(bfcl_eval.__file__).parent / "data"
+        self.qs = []
+        for cat, n in self.N.items():
+            fq = next(f for f in sorted(root.glob("BFCL_v*.json")) if re.fullmatch(rf"BFCL_v\d+_{cat}\.json", f.name))
+            qs = [json.loads(ln) for ln in fq.read_text().splitlines() if ln.strip()]
+            ans = {a["id"]: a["ground_truth"] for a in
+                   (json.loads(ln) for ln in (root / "possible_answer" / fq.name).read_text().splitlines() if ln.strip())}
+            for i in sorted(random.Random(0).sample(range(len(qs)), min(n, len(qs)))):
+                q = qs[i]
+                self.qs.append({"id": q["id"], "cat": cat, "messages": q["question"][0], "functions": q["function"],
+                                "answer": ans[q["id"]]})
+        self.data = {"repo": "bfcl-eval (PyPI)", "version": pkg("bfcl-eval") or pkg("bfcl_eval"),
+                     "files": sorted(f.name for f in root.glob("BFCL_v*.json")
+                                     if re.fullmatch(r"BFCL_v\d+_(simple_python|multiple)\.json", f.name)),
+                     "subset": {k: f"{v} items, random.Random(0).sample, sorted" for k, v in self.N.items()}}
+        self.settings = {"max_tokens": self.max_tokens, "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+                         "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat "
+                                      "template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON "
+                                      "schema; '.' in function names sent as '_' and mapped back",
+                         "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among "
+                                    "several); no tool call or unparseable arguments = wrong",
+                         "thinking": "disabled where the template allows", "parallel_slots": self.parallel}
+
+    def items(self):
+        return len(self.qs)
+
+    def ctx(self):
+        return self.parallel * 6144
+
+    @staticmethod
+    def schema(p):
+        if isinstance(p, dict):
+            out = {}
+            for k, v in p.items():
+                if k == "type":
+                    out[k] = {"dict": "object", "float": "number", "tuple": "array", "any": "string"}.get(v, v)
+                else:
+                    out[k] = BFCL.schema(v)
+            return out
+        if isinstance(p, list):
+            return [BFCL.schema(x) for x in p]
+        return p
+
+    def run(self, srv, job, mode, idx):
+        def one(i):
+            it = self.qs[i]
+            names = {f["name"].replace(".", "_"): f["name"] for f in it["functions"]}
+            tools = [{"type": "function", "function": {"name": f["name"].replace(".", "_"),
+                                                       "description": f.get("description", ""),
+                                                       "parameters": self.schema(f["parameters"])}}
+                     for f in it["functions"]]
+            t0 = time.time()
+            calls, err, text, fin, ntok = [], "", "", "", 0
+            try:
+                r = post(srv.base + "/v1/chat/completions", {"messages": it["messages"], "tools": tools,
+                                                              "temperature": 0, "top_k": 1, "seed": 0,
+                                                              "max_tokens": self.max_tokens, **think_kwargs(job, mode)})
+                ch = r["choices"][0]
+                text, fin, ntok = ch["message"].get("content") or "", ch.get("finish_reason"), r["usage"]["completion_tokens"]
+                for tc in ch["message"].get("tool_calls") or []:
+                    fn = tc.get("function", {})
+                    args = fn.get("arguments")
+                    args = json.loads(args) if isinstance(args, str) else (args or {})
+                    calls.append({names.get(fn.get("name"), fn.get("name")): args})
+            except urllib.error.HTTPError as e:
+                err = f"HTTP {e.code}: {e.read()[:200]!r}"
+            except Exception as e:  # noqa: BLE001 - bad JSON arguments etc.
+                err = f"{type(e).__name__}: {str(e)[:200]}"
+            ok, etype = False, err or ("no_tool_call" if not calls else "")
+            if calls:
+                try:
+                    res = self.check(it["functions"], calls, it["answer"], self.lang, it["cat"], "qeval")
+                    ok, etype = bool(res["valid"]), res.get("error_type", "")
+                except Exception as e:  # noqa: BLE001
+                    etype = f"checker {type(e).__name__}"
+            return {"item": it["id"], "cat": it["cat"], "score": float(ok), "n_calls": len(calls), "error": etype,
+                    "calls": json.dumps(calls)[:1000], "finish": fin, "tokens": ntok, "s": round(time.time() - t0, 1),
+                    "response": text[:1000]}
+        return pmap(one, idx, self.parallel, "bfcl")
+
+
+class JSONMode:
+    """NousResearch/json-mode-eval (100 items): the prompt carries a JSON schema; the reply must be JSON that
+    validates against it. No grammar or response_format constraint: this measures the model, not the sampler."""
+    max_tokens, parallel = 1024, 4
+
+    def __init__(self, job):
+        rows, self.data = dataset("NousResearch/json-mode-eval", None, "train")
+        self.qs = []
+        for k, r in enumerate(rows):
+            msgs = r["prompt"]
+            if isinstance(msgs, str):
+                msgs = json.loads(msgs) if msgs.strip().startswith("[") else [{"role": "user", "content": msgs}]
+            sch = r["schema"]
+            self.qs.append({"id": r.get("id", k) if r.get("id") is not None else k, "messages": msgs,
+                            "schema": json.loads(sch) if isinstance(sch, str) else sch,
+                            "ref": json.loads(r["completion"]) if isinstance(r["completion"], str) else r["completion"]})
+        self.settings = {"max_tokens": self.max_tokens, "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+                         "constraint": "none (no grammar / response_format)",
+                         "parse": "<think> removed; ```json fences stripped; first balanced JSON object",
+                         "score": "schema_valid (jsonschema Draft 2020-12 validator); also exact match and leaf-field "
+                                  "accuracy vs the reference completion", "thinking": "disabled where the template allows",
+                         "parallel_slots": self.parallel}
+
+    def items(self):
+        return len(self.qs)
+
+    def ctx(self):
+        return self.parallel * 6144
+
+    @staticmethod
+    def extract(text: str):
+        t = THINK.sub("", text).strip()
+        m = re.search(r"```(?:json)?\s*(.*?)```", t, re.S)
+        if m:
+            t = m.group(1).strip()
+        start = t.find("{")
+        if start < 0:
+            return None
+        depth, ins, esc = 0, False, False
+        for j, c in enumerate(t[start:], start):
+            if ins:
+                esc = (c == "\\") and not esc
+                if c == '"' and not esc:
+                    ins = False
+                continue
+            if c == '"':
+                ins = True
+            elif c == "{":
+                depth += 1
+            elif c == "}":
+                depth -= 1
+                if depth == 0:
+                    try:
+                        return json.loads(t[start:j + 1])
+                    except Exception:  # noqa: BLE001
+                        return None
+        return None
+
+    @staticmethod
+    def leaves(x, path=""):
+        if isinstance(x, dict):
+            for k, v in x.items():
+                yield from JSONMode.leaves(v, f"{path}/{k}")
+        elif isinstance(x, list):
+            for i, v in enumerate(x):
+                yield from JSONMode.leaves(v, f"{path}/{i}")
+        else:
+            yield path, x
+
+    def run(self, srv, job, mode, idx):
+        import jsonschema
+
+        def one(i):
+            it = self.qs[i]
+            t0 = time.time()
+            r = post(srv.base + "/v1/chat/completions", {"messages": it["messages"], "temperature": 0, "top_k": 1,
+                                                          "seed": 0, "max_tokens": self.max_tokens,
+                                                          **think_kwargs(job, mode)})
+            ch = r["choices"][0]
+            text = ch["message"].get("content") or ""
+            obj = self.extract(text)
+            valid, err = False, ""
+            if obj is None:
+                err = "no_json"
+            else:
+                try:
+                    jsonschema.validate(obj, it["schema"])
+                    valid = True
+                except jsonschema.ValidationError as e:
+                    err = f"schema: {e.message[:120]}"
+                except jsonschema.SchemaError as e:
+                    err = f"bad reference schema: {str(e)[:80]}"
+            ref = dict(self.leaves(it["ref"]))
+            got = dict(self.leaves(obj)) if obj is not None else {}
+            field = sum(1 for k, v in ref.items() if k in got and got[k] == v) / max(1, len(ref))
+            return {"item": str(it["id"]), "score": float(valid), "json_parsed": obj is not None,
+                    "exact": obj == it["ref"], "field_acc": round(field, 4), "error": err,
+                    "finish": ch.get("finish_reason"), "tokens": r["usage"]["completion_tokens"],
+                    "s": round(time.time() - t0, 1), "response": text[:2000]}
+        return pmap(one, idx, self.parallel, "jsonmode")
+
+
+TASKS = {"ifeval": IFEval, "gpqa": GPQA, "humanevalplus": HumanEvalPlus, "gmmlu": GlobalMMLULite,
+         "bfcl": BFCL, "jsonmode": JSONMode}
 
 
 def run_speed(job: dict, path: str, bin_dir: str, limit: int) -> list[dict]:

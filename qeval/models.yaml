@@ -25,6 +25,14 @@ models:
   llama-3.1-8b-it:  {model_id: meta-llama/Llama-3.1-8B-Instruct,    repo: bartowski/Meta-Llama-3.1-8B-Instruct-GGUF,     params_b: 8.0,  think: none}
   qwen3-8b:         {model_id: Qwen/Qwen3-8B,                       repo: unsloth/Qwen3-8B-GGUF,                         params_b: 8.2,  think: toggle}
   qwen3.5-9b:       {model_id: Qwen/Qwen3.5-9B,                     repo: bartowski/Qwen_Qwen3.5-9B-GGUF,                params_b: 9.0,  think: toggle}
+  # IFEval Q4/Q8 same-repository pairs (docs/reports/ifeval_recheck_run47686575302 / run48226983155): tool-calling set
+  qwen2.5-1.5b-it-q:  {model_id: Qwen/Qwen2.5-1.5B-Instruct,       repo: Qwen/Qwen2.5-1.5B-Instruct-GGUF,             params_b: 1.54, think: none}
+  qwen2.5-3b-it-q:    {model_id: Qwen/Qwen2.5-3B-Instruct,         repo: Qwen/Qwen2.5-3B-Instruct-GGUF,               params_b: 3.09, think: none}
+  granite-3.1-1b-a400m: {model_id: ibm-granite/granite-3.1-1b-a400m-instruct, repo: bartowski/granite-3.1-1b-a400m-instruct-GGUF, params_b: 1.33, think: none}
+  exaone-3.5-2.4b:    {model_id: LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct, repo: LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct-GGUF, params_b: 2.41, think: none}
+  falcon3-3b:         {model_id: tiiuae/Falcon3-3B-Instruct,       repo: tiiuae/Falcon3-3B-Instruct-GGUF,             params_b: 3.23, think: none}
+  nemotron-mini-4b:   {model_id: nvidia/Nemotron-Mini-4B-Instruct, repo: bartowski/Nemotron-Mini-4B-Instruct-GGUF,   params_b: 4.19, think: none}
+  hermes-3-llama-3.1-8b: {model_id: NousResearch/Hermes-3-Llama-3.1-8B, repo: NousResearch/Hermes-3-Llama-3.1-8B-GGUF, params_b: 8.03, think: none}
 
 # Named sets used by "[qeval task=<t> set=<name>]"; models=/quants=/modes= in the trigger override them.
 sets:
@@ -45,6 +53,16 @@ sets:
   code:     # HumanEval+ Q4 vs Q8
     task: humanevalplus
     models: [llama-3.2-1b-it, qwen2.5-1.5b-it, qwen3-1.7b, granite-3.3-2b, llama-3.2-3b-it, phi-4-mini-it, gemma-3-4b-it, qwen3-4b, qwen2.5-7b-it, llama-3.1-8b-it, qwen3-8b]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink]
+  tools_bfcl:   # tool calling Q4 vs Q8 (ACL lead request 2026-12-15), 11 of the 24 IFEval same-repo pairs
+    task: bfcl
+    models: &toolmodels [llama-3.2-1b-it, granite-3.1-1b-a400m, qwen2.5-1.5b-it-q, exaone-3.5-2.4b, qwen2.5-3b-it-q, llama-3.2-3b-it, falcon3-3b, phi-4-mini-it, nemotron-mini-4b, qwen2.5-7b-it, hermes-3-llama-3.1-8b]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink]
+  tools_json:   # JSON-schema adherence Q4 vs Q8, same models
+    task: jsonmode
+    models: *toolmodels
     quants: [Q8_0, Q4_K_M]
     modes: [nothink]
   code_rest:  # HumanEval+ models not finished in run 49212729699 (3 runner losses in evaluation + 1 cancelled)
@@ -69,5 +87,5 @@ gmmlu_languages: [en, zh, ar, hi, bn, sw, yo, de, ja, id]
 # Relative cost of one quant vs Q8_0 (CPU decode is memory-bound, so ~ file size); used for sharding.
 cost: {BF16: 1.9, F16: 1.9, Q8_0: 1.0, Q6_K: 0.8, Q5_K_M: 0.7, Q4_K_M: 0.6, Q4_0: 0.55, IQ4_XS: 0.55, Q3_K_M: 0.5, Q2_K: 0.42, IQ2_M: 0.4}
 # Q8_0 runner-hours per billion parameters for the whole task, one mode (calibrated: IFEval 8B Q8_0 ~7 h).
-task_hours_per_b: {ifeval: 0.9, humanevalplus: 0.25, gmmlu: 0.9, gpqa_nothink: 1.6, gpqa_forced: 3.2, gpqa_think: 3.2, speed: 0.12}
+task_hours_per_b: {bfcl: 0.2, jsonmode: 0.12, ifeval: 0.9, humanevalplus: 0.25, gmmlu: 0.9, gpqa_nothink: 1.6, gpqa_forced: 3.2, gpqa_think: 3.2, speed: 0.12}
 max_job_hours: 3.5

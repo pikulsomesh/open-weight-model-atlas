@@ -25,6 +25,7 @@ from pathlib import Path
 
 REF_ORDER = ["BF16", "F16", "Q8_0"]
 ITEM_FIELDS = ["prompt_strict", "prompt_loose", "base_pass", "plus_pass", "lang", "cs", "subject", "gold", "pred",
+               "cat", "n_calls", "error", "json_parsed", "exact", "field_acc",
                "finish", "tokens", "forced", "reasoning_chars", "s"]
 
 
