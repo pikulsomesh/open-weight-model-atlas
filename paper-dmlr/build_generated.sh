@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Regenerate paper-dmlr/generated/ from pinned inputs:
+#   code and measurement files at commit 3998dd9 (the arXiv r38 build), and
+#   site/data/atlas.json from commit cd2fa04 (snapshot 2026-12, SHA-256 89ab9b4c...).
+# The numbers then equal the r38 build key for key. Later commits changed calibration.csv
+# (more speed runs), which would move the speed numbers; do not generate from main.
+set -euo pipefail
+REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
+WT=${WT:-/tmp/atlas-dmlr-inputs}
+CODE_COMMIT=3998dd9
+SNAP_COMMIT=cd2fa04
+rm -rf "$WT"; git -C "$REPO" worktree prune
+git -C "$REPO" worktree add -f --detach "$WT" "$CODE_COMMIT" >/dev/null
+git -C "$REPO" show "$SNAP_COMMIT:site/data/atlas.json" > "$WT/site/data/atlas.json"
+echo "atlas.json sha256: $(sha256sum "$WT/site/data/atlas.json" | cut -c1-16)"
+OUT="$REPO/paper-dmlr/generated"
+rm -rf "$OUT"; mkdir -p "$OUT"
+(cd "$WT" && python3 "$REPO/paper-dmlr/dmlr_figures.py" --root "$WT" --atlas "$WT/site/data/atlas.json" --out "$OUT")
+git -C "$REPO" worktree remove --force "$WT"

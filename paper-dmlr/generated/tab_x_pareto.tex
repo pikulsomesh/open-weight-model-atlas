@@ -1,0 +1,20 @@
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Metric (speed unit) & Models & Speed & Memory & Joint front & Speed-up & Mem.\ saving & Fastest file within 95\% \\
+\midrule
+IFEval (tok/s) & 164 & 10 & 7 & 16 (10\%) & 1.9$\times$ & 3.0$\times$ & EXAONE-3.5-2.4B-Instruct Q4\_K\_M \\
+ImageNet top-1 (images/s) & 101 & 18 & 11 & 37 (37\%) & 22.9$\times$ & 14.4$\times$ & convnext\_base INT8 \\
+MTEB mean (texts/s) & 42 & 11 & 8 & 12 (29\%) & 5.7$\times$ & 5.1$\times$ & F2LLM-v2-330M INT8 \\
+LibriSpeech WER (x real time) & 31 & 3 & 7 & 11 (35\%) & 1.0$\times$ & 1.0$\times$ & parakeet-rnnt-1.1b INT8 \\
+BigCodeBench (tok/s) & 29 & 8 & 9 & 11 (38\%) & 1.0$\times$ & 1.0$\times$ & OpenCoder-8B-Instruct Q4\_K\_M \\
+LMArena text (tok/s) & 26 & 5 & 5 & 6 (23\%) & 1.0$\times$ & 1.0$\times$ & granite-4.2-8b Q4\_K\_M \\
+ADE20K mIoU (images/s) & 22 & 9 & 7 & 12 (55\%) & 2.1$\times$ & 1.0$\times$ & mask2former-swin-base-IN2\ldots{} orig \\
+MathVista (tok/s) & 20 & 11 & 11 & 13 (65\%) & 1.0$\times$ & 1.0$\times$ & MiMo-VL-7B-RL Q4\_K\_M \\
+MMMU (tok/s) & 20 & 7 & 8 & 8 (40\%) & 1.0$\times$ & 1.0$\times$ & InternVL3-8B Q4\_K\_M \\
+OCRBench (tok/s) & 20 & 7 & 7 & 7 (35\%) & 1.1$\times$ & 2.2$\times$ & InternVL2\_5-4B-MPO Q4\_K\_M \\
+Rerank nDCG@10 (pairs/s) & 20 & 5 & 6 & 6 (30\%) & 8.5$\times$ & 6.9$\times$ & hs-rerank-1 INT8 \\
+COCO box-prompt mIoU (images/s) & 15 & 2 & 7 & 6 (40\%) & 2.2$\times$ & 2.1$\times$ & sam2-hiera-base-plus INT8 \\
+CLIPScore (Parti) (s/image) & 10 & 5 & 5 & 6 (60\%) & 2.3$\times$ & 2.1$\times$ & Segmind-Vega f32 \\
+RULER 128k (tok/s) & 10 & 4 & 5 & 7 (70\%) & 1.3$\times$ & 1.0$\times$ & Llama-3-8B-ProLong-512k-I\ldots{} Q4\_K\_M \\
+\bottomrule
+\end{tabular}

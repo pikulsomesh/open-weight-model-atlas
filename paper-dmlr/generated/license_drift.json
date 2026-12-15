@@ -1,0 +1,71 @@
+{
+ "changes": [
+  {
+   "id": "abhisheke203/cadence-9b::bf16",
+   "model_id": "abhisheke203/cadence-9b",
+   "family": "abhisheke203/cadence",
+   "quant": "none",
+   "repo": "abhisheke203/cadence-9b",
+   "tier0": "E",
+   "tier1": "D",
+   "lic0": "LicenseRef-unknown",
+   "lic1": "CC-BY-NC-4.0",
+   "cause": "tagged",
+   "stricter": false
+  },
+  {
+   "id": "microsoft/DialoGPT-small::gguf-q8_0",
+   "model_id": "microsoft/DialoGPT-small",
+   "family": "microsoft/dialogpt-small",
+   "quant": "gguf",
+   "repo": "devparagiri/acme-20250720-053326",
+   "tier0": "E",
+   "tier1": "A",
+   "lic0": "MIT",
+   "lic1": "MIT",
+   "cause": "repackage",
+   "stricter": false
+  },
+  {
+   "id": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final::f32",
+   "model_id": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final",
+   "family": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v-final",
+   "quant": "none",
+   "repo": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final",
+   "tier0": "A",
+   "tier1": "D",
+   "lic0": "Apache-2.0",
+   "lic1": "CC-BY-NC-4.0",
+   "cause": "retag",
+   "stricter": true
+  },
+  {
+   "id": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final::torch-int8-dynamic",
+   "model_id": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final",
+   "family": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v-final",
+   "quant": "torch_dynamic",
+   "repo": "rabah2026/wav2vec2-large-xlsr-53-arabic-quran-v_final",
+   "tier0": "A",
+   "tier1": "D",
+   "lic0": "Apache-2.0",
+   "lic1": "CC-BY-NC-4.0",
+   "cause": "retag",
+   "stricter": true
+  }
+ ],
+ "lic_only": 0,
+ "both": 13339,
+ "other": {
+  "license_treatment_note": 15
+ },
+ "transitions": {
+  "A->A": 8628,
+  "A->D": 2,
+  "B->B": 454,
+  "C->C": 77,
+  "D->D": 655,
+  "E->A": 1,
+  "E->D": 1,
+  "E->E": 3521
+ }
+}

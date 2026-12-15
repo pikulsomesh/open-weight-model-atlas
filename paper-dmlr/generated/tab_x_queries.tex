@@ -1,0 +1,12 @@
+\begin{tabular}{@{}p{2.9cm}p{3.3cm}llrllr@{}}
+\toprule
+Query & Answer (file) & Fit (need / usable) & Lic. & Score & Speed & Evidence (score / speed) & Newer \\
+\midrule
+Chat, 8\,GB Mac (M1), commercial & Configurable-Llama-3.1-8B-In (Q3\_K\_M) & tight, est. (5.06 / 5.36\,GB) & A & 94 & 13.2 tok/s & predicted / predicted & 473 \\
+Speech recognition, 4\,GB Pi 5 & parakeet-rnnt-0.6b (f32) & tight, est. (2.77 / 3.00\,GB) & B & 85$^\circ$ & -- & measured / none & 86 \\
+Document OCR, 8\,GB phone & h2ovl-mississippi-2b (Q8\_0) & fits, est. (3.34 / 4.00\,GB) & A & 85 & 20.6 tok/s & predicted / predicted & 182 \\
+Embeddings, 16\,GB CPU, commercial & Jasper-Token-Compression-600 (bf16) & fits (1.51 / 12.00\,GB) & A & 98 & -- & published / none & 54 \\
+Text-to-image, 16\,GB CPU & RealVisXL\_V5.0 (f32) & fits (8.44 / 12.00\,GB) & B & 100 & 57.5 s/image & measured / measured & 41 \\
+Voice cloning, 16\,GB Mac, commercial & VoxCPM2 (bf16) & fits, est. (4.88 / 10.72\,GB) & A & 100$^\circ$ & -- & measured / none & 0 \\
+\bottomrule
+\end{tabular}

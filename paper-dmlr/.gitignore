@@ -1,0 +1,10 @@
+contact.tex
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.fls
+*.fdb_latexmk
+location.tex
+main.pdf

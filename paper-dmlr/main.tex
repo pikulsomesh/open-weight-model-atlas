@@ -1,0 +1,114 @@
+%% Open-Weight Model Atlas: data paper for DMLR (Journal of Data-centric Machine Learning Research) and arXiv.
+%% Template: official DMLR style file dmlr2e.sty (github.com/JmlrOrg/dmlr-style-file), vendored unmodified
+%% (checksum in dmlr2e.SHA256). Review at DMLR is single-blind, so the author block stays.
+%% Build: see README.md in this folder. Every number is \AV{key} from generated/numbers.tex (paper/figures.py,
+%% unchanged) or generated/numbers_dmlr.tex (dmlr_figures.py), both made by build_generated.sh from the
+%% 2026-12 snapshot.
+%%
+%% This paper owns the RESOURCE. Language-model research results (IFEval re-runs, text bit ladders, Q4 vs Q8
+%% IFEval, GPQA bounds and measured 4-bit runs, embedding/reranker quantization retention, "does the atlas change
+%% the pick", text pick analyses, router study) belong to the companion study and must not be added back here.
+
+\documentclass[twoside,11pt]{article}
+\usepackage[preprint]{dmlr2e}   % preprint: no journal heading (arXiv, and the submission under review)
+
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{enumitem}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{adjustbox}
+\usepackage{xurl}
+\setlength{\emergencystretch}{3em}
+\usepackage{placeins}
+\usepackage{capt-of}
+\usepackage{needspace}
+\usepackage{lastpage}
+% float placement: let large figures share a page with text instead of leaving half-empty float pages
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.85}
+
+%% ---- generated numbers -------------------------------------------------------------------------------
+\newcommand{\REMAIN}[1]{#1}
+\newcommand{\AUTHORNOTE}[1]{}
+\newcommand{\PH}[1]{\textcolor{red}{\textbf{[#1]}}}
+\newcommand{\AtlasSet}[2]{\expandafter\def\csname atlasv@#1\endcsname{#2}}
+\newcommand{\AV}[1]{\ifcsname atlasv@#1\endcsname\csname atlasv@#1\endcsname\else\PH{\texttt{\detokenize{#1}}}\fi}
+\IfFileExists{generated/numbers.tex}{\input{generated/numbers.tex}}{}
+\IfFileExists{generated/numbers_dmlr.tex}{\input{generated/numbers_dmlr.tex}}{}
+\newcommand{\genfig}[2][\textwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\PH{#2.pdf missing: run build\_generated.sh}}}}
+\newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\adjustbox{max width=\textwidth}{\input{generated/#1.tex}}}{\PH{#1.tex missing: run build\_generated.sh}}}
+
+\newcommand{\atlas}{the Atlas\xspace}
+\newcommand{\Atlas}{The Atlas\xspace}
+\newcommand{\lev}[1]{\textsc{#1}}
+\newcommand{\repourl}{\url{https://github.com/pikulsomesh/open-weight-model-atlas}}
+\newcommand{\siteurl}{\url{https://pikulsomesh.github.io/open-weight-model-atlas/}}
+\newcommand{\anonurl}{\repourl}
+\newcommand{\anondata}{\siteurl}
+% DOI of the archived 2026-12 snapshot (Zenodo, minted from the GitHub release atlas-v2026.12).
+% Replace the placeholder once the release is published; RELEASE.md lists the steps.
+\newcommand{\snapdoi}{\PH{DOI to be minted: 10.5281/zenodo.XXXXXXX}}
+\newcommand{\companion}{A companion study analyses language-model selection under memory, quantization and license constraints in depth.}
+\newenvironment{insection}{\par\noindent\textit{This section answers:}\begin{itemize}[nosep,leftmargin=1.2em,label=--]\small}{\end{itemize}\par\medskip}
+
+%% Two builds from one source. Default: arXiv preprint (no OpenReview line). Submission build:
+%%   latexmk -pdf -pdflatex='pdflatex %O "\def\DMLRSUBMIT{}\input{%S}"' main.tex
+%% keeps the template's "Reviewed on OpenReview" line with the sample's placeholder link.
+\usepackage{etoolbox}
+\ifdefined\DMLRSUBMIT
+  \def\openreview{\url{https://openreview.net/forum?id=XXXX}}
+\else
+  \makeatletter
+  \patchcmd{\@maketitle}{\\ \\ {\bf Reviewed on OpenReview:} \openreview}{}{}{\PackageError{main}{could not drop the OpenReview line}{}}
+  \makeatother
+\fi
+
+\ShortHeadings{Small, Open and Local}{Mohapatra}
+\firstpageno{1}
+
+\begin{document}
+
+\title{Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models}
+
+\author{\name Somesh Mohapatra \email \IfFileExists{contact.tex}{\input{contact.tex}}{\PH{email}} \\
+       \addr Independent Researcher\IfFileExists{location.tex}{\\\input{location.tex}}{}}
+
+\editor{}
+
+\maketitle
+
+\input{sections/00_abstract}
+
+\begin{keywords}
+open-weight models, dataset, edge inference, model catalog, licensing, quantization, benchmark coverage, maintained resource
+\end{keywords}
+
+\input{sections/01_introduction}
+\input{sections/02_related}
+\input{sections/03_atlas}
+\input{sections/04_measurements}
+\input{sections/05_snapshot}
+\input{sections/06_validation}
+\input{sections/07_use}
+\input{sections/08_limitations}
+
+\impact{\input{sections/90_impact}}
+
+\acks{\input{sections/91_acks}}
+
+\vskip 0.2in
+\bibliography{refs}
+
+\newpage
+\appendix
+\input{sections/A_appendix}
+
+\end{document}

@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use the atlas, please cite the snapshot you used."
+title: "Open-Weight Model Atlas"
+type: dataset
+authors:
+  - family-names: Mohapatra
+    given-names: Somesh
+    affiliation: Independent Researcher
+repository-code: "https://github.com/pikulsomesh/open-weight-model-atlas"
+url: "https://pikulsomesh.github.io/open-weight-model-atlas/"
+license: CC-BY-4.0
+version: "2026-12"
+keywords:
+  - open-weight models
+  - edge AI
+  - model catalog
+  - licenses
+  - benchmarks
+# The snapshot DOI is added here once the Zenodo record for 2026-12 is published.

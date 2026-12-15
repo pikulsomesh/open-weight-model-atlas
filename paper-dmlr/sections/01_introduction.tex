@@ -1,0 +1,51 @@
+\section{Introduction}
+\label{sec:intro}
+A person who wants to run a model on their own hardware, whether a laptop, a single-board computer or a 16\,GB desktop, has a concrete question: \emph{which open-weight model should I use for this task, on this device, under this license, and how far is it from the best open model?} An \emph{open-weight} model is one whose trained weights anyone can download, whatever its license; following \citet{liesenfeld2024open}, we do not call such models open source. Memory is the binding constraint on such hardware. A few gigabytes rule out most large models, so the answer is a small model, a \emph{quantized} one (a copy whose weights are stored at fewer bits, for example 4 or 8 instead of 16), or both.
+
+The question has three parts that existing resources answer separately: quality relative to the best model the reader could have used instead, feasibility on given hardware, and whether the license permits the intended use. A resource that answers one part leaves the reader to join the other two by hand, across sources that name models differently, report different precisions and date from different months.
+
+\paragraph{Why existing resources do not answer it.} Table~\ref{tab:gap} lists what widely used resources cover. \emph{Artificial Analysis} spans many modalities, but its speed figures come from hosted endpoints, and its methodology states that they do not represent any particular hardware \citep{aa2026methodology}. \emph{whichllm} and \emph{llmfit} detect a user's hardware and rank language models that fit \citep{whichllm,llmfit}; neither filters by license or covers other modalities. \emph{LMArena}, a public arena that ranks chat models from pairwise human votes \citep{chiang2024arena}, and the archived \emph{Open LLM Leaderboard} for large language models (LLMs) \citep{openllmlb} rank text models by quality alone. The Massive Text Embedding Benchmark (\emph{MTEB}) \citep{enevoldsen2025mmteb} and the \emph{Open ASR Leaderboard} for automatic speech recognition (ASR) \citep{openasr} each cover one modality; the \emph{Intel low-bit leaderboard} compares 4-bit text models without speed or license \citep{intel2024lowbit}. The closest in intent, a curated \emph{open-weight-models} list \citep{anel2026owm}, keeps commercially usable licenses and suggests text and vision-language models per memory budget. None of these resources joins task, device and license across modalities, labels how each value was obtained, or is rebuilt on a fixed schedule from versioned inputs.
+
+\begin{table}[t]
+\centering
+\caption{What existing resources cover (as documented, read 2026-11-30). \checkmark\ yes, $\circ$ partly, -- no, ? not documented, est.\ estimated. VLM: vision-language model; LB: leaderboard; GPU: graphics processing unit. LLM-Perf measures PyTorch on GPUs and a 32-core server; LocalScore crowd-sources the speed of a few fixed text models \citep{llmperf,localscore}. For this work: modalities counts areas with a scored model out of areas defined; edge hardware counts one measured tier (a 4-core, 16\,GB machine, three runner types) and \AV{tiers.edge.n.computed} tiers whose fit is computed from their memory (Section~\ref{sec:tiers}); quantization loss is measured for \AV{dmlr.ret8.nmodels} speech and vision models, hence partly. Appendix~\ref{app:prior} compares research studies.}
+\label{tab:gap}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{adjustbox}{max width=\textwidth}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Resource & Modalities & License tier & Edge hardware & Quant.\ loss & On-device speed & Refresh \\
+\midrule
+Artificial Analysis & \checkmark & $\circ$ & -- & $\circ$ & -- & \checkmark \\
+whichllm & text & -- & \checkmark & -- & est. & \checkmark \\
+llmfit & text & -- & \checkmark & -- & $\circ$ & $\circ$ \\
+LMArena & text & -- & -- & -- & -- & \checkmark \\
+Open LLM LB & text & -- & -- & -- & -- & archived \\
+MTEB & embeddings & -- & -- & -- & -- & \checkmark \\
+Open ASR LB & ASR & -- & -- & -- & 1 GPU & \checkmark \\
+Intel low-bit LB & text & -- & -- & \checkmark & -- & ? \\
+open-weight-models & text, VLM & $\circ$ & $\circ$ & -- & -- & manual \\
+LLM-Perf & text & -- & $\circ$ & -- & $\circ$ & ? \\
+LocalScore & text & -- & \checkmark & -- & \checkmark & crowd \\
+\midrule
+\textbf{This work} & \textbf{\AV{areas.scored}/\AV{areas.v1}} & \textbf{A--E} & \textbf{1 + \AV{tiers.edge.n.computed} computed} & \textbf{$\circ$} & \textbf{$\circ$} & \textbf{monthly} \\
+\bottomrule
+\end{tabular}
+\end{adjustbox}
+\end{table}
+
+\paragraph{What we release.} \Atlas is a dataset, the infrastructure that measures and rebuilds it, and a website that serves it (Figure~\ref{fig:overview}A). Snapshot \AV{atlas.version} holds:
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{\AV{models.total} open-weight models} in \AV{subareas.v1} tasks, with \AV{catalog.variants} files (originals and quantized repackages). Of these, \AV{edge.models} are \emph{edge models} of at most 10B parameters (\AV{edge.models.sub1b} of at most 1B, \AV{edge.models.b1to4} of 1--4B, \AV{edge.models.mid} of 4--\AV{edge.models.maxparams}B), and \AV{models.reference} are larger \emph{reference models} that enter only through published scores and define each task's frontier.
+\item \textbf{Evidence on the edge models}, each value labelled by how it was obtained: \AV{edge.models.scored} (\AV{edge.models.scored.pct}\%) carry a published or measured score relative to the frontier, \AV{measured.quality.inscored} of them scored by our own harness; \AV{edge.models.measured} carry a measured speed; every model carries a license tier and a computed memory fit on \AV{tiers.edge.n} device tiers.
+\end{itemize}
+
+\paragraph{Contributions.}
+\begin{enumerate}[leftmargin=*,itemsep=1pt,topsep=2pt]
+\item \textbf{A cross-modal dataset of edge-sized open-weight models} (Section~\ref{sec:atlas}). One record is one model file, with its lineage, a license tier with the governing clause quoted, memory need and fit per device tier, raw and frontier-relative scores, speed, and an evidence level on every value. It ships with a datasheet, a Croissant record (a machine-readable dataset description) and a digital object identifier (DOI) per archived snapshot.
+\item \textbf{Measurement infrastructure on public machines} (Section~\ref{sec:measure}). Quality harnesses for the tasks no maintained leaderboard covers, speed runs with repeats, and 8-bit quantization runs for speech and vision models all execute on GitHub-hosted runners that anyone can rent, and a monthly pipeline rebuilds the dataset from archived raw inputs.
+\item \textbf{A maintained website} (Section~\ref{sec:site}) that answers the practitioner's question by filtering on task, device, license and model family, and updates daily between monthly snapshots.
+\item \textbf{A description of the first snapshot and checks of its quality} (Sections~\ref{sec:snapshot} and~\ref{sec:validation}): where evaluation is missing, what a commercial license costs per area, how close models that fit come to the frontier per task and how that has moved since 2024, how well the speed model transfers, and how reliable the license coding, memory estimates and benchmark matching are.
+\end{enumerate}
+\Atlas introduces no new capability benchmark. It joins existing results on one scale per task and adds its own measurements where none exist. \companion{} This paper describes the resource and reports no language-model selection results.
