@@ -44,6 +44,7 @@
 \IfFileExists{generated/acl_rq2_numbers.tex}{\input{generated/acl_rq2_numbers.tex}}{}
 \IfFileExists{generated/acl_rq3_numbers.tex}{\input{generated/acl_rq3_numbers.tex}}{}
 \IfFileExists{generated/acl_qj_numbers.tex}{\input{generated/acl_qj_numbers.tex}}{}
+\IfFileExists{generated/acl_api_numbers.tex}{\input{generated/acl_api_numbers.tex}}{}
 %% Figures and tables: paper-acl/generated first, then the shared ICML generators.
 \newcommand{\genfig}[2][\columnwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\IfFileExists{../paper/generated/#2.pdf}{\includegraphics[width=#1]{../paper/generated/#2.pdf}}{\fbox{\parbox{0.9#1}{\centering\PH{#2.pdf missing: run build.sh}}}}}}
 \newcommand{\gentab}[1]{\IfFileExists{generated/#1.tex}{\input{generated/#1.tex}}{\IfFileExists{../paper/generated/#1.tex}{\input{../paper/generated/#1.tex}}{\PH{#1.tex missing: run build.sh}}}}
