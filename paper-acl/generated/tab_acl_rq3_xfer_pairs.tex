@@ -1,0 +1,56 @@
+\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Selection & Target & Models & Cells & Picked by selection & Largest & Most downl. & Newest & Native \\
+metric & metric & (both) & & metric [95\% CI] & & & & (\%) \\
+\midrule
+IFEval & GPQA-D & 3$^\dagger$ & 8 & 2.6 [0.9, 3.4] & 14.8 & 0.0 & 0.0 & 0 \\
+IFEval & BigCodeBench & 25 & 14 & 6.5 [2.0, 13.4] & 9.2 & 3.3 & 53.6 & 0 \\
+IFEval & RULER 128k & 6 & 8 & 0.0 [0.0, 0.0] & 6.0 & 10.8 & 0.0 & 0 \\
+IFEval & LongBench v2 & 2$^\dagger$ & 6 & 0.0 [0.0, 0.0] & 8.6 & 0.0 & 0.0 & 0 \\
+IFEval & MTEB & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+IFEval & Rerank nDCG@10 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+IFEval & LMArena & 23 & 14 & 6.7 [2.5, 11.5] & 2.3 & 5.8 & 4.0 & 0 \\
+GPQA-D & IFEval & 3$^\dagger$ & 8 & 10.1 [3.4, 13.5] & 8.3 & 10.1 & 10.1 & 0 \\
+GPQA-D & BigCodeBench & 2$^\dagger$ & 8 & 26.1 [26.1, 26.1] & 0.0 & 26.1 & 26.1 & 0 \\
+GPQA-D & RULER 128k & 2$^\dagger$ & 6 & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0 \\
+GPQA-D & LongBench v2 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+GPQA-D & MTEB & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+GPQA-D & Rerank nDCG@10 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+GPQA-D & LMArena & 2$^\dagger$ & 3 & 17.7 [17.7, 17.7] & 17.7 & 0.0 & 0.0 & 0 \\
+BigCodeBench & IFEval & 25 & 14 & 17.5 [8.3, 26.4] & 7.6 & 11.2 & 42.2 & 0 \\
+BigCodeBench & GPQA-D & 2$^\dagger$ & 8 & 19.5 [19.5, 19.5] & 19.5 & 0.0 & 0.0 & 0 \\
+BigCodeBench & RULER 128k & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+BigCodeBench & LongBench v2 & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+BigCodeBench & MTEB & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+BigCodeBench & Rerank nDCG@10 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+BigCodeBench & LMArena & 4$^\dagger$ & 12 & 3.5 [1.8, 5.3] & 1.5 & 5.0 & 3.1 & 0 \\
+RULER 128k & IFEval & 6 & 8 & 0.0 [0.0, 0.0] & 21.1 & 25.1 & 0.0 & 0 \\
+RULER 128k & GPQA-D & 2$^\dagger$ & 6 & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0 \\
+RULER 128k & BigCodeBench & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+RULER 128k & LongBench v2 & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+RULER 128k & MTEB & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+RULER 128k & Rerank nDCG@10 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+RULER 128k & LMArena & 2$^\dagger$ & 6 & 0.0 [0.0, 0.0] & 0.0 & 0.0 & 0.0 & 0 \\
+LongBench v2 & IFEval & 2$^\dagger$ & 6 & 0.0 [0.0, 0.0] & 29.6 & 0.0 & 0.0 & 0 \\
+LongBench v2 & GPQA-D & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+LongBench v2 & BigCodeBench & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+LongBench v2 & RULER 128k & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+LongBench v2 & MTEB & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+LongBench v2 & Rerank nDCG@10 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+LongBench v2 & LMArena & 1 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & IFEval & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & GPQA-D & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & BigCodeBench & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & RULER 128k & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & LongBench v2 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & Rerank nDCG@10 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+MTEB & LMArena & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & IFEval & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & GPQA-D & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & BigCodeBench & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & RULER 128k & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & LongBench v2 & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & MTEB & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+Rerank nDCG@10 & LMArena & 0 & 0 & \multicolumn{5}{l}{no cell with two feasible models} \\
+\bottomrule
+\end{tabular}

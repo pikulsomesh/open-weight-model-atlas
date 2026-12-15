@@ -1326,11 +1326,14 @@ def main(argv=None):
                     nums.set(f"acl.rq3.ex{i}.{s}.mem", r["mem"], "{:.1f}")
     plt, st = F.setup_style()
     import rq3_figures as RF
+    import rq3_xfer as XF
     this = sys.modules[__name__]
+    xpairs, _ = XF.run(this, models, metrics, nums, out)
     figs = [("fig_acl_selection", RF.draw_main(plt, st, this, rows, op_rows, jt)),
             ("fig_acl_rq3_app_audit_tier", RF.draw_audit_tier(plt, st, this, op_rows)),
             ("fig_acl_rq3_app_tolerance", RF.draw_tolerance(plt, st, this, rows, scr, ev_rows, noise)),
-            ("fig_acl_rq3_app_speed", draw(plt, st, rows, S))]     # previous 3-panel figure, keeps speed
+            ("fig_acl_rq3_app_speed", draw(plt, st, rows, S)),
+            ("fig_acl_rq3_app_xfer", XF.draw(plt, st, this, xpairs))]     # previous 3-panel figure, keeps speed
     for name, fig in figs:
         kw = {"bbox_inches": fig.bbox_inches, "pad_inches": 0} if name == "fig_acl_selection" else {}   # exact 6.3 x 3.6 in, printed at 100%
         fig.savefig(out / f"{name}.pdf", **kw)

@@ -52,8 +52,9 @@ We compare four heuristics with a joint selection.
   score, it picks the fastest deployed file.
 \end{itemize}
 A pick \emph{succeeds} when it fits with the reserve, meets the license need, and scores within
-\AV{acl.rq3.success.pts} points of the best feasible model. The joint selection succeeds by construction,
-because it ranks by the score it is judged on. It serves as the reference point, not as a competitor. What we
+\AV{acl.rq3.success.pts} points of the best feasible model. The joint selection is a screen followed by an argmax, not an
+optimizer: it drops the models that break the reserve or the license, then takes the best score. It therefore
+meets both constraints, and succeeds, by construction, because it ranks by the score it is judged on. It serves as the reference point, not as a competitor. What we
 measure is how each heuristic fails.
 
 
@@ -288,7 +289,7 @@ task, many picks have no score on the task at all, so the user could not even ch
   \textbf{B} Coverage: share of picks with no published or measured score on the cell's metric (drawn apart from A,
   because a missing score is not a constraint break).
   \textbf{C} Success among scored cells: feasible and within \AV{acl.rq3.success.pts} points of the best feasible
-  model. The joint selection succeeds by construction. The strategy markers beside the labels of A key D and E.
+  model. The joint selection (a reserve and license screen, then an argmax on the score) succeeds by construction. The strategy markers beside the labels of A key D and E.
   \textbf{D} Mean gap to the best feasible model per metric, in points. A negative gap is an infeasible pick that
   scores above every feasible model. LMArena is not shown (Elo scale).
   \textbf{E} Gain of the joint pick over three heuristics under judges the picks never saw (our own IFEval re-runs of
@@ -437,4 +438,59 @@ task, many picks have no score on the task at all, so the user could not even ch
   joint selection). \textbf{C} Success at \AV{acl.rq3.success.pts} points under three judges of the deployed file:
   lossless, retention-adjusted, and 16-bit files only.}
   \label{fig:rq3-app-tolerance}
+\end{figure*}
+
+% ---- Appendix: cross-task selection transfer
+\paragraph{Does a pick made with one metric transfer to another?}
+The joint selection ranks by the score it is judged on. To see what that score buys, we pick with one metric and
+judge on another. For each ordered pair of the seven language ratio metrics (LMArena as a target only), on every
+device tier and license need, we keep the edge models scored on both metrics that pass the same reserve and
+license screens. We pick the best model on the selection metric and report its gap to the best feasible model on
+the target metric. The screened largest, most downloaded and newest picks are the comparators. Picking with the
+target metric itself is an upper bound (gap 0), not a strategy.
+Overlap is the binding limit. Of the \AV{acl.rq3.xfer.ratio.pairs} ordered pairs of ratio metrics,
+\AV{acl.rq3.xfer.ratio.disjoint} share no model at all (embedders and rerankers are never scored on text metrics),
+and only \AV{acl.rq3.xfer.ratio.ok} have at least \AV{acl.rq3.xfer.minmodels} models with both scores; they all
+link IFEval with BigCodeBench or RULER 128k (\AV{acl.rq3.xfer.ratio.cells} cells). Over these pairs, the
+transferred pick is \AV{acl.rq3.xfer.ratio.xfer.gap} points below the best feasible model
+[\AV{acl.rq3.xfer.ratio.xfer.gap.lo}, \AV{acl.rq3.xfer.ratio.xfer.gap.hi}], against
+\AV{acl.rq3.xfer.ratio.largest.gap} for the screened largest and \AV{acl.rq3.xfer.ratio.downloads.gap} for the
+screened most downloaded pick. The intervals rest on \AV{acl.rq3.xfer.ratio.clusters} target metrics and are
+indicative only. The result is mixed (Figure~\ref{fig:rq3-app-xfer}). RULER 128k transfers to IFEval with no loss,
+but BigCodeBench picks lose \AV{acl.rq3.xfer.bcb.ifeval.gap} IFEval points, more than the largest model. On
+LMArena, the IFEval pick is \AV{acl.rq3.xfer.ifeval.arena.gap} points below the best, behind the largest model
+(\AV{acl.rq3.xfer.ifeval.arena.largest.gap}). This repeats the negative held-out chat check: a score on one metric
+is not a proxy for another, so the selection needs a score on the metric the user cares about. In every pair the
+score comes from the unquantized checkpoint while the deployed file is quantized
+(\AV{acl.rq3.xfer.ratio.native.median}\% native precision), so the transfer gaps also assume lossless quantization.
+
+\begin{table}[t]
+  \centering\small
+  \caption{\textbf{Cross-task transfer: mean gap (points) to the best feasible model on the target metric.} Pairs
+  used = selection metrics with at least \AV{acl.rq3.xfer.minmodels} models scored on both metrics, of all
+  selection metrics. All comparators pass the same reserve and license screens. The oracle picks with the target
+  itself and is an upper bound, not a strategy. Every pair is in Table~\ref{tab:rq3-xfer-pairs}.}
+  \input{generated/tab_acl_rq3_xfer.tex}
+  \label{tab:rq3-xfer}
+\end{table}
+
+\begin{table*}[t]
+  \centering\scriptsize
+  \caption{\textbf{Cross-task transfer, every ordered pair.} $^\dagger$ fewer than \AV{acl.rq3.xfer.minmodels}
+  models with both scores (not pooled). CI: cluster bootstrap over device tiers. Native: share of picks whose
+  deployed file is the scored unquantized checkpoint.}
+  \input{generated/tab_acl_rq3_xfer_pairs.tex}
+  \label{tab:rq3-xfer-pairs}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{generated/fig_acl_rq3_app_xfer.pdf}
+  \caption{\textbf{A score on one metric is a poor proxy for another, and overlap is thin.} \textbf{A} Gap (points)
+  on the target metric of the model picked with the selection metric, after the reserve and license screens; the
+  target oracle has gap 0. \textbf{B, C} Gap of the screened largest (B) and most downloaded (C) pick minus the
+  transferred pick's gap; red = transfer better. Hatched cells have fewer than \AV{acl.rq3.xfer.minmodels} models
+  scored on both metrics (n shown). MTEB and rerank nDCG@10 share no model with the text metrics and are left out.
+  Scores are PUBLISHED or MEASURED; memory is PREDICTED.}
+  \label{fig:rq3-app-xfer}
 \end{figure*}
