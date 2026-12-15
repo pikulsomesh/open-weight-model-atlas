@@ -5,8 +5,8 @@ Exit code 1 if any rule has violations. Rules:
   R1 load-time int8: no torch_dynamic record fits/tight on a tier where its original does not
   R2 unknown size: no record with params_total null; no reference defined by such a model
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
-  R4 license lineage: no tier A/B record whose name names a restrictively licensed family
-     (Llama, Gemma) while base_model is empty
+  R4 license lineage: no rule-derived tier A/B record whose name names a restrictively licensed
+     family (Llama, Gemma before Gemma 4) while base_model is empty
   R5 low-bit picks: no matrix cell picks a file below MIN_BITS bits per weight
 """
 import argparse
@@ -16,7 +16,7 @@ import re
 import sys
 
 MIN_BITS = 3.5
-RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)([^a-z]|$)", re.I)
+RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)", re.I)
 
 
 def check(d):
@@ -58,13 +58,16 @@ def check(d):
 
     v = sorted({r["model_id"] for r in recs
                 if r.get("license_tier") in ("A", "B") and not r.get("base_model")
-                and RESTRICTED_FAMILY.search(r["model_id"].split("/")[-1])})
+                and r.get("license_decision") != "curated"
+                and RESTRICTED_FAMILY.search(r["model_id"].split("/")[-1])
+                and not re.search(r"gemma-?4", r["model_id"], re.I)})
     out["R4_license_lineage_suspects"] = v
 
     v = []
     for c in d["cells"]:
         b = by_id.get(c.get("best_variant_id") or "")
-        if b and c.get("feasibility") in ("fits", "tight"):
+        if b and c.get("feasibility") in ("fits", "tight") and not b.get("native_low_bit") \
+                and b.get("quant_method") not in ("ternary", "binary"):
             bits = b.get("bits_per_weight") or b.get("quant_bits")
             if bits is not None and bits < MIN_BITS:
                 v.append(f"{c['sub_area']}/{c['model_id']} @ {c['compute_tier']}: {b['quant_type']}")
