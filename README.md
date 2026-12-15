@@ -1,8 +1,8 @@
 # Open-Weight Model Atlas
 
-A living, cross-modality matrix of open-weight AI models: which model to use for a given **task**, **hardware** and **license** need. Every model gets a normalized score against the best open-weight model in its sub-area, quality retained at each quantization level, and measured or estimated speed per compute tier.
+A living, cross-modality matrix of open-weight AI models: which model to use for a given **task**, **hardware** and **license** need. Every model gets a normalized score against the best open-weight model in its sub-area, quality retained at each quantization level, and measured or predicted speed per compute tier.
 
-**Status:** Phase 1 definitions signed off (v0.2.0). Data pipeline next.
+**Status:** live. Monthly snapshots plus daily updates of new releases; the website is at https://pikulsomesh.github.io/open-weight-model-atlas/. Each frozen snapshot is a GitHub release (`atlas-YYYY-MM`) with its Croissant record, datasheet and checksums; the data paper (`paper-dmlr/`) analyses snapshot 2026-12.
 
 For each task area the atlas shows a **compute × model matrix**: rows are hardware tiers (with cores, RAM/VRAM and the machine numbers were measured on), columns are models, and each cell shows whether the model runs there, the best quantization for that hardware (down to binary/ternary), its score, its speed and how to run it.
 
@@ -16,7 +16,8 @@ For each task area the atlas shows a **compute × model matrix**: rows are hardw
 | `pipeline/` | Ingest → classify → estimate → normalize → build → validate |
 | `bench/` | Speed benchmark harness (GitHub-hosted runners + community submissions) |
 | `site/` | Static GitHub Pages site, reads `site/data/atlas.json` only |
-| `snapshots/` | Monthly tagged `atlas-YYYY-MM.json` |
+| `snapshots/` | Monthly snapshots; frozen copies are attached to the `atlas-YYYY-MM` releases |
+| `paper-dmlr/` | Data paper (DMLR template); `build_generated.sh` regenerates every number from the frozen snapshot |
 | `paper/` | Resource paper; figures generated from snapshots |
 
 ## Quick start
