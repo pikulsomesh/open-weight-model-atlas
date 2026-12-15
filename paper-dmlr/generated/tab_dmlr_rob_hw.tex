@@ -7,32 +7,32 @@ LLM prefill (pp512) & in-job repeat & 869 & 0.99 [0.99, 1.00] & 100 & 100 \\
 LLM decode @4k ctx & in-job repeat & 68 & 0.99 [0.98, 0.99] & 100 & 100 \\
 ASR speed (RTFx) & in-job repeat & 337 & 0.99 [0.99, 0.99] & 100 & 100 \\
 Embedding batch & in-job repeat & 673 & 0.99 [0.99, 0.99] & 100 & 88 \\
-Embedding (GGUF pp512) & in-job repeat & 16 & 1.00 [0.98, 1.00] & 88 & 100 \\
-LLM decode (tg128) & re-run, same CPU & 34 & 0.96 [0.92, 0.99] & 100 & 100 \\
+Embedding (GGUF pp512) & in-job repeat & 16 & 1.00 [0.98, 1.00] & 90 & 100 \\
+LLM decode (tg128) & re-run, same CPU & 34 & 0.96 [0.92, 1.00] & 100 & 100 \\
 LLM prefill (pp512) & re-run, same CPU & 34 & 0.95 [0.89, 0.99] & 0 & 67 \\
 LLM decode @4k ctx & re-run, same CPU & 34 & 0.95 [0.90, 0.99] & 100 & 100 \\
-ASR speed (RTFx) & re-run, same CPU & 75 & 0.91 [0.85, 0.96] & 100 & 100 \\
+ASR speed (RTFx) & re-run, same CPU & 75 & 0.91 [0.86, 0.96] & 100 & 100 \\
 Embedding batch & re-run, same CPU & 20 & 0.97 [0.90, 1.00] & 100 & 100 \\
-LLM decode (tg128) & random x64 host & 67 & 0.82 [0.80, 0.84] & 65 & 75 \\
-LLM prefill (pp512) & random x64 host & 67 & 0.69 [0.63, 0.75] & 13 & 47 \\
+LLM decode (tg128) & random x64 host & 67 & 0.82 [0.80, 0.85] & 64 & 74 \\
+LLM prefill (pp512) & random x64 host & 67 & 0.69 [0.63, 0.76] & 14 & 47 \\
 LLM decode @4k ctx & random x64 host & 50 & 0.60 [0.52, 0.68] & 10 & 36 \\
 ASR speed (RTFx) & random x64 host & 141 & 0.75 [0.72, 0.78] & 75 & 88 \\
-Embedding batch & random x64 host & 112 & 0.79 [0.75, 0.82] & 47 & 51 \\
-Embedding (GGUF pp512) & random x64 host & 11 & 0.85 [0.75, 0.96] & 48 & 100 \\
-LLM decode (tg128) & x64 (Linux) vs arm64 (Linux) & 95 & 0.74 [0.67, 0.80] & 0 & 67 \\
+Embedding batch & random x64 host & 112 & 0.79 [0.75, 0.82] & 51 & 53 \\
+Embedding (GGUF pp512) & random x64 host & 11 & 0.85 [0.75, 0.93] & 46 & 100 \\
+LLM decode (tg128) & x64 (Linux) vs arm64 (Linux) & 95 & 0.74 [0.68, 0.80] & 0 & 67 \\
 LLM decode (tg128) & x64 (Linux) vs arm64 (macOS) & 82 & 0.70 [0.62, 0.77] & 100 & 67 \\
 LLM decode (tg128) & arm64 (Linux) vs arm64 (macOS) & 76 & 0.72 [0.63, 0.79] & 0 & 67 \\
-LLM prefill (pp512) & x64 (Linux) vs arm64 (Linux) & 111 & 0.57 [0.47, 0.66] & 100 & 67 \\
+LLM prefill (pp512) & x64 (Linux) vs arm64 (Linux) & 111 & 0.57 [0.47, 0.65] & 100 & 67 \\
 LLM prefill (pp512) & x64 (Linux) vs arm64 (macOS) & 97 & 0.64 [0.56, 0.73] & 100 & 100 \\
 LLM prefill (pp512) & arm64 (Linux) vs arm64 (macOS) & 91 & 0.75 [0.66, 0.82] & 100 & 67 \\
-LLM decode @4k ctx & x64 (Linux) vs arm64 (Linux) & 76 & 0.58 [0.44, 0.72] & 0 & 67 \\
+LLM decode @4k ctx & x64 (Linux) vs arm64 (Linux) & 76 & 0.58 [0.43, 0.71] & 0 & 67 \\
 LLM decode @4k ctx & x64 (Linux) vs arm64 (macOS) & 73 & 0.56 [0.42, 0.67] & 100 & 67 \\
-LLM decode @4k ctx & arm64 (Linux) vs arm64 (macOS) & 67 & 0.69 [0.58, 0.77] & 0 & 67 \\
-ASR speed (RTFx) & x64 (Linux) vs arm64 (Linux) & 21 & 0.73 [0.58, 0.86] & 0 & 67 \\
-ASR speed (RTFx) & x64 (Linux) vs arm64 (macOS) & 16 & 0.83 [0.62, 0.96] & 0 & 100 \\
-ASR speed (RTFx) & arm64 (Linux) vs arm64 (macOS) & 15 & 0.60 [0.33, 0.86] & 0 & 67 \\
-Embedding (GGUF pp512) & x64 (Linux) vs arm64 (Linux) & 16 & 0.80 [0.61, 0.95] & 100 & 67 \\
-Embedding (GGUF pp512) & x64 (Linux) vs arm64 (macOS) & 10 & 0.87 [0.57, 1.00] & 100 & 67 \\
-Embedding (GGUF pp512) & arm64 (Linux) vs arm64 (macOS) & 10 & 0.87 [0.57, 1.00] & 100 & 100 \\
+LLM decode @4k ctx & arm64 (Linux) vs arm64 (macOS) & 67 & 0.69 [0.57, 0.78] & 0 & 67 \\
+ASR speed (RTFx) & x64 (Linux) vs arm64 (Linux) & 21 & 0.73 [0.56, 0.87] & 0 & 67 \\
+ASR speed (RTFx) & x64 (Linux) vs arm64 (macOS) & 16 & 0.83 [0.64, 0.96] & 0 & 100 \\
+ASR speed (RTFx) & arm64 (Linux) vs arm64 (macOS) & 15 & 0.60 [0.33, 0.83] & 0 & 67 \\
+Embedding (GGUF pp512) & x64 (Linux) vs arm64 (Linux) & 16 & 0.80 [0.58, 0.96] & 100 & 67 \\
+Embedding (GGUF pp512) & x64 (Linux) vs arm64 (macOS) & 10 & 0.87 [0.56, 1.00] & 100 & 67 \\
+Embedding (GGUF pp512) & arm64 (Linux) vs arm64 (macOS) & 10 & 0.87 [0.60, 1.00] & 100 & 100 \\
 \bottomrule
 \end{tabular}

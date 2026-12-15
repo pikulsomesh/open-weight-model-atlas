@@ -1,5 +1,5 @@
 diff --git a/pipeline/build.py b/pipeline/build.py
-index bf9220b..7028c08 100644
+index bf9220b..45f2eb7 100644
 --- a/pipeline/build.py
 +++ b/pipeline/build.py
 @@ -45,6 +45,9 @@ class Sources:
@@ -25,6 +25,15 @@ index bf9220b..7028c08 100644
  
                  def ns(v, key="value"):
                      x = (v["norm_score"].get(sid) or {}).get(key)
+@@ -215,7 +222,7 @@ def main() -> int:
+                 spd = best["speed"].get(tid)
+                 levels = [x for x in (bns.get("evidence_level") if bns.get("value") is not None else None,
+                                       spd["evidence_level"] if spd else None) if x]
+-                fit_best = "fits" if any(v["compute_fit"][tid] == "fits" for v in feas) else "tight"
++                fit_best = best["compute_fit"][tid]   # 2026-12.1 fix: the named file's own fit (was: any feasible file's best fit)
+                 cells.append({
+                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
+                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
 diff --git a/pipeline/classify.py b/pipeline/classify.py
 index 16aa876..f8d949f 100644
 --- a/pipeline/classify.py
@@ -85,7 +94,7 @@ index 16aa876..f8d949f 100644
                              "is_variant": True, "variant_license": None,
                              "notes": "PyTorch dynamic INT8 quantization of the original weights at load time "
 diff --git a/pipeline/estimate_speed.py b/pipeline/estimate_speed.py
-index 48d7b2e..d4784cc 100644
+index 48d7b2e..690a068 100644
 --- a/pipeline/estimate_speed.py
 +++ b/pipeline/estimate_speed.py
 @@ -257,7 +257,8 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
