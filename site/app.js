@@ -366,6 +366,7 @@
 
     drawShortlist(models, hwCell, best);
     drawLicenseGap(allInfo, hwCell);
+    drawMoeOffload(allInfo);
     $("matrix-title").textContent = st.hw === "all" ? "Compare all models across devices" : `See all ${models.filter((m) => !m.large).length} models that fit`;
     if (st.hw === "all") $("all-models").open = true;
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show bigger models for comparison" under More options.` : "";
@@ -449,6 +450,40 @@
     else if (!com) msg = `The best-scoring model here, ${nm(top)}, is not cleared for commercial use, and no commercially usable model with a score fits this device.`;
     else msg = `License trade-off: the best-scoring model of any license is ${nm(top)}; the best commercially usable one (license tier A or B) is ${nm(com)}, ${Math.round(top.c.norm_score - com.c.norm_score)} points lower.`;
     box.insertAdjacentHTML("beforeend", `<p class="small lic-gap">${msg} <a href="guide.html#license">About licenses</a>.</p>`);
+  }
+
+  // Mixture-of-experts models too big to load whole: llama.cpp-style runtimes can keep the experts a
+  // token does not use on the SSD and read them in as needed. The atlas does not credit that in its fit
+  // rule, so these are listed apart, never ranked with the models that fit. Assumption (not measured):
+  // a 4-bit file (Q4_K_M, about 4.85 bits per weight) at most twice the usable memory, so that at least
+  // half of it stays in memory, plus the conversation memory at the chosen context. Scores are those of the
+  // full-precision model, an upper bound for a 4-bit file.
+  const Q4_BPW = 4.85;
+  function drawMoeOffload(all) {
+    const box = $("shortlist");
+    if (st.hw === "all" || !ctxTask() || !box.querySelector(".picks, h2")) return;
+    const tier = st.meta.tiers.find((t) => t.id === st.hw); const u = tier?.usable_mem_gb;
+    if (u == null) return;
+    const list = all.filter((m) => m.large && m.active && m.params && m.active < 0.5 * m.params && st.lic.has(m.lic || "E"))
+      .map((m) => {
+        const r = m.rec, q4 = m.params * Q4_BPW / 8 / 1e9, act = m.active * Q4_BPW / 8 / 1e9;
+        const oh = st.meta.memory_model.overhead_gb?.[r.area] ?? 0.5;
+        const kv = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb - oh) * (st.ctx / 4096) * (st.kvq8 ? 0.5 : 1) : null;
+        const sc = r.norm_score?.[st.sub];
+        return { m, q4, act, kv, oh, score: sc && sc.value != null && sc.evidence_level !== "PREDICTED" ? sc.value : null, ev: sc?.evidence_level };
+      })
+      .filter((x) => x.kv != null && x.q4 > u && x.q4 <= 2 * u && x.act + x.kv + x.oh <= u && (r => (r.context_length || 0) >= NATIVE_MIN[st.ctx])(x.m.rec))
+      .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    if (!list.length) return;
+    const gb = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1));
+    box.insertAdjacentHTML("beforeend", `<details class="moe-off small"><summary>${list.length} bigger mixture-of-experts model${list.length === 1 ? "" : "s"} might run here with expert offloading ${ev("PREDICTED")}</summary>
+      <p>These models are too big to load whole, but only a few of their "experts" work on each word. Some runtimes (llama.cpp, for example) can keep the rest on the SSD and read them in as needed.
+      The atlas does not count that as a fit and has not measured it. The list assumes the 4-bit file is at most twice the memory this device can spare, so at least half of it stays in memory.
+      Expect them to run more slowly than a model that fits, by an amount that depends on the SSD and on how the experts are cached. Scores are for the full-size model, so a 4-bit file will be somewhat lower.</p>
+      <ul>${list.slice(0, 8).map((x) => `<li><a href="https://huggingface.co/${esc(x.m.id)}" target="_blank" rel="noopener">${esc(shortName(x.m.id))}</a>
+        · ${fmtParams(x.m.params)} (${fmtParams(x.m.active)} active) · 4-bit file about ${gb(x.q4)} GB
+        · ${x.score != null ? `up to ${Math.round(x.score)}% ${ev(x.ev)}` : '<span class="muted">no score yet</span>'} · ${LIC.badge(x.m.lic, x.m.rec.license_treatment_note)}</li>`).join("")}</ul>
+      ${list.length > 8 ? `<p class="muted">and ${list.length - 8} more.</p>` : ""}</details>`);
   }
 
   // Family dropdown: named families by model count, then other publishers (account names).
