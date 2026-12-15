@@ -10,7 +10,7 @@
 | records, files on the Hub | 15,213 | 15,115 | -98 |
 | matrix cells | 59,150 | 57,280 | -1,870 |
 | cells that fit or are tight | 46,849 | 43,450 | -3,399 |
-| speed entries (records) | 78,141 | 33,449 | -44,692 |
+| speed entries (records) | 78,141 | 60,131 | -18,010 |
 | references | 89 | 89 | +0 |
 
 ## Models removed (98)
@@ -293,38 +293,39 @@
 | Tier | Before | After | Cells |
 |---|---|---|---:|
 | apple_16g | fits | no | 62 |
-| apple_16g | fits | tight | 3 |
+| apple_16g | fits | tight | 56 |
 | apple_16g | pick changed |  | 1,377 |
 | apple_8g | fits | no | 309 |
-| apple_8g | fits | tight | 377 |
-| apple_8g | pick changed |  | 897 |
+| apple_8g | fits | tight | 504 |
+| apple_8g | pick changed |  | 894 |
 | apple_8g | tight | no | 121 |
 | cpu_4c_16g | fits | no | 26 |
-| cpu_4c_16g | fits | tight | 4 |
+| cpu_4c_16g | fits | tight | 43 |
 | cpu_4c_16g | pick changed |  | 1,330 |
 | cpu_4c_8g | fits | no | 489 |
-| cpu_4c_8g | fits | tight | 75 |
+| cpu_4c_8g | fits | tight | 132 |
 | cpu_4c_8g | pick changed |  | 697 |
 | cpu_4c_8g | tight | no | 162 |
 | gpu_16g | fits | no | 21 |
-| gpu_16g | pick changed |  | 2,147 |
+| gpu_16g | fits | tight | 15 |
+| gpu_16g | pick changed |  | 2,138 |
 | gpu_8g | fits | no | 143 |
-| gpu_8g | fits | tight | 40 |
-| gpu_8g | pick changed |  | 2,078 |
+| gpu_8g | fits | tight | 651 |
+| gpu_8g | pick changed |  | 1,509 |
 | gpu_8g | tight | no | 19 |
 | jetson_8g | fits | no | 166 |
-| jetson_8g | fits | tight | 166 |
-| jetson_8g | pick changed |  | 1,893 |
+| jetson_8g | fits | tight | 236 |
+| jetson_8g | pick changed |  | 1,221 |
 | jetson_8g | tight | no | 29 |
 | phone_8g | fits | no | 329 |
-| phone_8g | fits | tight | 75 |
-| phone_8g | pick changed |  | 1,224 |
+| phone_8g | fits | tight | 104 |
+| phone_8g | pick changed |  | 690 |
 | phone_8g | tight | no | 142 |
 | sbc_4g | fits | no | 376 |
-| sbc_4g | fits | tight | 35 |
-| sbc_4g | pick changed |  | 982 |
+| sbc_4g | fits | tight | 140 |
+| sbc_4g | pick changed |  | 491 |
 | sbc_4g | tight | no | 156 |
 | sbc_8g | fits | no | 137 |
-| sbc_8g | fits | tight | 52 |
-| sbc_8g | pick changed |  | 2,065 |
+| sbc_8g | fits | tight | 113 |
+| sbc_8g | pick changed |  | 1,368 |
 | sbc_8g | tight | no | 25 |
