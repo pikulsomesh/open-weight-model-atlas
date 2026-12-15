@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-15T22:02:24+00:00",
+  "generated_at": "2026-12-15T23:37:05+00:00",
   "placeholder": false,
   "font": "Helvetica",
   "inputs": {
     "atlas": {
       "path": "/tmp/atlas-dmlr-inputs/site/data/atlas.json",
-      "sha256": "c405e4953bcf51c4fcddbe2cc58027be0cfc0ec43014319ac8ba9383ba8bc039",
+      "sha256": "e2ec44904e60859d8baff503d61d216f121defd19c51226ba9b71c13acfdec67",
       "atlas_version": "2026-12.1",
       "schema_version": "0.4.0"
     },

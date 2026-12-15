@@ -449,12 +449,12 @@ def main(argv=None):
             r"Area & Model & Size & Metric & FP32 & int8 & Items & 95\% CI & Retained (\%) \\", r"\midrule",
             *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
     tier_sensitivity(json.loads(Path(a.atlas).read_text()), root, out, nums, F)
-    changelog_table(out, nums)
     # thousands separator for a count that paper/figures.py writes unformatted
     import re as _re
     _m = _re.search(r"\\AtlasSet\{x\.retro\.releases\.2026\}\{(\d+)\}", (out / "numbers.tex").read_text())
     if _m:
         nums.set("dmlr.fmt.releases2026", f"{int(_m.group(1)):,}")
+    changelog_table(out, nums)
     nums.write(out / "numbers_dmlr.tex")
 
     # Speed-rank stability only (the quality rows of tab_rob_hw are left out of the data paper)

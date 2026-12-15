@@ -339,12 +339,12 @@ We replay the snapshot by release date. At each of \AV{x.retro.months} month end
 \FloatBarrier
 \section{Corrections in snapshot \AV{atlas.version}}
 \label{app:dmlr-changelog}
-This section continues Section~\ref{sec:validation}. A check of the December build against the paper's own rules found five kinds of records that broke them. Snapshot \AV{atlas.version} rebuilds the December snapshot offline, from the same raw inputs, with the pipeline corrected (\path{snapshots/fix-2026-12.1/pipeline.patch}); the same corrections now run in the monthly pipeline. \textbf{R1}: a load-time int8 variant counts as fitting a tier only where its original fits, because the original is loaded first. \textbf{R2}: a model without a parameter count takes it from its name or weight files, and is dropped as ``unknown size'' when neither gives one; before, all such models became references, and one, an 8B embedding fine-tune with no files, was the overall MTEB reference. \textbf{R3}: speeds predicted with the CPU calibration are no longer attached to discrete-GPU tiers, which show published speeds only. \textbf{R4}: a model whose name marks it as a Llama or Gemma derivative (Gemma 4 excepted, being Apache-2.0) but which declares no base model and carries a commercially usable tag is held at tier E$^\ast$ until the parent license is checked. \textbf{R5}: a matrix cell never names a file below 3.5 bits (natively low-bit models excepted), and each cell carries the fit of the file it names. Table~\ref{tab:dmlr-changelog} lists the paper's counts and headline numbers before and after; the per-model list of removals, role, tier and reference changes is \path{snapshots/2026-12.1/CHANGELOG.md}. The counts move by a few percent; the frontier gaps, the commercial-cost count and the replay medians do not move.
+This section continues Section~\ref{sec:validation}. A check of the December build against the paper's own rules found five kinds of records that broke them. Snapshot \AV{atlas.version} rebuilds the December snapshot offline, from the same raw inputs, with the pipeline corrected (\path{snapshots/fix-2026-12.1/pipeline.patch}); the same corrections now run in the monthly pipeline. \textbf{R1}: a load-time int8 variant counts as fitting a tier only where its original fits, because the original is loaded first. \textbf{R2}: a model without a parameter count takes it from its name or weight files, and is dropped as ``unknown size'' when neither gives one; before, all such models became references, and one, an 8B embedding fine-tune with no files, was the overall MTEB reference. \textbf{R3}: speeds predicted with the CPU calibration are no longer attached to discrete-GPU tiers, which show published speeds only. \textbf{R4}: a model whose name marks it as a Llama or Gemma derivative (Gemma 4 excepted, being Apache-2.0) but which declares no base model and carries a commercially usable tag is held at tier E$^\ast$ until the parent license is checked. \textbf{R5}: a matrix cell never names a file below 3.5 bits (natively low-bit models excepted), and each cell carries the fit of the file it names. Table~\ref{tab:dmlr-changelog} lists the paper's counts and headline numbers before and after; the per-model list of removals, role, tier and reference changes is \path{snapshots/2026-12.1/CHANGELOG.md}. Catalog counts move by a few percent, the speed predictions on GPU tiers and the mislabelled cells disappear, and the frontier gaps, the commercial-cost count and the replay medians do not move. The compute-tier matrix of Figure~\ref{fig:reach} changes in one cell (embeddings on the 16\,GB GPU, still above 98).
 
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{Counts and headline numbers of this paper on the December build (2026-12) and on the corrected snapshot (2026-12.1). $\ast$: changed. Bottom: records that break each rule, as counted by \path{tools/check_snapshot_rules.py}.}
+\caption{Counts and headline numbers of this paper on the December build (2026-12) and on the corrected snapshot (2026-12.1). $\ast$: changed. Bottom: records that break each rule, as counted by \texttt{tools/check\_snapshot\_rules.py}.}
 \label{tab:dmlr-changelog}
 \gentab{tab_dmlr_changelog}
 \end{table}
@@ -406,13 +406,14 @@ MathVista & OpenCompass OpenVLM leaderboard & VLMEvalKit, MathVista testmini, ov
 This section continues Section~\ref{sec:validation}.
 \paragraph{Agreement with independent signals.} Scores inherit their benchmarks' validity \citep{singh2025illusion,jung2026best}. Independent signals on the same checkpoints agree on coarse ordering, not fine ranks (Spearman's $\rho$): arena rating and IFEval $\rho=\AV{agree.chat.rho}$ (95\% CI \AV{agree.chat.ci}, $n=\AV{agree.chat.n}$); MMMU (college-level multimodal questions) and MathVista (visual math) \AV{agree.vqa.rho} ($n=\AV{agree.vqa.n}$); our TTS intelligibility and predicted MOS \AV{agree.tts.rho} ($n=\AV{agree.tts.n}$). 
 
-\begin{center}
-\captionof{table}{Sensitivity of normalized scores to method choices (Section~\ref{sec:validation}). A row is listed only where the alternative changes at least one score; $\tau$: Kendall's $\tau$ against the default ranking; top-5: overlap of the top five.}
+\begin{table}[!tbp]
+\centering
+\caption{Sensitivity of normalized scores to method choices (Section~\ref{sec:validation}). A row is listed only where the alternative changes at least one score; $\tau$: Kendall's $\tau$ against the default ranking; top-5: overlap of the top five.}
 \label{tab:sensitivity}
 \small
 \setlength{\tabcolsep}{3pt}
 \gentab{tab_sensitivity}
-\end{center}
+\end{table}
 
 \FloatBarrier
 \FloatBarrier
