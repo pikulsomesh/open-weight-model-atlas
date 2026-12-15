@@ -83,7 +83,10 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
         P = M.pooled(rows)
         order = AUD_ORDER
         nrec = _audit_vals(op_rows, "recentofficial")["n"]
-        ylab = [lab(s) + (f" (n={nrec})" if s == "recentofficial" else "") for s in order]
+        ylab = [lab(s) + (f" ({nrec} cells)" if s == "recentofficial" else "") for s in order]
+        nrec_sc = len({(r["tier"], r["metric"], r["lic"]) for r in P if r["strat"] == "recentofficial"
+                       and r.get("q") is not None})
+        ylabC = [lab(s) + (f" ({nrec_sc} cells)" if s == "recentofficial" else "") for s in order]
 
         def key_markers(ax):
             from matplotlib.transforms import offset_copy
@@ -159,7 +162,7 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
             axC.barh(i, v, height=0.62, color=col[s], edgecolor="white", lw=0.4,
                      hatch="////" if s == "recentofficial" else "")
             axC.text(v + 3, i, f"{v:.0f}", va="center", ha="left", fontsize=8, color=st.INK)
-        axC.set_yticks(range(len(order)), [lab(s) for s in order])
+        axC.set_yticks(range(len(order)), ylabC)
         key_markers(axC)
         axC.set_ylim(len(order) - 0.5, -0.5)
         axC.set_xlim(0, 112)
