@@ -8,6 +8,7 @@ Filters come from the head commit message, e.g. "[ifeval models=Qwen/Qwen2.5-0.5
   models=<ids>   comma list of model ids (default: all)
   limit=N        smoke test: first N prompts of each shard only (results are not committed)
   shards=N       override the shard count for every model
+  only=0,2       run only these shard indices (re-run of failed shards)
   quant=Q4_K_M   GGUF quant type to run (default Q8_0); other types skip models without a published file
 """
 from __future__ import annotations
@@ -117,7 +118,10 @@ def main() -> int:
         mt = m.get("max_tokens", cfg["defaults"]["max_tokens"])
         n = int(f.get("shards") or m.get("shards") or max(1, math.ceil(m["params_b"] / 1.4)) * (2 if mt > 1280 else 1))
         print(f"{m['model_id']}: {repo}/{file} ({size / 1e9:.1f} GB), {n} shard(s)", file=sys.stderr)
+        only = {int(x) for x in f.get("only", "").split(",") if x}
         for k in range(n):
+            if only and k not in only:
+                continue
             jobs.append({"model_id": m["model_id"], "repo": repo, "file": file, "shard": f"{k}/{n}",
                          "max_tokens": mt, "chat": int(m.get("chat", cfg["defaults"]["chat"])),
                          "limit": int(f.get("limit", 0)), "backend": m.get("backend", "llama"),
