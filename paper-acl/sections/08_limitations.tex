@@ -1,6 +1,6 @@
 \section*{Limitations}
 
-\paragraph{Coverage and selection bias.} The catalog favours models that appear in benchmark sources or rank among the most downloaded. It is not an unbiased sample of releases. Only \AV{acl.rq1.cov.all.pct}\% of edge language, embedding and reranking models have a score on our metrics. Every ``best model'' is therefore the best \emph{scored} model in the observed pool. Matching benchmark rows to repositories has high precision but lower recall; missed rows can only lower the edge frontier we report.
+\paragraph{Coverage and selection bias.} The catalog favours models that appear in benchmark sources or rank among the most downloaded. It is not an unbiased sample of releases. Most edge language models have no score on our metrics \citep{mohapatra2026atlas}. Every ``best model'' is therefore the best \emph{scored} model in the observed pool. Matching benchmark rows to repositories has high precision but lower recall; missed rows can only lower the edge frontier we report.
 
 \paragraph{Memory and runtime assumptions.} Memory fit assumes llama.cpp-style loading of the whole file, a 16-bit key-value cache and a 4,096-token context, except for the two long-context metrics (128k). Fit for long prompts on other tasks is therefore optimistic. Expert offload for mixture-of-experts models and an 8-bit cache are \lev{predicted} sensitivities, not primary results (Appendix Tables~\ref{tab:acl-rq1-kvcount},~\ref{tab:acl-rq1-offload}). Other runtimes (MLX, vLLM, ONNX) differ, so a tight fit needs a check on the device.
 

@@ -2376,12 +2376,15 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     TK, LB, AN = 8, 9, 7
     plt.rcParams.update({"axes.unicode_minus": False, "xtick.labelsize": TK, "ytick.labelsize": TK,
                          "axes.labelsize": LB, "legend.fontsize": AN, "xtick.major.pad": 2, "ytick.major.pad": 2})
-    W, H = 6.3, 4.0
+    # ACL r6 restructure: the main figure keeps the evidence range (A) and the matched-protocol check (B); the
+    # cap heatmap, memory curve, four frontiers and license cost are catalog-level views (cited, not drawn here).
+    W, H = 6.3, 2.45
     fig = plt.figure(figsize=(W, H), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.015, h_pad=0.015, wspace=0.035, hspace=0.02)
-    top, bot, keyf = fig.subfigures(3, 1, height_ratios=[1.0, 0.94, 0.16])   # rows lay out independently
-    axEV, axA, axB = top.subplots(1, 3, width_ratios=[1.22, 1.1, 0.85])
-    axC, axD, axF = bot.subplots(1, 3, width_ratios=[1.05, 1.0, 0.9])
+    fig.get_layout_engine().set(w_pad=0.015, h_pad=0.015, wspace=0.06, hspace=0.02)
+    top, keyf = fig.subfigures(2, 1, height_ratios=[1.0, 0.2])
+    axEV, axF = top.subplots(1, 2, width_ratios=[1.3, 1.0])
+    _dummy = plt.figure()
+    axA, axB, axC, axD = _dummy.subplots(1, 4)   # legacy panels, drawn off-figure and discarded
     fl = lambda p: FLABEL.get(p["metric"], MLABEL.get(p["metric"], p["metric"]))  # noqa: E731
     dv = lambda p: 2 if p["class"] == "arena" else 1  # noqa: E731
 
@@ -2596,7 +2599,8 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
           Patch(facecolor=st.GRAY_LIGHT, label="Orig.-to-lossless bar: missing evidence, not a CI")]
     kx.legend(handles=kh, loc="center", ncol=2, frameon=False, fontsize=AN, handlelength=1.6, handletextpad=0.3,
               columnspacing=0.8, borderaxespad=0)
-    st.panel_labels([axEV, axA, axB, axC, axD, axF])
+    st.panel_labels([axEV, axF])
+    plt.close(_dummy)
     # exact print size: save with a tight crop, measure the PDF page, and resize the canvas until the page is W x H
     import io
     w, h = W, H
