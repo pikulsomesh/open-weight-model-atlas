@@ -83,18 +83,28 @@ def wilcoxon_exact(d):
     return float(min(1.0, 2 * lo)), n
 
 
-def load_ifeval(root):
-    """{model: {quant: row}} from all IFEval re-check reports; a later run replaces an earlier one."""
+# The original Q8_0 (b13035) and Q4_K_M (b13119) re-check runs. Later runs (e.g. the same-build pinned re-runs
+# below) are read only when asked for, so adding a report never silently changes the numbers built on these two.
+LEGACY_RUNS = (47686575302, 48226983155)
+# Same-build re-runs: one pinned llama.cpp build (b13258-0f8f3d7b9), pinned HF revisions; the last id is the
+# re-run of the one failed Q8_0 shard (Phi-3.5-mini).
+SAME_BUILD_RUNS = (49212517222, 49212527123, 49635045884)
+
+
+def load_ifeval(root, runs=LEGACY_RUNS):
+    """{model: {quant: row}} from the IFEval re-check reports of `runs`; a later run replaces an earlier one."""
     by = defaultdict(dict)
-    for p in sorted((Path(root) / "docs" / "reports").glob("ifeval_recheck_run*.csv")):
+    for p in [Path(root) / "docs" / "reports" / f"ifeval_recheck_run{r}.csv" for r in runs]:
+        if not p.exists():
+            continue
         for r in csv.DictReader(p.open()):
             if r.get("measured") and r.get("quant") in (Q8, Q4):
                 by[r["model_id"]][r["quant"]] = r
     return by
 
 
-def ifeval_pairs(root):
-    by = load_ifeval(root)
+def ifeval_pairs(root, runs=LEGACY_RUNS):
+    by = load_ifeval(root, runs)
     both = {m: q for m, q in by.items() if Q8 in q and Q4 in q}
     same = []
     for m, q in sorted(both.items()):

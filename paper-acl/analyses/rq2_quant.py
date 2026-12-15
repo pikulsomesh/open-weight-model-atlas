@@ -354,6 +354,54 @@ def imatrix_label(row):
     return d
 
 
+def _if_score(a):
+    """IFEval score of one file from its items: mean(prompt-level strict, instruction-level strict)."""
+    return 0.5 * (a[:, 1].mean() + a[:, 2].sum() / a[:, 3].sum())
+
+
+def ifeval_same_build(root, pm, iters=2000, seed=SEED):
+    """Same-build Q4_K_M vs Q8_0 pairs, paired by prompt from the per-prompt items of the pinned re-runs.
+    Item = [prompt index, prompt strict (0/1), instructions followed (strict), instructions, truncated, tokens]."""
+    import gzip
+    rows = qp.load_ifeval(root, qp.SAME_BUILD_RUNS)
+    items = defaultdict(dict)
+    for r in qp.SAME_BUILD_RUNS:
+        f = root / "docs" / "reports" / f"ifeval_items_run{r}.json.gz"
+        c = root / "docs" / "reports" / f"ifeval_recheck_run{r}.csv"
+        if f.exists() and c.exists():
+            qs = {x["model_id"]: x["quant"] for x in csv.DictReader(c.open())}
+            for m, it in json.load(gzip.open(f)).items():
+                if m in qs:
+                    items[m][qs[m]] = it
+    out = []
+    rng = np.random.default_rng(seed)
+    for m, q in sorted(rows.items()):
+        if not ("Q8_0" in q and "Q4_K_M" in q and "Q8_0" in items[m] and "Q4_K_M" in items[m]):
+            continue
+        r8, r4 = q["Q8_0"], q["Q4_K_M"]
+        if r8["variant_repo"] != r4["variant_repo"]:
+            continue
+        i8 = {x[0]: x for x in items[m]["Q8_0"]}
+        i4 = {x[0]: x for x in items[m]["Q4_K_M"]}
+        ids = sorted(set(i8) & set(i4))
+        a8 = np.array([i8[i] for i in ids], float)
+        a4 = np.array([i4[i] for i in ids], float)
+        s8, s4 = 100 * _if_score(a8), 100 * _if_score(a4)
+        assert abs(s8 - 100 * float(r8["measured"])) < 0.06 and abs(s4 - 100 * float(r4["measured"])) < 0.06, m
+        idx = rng.integers(0, len(ids), (iters, len(ids)))     # paired bootstrap: same prompts for both files
+
+        def sc(a):
+            return 50 * (a[idx, 1].mean(1) + a[idx, 2].sum(1) / a[idx, 3].sum(1))
+        bd = sc(a4) - sc(a8)
+        out.append(dict(model=m, q8=s8, q4=s4, d=s4 - s8, ratio=100 * s4 / s8, n=len(ids),
+                        lo=float(np.percentile(bd, 2.5)), hi=float(np.percentile(bd, 97.5)),
+                        pdiff=a4[:, 1] - a8[:, 1], size=size_of(m, pm),
+                        trunc8=float(r8["truncated_pct"]), trunc4=float(r4["truncated_pct"]),
+                        build8=r8["llama_build"], build4=r4["llama_build"],
+                        rev8=r8.get("revision", ""), rev4=r4.get("revision", ""), repo=r8["variant_repo"]))
+    return out
+
+
 # ----------------------------------------------------------------------------------------------- analysis
 def analyse(root, nums, atlas):
     pm = params_map(atlas)
@@ -536,6 +584,52 @@ def analyse(root, nums, atlas):
     worst = min(pairs, key=lambda p: p["d"])
     S("acl.rq2.if.worst", sg(worst["d"])); S("acl.rq2.if.worstname", short(worst["model"]))
 
+    # ------------------------------------------------------------ C2s IFEval same-build re-run (main estimate)
+    sb = ifeval_same_build(root, pm)
+    res["if_same"] = sb
+    if sb:
+        dsb = [p["d"] for p in sb]
+        slo, shi = boot_ci(dsb)
+        rsb = [p["ratio"] for p in sb]
+        srlo, srhi = boot_ci(rsb)
+        k = "acl.rq2.if.same"
+        S(k + ".n", len(sb))
+        S(k + ".abs", sg(statistics.median(dsb))); S(k + ".abslo", sg(slo)); S(k + ".abshi", sg(shi))
+        S(k + ".mean", sg(statistics.mean(dsb)))
+        S(k + ".ret", f1(statistics.median(rsb))); S(k + ".retlo", f1(srlo)); S(k + ".rethi", f1(srhi))
+        S(k + ".p", qp.wilcoxon_exact(dsb)[0], "{:.3f}")
+        S(k + ".nneg", sum(x < 0 for x in dsb))
+        S(k + ".beyond", sum(1 for p in sb if p["lo"] > 0 or p["hi"] < 0))
+        S(k + ".half.median", statistics.median((p["hi"] - p["lo"]) / 2 for p in sb), "{:.1f}")
+        EQ["_ifsizerho"] = spearman([p["size"] for p in sb if p["size"]], [p["d"] for p in sb if p["size"]])
+        for p in sb:
+            p["half"] = (p["hi"] - p["lo"]) / 2
+            p["fam"] = family(p["model"])
+        S(k + ".sizerho", spearman([p["size"] for p in sb], dsb), "{:.2f}")
+        S(k + ".mde", mde_rho(len(sb)), "{:.2f}")
+        S(k + ".build", " / ".join(sorted({p["build8"] for p in sb} | {p["build4"] for p in sb})))
+        S(k + ".samebuild.n", sum(p["build8"] == p["build4"] for p in sb))
+        S(k + ".pinned.n", sum(bool(p["rev8"]) and p["rev8"] == p["rev4"] for p in sb))
+        S(k + ".prompts", sb[0]["n"])
+        S(k + ".trunc.qeight", statistics.median(p["trunc8"] for p in sb), "{:.1f}")
+        S(k + ".trunc.qfour", statistics.median(p["trunc4"] for p in sb), "{:.1f}")
+        # all prompts of all models pooled: change in prompt-level strict accuracy (paired by prompt)
+        pooled = np.concatenate([p["pdiff"] for p in sb])
+        S(k + ".pooled.prompt", sg(100 * pooled.mean()))
+        S(k + ".pooled.flipdown", int((pooled < 0).sum()), "{:,}"); S(k + ".pooled.flipup", int((pooled > 0).sum()), "{:,}")
+        S(k + ".pooled.items", len(pooled), "{:,}")
+        worst = min(sb, key=lambda p: p["d"])
+        S(k + ".worst", sg(worst["d"])); S(k + ".worstname", short(worst["model"]))
+        equivalence(S, k, dsb)
+        # agreement with the original (different-build) pairs: sensitivity row
+        old = {p["model"]: p["d"] for p in pairs}
+        both = [(old[p["model"]], p["d"]) for p in sb if p["model"] in old]
+        if len(both) >= 4:
+            S(k + ".vsold.n", len(both))
+            S(k + ".vsold.rho", spearman([a for a, _ in both], [b for _, b in both]), "{:.2f}")
+            S(k + ".vsold.mad", statistics.median(abs(a - b) for a, b in both), "{:.1f}")
+            S(k + ".vsold.shift", sg(statistics.median(b - a for a, b in both)))
+
     # ------------------------------------------------------------ C3 GPQA
     gp = load_gpqa(root)
     res["gpqa"] = gp
@@ -647,7 +741,11 @@ def analyse(root, nums, atlas):
                 a_r, a_q, _ = qs["Q4_K_M"]["tasks"][t]
                 v.append(100 * (a_q - a_r))
         tt.append(dict(task=MC_LABEL[t], kind="MC (log-likelihood)", v=v))
-    tt.append(dict(task="IFEval", kind="generation", v=d))
+    if res.get("if_same"):     # main row = same-build pinned re-run; the original pairs stay as a sensitivity row
+        tt.append(dict(task="IFEval", kind="generation", v=[p["d"] for p in res["if_same"]]))
+        tt.append(dict(task="IFEval diff builds", kind="generation (sensitivity)", v=d, fig=False))
+    else:
+        tt.append(dict(task="IFEval", kind="generation", v=d))
     if res.get("emb_q4q8"):
         tt.append(dict(task="SciFact nDCG", kind="embedding", v=res["emb_q4q8"]))
     if gp:
@@ -701,7 +799,18 @@ def analyse(root, nums, atlas):
     ifr = {p["model"]: p["q8"] for p in pairs}
     ifq = {p["model"]: p["q4"] for p in pairs}
     ifh = {p["model"]: p["half"] / math.sqrt(2) for p in pairs}       # per-file half-width (both files ~equal)
-    ranks.append(rank_stats("IFEval Q8_0 to Q4_K_M", "ifeval", ifr, ifq, ifh))
+    if res.get("if_same"):      # main = same-build pinned re-run; the original pairs stay as a sensitivity row
+        sb = res["if_same"]
+        rs = rank_stats("IFEval Q8_0 to Q4_K_M", "ifevalsame", {p["model"]: p["q8"] for p in sb},
+                        {p["model"]: p["q4"] for p in sb}, {p["model"]: p["half"] / math.sqrt(2) for p in sb})
+        ranks.append(rs)
+        S("acl.rq2.if.same.tau", rs["tau"], "{:.2f}")
+        S("acl.rq2.if.same.taulo", rs["lo"], "{:.2f}"); S("acl.rq2.if.same.tauhi", rs["hi"], "{:.2f}")
+        ro = rank_stats("IFEval Q8_0 to Q4_K_M, different builds", "ifeval", ifr, ifq, ifh)
+        ro["fig"] = False
+        ranks.append(ro)
+    else:
+        ranks.append(rank_stats("IFEval Q8_0 to Q4_K_M", "ifeval", ifr, ifq, ifh))
     for stratum, lab in (("bf16", "BF16"), ("q8", "Q8_0")):
         for q in ("Q4_K_M", "Q2_K"):
             refd, qd, hh = {}, {}, {}
@@ -741,7 +850,7 @@ def analyse(root, nums, atlas):
 
     # ------------------------------------------------------------ D1 descriptive: PUBLISHED original vs MEASURED file
     pub = []
-    for p_ in sorted((root / "docs" / "reports").glob("ifeval_recheck_run*.csv")):
+    for p_ in [root / "docs" / "reports" / f"ifeval_recheck_run{r}.csv" for r in qp.LEGACY_RUNS]:
         for r in csv.DictReader(p_.open()):
             if r.get("published") and r.get("measured"):
                 pub.append(dict(model=r["model_id"], quant=r["quant"], d=100 * (float(r["measured"]) - float(r["published"]))))
