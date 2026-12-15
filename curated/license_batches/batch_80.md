@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `dphn/dolphin3.0-llama3.1`
-
-- Representative repo: https://huggingface.co/dphn/Dolphin3.0-Llama3.1-8B (4,263 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `apple/mobilevitv2-1.0-imagenet1k-256`
 
 - Representative repo: https://huggingface.co/apple/mobilevitv2-1.0-imagenet1k-256 (4,261 downloads)
@@ -570,4 +559,26 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `bytedance-seed/cola2`
+
+- Representative repo: https://huggingface.co/ByteDance-Seed/Cola2 (4,097 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The repository code is licensed under the
+[Apache License 2.0](https://github.com/ByteDance-Seed/Cola2/blob/main/LICENSE).
+Model weights, tokenizer assets, benchmark datasets, and other third-party
+materials remain subject to their respective terms. See
+[`NOTICE`](https://github.com/ByteDance-Seed/Cola2/blob/main/NOTICE) for
+attribution details.
+```
 

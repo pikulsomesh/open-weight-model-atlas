@@ -2,23 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/segformer-b5-finetuned-cityscapes-1024-1024`
-
-- Representative repo: https://huggingface.co/nvidia/segformer-b5-finetuned-cityscapes-1024-1024 (20,227 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
-```
-
 ## Family `dfloat11/wan2.2-t2v`
 
 - Representative repo: https://huggingface.co/DFloat11/Wan2.2-T2V-A14B-DF11 (20,157 downloads)
@@ -559,6 +542,17 @@ The code and Model Materials are provided "AS IS," without warranties or liabili
 - Representative repo: https://huggingface.co/dphn/dolphin-2.9.1-llama-3-8b (9,539 downloads)
 - Other repos: dphn/dolphin-2.9.1-llama-3-70b
 - HF license tags in family: llama3, other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `sg161222/realvisxl-v4.0-lightning`
+
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V4.0_Lightning (18,870 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

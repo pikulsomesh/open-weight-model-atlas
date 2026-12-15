@@ -2,60 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `onomaairesearch/illustrious-xl-early-release`
-
-- Representative repo: https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0 (258,128 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://freedevproject.org/faipl-1.0-sd/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `moonshotai/kimi-k2.5`
-
-- Representative repo: https://huggingface.co/moonshotai/Kimi-K2.5 (252,878 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/LICENSE
-
-```text
-Modified MIT License
-
-Copyright (c) 2026 Moonshot AI
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the “Software”), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-Our only modification part is that, if the Software (or any derivative works
-thereof) is used for any of your commercial products or services that have
-more than 100 million monthly active users, or more than 20 million US dollars
-(or equivalent in other currencies) in monthly revenue, you shall prominently
-display "Kimi K2.5" on the user interface of such product or service.
-
-```
-
 ## Family `liquidai/lfm2.5-vl`
 
 - Representative repo: https://huggingface.co/LiquidAI/LFM2.5-VL-3B (191,366 downloads)
@@ -479,6 +425,40 @@ Falcon-7B is made available under the Apache 2.0 license.
 - Representative repo: https://huggingface.co/facebook/mask2former-swin-large-mapillary-vistas-panoptic (215,847 downloads)
 - Other repos: none
 - HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/llama-3.1-nemotron-nano-vl`
+
+- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1 (213,113 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**Governing Terms:**  
+
+Your use of the model is governed by the [NVIDIA Open License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). Additional Information: Llama 3.1 Community Model License; Built with Llama.
+
+**Additional Information:**
+
+[Llama 3.1 Community Model License](https://www.llama.com/llama3_1/license/); Built with Llama.
+```
+
+## Family `imvladikon/sentence-transformers-alephbert`
+
+- Representative repo: https://huggingface.co/imvladikon/sentence-transformers-alephbert (207,609 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

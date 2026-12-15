@@ -302,17 +302,6 @@ This repository and the model weights are licensed under the [MIT License](LICEN
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `ai-coustics/quail-voice-focus`
-
-- Representative repo: https://huggingface.co/ai-coustics/quail-voice-focus (13,821,740 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://ai-coustics.com/legal/model-license
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `alibaba-nlp/gte-multilingual`
 
 - Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (13,732,803 downloads)
@@ -320,6 +309,17 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `baai/bge-reranker-v2-m3`
+
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (12,952,963 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

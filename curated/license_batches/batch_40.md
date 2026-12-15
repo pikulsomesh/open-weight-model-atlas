@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `digiplay/majicmix-realistic-v7`
-
-- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v7 (38,951 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `unsloth/llama-3`
 
 - Representative repo: https://huggingface.co/unsloth/llama-3-8b-Instruct (29,149 downloads)
@@ -1110,4 +1099,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Released under the [Sapiens2 License](https://github.com/facebookresearch/sapiens2/blob/main/LICENSE.md).
 ```
+
+## Family `fixie-ai/ultravox`
+
+- Representative repo: https://huggingface.co/fixie-ai/ultravox-v0_5-llama-3_2-1b (21,348 downloads)
+- Other repos: fixie-ai/ultravox-v0_6-gemma-3-27b, fixie-ai/ultravox-v0_5-llama-3_1-8b, fixie-ai/ultravox-v0_6-qwen-3-32b, fixie-ai/ultravox-v0_7-glm-4_6, fixie-ai/ultravox-v0_6-llama-3_3-70b, fixie-ai/ultravox-v0_3, fixie-ai/ultravox-v0_4, fixie-ai/ultravox-v0_2, fixie-ai/ultravox-v0_6-llama-3_1-8b, fixie-ai/ultravox-v0_4_1-mistral-nemo, fixie-ai/ultravox-v0_4_1-llama-3_1-8b
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

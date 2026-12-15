@@ -2,45 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `oddadmix/lahgtna-omnivoice-v2`
-
-- Representative repo: https://huggingface.co/oddadmix/lahgtna-omnivoice-v2 (1,250 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `contextboxai/vi-humanizer-gemma-4-e2b`
-
-- Representative repo: https://huggingface.co/contextboxai/vi-humanizer-gemma-4-e2b (1,237 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-A derivative of Gemma, subject to the [Gemma Terms of Use](https://ai.google.dev/gemma/terms).
-```
-
-## Family `akahsizrr/voltron-1.2-mini`
-
-- Representative repo: https://huggingface.co/Akahsizrr/voltron-1.2-mini (1,233 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `facebook/mask2former-swin-large-cityscapes-panoptic`
 
 - Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-panoptic (1,216 downloads)
@@ -155,27 +116,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Llama 2 is licensed under the LLAMA 2 Community License, 
 Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-```
-
-## Family `desert-ant-labs/eye`
-
-- Representative repo: https://huggingface.co/desert-ant-labs/eye (1,201 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://license.desertant.com/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
-apps, and a commercial license is required at scale. Full terms are at the link.
-Licensing: <licensing@desertant.com>.
-
-Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/eye/blob/main/THIRD_PARTY_NOTICES.md).
 ```
 
 ## Family `dbddv01/gpt2-french-small`
@@ -446,6 +386,57 @@ These checkpoints start from two other models. Their terms stay in force for the
 - Representative repo: https://huggingface.co/OFA-Sys/small-stable-diffusion-v0 (1,190 downloads)
 - Other repos: none
 - HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lin-chen/sharegpt4v`
+
+- Representative repo: https://huggingface.co/Lin-Chen/ShareGPT4V-7B (1,189 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+```
+
+## Family `gronlp/gpt2-small-dutch-embeddings`
+
+- Representative repo: https://huggingface.co/GroNLP/gpt2-small-dutch-embeddings (1,185 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `opi-pib/eurodense`
+
+- Representative repo: https://huggingface.co/OPI-PIB/EuroDense-435M (1,184 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `gronlp/gpt2-medium-italian-embeddings`
+
+- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-italian-embeddings (1,183 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

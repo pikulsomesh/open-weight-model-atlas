@@ -2,306 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `llava-hf/llama3-llava-next`
-
-- Representative repo: https://huggingface.co/llava-hf/llama3-llava-next-8b-hf (1,728 downloads)
-- Other repos: none
-- HF license tags in family: llama3
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `skywork/skyreels-v2-df`
-
-- Representative repo: https://huggingface.co/Skywork/SkyReels-V2-DF-14B-720P (1,116 downloads)
-- Other repos: Skywork/SkyReels-V2-DF-1.3B-540P, Skywork/SkyReels-V2-DF-14B-540P
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/Skywork/SkyReels-V2-DF-14B-720P/blob/main/LICENSE
-
-```text
----
-language:
-  - en
-  - zh
-license: other
-tasks:
-  - video-generation
-
----
-
-<!-- markdownlint-disable first-line-h1 -->
-<!-- markdownlint-disable html -->
-
-# <span id="Terms">声明与协议/Terms and Conditions</span>
-
-## 声明
-
-我们在此声明，不要利用Skywork模型进行任何危害国家社会安全或违法的活动。另外，我们也要求使用者不要将 Skywork 模型用于未经适当安全审查和备案的互联网服务。我们希望所有的使用者都能遵守这个原则，确保科技的发展能在规范和合法的环境下进行。
-
-我们已经尽我们所能，来确保模型训练过程中使用的数据的合规性。然而，尽管我们已经做出了巨大的努力，但由于模型和数据的复杂性，仍有可能存在一些无法预见的问题。因此，如果由于使用skywork开源模型而导致的任何问题，包括但不限于数据安全问题、公共舆论风险，或模型被误导、滥用、传播或不当利用所带来的任何风险和问题，我们将不承担任何责任。
-
-We hereby declare that the Skywork model should not be used for any activities that pose a threat to national or societal security or engage in unlawful actions. Additionally, we request users not to deploy the Skywork model for internet services without appropriate security reviews and records. We hope that all users will adhere to this principle to ensure that technological advancements occur in a regulated and lawful environment.
-
-We have done our utmost to ensure the compliance of the data used during the model's training process. However, despite our extensive efforts, due to the complexity of the model and data, there may still be unpredictable risks and issues. Therefore, if any problems arise as a result of using the Skywork open-source model, including but not limited to data security issues, public opinion risks, or any risks and problems arising from the model being misled, abused, disseminated, or improperly utilized, we will not assume any responsibility.
-
-## 协议
-
-社区使用Skywork模型需要遵循[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)。Skywork模型支持商业用途，如果您计划将Skywork模型或其衍生品用于商业目的，无需再次申请， 但请您仔细阅读[《Skywork 模型社区许可协议》](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf)并严格遵守相关条款。 
-
-
-The community usage of Skywork model requires [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf). The Skywork model supports commercial use. If you plan to use the Skywork model or its derivatives for commercial purposes, you must abide by terms and conditions within [Skywork Community License](https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20Community%20License.pdf).
-
-  
-
-[《Skywork 模型社区许可协议》》]:https://github.com/SkyworkAI/Skywork/blob/main/Skywork%20模型社区许可协议.pdf
-
-
-[skywork-opensource@kunlun-inc.com]: mailto:skywork-opensource@kunlun-inc.com
-```
-
-## Family `mukaj/fin-mpnet`
-
-- Representative repo: https://huggingface.co/mukaj/fin-mpnet-base (1,700 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xtools-at/medgemma-2-e4b`
-
-- Representative repo: https://huggingface.co/xtools-at/medgemma-2-E4B-it-UNCENSORED-heretic (1,697 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: no
-
-### `LICENSE.md` (verbatim)
-Source: https://huggingface.co/xtools-at/medgemma-2-E4B-it-UNCENSORED-heretic/blob/main/LICENSE.md
-
-```text
-By using, reproducing, modifying, distributing, performing, or displaying any
-portion or element of the HAI-DEF Services (as defined below), or otherwise
-accepting these Health AI Developer Foundations Terms of Use (the
-"**Agreement**"), you agree to be bound by this Agreement.
-
-## Section 1: DEFINITIONS
-
-### 1.1 Definitions
-
-(a) "**Clinical Use**" means, any use in diagnosis or treatment of patients
-(including as part of a research study).
-
-(b) "**Distribution** " or "**Distribute** " means any transmission, publication,
-or other sharing of HAI-DEF or Model Derivatives to a third party, including by
-providing or making HAI-DEF or its functionality available as a hosted service
-via API, web access, or any other electronic or remote means ("**Hosted
-Service**").
-
-(c) "**Google**" means Google LLC.
-
-(d) "**Health AI Developer Foundations** " or "**HAI-DEF** " means the set of
-machine learning language models, trained model weights, and parameters
-identified at
-[developers.google.com/health-ai-developer-foundations](https://developers.google.com/health-ai-developer-foundations.md.txt),
-regardless of the source that you obtained it from.
-
-(e) "**Health AI Developer Foundations Services** " or "**HAI-DEF Services**"
-means collectively HAI-DEF or Model Derivatives, including as may be accessed or
-used via a Hosted Service.
-
-(f) "**Health Regulatory Authority**" means any regulatory authority that
-oversees health-related products and services, including any national, supra
-national, regional, state, or local regulatory authority, department, bureau,
-commission, council, or other authority that is responsible for granting Health
-Regulatory Authorizations allowing distribution of products, or overseeing the
-development, use, manufacture, transport, storage, or commercialization of
-products and services for the diagnosis, cure, prevention, treatment, and/or
-mitigation of disorders, diseases, or conditions in humans.
-
-(g) "**Health Regulatory Authorization**" means, with respect to any country or
-jurisdiction, all approvals, registrations, licenses, or authorizations from the
-relevant Regulatory Authority in a country or jurisdiction for conducting
-research, Clinical Use, marketing and/or commercializing of a product or service
-in such country or jurisdiction.
-
-(h) "**Model Derivatives**" means (i) all modifications to HAI-DEF, (ii) all
-works based on HAI-DEF, or (iii) any other machine learning model which is
-created by transfer of patterns of the weights, parameters, operations, or
-Output of HAI-DEF, to that model in order to cause that model to perform
-similarly to HAI-DEF, including distillation methods that use intermediate data
-representations or methods based on the generation of synthetic data Outputs by
-HAI-DEF for training that model. Outputs are not deemed Model Derivatives.
-
-(i) "**Output**" means the information content output of HAI-DEF or a Model
-Derivative that results from operating or otherwise using HAI-DEF or the Model
-Derivative, including via a Hosted Service.
-
-### 1.2
-
-In this Agreement, "**including** " means "**including but not limited to**".
-
-## Section 2: ELIGIBILITY AND USAGE
-
-### 2.1 Eligibility
-
-You represent and warrant that you have the legal capacity to enter into this
-Agreement (including being of sufficient age of consent). If you are accessing
-or using any of the HAI-DEF Services for or on behalf of a legal entity, (a) you
-are entering into this Agreement on behalf of yourself and that legal entity,
-(b) you represent and warrant that you have the authority to act on behalf of
-and bind that entity to this Agreement, and (c) references to "**you** " or
-"**your**" in the remainder of this Agreement refers to both you (as an
-individual) and that entity.
-
-### 2.2 Use
-
-You may use, reproduce, modify, Distribute, perform, or display any of the
-HAI-DEF Services only in accordance with the terms of this Agreement, and must
-not violate (or encourage or permit anyone else to violate) any term of this
-Agreement. HAI-DEF's recipe source code, model inference code, model training
-code, utility code, and other source code deliverables are licensed under Apache
-2.0 available at
-<https://www.apache.org/licenses/LICENSE-2.0>.
-
-## Section 3: DISTRIBUTION AND RESTRICTIONS
-
-### 3.1 Distribution and Redistribution
-
-You may reproduce or Distribute copies of HAI-DEF or Model Derivatives if you
-meet all of the following conditions:
-
-1. You must include the use restrictions in Section 3.2 as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or Distribution of HAI-DEF or Model Derivatives and you must notify subsequent users you Distribute to that HAI-DEF or Model Derivatives are subject to the use restrictions in Section 3.2.
-2. You must provide all third party recipients of HAI-DEF or Model Derivatives a copy of this Agreement.
-3. You must, when applicable, seek Health Regulatory Authorization from the relevant Health Regulatory Authority.
-4. You must cause any modified files to carry prominent notices stating that you modified the files.
-5. All Distributions (other than through a Hosted Service) must be accompanied by a "**Notice** " text file that contains the following notice: "**HAI-DEF
-   is provided under and subject to the Health AI Developer Foundations Terms
-   of Use found at
-   https://developers.google.com/health-ai-developer-foundations/terms**".
-
-You may add your own intellectual property statement to your modifications and,
-except as set forth in this Section, may provide additional or different terms
-and conditions for use, reproduction, or Distribution of your modifications, or
-for any such Model Derivatives as a whole, provided your use, reproduction,
-modification, Distribution, performance, and display of HAI-DEF otherwise
-complies with the terms and conditions of this Agreement. Any additional or
-different terms and conditions you impose must not conflict with the terms of
-this Agreement.
-
-### 3.2 Use Restrictions
-
-You must not use any of the HAI-DEF Services:
-
-1. for the restricted uses described in the Health AI Developer Foundations Prohibited Use Policy at <https://developers.google.com/health-ai-developer-foundations/prohibited-use-policy> ("**Prohibited Use Policy**"), which is hereby incorporated by reference into this Agreement;
-2. for any use that could cause a Health Regulatory Authority to deem Google to be a "manufacturer" of a medical device; or
-3. in violation of applicable laws and regulations.
-
-To the maximum extent permitted by law and without limiting any of Google's
-other rights, Google reserves the right to restrict (remotely or otherwise)
-usage of any of the HAI-DEF Services that Google reasonably believes are in
-violation of this Agreement.
-
-### 3.3 Generated Output
-
-Google will not claim ownership over any original Outputs you generate using
-HAI-DEF. You acknowledge that Google or HAI-DEF may generate the same or similar
-Outputs for others, including Google, and that Google reserves all of Google's
-rights in the Outputs it generates independently of you. You and your users are
-solely responsible for Outputs and their subsequent uses.
-
-## Section 4: ADDITIONAL PROVISIONS
-
-### 4.1 Updates
-
-Google may update HAI-DEF from time to time.
-
-### 4.2 Trademarks
-
-Nothing in this Agreement grants you any rights to use Google's trademarks,
-trade names, logos or to otherwise suggest endorsement or misrepresent the
-relationship between you and Google. Google reserves any rights not expressly
-granted herein.
-
-### 4.3 DISCLAIMER OF WARRANTY
-
-UNLESS REQUIRED BY APPLICABLE LAW, THE HAI-DEF SERVICES AND OUTPUTS ARE PROVIDED
-ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER
-EXPRESS OR IMPLIED, INCLUDING ANY WARRANTIES OR CONDITIONS OF TITLE,
-NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE
-SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING,
-MODIFYING, PERFORMING, DISPLAYING, OR DISTRIBUTING ANY OF THE HAI-DEF SERVICES
-OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR USE OR DISTRIBUTION
-OF ANY OF THE HAI-DEF SERVICES OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND
-PERMISSIONS UNDER THIS AGREEMENT. YOU AGREE THAT GOOGLE WILL NOT BE DEEMED TO BE
-FURNISHING ANY MEDICAL ADVICE OR HEALTH CARE SERVICES BY VIRTUE OF PROVIDING THE
-HAI-DEF SERVICES.
-
-### 4.4 LIMITATION OF LIABILITY
-
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO
-LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), PRODUCT LIABILITY,
-CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW, WILL GOOGLE OR ITS
-AFFILIATES BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT,
-SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOST
-PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE HAI-DEF
-SERVICES OR OUTPUTS EVEN IF GOOGLE OR ITS AFFILIATES HAVE BEEN ADVISED OF THE
-POSSIBILITY OF SUCH DAMAGES.
-
-### 4.5 Indemnification
-
-Unless prohibited by applicable law, you will defend and indemnify Google, and
-its affiliates, directors, officers, employees, and contractors against all
-liabilities, damages, losses, costs, fees (including legal fees), and expenses
-relating to any allegations or third-party legal proceeding (including
-regulatory proceedings) to the extent arising from: (a) your violation of any
-term of this Agreement; (b) damage or injury to any person or property as a
-result of your use of HAI-DEF (including your modification, Distribution,
-reproduction, performance, display, or adaptation of HAI-DEF); (c) your gross
-negligence or willful misconduct in connection with HAI-DEF; or (d) any claim
-that any modifications or combinations to HAI-DEF made by you, including Model
-Derivatives, infringe or violate a third party's intellectual property or other
-rights, including applicable privacy or data protection rights.
-
-### 4.6 Term, Termination, and Survival
-
-The term of this Agreement will commence upon your acceptance of this Agreement
-(including acceptance by your use, modification, or Distribution, reproduction,
-performance, or display of any portion or element of the HAI-DEF Services) and
-will continue in full force and effect until terminated in accordance with the
-terms of this Agreement. Google may terminate this Agreement if you are in
-breach of any term of this Agreement or if Google reasonably determines that a
-Health Regulatory Authority may deem that Google is, or is reasonably likely to
-be considered a "manufacturer" of a medical device in connection with your use
-of the HAI-DEF Services. Upon termination of this Agreement, you must delete and
-cease use and Distribution of all copies of HAI-DEF and Model Derivatives in
-your possession or control. Sections 1, 2.1, 3.3, and 4.2 to 4.7 will survive
-the termination of this Agreement.
-
-### 4.7 General Legal Terms
-
-This Agreement states all terms agreed between the parties and supersedes all
-other agreements between the parties relating to its subject matter. If any
-provision of this Agreement is held to be invalid, illegal or unenforceable, the
-rest of the Agreement will remain in effect. Google's delay or omission in
-exercising any right under this Agreement will not be treated as a waiver of
-that right. CALIFORNIA LAW WILL GOVERN ALL DISPUTES ARISING OUT OF OR RELATING
-TO THIS AGREEMENT AND THE HAI-DEF SERVICES, REGARDLESS OF ANY CONFLICT OF LAWS
-RULES. THESE DISPUTES WILL BE RESOLVED EXCLUSIVELY IN THE FEDERAL OR STATE
-COURTS OF SANTA CLARA COUNTY, CALIFORNIA, USA, AND THE PARTIES CONSENT TO
-PERSONAL JURISDICTION IN THOSE COURTS.
-```
-
 ## Family `modal-labs/kimi-k3-dflash`
 
 - Representative repo: https://huggingface.co/modal-labs/Kimi-K3-DFlash (1,694 downloads)
@@ -425,6 +125,164 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: dphn/dolphin-2.9.2-qwen2-72b
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `kazars24/trocr`
+
+- Representative repo: https://huggingface.co/kazars24/trocr-base-handwritten-ru (1,646 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `inclusionai/zwz2`
+
+- Representative repo: https://huggingface.co/inclusionAI/ZwZ2-9B (1,644 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tencent/hunyuanvideo-foley`
+
+- Representative repo: https://huggingface.co/tencent/HunyuanVideo-Foley (1,643 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/tencent/HunyuanVideo-Foley/blob/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/tencent/HunyuanVideo-Foley/blob/main/LICENSE
+
+```text
+TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT
+Tencent HunyuanVideo-Foley Release Date: August 28, 2025
+THIS LICENSE AGREEMENT DOES NOT APPLY IN THE EUROPEAN UNION, UNITED KINGDOM AND SOUTH KOREA AND IS EXPRESSLY LIMITED TO THE TERRITORY, AS DEFINED BELOW.
+By clicking to agree or by using, reproducing, modifying, distributing, performing or displaying any portion or element of the Tencent Hunyuan Works, including via any Hosted Service, You will be deemed to have recognized and accepted the content of this Agreement, which is effective immediately.
+1.	DEFINITIONS.
+a.	“Acceptable Use Policy” shall mean the policy made available by Tencent as set forth in the Exhibit A.
+b.	“Agreement” shall mean the terms and conditions for use, reproduction, distribution, modification, performance and displaying of Tencent Hunyuan Works or any portion or element thereof set forth herein.
+c.	“Documentation” shall mean the specifications, manuals and documentation for Tencent Hunyuan made publicly available by Tencent.
+d.	“Hosted Service” shall mean a hosted service offered via an application programming interface (API), web access, or any other electronic or remote means.
+e.	“Licensee,” “You” or “Your” shall mean a natural person or legal entity exercising the rights granted by this Agreement and/or using the Tencent Hunyuan Works for any purpose and in any field of use.
+f.	“Materials” shall mean, collectively, Tencent’s proprietary Tencent Hunyuan and Documentation (and any portion thereof) as made available by Tencent under this Agreement.
+g.	“Model Derivatives” shall mean all: (i) modifications to Tencent Hunyuan or any Model Derivative of Tencent Hunyuan; (ii) works based on Tencent Hunyuan or any Model Derivative of Tencent Hunyuan; or (iii) any other machine learning model which is created by transfer of patterns of the weights, parameters, operations, or Output of Tencent Hunyuan or any Model Derivative of Tencent Hunyuan, to that model in order to cause that model to perform similarly to Tencent Hunyuan or a Model Derivative of Tencent Hunyuan, including distillation methods, methods that use intermediate data representations, or methods based on the generation of synthetic data Outputs by Tencent Hunyuan or a Model Derivative of Tencent Hunyuan for training that model. For clarity, Outputs by themselves are not deemed Model Derivatives.
+h.	“Output” shall mean the information and/or content output of Tencent Hunyuan or a Model Derivative that results from operating or otherwise using Tencent Hunyuan or a Model Derivative, including via a Hosted Service.
+i.	“Tencent,” “We” or “Us” shall mean the applicable entity or entities in the Tencent corporate family that own(s) intellectual property or other rights embodied in or utilized by the Materials.
+j.	“Tencent Hunyuan” shall mean the large language models, text/image/video/audio/3D generation models, and multimodal large language models and their software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing made publicly available by Us, including, without limitation to, Tencent HunyuanVideo-Foley released at [https://github.com/Tencent-Hunyuan/HunyuanVideo-Foley].
+k.	“Tencent Hunyuan Works” shall mean: (i) the Materials; (ii) Model Derivatives; and (iii) all derivative works thereof.
+l.	“Territory” shall mean the worldwide territory, excluding the territory of the European Union, United Kingdom and South Korea. 
+m.	“Third Party” or “Third Parties” shall mean individuals or legal entities that are not under common control with Us or You.
+n.	“including” shall mean including but not limited to.
+2.	GRANT OF RIGHTS.
+We grant You, for the Territory only, a non-exclusive, non-transferable and royalty-free limited license under Tencent’s intellectual property or other rights owned by Us embodied in or utilized by the Materials to use, reproduce, distribute, create derivative works of (including Model Derivatives), and make modifications to the Materials, only in accordance with the terms of this Agreement and the Acceptable Use Policy, and You must not violate (or encourage or permit anyone else to violate) any term of this Agreement or the Acceptable Use Policy.
+3.	DISTRIBUTION.
+You may, subject to Your compliance with this Agreement, distribute or make available to Third Parties the Tencent Hunyuan Works, exclusively in the Territory, provided that You meet all of the following conditions:
+a.	You must provide all such Third Party recipients of the Tencent Hunyuan Works or products or services using them a copy of this Agreement;
+b.	You must cause any modified files to carry prominent notices stating that You changed the files;
+c.	You are encouraged to: (i) publish at least one technology introduction blogpost or one public statement expressing Your experience of using the Tencent Hunyuan Works; and (ii) mark the products or services developed by using the Tencent Hunyuan Works to indicate that the product/service is “Powered by Tencent Hunyuan”; and
+d.	All distributions to Third Parties (other than through a Hosted Service) must be accompanied by a “Notice” text file that contains the following notice: “Tencent Hunyuan is licensed under the Tencent Hunyuan Community License Agreement, Copyright © 2025 Tencent. All Rights Reserved. The trademark rights of “Tencent Hunyuan” are owned by Tencent or its affiliate.”
+You may add Your own copyright statement to Your modifications and, except as set forth in this Section and in Section 5, may provide additional or different license terms and conditions for use, reproduction, or distribution of Your modifications, or for any such Model Derivatives as a whole, provided Your use, reproduction, modification, distribution, performance and display of the work otherwise complies with the terms and conditions of this Agreement (including as regards the Territory). If You receive Tencent Hunyuan Works from a Licensee as part of an integrated end user product, then this Section 3 of this Agreement will not apply to You.
+4.	ADDITIONAL COMMERCIAL TERMS.
+If, on the Tencent Hunyuan version release date, the monthly active users of all products or services made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise expressly grants You such rights.
+5.	RULES OF USE.
+a.	Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works, which is hereby incorporated by reference into this Agreement. You must include the use restrictions referenced in these Sections 5(a) and 5(b) as an enforceable provision in any agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Tencent Hunyuan Works and You must provide notice to subsequent users to whom You distribute that Tencent Hunyuan Works are subject to the use restrictions in these Sections 5(a) and 5(b).
+b.	You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to improve any other AI model (other than Tencent Hunyuan or Model Derivatives thereof).
+c.	You must not use, reproduce, modify, distribute, or display the Tencent Hunyuan Works, Output or results of the Tencent Hunyuan Works outside the Territory. Any such use outside the Territory is unlicensed and unauthorized under this Agreement.
+6.	INTELLECTUAL PROPERTY.
+a.	Subject to Tencent’s ownership of Tencent Hunyuan Works made by or for Tencent and intellectual property rights therein, conditioned upon Your compliance with the terms and conditions of this Agreement, as between You and Tencent, You will be the owner of any derivative works and modifications of the Materials and any Model Derivatives that are made by or for You.
+b.	No trademark licenses are granted under this Agreement, and in connection with the Tencent Hunyuan Works, Licensee may not use any name or mark owned by or associated with Tencent or any of its affiliates, except as required for reasonable and customary use in describing and distributing the Tencent Hunyuan Works. Tencent hereby grants You a license to use “Tencent Hunyuan” (the “Mark”) in the Territory solely as required to comply with the provisions of Section 3(c), provided that You comply with any applicable laws related to trademark protection. All goodwill arising out of Your use of the Mark will inure to the benefit of Tencent.
+c.	If You commence a lawsuit or other proceedings (including a cross-claim or counterclaim in a lawsuit) against Us or any person or entity alleging that the Materials or any Output, or any portion of any of the foregoing, infringe any intellectual property or other right owned or licensable by You, then all licenses granted to You under this Agreement shall terminate as of the date such lawsuit or other proceeding is filed. You will defend, indemnify and hold harmless Us from and against any claim by any Third Party arising out of or related to Your or the Third Party’s use or distribution of the Tencent Hunyuan Works.
+d.	Tencent claims no rights in Outputs You generate. You and Your users are solely responsible for Outputs and their subsequent uses.
+7.	DISCLAIMERS OF WARRANTY AND LIMITATIONS OF LIABILITY.
+a.	We are not obligated to support, update, provide training for, or develop any further version of the Tencent Hunyuan Works or to grant any license thereto.
+b.	UNLESS AND ONLY TO THE EXTENT REQUIRED BY APPLICABLE LAW, THE TENCENT HUNYUAN WORKS AND ANY OUTPUT AND RESULTS THEREFROM ARE PROVIDED “AS IS” WITHOUT ANY EXPRESS OR IMPLIED WARRANTIES OF ANY KIND INCLUDING ANY WARRANTIES OF TITLE, MERCHANTABILITY, NONINFRINGEMENT, COURSE OF DEALING, USAGE OF TRADE, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OF USING, REPRODUCING, MODIFYING, PERFORMING, DISPLAYING OR DISTRIBUTING ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS AND ASSUME ANY AND ALL RISKS ASSOCIATED WITH YOUR OR A THIRD PARTY’S USE OR DISTRIBUTION OF ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS AND YOUR EXERCISE OF RIGHTS AND PERMISSIONS UNDER THIS AGREEMENT.
+c.	TO THE FULLEST EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL TENCENT OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, FOR ANY DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR LOST PROFITS OF ANY KIND ARISING FROM THIS AGREEMENT OR RELATED TO ANY OF THE TENCENT HUNYUAN WORKS OR OUTPUTS, EVEN IF TENCENT OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+8.	SURVIVAL AND TERMINATION.
+a.	The term of this Agreement shall commence upon Your acceptance of this Agreement or access to the Materials and will continue in full force and effect until terminated in accordance with the terms and conditions herein.
+b.	We may terminate this Agreement if You breach any of the terms or conditions of this Agreement. Upon termination of this Agreement, You must promptly delete and cease use of the Tencent Hunyuan Works. Sections 6(a), 6(c), 7 and 9 shall survive the termination of this Agreement.
+9.	GOVERNING LAW AND JURISDICTION.
+a.	This Agreement and any dispute arising out of or relating to it will be governed by the laws of the Hong Kong Special Administrative Region of the People’s Republic of China, without regard to conflict of law principles, and the UN Convention on Contracts for the International Sale of Goods does not apply to this Agreement.
+b.	Exclusive jurisdiction and venue for any dispute arising out of or relating to this Agreement will be a court of competent jurisdiction in the Hong Kong Special Administrative Region of the People’s Republic of China, and Tencent and Licensee consent to the exclusive jurisdiction of such court with respect to any such dispute.
+ 
+EXHIBIT A
+ACCEPTABLE USE POLICY
+
+Tencent reserves the right to update this Acceptable Use Policy from time to time.
+Last modified: November 5, 2024
+
+Tencent endeavors to promote safe and fair use of its tools and features, including Tencent Hunyuan. You agree not to use Tencent Hunyuan or Model Derivatives:
+1.	Outside the Territory;
+2.	In any way that violates any applicable national, federal, state, local, international or any other law or regulation;
+3.	To harm Yourself or others;
+4.	To repurpose or distribute output from Tencent Hunyuan or any Model Derivatives to harm Yourself or others; 
+5.	To override or circumvent the safety guardrails and safeguards We have put in place;
+6.	For the purpose of exploiting, harming or attempting to exploit or harm minors in any way;
+7.	To generate or disseminate verifiably false information and/or content with the purpose of harming others or influencing elections;
+8.	To generate or facilitate false online engagement, including fake reviews and other means of fake online engagement;
+9.	To intentionally defame, disparage or otherwise harass others;
+10.	To generate and/or disseminate malware (including ransomware) or any other content to be used for the purpose of harming electronic systems;
+11.	To generate or disseminate personal identifiable information with the purpose of harming others;
+12.	To generate or disseminate information (including images, code, posts, articles), and place the information in any public context (including –through the use of bot generated tweets), without expressly and conspicuously identifying that the information and/or content is machine generated;
+13.	To impersonate another individual without consent, authorization, or legal right;
+14.	To make high-stakes automated decisions in domains that affect an individual’s safety, rights or wellbeing (e.g., law enforcement, migration, medicine/health, management of critical infrastructure, safety components of products, essential services, credit, employment, housing, education, social scoring, or insurance);
+15.	In a manner that violates or disrespects the social ethics and moral standards of other countries or regions;
+16.	To perform, facilitate, threaten, incite, plan, promote or encourage violent extremism or terrorism;
+17.	For any use intended to discriminate against or harm individuals or groups based on protected characteristics or categories, online or offline social behavior or known or predicted personal or personality characteristics;
+18.	To intentionally exploit any of the vulnerabilities of a specific group of persons based on their age, social, physical or mental characteristics, in order to materially distort the behavior of a person pertaining to that group in a manner that causes or is likely to cause that person or another person physical or psychological harm;
+19.	For military purposes;
+20.	To engage in the unauthorized or unlicensed practice of any profession including, but not limited to, financial, legal, medical/health, or other professional practices.
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/tencent/HunyuanVideo-Foley/blob/main/NOTICE
+
+```text
+Usage and Legal Notices:
+
+Tencent is pleased to support the open source community by making Tencent HunyuanVideo-Foley available.
+
+Copyright (C) 2025 Tencent. All rights reserved. 
+
+Tencent HunyuanVideo-Foley is licensed under TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT, which can be found in this repository called "LICENSE", except for the third-party components listed below. Tencent HunyuanVideo-Foley does not impose any additional limitations beyond what is outlined in the respective licenses of these third-party components. Users must comply with all terms and conditions of original licenses of these third-party components and must ensure that the usage of the third party components adheres to all relevant laws and regulations. 
+
+For avoidance of doubts, Tencent HunyuanVideo-Foley means the large language models and their software and algorithms, including trained model weights, parameters (including optimizer states), machine-learning model code, inference-enabling code, training-enabling code, fine-tuning enabling code and other elements of the foregoing made publicly available by Tencent in accordance with the TENCENT HUNYUAN COMMUNITY LICENSE AGREEMENT.
+
+
+Other dependencies and licenses:
+
+
+Open Source Software Licensed under the MIT License:
+--------------------------------------------------------------------
+1. syncformer
+Copyright (c) 2024 Vladimir Iashin
+
+
+Terms of the MIT License:
+--------------------------------------------------------------------
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+## Family `internlm/internlm-xcomposer2-vl`
+
+- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2-vl-7b (1,623 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 

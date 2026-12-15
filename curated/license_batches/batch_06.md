@@ -2,122 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `zai-org/glm-5.3-flash`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (4,282,729 downloads)
-- Other repos: zai-org/GLM-5.3-Flash-BF16
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
-
-## Family `coqui/xtts-v2`
-
-- Representative repo: https://huggingface.co/coqui/XTTS-v2 (4,333,783 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): D
-- Card license_link: https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt
-- Gated: no
-
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt
-
-```text
-# Coqui Public Model License 1.0.0
-https://coqui.ai/cpml.txt
-
-
-This license allows only non-commercial use of a machine learning model and its outputs.
-
-
-## Acceptance
-
-
-In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
-
-
-## Licenses
-
-
-The licensor grants you a copyright license to do everything you might do with the model that would otherwise infringe the licensor's copyright in it, for any non-commercial purpose. The licensor grants you a patent license that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the model in the form provided by 
-the licensor, for any non-commercial purpose.
-
-
-## Non-commercial Purpose
-
-
-Non-commercial purposes include any of the following uses of the model or its output, but only so far as you do not receive any direct or indirect payment arising from the use of the model or its output.
-
-
-### Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious
-observance. 
-
-
-### Use by commercial or for-profit entities for testing, evaluation, or non-commercial research and development. Use of the model to train other models for commercial use is not a non-commercial purpose. 
-
-
-### Use by any charitable organization for charitable purposes, or for testing or evaluation. Use for revenue-generating activity, including projects directly funded by government grants, is not a non-commercial purpose.
-
-
-## Notices
-
-
-You must ensure that anyone who gets a copy of any part of the model, or any modification of the model, or their output, from you also gets a copy of these terms or the URL for them above.
-
-
-## No Other Rights
-
-
-These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else. These terms do not imply
-any other licenses.
-
-
-## Patent Defense
-
-
-If you make any written claim that the model infringes or contributes to infringement of any patent, your licenses for the model granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
-
-
-## Violations
-
-
-The first time you are notified in writing that you have violated any of these terms, or done anything with the model or its output that is not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 30 days of receiving notice.  Otherwise, all your licenses
-end immediately.
-
-
-## No Liability
-
-
-***As far as the law allows, the model and its output come as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the model or its output, under any kind of legal claim. If this provision is not enforceable in your jurisdiction, your licenses are void.***
-
-
-## Definitions
-
-
-The **licensor** is the individual or entity offering these terms, and the **model** is the model the licensor makes available under these terms, including any documentation or similar information about the model.
-
-
-**You** refers to the individual or entity agreeing to these terms.
-
-
-**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
-
-
-**Your licenses** are all the licenses granted to you under these terms.
-
-
-**Use** means anything you do with the model or its output requiring one of your licenses.
-```
-
-### Model card: License section (verbatim)
-
-```text
-This model is licensed under [Coqui Public Model License](https://coqui.ai/cpml). There's a lot that goes into a license for generative models, and you can read more of [the origin story of CPML here](https://coqui.ai/blog/tts/cpml).
-```
-
 ## Family `jonatasgrosman/wav2vec2-large-xlsr-53-portuguese`
 
 - Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-portuguese (4,195,898 downloads)
@@ -414,6 +298,28 @@ Our code is released under the Apache 2.0 License. The pre-trained model is lice
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `timm/efficientnetv2-rw-s.ra2-in1k`
+
+- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (3,419,492 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,415,291 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

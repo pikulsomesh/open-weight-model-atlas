@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `mesolitica/wav2vec2-xls-r`
+
+- Representative repo: https://huggingface.co/mesolitica/wav2vec2-xls-r-300m-mixed (27,643 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/segformer-b0-finetuned-cityscapes-1024-1024`
 
 - Representative repo: https://huggingface.co/nvidia/segformer-b0-finetuned-cityscapes-1024-1024 (27,446 downloads)
@@ -1054,26 +1065,5 @@ MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyrig
 
 ```text
 This model is a derivative of MiniMax-H3 and is released under the [MiniMax H3 Community License Agreement](LICENSE). Please read the license carefully, especially the territorial restrictions and the Acceptable Use Policy, before use.
-```
-
-## Family `desert-ant-labs/uhm`
-
-- Representative repo: https://huggingface.co/desert-ant-labs/uhm (25,862 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://license.desertant.com/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
-apps, and a commercial license is required at scale. Full terms are at the link.
-Licensing: <licensing@desertant.com>.
-
-Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/uhm/blob/main/THIRD_PARTY_NOTICES.md).
 ```
 

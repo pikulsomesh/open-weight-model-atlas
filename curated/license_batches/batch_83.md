@@ -2,28 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `bigscience/bloom-1b7`
-
-- Representative repo: https://huggingface.co/bigscience/bloom-1b7 (3,780 downloads)
-- Other repos: none
-- HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pritamdeka/pubmedbert-mnli-snli-scinli-scitail-mednli-stsb`
-
-- Representative repo: https://huggingface.co/pritamdeka/PubMedBERT-mnli-snli-scinli-scitail-mednli-stsb (3,774 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sinkinai/hassaku-hentai`
 
 - Representative repo: https://huggingface.co/sinkinai/hassaku-hentai (3,771 downloads)
@@ -428,6 +406,34 @@ groundhog-1 is fine-tuned by Baseten from [Gemma 4 26B A4B IT](https://huggingfa
 - Representative repo: https://huggingface.co/drivendata/pasketti-phonetic (3,560 downloads)
 - Other repos: none
 - HF license tags in family: bigcode-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/nemotron-cascade`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Cascade-14B-Thinking (3,549 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Your use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
+
+## Family `nllg/detikzify-v2`
+
+- Representative repo: https://huggingface.co/nllg/detikzify-v2-8b (3,529 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

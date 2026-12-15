@@ -2,28 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `abacusai/smaug-qwen2`
-
-- Representative repo: https://huggingface.co/abacusai/Smaug-Qwen2-72B-Instruct (100 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `argilla-warehouse/llama-3.1`
-
-- Representative repo: https://huggingface.co/argilla-warehouse/Llama-3.1-8B-MagPie-Ultra (89 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `yifanzhang114/slime-vicuna`
 
 - Representative repo: https://huggingface.co/yifanzhang114/SliME-vicuna-7B (44 downloads)
@@ -272,11 +250,33 @@ Apache License
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `dnhkng/rys-llama-3.1`
+
+- Representative repo: https://huggingface.co/dnhkng/RYS-Llama-3.1-8B-Instruct (75 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `syzygyresearch/miniac-embed`
 
 - Representative repo: https://huggingface.co/SyzygyResearch/miniac-embed (74 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `vicgalle/configurable-llama-3.1`
+
+- Representative repo: https://huggingface.co/vicgalle/Configurable-Llama-3.1-8B-Instruct (73 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -2,17 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `audarai/audar-asr-v1-turbo`
-
-- Representative repo: https://huggingface.co/audarai/Audar-ASR-V1-Turbo (4,712 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.audarai.com/license/audarai-community-license-v1.0/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `bigscience/bloom-1b1`
 
 - Representative repo: https://huggingface.co/bigscience/bloom-1b1 (4,696 downloads)
@@ -376,6 +365,17 @@ This model is a derivative of `nvidia/nemotron-3.5-asr-streaming-0.6b` and is di
 - Representative repo: https://huggingface.co/alibaba-damo/mgp-str-base (4,526 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `digiplay/majicmix-realistic-v6`
+
+- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v6 (4,517 downloads)
+- Other repos: none
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

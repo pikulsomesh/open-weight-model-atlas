@@ -2,40 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/llama-3.1-nemotron-nano-vl`
-
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1 (213,113 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**Governing Terms:**  
-
-Your use of the model is governed by the [NVIDIA Open License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/). Additional Information: Llama 3.1 Community Model License; Built with Llama.
-
-**Additional Information:**
-
-[Llama 3.1 Community Model License](https://www.llama.com/llama3_1/license/); Built with Llama.
-```
-
-## Family `imvladikon/sentence-transformers-alephbert`
-
-- Representative repo: https://huggingface.co/imvladikon/sentence-transformers-alephbert (207,609 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `briaai/rmbg-1.4`
 
 - Representative repo: https://huggingface.co/briaai/RMBG-1.4 (205,863 downloads)
@@ -207,6 +173,28 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L12-cos-v5 (179,079 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `unsloth/meta-llama-3.1`
+
+- Representative repo: https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct (156,978 downloads)
+- Other repos: unsloth/Meta-Llama-3.1-8B
+- HF license tags in family: llama3.1
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `meina/meinamix`
+
+- Representative repo: https://huggingface.co/Meina/MeinaMix (174,188 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

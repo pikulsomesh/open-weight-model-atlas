@@ -2,34 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `purplesmartai/pony-v7`
-
-- Representative repo: https://huggingface.co/purplesmartai/pony-v7-base (15,102 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/purplesmartai/pony-v7-base/blob/main/LICENSE
-
-```text
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-This model is licensed under a Pony License
-
-In short, you can use this model and its outputs commercially unless you provide an inference service or application, have a company with over 1M revenue or use in professional video production. This limitations do not apply if you use first party commercial APIs.
-
-If you want to use this model commercially, please reach us at contact@purplesmart.ai.
-
-Explicit permission for commercial inference has been granted to CivitAi and Hugging Face.
-```
-
 ## Family `google/functiongemma`
 
 - Representative repo: https://huggingface.co/google/functiongemma-270m-it (15,099 downloads)
@@ -96,9 +68,64 @@ Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-earl
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `inclusionai/duo-1.0-distill`
+## Family `sg161222/realistic-vision-v4.0-novae`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-distill (14,874 downloads)
+- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE (14,866 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tiiuae/falcon-h1-tiny`
+
+- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (12,818 downloads)
+- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alimama-creative/flux.1-turbo-alpha`
+
+- Representative repo: https://huggingface.co/alimama-creative/FLUX.1-Turbo-Alpha (14,617 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `digiplay/dreamshaper-8`
+
+- Representative repo: https://huggingface.co/digiplay/DreamShaper_8 (14,436 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jica98/qwen3.5`
+
+- Representative repo: https://huggingface.co/jica98/qwen3.5-4B-super-coder (14,293 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `inclusionai/duo-1.0-causal`
+
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (14,269 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -106,7 +133,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/inclusionAI/Duo-1.0-distill/blob/main/LICENSE
+Source: https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/main/LICENSE
 
 ```text
 MiniMax H3 COMMUNITY LICENSE AGREEMENT
@@ -197,7 +224,7 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 ```
 
 ### `NOTICE` (verbatim)
-Source: https://huggingface.co/inclusionAI/Duo-1.0-distill/blob/main/NOTICE
+Source: https://huggingface.co/inclusionAI/Duo-1.0-causal-base/blob/main/NOTICE
 
 ```text
 MiniMax H3 is licensed under the MiniMax H3 Community License Agreement,
@@ -210,48 +237,4 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 ```text
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
-
-## Family `sg161222/realistic-vision-v4.0-novae`
-
-- Representative repo: https://huggingface.co/SG161222/Realistic_Vision_V4.0_noVAE (14,866 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tiiuae/falcon-h1-tiny`
-
-- Representative repo: https://huggingface.co/tiiuae/Falcon-H1-Tiny-90M-Instruct (12,818 downloads)
-- Other repos: tiiuae/Falcon-H1-Tiny-90M-Base
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://falconllm.tii.ae/falcon-terms-and-conditions.html
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alimama-creative/flux.1-turbo-alpha`
-
-- Representative repo: https://huggingface.co/alimama-creative/FLUX.1-Turbo-Alpha (14,617 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `digiplay/dreamshaper-8`
-
-- Representative repo: https://huggingface.co/digiplay/DreamShaper_8 (14,436 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

@@ -2,28 +2,6 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `unsloth/meta-llama-3.1`
-
-- Representative repo: https://huggingface.co/unsloth/Meta-Llama-3.1-8B-Instruct (156,978 downloads)
-- Other repos: unsloth/Meta-Llama-3.1-8B
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `meina/meinamix`
-
-- Representative repo: https://huggingface.co/Meina/MeinaMix (174,188 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `tencent/hy3`
 
 - Representative repo: https://huggingface.co/tencent/Hy3-preview (157,455 downloads)
@@ -411,4 +389,47 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cyberdelia/cyberrealisticpony`
+
+- Representative repo: https://huggingface.co/cyberdelia/CyberRealisticPony (154,434 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jonathandinu/face-parsing`
+
+- Representative repo: https://huggingface.co/jonathandinu/face-parsing (153,092 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is licensed under terms compatible with **BOTH** the original [SegFormer research code](https://github.com/NVlabs/SegFormer) **AND** the source [CelebAMask-HQ training data](https://github.com/switchablenorms/CelebAMask-HQ) used to create it:
+
+> The use of this software is RESTRICTED to **non-commercial research and educational purposes**.
+
+---
+
+If you use this model in academic work, please cite as:
+
+ʼʼʼ
+@article{dinu2022face,
+  title={Face parsing model},
+  author={Dinu, Jonathan},
+  journal={https://huggingface.co/jonathandinu/face-parsing},
+  year={2022}
+}
+ʼʼʼ
+```
 
