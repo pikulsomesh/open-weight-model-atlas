@@ -11,6 +11,7 @@ with these changes that keep language-model selection results out of this paper:
 Run through paper-dmlr/build_generated.sh, which pins every input (see README.md)."""
 import argparse
 import json
+import re
 import statistics
 import sys
 from collections import defaultdict
@@ -19,6 +20,69 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 METRIC_NAME = {"librispeech_clean_wer": "word accuracy (LibriSpeech)", "ade20k_miou": "mIoU (ADE20K)",
                "coco_box_miou": "mIoU (COCO, box prompt)"}
+
+
+NON_ENGLISH = re.compile(r"kotoba|hindi|hinglish|pathumma|-th-|zulu|arabic|quran|japanese|thai", re.I)
+
+
+def load_items(root):
+    """Per-item harness results: {(model, metric, precision): {item_id: item}} (later runs override)."""
+    import gzip
+    out = {}
+    for f in sorted((root / "data/measured/quality/items").glob("*.jsonl.gz")):
+        for line in gzip.open(f, "rt"):
+            rec = json.loads(line)
+            rid = rec.get("record_id", "")
+            suffix = rid.rsplit("::", 1)[-1]
+            prec = "int8" if "int8" in suffix else ("fp32" if suffix in ("original", "f32", "fp32") else None)
+            if prec is None:
+                continue
+            for k, v in rec.items():
+                if isinstance(v, list) and v and isinstance(v[0], dict) and "id" in v[0]:
+                    out.setdefault((rec["model_id"], k, prec), {}).update({x["id"]: x for x in v})
+    return out
+
+
+def paired_ci(items, model, metric, B=2000):
+    """Absolute FP32 and int8 values on the shared items and a paired bootstrap 95% CI of retention.
+    ASR: word accuracy 1 - WER (word-weighted); segmentation: mean per-image IoU."""
+    import numpy as np
+    a, b = items.get((model, metric, "fp32")), items.get((model, metric, "int8"))
+    if not a or not b:
+        return None
+    ids = sorted(set(a) & set(b))
+    if len(ids) < 10:
+        return None
+    rng = np.random.default_rng(0)
+    idx = rng.integers(0, len(ids), (B, len(ids)))
+    if "wer" in metric:
+        w = np.array([a[i]["words"] for i in ids], float)
+        er = np.array([a[i]["errors"] for i in ids], float)
+        eq = np.array([b[i]["errors"] for i in ids], float)
+        acc = lambda e, ww: 1 - e.sum(-1) / ww.sum(-1)
+        ref, q = acc(er, w), acc(eq, w)
+        bs = 100 * np.clip(acc(eq[idx], w[idx]), 0, None) / acc(er[idx], w[idx])
+        return {"ref": 100 * ref, "q": 100 * max(q, 0), "n": len(ids),
+                "lo": float(np.percentile(bs, 2.5)), "hi": float(np.percentile(bs, 97.5))}
+    # segmentation: the released mIoU averages over classes, which needs per-class pixel counts that the
+    # item files do not store, so no interval is computed; the item count is still reported
+    return {"n": len(ids), "lo": None, "hi": None}
+
+
+def csv_values(root):
+    """{(model, metric, precision): value} from the harness CSVs (precision = last token of settings)."""
+    import csv as _csv
+    out = {}
+    for f in sorted((root / "data/measured/quality").glob("*.csv")):
+        for r in _csv.DictReader(f.open()):
+            if r.get("evidence_level") != "MEASURED":
+                continue
+            prec = r["settings"].split(";")[-1].strip()
+            try:
+                out[(r["source_model"], r["metric"], prec)] = float(r["value"])
+            except ValueError:
+                pass
+    return out
 
 
 def main(argv=None):
@@ -154,17 +218,32 @@ def main(argv=None):
                 nums.set(f"dmlr.ret8.{area}.n95", sum(1 for p in s if p["ret"] >= 95))
         lows = [p for p in nontext if p["ret"] < 95]
         nums.set("dmlr.ret8.below", len(lows))
+        items = load_items(root)
+        cv = csv_values(root)
         rows = []
         for area in ("speech", "vision"):
             s = sorted((p for p in nontext if p["area"] == area), key=lambda p: p["ret"])
             for p in s:
+                st_ = paired_ci(items, p["model"], p["metric"])
+                fr, qq = cv.get((p["model"], p["metric"], "fp32")), cv.get((p["model"], p["metric"], "int8dyn"))
+                if "wer" in p["metric"] and fr is not None and qq is not None:
+                    fr, qq = 100 * (1 - fr), 100 * max(0.0, 1 - qq)      # word accuracy, %
+                elif fr is not None and qq is not None:
+                    fr, qq = 100 * fr, 100 * qq
+                name = p['model'].split('/')[-1].replace('_', chr(92) + '_')
+                flag = "$^\\ell$" if NON_ENGLISH.search(p["model"]) else ""
+                fq = (f"{fr:.1f} & {qq:.1f}") if fr is not None and qq is not None else "-- & --"
+                n_ = str(st_["n"]) if st_ else "--"
+                ci = f"[{st_['lo']:.1f}, {st_['hi']:.1f}]" if st_ and st_.get("lo") is not None else "--"
+                ab = f"{fq} & {n_} & {ci}"
                 rows.append(f"{F.AREA_LABEL.get(area, area) if hasattr(F, 'AREA_LABEL') else area} & "
-                            f"\\texttt{{{p['model'].split('/')[-1].replace('_', chr(92) + '_')}}} & {p['size'].replace('<', '$<$')} & "
-                            f"{METRIC_NAME.get(p['metric'], p['metric'].replace('_', ' '))} & {p['ret']:.1f} \\\\")
+                            f"\\texttt{{{name}}}{flag} & {p['size'].replace('<', '$<$')} & "
+                            f"{METRIC_NAME.get(p['metric'], p['metric'].replace('_', ' '))} & {ab} & {p['ret']:.1f} \\\\")
+        nums.set("dmlr.ret8.ci.n", sum(1 for r_ in rows if r_.count("[") == 1))
         (out / "tab_dmlr_ret8.tex").write_text("\n".join([
             "% Generated by paper-dmlr/dmlr_figures.py. Do not edit.",
-            r"\begin{tabular}{@{}llllr@{}}", r"\toprule",
-            r"Area & Model & Size & Metric & Retained (\%) \\", r"\midrule",
+            r"\begin{tabular}{@{}llllrrrlr@{}}", r"\toprule",
+            r"Area & Model & Size & Metric & FP32 & int8 & Items & 95\% CI & Retained (\%) \\", r"\midrule",
             *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
     # thousands separator for a count that paper/figures.py writes unformatted
     import re as _re

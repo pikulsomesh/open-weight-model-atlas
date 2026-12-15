@@ -131,7 +131,7 @@ This section continues Section~\ref{sec:retention}. \textbf{Speech and vision.} 
 
 \begin{center}
 \small
-\captionof{table}{\textbf{Every measured int8 speech and vision pair in snapshot \AV{atlas.version}.} Quality retained by PyTorch dynamic int8 against FP32 on the same items, sorted by retention within area. Size: parameter band. \lev{measured}.}
+\captionof{table}{\textbf{Every measured int8 speech and vision pair in snapshot \AV{atlas.version}.} Quality retained by PyTorch dynamic int8 against FP32 on the same items, sorted by retention within area. Size: parameter band. FP32, int8: the metric (\%) at each precision. Items: images or utterances with per-item results in both runs. 95\% CI: paired bootstrap over those items (2,000 draws) for word accuracy; class-averaged mIoU needs per-class pixel counts that the item files do not store, so segmentation has none, and runs without item files have none. $^\ell$: an ASR model trained for a language other than English, scored on English LibriSpeech, where its low accuracy says little about its own language. \lev{measured}.}
 \label{tab:dmlr-ret8}
 \gentab{tab_dmlr_ret8}
 \end{center}
