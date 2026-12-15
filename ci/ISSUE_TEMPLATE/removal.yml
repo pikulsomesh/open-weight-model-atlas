@@ -1,0 +1,31 @@
+name: Removal request
+description: Ask for a model or record to be removed from the atlas
+title: "[removal] "
+labels: ["removal-request"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model or record
+      description: Hugging Face repository id or website link
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - I am the model owner and want it removed
+        - The model was taken down from its host
+        - The record contains personal or sensitive information
+        - Legal or license reason
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Removed records are dropped from the next snapshot and from the website. Published snapshots that hold a DOI stay archived, and the changelog notes the removal.
+    validations:
+      required: true

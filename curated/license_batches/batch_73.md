@@ -1,4 +1,4 @@
-# License batch 73 (2026-12-14)
+# License batch 73 (2026-12-15)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -96,6 +96,16 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 (b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more than five million US dollars ($5,000,000) in total equity or debt funding from any source, except where Your Use is limited to personal use or research purposes; or
 (c)  for any purpose if You (your employer, or the entity you are affiliated with) provides or otherwise makes available any product or service that competes with any product or service offered by or made available by Licensor or any of its affiliates.
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
+```
+
+### Model card: License section (verbatim)
+
+```text
+The model weights use a modified OpenRAIL-M license ([LICENSE](LICENSE)): free for research,
+personal use, and startups under $5M in funding or revenue, and not for use that competes with the
+Datalab API. For broader commercial licensing, see our
+[pricing page](https://www.datalab.to/pricing?utm_source=hf-indra-ocr&utm_medium=model-card).
+The `indra-ocr` code is Apache 2.0.
 ```
 
 ## Family `nvidia/mambavision-t`
