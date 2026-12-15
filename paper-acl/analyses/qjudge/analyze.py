@@ -75,9 +75,25 @@ def main(argv=None) -> int:
         s = [0.5 + 0.5 * np.sign(g[2]) for i in idx for g in games[i] if g[1] == 0]
         return float(np.mean(s)) if s else float("nan")
 
+    crng = np.random.default_rng(SEED + 1)   # own stream, so the other bootstraps below keep their draws
+
     def ci(fn, idx):
-        idx = np.asarray(idx)
-        bs = [fn(list(rng.choice(idx, len(idx)))) for _ in range(BOOT)]
+        """Two-stage cluster bootstrap: resample models (a model drawn twice counts twice), then pairs within each
+        drawn model; the pooled statistic weights every drawn model equally, as fn does."""
+        per = defaultdict(list)
+        for i in idx:
+            per[pairs[i]["model_id"]].append(i)
+        ms = sorted(per)
+        one = {"differ": lambda m, v: wr_of(v),
+               "all": lambda m, v: stats["models"][m]["share_identical"] * 0.5
+               + (1 - stats["models"][m]["share_identical"]) * wr_of(v)}[fn]
+        bs = []
+        for _ in range(BOOT):
+            vals = []
+            for k in crng.choice(len(ms), len(ms)):
+                v = per[ms[k]]
+                vals.append(one(ms[k], list(crng.choice(v, len(v)))))
+            bs.append(float(np.nanmean(vals)))
         return np.nanpercentile(bs, 2.5), np.nanpercentile(bs, 97.5)
 
     # --- per-model and pooled win rates
@@ -114,7 +130,7 @@ def main(argv=None) -> int:
     put("acl.qj.n.prompts.matched", stats["totals"]["n_matched"], "{:,}")
     for name, fn in (("differ", pooled), ("all", pooled_all)):
         v = fn(diff_idx)
-        lo, hi = ci(fn, diff_idx)
+        lo, hi = ci(name, diff_idx)
         put(f"acl.qj.wr.{name}", 100 * v)
         put(f"acl.qj.wr.{name}.lo", 100 * lo)
         put(f"acl.qj.wr.{name}.hi", 100 * hi)
