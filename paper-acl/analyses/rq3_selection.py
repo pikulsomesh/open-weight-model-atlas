@@ -112,9 +112,9 @@ OFFICIAL_ORGS = {"Qwen", "google", "meta-llama", "microsoft", "mistralai", "ibm-
                  "naver-hyperclovax", "PleIAs", "AI21Labs", "rednote-hilab", "facebook", "sentence-transformers"}
 RECENT_DAYS = 365
 S_LABEL = {"largest": "Largest that fits", "recentofficial": "Largest recent official", "downloads": "Most downloaded", "newest": "Newest",
-           "topscore": "Highest score", "atlas": "Atlas joint"}
+           "topscore": "Highest score", "atlas": "Screen+score"}
 S_SHORT = {"largest": "Largest", "recentofficial": "Recent off.", "downloads": "Most downl.", "newest": "Newest", "topscore": "Top score",
-           "atlas": "Atlas"}
+           "atlas": "Screen"}
 LICENSES = {"any": None, "commercial": ("A", "B")}
 MIN_FIT_BITS = 3.5
 Q4 = 4.85
@@ -565,7 +565,7 @@ def _ci(t, fmt="{:.0f}"):
 def table_main(S, path):
     L = [r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
          r"Strategy & Quality & Gap to best & Success & Over & License & W/T/L \\",
-         r" & (\% of best) & feasible (pts) & (\%) & reserve (\%) & fails (\%) & (atlas vs.\ strategy) \\", r"\midrule"]
+         r" & (\% of best) & feasible (pts) & (\%) & reserve (\%) & fails (\%) & (screen+score vs.\ strategy) \\", r"\midrule"]
     for s in STRATS:
         o = S[s]
         wtl = "--" if s == "atlas" else f"{o['win']}/{o['tie']}/{o['loss']}"
@@ -597,7 +597,7 @@ def table_task(rows, path):
 
 def table_rob(R, path):
     L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
-         r"Setting & Cells & Atlas success (\%) & Best naive success (\%) & Atlas gain over largest (pts) \\",
+         r"Setting & Cells & Screen+score success (\%) & Best naive success (\%) & Screen+score gain over largest (pts) \\",
          r"\midrule"]
     for lab, (n, a, b, g) in R:
         L.append(f"{lab} & {n} & {a} & {b} & {g} \\\\")
@@ -763,7 +763,7 @@ def draw(plt, st, rows, S):
     ax[2].invert_yaxis()
     ax[2].set_xlim(-3.6, 2.6)
     ax[2].set_xticks([-3, -1, 0, 1, 2], ["1/8", "1/2", "1", "2", "4"])
-    ax[2].set_xlabel("Speed / atlas (log)")
+    ax[2].set_xlabel("Speed / screen+score pick (log)")
     ax[2].set_title("Similar or slower", fontsize=9, loc="right")
     from matplotlib.lines import Line2D
     hC = ([Line2D([], [], marker="o", ls="", color=st.GRAY_DARK, ms=4),
@@ -891,8 +891,8 @@ def main(argv=None):
     rob_row("Naive strategies screen the license", "naivelic", cells(models, metrics, usable, naive_lic=True))
     rob_row("Naive strategies also keep the reserve and license", "naiveall",
             cells(models, metrics, usable, naive_rule="reserve", naive_lic=True))
-    rob_row("Atlas ignores speed (TOL = 0)", "tol0", cells(models, metrics, usable, tol=0.0))
-    rob_row("Atlas trades up to 5 pts for speed", "tol5", cells(models, metrics, usable, tol=5.0))
+    rob_row("Screen+score ignores speed (TOL = 0)", "tol0", cells(models, metrics, usable, tol=0.0))
+    rob_row("Screen+score trades up to 5 pts for speed", "tol5", cells(models, metrics, usable, tol=5.0))
     m16, mt16, _ = load(atlas, subs, min_bits=16)
     rob_row("Only 16-bit files fit (lower bound)", "fit16", cells(m16, mt16, usable))
     # held-out judge: pick by one metric of a task, judge on the other (models scored on both). Each direction is
@@ -1297,7 +1297,7 @@ def main(argv=None):
         t_ = f"{e:.1f}" + (f" [{lo:.1f}, {hi:.1f}]" if lo is not None else "")
         return t_.replace("-", "$-$")
     L = [r"\begin{tabular}{@{}lrrrrr@{}}", r"\toprule",
-         r"Pick by $\to$ judge on & Models & Cells & Atlas vs.\ largest & Atlas vs.\ most downl. & Atlas vs.\ top score \\",
+         r"Pick by $\to$ judge on & Models & Cells & S+S vs.\ largest & S+S vs.\ most downl. & S+S vs.\ top score \\",
          r"\midrule"]
     for key, res in jt:
         L.append(f"{JLAB[key]} & {res['models']} & {res['cells']} & {g(res, 'largest')} & {g(res, 'downloads')} & "

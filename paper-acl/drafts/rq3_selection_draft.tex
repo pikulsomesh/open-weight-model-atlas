@@ -42,12 +42,17 @@ needs no more than the tier's usable memory (RAM minus the operating-system rese
 reserve} when it needs at most 90\% of that.
 Decode speed is MEASURED only on the 16\,GB CPU tier and PREDICTED elsewhere. We never pool the two.
 
-We compare four heuristics with a joint selection.
+We compare five shortcuts with a screen-plus-score selection.
 \begin{itemize}
   \item Four heuristics: the \emph{largest} model that fits, the \emph{most downloaded}, the \emph{newest}, and the
   \emph{highest score} on the cell metric. They check memory the way a fit calculator does (nominal fit) and
   do not read the license. Ties go to the more downloaded model.
-  \item The \emph{joint} selection, as the atlas supports it. It keeps the models that fit with the reserve and
+  \item A stronger fifth shortcut, the \emph{largest recent official} model that fits: the largest model released
+  on or after \AV{acl.rq3.recent.cut} by the lab that trained its base model (one of
+  \AV{acl.rq3.officialorgs.n} named labs), excluding community fine-tunes and base checkpoints. It mimics a user who
+  trusts only first-party releases. It checks memory and license the same way as the other shortcuts, and it
+  exists in only \AV{acl.rq3.recentofficial.cells} of the \AV{acl.rq3.cells} scored cells.
+  \item The \emph{screen+score} selection (``joint'' below). It keeps the models that fit with the reserve and
   whose license meets the need, and takes the best score. Among models within \AV{acl.rq3.tol} points of that
   score, it picks the fastest deployed file.
 \end{itemize}

@@ -66,9 +66,10 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
     pooled cross-task transfer row). The joint selection is drawn as an outlined reference: it is a screen plus an
     argmax, so A = 0 and C = 100 by construction. Strategy markers beside the labels of A and C key D and E."""
     col, mk = _style(st)
+    col = dict(col, atlas=st.GRAY_DARK)      # reference, not a result: drawn grey and outlined
     rc = {"axes.unicode_minus": False, "xtick.labelsize": 8, "ytick.labelsize": 8, "axes.labelsize": 9,
           "legend.fontsize": 8, "xtick.major.pad": 2, "ytick.major.pad": 2, "axes.labelpad": 2}
-    JOINT = "Joint (by constr.)"
+    JOINT = "Screen (by constr.)"
     lab = lambda s: JOINT if s == "atlas" else M.S_SHORT[s]
     with plt.rc_context(rc):
         fig = plt.figure(figsize=(MAIN_W, MAIN_H), layout="constrained")
@@ -89,8 +90,9 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
             ax.tick_params(axis="y", pad=11, length=0)
             tr = offset_copy(ax.get_yaxis_transform(), fig=ax.figure, x=-6, y=0, units="points")
             for i, s in enumerate(order):
-                ax.plot(0, i, transform=tr, marker=mk[s], ms=5, color=col[s],
-                        mec="white" if s == "atlas" else col[s], mew=0.4, clip_on=False, ls="")
+                ax.plot(0, i, transform=tr, marker=mk[s], ms=5, color=col[s], mec=col[s],
+                        mfc="white" if s == "atlas" else col[s], mew=0.9 if s == "atlas" else 0.4,
+                        clip_on=False, ls="")
 
         def ref_row(ax, i, x0=0.0):
             ax.axhspan(i - 0.45, i + 0.45, color=st.GRAY_BG, lw=0, zorder=0)
@@ -151,7 +153,7 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
             if s == "atlas":
                 ref_row(axC, i)
                 axC.barh(i, v, height=0.62, facecolor="white", edgecolor=col[s], lw=1.0)
-                axC.text(v / 2, i, "100 (ref.)", va="center", ha="center", fontsize=8, color=st.RED_DARK,
+                axC.text(v / 2, i, "100 (ref.)", va="center", ha="center", fontsize=8, color=st.GRAY_DARK,
                          bbox=dict(fc="white", ec="none", pad=0.6))
                 continue
             axC.barh(i, v, height=0.62, color=col[s], edgecolor="white", lw=0.4,
@@ -225,7 +227,7 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
         axE.set_yticks(range(len(ylE)), ylE)
         axE.tick_params(axis="y", length=0)
         axE.set_ylim(len(ylE) - 0.5, -0.5)
-        axE.set_xlabel("Joint gain (pts)")
+        axE.set_xlabel("Gain of screen+score (pts)", ha="right", x=1.0)
         st.panel_labels([axA, axB, axC, axD, axE])
     return fig
 
