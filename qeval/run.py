@@ -483,7 +483,7 @@ class BFCL:
         if isinstance(p, dict):
             out = {}
             for k, v in p.items():
-                if k == "type":
+                if k == "type" and isinstance(v, str):  # a parameter may itself be NAMED "type" (dict value)
                     out[k] = {"dict": "object", "float": "number", "tuple": "array", "any": "string"}.get(v, v)
                 else:
                     out[k] = BFCL.schema(v)
