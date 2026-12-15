@@ -24,8 +24,13 @@ v = vals["atlas.version"]
 tag = f"atlas-{v}"
 base = f"{REPO}/releases/download/{tag}"
 
-data = subprocess.run(["git", "-C", str(root), "show", f"{SNAP_COMMIT}:site/data/atlas.json"],
-                      check=True, capture_output=True).stdout
+import os
+snap_file = os.environ.get("SNAPSHOT_FILE")  # e.g. snapshots/2026-12.1/atlas-2026-12.1.json (corrected snapshot)
+if snap_file:
+    data = (root / snap_file).read_bytes()
+else:
+    data = subprocess.run(["git", "-C", str(root), "show", f"{SNAP_COMMIT}:site/data/atlas.json"],
+                          check=True, capture_output=True).stdout
 (out / f"atlas-{v}.json").write_bytes(data)
 sha = hashlib.sha256(data).hexdigest()
 assert sha.startswith(vals["atlas.sha"]), "snapshot checksum differs from the paper"
@@ -33,12 +38,31 @@ assert sha.startswith(vals["atlas.sha"]), "snapshot checksum differs from the pa
 cr = json.loads((root / "paper/metadata/croissant.json").read_text())
 cr["creator"] = {"@type": "sc:Person", "name": "Somesh Mohapatra"}
 cr["version"] = v
+cr["isLiveDataset"] = False  # a release is a frozen snapshot
 cr["citeAs"] = (f"@misc{{atlas{v.replace('-', '')}, title={{Open-Weight Model Atlas, snapshot {v}}}, "
                 f"author={{Mohapatra, Somesh}}, year={{{v[:4]}}}, howpublished={{\\url{{{REPO}/releases/tag/{tag}}}}}}}")
+hit = 0
+code_ref = os.environ.get("CODE_REF") or subprocess.run(["git", "-C", str(root), "rev-parse", "HEAD"],
+                                                         check=True, capture_output=True, text=True).stdout.strip()
 for d in cr.get("distribution", []):
-    if d.get("sha256") == sha:
+    url = str(d.get("contentUrl", ""))
+    if url.endswith("site/data/atlas.json"):
         d["contentUrl"] = f"{base}/atlas-{v}.json"
-        d["name"] = d["name"] if d["name"] != "atlas.json" else f"atlas-{v}.json"
+        if d.get("name") == "atlas.json":
+            d["name"] = f"atlas-{v}.json"
+            d["sha256"] = sha
+            hit += 1
+    elif "/raw/main/" in url:  # pin every other file to the code commit of the release
+        rel = url.split("/raw/main/", 1)[1]
+        d["contentUrl"] = url.replace("/raw/main/", f"/raw/{code_ref}/")
+        blob = subprocess.run(["git", "-C", str(root), "show", f"{code_ref}:{rel}"], check=True, capture_output=True).stdout
+        d["sha256"] = hashlib.sha256(blob).hexdigest()
+assert hit == 1, f"expected one atlas.json distribution entry, found {hit}"
+snap = json.loads(data)
+for d in cr.get("distribution", []):
+    d["description"] = re.sub(r"Snapshot \S+ \(schema ([^,]*), generated [^)]*\)",
+                              f"Snapshot {snap.get('atlas_version', v)} (schema {snap.get('schema_version', '?')}, "
+                              f"generated {snap.get('generated_at', '?')})", d.get("description", ""))
 (out / f"croissant-{v}.json").write_text(json.dumps(cr, indent=1, ensure_ascii=False) + "\n")
 
 tex = (here / "sections/datasheet_items.tex").read_text()
