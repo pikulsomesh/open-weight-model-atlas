@@ -1,0 +1,38 @@
+name: Data correction
+description: Report a wrong value in the atlas (license tier, size, memory, score, speed or match)
+title: "[correction] "
+labels: ["data-correction"]
+body:
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      description: Hugging Face repository id, for example org/model-name
+    validations:
+      required: true
+  - type: dropdown
+    id: field
+    attributes:
+      label: Which value is wrong?
+      options:
+        - License tier
+        - Parameter count or file size
+        - Memory fit or device tier
+        - Score or benchmark match
+        - Speed
+        - Task or area
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: snapshot
+    attributes:
+      label: Snapshot or page
+      description: Snapshot name (for example 2026-12) or the website page where you saw it
+  - type: textarea
+    id: evidence
+    attributes:
+      label: What it should be, and the source
+      description: Link the model card, license text, leaderboard row or your measurement. Corrections are logged in the changelog and fixed in the next snapshot.
+    validations:
+      required: true
