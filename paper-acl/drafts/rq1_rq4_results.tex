@@ -144,7 +144,9 @@ on an 8\,GB laptop (\AV{acl.rq1.sens.tier.cpu4c8g.n} gap metrics with a fitting 
 files only it is \AV{acl.rq1.sens.tier.cpu4c8g.orig.median}\% (\AV{acl.rq1.sens.tier.cpu4c8g.orig.n} metrics) and
 \AV{acl.rq1.sens.tier.cpu4c16g.orig.median}\% (\AV{acl.rq1.sens.tier.cpu4c16g.orig.n}; appendix
 Table~\ref{tab:acl-rq1-tiers}).
-The license binds on small devices (Figure~\ref{fig:acl-frontier}D). Under the lossless bound it costs a median of
+On the 16\,GB laptop, the best fitting model is not commercially usable on
+\AV{acl.rq1.view.notcommercial.host.n} of the \AV{acl.rq1.view.notcommercial.host.of} language metrics with a
+fitting scored model (\AV{acl.rq1.view.notcommercial.host.names}). The license binds on small devices (Figure~\ref{fig:acl-frontier}D). Under the lossless bound it costs a median of
 \AV{acl.rq1.licensecost.cpu4c8g.inhq.median} points (at most \AV{acl.rq1.licensecost.cpu4c8g.inhq.max}, on
 \AV{acl.rq1.licensecost.cpu4c8g.inhq.maxmetric}) on the 8\,GB laptop and \AV{acl.rq1.licensecost.sbc4g.inhq.median}
 (at most \AV{acl.rq1.licensecost.sbc4g.inhq.max}) on the 4\,GB board, against \AV{acl.rq1.licensecost.cpu4c16g.inhq.median}
@@ -208,8 +210,15 @@ cell moves (\AV{acl.rq1.offload.changed}): \AV{acl.rq1.offload.lmarenatext.inhq.
 of \AV{acl.rq1.offload.lmarenatext.total}B active, a \AV{acl.rq1.offload.lmarenatext.disk}\,GB file with about
 \AV{acl.rq1.offload.lmarenatext.resident}\,GB resident) raises the arena win rate from
 \AV{acl.rq1.tier.cpu4c16g.lmarenatext.inhq}\% to \AV{acl.rq1.offload.lmarenatext.inhq}\% (appendix
-Table~\ref{tab:acl-rq1-offload}). Because every token can touch different experts on disk, we expect it to be slow,
-and we do not count it in the headline.
+Table~\ref{tab:acl-rq1-offload}). Speed under offload depends on how often the needed experts are already in RAM. For the
+\AV{acl.rq1.offload.speed.n} mixture-of-experts models that offload newly admits on the 16\,GB laptop, we bound the
+PREDICTED decode speed from both sides (appendix Table~\ref{tab:acl-rq1-offload-speed}): if every token streams its
+active weights from an SSD at \AV{acl.rq1.offload.speed.ssdgbps}\,GB/s, they decode at
+\AV{acl.rq1.offload.speed.lo.min}--\AV{acl.rq1.offload.speed.lo.max} tokens per second; if all active experts stay
+cached in RAM, our bandwidth model (\AV{acl.rq1.offload.speed.bw}\,GB/s $\times$ \AV{acl.rq1.offload.speed.eff}
+efficiency) gives \AV{acl.rq1.offload.speed.hi.min}--\AV{acl.rq1.offload.speed.hi.max}, a median factor of
+\AV{acl.rq1.offload.speed.ratio} between the bounds. The expert eviction policy and the locality of routing decide
+where real speed falls in that range; we have measured none of it, so offload stays out of the headline.
 
 \paragraph{Selection effects and audit scope.} Picking the best of many noisy scores inflates the winner. A
 parametric split-half check (choose the best candidate on half of the items, score it on the other half) puts this
@@ -274,6 +283,10 @@ reference.
 % or measured score, by size band and by download quartile (DL Q1 = fewest). Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
 %
 % Appendix tables added in round 3: tab_acl_rq1_nocap.tex (16 GB laptop by fit only; label tab:acl-rq1-nocap).
+% Caption, tab_acl_rq1_offload_speed (tab:acl-rq1-offload-speed): PREDICTED decode-speed range under expert offload on
+% the 16 GB laptop, unmeasured and never pooled with measured speeds. The lower bound streams every token's active
+% weights from SSD; the upper bound keeps all active experts in RAM. The expert eviction policy decides where real
+% speed falls within the range.
 % LinkedIn round: tab_acl_rq1_kvcount.tex (tab:acl-rq1-kvcount), tab_acl_rq1_offload.tex (tab:acl-rq1-offload).
 % Round 4: tab_acl_rq1_funnel.tex (label tab:acl-rq1-funnel): why n differs between coverage, frontier and cells tables.
 %
