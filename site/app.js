@@ -137,11 +137,17 @@
     { tokens: 131072, label: "128k", name: "A whole book", hint: "about 128,000 tokens" },
   ];
   const NATIVE_MIN = { 4096: 0, 32768: 32000, 131072: 128000 };
-  const ctxOn = () => st.sub.startsWith("text.") && (st.ctx !== 4096 || st.kvq8);
+  // Tasks whose models keep a KV cache that grows with the context: text, and vision-language models
+  // (records with a native window; their image tokens share the same cache).
+  const CTX_TASKS = /^(text\.|vision\.vqa$|vision\.reasoning$|multimodal\.generalist$)/;
+  const ctxTask = () => CTX_TASKS.test(st.sub);
+  const ctxOn = () => ctxTask() && (st.ctx !== 4096 || st.kvq8);
+  // Same per-area runtime overhead as pipeline/classify.py (memory_model.overhead_gb[area], 0.5 GB default).
+  const overheadGb = (r) => st.meta.memory_model.overhead_gb?.[r.area] ?? st.meta.memory_model.overhead_gb_text;
   function needGb(r) {
     const mm = st.meta.memory_model; if (!mm || r.min_mem_gb == null || r.disk_gb == null) return null;
-    const kv4k = Math.max(0, r.min_mem_gb - r.disk_gb - mm.overhead_gb_text);
-    return r.disk_gb + mm.overhead_gb_text + kv4k * (st.ctx / mm.kv_context_tokens) * (st.kvq8 ? 0.5 : 1) + Math.max(0, st.ctx - mm.kv_context_tokens) * 512 * 2 / 1e9;
+    const oh = overheadGb(r), kv4k = Math.max(0, r.min_mem_gb - r.disk_gb - oh);
+    return r.disk_gb + oh + kv4k * (st.ctx / mm.kv_context_tokens) * (st.kvq8 ? 0.5 : 1) + Math.max(0, st.ctx - mm.kv_context_tokens) * 512 * 2 / 1e9;
   }
   const bitsOf = (r) => r.bits_per_weight || r.quant_bits || 16;
   // Re-check one cell: among the files that fit at 4k, keep the largest that still fits (fewer than 3.5 bits never counts).
@@ -234,7 +240,7 @@
     $("lic-use").innerHTML = LIC.USE_PRESETS.map((u) => radio("lic-use", u.id, esc(u.label), preset?.id === u.id, u.hint ? `<span class="opt-hint">${esc(u.hint)}</span>` : "")).join("")
       + (preset ? "" : radio("lic-use", "custom", "My own pick of license types", true, `<span class="opt-hint">${[...st.lic].sort().map((t) => LIC.TIERS[t]?.short || t).join(", ") || "none"}</span>`));
     $("lic-boxes").querySelectorAll("input").forEach((i) => (i.checked = st.lic.has(i.value)));
-    $("ctx-group").hidden = !st.sub.startsWith("text.");
+    $("ctx-group").hidden = !ctxTask();
     $("ctx").innerHTML = CTX_OPTS.map((o) => radio("ctx", o.tokens, esc(o.name), st.ctx === o.tokens, `<span class="opt-hint">${esc(o.hint)}</span>`)).join("");
     $("kv-q8").checked = st.kvq8;
     $("fits-only").checked = st.fitsOnly;
@@ -321,7 +327,8 @@
     st._recsByModel = recsByModel;
     // Schema 0.3.0: reference (over the edge bound) models have records but no cells.
     const refIds = st.atlas.records.filter((r) => r.sub_area === st.sub && r.role === "reference").map((r) => r.model_id);
-    let models = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo)
+    const allInfo = [...new Set([...cells.map((c) => c.model_id), ...refIds])].map(modelInfo);
+    let models = allInfo
       .filter((m) => st.lic.has(m.lic || "E"))
       .filter((m) => !st.q || m.id.toLowerCase().includes(st.q) || FAM.familyOf(m.rec).toLowerCase().includes(st.q));
     models.forEach((m) => (m.fam = FAM.familyOf(m.rec)));
@@ -358,6 +365,7 @@
     st._cells = cells;
 
     drawShortlist(models, hwCell, best);
+    drawLicenseGap(allInfo, hwCell);
     $("matrix-title").textContent = st.hw === "all" ? "Compare all models across devices" : `See all ${models.filter((m) => !m.large).length} models that fit`;
     if (st.hw === "all") $("all-models").open = true;
     $("large-note").textContent = nLarge && !st.showLarge ? `${nLarge} larger reference model${nLarge === 1 ? "" : "s"} hidden; tick "Show bigger models for comparison" under More options.` : "";
@@ -423,6 +431,24 @@
       ${ctxOn() ? `<p class="small hint">Fit re-checked for ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).hint.replace(/;.*/, ""))}${st.kvq8 ? " with the conversation stored at 8 bits" : ""} ${ev("PREDICTED")}. Speeds are still measured at about 4,000 tokens, so expect slower replies.</p>` : ""}
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>`;
+  }
+
+  // License trade-off on the chosen device: best scored model of any license vs the best commercially
+  // usable one (license tier A or B), whatever the license filter says, so the cost of the license is visible.
+  function drawLicenseGap(all, hwCell) {
+    const box = $("shortlist");
+    if (st.hw === "all" || !box.querySelector(".picks")) return;
+    const fit = all.filter((m) => !m.large).map((m) => ({ m, c: hwCell(m.id) }))
+      .filter((x) => x.c && x.c.feasibility !== "no" && x.c.best_variant_id && x.c.norm_score != null)
+      .sort((a, b) => b.c.norm_score - a.c.norm_score);
+    if (!fit.length) return;
+    const top = fit[0], com = fit.find((x) => "AB".includes(x.m.lic || "E"));
+    const nm = (x) => `<strong>${esc(shortName(x.m.id))}</strong> (${Math.round(x.c.norm_score)}%)`;
+    let msg;
+    if ("AB".includes(top.m.lic || "E")) msg = `The best-scoring model here, ${nm(top)}, is also commercially usable: the license costs nothing on this task.`;
+    else if (!com) msg = `The best-scoring model here, ${nm(top)}, is not cleared for commercial use, and no commercially usable model with a score fits this device.`;
+    else msg = `License trade-off: the best-scoring model of any license is ${nm(top)}; the best commercially usable one (license tier A or B) is ${nm(com)}, ${Math.round(top.c.norm_score - com.c.norm_score)} points lower.`;
+    box.insertAdjacentHTML("beforeend", `<p class="small lic-gap">${msg} <a href="guide.html#license">About licenses</a>.</p>`);
   }
 
   // Family dropdown: named families by model count, then other publishers (account names).
