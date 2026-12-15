@@ -1637,9 +1637,11 @@ def harness_check(nums, out):
     nums.set("harness.ifeval.top5.pairs", 10)
     nums.set("harness.ifeval.top5.kept", len(set(top) & set(np.argsort(-ours)[:5])))
     # failure to run: models listed for the re-run that produced no score
-    plan = yaml.safe_load(open(ROOT / "ifeval/models.yaml"))["models"]
+    # the plan is frozen at the run's commit: models.yaml keeps growing (runner anchors, later runs), and a model
+    # added after this run was never tried by it
     done = {r["model_id"] for r in rows if r["measured"]}
-    tried = [m["model_id"] for m in plan]
+    tried = [l_.strip() for l_ in open(ROOT / "docs/reports/ifeval_recheck_run47686575302_plan.txt")
+             if l_.strip() and not l_.startswith("#")]
     fail = [m for m in tried if m not in done]
     nums.set("harness.ifeval.tried", len(tried)); nums.set("harness.ifeval.failed", len(fail))
     nums.set("harness.ifeval.failrate", 100 * len(fail) / max(1, len(tried)), "{:.0f}")
