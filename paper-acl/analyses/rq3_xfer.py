@@ -44,7 +44,8 @@ def run(M, models, metrics, nums, out, min_models=MIN_MODELS):
             prow = []
             for t in M.TIERS:
                 for lname, need in M.LICENSES.items():
-                    feas = [x for x in both if (t, "reserve") in x["dep"] and M.lic_ok(x, need)]
+                    rr = M.rule_for(ft["metric"])      # deployable for the target task (128k fit for long context)
+                    feas = [x for x in both if (t, rr) in x["dep"] and M.lic_ok(x, need)]
                     if len(feas) < 2:
                         continue
                     qt = ft["q"]
@@ -56,7 +57,7 @@ def run(M, models, metrics, nums, out, min_models=MIN_MODELS):
                     for k, x in picks.items():
                         if x is None:
                             continue
-                        d = x["dep"][(t, "reserve")]
+                        d = x["dep"][(t, rr)]
                         prow.append({"s": fs["metric"], "t": ft["metric"], "pair": (fs["metric"], ft["metric"]),
                                      "tier": t, "lic": lname, "strat": k, "model": x["model"],
                                      "gap": best - qt[x["model"]], "native": (d["ret"] or (0, ""))[1] == "ORIGINAL",
