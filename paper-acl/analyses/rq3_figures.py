@@ -46,28 +46,54 @@ JUDGE_SHORT = {"ifevalq8": "IFEval Q8_0", "ifevalq4": "IFEval Q4_K_M", "ndcgfp32
 MAIN_W, MAIN_H = 6.3, 3.6     # printed at \textwidth (ACL, 6.3 in); no scaling in LaTeX
 
 
-def draw_main(plt, st, M, rows, op_rows, jt):
-    """M: the rq3_selection module. 6.3 x 3.6 in at print size; labels 9 pt, ticks/annotations 8 pt.
-    Top row shares the strategy axis (A audit, B no-score coverage, C success); the strategy markers drawn beside
-    the y tick labels of A key the markers of D and E, so no separate strategy legend is needed."""
+def _xfer_pooled(M, xpairs):
+    """Pooled cross-task transfer (pairs with enough overlap, ratio targets): comparator gap minus transfer gap,
+    cluster bootstrap over target metrics. Same values as acl.rq3.xfer.ratio.vs<comparator>."""
+    ok = [p for p in xpairs or [] if p["ok"] and not p["elo"]]
+    out = {"pairs": len(ok)}
+    for c in ("largest", "downloads"):
+        V = [{"metric": p["t"], "v": p[c][0] - p["xfer"][0]} for p in ok
+             if p[c][0] is not None and p["xfer"][0] is not None]
+        e, lo, hi, n = M.D.cluster_boot(V, lambda r: r["v"], by="metric")
+        out[c] = (e, lo, hi)
+    return out
+
+
+def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
+    """6.3 x 3.6 in at print size; labels 9 pt, ticks/annotations 8 pt.
+    Stage 1 (top row, no quality judge): A constraint audit, B no-score coverage.
+    Stage 2 (bottom row, scored feasible candidates): C success, D gap per metric, E gains on unseen judges (+ the
+    pooled cross-task transfer row). The joint selection is drawn as an outlined reference: it is a screen plus an
+    argmax, so A = 0 and C = 100 by construction. Strategy markers beside the labels of A and C key D and E."""
     col, mk = _style(st)
     rc = {"axes.unicode_minus": False, "xtick.labelsize": 8, "ytick.labelsize": 8, "axes.labelsize": 9,
           "legend.fontsize": 8, "xtick.major.pad": 2, "ytick.major.pad": 2, "axes.labelpad": 2}
+    JOINT = "Joint (by constr.)"
+    lab = lambda s: JOINT if s == "atlas" else M.S_SHORT[s]
     with plt.rc_context(rc):
         fig = plt.figure(figsize=(MAIN_W, MAIN_H), layout="constrained")
-        fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.03, hspace=0.04)
-        gs = fig.add_gridspec(2, 1, height_ratios=[1.0, 1.08])
-        gt = gs[0].subgridspec(1, 3, width_ratios=[1.55, 0.72, 0.9])
-        gb = gs[1].subgridspec(1, 2, width_ratios=[1.0, 1.0])
-        axA = fig.add_subplot(gt[0])
-        axB = fig.add_subplot(gt[1], sharey=axA)
-        axC = fig.add_subplot(gt[2], sharey=axA)
-        axD = fig.add_subplot(gb[0])
-        axE = fig.add_subplot(gb[1])
+        fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.03, hspace=0.02)
+        top, bot = fig.subfigures(2, 1, height_ratios=[0.86, 1.14], hspace=0.0)
+        for sf, t in ((top, "Stage 1: can the pick be deployed? (no quality judge)"),
+                      (bot, "Stage 2: quality among scored feasible models")):
+            sf.suptitle(t, fontsize=9, fontweight="bold", color=st.GRAY_DARK, x=0.5, ha="center")
+        axA, axB = top.subplots(1, 2, sharey=True, gridspec_kw={"width_ratios": [1.75, 1.0]})
+        axC, axD, axE = bot.subplots(1, 3, gridspec_kw={"width_ratios": [0.62, 0.78, 1.0]})
         P = M.pooled(rows)
         order = AUD_ORDER
         nrec = _audit_vals(op_rows, "recentofficial")["n"]
-        ylab = [M.S_SHORT[s] + (f" (n={nrec})" if s == "recentofficial" else "") for s in order]
+        ylab = [lab(s) + (f" (n={nrec})" if s == "recentofficial" else "") for s in order]
+
+        def key_markers(ax):
+            from matplotlib.transforms import offset_copy
+            ax.tick_params(axis="y", pad=11, length=0)
+            tr = offset_copy(ax.get_yaxis_transform(), fig=ax.figure, x=-6, y=0, units="points")
+            for i, s in enumerate(order):
+                ax.plot(0, i, transform=tr, marker=mk[s], ms=5, color=col[s],
+                        mec="white" if s == "atlas" else col[s], mew=0.4, clip_on=False, ls="")
+
+        def ref_row(ax, i, x0=0.0):
+            ax.axhspan(i - 0.45, i + 0.45, color=st.GRAY_BG, lw=0, zorder=0)
 
         # A: constraint audit, no quality judge
         bars = [("reserve", st.BLUE, "////", "Reserve"), ("license", st.BLUE_LIGHT, "....", "License (commercial)"),
@@ -75,6 +101,11 @@ def draw_main(plt, st, M, rows, op_rows, jt):
         h = 0.27
         for i, s in enumerate(order):
             v = _audit_vals(op_rows, s)
+            if s == "atlas":
+                ref_row(axA, i)
+                axA.text(1.0, i, "0 by construction (screened)", va="center", ha="left", fontsize=8,
+                         color=st.GRAY_DARK, style="italic")
+                continue
             for j, (k, c, hatch, lb) in enumerate(bars):
                 x = v[k][0]
                 if x is None:
@@ -85,70 +116,87 @@ def draw_main(plt, st, M, rows, op_rows, jt):
                 if k == "either":
                     axA.text(x + 1.2, y, f"{x:.0f}", va="center", ha="left", fontsize=8, color=st.INK)
         axA.set_yticks(range(len(order)), ylab)
-        axA.tick_params(axis="y", pad=11, length=0)
-        for i, s in enumerate(order):     # strategy key, reused by D and E
-            axA.plot(-0.035, i, transform=axA.get_yaxis_transform(), marker=mk[s], ms=5, color=col[s],
-                     mec="white" if s == "atlas" else col[s], mew=0.4, clip_on=False, ls="")
+        key_markers(axA)
         axA.set_ylim(len(order) - 0.5, -0.5)
-        axA.set_xlim(0, 52)
-        axA.set_xticks([0, 25, 50])
+        axA.set_xlim(0, 64)
+        axA.set_xticks([0, 20, 40, 60])
         axA.set_xlabel("Picks breaking a constraint (%)")
-        axA.legend(loc="lower right", frameon=False, handlelength=1.3, handletextpad=0.4, labelspacing=0.25,
-                   borderaxespad=0.1)
+        axA.legend(loc="lower right", bbox_to_anchor=(1.0, 0.01), frameon=False, handlelength=1.0,
+                   handletextpad=0.4, labelspacing=0.25, borderaxespad=0.1)
 
         # B: coverage, picks with no score on the cell's metric (not a constraint)
         for i, s in enumerate(order):
             v = _audit_vals(op_rows, s)["noscore"][0]
             if v is None:
                 continue
+            if s == "atlas":
+                ref_row(axB, i)
+                axB.text(2, i, "0 (ranks by score)", va="center", ha="left", fontsize=8, color=st.GRAY_DARK,
+                         style="italic")
+                continue
             axB.hlines(i, 0, v, color=st.GRAY_LIGHT, lw=2.2)
-            axB.plot(v, i, marker=mk[s], ms=5, color=col[s], mec="white" if s == "atlas" else col[s], ls="")
-            axB.text(v + 7, i, f"{v:.0f}", va="center", ha="left", fontsize=8, color=st.INK)
-        axB.set_xlim(0, 118)
+            axB.plot(v, i, marker=mk[s], ms=5, color=col[s], ls="")
+            axB.text(v + 5, i, f"{v:.0f}", va="center", ha="left", fontsize=8, color=st.INK)
+        axB.set_xlim(0, 105)
         axB.set_xticks([0, 50, 100])
-        axB.set_xlabel("No score (%)")
+        axB.set_xlabel("Picks with no score (%)")
+        axB.tick_params(axis="y", left=False, labelleft=False)
 
-        # C: success on scored cells (feasible and within the tolerance of the best feasible model)
+        # C: success on scored cells
         for i, s in enumerate(order):
             R = [r for r in P if r["strat"] == s and r.get("q") is not None]
             if not R:
                 continue
             v = 100.0 * np.mean([bool(r["success"]) for r in R])
+            if s == "atlas":
+                ref_row(axC, i)
+                axC.barh(i, v, height=0.62, facecolor="white", edgecolor=col[s], lw=1.0)
+                axC.text(v / 2, i, "100 (ref.)", va="center", ha="center", fontsize=8, color=st.RED_DARK,
+                         bbox=dict(fc="white", ec="none", pad=0.6))
+                continue
             axC.barh(i, v, height=0.62, color=col[s], edgecolor="white", lw=0.4,
                      hatch="////" if s == "recentofficial" else "")
             axC.text(v + 3, i, f"{v:.0f}", va="center", ha="left", fontsize=8, color=st.INK)
-        axC.set_xlim(0, 124)
+        axC.set_yticks(range(len(order)), [lab(s) for s in order])
+        key_markers(axC)
+        axC.set_ylim(len(order) - 0.5, -0.5)
+        axC.set_xlim(0, 112)
         axC.set_xticks([0, 50, 100])
         axC.set_xlabel("Success (%)")
-        for ax in (axB, axC):
-            ax.tick_params(axis="y", left=False, labelleft=False)
 
         # D: mean gap to the best feasible model per metric
         ms = []
         for sub in M.LANG_SUBS:
             ms += sorted({r["metric"] for r in P if r["sub"] == sub})
         dorder = ["atlas", "topscore", "recentofficial", "largest", "newest", "downloads"]
+        for i in range(len(ms)):
+            if i % 2 == 0:
+                axD.axhspan(i - 0.5, i + 0.5, color=st.GRAY_BG, lw=0, zorder=0)
         for j, s in enumerate(dorder):
             for i, m in enumerate(ms):
                 R = [r["gap"] for r in P if r["strat"] == s and r["metric"] == m and r.get("gap") is not None]
                 if R:
-                    axD.scatter(np.mean(R), i + (j - 2.5) * 0.12, marker=mk[s], s=16, color=col[s], lw=0.4,
-                                edgecolor="white" if s == "atlas" else col[s], zorder=3 if s == "atlas" else 2)
-        for i in range(len(ms)):
-            if i % 2 == 0:
-                axD.axhspan(i - 0.5, i + 0.5, color=st.GRAY_BG, lw=0, zorder=0)
+                    if s == "atlas":
+                        axD.scatter(np.mean(R), i + (j - 2.5) * 0.12, marker="o", s=16, facecolor="white",
+                                    edgecolor=col[s], lw=0.9, zorder=3)
+                    else:
+                        axD.scatter(np.mean(R), i + (j - 2.5) * 0.12, marker=mk[s], s=16, color=col[s], lw=0.4,
+                                    edgecolor=col[s], zorder=2)
         axD.axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
-        axD.set_yticks(range(len(ms)), [M.METRIC_LABEL.get(m, m) for m in ms])
+        axD.set_yticks(range(len(ms)), [M.METRIC_LABEL.get(m, m).replace("Rerank nDCG@10", "Rerank")
+                                        for m in ms])
         axD.tick_params(axis="y", length=0)
         axD.set_ylim(len(ms) - 0.5, -0.5)
         axD.set_xlim(-10, 70)
-        axD.set_xticks([0, 20, 40, 60])
+        axD.set_xticks([0, 30, 60])
         axD.set_xlabel("Gap to best feasible (pts)")
 
-        # E: joint pick minus heuristic pick on judges the selection never saw; whiskers = leave-one-model-out
+        # E: joint minus heuristic on judges the selection never saw (whiskers = leave-one-model-out), plus the
+        # pooled cross-task transfer row (pick with another metric; whiskers = cluster bootstrap over targets)
         res = dict(jt)
         js = [k for k in JUDGE_ORDER if k in res]
         vs = [("largest", -0.22), ("downloads", 0.0), ("topscore", 0.22)]
+        ylE = [JUDGE_SHORT[k] + f" (n={res[k]['models']})" for k in js]
         for i, k in enumerate(js):
             r = res[k]
             if i % 2 == 0:
@@ -161,11 +209,23 @@ def draw_main(plt, st, M, rows, op_rows, jt):
                 if lo is not None:
                     axE.hlines(i + dy, lo, hi, color=col[s], lw=1.1, zorder=2)
                 axE.plot(g, i + dy, marker=mk[s], ms=4.5, color=col[s], ls="", zorder=3)
+        xp = _xfer_pooled(M, xpairs)
+        if xp["pairs"]:
+            i = len(js)
+            axE.axhline(i - 0.5, color=st.GRAY_DARK, lw=0.6)
+            for s, dy in vs[:2]:
+                e, lo, hi = xp[s]
+                if e is None:
+                    continue
+                if lo is not None:
+                    axE.hlines(i + dy, lo, hi, color=col[s], lw=1.1, zorder=2)
+                axE.plot(e, i + dy, marker=mk[s], ms=4.5, color=col[s], ls="", zorder=3, mfc="white")
+            ylE.append(f"Other-metric pick ({xp['pairs']} pairs)")
         axE.axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
-        axE.set_yticks(range(len(js)), [JUDGE_SHORT[k] + f" (n={res[k]['models']})" for k in js])
+        axE.set_yticks(range(len(ylE)), ylE)
         axE.tick_params(axis="y", length=0)
-        axE.set_ylim(len(js) - 0.5, -0.5)
-        axE.set_xlabel("Joint minus heuristic (pts)")
+        axE.set_ylim(len(ylE) - 0.5, -0.5)
+        axE.set_xlabel("Joint gain (pts)")
         st.panel_labels([axA, axB, axC, axD, axE])
     return fig
 

@@ -1329,7 +1329,7 @@ def main(argv=None):
     import rq3_xfer as XF
     this = sys.modules[__name__]
     xpairs, _ = XF.run(this, models, metrics, nums, out)
-    figs = [("fig_acl_selection", RF.draw_main(plt, st, this, rows, op_rows, jt)),
+    figs = [("fig_acl_selection", RF.draw_main(plt, st, this, rows, op_rows, jt, xpairs)),
             ("fig_acl_rq3_app_audit_tier", RF.draw_audit_tier(plt, st, this, op_rows)),
             ("fig_acl_rq3_app_tolerance", RF.draw_tolerance(plt, st, this, rows, scr, ev_rows, noise)),
             ("fig_acl_rq3_app_speed", draw(plt, st, rows, S)),
