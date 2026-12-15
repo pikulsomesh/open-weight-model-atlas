@@ -1,62 +1,62 @@
 {
- "generated_at": "2026-12-15T18:58:15Z",
- "records": 17445,
- "cells": 60880,
- "edge_models": 4199,
- "reference_models": 1243,
+ "generated_at": "2026-12-15T19:14:42Z",
+ "records": 17190,
+ "cells": 59900,
+ "edge_models": 4132,
+ "reference_models": 1203,
  "edge_models_by_evidence": {
-  "cataloged": 4199,
+  "cataloged": 4132,
   "quality_MEASURED": 160,
   "quality_PREDICTED": 173,
-  "quality_PUBLISHED": 515,
+  "quality_PUBLISHED": 507,
   "retention_MEASURED": 10,
-  "retention_PREDICTED": 607,
-  "speed_MEASURED": 1851,
-  "speed_PREDICTED": 1391
+  "retention_PREDICTED": 601,
+  "speed_MEASURED": 1853,
+  "speed_PREDICTED": 1371
  },
  "edge_sub_areas": 19,
  "models_by_area": {
-  "text": 1352,
-  "vision": 1058,
-  "retrieval": 674,
-  "audio": 172,
-  "speech": 601,
-  "multimodal": 52,
-  "video": 134,
+  "text": 1333,
+  "vision": 1038,
+  "retrieval": 662,
+  "audio": 171,
+  "speech": 592,
+  "multimodal": 50,
+  "video": 130,
   "image_generation": 156
  },
  "reference_models_by_area": {
-  "text": 363,
-  "vision": 251,
-  "image_generation": 147,
-  "speech": 63,
-  "audio": 70,
-  "video": 247,
-  "multimodal": 79,
-  "retrieval": 23
+  "vision": 239,
+  "text": 351,
+  "image_generation": 145,
+  "speech": 62,
+  "audio": 64,
+  "video": 242,
+  "multimodal": 78,
+  "retrieval": 22
  },
  "license_tiers": {
-  "A": 2758,
-  "E": 991,
-  "D": 273,
-  "B": 118,
-  "C": 59
+  "A": 2712,
+  "E": 977,
+  "D": 272,
+  "B": 115,
+  "C": 56
  },
  "size_bands": {
-  "4-10b": 850,
-  "1-2b": 465,
-  "lt1b": 2311,
-  "2-4b": 573
+  "4-10b": 837,
+  "1-2b": 459,
+  "lt1b": 2266,
+  "2-4b": 570
  },
- "params_estimated": 707,
+ "params_estimated": 693,
  "quant_methods": {
-  "none": 4188,
-  "gguf": 9604,
-  "torch_dynamic": 1811,
-  "ternary": 17,
-  "awq": 76,
-  "gptq": 95,
-  "mlx": 407,
+  "none": 4121,
+  "gguf": 9475,
+  "torch_dynamic": 1782,
+  "ternary": 15,
+  "awq": 78,
+  "gptq": 98,
+  "mlx": 414,
   "binary": 2,
   "fp8": 2
  },
@@ -66,39 +66,39 @@
    "scored": 3
   },
   "audio.understanding": {
-   "models": 120,
+   "models": 119,
    "scored": 6
   },
   "imagegen.editing": {
-   "models": 35,
+   "models": 34,
    "scored": 2
   },
   "imagegen.t2i": {
-   "models": 121,
+   "models": 122,
    "scored": 12
   },
   "multimodal.generalist": {
-   "models": 52,
+   "models": 50,
    "scored": 2
   },
   "retrieval.embeddings": {
-   "models": 550,
-   "scored": 100
+   "models": 539,
+   "scored": 94
   },
   "retrieval.reranking": {
-   "models": 126,
+   "models": 125,
    "scored": 26
   },
   "speech.asr": {
-   "models": 322,
+   "models": 318,
    "scored": 56
   },
   "speech.s2s": {
-   "models": 56,
+   "models": 52,
    "scored": 4
   },
   "speech.tts": {
-   "models": 227,
+   "models": 226,
    "scored": 24
   },
   "speech.voice_cloning": {
@@ -106,7 +106,7 @@
    "scored": 6
   },
   "text.chat": {
-   "models": 1337,
+   "models": 1318,
    "scored": 200
   },
   "text.coding": {
@@ -122,7 +122,7 @@
    "scored": 7
   },
   "text.summarization": {
-   "models": 883,
+   "models": 868,
    "scored": 192
   },
   "video.i2v": {
@@ -130,7 +130,7 @@
    "scored": 1
   },
   "video.t2v": {
-   "models": 73,
+   "models": 69,
    "scored": 8
   },
   "video.understanding": {
@@ -138,45 +138,45 @@
    "scored": 1
   },
   "vision.classification_detection": {
-   "models": 396,
-   "scored": 104
+   "models": 386,
+   "scored": 102
   },
   "vision.ocr_document": {
-   "models": 530,
+   "models": 522,
    "scored": 77
   },
   "vision.reasoning": {
-   "models": 471,
+   "models": 463,
    "scored": 77
   },
   "vision.segmentation": {
-   "models": 140,
+   "models": 138,
    "scored": 37
   },
   "vision.vqa": {
-   "models": 471,
+   "models": 463,
    "scored": 77
   }
  },
  "targets": {
   "edge_models": [
-   4199,
+   4132,
    2500
   ],
   "text_models": [
-   1352,
+   1333,
    1200
   ],
   "retrieval_models": [
-   674,
+   662,
    300
   ],
   "speech_models": [
-   601,
+   592,
    300
   ],
   "vision_models": [
-   1058,
+   1038,
    500
   ],
   "image_generation_models": [
@@ -184,15 +184,15 @@
    100
   ],
   "video_models": [
-   134,
+   130,
    40
   ],
   "audio_models": [
-   172,
+   171,
    100
   ],
   "multimodal_models": [
-   52,
+   50,
    20
   ]
  }

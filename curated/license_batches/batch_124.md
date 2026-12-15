@@ -2,118 +2,271 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `dphn/dolphin3.0-llama3.2`
+## Family `skywork/skywork-o1-open-llama-3.1`
 
-- Representative repo: https://huggingface.co/dphn/Dolphin3.0-Llama3.2-1B (331 downloads)
-- Other repos: none
-- HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `guoyww/animatediff-motion-lora-v1-5-3`
-
-- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-v1-5-3 (325 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alibaba-pai/cogvideox-fun`
-
-- Representative repo: https://huggingface.co/alibaba-pai/CogVideoX-Fun-5b-InP (321 downloads)
+- Representative repo: https://huggingface.co/Skywork/Skywork-o1-Open-Llama-3.1-8B (199 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://modelscope.cn/models/ZhipuAI/CogVideoX-5B/file/view/master?fileName=LICENSE&status=0
+- Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/alibaba-pai/CogVideoX-Fun-5b-InP/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
 
 ```text
-The CogVideoX License
-
-1. Definitions
-
-“Licensor” means the CogVideoX Model Team that distributes its Software.
-
-“Software” means the CogVideoX model parameters made available under this license.
-
-2. License Grant
-
-Under the terms and conditions of this license, the licensor hereby grants you a non-exclusive, worldwide, non-transferable, non-sublicensable, revocable, royalty-free copyright license. The intellectual property rights of the generated content belong to the user to the extent permitted by applicable local laws.
-This license allows you to freely use all open-source models in this repository for academic research. Users who wish to use the models for commercial purposes must register and obtain a basic commercial license in https://open.bigmodel.cn/mla/form .
-Users who have registered and obtained the basic commercial license can use the models for commercial activities for free, but must comply with all terms and conditions of this license. Additionally, the number of service users (visits) for your commercial activities must not exceed 1 million visits per month.
-If the number of service users (visits) for your commercial activities exceeds 1 million visits per month, you need to contact our business team to obtain more commercial licenses.
-The above copyright statement and this license statement should be included in all copies or significant portions of this software.
-
-3. Restriction
-
-You will not use, copy, modify, merge, publish, distribute, reproduce, or create derivative works of the Software, in whole or in part, for any military, or illegal purposes.
-
-You will not use the Software for any act that may undermine China's national security and national unity, harm the public interest of society, or infringe upon the rights and interests of human beings.
-
-4. Disclaimer
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
-5. Limitation of Liability
-
-EXCEPT TO THE EXTENT PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER BASED IN TORT, NEGLIGENCE, CONTRACT, LIABILITY, OR OTHERWISE WILL ANY LICENSOR BE LIABLE TO YOU FOR ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES, OR ANY OTHER COMMERCIAL LOSSES, EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
-
-6. Dispute Resolution
-
-This license shall be governed and construed in accordance with the laws of People’s Republic of China. Any dispute arising from or in connection with this License shall be submitted to Haidian District People's Court in Beijing.
-
-Note that the license is subject to update to a more comprehensive version.  For any questions related to the license and copyright, please contact us at license@zhipuai.cn.
-
-1. 定义
-
-“许可方”是指分发其软件的 CogVideoX 模型团队。
-
-“软件”是指根据本许可提供的 CogVideoX 模型参数。
-
-2. 许可授予
-
-根据本许可的条款和条件，许可方特此授予您非排他性、全球性、不可转让、不可再许可、可撤销、免版税的版权许可。生成内容的知识产权所属，可根据适用当地法律的规定，在法律允许的范围内由用户享有生成内容的知识产权或其他权利。
-本许可允许您免费使用本仓库中的所有开源模型进行学术研究。对于希望将模型用于商业目的的用户，需在 https://open.bigmodel.cn/mla/form 完成登记并获得基础商用授权。
-
-经过登记并获得基础商用授权的用户可以免费使用本模型进行商业活动，但必须遵守本许可的所有条款和条件。
-在本许可证下，您的商业活动的服务用户数量（访问量）不得超过100万人次访问 / 每月。如果超过，您需要与我们的商业团队联系以获得更多的商业许可。
-上述版权声明和本许可声明应包含在本软件的所有副本或重要部分中。
-
-3.限制
-
-您不得出于任何军事或非法目的使用、复制、修改、合并、发布、分发、复制或创建本软件的全部或部分衍生作品。
-
-您不得利用本软件从事任何危害国家安全和国家统一、危害社会公共利益、侵犯人身权益的行为。
-
-4.免责声明
-
-本软件“按原样”提供，不提供任何明示或暗示的保证，包括但不限于对适销性、特定用途的适用性和非侵权性的保证。
-在任何情况下，作者或版权持有人均不对任何索赔、损害或其他责任负责，无论是在合同诉讼、侵权行为还是其他方面，由软件或软件的使用或其他交易引起、由软件引起或与之相关 软件。
-
-5. 责任限制
-
-除适用法律禁止的范围外，在任何情况下且根据任何法律理论，无论是基于侵权行为、疏忽、合同、责任或其他原因，任何许可方均不对您承担任何直接、间接、特殊、偶然、示范性、 或间接损害，或任何其他商业损失，即使许可人已被告知此类损害的可能性。
-
-6.争议解决
-
-本许可受中华人民共和国法律管辖并按其解释。 因本许可引起的或与本许可有关的任何争议应提交北京市海淀区人民法院。
-
-请注意，许可证可能会更新到更全面的版本。 有关许可和版权的任何问题，请通过 license@zhipuai.cn 与我们联系。
-
+The community usage of Skywork models require Skywork Community License. The Skywork models support commercial use. If you plan to use the Skywork models or its derivatives for commercial purposes, you must abide by terms and conditions within Skywork Community License.
 ```
 
-## Family `fastvideo/pika-h3-flex-nvfp4-qad`
+## Family `arcee-ai/llama-spark`
 
-- Representative repo: https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD (302 downloads)
+- Representative repo: https://huggingface.co/arcee-ai/Llama-Spark (185 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alibaba-pai/cogvideox-fun-v1.1-reward-loras`
+
+- Representative repo: https://huggingface.co/alibaba-pai/CogVideoX-Fun-V1.1-Reward-LoRAs (184 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.txt` (verbatim)
+Source: https://huggingface.co/alibaba-pai/CogVideoX-Fun-V1.1-Reward-LoRAs/blob/main/LICENSE.txt
+
+```text
+Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+```
+
+## Family `lmms-lab/llava-next-video`
+
+- Representative repo: https://huggingface.co/lmms-lab/LLaVA-NeXT-Video-7B-32K (100 downloads)
+- Other repos: lmms-lab/LLaVA-NeXT-Video-7B-DPO
+- HF license tags in family: apache-2.0, llama2
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Llama 2 is licensed under the LLAMA 2 Community License, 
+Copyright (c) Meta Platforms, Inc. All Rights Reserved.
+```
+
+## Family `fastvideo/fastvideo-minimax-fasth3`
+
+- Representative repo: https://huggingface.co/FastVideo/FastVideo-Minimax-FastH3-Preview-v0.2 (171 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -121,7 +274,7 @@ Note that the license is subject to update to a more comprehensive version.  For
 - Gated: no
 
 ### `LICENSE` (verbatim)
-Source: https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD/blob/main/LICENSE
+Source: https://huggingface.co/FastVideo/FastVideo-Minimax-FastH3-Preview-v0.2/blob/main/LICENSE
 
 ```text
 MiniMax H3 COMMUNITY LICENSE AGREEMENT
@@ -211,46 +364,32 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 
 ```
 
-### `NOTICE` (verbatim)
-Source: https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD/blob/main/NOTICE
-
-```text
-MiniMax H3 is licensed under the MiniMax H3 Community License Agreement, Copyright © 2026 MiniMax. All Rights Reserved.
-
-FL2VA and Ref2VA adapters
-Copyright © 2026 Mellis, Inc.
-These adapters are Model Derivatives of MiniMax H3 and are distributed under the
-MiniMax H3 Community License Agreement (see LICENSE). Files modified from MiniMax H3
-carry notices stating that they have been modified.
-
-```
-
 ### Model card: License section (verbatim)
 
 ```text
-This model is a derivative of [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) and [Pika H3 Flex](https://huggingface.co/Pika-Labs/Pika-H3-Flex). It is distributed under the [MiniMax H3 Community License Agreement](LICENSE); see `NOTICE`, `THIRD_PARTY_NOTICES.md` and `licenses/`. The Qwen3-VL text encoder is licensed under Apache 2.0.
-
-We thank Pika for open-sourcing Pika H3 Flex, and MiniMax for releasing MiniMax H3.
+Distributed under the MiniMax H3 Community License (see [LICENSE](LICENSE)),
+inherited from the base model. Review the license (including its territory and
+acceptable-use terms) before use or redistribution.
 ```
 
-## Family `internlm/internlm-xcomposer2d5`
+## Family `guoyww/animatediff-motion-lora-tilt-down`
 
-- Representative repo: https://huggingface.co/internlm/internlm-xcomposer2d5-7b (296 downloads)
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-tilt-down (167 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `pfnet/plamo-3`
+## Family `openbmb/omnilmm`
 
-- Representative repo: https://huggingface.co/pfnet/plamo-3-0.8b-fin-instruct (296 downloads)
+- Representative repo: https://huggingface.co/openbmb/OmniLMM-12B (166 downloads)
 - Other repos: none
-- HF license tags in family: other
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
@@ -258,233 +397,97 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-PLaMo-3-0.8B-Fin-Instruct is released under the PLaMo Community License.
+#### Model License
+* The code in this repo is released according to [Apache-2.0](https://github.com/OpenBMB/OmniLMM/blob/main/LICENSE)
+* The usage of OmniLMM's parameters is subject to ["General Model License Agreement - Source Notes - Publicity Restrictions - Commercial License"](https://github.com/OpenBMB/General-Model-License/blob/main/)
+* The parameters are fully open to acedemic research
+* Please contact cpm@modelbest.cn to obtain a written authorization for commercial uses. Free commercial use is also allowed after registration.
 
-- (EN) https://plamo.preferredai.jp/info/plamo-community-license-en
-- (JA) https://plamo.preferredai.jp/info/plamo-community-license-ja
-
-Please review the PLaMo Community License and contact us via this form for commercial use:
-https://forms.gle/mTL8tBLrMYXKNZD56
+#### Statement
+* As LMMs, OmniLMM generates contents by learning a large mount of texts, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by OmniLMM does not represent the views and positions of the model developers
+* We will not be liable for any problems arising from the use of the OmniLMM open Source model, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
 ```
 
-## Family `gaussalgo/t5-lm-large-text2sql-spider`
+## Family `2121-8/japanese-parler-tts-mini-bate`
 
-- Representative repo: https://huggingface.co/gaussalgo/T5-LM-Large-text2sql-spider (293 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `desta-ntu/desta2.5-audio-llama-3.1`
-
-- Representative repo: https://huggingface.co/DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B (292 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `willcb/qwen3`
-
-- Representative repo: https://huggingface.co/willcb/Qwen3-0.6B (291 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `moonshine-ai/moonshine-tiny-ko`
-
-- Representative repo: https://huggingface.co/moonshine-ai/moonshine-tiny-ko (287 downloads)
+- Representative repo: https://huggingface.co/2121-8/japanese-parler-tts-mini-bate (165 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE.txt` (verbatim)
-Source: https://huggingface.co/moonshine-ai/moonshine-tiny-ko/blob/main/LICENSE.txt
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/anyflow-wan2.1-t2v`
+
+- Representative repo: https://huggingface.co/nvidia/AnyFlow-Wan2.1-T2V-1.3B-Diffusers (161 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/nvidia/AnyFlow-Wan2.1-T2V-1.3B-Diffusers/blob/main/LICENSE.md
 
 ```text
- MOONSHINE AI COMMUNITY LICENSE AGREEMENT 
- 
- Last Updated: June 15th, 2025
+NVIDIA License
 
+1. Definitions
 
-I. INTRODUCTION
+“Licensor” means any person or entity that distributes its Work.
+“Work” means (a) the original work of authorship made available under this license, which may include software, documentation, or other files, and (b) any additions to or derivative works  thereof  that are made available under this license.
+The terms “reproduce,” “reproduction,” “derivative works,” and “distribution” have the meaning as provided under U.S. copyright law; provided, however, that for the purposes of this license, derivative works shall not include works that remain separable from, or merely link (or bind by name) to the interfaces of, the Work.
+Works are “made available” under this license by including in or with the Work either (a) a copyright notice referencing the applicability of this license to the Work, or (b) a copy of this license.
 
-This Agreement applies to any individual person or entity ("You", "Your" or
-"Licensee") that uses or distributes any portion or element of the Moonshine AI
-Materials or Derivative Works thereof for any Research & Non-Commercial or
-Commercial purpose. Capitalized terms not otherwise defined herein are defined
-in Section V below.
+2. License Grant
 
+2.1 Copyright Grant. Subject to the terms and conditions of this license, each Licensor grants to you a perpetual, worldwide, non-exclusive, royalty-free, copyright license to use, reproduce, prepare derivative works of, publicly display, publicly perform, sublicense and distribute its Work and any resulting derivative works in any form.
 
-This Agreement is intended to allow research, non-commercial, and limited
-commercial uses of the Models free of charge. In order to ensure that certain
-limited commercial uses of the Models continue to be allowed, this Agreement
-preserves free access to the Models for people or organizations generating
-annual revenue of less than US $1,000,000 (or local currency equivalent). 
+3. Limitations
 
+3.1 Redistribution. You may reproduce or distribute the Work only if (a) you do so under this license, (b) you include a complete copy of this license with your distribution, and (c) you retain without modification any copyright, patent, trademark, or attribution notices that are present in the Work.
 
-By clicking "I Accept" or by using or distributing or using any portion or
-element of the Moonshine Materials or Derivative Works, You agree that You have
-read, understood and are bound by the terms of this Agreement. If You are acting
-on behalf of a company, organization or other entity, then "You" includes you
-and that entity, and You agree that You: (i) are an authorized representative of
-such entity with the authority to bind such entity to this Agreement, and (ii)
-You agree to the terms of this Agreement on that entity's behalf. 
+3.2 Derivative Works. You may specify that additional or different terms apply to the use, reproduction, and distribution of your derivative works of the Work (“Your Terms”) only if (a) Your Terms provide that the use limitation in Section 3.3 applies to your derivative works, and (b) you identify the specific derivative works that are subject to Your Terms. Notwithstanding Your Terms, this license (including the redistribution requirements in Section 3.1) will continue to apply to the Work itself.
 
-II. RESEARCH & NON-COMMERCIAL USE LICENSE
+3.3 Use Limitation. The Work and any derivative works thereof only may be used or intended for use non-commercially. Notwithstanding the foregoing, NVIDIA Corporation and its affiliates may use the Work and any derivative works commercially. As used herein, “non-commercially” means for non-commercial research activities or non-commercial research publications only.
 
-Subject to the terms of this Agreement, Moonshine AI grants You a non-exclusive,
-worldwide, non-transferable, non-sublicensable, revocable and royalty-free
-limited license under Moonshine AI's intellectual property or other rights owned
-by Moonshine AI embodied in the Moonshine AI Materials to use, reproduce,
-distribute, and create Derivative Works of, and make modifications to, the
-Moonshine AI Materials for any Research or Non-Commercial Purpose. "Research
-Purpose" means academic or scientific advancement, and in each case, is not
-primarily intended for commercial advantage or monetary compensation to You or
-others. "Non-Commercial Purpose" means any purpose other than a Research Purpose
-that is not primarily intended for commercial advantage or monetary compensation
-to You or others, such as personal use (i.e., hobbyist) or evaluation and
-testing. 
+3.4 Patent Claims. If you bring or threaten to bring a patent claim against any Licensor (including any claim, cross-claim or counterclaim in a lawsuit) to enforce any patents that you allege are infringed by any Work, then your rights under this license from such Licensor (including the grant in Section 2.1) will terminate immediately.
 
-III. COMMERCIAL USE LICENSE
+3.5 Trademarks. This license does not grant any rights to use any Licensor’s or its affiliates’ names, logos, or trademarks, except as necessary to reproduce the notices described in this license.
 
-Subject to the terms of this Agreement (including the remainder of this Section
-III), Moonshine AI grants You a non-exclusive, worldwide, non-transferable,
-non-sublicensable, revocable and royalty-free limited license under Moonshine
-AI's intellectual property or other rights owned by Moonshine AI embodied in the
-Moonshine AI Materials to use, reproduce, distribute, and create Derivative
-Works of, and make modifications to, the Moonshine AI Materials for any
-Commercial Purpose. "Commercial Purpose" means any purpose other than a Research
-Purpose or Non-Commercial Purpose that is primarily intended for commercial
-advantage or monetary compensation to You or others, including but not limited
-to, (i) creating, modifying, or distributing Your product or service, including
-via a hosted service or application programming interface, and (ii) for Your
-business's or organization's internal operations. If You are using or
-distributing the Moonshine AI Materials for a Commercial Purpose, You must
-register with Moonshine AI at (https://moonshine.ai/community-license). If at
-any time You or Your Affiliate(s), either individually or in aggregate, generate
-more than USD $1,000,000 in annual revenue (or the equivalent thereof in Your
-local currency), regardless of whether that revenue is generated directly or
-indirectly from the Moonshine AI Materials or Derivative Works, any licenses
-granted to You under this Agreement shall terminate as of such date. You must
-request a license from Moonshine AI at (https://moonshine.ai/license) , which
-Moonshine AI may grant to You in its sole discretion. If you receive Moonshine
-AI Materials, or any Derivative Works thereof, from a Licensee as part of an
-integrated end user product, then Section III of this Agreement will not apply
-to you.
+3.6 Termination. If you violate any term of this license, then your rights under this license (including the grant in Section 2.1) will terminate immediately.
 
-IV. GENERAL TERMS
+4. Disclaimer of Warranty.
 
-Your Research, Non-Commercial, and Commercial License(s) under this Agreement
-are subject to the following terms. a. Distribution & Attribution. If You
-distribute or make available the Moonshine AI Materials or a Derivative Work to
-a third party, or a product or service that uses any portion of them, You shall:
-(i) provide a copy of this Agreement to that third party, (ii) retain the
-following attribution notice within a "Notice" text file distributed as a part
-of such copies: "This Moonshine AI Model is licensed under the Moonshine AI
-Community License, Copyright © Moonshine AI Ltd. All Rights Reserved", and (iii)
-prominently display "Powered by Moonshine AI" on a related website, user
-interface, blogpost, about page, or product documentation. If You create a
-Derivative Work, You may add your own attribution notice(s) to the "Notice" text
-file included with that Derivative Work, provided that You clearly indicate
-which attributions apply to the Moonshine AI Materials and state in the "Notice"
-text file that You changed the Moonshine AI Materials and how it was modified.
-b. Use Restrictions. Your use of the Moonshine AI Materials and Derivative
-Works, including any output or results of the Moonshine AI Materials or
-Derivative Works, must comply with applicable laws and regulations (including
-Trade Control Laws and equivalent regulations) and adhere to the Documentation
-and Moonshine AI's AUP, which is hereby incorporated by reference. Furthermore,
-You will not use the Moonshine AI Materials or Derivative Works, or any output
-or results of the Moonshine AI Materials or Derivative Works, to create or
-improve any foundational generative AI model (excluding the Models or Derivative
-Works). c. Intellectual Property. (i) Trademark License. No trademark licenses
-are granted under this Agreement, and in connection with the Moonshine AI
-Materials or Derivative Works, You may not use any name or mark owned by or
-associated with Moonshine AI or any of its Affiliates, except as required under
-Section IV(a) herein. (ii) Ownership of Derivative Works. As between You and
-Moonshine AI, You are the owner of Derivative Works You create, subject to
-Moonshine AI's ownership of the Moonshine AI Materials and any Derivative Works
-made by or for Moonshine AI. (iii) Ownership of Outputs. As between You and
-Moonshine AI, You own any outputs generated from the Models or Derivative Works
-to the extent permitted by applicable law. (iv) Disputes. If You or Your
-Affiliate(s) institute litigation or other proceedings against Moonshine AI
-(including a cross-claim or counterclaim in a lawsuit) alleging that the
-Moonshine AI Materials, Derivative Works or associated outputs or results, or
-any portion of any of the foregoing, constitutes infringement of intellectual
-property or other rights owned or licensable by You, then any licenses granted
-to You under this Agreement shall terminate as of the date such litigation or
-claim is filed or instituted. You will indemnify and hold harmless Moonshine AI
-from and against any claim by any third party arising out of or related to Your
-use or distribution of the Moonshine AI Materials or Derivative Works in
-violation of this Agreement. (v) Feedback. From time to time, You may provide
-Moonshine AI with verbal and/or written suggestions, comments or other feedback
-related to Moonshine AI's existing or prospective technology, products or
-services (collectively, "Feedback"). You are not obligated to provide Moonshine
-AI with Feedback, but to the extent that You do, You hereby grant Moonshine AI a
-perpetual, irrevocable, royalty-free, fully-paid, sub-licensable, transferable,
-non-exclusive, worldwide right and license to exploit the Feedback in any manner
-without restriction. Your Feedback is provided "AS IS" and You make no
-warranties whatsoever about any Feedback. d. Disclaimer Of Warranty. UNLESS
-REQUIRED BY APPLICABLE LAW, THE MOONSHINE AI MATERIALS AND ANY OUTPUT AND
-RESULTS THEREFROM ARE PROVIDED ON AN "AS IS" BASIS, WITHOUT WARRANTIES OF ANY
-KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES
-OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR
-PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR DETERMINING THE APPROPRIATENESS OR
-LAWFULNESS OF USING OR REDISTRIBUTING THE MOONSHINE AI MATERIALS, DERIVATIVE
-WORKS OR ANY OUTPUT OR RESULTS AND ASSUME ANY RISKS ASSOCIATED WITH YOUR USE OF
-THE MOONSHINE AI MATERIALS, DERIVATIVE WORKS AND ANY OUTPUT AND RESULTS. e.
-Limitation Of Liability. IN NO EVENT WILL MOONSHINE AI OR ITS AFFILIATES BE
-LIABLE UNDER ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, TORT, NEGLIGENCE,
-PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, FOR ANY LOST
-PROFITS OR ANY DIRECT, INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY
-OR PUNITIVE DAMAGES, EVEN IF MOONSHINE AI OR ITS AFFILIATES HAVE BEEN ADVISED OF
-THE POSSIBILITY OF ANY OF THE FOREGOING. f. Term And Termination. The term of
-this Agreement will commence upon Your acceptance of this Agreement or access to
-the Moonshine AI Materials and will continue in full force and effect until
-terminated in accordance with the terms and conditions herein. Moonshine AI may
-terminate this Agreement if You are in breach of any term or condition of this
-Agreement. Upon termination of this Agreement, You shall delete and cease use of
-any Moonshine AI Materials or Derivative Works. Section IV(d), (e), and (g)
-shall survive the termination of this Agreement. g. Governing Law. This
-Agreement will be governed by and constructed in accordance with the laws of the
-United States and the State of California without regard to choice of law
-principles, and the UN Convention on Contracts for International Sale of Goods
-does not apply to this Agreement.
+THE WORK IS PROVIDED “AS IS” WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING WARRANTIES OR CONDITIONS OF 
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, TITLE OR NON-INFRINGEMENT. YOU BEAR THE RISK OF UNDERTAKING ANY ACTIVITIES UNDER THIS LICENSE. 
 
-V. DEFINITIONS 
+5. Limitation of Liability.
 
-"Affiliate(s)" means any entity that directly or indirectly controls, is
-controlled by, or is under common control with the subject entity; for purposes
-of this definition, "control" means direct or indirect ownership or control of
-more than 50% of the voting interests of the subject entity. "Agreement" means
-this Moonshine AI Community License Agreement. "AUP" means the Moonshine AI
-Acceptable Use Policy available at https://moonshine.ai/use-policy, as may be
-updated from time to time. "Derivative Work(s)" means (a) any derivative work of
-the Moonshine AI Materials as recognized by U.S. copyright laws and (b) any
-modifications to a Model, and any other model created which is based on or
-derived from the Model or the Model's output, including"fine tune" and "low-rank
-adaptation" models derived from a Model or a Model's output, but do not include
-the output of any Model. "Documentation" means any specifications, manuals,
-documentation, and other written information provided by Moonshine AI related to
-the Software or Models. "Model(s)" means, collectively, Moonshine AI's
-proprietary models and algorithms, including machine-learning models, trained
-model weights and other elements of the foregoing. "Moonshine AI" or "we" means
-Moonshine AI Ltd. and its Affiliates. "Software" means Moonshine AI's
-proprietary software made available under this Agreement now or in the future. "
-Moonshine AI Materials" means, collectively, Moonshine's proprietary Models,
-Software and Documentation (and any portion or combination thereof) made
-available under this Agreement. "Trade Control Laws" means any applicable U.S.
-and non-U.S. export control and trade sanctions laws and regulations.
+EXCEPT AS PROHIBITED BY APPLICABLE LAW, IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING NEGLIGENCE), CONTRACT, OR OTHERWISE SHALL ANY LICENSOR BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES ARISING OUT OF OR RELATED TO THIS LICENSE, THE USE OR INABILITY TO USE THE WORK (INCLUDING BUT NOT LIMITED TO LOSS OF GOODWILL, BUSINESS INTERRUPTION, LOST PROFITS OR DATA, COMPUTER FAILURE OR MALFUNCTION, OR ANY OTHER DAMAGES OR LOSSES), EVEN IF THE LICENSOR HAS BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
 ```
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the NVIDIA One-Way Noncommercial License ([NSCLv1](LICENSE.md)).
+
+Under the NVIDIA One-Way Noncommercial License (NSCLv1), NVIDIA confirms:
+
+* Models are not for commercial use.
+* NVIDIA does not claim ownership to any outputs generated using the Models or Derivative Models.
+```
+
+## Family `2121-8/japanese-parler-tts-large-bate`
+
+- Representative repo: https://huggingface.co/2121-8/japanese-parler-tts-large-bate (153 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
