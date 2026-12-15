@@ -63,6 +63,17 @@ for d in cr.get("distribution", []):
     d["description"] = re.sub(r"Snapshot \S+ \(schema ([^,]*), generated [^)]*\)",
                               f"Snapshot {snap.get('atlas_version', v)} (schema {snap.get('schema_version', '?')}, "
                               f"generated {snap.get('generated_at', '?')})", d.get("description", ""))
+# A5: the hand-resolved leaderboard rows, released as a versioned layer next to the snapshot
+hand = (root / "curated" / "headline_match_overrides.csv").read_bytes()
+(out / f"references-hand-resolved-{v}.csv").write_bytes(hand)
+cr.setdefault("distribution", []).append({
+    "@type": "cr:FileObject", "@id": f"references-hand-resolved-{v}.csv", "name": f"references-hand-resolved-{v}.csv",
+    "description": ("Leaderboard rows (text arena, GPQA Diamond) that the automatic name match left unmatched, resolved "
+                    "by hand: decision large/edge/excluded, parameter count and its source. The paper joins them to the "
+                    "snapshot (paper/figures.py, apply_hand_resolution) before any table or figure; the snapshot JSON itself "
+                    "does not contain them."),
+    "contentUrl": f"{base}/references-hand-resolved-{v}.csv", "encodingFormat": "text/csv",
+    "sha256": hashlib.sha256(hand).hexdigest()})
 (out / f"croissant-{v}.json").write_text(json.dumps(cr, indent=1, ensure_ascii=False) + "\n")
 
 tex = (here / "sections/datasheet_items.tex").read_text()

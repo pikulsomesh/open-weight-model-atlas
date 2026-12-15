@@ -76,6 +76,7 @@
     const url = src?.license_url;
     return `<p>${badge(t, r.license_treatment_note, true)}</p>
       <p class="small"><strong>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</strong>. ${esc(TIERS[t].can)} ${esc(TIERS[t].watch)}</p>
+      <p class="small muted">How this tier was set: ${esc(({ curated: "hand-audited from the license text", rule: "mapped by rule from the license tag on Hugging Face (not read by hand)", default_e: "no readable license, so held at tier E" })[r.license_decision] || "not recorded")}.</p>
       ${r.license_conditions?.length ? `<p class="small">Conditions: ${r.license_conditions.map((x) => esc(COND[x] || x.replace(/_/g, " "))).join(" · ")}</p>` : ""}
       ${r.license_treatment_note ? `<p class="small">* How the atlas treats this: ${esc(r.license_treatment_note.replace(/^\*\s*/, ""))}</p>` : ""}
       ${useRows ? `<table class="small can-i"><thead><tr><th>Can I use it for…</th><th></th></tr></thead><tbody>${useRows}</tbody></table>` : ""}

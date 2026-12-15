@@ -77,6 +77,16 @@ Memory fit is \emph{fits} if the minimum memory is at most 0.9$\times$ usable me
 \gentab{tab_dmlr_fit_sens}
 \end{table}
 
+\paragraph{The other tiers.} Table~\ref{tab:dmlr-tiersens} repeats two of these checks on every device tier, from the released fit: dropping files that fit only tightly, and adding to each text or vision-language GGUF file of at least 2\,GB the largest excess of measured over computed memory found in the memory check (\AV{dmlr.tiersens.buf}\,GB). The 8\,GB tiers lose the most models. Over the \AV{dmlr.tiersens.cells} task cells of the ten tiers (best scored model that fits), the strictest setting changes the best model in \AV{dmlr.tiersens.both.cells}, most often on the 8\,GB Mac and the Jetson; the 16\,GB CPU tier, the one this paper reports most, changes in none.
+
+\begin{table}[!htb]
+\centering
+\scriptsize
+\caption{Edge models that fit each device tier under stricter memory assumptions, with, in parentheses, the number of tasks whose best scored model that fits changes or disappears. As released: the snapshot's fit (fits or tight), with files of at least 3.5 bits; No tight files: only files whose computed need is at most 0.9 of usable memory; +buffer: text and vision-language GGUF files of at least 2\,GB need \AV{dmlr.tiersens.buf}\,GB more; Both: the two together. Usable memory as in Appendix~\ref{app:tiers}.}
+\label{tab:dmlr-tiersens}
+\gentab{tab_dmlr_tiersens}
+\end{table}
+
 \paragraph{Measured peak memory.} To check the computed need against a measurement, we drew \AV{mem.nall} text GGUF files from the snapshot (one per model, spread evenly over log file size from 0.1 to 11\,GB, fixed seed; \path{bench/memcheck/}) and ran each with \texttt{llama-bench} on the 16\,GB GitHub-hosted runners at a 4,096-token context (\texttt{-d 4096}), with weights read into memory rather than memory-mapped, recording the peak resident set size with \path{/usr/bin/time -v} (run \AV{mem.run}). \AV{mem.n} files ran; \AV{mem.nfail} could not be loaded by llama.cpp (vision-tower, draft-model and legacy GPT-2 files). The measured peak is a median \AV{mem.ratio.median}\% of the computed need (\AV{mem.ratio.min}--\AV{mem.ratio.max}\%; Figure~\ref{fig:x-memcheck}). The fixed 0.5\,GB overhead overstates small files; for the \AV{mem.big.n} files of at least 2\,GB, which decide fit on most tiers, the measurement is a median \AV{mem.big.ratio.median}\% of the computed need and above it for \AV{mem.big.under}, by up to \AV{mem.diff.max}\,GB, mostly from llama.cpp's compute buffers at a 2,048-token batch. The largest measured peak is \AV{mem.maxgb}\,GB, and no file crosses the 12\,GB usable bound of the host tier in either direction. Tight fits (above $0.9\times$ usable memory) on smaller tiers may therefore not load; the tight flag marks them.
 
 \begin{figure}[!htb]
@@ -214,6 +224,8 @@ A window of \AV{x.licsnap.days} days is short, so these counts are a floor on mo
 \section{Models behind the frontier table}
 \label{app:dmlr-names}
 This section continues Section~\ref{sec:f-reach}. Table~\ref{tab:dmlr-names} names, for each row of Table~\ref{tab:frontier}, the best open model and the best scored model that fits the 16\,GB tier under the upper and the lower bound. $^h$: a leaderboard row resolved to a model by hand (Section~\ref{sec:validation}), which has no Hub repository of its own in the dataset.
+
+\paragraph{How the gap depends on the scale.} Over the \AV{dmlr.lvl.default.n} accuracy-type gap metrics of Table~\ref{tab:frontier} (the text arena, a rating rather than a ratio, is reported apart: \AV{dmlr.lvl.arena.ratio}), the best model that fits reaches a median \AV{dmlr.lvl.default.median}\% of the best open model (\AV{dmlr.lvl.default.min}--\AV{dmlr.lvl.default.max}). Against the third-best open model instead of the best, to reduce the weight of one strong or mis-scored reference, the median is \AV{dmlr.lvl.top3.median}\% (\AV{dmlr.lvl.top3.min}--\AV{dmlr.lvl.top3.max}). Rescaled between the lowest- and highest-scored model (the Rng.\ column), it is \AV{dmlr.lvl.rng.median}\% (\AV{dmlr.lvl.rng.min}--\AV{dmlr.lvl.rng.max}); this scale depends on which weak models a source happens to list. Subtracting the chance score applies to \AV{dmlr.lvl.chance.nfloor} metric (GPQA Diamond, 25\%) and leaves the median at \AV{dmlr.lvl.chance.median}\%. The range across metrics is wide under every scale, so the per-metric values, not one median, describe the gap.
 \begin{table}[!htbp]
 \centering
 \caption{\textbf{The models behind each row of Table~\ref{tab:frontier}.} Snapshot \AV{dmlr.snapshot.version}.}
