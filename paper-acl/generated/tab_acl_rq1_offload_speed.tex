@@ -16,6 +16,6 @@ gpt-oss-20b & 21 & 3.6 & Q4\_K\_M$^\dagger$ & 2.21 & 0.9 & 12 \\
 deepseek-moe-16b-chat & 16 & 2.8 & Q4\_K\_M$^\dagger$ & 1.72 & 1.2 & 16 \\
 Qwen1.5-MoE-A2.7B & 14 & 2.7 & Q4\_K\_M$^\dagger$ & 1.66 & 1.2 & 17 \\
 \midrule
-\multicolumn{7}{@{}p{0.95\linewidth}@{}}{\footnotesize PREDICTED, unmeasured, never pooled with measured speeds. GB/token = file size $\times$ active/total parameters. SSD-bound: every token streams its active weights from an SSD at 2\,GB/s (no cache hits). RAM-cached: all active experts stay in RAM, atlas bandwidth model (tier bandwidth $\times$ fitted llama.cpp efficiency / GB per token). The expert eviction policy and routing locality decide where real speed falls. $^\dagger$ file size extrapolated.} \\
+\multicolumn{7}{@{}p{0.95\linewidth}@{}}{\footnotesize PREDICTED, unmeasured, never pooled with measured speeds. GB/token = file size $\times$ active/total parameters. SSD-bound: every token streams its active weights from an SSD at 2\,GB/s (no cache hits). RAM-cached: all active experts stay in RAM, catalog bandwidth model (tier bandwidth $\times$ fitted llama.cpp efficiency / GB per token). The expert eviction policy and routing locality decide where real speed falls. $^\dagger$ file size extrapolated.} \\
 \bottomrule
 \end{tabular}
