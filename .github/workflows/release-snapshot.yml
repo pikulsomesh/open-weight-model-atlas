@@ -12,7 +12,7 @@ on:
         description: "Snapshot name"
         default: "2026-12"
       snapshot_commit:
-        description: "Commit holding site/data/atlas.json for this snapshot"
+        description: "Commit holding site/data/atlas.json for this snapshot (must match SNAP_COMMIT in paper-dmlr/release_assets.py)"
         default: "cd2fa04"
       build_run:
         description: "Data-build run whose raw/ artifact holds the ingest inputs"
@@ -50,16 +50,16 @@ jobs:
         run: |
           set -euo pipefail
           out="dist/atlas-$SNAP"; mkdir -p "$out"
-          git show "$SNAP_COMMIT:site/data/atlas.json" > "$out/atlas-$SNAP.json"
+          sudo apt-get install -y -qq pandoc > /dev/null
+          # snapshot JSON, Croissant record and datasheet for this snapshot (checks the paper's checksum)
+          python3 paper-dmlr/release_assets.py "$out"
           git archive --format=tar.gz --prefix="open-weight-model-atlas-$SNAP/" "$SNAP_COMMIT" > "$out/source-$SNAP.tar.gz"
           tar -czf "$out/raw-inputs-$SNAP.tar.gz" -C raw .
-          cp paper/metadata/croissant.json "$out/croissant.json"
-          cp paper/metadata/datasheet.md "$out/datasheet.md"
           for f in "docs/reports/raw_manifest_run$RUN.tsv" "docs/reports/offline_rebuild_run$RUN.json"; do
             [ -f "$f" ] && cp "$f" "$out/"
           done
           cp CITATION.cff LICENSE DATA_LICENSE "$out/" 2>/dev/null || true
-          (cd "$out" && sha256sum * > SHA256SUMS)
+          (cd "$out" && sha256sum $(ls | grep -v SHA256SUMS) > SHA256SUMS)
           cat "$out/SHA256SUMS"
       - uses: actions/upload-artifact@v4
         with:
@@ -82,7 +82,7 @@ jobs:
           bucket=$(echo "$dep" | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"]["bucket"])')
           doi=$(echo "$dep" | python3 -c 'import json,sys; print(json.load(sys.stdin)["metadata"]["prereserve_doi"]["doi"])')
           # write the reserved DOI into the archived Croissant record, then refresh checksums
-          python3 tools/zenodo_metadata.py --snapshot "$SNAP" --croissant "dist/atlas-$SNAP/croissant.json" --doi "$doi"
+          python3 tools/zenodo_metadata.py --snapshot "$SNAP" --croissant "dist/atlas-$SNAP/croissant-$SNAP.json" --doi "$doi"
           (cd "dist/atlas-$SNAP" && sha256sum $(ls | grep -v SHA256SUMS) > SHA256SUMS)
           for f in dist/atlas-$SNAP/*; do
             curl -sfS -H "Authorization: Bearer $ZENODO_TOKEN" --upload-file "$f" "$bucket/$(basename "$f")" > /dev/null
