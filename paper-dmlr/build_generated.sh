@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Regenerate paper-dmlr/generated/ from pinned inputs:
 #   code and measurement files at commit 3998dd9 (the arXiv r38 build), and
-#   site/data/atlas.json from commit cd2fa04 (snapshot 2026-12, SHA-256 89ab9b4c...).
+#   site/data/atlas.json from commit cd2fa04 (snapshot 2026-12, SHA-256 89ab9b4c...), or the
+#   snapshot file named by SNAPSHOT_FILE (e.g. snapshots/2026-12.1/atlas-2026-12.1.json, the corrected build).
 # The numbers then equal the r38 build key for key. Later commits changed calibration.csv
 # (more speed runs), which would move the speed numbers; do not generate from main.
 set -euo pipefail
@@ -11,7 +12,11 @@ CODE_COMMIT=3998dd9
 SNAP_COMMIT=cd2fa04
 rm -rf "$WT"; git -C "$REPO" worktree prune
 git -C "$REPO" worktree add -f --detach "$WT" "$CODE_COMMIT" >/dev/null
-git -C "$REPO" show "$SNAP_COMMIT:site/data/atlas.json" > "$WT/site/data/atlas.json"
+if [ -n "${SNAPSHOT_FILE:-}" ]; then
+  cp "$REPO/$SNAPSHOT_FILE" "$WT/site/data/atlas.json"
+else
+  git -C "$REPO" show "$SNAP_COMMIT:site/data/atlas.json" > "$WT/site/data/atlas.json"
+fi
 echo "atlas.json sha256: $(sha256sum "$WT/site/data/atlas.json" | cut -c1-16)"
 OUT="$REPO/paper-dmlr/generated"
 rm -rf "$OUT"; mkdir -p "$OUT"

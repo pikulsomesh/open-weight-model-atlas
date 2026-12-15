@@ -211,6 +211,17 @@ A window of \AV{x.licsnap.days} days is short, so these counts are a floor on mo
 
 \FloatBarrier
 \FloatBarrier
+\section{Models behind the frontier table}
+\label{app:dmlr-names}
+This section continues Section~\ref{sec:f-reach}. Table~\ref{tab:dmlr-names} names, for each row of Table~\ref{tab:frontier}, the best open model and the best scored model that fits the 16\,GB tier under the upper and the lower bound. $^h$: a leaderboard row resolved to a model by hand (Section~\ref{sec:validation}), which has no Hub repository of its own in the dataset.
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{The models behind each row of Table~\ref{tab:frontier}.} Snapshot \AV{dmlr.snapshot.version}.}
+\label{tab:dmlr-names}
+\scriptsize
+\gentab{tab_dmlr_frontier_names}
+\end{table}
+
 \section{Frontier on harness-only metrics}
 \label{app:frontier-design}
 This section continues Section~\ref{sec:f-reach}.
@@ -398,11 +409,11 @@ This section continues Section~\ref{sec:validation}. We perturb each speed ranki
 \section{What the website returns}
 \label{app:site}
 This section continues Section~\ref{sec:site}.
-\textbf{Worked queries.} Table~\ref{tab:x-queries} shows what the atlas returns for six questions a reader might bring, read from the released cells (one per task, hardware tier and model) exactly as the website shows them. Each answer is the highest-scoring file that fits the device, with the license tier and the evidence level of both score and speed, so the reader can see when an answer rests on a \lev{predicted} retention or a \lev{predicted} speed. The first and third answers are quantized files whose scores come from the curated retention prior, not from a run; the website marks them the same way. We audited every released cell the same way. Of the \AV{x.qaudit.speeds} \lev{predicted} LLM speeds in the snapshot, \AV{x.qaudit.over} need 100\% or more of their tier's peak bandwidth, and every named file fits within the tier's usable memory. But in \AV{x.qaudit.mislab} of \AV{x.qaudit.cells} cells the label said \emph{fits} where the named file is \emph{tight}, because the build labelled a cell by its best-fitting file, not by the file it names; the table shows the named file's own fit, and the build now labels cells by the named file.
+\textbf{Worked queries.} Table~\ref{tab:x-queries} shows what the atlas returns for five questions a reader might bring, all outside language-model choice, read from the released cells (one per task, hardware tier and model) exactly as the website shows them. Each answer is the highest-scoring file that fits the device, with the license tier and the evidence level of both score and speed, so the reader can see when an answer rests on a \lev{predicted} retention or a \lev{predicted} speed. The first and third answers are quantized files whose scores come from the curated retention prior, not from a run; the website marks them the same way. We audited every released cell the same way. Of the \AV{x.qaudit.speeds} \lev{predicted} LLM speeds in the snapshot, \AV{x.qaudit.over} need 100\% or more of their tier's peak bandwidth, and every named file fits within the tier's usable memory. But in \AV{x.qaudit.mislab} of \AV{x.qaudit.cells} cells the label said \emph{fits} where the named file is \emph{tight}, because the build labelled a cell by its best-fitting file, not by the file it names; the table shows the named file's own fit, and the build now labels cells by the named file.
 \begin{table}[!htb]
 \centering
 \scriptsize
-\caption{\textbf{What a reader gets for six common requests.} Answers as returned by the released cells (the website's lookup). Score: frontier-relative score (Eq.~\ref{eq:norm}), against the best commercially usable model where the query asks for commercial use; Speed: on the named device; Evidence: level of the score and of the speed. Newer: edge models of the task released after the answer, with a file that fits the device and no score yet (commercially usable ones for commercial queries); any of them could beat the answer. \lev{predicted} values come from the retention prior or from Eq.~\ref{eq:speed} and are shown, never used in the paper's analyses. Fit: the named file's own fit and its computed need against the tier's usable memory (Appendix~\ref{app:tiers}; the 8\,GB Mac is an Apple unified-memory tier at a 67\% share, not the 8\,GB CPU laptop with 4\,GB usable). A predicted speed applies the efficiency fitted against measured (triad) bandwidth to the device's cited peak bandwidth, so it is an upper estimate; the chat row implies \AV{x.q0.eff}\% of the M1's peak (file bytes per token times speed), and a predicted speed that would need 100\% or more is shown as --. $^\circ$: no model above 10B is scored in that task, so the score is relative to the best edge model.}
+\caption{\textbf{What a reader gets for five common requests.} Answers as returned by the released cells (the website's lookup). Score: frontier-relative score (Eq.~\ref{eq:norm}), against the best commercially usable model where the query asks for commercial use; Speed: on the named device; Evidence: level of the score and of the speed. Newer: edge models of the task released after the answer, with a file that fits the device and no score yet (commercially usable ones for commercial queries); any of them could beat the answer. \lev{predicted} values come from the retention prior or from Eq.~\ref{eq:speed} and are shown, never used in the paper's analyses. Fit: the named file's own fit and its computed need against the tier's usable memory (Appendix~\ref{app:tiers}; the 8\,GB Mac is an Apple unified-memory tier at a 67\% share, not the 8\,GB CPU laptop with 4\,GB usable). A predicted speed applies the efficiency fitted against measured (triad) bandwidth to the device's cited peak bandwidth, so it is an upper estimate; the chat row implies \AV{x.q0.eff}\% of the M1's peak (file bytes per token times speed), and a predicted speed that would need 100\% or more is shown as --. $^\circ$: no model above 10B is scored in that task, so the score is relative to the best edge model.}
 \label{tab:x-queries}
 \gentab{tab_x_queries}
 \end{table}

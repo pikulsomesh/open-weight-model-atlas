@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T18:59:25+00:00",
+  "generated_at": "2026-12-15T20:11:06+00:00",
   "placeholder": false,
   "font": "Helvetica",
   "inputs": {
@@ -58,6 +58,7 @@
     "numbers.tex",
     "robustness.json",
     "tab_coverage.tex",
+    "tab_dmlr_frontier_names.tex",
     "tab_fit_sens.tex",
     "tab_frontier.tex",
     "tab_frontier_ci.tex",
