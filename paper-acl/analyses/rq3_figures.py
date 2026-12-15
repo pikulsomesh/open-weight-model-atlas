@@ -103,7 +103,7 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
             v = _audit_vals(op_rows, s)
             if s == "atlas":
                 ref_row(axA, i)
-                axA.text(1.0, i, "0 by construction (screened)", va="center", ha="left", fontsize=8,
+                axA.text(1.0, i, "0 (screened)", va="center", ha="left", fontsize=8,
                          color=st.GRAY_DARK, style="italic")
                 continue
             for j, (k, c, hatch, lb) in enumerate(bars):
@@ -121,7 +121,7 @@ def draw_main(plt, st, M, rows, op_rows, jt, xpairs=None):
         axA.set_xlim(0, 64)
         axA.set_xticks([0, 20, 40, 60])
         axA.set_xlabel("Picks breaking a constraint (%)")
-        axA.legend(loc="lower right", bbox_to_anchor=(1.0, 0.01), frameon=False, handlelength=1.0,
+        axA.legend(loc="lower right", bbox_to_anchor=(1.0, 0.06), frameon=False, handlelength=1.0,
                    handletextpad=0.4, labelspacing=0.25, borderaxespad=0.1)
 
         # B: coverage, picks with no score on the cell's metric (not a constraint)
