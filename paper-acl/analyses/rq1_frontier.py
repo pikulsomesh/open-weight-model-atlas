@@ -2307,7 +2307,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     fig = plt.figure(figsize=(W, H), layout="constrained")
     fig.get_layout_engine().set(w_pad=0.015, h_pad=0.015, wspace=0.035, hspace=0.02)
     top, bot, keyf = fig.subfigures(3, 1, height_ratios=[1.0, 0.94, 0.16])   # rows lay out independently
-    axEV, axA, axB = top.subplots(1, 3, width_ratios=[1.3, 1.0, 0.85])
+    axEV, axA, axB = top.subplots(1, 3, width_ratios=[1.22, 1.1, 0.85])
     axC, axD, axF = bot.subplots(1, 3, width_ratios=[1.05, 1.0, 0.9])
     fl = lambda p: FLABEL.get(p["metric"], MLABEL.get(p["metric"], p["metric"]))  # noqa: E731
     dv = lambda p: 2 if p["class"] == "arena" else 1  # noqa: E731
@@ -2361,7 +2361,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
         for j in range(M.shape[1]):
             v = M[i, j]
             axA.text(j, i, "-" if np.isnan(v) else f"{v:.0f}", ha="center", va="center",
-                     fontsize=AN - (0.6 if v >= 99.5 else 0),
+                     fontsize=AN - (1.0 if v >= 99.5 else 0),
                      color=st.GRAY if np.isnan(v) else ("white" if v >= 70 else st.INK))
     axA.axvline(len(CAPS) - 0.5, color="white", linewidth=3)
     axA.set_xticks(range(len(cols)))
@@ -2452,18 +2452,25 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     # D: license cost per device tier, over the gap metrics
     gapm = [p for p in shown if p["class"] == "gap"]
     tl = TIERS_ALL
-    med_, max_ = [], []
+    med_, max_, sig_ = [], [], []
+    pick = lambda p, k, t: ((views[p["metric"]].get(f"{k}.{t}") or {}).get("INH-q") or {})  # noqa: E731
     for t, _ in tl:
-        dd = []
+        dd, sg = [], []
         for p in gapm:
-            a_ = ((views[p["metric"]].get(f"memory.{t}") or {}).get("INH-q") or {}).get("score")
-            b_ = ((views[p["metric"]].get(f"both.{t}") or {}).get("INH-q") or {}).get("score")
+            a_, b_ = pick(p, "memory", t).get("score"), pick(p, "both", t).get("score")
             if a_ is not None and b_ is not None:
                 dd.append(a_ - b_)
+                if a_ - b_ > 0:
+                    sg.append((p["metric"], pick(p, "memory", t).get("model"), pick(p, "both", t).get("model")))
+        sig_.append(tuple(sg))
         med_.append(np.median(dd) if dd else np.nan)
         max_.append(max(dd) if dd else np.nan)
     yy = np.arange(len(tl))
     axD.barh(yy, med_, color=st.RED, height=0.66, label="Median")
+    # tiers whose bars come from the very same license swaps (same picks, same cells) say so inside the bar
+    for i_, sg in enumerate(sig_):
+        if sg and sig_.count(sg) > 1 and med_[i_] > 2.5:
+            axD.text(0.25, i_, f"same {len(sg)} swaps", va="center", ha="left", fontsize=AN - 1, color="white")
     axD.plot(max_, yy, linestyle="none", marker="|", markersize=6.5, markeredgewidth=1.6, color=st.INK, label="Max")
     axD.set_yticks(yy)
     axD.set_yticklabels([lab.replace("Laptop ", "Laptop ").replace("Pi 5 ", "Pi ") for _, lab in tl])
