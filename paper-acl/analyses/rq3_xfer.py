@@ -176,7 +176,7 @@ def table(M, pairs, path, path_pairs):
                  f"{_f(p['downloads'][0])} & {_f(p['newest'][0])} & {_f(p['native'], '{:.0f}')} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     if empty:
-        L.append(f"\\\\[2pt]{{\\footnotesize {empty} further pairs have no cell with two feasible models.}}")
+        L.append(f"\\par\\vspace{{2pt}}{{\\footnotesize {empty} further pairs have no cell with two feasible models.}}")
     path_pairs.write_text("\n".join(L) + "\n")
 
 

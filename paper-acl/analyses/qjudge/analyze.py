@@ -69,7 +69,10 @@ def main(argv=None) -> int:
     K: dict[str, str] = {}
 
     def put(k, v, fmt="{:.1f}"):
-        K[k] = fmt.format(v) if isinstance(v, (float, np.floating)) else str(v)
+        if isinstance(v, (float, np.floating)) or (isinstance(v, (int, np.integer)) and not isinstance(v, bool) and fmt != "{:.1f}"):
+            K[k] = fmt.format(v)
+        else:
+            K[k] = str(v)
 
     def wr_of(idx):  # Arena-Hard win rate over primary games (rep 0, both orders)
         s = [0.5 + 0.5 * np.sign(g[2]) for i in idx for g in games[i] if g[1] == 0]
@@ -235,7 +238,7 @@ def main(argv=None) -> int:
         rk = lambda v: np.argsort(np.argsort(v))  # noqa: E731
         put("acl.qj.rho.ifeval", float(np.corrcoef(rk(xs), rk(ys))[0, 1]), "{:+.2f}")
 
-    put("acl.qj.judge.model", state.get("model", ""), "{}")
+    put("acl.qj.judge.model", {"claude-opus-5-5": "Claude Opus 5.5"}.get(state.get("model", ""), state.get("model", "")), "{}")
     put("acl.qj.judge.effort", state.get("effort", ""), "{}")
     if "cost_usd" in state:
         put("acl.qj.cost.usd", state["cost_usd"], "{:.0f}")
