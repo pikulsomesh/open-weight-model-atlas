@@ -114,6 +114,7 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 \autotab{tab_acl_rq1_refage}{Age of each metric's reference score at the snapshot, and the newest self-reported alternative.}{tab:acl-rq1-refage}
 \autotab{tab_acl_rq1_sensitivity}{Sensitivity of the 16\,GB predicted median to fit rule, reference choice, score age, self-reported rows and the lowest bit width counted.}{tab:acl-rq1-sensitivity}
 \autotab{tab_acl_rq1_coverage}{Scored share of edge language models by size band and download quartile.}{tab:acl-rq1-coverage}
+\autotab{tab_acl_rq1_memerr}{Memory estimate error on the peak-memory check: observed peak minus the computed estimate (GB), by file size and by bit class. Positive: the estimate was too low.}{tab:acl-rq1-memerr}
 \autotab{tab_acl_rq1_offload_speed}{\lev{predicted} decode speed (tokens/s) under expert offload on the 16\,GB laptop, unmeasured and never pooled with measured speeds. Lower bound: every token streams its active weights from SSD. Upper bound: all active experts stay in RAM. The eviction policy decides where real speed falls.}{tab:acl-rq1-offload-speed}
 \autotabpair{tab_acl_rq1_kvcount}{Edge language models that fit each tier with a 16-bit or an 8-bit key-value cache, at 4k, 32k and 128k tokens (\lev{predicted} memory).}{tab:acl-rq1-kvcount}{tab_acl_rq1_offload}{Mixture-of-experts expert offload as a \lev{predicted}, unmeasured fit variant: models added per tier and the one 16\,GB frontier cell that moves. Speed under offload is not modelled.}{tab:acl-rq1-offload}
 \autotab{tab_acl_rq1_funnel}{From scored models to the frontier: the number of models kept at each step per metric (base checkpoints removed, hand-resolved and reference rows added, files that fit the 16\,GB laptop).}{tab:acl-rq1-funnel}
@@ -123,6 +124,30 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 \autotab{tab_acl_rq1_cells}{Headline cells with the number of candidates and item-bootstrap 95\% intervals that re-select the best model in each resample.}{tab:acl-rq1-cells}
 
 Figures~\ref{fig:acl-rq1-app-tiers} and~\ref{fig:acl-rq1-app-ci} and Tables~\ref{tab:acl-rq1-caps}--\ref{tab:acl-rq1-coverage} expand \S\ref{sec:frontier}. The parameter-cap table ignores memory and shows how fast each metric saturates with size among original checkpoints. The views table separates the license rule from the memory rule on the 16\,GB laptop for each evidence label. The tier table repeats the \lev{predicted} frontier on all ten edge tiers. The reference-age table flags references older than 12 months and the newest self-reported score that would replace them if self-reports were allowed (they are not). The sensitivity table varies one analysis choice at a time and reports the 16\,GB median; the coverage table shows that scored models are concentrated among the most downloaded 4--10B models.
+
+\paragraph{Does our harness rank models like the published scores?} On the \AV{acl.rq1.harness.ifeval.n} models
+whose leaderboard IFEval score we re-ran (our Q8\_0 files, one llama.cpp build), our scores order the models almost as the
+published ones do: Kendall $\tau=\AV{acl.rq1.harness.ifeval.tau}$ (95\% bootstrap interval
+\AV{acl.rq1.harness.ifeval.tau.lo}--\AV{acl.rq1.harness.ifeval.tau.hi}) and Spearman
+$\rho=\AV{acl.rq1.harness.ifeval.rho}$ (\AV{acl.rq1.harness.ifeval.rho.lo}--\AV{acl.rq1.harness.ifeval.rho.hi}).
+The published top five stay our top five, with \AV{acl.rq1.harness.ifeval.top5.swaps} of the
+\AV{acl.rq1.harness.ifeval.top5.pairs} pairs among them in the opposite order. \AV{acl.rq1.harness.ifeval.failed} of
+the \AV{acl.rq1.harness.ifeval.tried} models we tried (\AV{acl.rq1.harness.ifeval.failrate}\%) produced no score
+(\AV{acl.rq1.harness.ifeval.failed.names}); for three of them llama.cpp cannot convert the architecture or
+tokenizer. Our GPQA Diamond runs cover
+\AV{acl.rq1.harness.gpqa.n} model, too few for a rank statistic.
+
+\paragraph{How wrong is the memory estimate?} On the \AV{acl.rq1.memerr.n} files of the peak-memory check, observed
+peak minus the atlas estimate has a median of \AV{acl.rq1.memerr.median}\,GB, a 90th percentile of
+\AV{acl.rq1.memerr.p90}\,GB and a maximum of \AV{acl.rq1.memerr.max}\,GB; the estimate is too low for
+\AV{acl.rq1.memerr.under.n} files (\AV{acl.rq1.memerr.under.pct}\%; Table~\ref{tab:acl-rq1-memerr}). The error
+grows with file size (Spearman \AV{acl.rq1.memerr.rho.disk}; median \AV{acl.rq1.memerr.big.median}\,GB for files of at
+least 2\,GB, \AV{acl.rq1.memerr.small.median}\,GB below) and with the cache share of the estimate
+(\AV{acl.rq1.memerr.rho.kv}). The sample has no mixture-of-experts file, every file ran at
+\AV{acl.rq1.memerr.ctx}, and vocabulary size is \AV{acl.rq1.memerr.vocab}, so we cannot test those factors. Adding the
+90th-percentile error to every estimate would flip \AV{acl.rq1.memerr.flip.cells} of \AV{acl.rq1.memerr.flip.feasible}
+fitting (file, tier) cells (\AV{acl.rq1.memerr.flip.pct}\%) to not fitting across the ten tiers; on the
+16\,GB laptop it flips \AV{acl.rq1.memerr.flip.host} file.
 
 \paragraph{Cache precision and expert offload.} Two runtime options change what fits without changing any score.
 An 8-bit key-value cache halves the cache: of the \AV{acl.rq1.kvcount.models} edge language models, the number that
@@ -205,6 +230,14 @@ Figures~\ref{fig:acl-rq2-app-ladder} and~\ref{fig:acl-rq2-app-ifeval} show every
   lossless, retention-adjusted, and 16-bit files only.}
   \label{fig:rq3-app-tolerance}
 \end{figure*}
+\begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq3_app_xfer}\caption{\textbf{A score on one metric is a poor proxy for another, and overlap is thin.} \textbf{A} Gap (points)
+  on the target metric of the model picked with the selection metric, after the reserve and license screens; the
+  target oracle has gap 0. \textbf{B, C} Gap of the screened largest (B) and most downloaded (C) pick minus the
+  transferred pick's gap; red = transfer better. Hatched cells have fewer than \AV{acl.rq3.xfer.minmodels} models
+  scored on both metrics (n shown). MTEB and rerank nDCG@10 share no model with the text metrics and are left out.
+  Scores are PUBLISHED or MEASURED; memory is PREDICTED.}\label{fig:rq3-app-xfer}\end{figure*}
+\autotab{tab_acl_rq3_xfer}{Cross-task transfer: mean gap (points) to the best feasible model on the target metric. Pairs used: selection metrics with at least \AV{acl.rq3.xfer.minmodels} models scored on both metrics. All comparators pass the same reserve and license screens. The oracle picks with the target itself and is an upper bound, not a strategy.}{tab:rq3-xfer}
+\autotab{tab_acl_rq3_xfer_pairs}{Cross-task transfer for every ordered pair with at least one testable cell. $^\dagger$Fewer than \AV{acl.rq3.xfer.minmodels} models with both scores (not pooled). CI: cluster bootstrap over device tiers. Native: share of picks whose deployed file is the scored unquantized checkpoint.}{tab:rq3-xfer-pairs}
 \autotab{tab_acl_rq3_task}{Gap to the best feasible model per metric (mean points). $^\dagger$Elo-implied, not pooled.}{tab:rq3-task}
 \autotab{tab_acl_selection}{Five selection strategies over \AV{acl.rq3.cells} cells (means, 95\% cluster-bootstrap intervals over metrics). Gap: points below the best feasible model. Over reserve: picks leaving less than 10\% of usable memory. License fails: commercial cells whose pick is not commercially usable. W/T/L: cells where the joint pick is better / within \AV{acl.rq3.tie.pts} point / worse.}{tab:acl-selection}
 \autotab{tab_acl_rq3_evidence}{The same picks judged under three evidence labels: lossless (quantized files keep the original score), the deployed file's measured or predicted retention, and 16-bit files only. Joint gain: joint pick minus the strategy's pick (points, 95\% cluster bootstrap).}{tab:rq3-evidence}
@@ -218,6 +251,29 @@ Figures~\ref{fig:acl-rq2-app-ladder} and~\ref{fig:acl-rq2-app-ifeval} show every
 Figures~\ref{fig:rq3-app-audit-tier} and~\ref{fig:rq3-app-tolerance} and Tables~\ref{tab:rq3-task}--\ref{tab:rq3-pertask} expand \S\ref{sec:selection}. A cell is one device tier, one language metric and one license requirement (any, or commercially usable); there are \AV{acl.rq3.cells} cells with a median of \AV{acl.rq3.cands.median} scored candidates each. Cells share models, so every interval is a bootstrap over metrics (clusters), not over cells. The robustness table changes one setting at a time; its held-out rows pick by one chat metric and judge on the other, and there the joint selection does not beat the largest model that fits.
 
 \paragraph{Reading guide.} Figure~\ref{fig:rq3-app-audit-tier} splits the constraint audit by device tier: memory-reserve breaks concentrate on the 8\,GB tiers, where the largest file that fits nominally leaves the least headroom, while license breaks appear on every tier because they depend on the model family, not on memory. Figure~\ref{fig:rq3-app-tolerance} shows that the order of the strategies does not change between a 1-point and a 5-point tolerance, or at the measured harness noise, and that screening every strategy for reserve and license closes most of the gap to the joint selection. Table~\ref{tab:rq3-task} gives the gap per metric; Table~\ref{tab:rq3-decomp} assigns each failing pick one exclusive cause; Table~\ref{tab:rq3-recon} reconciles the open-pool audit with the scored-pool selection tables, so the two denominators can be compared directly. Tables~\ref{tab:rq3-tol} and~\ref{tab:rq3-sig} test whether the quality ranking survives other tolerances and metric-level sign tests. Table~\ref{tab:rq3-judges} judges picks on scores they did not use; Table~\ref{tab:rq3-rob} changes one analysis setting at a time. Table~\ref{tab:rq3-examples} walks through three cells, and Table~\ref{tab:rq3-pertask} adds memory, reserve, license and measured speed for each task and strategy.
+
+\paragraph{Does a pick made with one metric transfer to another?}
+The joint selection ranks by the score it is judged on. To see what that score buys, we pick with one metric and
+judge on another. For each ordered pair of the seven language ratio metrics (LMArena as a target only), on every
+device tier and license need, we keep the edge models scored on both metrics that pass the same reserve and
+license screens. We pick the best model on the selection metric and report its gap to the best feasible model on
+the target metric. The screened largest, most downloaded and newest picks are the comparators. Picking with the
+target metric itself is an upper bound (gap 0), not a strategy.
+Overlap is the binding limit. Of the \AV{acl.rq3.xfer.ratio.pairs} ordered pairs of ratio metrics,
+\AV{acl.rq3.xfer.ratio.disjoint} share no model at all (embedders and rerankers are never scored on text metrics),
+and only \AV{acl.rq3.xfer.ratio.ok} have at least \AV{acl.rq3.xfer.minmodels} models with both scores; they all
+link IFEval with BigCodeBench or RULER 128k (\AV{acl.rq3.xfer.ratio.cells} cells). Over these pairs, the
+transferred pick is \AV{acl.rq3.xfer.ratio.xfer.gap} points below the best feasible model
+[\AV{acl.rq3.xfer.ratio.xfer.gap.lo}, \AV{acl.rq3.xfer.ratio.xfer.gap.hi}], against
+\AV{acl.rq3.xfer.ratio.largest.gap} for the screened largest and \AV{acl.rq3.xfer.ratio.downloads.gap} for the
+screened most downloaded pick. The intervals rest on \AV{acl.rq3.xfer.ratio.clusters} target metrics and are
+indicative only. The result is mixed (Figure~\ref{fig:rq3-app-xfer}). RULER 128k transfers to IFEval with no loss,
+but BigCodeBench picks lose \AV{acl.rq3.xfer.bcb.ifeval.gap} IFEval points, more than the largest model. On
+LMArena, the IFEval pick is \AV{acl.rq3.xfer.ifeval.arena.gap} points below the best, behind the largest model
+(\AV{acl.rq3.xfer.ifeval.arena.largest.gap}). This repeats the negative held-out chat check: a score on one metric
+is not a proxy for another, so the selection needs a score on the metric the user cares about. In every pair the
+score comes from the unquantized checkpoint while the deployed file is quantized
+(\AV{acl.rq3.xfer.ratio.native.median}\% native precision), so the transfer gaps also assume lossless quantization.
 
 \paragraph{Why the audit needs no quality judge.} A pick that leaves less than 10\% of usable memory free, or that is not commercially usable when the cell requires it, fails whatever its score; the audit therefore holds even for picks with no \lev{published} or \lev{measured} score, which are reported separately as coverage. Only the quality comparison (success and gap) depends on a judge, and there the selection uses the same scores it is judged on; the held-out-judge rows are the check against that circularity.
 

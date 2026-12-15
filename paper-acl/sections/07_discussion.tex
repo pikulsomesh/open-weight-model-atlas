@@ -1,4 +1,4 @@
-\section{Discussion}
+\section{Conclusion}
 \label{sec:discussion}
 
-\paragraph{What changes a practitioner's choice.} Memory binds; the license rarely does (RQ4). Quantization costs about a point on most language tasks, more in long reasoning (RQ2). The usual shortcuts ignore both (RQ3). Medians hide a tail: the worst 4-bit IFEval pair changes by \AV{acl.rq2.if.worst} points, so test long reasoning and sub-4-bit files first.
+A local model must fit the device, keep its quality after quantization and allow the intended use; a leaderboard score covers none of these. Evidence-labelled frontiers show that reachable capability varies by task. 4-bit files keep most of their 8-bit instruction-following score, but the median hides a tail, and long reasoning needs its own test. Shortcuts break the reserve or the license need. Screening beats popularity more clearly than size, and does not transfer across metrics. Deployment evaluations should report task, file precision, memory, license and evidence label together.
