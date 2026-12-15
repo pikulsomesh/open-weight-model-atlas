@@ -1,0 +1,34 @@
+# Models planned for IFEval run 47686575302: ifeval/models.yaml at the run's commit 154f6e5.
+# Frozen so later additions to models.yaml (e.g. runner anchors) never count as failures of this run.
+DeepMount00/Llama-3.1-8b-ITA
+Polygl0t/Tucano2-qwen-3.7B-Instruct
+dphn/dolphin-2.9.3-mistral-7B-32k
+opencerebral/Boris-2-Instruct
+opencerebral/Boris-2-Think-Instruct
+Qwen/Qwen2.5-0.5B-Instruct
+h2oai/h2o-danube3-500m-chat
+meta-llama/Llama-3.2-1B-Instruct
+ibm-granite/granite-3.1-1b-a400m-instruct
+Qwen/Qwen2.5-1.5B-Instruct
+Qwen/Qwen2-1.5B-Instruct
+tiiuae/Falcon3-1B-Instruct
+LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct
+google/gemma-2-2b-it
+Qwen/Qwen2.5-3B-Instruct
+meta-llama/Llama-3.2-3B-Instruct
+tiiuae/Falcon3-3B-Instruct
+microsoft/Phi-3.5-mini-instruct
+microsoft/Phi-4-mini-instruct
+nvidia/Nemotron-Mini-4B-Instruct
+mistralai/Mistral-7B-Instruct-v0.1
+HuggingFaceH4/zephyr-7b-beta
+allenai/OLMo-2-1124-7B-Instruct
+tiiuae/Falcon3-7B-Instruct
+Qwen/Qwen2.5-7B-Instruct
+LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct
+NousResearch/Hermes-3-Llama-3.1-8B
+DeepMount00/Llama-3-8b-Ita
+ibm-granite/granite-3.1-8b-instruct
+allenai/Llama-3.1-Tulu-3-8B
+allenai/Llama-3.1-Tulu-3-8B-DPO
+VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct
