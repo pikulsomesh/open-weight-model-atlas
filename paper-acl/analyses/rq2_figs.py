@@ -152,7 +152,7 @@ def draw_main(res, st, plt, eq):
 
     # C: embedding retention curves --------------------------------------------------------------
     emb = res["emb"]
-    curves = [("int8", st.BLUE, "-", "int8"), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8"),
+    curves = [("int8", st.BLUE, "-", "int8 dyn."), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8 wts"),
               ("w4", st.RED, "--", "W4"), ("gguf", st.RED_DARK, "-", "GGUF")]
     xs = np.linspace(50, 105, 400)
     for key, col, ls, name in curves:

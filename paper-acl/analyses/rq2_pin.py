@@ -45,6 +45,18 @@ DATASETS = {
 GPQA_PAIR_RUNS = {"48740315601", "48671266704", "48699493084"}   # Q8_0 / Q4_K_M / Q4_K_M shard re-run (rq2_quant.load_gpqa)
 
 
+def _ref_fallback():
+    try:
+        import yaml
+        m = yaml.safe_load((Path(__file__).resolve().parents[2] / "retention/models.yaml").read_text())
+        return {x["model_id"]: x["ref_repos"] for x in m.get("llm", []) if x.get("ref_repos")}
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+REF_FALLBACK = _ref_fallback()
+
+
 def run_heads(root):
     p = root / "docs/reports/run_heads.json"
     return json.loads(p.read_text()) if p.exists() else {}
@@ -241,7 +253,11 @@ def build(root: Path, res: dict, out: Path, S) -> dict:
                                         else "not recorded"),
             "context_limit": a["ctx"], "generation_limit": a["gen"], "seed": a["seed"],
             "date": a["date"], "run": f"run {a['run']}" if a["run"] else "",
+            "note": (r.get("status", "") if status == "not recorded" else ""),
         })
+        if status == "not recorded" and a["family"] == "MC" and a["model"] in REF_FALLBACK:
+            table[-1]["note"] = ("reference file not in this repository: downloaded from one of "
+                                 + " / ".join(REF_FALLBACK[a["model"]]) + "; which one was not logged")
     # write CSV (no URLs anywhere)
     cols = list(table[0].keys())
     with (out / "acl_rq2_pin.csv").open("w", newline="") as fh:
