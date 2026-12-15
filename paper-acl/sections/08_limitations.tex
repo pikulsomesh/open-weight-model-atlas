@@ -12,10 +12,10 @@
 
 \paragraph{Selection evaluation.} The joint selection is judged on the scores it uses. Our checks with judges the selection never saw cover few metrics, and the held-out-metric check is negative. Few metric pairs share enough scored models to test whether a pick transfers across tasks. The results support constrained selection within a task, not a policy that transfers across tasks.
 
-\paragraph{Licensing and safety.} The catalog's tiers are a reading of the quoted license text, not legal advice. They cover use of the weights only and say nothing about the provenance or licensing of the training data. Local deployment removes provider-side monitoring, and some fine-tunes remove the safety tuning of their parents, which the catalog does not flag.
+\paragraph{Licensing and safety.} The catalog's tiers are a reading of the quoted license text, not legal advice. They cover use of the weights only and say nothing about the provenance or licensing of the training data. Running a model locally means no provider monitors its use. Some community fine-tunes strip their parent's safety training, and the catalog has no field for this.
 
 \section*{Ethical Considerations}
-This study uses a public catalog of metadata and benchmark results, adds measurements of public models, and adds no new model capability. Easier local deployment brings privacy and cost benefits but also removes provider-side monitoring, and some cataloged fine-tunes remove the safety tuning of their parents, which the catalog does not flag. License tiers are labelled as not legal advice.
+This study uses a public catalog of metadata and benchmark results, adds measurements of public models, and adds no new model capability. Choosing local models well helps privacy and cost, and it also moves use out of reach of provider monitoring. License tiers are labelled as not legal advice.
 
 \section*{Acknowledgments}
 AI tools were used to write code and to draft the manuscript; all materials were reviewed and authorized by the authors.

@@ -9,6 +9,7 @@ if [[ "${1:-}" != "--no-data" ]]; then
   python paper-acl/analyses/rq1_frontier.py
   python paper-acl/analyses/rq2_quant.py
   python paper-acl/analyses/rq3_selection.py
+  python paper-acl/analyses/protocol_derived.py
 fi
 cd paper-acl
 # Embed matplotlib's core-14 Helvetica in every ACL figure (ARR requires embedded fonts).
