@@ -19,3 +19,12 @@ Inputs: `curated/quant_retention_measured.csv` (MC ladders + KLD), `docs/reports
 PREDICTED long-context memory block (`paper/longctx.py`). Nothing under `paper/` is written.
 
 Draft text using the keys: `paper-acl/drafts/rq2_quantization.tex`.
+
+## Reproducibility pinning (rq2_pin.py)
+
+`make acl-rq2` also writes `paper-acl/generated/acl_rq2_pin.csv` (one row per measured artifact, run URLs scrubbed),
+`tab_acl_rq2_pin.tex` and the `acl.rq2.pin.*` keys. Revisions and file SHA-256 that the runs did not log are
+recovered on a CI runner by `tools/hf_pin_recover.py` (workflow `hf-pin`, triggered by a commit message holding
+`[hf-pin]`); its output `docs/reports/hf_pin_run<id>.csv` is read on the next `make acl-rq2`. Status per row:
+pinned (logged by the run), recovered (last commit at or before the run date; hash from the Hub at that commit),
+not recorded.
