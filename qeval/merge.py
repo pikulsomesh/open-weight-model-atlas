@@ -25,7 +25,8 @@ from pathlib import Path
 
 REF_ORDER = ["BF16", "F16", "Q8_0"]
 ITEM_FIELDS = ["prompt_strict", "prompt_loose", "base_pass", "plus_pass", "lang", "cs", "subject", "gold", "pred",
-               "cat", "n_calls", "error", "json_parsed", "exact", "field_acc",
+               "cat", "n_calls", "error", "json_parsed", "exact", "field_acc", "task_kind", "length", "hay",
+               "invalid", "prompt_tokens",
                "finish", "tokens", "forced", "reasoning_chars", "s"]
 
 
@@ -98,11 +99,13 @@ def main() -> int:
         # items: dedupe by (model, quant, mode, item); keep the latest record (re-runs of failed shards)
         items: dict[tuple, dict] = {}
         meta: dict[tuple, dict] = {}
+        failed: dict[tuple, dict] = defaultdict(dict)   # request/server failures, kept apart from quality
         for d in sorted(tr, key=lambda d: d["date_utc"]):
             if d.get("limit"):
                 continue
             for r in d["rows"]:
                 if r.get("score") is None:  # request error (flagged in the JSON); dropped from every pair
+                    failed[(d["id"], d["quant"], d["mode"])][str(r["item"])] = r.get("error", "")
                     continue
                 items[(d["id"], d["quant"], d["mode"], str(r["item"]))] = r
             meta[(d["id"], d["quant"], d["mode"])] = d
@@ -119,7 +122,8 @@ def main() -> int:
         buf = io.StringIO()
         w = csv.writer(buf)
         w.writerow(["id", "model_id", "quant", "mode", "n", "mean", "ci95_lo", "ci95_hi", "truncated", "mean_tokens",
-                    "repo", "revision", "file", "file_sha256", "llama_build", "cpu_models", "dataset_revision"])
+                    "repo", "revision", "file", "file_sha256", "llama_build", "cpu_models", "dataset_revision",
+                    "n_failed", "failures", "n_invalid"])
         for key, g in sorted(groups.items()):
             d = meta[key]
             xs = list(g.values())
@@ -129,7 +133,9 @@ def main() -> int:
             w.writerow([key[0], d["model_id"], key[1], key[2], len(xs), fmt(sum(xs) / len(xs)), fmt(lo), fmt(hi),
                         sum(1 for r in rows if r.get("finish") == "length"),
                         fmt(sum(r.get("tokens") or 0 for r in rows) / len(rows), 1), d["repo"], d["revision"], d["file"],
-                        d["file_sha256"], d["llama_build"], " | ".join(cpus), (d.get("dataset") or {}).get("revision", "")])
+                        d["file_sha256"], d["llama_build"], " | ".join(cpus), (d.get("dataset") or {}).get("revision", ""),
+                        len(failed.get(key, {})), ";".join(sorted(set(failed.get(key, {}).values()))),
+                        sum(1 for r in rows if r.get("invalid"))])
         (dst / f"{task}_run{run_id}_summary.csv").write_text(buf.getvalue())
         printed.write(f"## {task} summary\n{buf.getvalue()}\n")
         buf = io.StringIO()

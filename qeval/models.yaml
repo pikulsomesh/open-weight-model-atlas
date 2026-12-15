@@ -65,6 +65,11 @@ sets:
     models: *toolmodels
     quants: [Q8_0, Q4_K_M]
     modes: [nothink]
+  longctx:   # long-context quality Q4 vs Q8 (reviewer P1), RULER-style mk_niah + vt at 8k and 30k tokens
+    task: longctx
+    models: [llama-3.2-1b-it, qwen2.5-1.5b-it-q, qwen2.5-3b-it-q, llama-3.2-3b-it, phi-4-mini-it, qwen2.5-7b-it]
+    quants: [Q8_0, Q4_K_M]
+    modes: [nothink]
   code_rest:  # HumanEval+ models not finished in run 49212729699 (3 runner losses in evaluation + 1 cancelled)
     task: humanevalplus
     models: [granite-3.3-2b, gemma-3-4b-it, qwen3-4b, llama-3.1-8b-it]
@@ -87,5 +92,5 @@ gmmlu_languages: [en, zh, ar, hi, bn, sw, yo, de, ja, id]
 # Relative cost of one quant vs Q8_0 (CPU decode is memory-bound, so ~ file size); used for sharding.
 cost: {BF16: 1.9, F16: 1.9, Q8_0: 1.0, Q6_K: 0.8, Q5_K_M: 0.7, Q4_K_M: 0.6, Q4_0: 0.55, IQ4_XS: 0.55, Q3_K_M: 0.5, Q2_K: 0.42, IQ2_M: 0.4}
 # Q8_0 runner-hours per billion parameters for the whole task, one mode (calibrated: IFEval 8B Q8_0 ~7 h).
-task_hours_per_b: {bfcl: 0.2, jsonmode: 0.12, ifeval: 0.9, humanevalplus: 0.25, gmmlu: 0.9, gpqa_nothink: 1.6, gpqa_forced: 3.2, gpqa_think: 3.2, speed: 0.12}
+task_hours_per_b: {longctx: 0.8, bfcl: 0.2, jsonmode: 0.12, ifeval: 0.9, humanevalplus: 0.25, gmmlu: 0.9, gpqa_nothink: 1.6, gpqa_forced: 3.2, gpqa_think: 3.2, speed: 0.12}
 max_job_hours: 3.5

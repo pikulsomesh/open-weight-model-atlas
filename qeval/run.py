@@ -632,8 +632,133 @@ class JSONMode:
         return pmap(one, idx, self.parallel, "jsonmode")
 
 
+class LongCtx:
+    """RULER-style synthetic long-context probes at two context lengths (default 8k and 30k tokens, inside every
+    listed model's 32k+ window). To keep CPU prefill affordable each haystack is SHARED by several queries, so
+    llama-server reuses the cached prefix and only the question differs; items in one haystack are therefore not
+    independent (analysis bootstraps over haystacks).
+      mk_niah  multi-key needle retrieval: 12 needles "One of the special magic numbers for <key> is: <7 digits>."
+               in RULER's noise haystack; each query asks for one key; score = the exact number appears in the reply.
+      vt       variable tracking: 4 chains of 4 assignments (VAR A = 12345, VAR B = VAR A, ...) spread through the
+               haystack; each query asks for all variables equal to one chain's value; score = exact set match.
+    Failures are recorded separately from quality: http error / context overflow, server crash (OOM), empty reply,
+    reply cut at max_tokens."""
+    parallel = 1
+    NOISE = "The grass is green. The sky is blue. The sun is yellow. Here we go. There and back again. "
+    WORDS = ("amber anchor apple arrow aspen badge banjo basil beacon birch bison blade bloom bolt brass breeze brick "
+             "cabin cactus canal candle canyon cedar chalk cherry cider cliff clover cobalt comet coral cotton crane "
+             "crystal dagger daisy delta denim dune eagle ember falcon fern fiddle flint forest fossil garnet geyser "
+             "ginger glacier granite harbor hazel heron honey indigo island ivory jade jasper kettle lagoon lantern "
+             "lemon lilac linen lotus magnet maple marble meadow mint nectar nickel oasis olive onyx orbit orchid otter "
+             "pearl pepper pine plume prism quartz quill raven reef ripple river ruby saffron sage sapphire shell "
+             "silver slate spruce summit thistle thunder topaz tulip velvet violet walnut willow zephyr").split()
+
+    def __init__(self, job):
+        self.lengths = [int(x) for x in str(job.get("lengths") or "8192,30720").split(",")]
+        self.n_hay = int(job.get("haystacks") or 5)
+        self.qs = []   # one entry per (length, task, haystack); queries inside
+        for L in self.lengths:
+            for task in ("mk_niah", "vt"):
+                for h in range(self.n_hay):
+                    self.qs.append({"length": L, "task": task, "hay": h})
+        self.settings = {"lengths_tokens": self.lengths, "haystacks_per_length_task": self.n_hay,
+                         "queries_per_haystack": {"mk_niah": 12, "vt": 4}, "haystack": "RULER noise sentences",
+                         "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+                         "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+                         "seeds": "random.Random(f'{length}-{task}-{haystack}')", "parallel_slots": 1}
+        self.data = {"repo": "synthetic (qeval/run.py LongCtx)", "revision": "generator in this commit"}
+
+    def items(self):
+        return len(self.qs)
+
+    def ctx(self):
+        return max(self.lengths) + 2048
+
+    def build(self, srv, spec):
+        rng = random.Random(f"{spec['length']}-{spec['task']}-{spec['hay']}")
+        if spec["task"] == "mk_niah":
+            keys = rng.sample([f"{a}-{b}" for a in self.WORDS for b in self.WORDS if a != b], 12)
+            facts = [(k, str(rng.randint(1000000, 9999999))) for k in keys]
+            inserts = [f"One of the special magic numbers for {k} is: {v}." for k, v in facts]
+            queries = [(f"What is the special magic number for {k} mentioned in the provided text? Answer with the "
+                        f"number only.", {v}) for k, v in facts]
+        else:
+            chains, inserts, queries = [], [], []
+            names = rng.sample(["".join(rng.choice("ABCDEFGHIJKLMNOPQRSTUVWXYZ") for _ in range(5)) for _ in range(64)], 16)
+            for c in range(4):
+                val = str(rng.randint(10000, 99999))
+                vs = names[4 * c: 4 * c + 4]
+                inserts += [f"VAR {vs[0]} = {val}."] + [f"VAR {vs[j]} = VAR {vs[j - 1]}." for j in range(1, 4)]
+                queries.append((f"Find all variables that are assigned the value {val} in the text above, directly or "
+                                f"through other variables. Answer with the variable names only, separated by commas.",
+                                set(vs)))
+        # size the noise so haystack + inserts ~= target length in this model's own tokens
+        unit = len(post(srv.base + "/tokenize", {"content": self.NOISE})["tokens"])
+        n_units = max(10, (spec["length"] - 400) // max(1, unit))
+        body = [self.NOISE] * n_units
+        pos = sorted(rng.sample(range(1, n_units), len(inserts)))
+        if spec["task"] == "vt":   # keep each chain in order through the document
+            pass
+        for p_, ins in sorted(zip(pos, inserts), reverse=True):
+            body.insert(p_, ins + " ")
+        hay = "".join(body)
+        return hay, queries
+
+    def run(self, srv, job, mode, idx):
+        rows = []
+        for i in idx:
+            spec = self.qs[i]
+            t0 = time.time()
+            try:
+                hay, queries = self.build(srv, spec)
+                n_tok = len(post(srv.base + "/tokenize", {"content": hay})["tokens"])
+            except Exception as e:  # noqa: BLE001
+                rows.append({"item": f"{spec['task']}@{spec['length']}#{spec['hay']}:build", "score": None,
+                             "error": f"build {type(e).__name__}"})
+                continue
+            for qn, (q, gold) in enumerate(queries):
+                item = f"{spec['task']}@{spec['length']}#{spec['hay']}.{qn}"
+                prompt = ("Below is a long text. Read it carefully and answer the question at the end.\n\n" + hay +
+                          "\n\nQuestion: " + q)
+                err, text, fin, ntok, alive = "", "", "", 0, True
+                t1 = time.time()
+                try:
+                    r = post(srv.base + "/v1/chat/completions", {"messages": [{"role": "user", "content": prompt}],
+                                                                  "temperature": 0, "top_k": 1, "seed": 0,
+                                                                  "max_tokens": 64, "cache_prompt": True,
+                                                                  **think_kwargs(job, mode)}, timeout=5400)
+                    ch = r["choices"][0]
+                    text = THINK.sub("", ch["message"].get("content") or "").strip()
+                    fin, ntok = ch.get("finish_reason"), r["usage"]["completion_tokens"]
+                    pt = r["usage"].get("prompt_tokens")
+                except urllib.error.HTTPError as e:
+                    err, pt = f"http_{e.code}", None
+                except Exception as e:  # noqa: BLE001 - connection reset = server died (OOM)
+                    alive = srv.proc.poll() is None
+                    err, pt = ("server_crash" if not alive else f"{type(e).__name__}"), None
+                if err:
+                    score = None
+                elif not text:
+                    score, err = 0.0, "empty"
+                elif spec["task"] == "mk_niah":
+                    score = float(next(iter(gold)) in text)
+                else:
+                    got = set(re.findall(r"\b[A-Z]{5}\b", text))
+                    score = float(got == gold)
+                rows.append({"item": item, "task_kind": spec["task"], "length": spec["length"], "hay": spec["hay"],
+                             "score": score, "error": err, "invalid": err in ("empty",) or (fin == "length"),
+                             "finish": fin, "tokens": ntok, "prompt_tokens": pt, "haystack_tokens": n_tok,
+                             "s": round(time.time() - t1, 1), "response": text[:300]})
+                if not alive:
+                    return rows
+            print(f"[longctx {spec['task']}@{spec['length']} hay {spec['hay']}] "
+                  f"acc={sum((r.get('score') or 0) for r in rows if r.get('length') == spec['length']) / max(1, len([r for r in rows if r.get('length') == spec['length']])):.3f} "
+                  f"elapsed={time.time() - t0:.0f}s", flush=True)
+        return rows
+
+
 TASKS = {"ifeval": IFEval, "gpqa": GPQA, "humanevalplus": HumanEvalPlus, "gmmlu": GlobalMMLULite,
-         "bfcl": BFCL, "jsonmode": JSONMode}
+         "bfcl": BFCL, "jsonmode": JSONMode, "longctx": LongCtx}
 
 
 def run_speed(job: dict, path: str, bin_dir: str, limit: int) -> list[dict]:
