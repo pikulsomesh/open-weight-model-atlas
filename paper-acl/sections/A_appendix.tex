@@ -188,7 +188,7 @@ Among the served models, the best is \AV{acl.api.ratio.ifeval.nothink.ref} at
 Three served models (Mistral-Large-4, GLM-5.3-Flash, Inkling-2-Mini) ignored the request to disable thinking.
 Under the 1{,}280-token IFEval budget, \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored.trunc}\% of
 Mistral-Large-4's replies were truncated, and its score fell to \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored}.
-Fixed edge budgets are therefore not neutral for frontier reasoning models, and we report those rows separately (Table~\ref{tab:acl-api}). The reference runs are interim: rate limits left them at 65--87\% of items (starred $n$), and a resume run will complete them.
+Fixed edge budgets are therefore not neutral for frontier reasoning models, and we report those rows separately (Table~\ref{tab:acl-api}). Rate limits left a few items unscored (starred $n$); a last resume run will close them. Repeated requests for the same item gave the same GPQA verdict in \AV{acl.api.gpqa.kimik31pro.nothink.xrunagree}\% of cases, so greedy hosted serving is close to deterministic, though not exactly.
 
 %\FloatBarrier
 \section{Quantization: Provenance, Additional Figures and Tables}
