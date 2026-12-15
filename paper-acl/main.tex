@@ -54,17 +54,24 @@
   \setlength{\atw}{1.38\wd\atbox}\typeout{AUTOTAB #1 \the\wd\atbox\space col \the\columnwidth}%
   \ifdim\wd\atbox>1.08\columnwidth
     \ifdim\atw>\textwidth\setlength{\atw}{\textwidth}\fi
-    \begin{table*}[!tbp]\centering\resizebox{\atw}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{table*}%
+    \begin{table*}[!tp]\centering\resizebox{\atw}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{table*}%
   \else
     \ifdim\atw>\columnwidth\setlength{\atw}{\columnwidth}\fi
     \begin{table}[!htbp]\centering\resizebox{\atw}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{table}%
   \fi}
 %% Two narrow appendix tables side by side in one full-width float, widths in proportion to their natural widths.
 \newsavebox{\atboxb}\newlength{\atwa}\newlength{\atwb}
+% Two wide tables stacked in one float at natural size (no upscaling).
+\newcommand{\autotabstack}[6]{\sbox{\atbox}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#1}}\sbox{\atboxb}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#4}}%
+  \setlength{\atwa}{1.04\wd\atbox}\ifdim\atwa>\textwidth\setlength{\atwa}{\textwidth}\fi
+  \setlength{\atwb}{1.04\wd\atboxb}\ifdim\atwb>\textwidth\setlength{\atwb}{\textwidth}\fi
+  \begin{table*}[!tp]\centering
+  \resizebox{\atwa}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\vspace{6pt}
+  \resizebox{\atwb}{!}{\usebox{\atboxb}}\caption{#5}\label{#6}\end{table*}}
 \newcommand{\autotabpair}[6]{\sbox{\atbox}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#1}}\sbox{\atboxb}{\scriptsize\setlength{\tabcolsep}{3pt}\gentab{#4}}%
   \setlength{\atwa}{\dimexpr(\textwidth-1.5em)*\numexpr\wd\atbox/64\relax/\numexpr(\wd\atbox+\wd\atboxb)/64\relax\relax}%
   \setlength{\atwb}{\dimexpr\textwidth-1.5em-\atwa\relax}%
-  \begin{table*}[!tbp]\centering
+  \begin{table*}[!tp]\centering
   \begin{minipage}[t]{\atwa}\vspace{0pt}\resizebox{\atwa}{!}{\usebox{\atbox}}\caption{#2}\label{#3}\end{minipage}\hfill
   \begin{minipage}[t]{\atwb}\vspace{0pt}\resizebox{\atwb}{!}{\usebox{\atboxb}}\caption{#5}\label{#6}\end{minipage}
   \end{table*}}
@@ -103,7 +110,7 @@
 \AtBeginEnvironment{tabular}{\rowcolors{2}{atlasrow}{white}\arrayrulecolor{atlasred}}
 \setcounter{topnumber}{5}\setcounter{bottomnumber}{4}\setcounter{totalnumber}{9}\setcounter{dbltopnumber}{5}%
 \renewcommand{\topfraction}{.95}\renewcommand{\bottomfraction}{.95}\renewcommand{\textfraction}{.04}%
-\renewcommand{\floatpagefraction}{.9}\renewcommand{\dbltopfraction}{.95}\renewcommand{\dblfloatpagefraction}{.8}%
+\renewcommand{\floatpagefraction}{.9}\renewcommand{\dbltopfraction}{.88}\renewcommand{\dblfloatpagefraction}{.8}%
 \makeatletter % float pages in the appendix: start at the top and spread floats over the page instead of centring them
 \setlength{\@fptop}{0pt}\setlength{\@fpsep}{12pt plus 1fil}\setlength{\@fpbot}{0pt}%
 \setlength{\@dblfptop}{0pt}\setlength{\@dblfpsep}{12pt plus 1fil}\setlength{\@dblfpbot}{0pt}%
