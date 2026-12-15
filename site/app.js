@@ -36,7 +36,7 @@
     try { (await getJson("data/demo_models.json")).models.forEach((m) => m.atlas_model_id && st.demoIds.add(m.atlas_model_id)); } catch { /* optional */ }
     $("sample-banner").hidden = !st.sample;
     $("snapshot").textContent = `Snapshot ${st.atlas.atlas_version}, built ${String(st.atlas.generated_at).slice(0, 10)}.`;
-    if (window.ATLAS_CONFIG && window.ATLAS_CONFIG.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(window.ATLAS_CONFIG.repoUrl)}">Source code</a>.`);
+    if (window.ATLAS_CONFIG && window.ATLAS_CONFIG.repoUrl) $("footer").insertAdjacentHTML("beforeend", ` <a href="${esc(window.ATLAS_CONFIG.repoUrl)}">Source code</a>; <a href="${esc(window.ATLAS_CONFIG.repoUrl)}/releases">citable snapshot releases</a>.`);
     // First visit without a device in the link: guess the device and ask once (detect.js).
     const hashHw = new URLSearchParams(location.hash.slice(1)).get("hw") || new URLSearchParams(location.hash.slice(1)).get("q");
     if (window.ATLAS_DEVICE && !window.ATLAS_DEVICE.saved() && !hashHw) st.guess = window.ATLAS_DEVICE.guess();
