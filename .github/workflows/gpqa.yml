@@ -92,6 +92,7 @@ jobs:
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUNNER_DESC: gh_ubuntu_x64_4c
+          REQ_TIMEOUT: "18000"  # 32k generations on a 9B model can exceed 2 h per item
         run: |
           chmod +x llama-bin/*
           export LD_LIBRARY_PATH=$PWD/llama-bin
