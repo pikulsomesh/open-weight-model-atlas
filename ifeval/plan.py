@@ -8,6 +8,7 @@ Filters come from the head commit message, e.g. "[ifeval models=Qwen/Qwen2.5-0.5
   models=<ids>   comma list of model ids (default: all)
   limit=N        smoke test: first N prompts of each shard only (results are not committed)
   shards=N       override the shard count for every model
+  quant=Q4_K_M   GGUF quant type to run (default Q8_0); other types skip models without a published file
 """
 from __future__ import annotations
 
@@ -32,18 +33,18 @@ def filters(msg: str) -> dict:
     return dict(kv.split("=", 1) for kv in (m.group(1).split() if m else []) if "=" in kv)
 
 
-def q8_file(api, repo: str) -> tuple[str, int] | None:
+def q8_file(api, repo: str, quant: str = "Q8_0") -> tuple[str, int] | None:
     try:
         files = [(e.path, getattr(e, "size", 0) or 0) for e in api.list_repo_tree(repo, recursive=True)]
     except Exception as e:  # noqa: BLE001 - missing / gated repo
         print(f"  {repo}: {type(e).__name__}", file=sys.stderr)
         return None
-    hits = sorted((f for f in files if re.search(r"[-_.]q8_0\.gguf$", f[0], re.I) and not SPLIT.search(f[0])
+    hits = sorted((f for f in files if re.search(rf"[-_.]{re.escape(quant.lower())}\.gguf$", f[0], re.I) and not SPLIT.search(f[0])
                    and "mmproj" not in f[0].lower()), key=lambda f: ("/" in f[0], len(f[0])))
     return hits[0] if hits else None
 
 
-def find_gguf(api, model_id: str, given: str | None) -> tuple[str, str, int] | None:
+def find_gguf(api, model_id: str, given: str | None, quant: str = "Q8_0") -> tuple[str, str, int] | None:
     org, name = model_id.split("/", 1)
     cands = [given] if given else []
     cands += [f"{org}/{name}-GGUF", f"bartowski/{name}-GGUF", f"bartowski/{org}_{name}-GGUF",
@@ -62,7 +63,7 @@ def find_gguf(api, model_id: str, given: str | None) -> tuple[str, str, int] | N
         if not repo or repo in seen:
             continue
         seen.add(repo)
-        hit = q8_file(api, repo)
+        hit = q8_file(api, repo, quant)
         if hit:
             return repo, hit[0], hit[1]
     return None
@@ -76,6 +77,7 @@ def main() -> int:
     f = filters(a.commit_message)
     cfg = yaml.safe_load((HERE / "models.yaml").read_text())
     want = set(f["models"].split(",")) if f.get("models") else None
+    quant = f.get("quant", "Q8_0")
     from huggingface_hub import HfApi
 
     api = HfApi(token=os.environ.get("HF_TOKEN") or None)
@@ -84,7 +86,10 @@ def main() -> int:
         if want and m["model_id"] not in want:
             continue
         g = (m["model_id"], "", int(m["params_b"] * (2e9 if m.get("dtype") == "bfloat16" else 4e9))) if m.get("backend") == "hf" else \
-            find_gguf(api, m["model_id"], m.get("gguf"))
+            find_gguf(api, m["model_id"], m.get("gguf"), quant)
+        if not g and quant != "Q8_0":
+            print(f"::warning::{m['model_id']}: no published {quant} GGUF; skipped", file=sys.stderr)
+            continue
         if not g:  # convert the original weights to Q8_0 in the job (llama.cpp convert_hf_to_gguf.py)
             print(f"{m['model_id']}: no Q8_0 GGUF on the Hub; the job converts the original weights", file=sys.stderr)
             g = (m["model_id"], "", int(m["params_b"] * 1.07e9))
@@ -99,7 +104,7 @@ def main() -> int:
             jobs.append({"model_id": m["model_id"], "repo": repo, "file": file, "shard": f"{k}/{n}",
                          "max_tokens": mt, "chat": int(m.get("chat", cfg["defaults"]["chat"])),
                          "limit": int(f.get("limit", 0)), "backend": m.get("backend", "llama"),
-                         "dtype": m.get("dtype", "float32")})
+                         "dtype": m.get("dtype", "float32"), "quant": quant})
     if len(jobs) > 256:
         print(f"::warning::{len(jobs)} jobs; only the first 256 run", file=sys.stderr)
         jobs = jobs[:256]

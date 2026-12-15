@@ -71,7 +71,7 @@ def main() -> int:
             "llama_build": p0["llama_build"], "machine_id": p0["machine_id"], "date_utc": max(p["date_utc"] for p in parts),
             "run_url": p0["run_url"], "evidence_level": "MEASURED",
             "settings": "google/IFEval 541 prompts, 0-shot, greedy, "
-                        + ("llama.cpp llama-server Q8_0" if p0["quant"] == "Q8_0" else f"transformers {p0['quant']} generate")
+                        + (f"transformers {p0['quant']} generate" if p0["quant"] in ("FP32", "BF16") else f"llama.cpp llama-server {p0['quant']}")
                         + ", lm-eval IFEval checker; score = mean(prompt strict, instruction strict)"})
     out.parent.mkdir(parents=True, exist_ok=True)
     with open(out, "w", newline="") as fh:

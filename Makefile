@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures paper croissant
+.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures paper croissant quant-pairs
 
 help:
 	@echo "install   install the package and dev deps"
@@ -62,6 +62,9 @@ figures:
 
 robustness:
 	$(PY) paper/robustness.py
+
+quant-pairs:
+	$(PY) paper/quant_pairs.py
 
 paper: figures
 	$(PY) paper/review_sheet.py

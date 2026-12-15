@@ -8,51 +8,46 @@ Work top to bottom. When a marker is done, delete it from the `.tex` file and re
 
 | Marker | Count | What to do |
 |---|---|---|
-| `AUTHOR-REWRITE` | 6 | Rewrite in your own words. These carry the paper's voice. |
-| `AUTHOR-DECIDE` | 2 | A framing choice with two options. Pick one, delete the comment. |
-| `AUTHOR-VERIFY` | 12 | Check against the named source before submission. |
-| `AUTHOR-STORY` | 4 | Add your first-hand reasoning: why you did it this way. |
+| `AUTHOR-REWRITE` | 5 | Rewrite in your own words. These carry the paper's voice. |
+| `AUTHOR-DECIDE` | 1 | A framing choice with two options. Pick one, delete the comment. |
+| `AUTHOR-VERIFY` | 10 | Check against the named source before submission. |
+| `AUTHOR-STORY` | 3 | Add your first-hand reasoning: why you did it this way. |
 | `PENDING` | 0 | Result not in yet; fill in once the snapshot is frozen. |
 | `TODO` | 0 | Missing content. |
 
 ## AUTHOR-REWRITE
 
-- [ ] `paper/main.tex:63`: title, running title and keywords. Read them aloud; they should sound like you.
-- [ ] `paper/sections/00_abstract.tex:1`: the abstract is the paper's voice. Rewrite it in your own words; keep the order (question, gap, artifact, evidence counts, findings with numbers, release).
+- [ ] `paper/main.tex:49`: title, running title and keywords. Read them aloud; they should sound like you.
+- [ ] `paper/sections/00_abstract.tex:4`: Somesh will rework the abstract himself (2026-12-07). Keep numbers as \AV keys.
 - [ ] `paper/sections/01_introduction.tex:4`: the opening paragraph sets the voice. Replace it with your own framing.
-- [ ] `paper/sections/01_introduction.tex:43`: reviewers quote the contribution list back. Make each item one claim you would defend in a rebuttal.
+- [ ] `paper/sections/01_introduction.tex:59`: reviewers quote the contribution list back. Make each item one claim you would defend in a rebuttal.
 - [ ] `paper/sections/07_limitations.tex:7`: write the conclusion yourself, last. Say what the reader can now do that they could not before, and stop.
-- [ ] `paper/sections/90_statements.tex:6`: this statement must be true in your own words. Edit the list so it matches what you did and checked.
 
 ## AUTHOR-DECIDE
 
-- [ ] `paper/main.tex:64`: title framing. Option A (current): the question the edge reader has, then what the resource is. Option B: name-first and literal, e.g. "An Atlas of Small Open-Weight Models: Quality, License and Quantization on Edge Hardware". A states the headline finding's question; B is safer for a reviewer scanning for "what is the artifact".
-- [ ] `paper/sections/00_abstract.tex:2`: which finding leads. Option A (current): how close the edge comes to the open frontier, then retention. Option B: lead with cross-modal retention, the result no prior study reports on one protocol. A matches the title; B leads with the newer measurement.
+- [ ] `paper/main.tex:50`: title framing. Option A (current): the question the edge reader has, then what the resource is. Option B: name-first and literal, e.g. "An Atlas of Small Open-Weight Models: Quality, License and Quantization on Edge Hardware". A states the headline finding's question; B is safer for a reviewer scanning for "what is the artifact".
 
 ## AUTHOR-VERIFY
 
-- [ ] `paper/sections/00_abstract.tex:3`: every \AV{} value comes from paper/generated/numbers.tex; check provenance.json names the frozen snapshot before submission.
+- [ ] `paper/sections/00_abstract.tex:3`: every \AV{} value comes from paper/generated/numbers.tex; check provenance.json names the frozen snapshot.
 - [ ] `paper/sections/01_introduction.tex:10`: each description below is from the resource's own page as read on 2026-11-30 (open-weight-models list: 2026-12-01); notes in docs/project-knowledge/11_related_work_notes.md. Re-read before submission.
-- [ ] `paper/sections/01_introduction.tex:40`: lee2025tradeoffs read at abstract depth only.
+- [ ] `paper/sections/01_introduction.tex:56`: lee2025tradeoffs read at abstract depth only.
 - [ ] `paper/sections/02_related.tex:3`: several cited works were read at abstract depth only (read_depth in docs/project-knowledge/11_related_work_notes.md). Open each and confirm the sentence that cites it. refs.bib author lists hold only the first author.
 - [ ] `paper/sections/02_related.tex:14`: ong2024routellm, ding2024hybrid, chen2023frugalgpt read at abstract depth (arXiv abstracts, 2026-12-05).
 - [ ] `paper/sections/03_design.tex:15`: "about 9B at 4 bits" follows the memory model in config/pipeline.yaml; check it against min_mem_gb of the largest fitting model in the snapshot.
-- [ ] `paper/sections/04_methods.tex:11`: item counts per task (e.g. HellaSwag 1,000, ARC-Challenge 210) and the llama.cpp commit are in curated/quant_retention_measured.csv; state them in Appendix B.
+- [ ] `paper/sections/04_methods.tex:12`: "normalized against the best measured edge model" follows reference_scope measured_edge in config/sources.yaml.
+- [ ] `paper/sections/04_methods.tex:15`: item counts per task (e.g. HellaSwag 1,000, ARC-Challenge 210) and the llama.cpp commit are in curated/quant_retention_measured.csv; state them in Appendix B.
 - [ ] `paper/sections/05_findings.tex:4`: "written down before" holds only if the pre-registration commit predates the snapshot; link the commit in Appendix F or soften to "fixed before the final snapshot".
-- [ ] `paper/sections/05_findings.tex:11`: frontier holders are read from the snapshot (vision.ocr_document: Ovis2-4B; vision.reasoning: R-4B; text.reasoning: GLM-5.2). Re-check after each snapshot.
-- [ ] `paper/sections/05_findings.tex:31`: the Whisper-tiny "about a fifth" and the TinyBERT/segmentation model names are read from data/measured/quality; make them \AV keys if you keep them.
-- [ ] `paper/sections/05_findings.tex:50`: confirm no author is affiliated with the Julia-1 publisher (anonymity).
-- [ ] `paper/sections/90_statements.tex:13`: the last sentence is true only once every AUTHOR-REWRITE marker is done. Do not submit before then.
+- [ ] `paper/sections/05_findings.tex:42`: "about a fifth" (Whisper-tiny) and the TinyBERT / segmentation model identities come from data/measured/quality; make them \AV keys if you keep the names.
 
 ## AUTHOR-STORY
 
 - [ ] `paper/sections/01_introduction.tex:5`: one or two sentences, first-hand, on why you built this (e.g. choosing models for a 16 GB Mac mini and finding that no resource answered task, hardware and license together).
 - [ ] `paper/sections/03_design.tex:14`: why a 16 GB / 4-core host, in your words (what you run yourself, and why a 70B leaderboard does not help).
 - [ ] `paper/sections/03_design.tex:51`: one sentence on why the strict policy (a deployer is hurt more by a false "allowed" than by a false "check this").
-- [ ] `paper/sections/05_findings.tex:46`: this is your hypothesis (many small focused models on disk, loaded on demand). Two sentences in your own words on why you hold it.
 
 ## Generated numbers used in the text
 
-85 distinct `\AV{...}` keys. Each is written by `paper/figures.py` into `paper/generated/numbers.tex`. A key shown in red brackets in the PDF has no value yet.
+156 distinct `\AV{...}` keys. Each is written by `paper/figures.py` into `paper/generated/numbers.tex`. A key shown in red brackets in the PDF has no value yet.
 
-``, `areas.scored`, `atlas.date`, `atlas.version`, `edge.best1b.median`, `edge.best4b.median`, `edge.best9b.median`, `edge.best9b.min`, `edge.best9b.n`, `edge.best9b.n90`, `edge.best9b.textchat`, `edge.best9b.textreasoning`, `edge.best9bab.median`, `edge.contested.best4b.median`, `edge.contested.best9b.median`, `edge.contested.n`, `edge.contested.n95`, `edge.models`, `edge.models.core`, `edge.models.measured`, `edge.models.scored`, `edge.models.sub1b`, `edge.uncontested.n`, `edge.variants`, `gap.max`, `gap.median`, `gap.nmetrics`, `gap.nsame`, `key`, `license.all.A.pct`, `license.all.B.pct`, `license.all.D.pct`, `license.all.E.pct`, `license.all.n`, `license.curated.n`, `license.strict.n`, `measured.quality.nmodels`, `noise.x64.cvmax`, `noise.x64.cvmin`, `noise.x64.inrun.cvmedian`, `noise.x64.nconfigs`, `noise.x64.ncpu`, `retention.8bit.median`, `retention.8bit.n`, `retention.8bit.n95`, `retention.8bit.worst`, `retention.nmodels`, `retention.npoints`, `retention.retrieval.8bit.min`, `retention.text.2bit.median`, `retention.text.4bit.ci`, `retention.text.4bit.median`, `retention.text.8bit.min`, `retention.text.8bit.n`, `retention.text.nmodels`, `retention.vision.8bit.min`, `retention.xmodal.nmodels`, `router.embedtrainedflatblindroutedspecialists.acc`, `router.embedtrainedflatblindroutedspecialists.delta`, `router.embedtrainedflatblindroutedspecialists.deltaci`, `router.embedtrainedflatblindroutedspecialists7beach.acc`, `router.embedtrainedflatblindroutedspecialists7beach.delta`, `router.embedtrainedflatblindroutedspecialists7beach.deltaci`, `router.generalist15bsamesize.acc`, `router.generalist7balwaysloaded.acc`, `router.n`, `router.oracleroutedspecialists15beach.acc`, `router.session.bigresident.maxgb`, `router.session.bigresident.ttft`, `router.session.ondemandcold.maxgb`, `router.session.ondemandcold.ttft`, `router.xm.internvl32bdocvqa.value`, `router.xm.qwen25omni7basr.value`, `router.xm.qwen25omni7bdocvqa.value`, `router.xm.qwen3asr0p6basr.value`, `sens.all.taumedian`, `sens.all.taumin`, `sens.all.tauminn`, `sens.all.tauminsub`, `sens.nottts.taumin`, `speed.mape.all`, `speed.npairs`, `subareas.gap`, `subareas.v1`, `tiers.count`
+``, `agree.chat.ci`, `agree.chat.n`, `agree.chat.rho`, `agree.npairs`, `agree.tts.n`, `agree.tts.rho`, `agree.vqa.n`, `agree.vqa.rho`, `agree.vqaocr.rho`, `areas.scored`, `areas.v1`, `atlas.date`, `atlas.version`, `catalog.recent.edge`, `catalog.variants`, `edge.models`, `edge.models.b1to4`, `edge.models.maxparams`, `edge.models.measured`, `edge.models.mid`, `edge.models.scored`, `edge.models.sub1b`, `edge.variants`, `frontier.bydesign.n`, `frontier.bydesign.subn`, `frontier.edgewins.n`, `frontier.edgewins.names`, `frontier.large.n`, `frontier.large.ratio.max`, `frontier.large.ratio.median`, `frontier.large.ratio.min`, `frontier.large.rn.median`, `frontier.large.robust.lo.median`, `frontier.large.robust.n`, `frontier.large.robust.ratio.median`, `frontier.large.robust.rn.median`, `frontier.large.subn`, `frontier.m.textchatlmarenatext.ratio`, `frontier.m.textreasoninggpqadiamond.lo`, `frontier.m.textreasoninggpqadiamond.ratio`, `frontier.metrics.n`, `frontier.noedge.n`, `frontier.noedge.names`, `gap.max`, `gap.median`, `gap.nmetrics`, `gap.nnone`, `gap.nonenames`, `gap.npos`, `gap.nsame`, `gap.nzero`, `ifeval.lb.inside`, `ifeval.lb.mad`, `ifeval.lb.median`, `ifeval.lb.n`, `ifeval.mc.n`, `key`, `license.all.A.pct`, `license.all.B.pct`, `license.all.C.pct`, `license.all.D.pct`, `license.all.E.pct`, `license.all.n`, `license.curated.n`, `license.kappa`, `license.kappa.agree`, `license.kappa.hi`, `license.kappa.lo`, `license.kappa.n`, `license.strict.n`, `match.correct`, `match.hi`, `match.lo`, `match.n`, `match.nsources`, `match.pct`, `measured.quality.nmodels`, `models.reference`, `models.total`, `noise.x64.cvmax`, `noise.x64.cvmin`, `noise.x64.inrun.cvmedian`, `noise.x64.nconfigs`, `noise.x64.ncpu`, `retention.8bit.median`, `retention.8bit.n`, `retention.8bit.n95`, `retention.8bit.worst`, `retention.nmodels`, `retention.npoints`, `retention.text.2bit.median`, `retention.text.4bit.model.ci`, `retention.text.4bit.model.max`, `retention.text.4bit.model.maxname`, `retention.text.4bit.model.median`, `retention.text.4bit.model.min`, `retention.text.4bit.model.minname`, `retention.text.4bit.model.n`, `retention.text.8bit.min`, `retention.text.8bit.nmodels`, `retention.text.full.nmodels`, `retention.text.nmodels`, `retention.text.q8.4bit.max`, `retention.text.q8.4bit.min`, `retention.text.q8.names`, `retention.text.q8.nmodels`, `retention.xmodal.nmodels`, `router.embedtrainedflatblindroutedspecialists.acc`, `router.embedtrainedflatblindroutedspecialists.delta`, `router.embedtrainedflatblindroutedspecialists.deltaci`, `router.embedtrainedflatblindroutedspecialists7beach.delta`, `router.embedtrainedflatblindroutedspecialists7beach.deltaci`, `router.generalist15bsamesize.acc`, `router.generalist7balwaysloaded.acc`, `router.n`, `sens.all.taumedian`, `sens.all.taumin`, `sens.all.tauminn`, `sens.all.tauminsub`, `sens.nottts.taumin`, `sens.nottts.tauminsub`, `speed.eta.kquant.max`, `speed.eta.kquant.min`, `speed.loho.macosarm64.mape`, `speed.loho.ubuntuarm644c.mape`, `speed.loho.ubuntux644c.mape`, `speed.mape.all`, `speed.npairs`, `subareas.gap`, `subareas.v1`, `tiers.count`, `tiers.edge.n`, `tiers.ref.n`, `w4.asr.int8.median`, `w4.asr.median`, `w4.asr.n`, `w4.asr.p90`, `w4.embed.int8.median`, `w4.embed.median`, `w4.embed.n`, `w4.embed.n95`, `w4.embed.p10`, `x.lag.ifeval.median`, `x.lag.lmarenatext.median`, `x.lag.lmarenatext.nlarge`, `x.lag.lmarenatext.unmatched`, `x.lic.eff.n`, `x.mem.pairs`, `x.mem.wins`, `x.scal.lmarenatext.equiv`, `x.scal.lmarenatext.equiv.hi`, `x.scal.lmarenatext.equiv.lo`, `x.scal.mtebmean.equiv`, `x.scal.mtebmean.equiv.hi`, `x.scal.mtebmean.equiv.lo`

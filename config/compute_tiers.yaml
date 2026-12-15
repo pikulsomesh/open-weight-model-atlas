@@ -190,9 +190,10 @@ tiers:
     representative_spec: {claim: "6-core Cortex-A78AE, 1024-core Ampere GPU, 8 GB LPDDR5 128-bit", status: UNVERIFIED, source: "https://developer.nvidia.com/embedded/jetson-modules"}
     bandwidth_gbps:
       value: 68
-      status: UNVERIFIED
-      source: "https://developer.nvidia.com/embedded/jetson-modules"
-      note: "102 GB/s in the 'Super' power mode (UNVERIFIED)."
+      status: VERIFIED
+      source: "https://www.nvidia.com/en-us/autonomous-machines/embedded-systems/jetson-orin/nano-super-developer-kit"
+      accessed: "2026-12-11"
+      note: "Spec table: 8GB 128-bit LPDDR5 102 GB/s in the Super mode, footnote 'Up from 68 GB/s' (original mode used here)."
   - id: cpu_4c_8g
     name: 4-core CPU, 8 GB RAM
     class: cpu
@@ -226,8 +227,11 @@ tiers:
     representative: "Apple M1 MacBook Air, 8 GB"
     bandwidth_gbps:
       value: 68.25
-      status: UNVERIFIED
-      source: "Apple M1 tech specs (URL to add)"
+      status: DERIVED
+      formula: "16 bytes (128-bit bus) x 4266 MT/s"
+      source: "https://www.theregister.com/2020/11/19/apple_m1_high_bandwidth_memory_performance/"
+      accessed: "2026-12-11"
+      note: "LPDDR4X-4266 stated by the source; Apple publishes no M1 bandwidth figure; 128-bit bus as widely reported (input not vendor-confirmed)."
   - id: cpu_4c_16g
     name: 4-core CPU, 16 GB RAM
     class: cpu
@@ -281,7 +285,7 @@ tiers:
     memory_gb: 16
     usable_mem_gb: {value: null, status: ASSUMPTION, note: "macOS caps GPU-wired memory below total RAM by default; the cap is UNVERIFIED and must be sourced."}
     representative: Apple M2 Mac mini, 16 GB (maintainer-owned, so MEASURED rows are possible)
-    bandwidth_gbps: {value: 100, status: UNVERIFIED, source: "Apple M2 announcement / Mac mini (2023) tech specs (URL to add)", note: "Bandwidth depends on chip, not RAM size. A newer base M4 is higher (120 GB/s, UNVERIFIED), so M2 is a conservative row."}
+    bandwidth_gbps: {value: 100, status: VERIFIED, source: "https://www.apple.com/uk/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever", accessed: "2026-12-11", note: "Bandwidth depends on chip, not RAM size. A newer base M4 is higher (120 GB/s, UNVERIFIED), so M2 is a conservative row."}
 
   - id: apple_32g
     status: retired   # v0.3.0 edge scope
@@ -328,7 +332,7 @@ tiers:
     memory_gb: 8
     usable_mem_gb: {value: null, status: ASSUMPTION, note: "VRAM minus driver/context overhead."}
     representative: NVIDIA GeForce RTX 4060
-    bandwidth_gbps: {value: 272, status: UNVERIFIED, source: "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/"}
+    bandwidth_gbps: {value: 272, status: VERIFIED, source: "https://tomshardware.com/news/nvidia-announces-rtx-4060-and-4060-ti", accessed: "2026-12-11", note: "RTX 4060 spec table: 272 GB/s raw (NVIDIA's VRAM article gives no per-card figure)."}
 
   - id: gpu_16g
     name: Consumer GPU, 16 GB VRAM
@@ -343,7 +347,7 @@ tiers:
     memory_gb: 16
     usable_mem_gb: {value: null, status: ASSUMPTION}
     representative: NVIDIA GeForce RTX 4060 Ti 16GB
-    bandwidth_gbps: {value: 288, status: UNVERIFIED, source: "https://www.nvidia.com/en-us/geforce/news/rtx-40-series-vram-video-memory-explained/", note: "Low-bandwidth choice; 16 GB cards span roughly 2x in bandwidth. Open question."}
+    bandwidth_gbps: {value: 288, status: VERIFIED, source: "https://tomshardware.com/news/nvidia-announces-rtx-4060-and-4060-ti", accessed: "2026-12-11", note: "Low-bandwidth choice; 16 GB cards span roughly 2x in bandwidth. Open question."}
 
   - id: gpu_24g
     status: retired   # v0.3.0 edge scope

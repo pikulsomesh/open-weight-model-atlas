@@ -1,0 +1,4 @@
+# Use the vendored, unmodified ICML 2027 style package (paper/icml2027_style/).
+ensure_path('TEXINPUTS', './icml2027_style//');
+ensure_path('BSTINPUTS', './icml2027_style//');
+$pdf_mode = 1;

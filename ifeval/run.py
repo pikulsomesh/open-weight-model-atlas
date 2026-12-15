@@ -135,6 +135,7 @@ def main() -> int:
     ap.add_argument("--backend", default="llama", choices=["llama", "hf"],
                     help="hf: transformers generate, for models llama.cpp cannot convert")
     ap.add_argument("--dtype", default="float32", help="hf backend weights/compute dtype")
+    ap.add_argument("--quant", default="Q8_0", help="GGUF quant type of --file (recorded in the output)")
     a = ap.parse_args()
 
     from datasets import load_dataset
@@ -218,7 +219,7 @@ def main() -> int:
             proc.kill()
     import lm_eval
 
-    out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": "Q8_0", "shard": a.shard,
+    out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard,
            "chat_template": bool(a.chat), "max_tokens": a.max_tokens, "limit": a.limit, "n_prompts": len(rows),
            "llama_build": build, "lm_eval": lm_eval.__version__ if hasattr(lm_eval, "__version__") else "",
            "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),

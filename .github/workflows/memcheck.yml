@@ -1,0 +1,122 @@
+# Peak resident memory of llama.cpp on GitHub-hosted runners vs the atlas's computed min_mem_gb.
+# Trigger: push to claude/** whose head commit message contains "[memcheck queue=<csv> shards=N]", or dispatch.
+# Result: docs/reports/memcheck_run<run>.csv on the pushing branch (also printed between MEMCHECK_CSV_BEGIN/END).
+name: memcheck
+
+on:
+  workflow_dispatch:
+    inputs:
+      queue: {description: 'queue CSV', default: 'bench/queue/memcheck_2026-12-10.csv'}
+      shards: {description: 'parallel jobs', default: '8'}
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[memcheck')
+    runs-on: ubuntu-24.04
+    outputs:
+      shards: ${{ steps.m.outputs.shards }}
+      n: ${{ steps.m.outputs.n }}
+      queue: ${{ steps.m.outputs.queue }}
+      llama_sha: ${{ steps.m.outputs.llama_sha }}
+    steps:
+      - id: m
+        env:
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[memcheck queue={0} shards={1}]', inputs.queue, inputs.shards) }}
+        run: |
+          Q=$(echo "$MSG" | grep -oE '\[memcheck[^]]*\]' | grep -oE 'queue=[^ ]+' | cut -d= -f2 | tr -d ']')
+          N=$(echo "$MSG" | grep -oE '\[memcheck[^]]*\]' | grep -oE 'shards=[0-9]+' | cut -d= -f2)
+          N=${N:-8}
+          echo "queue=${Q:-bench/queue/memcheck_2026-12-10.csv}" >> "$GITHUB_OUTPUT"
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+          echo "shards=$(python3 -c "import json;print(json.dumps(list(range($N))))")" >> "$GITHUB_OUTPUT"
+          echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp master | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: llama-bin
+          key: llama-bench-portable-x64-${{ needs.plan.outputs.llama_sha }}
+      - name: Build llama-bench (portable, runtime CPU dispatch)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp src
+          git -C src checkout -q --detach ${{ needs.plan.outputs.llama_sha }}
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
+            -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_SERVER=OFF
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          cmake --build build -j $(nproc) --target llama-bench $CPU_TARGETS
+          mkdir -p llama-bin && cp -a build/bin/. llama-bin/
+          ls llama-bin
+      - uses: actions/upload-artifact@v4
+        with: {name: llama-bin, path: llama-bin, retention-days: 3}
+
+  measure:
+    needs: [plan, build]
+    name: memcheck ${{ matrix.shard }}/${{ needs.plan.outputs.n }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q huggingface_hub && sudo apt-get install -y -qq time >/dev/null
+      - uses: actions/download-artifact@v4
+        with: {name: llama-bin, path: llama-bin}
+      - name: Measure
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          chmod +x llama-bin/*
+          export LD_LIBRARY_PATH=$PWD/llama-bin
+          free -g; lscpu | grep -E 'Model name|^CPU\(s\)' || true
+          python3 bench/memcheck/run.py --queue "${{ needs.plan.outputs.queue }}" \
+            --shard "${{ matrix.shard }}/${{ needs.plan.outputs.n }}" --llama-bench llama-bin/llama-bench \
+            --out "results/shard${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mem-${{ matrix.shard }}
+          path: results/*.jsonl
+          if-no-files-found: ignore
+
+  merge:
+    needs: [plan, measure]
+    if: always() && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'mem-*', path: all-results, merge-multiple: true}
+      - name: Merge
+        run: python3 bench/memcheck/merge.py all-results "docs/reports/memcheck_run${{ github.run_id }}.csv"
+      - name: Commit results
+        if: startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/memcheck_run${{ github.run_id }}.csv
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "memcheck: peak memory from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done
