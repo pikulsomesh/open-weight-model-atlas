@@ -111,7 +111,7 @@ This section continues Section~\ref{sec:frontier}.
 \caption{\textbf{Quantized files are what put a scored model on most small devices.} Best model per metric on each of the ten edge device tiers, as \% of the best open model. \textbf{A}~Original 16-bit files only (lower bound). \textbf{B}~Any file of at least 3.5 bits credited its original score (upper bound). \textbf{C}~Gain, B minus A (where no original fits, the gain is the whole lossless value). Dash: no scored model fits. Long-context metrics at 128k tokens; $^*$arena win rate.}\label{fig:acl-rq1-app-tiers}\end{figure*}
 \begin{figure*}[!tbp]\centering\genfig[\textwidth]{fig_acl_rq1_app_ci}
 \caption{\textbf{The headline cells are uncertain by several points and depend on score age.} \textbf{A}~Selection-aware 95\% bootstrap intervals over benchmark items (best model and reference re-picked in each resample; measured cells use our run's interval; RULER has no item count, so points only). \textbf{B}~The 16\,GB lossless cell when only scores at most 24 or 12 months old count, on both sides; x: no fitting scored model left. \textbf{C}~Winner's-curse optimism from a parametric split-half check (bar: mean; line to the 97.5th percentile). LongBench v2 has no 16\,GB cell and is left out.}\label{fig:acl-rq1-app-ci}\end{figure*}
-\autotab{tab_acl_api}{Frontier references re-measured through a hosted API under the edge protocol (interim; * marks partial runs). Edge/ref.: best edge run under the same protocol divided by the API reference.}{tab:acl-api}
+\autotab{tab_acl_api}{Frontier references re-measured through a hosted API under the edge protocol (* marks runs with an item unscored). Edge/ref.: best edge run under the same protocol divided by the API reference.}{tab:acl-api}
 \autotab{tab_acl_rq1_caps}{Best original checkpoint by parameter cap, \% of the best open model (no memory rule).}{tab:acl-rq1-caps}
 \autotab{tab_acl_rq1_views}{Four frontiers per metric: unrestricted, commercially usable at any size, fits the 16\,GB laptop, fits and commercially usable, by evidence label.}{tab:acl-rq1-views}
 \autotab{tab_acl_rq1_tiers}{Predicted frontier on each of the ten edge tiers (median over gap metrics with a fitting scored model, and per metric).}{tab:acl-rq1-tiers}
@@ -171,7 +171,7 @@ of \AV{acl.rq1.offload.lmarenatext.total}B active, a \AV{acl.rq1.offload.lmarena
 Table~\ref{tab:acl-rq1-offload}). Because every token can touch different experts on disk, we expect it to be slow,
 and we do not count it in the headline. Speed under offload depends on how often the needed experts are already in RAM. For the \AV{acl.rq1.offload.speed.n} mixture-of-experts models that offload newly admits on the 16\,GB laptop, we bound the \lev{predicted} decode speed from both sides (Table~\ref{tab:acl-rq1-offload-speed}). If every token streams its active weights from an SSD at \AV{acl.rq1.offload.speed.ssdgbps}\,GB/s, they decode at \AV{acl.rq1.offload.speed.lo.min}--\AV{acl.rq1.offload.speed.lo.max} tokens per second. If all active experts stay in RAM, our bandwidth model (\AV{acl.rq1.offload.speed.bw}\,GB/s $\times$ \AV{acl.rq1.offload.speed.eff} efficiency) gives \AV{acl.rq1.offload.speed.hi.min}--\AV{acl.rq1.offload.speed.hi.max}, a median factor of \AV{acl.rq1.offload.speed.ratio} between the two. The expert eviction policy and the locality of routing decide where real speed falls. We measured none of it, so offload stays out of the headline.
 
-\paragraph{Re-measuring the references (interim).}
+\paragraph{Re-measuring the references.}
 The frontier ratios in the main text divide our runner measurements by the best \emph{published} open-model score.
 To test that denominator, we re-ran IFEval and GPQA Diamond on large open-weight models served by NVIDIA's hosted
 API, using the edge protocol unchanged (same prompts, greedy decoding, scorer and token budgets: 1{,}280 tokens for
@@ -192,7 +192,7 @@ Among the served models, the best is \AV{acl.api.ratio.ifeval.nothink.ref} at
 Three served models (Mistral-Large-4, GLM-5.3-Flash, Inkling-2-Mini) ignored the request to disable thinking.
 Under the 1{,}280-token IFEval budget, \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored.trunc}\% of
 Mistral-Large-4's replies were truncated, and its score fell to \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored}.
-Fixed edge budgets are therefore not neutral for frontier reasoning models, and we report those rows separately (Table~\ref{tab:acl-api}). Rate limits left a few items unscored (starred $n$); a last resume run will close them. Repeated requests for the same item gave the same GPQA verdict in \AV{acl.api.gpqa.kimik31pro.nothink.xrunagree}\% of cases, so greedy hosted serving is close to deterministic, though not exactly.
+Fixed edge budgets are therefore not neutral for frontier reasoning models, and we report those rows separately (Table~\ref{tab:acl-api}). Rate limits left one GPQA item unscored with thinking off (starred $n$) and \AV{acl.api.gpqa.kimik31pro.think.n} of 198 scored at the 16{,}384-token budget. Repeated requests for the same item gave the same GPQA verdict in \AV{acl.api.gpqa.kimik31pro.nothink.xrunagree}\% of cases, so greedy hosted serving is close to deterministic, though not exactly.
 
 %\FloatBarrier
 \section{Quantization: Provenance, Additional Figures and Tables}
