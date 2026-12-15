@@ -1,0 +1,50 @@
+# Pre-registered analysis: GPQA-Diamond budget x precision (written before results)
+
+Committed before any of the runs below return a result. Changes after this
+commit are logged at the end of the file with a date and reason.
+
+## Question
+Does 4-bit compression (Q4_K_M vs Q8_0, same GGUF repo and revision) cost
+more GPQA-Diamond accuracy under a tight reasoning budget than under a long one?
+
+## Design
+- Models: Qwen3-1.7B, Qwen3-4B, DeepSeek-R1-Distill-Qwen-1.5B,
+  Phi-4-mini-reasoning, Qwen3.5-9B (any that finish by the analysis cutoff).
+- Cells per model: {Q8_0, Q4_K_M} x {4k, long} forced-answer reasoning
+  (long = 16k for <=4B, 32k for 9B). Forced answer = when the budget is hit,
+  the harness appends an answer cue and reads the next letter.
+- All cells of a model on the same pinned llama.cpp build and item set.
+- Placebo: Q8_0 vs Q8_0 rerun at 4k forced (at least one model) gives the
+  run-to-run noise floor.
+
+## Estimand
+Per model m: I_m = (Q4 - Q8 at 4k) - (Q4 - Q8 at long), in accuracy points.
+Pooled: mean of I_m over models. 95% CI from a two-stage bootstrap
+(models, then items within model), 10,000 draws, seed 0.
+
+## Decision rules (fixed now)
+- Interaction supported: pooled CI excludes 0 AND I_m > 0 in >= 3 of the
+  models that finish.
+- Long-budget compression equivalent: pooled (Q4 - Q8 at long) 90% CI
+  within +/-3 points (TOST).
+- Otherwise the paper reports the interaction as not detected and falls back
+  to "4-bit is near free except reasoning under a tight budget, in N models".
+- The headline follows the pooled result even if it is null.
+
+## Secondary (descriptive, no test)
+Per precision and budget: truncation rate, no-answer rate, repeat-loop rate,
+median trace length; items split into both-finished / both-truncated /
+discordant. Placebo |Q8 - Q8| reported as the noise floor.
+
+## Figure (body)
+A: Q4 - Q8 vs budget, one line per model, pooled estimate with CI.
+B: truncation rate by precision and budget.
+C: per-model bars of harness bundle / budget / compression effects.
+
+## Keys
+acl.rq2.bp.<model>.<budget>.<prec>.acc, acl.rq2.bp.<model>.int,
+acl.rq2.bp.pooled.int{,.lo,.hi}, acl.rq2.bp.long.gap{,.lo,.hi},
+acl.rq2.bp.placebo.diff, acl.rq2.bp.trunc.<budget>.<prec>.
+
+## Change log
+(none)
