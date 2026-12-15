@@ -25,3 +25,4 @@ scores can then be divided by a reference that is measured with the same protoco
   nothink_ignored by the analysis); Bolt-E4B and Gemma-3 return HTTP 404 for this key. Resume support added
   (`resume=<run id>`: ask only unanswered items, merge pools by item, `res-pooled` artifact carries all rows
   forward). Resumes: Kimi GPQA (nothink/forced/think) and Nemotron Ultra/Super/Lightning (IFEval + GPQA).
+- resume B launched separately (Nemotron models).
