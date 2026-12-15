@@ -1,0 +1,38 @@
+name: hf-pin
+# Recover Hugging Face revisions + file SHA-256 for measured runs that never logged them (ACL RQ2 pinning table).
+# Trigger: push to claude/** whose head commit message holds "[hf-pin]" or "[hf-pin limit=N]" (smoke, not committed).
+on:
+  push:
+    branches: ['claude/**']
+jobs:
+  recover:
+    if: contains(github.event.head_commit.message, '[hf-pin')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q huggingface_hub pyyaml numpy
+      - name: Recover
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          LIMIT=$(python3 -c "import os,re; m=re.search(r'\[hf-pin limit=(\d+)\]', os.environ['MSG']); print(m.group(1) if m else 0)")
+          echo "LIMIT=$LIMIT" >> "$GITHUB_ENV"
+          python3 tools/hf_pin_recover.py --out "docs/reports/hf_pin_run${{ github.run_id }}.csv" --limit "$LIMIT" \
+            --heads docs/reports/run_heads.json
+          head -5 "docs/reports/hf_pin_run${{ github.run_id }}.csv"
+      - name: Commit
+        if: env.LIMIT == '0'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/hf_pin_run${{ github.run_id }}.csv docs/reports/run_heads.json
+          git commit -m "hf-pin: recovered revisions and file hashes (run ${{ github.run_id }})"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

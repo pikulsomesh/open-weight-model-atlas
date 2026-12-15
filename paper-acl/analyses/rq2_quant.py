@@ -503,6 +503,7 @@ def analyse(root, nums, atlas):
     S("acl.rq2.if.beyond", sum(1 for p in pairs if abs(p["d"]) > p["half"]))
     S("acl.rq2.if.half.median", statistics.median(p["half"] for p in pairs), "{:.1f}")
     S("acl.rq2.if.sizerho", spearman([p["size"] for p in pairs], d), "{:.2f}")
+    EQ["_ifsizerho"] = spearman([p["size"] for p in pairs if p["size"]], [p["d"] for p in pairs if p["size"]])
     S("acl.rq2.if.qualrho", spearman([p["q8"] for p in pairs], d), "{:.2f}")
     S("acl.rq2.if.qualrho.ret", spearman([p["q8"] for p in pairs], rr), "{:.2f}")
     # size bands
@@ -1295,6 +1296,9 @@ def main(argv=None):
     res = analyse(ROOT, nums, atlas)
     rows = provenance(ROOT, res)
     write_provenance(rows, out, nums)
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import rq2_pin
+    rq2_pin.build(ROOT, res, out, nums.set)
     write_tables(res, out)
     write_main_table(res, nums, out)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
