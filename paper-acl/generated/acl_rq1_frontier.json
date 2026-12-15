@@ -10411,7 +10411,7 @@
   },
   {
    "group": "Long-context KV cache (16 GB laptop)",
-   "label": "4k-token cache (atlas default, not task-aware)",
+   "label": "4k-token cache (catalog default, not task-aware)",
    "key": "kv4k",
    "n": 5,
    "median": 85.25963149078727,
