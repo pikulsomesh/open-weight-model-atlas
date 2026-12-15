@@ -90,11 +90,11 @@ open-weight-models \citep{anel2026owm} & text, VLM & -- & -- & $\circ$ & -- & $\
 \label{app:datacard}
 This section continues Section~\ref{sec:resource}.
 
-\paragraph{Record schema.} One record is one model in one file format and precision. Fields: identity and lineage (repository, original model, base model, family); parameters (total and active); format, quantization method, nominal and on-disk bits per weight, disk size; computed memory need (\lev{predicted}) and fit per tier; license identifier, tier A--E, quoted clause, conditions and decision source; raw benchmark values with source, harness setting, unit, date and evidence level; frontier-relative score per metric with the metric's reference model and its date; measured decode speed with repeats and runner type; measured retention with reference precision and run identifier. Variants point to their original, which lets every quantized file inherit or override the original's scores with an explicit label.
+\paragraph{Record schema.} The schema is the catalog's \citep{mohapatra2026atlas}. One record is one model in one file format and precision. Fields: identity and lineage (repository, original model, base model, family); parameters (total and active); format, quantization method, nominal and on-disk bits per weight, disk size; computed memory need (\lev{predicted}) and fit per tier; license identifier, tier A--E, quoted clause, conditions and decision source; raw benchmark values with source, harness setting, unit, date and evidence level; frontier-relative score per metric with the metric's reference model and its date; measured decode speed with repeats and runner type; measured retention with reference precision and run identifier. Variants point to their original, which lets every quantized file inherit or override the original's scores with an explicit label.
 
 \paragraph{Release.} The snapshot used here (\AV{atlas.version}) is a single JSON file with a SHA-256 checksum, a Croissant metadata record and a datasheet, released with all analysis scripts and the raw measurement files at the anonymous repository. Data are released under CC BY 4.0 and code under MIT. Values taken from third-party leaderboards keep their sources' terms; a per-source flag records whether redistribution is allowed, and where it is not or is unknown the release stores only the per-model value and a link. The release covers all \AV{subareas.v1} tasks; this paper analyses the language subset, and the speech, vision, image, video and retrieval tasks follow the same schema and evidence rules. The maintainers commit to monthly snapshots for at least two years.
 
-\paragraph{Pinning.} Each measured run records the runtime build, repository and file name; Hugging Face commit hashes were not logged for the runs in this snapshot (Appendix~\ref{app:acl-rq2}), so a re-download may fetch a re-uploaded file. Future snapshots log the revision.
+\paragraph{Pinning.} Each measured run records the runtime build, repository and file name. Older runs did not log the Hugging Face commit; we recovered it from the repository history with the file's SHA-256 (Table~\ref{tab:acl-rq2-pin}). New runs log the revision and check the hash.
 
 %\FloatBarrier
 \section{Frontier: Additional Figures and Tables}
@@ -141,7 +141,7 @@ the \AV{acl.rq1.harness.ifeval.tried} models we tried (\AV{acl.rq1.harness.ifeva
 tokenizer. Our GPQA Diamond runs cover
 \AV{acl.rq1.harness.gpqa.n} model, too few for a rank statistic.
 
-\paragraph{How wrong is the memory estimate?} On the \AV{acl.rq1.memerr.n} files of the peak-memory check, observed
+\paragraph{How wrong is the memory estimate?} On the \AV{acl.rq1.memerr.n} files of the catalog's peak-memory check \citep{mohapatra2026atlas}, observed
 peak minus the atlas estimate has a median of \AV{acl.rq1.memerr.median}\,GB, a 90th percentile of
 \AV{acl.rq1.memerr.p90}\,GB and a maximum of \AV{acl.rq1.memerr.max}\,GB; the estimate is too low for
 \AV{acl.rq1.memerr.under.n} files (\AV{acl.rq1.memerr.under.pct}\%; Table~\ref{tab:acl-rq1-memerr}). The error
