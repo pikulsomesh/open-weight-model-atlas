@@ -2481,24 +2481,38 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     axD.set_xlabel("Points lost, commercial only")
     axD.legend(loc="lower right", handlelength=1.0, borderaxespad=0.1, labelspacing=0.15, handletextpad=0.3,
                frameon=False)
-    # F: coverage by size band and by download quartile
-    labs = [b_[0] for b_ in BANDS if b_[0] in cov["by_band"]]
-    pct = [100 * cov["by_band"][l][1] / cov["by_band"][l][0] for l in labs]
-    qlab = {"bottom quartile": "DL Q1", "2nd quartile": "DL Q2", "3rd quartile": "DL Q3", "top quartile": "DL Q4"}
-    pop = [(qlab[k], 100 * v[1] / v[0]) for k, v in cov["by_pop"].items() if k in qlab]
-    yb = np.arange(len(labs))
-    yp = np.arange(len(pop)) + len(labs) + 0.5
-    axF.barh(yb, pct, color=st.GRAY, height=0.72)
-    axF.barh(yp, [v for _, v in pop], color=st.RED_LIGHT, height=0.72)
-    for y_, v in list(zip(yb, pct)) + list(zip(yp, [v for _, v in pop])):
-        axF.text(v + 1, y_, f"{v:.0f}%", va="center", fontsize=AN, color=st.GRAY_DARK)
-    axF.set_yticks(list(yb) + list(yp))
-    axF.set_yticklabels(labs + [k for k, _ in pop])
-    axF.set_ylim(yp[-1] + 0.5, -0.5)
+    # F: matched-protocol check (hosted-API references re-run under the edge protocol; acl.api.* keys)
+    api = {}
+    fa = OUT / "acl_api_numbers.tex"
+    if fa.exists():
+        for k_, v_ in re.findall(r"\\AtlasSet\{(acl\.api\.ratio\.[a-z.]+)\}\{([^}]*)\}", fa.read_text()):
+            api[k_] = v_
+    rowsF = [("IFEval", "ifeval.nothink"), ("GPQA, no think", "gpqa.nothink"), ("GPQA, forced", "gpqa.forcedapi")]
+    rowsF = [(l_, k_) for l_, k_ in rowsF if f"acl.api.ratio.{k_}" in api]
+    yF = np.arange(len(rowsF))
+    for i_, (l_, k_) in enumerate(rowsF):
+        same_ = float(api[f"acl.api.ratio.{k_}"])
+        pub_ = float(api.get(f"acl.api.ratio.{k_}.pubref", "nan"))
+        axF.plot([min(pub_, same_), max(pub_, same_)], [i_, i_], color=st.GRAY_LIGHT, linewidth=3.2,
+                 solid_capstyle="butt", zorder=1)
+        axF.plot(pub_, i_, marker="s", color=st.INK, linestyle="none", markersize=4.4, zorder=3)
+        axF.plot(same_, i_, marker="o", color=st.RED, linestyle="none", markersize=4.8, zorder=3)
+        axF.text(same_ + (2.5 if same_ >= pub_ else -2.5), i_ - 0.28, f"{same_:.0f}", fontsize=AN,
+                 color=st.RED_DARK, ha="left" if same_ >= pub_ else "right", va="center")
+    axF.axvline(100, color=st.GRAY, linewidth=0.7, linestyle=":", zorder=0)
+    axF.set_yticks(yF)
+    axF.set_yticklabels([l_ for l_, _ in rowsF])
+    axF.set_ylim(len(rowsF) + 0.75, -0.6)
     axF.tick_params(axis="y", length=0)
-    axF.set_xlim(0, 52)
-    axF.set_xticks([0, 25, 50])
-    axF.set_xlabel("Models with a score (%)")
+    axF.set_xlim(55, 112)
+    axF.set_xticks([60, 80, 100])
+    axF.set_xlabel("Best edge run, % of reference")
+    axF.legend(handles=[Line2D([], [], marker="s", color=st.INK, linestyle="none", markersize=4.2,
+                               label="vs published ref."),
+                        Line2D([], [], marker="o", color=st.RED, linestyle="none", markersize=4.6,
+                               label="vs same-protocol ref.")],
+               loc="lower left", handlelength=0.8, handletextpad=0.3, borderaxespad=0.1, labelspacing=0.15,
+               frameon=False)
     # shared evidence key
     kx = keyf.add_axes([0, 0, 1, 1]); kx.axis("off")
     kh = [Line2D([], [], marker="s", color=st.INK, linestyle="-", markersize=4.4, linewidth=1.2,
