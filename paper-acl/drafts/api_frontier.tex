@@ -22,5 +22,7 @@ Three served models (Mistral-Large-4, GLM-5.3-Flash, Inkling-2-Mini) ignored the
 Under the 1{,}280-token IFEval budget, \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored.trunc}\% of
 Mistral-Large-4's replies were truncated, and its score fell to \AV{acl.api.ifeval.mistrallarge41ta52b.nothinkignored}.
 Fixed edge budgets are therefore not neutral for frontier reasoning models, and we report those rows separately.
-% TODO(interim): reference runs cover 65-87% of items (Kimi GPQA nothink n=172, forced n=129; IFEval ref n=419);
-% a resume run fills the rest. Say "interim" in the text, or wait for the completed run.
+Repeated requests for the same item gave the same GPQA verdict in \AV{acl.api.gpqa.kimik31pro.nothink.xrunagree}\% of
+cases, so greedy hosted serving is close to deterministic, though not exactly.
+% STATUS 2026-12-15 10:55Z: Nemotron Ultra/Lightning complete; Kimi GPQA 195/198 (nothink, forced), think 166/198;
+% IFEval best ref (Nemotron-3.5-Super) 535/541. Final resumes running; keys regenerate unchanged in name.

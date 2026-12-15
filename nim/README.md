@@ -20,3 +20,10 @@ scores can then be divided by a reference that is measured with the same protoco
   job, so throughput is lower than the endpoint's best case.
 - 2026-12-14 ~19:45 UTC: Gemma-3-4B/12B re-launched alone (every request failed in run 49237335621; the pack log
   now prints the first error).
+- 2026-12-15 ~00:40 UTC: run 49237335621 merged with partial coverage (429 rate limits; 290-min task deadline).
+  Thinking-off was ignored by Mistral-Large-4, GLM-5.3-Flash and Inkling-2-Mini (rows relabelled
+  nothink_ignored by the analysis); Bolt-E4B and Gemma-3 return HTTP 404 for this key. Resume support added
+  (`resume=<run id>`: ask only unanswered items, merge pools by item, `res-pooled` artifact carries all rows
+  forward). Resumes: Kimi GPQA (nothink/forced/think) and Nemotron Ultra/Super/Lightning (IFEval + GPQA).
+- Resume A (Kimi GPQA) and resume B (Nemotron models) run as separate nim-eval runs.
+- 2026-12-15 ~10:50 UTC: second resumes (Kimi from 49427025485, Nemotron-Super from 49427085761). Resume A was triggered twice (49427025485 and 49427496499 asked the same items: 158/164 overlapping GPQA answers agree), so the analysis pools GPQA items across runs, first answer wins. Nemotron-Super resume pushed separately.

@@ -61,6 +61,7 @@ def main() -> int:
         m["notes"].update(d["client_notes"])
         m["served"].update(d["served_model"])
         m["shards"].add(d["shard"])
+        m["runs"] = sorted(set(m.get("runs", [])) | {d["run_url"]})   # resume: the run_url column lists every run pooled
         m["date_utc"] = max(m["date_utc"], d["date_utc"])
     buf, ibuf = io.StringIO(), io.StringIO()
     w, wi = csv.writer(buf), csv.writer(ibuf)
@@ -102,7 +103,7 @@ def main() -> int:
                     sum(1 for r in rows if r["reasoning_chars"]), toks[n // 2] if toks else "", len(m["errors"]),
                     m["budget_tokens"], json.dumps(m["decoding"]), m["thinking_requested"], m["thinking_kwargs_sent"],
                     " | ".join(sorted(m["notes"]))[:400], m["precision"], "MEASURED", m["machine_id"], m["date_utc"],
-                    m["run_url"], settings])
+                    " ".join(m["runs"]), settings])
         for r in rows:
             if bench == "ifeval":
                 wi.writerow([bench, mid, mode, rep, r["key"], int(r["prompt_strict"]),
@@ -111,6 +112,14 @@ def main() -> int:
             else:
                 wi.writerow([bench, mid, mode, rep, r["k"], int(r["correct"]), "", r["finish"], r["tokens"],
                              r["reasoning_chars"]])
+    pooled = Path("pooled")   # every answered item per key, uploaded as an artifact so a later resume sees all runs
+    pooled.mkdir(exist_ok=True)
+    for (bench, mid, mode, rep), items in g.items():
+        m = meta[(bench, mid, mode, rep)]
+        d = {k: v for k, v in m.items() if k not in ("notes", "served", "shards", "runs", "rows")}
+        d.update(rows=[items[i] for i in sorted(items)], served_model=sorted(m["served"]), client_notes=sorted(m["notes"]),
+                 shard="pooled", run_url=" ".join(m["runs"]))
+        (pooled / f"{bench}_{mid.replace('/', '_')}_{mode}_r{rep}.json").write_text(json.dumps(d))
     dst.parent.mkdir(parents=True, exist_ok=True)
     dst.write_text(buf.getvalue())
     dst.with_name(dst.stem + "_items.csv").write_text(ibuf.getvalue())

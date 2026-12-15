@@ -12,6 +12,7 @@ Filters come from the head commit message, e.g.
   shards=N                     item shards per (model, bench, mode, repeat), default 4
   think_shards=N               shards for GPQA think mode (long generations), default 8
   think_models=<hf ids>|all    models that run GPQA think mode (default: the GPQA reference only)
+  resume=<run id>              ask only items the given earlier nim-eval run did not answer; the merge pools both runs
   limit=N                      smoke test: first N items of each shard (results not committed)
   ref_repeats=N                repeats for the two reference models (IFEval and GPQA refs), default = repeats
 
@@ -125,6 +126,7 @@ def main() -> int:
         return 1
     out = f"jobs={json.dumps({'include': jobs})}\nhas_jobs={'true' if jobs else 'false'}\n"
     out += f"smoke={'true' if limit else 'false'}\n"
+    out += f"resume={f.get('resume', '')}\n"
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(out)

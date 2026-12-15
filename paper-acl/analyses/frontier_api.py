@@ -110,6 +110,49 @@ def api_runs():
     return out
 
 
+def gpqa_pooled(out):
+    """GPQA: pool per-item answers across every run file (resumes, duplicated runs); the first answer per item wins
+    (files in run-id order). Replaces the per-run row when it covers more items. Cross-run agreement on items asked
+    more than once is kept as a serving-determinism check."""
+    first, seen = defaultdict(dict), defaultdict(lambda: defaultdict(list))
+    for f in sorted(REP.glob("nim_run*_items.csv")):
+        for r in csv.DictReader(open(f)):
+            if r["bench"] != "gpqa":
+                continue
+            k = (r["model_id"], r["mode"], r["rep"])
+            first[k].setdefault(r["item"], (int(r["correct"]), int(r["reasoning_chars"] or 0), r["finish"]))
+            seen[k][r["item"]].append((f.name, r["correct"]))
+    agree = {}
+    for (mid, mode, rep), items in first.items():
+        if rep != "0":
+            continue
+        multi = [v for v in seen[(mid, mode, rep)].values() if len({fn for fn, _ in v}) > 1]
+        think = sum(1 for c, rc, fin in items.values() if rc) > 0.5 * len(items)
+        m = "nothink_ignored" if mode == "nothink" and think else mode
+        key = ("gpqa", mid, m)
+        n, kk = len(items), sum(c for c, _, _ in items.values())
+        if n < MIN_PARTIAL * FULL["gpqa"] or (key in out and out[key]["n"] >= n and not out[key]["partial"]):
+            continue
+        lo, hi = wilson(kk, n)
+        base = out.get(key, {})
+        out[key] = dict(base, score=100 * kk / n, lo=100 * lo, hi=100 * hi, reps=1, partial=n < FULL["gpqa"], n=n,
+                        rep_spread=0.0, trunc=sum(1 for _, _, fin in items.values() if fin == "length"),
+                        think_seen=sum(1 for _, rc, _ in items.values() if rc), pooled=True)
+        out[key].setdefault("api_id", mid)
+        out[key].setdefault("date", "")
+        if multi:
+            agree[key] = (100 * sum(len({c for _, c in v}) == 1 for v in multi) / len(multi), len(multi))
+    return agree
+
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return c - h, c + h
+
+
 def item_agreement():
     """(bench, model, mode) -> share of items with the same correctness across all repeats (newest run file)."""
     by = defaultdict(lambda: defaultdict(dict))
@@ -153,6 +196,7 @@ def main() -> int:
     atlas = json.loads(Path(a.atlas).read_text())
     pub, role = published(atlas)
     api, agree, run = api_runs(), item_agreement(), runner_runs()
+    xagree = gpqa_pooled(api)
     nums, res = Nums(), {"api": [], "matched": []}
     nums.set("n.models", len({k[1] for k in api}), "{:d}")
     nums.set("n.runs", len(api), "{:d}")
@@ -189,6 +233,10 @@ def main() -> int:
         d = sorted(d)
         nums.set(f"{b}.delta.median", d[len(d) // 2], "{:+.1f}")
         nums.set(f"{b}.delta.n", len(d), "{:d}")
+
+    for (bench, mid, mode), (pct, n) in xagree.items():
+        nums.set(f"{bench}.{slug(mid)}.{mode.replace('_', '')}.xrunagree", pct)
+        nums.set(f"{bench}.{slug(mid)}.{mode.replace('_', '')}.xrunagree.n", n, "{:d}")
 
     # (2) matched ratios: best edge model on runners / best reference on the API, same protocol
     for (bench, mode), rmode in MATCH.items():

@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read   # resume: download the earlier run's result artifacts
 
 env:
   HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -34,6 +35,7 @@ jobs:
       jobs: ${{ steps.m.outputs.jobs }}
       has_jobs: ${{ steps.m.outputs.has_jobs }}
       smoke: ${{ steps.m.outputs.smoke }}
+      resume: ${{ steps.m.outputs.resume }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,10 +63,15 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: '3.12', cache: pip}
       - run: pip install -q -r ifeval/requirements.txt
+      - name: Prior run results (resume)
+        if: needs.plan.outputs.resume != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: 'res-*', path: prior, merge-multiple: true, run-id: '${{ needs.plan.outputs.resume }}', github-token: '${{ github.token }}'}
       - name: Ask and score (all tasks of this model and repeat, concurrently)
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TASKS: ${{ toJSON(matrix.tasks) }}
+          NIM_PRIOR_DIR: ${{ needs.plan.outputs.resume != '' && 'prior' || '' }}
         run: python3 nim/run_pack.py --max-tasks 64 --parallel 2 --deadline-min 290 --out-dir results
       - uses: actions/upload-artifact@v4
         if: always()
@@ -79,18 +86,25 @@ jobs:
     runs-on: ubuntu-24.04
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: '3.12'}
+      - name: Prior run results (resume; pooled by item, this run's rows win)
+        if: needs.plan.outputs.resume != ''
+        uses: actions/download-artifact@v4
+        with: {pattern: 'res-*', path: all-results/0-prior, merge-multiple: true, run-id: '${{ needs.plan.outputs.resume }}', github-token: '${{ github.token }}'}
       - uses: actions/download-artifact@v4
-        with: {pattern: 'res-*', path: all-results, merge-multiple: true}
+        with: {pattern: 'res-*', path: all-results/1-this, merge-multiple: true}
       - uses: actions/download-artifact@v4
         with: {name: nim-catalog, path: cat}
       - name: Merge
         run: |
           python3 nim/merge.py all-results "docs/reports/nim_run${{ github.run_id }}.csv" cat/nim_catalog.json
           cp cat/nim_catalog.json "docs/reports/nim_catalog_run${{ github.run_id }}.json"
+      - uses: actions/upload-artifact@v4
+        with: {name: res-pooled, path: pooled/*.json, retention-days: 30}
       - name: Commit results
         if: needs.plan.outputs.smoke != 'true' && startsWith(github.ref_name, 'claude/')
         run: |

@@ -155,6 +155,7 @@ def main() -> int:
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--deadline-min", type=float, default=300,
                     help="stop starting new items after this many minutes so the shard is saved before the job limit")
+    ap.add_argument("--prior-dir", default="", help="resume: skip items already answered in these result JSONs")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     deadline = time.time() + 60 * a.deadline_min
@@ -176,6 +177,21 @@ def main() -> int:
     idx = list(range(len(items)))[k::n]
     if a.limit:
         idx = idx[: a.limit]
+    done = set()
+    if a.prior_dir and Path(a.prior_dir).exists():
+        want_mode = a.mode + ("_api" if a.mode == "forced" else "")
+        for p in Path(a.prior_dir).rglob("*.json"):
+            try:
+                d = json.loads(p.read_text())
+            except Exception:  # noqa: BLE001
+                continue
+            if (d.get("bench"), d.get("model_id"), d.get("mode"), d.get("rep")) == (a.bench, a.model_id, want_mode, a.rep):
+                done |= {r.get("i", r.get("k")) for r in d.get("rows", [])}
+        print(f"resume: {len(done & set(idx))} of {len(idx)} items already answered in the prior run", flush=True)
+        idx = [i for i in idx if i not in done]
+        if not idx:
+            print("nothing left to ask", flush=True)
+            return 0
 
     def one(i: int) -> dict:
         t0 = time.time()
