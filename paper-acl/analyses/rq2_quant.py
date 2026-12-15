@@ -839,6 +839,16 @@ def analyse(root, nums, atlas):
     cw = [c["w4"] for c in res["collapse"] if c["w4"] is not None]
     if cw:
         S("acl.rq2.emb.int8.collapse.w4.n", len(cw)); S("acl.rq2.emb.int8.collapse.w4.ret", f1(statistics.median(cw)))
+    w8r = {x["model"]: x["ret"] for x in ep.get("w8", [])}
+    cw8 = [w8r[c["model"]] for c in res["collapse"] if c["model"] in w8r]
+    if cw8:   # weight-only int8 control on the models that collapse under dynamic int8
+        S("acl.rq2.emb.int8.collapse.w8.n", len(cw8)); S("acl.rq2.emb.int8.collapse.w8.ret", f1(statistics.median(cw8)))
+        S("acl.rq2.emb.int8.collapse.w8.min", f1(min(cw8)))
+    both = [(x["ret"], w8r[x["model"]]) for x in ep["int8"] if x["model"] in w8r]
+    if both:
+        S("acl.rq2.emb.w8int8.n", len(both))
+        S("acl.rq2.emb.w8int8.w8ret", f1(statistics.median(b for _, b in both)))
+        S("acl.rq2.emb.w8int8.int8ret", f1(statistics.median(a for a, _ in both)))
 
     # ------------------------------------------------------------ totals for the paper
     llm_models = {p["model"] for p in pts} | {m for m in by} | {p["model"] for p in pairs}
