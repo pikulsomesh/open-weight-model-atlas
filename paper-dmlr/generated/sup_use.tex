@@ -1,0 +1,33 @@
+\subsection{Intended uses}
+
+ \Atlas is meant for (i) choosing an open-weight model for a task, a device of at most 16\,GB and a license need, mainly through the website; (ii) research on the open-weight ecosystem, such as release and evaluation trends, license distributions and drift, quantization outside text and speed estimation; and (iii) as a sampling frame for evaluation studies that need a catalog of small models with their files, sizes and licenses. Frontier-relative scores compare models within one task and one snapshot. \emph{Out-of-scope uses:} ranking models across tasks; treating a license tier as legal clearance (tiers are not legal advice); reading a \lev{predicted} value as a measurement; and marketing claims based on a score whose reference is older than 12 months (marked in the data).
+
+\subsection{Access}
+
+ Everything is public and needs no account:
+\begin{itemize}[nosep,leftmargin=*]
+\item \textbf{Website:} \siteurl{} (filters by task, device, use and family; per-model detail with every value's evidence level and source).
+\item \textbf{Repository:} \repourl{} holds the current dataset (\path{site/data/atlas.json}, one JSON file of records, matrix cells and references), the per-run measurement files (\path{data/measured/}, CSV), the curated license audit and override files (\path{curated/}), the pipeline, harness and analysis code, and the code that produces every number, table and figure in this paper (\path{paper/figures.py}, \path{paper-dmlr/}).
+\item \textbf{Released snapshot:} the repository release \texttt{atlas-\AV{atlas.version}} (\releaseurl) holds snapshot \AV{atlas.version} as analysed here (\texttt{atlas.json}, \AV{rebuild.cur.records} records, SHA-256 prefix \texttt{\AV{atlas.sha}}), its Croissant record (frozen: release URLs, checksums, \texttt{isLiveDataset} false) with its \texttt{mlcroissant} validation log, its datasheet, the hand-resolved leaderboard rows that the paper joins to the snapshot (\S6) as a separate versioned file, and SHA-256 checksums; the release tag points to the code commit that built this paper. The snapshot, its raw inputs and its Croissant record will also be archived on Zenodo, operated by CERN, under a DOI by the repository's release workflow (\path{.github/workflows/release-snapshot.yml}); each later monthly snapshot receives its own release and DOI.
+\item \textbf{Metadata:} a Croissant 1.0 record with Responsible-AI fields \citep{croissant} (\path{paper/metadata/croissant.json}), validated in continuous integration with the \texttt{mlcroissant} library, and a datasheet (\path{paper/metadata/datasheet.md}).
+\end{itemize}
+
+\subsection{Hosting}
+
+ The repository and website are hosted on GitHub and GitHub Pages, and the measurements run on GitHub-hosted runners, all free for public repositories. Each snapshot is a repository release, and Zenodo will hold an archived copy with a DOI, so cited versions stay available if the repository moves.
+
+\subsection{Maintenance plan}
+
+ The author maintains \atlas and commits to doing so for at least two years, through 2028. A \emph{monthly} refresh re-reads the Hub and every benchmark source, measures newly cataloged models up to a fixed budget (400 speed and 60 quality jobs), and opens a pull request whose merge, after review, is the versioned snapshot. A \emph{daily} update polls the Hub for new releases and admits at most 25 new original models a day (at most 45 days old, in a task of this release, not a repackage, and above the monthly popularity bar); it merges automatically only when nothing outside the new models' tasks changes, and their license tier stays \lev{predicted} until the license clause is checked. Two steps stay manual: reading the license clause of each new family, and resolving leaderboard rows that the name matcher misses on the arena and GPQA Diamond. A benchmark source that stops updating for 12 months, or is reported contaminated, is retired from the references of new snapshots and flagged in old ones. If runner hardware changes, \lev{measured} speed rows keep their runner type, CPU model and date and are not pooled with new hardware; if free runners end, speed stays at the last measured snapshot and new models receive only \lev{predicted} speed. The pipeline, harness and every source are in the repository, so anyone can rebuild or fork the atlas if the author stops.
+
+\subsection{Licenses}
+
+ Our own data (catalog fields, license tiers, measurements, normalized scores) are released under Creative Commons Attribution 4.0 (CC BY 4.0), and the code under the MIT license. Third-party benchmark values keep their sources' terms, recorded per source with a link (Appendix Table~20); from sources whose reuse terms are not stated, only each model's value and its link are stored. Model weights are not redistributed. The author accepts responsibility for any violation of rights in the released data and confirms the licenses above.
+
+\subsection{Corrections and removal}
+
+ Anyone can request a correction (a wrong license tier, a mismatched score, a wrong parameter count) or the removal of a model through the repository's issue tracker, which has a form for each; a license correction quotes the clause it relies on. Corrections land in the next snapshot and are listed in its changelog (\path{docs/changelog/}); published snapshots are never edited, so earlier citations stay reproducible. A model owner who asks for removal is dropped from the next snapshot and from the website.
+
+\subsection{Reproducibility}
+
+ The paper's numbers come from one archived build and one command: \path{paper-dmlr/build_generated.sh} regenerates every table, figure and in-text number from the archived snapshot and the measurement files, and the snapshot itself rebuilds from its raw inputs (Section~6). Every measurement job is a workflow file in \path{.github/workflows/} that runs on a public runner class, and every \lev{measured} row names its run.

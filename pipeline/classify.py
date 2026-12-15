@@ -61,6 +61,10 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
 NAME_SIZE = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([BbMm])(?![A-Za-z0-9])")
 
 
+RESTRICTED_PARENT = re.compile(r"(^|[^a-z])(llama|gemma)", re.I)
+NEW_GEMMA = re.compile(r"gemma-?4", re.I)   # Gemma 4 is Apache-2.0
+
+
 def name_params(model_id: str) -> float | None:
     """Largest size token in the repo name ("Hermes-4-14B" -> 1.4e10, "SmolLM2-360M" -> 3.6e8);
     MoE active-size tokens ("A3B") and "8x7B"-style products are ignored (None)."""
@@ -313,6 +317,17 @@ def main() -> int:
             # PREDICTED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
             # errs toward "reference" (not benchmarked), never toward a false edge claim.
             params, params_est = float(wbytes) / 2, True
+        if not params and not ov.get("params_total"):
+            # 2026-12.1 fix: no Hub count and no weight files. Take the size stated in the repo
+            # name (PREDICTED); without one the size is unknown and the model is left out, so an
+            # unknown size can neither default to "reference" nor define a reference value.
+            nb = name_params(mid)
+            if nb:
+                params, params_est = nb, True
+                params_fix = "Parameter count PREDICTED from the size in the model name (no Hub count, no weight files)."
+            else:
+                dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
+                continue
         if ov.get("params_total"):
             # curated/model_overrides.yaml: a count taken from the model card (with its source)
             # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
@@ -338,6 +353,14 @@ def main() -> int:
             secondary += ["vision.reasoning", "vision.ocr_document"]
         secondary = [s for s in secondary if s in v1 and s != sa]
         l = lic.classify(fam, m["license"], mid)
+        if (not base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B")
+                and RESTRICTED_PARENT.search(mid.split("/")[-1]) and not NEW_GEMMA.search(mid.split("/")[-1])):
+            # 2026-12.1 fix: the name says Llama or Gemma (both carry their own licenses) but no base
+            # model is declared, so the permissive Hub tag may not be the governing license. Hold at E
+            # with an asterisk until the parent license is checked (license rules: stricter reading).
+            l = {**l, "license_tier": "E", "license_use_cases": lic.use_cases["E"], "license_decision": "rule",
+                 "license_treatment_note": "* Name indicates a Llama or Gemma derivative but no base model is "
+                                           "declared; held at E until the parent license is checked."}
         gated = str(m["gated"]).lower() not in ("false", "none", "")
 
         base_rec = {
@@ -413,7 +436,9 @@ def main() -> int:
             records.append({**records[-1], "id": f"{mid}::torch-int8-dynamic", "quant_method": "torch_dynamic",
                             "quant_type": "INT8", "quant_bits": 8, "bits_per_weight": None,
                             "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": im,
-                            "compute_fit": fit_for(area, im, "safetensors", "torch_dynamic"),
+                            # 2026-12.1 fix: int8 is applied at load time, so the original must fit first
+                            "compute_fit": {t: (f if records[orig_idx]["compute_fit"].get(t) in ("fits", "tight") else "no")
+                                            for t, f in fit_for(area, im, "safetensors", "torch_dynamic").items()},
                             "evidence": {**records[-1]["evidence"], "min_mem_gb": "PREDICTED"},
                             "is_variant": True, "variant_license": None,
                             "notes": "PyTorch dynamic INT8 quantization of the original weights at load time "

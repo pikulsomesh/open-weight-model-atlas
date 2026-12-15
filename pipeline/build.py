@@ -45,6 +45,9 @@ class Sources:
         return self.index[k]
 
 
+MIN_CELL_BITS = 3.5
+
+
 def label_for(r: dict) -> str:
     if r["quant_method"] in ("none", "fp8"):
         return r.get("quant_type") or "original"
@@ -187,7 +190,11 @@ def main() -> int:
         for sid in [orig["sub_area"]] + list(orig.get("secondary_sub_areas") or []):
             for t in tiers:
                 tid = t["id"]
-                feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")]
+                # 2026-12.1 fix: the matrix never picks a file below MIN_CELL_BITS bits per weight
+                # (natively low-bit models excepted); such files stay in the records
+                feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")
+                        and (v.get("native_low_bit") or v["quant_method"] in ("ternary", "binary")
+                             or (v.get("bits_per_weight") or v.get("quant_bits") or 16) >= MIN_CELL_BITS)]
 
                 def ns(v, key="value"):
                     x = (v["norm_score"].get(sid) or {}).get(key)
