@@ -29,6 +29,7 @@ import csv
 import glob
 import gzip
 import json
+import os
 import re
 import statistics
 from collections import defaultdict
@@ -38,7 +39,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-QDIR = ROOT / "docs" / "reports" / "qeval"
+QDIR = Path(os.environ.get("QEVAL_DIR", ROOT / "docs" / "reports" / "qeval"))
 REF = ("BF16", "F16", "Q8_0")
 HIGH_RES = ["en", "zh", "de", "ja"]
 LOW_RES = ["sw", "yo", "bn", "hi"]
@@ -46,17 +47,35 @@ BITS = {"BF16": 16, "F16": 16, "Q8_0": 8, "Q6_K": 6, "Q5_K_M": 5, "Q4_K_M": 4, "
         "Q2_K": 2}
 
 
-def newest(task: str, kind: str) -> Path | None:
-    files = glob.glob(str(QDIR / f"{task}_run*_{kind}"))
-    return Path(max(files, key=lambda p: int(re.search(r"_run(\d+)_", p).group(1)))) if files else None
-
-
-def read(p: Path | None) -> list[dict]:
-    if not p:
-        return []
+def _read(p: Path) -> list[dict]:
     op = gzip.open if p.suffix == ".gz" else open
     with op(p, "rt") as fh:
         return list(csv.DictReader(fh))
+
+
+def runs_union(task: str, kind: str) -> list[dict]:
+    """Rows of every run of a task, keeping for each model only its newest run (a model's pairs never mix runs)."""
+    files = sorted(glob.glob(str(QDIR / f"{task}_run*_{kind}")), key=lambda p: int(re.search(r"_run(\d+)_", p).group(1)))
+    best: dict[str, tuple[int, list[dict]]] = {}
+    for f in files:
+        rid = int(re.search(r"_run(\d+)_", f).group(1))
+        by = defaultdict(list)
+        for r in _read(Path(f)):
+            by[r["model_id"]].append(r)
+        for mid, rows in by.items():
+            best[mid] = (rid, rows)
+    out = []
+    for mid, (rid, rows) in best.items():
+        out += [dict(r, run_id=rid) for r in rows]
+    return out
+
+
+def newest(task: str, kind: str) -> list[dict]:
+    return runs_union(task, kind)
+
+
+def read(rows) -> list[dict]:
+    return rows or []
 
 
 def boot_median(xs, reps=10000, seed=0):
@@ -225,7 +244,7 @@ def main() -> int:
     # X4 Speed
     sp = []
     for p in glob.glob(str(QDIR / "speed_run*_speed.csv")):
-        sp += read(Path(p))
+        sp += _read(Path(p))
     if sp:
         sp = [r for r in sp if r["tok_s_mean"]]
         def med_of(machine, test, quant, field="tok_s_mean"):
@@ -257,6 +276,61 @@ def main() -> int:
                     K.set(f"speed.{tag}.pp{n // 1024}k.q4overq8", f"{statistics.median(sps):.2f}")
         K.set("speed.n", len({r["model_id"] for r in sp}))
         K.set("speed.cpus.x64", len({r["cpu_model"] for r in sp if r["machine_id"] == "gh_ubuntu_x64_4c"}))
+
+    # X5 tool calling (BFCL AST) and JSON-schema adherence; equivalence bound +-3 points on the median
+    EQ = 0.03
+    for task, name in (("bfcl", "tool.bfcl"), ("jsonmode", "tool.json")):
+        rows = pair_block(K, name, read(newest(task, "paired.csv")))
+        summary[name] = rows
+        if rows:
+            d = [float(r["delta"]) for r in rows]
+            _, lo, hi = boot_median(d)
+            K.set(f"{name}.eqbound", f"{100 * EQ:.0f}")
+            K.set(f"{name}.equivalent", "yes" if (lo > -EQ and hi < EQ) else "no")
+            for r in rows:
+                slug = re.sub(r"[^a-z0-9]+", "", r["model_id"].split("/")[-1].lower())
+                K.set(f"{name}.m.{slug}.delta", pts(float(r["delta"])))
+                K.set(f"{name}.m.{slug}.lo", pts(float(r["delta_ci95_lo"])))
+                K.set(f"{name}.m.{slug}.hi", pts(float(r["delta_ci95_hi"])))
+                K.set(f"{name}.m.{slug}.q8", f"{100 * float(r['ref_mean']):.1f}")
+            K.set(f"{name}.q8.med", f"{100 * statistics.median(float(r['ref_mean']) for r in rows):.1f}")
+    it = read(newest("bfcl", "items.csv.gz"))
+    if it:  # BFCL by category, per-model deltas then median over models
+        by = defaultdict(dict)
+        for r in it:
+            by[(r["model_id"], r["quant"])][r["item"]] = (r["cat"], float(r["score"]))
+        for cat in ("simple_python", "multiple"):
+            ds = []
+            for (mid, q), g in by.items():
+                if q == "Q4_K_M" and (mid, "Q8_0") in by:
+                    ref = by[(mid, "Q8_0")]
+                    xs = [g[i][1] - ref[i][1] for i in set(g) & set(ref) if g[i][0] == cat]
+                    if xs:
+                        ds.append(sum(xs) / len(xs))
+            if ds:
+                med, lo, hi = boot_median(ds)
+                key = "simple" if cat.startswith("simple") else "multiple"
+                K.set(f"tool.bfcl.{key}.delta.med", pts(med))
+                K.set(f"tool.bfcl.{key}.delta.lo", pts(lo))
+                K.set(f"tool.bfcl.{key}.delta.hi", pts(hi))
+    jt = read(newest("jsonmode", "items.csv.gz"))
+    if jt:  # exact match and leaf-field accuracy, secondary JSON metrics
+        by = defaultdict(dict)
+        for r in jt:
+            by[(r["model_id"], r["quant"])][r["item"]] = (r["exact"] == "True", float(r["field_acc"] or 0))
+        ex, fa = [], []
+        for (mid, q), g in by.items():
+            if q == "Q4_K_M" and (mid, "Q8_0") in by:
+                ref = by[(mid, "Q8_0")]
+                common = set(g) & set(ref)
+                ex.append(sum(g[i][0] - ref[i][0] for i in common) / len(common))
+                fa.append(sum(g[i][1] - ref[i][1] for i in common) / len(common))
+        for nm, xs in (("exact", ex), ("field", fa)):
+            if xs:
+                med, lo, hi = boot_median(xs)
+                K.set(f"tool.json.{nm}.delta.med", pts(med))
+                K.set(f"tool.json.{nm}.delta.lo", pts(lo))
+                K.set(f"tool.json.{nm}.delta.hi", pts(hi))
 
     # provenance
     prov = []
