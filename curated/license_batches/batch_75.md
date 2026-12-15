@@ -1,4 +1,4 @@
-# License batch 75 (2026-12-14)
+# License batch 75 (2026-12-15)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -51,6 +51,16 @@ This model is based on Llama 3.2 and is subject to the [Llama 3.2 Community Lice
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+These quantizations remain subject to the original [Ideogram 4.6 Non-Commercial License](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL).
+
+Quantization does not change the original licensing terms or grant additional commercial usage rights.
+
+Please review the original license before using or redistributing these models.
+```
 
 ## Family `nota-ai/bk-sdm-tiny`
 
