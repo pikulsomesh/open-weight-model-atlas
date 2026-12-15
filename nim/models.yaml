@@ -24,4 +24,4 @@ models:
   # google/gemma-3-12b-it and gemma-3-4b-it are listed in /v1/models but the endpoint returns HTTP 404
   # "Function ... Not found for account" (run 49375500958, 2026-12-14): not served to this key, dropped.
   # edge anchors (fit the 16 GB tier): same model through the API, for runner-vs-API comparisons
-  - {model_id: nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16, nim: [nvidia/nemotron-3.5-bolt-e4b], benches: [gpqa, ifeval], reasoning: true, anchor: true}
+  # nvidia/nemotron-3.5-bolt-e4b: listed, but every request failed in run 49237335621 (same as Gemma-3); dropped.
