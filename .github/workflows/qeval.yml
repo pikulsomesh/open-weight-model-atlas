@@ -1,0 +1,181 @@
+# Paired quantization evaluations (IFEval ladder, GPQA, HumanEval+, Global-MMLU-Lite, long-context speed),
+# GitHub-hosted runners only. Models, sets and sharding: qeval/models.yaml; harness: qeval/run.py.
+# Trigger: push to claude/** whose HEAD COMMIT SUBJECT contains "[qeval task=... set=...]" (never put the tag in a
+# commit body), or dispatch. Results are committed to docs/reports/qeval/ on the pushing branch and printed in the
+# merge log between QEVAL_CSV_BEGIN/END.
+name: qeval
+
+on:
+  workflow_dispatch:
+    inputs:
+      filters: {description: 'Filters as inside "[qeval ...]"', type: string, default: ''}
+      llama_ref: {description: 'llama.cpp git ref (pinned to its commit for the run)', default: master}
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[qeval')
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+      has_jobs: ${{ steps.m.outputs.has_jobs }}
+      smoke: ${{ steps.m.outputs.smoke }}
+      task: ${{ steps.m.outputs.task }}
+      llama_sha: ${{ steps.refs.outputs.llama_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q pyyaml huggingface_hub
+      - id: m
+        env:
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[qeval {0}]', inputs.filters) }}
+        run: python3 qeval/plan.py --commit-message "$(printf '%s' "$MSG" | head -1)"
+      - id: refs
+        run: echo "llama_sha=$(git ls-remote https://github.com/ggml-org/llama.cpp '${{ inputs.llama_ref || 'master' }}' | head -1 | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with: {name: qeval-manifest, path: qeval-manifest.json}
+
+  build:
+    needs: plan
+    if: needs.plan.outputs.has_jobs == 'true'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:   # arm64 runners are one SKU (Neoverse-N2): native build; x64 mixes SKUs: portable runtime dispatch
+          - {arch: x64, runs_on: ubuntu-24.04, cpu_flags: '-DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON -DGGML_CPU_ALL_VARIANTS=ON'}
+          - {arch: arm64, runs_on: ubuntu-24.04-arm, cpu_flags: '-DGGML_NATIVE=ON'}
+    runs-on: ${{ matrix.runs_on }}
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: llama-bin
+          key: qeval-llama-${{ matrix.arch }}-v2-${{ needs.plan.outputs.llama_sha }}
+      - name: Build llama-server + llama-bench (portable, runtime CPU dispatch)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --filter=blob:none https://github.com/ggml-org/llama.cpp src
+          git -C src checkout -q --detach ${{ needs.plan.outputs.llama_sha }}
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cpu_flags }} -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TOOLS=ON
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          cmake --build build -j $(nproc) --target llama-server llama-bench $CPU_TARGETS
+          mkdir -p llama-bin && cp -a build/bin/. llama-bin/
+          ls llama-bin
+      - uses: actions/upload-artifact@v4
+        with: {name: 'llama-bin-${{ matrix.arch }}', path: llama-bin, retention-days: 3}
+
+  eval:
+    needs: [plan, build]
+    if: always() && needs.plan.outputs.has_jobs == 'true'
+    name: ${{ matrix.task }} ${{ matrix.id }} ${{ matrix.quants }} ${{ matrix.mode }} ${{ matrix.shard }} ${{ matrix.machine_id }}
+    runs-on: ${{ matrix.runs_on }}
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 14   # share the 20-job account pool with other workflows
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Install task deps
+        run: |
+          pip install -q -r qeval/requirements.txt
+          [ "${{ matrix.task }}" = ifeval ] && pip install -q 'lm_eval[ifeval]' || true
+          [ "${{ matrix.task }}" = humanevalplus ] && pip install -q evalplus || true
+          # BFCL: only its data and AST checker are used; --no-deps skips the API clients and torch
+          [ "${{ matrix.task }}" = bfcl ] && pip install -q --no-deps bfcl-eval==2026.3.23 || true
+          [ "${{ matrix.task }}" = jsonmode ] && pip install -q jsonschema || true
+          pip freeze | grep -iE 'datasets|huggingface|lm.eval|evalplus|bfcl|jsonschema|langdetect|nltk' || true
+      - uses: actions/download-artifact@v4
+        with: {name: "llama-bin-${{ contains(matrix.runs_on, 'arm') && 'arm64' || 'x64' }}", path: llama-bin}
+      - name: Free disk for BF16 files
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h / | tail -1
+      - name: Evaluate every quant of this shard on this machine
+        env:
+          JOB_JSON: ${{ toJSON(matrix) }}
+          RUNNER_DESC: ${{ matrix.machine_id }}
+          LLAMA_SHA: ${{ needs.plan.outputs.llama_sha }}
+          JOB_NAME: ${{ matrix.task }} ${{ matrix.id }} ${{ matrix.mode }} ${{ matrix.shard }}
+        run: |
+          chmod +x llama-bin/*
+          export LD_LIBRARY_PATH=$PWD/llama-bin
+          lscpu | grep -E 'Model name|^CPU\(s\)' || true
+          python3 qeval/run.py --job "$JOB_JSON" --bin llama-bin --out results
+      - name: Server log tail
+        if: failure()
+        run: tail -n 40 results/*.server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: qeval-${{ strategy.job-index }}
+          path: results/*.json
+          if-no-files-found: ignore
+          retention-days: 90
+
+  merge:
+    needs: [plan, eval]
+    if: always() && needs.plan.outputs.has_jobs == 'true'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'qeval-*', path: all-results, merge-multiple: true}
+      - name: Merge
+        run: python3 qeval/merge.py all-results docs/reports/qeval ${{ github.run_id }}
+      - name: Commit results
+        if: needs.plan.outputs.smoke != 'true' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/qeval/
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "qeval: ${{ needs.plan.outputs.task }} results from run ${{ github.run_id }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done
+
+  # Re-merge the per-job artifacts of an earlier run whose own merge never ran (e.g. a cancelled run):
+  # head commit subject carries "[qeval-harvest run=<run id>]".
+  harvest:
+    if: github.event_name == 'push' && contains(github.event.head_commit.message, '[qeval-harvest')
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - id: r
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: echo "run=$(printf '%s' "$MSG" | head -1 | grep -oE 'qeval-harvest run=[0-9]+' | cut -d= -f2)" >> "$GITHUB_OUTPUT"
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'qeval-*', path: all-results, merge-multiple: true, run-id: '${{ steps.r.outputs.run }}', github-token: '${{ github.token }}'}
+      - name: Merge
+        run: python3 qeval/merge.py all-results docs/reports/qeval ${{ steps.r.outputs.run }}
+      - name: Commit results
+        if: startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/qeval/
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "qeval: harvested results of run ${{ steps.r.outputs.run }}"
+          for i in 1 2 3 4; do git pull --rebase -q origin "${{ github.ref_name }}" && git push origin "HEAD:${{ github.ref_name }}" && break; sleep $((i * 10)); done

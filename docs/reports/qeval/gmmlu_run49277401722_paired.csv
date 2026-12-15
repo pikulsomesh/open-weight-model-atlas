@@ -1,0 +1,5 @@
+id,model_id,mode,reference,quant,n_pairs,ref_mean,quant_mean,delta,delta_ci95_lo,delta_ci95_hi,n_ref_only,n_quant_only,p_exact,test
+gemma-3-1b-it,google/gemma-3-1b-it,nothink,Q8_0,Q4_K_M,4000,0.3593,0.3392,-0.02,-0.0305,-0.009,282,202,0.00032,exact McNemar
+llama-3.2-1b-it,meta-llama/Llama-3.2-1B-Instruct,nothink,Q8_0,Q4_K_M,4000,0.3925,0.389,-0.0035,-0.0135,0.006,207,193,0.515743,exact McNemar
+qwen2.5-1.5b-it,Qwen/Qwen2.5-1.5B-Instruct,nothink,Q8_0,Q4_K_M,4000,0.4447,0.4402,-0.0045,-0.0143,0.0053,201,183,0.385679,exact McNemar
+qwen3.5-2b,Qwen/Qwen3.5-2B,nothink,Q8_0,Q4_K_M,4000,0.492,0.485,-0.007,-0.016,0.002,181,153,0.139459,exact McNemar

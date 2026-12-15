@@ -1,0 +1,9 @@
+id,model_id,mode,reference,quant,n_pairs,ref_mean,quant_mean,delta,delta_ci95_lo,delta_ci95_hi,n_ref_only,n_quant_only,p_exact,test
+granite-3.3-2b,ibm-granite/granite-3.3-2b-instruct,nothink,Q8_0,Q4_K_M,164,0.5244,0.5183,-0.0061,-0.0671,0.0549,14,13,1.0,exact McNemar
+llama-3.2-1b-it,meta-llama/Llama-3.2-1B-Instruct,nothink,Q8_0,Q4_K_M,164,0.3354,0.3659,0.0305,-0.0183,0.0793,6,11,0.332306,exact McNemar
+llama-3.2-3b-it,meta-llama/Llama-3.2-3B-Instruct,nothink,Q8_0,Q4_K_M,164,0.561,0.5854,0.0244,-0.0244,0.0793,7,11,0.480682,exact McNemar
+phi-4-mini-it,microsoft/Phi-4-mini-instruct,nothink,Q8_0,Q4_K_M,164,0.7195,0.7317,0.0122,-0.0366,0.061,8,10,0.814529,exact McNemar
+qwen2.5-1.5b-it,Qwen/Qwen2.5-1.5B-Instruct,nothink,Q8_0,Q4_K_M,164,0.5488,0.5488,0.0,-0.061,0.0549,13,13,1.0,exact McNemar
+qwen2.5-7b-it,Qwen/Qwen2.5-7B-Instruct,nothink,Q8_0,Q4_K_M,164,0.7805,0.7866,0.0061,-0.0366,0.0488,6,7,1.0,exact McNemar
+qwen3-1.7b,Qwen/Qwen3-1.7B,nothink,Q8_0,Q4_K_M,164,0.6341,0.6159,-0.0183,-0.0732,0.0305,11,8,0.647606,exact McNemar
+qwen3-8b,Qwen/Qwen3-8B,nothink,Q8_0,Q4_K_M,164,0.8049,0.7866,-0.0183,-0.061,0.0183,7,4,0.548828,exact McNemar

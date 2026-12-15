@@ -1,0 +1,4 @@
+id,model_id,mode,reference,quant,n_pairs,ref_mean,quant_mean,delta,delta_ci95_lo,delta_ci95_hi,n_ref_only,n_quant_only,p_exact,test
+granite-3.3-2b,ibm-granite/granite-3.3-2b-instruct,nothink,Q8_0,Q4_K_M,164,0.5061,0.4817,-0.0244,-0.0854,0.0305,14,10,0.541256,exact McNemar
+llama-3.1-8b-it,meta-llama/Llama-3.1-8B-Instruct,nothink,Q8_0,Q4_K_M,164,0.5793,0.5427,-0.0366,-0.0976,0.0244,15,9,0.307456,exact McNemar
+qwen3-4b,Qwen/Qwen3-4B,nothink,Q8_0,Q4_K_M,164,0.7256,0.7012,-0.0244,-0.0793,0.0305,13,9,0.523467,exact McNemar
