@@ -63,7 +63,7 @@ and we keep it out of the headline.
 parameters reaches \AV{acl.rq1.cap.4b.ifeval}\% of the reference on IFEval, \AV{acl.rq1.cap.4b.bigcodebenchcomplete}\%
 on BigCodeBench, \AV{acl.rq1.cap.4b.ruler128k}\% on RULER 128k and \AV{acl.rq1.cap.4b.mtebmean}\% on MTEB, but only
 \AV{acl.rq1.cap.4b.gpqadiamond}\% on GPQA Diamond and an expected win rate of \AV{acl.rq1.cap.4b.lmarenatext}\% in the
-arena (Figure~\ref{fig:acl-frontier}A). On the \AV{acl.rq1.fixedcap.n} gap metrics scored under every cap from 2B up (\AV{acl.rq1.fixedcap.names}), the
+arena (Figure~\ref{fig:acl-frontier}B, left block). On the \AV{acl.rq1.fixedcap.n} gap metrics scored under every cap from 2B up (\AV{acl.rq1.fixedcap.names}), the
 median rises from \AV{acl.rq1.fixedcap.cap2b.median}\% at 2B to \AV{acl.rq1.fixedcap.cap4b.median}\% at 4B,
 \AV{acl.rq1.fixedcap.cap7b.median}\% at 7B and \AV{acl.rq1.fixedcap.cap10b.median}\% at 10B. At 1B only two gap metrics
 have a scored model (\AV{acl.rq1.cap.1b.names}), so we give no 1B median; a missing score is missing evidence, not a
@@ -72,7 +72,7 @@ reasoning needs the largest models in the edge range. Chance-adjusted (25\% floo
 \AV{acl.rq1.scale.chance.gpqadiamond.cap4b}\% of the reference's margin above chance.
 
 \paragraph{Memory, quantization and the harness change the picture.} On a 16\,GB laptop the four labels give
-different answers for the same metric (Figure~\ref{fig:acl-frontier}A, right block; Table~\ref{tab:acl-frontier}).
+different answers for the same metric (Figure~\ref{fig:acl-frontier}A, and B, right block; Table~\ref{tab:acl-frontier}).
 For GPQA Diamond the best original file that fits reaches \AV{acl.rq1.tier.cpu4c16g.gpqadiamond.puborig}\%
 (95\% interval \AV{acl.rq1.cell.gpqadiamond.host_puborig.cilo}--\AV{acl.rq1.cell.gpqadiamond.host_puborig.cihi},
 \AV{acl.rq1.cell.gpqadiamond.host_puborig.n} candidates), our measured 4-bit file
@@ -105,7 +105,7 @@ tokens only \AV{acl.rq1.view.ruler128k.cand.n} RULER-scored model fits the 16\,G
 \AV{acl.rq1.tier.cpu4c16g.ruler128k.inhq}\%). No LongBench v2-scored model does, because the best LongBench model at
 or below 10B has a 32k native window. With an 8-bit cache, a LongBench model fits at
 \AV{acl.rq1.kv8.longbenchv2.inhq}\%. As the memory available to the model shrinks, quantized files keep the frontier
-much longer than original files do (Figure~\ref{fig:acl-frontier}B; every tier in appendix
+much longer than original files do (Figure~\ref{fig:acl-frontier}C; every tier in appendix
 Figure~\ref{fig:acl-rq1-app-tiers}).
 
 \paragraph{Is the 10B cap binding?} A 4-bit file of a 12--15B model also fits the 12\,GB that the 16\,GB laptop leaves
@@ -116,7 +116,7 @@ rule) and choose candidates by fit alone (appendix Table~\ref{tab:acl-rq1-nocap}
 \AV{acl.rq1.nocap.ifeval.inhq}\% (\AV{acl.rq1.nocap.ifeval.inhq.model}), BigCodeBench to
 \AV{acl.rq1.nocap.bigcodebenchcomplete.inhq}\% (\AV{acl.rq1.nocap.bigcodebenchcomplete.inhq.model}) and the arena
 win rate to \AV{acl.rq1.nocap.lmarenatext.inhq}\% (\AV{acl.rq1.nocap.lmarenatext.inhq.model}). The lossless median
-rises to \AV{acl.rq1.nocap.inhq.median}\% (Figure~\ref{fig:acl-frontier}E), while the original-file median stays at \AV{acl.rq1.nocap.puborig.median}\%.
+rises to \AV{acl.rq1.nocap.inhq.median}\%, while the original-file median stays at \AV{acl.rq1.nocap.puborig.median}\%.
 RULER 128k does not move: the 14B reference model's 128k cache does not fit. The 10B cap therefore understates the
 laptop's upper bound by a few points on chat and coding, and these 12--15B picks rest on extrapolated files that
 nobody has measured.
@@ -125,7 +125,7 @@ nobody has measured.
 
 We compare four frontiers for each metric: the unrestricted reference (100 by definition), the best commercially
 usable model of any size (license tier A or B; an atlas classification, not legal advice), the best model that fits
-the device, and the best model that both fits and is commercially usable (Figure~\ref{fig:acl-frontier}C,
+the device, and the best model that both fits and is commercially usable (Figure~\ref{fig:acl-frontier}D,
 appendix Table~\ref{tab:acl-rq1-views}). The license constraint alone costs little: the best commercially usable model
 of any size has a median of \AV{acl.rq1.view.commercial.median}\% of the unrestricted reference (lowest
 \AV{acl.rq1.view.commercial.min}\%), and it is the reference itself on \AV{acl.rq1.view.commercial.same} gap metrics.
@@ -146,7 +146,7 @@ files only it is \AV{acl.rq1.sens.tier.cpu4c8g.orig.median}\% (\AV{acl.rq1.sens.
 Table~\ref{tab:acl-rq1-tiers}).
 On the 16\,GB laptop, the best fitting model is not commercially usable on
 \AV{acl.rq1.view.notcommercial.host.n} of the \AV{acl.rq1.view.notcommercial.host.of} language metrics with a
-fitting scored model (\AV{acl.rq1.view.notcommercial.host.names}). The license binds on small devices (Figure~\ref{fig:acl-frontier}D). Under the lossless bound it costs a median of
+fitting scored model (\AV{acl.rq1.view.notcommercial.host.names}). The license binds on small devices (Figure~\ref{fig:acl-frontier}E). Under the lossless bound it costs a median of
 \AV{acl.rq1.licensecost.cpu4c8g.inhq.median} points (at most \AV{acl.rq1.licensecost.cpu4c8g.inhq.max}, on
 \AV{acl.rq1.licensecost.cpu4c8g.inhq.maxmetric}) on the 8\,GB laptop and \AV{acl.rq1.licensecost.sbc4g.inhq.median}
 (at most \AV{acl.rq1.licensecost.sbc4g.inhq.max}) on the 4\,GB board, against \AV{acl.rq1.licensecost.cpu4c16g.inhq.median}
@@ -288,23 +288,29 @@ reference.
 
 % ---------------------------------------------------------------- figure and table captions (draft)
 % \begin{figure*}[t]\centering\includegraphics[width=\textwidth]{generated/fig_acl_frontier.pdf}
-% (printed at its true size: 6.3 x 4.0 in; ticks 8 pt, labels 9 pt)
-% \caption{\textbf{How close local language models get to the open frontier depends on the task, the memory budget
-% and the kind of evidence.} \textbf{A}, best model as \% of the best open model of any size, per metric: left, by
-% parameter cap (B) with the original checkpoint's published score; right, on a 16\,GB laptop: O = Original (the
-% 16-bit file fits; lower bound), M = Measured (our harness on the fitting quantized file divided by the published
-% reference), L = Lossless (any fitting file of at least 3.5 bits credited the original score; upper bound). Dashes:
-% no scored model, which is missing evidence, not a low score. Long-context metrics are fitted at 128k tokens.
-% *Arena: Elo-implied expected win rate (parity = 50). (o) Reranking: our harness only, no large reference.
-% \textbf{B}, IFEval and GPQA Diamond against the memory available to the model: solid = original files, dotted =
-% lossless; filled dots are our measured quantized runs, the open dot our Q8\_0 GPQA run (file not cataloged, fit
-% extrapolated). \textbf{C}, four frontiers on the 16\,GB laptop (lossless): best commercially usable model of any size
-% (square), best fitting model (filled circle), best fitting commercially usable model (open circle); the black tick
-% is the best fitting original file. \textbf{D}, points lost when the license rule is added to the memory rule, per
-% device tier, over the gap metrics (bar = median, tick = maximum; lossless). \textbf{E}, best model on the 16\,GB
-% laptop (lossless) with the 10B cap (gray) and with candidates chosen by fit alone (red; open = a model above 10B
-% whose 4- or 8-bit file size is extrapolated). \textbf{F}, share of edge-sized language models with any published
-% or measured score, by size band and by download quartile (DL Q1 = fewest). Snapshot \AV{acl.rq1.snapshot}.}\label{fig:acl-frontier}\end{figure*}
+% (printed at its true size: 6.3 x 4.0 in; ticks 8 pt, labels 9 pt; no scaling)
+% \caption{\textbf{On a 16\,GB laptop the best local language model reaches \AV{acl.rq1.tier.cpu4c16g.puborig.median}--\AV{acl.rq1.tier.cpu4c16g.inhq.median}\% of the best open model (median over the gap metrics), and the width of that range is missing evidence, not noise.}
+% Values are \% of the best open model of any size (arena: Elo-implied expected win rate, parity = 50).
+% One key for all panels: PUBLISHED = filled square or solid line; MEASURED (our harness on the fitting quantized
+% file, divided by the published reference) = filled circle; PREDICTED or assumed lossless = hollow marker or dotted line.
+% \textbf{A}, evidence range per metric on the 16\,GB laptop, ranked by the upper bound. The gray bar runs from
+% Original (the best 16-bit file that fits; lower bound, square) to Lossless (any fitting file of at least 3.5 bits
+% credited its original score; upper bound, end tick); it marks missing evidence, not a confidence interval. Red dot:
+% our Measured run; hollow gray dot: the Predicted sensitivity value (multiple-choice retention prior), shown only where
+% it differs from Lossless. $n$ = eligible models under the original / lossless rule. \S: reference score older than
+% 12 months. LongBench v2 has no fitting scored model, which is missing evidence, not a low score.
+% \textbf{B}, the same metrics (same row order as A): left, best original checkpoint under a parameter cap (B);
+% right, the three 16\,GB labels written out (Orig. = Original, Meas. = Measured, Lossl. = Lossless). Dash: no scored
+% model. Long-context metrics are fitted at 128k tokens with a 16-bit KV cache.
+% \textbf{C}, IFEval and GPQA Diamond against the memory available to the model.
+% \textbf{D}, four frontiers on the 16\,GB laptop (lossless): best commercially usable model of any size (filled
+% square), best fitting model (hollow diamond), best fitting commercially usable model (hollow triangle); the tick is the
+% best fitting original file.
+% \textbf{E}, points lost when the license rule (commercially usable, license tier A or B) is added to the memory rule,
+% per device tier, over the gap metrics (bar = median, tick = maximum; lossless). The median cost is above zero only on some 4--8\,GB tiers.
+% \textbf{F}, share of edge-sized language models with any published or measured score, by size band and by
+% download quartile (DL Q1 = fewest). *Arena; (o) reranking is scored by our harness only, with no large reference.
+% Snapshot \AV{acl.rq1.snapshot}. License tiers are not legal advice.}\label{fig:acl-frontier}\end{figure*}
 %
 % Appendix tables added in round 3: tab_acl_rq1_nocap.tex (16 GB laptop by fit only; label tab:acl-rq1-nocap).
 % Caption, tab_acl_rq1_offload_speed (tab:acl-rq1-offload-speed): PREDICTED decode-speed range under expert offload on
