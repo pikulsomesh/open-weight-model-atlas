@@ -92,6 +92,11 @@ def main(argv=None):
             r"\begin{tabular}{@{}llllr@{}}", r"\toprule",
             r"Area & Model & Size & Metric & Retained (\%) \\", r"\midrule",
             *rows, r"\bottomrule", r"\end{tabular}"]) + "\n")
+    # thousands separator for a count that paper/figures.py writes unformatted
+    import re as _re
+    _m = _re.search(r"\\AtlasSet\{x\.retro\.releases\.2026\}\{(\d+)\}", (out / "numbers.tex").read_text())
+    if _m:
+        nums.set("dmlr.fmt.releases2026", f"{int(_m.group(1)):,}")
     nums.write(out / "numbers_dmlr.tex")
 
     # Speed-rank stability only (the quality rows of tab_rob_hw are left out of the data paper)
