@@ -702,6 +702,14 @@ def run(atlas_path, out=OUT, make_fig=True):
             nums.set(f"view.licensecost.host.{kslug(ev).lower()}.zero", sum(1 for x in d if x < 0.05))
             nums.set(f"view.licensecost.host.{kslug(ev).lower()}.changed", sum(1 for x in d if x >= 0.05))
             nums.set(f"view.licensecost.host.{kslug(ev).lower()}.n", len(d))
+    # how many 16 GB best picks (lossless) are not commercially usable (license tier A or B)
+    picks = [(p, (views[p["metric"]].get(f"memory.{HOST}") or {}).get("INH-q")) for p in shown]
+    picks = [(p, b) for p, b in picks if b]
+    nc_ = [(p, b) for p, b in picks if b["lic"] not in COMMERCIAL]
+    nums.set("view.notcommercial.host.n", len(nc_))
+    nums.set("view.notcommercial.host.of", len(picks))
+    nums.set("view.notcommercial.host.names", ", ".join(f"{MLABEL.get(p['metric'], p['metric'])} "
+                                                        f"({short(b['model'])}, tier {b['lic']})" for p, b in nc_) or "none")
     for p in shown:
         k = kslug(p["metric"])
         v = views[p["metric"]]
@@ -1463,6 +1471,8 @@ def offload(atlas, subs, shown, files, meas, tiers, nums, out):
             return False
         return res_need(f, act[mid][0] / act[mid][1]) <= usable
 
+    host_new = []
+    usable_host = dict((t, u) for t, _, u in tl)[HOST]
     for t, cls, usable in tl:
         tn = t.replace("_", "")
         base_c, off_c, off_x = set(), set(), set()
@@ -1477,6 +1487,63 @@ def offload(atlas, subs, shown, files, meas, tiers, nums, out):
         nums.set(f"offload.{tn}.base", len(base_c))
         nums.set(f"offload.{tn}.added", len(off_c - base_c))
         nums.set(f"offload.{tn}.added.extrap", len((off_c | off_x) - base_c))
+        if t == HOST:
+            host_new = sorted((off_c | off_x) - base_c)
+    # PREDICTED decode-speed range for the MoE models that offload newly admits on the 16 GB laptop (never pooled
+    # with measured speeds). Bytes read per token = the offloading file's size x active/total parameters.
+    #   upper: every active expert is already cached in RAM -> the atlas bandwidth model (estimate_speed.py:
+    #          tier bandwidth x fitted llama.cpp efficiency / bytes per token)
+    #   lower: every token streams all its active weights from SSD at SSD_GBPS (no cache hits)
+    # Real speed sits between the two; the expert eviction policy and routing locality decide where.
+    sys.path.insert(0, str(ROOT / "pipeline"))
+    import estimate_speed as ES
+    SSD_GBPS = 2.0   # a typical consumer NVMe SSD, sustained reads of MB-sized expert chunks (stated assumption)
+    nums.set("offload.speed.ssdgbps", SSD_GBPS, "{:.1f}")
+    rows = []
+    for mid in host_new:
+        fq = [f for f in files.get(mid, []) + [f for f in sf.get(mid, []) if f.get("synth")]
+              if ok_off(mid, f, HOST, usable_host)]
+        if not fq:
+            continue
+        f = min(fq, key=lambda f: abs(f["bits"] - 4.9))   # the 4-bit (Q4_K_M-class) file where there is one
+        frac = act[mid][0] / act[mid][1]
+        gb = f["disk"] * frac
+        up = ES.estimate(gb, HOST, quant=f["qt"] or "")
+        rows.append(dict(model=mid, qt=f["qt"], synth=bool(f.get("synth")), active=act[mid][0] / 1e9,
+                         total=act[mid][1] / 1e9, disk=f["disk"], gbtok=gb, lo=SSD_GBPS / gb,
+                         hi=up["value"] if up else None))
+    rows.sort(key=lambda r: -r["total"])
+    nums.set("offload.speed.n", len(rows))
+    if rows:
+        nums.set("offload.speed.bw", ES.yaml.safe_load(open(ES.TIERS)) and next(
+            t for t in ES.yaml.safe_load(open(ES.TIERS))["tiers"] if t["id"] == HOST)["bandwidth_gbps"]["value"], "{:.1f}")
+        nums.set("offload.speed.eff", ES.efficiency_for("llama_cpp_cpu", "Q4_K_M"), "{:.2f}")
+        los, his = [r["lo"] for r in rows], [r["hi"] for r in rows if r["hi"]]
+        nums.set("offload.speed.lo.min", min(los), "{:.1f}"); nums.set("offload.speed.lo.max", max(los), "{:.1f}")
+        nums.set("offload.speed.hi.min", min(his), "{:.0f}"); nums.set("offload.speed.hi.max", max(his), "{:.0f}")
+        nums.set("offload.speed.ratio", float(np.median([r["hi"] / r["lo"] for r in rows if r["hi"]])), "{:.0f}")
+        for r in rows:
+            k = kslug(short(r["model"])).lower()
+            nums.set(f"offload.speed.{k}.lo", r["lo"], "{:.1f}")
+            if r["hi"]:
+                nums.set(f"offload.speed.{k}.hi", r["hi"], "{:.0f}")
+            nums.set(f"offload.speed.{k}.gbtok", r["gbtok"], "{:.2f}")
+    L = [r"\begin{tabular}{@{}lrrlrrr@{}}", r"\toprule",
+         r" & \multicolumn{2}{c}{Params (B)} & & & \multicolumn{2}{c}{Decode tok/s (PREDICTED)} \\",
+         r"\cmidrule(lr){2-3}\cmidrule(l){6-7}",
+         r"Model (16 GB laptop, offload) & Total & Active & File & GB/token & SSD-bound & RAM-cached \\", r"\midrule"]
+    for r in rows:
+        L.append(f"{esc(short(r['model']))} & {r['total']:.0f} & {r['active']:.1f} & {esc(r['qt'] or '--')}"
+                 f"{'$^\\dagger$' if r['synth'] else ''} & {r['gbtok']:.2f} & {r['lo']:.1f} & "
+                 f"{(str(round(r['hi'])) if r['hi'] else '--')} \\\\")
+    L += [r"\midrule", r"\multicolumn{7}{@{}p{0.95\linewidth}@{}}{\footnotesize PREDICTED, unmeasured, never pooled "
+          r"with measured speeds. GB/token = file size $\times$ active/total parameters. SSD-bound: every token streams "
+          rf"its active weights from an SSD at {SSD_GBPS:g}\,GB/s (no cache hits). RAM-cached: all active experts stay "
+          r"in RAM, atlas bandwidth model (tier bandwidth $\times$ fitted llama.cpp efficiency / GB per token). The "
+          r"expert eviction policy and routing locality decide where real speed falls. $^\dagger$ file size "
+          r"extrapolated.} \\", r"\bottomrule", r"\end{tabular}"]
+    (out / "tab_acl_rq1_offload_speed.tex").write_text("% Generated by paper-acl/analyses/rq1_frontier.py. Do not "
+                                                       "edit.\n" + "\n".join(L) + "\n")
     # 16 GB frontier with offload (cataloged + extrapolated files), lossless bound
     usable = dict((t, u) for t, _, u in tl)[HOST]
     changed = []
