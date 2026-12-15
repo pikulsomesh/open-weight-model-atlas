@@ -753,6 +753,15 @@
   "kv_context_tokens": 4096,
   "kv_bytes_per_elem": 2,
   "overhead_gb_text": 0.5,
+  "overhead_gb": {
+   "text": 0.5,
+   "vision": 0.8,
+   "speech": 0.3,
+   "image_generation": 1.5,
+   "retrieval": 0.3,
+   "video": 2.0,
+   "video_encode": 0.5
+  },
   "fits_fraction": 0.9
  },
  "edge": {

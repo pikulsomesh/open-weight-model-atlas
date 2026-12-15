@@ -234,3 +234,4 @@ a.btn-primary { display: inline-block; padding: 6px 14px; border-radius: 6px; te
 .lic-guide .lic .lic-code { margin-left: auto; }
 .lic-guide-row { align-items: start; }
 .shortlist .hint { border-left: 3px solid var(--blue); padding: 4px 10px; margin: 6px 0 10px; }
+.shortlist .lic-gap { margin: 8px 0 0; }
