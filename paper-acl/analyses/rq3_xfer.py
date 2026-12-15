@@ -162,19 +162,18 @@ def table(M, pairs, path, path_pairs):
     L = [r"\begin{tabular}{@{}llrrrrrrr@{}}", r"\toprule",
          r"Selection & Target & Models & Cells & Picked by selection & Largest & Most downl. & Newest & Native \\",
          r"metric & metric & (both) & & metric [95\% CI] & & & & (\%) \\", r"\midrule"]
-    n_empty = 0
+    empty = sum(p["cells"] == 0 for p in pairs)
     for p in pairs:
-        if p["cells"] == 0:
-            n_empty += 1  # listed as a count below the table to keep it compact
+        if p["cells"] == 0:       # listed only as a count under the table
             continue
         e, lo, hi = p["xfer"]
         ci = _f(e) + ("" if lo is None else f" [{lo:.1f}, {hi:.1f}]")
         thin = "" if p["ok"] else r"$^\dagger$"
         L.append(f"{lab(p['s'])} & {lab(p['t'])} & {p['models']}{thin} & {p['cells']} & {ci} & {_f(p['largest'][0])} & "
                  f"{_f(p['downloads'][0])} & {_f(p['newest'][0])} & {_f(p['native'], '{:.0f}')} \\\\")
-    if n_empty:
-        L += [r"\midrule", f"\\multicolumn{{9}}{{l}}{{{n_empty} further pairs have no cell with two feasible models.}} \\\\"]
     L += [r"\bottomrule", r"\end{tabular}"]
+    if empty:
+        L.append(f"\\\\[2pt]{{\\footnotesize {empty} further pairs have no cell with two feasible models.}}")
     path_pairs.write_text("\n".join(L) + "\n")
 
 

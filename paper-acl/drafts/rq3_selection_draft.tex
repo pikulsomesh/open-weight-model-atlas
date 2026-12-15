@@ -282,19 +282,28 @@ task, many picks have no score on the task at all, so the user could not even ch
 \begin{figure*}[t]
   \centering
   \includegraphics[width=\textwidth]{generated/fig_acl_selection.pdf}
-  \caption{\textbf{Simple heuristics break memory or license constraints, or lose quality; the joint selection keeps both.}
-  \textbf{A} Constraint audit over \AV{acl.rq3.audit.open.cells} cells (device tier $\times$ language ratio metric
-  $\times$ license need), with no quality judge: share of each strategy's picks that leave less than 10\% of usable
-  memory free (reserve), fail a commercial need (license), or either.
-  \textbf{B} Coverage: share of picks with no published or measured score on the cell's metric (drawn apart from A,
-  because a missing score is not a constraint break).
-  \textbf{C} Success among scored cells: feasible and within \AV{acl.rq3.success.pts} points of the best feasible
-  model. The joint selection (a reserve and license screen, then an argmax on the score) succeeds by construction. The strategy markers beside the labels of A key D and E.
-  \textbf{D} Mean gap to the best feasible model per metric, in points. A negative gap is an infeasible pick that
+  \caption{\textbf{Simple heuristics fail in two stages: their picks often cannot be deployed as needed, and
+  among scored feasible models they lose quality; the joint selection is a reference that passes both by
+  construction.} The joint selection (outlined) is a reserve and license screen followed by an argmax on the
+  score, so it breaks no constraint (A) and succeeds in every cell (C) by construction; it is a reference point,
+  not a result. Cells: \AV{acl.rq3.cells} (device tier $\times$ language ratio metric $\times$ license need).
+  \emph{Stage 1, no quality judge.}
+  \textbf{A} Share of picks that leave less than 10\% of usable memory free (reserve), fail a commercial need
+  (license, commercial cells only), or either.
+  \textbf{B} Share of picks with no published or measured score on the cell's metric; a coverage gap, not a
+  constraint break.
+  \emph{Stage 2, scored feasible models.}
+  \textbf{C} Success: feasible and within \AV{acl.rq3.success.pts} points of the best feasible model.
+  \textbf{D} Mean gap to the best feasible model per metric, in points; a negative gap is an infeasible pick that
   scores above every feasible model. LMArena is not shown (Elo scale).
-  \textbf{E} Gain of the joint pick over three heuristics under judges the picks never saw (our own IFEval re-runs of
-  the Q8\_0 and Q4\_K\_M files, our own SciFact nDCG@10, and held-out chat metrics). Whiskers are leave-one-model-out
-  ranges. Snapshot \AV{acl.rq3.atlas.sha}. Quality is PUBLISHED or MEASURED; memory is PREDICTED.}
+  \textbf{E} Gain of the joint pick over the largest, most downloaded and top-score picks under judges the
+  selection never saw (our own IFEval re-runs of the Q8\_0 and Q4\_K\_M files, our own SciFact nDCG@10, and
+  held-out chat metrics); whiskers are leave-one-model-out ranges. The last row (hollow markers) picks with a
+  different metric than the target, pooled over the \AV{acl.rq3.xfer.ratio.ok} metric pairs with at least
+  \AV{acl.rq3.xfer.minmodels} shared models, against the screened largest and most downloaded picks; whiskers are
+  a cluster bootstrap over \AV{acl.rq3.xfer.ratio.clusters} target metrics (Appendix,
+  Figure~\ref{fig:rq3-app-xfer}). Markers beside the labels of A and C key D and E.
+  Snapshot \AV{acl.rq3.atlas.sha}. Quality is PUBLISHED or MEASURED; memory is PREDICTED.}
   \label{fig:rq3}
 \end{figure*}
 
