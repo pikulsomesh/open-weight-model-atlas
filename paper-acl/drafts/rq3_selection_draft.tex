@@ -303,7 +303,7 @@ task, many picks have no score on the task at all, so the user could not even ch
   scores above every feasible model. LMArena is not shown (Elo scale).
   \textbf{E} Gain of the joint pick over the largest, most downloaded and top-score picks under judges the
   selection never saw (our own IFEval re-runs of the Q8\_0 and Q4\_K\_M files, our own SciFact nDCG@10, and
-  held-out chat metrics); whiskers are leave-one-model-out ranges. The last row (hollow markers) picks with a
+  held-out chat metrics); whiskers are leave-one-model-out ranges, not confidence intervals. The last row (hollow markers) picks with a
   different metric than the target, pooled over the \AV{acl.rq3.xfer.ratio.ok} metric pairs with at least
   \AV{acl.rq3.xfer.minmodels} shared models, against the screened largest and most downloaded picks; whiskers are
   a cluster bootstrap over \AV{acl.rq3.xfer.ratio.clusters} target metrics (Appendix,
@@ -318,7 +318,12 @@ task, many picks have no score on the task at all, so the user could not even ch
   \AV{acl.rq3.audit.open.cells} cells that leave less than 10\% of usable memory free, fail the license need
   (commercial cells only), or either. ``No score'' is a coverage statistic, not a constraint. Each heuristic
   chooses from every edge model of the task that fits nominally, scored or not. Brackets: cluster bootstrap over
-  metrics. Largest recent official: the \AV{acl.rq3.audit.open.recentofficial.n} cells where one exists.}
+  metrics; where every draw gives the same value, the count $k/n$ is printed instead. License breaks are split into
+  forbidden (tier C/D) and unverified (tier E, not yet audited) picks. Largest recent official: the
+  \AV{acl.rq3.audit.open.recentofficial.n} cells where one fits, scored or not, so its license-break share
+  (\AV{acl.rq3.audit.open.recentofficial.license.count} of \AV{acl.rq3.audit.open.recentofficial.license.den}
+  commercial cells) differs from Table~\ref{tab:rq3-main}, which counts only scored cells
+  (\AV{acl.rq3.recentofficial.licfail.count} of \AV{acl.rq3.recentofficial.licfail.den}).}
   \label{tab:rq3-audit}
   \resizebox{\columnwidth}{!}{\input{generated/tab_acl_rq3_audit.tex}}
 \end{table}
@@ -360,7 +365,11 @@ task, many picks have no score on the task at all, so the user could not even ch
   means with 95\% cluster-bootstrap intervals over the \AV{acl.rq3.metricclusters} metrics. Gap: points below the
   best feasible model. Over reserve: share of picks that leave less than 10\% of usable memory free. License fails:
   share of commercial cells whose pick is not commercially usable. W/T/L, joint pick vs.\ the strategy: the joint
-  pick is better or the strategy's pick is infeasible / within \AV{acl.rq3.tie.pts} point / worse.}
+  pick is better or the strategy's pick is infeasible / within \AV{acl.rq3.tie.pts} point / worse. Where every
+  bootstrap draw gives the same value, the count $k/n$ is printed instead of an interval. Largest recent official
+  covers only the \AV{acl.rq3.recentofficial.cells} scored cells where one exists; its license fails are
+  \AV{acl.rq3.recentofficial.licfail.count} of \AV{acl.rq3.recentofficial.licfail.den} scored commercial cells
+  (open pool: Table~\ref{tab:rq3-audit}).}
   \label{tab:rq3-main}
   \input{generated/tab_acl_selection.tex}
 \end{table*}
@@ -369,7 +378,8 @@ task, many picks have no score on the task at all, so the user could not even ch
   \centering\small
   \caption{\textbf{Judged by scores the selection never saw.} Picks use the published score on the left, as in the
   main analysis; quality is the judge's score relative to the best model judged. Entries are the joint pick
-  minus the strategy's pick in points, with the range when any single model is left out.
+  minus the strategy's pick in points, with the range when any single model is left out. These
+  leave-one-model-out ranges show sensitivity to single models; they are not confidence intervals.
   $^\dagger$Elo-implied score.}
   \label{tab:rq3-judges}
   \input{generated/tab_acl_rq3_judges.tex}
@@ -427,7 +437,12 @@ task, many picks have no score on the task at all, so the user could not even ch
   Quality and gap are in points of the best open model. Gap is the mean with a 95\% bootstrap interval over the
   task's cells; the cells share models, so the intervals are optimistic. Memory: median computed need of the
   deployed file (PREDICTED). Reserve ok: share of picks that leave at least 10\% of usable memory free. tok/s:
-  median MEASURED decode speed on the 16\,GB CPU tier (text generators only).}
+  median MEASURED decode speed on the 16\,GB CPU tier (text generators only). Commercial: share of picks that are
+  commercially usable (license tier A or B) over all of the task's cells, including cells with no license need;
+  it is not a license-failure rate (screen+score never fails the need by construction, and in cells with no
+  license need it may pick a non-commercial model, hence 50\% or 64\% in some tasks). Rows cover different cell
+  subsets: Recent off.\ only where such a model is scored, so its quality is not comparable with the Screen row.
+  ``All $n$ equal'': every cell has the same gap, so no interval is shown.}
   \label{tab:rq3-pertask}
   \input{generated/tab_acl_rq3_pertask.tex}
 \end{table*}
