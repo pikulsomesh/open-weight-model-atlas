@@ -85,6 +85,7 @@ sys.path.insert(0, str(PAPER))
 
 import decision_gain as D  # noqa: E402
 import figures as F  # noqa: E402
+import longctx as LC  # noqa: E402
 
 LANG_SUBS = ["text.chat", "text.reasoning", "text.coding", "text.long_context", "retrieval.embeddings",
              "retrieval.reranking"]
@@ -123,6 +124,10 @@ SUCCESS = 2.0                     # success = feasible and within this many poin
 TIE = 1.0
 BUF_GB = 1.5
 BOOT = 2000
+LC_METRICS = {"ruler_128k", "longbench_v2"}   # judged at 128k: deployable only if the file fits with a 128k cache
+LC_CTX = 131072
+LC_RULE = [True]     # apply the 128k fit to long-context metrics (False = 4k fit, as before r7)
+LC_OH = [0.5]
 SPEED_UNIT = {"gen_tok_s": "tok/s", "texts_s": "texts/s", "pairs_s": "pairs/s"}
 
 
@@ -173,9 +178,24 @@ def load(atlas, subs, min_bits=MIN_FIT_BITS):
             continue
         files = [r for r in rs if _bits(r) >= min_bits]
         dep = {}
+        # long-context fit (paper/longctx.py rule, as in RQ1): 128k-token 16-bit KV cache, native window >= 128k
+        lc_oh = LC_OH[0]
+        kv = [max(0.0, r["min_mem_gb"] - r["disk_gb"] - lc_oh) for r in rs
+              if r.get("min_mem_gb") is not None and r.get("disk_gb") is not None]
+        kv4k = float(np.median(kv)) if kv else None
+        win = max([int(r.get("context_length") or 0) for r in rs] or [0])
+
+        def lc_ok(r, t, rule):
+            if o.get("area") != "text" or win < LC.NATIVE_MIN[LC_CTX] or not _fit(r, t, "nominal", usable):
+                return False
+            n = LC.need_gb({"disk": r.get("disk_gb")}, kv4k, lc_oh, LC_CTX)
+            return n is not None and n <= (usable[t] if rule == "nominal_lc" else 0.9 * usable[t])
         for t in TIERS:
-            for rule in ("nominal", "reserve", "strict"):
-                ok = [r for r in files if _fit(r, t, rule, usable)]
+            for rule in ("nominal", "reserve", "strict", "nominal_lc", "reserve_lc"):
+                if rule.endswith("_lc"):
+                    ok = [r for r in files if lc_ok(r, t, rule)]
+                else:
+                    ok = [r for r in files if _fit(r, t, rule, usable)]
                 if ok:
                     f = min(ok, key=lambda r: (abs(_bits(r) - Q4), -_bits(r), r["id"]))
                     s = (f.get("speed") or {}).get(t) or {}
@@ -227,6 +247,11 @@ def load(atlas, subs, min_bits=MIN_FIT_BITS):
 
 
 # --------------------------------------------------------------------------- strategies
+
+def rule_for(metric, base="reserve"):
+    """Deployment rule for a metric: long-context metrics use the 128k-cache fit (LC_RULE on)."""
+    return base + "_lc" if LC_RULE[0] and metric in LC_METRICS and base in ("reserve", "nominal") else base
+
 
 def _argmax(c, key):
     c = [x for x in c if key(x) is not None]
@@ -282,7 +307,11 @@ def cells(models, metrics, usable, feas_rule="reserve", naive_rule="nominal", na
     100 for an unquantized file, and keeps the lossless value where neither exists (flagged in ret_ev). The picks
     themselves never change with qmode: only the judge does."""
     out = []
+    feas_rule0, naive_rule0 = feas_rule, naive_rule
     for f in metrics:
+        lc = LC_RULE[0] and f["metric"] in LC_METRICS and feas_rule0 in ("reserve", "nominal")
+        feas_rule = feas_rule0 + "_lc" if lc else feas_rule0
+        naive_rule = naive_rule0 + "_lc" if lc and naive_rule0 in ("reserve", "nominal") else naive_rule0
         q = f["q"]
         qj = judge[f["metric"]]["q"] if judge else q
         scored = [models[m] for m in q if m in models and (not judge or m in qj)]
@@ -666,7 +695,7 @@ def table_pertask(rows, nums, path):
     (median tok/s, text generators only). The arena (Elo) is left out of chat here, as in the pooled numbers."""
     P = pooled(rows)
     L = [r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
-         r"Task & Strategy & Quality & Gap (pts) & Mem.\ (GB) & Reserve ok (\%) & Commercial (\%) & tok/s (meas.) \\",
+         r"Task & Strategy & Quality & Gap (pts) & Mem.\ (GB) & Reserve ok (\%) & Commercial (\%) & tok/s (meas., catalog) \\",
          r"\midrule"]
     for sub in LANG_SUBS:
         R0 = [r for r in P if r["sub"] == sub]
@@ -838,6 +867,22 @@ def main(argv=None):
 
     models, metrics, usable = load(atlas, subs)
     rows = cells(models, metrics, usable)
+    # long-context metrics are judged at 128k, so a pick must fit a 128k 16-bit KV cache (paper/longctx.py rule,
+    # as RQ1); with the 4k fit used before round 7 they had cells, at 128k no tier has two feasible scored models
+    LC_RULE[0] = False
+    r4k = cells(models, [f for f in metrics if f["metric"] in LC_METRICS], usable)
+    LC_RULE[0] = True
+    nums.set("acl.rq3.lc.cells.fourk", len({(r["tier"], r["metric"], r["lic"]) for r in r4k}))
+    nums.set("acl.rq3.lc.cells", len({(r["tier"], r["metric"], r["lic"]) for r in rows if r["metric"] in LC_METRICS}))
+    for m_ in sorted(LC_METRICS):
+        nums.set(f"acl.rq3.lc.{m_.replace('_', '')}.cells.fourk", len({(r["tier"], r["lic"]) for r in r4k if r["metric"] == m_}))
+        for t in TIERS:
+            fit = [x for x in models.values() if x["model"] in next(f["q"] for f in metrics if f["metric"] == m_)
+                   and (t, "reserve_lc") in x["dep"]]
+            nums.set(f"acl.rq3.lc.{m_.replace('_', '')}.{t.replace('_', '')}.scoredfit", len(fit))
+    nums.set("acl.rq3.lc.ctx", "128k")
+    nm_ = len({r["metric"] for r in pooled(rows)})
+    nums.set("acl.rq3.sig.minp", 2 * 0.5 ** nm_, "{:.3f}")
     S = summarize(rows, nums)
     for s_ in STRATS:     # scored-pool license counts (the audit's open-pool counts are acl.rq3.audit.open.*)
         com_ = [r for r in pooled(rows) if r["strat"] == s_ and r["lic"] == "commercial" and r.get("q") is not None]
@@ -863,7 +908,8 @@ def main(argv=None):
             continue
         for t in TIERS:
             for lname, need in LICENSES.items():
-                feas = [models[m] for m in f["q"] if (t, "reserve") in models[m]["dep"] and lic_ok(models[m], need)]
+                feas = [models[m] for m in f["q"] if (t, rule_for(f["metric"])) in models[m]["dep"]
+                        and lic_ok(models[m], need)]
                 if len(feas) >= 2:
                     best_models.add(max(feas, key=lambda x: (f["q"][x["model"]], x["model"]))["model"])
     nums.set("acl.rq3.bestfeas.distinct", len(best_models))

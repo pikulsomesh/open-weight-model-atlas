@@ -19,8 +19,11 @@ choice, and why they fail when they do.
 \paragraph{Setup.}
 A \emph{cell} is one device tier, one language metric and one license need (any license, or commercially
 usable, i.e.\ license tier A or B). We use the \AV{acl.rq3.tiers} edge tiers from a 4\,GB Raspberry Pi~5 to a
-16\,GB laptop and the language tasks chat and instruction following, reasoning, coding, long context, text
-embeddings and reranking. A cell counts when at least two scored edge models fit it with the reserve and meet
+16\,GB laptop and the language tasks chat and instruction following, reasoning, coding, text embeddings and
+reranking. Long-context metrics (RULER 128k, LongBench v2) are judged at \AV{acl.rq3.lc.ctx} tokens, so a pick
+must fit a \AV{acl.rq3.lc.ctx}-token 16-bit key-value cache with the reserve (the long-context fit rule of
+\S\ref{sec:rq1}); no tier has a scored model that does, so the \AV{acl.rq3.lc.cells.fourk} long-context cells that
+a 4k-token fit would admit are excluded. A cell counts when at least two scored edge models fit it with the reserve and meet
 its license need. This gives \AV{acl.rq3.cells.all} cells, of which \AV{acl.rq3.cells} use the
 \AV{acl.rq3.metrics} ratio metrics; the other \AV{acl.rq3.elo.cells} use LMArena, whose Elo-implied score is
 reported per metric (Table~\ref{tab:rq3-task}) but never pooled. All pooled numbers refer to the
@@ -40,7 +43,7 @@ Memory is the computed need of the deployed file, which is the fitting file clos
 PREDICTED and were checked against peak memory in \S\ref{sec:memcheck}. A file fits \emph{nominally} when it
 needs no more than the tier's usable memory (RAM minus the operating-system reserve). It fits \emph{with
 reserve} when it needs at most 90\% of that.
-Decode speed is MEASURED only on the 16\,GB CPU tier and PREDICTED elsewhere. We never pool the two.
+Decode speed is MEASURED (catalog) only on the 16\,GB CPU tier and PREDICTED elsewhere. We never pool the two.
 
 We compare five shortcuts with a screen-plus-score selection.
 \begin{itemize}
@@ -164,13 +167,13 @@ the 10th and the 90th percentile (\AV{acl.rq3.noise.n} models). We therefore als
 The ordering of the heuristics does not change.
 
 \paragraph{Metric-level tests.}
-Seven metric clusters are too few for a reliable cluster bootstrap. We therefore also test at the metric level
+\AV{acl.rq3.metricclusters} metric clusters are too few for a reliable cluster bootstrap. We therefore also test at the metric level
 (Table~\ref{tab:rq3-sig}): per metric, we average the quality difference between the joint pick and the
-heuristic's pick over the metric's cells. With 7 metrics, the smallest possible two-sided $p$ is 0.016 for a
-sign-flip test and 0.016 for a sign test.
+heuristic's pick over the metric's cells. With \AV{acl.rq3.metricclusters} metrics, the smallest possible
+two-sided $p$ is \AV{acl.rq3.sig.minp} for both the sign-flip and the sign test, so no comparison can reach 0.05.
 \begin{itemize}
-  \item Against \emph{most downloaded}, the joint pick is better on \AV{acl.rq3.sig.main.downloads.q.pos} of 7
-  metrics and worse on none (sign test $p=\AV{acl.rq3.sig.main.downloads.q.signp}$).
+  \item Against \emph{most downloaded}, the joint pick is better on \AV{acl.rq3.sig.main.downloads.q.pos} of
+  \AV{acl.rq3.metricclusters} metrics and worse on none (sign test $p=\AV{acl.rq3.sig.main.downloads.q.signp}$).
   \item Against \emph{largest that fits}, it is better on \AV{acl.rq3.sig.main.largest.q.pos} and worse on
   \AV{acl.rq3.sig.main.largest.q.neg} (sign test $p=\AV{acl.rq3.sig.main.largest.q.signp}$; sign-flip
   $p=\AV{acl.rq3.sig.main.largest.q.permp}$).
@@ -179,7 +182,8 @@ sign-flip test and 0.016 for a sign test.
   \item Against \emph{highest score}, the joint pick is never better; it is worse on
   \AV{acl.rq3.sig.main.topscore.q.neg} metrics, where the heuristic's pick is infeasible.
 \end{itemize}
-These tests support a difference from the popularity heuristic. For size and recency they are borderline.
+Against the popularity heuristic the joint pick is better on every metric, which is the strongest result
+\AV{acl.rq3.metricclusters} metrics allow; against size and recency the metric-level evidence is weak.
 
 
 \paragraph{Quantized files are not lossless.}
@@ -363,7 +367,7 @@ task, many picks have no score on the task at all, so the user could not even ch
   \centering\small
   \caption{\textbf{Outcomes of five selection strategies} over \AV{acl.rq3.cells} cells (ratio metrics). Values are
   means with 95\% cluster-bootstrap intervals over the \AV{acl.rq3.metricclusters} metrics. Gap: points below the
-  best feasible model. Over reserve: share of picks that leave less than 10\% of usable memory free. License fails:
+  best feasible model. Over reserve: share of picks that leave less than 10\% of usable memory free, over the scored pool (each strategy chooses among scored models; the open-pool audit is Table~\ref{tab:rq3-audit}). License fails:
   share of commercial cells whose pick is not commercially usable. W/T/L, joint pick vs.\ the strategy: the joint
   pick is better or the strategy's pick is infeasible / within \AV{acl.rq3.tie.pts} point / worse. Where every
   bootstrap draw gives the same value, the count $k/n$ is printed instead of an interval. Largest recent official
@@ -397,7 +401,7 @@ task, many picks have no score on the task at all, so the user could not even ch
 \begin{table*}[t]
   \centering\small
   \caption{\textbf{Three cells, every strategy's pick.} Memory: computed need of the deployed file (PREDICTED).
-  Speed: decode tok/s, MEASURED unless marked * (PREDICTED). License tier A or B = commercially usable.}
+  Speed: decode tok/s, MEASURED (catalog) unless marked * (PREDICTED). License tier A or B = commercially usable.}
   \label{tab:rq3-examples}
   \input{generated/tab_acl_rq3_examples.tex}
 \end{table*}
@@ -437,7 +441,7 @@ task, many picks have no score on the task at all, so the user could not even ch
   Quality and gap are in points of the best open model. Gap is the mean with a 95\% bootstrap interval over the
   task's cells; the cells share models, so the intervals are optimistic. Memory: median computed need of the
   deployed file (PREDICTED). Reserve ok: share of picks that leave at least 10\% of usable memory free. tok/s:
-  median MEASURED decode speed on the 16\,GB CPU tier (text generators only). Commercial: share of picks that are
+  median MEASURED (catalog) decode speed on the 16\,GB CPU tier (text generators only). Commercial: share of picks that are
   commercially usable (license tier A or B) over all of the task's cells, including cells with no license need;
   it is not a license-failure rate (screen+score never fails the need by construction, and in cells with no
   license need it may pick a non-commercial model, hence 50\% or 64\% in some tasks). Rows cover different cell
