@@ -523,6 +523,7 @@ tencent/Tencent-Yuanbao-Reranker-v1.5-2B,retrieval.reranking,rerank,2.37,1555,fa
 tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B,retrieval.reranking,rerank,0.41,1495,failed: other failure,,0,ValueError: The chat template of tencent/Tencent-Yuanbao-Reranker-v1.5-0.4B cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not 
 hotchpotch/japanese-reranker-cross-encoder-large-v1,retrieval.reranking,rerank,0.337,1438,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in hotchpotch/japanese-reranker-cross-encoder-large-v1. Can't instantiate a processor, a tokenizer, an image processor"
 naver/provence-reranker-debertav3-v1,retrieval.reranking,rerank,0.435,1185,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: nltk. Run `pip install nltk`
+Kreflux-AI/Kreflux-Reward-9B,retrieval.reranking,rerank,7.937,1086,skipped: too large for the runner (FP32 or file size),,0,
 liuwenhan/reasonrank-7B,retrieval.reranking,rerank,7.616,870,skipped: too large for the runner (FP32 or file size),,0,
 AQ-MedAI/Diver-Retriever-4B,retrieval.reranking,rerank,4.022,866,skipped: too large for the runner (FP32 or file size),,0,
 cl-nagoya/ruri-reranker-large,retrieval.reranking,rerank,0.337,860,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in cl-nagoya/ruri-reranker-large. Can't instantiate a processor, a tokenizer, an image processor, a video processor or"
@@ -542,12 +543,12 @@ desert-ant-labs/clips,retrieval.reranking,rerank,0.002,354,failed: architecture 
 naver/trecdl22-crossencoder-debertav3,retrieval.reranking,rerank,0.435,316,failed: architecture not supported by runner,,0,"ValueError: Unrecognized processing class in naver/trecdl22-crossencoder-debertav3. Can't instantiate a processor, a tokenizer, an image processor, a video proc"
 nvidia/llama-nemotron-rerank-vl-1b-v2-fp8,retrieval.reranking,rerank,1.678,255,failed: missing dependency,,0,ImportError: This modeling file requires the following packages that were not found in your environment: requests. Run `pip install requests`
 SupersonicLabs/Julia-1.5,retrieval.reranking,rerank,0.144,242,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `julia-decision` but Transformers does not recognize this architecture. This could be because o
-webis/monoelectra-base,retrieval.reranking,rerank,0.109,240,failed: architecture not supported by runner,,0,ValueError: The checkpoint you are trying to load has model type `mono` but Transformers does not recognize this architecture. This could be because of an issue
 AQ-MedAI/Diver-Retriever-4B-1020,retrieval.reranking,rerank,4.022,0,not in bench catalog,,0,
 SupersonicLabs/Julia-2-Nano,retrieval.reranking,rerank,0.007,0,not in bench catalog,,0,ValueError: Unrecognized model in SupersonicLabs/Julia-2-Nano. Should have a `model_type` key in its config.json.
 infgrad/Prism-Qwen3.5-Reranker-4B,retrieval.reranking,rerank,4.206,0,not in bench catalog,,0,
 lightblue/lb-reranker-0.5B-v1.0,retrieval.reranking,rerank,0.494,0,not in bench catalog,,0,ValueError: The chat template of lightblue/lb-reranker-0.5B-v1.0 cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not reach the r
 thebajajra/RexReranker-0.6B,retrieval.reranking,rerank,0.596,0,not in bench catalog,,0,ValueError: The chat template of thebajajra/RexReranker-0.6B cannot carry a 'query'/'document' pair (the 'query' and 'document' content does not reach the rende
+webis/monoelectra-base,retrieval.reranking,rerank,0.109,0,not in bench catalog,,0,ValueError: The checkpoint you are trying to load has model type `mono` but Transformers does not recognize this architecture. This could be because of an issue
 Systran/faster-whisper-small,speech.asr,asr,0.242,9594292,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-small. Should have a `model_type` key in its config.json.
 pyannote/speaker-diarization-community-1,speech.asr,asr,0.016,4903581,failed: gated repo,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/pyannote/speaker-diarization-community-1. 403 Client Er
 Systran/faster-whisper-base,speech.asr,asr,0.073,3415291,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in Systran/faster-whisper-base. Should have a `model_type` key in its config.json.
@@ -703,10 +704,12 @@ tencent/SongPrep-7B,speech.asr,asr,7.73,1961,not run yet,ASR speed re-runs (spee
 oddadmix/whisper-large-v3-turbo-arabic-dialectal-v2,speech.asr,asr,0.809,1917,not run yet,ASR speed re-runs (speed thread),0,
 guillaumekln/faster-whisper-medium,speech.asr,asr,0.764,1901,failed: architecture not supported by runner,ASR speed re-runs (speed thread),0,ValueError: Unrecognized model in guillaumekln/faster-whisper-medium. Should have a `model_type` key in its config.json.
 kyutai/stt-1b-en_fr-trfs,speech.asr,asr,1.085,1881,failed: missing dependency,ASR speed re-runs (speed thread),0,ImportError: torchaudio is required to resample audio samples in AutomaticSpeechRecognitionPipeline. The torchaudio package can be installed through: `pip insta
+CohereLabs/cohere-transcribe-2.0-nano-vllm,speech.asr,asr,0.456,0,not in bench catalog,ASR speed re-runs (speed thread),0,
 Nimruz/Nava,speech.asr,asr,0.809,0,not in bench catalog,ASR speed re-runs (speed thread),0,
 Oriserve/Whisper-Hindi2Hinglish-Swift,speech.asr,asr,0.073,0,not in bench catalog,ASR speed re-runs (speed thread),0,
 Prahaladha/hima-asr,speech.asr,asr,0.46,0,not in bench catalog,ASR speed re-runs (speed thread),0,ImportError: This modeling file requires the following packages that were not found in your environment: torchaudio. Run `pip install torchaudio`
 Sunbird/SunflowerASR-51-african-languages,speech.asr,asr,1.543,0,not in bench catalog,ASR speed re-runs (speed thread),0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/Sunbird/SunflowerASR-51-african-languages. 403 Client E
+Trelis/streaming-transcription-1,speech.asr,asr,2.349,0,not in bench catalog,ASR speed re-runs (speed thread),0,
 YeeNyunn/nara-sar,speech.asr,asr,0.326,0,not in bench catalog,ASR speed re-runs (speed thread),0,
 erayyapagci/balbal-v2-manas,speech.asr,asr,0.631,0,not in bench catalog,ASR speed re-runs (speed thread),0,
 jaykwok/MOSS-Transcribe-Diarize-JA-NSFW,speech.asr,asr,0.909,0,not in bench catalog,ASR speed re-runs (speed thread),0,
@@ -950,6 +953,7 @@ g-group-ai-lab/gwen-tts-0.6B,speech.tts,tts,0.915,1485,not run yet,TTS fixes (qu
 silma-ai/silma-tts,speech.tts,tts,1.302,1454,not run yet,TTS fixes (quality thread),0,
 pnnbao-ump/VieNeu-TTS-0.3B,speech.tts,tts,0.244,1442,not run yet,TTS fixes (quality thread),0,
 Aratako/Irodori-TTS-v5-Small,speech.tts,tts,1.187,0,not in bench catalog,TTS fixes (quality thread),0,
+Aratako/Irodori-TTS-v5-Small-MF,speech.tts,tts,1.194,0,not in bench catalog,TTS fixes (quality thread),0,
 BlueRoseLabs/Silencio-2,speech.tts,tts,0.028,0,not in bench catalog,TTS fixes (quality thread),0,
 CONCREE/Adia_TTS,speech.tts,tts,0.938,0,not in bench catalog,TTS fixes (quality thread),0,ValueError: The checkpoint you are trying to load has model type `parler_tts` but Transformers does not recognize this architecture. This could be because of an
 Comfy-Org/Ming-3.0-TTS,speech.tts,tts,4.535,0,not in bench catalog,TTS fixes (quality thread),0,
@@ -957,6 +961,7 @@ KaleComputer/kale-tts-1-nano,speech.tts,tts,0.217,0,not in bench catalog,TTS fix
 MBZUAI/LLMVoX,speech.tts,tts,1.104,0,not in bench catalog,TTS fixes (quality thread),0,OSError: It looks like the config file at '/home/runner/.cache/huggingface/hub/models--MBZUAI--LLMVoX/snapshots/08b76ce52403a29d1310cfdaddfc7c541d546dd8/config.
 Oomni/mithi-tiny,speech.tts,tts,0.005,0,not in bench catalog,TTS fixes (quality thread),0,
 Oomni/mithi-v1-flash,speech.tts,tts,0.099,0,not in bench catalog,TTS fixes (quality thread),0,ValueError: Unrecognized model in Oomni/mithi-v1-flash. Should have a `model_type` key in its config.json.
+OpenFormosa/BlueMagpie-TTS-v2,speech.tts,tts,0.782,0,not in bench catalog,TTS fixes (quality thread),0,
 Trelis/egyptian-arabic-tts-research,speech.tts,tts,2.29,0,not in bench catalog,TTS fixes (quality thread),0,
 VoxDance-Lab/VoxMel-0.6B,speech.tts,tts,1.38,0,not in bench catalog,TTS fixes (quality thread),0,
 YeeNyunn/nara-mini-v1,speech.tts,tts,0.654,0,not in bench catalog,TTS fixes (quality thread),0,
@@ -1214,9 +1219,9 @@ vysri/Qwen-0.6B-ConvFill,text.chat,llm,0.596,463,not run yet,,1,
 apodex/Apodex-1.0-0.8B-SFT,text.chat,llm,0.873,455,not run yet,,1,
 sail/Sailor-0.5B-Chat,text.chat,llm,0.62,451,not run yet,,1,
 kalisai/Nusantara-0.8b-Indo-Chat,text.chat,llm,0.825,435,not run yet,,1,
-Akahsizrr/voltron-1.3-mini,text.chat,llm,1.991,413,not run yet,,1,
 issai/foggen,text.chat,llm,0.596,413,no GGUF build,,0,
 ai-eldorado/guara-0.8B,text.chat,llm,0.752,412,not run yet,,1,
+AuroraAI-Research/Aurora2.5-400M-A20M-SFT,text.chat,llm,0.399,411,failed: architecture not supported by runner,,0,llama-bench exit 1: llama_model_load: error loading model: unknown model architecture: 'aurora25' llama_model_load_from_file_impl: failed to load model llama_be
 FrontiersMind/Lumma-0.6B-Extract,text.chat,llm,0.649,374,no GGUF build,,0,
 manuelgscom/dale-0.8b,text.chat,llm,0.853,344,not run yet,,1,
 p-e-w/Qwen3-0.6B-heretic,text.chat,llm,0.596,308,no GGUF build,,0,
@@ -1227,7 +1232,6 @@ willcb/Qwen3-0.6B,text.chat,llm,0.596,291,no GGUF build,,0,
 teknium/OpenHermes-2-Mistral-7B,text.chat,llm,7.242,282,not run yet,,1,
 facebook/MobileLLM-R1-950M,text.chat,llm,0.95,274,failed: other failure,,0,llama-bench exit 1: llama_model_load: error loading model: llama4 model cannot have zero experts llama_model_load_from_file_impl: failed to load model llama_ben
 facebook/MobileLLM-R2-2.5B,text.chat,llm,2.494,272,not run yet,,1,
-Mincofficial/Minico-M2-1.7B,text.chat,llm,1.729,255,not run yet,,1,
 HuggingFaceH4/zephyr-7b-gemma-v0.1,text.chat,llm,8.538,247,failed: other failure,,0,"llama-bench exit 1: llama_model_load: error loading model: check_tensor_dims: tensor 'blk.0.attn_q.weight' has wrong shape; expected   3072,   3072, got   3072,"
 mlabonne/phixtral-2x2_8,text.chat,llm,4.458,216,no GGUF build,,0,
 AhmedReda25300/Ara-JEV,text.chat,llm,0.853,214,no GGUF build,,0,
@@ -2003,6 +2007,7 @@ sbintuitions/sarashina2.2-vision-3b,vision.ocr_document,vlm,3.801,1211,no GGUF b
 raxtemur/trocr-base-ru,vision.ocr_document,vlm,0.334,802,no GGUF build,,0,
 fxmarty/tiny-doc-qa-vision-encoder-decoder,vision.ocr_document,vlm,0.008,695,no GGUF build,,0,
 hezarai/crnn-base-fa-v2,vision.ocr_document,vlm,0.019,693,no GGUF build,,0,
+PleIAs/Pleias-OCR,vision.ocr_document,vlm,0.057,0,no GGUF build,,0,
 facebook/sam3,vision.segmentation,vision,0.86,1181848,failed: gated repo,,0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/facebook/sam3. 403 Client Error. (Request ID: Root=1-6b
 ZhengPeng7/BiRefNet,vision.segmentation,vision,0.221,754629,failed: architecture not supported by runner,,0,ValueError: Unrecognized configuration class <class 'transformers_modules.ZhengPeng7.BiRefNet.e2bf8e4460fc8fa32bba5ea4d94b3233d367b0e4.BiRefNet_config.BiRefNetC
 briaai/RMBG-2.0,vision.segmentation,vision,0.221,316069,failed: gated repo,,0,OSError: You are trying to access a gated repo. Make sure to have access to it at https://huggingface.co/briaai/RMBG-2.0. 403 Client Error. (Request ID: Root=1-

@@ -7,7 +7,6 @@ epoch_benchmarks,Llama 3.1-8B,meta-llama/Llama-3.1-8B-Instruct,0.7,name_ambiguou
 epoch_benchmarks,Gemma 4 26B A4B,google/gemma-4-26B-A4B-it,0.7,name_ambiguous,"2 candidates: google/gemma-4-26B-A4B, google/gemma-4-26B-A4B-it",,,
 epoch_benchmarks,Gemma 2 27B,google/gemma-2-27b-it,0.7,name_ambiguous,"2 candidates: google/gemma-2-27b, google/gemma-2-27b-it",,,
 epoch_benchmarks,Gemma 2 9B,google/gemma-2-9b-it,0.7,name_ambiguous,"4 candidates: google/gemma-2-9b, unsloth/gemma-2-9b, google/gemma-2-9b-it, unsloth/gemma-2-9b-it",,,
-epoch_benchmarks,Llama 3.1-70B,meta-llama/Llama-3.1-70B-Instruct,0.7,name_ambiguous,"2 candidates: meta-llama/Llama-3.1-70B, meta-llama/Llama-3.1-70B-Instruct",,,
 epoch_benchmarks,Llama 3-8B,unsloth/llama-3-8b-Instruct,0.7,name_ambiguous,"2 candidates: unsloth/llama-3-8b, unsloth/llama-3-8b-Instruct",,,
 epoch_benchmarks,Qwen3-235B-A22B-Thinking (Jul 2025),Qwen/Qwen3-VL-235B-A22B-Thinking,0.69,fuzzy,"fuzzy ratio 0.95, same version/size numbers",,,
 epoch_benchmarks,Qwen3-30B-A3B-Thinking (Jul 2025),Qwen/Qwen3-Omni-30B-A3B-Thinking,0.65,fuzzy,"fuzzy ratio 0.90, same version/size numbers",,,

@@ -155,13 +155,11 @@ vysri/Qwen-0.6B-ConvFill
 apodex/Apodex-1.0-0.8B-SFT
 sail/Sailor-0.5B-Chat
 kalisai/Nusantara-0.8b-Indo-Chat
-Akahsizrr/voltron-1.3-mini
 ai-eldorado/guara-0.8B
 manuelgscom/dale-0.8b
 pfnet/plamo-3-0.8b-fin-instruct
 teknium/OpenHermes-2-Mistral-7B
 facebook/MobileLLM-R2-2.5B
-Mincofficial/Minico-M2-1.7B
 argilla/notus-7b-v1
 argilla-warehouse/Llama-3.1-8B-MagPie-Ultra
 Artigenz/Artigenz-Coder-DS-6.7B

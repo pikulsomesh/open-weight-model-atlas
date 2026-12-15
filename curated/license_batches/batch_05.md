@@ -168,7 +168,7 @@ To generate or disseminate information for the purpose to be used for administra
 ## Family `meta-llama/llama-3.1`
 
 - Representative repo: https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct (3,453,081 downloads)
-- Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-70B-Instruct, meta-llama/Llama-3.1-70B
+- Other repos: meta-llama/Llama-3.1-405B-FP8, meta-llama/Llama-3.1-8B, meta-llama/Llama-3.1-70B-Instruct
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): B
 - Card license_link: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE

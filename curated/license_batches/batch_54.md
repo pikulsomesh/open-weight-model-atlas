@@ -2,6 +2,34 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `purplesmartai/pony-v7`
+
+- Representative repo: https://huggingface.co/purplesmartai/pony-v7-base (15,102 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/purplesmartai/pony-v7-base/blob/main/LICENSE
+
+```text
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+This model is licensed under a Pony License
+
+In short, you can use this model and its outputs commercially unless you provide an inference service or application, have a company with over 1M revenue or use in professional video production. This limitations do not apply if you use first party commercial APIs.
+
+If you want to use this model commercially, please reach us at contact@purplesmart.ai.
+
+Explicit permission for commercial inference has been granted to CivitAi and Hugging Face.
+```
+
 ## Family `google/functiongemma`
 
 - Representative repo: https://huggingface.co/google/functiongemma-270m-it (15,099 downloads)
@@ -221,17 +249,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/digiplay/DreamShaper_8 (14,436 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `jica98/qwen3.5`
-
-- Representative repo: https://huggingface.co/jica98/qwen3.5-4B-super-coder (14,293 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
