@@ -1,10 +1,104 @@
-# License batch 09 (2026-12-14)
+# License batch 09 (2026-12-15)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `systran/faster-whisper-base.en`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,539,537 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lightricks/ltx-video`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video (2,511,390 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `ornith-ai/ornith-1.0`
+
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.0-35B (1,169,044 downloads)
+- Other repos: ornith-ai/Ornith-1.0-9B, ornith-ai/Ornith-1.0-397B-FP8, ornith-ai/Ornith-1.0-35B-FP8, ornith-ai/Ornith-1.0-397B
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `hindsight-ai/hs-rerank-1`
+
+- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,432,220 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+MIT
+```
+
+## Family `systran/faster-whisper-small.en`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,422,762 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `thenlper/gte-small`
+
+- Representative repo: https://huggingface.co/thenlper/gte-small (2,411,516 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lightricks/ltx-2.3`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,202,832 downloads)
+- Other repos: Lightricks/LTX-2.3-fp8, Lightricks/LTX-2.3-22b-IC-LoRA-DubIt
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `mahmoudashraf/mms`
+
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,315,060 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `zai-org/glm-ocr`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,417,802 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,306,220 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -21,53 +115,10 @@ The GLM-OCR model is released under the MIT License.
 The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/PaddlePaddle/PP-DocLayoutV3) for document layout analysis, which is licensed under the Apache License 2.0. Users should comply with both licenses when using this project.
 ```
 
-## Family `mahmoudashraf/mms`
-
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,314,398 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-4.0
-- Current atlas tier (pre-audit): D
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `systran/faster-whisper-base.en`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base.en (2,255,208 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ista-daslab/qwen4`
-
-- Representative repo: https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF (2,238,683 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-These quantized weights inherit the license of the base model (**Qwen4-35B-A3B**, Apache 2.0). The GSQ-RCO tooling is released by the Deep Algorithms and Systems Lab under its repository license.
-
-<div align="center">
-<sub>Built with <b>GSQ</b> and <b>RCO</b> at the <a href="https://github.com/IST-DASLab">Deep Algorithms and Systems Lab</a> &middot; Institute of Science and Technology Austria</sub>
-</div>
-```
-
 ## Family `black-forest-labs/flux.2-klein`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (749,023 downloads)
-- Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (778,593 downloads)
+- Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -255,69 +306,4 @@ TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
 END OF TERMS AND CONDITIONS
 
 ```
-
-## Family `systran/faster-whisper-small.en`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,226,937 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `systran/faster-whisper-tiny`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,163,748 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ista-daslab/deepseek-v4.1-flash-1017-gsq-rco`
-
-- Representative repo: https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1017-GSQ-RCO-GGUF (2,142,621 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-These quantized weights inherit the license of the base model (**DeepSeek-V4.1-Flash-1017**, MIT). The GSQ-RCO tooling is released by the Deep Algorithms and Systems Lab under its repository license.
-
-<div align="center">
-<sub>Built with <b>GSQ</b> and <b>RCO</b> at the <a href="https://github.com/IST-DASLab">Deep Algorithms and Systems Lab</a> &middot; Institute of Science and Technology Austria</sub>
-</div>
-```
-
-## Family `lightricks/ltx-2.3`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,076,683 downloads)
-- Other repos: Lightricks/LTX-2.3-fp8, Lightricks/LTX-2.3-22b-IC-LoRA-DubIt
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `vikhyatk/moondream2`
-
-- Representative repo: https://huggingface.co/vikhyatk/moondream2 (2,073,232 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

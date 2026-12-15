@@ -1,127 +1,18 @@
-# License batch 62 (2026-12-14)
+# License batch 62 (2026-12-15)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `botp/stable-diffusion-v1-5`
+## Family `gradientai/llama-3`
 
-- Representative repo: https://huggingface.co/botp/stable-diffusion-v1-5 (10,180 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `wuli-art/minimax-h3-turbo`
-
-- Representative repo: https://huggingface.co/Wuli-art/MiniMax-H3-Turbo (10,010 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `fancyfeast/big-asp-v2`
-
-- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (9,926 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lykon/dreamshaper-8-inpainting`
-
-- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,909 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/medgemma-2`
-
-- Representative repo: https://huggingface.co/google/medgemma-2-26B-A4B-it (9,906 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/medgemma-2-e4b`
-
-- Representative repo: https://huggingface.co/google/medgemma-2-E4B-it (9,886 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `onnx-models/all-minilm-l6-v2-onnx`
-
-- Representative repo: https://huggingface.co/onnx-models/all-MiniLM-L6-v2-onnx (9,809 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/llama-3.1-nemotron-safety-guard`
-
-- Representative repo: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Safety-Guard-8B-v3 (9,737 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-GOVERNING TERMS: Your use of this model is governed by the NVIDIA Open Model License. Additional Information: Llama 3.1 Community License Agreement. Built with Llama.
-
-**Model Developer:** NVIDIA
-
-**Model Dates:**
-
-Trained between Feb 2025 and July 2025
-
-### Deployment Geography: 
-Global
-
-### Use Case: 
-This model is intended for developers and researchers building LLMs 
-
-### Release Date: 
-10/28/2025
-```
-
-## Family `typhoon-ai/llama-3-typhoon-v1.5`
-
-- Representative repo: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct (9,735 downloads)
+- Representative repo: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k (10,337 downloads)
 - Other repos: none
 - HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/typhoon-ai/llama-3-typhoon-v1.5-8b-instruct/blob/main/LICENSE
+### `License` (verbatim)
+Source: https://huggingface.co/gradientai/Llama-3-8B-Instruct-Gradient-1048k/blob/main/License
 
 ```text
 META LLAMA 3 COMMUNITY LICENSE AGREEMENT
@@ -243,11 +134,123 @@ for the International Sale of Goods does not apply to this Agreement. The courts
 exclusive jurisdiction of any dispute arising out of this Agreement.
 ```
 
-## Family `unfilteredai/nsfw-flash`
+## Family `sentence-transformers/msmarco-minilm-l6-cos-v5`
 
-- Representative repo: https://huggingface.co/UnfilteredAI/NSFW-flash (9,693 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/msmarco-MiniLM-L6-cos-v5 (10,327 downloads)
 - Other repos: none
 - HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `moondream/moondream3.1`
+
+- Representative repo: https://huggingface.co/moondream/moondream3.1-9B-A2B (10,193 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://moondream.ai/licenses/model/1.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Moondream 3.1 is released under the [Moondream Model License](https://moondream.ai/licenses/model/1.0).
+```
+
+## Family `nvidia/re-use`
+
+- Representative repo: https://huggingface.co/nvidia/RE-USE (10,141 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the [NVIDIA One-Way Noncommercial License (NSCLv1)](https://github.com/NVlabs/HMAR/blob/main/LICENSE).
+```
+
+## Family `onnx-models/all-minilm-l6-v2-onnx`
+
+- Representative repo: https://huggingface.co/onnx-models/all-MiniLM-L6-v2-onnx (10,117 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `stablediffusionapi/anythingelse-v4`
+
+- Representative repo: https://huggingface.co/stablediffusionapi/anythingelse-v4 (10,036 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/t5gemma-b-b-ul2`
+
+- Representative repo: https://huggingface.co/google/t5gemma-b-b-ul2 (10,017 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `argmaxinc/speakerkit-pro`
+
+- Representative repo: https://huggingface.co/argmaxinc/speakerkit-pro (9,941 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+- Gated: no
+
+### `LICENSE_NOTICE.txt` (verbatim)
+Source: https://huggingface.co/argmaxinc/speakerkit-pro/blob/main/LICENSE_NOTICE.txt
+
+```text
+Argmax proprietary and confidential. Under NDA.
+
+Copyright 2024 Argmax, Inc. All rights reserved.
+
+Unauthorized access, copying, use, distribution, and or commercialization of this file, via any medium or means is strictly prohibited.
+
+Please contact Argmax for licensing information at info@argmaxinc.com.
+
+```
+
+## Family `biodatlab/thonburiantts`
+
+- Representative repo: https://huggingface.co/biodatlab/ThonburianTTS (9,882 downloads)
+- Other repos: none
+- HF license tags in family: cc
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `lykon/dreamshaper-8-inpainting`
+
+- Representative repo: https://huggingface.co/Lykon/dreamshaper-8-inpainting (9,829 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
