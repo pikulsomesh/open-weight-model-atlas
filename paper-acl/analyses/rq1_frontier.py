@@ -73,7 +73,8 @@ TIERS_ALL = [("sbc_4g", "Pi 5 4 GB"), ("sbc_8g", "Pi 5 8 GB"), ("phone_8g", "Pho
              ("cpu_4c_8g", "Laptop 8 GB"), ("apple_8g", "Mac 8 GB"), ("gpu_8g", "GPU 8 GB"), ("cpu_4c_16g", "Laptop 16 GB"),
              ("apple_16g", "Mac 16 GB"), ("gpu_16g", "GPU 16 GB")]   # the 10 edge tiers (<= 16 GB, not retired)
 HOST = "cpu_4c_16g"
-FEASIBLE = {"fits", "tight"}
+FEASIBLE = {"fits"}            # ONE fit rule: the file fits with the 10% reserve (<= 0.9 x usable), as RQ3 and acl.api.ratio
+NORESERVE = {"fits", "tight"}  # sensitivity only: up to 100% of usable memory
 CPU_FORMATS = {"safetensors", "gguf", "onnx", "pytorch_bin"}
 GPU_ONLY = {"awq", "gptq", "exl2", "fp8", "bnb"}
 MIN_BITS = 3.5
@@ -150,7 +151,10 @@ def files_by_model(atlas):
     return out
 
 
-def measured_quant():
+GPQA_MODE = "nothink"   # primary GPQA protocol: thinking off (no forced close of a truncated trace); forced = sensitivity
+
+
+def measured_quant(gpqa_mode=GPQA_MODE):
     """(model_id, metric) -> list of our own runs on a quantized file: dict(value %, quant, repo, file, lo, hi)."""
     out = defaultdict(list)
     for p in ("docs/reports/ifeval_recheck_run47686575302.csv", "docs/reports/ifeval_recheck_run48226983155.csv"):
@@ -165,15 +169,17 @@ def measured_quant():
                 lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode="", src=p))
     for f in sorted((ROOT / "docs/reports").glob("gpqa_run*.csv")):
         for r in csv.DictReader(open(f)):
-            if not r.get("n") or int(r["n"]) < 150 or r.get("mode") != "forced":
-                continue   # forced = thinking closed at the budget: the protocol reported in the paper
+            if not r.get("n") or int(r["n"]) < 150 or r.get("mode") != gpqa_mode:
+                continue   # one GPQA protocol per call: nothink (primary) or forced (thinking closed at the budget)
             out[(r["model_id"], "gpqa_diamond")].append(dict(
                 value=100 * float(r["accuracy"]), quant=r["quant"], repo=r["repo"], file=r["file"],
                 lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=r["mode"],
+                truncated=int(r["truncated"]) if r.get("truncated") else None, n=int(r["n"]),
                 src=str(f.relative_to(ROOT))))
     return out
 
 
+TIERS_G = {}   # metric -> tier -> evidence -> best pick (set in run)
 ELIG = {}   # (tier or capXb, metric) -> eligible counts, for the main table
 LIC_RULE = ["inherited"]   # inherited (default): a derivative takes the stricter of its own and its base's tier
 
@@ -269,8 +275,8 @@ def set_context(files, kv_bytes=2):
     for m, ctx in LC_CTX.items():
         CTX_FILES[m] = context_files(files, ctx, kv_bytes)
 
-def file_ok_tier(f, tier, files, strict=False, min_bits=MIN_BITS):
-    ok = {"fits"} if strict else FEASIBLE
+def file_ok_tier(f, tier, files, strict=False, min_bits=MIN_BITS, loose=False):
+    ok = NORESERVE if loose else FEASIBLE   # strict is the default rule now; kept for old call sites
     if f["fit"].get(tier) not in ok or (not f["orig"] and f["bits"] < min_bits):
         return False
     if f["qm"] == "torch_dynamic":
@@ -502,6 +508,7 @@ def run(atlas_path, out=OUT, make_fig=True):
                     if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
                         per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
             tiers[p["metric"]][t] = per
+    TIERS_G.clear(); TIERS_G.update(tiers)
     for t, _ in TIERS_ALL:
         tn = t.replace("_", "")
         for ev in EV_ORDER:
@@ -595,6 +602,50 @@ def run(atlas_path, out=OUT, make_fig=True):
                 nums.set(f"tier.cpu4c16g.{k}.measq8", sp["measq8_pct"])
         res["split"][p["metric"]] = sp
         SPLIT[p["metric"]] = sp
+    # GPQA protocol sensitivity: the forced-thinking runs (thinking closed and "Answer:" forced at the budget), same
+    # files and fit rule as the primary thinking-off cell; plus truncation of the primary run
+    meas_forced = measured_quant("forced")
+    for p in shown:
+        if p["metric"] != "gpqa_diamond":
+            continue
+        k = kslug(p["metric"])
+        bestf = None
+        for x in p["pts"]:
+            fs = files.get(x["model"], [])
+            sf = model_scores(x, files, meas_forced, p["metric"], lambda f, fs=fs: file_ok_tier(f, HOST, fs))
+            if "MEAS-q" in sf:
+                v = score(p, sf["MEAS-q"], p["ref"])
+                if bestf is None or v > bestf[0]:
+                    bestf = (v, x["model"], sf["MEAS-q"])
+        if bestf:
+            nums.set(f"tier.cpu4c16g.{k}.measq.forced", bestf[0])
+            nums.set(f"tier.cpu4c16g.{k}.measq.forced.raw", bestf[2], "{:.1f}")
+            nums.set(f"tier.cpu4c16g.{k}.measq.forced.model", short(bestf[1]))
+        mq = tiers[p["metric"]][HOST].get("MEAS-q")
+        if mq:
+            nums.set(f"tier.cpu4c16g.{k}.measq.raw", mq["raw"], "{:.1f}")
+            nums.set(f"tier.cpu4c16g.{k}.measq.mode", "thinking off")
+            r0 = max((r_ for r_ in meas.get((mq["model"], p["metric"]), []) if abs(r_["value"] - mq["raw"]) < 1e-9),
+                     key=lambda r_: r_["value"], default=None)
+            if r0 and r0.get("truncated") is not None:
+                nums.set(f"tier.cpu4c16g.{k}.measq.truncated", r0["truncated"])
+                nums.set(f"tier.cpu4c16g.{k}.measq.truncated.pct", 100 * r0["truncated"] / r0["n"], "{:.0f}")
+            # forced-thinking split on the same model: published -> Q8_0 -> Q4_K_M
+            runs = {r_["quant"].upper(): r_ for r_ in meas_forced.get((mq["model"], p["metric"]), [])}
+            pubp = SPLIT.get(p["metric"], {}).get("pub_pct")
+            q8f, q4f = runs.get("Q8_0"), runs.get("Q4_K_M")
+            if q8f and q4f:
+                v8, v4 = score(p, q8f["value"], p["ref"]), score(p, q4f["value"], p["ref"])
+                nums.set(f"split.{k}.forced.measq8", v8); nums.set(f"split.{k}.forced.measq4", v4)
+                nums.set(f"split.{k}.forced.measq8.raw", q8f["value"], "{:.1f}")
+                nums.set(f"split.{k}.forced.measq4.raw", q4f["value"], "{:.1f}")
+                nums.set(f"split.{k}.forced.quant", v8 - v4)
+                if pubp is not None:
+                    nums.set(f"split.{k}.forced.harness", pubp - v8)
+                q8n, q4n = (SPLIT.get(p["metric"]) or {}).get("q8"), (SPLIT.get(p["metric"]) or {}).get("q4")
+                nums.set(f"split.{k}.q4minusq8.forced.raw", q4f["value"] - q8f["value"], "{:+.1f}")
+                if q8n is not None and q4n is not None:
+                    nums.set(f"split.{k}.q4minusq8.raw", q4n - q8n, "{:+.1f}")
     # best same-harness Q8_0 value on the 16 GB laptop (cataloged Q8_0 files only), next to the measured Q4 frontier
     for p in shown:
         best8 = None
@@ -919,7 +970,7 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
     Every variant is computed twice: under the lossless bound (INH-q, default) and for original files only
     (PUB-orig), with per-metric values, so the text can quote either bound."""
     def host_score(p, ev="INH-q", ref=None, min_bits=MIN_BITS, strict=False, cand=lambda x: True, tier=HOST,
-                   mem_gb=None, buffer=0.0):
+                   mem_gb=None, buffer=0.0, loose=False):
         ref = ref or p["ref"]
         best = None
         for x in p["pts"]:
@@ -927,7 +978,7 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
                 continue
             fs = files.get(x["model"], [])
             if mem_gb is None:
-                ok = (lambda f, fs=fs: file_ok_tier(f, tier, fs, strict=strict, min_bits=min_bits))
+                ok = (lambda f, fs=fs: file_ok_tier(f, tier, fs, strict=strict, min_bits=min_bits, loose=loose))
             else:
                 ok = (lambda f, fs=fs: file_ok_mem(f, mem_gb, fs, min_bits=min_bits, buffer=buffer))
             s = model_scores(x, files, meas, p["metric"], ok)
@@ -952,14 +1003,19 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
                  per={pm["metric"]: (o, i) for pm, o, i in zip(ms, vo, vi)})
         R.append(r)
 
-    row("Evidence class (16 GB laptop)", "quantized, predicted (MC prior; not in the headline)", "ev.predq",
+    diffm = [f"{MLABEL.get(p['metric'], p['metric'])}: {esc(short(TIERS_G[p['metric']][HOST]['PRED-q']['model']))}"
+             for p in gap if TIERS_G[p["metric"]][HOST].get("PRED-q") and TIERS_G[p["metric"]][HOST].get("INH-q")
+             and TIERS_G[p["metric"]][HOST]["PRED-q"]["model"] != TIERS_G[p["metric"]][HOST]["INH-q"]["model"]]
+    row("Evidence class (16 GB laptop)", "quantized, predicted (MC prior; not in the headline"
+        + (f"; {', '.join(diffm)}, a different model from the lossless pick" if diffm else "") + ")", "ev.predq",
         lambda ev: [host_score(p, "PRED-q") for p in gap], twin=False)
     for b in (2.5, 3.5, 4.5, 6.0, 8.0):
         row("Lowest bit width counted (16 GB laptop)", f"$\\geq${b:g} bits", f"bits.{kslug(str(b))}",
             lambda ev, b=b: [host_score(p, ev, min_bits=b) for p in gap])
-    row("Fit rule (16 GB laptop)", "fits or tight (default)", "fit.default", lambda ev: [host_score(p, ev) for p in gap])
-    row("Fit rule (16 GB laptop)", "fits only (90\\% of usable memory)", "fit.strict",
-        lambda ev: [host_score(p, ev, strict=True) for p in gap])
+    row("Fit rule (16 GB laptop)", "fits with the 10\\% reserve (default)", "fit.default",
+        lambda ev: [host_score(p, ev) for p in gap])
+    row("Fit rule (16 GB laptop)", "no reserve (up to 100\\% of usable memory)", "fit.noreserve",
+        lambda ev: [host_score(p, ev, loose=True) for p in gap])
     for buf in (0.0, 1.5):
         row("Fit rule (16 GB laptop)", f"12 GB for the model, +{buf:g} GB buffer", f"fit.buf{kslug(str(buf))}",
             lambda ev, buf=buf: [host_score(p, ev, mem_gb=12, buffer=buf) for p in gap])
@@ -1316,8 +1372,8 @@ def round4(atlas, subs, shown, gap, files, meas, caps, tiers, views, nums, out):
         L.append(f"{MLABEL.get(m, m)} & {cov} & {base} & {pe} & {p10} & {fit} \\\\")
     L += [r"\midrule", r"\multicolumn{6}{@{}p{0.95\linewidth}@{}}{\footnotesize Edge, scored: edge models with a "
           r"published or measured score (coverage table). Base checkpoints are counted there but never enter a frontier. "
-          r"The frontier pool adds hand-resolved leaderboard rows and models of 9.8--10B that the pipeline classes as "
-          r"reference; Fits 16 GB is the $n$ of the frontier table.} \\", r"\bottomrule", r"\end{tabular}"]
+          r"The frontier pool adds hand-resolved leaderboard rows and models of 9.8--10B that the catalog lists as "
+          r"reference models; Fits 16 GB is the $n$ of the frontier table.} \\", r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq1_funnel.tex").write_text("% Generated by paper-acl/analyses/rq1_frontier.py. Do not edit.\n"
                                                 + "\n".join(L) + "\n")
     # 3. license cost per tier (memory view minus memory+commercial view), both bounds, over the gap metrics
@@ -1399,9 +1455,12 @@ def round4(atlas, subs, shown, gap, files, meas, caps, tiers, views, nums, out):
 
 def kvcount(atlas, nums):
     """Edge language models (text, role=edge) that fit each tier at 32k / 128k tokens with a 16-bit vs an 8-bit KV
-    cache: paper/longctx.py's fit rule (native window >= context, >= 3.5-bit files, tight counts)."""
+    cache: paper/longctx.py's fit rule (native window >= context, >= 3.5-bit files) with the 10% memory reserve."""
     import longctx as LC
-    models, oh, tl, Fs, _, _ = LC.compute(atlas, ROOT)
+    models, oh, tl, _, _, _ = LC.compute(atlas, ROOT)
+    pipe_, _ = LC._cfg(ROOT)
+    tl_res = [(t, c_, 0.9 * u) for t, c_, u in tl]   # the one fit rule: 10% memory reserve
+    Fs = {(c, kb): LC.fits(models, oh, tl_res, pipe_, c, kb) for c in (4096, 32768, 131072) for kb in (2, 1)}
     nums.set("kvcount.models", len(models), "{:,}")
     for c, lab in ((4096, "4k"), (32768, "32k"), (131072, "128k")):
         for kb, name in ((2, "kv16"), (1, "kv8")):
@@ -1474,7 +1533,7 @@ def offload(atlas, subs, shown, files, meas, tiers, nums, out):
             return False
         if not f["orig"] and f["bits"] < MIN_BITS:
             return False
-        return res_need(f, act[mid][0] / act[mid][1]) <= usable
+        return res_need(f, act[mid][0] / act[mid][1]) <= 0.9 * usable   # the one fit rule: 10% reserve
 
     host_new = []
     usable_host = dict((t, u) for t, _, u in tl)[HOST]
@@ -1693,7 +1752,7 @@ def memerr(atlas, files, nums, out):
     moe = np.array([bool(recs.get(r["model_id"]) and active_params(recs[r["model_id"]])) for r in ok])
     nums.set("memerr.moe.n", int(moe.sum()))
     nums.set("memerr.ctx", "4,096 tokens for every file (context not varied)")
-    nums.set("memerr.vocab", "not recorded in the snapshot")
+    nums.set("memerr.vocab", "not recorded in the catalog")
     # flips: text GGUF files whose fit changes from fits/tight to no when the p90 error is added
     p90 = float(np.percentile(err, 90))
     tl = LC.tiers(ROOT)
@@ -1704,8 +1763,8 @@ def memerr(atlas, files, nums, out):
                 continue
             n_files += 1
             for t, cls, usable in tl:
-                feas += f["fit"].get(t) in FEASIBLE
-                if f["fit"].get(t) in FEASIBLE and f["mem"] <= usable < f["mem"] + p90:
+                feas += f["fit"].get(t) in NORESERVE   # OOM check: against the full usable memory
+                if f["fit"].get(t) in NORESERVE and f["mem"] <= usable < f["mem"] + p90:
                     flips += 1
                     host_flips += t == HOST
     nums.set("memerr.flip.files", n_files, "{:,}")
@@ -1714,7 +1773,7 @@ def memerr(atlas, files, nums, out):
     nums.set("memerr.flip.pct", 100 * flips / max(1, feas), "{:.0f}")
     nums.set("memerr.flip.host", host_flips, "{:,}")
     nums.set("memerr.flip.host.of", sum(1 for fs in files.values() for f in fs if f["fmt"] == "gguf" and f["area"] == "text"
-                                        and f["fit"].get(HOST) in FEASIBLE and (f["orig"] or f["bits"] >= MIN_BITS)), "{:,}")
+                                        and f["fit"].get(HOST) in NORESERVE and (f["orig"] or f["bits"] >= MIN_BITS)), "{:,}")
     # small table
     L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule", r"Files & $n$ & Median & p90 & Max \\", r"\midrule"]
     for lab, m in (("All", np.ones(len(ok), bool)), (r"File $\geq$2 GB", big), (r"File $<$2 GB", ~big),
@@ -1852,6 +1911,17 @@ def prior_check(atlas, meas, nums):
             if len(rs) >= 5:
                 from figures import spearman as sp
                 nums.set(f"prior.{k}.rho", float(sp([r["predicted"] for r in rs], [r["measured"] for r in rs])), "{:+.2f}")
+    # GPQA under the forced-thinking protocol (sensitivity): same prior, measured Q4/Q8 ratio of the forced runs
+    mf = measured_quant("forced")
+    for r in ok:
+        if r["metric"] != "gpqa_diamond":
+            continue
+        q_ = {x["quant"].upper(): x for x in mf.get((r["model"], "gpqa_diamond"), [])}
+        if "Q4_K_M" in q_ and "Q8_0" in q_:
+            mr = 100 * q_["Q4_K_M"]["value"] / q_["Q8_0"]["value"]
+            nums.set("prior.gpqadiamond.forced.measured", mr, "{:.1f}")
+            nums.set("prior.gpqadiamond.forced.err", r["predicted"] - mr, "{:+.1f}")
+            nums.set("prior.gpqadiamond.forced.model", short(r["model"]))
     allerr = [r["predicted"] - r["measured"] for r in ok]
     nums.set("prior.all.n", len(ok))
     nums.set("prior.all.mae", float(np.median(np.abs(allerr))), "{:.1f}")
@@ -2199,7 +2269,8 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         inh = tiers[p["metric"]][HOST].get("INH-q")
         if pc and inh and pc["model"] != inh["model"]:
             notes.append(f"{MLABEL.get(p['metric'], p['metric'])}: the lossless pick {esc(short(inh['model']))} "
-                         f"has no retention prior, so the predicted cell falls to {esc(short(pc['model']))}")
+                         f"has no retention value in the catalog, so the predicted cell falls to {esc(short(pc['model']))}, a different "
+                         f"model (our measured Q4/Q8 task ratio for it is a check, not a catalog prior)")
     if notes:
         L += [r"\midrule", r"\multicolumn{7}{@{}p{0.95\linewidth}@{}}{\footnotesize Picks differ because a "
               r"predicted score needs a retention prior for the file. " + "; ".join(notes) + ".} \\\\"]
