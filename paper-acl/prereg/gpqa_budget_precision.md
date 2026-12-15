@@ -47,4 +47,9 @@ acl.rq2.bp.pooled.int{,.lo,.hi}, acl.rq2.bp.long.gap{,.lo,.hi},
 acl.rq2.bp.placebo.diff, acl.rq2.bp.trunc.<budget>.<prec>.
 
 ## Change log
-(none)
+- 2026-12-15 21:05Z (before any result): runs dispatched on build b13258-0f8f3d7b9.
+  Qwen3.5-9B uses the same fixed 60-item subset (seed 0) at 4k and 32k, so its
+  I_m is computed on those 60 items; small models use all 198. The placebo covers
+  the four small models only (a 9B placebo costs ~15 runner-hours); the paper
+  states this. Per-item loop flag = last 120 characters occur >=3 times in the
+  trace; runs started before this change have loop = None (secondary only).
