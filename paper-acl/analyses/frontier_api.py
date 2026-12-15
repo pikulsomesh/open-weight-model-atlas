@@ -72,23 +72,37 @@ def published(atlas):
     return pub, role
 
 
+FULL = {"ifeval": 541, "gpqa": 198}
+MIN_PARTIAL = 0.4   # a run that covers >= 40% of the items is reported as PARTIAL (flagged), never as complete
+
+
 def api_runs():
-    """(bench, model, mode) -> dict(score %, lo, hi, reps, api_id, served, date, run_url, think_seen, trunc)."""
+    """(bench, model, mode) -> dict(score %, lo, hi, reps, n, partial, ...). Complete repeats of the newest run are
+    averaged; with no complete repeat, the repeat covering most items is used and flagged partial. A nothink row in
+    which the model still produced thinking (the API ignored the switch) is relabelled nothink_ignored."""
     by = defaultdict(list)
     for f in sorted(REP.glob("nim_run*.csv")):
         if f.stem.endswith("_items"):
             continue
         for r in csv.DictReader(open(f)):
-            if r["complete"] != "1":
-                continue
-            by[(r["bench"], r["model_id"], r["mode"])].append(r)
+            mode = r["mode"]
+            if mode == "nothink" and int(r["think_seen"] or 0) > 0.5 * int(r["n"] or 1):
+                mode = "nothink_ignored"
+            by[(r["bench"], r["model_id"], mode)].append(r)
     out = {}
     for k, rows in by.items():
-        last = max(rows, key=lambda r: r["date_utc"])
-        rows = [r for r in rows if r["run_url"] == last["run_url"]]   # newest run only; earlier runs = history
-        sc = [100 * float(r["score"]) for r in rows]
-        out[k] = dict(score=sum(sc) / len(sc), lo=100 * min(float(r["ci95_lo"]) for r in rows),
-                      hi=100 * max(float(r["ci95_hi"]) for r in rows), reps=len(rows),
+        full = [r for r in rows if r["complete"] == "1"]
+        if full:
+            last = max(full, key=lambda r: r["date_utc"])
+            use = [r for r in full if r["run_url"] == last["run_url"]]
+        else:
+            last = max(rows, key=lambda r: int(r["n"]))
+            if int(last["n"]) < MIN_PARTIAL * FULL[k[0]]:
+                continue
+            use = [last]
+        sc = [100 * float(r["score"]) for r in use]
+        out[k] = dict(score=sum(sc) / len(sc), lo=100 * min(float(r["ci95_lo"]) for r in use),
+                      hi=100 * max(float(r["ci95_hi"]) for r in use), reps=len(use), partial=not full,
                       rep_spread=max(sc) - min(sc), api_id=last["api_id"], served=last["served_model"],
                       date=last["date_utc"][:10], run_url=last["run_url"], n=int(last["n"]),
                       think_seen=int(last["think_seen"]), trunc=int(last["truncated"]),
@@ -159,6 +173,9 @@ def main() -> int:
         nums.set(base + ".hi", v["hi"])
         nums.set(base + ".reps", v["reps"], "{:d}")
         nums.set(base + ".apiid", v["api_id"], "{}")
+        nums.set(base + ".n", v["n"], "{:d}")
+        nums.set(base + ".trunc", 100 * v["trunc"] / v["n"], "{:.0f}")
+        nums.set(base + ".partial", "partial" if v["partial"] else "complete", "{}")
         if p is not None:
             nums.set(base + ".pub", p)
             nums.set(base + ".delta", v["score"] - p, "{:+.1f}")
@@ -185,7 +202,10 @@ def main() -> int:
         rs, rmid = max(refs)
         es, emid, ev = max(edges, key=lambda x: x[0])
         pref = max((pv for (mid, mm), pv in pub.items() if mm == m), default=None)   # the PUBLISHED reference
-        row = dict(bench=bench, mode=mode, ref=rmid, ref_score=rs, edge=emid, edge_quant=ev["quant"], edge_score=es,
+        rv = api[(bench, rmid, mode)]
+        nums.set(f"ratio.{bench}.{mode.replace('_', '')}.refn", rv["n"], "{:d}")
+        nums.set(f"ratio.{bench}.{mode.replace('_', '')}.partial", "partial" if rv["partial"] else "complete", "{}")
+        row = dict(bench=bench, mode=mode, ref=rmid, ref_score=rs, ref_n=rv["n"], ref_partial=rv["partial"], edge=emid, edge_quant=ev["quant"], edge_score=es,
                    ratio=100 * es / rs, ratio_published_ref=None if pref is None else 100 * es / pref,
                    published_ref=pref)
         res["matched"].append(row)
@@ -211,12 +231,13 @@ def main() -> int:
     OUT.mkdir(parents=True, exist_ok=True)
     nums.write(OUT / "acl_api_numbers.tex")
     (OUT / "acl_api_frontier.json").write_text(json.dumps(res, indent=1, default=str))
-    lines = [r"\begin{tabular}{llrrr}", r"\toprule",
-             r"Benchmark / protocol & Reference (API) & API & Published & Edge/ref. \\", r"\midrule"]
+    lines = [r"\begin{tabular}{llrrrr}", r"\toprule",
+             r"Benchmark / protocol & Best reference (API) & $n$ & API & Publ.\ ref. & Edge/ref. \\", r"\midrule"]
     for r in res["matched"]:
         pubs = "--" if r["published_ref"] is None else f"{r['published_ref']:.1f}"
         name = "IFEval" if r["bench"] == "ifeval" else "GPQA-D"
-        lines.append(f"{name} / {r['mode'].replace('_', '-')} & {r['ref'].split('/')[-1]} & {r['ref_score']:.1f} & "
+        lines.append(f"{name} / {r['mode'].replace('_', '-')} & {r['ref'].split('/')[-1].replace('NVIDIA-', '').replace('-BF16', '')} & "
+                     f"{r['ref_n']}{'*' if r['ref_partial'] else ''} & {r['ref_score']:.1f} & "
                      f"{pubs} & {r['ratio']:.0f}\\% \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (OUT / "tab_acl_api.tex").write_text("% Generated by paper-acl/analyses/frontier_api.py. Do not edit.\n"
