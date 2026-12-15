@@ -1201,15 +1201,24 @@ def main(argv=None):
         if e[0] is None:
             return "--"
         return f"{e[0]:.0f}" + (f" [{e[1]:.0f}, {e[2]:.0f}]" if e[1] is not None else "")
-    L = [r"\begin{tabular}{@{}lrrrr@{}}", r"\toprule",
-         r"Strategy & Breaks reserve & Breaks license need & Breaks either & No score on task \\",
-         r" & (\% of cells) & (\% of commercial cells) & (\% of cells) & (coverage, \% of cells) \\",
+    def kv(k):
+        v = nums.vals.get(k)
+        return int(v) if v is not None and str(v).isdigit() else 0
+    L = [r"\begin{tabular}{@{}lrrrrrrr@{}}", r"\toprule",
+         r"Strategy & Cells & Breaks reserve & Breaks license need & \multicolumn{2}{c}{of which (count)} & "
+         r"Breaks either & No score on task \\",
+         r" & with a pick & (\% of cells) & (\% of commercial cells) & forbidden (C/D) & unverified (E) & "
+         r"(\% of cells) & (coverage, \% of cells) \\",
          r"\midrule"]
     for s_ in STRATS:
         if s_ in au_open:
             v = au_open[s_]
-            L.append(f"{S_LABEL[s_]} & {ci_(v['reserve'])} & {ci_(v['license'])} & {ci_(v['anyconstraint'])} & "
-                     f"{ci_(v['noscore'])} \\\\")
+            b = f"acl.rq3.audit.open.{s_}.license."
+            forb = kv(b + "C.count") + kv(b + "D.count")
+            unv = kv(b + "Eunaudited.count") + kv(b + "Eaudited.count")
+            n = nums.vals.get(f"acl.rq3.audit.open.{s_}.n", "--")
+            L.append(f"{S_LABEL[s_]} & {n} & {ci_(v['reserve'])} & {ci_(v['license'])} & {forb} & {unv} & "
+                     f"{ci_(v['anyconstraint'])} & {ci_(v['noscore'])} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_rq3_audit.tex").write_text("\n".join(L) + "\n")
 
