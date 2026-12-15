@@ -42,7 +42,7 @@ def main() -> None:
                                    else src["memory_gb"] - c.get("reserve_gb", 0), 3)
     mm = pipe["memory_model"]
     memory_model = {"kv_context_tokens": mm["kv_context_tokens"], "kv_bytes_per_elem": mm["kv_bytes_per_elem"],
-                    "overhead_gb_text": mm["overhead_gb"]["text"], "fits_fraction": ct["fit_rule"]["fits_fraction"]}
+                    "overhead_gb_text": mm["overhead_gb"]["text"], "overhead_gb": mm["overhead_gb"], "fits_fraction": ct["fit_rule"]["fits_fraction"]}
     machines = [{k: m.get(k) for k in ["id", "name", "tier", "kind", "cpu", "cpu_cores", "ram_gb", "accelerator", "os"]}
                 for m in ct.get("reference_machines", [])]
     out = {"taxonomy_version": tax.get("version"), "compute_tiers_version": ct.get("version"),
