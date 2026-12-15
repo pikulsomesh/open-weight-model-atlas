@@ -23,7 +23,7 @@ jobs:
     env:
       PAPER_REF: ${{ inputs.paper_ref || 'claude/project-thread-f5zw1o' }}
       CITE_PAPER: paper-acl
-      CITE_FOCUS: dettmers2023case4bit,dutta2024accuracy,frantar2023gptq,kurtic2025bf16,lin2024awq,liu2025quantreasoning,muennighoff2023mteb,llamacpp,mohapatra2026atlas
+      CITE_FOCUS: dettmers2023case4bit,dutta2024accuracy,frantar2023gptq,kurtic2025bf16,lin2024awq,liu2025quantreasoning,muennighoff2023mteb,llamacpp,mohapatra2026atlas,liu2023evalplus,singh2025globalmmlu
     steps:
       - uses: actions/checkout@v4
       - name: Take paper-acl from the ACL branch
