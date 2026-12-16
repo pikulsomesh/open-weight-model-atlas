@@ -635,6 +635,11 @@ def run(atlas_path, out=OUT, make_fig=True):
                 nums.set(f"split.{k}.measq8.fit", f"{fit8} ({how})")
             if mem8 is not None:
                 nums.set(f"split.{k}.measq8.mem", mem8, "{:.1f}")
+            nums.set("host.usable", usable[HOST], "{:.1f}")
+            nums.set("host.reserve", 0.9 * usable[HOST], "{:.1f}")
+            f4 = next((f for f in fs if (f["qt"] or "").upper() == "Q4_K_M"), None)
+            if f4 is not None and f4["mem"] is not None:
+                nums.set(f"split.{k}.measq4.mem", f4["mem"], "{:.1f}")
             if fit8 in FEASIBLE:
                 nums.set(f"tier.cpu4c16g.{k}.measq8", sp["measq8_pct"])
         res["split"][p["metric"]] = sp
