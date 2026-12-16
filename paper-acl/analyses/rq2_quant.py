@@ -661,6 +661,29 @@ def analyse(root, nums, atlas):
         worst = min(sb, key=lambda p: p["d"])
         S(k + ".worst", sg(worst["d"])); S(k + ".worstname", short(worst["model"]))
         equivalence(S, k, dsb)
+        # same-file between-build noise floor: each file's score on the original build (b13035 / b13119) against the
+        # same file (same repository; SHA-256 unchanged per the pinning table) on the pinned build
+        leg = qp.load_ifeval(root)
+        nz, nzq = [], defaultdict(list)
+        for p in sb:
+            for qn, sk in (("Q8_0", "q8"), ("Q4_K_M", "q4")):
+                r_ = leg.get(p["model"], {}).get(qn)
+                if r_ and r_["variant_file"] and r_["variant_repo"] == p["repo"]:
+                    v = abs(100 * float(r_["measured"]) - p[sk])
+                    nz.append(v); nzq[sk].append(v)
+        if nz:
+            kk = "acl.rq2.if.noise"
+            S(kk + ".n", len(nz)); S(kk + ".median", statistics.median(nz), "{:.1f}")
+            S(kk + ".pninety", float(np.percentile(nz, 90)), "{:.1f}"); S(kk + ".max", max(nz), "{:.1f}")
+            S(kk + ".pninetyfive", float(np.percentile(nz, 95)), "{:.1f}")
+            for sk, v in nzq.items():
+                S(f"{kk}.{sk}.median", statistics.median(v), "{:.1f}"); S(f"{kk}.{sk}.n", len(v))
+            med, p95 = statistics.median(nz), float(np.percentile(nz, 95))
+            S(kk + ".beyond.median", sum(abs(p["d"]) > med for p in sb))
+            S(kk + ".beyond.pninetyfive", sum(abs(p["d"]) > p95 for p in sb))
+            S(kk + ".beyond.max", sum(abs(p["d"]) > max(nz) for p in sb))
+            S(kk + ".beyond.both", sum(1 for p in sb if (p["lo"] > 0 or p["hi"] < 0) and abs(p["d"]) > p95))
+            res["if_noise"] = nz
         # agreement with the original (different-build) pairs: sensitivity row
         old = {p["model"]: p["d"] for p in pairs}
         both = [(old[p["model"]], p["d"]) for p in sb if p["model"] in old]
