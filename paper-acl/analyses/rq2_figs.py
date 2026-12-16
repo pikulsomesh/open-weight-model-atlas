@@ -71,185 +71,199 @@ def plain_log(ax, axis="y"):
 
 
 # ------------------------------------------------------------------------------------------------ main
-def draw_main(res, st, plt, eq):
+def draw_main(res, st, plt, eq, which="main"):
+    """main: A ladder, B per-task change, C embeddings, D judge (1 x 4). app: rank agreement and IFEval vs size."""
     plt.rcParams["axes.unicode_minus"] = False
     # six panels at 6.3 in: labels one step down from the atlas default (9 pt labels, 8 pt ticks) so that every
     # panel keeps its plot area; panel letters stay at the style's size
     plt.rcParams.update({"axes.labelsize": 9, "xtick.labelsize": 8, "ytick.labelsize": 8, "legend.fontsize": 8})
-    # exactly 6.3 x 3.9 in (saved without tight bbox): the paper includes it at \textwidth, so 9/8 pt print true
-    fig = plt.figure(figsize=(6.3, 3.9), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.04, h_pad=0.02, wspace=0.02, hspace=0.04, rect=(0, 0, 0.985, 1))
-    gs = fig.add_gridspec(2, 3, width_ratios=[0.95, 1.15, 0.9])
-    axA, axB, axC = (fig.add_subplot(gs[0, i]) for i in range(3))
-    axD, axE, axF = (fig.add_subplot(gs[1, i]) for i in range(3))
+    # exact design size (saved without tight bbox): the paper includes it at \textwidth, so 9/8 pt print true
+    axA = axB = axC = axD = axE = axF = None
+    if which == "main":
+        fig = plt.figure(figsize=(6.3, 2.45), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.03, h_pad=0.02, wspace=0.03, rect=(0, 0, 0.99, 1))
+        gs = fig.add_gridspec(1, 4, width_ratios=[0.9, 1.25, 1.0, 1.0])
+        axA, axB, axC, axE = (fig.add_subplot(gs[0, i]) for i in range(4))
+    else:
+        fig = plt.figure(figsize=(6.3, 2.45), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.03, h_pad=0.02, wspace=0.05, rect=(0, 0, 0.99, 1))
+        gs = fig.add_gridspec(1, 2, width_ratios=[1.1, 1])
+        axD, axF = (fig.add_subplot(gs[0, i]) for i in range(2))
     small = 8
 
     # A: MC retention against actual bits per weight -----------------------------------------------
-    pts = [p for p in res["mc"] if p["ret"] is not None]
-    by_m = defaultdict(list)
-    for p in pts:
-        by_m[p["model"]].append(p)
-    for m, ps in by_m.items():
-        ps.sort(key=lambda p: -p["bpw"])
-        bf = ps[0]["stratum"] == "bf16"
-        col = st.RED_LIGHT if bf else st.BLUE_LIGHT
-        xs, ys = [p["bpw"] for p in ps], [max(-5, p["ret"]) for p in ps]
-        axA.plot(xs, ys, lw=0.5, alpha=0.6, color=col, ls="-" if bf else (0, (2, 1.5)), zorder=1)
-        axA.scatter(xs, ys, s=4, color=col, zorder=2, lw=0, marker="o" if bf else "s")
-    for stratum, col, mk, lab in (("bf16", st.RED, "o", "<=4B"), ("q8", st.BLUE, "s", "7-8B")):
-        xs, ys = [], []
-        for c in (8, 6, 5, 4, 3, 2, 1):
-            L = res["ladder"].get((stratum, c))
-            if L and L["ret"] is not None:
-                xs.append(L["bpw"]); ys.append(L["ret"])
-                if not math.isnan(L["rlo"]):
-                    axA.plot([L["bpw"]] * 2, [L["rlo"], L["rhi"]], color=col, lw=1.1, zorder=3)
-        axA.plot(xs, ys, color=col, lw=1.6, marker=mk, ms=4, zorder=4, label=lab, mec="white", mew=0.5)
-    axA.axhline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=0)
-    axA.text(9.2, 89, "95%", fontsize=small, color=st.GRAY_DARK, ha="left", va="top")
-    axA.set_xlim(9.4, 2.0); axA.set_ylim(-8, 120)
-    axA.set_xticks([8, 6, 4, 3, 2])
-    axA.set_xlabel("Actual bits per weight")
-    axA.set_ylabel("MC retained (%)")
-    axA.legend(loc="lower left", fontsize=small, handlelength=1.2, borderaxespad=0.1, labelspacing=0.2,
-               handletextpad=0.3, frameon=False)
+    if axA is not None:
+        pts = [p for p in res["mc"] if p["ret"] is not None]
+        by_m = defaultdict(list)
+        for p in pts:
+            by_m[p["model"]].append(p)
+        for m, ps in by_m.items():
+            ps.sort(key=lambda p: -p["bpw"])
+            bf = ps[0]["stratum"] == "bf16"
+            col = st.RED_LIGHT if bf else st.BLUE_LIGHT
+            xs, ys = [p["bpw"] for p in ps], [max(-5, p["ret"]) for p in ps]
+            axA.plot(xs, ys, lw=0.5, alpha=0.6, color=col, ls="-" if bf else (0, (2, 1.5)), zorder=1)
+            axA.scatter(xs, ys, s=4, color=col, zorder=2, lw=0, marker="o" if bf else "s")
+        for stratum, col, mk, lab in (("bf16", st.RED, "o", "<=4B"), ("q8", st.BLUE, "s", "7-8B")):
+            xs, ys = [], []
+            for c in (8, 6, 5, 4, 3, 2, 1):
+                L = res["ladder"].get((stratum, c))
+                if L and L["ret"] is not None:
+                    xs.append(L["bpw"]); ys.append(L["ret"])
+                    if not math.isnan(L["rlo"]):
+                        axA.plot([L["bpw"]] * 2, [L["rlo"], L["rhi"]], color=col, lw=1.1, zorder=3)
+            axA.plot(xs, ys, color=col, lw=1.6, marker=mk, ms=4, zorder=4, label=lab, mec="white", mew=0.5)
+        axA.axhline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=0)
+        axA.text(9.2, 89, "95%", fontsize=small, color=st.GRAY_DARK, ha="left", va="top")
+        axA.set_xlim(9.4, 2.0); axA.set_ylim(-8, 120)
+        axA.set_xticks([8, 6, 4, 3, 2])
+        axA.set_xlabel("Actual bits per weight")
+        axA.set_ylabel("MC retained (%)")
+        axA.legend(loc="lower left", fontsize=small, handlelength=1.2, borderaxespad=0.1, labelspacing=0.2,
+                   handletextpad=0.3, frameon=False)
 
     # B: Q4_K_M - Q8_0 by task (horizontal): model-level paired changes, median + bootstrap 95% CI, n per task -------
-    tt = [x for x in res["tasktype"] if x.get("fig", True)]
-    rng = np.random.default_rng(1)
-    yB = np.arange(len(tt))[::-1]
-    for yi, x in zip(yB, tt):
-        v = np.asarray(x["v"])
-        gen = x["kind"].startswith("generation")
-        col = st.RED if gen else (st.BLUE if x["kind"] == "embedding" else st.GRAY_DARK)
-        if len(v) == 1:       # GPQA: one model, paired over items
-            axB.errorbar(v[0], yi, xerr=[[v[0] - x["lo"]], [x["hi"] - v[0]]], fmt="D", ms=3.8, color=col, mec="white",
-                         mew=0.5, elinewidth=1.1, capsize=1.8, zorder=4)
-            axB.text(x["hi"] + 0.4 if x["hi"] < 0 else x["lo"] - 0.4, yi, "1 model", fontsize=small,
-                     color=st.GRAY_DARK, ha="left" if x["hi"] < 0 else "right", va="center")
-            continue
-        axB.scatter(v, yi + 0.1 + rng.uniform(-0.15, 0.15, len(v)), s=6, color=col, alpha=0.6, edgecolor="none",
-                    zorder=3)
-        if "lo" in x and not math.isnan(x["lo"]):
-            axB.plot([x["lo"], x["hi"]], [yi - 0.28] * 2, color=st.INK, lw=1.3, zorder=5, solid_capstyle="butt")
-        axB.plot([x["med"]] * 2, [yi - 0.4, yi - 0.16], color=st.INK, lw=1.6, zorder=6)
-        if x["task"] == "IFEval":    # the worst IFEval pair
-            k = int(np.argmin(v))
-            axB.annotate(f"{v[k]:.1f}", (v[k], yi + 0.1), xytext=(-3, 0), textcoords="offset points",
-                         fontsize=small, color=st.RED_DARK, ha="right", va="center")
-    axB.axvline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
-    axB.set_title("measured, within-model", loc="right", fontsize=small, color=st.GRAY_DARK, pad=3)
-    lab = {"ARC-C": "ARC-C", "HellaSwag": "HSwag", "WinoGrande": "Wino", "IFEval": "IFEval",
-           "SciFact nDCG": "SciFact", "GPQA no think": "GPQA off", "GPQA think": "GPQA on"}
-    axB.set_yticks(yB)
-    axB.set_yticklabels([f"{lab.get(x['task'], x['task'])} n={len(x['v'])}" if len(x["v"]) > 1
-                         else f"{lab.get(x['task'], x['task'])} n=1" for x in tt], fontsize=small)
-    axB.tick_params(axis="y", length=0)
-    axB.set_ylim(-0.7, len(tt) - 0.4)
-    axB.set_xlabel("Q4 - Q8 (points)")
-    lo = min(min(x["v"]) for x in tt) - 1
-    axB.set_xlim(max(lo, -22), max(4, max(max(x["v"]) for x in tt) + 1))
+    if axB is not None:
+        tt = [x for x in res["tasktype"] if x.get("fig", True)]
+        rng = np.random.default_rng(1)
+        yB = np.arange(len(tt))[::-1]
+        for yi, x in zip(yB, tt):
+            v = np.asarray(x["v"])
+            gen = x["kind"].startswith("generation")
+            col = st.RED if gen else (st.BLUE if x["kind"] == "embedding" else st.GRAY_DARK)
+            if len(v) == 1:       # GPQA: one model, paired over items
+                axB.errorbar(v[0], yi, xerr=[[v[0] - x["lo"]], [x["hi"] - v[0]]], fmt="D", ms=3.8, color=col, mec="white",
+                             mew=0.5, elinewidth=1.1, capsize=1.8, zorder=4)
+                axB.text(x["hi"] + 0.4 if x["hi"] < 0 else x["lo"] - 0.4, yi, "1 model", fontsize=small,
+                         color=st.GRAY_DARK, ha="left" if x["hi"] < 0 else "right", va="center")
+                continue
+            axB.scatter(v, yi + 0.1 + rng.uniform(-0.15, 0.15, len(v)), s=6, color=col, alpha=0.6, edgecolor="none",
+                        zorder=3)
+            if "lo" in x and not math.isnan(x["lo"]):
+                axB.plot([x["lo"], x["hi"]], [yi - 0.28] * 2, color=st.INK, lw=1.3, zorder=5, solid_capstyle="butt")
+            axB.plot([x["med"]] * 2, [yi - 0.4, yi - 0.16], color=st.INK, lw=1.6, zorder=6)
+            if x["task"] == "IFEval":    # the worst IFEval pair
+                k = int(np.argmin(v))
+                axB.annotate(f"{v[k]:.1f}", (v[k], yi + 0.1), xytext=(-3, 0), textcoords="offset points",
+                             fontsize=small, color=st.RED_DARK, ha="right", va="center")
+        axB.axvline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
+        axB.set_title("measured, within-model", loc="right", fontsize=small, color=st.GRAY_DARK, pad=3)
+        lab = {"ARC-C": "ARC-C", "HellaSwag": "HSwag", "WinoGrande": "Wino", "IFEval": "IFEval",
+               "SciFact nDCG": "SciFact", "GPQA no think": "GPQA off", "GPQA think": "GPQA on"}
+        axB.set_yticks(yB)
+        axB.set_yticklabels([f"{lab.get(x['task'], x['task'])} n={len(x['v'])}" if len(x["v"]) > 1
+                             else f"{lab.get(x['task'], x['task'])} n=1" for x in tt], fontsize=small)
+        axB.tick_params(axis="y", length=0)
+        axB.set_ylim(-0.7, len(tt) - 0.4)
+        axB.set_xlabel("Q4 - Q8 (points)")
+        lo = min(min(x["v"]) for x in tt) - 1
+        axB.set_xlim(max(lo, -22), max(4, max(max(x["v"]) for x in tt) + 1))
 
     # C: embedding retention curves --------------------------------------------------------------
-    emb = res["emb"]
-    curves = [("int8", st.BLUE, "-", "int8 dyn."), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8 wts"),
-              ("w4", st.RED, "--", "W4"), ("gguf", st.RED_DARK, "-", "GGUF")]
-    xs = np.linspace(50, 105, 400)
-    for key, col, ls, name in curves:
-        if key == "gguf":
-            r = [100 * x["Q4_K_M"] / x["ref"] for x in emb["gguf"] if "Q4_K_M" in x]
-        else:
-            r = [x["ret"] for x in emb.get(key, [])]
-        if not r:
-            continue
-        r = np.asarray(r)
-        axC.plot(xs, [100 * np.mean(r >= v) for v in xs], color=col, ls=ls, lw=1.5,
-                 label=f"{name} ({len(r)})", zorder=3)
-    axC.axvline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
-    axC.set_xlim(50, 105); axC.set_ylim(0, 102)
-    axC.set_xticks([50, 70, 90])
-    axC.set_xlabel("x: nDCG kept (%)")
-    axC.set_ylabel("Models >= x (%)")
-    axC.legend(loc="lower left", fontsize=small, handlelength=1.5, borderaxespad=0.1, labelspacing=0.15,
-               handletextpad=0.3, frameon=False)
+    if axC is not None:
+        emb = res["emb"]
+        curves = [("int8", st.BLUE, "-", "int8 dyn." if which != "main" else "int8"), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8 wts" if which != "main" else "W8"),
+                  ("w4", st.RED, "--", "W4"), ("gguf", st.RED_DARK, "-", "GGUF")]
+        xs = np.linspace(15, 112, 600)
+        for key, col, ls, name in curves:
+            if key == "gguf":
+                r = [100 * x["Q4_K_M"] / x["ref"] for x in emb["gguf"] if "Q4_K_M" in x]
+            else:
+                r = [x["ret"] for x in emb.get(key, [])]
+            if not r:
+                continue
+            r = np.asarray(r)
+            axC.plot(xs, [100 * np.mean(r >= v) for v in xs], color=col, ls=ls, lw=1.5,
+                     label=f"{name} ({len(r)})", zorder=3)
+        axC.axvline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
+        axC.set_xlim(15, 112); axC.set_ylim(0, 102)
+        axC.set_xticks([20, 60, 100])
+        axC.set_xlabel("x: nDCG kept (%)")
+        axC.set_ylabel("Models >= x (%)")
+        axC.legend(loc="lower left", fontsize=small, handlelength=1.0, borderaxespad=0.05, labelspacing=0.15,
+                   handletextpad=0.25, frameon=False)
 
     # D: ranking agreement -----------------------------------------------------------------------
-    rk = [r for r in res["ranks"] if r.get("fig", True)]
-    y = np.arange(len(rk))[::-1]
-    for yi, r in zip(y, rk):
-        e = r["name"].startswith(("Emb", "Rer"))
-        col = st.BLUE if e else st.RED
-        axD.plot([r["lo"], r["hi"]], [yi, yi], color=col, lw=1.2, zorder=2)
-        axD.scatter(r["tau"], yi, s=16, color=col, marker="s" if e else "o", edgecolor="white", lw=0.5, zorder=3)
-        axD.text(1.01, yi, f"{r['n']}", fontsize=small, va="center", ha="left", color=st.GRAY_DARK,
-                 transform=axD.get_yaxis_transform())
-    names = {"IFEval Q8_0 to Q4_K_M": "IFEval Q8->Q4", "MC BF16 to Q4_K_M": "MC BF16->Q4",
-             "MC BF16 to Q2_K": "MC BF16->Q2", "MC Q8_0 to Q4_K_M": "MC Q8->Q4", "MC Q8_0 to Q2_K": "MC Q8->Q2"}
-    axD.set_yticks(y)
-    def dname(nm):
-        if nm in names:
-            return names[nm]
-        if nm.startswith("Emb"):
-            return "Emb. " + ("GGUF Q4" if "GGUF" in nm else "W4 sim." if "W4" in nm else "W8 sim." if "W8" in nm
-                              else "int8 dyn.")
-        if nm.startswith("Rer"):
-            return "Rerank int8 dyn."
-        return nm.replace(" to ", "->")
-    axD.set_yticklabels([dname(r["name"]) for r in rk], fontsize=small)
-    axD.tick_params(axis="y", length=0)
-    axD.axvline(1, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
-    axD.set_xlim(min(0.0, min(r["lo"] for r in rk) - 0.05), 1.0)
-    axD.set_xlabel("Kendall tau-b (n at right)")
+    if axD is not None:
+        rk = [r for r in res["ranks"] if r.get("fig", True)]
+        y = np.arange(len(rk))[::-1]
+        for yi, r in zip(y, rk):
+            e = r["name"].startswith(("Emb", "Rer"))
+            col = st.BLUE if e else st.RED
+            axD.plot([r["lo"], r["hi"]], [yi, yi], color=col, lw=1.2, zorder=2)
+            axD.scatter(r["tau"], yi, s=16, color=col, marker="s" if e else "o", edgecolor="white", lw=0.5, zorder=3)
+            axD.text(1.01, yi, f"{r['n']}", fontsize=small, va="center", ha="left", color=st.GRAY_DARK,
+                     transform=axD.get_yaxis_transform())
+        names = {"IFEval Q8_0 to Q4_K_M": "IFEval Q8->Q4", "MC BF16 to Q4_K_M": "MC BF16->Q4",
+                 "MC BF16 to Q2_K": "MC BF16->Q2", "MC Q8_0 to Q4_K_M": "MC Q8->Q4", "MC Q8_0 to Q2_K": "MC Q8->Q2"}
+        axD.set_yticks(y)
+        def dname(nm):
+            if nm in names:
+                return names[nm]
+            if nm.startswith("Emb"):
+                return "Emb. " + ("GGUF Q4" if "GGUF" in nm else "W4 sim." if "W4" in nm else "W8 sim." if "W8" in nm
+                                  else "int8 dyn.")
+            if nm.startswith("Rer"):
+                return "Rerank int8 dyn."
+            return nm.replace(" to ", "->")
+        axD.set_yticklabels([dname(r["name"]) for r in rk], fontsize=small)
+        axD.tick_params(axis="y", length=0)
+        axD.axvline(1, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
+        axD.set_xlim(min(0.0, min(r["lo"] for r in rk) - 0.05), 1.0)
+        axD.set_xlabel("Kendall tau-b (n at right)")
 
     # E: judge win rate per model ----------------------------------------------------------------
-    jm = judge_per_model()
-    if jm:
-        rows, pooled = jm
-        rr = sorted(rows.items(), key=lambda kv: kv[1][0])
-        xe = np.arange(len(rr))
-        if pooled:
-            axE.axhspan(pooled[1], pooled[2], color=st.BLUE_LIGHT, alpha=0.35, lw=0, zorder=0)
-            axE.axhline(pooled[0], color=st.BLUE, lw=1.0, zorder=1)
-            axE.text(len(rr) - 0.5, 27.5, f"pooled {pooled[0]:.0f}%\n[{pooled[1]:.0f}, {pooled[2]:.0f}]",
-                     color=st.BLUE, fontsize=small, ha="right", va="bottom")
-        for xi, (m, (w, lo_, hi_, n)) in zip(xe, rr):
-            sig = hi_ < 50
-            axE.plot([xi, xi], [lo_, hi_], color=st.RED if sig else st.GRAY_LIGHT, lw=1.1, zorder=2)
-            axE.plot(xi, w, "o", ms=3.2, color=st.RED if sig else st.GRAY_DARK, mfc=st.RED if sig else "white",
-                     mew=0.8, zorder=3)
-        axE.axhline(50, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
-        axE.text(-0.4, 50.8, "tie", fontsize=small, color=st.GRAY_DARK, ha="left", va="bottom")
-        axE.set_xticks([])
-        axE.set_xlim(-0.8, len(rr) - 0.2)
-        axE.set_xlabel(f"{len(rr)} IFEval models, sorted")
-        axE.set_ylabel("Judge: Q4 wins (%)")
+    if axE is not None:
+        jm = judge_per_model()
+        if jm:
+            rows, pooled = jm
+            rr = sorted(rows.items(), key=lambda kv: kv[1][0])
+            xe = np.arange(len(rr))
+            if pooled:
+                axE.axhspan(pooled[1], pooled[2], color=st.BLUE_LIGHT, alpha=0.35, lw=0, zorder=0)
+                axE.axhline(pooled[0], color=st.BLUE, lw=1.0, zorder=1)
+                axE.text(len(rr) - 0.5, 27.0, f"pooled {pooled[0]:.0f}%\n[{pooled[1]:.0f}, {pooled[2]:.0f}]",
+                         color=st.BLUE, fontsize=small, ha="right", va="bottom")
+            for xi, (m, (w, lo_, hi_, n)) in zip(xe, rr):
+                sig = hi_ < 50
+                axE.plot([xi, xi], [lo_, hi_], color=st.RED if sig else st.GRAY_LIGHT, lw=1.1, zorder=2)
+                axE.plot(xi, w, "o", ms=3.2, color=st.RED if sig else st.GRAY_DARK, mfc=st.RED if sig else "white",
+                         mew=0.8, zorder=3)
+            axE.axhline(50, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
+            axE.text(-0.4, 50.8, "tie", fontsize=small, color=st.GRAY_DARK, ha="left", va="bottom")
+            axE.set_xticks([])
+            axE.set_xlim(-0.8, len(rr) - 0.2)
+            axE.set_xlabel(f"{len(rr)} IFEval models")
+            axE.set_ylabel("Judge: Q4 wins (%)")
 
     # F: IFEval paired change against model size ------------------------------------------------------------
-    pr = [q for q in (res.get("if_same") or res["if"]) if q.get("size")]
-    xs_ = np.array([q["size"] for q in pr]); ys_ = np.array([q["d"] for q in pr])
-    for q in pr:
-        axF.plot([q["size"]] * 2, [q.get("lo", q["d"] - q["half"]), q.get("hi", q["d"] + q["half"])], color=st.GRAY_LIGHT, lw=0.9, zorder=1)
-    axF.scatter(xs_, ys_, s=14, color=st.RED, edgecolor="white", lw=0.4, zorder=3)
-    axF.axhline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=0)
-    for lo_b, hi_b in ((0, 2), (2, 4), (4, 99)):     # size-band medians (keys acl.rq2.if.size.*)
-        g = ys_[(xs_ >= lo_b) & (xs_ < hi_b)]
-        if len(g):
-            xl = (max(lo_b, xs_.min() * 0.9), min(hi_b, xs_.max() * 1.1))
-            axF.plot(xl, [np.median(g)] * 2, color=st.RED_DARK, lw=1.6, zorder=4)
-    rho = eq.get("_ifsizerho")
-    axF.set_xscale("log")
-    plain_log(axF, "x")
-    axF.set_xticks([0.5, 1, 2, 4, 8])
-    axF.set_xlabel("Parameters (B, log)")
-    axF.set_ylabel("IFEval Q4 - Q8 (pts)")
-    axF.set_ylim(-11, 10)
-    if rho is not None:
-        axF.text(0.03, 0.98, f"rho = {rho:+.2f}, n = {len(pr)}", transform=axF.transAxes,
-                 fontsize=small, color=st.GRAY_DARK, ha="left", va="top")
+    if axF is not None:
+        pr = [q for q in (res.get("if_same") or res["if"]) if q.get("size")]
+        xs_ = np.array([q["size"] for q in pr]); ys_ = np.array([q["d"] for q in pr])
+        for q in pr:
+            axF.plot([q["size"]] * 2, [q.get("lo", q["d"] - q["half"]), q.get("hi", q["d"] + q["half"])], color=st.GRAY_LIGHT, lw=0.9, zorder=1)
+        axF.scatter(xs_, ys_, s=14, color=st.RED, edgecolor="white", lw=0.4, zorder=3)
+        axF.axhline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=0)
+        for lo_b, hi_b in ((0, 2), (2, 4), (4, 99)):     # size-band medians (keys acl.rq2.if.size.*)
+            g = ys_[(xs_ >= lo_b) & (xs_ < hi_b)]
+            if len(g):
+                xl = (max(lo_b, xs_.min() * 0.9), min(hi_b, xs_.max() * 1.1))
+                axF.plot(xl, [np.median(g)] * 2, color=st.RED_DARK, lw=1.6, zorder=4)
+        rho = eq.get("_ifsizerho")
+        axF.set_xscale("log")
+        plain_log(axF, "x")
+        axF.set_xticks([0.5, 1, 2, 4, 8])
+        axF.set_xlabel("Parameters (B, log)")
+        axF.set_ylabel("IFEval Q4 - Q8 (pts)")
+        axF.set_ylim(-11, 10)
+        if rho is not None:
+            axF.text(0.03, 0.98, f"rho = {rho:+.2f}, n = {len(pr)}", transform=axF.transAxes,
+                     fontsize=small, color=st.GRAY_DARK, ha="left", va="top")
 
-    for ax in (axA, axB, axC, axD, axE, axF):
+    used = [ax for ax in (axA, axB, axC, axE, axD, axF) if ax is not None]
+    for ax in used:
         ax.grid(False)
-    st.panel_labels([axA, axB, axC, axD, axE, axF])
+    st.panel_labels(used)
     return fig
 
 
