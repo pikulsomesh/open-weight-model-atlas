@@ -3,14 +3,14 @@
 \toprule
 Area & Task & Models & Variants & Scored & M/P/Pr & Overall reference \\
 \midrule
-Text & Chat and instruction following & 1668 & 9337 & 314 & 0/344/1112 & \texttt{GLM-\allowbreak{}5.\allowbreak{}2 +1} \\
+Text & Chat and instruction following & 1667 & 9336 & 280 & 0/310/974 & \texttt{GLM-\allowbreak{}5.\allowbreak{}2 +1} \\
  & Reasoning (math and science) & 49 & 65 & 47 & 0/47/0 & \texttt{Kimi-\allowbreak{}K3.\allowbreak{}1-\allowbreak{}Pro} \\
  & Coding & 60 & 60 & 59 & 0/59/0 & \texttt{DeepSeek-\allowbreak{}Coder-\allowbreak{}V2-\allowbreak{}Instruct +1} \\
- & Summarization\textsuperscript{\dag} & 1123 & 6732 & 282 & 0/312/1112 & \texttt{-\allowbreak{}-\allowbreak{}} \\
- & Long context & 32 & 32 & 32 & 0/32/0 & \texttt{Qwen2.\allowbreak{}5-\allowbreak{}14B-\allowbreak{}Instruct-\allowbreak{}1M +1} \\
+ & Summarization\textsuperscript{\dag} & 1123 & 6732 & 249 & 0/279/974 & \texttt{-\allowbreak{}-\allowbreak{}} \\
+ & Long context\textsuperscript{\ddag} & 32 & 32 & 32 & 0/32/0 & \texttt{Qwen2.\allowbreak{}5-\allowbreak{}14B-\allowbreak{}Instruct-\allowbreak{}1M +1} \\
 Speech & Automatic speech recognition\textsuperscript{\ddag} & 324 & 526 & 58 & 78/0/0 & \texttt{Qwen3-\allowbreak{}ASR-\allowbreak{}1.\allowbreak{}7B} \\
  & Text-to-speech\textsuperscript{\dag}\textsuperscript{\ddag} & 213 & 333 & 25 & 25/0/0 & \texttt{Kokoro-\allowbreak{}82M +1} \\
- & Speech-to-speech (spoken dialogue) & 60 & 88 & 8 & 0/8/0 & \texttt{Qwen3-\allowbreak{}Omni-\allowbreak{}30B-\allowbreak{}A3B-\allowbreak{}Thinking} \\
+ & Speech-to-speech (spoken dialogue)\textsuperscript{\ddag} & 60 & 88 & 8 & 0/8/0 & \texttt{Qwen3-\allowbreak{}Omni-\allowbreak{}30B-\allowbreak{}A3B-\allowbreak{}Thinking} \\
  & Voice cloning (zero-shot TTS)\textsuperscript{\dag}\textsuperscript{\ddag} & 7 & 10 & 7 & 7/0/0 & \texttt{VoxCPM1.\allowbreak{}5 +1} \\
 Vision & Vision-language models (general VQA)\textsuperscript{\ddag} & 632 & 2900 & 146 & 0/146/1 & \texttt{InternVL3-\allowbreak{}78B} \\
  & Visual reasoning\textsuperscript{\ddag} & 632 & 2900 & 146 & 0/146/1 & \texttt{Kimi-\allowbreak{}VL-\allowbreak{}A3B-\allowbreak{}Thinking-\allowbreak{}2506} \\
@@ -23,7 +23,7 @@ Video & Text-to-video\textsuperscript{\ddag} & 148 & 148 & 15 & 0/15/0 & \texttt
  & Image-to-video & 130 & 130 & 7 & 0/7/0 & \texttt{Wan2.\allowbreak{}2-\allowbreak{}I2V-\allowbreak{}A14B} \\
  & Video understanding\textsuperscript{\ddag} & 95 & 258 & 11 & 0/11/0 & \texttt{Keye-\allowbreak{}VL-\allowbreak{}1\_\allowbreak{}5-\allowbreak{}8B} \\
 Multimodal & Any-to-any generalists\textsuperscript{\ddag} & 126 & 348 & 3 & 0/3/0 & \texttt{Qwen2.\allowbreak{}5-\allowbreak{}Omni-\allowbreak{}7B} \\
-Retrieval & Text embeddings\textsuperscript{\ddag} & 544 & 985 & 97 & 0/97/7 & \texttt{Ingot-\allowbreak{}8B-\allowbreak{}R3} \\
+Retrieval & Text embeddings\textsuperscript{\ddag} & 544 & 985 & 97 & 0/97/7 & \texttt{QZhou-\allowbreak{}Embedding} \\
  & Rerankers\textsuperscript{\ddag} & 123 & 230 & 26 & 38/0/0 & \texttt{KaLM-\allowbreak{}Reranker-\allowbreak{}V1-\allowbreak{}Nano-\allowbreak{}R2} \\
 Audio & Music generation\textsuperscript{\dag}\textsuperscript{\ddag} & 76 & 76 & 3 & 3/0/0 & \texttt{musicgen-\allowbreak{}medium} \\
  & Audio understanding\textsuperscript{\ddag} & 160 & 200 & 10 & 0/10/0 & \texttt{MiMo-\allowbreak{}Audio-\allowbreak{}7B-\allowbreak{}Instruct} \\

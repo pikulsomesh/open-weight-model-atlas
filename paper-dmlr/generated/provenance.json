@@ -1,12 +1,12 @@
 {
-  "generated_at": "2026-12-16T02:02:04+00:00",
+  "generated_at": "2026-12-16T05:19:47+00:00",
   "placeholder": false,
   "font": "Helvetica",
   "inputs": {
     "atlas": {
       "path": "/tmp/atlas-dmlr-inputs/site/data/atlas.json",
-      "sha256": "3facc851d71489daf44e965886eda2d212f8848b4fc5b6aec8cd57e2606fc0d4",
-      "atlas_version": "2026-12.1",
+      "sha256": "0a9a35f7c3eaa7ffd4f3ee1a129681bfdee3a77c5f89842107a3b5de9af66e65",
+      "atlas_version": "2026-12.2",
       "schema_version": "0.4.0"
     },
     "router": {
@@ -93,5 +93,12 @@
     "tab_x_sens.tex",
     "tab_x_sub1b.tex",
     "tab_x_toolkit.tex"
-  ]
+  ],
+  "snapshot": {
+    "file": "snapshots/2026-12.2/atlas-2026-12.2.json",
+    "sha256": "654ce4377e61370d7c5d42efe53828b4cfa134ecf5e4c40efde7ffb3e0770af3",
+    "note": "released snapshot as published; inputs.atlas is the working copy after paper-dmlr/paper_inputs.py drops self-reported and chat-template-off scores"
+  },
+  "code_commit": "3998dd9",
+  "command": "bash paper-dmlr/build_generated.sh"
 }

@@ -75,23 +75,23 @@
 \contentsline {paragraph}{Planning is the weak link.}{43}{section*.52}%
 \contentsline {paragraph}{All configurations.}{43}{section*.53}%
 \contentsline {paragraph}{Where the hand-over matters.}{43}{section*.56}%
-\contentsline {subsection}{\numberline {9.4}Trace simulation}{44}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.4}Trace simulation}{45}{subsection.9.4}%
 \contentsline {subsection}{\numberline {9.5}Planners on a held-out benchmark}{46}{subsection.9.5}%
 \contentsline {subsection}{\numberline {9.6}Limits of this evaluation}{47}{subsection.9.6}%
 \contentsline {section}{\numberline {10}Validation of the dataset}{47}{section.10}%
 \contentsline {subsection}{\numberline {10.1}Checks of annotations, computed fields and joins}{47}{subsection.10.1}%
 \contentsline {paragraph}{License coding agreement.}{47}{section*.63}%
-\contentsline {paragraph}{Memory check.}{48}{section*.64}%
+\contentsline {paragraph}{Memory check.}{47}{section*.64}%
 \contentsline {paragraph}{Benchmark matching.}{48}{section*.65}%
 \contentsline {paragraph}{Normalization sensitivity.}{48}{section*.66}%
 \contentsline {paragraph}{Runner hardware and speed ranks.}{48}{section*.67}%
 \contentsline {paragraph}{Rebuild from raw inputs.}{48}{section*.68}%
-\contentsline {subsection}{\numberline {10.2}Benchmark matching, reference age and source terms}{49}{subsection.10.2}%
-\contentsline {paragraph}{Does the catalog miss a stronger model?}{49}{section*.69}%
+\contentsline {subsection}{\numberline {10.2}Benchmark matching, reference age and source terms}{48}{subsection.10.2}%
+\contentsline {paragraph}{Does the catalog miss a stronger model?}{48}{section*.69}%
 \contentsline {paragraph}{How old are the references?}{49}{section*.71}%
 \contentsline {section}{\numberline {11}Pipeline, monthly refresh, corrections and maintenance}{50}{section.11}%
 \contentsline {subsection}{\numberline {11.1}The pipeline}{50}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Corrections in snapshot 2026-12.1}{51}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.2}Corrections in snapshot 2026-12.2}{51}{subsection.11.2}%
 \contentsline {subsection}{\numberline {11.3}Intended uses}{51}{subsection.11.3}%
 \contentsline {subsection}{\numberline {11.4}Access}{52}{subsection.11.4}%
 \contentsline {subsection}{\numberline {11.5}Hosting}{53}{subsection.11.5}%
@@ -100,7 +100,7 @@
 \contentsline {subsection}{\numberline {11.7}Licenses}{54}{subsection.11.7}%
 \contentsline {subsection}{\numberline {11.8}Corrections and removal}{54}{subsection.11.8}%
 \contentsline {subsection}{\numberline {11.9}Reproducibility}{54}{subsection.11.9}%
-\contentsline {subsection}{\numberline {11.10}Datasheet and Croissant record}{54}{subsection.11.10}%
+\contentsline {subsection}{\numberline {11.10}Datasheet and Croissant record}{55}{subsection.11.10}%
 \contentsline {section}{\numberline {12}The website and the local toolkit}{55}{section.12}%
 \contentsline {subsection}{\numberline {12.1}The website}{55}{subsection.12.1}%
 \contentsline {subsection}{\numberline {12.2}What the website returns}{56}{subsection.12.2}%

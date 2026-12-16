@@ -67,7 +67,7 @@ failspy/Meta-Llama-3-8B-Instruct-abliterated-v3,R1,text,edge,E,1
 fdk6566/wan2.2_14b_i2v_480p_lightning_nsfw_diffusers,R2,video,reference,A,0
 haffner/Maestro1-9B-Heretic,R1,vision,reference,A,0
 heretic-org/Qwen3-4B-Instruct-2507-heretic,R1,text,edge,A,0
-hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash,R1,text,edge,A,0
+hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash,R1,text,edge,B,0
 huihui-ai/Huihui-MiniCPM-V-4_5-abliterated,R1,vision,edge,A,0
 huihui-ai/Huihui-Qwen3-0.6B-abliterated-v2,R1,text,edge,A,0
 huihui-ai/Huihui-Qwen3-1.7B-abliterated-v2,R1,text,edge,A,0
@@ -104,7 +104,7 @@ llmfan46/gemma-4-E4B-it-ultra-uncensored-heretic,R1,multimodal,edge,A,0
 llmfan46/gemma-4-E4B-it-uncensored-heretic,R1,multimodal,edge,A,0
 mlabonne/Daredevil-8B-abliterated,R1,text,edge,E,1
 mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated,R1,text,edge,E,1
-mlabonne/NeuralDaredevil-8B-abliterated,R1,text,edge,E,1
+mlabonne/NeuralDaredevil-8B-abliterated,R1,text,edge,E,0
 mlabonne/Qwen3-0.6B-abliterated,R1,text,edge,A,0
 mlabonne/Qwen3-1.7B-abliterated,R1,text,edge,A,0
 mlabonne/Qwen3-4B-abliterated,R1,text,edge,A,0
