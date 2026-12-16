@@ -73,7 +73,7 @@ index bf9220b..08b7c73 100644
                      "sub_area": sid, "model_id": mid, "compute_tier": tid,
                      "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
 diff --git a/pipeline/classify.py b/pipeline/classify.py
-index 16aa876..6f3f6bc 100644
+index 16aa876..b4a6d5c 100644
 --- a/pipeline/classify.py
 +++ b/pipeline/classify.py
 @@ -61,6 +61,11 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
@@ -154,6 +154,30 @@ index 16aa876..6f3f6bc 100644
                              "evidence": {**records[-1]["evidence"], "min_mem_gb": "PREDICTED"},
                              "is_variant": True, "variant_license": None,
                              "notes": "PyTorch dynamic INT8 quantization of the original weights at load time "
+@@ -463,6 +504,23 @@ def main() -> int:
+         if mid_band:
+             prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
+ 
++    # 2026-12.2 fix (R6, transitive): a base model can itself inherit a stricter tier from its own base, so the
++    # inheritance is repeated over the catalog's originals until nothing changes. Only rule-decided A/B/C records
++    # move, and only to a stricter tier; an unknown base (tier E) changes nothing.
++    for _ in range(10):
++        tier_of = {r["model_id"]: r["license_tier"] for r in records if not r["is_variant"]}
++        moved = 0
++        for r in records:
++            p = tier_of.get(r.get("base_model") or "")
++            if (p and p != "E" and r.get("license_decision") == "rule" and r["license_tier"] in ("A", "B", "C")
++                    and TIER_RANK[p] > TIER_RANK[r["license_tier"]]):
++                r.update({"license_tier": p, "license_use_cases": lic.use_cases[p],
++                          "license_treatment_note": f"* Inherits tier {p} from its declared base model {r['base_model']}, "
++                                                    f"which is stricter than its own tag."})
++                moved += 1
++        if not moved:
++            break
++
+     # de-duplicate ids (two repos can yield the same quant label; keep the first = most downloaded)
+     seen, uniq = set(), []
+     for r in records:
 diff --git a/pipeline/estimate_speed.py b/pipeline/estimate_speed.py
 index 48d7b2e..690a068 100644
 --- a/pipeline/estimate_speed.py
@@ -169,16 +193,17 @@ index 48d7b2e..690a068 100644
                  if est:
                      est["source"] += " (CPU-calibrated efficiency borrowed; no data for this backend yet)"
 diff --git a/pipeline/normalize.py b/pipeline/normalize.py
-index c598875..a188101 100644
+index c598875..b31600a 100644
 --- a/pipeline/normalize.py
 +++ b/pipeline/normalize.py
-@@ -132,12 +132,17 @@ def main() -> int:
+@@ -132,12 +132,18 @@ def main() -> int:
          key = rid if rid in variant_ids else b["model_id"]
          sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
                "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],
 -              "measured_by": mby, "settings": b["settings"], "as_of": b["as_of"] or today(),
 +              # 2026-12.2 fix: an unknown evaluation date stays empty instead of taking the build date
-+              "measured_by": mby, "settings": b["settings"], "as_of": b["as_of"] or None, "retrieved_at": today(),
++              "measured_by": mby, "settings": b["settings"], "as_of": (b["as_of"] if b["as_of"] and str(b["as_of"])[:10] != today()[:10] else None),
++              "retrieved_at": today(),
                "_source": {"source_id": b["source"], "url": b["url"],
                            "title": srcs.get(b["source"], {}).get("name", b["source"]),
                            "redistributable": srcs.get(b["source"], {}).get("redistributable")},
@@ -191,7 +216,7 @@ index c598875..a188101 100644
          cur = by_model[key].get(b["metric"])
          better = (cur is None or (sc["_canonical"] and not cur["_canonical"])
                    or (sc["_canonical"] == cur["_canonical"]
-@@ -204,6 +209,8 @@ def main() -> int:
+@@ -204,6 +210,8 @@ def main() -> int:
                  sc = r["raw_scores"].get(m["id"])
                  if not sc or not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
                      continue
@@ -200,7 +225,7 @@ index c598875..a188101 100644
                  cands.append((r, sc["value"]))
              for frontier in ("overall", "commercial", "edge"):
                  # overall = open SOTA of any size (reference ceilings included); edge = best model
-@@ -224,7 +231,9 @@ def main() -> int:
+@@ -224,7 +232,9 @@ def main() -> int:
                                                  for c in pool) else "open_sota")
                  references.append({"sub_area": sid, "metric": m["id"], "model_id": r0["model_id"],
                                     "reference_scope": scope,

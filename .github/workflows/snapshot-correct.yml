@@ -22,7 +22,7 @@ concurrency:
 jobs:
   correct:
     runs-on: ubuntu-latest
-    timeout-minutes: 150
+    timeout-minutes: 240
     steps:
       - uses: actions/checkout@v4
         with:
@@ -55,6 +55,9 @@ jobs:
           # exits 1 because the result differs from the original snapshot, which is the point
           python /tmp/fix/offline_rebuild.py --raw raw --committed /tmp/fix/old.json --out /tmp/fix/raw_manifest.tsv | tail -60 || true
           cp site/data/atlas.json /tmp/fix/build1.json
+          # start the second rebuild from the same site/data/atlas.json as the first (the pipeline reads the
+          # previous references from it), so only the raw inputs and the code decide the result
+          git show HEAD:site/data/atlas.json > site/data/atlas.json
           # identity check: a second offline rebuild from the same inputs must give the same file
           python /tmp/fix/offline_rebuild.py --raw raw --committed /tmp/fix/build1.json --out /tmp/fix/raw_manifest2.tsv \
             | grep "^OFFLINE_REBUILD\|^DIFF" | head -20 > /tmp/fix/rebuild_identity.txt || true
