@@ -93,10 +93,10 @@
 \contentsline {subsection}{\numberline {11.1}The pipeline}{50}{subsection.11.1}%
 \contentsline {subsection}{\numberline {11.2}Corrections in snapshot 2026-12.1}{51}{subsection.11.2}%
 \contentsline {subsection}{\numberline {11.3}Intended uses}{51}{subsection.11.3}%
-\contentsline {subsection}{\numberline {11.4}Access}{51}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.4}Access}{52}{subsection.11.4}%
 \contentsline {subsection}{\numberline {11.5}Hosting}{53}{subsection.11.5}%
 \contentsline {subsection}{\numberline {11.6}Maintenance plan}{53}{subsection.11.6}%
-\contentsline {paragraph}{Operational risks.}{53}{section*.75}%
+\contentsline {paragraph}{Operational risks.}{54}{section*.75}%
 \contentsline {subsection}{\numberline {11.7}Licenses}{54}{subsection.11.7}%
 \contentsline {subsection}{\numberline {11.8}Corrections and removal}{54}{subsection.11.8}%
 \contentsline {subsection}{\numberline {11.9}Reproducibility}{54}{subsection.11.9}%
