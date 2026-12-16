@@ -1259,6 +1259,8 @@ def main(argv=None):
             nums.set(k + ".license.den", len(com_))
             nums.set(k + ".noscore.count", sum(r.get("q") is None for r in R_))
             nums.set(k + ".anyconstraint.count", sum((not r["reserve_ok"]) or (not r["lic_ok"]) for r in R_))
+            nums.set(k + ".either.count", sum((not r["reserve_ok"]) or (not r["lic_ok"]) for r in R_))
+            nums.set(k + ".either", 100.0 * np.mean([(not r["reserve_ok"]) or (not r["lic_ok"]) for r in R_]))
             nums.set(k + ".any.count", sum((not r["reserve_ok"]) or (not r["lic_ok"]) or r.get("q") is None for r in R_))
             # license breaks by kind: D non-commercial, C copyleft, E split into not yet audited (catch-all or
             # missing tag: decision rule/default_e) and audited but unclear (decision curated)
@@ -1429,13 +1431,15 @@ def main(argv=None):
     import rq3_xfer as XF
     this = sys.modules[__name__]
     xpairs, _ = XF.run(this, models, metrics, nums, out)
-    figs = [("fig_acl_selection", RF.draw_main(plt, st, this, rows, op_rows, jt, xpairs)),
+    figs = [("fig_acl_selection_main", RF.draw_selection_main(plt, st, this, op_rows, S, xpairs, nums)),
+            ("fig_acl_selection", RF.draw_main(plt, st, this, rows, op_rows, jt, xpairs)),
             ("fig_acl_rq3_app_audit_tier", RF.draw_audit_tier(plt, st, this, op_rows)),
             ("fig_acl_rq3_app_tolerance", RF.draw_tolerance(plt, st, this, rows, scr, ev_rows, noise)),
             ("fig_acl_rq3_app_speed", draw(plt, st, rows, S)),
             ("fig_acl_rq3_app_xfer", XF.draw(plt, st, this, xpairs))]     # previous 3-panel figure, keeps speed
     for name, fig in figs:
-        kw = {"bbox_inches": fig.bbox_inches, "pad_inches": 0} if name == "fig_acl_selection" else {}   # exact 6.3 x 3.6 in, printed at 100%
+        kw = ({"bbox_inches": fig.bbox_inches, "pad_inches": 0}
+              if name in ("fig_acl_selection", "fig_acl_selection_main") else {})   # exact 6.3 x 3.6 in, printed at 100%
         fig.savefig(out / f"{name}.pdf", **kw)
         fig.savefig(out / f"{name}.png", dpi=300, **kw)
         plt.close(fig)
