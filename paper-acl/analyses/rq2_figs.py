@@ -87,8 +87,9 @@ def draw_main(res, st, plt, eq, which="main"):
     if which == "main":
         fig = plt.figure(figsize=(6.3, 2.45), layout="constrained")
         fig.get_layout_engine().set(w_pad=0.03, h_pad=0.02, wspace=0.03, rect=(0, 0, 0.99, 1))
-        gs = fig.add_gridspec(1, 4, width_ratios=[0.9, 1.25, 1.0, 1.0])
-        axA, axB, axC, axE = (fig.add_subplot(gs[0, i]) for i in range(4))
+        # 3 panels: the judge panel (outputs of the first, two-build runs) lives in the IFEval appendix figure
+        gs = fig.add_gridspec(1, 3, width_ratios=[1.0, 1.35, 1.1])
+        axA, axB, axC = (fig.add_subplot(gs[0, i]) for i in range(3))
     else:
         fig = plt.figure(figsize=(6.3, 2.45), layout="constrained")
         fig.get_layout_engine().set(w_pad=0.03, h_pad=0.02, wspace=0.05, rect=(0, 0, 0.99, 1))
@@ -335,7 +336,7 @@ def draw_app_ifeval(res, st, plt):
         axC.plot(w, yi, "o", ms=3.4, color=st.RED if sig else st.GRAY_DARK, mfc=st.RED if sig else "white", mew=0.8,
                  zorder=3)
     axC.axvline(50, color=st.GREY, lw=0.7, ls=(0, (4, 2)))
-    axC.set_xlabel("Judge: Q4 wins (%)")
+    axC.set_xlabel("Judge: Q4 wins (%)\n2-build first runs")
     axC.tick_params(axis="y", labelleft=False, length=0)
     axA.set_ylim(-0.6, len(pairs) - 0.4)
     for ax in (axA, axB, axC):

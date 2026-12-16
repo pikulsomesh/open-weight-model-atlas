@@ -61,6 +61,12 @@ def build(root, S):
             S(k + ".n", len(v)); S(k + ".trunc", sum(tr)); S(k + ".truncpct", 100 * np.mean(tr), "{:.0f}")
             S(k + ".acc", 100 * np.mean([x[0] for x in v]), "{:.1f}")
             S(k + ".medtok", int(np.median([x[2] for x in v])), "{:,}")
+            S(k + ".meantok", int(np.mean([x[2] for x in v])), "{:,}")
+            fin = [x[2] for x in v if not x[1]]
+            if fin:
+                S(k + ".medtok.fin", int(np.median(fin)), "{:,}")   # median length of traces that finished
+            lp = [x[4] for x in v if len(x) > 4 and x[4] is not None]
+            S(k + ".loop", f"{100 * np.mean(lp):.0f}" if lp else "not recorded")   # loop flag logged from 7b77156 on
             if None not in na:
                 S(k + ".noans", sum(na)); S(k + ".ans", len(ans))
                 if ans:
