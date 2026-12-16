@@ -1,0 +1,26 @@
+committed_at,commit,kind,pr,built_at,records,models,edge_models,reference_models,variant_records,tasks_with_edge_models,tasks_scored,quality_MEASURED,quality_PUBLISHED,quality_PREDICTED,speed_MEASURED,speed_PREDICTED,retention_MEASURED,retention_PREDICTED,subject
+2026-11-30T17:19:33-06:00,b793a20,manual,,2026-11-30T22:27:45Z,3502,0,0,0,3502,,12,,,,,,,,Merge pull request #4 from pikulsomesh/claude/project-thread-t1nvk5
+2026-11-30T18:06:02-06:00,6c73202,manual,,2026-11-30T23:49:10Z,5461,2205,1590,615,3256,,8,,,,,,,,Merge pull request #12 from pikulsomesh/claude/edge-scope
+2026-11-30T20:20:00-06:00,82a36ef,manual,,2026-12-01T02:05:45Z,5461,2205,1590,615,3256,,8,,,,,,,,Merge pull request #20 from pikulsomesh/claude/project-thread-6p9ojd
+2026-12-01T02:02:40-06:00,17ee7d2,manual,,2026-12-01T07:50:35Z,13646,4630,3708,922,9016,17,8,,397,,9,,,,Merge pull request #19 from pikulsomesh/claude/edge-16gb
+2026-12-01T07:06:55-06:00,40b5032,manual,,2026-12-01T12:53:43Z,13656,4630,3705,925,9026,17,9,11,396,,11,,,,Merge pull request #28 from pikulsomesh/claude/project-thread-s7650n
+2026-12-01T12:52:17-06:00,dc7acda,manual,,2026-12-01T18:38:01Z,13661,4633,3708,925,9028,17,10,36,396,,11,,,,Merge pull request #33 from pikulsomesh/claude/project-thread-s7650n
+2026-12-04T01:01:28-06:00,0a968aa,manual,,2026-12-04T03:52:00Z,13604,4540,3623,917,9064,17,13,128,390,,984,,,,Merge pull request #34 from pikulsomesh/claude/project-thread-s7650n
+2026-12-04T06:03:04-06:00,0c8fc54,manual,,2026-12-04T09:31:54Z,13596,4541,3628,913,9055,17,13,128,390,,984,,4,,Merge pull request #35 from pikulsomesh/claude/retention-results
+2026-12-04T11:52:10-06:00,eb35ba1,manual,,2026-12-04T16:59:04Z,13472,4538,3614,924,8934,17,13,128,391,,1074,,4,,Merge pull request #44 from pikulsomesh/claude/params-sanity
+2026-12-04T13:27:44-06:00,a3fbf42,manual,,2026-12-04T19:16:20Z,13470,4537,3613,924,8933,17,13,128,390,,1074,,5,,Merge pull request #39 from pikulsomesh/claude/retention-results-2
+2026-12-05T10:48:17-06:00,75aeec6,manual,49,2026-12-05T16:36:29Z,13391,4478,3573,905,8913,17,13,145,391,,1172,,5,,"Quality TTS: fix failed runs, sentence-case input, 27 TTS models scored (#49)"
+2026-12-06T07:16:04-06:00,2d9c76a,manual,,2026-12-06T13:04:44Z,13353,4456,3551,905,8897,17,13,145,389,,1166,,9,,Merge pull request #52 from pikulsomesh/claude/retention-results-3
+2026-12-06T14:46:41-06:00,2764886,manual,,2026-12-06T19:01:29Z,13407,4483,3573,910,8924,17,13,154,391,,1361,,9,,Merge pull request #54 from pikulsomesh/claude/project-thread-rdvaq8
+2026-12-06T17:30:30-06:00,0718574,manual,,2026-12-06T19:01:29Z,13407,4483,3573,910,8924,17,13,154,391,119,1361,975,9,435,Merge pull request #55 from pikulsomesh/claude/project-thread-chbz0n
+2026-12-07T18:32:02-06:00,8362c4e,manual,,2026-12-07T17:40:39Z,13343,4461,3552,909,8882,17,22,159,411,119,1352,968,9,429,Merge pull request #56 from pikulsomesh/claude/project-thread-9m4v28
+2026-12-07T21:02:36-06:00,f44ef89,manual,,2026-12-08T02:46:10Z,13585,4676,3608,1068,8909,19,24,160,420,121,1645,968,9,433,Merge pull request #57 from pikulsomesh/claude/project-thread-sd47uh
+2026-12-11T00:25:06Z,cab7dd3,live,84,2026-12-11T00:12:54Z,13626,4700,3614,1086,8926,19,24,160,420,121,1647,970,9,435,"data: Live atlas update 2026-12-10: 25 new model(s) in imagegen.editing,imagegen.t2i,retrieval.reranking,speech.asr,spee"
+2026-12-11T15:20:14Z,cd2fa04,manual,82,2026-12-11T08:48:38Z,16965,5225,4077,1148,11740,19,24,160,507,173,1847,1360,10,597,"Catalog recall: add leaderboard-scored models the catalog missed, sticky ingest, MMAU check for audio LLMs (#82)"
+2026-12-12T03:01:59Z,7e17b59,live,87,2026-12-12T02:48:10Z,17023,5248,4088,1160,11775,19,24,160,507,173,1849,1364,10,598,"data: Live atlas update 2026-12-12: 25 new model(s) in audio.music_gen,imagegen.t2i,retrieval.reranking,speech.asr,speec"
+2026-12-12T13:23:50Z,e7c8ce9,live,88,2026-12-12T13:10:09Z,17048,5270,4094,1176,11778,19,24,160,507,173,1849,1364,10,598,"data: Live atlas update 2026-12-12: 25 new model(s) in imagegen.t2i,retrieval.reranking,speech.asr,speech.tts,text.chat,"
+2026-12-13T01:25:22Z,1def14e,live,89,2026-12-13T01:11:25Z,17090,5292,4107,1185,11798,19,24,160,507,173,1849,1365,10,598,"data: Live atlas update 2026-12-12: 25 new model(s) in multimodal.generalist,speech.asr,speech.s2s,speech.tts,text.chat,"
+2026-12-14T01:42:08Z,dac0897,live,95,2026-12-14T01:27:51Z,17125,5314,4119,1195,11811,19,24,160,507,173,1849,1366,10,598,"data: Live atlas update 2026-12-13: 25 new model(s) in imagegen.editing,multimodal.generalist,retrieval.embeddings,speec"
+2026-12-15T19:28:36Z,5b1a193,live,109,2026-12-15T19:14:42Z,17190,5335,4132,1203,11855,19,24,160,507,173,1853,1371,10,601,"data: Live atlas update 2026-12-15: 25 new model(s) in audio.understanding,retrieval.embeddings,retrieval.reranking,spee"
+2026-12-16T07:49:38Z,0e04303,live,110,2026-12-16T07:35:29Z,17239,5354,4144,1210,11885,19,24,160,507,173,1856,1375,10,603,"data: Live atlas update 2026-12-16: 25 new model(s) in imagegen.t2i,retrieval.reranking,speech.asr,speech.s2s,speech.tts"
+2026-12-16T15:35:10Z,24f4875,live,111,2026-12-16T15:21:12Z,17296,5373,4153,1220,11923,19,24,160,507,173,1859,1379,10,605,"data: Live atlas update 2026-12-16: 25 new model(s) in audio.music_gen,retrieval.reranking,speech.asr,speech.s2s,text.ch"

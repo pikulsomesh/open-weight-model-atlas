@@ -1,0 +1,37 @@
+# Atlas growth record
+
+Generated 2026-12-16 19:20 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
+
+## Catalog at milestones
+
+| milestone | date | models | edge | reference | records (incl. quantized variants) | edge with MEASURED speed | edge with MEASURED quality |
+|---|---|---:|---:|---:|---:|---:|---:|
+| site live | 2026-12-01 | 4,633 | 3,708 | 925 | 13,661 | 11 | 36 |
+| first monthly snapshot (2026-12) | 2026-12-11 | 5,225 | 4,077 | 1,148 | 16,965 | 1,847 | 160 |
+| public announcement | 2026-12-14 | 5,314 | 4,119 | 1,195 | 17,125 | 1,849 | 160 |
+| now | 2026-12-16 | 5,373 | 4,153 | 1,220 | 17,296 | 1,859 | 160 |
+
+## Daily live updates
+
+13 scheduled or manual refresh runs on main; 8 merged an update, 4 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
+
+| merged (UTC) | PR | records admitted | edge added | edge before → after | reference before → after | speed rows measured |
+|---|---:|---:|---:|---|---|---:|
+| 2026-12-11 00:25 | #84 | 25 | 6 | 3,608 → 3,614 | 1,068 → 1,086 | 8 |
+| 2026-12-12 03:02 | #87 | 25 | 11 | 4,077 → 4,088 | 1,148 → 1,160 | 13 |
+| 2026-12-12 13:23 | #88 | 25 | 6 | 4,088 → 4,094 | 1,160 → 1,176 | 2 |
+| 2026-12-13 01:25 | #89 | 25 | 13 | 4,094 → 4,107 | 1,176 → 1,185 | 2 |
+| 2026-12-14 01:42 | #95 | 25 | 12 | 4,107 → 4,119 | 1,185 → 1,195 | 0 |
+| 2026-12-15 19:28 | #109 | 25 | 13 | 4,119 → 4,132 | 1,195 → 1,203 | 19 |
+| 2026-12-16 07:49 | #110 | 25 | 12 | 4,132 → 4,144 | 1,203 → 1,210 | 12 |
+| 2026-12-16 15:35 | #111 | 25 | 9 | 4,144 → 4,153 | 1,210 → 1,220 | 10 |
+
+Live updates added 82 edge and 90 reference models in total.
+
+## Engagement
+
+- Stars 1, forks 0, watchers 0 on 2026-12-16.
+
+Clones include the project's own GitHub Actions checkouts (every workflow job clones the repository), so they measure activity, not people. Views count github.com pages only; site visits are counted separately by GoatCounter from its start date.
+
+Collection status: traffic skipped: no TRAFFIC_TOKEN; site visits skipped: no GOATCOUNTER_TOKEN.

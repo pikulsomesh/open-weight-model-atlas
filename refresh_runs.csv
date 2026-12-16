@@ -1,0 +1,14 @@
+run_id,started_at,event,conclusion,pr,outcome
+48646838323,2026-12-10T21:02:43Z,workflow_dispatch,success,84,merged
+48672499554,2026-12-10T23:27:17Z,schedule,success,86,superseded
+48901428567,2026-12-11T23:52:35Z,schedule,success,87,merged
+48960339261,2026-12-12T09:55:44Z,schedule,success,88,merged
+49035676807,2026-12-12T22:40:31Z,schedule,success,89,merged
+49083382804,2026-12-13T07:44:41Z,schedule,success,90,superseded
+49170685099,2026-12-13T22:10:21Z,schedule,success,95,merged
+49242726574,2026-12-14T08:17:29Z,schedule,success,100,superseded
+49447848785,2026-12-15T02:34:18Z,schedule,success,106,superseded
+49562809911,2026-12-15T14:26:20Z,schedule,success,109,merged
+49702935451,2026-12-16T02:36:03Z,schedule,success,110,merged
+49757265622,2026-12-16T08:50:03Z,schedule,success,111,merged
+49860125096,2026-12-16T17:31:16Z,schedule,in_progress,,in_progress
