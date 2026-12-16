@@ -89,15 +89,18 @@ jobs:
           cat > /tmp/notes.md <<NOTES
           Snapshot $SNAP of the Open-Weight Model Atlas, as analysed in the data paper "Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models".
 
-          - \`atlas-$SNAP.json\`: the snapshot, identical to \`site/data/atlas.json\` at commit ${{ inputs.snapshot_commit }}.
-          - \`croissant-$SNAP.json\`: Croissant 1.0 record with Responsible-AI fields.
+          - \`atlas-$SNAP.json\`: the snapshot analysed in the paper (for 2026-12.1, the corrected rebuild in \`snapshots/2026-12.1/\`; its CHANGELOG.md lists every change).
+          - \`croissant-$SNAP.json\` and \`croissant-validation-$SNAP.log\`: Croissant 1.0 record with Responsible-AI fields, and its mlcroissant validation.
           - \`datasheet-$SNAP.md\`: datasheet answers for this snapshot.
+          - \`references-hand-resolved-$SNAP.csv\`: leaderboard rows resolved to models by hand, joined to the snapshot by the paper's code.
+          - \`raw-inputs-$SNAP.tar.gz\`: the archived raw inputs from which the snapshot rebuilds offline.
+          - \`source-$SNAP.tar.gz\`: the code at the tagged commit.
           - \`SHA256SUMS\`: checksums of the files above.
 
           The tagged commit holds the code that regenerates every number in the paper (\`paper-dmlr/build_generated.sh\`). Data: CC BY 4.0. Code: MIT. License tiers are guidance, not legal advice. A Zenodo archive with a DOI will follow.
           NOTES
           sed -i 's/^          //' /tmp/notes.md
-          gh release create "atlas-$SNAP" dist/release/* --target "${{ inputs.code_ref }}" \
+          gh release create "atlas-$SNAP" dist/atlas-$SNAP/* --target "${{ inputs.code_ref }}" \
             --title "Atlas snapshot $SNAP" --notes-file /tmp/notes.md
           echo "Release: https://github.com/${{ github.repository }}/releases/tag/atlas-$SNAP" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

@@ -227,6 +227,11 @@
           "$ref": "#/$defs/source_ref"
         },
         "as_of": {
+          "description": "Date the score was evaluated or published, as the source gives it; null when the source gives none.",
+          "anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]
+        },
+        "retrieved_at": {
+          "description": "Build date on which the score was read from its source.",
           "$ref": "#/$defs/date"
         }
       },
@@ -839,7 +844,11 @@
           "type": "number"
         },
         "as_of": {
+          "description": "Date of the reference score; when the source gives none, the reference model's release date (see as_of_basis).",
           "$ref": "#/$defs/date"
+        },
+        "as_of_basis": {
+          "enum": ["score", "release_date"]
         },
         "previous_model_id": {
           "type": [

@@ -12,7 +12,7 @@ permissions:
   contents: write
   actions: read
 env:
-  VERSION: "2026-12.1"
+  VERSION: "2026-12.2"
   BUILD_RUN: "48736974820"                                   # data build of snapshot 2026-12 (raw inputs)
   BUILD_SHA: "a7ac8df2d9b931718a4b225b9798cc00a3c57a00"      # pipeline code that built it
   SNAP_COMMIT: "cd2fa044950738f35e557fc2b208d0b036d03e4b"    # commit holding the released 2026-12 atlas.json
@@ -54,6 +54,11 @@ jobs:
           set -uo pipefail
           # exits 1 because the result differs from the original snapshot, which is the point
           python /tmp/fix/offline_rebuild.py --raw raw --committed /tmp/fix/old.json --out /tmp/fix/raw_manifest.tsv | tail -60 || true
+          cp site/data/atlas.json /tmp/fix/build1.json
+          # identity check: a second offline rebuild from the same inputs must give the same file
+          python /tmp/fix/offline_rebuild.py --raw raw --committed /tmp/fix/build1.json --out /tmp/fix/raw_manifest2.tsv \
+            | grep "^OFFLINE_REBUILD\|^DIFF" | head -20 > /tmp/fix/rebuild_identity.txt || true
+          cat /tmp/fix/rebuild_identity.txt
           python - <<'PY'
           import json, os
           d = json.load(open("site/data/atlas.json"))
@@ -76,7 +81,7 @@ jobs:
           out="snapshots/$VERSION"; mkdir -p "$out"
           cp /tmp/fix/new.json "$out/atlas-$VERSION.json"
           cp /tmp/fix/CHANGELOG.md /tmp/fix/rules_before.json /tmp/fix/rules_after.json /tmp/fix/rules_before.txt \
-             /tmp/fix/rules_after.txt /tmp/fix/raw_manifest.tsv "$out/"
+             /tmp/fix/rules_after.txt /tmp/fix/raw_manifest.tsv /tmp/fix/rebuild_identity.txt "$out/"
           (cd "$out" && sha256sum "atlas-$VERSION.json" > "atlas-$VERSION.json.sha256")
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

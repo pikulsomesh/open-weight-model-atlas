@@ -3,7 +3,7 @@
 
 \begin{figure}[p]
 \centering
-\genfig[0.9\textwidth]{fig_main_edge}
+\genfig{fig_main_edge}
 \caption{\textbf{\Atlas places every open-weight model in a task, a license tier and a device tier, and scores the models that fit against the best open model.} \textbf{A}~How the dataset is built; dotted box: steps run per model; strip: main evidence level (blue \lev{published}, gray \lev{predicted}, dark gray mixed, red \lev{measured}). \textbf{B}~Models per area by parameters (count at right); dashed: the 10B edge bound; shaded: reference models. \textbf{C}~License tier per area (rows as in B): A permissive, B commercial with conditions, C copyleft, D non-commercial, E unclear or unaudited. \textbf{D}~Points lost by keeping only commercially usable models (tier A or B), per metric that loses any. \textbf{E}~Best scored model of at most 1B (open circle), 4B (circle) and 10B (square) parameters and best commercially usable model (diamond) that fits 16\,GB, as \% of the best open model (Eq.~\ref{eq:norm}); markers count any published file of $\geq$3.5 bits, scored as its original; bar: unquantized files only; shaded: within 5\%; brackets: scored models above 10B, if fewer than five; $^*$ under review. The arena row is a win rate (in its label). \textbf{F}~Models with a file that fits each device tier, and how many are scored; bold: the measured tier. Snapshot \AV{atlas.version}.}
 \label{fig:overview}
 \end{figure}

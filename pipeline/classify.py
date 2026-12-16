@@ -61,7 +61,8 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
 NAME_SIZE = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([BbMm])(?![A-Za-z0-9])")
 
 
-RESTRICTED_PARENT = re.compile(r"(^|[^a-z])(llama|gemma)", re.I)
+TIER_RANK = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+RESTRICTED_PARENT = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)   # not TinyLlama / VideoLLaMA
 NEW_GEMMA = re.compile(r"gemma-?4", re.I)   # Gemma 4 is Apache-2.0
 
 
@@ -271,6 +272,7 @@ def main() -> int:
             out[t["id"]] = "fits" if mem_gb <= fit_frac * u else ("tight" if mem_gb <= u else "no")
         return out
 
+    parent_tag = {r["model_id"]: r["license"] for _, r in mdf.iterrows() if r.get("license")}
     for _, m in mdf.iterrows():
         mid = m["model_id"]
         tags = json.loads(m["tags"] or "[]")
@@ -361,6 +363,20 @@ def main() -> int:
             l = {**l, "license_tier": "E", "license_use_cases": lic.use_cases["E"], "license_decision": "rule",
                  "license_treatment_note": "* Name indicates a Llama or Gemma derivative but no base model is "
                                            "declared; held at E until the parent license is checked."}
+        if base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B", "C"):
+            # 2026-12.2 fix (R6): a derivative that declares its base model cannot be more permissive than
+            # that base. The base's tier comes from the curated audit or, failing that, from the base's own
+            # Hub license tag when the base is in the catalog; an unknown base (tier E) changes nothing.
+            pfam = family_of(base)
+            ptag = parent_tag.get(base)
+            if lic.lookup(pfam, base) or ptag:
+                pl = lic.classify(pfam, ptag, base)
+                if pl["license_tier"] != "E" and TIER_RANK[pl["license_tier"]] > TIER_RANK[l["license_tier"]]:
+                    l = {**l, "license_tier": pl["license_tier"], "license_use_cases": lic.use_cases[pl["license_tier"]],
+                         "license_conditions": sorted(set(l["license_conditions"]) | set(pl["license_conditions"])),
+                         "license_decision": "rule",
+                         "license_treatment_note": f"* Inherits tier {pl['license_tier']} from its declared base model "
+                                                   f"{base} ({pl['license_id']}), which is stricter than its own tag."}
         gated = str(m["gated"]).lower() not in ("false", "none", "")
 
         base_rec = {

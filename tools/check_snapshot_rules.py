@@ -7,7 +7,12 @@ Exit code 1 if any rule has violations. Rules:
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
   R4 license lineage: no rule-derived tier A/B record whose name names a restrictively licensed
      family (Llama, Gemma before Gemma 4) while base_model is empty
-  R5 low-bit picks: no matrix cell picks a file below MIN_BITS bits per weight
+  R5 low-bit picks: no matrix cell picks a file below MIN_BITS bits per weight (natively low-bit models exempt)
+  R6 license inheritance: no rule-derived A/B/C record is more permissive than its declared base model, when
+     that base is in the snapshot with a tier other than E
+  R7 reference eligibility: every overall or commercial reference has a known weight file (disk_gb) and its
+     reference score is neither a self-reported model-card value nor an IFEval run without the chat template
+  R8 score dates: no PUBLISHED score is dated with the build date (an unknown evaluation date stays empty)
 """
 import argparse
 import collections
@@ -16,7 +21,7 @@ import re
 import sys
 
 MIN_BITS = 3.5
-RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)", re.I)
+RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)
 
 
 def check(d):
@@ -66,12 +71,46 @@ def check(d):
     v = []
     for c in d["cells"]:
         b = by_id.get(c.get("best_variant_id") or "")
-        if b and c.get("feasibility") in ("fits", "tight") and not b.get("native_low_bit") \
-                and b.get("quant_method") not in ("ternary", "binary"):
+        if b and c.get("feasibility") in ("fits", "tight") and not b.get("native_low_bit"):
             bits = b.get("bits_per_weight") or b.get("quant_bits")
             if bits is not None and bits < MIN_BITS:
                 v.append(f"{c['sub_area']}/{c['model_id']} @ {c['compute_tier']}: {b['quant_type']}")
     out["R5_low_bit_picks"] = v
+
+    rank = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
+    v = []
+    for r in orig.values():
+        p = orig.get(r.get("base_model") or "")
+        if p and r.get("license_decision") == "rule" and r.get("license_tier") in ("A", "B", "C") \
+                and p.get("license_tier") not in (None, "E") \
+                and rank[p["license_tier"]] > rank[r["license_tier"]]:
+            v.append(f"{r['model_id']} ({r['license_tier']}) < base {p['model_id']} ({p['license_tier']})")
+    out["R6_more_permissive_than_base"] = sorted(v)
+
+    v = []
+    for x in d["references"]:
+        if x.get("frontier") not in ("overall", "commercial"):
+            continue
+        o = orig.get(x["model_id"])
+        sc = ((o or {}).get("raw_scores") or {}).get(x["metric"]) or {}
+        st = (sc.get("settings") or "")
+        if o is None or o.get("disk_gb") is None:
+            v.append(f"{x['sub_area']}/{x['metric']}/{x['frontier']}: {x['model_id']} has no known weight file")
+        elif st.startswith("self-reported"):
+            v.append(f"{x['sub_area']}/{x['metric']}/{x['frontier']}: {x['model_id']} self-reported")
+        elif x["metric"] == "ifeval" and "chat template off" in st:
+            v.append(f"{x['sub_area']}/{x['metric']}/{x['frontier']}: {x['model_id']} IFEval without chat template")
+    out["R7_reference_eligibility"] = v
+
+    built = str(d.get("generated_at") or "")[:10]
+    v = []
+    for r in recs:
+        if r["quant_method"] != "none":
+            continue
+        for m, sc in (r.get("raw_scores") or {}).items():
+            if sc.get("evidence_level") == "PUBLISHED" and str(sc.get("as_of") or "")[:10] == built:
+                v.append(f"{r['model_id']} {m}")
+    out["R8_published_score_dated_at_build"] = v
     return out
 
 

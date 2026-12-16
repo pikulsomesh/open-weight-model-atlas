@@ -150,7 +150,7 @@ def main() -> int:
         for metric, sc in r["raw_scores"].items():
             src = sc["_source"]
             sid = S.ref(src["url"], "leaderboard" if src["source_id"] != "hf_model_index" else "model_card",
-                        src["title"], sc["as_of"], src["redistributable"])
+                        src["title"], sc["retrieved_at"], src["redistributable"])
             raw_scores[metric] = {k: v for k, v in sc.items() if not k.startswith("_")} | {"source": sid}
         qr = r.get("quality_retained_pct")
         if qr:
@@ -193,7 +193,7 @@ def main() -> int:
                 # 2026-12.1 fix: the matrix never picks a file below MIN_CELL_BITS bits per weight
                 # (natively low-bit models excepted); such files stay in the records
                 feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")
-                        and (v.get("native_low_bit") or v["quant_method"] in ("ternary", "binary")
+                        and (v.get("native_low_bit")   # 2026-12.2: only natively low-bit models are exempt
                              or (v.get("bits_per_weight") or v.get("quant_bits") or 16) >= MIN_CELL_BITS)]
 
                 def ns(v, key="value"):
