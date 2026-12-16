@@ -18,9 +18,6 @@
 \usepackage{tocloft}
 \externaldocument[M-]{main}
 \IfFileExists{generated/numbers_si.tex}{\input{generated/numbers_si.tex}}{}
-\IfFileExists{generated/numbers_safety.tex}{\input{generated/numbers_safety.tex}}{}
-\newcommand{\sgenfig}[2][\textwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\PH{#2.pdf missing: run si\_tables.py}}}}
-\newcommand{\sgentab}[1]{\IfFileExists{generated/#1.tex}{\adjustbox{max width=\textwidth}{\input{generated/#1.tex}}}{\PH{#1.tex missing: run si\_tables.py}}}
 \newcommand{\releaseurl}{\url{https://github.com/pikulsomesh/open-weight-model-atlas/releases/tag/atlas-\AV{atlas.version}}}
 \newenvironment{insection}{\par\noindent\textit{This note answers:}\begin{itemize}[nosep,leftmargin=1.2em,label=--]\small}{\end{itemize}\par\medskip}
 \renewcommand{\figurename}{Supplementary Fig.}
@@ -51,25 +48,21 @@
 \toprule
 Main-text claim & Main item & Supplementary evidence \\
 \midrule
-The atlas catalogs edge and reference models in \AV{subareas.v1} tasks; one record is one file, and every value carries an evidence level & Fig.~\ref{M-fig:map}A,B & Notes~\ref{si:scope}, \ref{sec:schema}; Tables~\ref{tab:taxonomy}, \ref{tab:coverage} \\
-Most of the catalog is not about language; license mix differs by area & Fig.~\ref{M-fig:map}B,C & Note~\ref{sec:f-license}; Table~\ref{tab:coverage}; Fig.~\ref{fig:x-license} \\
-License tiers are hand-audited for the most used models and rule-mapped for the rest & Fig.~\ref{M-fig:map}C & Notes~\ref{sec:license}, \ref{app:license}, \ref{sec:responsible}; second coding in Note~\ref{sec:validation} \\
-Memory fit on ten device tiers; only the 16\,GB CPU tier is measured & Fig.~\ref{M-fig:map}F; ED Table~\ref{M-tab:ed-tiersens} & Notes~\ref{sec:tiers}, \ref{app:tiers}; Tables~\ref{tab:tiers}, \ref{tab:fit-sens}; Fig.~\ref{fig:x-memcheck} \\
-Outside language, the best model that fits 16\,GB is at or near the best open model & Fig.~\ref{M-fig:reach}A; Fig.~\ref{M-fig:map}E; ED Table~\ref{M-tab:ed-frontier} & Notes~\ref{sec:f-reach}, \ref{app:dmlr-names}, \ref{si:reach-grid}; Tables~\ref{tab:dmlr-names}, \ref{tab:frontier-design}, \ref{tab:ref-age} \\
-Smaller devices lose language and video first & Fig.~\ref{M-fig:reach}A; ED Fig.~\ref{M-fig:ed-reach} & Table~\ref{tab:si-reach-overall}; ED Table~\ref{M-tab:ed-tiersens} \\
-Commercial use costs little except in speech generation & Fig.~\ref{M-fig:map}D; Fig.~\ref{M-fig:reach}A & Notes~\ref{sec:f-license}, \ref{app:x-license}; Table~\ref{tab:si-reach-commercial} \\
-A set of commercially usable models covers most tasks within 16\,GB & ED Table~\ref{M-tab:ed-toolkit} & Note~\ref{sec:responsible} (safety-flagged picks; license-audit coverage) \\
-Most non-language models meet a usability bar on four CPU threads & Fig.~\ref{M-fig:cpu}C & Notes~\ref{sec:measure}, \ref{app:speed}, \ref{sec:f-speed}, \ref{app:x-ranks}; Table~\ref{tab:x-ranks-hw} \\
-Eight-bit weights cost almost nothing in speech and vision & Fig.~\ref{M-fig:cpu}A; ED Table~\ref{M-tab:ed-ret8} & Notes~\ref{sec:retention}, \ref{app:retention}, \ref{sec:f-speed} \\
-Speed predicted for unmeasured devices is a rough guide & Fig.~\ref{M-fig:cpu}B & Notes~\ref{sec:speed}, \ref{sec:f-speed} \\
-The router stays within 16\,GB, and cost-aware residency halves model loads & Fig.~\ref{M-fig:router}A,B,E & Notes~\ref{si:hs-arch}, \ref{si:hs-results}, \ref{si:hs-sim} \\
-A session packet carries earlier facts across model swaps & Fig.~\ref{M-fig:router}C,D & Notes~\ref{si:hs-xsb}, \ref{si:hs-results} \\
-Planning is the weak link & Fig.~\ref{M-fig:router}F & Note~\ref{si:hs-mnms} \\
-Newer models score higher at the same size in some modalities only & Fig.~\ref{M-fig:reach}B; ED Table~\ref{M-tab:ed-scaling} & Note~\ref{app:x-scaling}; Fig.~\ref{fig:x-scaling} \\
-Larger models' advances reach small machines within months in vision-language tasks & Fig.~\ref{M-fig:evidence}A; ED Figs~\ref{M-fig:ed-lag}, \ref{M-fig:ed-retro} & Notes~\ref{app:x-lag}, \ref{app:x-retro}; Tables~\ref{tab:x-lag}, \ref{tab:x-retro} \\
-A leader that is replaced lasts months; many are never challenged & Fig.~\ref{M-fig:reach}C & Note~\ref{si:tenure}; Table~\ref{tab:si-tenure}; Fig.~\ref{fig:si-tenure} \\
-Most small models are unscored, and scores are old & Fig.~\ref{M-fig:evidence}C; ED Fig.~\ref{M-fig:ed-coverage} & Notes~\ref{sec:f-coverage}, \ref{app:x-catalog}; Tables~\ref{tab:x-fresh}, \ref{tab:x-saturation} \\
-The catalog's annotations, matches and memory need were checked & Methods & Notes~\ref{sec:validation}, \ref{app:x-robust}; Table~\ref{tab:x-recall}; Fig.~\ref{fig:x-memcheck} \\
+The atlas catalogs edge and reference models in \AV{subareas.v1} tasks; one record is one file, and every value carries an evidence level & Fig.~\ref{M-fig:map}A,B & Notes~\ref{si:scope}, \ref{sec:schema}; Tables~\ref{tab:taxonomy}, \ref{tab:coverage}, \ref{tab:si-size-audit} \\
+Five in six edge models have no score; scores concentrate on first-party releases & Fig.~\ref{M-fig:evidence}C; ED Fig.~\ref{M-fig:ed-coverage} & Notes~\ref{sec:f-coverage}, \ref{app:x-catalog}; Table~\ref{tab:x-saturation} \\
+Many non-language comparisons are reference-limited & Fig.~\ref{M-fig:reach}A; Table~\ref{M-tab:bounds} & Note~\ref{si:reach-grid}; Tables~\ref{tab:si-reach-bounds}, \ref{tab:frontier-design} \\
+The median published score is more than a year old & Methods & Note~\ref{sec:f-coverage}; Tables~\ref{tab:x-fresh}, \ref{tab:ref-age} \\
+Frozen sources make leaders look permanent & Fig.~\ref{M-fig:reach}C; Fig.~\ref{M-fig:evidence}B & Note~\ref{si:tenure}; Table~\ref{tab:si-tenure}; Fig.~\ref{fig:si-tenure} \\
+Gains at a given size depend on the benchmark & Fig.~\ref{M-fig:reach}B; ED Table~\ref{M-tab:ed-scaling} & Note~\ref{app:x-scaling}; Fig.~\ref{fig:x-scaling}; ED Figs~\ref{M-fig:ed-lag}, \ref{M-fig:ed-retro} \\
+The same model scores differently under different harnesses & -- & Cited from the companion study; Note~\ref{sec:validation} (harness scores) \\
+Int8 speech recognition loses more than word accuracy shows; segmentation is near lossless & Fig.~\ref{M-fig:cpu}A; ED Table~\ref{M-tab:ed-ret8} & Notes~\ref{sec:retention}, \ref{app:retention}; Table~\ref{tab:si-int8-wer} \\
+Speed depends on the host CPU & Fig.~\ref{M-fig:cpu}C & Notes~\ref{sec:measure}, \ref{app:speed}, \ref{app:x-ranks}; Table~\ref{tab:x-ranks-hw} \\
+On genuine comparisons the language/other difference is not resolved & Table~\ref{M-tab:bounds}; Fig.~\ref{M-fig:reach}A & Table~\ref{tab:si-reach-bounds}; Note~\ref{sec:f-reach}; Table~\ref{tab:dmlr-names} \\
+Memory binds language and video first & Fig.~\ref{M-fig:reach}A; ED Fig.~\ref{M-fig:ed-reach} & Table~\ref{tab:si-reach-overall}; ED Table~\ref{M-tab:ed-tiersens}; Table~\ref{tab:fit-sens} \\
+Commercial use costs little; license evidence is mostly a tag & Fig.~\ref{M-fig:map}C,D & Notes~\ref{sec:license}, \ref{app:license}, \ref{sec:responsible}; Table~\ref{tab:si-reach-commercial} \\
+The models that fit run on a CPU; predicted speed is rough & Fig.~\ref{M-fig:cpu}B,C & Notes~\ref{sec:speed}, \ref{sec:f-speed} \\
+Several models can share one machine in sequence (feasibility) & -- & Note~\ref{si:router}; Fig.~\ref{fig:si-hotswap}; Fig.~\ref{fig:si-router} \\
+The annotations, matches and memory need were checked; safety-modified models are flagged & Methods & Notes~\ref{sec:validation}, \ref{sec:responsible}; Table~\ref{tab:x-recall}; Fig.~\ref{fig:x-memcheck} \\
 The analysed snapshot is released, rebuildable and maintained monthly & Methods & Notes~\ref{app:dmlr-changelog}, \ref{sec:access}, \ref{sec:maintenance}, \ref{sec:repro}; Table~\ref{tab:dmlr-changelog} \\
 \bottomrule
 \end{tabularx}

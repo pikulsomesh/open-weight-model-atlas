@@ -7,7 +7,7 @@
 \usepackage{xr-hyper}
 \input{preamble}
 \externaldocument[S-]{si}
-\title{Local AI beyond chat: an atlas and a router for small open models on one machine}
+\title{The thin evidence behind local AI: an audit of small open models across eight modalities}
 \author{Somesh Mohapatra\\[2pt]{\small Independent Researcher\IfFileExists{../paper-dmlr/location.tex}{, \input{../paper-dmlr/location.tex}}{}}\\{\small\IfFileExists{../paper-dmlr/contact.tex}{\input{../paper-dmlr/contact.tex}}{}}}
 \date{}
 \begin{document}
@@ -15,7 +15,8 @@
 \onehalfspacing
 
 \begin{abstract}
-\noindent Running artificial intelligence on one's own hardware is usually discussed as running a chatbot, yet a useful local system also has to hear, speak, see, search and draw. No public resource says which open-weight models do these things on a given device under a given license, or how well. Here we present \atlas, a monthly dataset of \AV{models.total} open-weight models in \AV{subareas.v1} tasks across \AV{areas.v1} areas, with license tiers, memory fit on \AV{tiers.edge.n} device tiers and our own speed and quality measurements, and a hot-swap router that runs these models as one system. On non-language tasks where a larger model has been scored, the best model that fits a 16\,GB machine reaches a median of \AV{nmi.reach.cpu4c16g.overall.nontext.withlarge.median}\% of the best open model, against \AV{nmi.reach.cpu4c16g.overall.text.median}\% for language tasks; on \AV{nmi.reach.cpu4c16g.overall.nontext.nolarge.n} further tasks no larger model is scored at all. Eight-bit quantization keeps a median of \AV{dmlr.ret8.median}\% of quality in speech and vision. The router keeps only a decision layer in memory, loads seven specialists on demand within 16\,GB, and preserves session facts across model swaps (\AV{nmi.hs.probe.packet} against \AV{nmi.hs.probe.none} probe accuracy without hand-over). The evidence under these results is thin: only \AV{edge.models.scored.pct}\% of small models carry any score.
+%% DRAFT for Somesh to edit (he writes abstracts himself).
+\noindent People choose open-weight models to run on their own hardware from benchmark scores. We test whether those scores can support that choice beyond language models. \Atlas is a monthly dataset of \AV{models.total} open-weight models in \AV{subareas.v1} tasks across \AV{areas.v1} areas, with license tiers, memory fit on \AV{tiers.edge.n} device tiers and an evidence label on every value. Only \AV{edge.models.scored.pct}\% of the \AV{edge.models} models small enough for a 16\,GB machine carry any score. The median published score is \AV{x.fresh.pub.median} months old, frozen sources make leaders look permanent, and a score moves with its harness: the same int8 speech runs keep \AV{dmlr.ret8.median}\% of word accuracy yet raise the median word error rate by \AV{nmi.xc.int8.asr.relmed}\%. On many speech, vision and retrieval tasks a small model is the best known model only because no larger one was scored; on the \AV{nmi.rb.genuine.n} metrics that allow a real comparison, the best fitting model reaches \AV{nmi.rb.genuine.up.text.median}\% of the best open model in language and \AV{nmi.rb.genuine.up.nontext.median}\% elsewhere, a difference the data cannot resolve. We release the dataset, its monthly pipeline and a router that runs these models in sequence on one machine.
 \end{abstract}
 
 \input{sections/01_main}

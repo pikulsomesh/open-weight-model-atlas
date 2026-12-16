@@ -15,3 +15,17 @@ Extended Data Fig.~\ref{M-fig:ed-reach} draws the reach of every task on every d
 \label{tab:si-reach-commercial}
 \sgentab{si_reach_commercial}
 \end{table}
+
+\subsection{Lower and upper bounds per metric}
+\label{si:reach-bounds}
+Supplementary Table~\ref{tab:si-reach-bounds} gives, for each of the \AV{nmi.rb.metrics.n} primary metrics, the comparison behind Fig.~\ref{M-fig:reach}A and Table~\ref{M-tab:bounds} on the 16\,GB CPU tier. Only \lev{measured} and \lev{published} scores of original (unquantized) records enter. The reference is the best open model of any size on the metric. The \emph{lower} bound is the best edge model whose original file fits the tier; the \emph{upper} bound is the best edge model with any published file of at least 3.5 bits that fits, credited with its original's score. The true value for a quantized file lies between them. On \AV{nmi.rb.nofit.n} metrics (\AV{nmi.rb.nofit.names}) no scored model fits, and on \AV{nmi.rb.metrics.genuine.nolower.n} of the genuine comparisons below no original fits, so the lower bound is missing (``--'').
+
+Each bound is given on three scales. The \emph{ratio} is Supplementary Eq.~\ref{eq:norm}. The \emph{chance-corrected} value is $(m-c)/(m^\star-c)$ for the \AV{nmi.rb.chance.n} metrics with a known chance level $c$ (\AV{nmi.rb.chance.list}); for open-answer metrics it equals the ratio and is left blank. The \emph{range-scaled} value is $(m-m_{\min})/(m_{\max}-m_{\min})$ over the scored models on the metric (reversed for lower-is-better metrics), so it depends on which weak models a source lists. The last column marks a \emph{genuine} comparison: the reference has more than 10B parameters and at least one fitting model is scored (\AV{nmi.rb.genuine.n} metrics). On \AV{nmi.rb.reflim.n} metrics no model above 10B is scored at all (reference-limited). On \AV{nmi.rb.smallref.n} (\AV{nmi.rb.smallref.names}) larger models are scored but a model of at most 10B is the reference; they are not counted as genuine. Group medians in the main text carry 95\% bootstrap intervals over metrics (\AV{nmi.rb.boot.B} resamples).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Lower and upper bounds of the best model that fits 16\,GB, per primary metric, on three scales.} $n$: scored models on the metric. Reference: best open model, its parameters, and its age in months at the snapshot from release date / from score date. Lower, Upper: as \% of the reference (see text). $>$10B: genuine comparison. Snapshot \AV{atlas.version}.}
+\label{tab:si-reach-bounds}
+\scriptsize
+\sgentab{si_reach_bounds}
+\end{table}

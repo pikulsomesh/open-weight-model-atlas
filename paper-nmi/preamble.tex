@@ -33,3 +33,8 @@
 \newcommand{\lev}[1]{\textsc{#1}}
 \newcommand{\repourl}{\url{https://github.com/pikulsomesh/open-weight-model-atlas}}
 \newcommand{\siteurl}{\url{https://pikulsomesh.github.io/open-weight-model-atlas/}}
+\IfFileExists{generated/numbers_rb.tex}{\input{generated/numbers_rb.tex}}{}
+\IfFileExists{generated/numbers_xc.tex}{\input{generated/numbers_xc.tex}}{}
+\IfFileExists{generated/numbers_safety.tex}{\input{generated/numbers_safety.tex}}{}
+\newcommand{\sgentab}[1]{\IfFileExists{generated/#1.tex}{\adjustbox{max width=\textwidth}{\input{generated/#1.tex}}}{\PH{#1.tex missing}}}
+\newcommand{\sgenfig}[2][\textwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\PH{#2.pdf missing}}}}

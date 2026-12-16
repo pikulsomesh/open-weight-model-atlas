@@ -197,6 +197,10 @@ def int8_checks(atlas):
     put("int8.asr.worst.fp", 100 * w["f"], "{:.1f}")
     put("int8.asr.worst.q", 100 * w["q"], "{:.1f}")
     put("int8.asr.worst.x", w["q"] / w["f"], "{:.1f}")
+    tiny = [r for r in rows if r["model"] == "openai/whisper-tiny"]
+    if tiny:
+        put("int8.tiny.fp32", 100 * tiny[0]["f"], "{:.1f}")
+        put("int8.tiny.int8", 100 * tiny[0]["q"], "{:.1f}")
     k = max(rows, key=lambda r: r["rel"])
     put("int8.asr.max.name", tex(k["model"].split("/")[-1]))
     put("int8.asr.max.q", 100 * k["q"], "{:.1f}")
@@ -324,6 +328,8 @@ def speed_checks(atlas):
     slowest = min(pf, key=pf.get)
     put("speed.refhost", tex(ref))
     put("speed.slowhost", tex(slowest))
+    short = re.sub(r"\s+\d+-Core Processor$|\s+(CPU|Processor)\b.*$|\(R\)|\(TM\)", "", slowest).strip()
+    put("speed.slowhost.short", tex(re.sub(r"\s+", " ", short)))
     put("speed.slowhost.factor", pf[slowest], "{:.2f}")
     put("speed.slowhost.nfactor", len(pooled_rat[slowest]))
     for met in BARS:
@@ -421,8 +427,8 @@ def size_checks(atlas):
         ms[r["model_id"]].append(r)
     prim = {m: next((x for x in rs if x["quant_method"] == "none"), rs[0]) for m, rs in ms.items()}
     ref = {m: r for m, r in prim.items() if r["role"] == "reference"}
-    put("size.models", len(prim))
-    put("size.ref", len(ref))
+    put("size.models", len(prim), "{:,}")
+    put("size.ref", len(ref), "{:,}")
     small = {m: r for m, r in ref.items() if (r.get("params_total") or 0) <= 10e9}
     put("size.ref.le10", len(small))
     put("size.ref.le4", sum(1 for r in small.values() if r["params_total"] <= 4e9))
@@ -456,6 +462,7 @@ def size_checks(atlas):
                           f"{r.get('disk_gb') or 0:.2f}", f"{t / 1e9:.0f}B", f"{100 * (r['params_total'] - t) / t:+.1f}",
                           tex(r["role"]), tex(r.get("quant_type") or "unknown")])
     put("size.near.flipfp32", flip)
+    put("size.near.shown", len(trows))
     table("si_size_audit.tex", "@{}llrrrrll@{}",
           ["Model", "Task", "Predicted params", "Files (GB)", "Threshold", r"Distance (\%)", "Role",
            "Stored dtype"], trows)
