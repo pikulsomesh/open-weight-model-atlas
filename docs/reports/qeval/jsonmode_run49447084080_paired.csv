@@ -1,0 +1,12 @@
+id,model_id,mode,reference,quant,n_pairs,ref_mean,quant_mean,delta,delta_ci95_lo,delta_ci95_hi,n_ref_only,n_quant_only,p_exact,test
+exaone-3.5-2.4b,LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct,nothink,Q8_0,Q4_K_M,100,0.92,0.91,-0.01,-0.05,0.03,3,2,1.0,exact McNemar
+falcon3-3b,tiiuae/Falcon3-3B-Instruct,nothink,Q8_0,Q4_K_M,100,0.84,0.77,-0.07,-0.14,0.0,10,3,0.092285,exact McNemar
+granite-3.1-1b-a400m,ibm-granite/granite-3.1-1b-a400m-instruct,nothink,Q8_0,Q4_K_M,100,0.92,0.36,-0.56,-0.66,-0.46,57,1,0.0,exact McNemar
+hermes-3-llama-3.1-8b,NousResearch/Hermes-3-Llama-3.1-8B,nothink,Q8_0,Q4_K_M,100,0.99,0.98,-0.01,-0.03,0.0,1,0,1.0,exact McNemar
+llama-3.2-1b-it,meta-llama/Llama-3.2-1B-Instruct,nothink,Q8_0,Q4_K_M,100,0.79,0.8,0.01,-0.05,0.07,4,5,1.0,exact McNemar
+llama-3.2-3b-it,meta-llama/Llama-3.2-3B-Instruct,nothink,Q8_0,Q4_K_M,100,0.35,0.25,-0.1,-0.19,-0.01,15,5,0.041389,exact McNemar
+nemotron-mini-4b,nvidia/Nemotron-Mini-4B-Instruct,nothink,Q8_0,Q4_K_M,100,0.94,0.94,0.0,0.0,0.0,0,0,1.0,exact McNemar
+phi-4-mini-it,microsoft/Phi-4-mini-instruct,nothink,Q8_0,Q4_K_M,100,0.79,0.86,0.07,0.01,0.13,2,9,0.06543,exact McNemar
+qwen2.5-1.5b-it-q,Qwen/Qwen2.5-1.5B-Instruct,nothink,Q8_0,Q4_K_M,100,0.97,0.97,0.0,0.0,0.0,0,0,1.0,exact McNemar
+qwen2.5-3b-it-q,Qwen/Qwen2.5-3B-Instruct,nothink,Q8_0,Q4_K_M,100,0.99,0.98,-0.01,-0.05,0.02,2,1,1.0,exact McNemar
+qwen2.5-7b-it,Qwen/Qwen2.5-7B-Instruct,nothink,Q8_0,Q4_K_M,100,0.99,1.0,0.01,0.0,0.03,0,1,1.0,exact McNemar

@@ -116,6 +116,13 @@ class Keys:
 
 def pair_block(K: Keys, name: str, rows: list[dict], quant="Q4_K_M") -> list[dict]:
     rows = [r for r in rows if r["quant"] == quant and r["reference"] in REF]
+    # both files at exactly 0 = the harness got no scorable output from that model (e.g. llama-server parsed no
+    # tool calls from its template): not a quantization result, so excluded and counted
+    floor = [r for r in rows if float(r["ref_mean"]) == 0 and float(r["quant_mean"]) == 0]
+    rows = [r for r in rows if r not in floor]
+    K.set(f"{name}.nexcluded", len(floor))
+    if floor:
+        K.set(f"{name}.excluded", ", ".join(sorted(r["model_id"].split("/")[-1] for r in floor)))
     if not rows:
         return []
     d = [float(r["delta"]) for r in rows]
@@ -331,6 +338,39 @@ def main() -> int:
                 K.set(f"tool.json.{nm}.delta.med", pts(med))
                 K.set(f"tool.json.{nm}.delta.lo", pts(lo))
                 K.set(f"tool.json.{nm}.delta.hi", pts(hi))
+
+    # X6 long context (RULER-style mk_niah / vt at two lengths); items within a haystack are dependent, so the
+    # per-model delta CI is a haystack-cluster bootstrap; failures (overflow/OOM/empty/cut) are counted apart
+    lt = read(newest("longctx", "items.csv.gz"))
+    if lt:
+        by = defaultdict(dict)
+        for r in lt:
+            by[(r["model_id"], r["quant"])][r["item"]] = (r["task_kind"], int(r["length"]), r["hay"], float(r["score"]))
+        models = sorted({m for m, q in by if q == "Q4_K_M" and (m, "Q8_0") in by})
+        K.set("long.n", len(models))
+        rng = np.random.default_rng(0)
+        for kind in ("mk_niah", "vt", "all"):
+            for L in sorted({v[1] for g in by.values() for v in g.values()}):
+                dm, acc8 = [], []
+                for m in models:
+                    q4, q8 = by[(m, "Q4_K_M")], by[(m, "Q8_0")]
+                    common = [i for i in set(q4) & set(q8) if q8[i][1] == L and (kind == "all" or q8[i][0] == kind)]
+                    if common:
+                        dm.append(sum(q4[i][3] - q8[i][3] for i in common) / len(common))
+                        acc8.append(sum(q8[i][3] for i in common) / len(common))
+                if dm:
+                    med, lo, hi = boot_median(dm)
+                    tag = f"long.{kind.replace('_', '')}.{L // 1024}k"
+                    K.set(f"{tag}.delta.med", pts(med))
+                    K.set(f"{tag}.delta.lo", pts(lo))
+                    K.set(f"{tag}.delta.hi", pts(hi))
+                    K.set(f"{tag}.q8.med", f"{100 * statistics.median(acc8):.1f}")
+                    K.set(f"{tag}.nworse", sum(x < 0 for x in dm))
+        sm = read(newest("longctx", "summary.csv"))
+        if sm:
+            K.set("long.failed", sum(int(r.get("n_failed") or 0) for r in sm))
+            K.set("long.invalid", sum(int(r.get("n_invalid") or 0) for r in sm))
+            K.set("long.scored", sum(int(r["n"]) for r in sm))
 
     # provenance
     prov = []

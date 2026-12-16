@@ -1,0 +1,3 @@
+id,model_id,quant,mode,n,mean,ci95_lo,ci95_hi,truncated,mean_tokens,repo,revision,file,file_sha256,llama_build,cpu_models,dataset_revision,n_failed,failures,n_invalid
+qwen3-4b,Qwen/Qwen3-4B,Q4_K_M,nothink,164,0.7073,0.6336,0.7716,1,204.7,unsloth/Qwen3-4B-GGUF,22c9fc8a8c7700b76a1789366280a6a5a1ad1120,Qwen3-4B-Q4_K_M.gguf,f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a,b13357-4530d1c83,INTEL(R) XEON(R) PLATINUM 8573C,,0,,0
+qwen3-4b,Qwen/Qwen3-4B,Q8_0,nothink,164,0.7317,0.6592,0.7936,1,210.0,unsloth/Qwen3-4B-GGUF,22c9fc8a8c7700b76a1789366280a6a5a1ad1120,Qwen3-4B-Q8_0.gguf,eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d,b13357-4530d1c83,INTEL(R) XEON(R) PLATINUM 8573C,,0,,0
