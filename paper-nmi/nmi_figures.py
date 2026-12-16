@@ -3,7 +3,8 @@
 fig_nmi_overview: per-metric lower and upper bounds of the best fitting model on the 16 GB CPU tier (<=10B cap and fit
 alone; arena reported apart as an expected win rate), how fast small
 models improve, and how long a leader lasts. Inputs: paper-nmi/generated/nmi_bounds.json (paper-nmi/reach_bounds.py),
-and from paper-dmlr/build_generated.sh nmi_tenure.json and numbers.tex (x.scal.* keys). Style: paper/style.py (atlas palette, Helvetica, panel letters).
+paper-nmi/generated/nmi_tenure.json (the replay under the NMI rules, from the --nmi-rules run of
+paper-dmlr/dmlr_figures.py), and paper-dmlr/generated/numbers.tex (x.scal.* keys). Style: paper/style.py (atlas palette, Helvetica, panel letters).
 
 Usage: python3 paper-nmi/nmi_figures.py
 """
@@ -23,7 +24,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 import numpy as np  # noqa: E402
 
 vals = dict(re.findall(r"\\AtlasSet\{([^}]*)\}\{(.*)\}\s*$", (GEN / "numbers.tex").read_text(), re.M))
-ten = json.loads((GEN / "nmi_tenure.json").read_text())
+ten = json.loads((HERE / "generated" / "nmi_tenure.json").read_text())   # NMI rules (build_all.sh)
 
 AREA = {"text": "text", "speech": "speech", "vision": "vision", "imagegen": "image_generation",
         "retrieval": "retrieval", "video": "video", "audio": "audio", "multimodal": "multimodal"}

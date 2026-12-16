@@ -4,7 +4,9 @@ Inputs
   bench/hotswap/results/run48169792433/{summary,profile,plans_mnms}.json, sessions.jsonl, scores.jsonl  (router runs)
   bench/hotswap/results/sim_measured.json                                                          (trace simulation)
   router/hotswap/kit.yaml                                                                          (the default kit)
-  paper-dmlr/generated/{nmi_reach_grid,nmi_tenure}.json, numbers.tex   (written by paper-dmlr/build_generated.sh)
+  paper-nmi/generated/{nmi_reach_grid,nmi_tenure}.json   (the --nmi-rules run of paper-dmlr/dmlr_figures.py: reach per tier
+                                                          and the replay under the NMI fit and credit rules; build_all.sh)
+  paper-dmlr/generated/numbers.tex, numbers_dmlr.tex, nmi_fresh.json   (written by paper-dmlr/build_generated.sh)
 Outputs (paper-nmi/generated/)
   numbers_si.tex (si.* keys), si_*.tex tables, fig_si_router.pdf, fig_si_tenure.pdf
 
@@ -382,7 +384,7 @@ plt.close(fig)
 # ---------------------------------------------------------------------------------------------------------------
 # Reach on every device tier (overall and commercially usable), and leader tenure per metric
 # ---------------------------------------------------------------------------------------------------------------
-grid = json.loads((GEN / "nmi_reach_grid.json").read_text())
+grid = json.loads((OUT / "nmi_reach_grid.json").read_text())
 TIERS = [("sbc_4g", "Board 4"), ("sbc_8g", "Board 8"), ("phone_8g", "Phone 8"), ("jetson_8g", "Jetson 8"),
          ("cpu_4c_8g", "CPU 8"), ("apple_8g", "Apple 8"), ("gpu_8g", "GPU 8"), ("cpu_4c_16g", "CPU 16"),
          ("apple_16g", "Apple 16"), ("gpu_16g", "GPU 16")]
@@ -414,7 +416,7 @@ for fr in ("overall", "commercial"):
     table(f"si_reach_{fr}", "l" + "r" * len(TIERS), "Task & " + " & ".join(l for _, l in TIERS), rows)
 put("si.reach.tasks", len(tasks))
 
-ten = json.loads((GEN / "nmi_tenure.json").read_text())
+ten = json.loads((OUT / "nmi_tenure.json").read_text())
 months = ten.get("months", [])
 put("si.ten.months", len(months))
 if months:
@@ -521,7 +523,11 @@ def perm_p(per_metric, n_active, chi_obs, n_perm=10000, seed=0):
 
 
 def fmt_p(p):
-    return f"{p:.2f}" if p >= 0.01 else f"{p:.3f}"
+    if p >= 0.01:
+        return f"{p:.2f}"
+    if p >= 0.001:
+        return f"{p:.3f}"
+    return f"{p:.1g}" if p >= 0.0001 else "0.0001"   # one significant digit below 0.001 (never prints 0.000)
 
 
 def fmt_med(c):

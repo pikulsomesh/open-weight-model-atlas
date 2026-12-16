@@ -8,6 +8,11 @@ with these changes that keep language-model selection results out of this paper:
     the speed model against measurement, and the share of non-text models meeting a speed bar;
   * extra keys (dmlr.*) for non-text retention, written to generated/numbers_dmlr.tex.
 
+With --nmi-rules SNAPSHOT (a second run, into its own --out; paper-nmi/build_all.sh through build_generated.sh's
+NMI_RULES_OUT), the frontier table, Figure 1E, the replay figures, the measured compute-tier matrix and the local
+toolkit are drawn under the NMI paper's fit and credit rules (paper-nmi/rules_nmi.py, from paper-nmi/reach_bounds.py)
+instead of the catalog's default rule. The default run, and so the DMLR paper, is unchanged.
+
 Run through paper-dmlr/build_generated.sh, which pins every input (see README.md)."""
 import argparse
 import json
@@ -254,11 +259,258 @@ def changelog_table(out, nums):
         if k in before:
             nums.set("dmlr.prev." + k, before[k])
 
+def install_nmi_rules(F, AN, unflagged, snapshot):
+    """NMI paper rules (paper-nmi/rules_nmi.py) for the frontier table (Extended Data Table 1), Figure 1E, the replay
+    (Figure 2, Extended Data Fig. 4), the measured compute-tier matrix (Extended Data Fig. 5) and the toolkit (Extended
+    Data Table 4). The pinned functions run unchanged; their fit inputs are replaced: per (model, task, metric) credit
+    from rules_nmi instead of the catalog's per-model fit, and the arena as an expected win rate."""
+    import rules_nmi as RN
+    import reach_bounds as RB
+    from figures import tiers as _tiers
+    rules = RN.Rules(snapshot, tiers=tuple(_tiers()))
+    rows = {(o["sid"], o["metric"]): o for o in rules.rows()}
+    MP = ("MEASURED", "PUBLISHED")
+    keys = {}          # nmi.fr.* numbers of the rewritten frontier table and Figure 1E (numbers_nmi_rules.tex)
+    _cache = {}
+
+    def credit(mid, sid, metric, tier=RN.TIER):
+        k = (mid, sid, metric, tier)
+        if k not in _cache:
+            _cache[k] = rules.credit(mid, sid, metric, tier) if metric is not None else \
+                (None, rules.credit_sub(mid, sid, tier))
+        return _cache[k]
+
+    # Extended Data Table 1 and Figure 1E: the pinned frontier table runs as before (its numbers are not used by the
+    # NMI paper); its table and the rows of Figure 1E are then rewritten from the rules' per-metric bounds.
+    _ft = F.frontier_table
+
+    def frontier_table(atlas_, subs_, rows_, nums_):
+        res = _ft(atlas_, subs_, rows_, nums_)
+        lic = {r["model_id"]: r.get("license_tier") for r in F.originals(atlas_["records"])}
+        out, frows = [], []
+        for o in F.FRONTIER_OUT:
+            s_, m, n, nb, top, _be, _ratio, _rn, cls0, _rlo, pts, hib = o
+            R = rows.get((s_["id"], m["id"]))
+            if R is None or R["n"] != n:
+                raise SystemExit(f"nmi rules: {s_['id']}/{m['id']}: n {n} vs {R and R['n']}")
+            kind = m.get("kind")
+            cand = [x for x in R["pts"] if x["up"]]
+            eq1 = lambda x: None if x is None else F.per_metric_score(x["v"], R["top"]["v"], kind, hib)
+            harness_only = all(x[4] == "MEASURED" for x in pts)
+            if not cand:
+                cls = "no-edge"
+            elif not nb or harness_only:
+                cls = "by-design"
+            else:
+                cls = "large" if eq1(R["bu"]) < 99.95 else "edge-wins"
+            out.append((s_, m, n, nb, top, R["bu"], R["up"], R["up_rng"], cls, R["lo"]))
+            if cls in ("large", "edge-wins"):
+                key = (lambda x: x["v"]) if hib else (lambda x: -x["v"])
+
+                def best(cap, ab=False):
+                    c = [x for x in cand if x["p"] and x["p"] <= cap and (not ab or lic.get(x["id"]) in ("A", "B"))]
+                    return eq1(max(c, key=key)) if c else None
+                # Eq. 1 values, as the pinned drawing expects (it labels the arena with half of them: the win rate)
+                frows.append((s_, m, best(1e9), best(F.CORE_MAX_PARAMS), best(F.EDGE_MAX_PARAMS),
+                              best(F.EDGE_MAX_PARAMS, True), nb, n, cls, eq1(R["bl"]), top[0] * top[6]))
+        F.FRONTIER_ROWS[:] = frows
+        # numbers of the Supplementary text on this table and Figure 1E (as the pinned frontier.* / fig1.* keys)
+        cls_of = [(o, o[8]) for o in out]
+        for c in ("large", "edge-wins", "by-design", "no-edge"):
+            keys[f"nmi.fr.{c.replace('-', '')}.n"] = sum(1 for _, c_ in cls_of if c_ == c)
+        keys["nmi.fr.metrics.n"] = len(out)
+        keys["nmi.fr.edgewins.names"] = ", ".join(F.METRIC_SHORT.get(o[1]["id"], o[1]["id"]) for o in
+                                                  sorted(out, key=lambda o: -o[3]) if o[8] == "edge-wins")
+        LONGM = {"swebench_verified": "SWE-bench Verified", "t2i_arena": "the text-to-image arena",
+                 "edit_arena": "the image-edit arena"}
+        nn = [LONGM.get(o[1]["id"], F.METRIC_SHORT.get(o[1]["id"], o[1]["id"])) for o in out if o[8] == "no-edge"]
+        keys["nmi.fr.noedge.names"] = (", ".join(nn[:-1]) + (" and " if len(nn) > 1 else "") + nn[-1]) if nn else "none"
+        lg = [o[6] for o in out if o[8] == "large" and o[1].get("kind") != "arena_elo"]
+        if lg:
+            keys["nmi.fr.large.ratio.min"], keys["nmi.fr.large.ratio.max"] = f"{min(lg):.0f}", f"{max(lg):.0f}"
+            keys["nmi.fr.large.ratio.n"] = len(lg)
+        counted = [r for r in frows if r[0]["id"] not in F.UNDER_REVIEW]
+        near = [r for r in counted if any(v is not None and v >= 95 for v in r[2:5])]
+        keys["nmi.fr.fig1.rows"] = len(counted)
+        keys["nmi.fr.fig1.near"] = len(near)
+        keys["nmi.fr.fig1.text.rows"] = sum(1 for r in counted if r[0]["area"] == "text")
+        keys["nmi.fr.fig1.text.near"] = sum(1 for r in near if r[0]["area"] == "text")
+        keys["nmi.fr.fig1.near.names"] = ", ".join(f"{F.short_sub(r[0]['id'])} ({F.SHORT_METRIC.get(r[1]['id'], r[1]['id'])})"
+                                                   for r in near)
+        # Supplementary table of the models behind each row (as names_table above, under these rules)
+        def nm(t):
+            e = t.replace("_", "\\_").replace("&", "\\&")
+            return ("\\texttt{" + e.split(":", 1)[1] + "}$^h$") if t.startswith("leaderboard:") else ("\\texttt{" + e + "}")
+        nl = []
+        for s_, m, n, nb, top, bu, up, rn, cls, lo in out:
+            if not nb:
+                continue
+            R = rows[(s_["id"], m["id"])]
+            metric = F.SHORT_METRIC.get(m["id"], m["id"]).replace("_", " ")
+            nl.append(f"{s_['id'].split('.', 1)[-1].replace('_', ' ')} & {metric} & {nm(R['top']['id'])} & "
+                      f"{nm(R['bu']['id']) if R['bu'] else '--'} & {nm(R['bl']['id']) if R['bl'] else '--'} \\\\")
+        (F.OUT_DIR_HOLDER[0] / "tab_dmlr_frontier_names.tex").write_text("\n".join([
+            "% Generated by paper-dmlr/dmlr_figures.py --nmi-rules (paper-nmi/rules_nmi.py). Do not edit.",
+            r"\begin{tabular}{@{}lllll@{}}", r"\toprule",
+            r"Task & Metric & Best open model & Best that fits (upper bound) & Best that fits (lower bound) \\",
+            r"\midrule", *nl, r"\bottomrule", r"\end{tabular}"]) + "\n")
+
+        def esc(x):
+            return str(x).replace("_", r"\_")
+
+        def size(p):
+            return "?" if not p else (f"{p / 1e9:.0f}B" if p >= 10e9 else f"{p / 1e9:.1f}B")
+        f0 = lambda v: "--" if v is None else f"{v:.0f}"
+        order = {"large": 0, "edge-wins": 1, "by-design": 2, "no-edge": 3}
+        body, design = [], []
+        for s_, m, n, nb, top, bu, up, rn, cls, lo in sorted(out, key=lambda o: (order[o[8]], -(o[6] or 0))):
+            if cls != "by-design" and not nb:    # no model fits and none above 10B is scored: in neither table
+                continue
+            l_ = F.short_sub(s_["id"])
+            if len({o[0]["id"] for o in out if F.short_sub(o[0]["id"]) == l_}) > 1:
+                l_ = f"{l_.replace('reasoning', 'reas.')} ({F.AREA_LABEL[s_['area']].lower()})"
+            mname = esc(F.METRIC_SHORT.get(m["id"], m["name"].split(" (")[0]))
+            if n < 20 and cls != "by-design":
+                mname += "$^\\dagger$"
+            if m["id"] in F.STALE_REF:
+                mname += "$^\\#$"
+            if m.get("kind") == "arena_elo" and bu:
+                mname += "$^w$"          # expected win rate against the reference, percent
+            if cls == "by-design":   # Supplementary table of metrics on which no model above 10B is scored
+                design.append(f"{esc(l_)} & {mname} & {n} & {size(top[1])} & {size(bu['p']) if bu else '--'} & "
+                              f"{f0(lo)} & {f0(up)} & {f0(rn) if bu else '--'} \\\\")
+                continue
+            body.append(f"{esc(l_)} & {mname} & {n} & {nb} & {size(top[1])} & {size(bu['p']) if bu else '--'} & "
+                        f"{f0(lo)} & {f0(up)} & {f0(rn) if bu else '--'} & {F.CLS_SHORT[cls]} \\\\")
+        (F.OUT_DIR_HOLDER[0] / "tab_frontier.tex").write_text("\n".join([
+            "% Generated by paper-dmlr/dmlr_figures.py --nmi-rules (paper-nmi/rules_nmi.py). Do not edit.",
+            r"\begin{tabular}{@{}llrrrrrrrl@{}}", r"\toprule",
+            r"Task & Metric & $n$ & $>$10B & Best & Edge & Lower & Upper & Rng. & Class \\", r"\midrule",
+            *body, r"\bottomrule", r"\end{tabular}"]) + "\n")
+        (F.OUT_DIR_HOLDER[0] / "tab_frontier_design.tex").write_text("\n".join([
+            "% Generated by paper-dmlr/dmlr_figures.py --nmi-rules (paper-nmi/rules_nmi.py). Do not edit.",
+            r"\begin{tabular}{@{}llrrrrrr@{}}", r"\toprule",
+            r"Task & Metric & $n$ & Best & Edge & Lower & Upper & Rng. \\", r"\midrule",
+            *design, r"\bottomrule", r"\end{tabular}"]) + "\n")
+        return res
+    F.frontier_table = frontier_table
+
+    # Replay (Figure 2A-B, Extended Data Fig. 4): a model fits on a metric if one of its files is credited there
+    _fp = AN.frontier_points
+
+    def frontier_points(atlas_, subs_):
+        res = _fp(atlas_, subs_)
+        for f in res:
+            for x in f["pts"]:
+                x["fit_orig"], x["fit"] = credit(x["model"], f["sub"], f["metric"])
+        return res
+    AN.frontier_points = frontier_points
+    # the arena is a rating: its win rate is not drawn on the ratio axis of Figure 2A nor pooled in its median
+    _dr = AN.draw_retro
+
+    def draw_retro(axes, st, rt):
+        rt2 = dict(rt, rows=[dict(r, big=False) if r["metric"] == RB.ARENA else r for r in rt["rows"]])
+        return _dr(axes, st, rt2)
+    AN.draw_retro = draw_retro
+    _drg = AN.draw_retro_grid
+
+    def draw_retro_grid(fig, st, rt):
+        return _drg(fig, st, dict(rt, rows=[r for r in rt["rows"] if r["metric"] != RB.ARENA]))
+    AN.draw_retro_grid = draw_retro_grid
+
+    # Extended Data Fig. 5: measured / published scores of edge models credited on the task and tier
+    _rd = F.reach_data
+
+    def reach_data(atlas_, subs_, tier_ids_, nums_, mode="all"):
+        res = _rd(atlas_, subs_, tier_ids_, nums_, mode=mode)
+        if mode != "mp":
+            return res
+        v1 = res[0]
+        orig = [r for r in F.originals(atlas_["records"]) if r.get("role") == "edge"]
+        fit_tiers = {t for r in atlas_["records"] for t in (r.get("compute_fit") or {})}   # tiers the pipeline fits
+        grids = {}
+        for frontier in ("overall", "commercial"):
+            g = {}
+            for s_ in v1:
+                for t in tier_ids_:
+                    vals = []
+                    for r in (orig if t in fit_tiers else ()):
+                        ns = (r.get("norm_score") or {}).get(s_["id"]) or {}
+                        if ns.get("evidence_level") not in MP or not credit(r["model_id"], s_["id"], None, t)[1]:
+                            continue
+                        if frontier == "overall":
+                            vals.append(ns.get("value"))
+                        elif r.get("license_tier") in ("A", "B"):
+                            vals.append(ns.get("value_commercial"))
+                    vals = [v for v in vals if v is not None]
+                    g[(s_["id"], t)] = max(vals) if vals else None
+            grids[frontier] = g
+        return v1, grids
+    F.reach_data = reach_data
+
+    # Extended Data Table 4: the pinned toolkit picks per task from files whose 16 GB fit and memory need are the
+    # rules' for that task (safety-flagged models removed first, as in the default run)
+    import analyses as _A0
+    _tk_pin = _TK_PIN[0]
+    HOST = RN.TIER
+
+    def toolkit(atlas_, subs_, nums_, path_):
+        a_ = unflagged(atlas_)
+        v1 = [s_ for s_ in subs_ if s_.get("scope") == "v1"]
+        cands = defaultdict(set)
+        for r in a_["records"]:
+            if r.get("quant_method") == "none" and r.get("role") == "edge" and r.get("license_tier") in ("A", "B"):
+                for sid, ns in (r.get("norm_score") or {}).items():
+                    if ns and ns.get("value") is not None and ns.get("evidence_level") != "PREDICTED":
+                        cands[sid].add(r["model_id"])
+        picked = []
+        for s_ in v1:
+            ms = [m["id"] for m in s_.get("primary_metrics") or []] or [None]
+            st_ = {}
+            for mid in cands.get(s_["id"], ()):
+                fs = rules.file_statuses(mid, s_["id"], ms[0], HOST)
+                o_ok = any(f["orig"] and z in RN.FEASIBLE for f, z, _ in fs)
+                for f, z, _ in fs:
+                    ok = z in RN.FEASIBLE and (f["qm"] != "torch_dynamic" or o_ok)
+                    st_[f["id"]] = (z if ok else ("no" if z in RN.FEASIBLE or z == "no" else "unknown"), f["need"])
+            recs = []
+            for r in a_["records"]:
+                if r["id"] in st_:
+                    z, need = st_[r["id"]]
+                    r = dict(r, compute_fit=dict(r.get("compute_fit") or {}, **{HOST: z}), min_mem_gb=need)
+                recs.append(r)
+            picked += _tk_pin(dict(a_, records=recs), [s_], F.Numbers(False), Path("/tmp/tab_x_toolkit_part.tex"))
+        # table as the pinned toolkit writes it, from the per-task picks
+        distinct = {b[3]["id"]: b[3] for _, b in picked}
+        tot = sum(f["disk_gb"] for f in distinct.values())
+        L = [r"\begin{tabular}{@{}llrlrrr@{}}", r"\toprule",
+             r"Task & Model & Params & File & GB & Mem. & Score \\", r"\midrule"]
+        for sid, (sc, so, o, f) in picked:
+            fl = f.get("quant_type") or f.get("format")
+            pp = o.get("params_total") or 0
+            ptxt = f"{pp / 1e9:.2g}B" if pp >= 1e8 else f"{pp / 1e6:.2g}M"
+            g = f["disk_gb"]
+            head = f"\\texttt{{{_A0.esc(sid)}}} & {_A0.esc(_A0.short_id(o['model_id'])[:36])} & {ptxt} & {_A0.esc(str(fl))} & "
+            L.append(head + (f"{g:.1f} & " if g >= 0.1 else f"{g:.2g} & "))
+            flag = r"$^\dagger$" if str(fl).upper() == "INT8" and g > _A0.STREAM_GB else ""
+            L[-1] += f"{(f.get('min_mem_gb') or 0):.1f}{flag} & {sc:.0f} \\\\"
+        L += [r"\midrule", f"Total, {len(distinct)} distinct files & & & & {tot:.1f} & & \\\\", r"\bottomrule",
+              r"\end{tabular}"]
+        path_.write_text("\n".join(L) + "\n")
+        return picked
+    AN.toolkit = toolkit
+    return keys
+
+
+_TK_PIN = [None]   # the pinned analyses.toolkit, before any wrapper (set in main)
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", required=True, help="checkout whose paper/ and data are used (pinned worktree)")
     ap.add_argument("--atlas", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--nmi-rules", metavar="SNAPSHOT",
+                    help="draw the frontier items under the NMI paper's rules (paper-nmi/rules_nmi.py) from this snapshot")
     a = ap.parse_args(argv)
     root = Path(a.root).resolve()
     sys.path.insert(0, str(root / "paper"))
@@ -407,6 +659,7 @@ def main(argv=None):
                   and c.get("best_variant_id") not in fl_files]
         return dict(atlas_, records=recs_, cells=cells_)
     _tk_orig, _wq_orig = _AN2.toolkit, _AN2.worked_queries
+    _TK_PIN[0] = _tk_orig
     _AN2.toolkit = lambda atlas_, subs_, nums_, path_: _tk_orig(_unflagged(atlas_), subs_, nums_, path_)
     def _wq(atlas_, nums_, path_):
         # the audit of released cells (x.qaudit.*) covers every cell of the snapshot, flagged or not
@@ -416,6 +669,16 @@ def main(argv=None):
         nums_.vals.update({k: v for k, v in full.vals.items() if k.startswith("x.qaudit.")})
         return res
     _AN2.worked_queries = _wq
+
+    if a.nmi_rules:
+        nmi_keys = install_nmi_rules(F, _AN2, _unflagged, a.nmi_rules)
+        _rd_nmi = F.reach_data
+
+        def _reach_nmi(atlas_, subs_, tier_ids_, nums_, mode="all"):
+            res = _rd_nmi(atlas_, subs_, tier_ids_, nums_, mode=mode)
+            _reach_keep[mode] = res          # the grid under the NMI rules, for nmi.reach.* and nmi_reach_grid.json
+            return res
+        F.reach_data = _reach_nmi
 
     out = Path(a.out)
     F.main(["--atlas", a.atlas, "--out", str(out)])
@@ -460,6 +723,9 @@ def main(argv=None):
     nums = F.Numbers(False)
     for k_, v_ in paper_in.items():
         nums.set(k_, v_)
+    # NMI keys that rest on the fit rule (reach per tier, leader tenure) and their JSON inputs to paper-nmi/si_tables.py
+    # and nmi_figures.py are written by the --nmi-rules run only (numbers_nmi_rules.tex), under the NMI paper's rules
+    rnums = F.Numbers(False)
     if "mp" in _reach_keep:
         v1_, grids_ = _reach_keep["mp"]
         # tasks where at least one model above the edge bound is scored on some primary metric
@@ -480,13 +746,14 @@ def main(argv=None):
                         grp["nontext.withlarge" if s_["id"] in _big_subs else "nontext.nolarge"].append(v_)
                 for k_, xs in grp.items():
                     pre_ = f"nmi.reach.{tier_.replace('_', '')}.{fr_}.{k_}"
-                    nums.set(pre_ + ".median", statistics.median(xs), "{:.0f}")
-                    nums.set(pre_ + ".min", min(xs), "{:.0f}")
-                    nums.set(pre_ + ".n", len(xs))
-                    nums.set(pre_ + ".n100", sum(1 for x in xs if x >= 99.5))
-                    nums.set(pre_ + ".n95", sum(1 for x in xs if x >= 95))
-        (out / "nmi_reach_grid.json").write_text(json.dumps(
-            {fr_: {f"{k[0]}|{k[1]}": v for k, v in g_.items()} for fr_, g_ in grids_.items()}, indent=0))
+                    rnums.set(pre_ + ".median", statistics.median(xs), "{:.0f}")
+                    rnums.set(pre_ + ".min", min(xs), "{:.0f}")
+                    rnums.set(pre_ + ".n", len(xs))
+                    rnums.set(pre_ + ".n100", sum(1 for x in xs if x >= 99.5))
+                    rnums.set(pre_ + ".n95", sum(1 for x in xs if x >= 95))
+        if a.nmi_rules:
+            (out / "nmi_reach_grid.json").write_text(json.dumps(
+                {fr_: {f"{k[0]}|{k[1]}": v for k, v in g_.items()} for fr_, g_ in grids_.items()}, indent=0))
     if "res" in _rt_keep:
         import numpy as _np
         _rows, _months = _rt_keep["res"]["rows"], _rt_keep["res"]["months"]
@@ -507,13 +774,13 @@ def main(argv=None):
                     done.append(b_ - a_)
                 cur.append(len(_months) - 1 - starts[-1])
             if done:
-                nums.set(f"nmi.tenure.{who}.spells", len(done))
-                nums.set(f"nmi.tenure.{who}.median", float(_np.median(done)), "{:.0f}")
-                nums.set(f"nmi.tenure.{who}.lt6.pct", 100 * sum(1 for x in done if x < 6) / len(done), "{:.0f}")
+                rnums.set(f"nmi.tenure.{who}.spells", len(done))
+                rnums.set(f"nmi.tenure.{who}.median", float(_np.median(done)), "{:.0f}")
+                rnums.set(f"nmi.tenure.{who}.lt6.pct", 100 * sum(1 for x in done if x < 6) / len(done), "{:.0f}")
             if cur:
-                nums.set(f"nmi.tenure.{who}.current.median", float(_np.median(cur)), "{:.0f}")
-                nums.set(f"nmi.tenure.{who}.current.n", len(cur))
-                nums.set(f"nmi.tenure.{who}.current.ge12", sum(1 for x in cur if x >= 12))
+                rnums.set(f"nmi.tenure.{who}.current.median", float(_np.median(cur)), "{:.0f}")
+                rnums.set(f"nmi.tenure.{who}.current.n", len(cur))
+                rnums.set(f"nmi.tenure.{who}.current.ge12", sum(1 for x in cur if x >= 12))
         # per-metric leader spells for the Supplementary timeline and table
         _ten["months"] = list(_months)
         _ten["rows"] = []
@@ -539,7 +806,8 @@ def main(argv=None):
                         prev = m_
                 row[who] = sp
             _ten["rows"].append(row)
-        (out / "nmi_tenure.json").write_text(json.dumps(_ten))
+        if a.nmi_rules:
+            (out / "nmi_tenure.json").write_text(json.dumps(_ten))
         if _fresh_keep:
             (out / "nmi_fresh.json").write_text(json.dumps({"snapshot_month_end": "2026-12-01", "scores": _fresh_keep}))
         HAND = ("lmarena_text", "gpqa_diamond")
@@ -550,6 +818,36 @@ def main(argv=None):
             v = [r["ser"][_idx[d]]["r"] for r in _gap if r["ser"][_idx[d]]["r"] is not None]
             if v:
                 nums.set(f"dmlr.retro.nohand.{d[:7].replace('-', '')}.median", float(_np.median(v)), "{:.0f}")
+        if a.nmi_rules:
+            # NMI: the replay's numbers under the NMI rules, as nmi.retro.* (the x.retro.* keys of numbers.tex, with the
+            # gap medians recomputed without the arena, a rating that Figure 2A does not draw), the arena reported as
+            # the expected win rate (half of Eq. 1), and its row of tab_x_retro.tex rewritten on that scale
+            for k_, v_ in re.findall(r"\\AtlasSet\{x\.retro\.([^}]*)\}\{(.*)\}\s*$", (out / "numbers.tex").read_text(), re.M):
+                if not k_.startswith("gap."):
+                    rnums.set("nmi.retro." + k_, v_.replace("\\_", "_").replace("\\%", "%"))
+            _marks = ("2024-12-31", "2025-06-30", "2025-12-31", "2026-06-30", "2026-12-01")
+            _g2 = [r for r in _rows if r["big"] and not r["under"] and r["metric"] != "lmarena_text"]
+            rnums.set("nmi.retro.gap.n", len(_g2))
+            for d in _marks:
+                v = [r["ser"][_idx[d]]["r"] for r in _g2 if r["ser"][_idx[d]]["r"] is not None]
+                if v:
+                    rnums.set(f"nmi.retro.gap.{d[:7].replace('-', '')}.median", float(_np.median(v)), "{:.0f}")
+                    rnums.set(f"nmi.retro.gap.{d[:7].replace('-', '')}.n", len(v))
+            for k_ in ("n", "excluded", "202412.median", "202512.median", "202612.median"):
+                if f"dmlr.retro.nohand.{k_}" in nums.vals:
+                    rnums.set(f"nmi.retro.nohand.{k_}", nums.vals[f"dmlr.retro.nohand.{k_}"])
+            _ar = next((r for r in _rows if r["metric"] == "lmarena_text"), None)
+            if _ar:
+                for d in _marks:
+                    w_ = _ar["ser"][_idx[d]]["r"]
+                    if w_ is not None:
+                        rnums.set(f"nmi.retro.lmarenatext.{d[:7].replace('-', '')}.win", w_ / 2, "{:.0f}")
+                tx = out / "tab_x_retro.tex"
+                cells_ = " & ".join("--" if _ar["ser"][_idx[d]]["r"] is None else f"{_ar['ser'][_idx[d]]['r'] / 2:.0f}"
+                                    for d in _marks)
+                tx.write_text(re.sub(r"^(text\.chat & LMArena text)( & [^&]+){5}( & .*)$",
+                                     lambda m_: m_.group(1) + "$^w$ & " + cells_ + m_.group(3),
+                                     tx.read_text(), flags=re.M))
     if lg:
         def med(xs):
             xs = [x for x in xs if x is not None]
@@ -683,6 +981,10 @@ def main(argv=None):
         nums.set("dmlr.fmt.releases2026", f"{int(_m.group(1)):,}")
     changelog_table(out, nums)
     nums.write(out / "numbers_dmlr.tex")
+    if a.nmi_rules:
+        for k_, v_ in nmi_keys.items():
+            rnums.set(k_, v_)
+        rnums.write(out / "numbers_nmi_rules.tex")
 
     # Speed-rank stability only (the quality rows of tab_rob_hw are left out of the data paper)
     t = (out / "tab_rob_hw.tex").read_text().splitlines()

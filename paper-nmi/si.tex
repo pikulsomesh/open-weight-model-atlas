@@ -49,20 +49,21 @@
 Main-text claim & Main item & Supplementary evidence \\
 \midrule
 The atlas catalogs edge and reference models in \AV{subareas.v1} tasks; one record is one file, and every value carries an evidence level & Fig.~\ref{M-fig:map}A,B & Notes~\ref{si:scope}, \ref{sec:schema}; Tables~\ref{tab:taxonomy}, \ref{tab:coverage}, \ref{tab:si-size-audit} \\
-Five in six edge models have no score; scores concentrate on first-party releases & Fig.~\ref{M-fig:evidence}C; ED Fig.~\ref{M-fig:ed-coverage} & Notes~\ref{sec:f-coverage}, \ref{app:x-catalog}; Table~\ref{tab:x-saturation} \\
-Many non-language comparisons are reference-limited & Fig.~\ref{M-fig:reach}A; Table~\ref{M-tab:bounds} & Note~\ref{si:reach-grid}; Tables~\ref{tab:si-reach-bounds}, \ref{tab:frontier-design} \\
+Five in six edge models have no score; ``the best model that fits'' means the best scored model that fits & Fig.~\ref{M-fig:evidence}C; ED Fig.~\ref{M-fig:ed-coverage} & Notes~\ref{sec:f-coverage}, \ref{app:x-catalog}; Table~\ref{tab:x-saturation} \\
+Many non-language tasks are at the frontier by default (reference-limited) & Fig.~\ref{M-fig:reach}A; Table~\ref{M-tab:bounds} & Note~\ref{si:reach-bounds}; Tables~\ref{tab:si-reach-bounds}, \ref{tab:frontier-design} \\
 The median published score is more than a year old & Methods & Note~\ref{sec:f-coverage}; Tables~\ref{tab:x-fresh}, \ref{tab:ref-age} \\
-Frozen sources make leaders look permanent & Fig.~\ref{M-fig:reach}C; Fig.~\ref{M-fig:evidence}B & Note~\ref{si:tenure}; Table~\ref{tab:si-tenure}; Fig.~\ref{fig:si-tenure} \\
-Gains at a given size depend on the benchmark & Fig.~\ref{M-fig:reach}B; ED Table~\ref{M-tab:ed-scaling} & Note~\ref{app:x-scaling}; Fig.~\ref{fig:x-scaling}; ED Figs~\ref{M-fig:ed-lag}, \ref{M-fig:ed-retro} \\
-The same model scores differently under different harnesses & -- & Cited from the companion study; Note~\ref{sec:validation} (harness scores) \\
-Int8 speech recognition loses more than word accuracy shows; segmentation is near lossless & Fig.~\ref{M-fig:cpu}A; ED Table~\ref{M-tab:ed-ret8} & Notes~\ref{sec:retention}, \ref{app:retention}; Table~\ref{tab:si-int8-wer} \\
-Speed depends on the host CPU & Fig.~\ref{M-fig:cpu}C & Notes~\ref{sec:measure}, \ref{app:speed}, \ref{app:x-ranks}; Table~\ref{tab:x-ranks-hw} \\
-On genuine comparisons the language/other difference is not resolved & Table~\ref{M-tab:bounds}; Fig.~\ref{M-fig:reach}A & Table~\ref{tab:si-reach-bounds}; Note~\ref{sec:f-reach}; Table~\ref{tab:dmlr-names} \\
-Memory binds language and video first & Fig.~\ref{M-fig:reach}A; ED Fig.~\ref{M-fig:ed-reach} & Table~\ref{tab:si-reach-overall}; ED Table~\ref{M-tab:ed-tiersens}; Table~\ref{tab:fit-sens} \\
-Commercial use costs little; license evidence is mostly a tag & Fig.~\ref{M-fig:map}C,D & Notes~\ref{sec:license}, \ref{app:license}, \ref{sec:responsible}; Table~\ref{tab:si-reach-commercial} \\
-The models that fit run on a CPU; predicted speed is rough & Fig.~\ref{M-fig:cpu}B,C & Notes~\ref{sec:speed}, \ref{sec:f-speed} \\
+Long-standing leaders sit on frozen sources & Fig.~\ref{M-fig:reach}C; Fig.~\ref{M-fig:evidence}B & Note~\ref{si:tenure}; Table~\ref{tab:si-tenure}; Fig.~\ref{fig:si-tenure} \\
+How fast small models improve depends on the benchmark as much as on the modality & Fig.~\ref{M-fig:reach}B; ED Table~\ref{M-tab:ed-scaling} & Note~\ref{app:x-scaling}; Fig.~\ref{fig:x-scaling}; ED Figs~\ref{M-fig:ed-lag}, \ref{M-fig:ed-retro} \\
+A score inherits its harness, reasoning budget and precision (Discussion) & -- & Cited from the companion study; Note~\ref{sec:validation} (harness scores) \\
+Summary measures can hide the cost of compression: int8 speech recognition loses more than word accuracy shows & Fig.~\ref{M-fig:cpu}A; ED Table~\ref{M-tab:ed-ret8} & Notes~\ref{sec:retention}, \ref{app:retention}; Table~\ref{tab:si-int8-wer} \\
+Speed depends on which machine ran it & Fig.~\ref{M-fig:cpu}C & Notes~\ref{sec:measure}, \ref{app:speed}, \ref{app:x-ranks}; Table~\ref{tab:x-ranks-hw} \\
+Genuine comparisons are few, and whether small models fall further behind in language cannot be resolved & Table~\ref{M-tab:bounds}; Fig.~\ref{M-fig:reach}A & Note~\ref{si:reach-bounds}; Tables~\ref{tab:si-reach-rules}, \ref{tab:si-reach-sens}, \ref{tab:si-reach-bounds}; Note~\ref{sec:f-reach}; Table~\ref{tab:dmlr-names} \\
+Credited files must be able to do the task (benchmark context, task-capable files) & Table~\ref{M-tab:bounds}; ED Table~\ref{M-tab:ed-frontier} & Note~\ref{si:reach-bounds}; Table~\ref{tab:si-reach-changes} \\
+By computed fit, memory binds language and video first & Fig.~\ref{M-fig:reach}A; ED Fig.~\ref{M-fig:ed-reach} & Table~\ref{tab:si-reach-overall}; ED Table~\ref{M-tab:ed-tiersens}; Table~\ref{tab:fit-sens} \\
+Commercial use costs little on most metrics, but the license evidence is mostly a tag & Fig.~\ref{M-fig:map}C,D & Notes~\ref{sec:license}, \ref{app:license}, \ref{sec:responsible}; Table~\ref{tab:si-reach-commercial} \\
+The models that fit also run on a CPU; predicted speed is rough & Fig.~\ref{M-fig:cpu}B,C & Notes~\ref{sec:speed}, \ref{sec:f-speed} \\
 Several models can share one machine in sequence (feasibility) & -- & Note~\ref{si:router}; Fig.~\ref{fig:si-hotswap}; Fig.~\ref{fig:si-router} \\
-The annotations, matches and memory need were checked; safety-modified models are flagged & Methods & Notes~\ref{sec:validation}, \ref{sec:responsible}; Table~\ref{tab:x-recall}; Fig.~\ref{fig:x-memcheck} \\
+Name rules catch some safety-modified models, not all; the annotations, matches and memory need were checked & Methods & Notes~\ref{sec:validation}, \ref{sec:responsible}; Table~\ref{tab:x-recall}; Fig.~\ref{fig:x-memcheck} \\
 The analysed snapshot is released, rebuildable and maintained monthly & Methods & Notes~\ref{app:dmlr-changelog}, \ref{sec:access}, \ref{sec:maintenance}, \ref{sec:repro}; Table~\ref{tab:dmlr-changelog} \\
 \bottomrule
 \end{tabularx}

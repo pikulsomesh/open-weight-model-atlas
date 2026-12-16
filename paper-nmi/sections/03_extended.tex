@@ -13,9 +13,9 @@
 
 \begin{table}[!htb]
 \centering\scriptsize
-\caption{\textbf{The open frontier on every metric where a model above 10B is scored.} Best open model, best edge model with a file that fits 16\,GB, and the ratio under two bounds (Lower: only the original weights fit; Upper: any published file of at least 3.5 bits fits) and between the lowest and highest scored model (Rng.). \lev{published} scores. This table uses the catalog's default fit rule: a 4,096-token context on every metric, any file of at least 3.5 bits credited (including GGUF files that hold only the language backbone of omni models), and the arena on the catalog's normalized scale, twice the expected win rate. Table~\ref{tab:bounds} and Supplementary Table~\ref{S-tab:si-reach-changes} give the corrected values for RULER, LongBench v2, VoiceBench, Video-MME and the arena.}
+\caption{\textbf{The open frontier on every metric where a model above 10B is scored.} Parameters of the best open model (Best) and of the best edge model with a task-capable file that fits 16\,GB (Edge), and that model's score as \% of the best open model under two bounds (Lower: only the original weights fit; Upper: any task-capable published file of at least 3.5 bits fits) and rescaled between the lowest and highest scored model (Rng.), under the $\leq$10B cap and the fit rule of Table~\ref{tab:bounds}: long-context benchmarks are fitted at \AV{nmi.rb.lc.ctx} tokens, and GGUF files, which hold only the language backbone, are not credited on speech, audio, video or any-to-any metrics. Class: gap, the best open model does not fit; edge, a model that fits is the best open model; none, no edge model with a task-capable file that fits is scored. $^w$Arena: expected win rate of the best fitting model against the reference (50 is parity), not a ratio. $^\dagger$Fewer than 20 scored models. $^\#$Reference older than 12 months. \lev{measured} or \lev{published} scores; the values equal those of Table~\ref{tab:bounds} under the cap.}
 \label{tab:ed-frontier}
-\gentab{tab_frontier}
+\sgentab{tab_frontier_nmi}
 \end{table}
 
 \begin{table}[!htb]
@@ -34,15 +34,15 @@
 
 \begin{figure}[!htb]
 \centering
-\genfig{fig_x_retro_grid}
-\caption{\textbf{Replay by release date, per task.} Best scored model that fits 16\,GB and best open model at each month end, per task and primary metric.}
+\sgenfig{fig_x_retro_grid_nmi}
+\caption{\textbf{Replay by release date, per task.} Best scored model that fits 16\,GB and best open model at each month end, per task and primary metric, with fit and credit as in Extended Data Table~\ref{tab:ed-frontier}. The text arena, a rating, is not drawn; Supplementary Table~\ref{S-tab:x-retro} gives its expected win rate.}
 \label{fig:ed-retro}
 \end{figure}
 
 \begin{figure}[!htb]
 \centering
-\genfig[0.9\textwidth]{fig_reach_measured}
-\caption{\textbf{Best frontier-relative score per task and device tier.} \lev{measured} or \lev{published} scores only. \textbf{A}~Against the best open model. \textbf{B}~Commercially usable models against the best such model. Hatched: no scored model fits. Only the 16\,GB CPU tier was measured; fit elsewhere is computed for a 4,096-token context on every metric, including long-context ones, and with any file of at least 3.5 bits credited (catalog default rule; Methods). Supplementary Table~\ref{S-tab:si-reach-rules} gives corrected 16\,GB values for every metric.}
+\sgenfig[0.9\textwidth]{fig_reach_measured_nmi}
+\caption{\textbf{Best frontier-relative score per task and device tier.} \lev{measured} or \lev{published} scores only. \textbf{A}~Against the best open model. \textbf{B}~Commercially usable models against the best such model. Hatched: no scored model fits. A model counts on a tier if one of its task-capable files of at least 3.5 bits fits that tier under the rule of Methods (long-context benchmarks at \AV{nmi.rb.lc.ctx} tokens; GGUF files not credited on speech, audio, video or any-to-any tasks; pipeline components such as text encoders included). Video understanding and any-to-any have no such model on any tier and are not shown. Only the 16\,GB CPU tier was measured; fit on the other tiers is computed.}
 \label{fig:ed-reach}
 \end{figure}
 
@@ -55,9 +55,9 @@
 
 \begin{table}[!htb]
 \centering\scriptsize
-\caption{\textbf{A commercially usable local toolkit.} The best scored commercially usable model (license tier A or B) per task with a file that fits 16\,GB, with its file size and computed memory need; scores are upper bounds (the original's score). Models are ranked by score rounded to a whole percent; ties go to first-party releases, then to the smaller file. Safety-modified models are excluded (Supplementary Note~\ref{S-sec:responsible}). Tiers that rest on the tag alone are provisional; MiniCPM-o-2\_6, Ovis2-4B, KaLM-Reranker-V1-Nano-R2 and instruct-pix2pix have open license questions. The speech-to-speech, video-understanding, audio-understanding and multimodal rows name GGUF files that hold only the language backbone; they need encoder files that are not listed or counted, and these rows do not enter Table~\ref{tab:bounds} (Methods).}
+\caption{\textbf{A commercially usable local toolkit.} The best scored commercially usable model (license tier A or B) per task with a file that fits 16\,GB, with its file size and computed memory need; scores are upper bounds (the original's score). Models are ranked by score rounded to a whole percent; ties go to first-party releases, then to the smaller file. Safety-modified models are excluded (Supplementary Note~\ref{S-sec:responsible}). Tiers that rest on the tag alone are provisional; Ovis2-4B, KaLM-Reranker-V1-Nano-R2 and instruct-pix2pix have open license questions. Files are credited as in Table~\ref{tab:bounds}: a GGUF file, which holds only the language backbone, is not credited on speech, audio, video or any-to-any tasks, so speech-to-speech, video understanding, audio understanding and any-to-any have no commercially usable model that fits and no row; the long-context file and its memory need are at the benchmark's \AV{nmi.rb.lc.ctx}-token context; the memory need of a vision GGUF file includes its vision encoder at 16 bits, and that of Wan2.1-T2V-1.3B its text encoder (the Diffusers total).}
 \label{tab:ed-toolkit}
-\gentab{tab_x_toolkit}
+\sgentab{tab_x_toolkit_nmi}
 \end{table}
 
 \begin{table}[!htb]

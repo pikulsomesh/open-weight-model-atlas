@@ -29,7 +29,7 @@
 \contentsline {section}{\numberline {4}Memory fit and device tiers}{19}{section.4}%
 \contentsline {subsection}{\numberline {4.1}How fit is computed}{19}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}The device tiers}{20}{subsection.4.2}%
-\contentsline {paragraph}{What the fit rule does not check.}{21}{section*.23}%
+\contentsline {paragraph}{What the fit rule does not check.}{20}{section*.23}%
 \contentsline {paragraph}{Sensitivity to the memory assumptions.}{21}{section*.24}%
 \contentsline {paragraph}{The other tiers.}{21}{section*.26}%
 \contentsline {paragraph}{Measured peak memory.}{22}{section*.27}%
@@ -51,12 +51,12 @@
 \contentsline {subsection}{\numberline {6.1}Reach at 16\,GB}{28}{subsection.6.1}%
 \contentsline {subsection}{\numberline {6.2}Models behind the frontier table}{29}{subsection.6.2}%
 \contentsline {paragraph}{How the gap depends on the scale.}{29}{section*.34}%
-\contentsline {subsection}{\numberline {6.3}Frontier on harness-only metrics}{30}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.3}Frontier on harness-only metrics}{29}{subsection.6.3}%
 \contentsline {subsection}{\numberline {6.4}Reach on every device tier}{31}{subsection.6.4}%
 \contentsline {subsection}{\numberline {6.5}Lower and upper bounds per metric under two edge rules}{31}{subsection.6.5}%
 \contentsline {paragraph}{Two edge rules.}{31}{section*.39}%
 \contentsline {paragraph}{Long context at the benchmark's context.}{32}{section*.40}%
-\contentsline {paragraph}{Files that can do the task.}{32}{section*.41}%
+\contentsline {paragraph}{Files that can do the task.}{33}{section*.41}%
 \contentsline {paragraph}{The arena is reported apart.}{33}{section*.42}%
 \contentsline {paragraph}{GPQA: a measured run contradicts the published credit.}{33}{section*.43}%
 \contentsline {paragraph}{Medians and sign.}{33}{section*.44}%

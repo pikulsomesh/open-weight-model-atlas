@@ -206,7 +206,7 @@ def license_coverage(models, nums):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--atlas", default=str(ROOT / "snapshots/2026-12.2/atlas-2026-12.2.json"))
-    ap.add_argument("--toolkit", default=str(ROOT / "paper-dmlr/generated/tab_x_toolkit.tex"))
+    ap.add_argument("--toolkit", default=str(HERE / "generated/tab_x_toolkit_nmi.tex"))
     ap.add_argument("--queries", default=str(ROOT / "paper-dmlr/generated/tab_x_queries.tex"))
     ap.add_argument("--out", default=str(HERE / "generated"))
     a = ap.parse_args()

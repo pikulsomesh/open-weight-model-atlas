@@ -38,4 +38,10 @@ prov["code_commit"] = code
 prov["command"] = "bash paper-dmlr/build_generated.sh"
 json.dump(prov, open(prov_path, "w"), indent=2)
 PY
+# Optional (paper-nmi/build_all.sh): a second run under the NMI paper's fit and credit rules, into its own directory
+if [ -n "${NMI_RULES_OUT:-}" ]; then
+  rm -rf "$NMI_RULES_OUT"; mkdir -p "$NMI_RULES_OUT"
+  (cd "$WT" && python3 "$REPO/paper-dmlr/dmlr_figures.py" --root "$WT" --atlas "$WT/site/data/atlas.json" \
+     --out "$NMI_RULES_OUT" --nmi-rules "$WT/site/data/atlas.snapshot.json")
+fi
 git -C "$REPO" worktree remove --force "$WT"

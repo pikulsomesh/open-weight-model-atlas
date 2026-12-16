@@ -3,7 +3,10 @@
 # Run from anywhere inside the repository:  bash paper-nmi/build_all.sh
 #
 #   1. paper-dmlr/build_generated.sh   shared figure code and measurement inputs pinned at commit 3998dd9, applied
-#                                      to the released snapshot below -> paper-dmlr/generated/
+#                                      to the released snapshot below -> paper-dmlr/generated/; with NMI_RULES_OUT, a
+#                                      second run under this paper's fit and credit rules (paper-nmi/rules_nmi.py), whose
+#                                      frontier table, Fig. 1, replay, tier matrix, toolkit, reach grid and tenure are
+#                                      copied to paper-nmi/generated/ (*_nmi.*, nmi_*.json, numbers_rules.tex)
 #   2. paper-nmi/reach_bounds.py       bounds per metric, freshness        -> generated/numbers_rb.tex, nmi_bounds.json
 #   3. paper-nmi/extra_checks.py       int8 WER, size audit and checks     -> generated/numbers_xc.tex
 #   4. paper-nmi/safety_flags.py       safety-modified model flags         -> generated/numbers_safety.tex
@@ -19,7 +22,14 @@ SNAPSHOT=${SNAPSHOT:-snapshots/2026-12.2/atlas-2026-12.2.json}
 cd "$REPO"
 echo "== snapshot $SNAPSHOT"
 (cd "$(dirname "$SNAPSHOT")" && sha256sum -c "$(basename "$SNAPSHOT").sha256")
-SNAPSHOT_FILE="$SNAPSHOT" bash paper-dmlr/build_generated.sh
+RULES_OUT=$(mktemp -d /tmp/atlas-nmi-rules.XXXXXX)
+SNAPSHOT_FILE="$SNAPSHOT" NMI_RULES_OUT="$RULES_OUT" bash paper-dmlr/build_generated.sh
+for f in tab_frontier.tex tab_x_retro.tex tab_frontier_design.tex tab_dmlr_frontier_names.tex tab_x_toolkit.tex fig_main_edge.pdf fig_x_retro.pdf fig_x_retro_grid.pdf fig_reach_measured.pdf; do
+  cp "$RULES_OUT/$f" "paper-nmi/generated/${f%.*}_nmi.${f##*.}"
+done
+cp "$RULES_OUT/nmi_tenure.json" "$RULES_OUT/nmi_reach_grid.json" paper-nmi/generated/
+cp "$RULES_OUT/numbers_nmi_rules.tex" paper-nmi/generated/numbers_rules.tex
+rm -rf "$RULES_OUT"
 for s in reach_bounds extra_checks safety_flags; do
   echo "== paper-nmi/$s.py"
   python3 "paper-nmi/$s.py" --atlas "$SNAPSHOT"

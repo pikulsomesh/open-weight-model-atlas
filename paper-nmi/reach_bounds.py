@@ -23,7 +23,7 @@ a strict "fits"-only reading alongside) through its files:
     the model also needs a native window (context_length) of >= 128,000 tokens;
   * task-capable files: a GGUF file holds only the language backbone (llama.cpp ships vision/audio encoders and
     projectors as a separate mmproj file, which no snapshot record lists). On metrics whose input or output is speech,
-    audio, video, or that are any-to-any or generation pipelines (areas speech, audio, video, multimodal, imagegen),
+    audio, video, or that are any-to-any or generation pipelines (areas speech, audio, video, multimodal, image_generation),
     a GGUF file is not credited. On image-input metrics (area vision) a GGUF file is credited with the missing
     encoder added at 16 bits: missing parameters = params_total - disk x 8 / nominal bits (when > 5% of the model);
   * a model whose record omits its text encoder (Wan2.1-T2V-1.3B, 5.7 GB DiT) takes the need and fit of its
@@ -223,7 +223,7 @@ def hand_resolution(atlas, subs):
 LC_CTX = {"ruler_128k": 131072, "longbench_v2": 131072}   # benchmark context (LongBench v2 truncated to 128k)
 LC_WINDOW = 128000                                         # native window needed for a 128k run
 UBATCH = 512                                               # flash-attention KQ mask: ctx x micro-batch x 2 B
-NOGGUF_AREAS = {"speech", "audio", "video", "multimodal", "imagegen"}   # GGUF backbone cannot do these tasks
+NOGGUF_AREAS = {"speech", "audio", "video", "multimodal", "image_generation"}   # GGUF backbone cannot do these tasks
 ENC_AREAS = {"vision"}                                     # GGUF + encoder estimate (image input)
 SYNTH_BPW = {"Q4_K_M": 4.91, "Q8_0": 8.51}                 # extrapolated files for models above 10B (fit rule)
 SYNTH_AREAS = {"text", "vision"}
@@ -232,10 +232,15 @@ GPQA = "gpqa_diamond"
 
 
 class Cfg:
-    def __init__(self):
+    """Fit thresholds and runnable formats of one device tier (default: the 16 GB CPU tier). Same rule as the
+    pipeline's fit_for (pipeline/classify.py): format support per tier class, GPU-only quantizations only on CUDA
+    classes, MLX only on Apple; fits up to fits_fraction x usable memory, tight up to usable memory."""
+    def __init__(self, tier=TIER):
         pipe = yaml.safe_load((ROOT / "config/pipeline.yaml").read_text())
         ct = yaml.safe_load((ROOT / "config/compute_tiers.yaml").read_text())
-        t = next(t for t in ct["tiers"] if t["id"] == TIER)
+        t = next(t for t in ct["tiers"] if t["id"] == tier)
+        self.tier, self.cls = tier, t["class"]
+        self.cuda = self.cls in set(pipe.get("cuda_classes") or ["gpu", "gpu_node"])
         c = pipe["fit_fallback"]["by_class"][t["class"]]
         v = (t.get("usable_mem_gb") or {}).get("value")
         self.usable = float(v) if v is not None else (
@@ -251,7 +256,8 @@ class Cfg:
         return "fits" if need <= self.frac * self.usable + 1e-9 else ("tight" if need <= self.usable + 1e-9 else "no")
 
     def runnable(self, f):
-        return f["fmt"] in self.fmt_ok and f["qm"] not in self.gpu_only
+        return (f["fmt"] in self.fmt_ok and (f["qm"] not in self.gpu_only or self.cuda)
+                and (f["fmt"] != "mlx" or self.cls == "apple"))
 
 
 def _walk(d):
@@ -264,7 +270,7 @@ def _walk(d):
             yield from _walk(v)
 
 
-def build_files(atlas):
+def build_files(atlas, tier=TIER):
     """Per model: its files at the 16 GB CPU tier. A model whose record omits pipeline components takes its Diffusers
     sibling's need and fit (when larger); the uncorrected values stay in mem0 / fit0."""
     by = defaultdict(list)
@@ -278,11 +284,11 @@ def build_files(atlas):
         for r in rs:
             f = dict(id=r["id"], qm=r.get("quant_method"), orig=r.get("quant_method") == "none",
                      bits=float(bits_of(r) or 16), qbits=r.get("quant_bits"), fmt=r.get("format"),
-                     disk=r.get("disk_gb"), mem=r.get("min_mem_gb"), fit=(r.get("compute_fit") or {}).get(TIER),
+                     disk=r.get("disk_gb"), mem=r.get("min_mem_gb"), fit=(r.get("compute_fit") or {}).get(tier),
                      area=r.get("area"), ctx=r.get("context_length"), synth=False)
             f["mem0"], f["fit0"] = f["mem"], f["fit"]
             if f["orig"] and sib and (sib[0].get("min_mem_gb") or 0) > (f["mem"] or 0):
-                f["mem"], f["fit"] = sib[0]["min_mem_gb"], (sib[0].get("compute_fit") or {}).get(TIER)
+                f["mem"], f["fit"] = sib[0]["min_mem_gb"], (sib[0].get("compute_fit") or {}).get(tier)
                 diffusers[mid] = (f["mem0"], f["fit0"], f["mem"], f["fit"], sib[0]["model_id"])
             fl.append(f)
         files[mid] = fl
@@ -318,9 +324,9 @@ def scen(**kw):
 
 
 class Engine:
-    def __init__(self, atlas, subs, snap, gpqa_meas=None):
-        self.cfg = Cfg()
-        self.files, self.diffusers = build_files(atlas)
+    def __init__(self, atlas, subs, snap, gpqa_meas=None, tier=TIER):
+        self.cfg = Cfg(tier)
+        self.files, self.diffusers = build_files(atlas, tier)
         self.meta = model_meta(atlas)
         self.snap = snap
         self.gpqa_meas = gpqa_meas            # (model short name, measured percent) from acl_cited.tex
@@ -386,8 +392,10 @@ class Engine:
         return max(0.0, statistics.median(kvs)) if kvs else None
 
     def file_status(self, f, fl, met, sc, mid):
-        """'fits' / 'tight' / 'no' / 'undet' for this file on this metric; reason in the second slot."""
+        """'fits' / 'tight' / 'no' / 'undet' for this file on this metric; reason in the second slot. The memory need
+        the status rests on is left in f["need"]."""
         area = met["area"]
+        f["need"] = f["mem"]
         if f["bits"] < MIN_FIT_BITS and not f["orig"]:
             return "no", "bits"
         if sc["mm"] and f["qm"] == "gguf" and area in NOGGUF_AREAS:
@@ -405,13 +413,15 @@ class Engine:
             if kv is None or f["disk"] is None:
                 return "undet", "architecture unknown"
             need = f["disk"] + self.cfg.oh.get(f["area"], 0.5) + kv * ctx / 4096 + max(0, ctx - 4096) * UBATCH * 2 / 1e9
+            f["need"] = need
             return self.cfg.status(need), "ctx"
         if sc["mm"] and f["qm"] == "gguf" and area in ENC_AREAS and not f["synth"] and f["fit"] in FEASIBLE:
             p, qb = (self.meta.get(mid) or {}).get("p"), f["qbits"]
             if p and qb and f["disk"] and f["mem"] is not None:
                 miss = p - f["disk"] * 1e9 * 8 / qb
                 if miss > 0.05 * p:
-                    return self.cfg.status(f["mem"] + miss * 2 / 1e9), "encoder added"
+                    f["need"] = f["mem"] + miss * 2 / 1e9
+                    return self.cfg.status(f["need"]), "encoder added"
         return (f["fit"] if f["fit"] in ("fits", "tight", "no") else "undet"), "record"
 
     def credit(self, mid, met, sc):
@@ -507,7 +517,7 @@ class Engine:
                 elo_up=None if bu is None or kind != "arena_elo" else bu["vu"] - top["v"],
                 lc_undet=sum(1 for x in pts if x["undet"]),
                 lc_fit=sum(1 for x in pts if x["up"]) if m["id"] in LC_CTX else None,
-                arena=kind == "arena_elo"))
+                arena=kind == "arena_elo", pts=pts))
         return rows
 
 
