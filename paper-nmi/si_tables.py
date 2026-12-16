@@ -106,6 +106,8 @@ put("si.hs.kit.n", len(ORDER) - 1)
 put("si.hs.prof.cpu", prof["machine"]["cpu"].replace(" Processor", ""))
 put("si.hs.prof.cold.min", min(prof["models"][k]["load_cold_s"] for k in ORDER), "{:.1f}")
 put("si.hs.prof.cold.max", max(prof["models"][k]["load_cold_s"] for k in ORDER), "{:.1f}")
+put("si.hs.prof.coldraw.min", min(prof["models"][k]["load_cold_raw_s"] for k in ORDER), "{:.1f}")
+put("si.hs.prof.coldraw.max", max(prof["models"][k]["load_cold_raw_s"] for k in ORDER), "{:.1f}")
 put("si.hs.prof.warm.min", min(prof["models"][k]["load_warm_s"] for k in ORDER), "{:.1f}")
 put("si.hs.prof.warm.max", max(prof["models"][k]["load_warm_s"] for k in ORDER), "{:.1f}")
 put("si.hs.prof.mem.min", min(mm), "{:.1f}")
@@ -209,6 +211,23 @@ pbs = CFG["cost+warm / mem=packet / plan=rules"]["probe_by_swaps"]
 for k, v in pbs.items():
     put(f"si.hs.swaps.{k}.acc", v["mean"], "{:.2f}")
     put(f"si.hs.swaps.{k}.n", v["n"])
+
+# probe accuracy by loads between fact and probe, split by template: the load count is set by the template,
+# so the curve compares templates as much as distances (packet, cost-aware, warm prefetch, rule planner)
+_sess = defaultdict(list)
+for r in scores:
+    c = r["config"]
+    if (c["policy"], c["prefetch"], c["memory"], c["planner"]) == ("cost", "warm", "packet", "rules"):
+        _sess[r["session"]].append(r)
+_sw = defaultdict(list)
+for turns in _sess.values():
+    turns.sort(key=lambda r: r["turn"])
+    for i, t in enumerate(turns):
+        if t["probe"] and t["checks"].get("probe") is not None:
+            k = sum(sum(1 for h in u["latency"]["hits"] if not h) for u in turns[1:i])
+            _sw[(k, t["template"])].append(t["checks"]["probe"])
+rows = [f"{k} & {t} {DESC[t]} & {len(v)} & {sum(v) / len(v):.2f}" for (k, t), v in sorted(_sw.items())]
+table("si_hs_swaps_tpl", "rlrr", r"Loads between fact and probe & Template & Probes & Accuracy", rows)
 
 # per-turn table joins: gold route of each scored turn
 per_route = defaultdict(lambda: defaultdict(list))

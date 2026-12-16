@@ -1,3 +1,4 @@
+# RETIRED (2026-12): si/notes_from_dmlr.tex is now edited by hand and is the source; do not re-run this composer.
 """One-time composer: builds si/notes_from_dmlr.tex from the data-paper sections (relabelled as Supplementary
 Notes, duplicates of main/Extended Data items dropped, references remapped). Re-run after editing the data paper."""
 import re, pathlib
