@@ -441,6 +441,9 @@ def run(atlas_path, out=OUT, make_fig=True):
     gap = [p for p in shown if p["class"] == "gap"]
     for p in shown:
         REFS[p["metric"]] = p["ref"]["y"]
+        # the reference q* each ratio divides by (Fig. 2A, frontier table), named with its raw value
+        nums.set(f"ref.{kslug(p['metric'])}.value", p["ref"]["y"], "{:.1f}")
+        nums.set(f"ref.{kslug(p['metric'])}.model", short(p["ref"]["model"]))
     res["no_edge"] = [p["metric"] for p in pools if p["nedge"] == 0]
     nums.set("metrics.noedge.names", ", ".join(MLABEL.get(m, m) for m in res["no_edge"]) or "none")
     nums.set("metrics.n", len(shown))
@@ -1959,6 +1962,10 @@ def prior_check(atlas, meas, nums):
             nums.set(f"prior.{k}.predicted.median", float(np.median([r["predicted"] for r in rs])), "{:.1f}")
             nums.set(f"prior.{k}.within2", sum(1 for e in err if abs(e) <= 2))
             nums.set(f"prior.{k}.samemodel", sum(1 for r in rs if r["how"] == "same model"))
+            bk = [r for r in rs if r["how"] != "same model"]   # bucket-median prior: one constant per size bucket
+            nums.set(f"prior.{k}.bucket", len(bk))
+            nums.set(f"prior.{k}.bucket.values", len({round(r["predicted"], 6) for r in bk}))
+            nums.set(f"prior.{k}.bucket.buckets", len({r["how"] for r in bk}))
             nums.set(f"prior.{k}.noise", float(np.median([r["noise"] for r in rs])), "{:.1f}")
             if len(rs) >= 5:
                 from figures import spearman as sp
