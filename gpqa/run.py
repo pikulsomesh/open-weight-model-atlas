@@ -20,6 +20,7 @@ import random
 import re
 import subprocess
 import sys
+import zlib
 import time
 import urllib.request
 from pathlib import Path
@@ -112,6 +113,16 @@ def main() -> int:
         except Exception:  # noqa: BLE001
             build = ""
 
+        def loopiness(text: str) -> dict:
+            """Repetition of the generated trace: how often its last 120 characters occur in it (a stuck loop repeats
+            its tail many times) and the zlib compression ratio of the last 8,000 characters (low = repetitive)."""
+            t = text.rstrip()
+            tail = t[-120:]
+            occ = t.count(tail) if len(t) >= 240 else 1
+            w = t[-8000:].encode()
+            zr = round(len(zlib.compress(w)) / len(w), 3) if w else 1.0
+            return {"rep": occ, "zr": zr, "loop": occ >= 3}
+
         def ask_forced(it: dict, prompt: str, t0: float) -> dict:
             """Budget forcing: generate up to the budget from the templated prompt; if the limit is hit, close the
             thinking block and ask for the letter with a few more tokens."""
@@ -137,7 +148,8 @@ def main() -> int:
             pred = hits[-1].upper() if hits else None
             return {"k": it["k"], "gold": it["gold"], "pred": pred, "correct": pred == it["gold"],
                     "finish": "length" if limited else "stop", "forced": bool(forced), "tokens": used,
-                    "reasoning_chars": len(text), "s": round(time.time() - t0, 1), "tail": final[-300:]}
+                    "reasoning_chars": len(text), "s": round(time.time() - t0, 1), "tail": final[-300:],
+                    **loopiness(text)}
 
         def ask(i: int) -> dict:
             it = items[i]
@@ -157,7 +169,8 @@ def main() -> int:
             pred = hits[-1].upper() if hits else None
             return {"k": it["k"], "gold": it["gold"], "pred": pred, "correct": pred == it["gold"],
                     "finish": ch.get("finish_reason"), "tokens": r["usage"]["completion_tokens"],
-                    "reasoning_chars": len(reasoning), "s": round(time.time() - t0, 1), "tail": final[-300:]}
+                    "reasoning_chars": len(reasoning), "s": round(time.time() - t0, 1), "tail": final[-300:],
+                    **loopiness(reasoning + text)}
 
         t0 = time.time()
         with cf.ThreadPoolExecutor(a.parallel) as ex:

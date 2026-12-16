@@ -383,6 +383,9 @@ def _if_score(a):
     return 0.5 * (a[:, 1].mean() + a[:, 2].sum() / a[:, 3].sum())
 
 
+RERUN_QUANT = {49635045884: "Q8_0"}   # single-shard IFEval re-runs whose merge wrote no CSV row (partial model)
+
+
 def ifeval_same_build(root, pm, iters=2000, seed=SEED):
     """Same-build Q4_K_M vs Q8_0 pairs, paired by prompt from the per-prompt items of the pinned re-runs.
     Item = [prompt index, prompt strict (0/1), instructions followed (strict), instructions, truncated, tokens]."""
@@ -393,10 +396,21 @@ def ifeval_same_build(root, pm, iters=2000, seed=SEED):
         f = root / "docs" / "reports" / f"ifeval_items_run{r}.json.gz"
         c = root / "docs" / "reports" / f"ifeval_recheck_run{r}.csv"
         if f.exists() and c.exists():
-            qs = {x["model_id"]: x["quant"] for x in csv.DictReader(c.open())}
+            # one precision per run; a model whose shard failed has items but no CSV row in that run, and its
+            # re-run of the failed shard (only=) fills the missing prompts: merge items by prompt index
+            runq = {x["quant"] for x in csv.DictReader(c.open())} or {RERUN_QUANT.get(r)}
+            assert len(runq) == 1 and None not in runq, (r, runq)
+            rq = runq.pop()
             for m, it in json.load(gzip.open(f)).items():
-                if m in qs:
-                    items[m][qs[m]] = it
+                d = items[m].setdefault(rq, {})
+                for x in it:
+                    d.setdefault(x[0], x)
+    # a model whose Q8_0 CSV row is missing (one shard failed, the merge skips incomplete models) but whose items
+    # are complete after the shard re-run: same repository, pinned build and revision as its Q4_K_M row by design
+    for m, q in rows.items():
+        for a_, b_ in (("Q8_0", "Q4_K_M"), ("Q4_K_M", "Q8_0")):
+            if a_ not in q and b_ in q and len(items[m].get(a_, {})) == int(q[b_]["n_prompts"]):
+                q[a_] = dict(q[b_], quant=a_, measured="", n_prompts=str(len(items[m][a_])))
     out = []
     rng = np.random.default_rng(seed)
     for m, q in sorted(rows.items()):
@@ -405,13 +419,14 @@ def ifeval_same_build(root, pm, iters=2000, seed=SEED):
         r8, r4 = q["Q8_0"], q["Q4_K_M"]
         if r8["variant_repo"] != r4["variant_repo"]:
             continue
-        i8 = {x[0]: x for x in items[m]["Q8_0"]}
-        i4 = {x[0]: x for x in items[m]["Q4_K_M"]}
+        i8, i4 = items[m]["Q8_0"], items[m]["Q4_K_M"]
         ids = sorted(set(i8) & set(i4))
         a8 = np.array([i8[i] for i in ids], float)
         a4 = np.array([i4[i] for i in ids], float)
         s8, s4 = 100 * _if_score(a8), 100 * _if_score(a4)
-        assert abs(s8 - 100 * float(r8["measured"])) < 0.06 and abs(s4 - 100 * float(r4["measured"])) < 0.06, m
+        for sc_, r_ in ((s8, r8), (s4, r4)):   # a row from a single-shard re-run covers only that shard
+            if r_["measured"] and int(r_["n_prompts"]) == len(ids):
+                assert abs(sc_ - 100 * float(r_["measured"])) < 0.06, m
         idx = rng.integers(0, len(ids), (iters, len(ids)))     # paired bootstrap: same prompts for both files
 
         def sc(a):
@@ -420,7 +435,7 @@ def ifeval_same_build(root, pm, iters=2000, seed=SEED):
         out.append(dict(model=m, q8=s8, q4=s4, d=s4 - s8, ratio=100 * s4 / s8, n=len(ids),
                         lo=float(np.percentile(bd, 2.5)), hi=float(np.percentile(bd, 97.5)),
                         pdiff=a4[:, 1] - a8[:, 1], size=size_of(m, pm),
-                        trunc8=float(r8["truncated_pct"]), trunc4=float(r4["truncated_pct"]),
+                        trunc8=100 * a8[:, 4].mean(), trunc4=100 * a4[:, 4].mean(),
                         build8=r8["llama_build"], build4=r4["llama_build"],
                         rev8=r8.get("revision", ""), rev4=r4.get("revision", ""), repo=r8["variant_repo"]))
     return out
@@ -1423,9 +1438,15 @@ class Nums:
     def __init__(self):
         self.vals = {}
 
+    RAW = (".budget", ".seed", ".smalln")   # keys that stay raw even at >= 1,000
+
     def set(self, k, v, f="{:.0f}"):
         if v is None or (isinstance(v, float) and math.isnan(v)):
             return
+        # integers of 1,000 or more print with thousands separators (house style), unless the key is a parameter
+        if (f == "{:.0f}" and isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, bool)
+                and abs(v) >= 1000 and not k.endswith(self.RAW)):
+            f = "{:,.0f}"
         self.vals[k] = (f.format(v) if not isinstance(v, str) else v).replace("%", r"\%").replace("_", r"\_")
 
 
@@ -1447,7 +1468,9 @@ def main(argv=None):
     write_provenance(rows, out, nums)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import rq2_pin
+    import rq2_bp
     rq2_pin.build(ROOT, res, out, nums.set)
+    rq2_bp.build(ROOT, out, nums.set)
     write_tables(res, out)
     write_main_table(res, nums, out)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -1461,6 +1484,10 @@ def main(argv=None):
             fig.savefig(out / f"{name}.png", dpi=300)
         plt.close(fig)
         embed_fonts(out / f"{name}.pdf")
+    # thousands separators in every generated table: 4-6 digit integers (7 digits may be a short commit hash)
+    for t in sorted(out.glob("tab_acl_*.tex")):
+        if t.name.startswith(("tab_acl_rq2", "tab_acl_quant")):
+            t.write_text(re.sub(r"(?<![\w.,@{])(\d{4,6})(?![\w.,}])", lambda m: f"{int(m.group(1)):,}", t.read_text()))
     import hashlib
     nums.set("acl.rq2.atlas.sha", hashlib.sha256(Path(a.atlas).read_bytes()).hexdigest()[:16])
     (out / "acl_rq2_numbers.tex").write_text("% Generated by paper-acl/analyses/rq2_quant.py. Do not edit.\n" +
