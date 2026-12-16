@@ -1,0 +1,50 @@
+%% Supplementary Information of the NMI manuscript. Built after main.tex (cross-references to the main
+%% text and Extended Data come from main.aux through xr-hyper). Notes 1-7 and 10-13 extend the data-paper
+%% text (si/notes_from_dmlr.tex); Notes 6.x (reach on every tier), 8 (tenure) and 9 (router) are new.
+\documentclass[11pt]{article}
+\usepackage{xr-hyper}
+\input{preamble}
+\usepackage{multirow}
+\usepackage{amssymb}
+\newcommand{\REMAIN}[1]{#1}
+\newcommand{\AUTHORNOTE}[1]{}
+\newcommand{\snapcommit}{031ad5b}% keep in step with ../paper-dmlr/preamble.tex
+\newcommand{\anonurl}{\repourl}\newcommand{\anondata}{\siteurl}
+\newcommand{\frontierref}{Extended Data Table~\ref{M-tab:ed-frontier}}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{needspace}
+\usepackage{capt-of}
+\usepackage{tocloft}
+\externaldocument[M-]{main}
+\IfFileExists{generated/numbers_si.tex}{\input{generated/numbers_si.tex}}{}
+\newcommand{\sgenfig}[2][\textwidth]{\IfFileExists{generated/#2.pdf}{\includegraphics[width=#1]{generated/#2.pdf}}{\fbox{\PH{#2.pdf missing: run si\_tables.py}}}}
+\newcommand{\sgentab}[1]{\IfFileExists{generated/#1.tex}{\adjustbox{max width=\textwidth}{\input{generated/#1.tex}}}{\PH{#1.tex missing: run si\_tables.py}}}
+\newcommand{\releaseurl}{\url{https://github.com/pikulsomesh/open-weight-model-atlas/releases/tag/atlas-\AV{atlas.version}}}
+\newenvironment{insection}{\par\noindent\textit{This note answers:}\begin{itemize}[nosep,leftmargin=1.2em,label=--]\small}{\end{itemize}\par\medskip}
+\renewcommand{\figurename}{Supplementary Fig.}
+\renewcommand{\tablename}{Supplementary Table}
+\renewcommand{\theequation}{S\arabic{equation}}
+\makeatletter
+\renewcommand{\@seccntformat}[1]{\ifcsname prefix@#1\endcsname\csname prefix@#1\endcsname\else\csname the#1\endcsname\quad\fi}
+\newcommand{\prefix@section}{Supplementary Note \thesection: }
+\makeatother
+\renewcommand{\cftsecpresnum}{Note~}
+\setlength{\cftsecnumwidth}{4.2em}
+\setcounter{tocdepth}{2}
+\renewcommand{\topfraction}{0.92}\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}\renewcommand{\floatpagefraction}{0.85}
+\title{Supplementary Information\\[4pt]\large Local AI beyond chat: an atlas and a router for small open models on one machine}
+\author{Somesh Mohapatra}
+\date{}
+\begin{document}
+\maketitle
+\noindent This Supplementary Information gives the full protocols, definitions, checks and per-model results behind the main text, the Methods and the Extended Data. Numbers are generated from snapshot \AV{atlas.version} of \atlas (\AV{catalog.variants} records, SHA-256 prefix \texttt{\AV{atlas.sha}}) and from the measurement files in the repository, by the same code as the main text; none is typed by hand. ``Fig.'' and ``Extended Data'' refer to the main article; ``Supplementary'' items are in this document.
+
+\tableofcontents
+\clearpage
+\input{si/notes_from_dmlr}
+\clearpage
+\bibliographystyle{unsrtnat}
+\bibliography{../paper-dmlr/refs,refs_nmi}
+\end{document}

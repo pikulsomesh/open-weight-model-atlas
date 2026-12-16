@@ -24,6 +24,7 @@
 \IfFileExists{\G/numbers.tex}{\input{\G/numbers.tex}}{}
 \IfFileExists{\G/numbers_dmlr.tex}{\input{\G/numbers_dmlr.tex}}{}
 \IfFileExists{generated/numbers_nmi.tex}{\input{generated/numbers_nmi.tex}}{}
+\IfFileExists{generated/numbers_si.tex}{\input{generated/numbers_si.tex}}{}
 \input{acl_cited.tex}
 \newcommand{\genfig}[2][\textwidth]{\IfFileExists{\G/#2.pdf}{\includegraphics[width=#1]{\G/#2.pdf}}{\fbox{\PH{#2.pdf missing}}}}
 \newcommand{\gentab}[1]{\IfFileExists{\G/#1.tex}{\adjustbox{max width=\textwidth}{\input{\G/#1.tex}}}{\PH{#1.tex missing}}}

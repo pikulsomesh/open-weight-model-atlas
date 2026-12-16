@@ -187,7 +187,7 @@ CHANGELOG_ROWS = [  # (label, key) shown before/after in the changelog appendix
     (r"Edge models that fit 16\,GB", "fitsens.base.n"), ("Released cells that fit or are tight", "x.qaudit.cells"),
     ("Cells labelled fits whose named file is tight", "x.qaudit.mislab"),
     (r"\lev{predicted} LLM speeds", "x.qaudit.speeds"),
-    (r"Gap metrics (Table~\ref{tab:frontier})", "frontier.large.n"),
+    (r"Gap metrics (\frontierref)", "frontier.large.n"),
     (r"Gap, median (\%)", "frontier.large.ratio.median"), (r"Gap, min (\%)", "frontier.large.ratio.min"),
     (r"Gap, max (\%)", "frontier.large.ratio.max"),
     ("Metrics with no commercial cost", "gap.nzero"), ("Metrics with a commercial comparison", "gap.nmetrics"),
@@ -468,6 +468,23 @@ def main(argv=None):
                 nums.set(f"nmi.tenure.{who}.current.median", float(_np.median(cur)), "{:.0f}")
                 nums.set(f"nmi.tenure.{who}.current.n", len(cur))
                 nums.set(f"nmi.tenure.{who}.current.ge12", sum(1 for x in cur if x >= 12))
+        # per-metric leader spells for the Supplementary timeline and table
+        _ten["months"] = list(_months)
+        _ten["rows"] = []
+        for r in _rows:
+            row = {"sub": r["sub"], "metric": r["metric"], "n": r["n"], "big": bool(r.get("big")), "under": bool(r.get("under"))}
+            for who, w in (("fit", "e"), ("open", "o")):
+                sp, prev = [], None
+                for k, x in enumerate(r["ser"]):
+                    m_ = x[w]["model"] if x[w] else None
+                    if m_ != prev:
+                        if sp:
+                            sp[-1]["end"] = k
+                        if m_ is not None:
+                            sp.append({"model": m_, "start": k, "end": None})
+                        prev = m_
+                row[who] = sp
+            _ten["rows"].append(row)
         (out / "nmi_tenure.json").write_text(json.dumps(_ten))
         HAND = ("lmarena_text", "gpqa_diamond")
         _gap = [r for r in _rows if r["big"] and not r["under"] and r["metric"] not in HAND]

@@ -1,0 +1,17 @@
+\subsection{Reach on every device tier}
+\label{si:reach-grid}
+Extended Data Fig.~\ref{M-fig:ed-reach} draws the reach of every task on every device tier as a heat map. Supplementary Tables~\ref{tab:si-reach-overall} and~\ref{tab:si-reach-commercial} give the same \AV{si.reach.tasks} rows as numbers, against the best open model and against the best commercially usable model (license tier A or B). Each cell is the best frontier-relative score (Supplementary Eq.~\ref{eq:norm}) of a model that has a published file of at least 3.5 bits that fits the tier, scored as its original, using only \lev{measured} and \lev{published} scores; ``--'': no scored model fits. Fit on every tier except the 16\,GB CPU tier is computed, not measured (Supplementary Note~\ref{si:tiers}).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Best reachable score per task and device tier, against the best open model.} Columns: device and memory in GB (Board: single-board computer).}
+\label{tab:si-reach-overall}
+\sgentab{si_reach_overall}
+\end{table}
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Best reachable score per task and device tier, among commercially usable models (license tier A or B), against the best commercially usable model.}}
+\label{tab:si-reach-commercial}
+\sgentab{si_reach_commercial}
+\end{table}

@@ -1,0 +1,32 @@
+\begin{insection}
+\item How long the best model that fits 16\,GB, and the best open model, stay on top of a metric.
+\item Which models lead each metric now, and since when.
+\item How much of a long tenure reflects stalled evaluation rather than stalled models.
+\end{insection}
+
+\subsection{Method}
+\label{si:ten-method}
+The replay of Supplementary Note~\ref{si:pace} gives, at each of \AV{si.ten.months} month ends from \AV{si.ten.first} to \AV{si.ten.last}, the best scored model that fits the 16\,GB tier (any published file of at least 3.5 bits, scored as its original) and the best open model of any size, per primary metric. A \emph{spell} is a run of consecutive months with the same leader. A spell ends when another model takes the lead; the last spell of each metric is still running at the snapshot and is \emph{censored}. Spells that began in the first replay month are left-truncated: their leader may have led before December 2024, so their length is a lower bound. Leaders are ranked by \lev{published} or \lev{measured} scores only, under the eligibility rules of Supplementary Note~\ref{si:pipeline}, and a model counts from its Hub release date, not from the date its score appeared.
+
+The main text reports the median of completed spells (\AV{nmi.tenure.fit.median} months for fitting leaders, \AV{nmi.tenure.open.median} for open leaders). This median is biased low, because long spells are more likely to be still running. The Kaplan--Meier estimator \citep{kaplan1958} counts running spells for as long as they have been observed. By that estimate, half of the fitting leaders are replaced within \AV{si.ten.km.fit.median} months and \AV{si.ten.km.fit.s12}\% are still on top after twelve; for the best open model, half are replaced within \AV{si.ten.km.open.median} months and \AV{si.ten.km.open.s12}\% last a year (Supplementary Fig.~\ref{fig:si-tenure}B).
+
+\subsection{Leaders per metric}
+\label{si:ten-table}
+Supplementary Table~\ref{tab:si-tenure} lists the \AV{si.ten.metrics} metrics with a fitting leader. On \AV{si.ten.single} of them the fitting leader never changed during the replay. On \AV{si.ten.same} the best open model is itself a model that fits 16\,GB, so the two leaders coincide. The metrics with the longest unchallenged leaders (text-to-image CLIPScore, text-to-speech UTMOS, IFEval, BigCodeBench, ImageNet and both segmentation metrics) are those whose sources stopped adding models or that only our harness scores, which re-runs a fixed list; their tenure measures the evaluation calendar. Where a source keeps scoring new releases (the text arena, GPQA Diamond, the voice-cloning and text-to-speech word error rates), leaders change every few months, and new best open models arrive between those changes (Supplementary Fig.~\ref{fig:si-tenure}A).
+
+\begin{table}[!htbp]
+\centering\small
+\caption{\textbf{Leaders per metric over the replay.} $n$: scored models on the metric; Fit leaders / Open leaders: distinct leaders during the replay; Months: months the current leader has led at the snapshot (a lower bound when it led from the first month). ``same'': the best open model is the fitting leader. Sorted by the current fitting leader's tenure.}
+\label{tab:si-tenure}
+\sgentab{si_tenure}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\sgenfig{fig_si_tenure}
+\caption{\textbf{Leaders that fit 16\,GB change every few months where scoring is active, and not at all where it has stopped.} \textbf{A}~Spells of the best model that fits 16\,GB per metric (alternating shades mark a change of leader) and the months in which a new best open model appeared (triangles), \AV{si.ten.first} to \AV{si.ten.last}. \textbf{B}~Kaplan--Meier estimate of the share of leaders still on top against months as leader; running spells are censored. Snapshot \AV{atlas.version}.}
+\label{fig:si-tenure}
+\end{figure}
+
+\subsection{What would change the answer}
+Three choices shape these numbers. Release dates are Hub repository dates, so a model uploaded long after its announcement enters late. A leader is the highest score, so two models within a point of each other count as a change of leader; a margin would lengthen spells. Only scored models can lead, so the many unscored 2026 releases (Supplementary Note~\ref{si:pace}) cannot appear, which lengthens current spells. The monthly snapshots that follow 2026-12 will replace this replay with observed month-to-month turnover.

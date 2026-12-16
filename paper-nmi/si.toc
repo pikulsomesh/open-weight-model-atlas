@@ -1,0 +1,98 @@
+\contentsline {section}{\numberline {1}Scope, taxonomy and existing resources}{4}{section.1}%
+\contentsline {subsection}{\numberline {1.1}Existing resources}{4}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.2}Scope and taxonomy}{4}{subsection.1.2}%
+\contentsline {subsection}{\numberline {1.3}Full taxonomy}{5}{subsection.1.3}%
+\contentsline {subsection}{\numberline {1.4}What the catalog holds}{7}{subsection.1.4}%
+\contentsline {subsection}{\numberline {1.5}Coverage and evidence gaps}{9}{subsection.1.5}%
+\contentsline {section}{\numberline {2}Records, evidence levels and frontier-relative scores}{9}{section.2}%
+\contentsline {subsection}{\numberline {2.1}Records and evidence levels}{9}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.2}Record schema}{10}{subsection.2.2}%
+\contentsline {paragraph}{How \textsc {predicted} values are computed.}{10}{section*.6}%
+\contentsline {subsection}{\numberline {2.3}Frontier-relative scores}{10}{subsection.2.3}%
+\contentsline {subsection}{\numberline {2.4}Sensitivity of normalized scores}{11}{subsection.2.4}%
+\contentsline {paragraph}{Agreement with independent signals.}{11}{section*.7}%
+\contentsline {section}{\numberline {3}License tiers}{12}{section.3}%
+\contentsline {subsection}{\numberline {3.1}Tier definitions}{12}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}License decision procedure and edge cases}{13}{subsection.3.2}%
+\contentsline {paragraph}{Families and the hand audit.}{13}{section*.10}%
+\contentsline {paragraph}{Three worked examples.}{13}{section*.11}%
+\contentsline {paragraph}{Conditions, use cases and territory.}{14}{section*.12}%
+\contentsline {subsection}{\numberline {3.3}License by area}{14}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Licenses and scores}{14}{subsection.3.4}%
+\contentsline {paragraph}{Unaudited tier E.}{14}{section*.13}%
+\contentsline {section}{\numberline {4}Memory fit and device tiers}{17}{section.4}%
+\contentsline {subsection}{\numberline {4.1}How fit is computed}{17}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.2}The device tiers}{17}{subsection.4.2}%
+\contentsline {paragraph}{What the fit rule does not check.}{18}{section*.17}%
+\contentsline {paragraph}{Sensitivity to the memory assumptions.}{18}{section*.18}%
+\contentsline {paragraph}{The other tiers.}{18}{section*.20}%
+\contentsline {paragraph}{Measured peak memory.}{19}{section*.21}%
+\contentsline {section}{\numberline {5}Measurements on GitHub-hosted runners}{20}{section.5}%
+\contentsline {subsection}{\numberline {5.1}The runners}{20}{subsection.5.1}%
+\contentsline {subsection}{\numberline {5.2}Quality scored by our harness}{20}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.3}Quantization retention: definition}{20}{subsection.5.3}%
+\contentsline {subsection}{\numberline {5.4}Retention protocol outside text}{20}{subsection.5.4}%
+\contentsline {subsection}{\numberline {5.5}Speed: harness and prediction}{21}{subsection.5.5}%
+\contentsline {subsection}{\numberline {5.6}Speed protocol}{21}{subsection.5.6}%
+\contentsline {subsection}{\numberline {5.7}Runner hardware and speed rankings}{22}{subsection.5.7}%
+\contentsline {paragraph}{Repeated runs.}{22}{section*.23}%
+\contentsline {paragraph}{Runner hardware.}{22}{section*.24}%
+\contentsline {subsection}{\numberline {5.8}Measurement fields: speed and non-text retention}{23}{subsection.5.8}%
+\contentsline {section}{\numberline {6}The frontier per task}{24}{section.6}%
+\contentsline {subsection}{\numberline {6.1}Reach at 16\,GB}{24}{subsection.6.1}%
+\contentsline {subsection}{\numberline {6.2}Models behind the frontier table}{24}{subsection.6.2}%
+\contentsline {paragraph}{How the gap depends on the scale.}{24}{section*.26}%
+\contentsline {subsection}{\numberline {6.3}Frontier on harness-only metrics}{25}{subsection.6.3}%
+\contentsline {subsection}{\numberline {6.4}Reach on every device tier}{26}{subsection.6.4}%
+\contentsline {section}{\numberline {7}How fast the frontier moves}{27}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Replaying the snapshot by release date}{27}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Questions this note answers}{28}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Size and release date}{28}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}How long until a model that fits catches up?}{29}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Two years, month by month}{30}{subsection.7.5}%
+\contentsline {section}{\numberline {8}How long a leader lasts}{32}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Method}{32}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Leaders per metric}{32}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}What would change the answer}{32}{subsection.8.3}%
+\contentsline {section}{\numberline {9}The hot-swap router and its session benchmark}{35}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Architecture}{35}{subsection.9.1}%
+\contentsline {paragraph}{The kit.}{35}{section*.36}%
+\contentsline {paragraph}{Residency policies.}{36}{section*.38}%
+\contentsline {paragraph}{Hand-over.}{36}{section*.39}%
+\contentsline {subsection}{\numberline {9.2}The cross-modal session benchmark}{36}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Results of every configuration}{36}{subsection.9.3}%
+\contentsline {paragraph}{Where the hand-over matters.}{37}{section*.44}%
+\contentsline {subsection}{\numberline {9.4}Trace simulation}{38}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Planners on a held-out benchmark}{39}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Limits of this evaluation}{40}{subsection.9.6}%
+\contentsline {section}{\numberline {10}Validation of the dataset}{41}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Checks of annotations, computed fields and joins}{41}{subsection.10.1}%
+\contentsline {paragraph}{License coding agreement.}{41}{section*.50}%
+\contentsline {paragraph}{Memory check.}{41}{section*.51}%
+\contentsline {paragraph}{Benchmark matching.}{41}{section*.52}%
+\contentsline {paragraph}{Normalization sensitivity.}{41}{section*.53}%
+\contentsline {paragraph}{Runner hardware and speed ranks.}{42}{section*.54}%
+\contentsline {paragraph}{Rebuild from raw inputs.}{42}{section*.55}%
+\contentsline {subsection}{\numberline {10.2}Benchmark matching, reference age and source terms}{42}{subsection.10.2}%
+\contentsline {paragraph}{Does the catalog miss a stronger model?}{42}{section*.56}%
+\contentsline {paragraph}{How old are the references?}{42}{section*.58}%
+\contentsline {section}{\numberline {11}Pipeline, monthly refresh, corrections and maintenance}{43}{section.11}%
+\contentsline {subsection}{\numberline {11.1}The pipeline}{43}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Corrections in snapshot 2026-12.1}{44}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Use, access, maintenance and licensing}{44}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Intended uses}{44}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Access}{45}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Hosting}{46}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}Maintenance plan}{46}{subsection.11.7}%
+\contentsline {paragraph}{Operational risks.}{46}{section*.62}%
+\contentsline {subsection}{\numberline {11.8}Licenses}{47}{subsection.11.8}%
+\contentsline {subsection}{\numberline {11.9}Corrections and removal}{47}{subsection.11.9}%
+\contentsline {subsection}{\numberline {11.10}Reproducibility}{47}{subsection.11.10}%
+\contentsline {subsection}{\numberline {11.11}Datasheet, Croissant record and maintenance}{47}{subsection.11.11}%
+\contentsline {paragraph}{Maintenance and updates.}{47}{section*.63}%
+\contentsline {section}{\numberline {12}The website and the local toolkit}{49}{section.12}%
+\contentsline {subsection}{\numberline {12.1}The website}{49}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}What the website returns}{49}{subsection.12.2}%
+\contentsline {section}{\numberline {13}Further related work}{50}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Closest prior work and further related work}{50}{subsection.13.1}%
+\contentsline {paragraph}{Speed prediction and measurement rules.}{50}{section*.65}%
