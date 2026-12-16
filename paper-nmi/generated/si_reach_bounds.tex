@@ -6,30 +6,30 @@
 Task & Metric & $n$ & Model & Size & Age & Lower & Upper & Lower & Upper & Lower & Upper & $>$10B \\
 \midrule
 chat & IFEval & 211 & \texttt{Llama-3.3-70B-Instr.} & 71B & 25/24 & 88 & 92 &  &  & 88 & 92 & yes \\
-chat & LMArena text & 90 & \texttt{GLM-5.2} & 753B & 6/1 & 53 & 59 &  &  & 62 & 68 & yes \\
+chat & LMArena text & 90 & \texttt{GLM-5.2} & 753B & 6/1 & 27 & 30 &  &  & 62 & 68 & yes \\
 coding & BigCodeBench & 53 & \texttt{DeepSeek-Coder-V2-I.} & 236B & 30 & 77 & 85 &  &  & 74 & 83 & yes \\
 coding & SWE-bench V. & 5 & \texttt{GLM-5.2} & 753B & 6 & -- & -- &  &  & -- & -- & no \\
-long ctx. & LongBench v2 & 16 & \texttt{Qwen3-235B-A22B-Thi.} & 235B & 17 & -- & 59 & -- & 30 & -- & 17 & yes \\
-long ctx. & RULER 128k & 18 & \texttt{Qwen2.5-14B-Instruc.} & 15B & 23 & 72 & 92 &  &  & 72 & 92 & yes \\
+long ctx. & LongBench v2 & 16 & \texttt{Qwen3-235B-A22B-Thi.} & 235B & 17 & -- & -- & -- & -- & -- & -- & no \\
+long ctx. & RULER 128k & 18 & \texttt{Qwen2.5-14B-Instruc.} & 15B & 23 & -- & 92 &  &  & -- & 92 & yes \\
 reasoning (text) & GPQA Diamond & 44 & \texttt{Kimi-K3.1-Pro} & 2780B & 1 & 56 & 84 & 40 & 78 & 41 & 79 & yes \\
 music gen & CLAP & 3 & \texttt{musicgen-medium} & 1.5B & 42/0 & 96 & 96 &  &  & 58 & 58 & no \\
-audio underst. & MMAU & 10 & \texttt{MiMo-Audio-7B-Instr.} & 8.0B & 15 & 72 & 98 & 57 & 97 & 0 & 92 & no \\
+audio underst. & MMAU & 10 & \texttt{MiMo-Audio-7B-Instr.} & 8.0B & 15 & 72 & 72 & 57 & 57 & 0 & 0 & no \\
 editing & Edit arena & 4 & \texttt{MiniMax-H3-Image} & 102B & 1/0 & -- & -- &  &  & -- & -- & no \\
 editing & MagicBrush DINO & 2 & \texttt{FLUX.2-klein-4B} & 3.9B & 11/0 & 87 & 87 &  &  & 0 & 0 & no \\
 t2i & CLIPScore & 14 & \texttt{RealVisXL\_V5.0} & 2.6B & 28/0 & 100 & 100 &  &  & 100 & 100 & no \\
 t2i & T2I arena & 9 & \texttt{MiniMax-H3-Image} & 102B & 1/0 & -- & -- &  &  & -- & -- & no \\
-generalist & OmniBench & 3 & \texttt{Qwen2.5-Omni-7B} & 8.9B & 21 & -- & 100 & -- & 100 & -- & 100 & no \\
+generalist & OmniBench & 3 & \texttt{Qwen2.5-Omni-7B} & 8.9B & 21 & -- & -- & -- & -- & -- & -- & no \\
 embeddings & MTEB mean & 97 & \texttt{Ingot-8B-R3} & 8.0B & 7 & 98 & 98 &  &  & 97 & 97 & no \\
 reranking & nDCG@10 & 25 & \texttt{KaLM-Reranker-V1-Na.} & 0.8B & 4/0 & 100 & 100 &  &  & 100 & 100 & no \\
 asr & LibriSpeech WER & 58 & \texttt{Qwen3-ASR-1.7B} & 2.3B & 11/0 & 100 & 100 &  &  & 100 & 100 & no \\
-s2s & VoiceBench & 8 & \texttt{Qwen3-Omni-30B-A3B-.} & 32B & 15 & 65 & 80 &  &  & 5 & 47 & yes \\
+s2s & VoiceBench & 8 & \texttt{Qwen3-Omni-30B-A3B-.} & 32B & 15 & 65 & 65 &  &  & 5 & 5 & yes \\
 tts & Intell. WER & 25 & \texttt{kitten-tts-2} & 2.5B & 3/0 & 100 & 100 &  &  & 100 & 100 & no \\
 tts & UTMOS & 25 & \texttt{Kokoro-82M} & 0.2B & 24/0 & 100 & 100 &  &  & 100 & 100 & no \\
 voice cloning & Clone WER & 7 & \texttt{VoxCPM2} & 2.3B & 8/0 & 100 & 100 &  &  & 100 & 100 & no \\
 voice cloning & Speaker sim. & 7 & \texttt{VoxCPM1.5} & 0.8B & 12/0 & 100 & 100 &  &  & 100 & 100 & no \\
 i2v & VBench-I2V & 7 & \texttt{Wan2.2-I2V-A14B} & 27B & 17/9 & 96 & 96 &  &  & 80 & 80 & yes \\
 t2v & VBench & 15 & \texttt{Wan2.1-T2V-1.3B} & 1.4B & 22/21 & 100 & 100 &  &  & 100 & 100 & no \\
-video underst. & Video-MME & 11 & \texttt{Keye-VL-1\_5-8B} & 8.7B & 16 & -- & 88 & -- & 81 & -- & 73 & no \\
+video underst. & Video-MME & 11 & \texttt{Keye-VL-1\_5-8B} & 8.7B & 16 & -- & -- & -- & -- & -- & -- & no \\
 classif./det. & ImageNet top-1 & 102 & \texttt{eva02\_large\_patch14.} & 0.3B & 45 & 100 & 100 & 100 & 100 & 100 & 100 & no \\
 OCR/doc. & OCRBench & 146 & \texttt{Ovis2-4B} & 4.6B & 22/15 & 100 & 100 &  &  & 100 & 100 & no \\
 reasoning (vis.) & MathVista & 146 & \texttt{Kimi-VL-A3B-Thinkin.} & 16B & 18/15 & 98 & 98 & 98 & 98 & 97 & 97 & yes \\

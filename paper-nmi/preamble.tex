@@ -33,6 +33,13 @@
 \newcommand{\lev}[1]{\textsc{#1}}
 \newcommand{\repourl}{\url{https://github.com/pikulsomesh/open-weight-model-atlas}}
 \newcommand{\siteurl}{\url{https://pikulsomesh.github.io/open-weight-model-atlas/}}
+% Provenance commits, shared by main.tex and si.tex (both \input this preamble).
+% \snapcommit: the commit that added the released snapshot file; keep in step with ../paper-dmlr/preamble.tex.
+% \codecommit: the commit that built this paper (paper-nmi/*.py, paper-nmi/build_all.sh).
+%   UPDATE AT RELEASE: set it to the short SHA of the commit that the release tag atlas-<version> points to,
+%   after the last change to paper-nmi/ or paper-dmlr/ is committed (git rev-parse --short HEAD).
+\newcommand{\snapcommit}{49eae65}
+\newcommand{\codecommit}{7a96029}
 \IfFileExists{generated/numbers_rb.tex}{\input{generated/numbers_rb.tex}}{}
 \IfFileExists{generated/numbers_xc.tex}{\input{generated/numbers_xc.tex}}{}
 \IfFileExists{generated/numbers_safety.tex}{\input{generated/numbers_safety.tex}}{}

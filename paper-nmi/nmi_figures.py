@@ -1,6 +1,7 @@
 """Figures of the NMI paper that the data-paper build does not draw.
 
-fig_nmi_overview: per-metric lower and upper bounds of the best fitting model on the 16 GB CPU tier, how fast small
+fig_nmi_overview: per-metric lower and upper bounds of the best fitting model on the 16 GB CPU tier (<=10B cap and fit
+alone; arena reported apart as an expected win rate), how fast small
 models improve, and how long a leader lasts. Inputs: paper-nmi/generated/nmi_bounds.json (paper-nmi/reach_bounds.py),
 and from paper-dmlr/build_generated.sh nmi_tenure.json and numbers.tex (x.scal.* keys). Style: paper/style.py (atlas palette, Helvetica, panel letters).
 
@@ -34,8 +35,11 @@ TASK = {"chat": "chat", "coding": "coding", "long_context": "long context", "rea
         "understanding": "understanding", "embeddings": "embeddings", "reranking": "reranking",
         "music_gen": "music generation", "generalist": "any-to-any"}
 
-bounds = [r for r in json.loads((HERE / "generated" / "nmi_bounds.json").read_text()) if r["upper"] is not None]
-bounds.sort(key=lambda r: (st.AREA_ORDER.index(r["area"]), -r["upper"], -(r["lower"] or 0)))
+ALLB = json.loads((HERE / "generated" / "nmi_bounds.json").read_text())
+ARENA = next((r for r in ALLB if r["scale"] == "win_rate_pct"), None)
+# ratio metrics only: the arena is a rating (expected win rate) and is reported apart, not on this axis
+bounds = [r for r in ALLB if r["scale"] == "ratio_pct" and (r["upper"] is not None or r["fit_upper"] is not None)]
+bounds.sort(key=lambda r: (st.AREA_ORDER.index(r["area"]), -(r["upper"] or r["fit_upper"]), -(r["lower"] or 0)))
 
 fig = plt.figure(figsize=(st.FULL, 6.4), layout="constrained")
 gs = fig.add_gridspec(2, 2, width_ratios=[1.0, 1.0], height_ratios=[1.15, 1.0])
@@ -43,30 +47,39 @@ axA = fig.add_subplot(gs[:, 0])
 axB = fig.add_subplot(gs[0, 1])
 axC = fig.add_subplot(gs[1, 1])
 
-# A: per primary metric on the 16 GB CPU tier, bar from lower to upper bound, marker at the upper bound.
-# filled: genuine comparison (reference > 10B); open: reference-limited (no model > 10B scored);
-# light fill: a model > 10B is scored but a model of at most 10B is the reference
+# A: per primary metric on the 16 GB CPU tier. Bar from lower to upper bound under the <=10B cap, circle at the cap
+# upper bound (filled: genuine comparison under the cap; light: a model > 10B is scored but a model of at most 10B is
+# the reference; open: no model > 10B scored). Diamond: upper bound when fitting alone decides (any size), drawn where
+# it differs from the cap value. Long-context metrics are fitted at 128k tokens; only task-capable files count.
 LAB = {"Intell. WER": "TTS WER", "UTMOS": "TTS UTMOS", "Clone WER": "clone WER", "Speaker sim.": "clone similarity",
        "CLAP": "MusicCaps CLAP", "MMAU": "MMAU", "nDCG@10": "rerank nDCG@10", "MTEB mean": "MTEB",
        "CLIPScore": "T2I CLIPScore", "MagicBrush DINO": "MagicBrush", "VBench": "VBench T2V",
        "COCO box mIoU": "COCO mIoU", "ADE20K mIoU": "ADE20K mIoU", "LibriSpeech WER": "LibriSpeech",
-       "ImageNet top-1": "ImageNet", "LMArena text": "Text arena", "GPQA Diamond": "GPQA"}
+       "ImageNet top-1": "ImageNet", "GPQA Diamond": "GPQA", "RULER 128k": "RULER (128k ctx)"}
 y = np.arange(len(bounds))[::-1]
 for yi, r in zip(y, bounds):
     col = st.AREA_COLOR.get(r["area"], st.GRAY)
     lo, up = r["lower"], r["upper"]
-    if lo is not None and up - lo > 0.05:
-        axA.plot([lo, up], [yi, yi], color=col, lw=2.2, alpha=0.45, solid_capstyle="butt", zorder=2)
-    elif lo is None:   # no original fits: only the upper bound exists
-        axA.plot([up - 4, up], [yi, yi], color=col, lw=0.9, ls=(0, (1, 1)), zorder=1)
-    if r["genuine"]:
-        fc = col
-    elif r["reference_limited"]:
-        fc = "white"
-    else:
-        fc = st.blend(col, 0.35) if hasattr(st, "blend") else (*plt.matplotlib.colors.to_rgb(col), 0.3)
-    axA.scatter(up, yi, s=30, facecolor=fc, edgecolor=col, lw=1.1, zorder=4)
-axA.set_yticks(y, [LAB.get(r["metric_label"], r["metric_label"]) for r in bounds])
+    if up is not None:
+        if lo is not None and up - lo > 0.05:
+            axA.plot([lo, up], [yi, yi], color=col, lw=2.2, alpha=0.45, solid_capstyle="butt", zorder=2)
+        elif lo is None:   # no original fits: only the upper bound exists
+            axA.plot([up - 4, up], [yi, yi], color=col, lw=0.9, ls=(0, (1, 1)), zorder=1)
+        if r["genuine"]:
+            fc = col
+        elif r["reference_limited"]:
+            fc = "white"
+        else:
+            fc = (*plt.matplotlib.colors.to_rgb(col), 0.3)
+        axA.scatter(up, yi, s=30, facecolor=fc, edgecolor=col, lw=1.1, zorder=4)
+    fu = r["fit_upper"]
+    if fu is not None and (up is None or abs(fu - up) >= 0.5):
+        axA.scatter(fu, yi, s=26, marker="D", facecolor="white", edgecolor=st.GRAY_DARK, lw=1.0, zorder=5)
+        if up is not None:
+            axA.plot([up, fu], [yi, yi], color=st.GRAY_DARK, lw=0.6, zorder=3)
+labels = [LAB.get(r["metric_label"], r["metric_label"]) + ("*" if r["fit_genuine"] and not r["genuine"] else "")
+          for r in bounds]
+axA.set_yticks(y, labels)
 for tick, r in zip(axA.get_yticklabels(), bounds):
     tick.set_color(st.AREA_COLOR.get(r["area"], st.INK))
 axA.set_ylim(-0.7, len(bounds) - 0.3)
@@ -74,13 +87,18 @@ axA.set_xlim(50, 102)
 axA.axvline(100, color=st.GRAY, lw=0.8, ls=(0, (4, 2)), zorder=0)
 axA.set_xlabel("% of best open model (16 GB CPU)")
 axA.tick_params(axis="y", length=0)
-h = [axA.scatter([], [], s=30, color=st.GRAY_DARK, label="reference >10B"),
+h = [axA.scatter([], [], s=30, color=st.GRAY_DARK, label="\u226410B cap: genuine"),
      axA.scatter([], [], s=30, facecolor=(0.29, 0.29, 0.29, 0.3), edgecolor=st.GRAY_DARK, lw=1.1,
                  label=">10B scored,\nsmaller is best"),
      axA.scatter([], [], s=30, facecolor="white", edgecolor=st.GRAY_DARK, lw=1.1, label="no >10B scored"),
      plt.Line2D([], [], color=st.GRAY_DARK, lw=2.2, alpha=0.45, label="lower to\nupper bound"),
-     plt.Line2D([], [], color=st.GRAY_DARK, lw=0.9, ls=(0, (1, 1)), label="no lower bound")]
-axA.legend(handles=h, loc="center left", bbox_to_anchor=(0.0, 0.45), ncol=1, fontsize=st.LEGEND - 1,
+     axA.scatter([], [], s=26, marker="D", facecolor="white", edgecolor=st.GRAY_DARK, lw=1.0,
+                 label="upper, fit alone\n(any size)")]
+if ARENA is not None and ARENA["upper"] is not None:   # a rating: reported apart, on the win-rate scale
+    h.append(plt.Line2D([], [], color="none", label="Text arena\n(not shown):\nexpected win\nrate vs. ref.\n"
+                        f"{ARENA['upper']:.0f}% (\u226410B),\n{ARENA['fit_upper']:.0f}% (fit alone);\n50% = parity"))
+h.append(plt.Line2D([], [], color="none", label="*: genuine only\nunder fit alone"))
+axA.legend(handles=h, loc="upper left", bbox_to_anchor=(0.0, 0.555), ncol=1, fontsize=st.LEGEND - 1,
            handletextpad=0.3, borderaxespad=0.2, frameon=False)
 
 # B: size-equivalent of one year of releases per metric (log scale), with 95% interval; no-gain metrics marked

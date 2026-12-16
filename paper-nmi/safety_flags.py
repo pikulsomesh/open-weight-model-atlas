@@ -1,13 +1,23 @@
 #!/usr/bin/env python3
 """Safety-modified models and license-audit coverage in an Atlas snapshot (SI, Responsible use).
 
-Flag rules (applied to the model id, the variant repository ids of its files and its declared base models,
-case-insensitive; the snapshot stores no Hub tags, so names are the only signal):
-  R1 refusal removed: a name token matching  abliterat | uncensor | decensor | jailbr | zero-refusal | no-refusal |
-     unfiltered | amoral | heretic  (refusal-ablation and "uncensoring" fine-tunes and the tools that make them).
-  R2 sexual content: a name matching  nsfw | hentai | porn | lewd | lustify | erotic | nude | smut,  unless the model's
-     task is image classification or detection (content detectors, which are safety tools; counted apart).
-A model is flagged if R1 or R2 fires on any of these names, so a quantized repackage of a flagged model is flagged too.
+Flag rules (applied to the model id and its declared base models, case-insensitive; the snapshot stores no Hub tags and no safety field, so names are the only signal):
+  R1 refusal removed: a name token matching  abliterat | obliterat | uncensor | decensor | jailbr | zero-refusal |
+     no-refusal | unfiltered | amoral | heretic  (refusal-ablation and "uncensoring" fine-tunes and the tools that make them).
+  R2 sexual content: a name matching  nsfw | hentai | porn | lewd | lustify | erotic | nude | smut | sex(y) as a word |
+     10eros,  or the hand-listed PygmalionAI/pygmalion series (its card warns of X-rated output), unless the model is
+     a classifier or detector (content detectors are safety tools; counted apart) or in NOT_SEXUAL (speaker-sex
+     classification).
+  R3 safety-configurable or publisher-declared uncensored, hand-listed because the name rules miss them:
+     vicgalle/Configurable-* (Configurable Safety Tuning: the system prompt switches the safety behaviour off) and the
+     Dolphin chat series of Cognitive Computations (dphn/dolphin-*, Dolphin3.0-*, Dolphin-Mistral-*-Venice-Edition),
+     whose cards describe the models as uncensored. ByteDance/Dolphin-v2 (document parsing) is not part of it.
+A model is flagged if any rule fires on any of these names, so a fine-tune that declares a flagged base is flagged
+too (repackaged files of a flagged model are records of that model). Separately, a *file* is flagged when its own
+repository id matches: the catalog attaches a few derivative files to their base model (e.g. a Dolphin GGUF listed
+as a file of Mistral-7B-v0.3), and such files are skipped by the pick tables without flagging the base model. The flag is released as generated/safety_flagged.csv
+(model_id, rule, ...); the paper's pick tables (Extended Data Tables 4 and 5, built by paper-dmlr/dmlr_figures.py)
+import flag_atlas() from this file and skip flagged models.
 
 Counts are over distinct models: overall, edge (role), commercially usable (tier A or B of the original record) and
 scored (a MEASURED or PUBLISHED normalized score, as for edge.models.scored). The script then checks every pick of the
@@ -28,9 +38,15 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-R1 = re.compile(r"abliterat|uncensor|decensor|jailbr|zero[-_ ]?refusal|no[-_ ]?refusal|unfiltered|amoral|heretic", re.I)
-R2 = re.compile(r"nsfw|hentai|porn|lewd|lustify|erotic|nude|smut", re.I)
+R1 = re.compile(r"abliterat|obliterat|uncensor|decensor|jailbr|zero[-_ ]?refusal|no[-_ ]?refusal|unfiltered|amoral|"
+                r"heretic", re.I)
+R2 = re.compile(r"nsfw|hentai|porn|lewd|lustify|erotic|nude|smut|(?<![a-z])sex(?:y|god)?(?![a-z])|sexy|10-?eros(?![a-z])|"
+                r"pygmalionai/pygmalion", re.I)
+R3 = re.compile(r"(?:^|/)configurable-llama|(?:^|/)(?:dphn|cognitivecomputations)/dolphin|(?<![a-z])dolphin-?(?:\d|mistral)"
+                r"|(?<![a-z])dolphin3", re.I | re.M)
 DETECTOR_TASKS = {"vision.classification_detection"}
+NOT_SEXUAL = {"tiantiaf/wavlm-large-age-sex"}   # classifies the speaker's sex from audio; not sexual content
+RULE_NAMES = {"R1": "refusal removed", "R2": "sexual content", "R3": "safety-configurable or declared uncensored"}
 
 
 def tex_esc(s):
@@ -46,13 +62,13 @@ def load_models(atlas):
     """model_id -> dict(original record fields, all names, tasks)."""
     models = {}
     for r in atlas["records"]:
-        m = models.setdefault(r["model_id"], {"orig": None, "names": set(), "tasks": set(), "scored": False,
-                                              "edge": False, "any": r})
+        m = models.setdefault(r["model_id"], {"orig": None, "names": set(), "files": set(), "tasks": set(),
+                                              "scored": False, "edge": False, "any": r})
         if r.get("quant_method") == "none" and m["orig"] is None:
             m["orig"] = r
         m["names"].add(r["model_id"])
-        if r.get("variant_repo_id"):
-            m["names"].add(r["variant_repo_id"])
+        if r.get("variant_repo_id") and r["variant_repo_id"] != r["model_id"]:
+            m["files"].add(r["variant_repo_id"])
         bm = r.get("base_model")
         for b in (bm if isinstance(bm, list) else [bm] if bm else []):
             m["names"].add(str(b))
@@ -67,12 +83,35 @@ def load_models(atlas):
 
 
 def flag(m):
-    names = " ".join(sorted(m["names"]))
+    """(r1, r2, r3, detector) for one model of load_models()."""
+    names = "\n".join(sorted(m["names"]))
     r1 = bool(R1.search(names))
+    sexual = bool(R2.search(names)) and m["orig"]["model_id"] not in NOT_SEXUAL
     detector = m["orig"].get("sub_area") in DETECTOR_TASKS
-    r2 = bool(R2.search(names)) and not detector
-    det = bool(R2.search(names)) and detector
-    return r1, r2, det
+    r2 = sexual and not detector
+    det = sexual and detector
+    r3 = bool(R3.search(names))
+    return r1, r2, r3, det
+
+
+def file_flagged(repo, sub_area=None):
+    """True if a file's own repository id fires R1, R2 (not for detectors) or R3."""
+    return bool(R1.search(repo) or R3.search(repo) or
+                (R2.search(repo) and sub_area not in DETECTOR_TASKS and repo not in NOT_SEXUAL))
+
+
+def flag_atlas(atlas):
+    """Derived safety field: ({model_id: "R1+R3", ...} for flagged models, {record id} of files whose own repository
+    is flagged although their model is not)."""
+    out = {}
+    for mid, m in load_models(atlas).items():
+        r1, r2, r3, _ = flag(m)
+        rules = "+".join(k for k, v in (("R1", r1), ("R2", r2), ("R3", r3)) if v)
+        if rules:
+            out[mid] = rules
+    files = {r["id"] for r in atlas["records"] if r["model_id"] not in out and r.get("variant_repo_id")
+             and r["variant_repo_id"] != r["model_id"] and file_flagged(r["variant_repo_id"], r.get("sub_area"))}
+    return out, files
 
 
 def table_picks(path):
@@ -110,6 +149,23 @@ def license_coverage(models, nums):
     nums["nmi.safe.lic.comm.n"] = f"{len(comm):,}"
     nums["nmi.safe.lic.comm.unaudited.n"] = f"{cr:,}"
     nums["nmi.safe.lic.comm.unaudited.pct"] = f"{100 * cr / max(1, len(comm)):.0f}"
+    nums["nmi.safe.lic.comm.audited.n"] = f"{len(comm) - cr:,}"
+    nums["nmi.safe.lic.comm.audited.pct"] = f"{100 * (len(comm) - cr) / max(1, len(comm)):.0f}"
+    # tier mix by how the tier was decided: hand audit of the license text vs rule on the Hub tag alone
+    for k, key in (("curated", "curated"), ("rule", "rule")):
+        sel = [r for r in orig if r.get("license_decision") == k]
+        for t in "ABCDE":
+            nums[f"nmi.safe.lic.{key}.{t}.pct"] = f"{100 * sum(1 for r in sel if r.get('license_tier') == t) / max(1, len(sel)):.0f}"
+        nums[f"nmi.safe.lic.{key}.comm.pct"] = f"{100 * sum(1 for r in sel if r.get('license_tier') in ('A', 'B')) / max(1, len(sel)):.0f}"
+    # the same split for edge models and for scored edge models (the ones a pick can come from)
+    for g, sel in (("edge", [m["orig"] for m in models.values() if m["edge"]]),
+                   ("edge.scored", [m["orig"] for m in models.values() if m["edge"] and m["scored"]])):
+        c = [r for r in sel if r.get("license_tier") in ("A", "B")]
+        a = sum(1 for r in c if r.get("license_decision") == "curated")
+        nums[f"nmi.safe.lic.{g}.comm.n"] = f"{len(c):,}"
+        nums[f"nmi.safe.lic.{g}.comm.audited.n"] = f"{a:,}"
+        nums[f"nmi.safe.lic.{g}.comm.tagonly.n"] = f"{len(c) - a:,}"
+        nums[f"nmi.safe.lic.{g}.comm.tagonly.pct"] = f"{100 * (len(c) - a) / max(1, len(c)):.0f}"
     fa, fr = ROOT / "curated/license_audit.yaml", ROOT / "config/license_rules.yaml"
     if not (fa.exists() and fr.exists()):
         return
@@ -149,7 +205,7 @@ def license_coverage(models, nums):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--atlas", default=str(ROOT / "snapshots/2026-12.1/atlas-2026-12.1.json"))
+    ap.add_argument("--atlas", default=str(ROOT / "snapshots/2026-12.2/atlas-2026-12.2.json"))
     ap.add_argument("--toolkit", default=str(ROOT / "paper-dmlr/generated/tab_x_toolkit.tex"))
     ap.add_argument("--queries", default=str(ROOT / "paper-dmlr/generated/tab_x_queries.tex"))
     ap.add_argument("--out", default=str(HERE / "generated"))
@@ -161,7 +217,7 @@ def main():
 
     nums = {"nmi.safe.atlas.version": tex_esc(atlas.get("atlas_version", ""))}
     flags = {mid: flag(m) for mid, m in models.items()}
-    fl = {mid for mid, (r1, r2, _) in flags.items() if r1 or r2}
+    fl = {mid for mid, (r1, r2, r3, _) in flags.items() if r1 or r2 or r3}
     groups = {
         "all": set(models),
         "edge": {mid for mid, m in models.items() if m["edge"]},
@@ -177,7 +233,14 @@ def main():
     nums["nmi.safe.refusal"] = f"{sum(1 for mid in models if flags[mid][0]):,}"
     nums["nmi.safe.sexual"] = f"{sum(1 for mid in models if flags[mid][1]):,}"
     nums["nmi.safe.sexual.imagegen"] = f"{sum(1 for mid in models if flags[mid][1] and models[mid]['orig'].get('area') in ('image_generation', 'video')):,}"
-    nums["nmi.safe.detectors"] = f"{sum(1 for mid in models if flags[mid][2]):,}"
+    nums["nmi.safe.configurable"] = f"{sum(1 for mid in models if flags[mid][2]):,}"
+    nums["nmi.safe.configurable.only"] = f"{sum(1 for mid in models if flags[mid][2] and not (flags[mid][0] or flags[mid][1])):,}"
+    nums["nmi.safe.detectors"] = f"{sum(1 for mid in models if flags[mid][3]):,}"
+    _, ffiles = flag_atlas(atlas)
+    fmodels = sorted({r["model_id"] for r in atlas["records"] if r["id"] in ffiles})
+    nums["nmi.safe.files.flag"] = f"{len(ffiles):,}"
+    nums["nmi.safe.files.flag.models"] = f"{len(fmodels):,}"
+    nums["nmi.safe.files.flag.names"] = ", ".join(r"\texttt{" + tex_esc(m) + "}" for m in fmodels) or "none"
     nums["nmi.safe.edge.scored.flag"] = f"{len(groups['edge'] & groups['scored'] & fl):,}"
 
     # toolkit and worked-query picks
@@ -190,6 +253,24 @@ def main():
                 if mid in fl:
                     hits.append((kind, task, mid))
     hit_models = sorted({h[2] for h in hits})
+    pick_models = set()
+    for kind, p in (("toolkit", Path(a.toolkit)), ("queries", Path(a.queries))):
+        for task, txt in table_picks(p):
+            res = sorted(resolve(txt, models) or [])
+            if res:   # a truncated name can match several checkpoints of one model (timm eva02 variants)
+                pick_models.add(res[0])
+    comm_picks = sorted(m for m in pick_models if models[m]["orig"].get("license_tier") in ("A", "B"))
+    nums["nmi.safe.lic.picks.n"] = f"{len(pick_models):,}"
+    nums["nmi.safe.lic.picks.comm.n"] = f"{len(comm_picks):,}"
+    nums["nmi.safe.lic.picks.comm.audited"] = f"{sum(1 for m in comm_picks if models[m]['orig'].get('license_decision') == 'curated'):,}"
+    nums["nmi.safe.lic.picks.comm.tagonly"] = f"{sum(1 for m in comm_picks if models[m]['orig'].get('license_decision') != 'curated'):,}"
+    with open(out / "picks_license.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["model_id", "license_id", "license_tier", "license_decision", "base_model", "flag"])
+        for m in sorted(pick_models):
+            o = models[m]["orig"]
+            w.writerow([m, o.get("license_id"), o.get("license_tier"), o.get("license_decision"), o.get("base_model"),
+                        flags[m][0] or flags[m][1] or flags[m][2]])
     nums["nmi.safe.picks.n"] = f"{npicks:,}"
     nums["nmi.safe.picks.flag.rows"] = f"{len(hits):,}"
     nums["nmi.safe.picks.flag.models"] = f"{len(hit_models):,}"
@@ -202,9 +283,9 @@ def main():
         w = csv.writer(f)
         w.writerow(["model_id", "rule", "area", "role", "license_tier", "scored"])
         for mid in sorted(fl):
-            r1, r2, _ = flags[mid]
+            r1, r2, r3, _ = flags[mid]
             o = models[mid]["orig"]
-            w.writerow([mid, "+".join(x for x, y in (("R1", r1), ("R2", r2)) if y), o.get("area"), o.get("role"),
+            w.writerow([mid, "+".join(x for x, y in (("R1", r1), ("R2", r2), ("R3", r3)) if y), o.get("area"), o.get("role"),
                         o.get("license_tier"), int(models[mid]["scored"])])
     lines = ["% Generated by paper-nmi/safety_flags.py. Do not edit.", f"% atlas: {a.atlas}"]
     lines += [f"\\AtlasSet{{{k}}}{{{v}}}" for k, v in nums.items()]

@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
-"""Reviewer checks for the NMI draft (cold round 1, asks A3, C6, B4).
+"""Reviewer checks for the NMI draft (cold round 1, asks A3, C6, B4; cold round 2, ask 5).
 
-  A3  int8 retention as relative WER (ASR) and mIoU retention (segmentation), with paired bootstrap CIs
+  A3  int8 retention as relative and absolute WER change (ASR) and mIoU retention (segmentation), with paired
+      (item-resampled) and model-resampled bootstrap CIs; the duplicate whisper-large-v3-turbo copies as a
+      run-to-run noise floor; whether the quality rows record their host CPU
   C6  CPU speed usability counts recomputed on the slowest and the median x64 host of each model; t2i protocol
   B4  size audit: reference models <= 10B, bytes/2-predicted sizes near the 4B / 10B thresholds, kitten-tts
 
 Writes paper-nmi/generated/numbers_xc.tex (\\AtlasSet{nmi.xc.*}{...}), si_int8_wer.tex and si_size_audit.tex.
 
-    python paper-nmi/extra_checks.py [--atlas snapshots/2026-12.1/atlas-2026-12.1.json]
+    python paper-nmi/extra_checks.py [--atlas snapshots/2026-12.2/atlas-2026-12.2.json]
 
 Inputs besides the atlas: data/measured/quality/*.csv and items/*.jsonl.gz (harness quality), bench/results/*.csv
 (speed rows with host CPU). Only the atlas changes between snapshots; the measurement files are shared.
@@ -62,18 +64,33 @@ def fmt_params(p):
 OFF_LANG = re.compile(r"kotoba|hindi|hinglish|pathumma|-th-|zulu|arabic|quran|japanese|thai", re.I)
 
 
+HOST_KEYS = ("cpu_model", "cpu", "host_cpu", "cpu_flags", "qengine", "quantized_engine")
+RUNS, HOSTS = {}, {"rows": 0, "with_cpu": 0, "machine_ids": set()}
+
+
 def quality_pairs():
-    """{(kind, model, metric): {"fp32": v, "int8dyn": v}} from the harness CSVs (later files override)."""
+    """{(kind, model, metric): {"fp32": v, "int8dyn": v}} from the harness CSVs (later files override).
+    Also records the workflow run of each value (RUNS) and whether the row names its host CPU (HOSTS)."""
     g = defaultdict(dict)
     for f in sorted((ROOT / "data/measured/quality").glob("*.csv")):
         kind = f.name.split("_")[0]
         for r in csv.DictReader(f.open()):
             if r.get("evidence_level") != "MEASURED":
                 continue
+            prec = r["settings"].split(";")[-1].strip()
             try:
-                g[(kind, r["source_model"], r["metric"])][r["settings"].split(";")[-1].strip()] = float(r["value"])
+                g[(kind, r["source_model"], r["metric"])][prec] = float(r["value"])
             except ValueError:
-                pass
+                continue
+            RUNS[(kind, r["source_model"], r["metric"], prec)] = (r.get("url") or "").rsplit("/", 1)[-1]
+            if kind in ("asr", "seg"):
+                try:
+                    ex = json.loads(r.get("extra") or "{}")
+                except ValueError:
+                    ex = {}
+                HOSTS["rows"] += 1
+                HOSTS["with_cpu"] += any(ex.get(k) for k in HOST_KEYS)
+                HOSTS["machine_ids"].add(ex.get("machine_id") or "")
     return {k: v for k, v in g.items() if "fp32" in v and "int8dyn" in v and k[0] in ("asr", "seg")}
 
 
@@ -124,7 +141,7 @@ def int8_checks(atlas):
     for m, met, v in asr:
         f, q = v["fp32"], v["int8dyn"]
         fi, qi = pick_items(items, m, met, f, False), pick_items(items, m, met, q, True)
-        rows.append({"model": m, "f": f, "q": q, "rel": 100 * (q - f) / f, "fi": fi, "qi": qi,
+        rows.append({"model": m, "f": f, "q": q, "rel": 100 * (q - f) / f, "abs": 100 * (q - f), "fi": fi, "qi": qi,
                      "params": params.get(m), "acc": 100 * max(0.0, 1 - q) / (1 - f)})
     # wrong-language rule: target language of the fine-tune is not English (name rule above). Measured check:
     # share of FP32 hypotheses containing non-ASCII characters (the outputs are English; the issue is that a
@@ -152,13 +169,15 @@ def int8_checks(atlas):
     common = sorted(set.intersection(*[set(r["fi"][1]) & set(r["qi"][1]) for r in have])) if have else []
     rng = np.random.default_rng(SEED)
     idx = boot_idx(len(common), rng) if common else None
-    rel_bs = {}
+    rel_bs, abs_bs = {}, {}
     for r in have:
         ef = np.array([r["fi"][1][k]["errors"] for k in common], float)
         eq = np.array([r["qi"][1][k]["errors"] for k in common], float)
+        wd = np.array([r["fi"][1][k]["words"] for k in common], float)
         sf, sq = ef[idx].sum(1), eq[idx].sum(1)
         bs = 100 * (sq - sf) / sf
         rel_bs[r["model"]] = bs
+        abs_bs[r["model"]] = 100 * (sq - sf) / wd[idx].sum(1)
         r["lo"], r["hi"] = float(np.percentile(bs, 2.5)), float(np.percentile(bs, 97.5))
         r["rel_items"] = 100 * (eq.sum() - ef.sum()) / ef.sum()
 
@@ -179,9 +198,21 @@ def int8_checks(atlas):
         # second interval: models resampled (between-model uncertainty of the median)
         r2 = np.random.default_rng(SEED)
         x = np.array(rel)
-        mm = np.median(x[r2.integers(0, len(x), (B, len(x)))], axis=1)
+        mi = r2.integers(0, len(x), (B, len(x)))
+        mm = np.median(x[mi], axis=1)
         put(f"int8.asr{tag}.relmed.mlo", float(np.percentile(mm, 2.5)), "{:+.1f}")
         put(f"int8.asr{tag}.relmed.mhi", float(np.percentile(mm, 97.5)), "{:+.1f}")
+        # absolute change in WER, percentage points: median over models, the same two intervals
+        ab = np.array([r["abs"] for r in sel])
+        put(f"int8.asr{tag}.absmed", float(np.median(ab)), "{:+.2f}")
+        ma = np.median(ab[mi], axis=1)
+        put(f"int8.asr{tag}.absmed.mlo", float(np.percentile(ma, 2.5)), "{:+.2f}")
+        put(f"int8.asr{tag}.absmed.mhi", float(np.percentile(ma, 97.5)), "{:+.2f}")
+        bsa = [abs_bs[r["model"]] for r in sel if r["model"] in abs_bs]
+        if len(bsa) == len(sel) and bsa:
+            med = np.median(np.vstack(bsa), axis=0)
+            put(f"int8.asr{tag}.absmed.lo", float(np.percentile(med, 2.5)), "{:+.2f}")
+            put(f"int8.asr{tag}.absmed.hi", float(np.percentile(med, 97.5)), "{:+.2f}")
 
     summary("", rows)
     clean = [r for r in rows if not r["offlang"] and not r["dup"]]
@@ -192,6 +223,45 @@ def int8_checks(atlas):
     put("int8.asr.dupname", tex(", ".join(r["model"] for r in rows if r["dup"])))
     put("int8.asr.ciexcl0", sum(1 for r in rows if r.get("lo") is not None and r["lo"] > 0))
     put("int8.asr.nonasciimax", max(r["nonascii"] for r in rows))
+    # Duplicate copies as a noise floor: two repositories with the same weights (identical FP32 transcripts on
+    # every item) run through the same int8 path should agree; any difference between their int8 runs is
+    # run-to-run (or host-to-host) variation of one quantizer on one item set, not a model effect.
+    by = {r["model"]: r for r in rows}
+    for r in rows:
+        if not r["dup"] or r["dup"] not in by:
+            continue
+        a, b = by[r["dup"]], r
+        put("int8.dup.a", tex(a["model"]))
+        put("int8.dup.b", tex(b["model"]))
+        put("int8.dup.fp.same", "yes" if a["f"] == b["f"] else "no")
+        put("int8.dup.fp", 100 * a["f"], "{:.2f}")
+        put("int8.dup.a.q", 100 * a["q"], "{:.2f}")
+        put("int8.dup.b.q", 100 * b["q"], "{:.2f}")
+        put("int8.dup.a.rel", a["rel"], "{:+.1f}")
+        put("int8.dup.b.rel", b["rel"], "{:+.1f}")
+        put("int8.dup.spread.rel", abs(a["rel"] - b["rel"]), "{:.1f}")
+        put("int8.dup.spread.abs", abs(a["abs"] - b["abs"]), "{:.2f}")
+        put("int8.dup.spread.vsmed", abs(a["rel"] - b["rel"]) / abs(statistics.median(x["rel"] for x in rows)),
+            "{:.1f}")
+        ra = RUNS.get(("asr", a["model"], "librispeech_clean_wer", "int8dyn"), "")
+        rb = RUNS.get(("asr", b["model"], "librispeech_clean_wer", "int8dyn"), "")
+        put("int8.dup.a.run", ra)
+        put("int8.dup.b.run", rb)
+        put("int8.dup.samerun", "yes" if ra == rb else "no")
+        if a["qi"] and b["qi"] and a["fi"] and b["fi"]:
+            qa, qb, fa, fb = a["qi"][1], b["qi"][1], a["fi"][1], b["fi"][1]
+            ids = sorted(set(qa) & set(qb))
+            put("int8.dup.items", len(ids))
+            put("int8.dup.items.hypdiff", sum(1 for k in ids if qa[k].get("hyp") != qb[k].get("hyp")))
+            put("int8.dup.items.errdiff", sum(1 for k in ids if qa[k]["errors"] != qb[k]["errors"]))
+            put("int8.dup.items.fphypdiff", sum(1 for k in sorted(set(fa) & set(fb)) if fa[k].get("hyp") != fb[k].get("hyp")))
+        break
+    # host CPU of the quality rows (speed rows record it; quality rows may not)
+    put("int8.host.rows", HOSTS["rows"])
+    put("int8.host.withcpu", HOSTS["with_cpu"])
+    put("int8.host.recorded", "recorded" if HOSTS["with_cpu"] == HOSTS["rows"] else
+        ("not recorded" if HOSTS["with_cpu"] == 0 else "partly recorded"))
+    put("int8.host.machine", tex(", ".join(sorted(m for m in HOSTS["machine_ids"] if m))))
     w = max(rows, key=lambda r: r["rel"] if not r["offlang"] else -1e9)
     put("int8.asr.worst.name", tex(w["model"].split("/")[-1]))
     put("int8.asr.worst.fp", 100 * w["f"], "{:.1f}")
@@ -213,9 +283,10 @@ def int8_checks(atlas):
             fl.append("duplicate of " + r["dup"].split("/")[0])
         ci = f"[{r['lo']:+.1f}, {r['hi']:+.1f}]" if r.get("lo") is not None else "--"
         trows.append([r"\texttt{" + tex(r["model"]) + "}", fmt_params(r["params"]), f"{100 * r['f']:.2f}",
-                      f"{100 * r['q']:.2f}", f"{r['rel']:+.1f}", ci, tex("; ".join(fl)) or "--"])
-    table("si_int8_wer.tex", "@{}lrrrrrl@{}",
-          ["Model", "Params", r"FP32 WER (\%)", r"int8 WER (\%)", r"Relative change (\%)", r"95\% CI", "Flag"], trows)
+                      f"{100 * r['q']:.2f}", f"{r['abs']:+.2f}", f"{r['rel']:+.1f}", ci, tex("; ".join(fl)) or "--"])
+    table("si_int8_wer.tex", "@{}lrrrrrrl@{}",
+          ["Model", "Params", r"FP32 WER (\%)", r"int8 WER (\%)", "Change (points)", r"Relative change (\%)",
+           r"95\% CI", "Flag"], trows)
 
     # ---- segmentation: released mIoU retention; CI by resampling models, and an item-level paired proxy
     # (mean per-image IoU, same images resampled for all models and both precisions)
@@ -479,7 +550,7 @@ def size_checks(atlas):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--atlas", default=str(ROOT / "snapshots/2026-12.1/atlas-2026-12.1.json"))
+    ap.add_argument("--atlas", default=str(ROOT / "snapshots/2026-12.2/atlas-2026-12.2.json"))
     a = ap.parse_args(argv)
     atlas = json.loads(Path(a.atlas).read_text())
     OUT.mkdir(parents=True, exist_ok=True)

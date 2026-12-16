@@ -440,48 +440,183 @@ for r in ten.get("rows", []):
                       open_since=(last - o[-1]["start"]) if o else None, same=bool(o) and o[-1]["model"] == f[-1]["model"],
                       fit=f, open=o))
 trows.sort(key=lambda x: (-x["fit_since"], x["lab"]))
-rows = []
-for x in trows:
-    rows.append(f"{tex(x['lab'])} ({tex(x['metric'])}) & {x['n']} & {x['fit_n']} & {x['fit_cur']} & {x['fit_since']} & "
-                f"{x['open_n']} & {'same' if x['same'] else x['open_cur']} & {x['open_since'] if x['open_since'] is not None else '--'}")
-table("si_tenure", "lrrlrrlr",
-      r"Task (metric) & $n$ & Fit leaders & Current fitting leader & Months & Open leaders & Current open leader & Months",
-      rows)
 put("si.ten.metrics", len(trows))
 put("si.ten.same", sum(1 for x in trows if x["same"]))
 put("si.ten.single", sum(1 for x in trows if x["fit_n"] == 1))
 
-# Kaplan-Meier of a fitting leader's spell (completed spells are events, current spells are censored)
-def km(done, cur):
-    t = sorted(set(done))
-    s, out, at = 1.0, [(0, 1.0)], None
-    for u in t:
-        n_at = sum(1 for x in done if x >= u) + sum(1 for x in cur if x >= u)
-        d = sum(1 for x in done if x == u)
-        s *= 1 - d / n_at
-        out.append((u, s))
+# ---------------------------------------------------------------------------------------------------------------
+# Kaplan-Meier of leader spells (completed spells are events, running spells are censored), overall and stratified
+# by whether the metric's source is still adding scores at the snapshot (item 8 of the round-2 review)
+# ---------------------------------------------------------------------------------------------------------------
+LAST = len(months) - 1
+# A metric's source is ACTIVE if a model released in the six months before the replay's last month end
+# (2026-12-01) carries a measured or published score on it, any size; otherwise FROZEN. Sensitivity: 12 months.
+ACTIVE_FROM = {"6": "2026-06-01", "12": "2025-12-01"}
+MONTHNAME = {"01": "January", "02": "February", "03": "March", "04": "April", "05": "May", "06": "June",
+             "07": "July", "08": "August", "09": "September", "10": "October", "11": "November", "12": "December"}
+
+
+def human(d):
+    return f"{int(d[8:10])} {MONTHNAME[d[5:7]]} {d[:4]}"
+
+
+def spells(r, who, drop_lt=False):
+    """(months as leader, ended?) per spell; drop_lt leaves out spells running from the first replay month,
+    whose start is left-truncated."""
+    out = []
+    for sp in r[who]:
+        if drop_lt and sp["start"] == 0:
+            continue
+        end = sp["end"] if sp["end"] is not None else LAST
+        out.append((end - sp["start"], sp["end"] is not None))
     return out
 
 
-kmf = km(ten["fit"]["done"], ten["fit"]["current"])
-kmo = km(ten["open"]["done"], ten["open"]["current"])
+def km(sp):
+    s, out = 1.0, [(0, 1.0)]
+    for u in sorted({d for d, e in sp if e}):
+        n_at = sum(1 for d, _ in sp if d >= u)
+        d_ = sum(1 for d, e in sp if e and d == u)
+        s *= 1 - d_ / n_at
+        out.append((u, s))
+    return out
 
 
 def kmmed(c):
     return next((u for u, s in c if s <= 0.5), None)
 
 
-put("si.ten.km.fit.median", kmmed(kmf) if kmmed(kmf) is not None else "not reached")
-put("si.ten.km.open.median", kmmed(kmo) if kmmed(kmo) is not None else "not reached")
-s12 = [s for u, s in kmf if u <= 12][-1]
-put("si.ten.km.fit.s12", 100 * s12, "{:.0f}")
-s12o = [s for u, s in kmo if u <= 12][-1]
-put("si.ten.km.open.s12", 100 * s12o, "{:.0f}")
+def s_at(c, t=12):
+    return [s for u, s in c if u <= t][-1]
 
-fig = plt.figure(figsize=(7.2, 6.2), constrained_layout=True)
-gs = fig.add_gridspec(1, 3, width_ratios=[2.4, 0.05, 1])
-axA = fig.add_subplot(gs[0, 0])
+
+def logrank(a, b):
+    """Two-sample log-rank test (Mantel-Haenszel variance); returns chi-square (1 df) and p."""
+    allsp = [(d, e, 0) for d, e in a] + [(d, e, 1) for d, e in b]
+    o = ex = v = 0.0
+    for u in sorted({d for d, e, _ in allsp if e}):
+        n = sum(1 for d, _, _ in allsp if d >= u)
+        n1 = sum(1 for d, _, g in allsp if d >= u and g == 0)
+        dd = sum(1 for d, e, _ in allsp if e and d == u)
+        o += sum(1 for d, e, g in allsp if e and d == u and g == 0)
+        ex += dd * n1 / n
+        if n > 1:
+            v += dd * (n1 / n) * (1 - n1 / n) * (n - dd) / (n - 1)
+    if v == 0:
+        return 0.0, 1.0
+    chi = (o - ex) ** 2 / v
+    return chi, math.erfc(math.sqrt(chi / 2))
+
+
+def perm_p(per_metric, n_active, chi_obs, n_perm=10000, seed=0):
+    """Permutation p: the active/frozen labels are shuffled across metrics (spells of one metric stay together)."""
+    rng = np.random.default_rng(seed)
+    hit = 0
+    for _ in range(n_perm):
+        idx = rng.permutation(len(per_metric))
+        a = [x for i in idx[:n_active] for x in per_metric[i]]
+        b = [x for i in idx[n_active:] for x in per_metric[i]]
+        hit += logrank(a, b)[0] >= chi_obs - 1e-12
+    return (hit + 1) / (n_perm + 1)
+
+
+def fmt_p(p):
+    return f"{p:.2f}" if p >= 0.01 else f"{p:.3f}"
+
+
+def fmt_med(c):
+    m_ = kmmed(c)
+    return "not reached" if m_ is None else str(m_)
+
+
+trs = [r for r in ten["rows"] if r["fit"]]
+kmf = km([x for r in trs for x in spells(r, "fit")])
+kmo = km([x for r in trs for x in spells(r, "open")])
+put("si.ten.km.fit.median", fmt_med(kmf))
+put("si.ten.km.open.median", fmt_med(kmo))
+put("si.ten.km.fit.s12", 100 * s_at(kmf), "{:.0f}")
+put("si.ten.km.open.s12", 100 * s_at(kmo), "{:.0f}")
+put("si.ten.n.perm", "10,000")
+put("si.ten.active.from", human(ACTIVE_FROM["6"]))
+put("si.ten.active12.from", human(ACTIVE_FROM["12"]))
+STRATA = {}
+for win, cut in ACTIVE_FROM.items():
+    act = [r for r in trs if r.get("last_rel", "") >= cut]
+    fro = [r for r in trs if r.get("last_rel", "") < cut]
+    STRATA[win] = (act, fro)
+    for who in ("fit", "open"):
+        for lt in (False, True):
+            A = [x for r in act for x in spells(r, who, lt)]
+            Fz = [x for r in fro for x in spells(r, who, lt)]
+            chi, p = logrank(A, Fz)
+            pp = perm_p([spells(r, who, lt) for r in act + fro], len(act), chi)
+            pre = "si.ten" + ("" if win == "6" else ".w12") + ("" if who == "fit" else ".open") + (".lt" if lt else "")
+            for lab, grp, sp in (("active", act, A), ("frozen", fro, Fz)):
+                c = km(sp)
+                put(f"{pre}.km.{lab}.metrics", len(grp))
+                put(f"{pre}.km.{lab}.spells", len(sp))
+                put(f"{pre}.km.{lab}.events", sum(1 for _, e in sp if e))
+                put(f"{pre}.km.{lab}.median", fmt_med(c))
+                put(f"{pre}.km.{lab}.s12", 100 * s_at(c), "{:.0f}")
+            put(f"{pre}.logrank.chi2", chi, "{:.2f}")
+            put(f"{pre}.logrank.p", fmt_p(p))
+            put(f"{pre}.perm.p", fmt_p(pp))
+act6, fro6 = STRATA["6"]
+put("si.ten.active.names", ", ".join(f"{tex(nm[r['metric']])} ({tex(r['metric'])})" for r in act6))
+# current (running) spells of the fitting leader per stratum: how long today's leaders have led
+for lab, grp in (("active", act6), ("frozen", fro6)):
+    cur = [LAST - r["fit"][-1]["start"] for r in grp]
+    put(f"si.ten.cur.{lab}.n", len(cur))
+    put(f"si.ten.cur.{lab}.median", float(np.median(cur)), "{:.0f}")
+    put(f"si.ten.cur.{lab}.ge12", sum(1 for x in cur if x >= 12))
+# exact (Fisher) test on "the current fitting leader has led for a year or more", active vs frozen
+_a1 = sum(1 for r in act6 if LAST - r["fit"][-1]["start"] >= 12)
+_f1 = sum(1 for r in fro6 if LAST - r["fit"][-1]["start"] >= 12)
+_na, _nf = len(act6), len(fro6)
+
+
+def _hyper(k, K=_a1 + _f1, n=_na, N=_na + _nf):
+    return math.comb(K, k) * math.comb(N - K, n - k) / math.comb(N, n)
+
+
+_pobs = _hyper(_a1)
+put("si.ten.cur.fisher.p", fmt_p(sum(_hyper(k) for k in range(0, min(_a1 + _f1, _na) + 1)
+                                     if _hyper(k) <= _pobs * (1 + 1e-9))))
+STATUS = {r["metric"]: ("active" if r in act6 else "frozen") for r in trs}
+
+# Table of leaders per metric (with the source status)
+rows = []
+for x in trows:
+    rows.append(f"{tex(x['lab'])} ({tex(x['metric'])}) & {STATUS.get(x['metric'], '--')} & {x['n']} & {x['fit_n']} & "
+                f"{x['fit_cur']} & {x['fit_since']} & {x['open_n']} & {'same' if x['same'] else x['open_cur']} & "
+                f"{x['open_since'] if x['open_since'] is not None else '--'}")
+table("si_tenure", "llrrlrrlr",
+      r"Task (metric) & Source & $n$ & Fit leaders & Current fitting leader & Months & Open leaders & "
+      r"Current open leader & Months", rows)
+
+# Stratified summary table
+srows = []
+for who, wl in (("fit", "Best model that fits 16\\,GB"), ("open", "Best open model")):
+    for win, lt, desc in (("6", False, "six-month window"), ("6", True, "six-month window, no left-truncated spells"),
+                          ("12", False, "twelve-month window")):
+        pre = "si.ten" + ("" if win == "6" else ".w12") + ("" if who == "fit" else ".open") + (".lt" if lt else "")
+        cells = []
+        for lab in ("active", "frozen"):
+            cells += [f"{NUM[pre + f'.km.{lab}.metrics']}", f"{NUM[pre + f'.km.{lab}.events']}/{NUM[pre + f'.km.{lab}.spells']}",
+                      NUM[pre + f".km.{lab}.median"].replace("not reached", "n.r."), NUM[pre + f".km.{lab}.s12"] + r"\%"]
+        srows.append(f"{wl}, {desc} & " + " & ".join(cells) + f" & {NUM[pre + '.logrank.p']} & {NUM[pre + '.perm.p']}")
+table("si_tenure_strata", "lrrrrrrrrrr",
+      r"& \multicolumn{4}{c}{Active sources} & \multicolumn{4}{c}{Frozen sources} & \multicolumn{2}{c}{$p$} \\" "\n"
+      r"\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(l){10-11}" "\n"
+      r"Leader, stratification & Metrics & Ended/spells & Median & On top at 12 mo & Metrics & Ended/spells & Median & "
+      r"On top at 12 mo & Log-rank & Perm.", srows)
+
+fig = plt.figure(figsize=(7.2, 6.6), constrained_layout=True)
+gs = fig.add_gridspec(3, 3, width_ratios=[2.4, 0.05, 1])
+axA = fig.add_subplot(gs[:, 0])
 axB = fig.add_subplot(gs[0, 2])
+axC = fig.add_subplot(gs[1, 2], sharex=axB)
+axD = fig.add_subplot(gs[2, 2], sharex=axB)
 for i, x in enumerate(trows):
     for j, sp in enumerate(x["fit"]):
         e = sp["end"] if sp["end"] is not None else len(months)
@@ -489,33 +624,127 @@ for i, x in enumerate(trows):
                  edgecolor="white", lw=0.4)
     for sp in x["open"][1:]:
         axA.plot(sp["start"], i - 0.42, marker="v", ms=3, color=st.BLUE, ls="none")
-axA.set_yticks(range(len(trows)), [f"{x['lab']} ({x['metric']})" if len(x['lab']) < 30 else x['lab'] for x in trows],
-               fontsize=6.5)
+axA.set_yticks(range(len(trows)),
+               [(f"{x['lab']} ({x['metric']})" if len(x['lab']) < 30 else x['lab'])
+                + (" *" if STATUS.get(x["metric"]) == "active" else "") for x in trows], fontsize=6.5)
 axA.invert_yaxis()
 ticks = [k for k, m in enumerate(months) if m[5:7] in ("01", "07")]
 axA.set_xticks(ticks, [months[k][:7] for k in ticks], fontsize=8)
 axA.set_xlim(0, len(months))
-axA.set_xlabel("Month end")
+axA.set_xlabel("Month end  (* source active at the snapshot)")
 axA.plot([], [], marker="v", color=st.BLUE, ls="none", ms=4, label="new best open model")
 axA.barh([], [], color=st.RED, label="best model that fits 16 GB (alternating spells)")
-axA.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, 1.06), ncol=2)
-for c, col, labl in ((kmf, st.RED, "fits 16 GB"), (kmo, st.BLUE, "best open")):
+axA.legend(frameon=False, fontsize=7, loc="upper center", bbox_to_anchor=(0.5, 1.04), ncol=2)
+TMAX = LAST
+
+
+def step(ax, c, **kw):
     xs, ys = [0], [1.0]
     for u, s in c[1:]:
         xs += [u, u]
         ys += [ys[-1], s]
-    xs.append(max(ten["fit"]["current"] + ten["fit"]["done"]))
+    xs.append(TMAX)
     ys.append(ys[-1])
-    axB.plot(xs, ys, color=col, lw=1.5, label=labl)
-axB.set_xlabel("Months as leader")
-axB.set_ylabel("Share of leaders still on top")
-axB.set_ylim(0, 1.02)
-axB.axhline(0.5, color=st.GRAY, ls="--", lw=0.8)
-axB.legend(frameon=False, fontsize=8)
-st.panel_labels([axA, axB])
+    ax.plot(xs, ys, **kw)
+
+
+step(axB, kmf, color=st.RED, lw=1.5, label="fits 16 GB")
+step(axB, kmo, color=st.BLUE, lw=1.5, label="best open")
+axB.set_title("all sources", fontsize=7, loc="right")
+for ax, who, ttl in ((axC, "fit", "fits 16 GB"), (axD, "open", "best open")):
+    col = st.RED if who == "fit" else st.BLUE
+    step(ax, km([x for r in act6 for x in spells(r, who)]), color=col, lw=1.5, label="active source")
+    step(ax, km([x for r in fro6 for x in spells(r, who)]), color=col, lw=1.5, ls=":", label="frozen source")
+    pre = "si.ten" + ("" if who == "fit" else ".open")
+    ax.set_title(f"log-rank p = {NUM[pre + '.logrank.p']}", fontsize=7, loc="right")
+    ax.legend(frameon=False, fontsize=6.5, loc=("lower left" if who == "fit" else "upper right"), handlelength=1.6)
+for ax, yl in ((axB, "Still on top"), (axC, "Fitting leader on top"), (axD, "Open leader on top")):
+    ax.set_ylim(0, 1.02)
+    ax.axhline(0.5, color=st.GRAY, ls="--", lw=0.8)
+    ax.set_ylabel(yl, fontsize=8)
+axD.set_xlabel("Months as leader")
+axB.legend(frameon=False, fontsize=7, loc="lower left")
+st.panel_labels([axA, axB, axC, axD])
 fig.savefig(OUT / "fig_si_tenure.pdf", bbox_inches="tight", pad_inches=0.02)
 fig.savefig(OUT / "fig_si_tenure.png", dpi=150, bbox_inches="tight", pad_inches=0.02)
 plt.close(fig)
+
+# ---------------------------------------------------------------------------------------------------------------
+# Score age per source (item 8): every published score on an original model that the paper uses (self-reported
+# card values and IFEval runs without the chat template are removed by paper-dmlr/paper_inputs.py), with the
+# undated ones counted apart (rule R8: no date unless the source gives one), and the harness scores for contrast
+# ---------------------------------------------------------------------------------------------------------------
+fresh = json.loads((GEN / "nmi_fresh.json").read_text())
+S0 = fresh["snapshot_month_end"]
+SRC = {"ifeval": "Open LLM Leaderboard v2 (archived)", "bigcodebench_complete": "BigCodeBench leaderboard",
+       "gpqa_diamond": "Epoch AI Benchmarking Hub", "swebench_verified": "Epoch AI Benchmarking Hub",
+       "lmarena_text": "LMArena text arena", "t2i_arena": "LMArena image arenas", "edit_arena": "LMArena image arenas",
+       "mathvista": "OpenCompass VLMEvalKit", "mmmu_val": "OpenCompass VLMEvalKit", "ocrbench": "OpenCompass VLMEvalKit",
+       "vbench_total": "VBench leaderboards", "vbench_i2v": "VBench leaderboards", "omnibench": "OmniBench leaderboard",
+       "imagenet_top1": "timm ImageNet results", "mteb_mean": "MTEB leaderboard", "livecodebench": "LiveCodeBench",
+       "longbench_v2": "LongBench v2 leaderboard", "ruler_128k": "RULER README", "mmau": "MMAU leaderboard",
+       "videomme": "Video-MME leaderboard", "voicebench": "VoiceBench leaderboard"}
+
+
+def age_months(d):
+    from datetime import date as _d
+    return max((_d.fromisoformat(S0) - _d.fromisoformat(d)).days / 30.44, 0.0)
+
+
+bysrc = defaultdict(list)
+for x in fresh["scores"]:
+    src = "Atlas harness (measured)" if x["ev"] == "MEASURED" else SRC.get(x["metric"], x["metric"])
+    bysrc[src].append(x)
+frows, srcmed, pub_ages = [], [], []
+for src, xs in bysrc.items():
+    dated = [age_months(x["asof"]) for x in xs if x["asof"]]
+    und = sum(1 for x in xs if not x["asof"])
+    newest_rel = max((x["rel"] for x in xs if x["rel"]), default="")
+    status = "active" if newest_rel >= ACTIVE_FROM["6"] else "frozen"
+    med = float(np.median(dated)) if dated else None
+    if src != "Atlas harness (measured)":
+        pub_ages += dated
+        if med is not None:
+            srcmed.append(med)
+    frows.append(dict(src=src, metrics=sorted({x["metric"] for x in xs}), n=len(xs), und=und, med=med,
+                      gt12=(100 * float(np.mean([a_ > 12 for a_ in dated])) if dated else None),
+                      newest=max((x["asof"] for x in xs if x["asof"]), default=""), status=status))
+frows.sort(key=lambda r: (r["src"].startswith("Atlas"), -r["n"]))
+rows = []
+for r in frows:
+    mets = ", ".join(tex(m) for m in r["metrics"]) if len(r["metrics"]) <= 3 else f"{len(r['metrics'])} metrics"
+    med_s = "--" if r["med"] is None else f"{r['med']:.0f}"
+    gt_s = "--" if r["gt12"] is None else f"{r['gt12']:.0f}" + r"\%"
+    rows.append(f"{tex(r['src'])} & {mets} & {r['n']} & {r['und']} & {med_s} & {gt_s} & {r['newest'] or '--'} & "
+                f"{r['status']}")
+table("si_fresh_src", "llrrrrll",
+      r"Source & Metrics & Scores & Undated & Median age (mo) & $>$12 mo & Newest score date & Status", rows)
+pub = [r for r in frows if not r["src"].startswith("Atlas")]
+put("si.fresh.src.n", len(pub))
+put("si.fresh.pub.n", f"{sum(r['n'] for r in pub):,}")
+put("si.fresh.pub.undated", f"{sum(r['und'] for r in pub):,}")
+put("si.fresh.pub.dated", f"{len(pub_ages):,}")
+put("si.fresh.pub.median", float(np.median(pub_ages)), "{:.0f}")
+put("si.fresh.pub.gt12", 100 * float(np.mean([a_ > 12 for a_ in pub_ages])), "{:.0f}")
+put("si.fresh.srcw.median", float(np.median(srcmed)), "{:.0f}")
+put("si.fresh.src.dated.n", len(srcmed))
+put("si.fresh.src.undatedonly.n", sum(1 for r in pub if r["med"] is None))
+put("si.fresh.src.undatedonly.names", ", ".join(tex(r["src"]) for r in pub if r["med"] is None))
+_big2 = [r for r in pub if r["src"] in ("Open LLM Leaderboard v2 (archived)", "OpenCompass VLMEvalKit")]
+put("si.fresh.top2.n", sum(r["n"] - r["und"] for r in _big2))
+put("si.fresh.top2.pct", 100 * sum(r["n"] - r["und"] for r in _big2) / len(pub_ages), "{:.0f}")
+_rest = [age_months(x["asof"]) for src, xs in bysrc.items() if src not in {r["src"] for r in _big2}
+         and not src.startswith("Atlas") for x in xs if x["asof"]]
+put("si.fresh.rest.n", len(_rest))
+put("si.fresh.rest.median", float(np.median(_rest)), "{:.0f}")
+put("si.fresh.cutoff", human(S0))
+put("si.rel2026.cutoff", human("2026-12-01"))  # 2026 releases counted by the replay (x.retro.releases.2026)
+# undated published scores in the released file (rule R8 count before the correction) against those the paper uses
+_r8 = re.search(r"\\AtlasSet\{dmlr\.rule\.R8\.before\}\{([\d,]+)\}", (GEN / "numbers_dmlr.tex").read_text())
+if _r8:
+    put("si.fresh.undated.unused", int(_r8.group(1).replace(",", "")) - sum(r["und"] for r in pub))
+put("si.fresh.active.n", sum(1 for r in pub if r["status"] == "active"))
+put("si.fresh.frozen.n", sum(1 for r in pub if r["status"] == "frozen"))
 
 (OUT / "numbers_si.tex").write_text("".join(f"\\AtlasSet{{{k}}}{{{v}}}\n" for k, v in sorted(NUM.items())))
 print(f"{len(NUM)} numbers; tables and figures in {OUT}")

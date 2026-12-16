@@ -1,20 +1,20 @@
 {
-  "generated_at": "2026-12-16T05:19:47+00:00",
+  "generated_at": "2026-12-16T05:48:08+00:00",
   "placeholder": false,
   "font": "Helvetica",
   "inputs": {
     "atlas": {
-      "path": "/tmp/atlas-dmlr-inputs/site/data/atlas.json",
+      "path": "/tmp/atlas-dmlr-inputs-ten/site/data/atlas.json",
       "sha256": "0a9a35f7c3eaa7ffd4f3ee1a129681bfdee3a77c5f89842107a3b5de9af66e65",
       "atlas_version": "2026-12.2",
       "schema_version": "0.4.0"
     },
     "router": {
-      "path": "/tmp/atlas-dmlr-inputs/bench/router/results/summary.json",
+      "path": "/tmp/atlas-dmlr-inputs-ten/bench/router/results/summary.json",
       "sha256": "d48465d66559216eec9c4a4c39610c5fa643e6e7334f3150400befa9a98df54a"
     },
     "calibration": {
-      "path": "/tmp/atlas-dmlr-inputs/bench/results/calibration.csv",
+      "path": "/tmp/atlas-dmlr-inputs-ten/bench/results/calibration.csv",
       "sha256": "2c21d0420ba85b7366bd5ebe17c39c40d4510b72a9eecc75c1775f49361b650b"
     }
   },

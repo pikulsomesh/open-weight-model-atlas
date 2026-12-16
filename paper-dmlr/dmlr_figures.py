@@ -361,6 +361,28 @@ def main(argv=None):
         return res
     _AN.retrospective = _rt
 
+    # NMI (SI freshness per source): every measured or published score on an original model that the freshness
+    # table sees, dated or not, so the SI can count undated scores and give the age per source
+    # (paper-nmi/si_tables.py reads nmi_fresh.json)
+    _fresh_keep = []
+    _fr_orig = _AN.freshness
+
+    def _fr(atlas_, nums_, path_, *a_, **kw_):
+        for r_ in atlas_["records"]:
+            if r_.get("quant_method") != "none":
+                continue
+            for m_, v_ in (r_.get("raw_scores") or {}).items():
+                if v_.get("evidence_level") not in ("MEASURED", "PUBLISHED"):
+                    continue
+                if str(v_.get("settings", "")).startswith("self"):
+                    continue
+                _fresh_keep.append(dict(metric=m_, area=r_.get("area") or "other", ev=v_["evidence_level"],
+                                        asof=str(v_.get("as_of") or "")[:10], model=r_["model_id"],
+                                        rel=(r_.get("release_date") or "")[:10],
+                                        settings=str(v_.get("settings", ""))[:60]))
+        return _fr_orig(atlas_, nums_, path_, *a_, **kw_)
+    _AN.freshness = _fr
+
     # NMI: keep the measured/published reach grid so it can be summarised per area
     _reach_keep = {}
     _reach_orig = F.reach_data
@@ -370,6 +392,30 @@ def main(argv=None):
         _reach_keep[mode] = res
         return res
     F.reach_data = _reach
+
+    # Pick tables (local toolkit, worked queries) never suggest a safety-modified model: models flagged by
+    # paper-nmi/safety_flags.py (refusal removed, sexual content, safety-configurable / declared uncensored), and
+    # files whose own repository is flagged, are removed from the atlas these two tables select from.
+    sys.path.append(str(HERE.parent / "paper-nmi"))
+    import safety_flags as SF
+    import analyses as _AN2
+
+    def _unflagged(atlas_):
+        fl_models, fl_files = SF.flag_atlas(atlas_)
+        recs_ = [r for r in atlas_["records"] if r["model_id"] not in fl_models and r["id"] not in fl_files]
+        cells_ = [c for c in atlas_.get("cells") or [] if c.get("model_id") not in fl_models
+                  and c.get("best_variant_id") not in fl_files]
+        return dict(atlas_, records=recs_, cells=cells_)
+    _tk_orig, _wq_orig = _AN2.toolkit, _AN2.worked_queries
+    _AN2.toolkit = lambda atlas_, subs_, nums_, path_: _tk_orig(_unflagged(atlas_), subs_, nums_, path_)
+    def _wq(atlas_, nums_, path_):
+        # the audit of released cells (x.qaudit.*) covers every cell of the snapshot, flagged or not
+        full = F.Numbers(False)
+        _wq_orig(atlas_, full, Path("/tmp/tab_x_queries_unfiltered.tex"))
+        res = _wq_orig(_unflagged(atlas_), nums_, path_)
+        nums_.vals.update({k: v for k, v in full.vals.items() if k.startswith("x.qaudit.")})
+        return res
+    _AN2.worked_queries = _wq
 
     out = Path(a.out)
     F.main(["--atlas", a.atlas, "--out", str(out)])
@@ -473,6 +519,14 @@ def main(argv=None):
         _ten["rows"] = []
         for r in _rows:
             row = {"sub": r["sub"], "metric": r["metric"], "n": r["n"], "big": bool(r.get("big")), "under": bool(r.get("under"))}
+            # source activity (NMI SI tenure strata): newest Hub release date among all models scored on the metric
+            # (any size), newest source date of a score, and the evidence levels present
+            _pts = r["f"]["pts"]
+            row["last_rel"] = max((x["rel"] for x in _pts if x["rel"]), default="")
+            row["last_asof"] = max((x["asof"] for x in _pts if x["asof"]), default="")
+            row["undated"] = sum(1 for x in _pts if not x["asof"])
+            row["ev"] = sorted({x["ev"] for x in _pts})
+            row["rels"] = sorted(x["rel"] for x in _pts if x["rel"])
             for who, w in (("fit", "e"), ("open", "o")):
                 sp, prev = [], None
                 for k, x in enumerate(r["ser"]):
@@ -486,6 +540,8 @@ def main(argv=None):
                 row[who] = sp
             _ten["rows"].append(row)
         (out / "nmi_tenure.json").write_text(json.dumps(_ten))
+        if _fresh_keep:
+            (out / "nmi_fresh.json").write_text(json.dumps({"snapshot_month_end": "2026-12-01", "scores": _fresh_keep}))
         HAND = ("lmarena_text", "gpqa_diamond")
         _gap = [r for r in _rows if r["big"] and not r["under"] and r["metric"] not in HAND]
         nums.set("dmlr.retro.nohand.n", len(_gap))
@@ -646,12 +702,49 @@ def main(argv=None):
 
     plt, st = F.setup_style()
     fig, axes = plt.subplots(1, 3, figsize=(6.0, 2.5), layout="constrained",
-                             gridspec_kw={"width_ratios": [0.85, 1.1, 1.25]})
-    F.draw_retention_size(axes[0], st, nontext)
+                             gridspec_kw={"width_ratios": [1.0, 1.05, 1.2]})
+    # A: int8 speech recognition as relative change in word error rate (WER), by size band. Retained word
+    # accuracy, 1 - WER, sits near 100% whenever WER is small, so the panel shows the error rate itself; the
+    # median retained word accuracy goes in the caption for contrast. Vision retention is in the Extended Data table.
     import matplotlib.lines as ml
-    axes[0].legend(handles=[ml.Line2D([], [], marker=st.AREA_MARKER[a], ls="", mfc="none", mec=st.AREA_COLOR[a],
-                                      label=st.AREA_LABEL[a]) for a in ("speech", "vision")],
-                   loc="center right", frameon=False, handletextpad=0.2)
+    ax = axes[0]
+    cv_ = csv_values(root)
+    sp_ = []
+    for p in nontext:
+        f_, q_ = cv_.get((p["model"], p["metric"], "fp32")), cv_.get((p["model"], p["metric"], "int8dyn"))
+        if p["area"] == "speech" and "wer" in p["metric"] and f_ and q_ is not None:
+            sp_.append({"size": p["size"], "rel": 100 * (q_ - f_) / f_, "acc": p["ret"],
+                        "off": bool(NON_ENGLISH.search(p["model"]))})
+    lo_, hi_ = -20, 100
+    buckets = [b for b in F.SIZE_BUCKETS if any(s["size"] == b for s in sp_)]
+    col = st.AREA_COLOR["speech"]
+    ax.axhline(0, color="0.45", linewidth=0.8, zorder=1)
+    nout = 0
+    for j, b in enumerate(buckets):
+        xs = sorted((s for s in sp_ if s["size"] == b), key=lambda s: s["rel"])
+        step = min(0.07, 0.7 / max(len(xs), 1))
+        for k, s in enumerate(xs):
+            x = j + (k - (len(xs) - 1) / 2) * step
+            c_ = "0.55" if s["off"] else col
+            if s["rel"] > hi_:          # off-scale: arrow at the top, value printed
+                ax.scatter([x], [hi_ - 4], marker="^", s=14, color=c_, zorder=3)
+                ax.annotate(f"+{s['rel']:,.0f}%", (x, hi_ - 4), xytext=(5, -9 * nout), textcoords="offset points",
+                            fontsize=6.5, va="center", ha="left", color=c_)
+                nout += 1
+            else:
+                ax.scatter([x], [s["rel"]], marker="o", s=12, facecolors="none", edgecolors=c_, linewidths=0.8,
+                           zorder=2)
+        ax.plot([j - 0.35, j + 0.35], [statistics.median(s["rel"] for s in xs)] * 2, color=st.INK, linewidth=1.4,
+                zorder=4)
+    ax.set_ylim(lo_, hi_)
+    ax.set_xlim(-0.6, len(buckets) - 0.4)
+    ax.set_xticks(range(len(buckets)), buckets, rotation=35, ha="right", rotation_mode="anchor")
+    ax.set_xlabel("Model size")
+    ax.set_ylabel("WER change at int8 (%)")
+    ax.legend(handles=[ml.Line2D([], [], marker="o", ls="", mfc="none", mec=col, ms=4, label="English"),
+                       ml.Line2D([], [], marker="o", ls="", mfc="none", mec="0.55", ms=4, label="off-language")],
+              loc="upper right", bbox_to_anchor=(1.0, 0.8), frameon=False, handletextpad=0.1, fontsize=6.5,
+              borderaxespad=0.2)
     F.draw_speed(axes[1], st, spd)
     ax = axes[2]
     names = {"rtfx": "ASR: real time", "texts_s": "Embed: 10 texts/s", "pairs_s": "Rerank: 10 pairs/s",
