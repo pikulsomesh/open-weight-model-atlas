@@ -128,6 +128,7 @@ LC_METRICS = {"ruler_128k", "longbench_v2"}   # judged at 128k: deployable only 
 LC_CTX = 131072
 LC_RULE = [True]     # apply the 128k fit to long-context metrics (False = 4k fit, as before r7)
 LC_OH = [0.5]
+MEMERR_GB = 1.43    # worst measured memory error (memory check maximum), for the audit sensitivity
 SPEED_UNIT = {"gen_tok_s": "tok/s", "texts_s": "texts/s", "pairs_s": "pairs/s"}
 
 
@@ -219,7 +220,8 @@ def load(atlas, subs, min_bits=MIN_FIT_BITS):
         models[mid] = {"licdec": o.get("license_decision"), "official": official, "subs": {o.get("sub_area")} | set(o.get("secondary_sub_areas") or []),
                        "model": mid, "sub": o.get("sub_area"), "lic": o.get("license_tier"),
                        "rel": (o.get("release_date") or "")[:10] or None, "params": D._params(o), "dl": dl.get(mid),
-                       "dep": dep, "raw": o.get("raw_scores") or {}}
+                       "dep": dep, "raw": o.get("raw_scores") or {},
+                       "mems": [(r.get("min_mem_gb"), r.get("compute_fit") or {}) for r in files]}
     metrics = []
     for s in subs:
         if s["id"] not in LANG_SUBS:
@@ -1134,6 +1136,28 @@ def main(argv=None):
     (out / "tab_acl_rq3_sig.tex").write_text("\n".join(L) + "\n")
 
     op_rows = cells(models, metrics, usable, pool="open")
+    # memory-error sensitivity: raise every file's computed need by the worst measured memory error and recount
+    # reserve breaks of the open-pool picks (picks unchanged: the shortcuts do not know the error)
+    nums.set("acl.rq3.audit.memerr.gb", MEMERR_GB, "{:.2f}")
+
+    def reserve_ok_err(mid, t, metric, err):
+        x = models[mid]
+        if metric in LC_METRICS and LC_RULE[0]:
+            return (t, "reserve_lc") in x["dep"]          # long-context cells are excluded anyway
+        return any(m is not None and cf.get(t) in ("fits", "tight") and m + err <= 0.9 * usable[t]
+                   for m, cf in x["mems"])
+    chk = [r for r in op_rows if r.get("model") and not r["elo"]]
+    nums.set("acl.rq3.audit.memerr.check.agree", sum(reserve_ok_err(r["model"], r["tier"], r["metric"], 0.0)
+                                                     == r["reserve_ok"] for r in chk))
+    nums.set("acl.rq3.audit.memerr.check.n", len(chk))
+    for s_ in STRATS:
+        R_ = [r for r in chk if r["strat"] == s_]
+        if R_:
+            nums.set(f"acl.rq3.audit.memerr.{s_}.reserve.count",
+                     sum(not reserve_ok_err(r["model"], r["tier"], r["metric"], MEMERR_GB) for r in R_))
+            nums.set(f"acl.rq3.audit.memerr.{s_}.reserve.den", len(R_))
+            nums.set(f"acl.rq3.audit.memerr.{s_}.reserve", 100.0 * np.mean(
+                [not reserve_ok_err(r["model"], r["tier"], r["metric"], MEMERR_GB) for r in R_]))
     # ---- quality evidence of the deployed file: lossless (main) / measured-or-predicted retention / 16-bit only
     def ev_keys(label, RR):
         P_ = pooled(RR)
