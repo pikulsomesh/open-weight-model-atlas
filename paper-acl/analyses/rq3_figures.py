@@ -321,3 +321,132 @@ def draw_tolerance(plt, st, M, rows, scr, ev_rows, noise):
     axes[2].set_xlabel("Judge of deployed file")
     st.panel_labels(list(axes))
     return fig
+
+
+SEL_MAIN_W, SEL_MAIN_H = 6.3, 2.6
+MAIN_ORDER = ["largest", "recentofficial", "topscore", "newest", "downloads", "atlas"]
+MAIN_LABEL = {"largest": "Largest", "recentofficial": "Recent official", "topscore": "Highest score",
+              "newest": "Newest", "downloads": "Most downloaded", "atlas": "Screen+score"}
+
+
+def _xfer_rows(M, xpairs):
+    """Pairs with enough overlap (ratio targets) and the pooled row: (label, n, xfer (e, lo, hi), largest gap)."""
+    ok = [p for p in xpairs or [] if p["ok"] and not p["elo"]]
+    lab = lambda m: M.METRIC_LABEL.get(m, m).replace("BigCodeBench", "BCB").replace("RULER 128k", "RULER")
+    out = [(f"{lab(p['s'])} -> {lab(p['t'])}", f"n={p['models']}", p["xfer"], p["largest"][0]) for p in ok]
+    Vx = [{"metric": p["t"], "v": p["xfer"][0]} for p in ok if p["xfer"][0] is not None]
+    Vl = [{"metric": p["t"], "v": p["largest"][0]} for p in ok if p["largest"][0] is not None]
+    ex, lx, hx, _ = M.D.cluster_boot(Vx, lambda r: r["v"], by="metric")
+    el, _, _, _ = M.D.cluster_boot(Vl, lambda r: r["v"], by="metric")
+    out.append(("Pooled", f"{len(ok)} pairs", (ex, lx, hx), el))
+    return out
+
+
+def draw_selection_main(plt, st, M, op_rows, S, xpairs, nums=None):
+    """Main-text RQ3 figure, 6.3 x 2.6 in at print size (include at \\textwidth, no scaling); 8-9 pt text.
+    A deployment feasibility (open pool, no quality judge): reserve and license violations as separate bars,
+      'no score' as a marker; denominators printed. B success within the tolerance (scored pool, lossless),
+      cluster-bootstrap CI over metrics. C exploratory cross-metric transfer: transferred pick vs screened largest.
+    Screen+score is drawn grey/outlined as the by-construction reference."""
+    col, mk = _style(st)
+    rc = {"axes.unicode_minus": False, "xtick.labelsize": 8, "ytick.labelsize": 8, "axes.labelsize": 9,
+          "legend.fontsize": 8, "xtick.major.pad": 2, "ytick.major.pad": 2, "axes.labelpad": 2,
+          "axes.titlesize": 9}
+    order = MAIN_ORDER
+    with plt.rc_context(rc):
+        fig = plt.figure(figsize=(SEL_MAIN_W, SEL_MAIN_H), layout="constrained")
+        fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.04)
+        gs = fig.add_gridspec(1, 3, width_ratios=[1.35, 0.72, 1.25])
+        axA = fig.add_subplot(gs[0])
+        axB = fig.add_subplot(gs[1], sharey=axA)
+        axC = fig.add_subplot(gs[2])
+
+        # A
+        h = 0.36
+        ylab = []
+        dens = set()
+        for i, s in enumerate(order):
+            v = _audit_vals(op_rows, s)
+            R = [r for r in op_rows if r["strat"] == s and r.get("model") is not None and not r["elo"]]
+            ncom = sum(r["lic"] == "commercial" for r in R)
+            dens.add((len(R), ncom))
+            ylab.append(MAIN_LABEL[s] + (f" ({len(R)}/{ncom})" if s == "recentofficial" else ""))
+            if s == "atlas":
+                axA.axhspan(i - 0.45, i + 0.45, color=st.GRAY_BG, lw=0, zorder=0)
+                axA.text(1.0, i, "0 (screened)", va="center", ha="left", fontsize=8, color=st.GRAY_DARK,
+                         style="italic")
+                continue
+            for j, (k, c, hatch, lb) in enumerate((("reserve", st.BLUE, "////", "Reserve violated"),
+                                                   ("license", st.BLUE_LIGHT, "....", "License violated"))):
+                x = v[k][0] or 0.0
+                y = i + (j - 0.5) * h
+                axA.barh(y, x, height=h * 0.92, color=c, hatch=hatch, edgecolor="white", lw=0.4)
+                word = (" reserve" if k == "reserve" else " license") if i == 0 else ""
+                axA.text(x + 1.0, y, f"{x:.0f}{word}", va="center", ha="left", fontsize=7.5, color=st.INK)
+            ns = v["noscore"][0]
+            if ns is not None:
+                axA.text(77, i, f"{ns:.0f}", va="center", ha="right", fontsize=8, color=st.RED_DARK)
+        axA.set_yticks(range(len(order)), ylab)
+        axA.tick_params(axis="y", length=0)
+        axA.set_ylim(len(order) - 0.5, -0.5)
+        axA.set_xlim(0, 80)
+        axA.set_xticks([0, 20, 40])
+        axA.text(77, -0.6, "no score", va="bottom", ha="right", fontsize=8, color=st.RED_DARK)
+        axA.axvline(60, color=st.GRAY_LIGHT, lw=0.6, zorder=0)
+        main_den = max(dens)
+        axA.set_xlabel("Picks violating (%)")
+        axA.text(79, len(order) - 1, f"n={main_den[0]}/{main_den[1]}", va="center", ha="right", fontsize=7.5,
+                 color=st.GRAY_DARK)
+
+        # B
+        for i, s in enumerate(order):
+            e, lo, hi, n = S[s]["success"]
+            if e is None:
+                continue
+            if s == "atlas":
+                axB.axhspan(i - 0.45, i + 0.45, color=st.GRAY_BG, lw=0, zorder=0)
+                axB.barh(i, e, height=0.6, facecolor="white", edgecolor=st.GRAY_DARK, lw=0.9)
+                axB.text(50, i, "100 (ref.)", va="center", ha="center", fontsize=8,
+                         color=st.GRAY_DARK, bbox=dict(fc="white", ec="none", pad=0.5))
+                continue
+            axB.barh(i, e, height=0.6, color=col[s], edgecolor="white", lw=0.4,
+                     hatch="////" if s == "recentofficial" else "")
+            if lo is not None and hi - lo > 1e-9:
+                axB.hlines(i, lo, hi, color=st.INK, lw=0.9, zorder=3)
+            axB.text(max(e, hi or e) + 3, i, f"{e:.0f}", va="center", ha="left", fontsize=8, color=st.INK)
+        axB.tick_params(axis="y", left=False, labelleft=False)
+        axB.set_xlim(0, 112)
+        axB.set_xticks([0, 50, 100])
+        axB.set_xlabel(f"Success (%)\n{M.SUCCESS:.0f}-pt tolerance", fontsize=8.5)
+
+        # C
+        xr = _xfer_rows(M, xpairs)
+        for i, (lb, nlab, (e, lo, hi), gl) in enumerate(xr):
+            pooled = lb == "Pooled"
+            if pooled:
+                axC.axhline(i - 0.5, color=st.GRAY_DARK, lw=0.6)
+            if lo is not None and hi is not None and hi - lo > 1e-9:
+                axC.hlines(i, lo, hi, color=st.RED, lw=1.1, zorder=2)
+            axC.plot(e, i, marker="o", ms=5, color=st.RED, ls="", zorder=3,
+                     label="Source pick" if i == 0 else None)
+            if gl is not None:
+                axC.plot(gl, i, marker=mk["largest"], ms=4.5, color=st.BLUE, ls="", zorder=3,
+                         mfc="white" if pooled else st.BLUE,
+                         label="Largest" if i == 0 else None)
+        axC.axvline(0, color=st.GREY, lw=0.8, ls=(0, (4, 2)))
+        axC.text(0.6, len(xr) - 0.55, "0 = ideal", fontsize=8, color=st.GRAY_DARK, va="bottom")
+        axC.set_yticks(range(len(xr)), [f"{lb} ({nl.replace('n=', '')})" for lb, nl, _, _ in xr])
+        axC.tick_params(axis="y", length=0)
+        axC.set_ylim(len(xr) - 0.5, -0.8)
+        axC.set_xlim(-1, max(30, max((gl or 0) for *_, gl in xr) + 3))
+        axC.set_xlabel("Gap on target (pts)")
+        axC.set_title(f"exploratory: {len(xr) - 1} pairs", loc="right", fontsize=8.5, color=st.GRAY_DARK)
+        axC.legend(loc="upper right", bbox_to_anchor=(1.0, 1.0), frameon=False, handlelength=1.0, handletextpad=0.4, labelspacing=0.25,
+                   borderaxespad=0.1)
+        st.panel_labels([axA, axB, axC])
+    if nums is not None:
+        for lb, nlab, (e, lo, hi), gl in xr:
+            if lb == "Pooled":
+                nums.set("acl.rq3.xfer.ratio.pooledfig.xfer", e, "{:.1f}")
+                nums.set("acl.rq3.xfer.ratio.pooledfig.largest", gl, "{:.1f}")
+    return fig
