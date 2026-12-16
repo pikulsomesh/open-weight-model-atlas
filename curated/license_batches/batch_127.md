@@ -1,6 +1,17 @@
-# License batch 127 (2026-12-15)
+# License batch 127 (2026-12-16)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `guoyww/animatediff-motion-lora-tilt-down`
+
+- Representative repo: https://huggingface.co/guoyww/animatediff-motion-lora-tilt-down (160 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `finetrainers/cakeify`
 
@@ -452,17 +463,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `fastvideo/fastvideo-fasth3-trim-8-step`
 
 - Representative repo: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step (118 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `2121-8/japanese-parler-tts-large-bate`
-
-- Representative repo: https://huggingface.co/2121-8/japanese-parler-tts-large-bate (117 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E

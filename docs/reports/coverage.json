@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T23:17:24Z",
+ "generated_at": "2026-12-16T01:51:15Z",
  "records": 17197,
  "cells": 59100,
  "edge_models": 4111,
@@ -7,8 +7,8 @@
  "edge_models_by_evidence": {
   "cataloged": 4111,
   "quality_MEASURED": 162,
-  "quality_PREDICTED": 173,
-  "quality_PUBLISHED": 488,
+  "quality_PREDICTED": 151,
+  "quality_PUBLISHED": 463,
   "retention_MEASURED": 10,
   "retention_PREDICTED": 608,
   "speed_MEASURED": 1855,
@@ -36,11 +36,11 @@
   "speech": 45
  },
  "license_tiers": {
-  "A": 2659,
-  "E": 1001,
-  "D": 268,
-  "B": 124,
-  "C": 59
+  "A": 2625,
+  "E": 1002,
+  "D": 281,
+  "B": 137,
+  "C": 66
  },
  "size_bands": {
   "4-10b": 738,
@@ -107,7 +107,7 @@
   },
   "text.chat": {
    "models": 1338,
-   "scored": 197
+   "scored": 171
   },
   "text.coding": {
    "models": 34,
@@ -123,7 +123,7 @@
   },
   "text.summarization": {
    "models": 887,
-   "scored": 192
+   "scored": 166
   },
   "video.i2v": {
    "models": 32,

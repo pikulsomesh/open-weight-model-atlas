@@ -1,4 +1,4 @@
-# License batch 111 (2026-12-15)
+# License batch 111 (2026-12-16)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -1281,14 +1281,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - The Cityscapes semantic-segmentation checkpoints (`dfine_sem_*_cityscapes.pt`) are derivative works of the [Cityscapes dataset](https://www.cityscapes-dataset.com/) and inherit its [terms of use](https://www.cityscapes-dataset.com/license/): non-commercial purposes only (academic research, teaching, scientific publications, personal experimentation), no commercial gain. Train on your own data and the resulting model is yours to ship - the code stays Apache-2.0 (no AGPL).
 ```
 
-## Family `akahana/gpt2-indonesia`
+## Family `distil-labs/distil-home-assistant-functiongemma`
 
-- Representative repo: https://huggingface.co/akahana/gpt2-indonesia (1,007 downloads)
+- Representative repo: https://huggingface.co/distil-labs/distil-home-assistant-functiongemma (1,008 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/distil-labs/distil-home-assistant-functiongemma/blob/main/LICENSE
+
+### Model card: License section (verbatim)
+
+```text
+This model is released under the Apache 2.0 license.
+```
 
