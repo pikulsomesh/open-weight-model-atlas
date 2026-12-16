@@ -158,7 +158,7 @@ The published top five stay our top five, with \AV{acl.rq1.harness.ifeval.top5.s
 the \AV{acl.rq1.harness.ifeval.tried} models we tried (\AV{acl.rq1.harness.ifeval.failrate}\%) produced no score
 (\AV{acl.rq1.harness.ifeval.failed.names}); for three of them llama.cpp cannot convert the architecture or
 tokenizer. Our GPQA Diamond runs cover
-\AV{acl.rq1.harness.gpqa.n} models, too few for a rank statistic.
+\AV{acl.rq1.harness.gpqa.n} models, too few for a rank statistic. In the 9B case study, traces are about as long at both precisions: with reasoning forced, finished traces have a median of \AV{acl.rq2.gpqa.items.forced.q8.medtok.fin} tokens at Q8\_0 and \AV{acl.rq2.gpqa.items.forced.q4.medtok.fin} at Q4\_K\_M; with thinking off, \AV{acl.rq2.gpqa.items.nothink.q8.medtok.fin} and \AV{acl.rq2.gpqa.items.nothink.q4.medtok.fin}. Repetition loops were not logged in these runs.
 
 \paragraph{Cache precision and expert offload.} Two runtime options change what fits without changing any score.
 An 8-bit key-value cache halves the cache: of the \AV{acl.rq1.kvcount.models} edge text models in our long-context check (a slightly different set from the \AV{acl.cov.pop.text.n} of Table~\ref{tab:coverage}), the number that

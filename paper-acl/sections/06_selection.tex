@@ -1,7 +1,7 @@
 \section{RQ3: Do Shortcuts Respect Constraints?}
 \label{sec:selection}
 
-\paragraph{Setup.} A \emph{cell} is one device tier, one language metric and one license need (any, or commercially usable): \AV{acl.rq3.cells} cells over \AV{acl.rq3.tiers} CPU, Apple, phone and single-board tiers and \AV{acl.rq3.metrics} metrics (long-context metrics have no model that fits at 128k; Appendix~\ref{app:acl-rq3}). Shortcuts pick the \emph{largest}, \emph{most downloaded}, \emph{newest} or \emph{highest-scoring} model that fits nominally, or the largest recent model from its base's lab, and ignore the license. A cell enters if at least two scored models fit (\AV{acl.rq3.cells} cells). A pick is \emph{feasible} if it leaves at least 10\% of usable memory free (the reserve) and meets a commercial need. A screen for both followed by the best score (``Screen+score'') is feasible and best by construction, so it is a reference, not a result.
+\paragraph{Setup.} A \emph{cell} is one device tier, one language metric and one license need (any, or commercially usable): \AV{acl.rq3.cells} cells over \AV{acl.rq3.tiers} CPU, Apple, phone and single-board tiers and \AV{acl.rq3.metrics} metrics (Appendix~\ref{app:acl-rq3}). Shortcuts pick the \emph{largest}, \emph{most downloaded}, \emph{newest} or \emph{highest-scoring} model that fits nominally, or the largest recent model from its base's lab, and ignore the license. A cell enters if at least two scored models fit (\AV{acl.rq3.cells} cells). A pick is \emph{feasible} if it leaves at least 10\% of usable memory free (the reserve) and meets a commercial need. A screen for both followed by the best score (``Screen+score'') is feasible and best by construction, so it is a reference, not a result.
 
 \begin{figure*}[!t]
 \centering
