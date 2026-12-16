@@ -53,3 +53,7 @@ acl.rq2.bp.placebo.diff, acl.rq2.bp.trunc.<budget>.<prec>.
   the four small models only (a 9B placebo costs ~15 runner-hours); the paper
   states this. Per-item loop flag = last 120 characters occur >=3 times in the
   trace; runs started before this change have loop = None (secondary only).
+- 2026-12-16 07:00Z (before any grid result): runner pool is slow, so Distill-1.5B and
+  Phi-4-mini-reasoning 16k runs are paused until the 4k grid, placebo, 9B 4k pair, Qwen3 16k
+  and 9B 32k finish. The pooled interaction is computed on the models with both budgets at
+  the analysis cutoff; models with only the 4k cells are reported per model, not pooled.
