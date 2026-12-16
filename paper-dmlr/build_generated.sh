@@ -2,7 +2,7 @@
 # Regenerate paper-dmlr/generated/ from pinned inputs:
 #   code and measurement files at commit 3998dd9 (the arXiv r38 build), and
 #   site/data/atlas.json from commit cd2fa04 (snapshot 2026-12, SHA-256 89ab9b4c...), or the
-#   snapshot file named by SNAPSHOT_FILE (e.g. snapshots/2026-12.1/atlas-2026-12.1.json, the corrected build).
+#   snapshot file named by SNAPSHOT_FILE (default snapshots/2026-12.2/atlas-2026-12.2.json; set it empty for cd2fa04).
 # The numbers then equal the r38 build key for key. Later commits changed calibration.csv
 # (more speed runs), which would move the speed numbers; do not generate from main.
 set -euo pipefail
@@ -10,6 +10,7 @@ REPO=$(git -C "$(dirname "$0")" rev-parse --show-toplevel)
 WT=${WT:-/tmp/atlas-dmlr-inputs}
 CODE_COMMIT=3998dd9
 SNAP_COMMIT=cd2fa04
+SNAPSHOT_FILE=${SNAPSHOT_FILE:-snapshots/2026-12.2/atlas-2026-12.2.json}
 rm -rf "$WT"; git -C "$REPO" worktree prune
 git -C "$REPO" worktree add -f --detach "$WT" "$CODE_COMMIT" >/dev/null
 if [ -n "${SNAPSHOT_FILE:-}" ]; then
@@ -18,6 +19,10 @@ else
   git -C "$REPO" show "$SNAP_COMMIT:site/data/atlas.json" > "$WT/site/data/atlas.json"
 fi
 echo "atlas.json sha256: $(sha256sum "$WT/site/data/atlas.json" | cut -c1-16)"
+cp "$WT/site/data/atlas.json" "$WT/site/data/atlas.snapshot.json"   # unfiltered copy, for checksums
+python3 "$REPO/paper-dmlr/paper_inputs.py" "$WT/curated/headline_match_overrides.csv" /tmp/overrides_eligible.csv \
+  "$WT/site/data/atlas.json"
+cp /tmp/overrides_eligible.csv "$WT/curated/headline_match_overrides.csv"
 OUT="$REPO/paper-dmlr/generated"
 rm -rf "$OUT"; mkdir -p "$OUT"
 (cd "$WT" && python3 "$REPO/paper-dmlr/dmlr_figures.py" --root "$WT" --atlas "$WT/site/data/atlas.json" --out "$OUT")

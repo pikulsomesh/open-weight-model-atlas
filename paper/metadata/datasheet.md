@@ -21,7 +21,7 @@
 
 **What data does each instance contain?** Identity and lineage; parameters; quantization method and bits; format, disk size, estimated minimum memory; license id, tier A–E, conditions, per-use-case verdicts, decision source and treatment note; raw benchmark scores with source, setting and date; normalized scores (overall and commercial); quality retained; per-tier memory fit and speed. Full field list: `docs/project-knowledge/02_schema.md`.
 
-**Labels?** License tiers are the only human annotation. A random sample was coded a second time; agreement was Cohen's kappa 0.96. Everything else is collected or computed.
+**Labels?** License tiers are the only human annotation. Fifty families (ten from each of five of the eight areas) were coded a second time, with the pipeline tier visible; agreement was Cohen's kappa 0.96. Everything else is collected or computed.
 
 **Missing information?** Missing benchmark values are left out and lower a `coverage` field; scores with coverage under 0.5 are null. Sub-areas with no credible benchmark are marked unscored or proxy. Speed on uncalibrated tiers is null.
 

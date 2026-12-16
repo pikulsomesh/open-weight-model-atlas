@@ -10,19 +10,19 @@ on:
     inputs:
       snapshot:
         description: "Snapshot name"
-        default: "2026-12"
+        default: "2026-12.2"
       snapshot_commit:
         description: "Commit holding site/data/atlas.json for this snapshot (must match SNAP_COMMIT in paper-dmlr/release_assets.py)"
         default: "cd2fa04"
       snapshot_file:
-        description: "Corrected snapshot file in the repo at code_ref (e.g. snapshots/2026-12.1/atlas-2026-12.1.json); empty = site/data/atlas.json at snapshot_commit"
-        default: ""
+        description: "Corrected snapshot file in the repo at code_ref ; empty = site/data/atlas.json at snapshot_commit"
+        default: "snapshots/2026-12.2/atlas-2026-12.2.json"
       build_run:
         description: "Data-build run whose raw/ artifact holds the ingest inputs"
         default: "48736974820"
       code_ref:
-        description: "Commit whose paper-dmlr/ code and numbers built the paper (the release tag points here)"
-        default: "5cf8bc44bde014688fc771308fd5993b73062ed5"
+        description: "Commit whose paper-dmlr/ code and numbers built the paper (the release tag points here); empty = the commit this run is started from"
+        default: ""
       create_github_release:
         description: "Create the public GitHub release atlas-<snapshot> with the snapshot files"
         type: boolean
@@ -34,7 +34,7 @@ on:
       zenodo_sandbox:
         description: "Use sandbox.zenodo.org (for a dry run)"
         type: boolean
-        default: true
+        default: false
 permissions:
   contents: write   # only used by the create_github_release step
   actions: read
@@ -45,7 +45,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.code_ref }}
+          ref: ${{ inputs.code_ref || github.sha }}
           fetch-depth: 0
       - uses: actions/download-artifact@v4
         with:
@@ -59,7 +59,7 @@ jobs:
           SNAP_COMMIT: ${{ inputs.snapshot_commit }}
           RUN: ${{ inputs.build_run }}
           SNAPSHOT_FILE: ${{ inputs.snapshot_file }}
-          CODE_REF: ${{ inputs.code_ref }}
+          CODE_REF: ${{ inputs.code_ref || github.sha }}
         run: |
           set -euo pipefail
           out="dist/atlas-$SNAP"; mkdir -p "$out"
@@ -73,7 +73,9 @@ jobs:
           cat "$out/croissant-validation-$SNAP.log"
           git archive --format=tar.gz --prefix="open-weight-model-atlas-$SNAP/" "$CODE_REF" > "$out/source-$SNAP.tar.gz"
           tar -czf "$out/raw-inputs-$SNAP.tar.gz" -C raw .
-          for f in "docs/reports/raw_manifest_run$RUN.tsv" "docs/reports/offline_rebuild_run$RUN.json"; do
+          sdir=$(dirname "${SNAPSHOT_FILE:-x}")
+          for f in "docs/reports/raw_manifest_run$RUN.tsv" "docs/reports/offline_rebuild_run$RUN.json" \
+                   "$sdir/CHANGELOG.md" "$sdir/rebuild_identity.txt" "$sdir/rules_after.txt"; do
             [ -f "$f" ] && cp "$f" "$out/"
           done
           cp CITATION.cff LICENSE DATA_LICENSE "$out/" 2>/dev/null || true
@@ -89,7 +91,7 @@ jobs:
           cat > /tmp/notes.md <<NOTES
           Snapshot $SNAP of the Open-Weight Model Atlas, as analysed in the data paper "Small, Open and Local: An Atlas of Edge-Sized Open-Weight Models".
 
-          - \`atlas-$SNAP.json\`: the snapshot analysed in the paper (for 2026-12.1, the corrected rebuild in \`snapshots/2026-12.1/\`; its CHANGELOG.md lists every change).
+          - \`atlas-$SNAP.json\`: the snapshot analysed in the paper (a corrected offline rebuild from the archived raw inputs; \`CHANGELOG.md\` lists every change, \`rebuild_identity.txt\` shows the rebuild reproduces it byte for byte, \`rules_after.txt\` the rule checks).
           - \`croissant-$SNAP.json\` and \`croissant-validation-$SNAP.log\`: Croissant 1.0 record with Responsible-AI fields, and its mlcroissant validation.
           - \`datasheet-$SNAP.md\`: datasheet answers for this snapshot.
           - \`references-hand-resolved-$SNAP.csv\`: leaderboard rows resolved to models by hand, joined to the snapshot by the paper's code.
@@ -100,7 +102,7 @@ jobs:
           The tagged commit holds the code that regenerates every number in the paper (\`paper-dmlr/build_generated.sh\`). Data: CC BY 4.0. Code: MIT. License tiers are guidance, not legal advice. A Zenodo archive with a DOI will follow.
           NOTES
           sed -i 's/^          //' /tmp/notes.md
-          gh release create "atlas-$SNAP" dist/atlas-$SNAP/* --target "${{ inputs.code_ref }}" \
+          gh release create "atlas-$SNAP" dist/atlas-$SNAP/* --target "${{ inputs.code_ref || github.sha }}" \
             --title "Atlas snapshot $SNAP" --notes-file /tmp/notes.md
           echo "Release: https://github.com/${{ github.repository }}/releases/tag/atlas-$SNAP" | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4

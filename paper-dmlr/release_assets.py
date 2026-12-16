@@ -64,12 +64,21 @@ for d in cr.get("distribution", []):
                               f"Snapshot {snap.get('atlas_version', v)} (schema {snap.get('schema_version', '?')}, "
                               f"generated {snap.get('generated_at', '?')})", d.get("description", ""))
 # A5: the hand-resolved leaderboard rows, released as a versioned layer next to the snapshot
-hand = (root / "curated" / "headline_match_overrides.csv").read_bytes()
-(out / f"references-hand-resolved-{v}.csv").write_bytes(hand)
+# the rows the paper used: the file at the pinned code commit, filtered by rule R7 (paper_inputs.py)
+sys.path.insert(0, str(here))
+import paper_inputs  # noqa: E402
+src = out / "_overrides_all.csv"
+src.write_bytes(subprocess.run(["git", "-C", str(root), "show", "3998dd9:curated/headline_match_overrides.csv"],
+                               check=True, capture_output=True).stdout)
+n_all, n_keep = paper_inputs.filter_overrides(src, out / f"references-hand-resolved-{v}.csv")
+src.unlink()
+print(f"hand-resolved rows: {n_all} in the curated file, {n_keep} with a Hub repository (shipped)")
+hand = (out / f"references-hand-resolved-{v}.csv").read_bytes()
 cr.setdefault("distribution", []).append({
     "@type": "cr:FileObject", "@id": f"references-hand-resolved-{v}.csv", "name": f"references-hand-resolved-{v}.csv",
     "description": ("Leaderboard rows (text arena, GPQA Diamond) that the automatic name match left unmatched, resolved "
-                    "by hand: decision large/edge/excluded, parameter count and its source. The paper joins them to the "
+                    "by hand to a Hub repository: decision large/edge/excluded, parameter count and its source. Only rows "
+                    "that name a repository are shipped and used (rule R7). The paper joins them to the "
                     "snapshot (paper/figures.py, apply_hand_resolution) before any table or figure; the snapshot JSON itself "
                     "does not contain them."),
     "contentUrl": f"{base}/references-hand-resolved-{v}.csv", "encodingFormat": "text/csv",
