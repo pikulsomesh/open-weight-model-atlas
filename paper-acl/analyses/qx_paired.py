@@ -116,6 +116,13 @@ class Keys:
 
 def pair_block(K: Keys, name: str, rows: list[dict], quant="Q4_K_M") -> list[dict]:
     rows = [r for r in rows if r["quant"] == quant and r["reference"] in REF]
+    # both files at exactly 0 = the harness got no scorable output from that model (e.g. llama-server parsed no
+    # tool calls from its template): not a quantization result, so excluded and counted
+    floor = [r for r in rows if float(r["ref_mean"]) == 0 and float(r["quant_mean"]) == 0]
+    rows = [r for r in rows if r not in floor]
+    K.set(f"{name}.nexcluded", len(floor))
+    if floor:
+        K.set(f"{name}.excluded", ", ".join(sorted(r["model_id"].split("/")[-1] for r in floor)))
     if not rows:
         return []
     d = [float(r["delta"]) for r in rows]
