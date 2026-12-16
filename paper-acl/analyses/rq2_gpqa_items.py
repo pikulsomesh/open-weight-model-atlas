@@ -45,9 +45,11 @@ def build(root, S):
         a4 = _items(rep, Q4_RUN, "Q4_K_M", mode)
         if a4 is not None and mode == "forced":
             ex = _items(rep, Q4_EXTRA, "Q4_K_M", mode) or {}
-            for k in filled:
-                if k in ex:
-                    a4[k] = ex[k]
+            # the failed shard's items: the four the original merge lost (filled) plus any the per-item re-merge
+            # cannot recover from that shard's artifact; both come from the documented re-run of the shard
+            for k, v in ex.items():
+                if k in filled or k not in a4:
+                    a4[k] = v
         for q, a in (("q8", a8), ("q4", a4)):
             if not a:
                 continue
