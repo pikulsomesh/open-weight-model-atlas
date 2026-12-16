@@ -181,7 +181,7 @@ def main() -> int:
     ap.add_argument("--bench", required=True, choices=["ifeval", "gpqa"])
     ap.add_argument("--api-id", required=True)
     ap.add_argument("--model-id", required=True)
-    ap.add_argument("--mode", default="nothink", choices=["nothink", "think", "forced"])
+    ap.add_argument("--mode", default="nothink", choices=["nothink", "think", "forced", "forcedlong"])
     ap.add_argument("--reasoning", type=int, default=0, help="1 = the model has a thinking mode to switch")
     ap.add_argument("--shard", default="0/1")
     ap.add_argument("--rep", type=int, default=0)
@@ -190,6 +190,7 @@ def main() -> int:
     ap.add_argument("--parallel", type=int, default=4)
     ap.add_argument("--deadline-min", type=float, default=300,
                     help="stop starting new items after this many minutes so the shard is saved before the job limit")
+    ap.add_argument("--items", default="", help="comma list of item indices to ask (others skipped)")
     ap.add_argument("--prior-dir", default="", help="resume: skip items already answered in these result JSONs")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
@@ -210,11 +211,14 @@ def main() -> int:
         items, source = gp.load_items()
     k, n = map(int, a.shard.split("/"))
     idx = list(range(len(items)))[k::n]
+    if a.items:
+        keep = {int(x) for x in a.items.split(",")}
+        idx = [i for i in idx if i in keep]
     if a.limit:
         idx = idx[: a.limit]
     done = set()
     if a.prior_dir and Path(a.prior_dir).exists():
-        want_mode = a.mode + ("_api" if a.mode == "forced" else "")
+        want_mode = {"forced": "forced_api", "forcedlong": "forced_long_api"}.get(a.mode, a.mode)
         for p in Path(a.prior_dir).rglob("*.json"):
             try:
                 d = json.loads(p.read_text())
@@ -249,7 +253,7 @@ def main() -> int:
         r = cli.ask(msgs, a.budget)
         text, reasoning, fin, ntok, served = split(r)
         forced = False
-        if a.mode == "forced" and fin == "length":
+        if a.mode in ("forced", "forcedlong") and fin == "length":
             partial = (reasoning + "\n" + THINK.sub("", text)).strip()
             r2 = cli.ask(msgs + [{"role": "assistant", "content": partial[-24000:]},
                                  {"role": "user", "content": FORCE_MSG}], 256,
@@ -284,7 +288,7 @@ def main() -> int:
     rows.sort(key=lambda x: x.get("i", x.get("k", 0)))
     served = sorted({r.get("served_model") for r in rows if r.get("served_model")})
     out = {"bench": a.bench, "model_id": a.model_id, "api_id": a.api_id, "api_base": BASE, "served_model": served,
-           "mode": a.mode + ("_api" if a.mode == "forced" else ""), "reasoning_model": bool(a.reasoning),
+           "mode": {"forced": "forced_api", "forcedlong": "forced_long_api"}.get(a.mode, a.mode), "reasoning_model": bool(a.reasoning),
            "thinking_requested": thinking, "thinking_kwargs_sent": cli.kwargs is not None,
            "decoding": cli.decoding, "stream": cli.stream, "budget_tokens": a.budget, "shard": a.shard, "rep": a.rep, "limit": a.limit,
            "parallel": a.parallel, "source": source, "n_items": n_items, "n": len(rows), "errors": errors,
