@@ -90,6 +90,8 @@ The densing law describes language models \citep{xiao2024densing}. \Atlas lets u
 
 \textbf{Larger models' advances reach small machines within months in vision-language tasks.} For each frontier advance set by a model that does not fit 16\,GB, we measured the time until a fitting model matched it. The median was \AV{x.lag.ocrbench.median}--\AV{x.lag.mmmuval.median} months on three vision-language benchmarks. Replaying the catalog by release date, the best fitting model stood at a median of \AV{x.retro.gap.202412.median}\% of the best open model in December 2024 and \AV{x.retro.gap.202512.median}\% a year later (Fig.~\ref{fig:evidence}A).
 
+\textbf{A model rarely stays on top for long.} In the same replay, a model held the place of best model that fits on a metric for a median of \AV{nmi.tenure.fit.median} months before a newer one replaced it (\AV{nmi.tenure.fit.spells} completed spells; \AV{nmi.tenure.fit.lt6.pct}\% lasted under six months), and the best open model for a median of \AV{nmi.tenure.open.median} months. The current leaders have held their place for a median of \AV{nmi.tenure.fit.current.median} months, and \AV{nmi.tenure.fit.current.ge12} of \AV{nmi.tenure.fit.current.n} have gone unchallenged for a year or more, mostly on benchmarks whose sources no longer add models. A recommendation therefore has a shelf life of months, which is why \atlas is rebuilt monthly.
+
 \begin{figure}[t]
 \centering
 \genfig{fig_x_scaling}

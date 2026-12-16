@@ -445,6 +445,27 @@ def main(argv=None):
         import numpy as _np
         _rows, _months = _rt_keep["res"]["rows"], _rt_keep["res"]["months"]
         _idx = {d: k for k, d in enumerate(_months)}
+        # NMI: how long a model stays on top (reader question). A spell is the time one model is the best
+        # fitting model (or the best open model) on a metric; the last spell of each metric is still running.
+        for who, key in (("fit", "changes"), ("open", "fchanges")):
+            done, cur = [], []
+            for r in _rows:
+                ch = sorted(r[key])
+                first = next((k for k, x in enumerate(r["ser"]) if x["e" if who == "fit" else "o"]), None)
+                if first is None:
+                    continue
+                starts = [first] + [k for k in ch if k > first]
+                for a_, b_ in zip(starts, starts[1:]):
+                    done.append(b_ - a_)
+                cur.append(len(_months) - 1 - starts[-1])
+            if done:
+                nums.set(f"nmi.tenure.{who}.spells", len(done))
+                nums.set(f"nmi.tenure.{who}.median", float(_np.median(done)), "{:.0f}")
+                nums.set(f"nmi.tenure.{who}.lt6.pct", 100 * sum(1 for x in done if x < 6) / len(done), "{:.0f}")
+            if cur:
+                nums.set(f"nmi.tenure.{who}.current.median", float(_np.median(cur)), "{:.0f}")
+                nums.set(f"nmi.tenure.{who}.current.n", len(cur))
+                nums.set(f"nmi.tenure.{who}.current.ge12", sum(1 for x in cur if x >= 12))
         HAND = ("lmarena_text", "gpqa_diamond")
         _gap = [r for r in _rows if r["big"] and not r["under"] and r["metric"] not in HAND]
         nums.set("dmlr.retro.nohand.n", len(_gap))
