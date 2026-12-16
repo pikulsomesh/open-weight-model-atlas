@@ -57,3 +57,8 @@ acl.rq2.bp.placebo.diff, acl.rq2.bp.trunc.<budget>.<prec>.
   Phi-4-mini-reasoning 16k runs are paused until the 4k grid, placebo, 9B 4k pair, Qwen3 16k
   and 9B 32k finish. The pooled interaction is computed on the models with both budgets at
   the analysis cutoff; models with only the 4k cells are reported per model, not pooled.
+- 2026-12-16 12:35Z (before any grid result): the 07:00Z ordering was NOT applied. The
+  owner chose to leave the runner queue as is, so the runs complete in creation order
+  (Qwen3 16k, 9B 32k, then the 4k grid, placebo and 9B 4k pinned pair, then Distill/Phi 16k).
+  The analysis rule is unchanged: models with both budgets at the cutoff are pooled; the
+  others are reported per model.
