@@ -5,9 +5,10 @@ The frontier ratios in the main text divide our runner measurements by the best 
 To test that denominator, we re-ran IFEval and GPQA Diamond on large open-weight models served by NVIDIA's hosted
 API, using the edge protocol unchanged (same prompts, greedy decoding, scorer and token budgets: 1{,}280 tokens for
 IFEval and 4{,}096 for GPQA). These runs are MEASURED, but the provider does not disclose serving precision, so we
-never pool them with runner measurements. The GPQA reference, Kimi-K3.1-Pro, reaches \AV{acl.api.gpqa.kimik31pro.think}\%
-with a 16{,}384-token budget ($n=\AV{acl.api.gpqa.kimik31pro.think.n}$ questions), consistent with its published
-\AV{acl.api.gpqa.kimik31pro.think.pub}\%. Under the edge budget it scores \AV{acl.api.ratio.gpqa.nothink.refscore}\%
+never pool them with runner measurements. With a 16{,}384-token budget and budget forcing, the GPQA reference, Kimi-K3.1-Pro, reaches
+\AV{acl.api.forced.full.score}\% on all 198 questions, consistent with its published
+\AV{acl.api.gpqa.kimik31pro.think.pub}\%. Without forcing, the \AV{acl.api.think.full.trunc} replies cut at the budget
+count as wrong and it scores \AV{acl.api.think.full.score}\%. Under the edge budget it scores \AV{acl.api.ratio.gpqa.nothink.refscore}\%
 with thinking off and \AV{acl.api.ratio.gpqa.forcedapi.refscore}\% with budget forcing. Matched against the best edge
 run under the same protocol whose file fits the 16\,GB tier with the 10\% memory reserve used throughout (\AV{acl.api.ratio.gpqa.forcedapi.edge}, \AV{acl.api.ratio.gpqa.forcedapi.edgescore}\%),
 the GPQA ratio rises from \AV{acl.api.ratio.gpqa.forcedapi.pubref}\% (published reference) to
