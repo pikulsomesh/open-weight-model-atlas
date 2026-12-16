@@ -1476,6 +1476,7 @@ def main(argv=None):
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import rq2_figs
     for name, fn in (("fig_acl_quant", lambda: rq2_figs.draw_main(res, st, plt, EQ)),
+                     ("fig_acl_rq2_app_rank", lambda: rq2_figs.draw_main(res, st, plt, EQ, which="app")),
                      ("fig_acl_rq2_app_ifeval", lambda: rq2_figs.draw_app_ifeval(res, st, plt)),
                      ("fig_acl_rq2_app_ladder", lambda: rq2_figs.draw_app_ladder(res, st, plt))):
         fig = fn()
