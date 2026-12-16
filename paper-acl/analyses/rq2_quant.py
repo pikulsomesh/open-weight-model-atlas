@@ -1494,6 +1494,8 @@ def main(argv=None):
     import rq2_bp
     rq2_pin.build(ROOT, res, out, nums.set)
     rq2_bp.build(ROOT, out, nums.set)
+    import rq2_gpqa_items
+    rq2_gpqa_items.build(ROOT, nums.set)
     write_tables(res, out)
     write_main_table(res, nums, out)
     sys.path.insert(0, str(Path(__file__).resolve().parent))
