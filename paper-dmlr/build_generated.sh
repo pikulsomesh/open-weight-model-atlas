@@ -26,4 +26,16 @@ cp /tmp/overrides_eligible.csv "$WT/curated/headline_match_overrides.csv"
 OUT="$REPO/paper-dmlr/generated"
 rm -rf "$OUT"; mkdir -p "$OUT"
 (cd "$WT" && python3 "$REPO/paper-dmlr/dmlr_figures.py" --root "$WT" --atlas "$WT/site/data/atlas.json" --out "$OUT")
+# Record the released snapshot (not only the filtered working copy) in provenance.json.
+python3 - "$OUT/provenance.json" "$WT/site/data/atlas.snapshot.json" "${SNAPSHOT_FILE:-cd2fa04:site/data/atlas.json}" "$CODE_COMMIT" <<'PY'
+import hashlib, json, sys
+prov_path, snap, name, code = sys.argv[1:5]
+prov = json.load(open(prov_path))
+prov["snapshot"] = {"file": name, "sha256": hashlib.sha256(open(snap, "rb").read()).hexdigest(),
+                    "note": "released snapshot as published; inputs.atlas is the working copy after "
+                            "paper-dmlr/paper_inputs.py drops self-reported and chat-template-off scores"}
+prov["code_commit"] = code
+prov["command"] = "bash paper-dmlr/build_generated.sh"
+json.dump(prov, open(prov_path, "w"), indent=2)
+PY
 git -C "$REPO" worktree remove --force "$WT"
