@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-15T23:17:26Z",
+ "generated_at": "2026-12-16T01:51:16Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -1171,7 +1171,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 93,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "magenta-community/magenta-realtime-2-small::f32",
@@ -4339,7 +4339,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 4798,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "TencentARC/t2i-adapter-openpose-sdxl-1.0::f32",
@@ -4381,7 +4381,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 4144,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "XLabs-AI/flux-ip-adapter-v2::original",
@@ -4486,7 +4486,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 2692,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "TencentARC/t2i-adapter-canny-sdxl-1.0::f32",
@@ -4507,7 +4507,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 2607,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "TencentARC/t2i-adapter-lineart-sdxl-1.0::f32",
@@ -4549,7 +4549,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 2470,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "TencentARC/t2i-adapter-sketch-sdxl-1.0::f32",
@@ -4612,7 +4612,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 1803,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "TencentARC/t2i-adapter-depth-midas-sdxl-1.0::f32",
@@ -21035,7 +21035,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 2918,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "sentence-transformers/embeddinggemma-300m-medical::f32",
@@ -37008,7 +37008,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 10226,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "mohammedaly22/VoiceTut-TTS::f32",
@@ -38522,7 +38522,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 3843,
-   "license_tier": "B",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "alien79/F5-TTS-italian::original",
@@ -40266,7 +40266,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 1392,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "kjanh/KhanhTTS-OmniVoice::f32",
@@ -64356,7 +64356,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "4-10b",
    "hf_downloads": 9366,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "hfl/llama-3-chinese-8b-instruct-v3::gguf-q8_0",
@@ -65842,7 +65842,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "4-10b",
    "hf_downloads": 9218,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "hfl/llama-3-chinese-8b-instruct-v2::gguf-q8_0",
@@ -77908,7 +77908,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "4-10b",
    "hf_downloads": 3561,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "microsoft/UserLM-8b::gguf-q8_0",
@@ -80540,7 +80540,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "4-10b",
    "hf_downloads": 3129,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "microsoft/UserLM-2.0::gguf-q8_0",
@@ -88882,7 +88882,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 2233,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "WeiboAI/VibeThinker-3B::bf16",
@@ -102568,7 +102568,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "lt1b",
    "hf_downloads": 1008,
-   "license_tier": "A",
+   "license_tier": "E",
    "variants": [
     {
      "record_id": "distil-labs/distil-home-assistant-functiongemma::bf16",
@@ -105822,7 +105822,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "4-10b",
    "hf_downloads": 796,
-   "license_tier": "A",
+   "license_tier": "B",
    "variants": [
     {
      "record_id": "princeton-nlp/gemma-2-9b-it-SimPO::gguf-q6_k",
@@ -115991,7 +115991,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "4-10b",
    "hf_downloads": 205,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "UWGZQ/TRASER::bf16",
@@ -122759,7 +122759,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 2935,
-   "license_tier": "A",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "Armaggheddon/yolo11-document-layout::original",
@@ -124628,7 +124628,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 1367,
-   "license_tier": "B",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "rfonod/geo-trax::original",
@@ -125366,7 +125366,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 981,
-   "license_tier": "A",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "Subh775/Threat-Detection-YOLOv8n::original",
@@ -126313,7 +126313,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 699,
-   "license_tier": "A",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "yasirfaizahmed/license-plate-object-detection::original",
@@ -126532,7 +126532,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 626,
-   "license_tier": "A",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "Enos-123/traffic-accident-detection-yolo11x::original",
@@ -126937,7 +126937,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 540,
-   "license_tier": "A",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "Armaggheddon/yolo26-document-layout::original",
@@ -127052,7 +127052,7 @@
    "params_evidence": "PREDICTED",
    "size_band": "lt1b",
    "hf_downloads": 509,
-   "license_tier": "A",
+   "license_tier": "C",
    "variants": [
     {
      "record_id": "wesjos/Yolo-hard-hat-safety-vest::original",
@@ -148045,7 +148045,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 6584,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "Vchitect/ShotVL-3B::bf16",
@@ -157142,7 +157142,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 2046,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "xlangai/Jedi-3B-1080p::bf16",
@@ -157263,7 +157263,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 2036,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "OpenGVLab/ScaleCUA-3B::bf16",
@@ -159050,7 +159050,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 1833,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "typhoon-ai/typhoon-ocr-3b::bf16",
@@ -162219,7 +162219,7 @@
    "params_evidence": "PUBLISHED",
    "size_band": "2-4b",
    "hf_downloads": 1099,
-   "license_tier": "A",
+   "license_tier": "D",
    "variants": [
     {
      "record_id": "sherif1313/Arabic-English-handwritten-OCR-v3::bf16",
