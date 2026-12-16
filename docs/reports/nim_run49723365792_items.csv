@@ -1,0 +1,17 @@
+bench,model_id,mode,rep,item,correct,inst_frac,finish,tokens,reasoning_chars
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,15,1,,length,16616,52499
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,27,1,,length,16593,52471
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,32,1,,length,16466,48381
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,48,1,,length,16553,46741
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,71,1,,length,16451,48765
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,76,0,,length,16494,49789
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,79,0,,length,16394,43132
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,81,1,,length,16579,48192
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,88,0,,length,16481,46123
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,90,0,,length,16533,50264
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,115,1,,length,16613,48621
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,118,1,,length,16491,51566
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,121,1,,length,16603,56194
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,145,0,,length,16452,50723
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,147,1,,length,16519,40247
+gpqa,moonshotai/Kimi-K3.1-Pro,forced_long_api,0,185,1,,length,16548,46735
