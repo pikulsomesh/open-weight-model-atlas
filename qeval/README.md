@@ -28,3 +28,5 @@ paired within a job, and speed rows carry the CPU model.
 
 Run log (Dec 2026, ACL RQ2 support): smoke tests per task first (limit=, not committed), then the named sets
 `code`, `mling`, `ladder`, `speed`. GPQA pairs are run by the RQ2 thread with `gpqa/` and are not duplicated here.
+
+Paused 2026-12-16 06:58Z at the ACL lead's request (GPQA grid needs the runners); run 49570265085 cancelled, finished jobs harvested.
