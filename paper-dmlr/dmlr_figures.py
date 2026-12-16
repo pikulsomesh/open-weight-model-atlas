@@ -361,6 +361,16 @@ def main(argv=None):
         return res
     _AN.retrospective = _rt
 
+    # NMI: keep the measured/published reach grid so it can be summarised per area
+    _reach_keep = {}
+    _reach_orig = F.reach_data
+
+    def _reach(atlas_, subs_, tier_ids_, nums_, mode="all"):
+        res = _reach_orig(atlas_, subs_, tier_ids_, nums_, mode=mode)
+        _reach_keep[mode] = res
+        return res
+    F.reach_data = _reach
+
     out = Path(a.out)
     F.main(["--atlas", a.atlas, "--out", str(out)])
     # The paper inputs filter (paper_inputs.py) drops non-canonical score rows from the working copy;
@@ -404,6 +414,33 @@ def main(argv=None):
     nums = F.Numbers(False)
     for k_, v_ in paper_in.items():
         nums.set(k_, v_)
+    if "mp" in _reach_keep:
+        v1_, grids_ = _reach_keep["mp"]
+        # tasks where at least one model above the edge bound is scored on some primary metric
+        _big_subs = {o[0]["id"] for o in F.FRONTIER_OUT if o[3]}
+        for tier_ in ("cpu_4c_16g", "cpu_4c_8g", "sbc_8g"):
+            for fr_ in ("overall", "commercial"):
+                g_ = grids_[fr_]
+                grp = defaultdict(list)
+                for s_ in v1_:
+                    v_ = g_.get((s_["id"], tier_))
+                    if v_ is None:
+                        continue
+                    area_ = s_["id"].split(".")[0]
+                    grp["text" if area_ == "text" else "nontext"].append(v_)
+                    grp["area." + area_].append(v_)
+                    grp["all"].append(v_)
+                    if area_ != "text":
+                        grp["nontext.withlarge" if s_["id"] in _big_subs else "nontext.nolarge"].append(v_)
+                for k_, xs in grp.items():
+                    pre_ = f"nmi.reach.{tier_.replace('_', '')}.{fr_}.{k_}"
+                    nums.set(pre_ + ".median", statistics.median(xs), "{:.0f}")
+                    nums.set(pre_ + ".min", min(xs), "{:.0f}")
+                    nums.set(pre_ + ".n", len(xs))
+                    nums.set(pre_ + ".n100", sum(1 for x in xs if x >= 99.5))
+                    nums.set(pre_ + ".n95", sum(1 for x in xs if x >= 95))
+        (out / "nmi_reach_grid.json").write_text(json.dumps(
+            {fr_: {f"{k[0]}|{k[1]}": v for k, v in g_.items()} for fr_, g_ in grids_.items()}, indent=0))
     if "res" in _rt_keep:
         import numpy as _np
         _rows, _months = _rt_keep["res"]["rows"], _rt_keep["res"]["months"]

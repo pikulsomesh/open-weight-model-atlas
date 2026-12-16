@@ -1,0 +1,39 @@
+%% Atlas paper for Nature Machine Intelligence (Analysis format): local AI beyond language models.
+%% Main text target: about 3,400 words, 6 display items, Methods after the Discussion.
+%% Every number is \AV{key}: ../paper-dmlr/generated/numbers*.tex (paper-dmlr/build_generated.sh),
+%% generated/numbers_nmi.tex (nmi_numbers.py) and acl_cited.tex (language-model values cited from the ACL paper).
+%% Language-model analyses belong to the ACL paper and are only cited here.
+\documentclass[11pt]{article}
+\input{preamble}
+\title{Local AI beyond chat: an atlas and a router for small open models on one machine}
+\author{Somesh Mohapatra\\[2pt]{\small Independent Researcher\IfFileExists{../paper-dmlr/location.tex}{, \input{../paper-dmlr/location.tex}}{}}\\{\small\IfFileExists{../paper-dmlr/contact.tex}{\input{../paper-dmlr/contact.tex}}{}}}
+\date{}
+\begin{document}
+\maketitle
+\onehalfspacing
+
+\begin{abstract}
+\noindent Running artificial intelligence on one's own hardware is usually discussed as running a chatbot, yet a useful local system also has to hear, speak, see, search and draw. No public resource says which open-weight models do these things on a given device under a given license, or how well. Here we present \atlas, a monthly dataset of \AV{models.total} open-weight models in \AV{subareas.v1} tasks across \AV{areas.v1} areas, with license tiers, memory fit on \AV{tiers.edge.n} device tiers and our own speed and quality measurements, and a hot-swap router that runs these models as one system. On non-language tasks where a larger model has been scored, the best model that fits a 16\,GB machine reaches a median of \AV{nmi.reach.cpu4c16g.overall.nontext.withlarge.median}\% of the best open model, against \AV{nmi.reach.cpu4c16g.overall.text.median}\% for language tasks; on \AV{nmi.reach.cpu4c16g.overall.nontext.nolarge.n} further tasks no larger model is scored at all. Eight-bit quantization keeps a median of \AV{dmlr.ret8.median}\% of quality in speech and vision. The router keeps only a decision layer in memory, loads seven specialists on demand within 16\,GB, and preserves session facts across model swaps (\AV{nmi.hs.probe.packet} against \AV{nmi.hs.probe.none} probe accuracy without hand-over). The evidence under these results is thin: only \AV{edge.models.scored.pct}\% of small models carry any score.
+\end{abstract}
+
+\input{sections/01_main}
+\input{sections/02_methods}
+
+\section*{Data availability}
+Snapshot \AV{atlas.version} of \atlas (the snapshot file, its Croissant metadata record, datasheet, raw inputs, changelog and checksums) is released with the repository at \repourl{} and will be archived on Zenodo with a DOI. The website is at \siteurl. Third-party benchmark values keep their sources' terms and are stored with a link to each source. Data are released under CC BY 4.0.
+
+\section*{Code availability}
+The pipeline, the measurement harnesses, the router, the session benchmark and the code that regenerates every number and figure of this paper are in the same repository under the MIT license. All measurements run from public workflow files on GitHub-hosted runners.
+
+\section*{Competing interests}
+The author declares no competing interests. This work received no external funding.
+
+\section*{AI use statement}
+AI tools were used to write code and to draft the manuscript; all materials were reviewed and authorized by the author.
+
+\bibliographystyle{unsrtnat}
+\bibliography{../paper-dmlr/refs,refs_nmi}
+
+\clearpage
+\input{sections/03_extended}
+\end{document}
