@@ -692,6 +692,9 @@ SRC = {"ifeval": "Open LLM Leaderboard v2 (archived)", "bigcodebench_complete": 
        "videomme": "Video-MME leaderboard", "voicebench": "VoiceBench leaderboard"}
 
 
+INGESTED_ONCE = {"OpenCompass VLMEvalKit"}   # one release file (2025-09-17), not refreshed by the Atlas
+
+
 def age_months(d):
     from datetime import date as _d
     return max((_d.fromisoformat(S0) - _d.fromisoformat(d)).days / 30.44, 0.0)
@@ -721,10 +724,13 @@ for r in frows:
     mets = ", ".join(tex(m) for m in r["metrics"]) if len(r["metrics"]) <= 3 else f"{len(r['metrics'])} metrics"
     med_s = "--" if r["med"] is None else f"{r['med']:.0f}"
     gt_s = "--" if r["gt12"] is None else f"{r['gt12']:.0f}" + r"\%"
+    # status describes the copy the Atlas ingests (rule of Supplementary Note si:ten-strata), not the upstream source;
+    # VLMEvalKit is ingested as one release file and not refreshed, while the toolkit itself refreshes (SI Table prior)
+    st = r["status"] + (r"$^\dagger$" if r["src"] in INGESTED_ONCE and r["status"] == "frozen" else "")
     rows.append(f"{tex(r['src'])} & {mets} & {r['n']} & {r['und']} & {med_s} & {gt_s} & {r['newest'] or '--'} & "
-                f"{r['status']}")
+                f"{st}")
 table("si_fresh_src", "llrrrrll",
-      r"Source & Metrics & Scores & Undated & Median age (mo) & $>$12 mo & Newest score date & Status", rows)
+      r"Source & Metrics & Scores & Undated & Median age (mo) & $>$12 mo & Newest score date & Status in \atlas", rows)
 pub = [r for r in frows if not r["src"].startswith("Atlas")]
 put("si.fresh.src.n", len(pub))
 put("si.fresh.pub.n", f"{sum(r['n'] for r in pub):,}")

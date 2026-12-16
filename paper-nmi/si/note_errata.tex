@@ -1,0 +1,40 @@
+%% Known defects of the released snapshot (cold round 3). Numbers are \AV{key} macros from paper-nmi/reach_bounds.py.
+\subsection{Known defects in snapshot \AV{atlas.version}}
+\label{si:errata}
+Review of snapshot \AV{atlas.version} found defects that rules R1--R8 do not test. The released file is not changed: it stays the file that the hash and the Data availability statement name. Supplementary Table~\ref{tab:si-errata} lists each defect, how this paper's analysis handles it, and what it changes in the reported numbers. The rule checker now has two report-only rules for the first two kinds. \textbf{R9} flags a file with more than 33 bits per weight (full 32-bit precision is 32) or, for original weights, fewer than 1; it flags \AV{nmi.rb.rule.R9.n} records in the released file (\AV{nmi.rb.rule.R9.high} above 33, \AV{nmi.rb.rule.R9.low} below 1). \textbf{R10} flags a repository named as an 8-bit or 4-bit copy of a cataloged model (suffix \texttt{-fp8}, \texttt{-nvfp4}, \texttt{-fp4}, \texttt{-int8}, \texttt{-int4} or \texttt{-df11}) that does not link to it; it flags \AV{nmi.rb.rule.R10.n} repositories. The next snapshot fixes these defects in the pipeline; the planned changes are listed in \path{snapshots/NEXT_FIXES.md}.
+
+\begin{table}[!htbp]
+\centering
+\scriptsize
+\caption{\textbf{Known defects in snapshot \AV{atlas.version}, their handling here and their effect on reported numbers.} ``Cap'' and ``fit alone'': the two edge rules of Supplementary Note~\ref{si:reach-bounds}. Medians are of the upper bound on genuine comparisons, language against other areas. Each defect is fixed in the next snapshot.}
+\label{tab:si-errata}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Defect & Example and extent & Handling in this paper & Effect on reported numbers \\
+\midrule
+File sizes that count duplicated weight files &
+\path{facebook/musicgen-medium}: \AV{nmi.rb.defects.musicgen.disk}\,GB on disk for \AV{nmi.rb.defects.musicgen.params}B parameters, \AV{nmi.rb.defects.musicgen.bpw} bits per weight; its note says the repository holds duplicate weight files. \AV{nmi.rb.defects.bpw.records} records of \AV{nmi.rb.defects.bpw.models} models exceed \AV{nmi.rb.defects.bpw.max} bits per weight (\AV{nmi.rb.defects.bpw.edge} edge, \AV{nmi.rb.defects.bpw.ref} reference records). &
+A file that fits as recorded fits (the recorded size can only be too large). Otherwise its memory need is not determinable, unless the file would not fit even at 32 bits for its stated parameters (then it does not fit). &
+Music generation (MusicCaps CLAP) is no longer a genuine comparison under fit alone, because its reference's need is not known. Under the cap nothing changes. \\
+Implausible parameter counts &
+\path{DFloat11/Wan2.2-I2V-A14B-DF11}: \AV{nmi.rb.defects.df11.params}B parameters labelled \lev{published}, \AV{nmi.rb.defects.df11.disk}\,GB on disk (\AV{nmi.rb.defects.df11.bpw} bits per weight), so a compressed copy of a 27B model is an edge model. Caught by the same 33-bit check. &
+Same rule as above: its file does not fit as recorded and its need is not determinable. The model stays in the catalog counts. &
+None on the bounds: the model is not scored. The edge count \AV{edge.models} includes the \AV{nmi.rb.defects.edge.suspect.n} edge models flagged by this row, the row above or the row below (\AV{nmi.rb.defects.edge.suspect.scored} of them scored). Dropping all of them moves the scored share from \AV{nmi.rb.defects.scored.pct.with}\% to \AV{nmi.rb.defects.scored.pct.without}\%. \\
+First-party 8-bit and 4-bit files not linked to their original &
+\path{black-forest-labs/FLUX.2-klein-4b-fp8} is a separate edge model with no base-model link; it fits 16\,GB. \AV{nmi.rb.defects.variants.n} such first-party repositories (\AV{nmi.rb.defects.edge.variants.n} in the edge set). &
+Read as a quantized file of its original (same organization, name plus precision suffix). &
+The MagicBrush reference, FLUX.2-klein-4B, now has a file that fits: MagicBrush DINO is no longer genuine under fit alone, and its cap upper bound becomes \AV{nmi.rb.m.magicbrushdino.cap.up}\% (not genuine under the cap before or after). \\
+License tier more permissive than the declared base &
+\path{nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16} is tier A by hand audit, while its declared base, \path{NVIDIA-Nemotron-Nano-9B-v2}, is tier B. Rule R6 checks rule-set tiers only, so it does not see hand-set ones. &
+Kept as released. &
+None: tiers A and B both count as commercially usable, and the share of tier A moves by less than 0.1 point. \\
+Extrapolated files not declared \lev{predicted} (analysis input, not a snapshot field) &
+Under fit alone, 4.91- and 8.51-bit GGUF files are added for text and vision-language models above 10B. They set the fit-alone upper bound on \AV{nmi.rb.synth.sets.names}. &
+Now labelled \lev{predicted} in the Methods and Table~\ref{M-tab:bounds}; medians also given without them. &
+Without them, fit alone gives \AV{nmi.rb.g.fit.nosynth.lang.up}\% (language) against \AV{nmi.rb.g.fit.nosynth.nonlang.up}\% (other), against \AV{nmi.rb.g.fit.lang.up}\% and \AV{nmi.rb.g.fit.nonlang.up}\% with them (Supplementary Table~\ref{tab:si-reach-sens}). \\
+\midrule
+\multicolumn{4}{@{}p{\dimexpr\textwidth}@{}}{\emph{All corrections together.} Fit alone has \AV{nmi.rb.g.fit.n} genuine comparisons instead of \AV{nmi.rb.defects.fit.asis.n}; its upper medians are \AV{nmi.rb.g.fit.lang.up}\% (language) against \AV{nmi.rb.g.fit.nonlang.up}\% (other), against \AV{nmi.rb.g.fit.asis.lang.up}\% and \AV{nmi.rb.g.fit.asis.nonlang.up}\% without the corrections. Under the cap the genuine set and both medians are unchanged (\AV{nmi.rb.g.cap.lang.up}\% against \AV{nmi.rb.g.cap.nonlang.up}\%). The sign of the language-minus-other difference at the upper bound still differs between the two rules.} \\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -60,62 +60,64 @@
 \contentsline {paragraph}{The arena is reported apart.}{33}{section*.42}%
 \contentsline {paragraph}{GPQA: a measured run contradicts the published credit.}{33}{section*.43}%
 \contentsline {paragraph}{Medians and sign.}{33}{section*.44}%
-\contentsline {paragraph}{Sensitivity.}{33}{section*.45}%
-\contentsline {paragraph}{Scales.}{34}{section*.46}%
-\contentsline {section}{\numberline {7}How fast the frontier moves}{37}{section.7}%
-\contentsline {subsection}{\numberline {7.1}Replaying the snapshot by release date}{37}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Questions this note answers}{37}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Size and release date}{38}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}How long until a model that fits catches up?}{38}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}Two years, month by month}{40}{subsection.7.5}%
-\contentsline {section}{\numberline {8}How long a leader lasts}{41}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Method}{41}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Leaders per metric}{42}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}Active and frozen sources}{42}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}What would change the answer}{43}{subsection.8.4}%
-\contentsline {section}{\numberline {9}The hot-swap router and its session benchmark}{45}{section.9}%
-\contentsline {subsection}{\numberline {9.1}Architecture}{45}{subsection.9.1}%
-\contentsline {paragraph}{The kit.}{45}{section*.57}%
-\contentsline {paragraph}{Residency policies.}{46}{section*.59}%
-\contentsline {paragraph}{Hand-over.}{46}{section*.60}%
-\contentsline {subsection}{\numberline {9.2}The cross-modal session benchmark}{46}{subsection.9.2}%
-\contentsline {subsection}{\numberline {9.3}Results of every configuration}{47}{subsection.9.3}%
-\contentsline {paragraph}{The specialists run one after another at the machine's memory limit.}{47}{section*.64}%
-\contentsline {paragraph}{Keeping models and preloading the next one halves the loading.}{48}{section*.65}%
-\contentsline {paragraph}{Some hand-over is necessary.}{49}{section*.66}%
-\contentsline {paragraph}{Planning is the weak link.}{49}{section*.67}%
-\contentsline {paragraph}{All configurations.}{49}{section*.68}%
-\contentsline {paragraph}{Where the hand-over matters.}{49}{section*.71}%
-\contentsline {subsection}{\numberline {9.4}Trace simulation}{52}{subsection.9.4}%
-\contentsline {subsection}{\numberline {9.5}Planners on a held-out benchmark}{53}{subsection.9.5}%
-\contentsline {subsection}{\numberline {9.6}Limits of this evaluation}{53}{subsection.9.6}%
-\contentsline {section}{\numberline {10}Validation of the dataset}{53}{section.10}%
-\contentsline {subsection}{\numberline {10.1}Checks of annotations, computed fields and joins}{53}{subsection.10.1}%
-\contentsline {paragraph}{License coding agreement.}{53}{section*.78}%
-\contentsline {paragraph}{Memory check.}{54}{section*.79}%
-\contentsline {paragraph}{Benchmark matching.}{54}{section*.80}%
-\contentsline {paragraph}{Normalization sensitivity.}{54}{section*.81}%
-\contentsline {paragraph}{Runner hardware and speed ranks.}{54}{section*.82}%
-\contentsline {paragraph}{Rebuild from raw inputs.}{54}{section*.83}%
-\contentsline {subsection}{\numberline {10.2}Benchmark matching, reference age and source terms}{55}{subsection.10.2}%
-\contentsline {paragraph}{Does the catalog miss a stronger model?}{55}{section*.84}%
-\contentsline {paragraph}{How old are the references?}{55}{section*.86}%
-\contentsline {section}{\numberline {11}Pipeline, monthly refresh, corrections and maintenance}{56}{section.11}%
-\contentsline {subsection}{\numberline {11.1}The pipeline}{56}{subsection.11.1}%
-\contentsline {subsection}{\numberline {11.2}Corrections in snapshot 2026-12.2}{57}{subsection.11.2}%
-\contentsline {subsection}{\numberline {11.3}Intended uses}{57}{subsection.11.3}%
-\contentsline {subsection}{\numberline {11.4}Access}{58}{subsection.11.4}%
-\contentsline {subsection}{\numberline {11.5}Hosting}{59}{subsection.11.5}%
-\contentsline {subsection}{\numberline {11.6}Maintenance plan}{59}{subsection.11.6}%
-\contentsline {paragraph}{Operational risks.}{60}{section*.90}%
-\contentsline {subsection}{\numberline {11.7}Licenses}{60}{subsection.11.7}%
-\contentsline {subsection}{\numberline {11.8}Corrections and removal}{61}{subsection.11.8}%
-\contentsline {subsection}{\numberline {11.9}Reproducibility}{61}{subsection.11.9}%
-\contentsline {subsection}{\numberline {11.10}Datasheet and Croissant record}{61}{subsection.11.10}%
-\contentsline {section}{\numberline {12}The website and the local toolkit}{62}{section.12}%
-\contentsline {subsection}{\numberline {12.1}The website}{62}{subsection.12.1}%
-\contentsline {subsection}{\numberline {12.2}What the website returns}{62}{subsection.12.2}%
-\contentsline {section}{\numberline {13}Further related work}{62}{section.13}%
-\contentsline {subsection}{\numberline {13.1}Closest prior work and further related work}{62}{subsection.13.1}%
-\contentsline {paragraph}{Speed prediction and measurement rules.}{63}{section*.92}%
-\contentsline {section}{\numberline {14}What is new here and what is reported elsewhere}{64}{section.14}%
+\contentsline {paragraph}{Long context and extrapolated files.}{33}{section*.45}%
+\contentsline {paragraph}{Sensitivity.}{34}{section*.46}%
+\contentsline {paragraph}{Scales.}{34}{section*.47}%
+\contentsline {section}{\numberline {7}How fast the frontier moves}{38}{section.7}%
+\contentsline {subsection}{\numberline {7.1}Replaying the snapshot by release date}{38}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Questions this note answers}{38}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Size and release date}{39}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}How long until a model that fits catches up?}{39}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}Two years, month by month}{41}{subsection.7.5}%
+\contentsline {section}{\numberline {8}How long a leader lasts}{42}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Method}{42}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Leaders per metric}{43}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}Active and frozen sources}{43}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}What would change the answer}{44}{subsection.8.4}%
+\contentsline {section}{\numberline {9}The hot-swap router and its session benchmark}{46}{section.9}%
+\contentsline {subsection}{\numberline {9.1}Architecture}{46}{subsection.9.1}%
+\contentsline {paragraph}{The kit.}{46}{section*.58}%
+\contentsline {paragraph}{Residency policies.}{47}{section*.60}%
+\contentsline {paragraph}{Hand-over.}{47}{section*.61}%
+\contentsline {subsection}{\numberline {9.2}The cross-modal session benchmark}{47}{subsection.9.2}%
+\contentsline {subsection}{\numberline {9.3}Results of every configuration}{48}{subsection.9.3}%
+\contentsline {paragraph}{The specialists run one after another at the machine's memory limit.}{48}{section*.65}%
+\contentsline {paragraph}{Keeping models and preloading the next one halves the loading.}{49}{section*.66}%
+\contentsline {paragraph}{Some hand-over is necessary.}{50}{section*.67}%
+\contentsline {paragraph}{Planning is the weak link.}{50}{section*.68}%
+\contentsline {paragraph}{All configurations.}{50}{section*.69}%
+\contentsline {paragraph}{Where the hand-over matters.}{50}{section*.72}%
+\contentsline {subsection}{\numberline {9.4}Trace simulation}{53}{subsection.9.4}%
+\contentsline {subsection}{\numberline {9.5}Planners on a held-out benchmark}{54}{subsection.9.5}%
+\contentsline {subsection}{\numberline {9.6}Limits of this evaluation}{54}{subsection.9.6}%
+\contentsline {section}{\numberline {10}Validation of the dataset}{54}{section.10}%
+\contentsline {subsection}{\numberline {10.1}Checks of annotations, computed fields and joins}{54}{subsection.10.1}%
+\contentsline {paragraph}{License coding agreement.}{54}{section*.79}%
+\contentsline {paragraph}{Memory check.}{55}{section*.80}%
+\contentsline {paragraph}{Benchmark matching.}{55}{section*.81}%
+\contentsline {paragraph}{Normalization sensitivity.}{55}{section*.82}%
+\contentsline {paragraph}{Runner hardware and speed ranks.}{55}{section*.83}%
+\contentsline {paragraph}{Rebuild from raw inputs.}{55}{section*.84}%
+\contentsline {subsection}{\numberline {10.2}Benchmark matching, reference age and source terms}{56}{subsection.10.2}%
+\contentsline {paragraph}{Does the catalog miss a stronger model?}{56}{section*.85}%
+\contentsline {paragraph}{How old are the references?}{56}{section*.87}%
+\contentsline {section}{\numberline {11}Pipeline, monthly refresh, corrections and maintenance}{57}{section.11}%
+\contentsline {subsection}{\numberline {11.1}The pipeline}{57}{subsection.11.1}%
+\contentsline {subsection}{\numberline {11.2}Corrections in snapshot 2026-12.2}{58}{subsection.11.2}%
+\contentsline {subsection}{\numberline {11.3}Known defects in snapshot 2026-12.2}{58}{subsection.11.3}%
+\contentsline {subsection}{\numberline {11.4}Intended uses}{59}{subsection.11.4}%
+\contentsline {subsection}{\numberline {11.5}Access}{60}{subsection.11.5}%
+\contentsline {subsection}{\numberline {11.6}Hosting}{61}{subsection.11.6}%
+\contentsline {subsection}{\numberline {11.7}Maintenance plan}{61}{subsection.11.7}%
+\contentsline {paragraph}{Operational risks.}{62}{section*.92}%
+\contentsline {subsection}{\numberline {11.8}Licenses}{62}{subsection.11.8}%
+\contentsline {subsection}{\numberline {11.9}Corrections and removal}{63}{subsection.11.9}%
+\contentsline {subsection}{\numberline {11.10}Reproducibility}{63}{subsection.11.10}%
+\contentsline {subsection}{\numberline {11.11}Datasheet and Croissant record}{63}{subsection.11.11}%
+\contentsline {section}{\numberline {12}The website and the local toolkit}{64}{section.12}%
+\contentsline {subsection}{\numberline {12.1}The website}{64}{subsection.12.1}%
+\contentsline {subsection}{\numberline {12.2}What the website returns}{64}{subsection.12.2}%
+\contentsline {section}{\numberline {13}Further related work}{65}{section.13}%
+\contentsline {subsection}{\numberline {13.1}Closest prior work and further related work}{65}{subsection.13.1}%
+\contentsline {paragraph}{Speed prediction and measurement rules.}{65}{section*.94}%
+\contentsline {section}{\numberline {14}What is new here and what is reported elsewhere}{66}{section.14}%

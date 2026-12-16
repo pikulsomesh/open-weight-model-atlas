@@ -1,7 +1,7 @@
 """Check that a released atlas snapshot obeys the rules the data paper states.
 
 Usage: python3 tools/check_snapshot_rules.py ATLAS_JSON [--json OUT]
-Exit code 1 if any rule has violations. Rules:
+Exit code 1 if any of R1-R8 has violations; R9 and R10 are report-only (listed, never fail). Rules:
   R1 load-time int8: no torch_dynamic record fits/tight on a tier where its original does not
   R2 unknown size: no record with params_total null; no reference defined by such a model
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
@@ -13,6 +13,11 @@ Exit code 1 if any rule has violations. Rules:
   R7 reference eligibility: every overall or commercial reference has a known weight file (disk_gb) and its
      reference score is neither a self-reported model-card value nor an IFEval run without the chat template
   R8 score dates: no PUBLISHED score is dated with the build date (an unknown evaluation date stays empty)
+  R9 size plausibility (report only): a record's (not load-time int8) bits per weight (stored, else disk_gb x 8e9 / params_total) is at
+     most 33 (fp32 is 32; more means duplicated weight files or a wrong parameter count) and, for an original record
+     that is not natively low-bit, at least 1 (less means an incomplete file list or a wrong parameter count)
+  R10 precision-variant lineage (report only): a model named <original>-fp8 / -nvfp4 / -fp4 / -int8 / -int4 / -df11
+     whose original is in the snapshot must link to it (base_model), or be cataloged as a file of that model
 """
 import argparse
 import collections
@@ -21,6 +26,10 @@ import re
 import sys
 
 MIN_BITS = 3.5
+MAX_BPW = 33.0
+MIN_BPW_ORIG = 1.0
+VARIANT_SUFFIX = re.compile(r"[-_](fp8|nvfp4|fp4|int8|int4|df11)$", re.I)
+REPORT_ONLY = {"R9_bits_per_weight_implausible", "R10_precision_variant_unlinked"}
 RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)
 
 
@@ -111,6 +120,41 @@ def check(d):
             if sc.get("evidence_level") == "PUBLISHED" and str(sc.get("as_of") or "")[:10] == built:
                 v.append(f"{r['model_id']} {m}")
     out["R8_published_score_dated_at_build"] = v
+
+    v = []
+    for r in recs:
+        if r["quant_method"] == "torch_dynamic":    # load-time variant: no file of its own (disk is the original's)
+            continue
+        p, disk = r.get("params_total"), r.get("disk_gb")
+        bpw = r.get("bits_per_weight")
+        if bpw is None and p and disk:
+            bpw = disk * 8e9 / p
+        if bpw is None:
+            continue
+        if bpw > MAX_BPW:
+            v.append(f"{r['id']}: {bpw:.2f} bits/weight ({disk} GB, {(p or 0) / 1e9:.3g}B params)")
+        elif r["quant_method"] == "none" and not r.get("native_low_bit") and bpw < MIN_BPW_ORIG:
+            v.append(f"{r['id']}: {bpw:.2f} bits/weight ({disk} GB, {(p or 0) / 1e9:.3g}B params)")
+    out["R9_bits_per_weight_implausible"] = v
+
+    model = {}
+    for r in recs:
+        model.setdefault(r["model_id"], r)
+    low = {mid.lower(): mid for mid in model}
+    v = []
+    for mid, r in sorted(model.items()):
+        m = VARIANT_SUFFIX.search(mid)
+        if not m:
+            continue
+        o = low.get(mid[:m.start()].lower())
+        if o is None or o == mid:
+            # same model name under another organization (e.g. DFloat11/X-DF11 for Org/X)
+            name = mid.split("/")[-1][:m.start() - len(mid)]
+            o = next((x for x in model if x != mid and x.split("/")[-1].lower() == name.lower()), None)
+        bm = r.get("base_model") or ""
+        if o is not None and bm != o and bm.split("/")[-1].lower() != o.split("/")[-1].lower():
+            v.append(f"{mid} -> {o} (base_model: {r.get('base_model')})")
+    out["R10_precision_variant_unlinked"] = v
     return out
 
 
@@ -123,10 +167,11 @@ def main():
     res = check(d)
     bad = 0
     for k, v in res.items():
-        print(f"{k}: {len(v)}")
+        print(f"{k}: {len(v)}" + (" (report only)" if k in REPORT_ONLY else ""))
         for x in v[:5]:
             print(f"    {x}")
-        bad += len(v)
+        if k not in REPORT_ONLY:
+            bad += len(v)
     if a.json:
         json.dump({k: v for k, v in res.items()}, open(a.json, "w"), indent=1)
     return 1 if bad else 0

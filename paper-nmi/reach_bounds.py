@@ -39,6 +39,17 @@ Edge rules:
        experts of an MoE), need = disk + overhead + KV(4k) of the original record. Genuine comparison: the reference
        has no crediting file that fits (it is not itself an edge model) and a candidate is scored.
 
+Known defects of snapshot 2026-12.2 (cold round 3; SI "Known defects"), corrected here unless scenario defects=False:
+  * implausible file sizes: a record with more than 33 bits per weight (fp32 is 32) counts duplicated weight files or
+    carries a wrong parameter count (musicgen-medium 63.8, DFloat11 Wan2.2-A14B 668). The recorded need counts every
+    file on disk, so it is an upper bound: a file that fits as recorded fits. A file that does not fit as recorded has
+    a NOT DETERMINABLE need (it neither fits nor makes "the reference has no fitting file" true), unless its need with
+    the weights recomputed at 32 bits for the stated parameter count still does not fit, in which case it does not fit;
+  * unlinked first-party precision variants: a repository of the same organization named <original>-fp8 / -nvfp4 /
+    -fp4 / -int8 / -int4 / -df11 with no other base model (FLUX.2-klein-4b-fp8) is read as a quantized file of its
+    original (bits from the suffix; the record's own fit on the tier is kept).
+The extrapolated files of the fit rule are PREDICTED inputs; scenario synth=False drops them.
+
 The arena (LMArena text) is a rating, not a ratio: it is left out of every median and reported apart as the Elo gap
 d = R(best fitting) - R(reference) and the implied expected win rate against the reference, 100/(1+10^(-d/400)) %
 (50% = parity). (Eq. 1 of the paper, 200/(1+10^(-d/400)), is twice this; it is not used here.)
@@ -227,6 +238,9 @@ NOGGUF_AREAS = {"speech", "audio", "video", "multimodal", "image_generation"}   
 ENC_AREAS = {"vision"}                                     # GGUF + encoder estimate (image input)
 SYNTH_BPW = {"Q4_K_M": 4.91, "Q8_0": 8.51}                 # extrapolated files for models above 10B (fit rule)
 SYNTH_AREAS = {"text", "vision"}
+BPW_MAX = 33.0                                             # above fp32: duplicated files or a wrong parameter count
+VARIANT_SUFFIX = re.compile(r"[-_](fp8|nvfp4|fp4|int8|int4|df11)$", re.I)
+VARIANT_BITS = {"fp8": 8, "int8": 8, "nvfp4": 4, "fp4": 4, "int4": 4, "df11": 11}
 ARENA = "lmarena_text"
 GPQA = "gpqa_diamond"
 
@@ -313,8 +327,34 @@ def model_meta(atlas):
     return meta
 
 
+def implausible_size(atlas):
+    """Record ids with more than BPW_MAX bits per weight (snapshot defect: duplicated weight files or a wrong
+    parameter count)."""
+    return {r["id"] for r in atlas["records"] if not r.get("hand_resolved")
+            and (r.get("bits_per_weight") or 0) > BPW_MAX}
+
+
+def precision_variants(atlas):
+    """{variant model_id: (original model_id, bits)} for first-party precision variants that the snapshot lists as
+    separate models with no link to their original (same organization, name = original + precision suffix, no other
+    base model). Matching is case-insensitive on the name."""
+    ids = {r["model_id"] for r in atlas["records"] if not r.get("hand_resolved")}
+    low = {i.lower(): i for i in ids}
+    base = {r["model_id"]: r.get("base_model") for r in atlas["records"] if r.get("quant_method") == "none"}
+    out = {}
+    for mid in ids:
+        m = VARIANT_SUFFIX.search(mid)
+        if not m:
+            continue
+        o = low.get(mid[:m.start()].lower())
+        if o is None or o == mid or o.split("/")[0] != mid.split("/")[0] or base.get(mid) not in (None, o):
+            continue
+        out[mid] = (o, VARIANT_BITS[m.group(1).lower()])
+    return out
+
+
 SCEN_DEFAULT = dict(rule="cap", strict=False, lc=True, mm=True, wan=True, pmult=None, nopred=False,
-                    gpqameas=False, arena_in_median=False, dropreffit=False, refbig=False)
+                    gpqameas=False, arena_in_median=False, dropreffit=False, refbig=False, defects=True, synth=True)
 
 
 def scen(**kw):
@@ -328,6 +368,13 @@ class Engine:
         self.cfg = Cfg(tier)
         self.files, self.diffusers = build_files(atlas, tier)
         self.meta = model_meta(atlas)
+        self.badsize = implausible_size(atlas)
+        self.variants = precision_variants(atlas)
+        self.linked = defaultdict(list)       # original model_id -> files of its unlinked precision variants
+        for v, (o, bits) in sorted(self.variants.items()):
+            for f in self.files.get(v, []):
+                b = bits if f["orig"] else min(f["bits"], bits)
+                self.linked[o].append(dict(f, orig=False, bits=float(b), qbits=b, variant_of=o))
         self.snap = snap
         self.gpqa_meas = gpqa_meas            # (model short name, measured percent) from acl_cited.tex
         self.metrics = []
@@ -368,12 +415,14 @@ class Engine:
     # ---------------------------------------------------------------- files of a model, per scenario
     def model_files(self, mid, sc):
         fl = [dict(f) for f in self.files.get(mid, [])]
+        if sc["defects"]:
+            fl += [dict(f) for f in self.linked.get(mid, [])]
         if not sc["wan"]:
             for f in fl:
                 f["mem"], f["fit"] = f["mem0"], f["fit0"]
         mt = self.meta.get(mid) or {}
         p = self.p_eff(mid, sc)
-        if p and p > BIG and mt.get("area") in SYNTH_AREAS and fl and all(f["orig"] for f in fl):
+        if sc["synth"] and p and p > BIG and mt.get("area") in SYNTH_AREAS and fl and all(f["orig"] for f in fl):
             o = next(f for f in fl if f["orig"])
             if o["mem"] is not None and o["disk"] is not None:
                 oh = self.cfg.oh.get(o["area"], 0.5)
@@ -402,6 +451,18 @@ class Engine:
             return "no", "backbone-only GGUF"
         if not self.cfg.runnable(f):
             return "no", "format"
+        if sc["defects"] and f["id"] in self.badsize and f["fit"] not in FEASIBLE:
+            # > 33 bits per weight: duplicated files or a wrong parameter count. The recorded need is an upper bound
+            # (it counts every file on disk), so a file that fits as recorded fits. Otherwise the need is not
+            # determinable, unless even the stated parameters at 32 bits (the smallest need consistent with the
+            # record) do not fit.
+            p = (self.meta.get(mid) or {}).get("p")
+            if p and f["mem"] is not None and f["disk"] is not None:
+                f["need"] = f["mem"] - f["disk"] + p * 32 / 8 / 1e9
+                if self.cfg.status(f["need"]) == "no":
+                    return "no", "implausible size, no fit at 32 bits"
+            f["need"] = None
+            return "undet", "implausible size"
         if f["orig"] and f["qbits"] and f["bits"] < 0.5 * float(f["qbits"]) and not f["synth"]:
             return "undet", "file incomplete"    # file bytes < half the parameters at native precision
         mid_ = met["m"]["id"]
@@ -676,10 +737,23 @@ def scored_share(atlas, nums, report):
     nums.set("scored.def.n", len(sc), "{:,}")
     nums.set("scored.def.denominator", len(edge), "{:,}")
     nums.set("scored.def.pct", 100 * len(sc) / len(edge))
+    # with and without our own harness: a scored model counts as externally scored if it has a PUBLISHED score
+    # (leaderboard or model card, after self-reported values are dropped); the rest have MEASURED scores only
+    ext = {r["model_id"] for r in recs if r["model_id"] in sc and any(
+        (v or {}).get("evidence_level") == "PUBLISHED" and (v or {}).get("value") is not None
+        for v in (r.get("raw_scores") or {}).values())}
+    nums.set("scored.ext.n", len(ext), "{:,}")
+    nums.set("scored.ext.pct", 100 * len(ext) / len(edge))
+    nums.set("scored.ext.pct1", 100 * len(ext) / len(edge), "{:.1f}")
+    nums.set("scored.harnessonly.n", len(sc - ext), "{:,}")
+    nums.set("scored.harnessonly.pct", 100 * len(sc - ext) / len(sc))
+    report.append(f"scored edge models with a PUBLISHED score: {len(ext)} ({100 * len(ext) / len(edge):.1f}%); "
+                  f"MEASURED (our harness) only: {len(sc - ext)}")
     nums.set("scored.raw.n", len(raw), "{:,}")
     nums.set("scored.raw.pct", 100 * len(raw) / len(edge))
     report.append(f"scored edge models (norm_score def): {len(sc)}/{len(edge)} = {100 * len(sc) / len(edge):.1f}%;"
                   f" any raw MEASURED/PUBLISHED score: {len(raw)} ({100 * len(raw) / len(edge):.1f}%)")
+    return edge, sc
 
 
 # ------------------------------------------------------------------------------------------- table
@@ -825,6 +899,9 @@ SENS = [("main", "Main (fits or tight; long context at 128k; task-capable files;
         ("p120", "Predicted parameter counts $\\times$1.2", dict(pmult=1.2)),
         ("x", "References that fit 16\\,GB dropped (cap rule only)", dict(dropreffit=True)),
         ("big", "References above 10B only (fit rule only)", dict(refbig=True)),
+        ("nosynth", "Extrapolated (\\lev{predicted}) GGUF files left out (fit rule only)", dict(synth=False)),
+        ("asis", "Known snapshot defects not corrected (sizes over 33 bits per weight, unlinked fp8/nvfp4 files)",
+         dict(defects=False)),
         ("legacy", "Round-1 definitions (4k context, any file, arena pooled as 2$\\times$win rate)",
          dict(lc=False, mm=False, wan=False, arena_in_median=True))]
 
@@ -925,7 +1002,7 @@ def main(argv=None):
     nums, report = Nums(), []
     nums.set("atlas.version", str(atlas.get("atlas_version")))
     nums.set("unused.n", n_unused, "{:,}")
-    scored_share(copy.deepcopy(atlas), nums, report)       # before hand resolution, as in edge_data
+    edge_set, scored_set = scored_share(copy.deepcopy(atlas), nums, report)   # before hand resolution, as in edge_data
     nums.set("handresolved.n", hand_resolution(atlas, subs), "{:d}")
     freshness(atlas, nums, built, report)
 
@@ -940,7 +1017,7 @@ def main(argv=None):
     S, R = {}, {}
     for rule in ("cap", "fit"):
         for key, _, kw in SENS:
-            if (key == "x" and rule == "fit") or (key == "big" and rule == "cap"):
+            if (key == "x" and rule == "fit") or (key in ("big", "nosynth") and rule == "cap"):
                 continue
             sc = scen(rule=rule, **kw)
             rows = E.run(sc)
@@ -1075,6 +1152,86 @@ def main(argv=None):
     nums.set("lc.undet.n", sum(o["lc_undet"] for o in cap if o["metric"] in LC_CTX), "{:d}")
     nums.set("lc.nofit.names", ", ".join(SHORT[o["metric"]] for o in cap if o["metric"] in LC_CTX and o["bu"] is None)
              or "none")
+
+    # ---- RULER 128k rests on a tight margin: group medians with RULER left out of the genuine set
+    for rule in ("cap", "fit"):
+        rows = [dict(o, genuine=False) if o["metric"] == "ruler_128k" else o for o in R[(rule, "main")]]
+        s = summary(rows, scen(rule=rule))
+        for grp in ("lang", "nonlang"):
+            for field in ("up", "lo"):
+                v = s.get(f"{grp}.{field}")
+                if v:
+                    nums.set(f"g.{rule}.noruler.{grp}.{field}", v[0])
+                    nums.set(f"g.{rule}.noruler.{grp}.{field}.n", v[3], "{:d}")
+        for field in ("up", "lo"):
+            v = s.get(f"diff.{field}")
+            if v:
+                nums.set(f"g.{rule}.noruler.diff.{field}", v[0], "{:+.0f}")
+                nums.set(f"g.{rule}.noruler.sign.{field}", sign(v[0]))
+        report.append(f"without RULER ({rule}): " + "; ".join(f"{k}={v[0]:.1f}" for k, v in sorted(s.items())))
+
+    # ---- known defects of the snapshot (SI errata): what the corrections change
+    recs = [r for r in atlas["records"] if not r.get("hand_resolved")]
+    bad = [r for r in recs if r["id"] in E.badsize]
+    nums.set("defects.bpw.max", BPW_MAX, "{:.0f}")
+    nums.set("defects.bpw.records", len(bad), "{:,}")
+    nums.set("defects.bpw.edge", sum(1 for r in bad if r.get("role") == "edge"), "{:,}")
+    nums.set("defects.bpw.ref", sum(1 for r in bad if r.get("role") == "reference"), "{:,}")
+    nums.set("defects.bpw.models", len({r["model_id"] for r in bad}), "{:,}")
+    nums.set("defects.bpw.scored", len({r["model_id"] for r in bad if any(
+        (v or {}).get("evidence_level") in ("MEASURED", "PUBLISHED") for v in (r.get("raw_scores") or {}).values())}),
+        "{:,}")
+    for mid_, key in (("facebook/musicgen-medium", "musicgen"), ("DFloat11/Wan2.2-I2V-A14B-DF11", "df11")):
+        r = next((r for r in bad if r["model_id"] == mid_), None)
+        if r is not None:
+            nums.set(f"defects.{key}.bpw", r["bits_per_weight"], "{:.1f}")
+            nums.set(f"defects.{key}.disk", r["disk_gb"], "{:.2f}")
+            nums.set(f"defects.{key}.params", (r.get("params_total") or 0) / 1e9, "{:.3g}")
+    # the catalog counts keep these models: share scored without the edge models a defect puts in the edge set
+    sus = {r["model_id"] for r in bad if r["model_id"] in edge_set} | (set(E.variants) & edge_set)
+    nums.set("defects.edge.suspect.n", len(sus), "{:d}")
+    nums.set("defects.edge.suspect.scored", len(sus & scored_set), "{:d}")
+    nums.set("defects.edge.variants.n", len(set(E.variants) & edge_set), "{:d}")
+    nums.set("defects.bpw.edge.models", len({r["model_id"] for r in bad} & edge_set), "{:d}")
+    nums.set("defects.scored.pct.without", 100 * len(scored_set - sus) / len(edge_set - sus), "{:.1f}")
+    nums.set("defects.scored.pct.with", 100 * len(scored_set) / len(edge_set), "{:.1f}")
+    # the report-only rule checks R9 (size plausibility) and R10 (precision-variant lineage) on the released file
+    sys.path.insert(0, str(ROOT / "tools"))
+    import check_snapshot_rules as CSR
+    chk = CSR.check(json.loads(Path(a.atlas).read_text()))
+    r9 = chk["R9_bits_per_weight_implausible"]
+    nums.set("rule.R9.n", len(r9), "{:,}")
+    nums.set("rule.R9.high", sum(1 for x in r9 if float(x.split(": ")[1].split()[0]) > CSR.MAX_BPW), "{:,}")
+    nums.set("rule.R9.low", sum(1 for x in r9 if float(x.split(": ")[1].split()[0]) < CSR.MIN_BPW_ORIG), "{:,}")
+    nums.set("rule.R10.n", len(chk["R10_precision_variant_unlinked"]), "{:,}")
+    nums.set("defects.variants.n", len(E.variants), "{:d}")
+    nums.set("defects.variants.names", ", ".join(sorted(v.split("/")[-1] for v in E.variants)))
+    nums.set("defects.variants.files", sum(len(v) for v in E.linked.values()), "{:d}")
+    for rule in ("cap", "fit"):
+        A = {o["metric"]: o for o in R[(rule, "asis")]}
+        gch, vch = [], []
+        for o in R[(rule, "main")]:
+            b = A.get(o["metric"])
+            if b is None:
+                continue
+            if o["genuine"] != b["genuine"]:
+                gch.append(SHORT[o["metric"]])
+            elif (o["up"] is None) != (b["up"] is None) or (o["up"] is not None and abs(o["up"] - b["up"]) >= 0.5) \
+                    or (o["lo"] is None) != (b["lo"] is None) or (o["lo"] is not None and abs(o["lo"] - b["lo"]) >= 0.5):
+                vch.append(SHORT[o["metric"]])
+        nums.set(f"defects.{rule}.genuine.changed", ", ".join(gch) or "none")
+        nums.set(f"defects.{rule}.genuine.changed.n", len(gch), "{:d}")
+        nums.set(f"defects.{rule}.values.changed", ", ".join(vch) or "none")
+        nums.set(f"defects.{rule}.asis.n", sum(1 for o in R[(rule, "asis")] if in_median(o)), "{:d}")
+        report.append(f"defect corrections ({rule}): genuine status changed {gch}; values changed {vch}")
+    # cells of the main reading set by an extrapolated (PREDICTED) file under fit alone
+    sy = [SHORT[o["metric"]] for o in fit if o["bu"] is not None and o["bu"]["upf"]["synth"]]
+    sy_g = [SHORT[o["metric"]] for o in fit if in_median(o) and o["bu"] is not None and o["bu"]["upf"]["synth"]]
+    nums.set("synth.sets.names", ", ".join(sy) or "none")
+    nums.set("synth.sets.n", len(sy), "{:d}")
+    nums.set("synth.sets.genuine.names", ", ".join(sy_g) or "none")
+    nums.set("synth.sets.genuine.n", len(sy_g), "{:d}")
+    report.append(f"fit-alone upper bounds set by extrapolated files: {sy} (genuine: {sy_g})")
 
     # ---- references that themselves fit (cap-rule genuine references)
     rf = [o for o in cap if o["genuine"] and o["ref_fits"]]

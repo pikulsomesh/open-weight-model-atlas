@@ -1,6 +1,8 @@
 %% Supplementary Information of the NMI manuscript. Built after main.tex (cross-references to the main
 %% text and Extended Data come from main.aux through xr-hyper). Notes 1-7 and 10-13 are in si/notes_from_dmlr.tex
 %% (edited by hand; its composer is retired); Notes 6.x (reach on every tier), 8 (tenure) and 9 (router) are separate files.
+%% The known-defects note of the snapshot (si/note_errata.tex) is input inside si/notes_from_dmlr.tex, right after the
+%% corrections note of the validation and pipeline section.
 \documentclass[11pt]{article}
 \usepackage{xr-hyper}
 \input{preamble}
@@ -64,7 +66,7 @@ Commercial use costs little on most metrics, but the license evidence is mostly 
 The models that fit also run on a CPU; predicted speed is rough & Fig.~\ref{M-fig:cpu}B,C & Notes~\ref{sec:speed}, \ref{sec:f-speed} \\
 Several models can share one machine in sequence (feasibility) & -- & Note~\ref{si:router}; Fig.~\ref{fig:si-hotswap}; Fig.~\ref{fig:si-router} \\
 Name rules catch some safety-modified models, not all; the annotations, matches and memory need were checked & Methods & Notes~\ref{sec:validation}, \ref{sec:responsible}; Table~\ref{tab:x-recall}; Fig.~\ref{fig:x-memcheck} \\
-The analysed snapshot is released, rebuildable and maintained monthly & Methods & Notes~\ref{app:dmlr-changelog}, \ref{sec:access}, \ref{sec:maintenance}, \ref{sec:repro}; Table~\ref{tab:dmlr-changelog} \\
+The analysed snapshot is released, rebuildable and maintained monthly; its known defects are listed and corrected in the analysis & Methods & Notes~\ref{app:dmlr-changelog}, \ref{si:errata}, \ref{sec:access}, \ref{sec:maintenance}, \ref{sec:repro}; Tables~\ref{tab:dmlr-changelog}, \ref{tab:si-errata} \\
 \bottomrule
 \end{tabularx}
 \end{center}

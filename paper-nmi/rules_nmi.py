@@ -9,7 +9,9 @@ the catalog's default rule:
     metrics, and is credited on image-input metrics only with its missing vision encoder added;
   * a model whose record omits its text encoder (Wan2.1-T2V-1.3B) takes its Diffusers record's memory need;
   * the arena is reported as the expected win rate 100/(1+10^(-d/400)) (reach_bounds.Engine rows);
-  * picks exclude safety-flagged models (paper-nmi/safety_flags.py; applied by the caller).
+  * picks exclude safety-flagged models (paper-nmi/safety_flags.py; applied by the caller);
+  * known snapshot defects are corrected as in reach_bounds.py: a file of more than 33 bits per weight has an
+    undeterminable memory need, and an unlinked first-party fp8/nvfp4 repository counts as a file of its original.
 
 Inputs are those of reach_bounds.py: the released snapshot with self-reported and chat-template-off scores dropped,
 the load rule for load-time int8 variants, and the eligible hand-resolved leaderboard rows."""
@@ -50,7 +52,7 @@ class Rules:
         """[(file dict, status, reason)] for the model's own files (no extrapolated files) on this task and tier.
         file dict: id, orig, bits, qm, fmt, disk, mem, need (the memory need the status rests on)."""
         E = self.engine(tier)
-        fl = [dict(f) for f in E.files.get(mid, [])]
+        fl = [f for f in E.model_files(mid, self.sc) if not f["synth"]]   # own files + linked precision variants
         met = self._met(sid, metric)
         return [(f, *E.file_status(f, fl, met, self.sc, mid)) for f in fl]
 
