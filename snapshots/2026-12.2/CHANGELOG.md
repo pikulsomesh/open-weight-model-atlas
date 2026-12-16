@@ -248,7 +248,7 @@
 - yifanzhang114/SliME-Llama3-8B: edge -> reference (8.36B)
 - yifanzhang114/SliME-vicuna-7B: edge -> reference (7.07B)
 
-## License tier changes (65)
+## License tier changes (67)
 
 - ATH-MaaS/Ovis1.5-Gemma2-9B: A -> E
 - ATH-MaaS/Ovis1.5-Llama3-8B: A -> E
@@ -297,6 +297,7 @@
 - hanchaow/QTuneVL1_5-3B: A -> D
 - hfl/llama-3-chinese-8b-instruct-v2: A -> B
 - hfl/llama-3-chinese-8b-instruct-v3: A -> B
+- hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash: A -> B
 - incoai/Qwen3.8-Flash-Next-DFlash2: A -> B
 - kjanh/KhanhTTS-OmniVoice: A -> D
 - magenta-community/magenta-realtime-2-small: A -> B
@@ -307,6 +308,7 @@
 - sentence-transformers/embeddinggemma-300m-medical: A -> B
 - sherif1313/Arabic-English-handwritten-OCR-v3: A -> D
 - soob3123/amoral-gemma3-4B-v1: A -> E
+- squ11z1/Mythos-nano: A -> D
 - stephenlzc/dolphin-llama3-zh-cn-uncensored: A -> E
 - typhoon-ai/typhoon-ocr-3b: A -> D
 - unsloth/gemma-2b: A -> E
