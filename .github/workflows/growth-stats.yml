@@ -1,0 +1,63 @@
+name: growth-stats
+# Daily growth record of the atlas (tools/growth_stats.py): catalog counts at every build on main,
+# every automated live update, refresh-run outcomes, and engagement (GitHub traffic, stars, forks,
+# release downloads, site visits). GitHub keeps traffic for 14 days only, so this runs every day and
+# commits the merged files to the `growth-stats` branch (never to main, so the anonymous mirror and
+# the live updates are untouched). Read SUMMARY.md on that branch.
+#
+# Optional secrets (Settings > Secrets and variables > Actions):
+#   TRAFFIC_TOKEN      fine-grained token for this repository with "Administration: Read-only"
+#                      (the Actions token cannot read traffic); without it traffic is skipped
+#   GOATCOUNTER_TOKEN  GoatCounter API token with "Read statistics"; without it site visits are skipped
+on:
+  schedule:
+    - cron: "23 4 * * *"
+    - cron: "23 16 * * *"   # second slot: GitHub sometimes drops scheduled runs
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+concurrency:
+  group: growth-stats
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          path: main
+      - name: Check out the growth-stats branch (created on first run)
+        run: |
+          set -euo pipefail
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" growth-stats >/dev/null; then
+            git clone --quiet --depth 1 --branch growth-stats "$url" stats
+          else
+            git init --quiet -b growth-stats stats
+            git -C stats remote add origin "$url"
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Collect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRAFFIC_TOKEN: ${{ secrets.TRAFFIC_TOKEN }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+        run: python main/tools/growth_stats.py --main main --out stats --repo "${{ github.repository }}"
+      - name: Commit
+        run: |
+          set -euo pipefail
+          cd stats
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit --quiet -m "growth stats $(date -u +%Y-%m-%d)"
+          git push --quiet origin HEAD:growth-stats
+          cat SUMMARY.md >> "$GITHUB_STEP_SUMMARY"
