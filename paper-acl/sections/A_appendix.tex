@@ -200,6 +200,23 @@ Fixed edge budgets are therefore not neutral for frontier reasoning models, and 
 \section{Selection: Additional Figures and Tables}
 \label{app:acl-rq3}
 This section continues Section~\ref{sec:selection}.
+\begin{table}[!tbp]
+\centering\small\setlength{\tabcolsep}{3pt}
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Shortcut & No reserve & Unverified & Forbidden & No score \\
+ & & license (E) & license (C/D) & on task \\
+\midrule
+Largest & \AV{acl.rq3.audit.open.largest.reserve.count}/\AV{acl.rq3.audit.open.largest.reserve.den} & \AV{acl.rq3.audit.open.largest.license.Eunaudited.count}/\AV{acl.rq3.audit.open.largest.license.den} & \AV{acl.rq3.audit.open.largest.license.D.count}/\AV{acl.rq3.audit.open.largest.license.den} & \AV{acl.rq3.audit.open.largest.noscore.count}/\AV{acl.rq3.audit.open.largest.n} \\
+Recent official & \AV{acl.rq3.audit.open.recentofficial.reserve.count}/\AV{acl.rq3.audit.open.recentofficial.reserve.den} & \AV{acl.rq3.audit.open.recentofficial.license.Eunaudited.count}/\AV{acl.rq3.audit.open.recentofficial.license.den} & \AV{acl.rq3.audit.open.recentofficial.license.D.count}/\AV{acl.rq3.audit.open.recentofficial.license.den} & \AV{acl.rq3.audit.open.recentofficial.noscore.count}/\AV{acl.rq3.audit.open.recentofficial.n} \\
+Highest score & \AV{acl.rq3.audit.open.topscore.reserve.count}/\AV{acl.rq3.audit.open.topscore.reserve.den} & \AV{acl.rq3.audit.open.topscore.license.Eunaudited.count}/\AV{acl.rq3.audit.open.topscore.license.den} & \AV{acl.rq3.audit.open.topscore.license.D.count}/\AV{acl.rq3.audit.open.topscore.license.den} & \AV{acl.rq3.audit.open.topscore.noscore.count}/\AV{acl.rq3.audit.open.topscore.n} \\
+Newest & \AV{acl.rq3.audit.open.newest.reserve.count}/\AV{acl.rq3.audit.open.newest.reserve.den} & \AV{acl.rq3.audit.open.newest.license.Eunaudited.count}/\AV{acl.rq3.audit.open.newest.license.den} & \AV{acl.rq3.audit.open.newest.license.D.count}/\AV{acl.rq3.audit.open.newest.license.den} & \AV{acl.rq3.audit.open.newest.noscore.count}/\AV{acl.rq3.audit.open.newest.n} \\
+Most downloaded & \AV{acl.rq3.audit.open.downloads.reserve.count}/\AV{acl.rq3.audit.open.downloads.reserve.den} & \AV{acl.rq3.audit.open.downloads.license.Eunaudited.count}/\AV{acl.rq3.audit.open.downloads.license.den} & \AV{acl.rq3.audit.open.downloads.license.D.count}/\AV{acl.rq3.audit.open.downloads.license.den} & \AV{acl.rq3.audit.open.downloads.noscore.count}/\AV{acl.rq3.audit.open.downloads.n} \\
+\bottomrule
+\end{tabular}}
+\caption{Constraint audit: picks that fail, as counts over cells (license columns over commercial cells). Memory is \lev{predicted}. Screen fails none by construction. With every file needing \AV{acl.rq3.audit.memerr.gb}\,GB more, no-reserve counts become \AV{acl.rq3.audit.memerr.largest.reserve.count}, \AV{acl.rq3.audit.memerr.recentofficial.reserve.count}, \AV{acl.rq3.audit.memerr.topscore.reserve.count}, \AV{acl.rq3.audit.memerr.newest.reserve.count} and \AV{acl.rq3.audit.memerr.downloads.reserve.count} (Screen: \AV{acl.rq3.audit.memerr.atlas.reserve.count}).}
+\label{tab:audit-short}
+\end{table}
 
 \begin{figure*}[!t]
 \centering
