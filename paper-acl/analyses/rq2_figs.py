@@ -70,6 +70,11 @@ def plain_log(ax, axis="y"):
     (ax.yaxis if axis == "y" else ax.xaxis).set_minor_formatter(NullFormatter())
 
 
+def PREC_COL(bits, st):
+    """One precision colour across panels: 8 bit blue, 4-6 bit red, below 4 bit dark gray."""
+    return st.BLUE if bits >= 8 else (st.RED if bits >= 4 else st.GRAY_DARK)
+
+
 # ------------------------------------------------------------------------------------------------ main
 def draw_main(res, st, plt, eq, which="main"):
     """main: A ladder, B per-task change, C embeddings, D judge (1 x 4). app: rank agreement and IFEval vs size."""
@@ -100,19 +105,23 @@ def draw_main(res, st, plt, eq, which="main"):
         for m, ps in by_m.items():
             ps.sort(key=lambda p: -p["bpw"])
             bf = ps[0]["stratum"] == "bf16"
-            col = st.RED_LIGHT if bf else st.BLUE_LIGHT
+            col = st.GRAY_LIGHT
             xs, ys = [p["bpw"] for p in ps], [max(-5, p["ret"]) for p in ps]
             axA.plot(xs, ys, lw=0.5, alpha=0.6, color=col, ls="-" if bf else (0, (2, 1.5)), zorder=1)
             axA.scatter(xs, ys, s=4, color=col, zorder=2, lw=0, marker="o" if bf else "s")
-        for stratum, col, mk, lab in (("bf16", st.RED, "o", "<=4B"), ("q8", st.BLUE, "s", "7-8B")):
+        for stratum, ls, mk, lab in (("bf16", "-", "o", "<=4B"), ("q8", (0, (3, 1.5)), "s", "7-8B")):
             xs, ys = [], []
             for c in (8, 6, 5, 4, 3, 2, 1):
                 L = res["ladder"].get((stratum, c))
                 if L and L["ret"] is not None:
                     xs.append(L["bpw"]); ys.append(L["ret"])
                     if not math.isnan(L["rlo"]):
-                        axA.plot([L["bpw"]] * 2, [L["rlo"], L["rhi"]], color=col, lw=1.1, zorder=3)
-            axA.plot(xs, ys, color=col, lw=1.6, marker=mk, ms=4, zorder=4, label=lab, mec="white", mew=0.5)
+                        axA.plot([L["bpw"]] * 2, [L["rlo"], L["rhi"]], color=PREC_COL(c, st), lw=1.1, zorder=3)
+            axA.plot(xs, ys, color=st.INK, lw=1.3, ls=ls, zorder=4)
+            axA.scatter(xs, ys, s=22, marker=mk, c=[PREC_COL(c, st) for c in (8, 6, 5, 4, 3, 2, 1)
+                                                    if res["ladder"].get((stratum, c)) and res["ladder"][(stratum, c)]["ret"] is not None],
+                        edgecolor="white", lw=0.5, zorder=5)
+            axA.plot([], [], color=st.INK, ls=ls, marker=mk, ms=4, mfc=st.GRAY_DARK, mec="white", label=lab)
         axA.axhline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=0)
         axA.text(9.2, 89, "95%", fontsize=small, color=st.GRAY_DARK, ha="left", va="top")
         axA.set_xlim(9.4, 2.0); axA.set_ylim(-8, 120)
@@ -125,12 +134,13 @@ def draw_main(res, st, plt, eq, which="main"):
     # B: Q4_K_M - Q8_0 by task (horizontal): model-level paired changes, median + bootstrap 95% CI, n per task -------
     if axB is not None:
         tt = [x for x in res["tasktype"] if x.get("fig", True)]
+        worst_B = None
         rng = np.random.default_rng(1)
         yB = np.arange(len(tt))[::-1]
         for yi, x in zip(yB, tt):
             v = np.asarray(x["v"])
             gen = x["kind"].startswith("generation")
-            col = st.RED if gen else (st.BLUE if x["kind"] == "embedding" else st.GRAY_DARK)
+            col = st.GRAY_DARK
             if len(v) == 1:       # GPQA: one model, paired over items
                 axB.errorbar(v[0], yi, xerr=[[v[0] - x["lo"]], [x["hi"] - v[0]]], fmt="D", ms=3.8, color=col, mec="white",
                              mew=0.5, elinewidth=1.1, capsize=1.8, zorder=4)
@@ -144,9 +154,10 @@ def draw_main(res, st, plt, eq, which="main"):
             axB.plot([x["med"]] * 2, [yi - 0.4, yi - 0.16], color=st.INK, lw=1.6, zorder=6)
             if x["task"] == "IFEval":    # the worst IFEval pair
                 k = int(np.argmin(v))
-                axB.annotate(f"{v[k]:.1f}", (v[k], yi + 0.1), xytext=(-3, 0), textcoords="offset points",
-                             fontsize=small, color=st.RED_DARK, ha="right", va="center")
-        axB.axvline(0, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
+                nm = short_name(res["if_same"][k]["model"]) if res.get("if_same") and len(res["if_same"]) == len(v) else ""
+                worst_B = (f"{nm}\n{v[k]:.1f}" if nm else f"{v[k]:.1f}", yi + 0.5)
+                axB.scatter([v[k]], [yi + 0.1], s=14, color=st.RED_DARK, edgecolor="white", lw=0.4, zorder=7)
+        axB.axvline(0, color=st.GRAY_DARK, lw=0.8, zorder=1)
         axB.set_title("measured, within-model", loc="right", fontsize=small, color=st.GRAY_DARK, pad=3)
         lab = {"ARC-C": "ARC-C", "HellaSwag": "HSwag", "WinoGrande": "Wino", "IFEval": "IFEval",
                "SciFact nDCG": "SciFact", "GPQA no think": "GPQA off", "GPQA think": "GPQA on"}
@@ -157,13 +168,17 @@ def draw_main(res, st, plt, eq, which="main"):
         axB.set_ylim(-0.7, len(tt) - 0.4)
         axB.set_xlabel("Q4 - Q8 (points)")
         lo = min(min(x["v"]) for x in tt) - 1
-        axB.set_xlim(max(lo, -22), max(4, max(max(x["v"]) for x in tt) + 1))
+        axB.set_xlim(max(lo - 2.5, -22), max(4, max(max(x["v"]) for x in tt) + 1))
+        if worst_B:   # the worst IFEval pair, labelled inside the axes at the left edge (row of its point)
+            axB.text(axB.get_xlim()[0] + 0.3, worst_B[1], worst_B[0], fontsize=small, color=st.RED_DARK,
+                     ha="left", va="center", linespacing=0.95)
 
     # C: embedding retention curves --------------------------------------------------------------
     if axC is not None:
         emb = res["emb"]
-        curves = [("int8", st.BLUE, "-", "int8 dyn." if which != "main" else "int8"), ("w8", st.GRAY_DARK, (0, (1, 1)), "W8 wts" if which != "main" else "W8"),
-                  ("w4", st.RED, "--", "W4"), ("gguf", st.RED_DARK, "-", "GGUF")]
+        # 8-bit blue, 4-bit red; dashed = run-time activation quantization, solid = weight-only
+        curves = [("int8", st.BLUE, (0, (3, 1.5)), "int8 dyn.\n(act.)"), ("w8", st.BLUE_LIGHT, "-", "W8"),
+                  ("w4", st.RED_LIGHT, "-", "W4"), ("gguf", st.RED_DARK, "-", "GGUF Q4")]
         xs = np.linspace(15, 112, 600)
         for key, col, ls, name in curves:
             if key == "gguf":
@@ -173,15 +188,16 @@ def draw_main(res, st, plt, eq, which="main"):
             if not r:
                 continue
             r = np.asarray(r)
-            axC.plot(xs, [100 * np.mean(r >= v) for v in xs], color=col, ls=ls, lw=1.5,
-                     label=f"{name} ({len(r)})", zorder=3)
+            axC.plot(xs, [100 * np.mean(r >= v) for v in xs], color=col, ls=ls, lw=1.5, zorder=3)
+            lab_y = {"int8": 66, "w8": 38, "w4": 26, "gguf": 14}[key]     # direct labels, no legend box
+            axC.text(18, lab_y, f"{name} {len(r)}", color=col if key != "w8" else st.BLUE, fontsize=small,
+                     ha="left", va="center", linespacing=0.95)
         axC.axvline(95, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
         axC.set_xlim(15, 112); axC.set_ylim(0, 102)
         axC.set_xticks([20, 60, 100])
         axC.set_xlabel("x: nDCG kept (%)")
         axC.set_ylabel("Models >= x (%)")
-        axC.legend(loc="lower left", fontsize=small, handlelength=1.0, borderaxespad=0.05, labelspacing=0.15,
-                   handletextpad=0.25, frameon=False)
+        axC.text(18, 50, "weight-only:", color=st.GRAY_DARK, fontsize=small, ha="left", va="center")
 
     # D: ranking agreement -----------------------------------------------------------------------
     if axD is not None:
@@ -220,20 +236,20 @@ def draw_main(res, st, plt, eq, which="main"):
             rr = sorted(rows.items(), key=lambda kv: kv[1][0])
             xe = np.arange(len(rr))
             if pooled:
-                axE.axhspan(pooled[1], pooled[2], color=st.BLUE_LIGHT, alpha=0.35, lw=0, zorder=0)
-                axE.axhline(pooled[0], color=st.BLUE, lw=1.0, zorder=1)
+                axE.axhspan(pooled[1], pooled[2], color=st.GRAY_LIGHT, alpha=0.5, lw=0, zorder=0)
+                axE.axhline(pooled[0], color=st.GRAY_DARK, lw=1.0, zorder=1)
                 axE.text(len(rr) - 0.5, 27.0, f"pooled {pooled[0]:.0f}%\n[{pooled[1]:.0f}, {pooled[2]:.0f}]",
-                         color=st.BLUE, fontsize=small, ha="right", va="bottom")
+                         color=st.GRAY_DARK, fontsize=small, ha="right", va="bottom")
             for xi, (m, (w, lo_, hi_, n)) in zip(xe, rr):
                 sig = hi_ < 50
                 axE.plot([xi, xi], [lo_, hi_], color=st.RED if sig else st.GRAY_LIGHT, lw=1.1, zorder=2)
                 axE.plot(xi, w, "o", ms=3.2, color=st.RED if sig else st.GRAY_DARK, mfc=st.RED if sig else "white",
                          mew=0.8, zorder=3)
             axE.axhline(50, color=st.GREY, lw=0.7, ls=(0, (4, 2)), zorder=1)
-            axE.text(-0.4, 50.8, "tie", fontsize=small, color=st.GRAY_DARK, ha="left", va="bottom")
+            axE.text(-0.4, 50.8, "50%", fontsize=small, color=st.GRAY_DARK, ha="left", va="bottom")
             axE.set_xticks([])
             axE.set_xlim(-0.8, len(rr) - 0.2)
-            axE.set_xlabel(f"{len(rr)} IFEval models")
+            axE.set_xlabel(f"{len(rr)} IFEval models;\n2-build first runs")
             axE.set_ylabel("Judge: Q4 wins (%)")
 
     # F: IFEval paired change against model size ------------------------------------------------------------
