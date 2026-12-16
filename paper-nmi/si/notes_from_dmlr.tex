@@ -684,7 +684,7 @@ Everything is public and needs no account:
 
 \subsection{Hosting}
 \label{sec:hosting}
-The repository and website are hosted on GitHub and GitHub Pages, and the measurements run on GitHub-hosted runners, all free for public repositories. Each snapshot is a repository release. The release workflow (\path{.github/workflows/release-snapshot.yml}) will also archive each snapshot, its raw inputs and its Croissant record on Zenodo, operated by CERN, under its own DOI, so cited versions stay available if the repository moves.
+The repository and website are hosted on GitHub and GitHub Pages, and the measurements run on GitHub-hosted runners, all free for public repositories. Each analysed snapshot is to be published as a repository release; at submission, snapshot \AV{atlas.version} will be released under the tag \texttt{atlas-\AV{atlas.version}}, and until then it is identified by the commit that added it (Supplementary Note~\ref{sec:access}). The release workflow (\path{.github/workflows/release-snapshot.yml}) will also archive each released snapshot, its raw inputs and its Croissant record on Zenodo, operated by CERN, under its own DOI, so cited versions stay available if the repository moves. No release or DOI exists yet.
 
 
 \subsection{Maintenance plan}

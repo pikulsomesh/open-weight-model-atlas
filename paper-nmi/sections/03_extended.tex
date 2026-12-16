@@ -13,7 +13,7 @@
 
 \begin{table}[!htb]
 \centering\scriptsize
-\caption{\textbf{The open frontier on every metric where a model above 10B is scored.} Best open model, best edge model with a file that fits 16\,GB, and the ratio under two bounds (Lower: only the original weights fit; Upper: any published file of at least 3.5 bits fits) and between the lowest and highest scored model (Rng.). \lev{published} scores.}
+\caption{\textbf{The open frontier on every metric where a model above 10B is scored.} Best open model, best edge model with a file that fits 16\,GB, and the ratio under two bounds (Lower: only the original weights fit; Upper: any published file of at least 3.5 bits fits) and between the lowest and highest scored model (Rng.). \lev{published} scores. This table uses the catalog's default fit rule: a 4,096-token context on every metric, any file of at least 3.5 bits credited (including GGUF files that hold only the language backbone of omni models), and the arena on the catalog's normalized scale, twice the expected win rate. Table~\ref{tab:bounds} and Supplementary Table~\ref{S-tab:si-reach-changes} give the corrected values for RULER, LongBench v2, VoiceBench, Video-MME and the arena.}
 \label{tab:ed-frontier}
 \gentab{tab_frontier}
 \end{table}
@@ -42,7 +42,7 @@
 \begin{figure}[!htb]
 \centering
 \genfig[0.9\textwidth]{fig_reach_measured}
-\caption{\textbf{Best frontier-relative score per task and device tier.} \lev{measured} or \lev{published} scores only. \textbf{A}~Against the best open model. \textbf{B}~Commercially usable models against the best such model. Hatched: no scored model fits. Only the 16\,GB CPU tier was measured; fit elsewhere is computed for a 4,096-token context.}
+\caption{\textbf{Best frontier-relative score per task and device tier.} \lev{measured} or \lev{published} scores only. \textbf{A}~Against the best open model. \textbf{B}~Commercially usable models against the best such model. Hatched: no scored model fits. Only the 16\,GB CPU tier was measured; fit elsewhere is computed for a 4,096-token context on every metric, including long-context ones, and with any file of at least 3.5 bits credited (catalog default rule; Methods). Supplementary Table~\ref{S-tab:si-reach-rules} gives corrected 16\,GB values for every metric.}
 \label{fig:ed-reach}
 \end{figure}
 
@@ -55,21 +55,21 @@
 
 \begin{table}[!htb]
 \centering\scriptsize
-\caption{\textbf{A commercially usable local toolkit.} The best scored commercially usable model (license tier A or B) per task with a file that fits 16\,GB, with its file size and computed memory need.}
+\caption{\textbf{A commercially usable local toolkit.} The best scored commercially usable model (license tier A or B) per task with a file that fits 16\,GB, with its file size and computed memory need; scores are upper bounds (the original's score). Models are ranked by score rounded to a whole percent; ties go to first-party releases, then to the smaller file. Safety-modified models are excluded (Supplementary Note~\ref{S-sec:responsible}). Tiers that rest on the tag alone are provisional; MiniCPM-o-2\_6, Ovis2-4B, KaLM-Reranker-V1-Nano-R2 and instruct-pix2pix have open license questions. The speech-to-speech, video-understanding, audio-understanding and multimodal rows name GGUF files that hold only the language backbone; they need encoder files that are not listed or counted, and these rows do not enter Table~\ref{tab:bounds} (Methods).}
 \label{tab:ed-toolkit}
 \gentab{tab_x_toolkit}
 \end{table}
 
 \begin{table}[!htb]
 \centering\scriptsize
-\caption{\textbf{What the atlas returns for five common requests.} This table illustrates the website's output. It is not a result of this paper. Answers are as returned by the released cells, with license tier, fit, score, speed and the evidence level of each value. Some values are \lev{predicted}, not measured: they were computed from other fields and never run (Evidence column). They enter no count, figure or statistic of this paper. est.: fit computed for a tier that was not measured.}
+\caption{\textbf{What the atlas returns for five common requests.} This table illustrates the website's output. It is not a result of this paper. Answers are as returned by the released cells, with license tier, fit, score, speed and the evidence level of each value. Some values are \lev{predicted}, not measured: they were computed from other fields and never run (Evidence column). They enter no count, figure or statistic of this paper. est.: fit computed for a tier that was not measured. Each answer is the released website cell, which takes the highest unrounded score; the toolkit of Extended Data Table~\ref{tab:ed-toolkit} breaks ties at the rounded score toward first-party releases, so the two tables name different embedding models with the same rounded score. Safety-modified models are excluded.}
 \label{tab:ed-queries}
 \gentab{tab_x_queries}
 \end{table}
 
 \begin{table}[!htb]
 \centering\scriptsize
-\caption{\textbf{Every \lev{measured} int8 speech and vision pair.} Quality at 32-bit floating point and at int8 on the same items, with the retained share and its paired bootstrap interval where per-item results exist. $^\ell$: a speech model trained for another language, scored on English. $^\dagger$: degenerate int8 output.}
+\caption{\textbf{Every \lev{measured} int8 speech and vision pair.} Quality at 32-bit floating point and at int8 on the same items, with the retained share and its paired bootstrap interval where per-item results exist. $^\ell$: a speech model trained for another language, scored on English. $^\dagger$: degenerate int8 output. The pooled median retention over speech and segmentation is \AV{dmlr.ret8.median}\%; speech alone keeps a median \AV{nmi.xc.int8.asr.accmed}\% of word accuracy and segmentation \AV{nmi.xc.int8.seg.retmed}\% of overlap. Quality rows do not record the host CPU.}
 \label{tab:ed-ret8}
 \gentab{tab_dmlr_ret8}
 \end{table}

@@ -1,0 +1,44 @@
+%% Item 9 (round 2): which results are new here and which are reported elsewhere. Venue plans are not discussed here.
+%% CHECK BEFORE SUBMISSION: the companion column lists only what this paper cites from mohapatra2027choosing; confirm
+%% against the companion's final text and add a column for any other manuscript that reports these results.
+\section{What is new here and what is reported elsewhere}
+\label{si:overlap}
+Supplementary Table~\ref{tab:si-overlap} maps each result of the main text to its origin. \emph{New here}: computed for this paper from snapshot \AV{atlas.version} by the scripts named in the Methods. \emph{Companion study}: reported in the companion study of language-model choice \citep{mohapatra2027choosing}; we cite these results as context only, outside the findings and the abstract, and do not recompute them. \emph{Atlas catalog}: part of the description or validation of the released catalog, which every use of the catalog shares; we report these values so that the reader can judge the instrument, not as findings. Where both this paper and the companion report a quantity computed from the catalog, this paper uses snapshot \AV{atlas.version} and the rules of its Methods.
+
+\begin{table}[!htbp]
+\centering\scriptsize
+\renewcommand{\arraystretch}{1.15}
+\caption{\textbf{What is new here and what is reported elsewhere.} One row per result of the main text. \checkmark: the result's origin. ``context'': cited from the companion study as context, not a finding of this paper. Main item: where the result appears.}
+\label{tab:si-overlap}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.4cm}ccc@{}}
+\toprule
+Result & Main item & New here & Companion study & Atlas catalog \\
+\midrule
+Catalog scope: models, files, tasks, areas, license tiers, memory fit per device tier & Fig.~\ref{M-fig:map}A--C,F & & & \checkmark \\
+Validation: hand-checked benchmark matches and matcher recall & Methods & & & \checkmark \\
+Validation: second license coding (Cohen's $\kappa$) & Methods & & & \checkmark \\
+Validation: measured peak memory of language-model files against computed need & Methods & & & \checkmark \\
+Predicted decoding speed and its held-out error & Fig.~\ref{M-fig:cpu}B & & & \checkmark \\
+Share of edge models with a score; scored 2026 releases; first-party concentration & Fig.~\ref{M-fig:evidence}C & \checkmark & & \\
+Reference-limited metrics outside language & Fig.~\ref{M-fig:reach}A & \checkmark & & \\
+Score age, per source and pooled & Text; Supplementary Table~\ref{tab:si-fresh-src} & \checkmark & & \\
+Leader tenure; active against frozen sources & Fig.~\ref{M-fig:reach}C; Supplementary Note~\ref{si:ten-strata} & \checkmark & & \\
+Size against release date per metric, across modalities & Fig.~\ref{M-fig:reach}B; ED Table~\ref{M-tab:ed-scaling} & \checkmark & & \\
+One language model scored under several harnesses and reasoning budgets & Discussion & & context & \\
+Int8 speech recognition: word accuracy against error rate; duplicate-run variation; segmentation retention & Fig.~\ref{M-fig:cpu}A; ED Table~\ref{M-tab:ed-ret8} & \checkmark & & \\
+Speed by host CPU; usability on a four-thread CPU & Fig.~\ref{M-fig:cpu}C & \checkmark & & \\
+Lower and upper bounds under the $\leq$10B cap and fit alone, non-language metrics & Table~\ref{M-tab:bounds} & \checkmark & & \\
+Lower and upper bounds under both rules, language metrics & Table~\ref{M-tab:bounds} & \checkmark & context$^a$ & \\
+Measured GPQA Diamond score of the credited 4-bit file & Table~\ref{M-tab:bounds} & & context & \\
+Arena as Elo gap and expected win rate & Table~\ref{M-tab:bounds} & \checkmark & & \\
+Long context at the benchmark's context; task-capable multimodal files & Text; Methods & \checkmark & & \\
+Language against other areas: sign under two edge rules & Text; Supplementary Table~\ref{tab:si-reach-sens} & \checkmark & & \\
+Memory fit of the best scored model per task and tier & ED Fig.~\ref{M-fig:ed-reach} & \checkmark & & \\
+Cost of commercial use per metric & Fig.~\ref{M-fig:map}D & \checkmark & & \\
+License evidence: audited against tag-only tiers; license of the suggested picks & Text; Supplementary Note~\ref{sec:responsible} & \checkmark & & \\
+Safety-modified models: derived flag and its exclusion from picks & Text; Supplementary Note~\ref{sec:responsible} & \checkmark & & \\
+Router running several models in sequence (feasibility only) & Supplementary Note~\ref{si:router} & \checkmark & & \\
+\bottomrule
+\end{tabularx}
+\par\smallskip\raggedright $^a$The companion study reports the language rows of the same catalog computation under its own fit rule; this paper recomputes them on snapshot \AV{atlas.version} under both edge rules, with long context at the benchmark's context.
+\end{table}
