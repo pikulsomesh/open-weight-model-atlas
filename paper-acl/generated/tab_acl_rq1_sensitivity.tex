@@ -7,6 +7,8 @@ Variant & $n$ & Median & Range & $n$ & Median & Range \\
 \midrule
 \multicolumn{7}{@{}l}{\emph{Evidence class (16 GB laptop)}} \\
 \quad quantized, predicted (MC prior; not in the headline; GPQA Diamond: Qwen3-8B, a different model from the lossless pick) & \multicolumn{3}{c}{--} & 3 & 85 & 59--92 \\
+\quad measured (our runs; GPQA reasoning forced at the budget, default) & \multicolumn{3}{c}{--} & 2 & 76 & 61--91 \\
+\quad measured, GPQA thinking off (not mode-matched) & \multicolumn{3}{c}{--} & 2 & 78 & 64--91 \\
 \multicolumn{7}{@{}l}{\emph{Lowest bit width counted (16 GB laptop)}} \\
 \quad $\geq$2.5 bits & 3 & 77 & 56--88 & 3 & 85 & 84--92 \\
 \quad $\geq$3.5 bits & 3 & 77 & 56--88 & 3 & 85 & 84--92 \\

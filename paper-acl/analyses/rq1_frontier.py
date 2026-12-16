@@ -151,7 +151,11 @@ def files_by_model(atlas):
     return out
 
 
-GPQA_MODE = "nothink"   # primary GPQA protocol: thinking off (no forced close of a truncated trace); forced = sensitivity
+GPQA_MODE = "nothink"   # GPQA protocol of `meas` (split.*, prior.*, cap.*, fixed.* keep the thinking-off runs)
+# The Measured frontier cell (tier.*.measq, mem.*, view.*, nocap.*, the 16 GB table and figure panel A) is
+# mode-matched to the published reference, which used long reasoning: it takes the budget-forced reasoning runs.
+# The thinking-off value is kept as a sensitivity (keys with a .nothink suffix).
+GPQA_FRONT_MODE = "forced"
 
 
 def measured_quant(gpqa_mode=GPQA_MODE):
@@ -176,6 +180,15 @@ def measured_quant(gpqa_mode=GPQA_MODE):
                 lo=100 * float(r["ci95_lo"]), hi=100 * float(r["ci95_hi"]), mode=r["mode"],
                 truncated=int(r["truncated"]) if r.get("truncated") else None, n=int(r["n"]),
                 src=str(f.relative_to(ROOT))))
+    return out
+
+
+def frontier_meas(meas):
+    """`meas` with the GPQA runs swapped for the mode-matched protocol (GPQA_FRONT_MODE) used by the frontier cell."""
+    out = defaultdict(list, {k: v for k, v in meas.items() if k[1] != "gpqa_diamond"})
+    for k, v in measured_quant(GPQA_FRONT_MODE).items():
+        if k[1] == "gpqa_diamond":
+            out[k] = v
     return out
 
 
@@ -412,6 +425,7 @@ def run(atlas_path, out=OUT, make_fig=True):
     files = files_by_model(atlas)
     set_context(files, 2)
     meas = measured_quant()
+    meas_front = frontier_meas(meas)   # frontier cells: GPQA measured under budget-forced reasoning (mode-matched)
     pools = metric_pools(atlas, subs)
     nums = Nums()
     res = dict(snapshot=str(snap), atlas_version=atlas.get("atlas_version"), metrics=[])
@@ -496,6 +510,7 @@ def run(atlas_path, out=OUT, make_fig=True):
 
     # (2) device tiers and memory budgets x evidence class --------------------------------------------------------
     tiers = {}
+    nt = {}   # tier -> {"MEAS-q": GPQA thinking-off pick}
     for p in shown:
         tiers[p["metric"]] = {}
         for t, _ in TIERS_ALL:
@@ -503,10 +518,16 @@ def run(atlas_path, out=OUT, make_fig=True):
             for x in p["pts"]:
                 fs = files.get(x["model"], [])
                 ok = (lambda f, fs=fs, t=t: file_ok_tier(f, t, fs))
-                for ev, y in model_scores(x, files, meas, p["metric"], ok).items():
+                for ev, y in model_scores(x, files, meas_front, p["metric"], ok).items():
                     sc = score(p, y, p["ref"])
                     if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
                         per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
+                if p["metric"] == "gpqa_diamond":   # thinking-off measured pick, kept as a sensitivity
+                    y = model_scores(x, files, meas, p["metric"], ok).get("MEAS-q")
+                    sc = score(p, y, p["ref"]) if y is not None else None
+                    if sc is not None and ("MEAS-q" not in nt.get(t, {}) or sc > nt[t]["MEAS-q"]["score"] + 1e-9):
+                        nt.setdefault(t, {})["MEAS-q"] = dict(score=sc, model=x["model"], params=x["params"],
+                                                              lic=x["lic"], raw=y)
             tiers[p["metric"]][t] = per
     TIERS_G.clear(); TIERS_G.update(tiers)
     for t, _ in TIERS_ALL:
@@ -519,6 +540,19 @@ def run(atlas_path, out=OUT, make_fig=True):
                 nums.set(f"tier.{tn}.{kslug(ev).lower()}.min", min(vv))
                 nums.set(f"tier.{tn}.{kslug(ev).lower()}.max", max(vv))
                 nums.set(f"tier.{tn}.{kslug(ev).lower()}.n", len(vv))
+        # sensitivity: the same medians with the GPQA measured cell under thinking off (not mode-matched)
+        v = [(nt.get(t, {}).get("MEAS-q") if p["metric"] == "gpqa_diamond" else tiers[p["metric"]][t].get("MEAS-q"))
+             for p in gap]
+        vv = [b["score"] for b in v if b]
+        if vv:
+            nums.set(f"tier.{tn}.measq.nothink.median", med(vv))
+            nums.set(f"tier.{tn}.measq.nothink.min", min(vv))
+            nums.set(f"tier.{tn}.measq.nothink.max", max(vv))
+            nums.set(f"tier.{tn}.measq.nothink.n", len(vv))
+        b = nt.get(t, {}).get("MEAS-q")
+        if b and any(p["metric"] == "gpqa_diamond" for p in shown):
+            nums.set(f"tier.{tn}.gpqadiamond.measq.nothink", b["score"])
+            nums.set(f"tier.{tn}.gpqadiamond.measq.nothink.model", short(b["model"]))
         for p in shown:
             k = kslug(p["metric"])
             for ev, b in tiers[p["metric"]][t].items():
@@ -534,7 +568,7 @@ def run(atlas_path, out=OUT, make_fig=True):
             for x in p["pts"]:
                 fs = files.get(x["model"], [])
                 ok = (lambda f, fs=fs, gb=gb: file_ok_mem(f, gb, fs))
-                for ev, y in model_scores(x, files, meas, p["metric"], ok).items():
+                for ev, y in model_scores(x, files, meas_front, p["metric"], ok).items():
                     sc = score(p, y, p["ref"])
                     if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
                         per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
@@ -559,7 +593,7 @@ def run(atlas_path, out=OUT, make_fig=True):
     usable = {t: u for t, _, u in LC.tiers(ROOT)}
     res["split"] = {}
     for p in shown:
-        mq = tiers[p["metric"]][HOST].get("MEAS-q")
+        mq = (nt.get(HOST, {}) if p["metric"] == "gpqa_diamond" else tiers[p["metric"]][HOST]).get("MEAS-q")
         if not mq:
             continue
         mid, k = mq["model"], kslug(p["metric"])
@@ -602,8 +636,8 @@ def run(atlas_path, out=OUT, make_fig=True):
                 nums.set(f"tier.cpu4c16g.{k}.measq8", sp["measq8_pct"])
         res["split"][p["metric"]] = sp
         SPLIT[p["metric"]] = sp
-    # GPQA protocol sensitivity: the forced-thinking runs (thinking closed and "Answer:" forced at the budget), same
-    # files and fit rule as the primary thinking-off cell; plus truncation of the primary run
+    # GPQA protocol: the forced-thinking runs (thinking closed and "Answer:" forced at the budget) give the primary
+    # (mode-matched) measured cell; the thinking-off cell is the sensitivity; plus truncation of each run
     meas_forced = measured_quant("forced")
     for p in shown:
         if p["metric"] != "gpqa_diamond":
@@ -621,15 +655,24 @@ def run(atlas_path, out=OUT, make_fig=True):
             nums.set(f"tier.cpu4c16g.{k}.measq.forced", bestf[0])
             nums.set(f"tier.cpu4c16g.{k}.measq.forced.raw", bestf[2], "{:.1f}")
             nums.set(f"tier.cpu4c16g.{k}.measq.forced.model", short(bestf[1]))
-        mq = tiers[p["metric"]][HOST].get("MEAS-q")
+        mq = tiers[p["metric"]][HOST].get("MEAS-q")   # primary: budget-forced reasoning (mode-matched)
         if mq:
             nums.set(f"tier.cpu4c16g.{k}.measq.raw", mq["raw"], "{:.1f}")
-            nums.set(f"tier.cpu4c16g.{k}.measq.mode", "thinking off")
-            r0 = max((r_ for r_ in meas.get((mq["model"], p["metric"]), []) if abs(r_["value"] - mq["raw"]) < 1e-9),
+            nums.set(f"tier.cpu4c16g.{k}.measq.mode", "reasoning forced at the budget")
+            r0 = max((r_ for r_ in meas_front.get((mq["model"], p["metric"]), []) if abs(r_["value"] - mq["raw"]) < 1e-9),
                      key=lambda r_: r_["value"], default=None)
             if r0 and r0.get("truncated") is not None:
                 nums.set(f"tier.cpu4c16g.{k}.measq.truncated", r0["truncated"])
                 nums.set(f"tier.cpu4c16g.{k}.measq.truncated.pct", 100 * r0["truncated"] / r0["n"], "{:.0f}")
+        mq = nt.get(HOST, {}).get("MEAS-q")   # sensitivity: thinking off (not mode-matched to the reference)
+        if mq:
+            nums.set(f"tier.cpu4c16g.{k}.measq.nothink.raw", mq["raw"], "{:.1f}")
+            nums.set(f"tier.cpu4c16g.{k}.measq.nothink.mode", "thinking off")
+            r0 = max((r_ for r_ in meas.get((mq["model"], p["metric"]), []) if abs(r_["value"] - mq["raw"]) < 1e-9),
+                     key=lambda r_: r_["value"], default=None)
+            if r0 and r0.get("truncated") is not None:
+                nums.set(f"tier.cpu4c16g.{k}.measq.nothink.truncated", r0["truncated"])
+                nums.set(f"tier.cpu4c16g.{k}.measq.nothink.truncated.pct", 100 * r0["truncated"] / r0["n"], "{:.0f}")
             # forced-thinking split on the same model: published -> Q8_0 -> Q4_K_M
             runs = {r_["quant"].upper(): r_ for r_ in meas_forced.get((mq["model"], p["metric"]), [])}
             pubp = SPLIT.get(p["metric"], {}).get("pub_pct")
@@ -710,7 +753,7 @@ def run(atlas_path, out=OUT, make_fig=True):
                         continue
                     fs = files.get(x["model"], [])
                     ok = (lambda f, fs=fs, t=t: file_ok_tier(f, t, fs))
-                    for ev, y in model_scores(x, files, meas, p["metric"], ok).items():
+                    for ev, y in model_scores(x, files, meas_front, p["metric"], ok).items():
                         sc = score(p, y, p["ref"])
                         if sc is not None and (ev not in per or sc > per[ev]["score"] + 1e-9):
                             per[ev] = dict(score=sc, model=x["model"], params=x["params"], lic=x["lic"], raw=y)
@@ -782,14 +825,14 @@ def run(atlas_path, out=OUT, make_fig=True):
     age = ref_age(pools, shown, snap, files, meas, nums)
 
     # (5) sensitivity ------------------------------------------------------------------------------------------------
-    sens = sensitivity(atlas, subs, pools, gap, files, meas, nums)
+    sens = sensitivity(atlas, subs, pools, gap, files, meas_front, nums, meas_nothink=meas)
 
     # (6) round-2 checks: predicted-cell provenance, prior validation, intervals, fixed-set medians, official pool
-    res["round2"] = round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out)
+    res["round2"] = round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out, meas_front=meas_front)
 
     # (7) round-3 checks: no parameter cap on the 16 GB laptop; license tiers of derivatives
-    res["nocap"] = nocap(shown, gap, files, meas, pools, tiers, nums, out)
-    license_check(atlas, subs, shown, gap, files, meas, views, nums)
+    res["nocap"] = nocap(shown, gap, files, meas_front, pools, tiers, nums, out)
+    license_check(atlas, subs, shown, gap, files, meas_front, views, nums)
     round4(atlas, subs, shown, gap, files, meas, caps, tiers, views, nums, out)
     kvcount(atlas, nums)
     offload(atlas, subs, shown, files, meas, tiers, nums, out)
@@ -810,7 +853,7 @@ def run(atlas_path, out=OUT, make_fig=True):
     (out / "acl_rq1_frontier.json").write_text(json.dumps(res, indent=1, default=str) + "\n")
     nums.write(out / "acl_rq1_numbers.tex")
     if make_fig:
-        figure(out, shown, caps, mem, views, cov, tiers, meas_points(meas, files), extra=dict(nocap=res["nocap"], age=age))
+        figure(out, shown, caps, mem, views, cov, tiers, meas_points(meas_front, files), extra=dict(nocap=res["nocap"], age=age))
         app_figures(out, shown, caps, tiers, sens, res["round2"]["cells"], nums)
     print(f"rq1_frontier: {len(nums.v)} keys, {len(shown)} metrics ({len(gap)} gap) -> {out}")
     return res, nums
@@ -965,12 +1008,12 @@ def ref_age(pools, shown, snap, files, meas, nums):
 
 # --------------------------------------------------------------------------- sensitivity
 
-def sensitivity(atlas, subs, pools, gap, files, meas, nums):
+def sensitivity(atlas, subs, pools, gap, files, meas, nums, meas_nothink=None):
     """Median (and range) over the gap metrics of the best host-tier model's score, as each threshold moves.
     Every variant is computed twice: under the lossless bound (INH-q, default) and for original files only
     (PUB-orig), with per-metric values, so the text can quote either bound."""
     def host_score(p, ev="INH-q", ref=None, min_bits=MIN_BITS, strict=False, cand=lambda x: True, tier=HOST,
-                   mem_gb=None, buffer=0.0, loose=False):
+                   mem_gb=None, buffer=0.0, loose=False, mq=None):
         ref = ref or p["ref"]
         best = None
         for x in p["pts"]:
@@ -981,7 +1024,7 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
                 ok = (lambda f, fs=fs: file_ok_tier(f, tier, fs, strict=strict, min_bits=min_bits, loose=loose))
             else:
                 ok = (lambda f, fs=fs: file_ok_mem(f, mem_gb, fs, min_bits=min_bits, buffer=buffer))
-            s = model_scores(x, files, meas, p["metric"], ok)
+            s = model_scores(x, files, mq or meas, p["metric"], ok)
             if ev in s:
                 sc = score(p, s[ev], ref)
                 best = sc if best is None else max(best, sc)
@@ -1009,6 +1052,15 @@ def sensitivity(atlas, subs, pools, gap, files, meas, nums):
     row("Evidence class (16 GB laptop)", "quantized, predicted (MC prior; not in the headline"
         + (f"; {', '.join(diffm)}, a different model from the lossless pick" if diffm else "") + ")", "ev.predq",
         lambda ev: [host_score(p, "PRED-q") for p in gap], twin=False)
+    # measured cell (our runs): GPQA under budget-forced reasoning (default, mode-matched to the reference) and
+    # under thinking off (sensitivity); other metrics unchanged
+    gq = [p for p in gap if p["metric"] == "gpqa_diamond"]
+    if meas_nothink is not None and gq:
+        row("Evidence class (16 GB laptop)", "measured (our runs; GPQA reasoning forced at the budget, default)",
+            "ev.measq", lambda ev: [host_score(p, "MEAS-q") for p in gap], twin=False)
+        row("Evidence class (16 GB laptop)", "measured, GPQA thinking off (not mode-matched)", "ev.measq.nothink",
+            lambda ev: [host_score(p, "MEAS-q", mq=meas_nothink if p["metric"] == "gpqa_diamond" else None)
+                        for p in gap], twin=False)
     for b in (2.5, 3.5, 4.5, 6.0, 8.0):
         row("Lowest bit width counted (16 GB laptop)", f"$\\geq${b:g} bits", f"bits.{kslug(str(b))}",
             lambda ev, b=b: [host_score(p, ev, min_bits=b) for p in gap])
@@ -1946,7 +1998,7 @@ def selection_boot(pool, elig, ref_pool, B=2000, seed=0):
     return float(np.percentile(r, 2.5)), float(np.percentile(r, 97.5))
 
 
-def round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out):
+def round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out, meas_front=None):
     R = {}
     host_ok = lambda fs: (lambda f: file_ok_tier(f, HOST, fs))  # noqa: E731
     # 1. predicted-cell provenance (16 GB laptop and the commercial 16 GB column)
@@ -2022,7 +2074,8 @@ def round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out):
             cells[f"{p['metric']}|{name}"] = dict(n=len(el), ci=ci)
         mq = tiers[p["metric"]][HOST].get("MEAS-q")
         if mq:
-            run = max((r_ for r_ in meas.get((mq["model"], p["metric"]), []) if abs(r_["value"] - mq["raw"]) < 1e-9),
+            run = max((r_ for r_ in (meas_front or meas).get((mq["model"], p["metric"]), [])
+                       if abs(r_["value"] - mq["raw"]) < 1e-9),
                       key=lambda r_: r_["value"], default=None)
             if run:
                 lo, hi = score(p, run["lo"], p["ref"]), score(p, run["hi"], p["ref"])
@@ -2034,7 +2087,7 @@ def round2(atlas, shown, gap, files, meas, caps, tiers, views, snap, nums, out):
                 nums.set(f"cell.{k}.host_measq.raw", run["value"], "{:.1f}")
                 nums.set(f"cell.{k}.host_measq.src", esc(run["src"]))
                 cells[f"{p['metric']}|host_measq"] = dict(n=1, ci=(lo, hi))
-        nmeas = sum(1 for x in p["pts"] for r_ in meas.get((x["model"], p["metric"]), []))
+        nmeas = sum(1 for x in p["pts"] for r_ in (meas_front or meas).get((x["model"], p["metric"]), []))
         nums.set(f"cell.{k}.host_measq.runs", nmeas)
     R["cells"] = cells
 
@@ -2230,6 +2283,9 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
          r" & \multicolumn{2}{c}{Any device} & \multicolumn{4}{c}{Fits 16 GB laptop} & \multicolumn{2}{c}{Commercial} \\",
          r"\cmidrule(lr){2-3}\cmidrule(lr){4-7}\cmidrule(l){8-9}",
          r"Metric & $\leq$4B & $\leq$10B & Orig. & Meas.$^\ast$ & Lossl. & $n_o$/$n_l$ & Any size & 16 GB \\", r"\midrule"]
+    # long-context cells empty under the 16-bit KV cache at 128k: give the 8-bit-cache lossless value in a note
+    kv8 = next((r["per"] for r in sens if r["key"] == "kv8"), {})
+    kvnote = []
     for p in shown:
         ar = p["class"] == "arena"
         mark = "$^\\ddagger$" if ar else ("$^\\circ$" if p["class"] in ("by-design", "edge-ref") else "")
@@ -2237,6 +2293,9 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         v = views[p["metric"]]
         cells = [fmt(caps[p["metric"]][4e9].get("PUB-orig"), ar), fmt(caps[p["metric"]][10e9].get("PUB-orig"), ar)]
         cells += [fmt(tt.get(ev), ar) for ev in ("PUB-orig", "MEAS-q", "INH-q")]
+        if p["metric"] in LC_CTX and tt.get("INH-q") is None and (kv8.get(p["metric"]) or (None, None))[1] is not None:
+            cells[-1] += r"$^\dagger$"
+            kvnote.append(f"{kv8[p['metric']][1]:.0f} ({MLABEL.get(p['metric'], p['metric'])})")
         eo, el = ELIG.get((HOST, p["metric"]), (None, None))
         cells.append(f"{eo}/{el}" if el is not None else str(p.get("cand", ("--",))[0]))
         both = v.get(f"both.{HOST}") or {}
@@ -2245,6 +2304,10 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         cells += [fmt(v.get("commercial"), ar), rng]
         stale = r"$^\S$" if any(a_["metric"] == p["metric"] and a_["stale"] for a_ in age) else ""
         L.append(f"{MLABEL.get(p['metric'], p['metric'])}{mark}{stale} & " + " & ".join(cells) + r" \\")
+    if kvnote:
+        L += [r"\midrule", r"\multicolumn{9}{@{}p{0.98\linewidth}@{}}{\footnotesize $^\dagger$No scored model fits "
+              r"with a 16-bit KV cache at 128k tokens. With an 8-bit KV cache the lossless value is "
+              + " and ".join(kvnote) + r".} \\"]
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_frontier.tex").write_text(head + "\n".join(L) + "\n")
 
@@ -2326,7 +2389,7 @@ def write_tables(out, shown, caps, tiers, views, cov, age, sens, R2=None):
         if r["group"] != grp:
             grp = r["group"]
             L.append(r"\multicolumn{7}{@{}l}{\emph{" + grp + r"}} \\")
-        if r["key"] == "ev.predq":
+        if r["key"] in ("ev.predq", "ev.measq", "ev.measq.nothink"):
             L.append(f"\\quad {r['label']} & \\multicolumn{{3}}{{c}}{{--}} & {trip(r)} \\\\")
             continue
         L.append(f"\\quad {r['label']} & {trip(r['orig'])} & {trip(r)} \\\\")

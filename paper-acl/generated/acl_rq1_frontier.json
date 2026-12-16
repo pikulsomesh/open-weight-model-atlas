@@ -3056,11 +3056,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "phone_8g": {
@@ -3102,11 +3102,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "cpu_4c_8g": {
@@ -3171,11 +3171,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "cpu_4c_16g": {
@@ -3201,11 +3201,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "apple_16g": {
@@ -3231,11 +3231,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "gpu_16g": {
@@ -3261,11 +3261,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     }
    },
@@ -3366,11 +3366,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "8": {
@@ -3396,11 +3396,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "10": {
@@ -3426,11 +3426,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "12": {
@@ -3456,11 +3456,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "16": {
@@ -3486,11 +3486,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     }
    },
@@ -3562,11 +3562,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "both.sbc_8g": {
@@ -3592,11 +3592,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "memory.phone_8g": {
@@ -3654,11 +3654,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "both.jetson_8g": {
@@ -3684,11 +3684,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "memory.cpu_4c_8g": {
@@ -3792,11 +3792,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "both.gpu_8g": {
@@ -3822,11 +3822,11 @@
       "raw": 38.005050505050505
      },
      "MEAS-q": {
-      "score": 30.02380697050938,
+      "score": 35.38520107238606,
       "model": "google/gemma-3-4b-it",
       "params": 4300079472.0,
       "lic": "B",
-      "raw": 28.28
+      "raw": 33.33
      }
     },
     "memory.cpu_4c_16g": {
@@ -3852,11 +3852,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "both.cpu_4c_16g": {
@@ -3882,11 +3882,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "memory.apple_16g": {
@@ -3912,11 +3912,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "both.apple_16g": {
@@ -3942,11 +3942,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "memory.gpu_16g": {
@@ -3972,11 +3972,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     },
     "both.gpu_16g": {
@@ -4002,11 +4002,11 @@
       "raw": 52.33585858585859
      },
      "MEAS-q": {
-      "score": 64.34734584450402,
+      "score": 60.58906166219839,
       "model": "Qwen/Qwen3.5-9B",
       "params": 9653104368.0,
       "lic": "A",
-      "raw": 60.61
+      "raw": 57.07
      }
     }
    }
@@ -8543,8 +8543,8 @@
    "gpqa_diamond|host_measq": {
     "n": 1,
     "ci": [
-     56.96879356568364,
-     71.29061662198392
+     53.199892761394096,
+     67.70219839142091
     ]
    },
    "bigcodebench_complete|cap4b": {
@@ -8739,10 +8739,10 @@
     "raw": 52.33585858585859
    },
    "MEAS-q": {
-    "score": 64.34734584450402,
+    "score": 60.58906166219839,
     "model": "Qwen/Qwen3.5-9B",
     "params": 9653104368.0,
-    "raw": 60.61
+    "raw": 57.07
    }
   },
   "bigcodebench_complete": {
@@ -9509,6 +9509,80 @@
     "bigcodebench_complete": [
      null,
      84.84185929648243
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "group": "Evidence class (16 GB laptop)",
+   "label": "measured (our runs; GPQA reasoning forced at the budget, default)",
+   "key": "ev.measq",
+   "n": 2,
+   "median": 75.76230220576034,
+   "lo": 60.58906166219839,
+   "hi": 90.9355427493223,
+   "orig": {
+    "n": 0,
+    "median": null,
+    "lo": null,
+    "hi": null
+   },
+   "per": {
+    "ifeval": [
+     null,
+     90.9355427493223
+    ],
+    "gpqa_diamond": [
+     null,
+     60.58906166219839
+    ],
+    "bigcodebench_complete": [
+     null,
+     null
+    ],
+    "ruler_128k": [
+     null,
+     null
+    ],
+    "longbench_v2": [
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "group": "Evidence class (16 GB laptop)",
+   "label": "measured, GPQA thinking off (not mode-matched)",
+   "key": "ev.measq.nothink",
+   "n": 2,
+   "median": 77.64144429691316,
+   "lo": 64.34734584450402,
+   "hi": 90.9355427493223,
+   "orig": {
+    "n": 0,
+    "median": null,
+    "lo": null,
+    "hi": null
+   },
+   "per": {
+    "ifeval": [
+     null,
+     90.9355427493223
+    ],
+    "gpqa_diamond": [
+     null,
+     64.34734584450402
+    ],
+    "bigcodebench_complete": [
+     null,
+     null
     ],
     "ruler_128k": [
      null,

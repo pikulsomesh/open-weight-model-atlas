@@ -7,11 +7,13 @@ Metric & $\leq$4B & $\leq$10B & Orig. & Meas.$^\ast$ & Lossl. & $n_o$/$n_l$ & An
 \midrule
 LMArena$^\ddagger$ & 24 & 27 & 24 & -- & 27 & 10/31 & 47 & 24--27 \\
 IFEval$^\S$ & 88 & 92 & 88 & 91 & 92 & 68/184 & 96 & 82--92 \\
-GPQA Diamond & 40 & 84 & 56 & 64 & 84 & 4/8 & 99 & 56--84 \\
+GPQA Diamond & 40 & 84 & 56 & 61 & 84 & 4/8 & 99 & 56--84 \\
 BigCodeBench$^\S$ & 77 & 85 & 77 & -- & 85 & 11/34 & 97 & 77--82 \\
-RULER 128k & 72 & 92 & -- & -- & -- & 0/0 & 100 & -- \\
-LongBench v2 & -- & 59 & -- & -- & -- & 0/0 & 100 & -- \\
+RULER 128k & 72 & 92 & -- & -- & --$^\dagger$ & 0/0 & 100 & -- \\
+LongBench v2 & -- & 59 & -- & -- & --$^\dagger$ & 0/0 & 100 & -- \\
 MTEB mean$^\circ$ & 98 & 100 & 98 & -- & 98 & 83/84 & 100 & 98 \\
 Rerank nDCG@10$^\circ$ & 100 & 100 & 100 & -- & 100 & 25/25 & 100 & 100 \\
+\midrule
+\multicolumn{9}{@{}p{0.98\linewidth}@{}}{\footnotesize $^\dagger$No scored model fits with a 16-bit KV cache at 128k tokens. With an 8-bit KV cache the lossless value is 92 (RULER 128k) and 51 (LongBench v2).} \\
 \bottomrule
 \end{tabular}
