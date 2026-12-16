@@ -59,7 +59,7 @@ KEY = None
 STATS = {"http_retries": 0, "decoding_fallbacks": 0, "thinking_kwargs_rejected": 0}
 
 
-def chat(body: dict, timeout: int = 1800, tries: int = 10) -> dict:
+def chat(body: dict, timeout: int = 1800, tries: int = 16) -> dict:
     """POST /chat/completions with backoff on 429/5xx/network errors. Raises on other 4xx."""
     for k in range(tries):
         req = urllib.request.Request(BASE + "/chat/completions", data=json.dumps(body).encode(),
@@ -67,6 +67,8 @@ def chat(body: dict, timeout: int = 1800, tries: int = 10) -> dict:
                                               "Authorization": f"Bearer {KEY}"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:
+                if body.get("stream"):
+                    return read_stream(r)
                 return json.loads(r.read())
         except urllib.error.HTTPError as e:
             msg = e.read().decode(errors="replace")[:300]
@@ -85,10 +87,41 @@ def chat(body: dict, timeout: int = 1800, tries: int = 10) -> dict:
     raise RuntimeError("unreachable")
 
 
+def read_stream(r) -> dict:
+    """Assemble an OpenAI-style SSE stream into one non-streamed response (long generations behind a gateway
+    time out as one request: HTTP 504 on Kimi at 16k tokens; streaming keeps the connection alive)."""
+    content, reasoning, fin, model, usage, n = [], [], "", "", {}, 0
+    for raw in r:
+        line = raw.decode("utf-8", "replace").strip()
+        if not line.startswith("data:"):
+            continue
+        data = line[5:].strip()
+        if data == "[DONE]":
+            break
+        ev = json.loads(data)
+        model = ev.get("model") or model
+        usage = ev.get("usage") or usage
+        for ch in ev.get("choices") or []:
+            d = ch.get("delta") or {}
+            if d.get("content"):
+                content.append(d["content"])
+                n += 1
+            rc = d.get("reasoning_content") or d.get("reasoning")
+            if rc:
+                reasoning.append(rc)
+                n += 1
+            fin = ch.get("finish_reason") or fin
+    if not usage:
+        usage = {"completion_tokens": n}   # chunk count as a fallback (about one token per chunk)
+    return {"model": model, "usage": usage, "choices": [{"finish_reason": fin, "message": {
+        "content": "".join(content), "reasoning_content": "".join(reasoning)}}]}
+
+
 class Client:
     """Greedy decoding as on the runners; if the endpoint rejects a field, drop it once and remember (recorded)."""
 
-    def __init__(self, api_id: str, thinking: bool | None):
+    def __init__(self, api_id: str, thinking: bool | None, stream: bool = False):
+        self.stream = stream
         self.api_id = api_id
         self.decoding = {"temperature": 0, "top_p": 1, "seed": 0}
         self.kwargs = None if thinking is None else {"enable_thinking": thinking, "thinking": thinking}
@@ -96,8 +129,10 @@ class Client:
 
     def ask(self, messages: list[dict], max_tokens: int, thinking_override: bool | None = None) -> dict:
         while True:
-            body = {"model": self.api_id, "messages": messages, "max_tokens": max_tokens, "stream": False,
+            body = {"model": self.api_id, "messages": messages, "max_tokens": max_tokens, "stream": self.stream,
                     **self.decoding}
+            if self.stream:
+                body["stream_options"] = {"include_usage": True}
             kw = self.kwargs if thinking_override is None else {"enable_thinking": thinking_override,
                                                                 "thinking": thinking_override}
             if kw is not None and self.kwargs is not None:
@@ -162,7 +197,7 @@ def main() -> int:
     KEY = api_key()
 
     thinking = None if not a.reasoning else (a.mode != "nothink")
-    cli = Client(a.api_id, thinking)
+    cli = Client(a.api_id, thinking, stream=a.budget > 8192)   # long generations: stream (gateway 504s)
     if a.bench == "ifeval":
         from datasets import load_dataset
         from lm_eval.tasks.ifeval.utils import process_results
@@ -251,7 +286,7 @@ def main() -> int:
     out = {"bench": a.bench, "model_id": a.model_id, "api_id": a.api_id, "api_base": BASE, "served_model": served,
            "mode": a.mode + ("_api" if a.mode == "forced" else ""), "reasoning_model": bool(a.reasoning),
            "thinking_requested": thinking, "thinking_kwargs_sent": cli.kwargs is not None,
-           "decoding": cli.decoding, "budget_tokens": a.budget, "shard": a.shard, "rep": a.rep, "limit": a.limit,
+           "decoding": cli.decoding, "stream": cli.stream, "budget_tokens": a.budget, "shard": a.shard, "rep": a.rep, "limit": a.limit,
            "parallel": a.parallel, "source": source, "n_items": n_items, "n": len(rows), "errors": errors,
            "client_notes": cli.notes, "stats": STATS, "precision": "as served by the provider (not disclosed)",
            "evidence_level": "MEASURED", "machine_id": "nvidia_api_hosted", "run_url": os.environ.get("RUN_URL", ""),

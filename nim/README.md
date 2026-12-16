@@ -28,3 +28,4 @@ scores can then be divided by a reference that is measured with the same protoco
 - Resume A (Kimi GPQA) and resume B (Nemotron models) run as separate nim-eval runs.
 - 2026-12-15 ~10:50 UTC: second resumes (Kimi from 49427025485, Nemotron-Super from 49427085761). Resume A was triggered twice (49427025485 and 49427496499 asked the same items: 158/164 overlapping GPQA answers agree), so the analysis pools GPQA items across runs, first answer wins. Nemotron-Super resume pushed separately.
 - 2026-12-15 ~21:00 UTC: Kimi GPQA 16k-budget row completed by resume (ACL round 8 ask).
+- 2026-12-16 ~01:10 UTC: the last 23 Kimi 16k items failed with HTTP 504 (gateway timeout on long non-streamed generations) and 503 (overloaded). run.py now streams when the budget is > 8,192 tokens; resumed again.
