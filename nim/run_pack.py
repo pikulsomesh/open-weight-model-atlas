@@ -24,7 +24,7 @@ def run(t: dict, out_dir: Path, parallel: int, deadline: float) -> tuple[str, in
     cmd = [sys.executable, str(HERE / "run.py"), "--bench", t["bench"], "--api-id", t["api_id"], "--model-id",
            t["model_id"], "--mode", t["mode"], "--reasoning", str(int(t["reasoning"])), "--shard", t["shard"],
            "--rep", str(t["rep"]), "--budget", str(t["budget"]), "--limit", str(t["limit"]), "--parallel",
-           str(parallel), "--deadline-min", str(deadline), "--out", str(out_dir / f"{slug}.json")] + (["--prior-dir", PRIOR] if PRIOR else [])
+           str(parallel), "--deadline-min", str(deadline), "--out", str(out_dir / f"{slug}.json")] + (["--prior-dir", PRIOR] if PRIOR else []) + (["--items", t["items"]] if t.get("items") else [])
     with open(out_dir / f"{slug}.log", "w") as log:
         rc = subprocess.run(cmd, stdout=log, stderr=subprocess.STDOUT).returncode
     lines = (out_dir / f"{slug}.log").read_text().splitlines()

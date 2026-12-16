@@ -294,6 +294,18 @@ def main() -> int:
         nums.set(f"{bench}.{slug(mid)}.{mode.replace('_', '')}.xrunagree", pct)
         nums.set(f"{bench}.{slug(mid)}.{mode.replace('_', '')}.xrunagree.n", n, "{:d}")
 
+    # long-budget GPQA reference on the full item set (ACL round 8): Kimi think at the long budget. With no reply
+    # truncated, budget forcing never fires, so this equals "forced at the long budget".
+    kf = api.get(("gpqa", "moonshotai/Kimi-K3.1-Pro", "think"))
+    if kf:
+        nums.set("forced.full.score", kf["score"])
+        nums.set("forced.full.lo", kf["lo"])
+        nums.set("forced.full.hi", kf["hi"])
+        nums.set("forced.full.n", kf["n"], "{:d}")
+        nums.set("forced.full.trunc", kf["trunc"], "{:d}")
+        nums.set("forced.full.budget", "16{,}384", "{}")
+        nums.set("forced.full.complete", "complete" if kf["n"] == FULL["gpqa"] else "partial", "{}")
+
     # (2) matched ratios: best edge model on runners / best reference on the API, same protocol
     for (bench, mode), rmode in MATCH.items():
         m = METRIC[bench]
