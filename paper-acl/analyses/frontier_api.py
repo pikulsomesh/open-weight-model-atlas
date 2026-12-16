@@ -294,17 +294,39 @@ def main() -> int:
         nums.set(f"{bench}.{slug(mid)}.{mode.replace('_', '')}.xrunagree", pct)
         nums.set(f"{bench}.{slug(mid)}.{mode.replace('_', '')}.xrunagree.n", n, "{:d}")
 
-    # long-budget GPQA reference on the full item set (ACL round 8): Kimi think at the long budget. With no reply
-    # truncated, budget forcing never fires, so this equals "forced at the long budget".
-    kf = api.get(("gpqa", "moonshotai/Kimi-K3.1-Pro", "think"))
-    if kf:
-        nums.set("forced.full.score", kf["score"])
-        nums.set("forced.full.lo", kf["lo"])
-        nums.set("forced.full.hi", kf["hi"])
-        nums.set("forced.full.n", kf["n"], "{:d}")
-        nums.set("forced.full.trunc", kf["trunc"], "{:d}")
+    # long-budget GPQA reference on the full item set (ACL round 8). think.full = Kimi at 16,384 tokens, a reply cut
+    # at the budget is wrong. forced.full = budget forcing at the same budget: forcing fires only on truncation, so the
+    # composite keeps the think answer for every item that finished and takes the forced_long_api answer (thinking
+    # closed, letter asked) for each truncated item.
+    kt = api.get(("gpqa", "moonshotai/Kimi-K3.1-Pro", "think"))
+    if kt:
+        for k_, v_ in (("score", kt["score"]), ("lo", kt["lo"]), ("hi", kt["hi"])):
+            nums.set(f"think.full.{k_}", v_)
+        nums.set("think.full.n", kt["n"], "{:d}")
+        nums.set("think.full.trunc", kt["trunc"], "{:d}")
+        nums.set("think.full.budget", "16{,}384", "{}")
+    th, fl = {}, {}
+    for f in sorted(REP.glob("nim_run*_items.csv")):
+        for r in csv.DictReader(open(f)):
+            if r["bench"] != "gpqa" or r["model_id"] != "moonshotai/Kimi-K3.1-Pro" or r["rep"] != "0":
+                continue
+            if r["mode"] == "think":
+                th.setdefault(r["item"], (int(r["correct"]), r["finish"]))
+            elif r["mode"] == "forced_long_api":
+                fl.setdefault(r["item"], int(r["correct"]))
+    trunc = [i for i, (_, fin) in th.items() if fin == "length"]
+    if th and all(i in fl for i in trunc):
+        comp = [fl[i] if fin == "length" else c for i, (c, fin) in th.items()]
+        n, k = len(comp), sum(comp)
+        lo, hi = wilson(k, n)
+        nums.set("forced.full.score", 100 * k / n)
+        nums.set("forced.full.lo", 100 * lo)
+        nums.set("forced.full.hi", 100 * hi)
+        nums.set("forced.full.n", n, "{:d}")
+        nums.set("forced.full.forced", len(trunc), "{:d}")
+        nums.set("forced.full.forcedcorrect", sum(fl[i] for i in trunc), "{:d}")
         nums.set("forced.full.budget", "16{,}384", "{}")
-        nums.set("forced.full.complete", "complete" if kf["n"] == FULL["gpqa"] else "partial", "{}")
+        nums.set("forced.full.complete", "complete" if n == FULL["gpqa"] else "partial", "{}")
 
     # (2) matched ratios: best edge model on runners / best reference on the API, same protocol
     for (bench, mode), rmode in MATCH.items():
