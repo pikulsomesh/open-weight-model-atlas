@@ -1,6 +1,17 @@
-# License batch 121 (2026-12-15)
+# License batch 121 (2026-12-16)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `flax-community/papugapt2-large`
+
+- Representative repo: https://huggingface.co/flax-community/papuGaPT2-large (408 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `fastvideo/fastvideo-fasth3-trim-8-step-nvfp4`
 
@@ -381,28 +392,5 @@ KAKAO’s failure or delay in exercising any of its rights under this Agreement 
 
 ```text
 The model weights are released under the [KananaOpenLicense](https://huggingface.co/kakaocorp/kanana-2-o-1.3b/blob/main/LICENSE).
-```
-
-## Family `pfnet/plamo-3`
-
-- Representative repo: https://huggingface.co/pfnet/plamo-3-0.8b-fin-instruct (344 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-PLaMo-3-0.8B-Fin-Instruct is released under the PLaMo Community License.
-
-- (EN) https://plamo.preferredai.jp/info/plamo-community-license-en
-- (JA) https://plamo.preferredai.jp/info/plamo-community-license-ja
-
-Please review the PLaMo Community License and contact us via this form for commercial use:
-https://forms.gle/mTL8tBLrMYXKNZD56
 ```
 
