@@ -2425,33 +2425,50 @@ FLABEL = {"ifeval": "IFEval", "lmarena_text": "Arena*", "gpqa_diamond": "GPQA", 
           "ruler_128k": "RULER 128k", "longbench_v2": "LongBench v2", "mteb_mean": "MTEB", "rerank_ndcg10": "Rerank (o)"}
 
 
+def _keys(out, *names):
+    """Generated macro keys (\\AtlasSet{key}{value}) from paper-acl/generated/<names>, with LaTeX escapes undone."""
+    d = {}
+    for n in names:
+        f = out / n
+        if f.exists():
+            for k, v in re.findall(r"\\AtlasSet\{([^}]+)\}\{((?:[^{}]|\{[^{}]*\})*)\}", f.read_text()):
+                d[k] = v.replace("{,}", ",").replace("\\_", "_").replace("\\%", "%").replace("\\,", " ")
+    return d
+
+
 def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=None):
-    """Main figure at print size: 6.3 x 4.0 in (ACL text width), 3 columns x 2 rows; ticks 8 pt, labels 9 pt,
-    annotations and legends 7 pt. Included at \textwidth with no scaling."""
+    """Main figure (Figure 2) at print size: 6.3 x 3.3 in (ACL text width), included at \\textwidth with no scaling.
+    A (left, full height): deployment frontier on the 16 GB laptop by evidence level. B (top right): single-model
+    GPQA case study, Q8_0 vs Q4_K_M under two reasoning modes. C (bottom right): reference sensitivity, the GPQA
+    reference re-run under our protocol and the edge/reference ratios it moves. Every number comes from the run
+    or from generated keys (acl_rq1/acl_rq2/acl_api_numbers.tex). Ticks and labels 8 pt, notes 7 pt; ASCII only
+    (the core-font PDF has no minus or <= glyph)."""
     extra = extra or {}
     import matplotlib
     matplotlib.use("Agg")
     import style as st
     st.apply()
     import matplotlib.pyplot as plt
+    from matplotlib.colors import Normalize
     from matplotlib.lines import Line2D
-    from matplotlib.patches import Patch
-    TK, LB, AN = 8, 9, 7
+    from matplotlib.patches import Patch, Rectangle
+    TK, LB, AN = 8, 8, 7
     plt.rcParams.update({"axes.unicode_minus": False, "xtick.labelsize": TK, "ytick.labelsize": TK,
-                         "axes.labelsize": LB, "legend.fontsize": AN, "xtick.major.pad": 2, "ytick.major.pad": 2})
-    # ACL r6 restructure: the main figure keeps the evidence range (A) and the matched-protocol check (B); the
-    # cap heatmap, memory curve, four frontiers and license cost are catalog-level views (cited, not drawn here).
-    W, H = 6.3, 2.45
+                         "axes.labelsize": LB, "legend.fontsize": AN, "xtick.major.pad": 2, "ytick.major.pad": 2,
+                         "axes.titlesize": LB})
+    K = _keys(out, "acl_rq1_numbers.tex", "acl_rq2_numbers.tex", "acl_api_numbers.tex")
+    kf = lambda k: float(K[k])  # noqa: E731
+    W, H = 6.3, 3.3
     fig = plt.figure(figsize=(W, H), layout="constrained")
-    fig.get_layout_engine().set(w_pad=0.015, h_pad=0.015, wspace=0.06, hspace=0.02)
-    top, keyf = fig.subfigures(2, 1, height_ratios=[1.0, 0.2])
-    axEV, axF = top.subplots(1, 2, width_ratios=[1.3, 1.0])
-    _dummy = plt.figure()
-    axA, axB, axC, axD = _dummy.subplots(1, 4)   # legacy panels, drawn off-figure and discarded
+    fig.get_layout_engine().set(w_pad=0.015, h_pad=0.015, wspace=0.04, hspace=0.03)
+    main, keyf = fig.subfigures(2, 1, height_ratios=[1.0, 0.11])
+    left, right = main.subfigures(1, 2, width_ratios=[1.0, 1.0], wspace=0.03)
+    axEV = left.subplots()
+    axB, axC1, axC2 = right.subplots(3, 1, height_ratios=[1.65, 0.9, 0.85])
     fl = lambda p: FLABEL.get(p["metric"], MLABEL.get(p["metric"], p["metric"]))  # noqa: E731
     dv = lambda p: 2 if p["class"] == "arena" else 1  # noqa: E731
 
-    # A (headline): evidence range on the 16 GB laptop, one row per metric, ranked by the lossless value
+    # A: deployment frontier on the 16 GB laptop, one row per metric, ranked by the lossless value
     age_ = {r_["metric"]: r_ for r_ in (extra.get("age") or [])}
     ev_rows = sorted(shown, key=lambda p: -(((tiers[p["metric"]][HOST].get("INH-q") or {}).get("score") or -1) / dv(p)))
     for i, p in enumerate(ev_rows):
@@ -2459,7 +2476,15 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
         g = lambda ev: (t_.get(ev) or {}).get("score")  # noqa: E731
         o_, m_, pr_, l_ = [(g(ev) / dv(p) if g(ev) is not None else None) for ev in ("PUB-orig", "MEAS-q", "PRED-q", "INH-q")]
         if l_ is None:
-            axEV.text(2, i, "no fitting scored model", va="center", fontsize=AN, color=st.GRAY)
+            kv8 = K.get(f"acl.rq1.kv8.{kslug(p['metric'])}.inhq")
+            dy = 0.17 if kv8 is not None else 0
+            axEV.text(1, i - dy, "no fitting scored model", va="center", fontsize=AN, color=st.GRAY)
+            if kv8 is not None:   # lossless frontier with an 8-bit KV cache (table footnote)
+                x8 = float(kv8)
+                axEV.plot([x8], [i + 0.19], marker="|", markersize=6, markeredgewidth=1.2, color=st.GRAY,
+                          linestyle="none", zorder=2)
+                axEV.text(x8 - 1.5, i + 0.19, f"8-bit cache: {x8:.0f}", va="center", ha="right", fontsize=AN - 0.5,
+                          color=st.GRAY)
         else:
             lo_ = o_ if o_ is not None else l_
             axEV.barh(i, max(l_ - lo_, 0.8), left=lo_ if l_ - lo_ >= 0.8 else l_ - 0.8, height=0.5,
@@ -2476,7 +2501,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
         eo, el = ELIG.get((HOST, p["metric"]), (0, 0))
         axEV.text(1.02, i, f"{eo}/{el}", transform=axEV.get_yaxis_transform(), va="center", ha="left", fontsize=AN,
                   color=st.GRAY_DARK, clip_on=False)
-    axEV.text(1.02, -0.85, "n", transform=axEV.get_yaxis_transform(), va="center", ha="left", fontsize=AN,
+    axEV.text(1.02, -0.75, "n", transform=axEV.get_yaxis_transform(), va="center", ha="left", fontsize=AN,
               color=st.GRAY_DARK, style="italic", clip_on=False)
     axEV.set_yticks(range(len(ev_rows)))
     axEV.set_yticklabels([fl(p) + (" \u00a7" if (age_.get(p["metric"]) or {}).get("stale") else "") for p in ev_rows])
@@ -2485,173 +2510,105 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
     axEV.set_xlim(0, 101)
     axEV.set_xticks([0, 25, 50, 75, 100])
     axEV.set_xlabel("16 GB laptop, % of best open model")
-    # B: heatmap, metric x (size cap, original | 16 GB laptop by evidence)
-    cols = [(f"{c / 1e9:g}", lambda p, c=c: caps[p["metric"]][c].get("PUB-orig")) for c in CAPS]
-    cols += [(lab, lambda p, ev=ev: tiers[p["metric"]][HOST].get(ev))
-             for ev, lab in (("PUB-orig", "Orig."), ("MEAS-q", "Meas."), ("INH-q", "Lossl."))]
-    M = np.full((len(ev_rows), len(cols)), np.nan)
-    for i, p in enumerate(ev_rows):
-        for j, (_, f) in enumerate(cols):
-            b_ = f(p)
-            if b_:
-                M[i, j] = b_["score"] / dv(p)
-    axA.imshow(np.ma.masked_invalid(M), cmap=st.seq_cmap(), vmin=0, vmax=100, aspect="auto")
-    for i in range(M.shape[0]):
-        for j in range(M.shape[1]):
-            v = M[i, j]
-            axA.text(j, i, "-" if np.isnan(v) else f"{v:.0f}", ha="center", va="center",
-                     fontsize=AN - (1.0 if v >= 99.5 else 0),
-                     color=st.GRAY if np.isnan(v) else ("white" if v >= 70 else st.INK))
-    axA.axvline(len(CAPS) - 0.5, color="white", linewidth=3)
-    axA.set_xticks(range(len(cols)))
-    axA.set_xticklabels([c[0] for c in cols])
-    axA.xaxis.tick_top()
-    for lab_ in axA.get_xticklabels()[len(CAPS):]:
-        lab_.set_rotation(90)
-    axA.tick_params(axis="both", length=0)
-    axA.set_yticks(range(len(ev_rows)))
-    axA.tick_params(axis="y", labelleft=False)   # rows align with panel A, which carries the metric names
-    axA.set_ylim(len(ev_rows) - 0.5, -0.5)
-    for sp in axA.spines.values():
-        sp.set_visible(False)
-    axA.set_xlabel("Size cap (B, orig.) | 16 GB")
-    # B: memory curves
-    sty = {"PUB-orig": "-", "INH-q": ":"}
-    mcol = {"ifeval": st.RED, "gpqa_diamond": st.BLUE}
-    for m in ("ifeval", "gpqa_diamond"):
-        if m not in mem:
-            continue
-        for ev, ls in sty.items():
-            pts = [(gb, (mem[m][gb].get(ev) or {}).get("score")) for gb in MEM_GRID]
-            pts = [(x, y) for x, y in pts if y is not None]
-            if pts:
-                axB.plot(*zip(*pts), drawstyle="steps-post", linestyle=ls, color=mcol[m], linewidth=1.3)
-        mp = [(gb, (mem[m][gb].get("MEAS-q") or {}).get("score")) for gb in MEM_GRID]
-        mp = [(x, y) for x, y in mp if y is not None]
-        if mp:
-            axB.plot(*zip(*mp), linestyle="none", marker="o", markersize=3.2, color=mcol[m], zorder=5)
-        sp = SPLIT.get(m) or {}
-        if sp.get("q8_fit") in FEASIBLE and sp.get("q8_fit_how") == "extrapolated" and sp.get("q8_mem"):
-            axB.plot([sp["q8_mem"]], [sp["measq8_pct"]], linestyle="none", marker="o", markersize=3.2,
-                     color=mcol[m], zorder=5)
-    axB.text(1.05, 24, "IFEval", color=st.RED, fontsize=AN, va="center")
-    axB.text(1.05, 12, "GPQA", color=st.BLUE, fontsize=AN, va="center")
-    hs = [Line2D([], [], color=st.GRAY_DARK, linestyle="-", linewidth=1.2, label="Original"),
-          Line2D([], [], color=st.GRAY_DARK, linestyle=":", linewidth=1.2, label="Lossless"),
-          Line2D([], [], color=st.GRAY_DARK, marker="o", linestyle="none", markersize=3.2, label="Measured")]
-    axB.legend(handles=hs, loc="lower right", handlelength=1.4, borderaxespad=0.1, labelspacing=0.15,
-               handletextpad=0.3, frameon=False)
-    axB.set_xscale("log")
-    axB.set_xticks([1, 2, 4, 8, 16])
-    axB.set_xticklabels(["1", "2", "4", "8", "16"])
-    axB.minorticks_off()
-    axB.set_xlim(0.95, 17)
-    axB.set_ylim(0, 100)
-    axB.set_yticks([0, 25, 50, 75, 100])
-    axB.set_xlabel("Memory for the model (GB)")
-    axB.set_ylabel("% of best open")
-    # C: four frontiers on the 16 GB laptop, as a dot plot (lossless; bar tick = original file only)
-    names = [p for p in shown if p["class"] in ("gap", "arena", "edge-ref") and
-             (views[p["metric"]].get(f"memory.{HOST}") or {}).get("INH-q")]
+    axEV.set_title("Deployment frontier", loc="center", fontsize=LB)
 
-    def val(p, key, ev=None):
-        v = views[p["metric"]].get(key) or {}
-        b_ = v.get(ev) if ev else v
-        return b_["score"] / dv(p) if b_ else np.nan
-    yy = np.arange(len(names))
-    for i, p in enumerate(names):
-        c_, m_, b2 = val(p, "commercial"), val(p, f"memory.{HOST}", "INH-q"), val(p, f"both.{HOST}", "INH-q")
-        o_ = val(p, f"memory.{HOST}", "PUB-orig")
-        lo_, hi_ = np.nanmin([c_, m_, b2]), np.nanmax([c_, m_, b2])
-        axC.plot([lo_, hi_], [i, i], color=st.GRAY_BG if hasattr(st, "GRAY_BG") else "#EDEDED", linewidth=3.2,
-                 solid_capstyle="round", zorder=1)
-        if not np.isnan(o_):
-            axC.plot([o_], [i], marker="|", markersize=8, markeredgewidth=1.4, color=st.INK, linestyle="none", zorder=2)
-        axC.plot([c_], [i], marker="s", markersize=4.2, color=st.BLUE, linestyle="none", zorder=3)
-        axC.plot([m_], [i], marker="D", markersize=4.4, markerfacecolor="white", markeredgecolor=st.RED,
-                 markeredgewidth=1.2, linestyle="none", zorder=4)
-        axC.plot([b2], [i], marker="v", markersize=4.8, markerfacecolor="white", markeredgecolor=st.RED_DARK,
-                 markeredgewidth=1.1, linestyle="none", zorder=5)
-    axC.set_yticks(yy)
-    axC.set_yticklabels([fl(p) for p in names])
-    axC.set_ylim(len(names) - 0.5, -0.5)
-    axC.tick_params(axis="y", length=0)
-    axC.set_xlim(20, 103)
-    axC.set_xticks([25, 50, 75, 100])
-    axC.set_xlabel("16 GB, % of best open model")
-    hc = [Line2D([], [], marker="s", color=st.BLUE, linestyle="none", markersize=4.2, label="Comm., any size"),
-          Line2D([], [], marker="D", color=st.RED, markerfacecolor="white", linestyle="none", markersize=4.4,
-                 label="Fits (lossl.)"),
-          Line2D([], [], marker="v", color=st.RED_DARK, markerfacecolor="white", linestyle="none", markersize=4.8,
-                 label="Fits, comm."),
-          Line2D([], [], marker="|", color=st.INK, linestyle="none", markersize=8, markeredgewidth=1.4,
-                 label="Orig. file")]
-    axC.legend(handles=hc, loc="lower left", handlelength=1.0, handletextpad=0.3, borderaxespad=0.1,
-               labelspacing=0.12, frameon=False)
-    # D: license cost per device tier, over the gap metrics
-    gapm = [p for p in shown if p["class"] == "gap"]
-    tl = TIERS_ALL
-    med_, max_, sig_ = [], [], []
-    pick = lambda p, k, t: ((views[p["metric"]].get(f"{k}.{t}") or {}).get("INH-q") or {})  # noqa: E731
-    for t, _ in tl:
-        dd, sg = [], []
-        for p in gapm:
-            a_, b_ = pick(p, "memory", t).get("score"), pick(p, "both", t).get("score")
-            if a_ is not None and b_ is not None:
-                dd.append(a_ - b_)
-                if a_ - b_ > 0:
-                    sg.append((p["metric"], pick(p, "memory", t).get("model"), pick(p, "both", t).get("model")))
-        sig_.append(tuple(sg))
-        med_.append(np.median(dd) if dd else np.nan)
-        max_.append(max(dd) if dd else np.nan)
-    yy = np.arange(len(tl))
-    axD.barh(yy, med_, color=st.RED, height=0.66, label="Median")
-    # tiers whose bars come from the very same license swaps (same picks, same cells) say so inside the bar
-    for i_, sg in enumerate(sig_):
-        if sg and sig_.count(sg) > 1 and med_[i_] > 2.5:
-            axD.text(0.25, i_, f"same {len(sg)} swaps", va="center", ha="left", fontsize=AN - 1, color="white")
-    axD.plot(max_, yy, linestyle="none", marker="|", markersize=6.5, markeredgewidth=1.6, color=st.INK, label="Max")
-    axD.set_yticks(yy)
-    axD.set_yticklabels([lab.replace("Laptop ", "Laptop ").replace("Pi 5 ", "Pi ") for _, lab in tl])
-    axD.set_ylim(len(tl) - 0.5, -0.5)
-    axD.tick_params(axis="y", length=0)
-    axD.set_xlim(0, 11)
-    axD.set_xticks([0, 5, 10])
-    axD.set_xlabel("Points lost, commercial only")
-    axD.legend(loc="lower right", handlelength=1.0, borderaxespad=0.1, labelspacing=0.15, handletextpad=0.3,
-               frameon=False)
-    # F: matched-protocol check (hosted-API references re-run under the edge protocol; acl.api.* keys)
-    api = {}
-    fa = OUT / "acl_api_numbers.tex"
-    if fa.exists():
-        for k_, v_ in re.findall(r"\\AtlasSet\{(acl\.api\.ratio\.[a-z.]+)\}\{([^}]*)\}", fa.read_text()):
-            api[k_] = v_
-    rowsF = [("IFEval", "ifeval.nothink"), ("GPQA, no think", "gpqa.nothink"), ("GPQA, forced", "gpqa.forcedapi")]
-    rowsF = [(l_, k_) for l_, k_ in rowsF if f"acl.api.ratio.{k_}" in api]
-    yF = np.arange(len(rowsF))
-    for i_, (l_, k_) in enumerate(rowsF):
-        same_ = float(api[f"acl.api.ratio.{k_}"])
-        pub_ = float(api.get(f"acl.api.ratio.{k_}.pubref", "nan"))
-        axF.plot([min(pub_, same_), max(pub_, same_)], [i_, i_], color=st.GRAY_LIGHT, linewidth=3.2,
-                 solid_capstyle="butt", zorder=1)
-        axF.plot(pub_, i_, marker="s", color=st.INK, linestyle="none", markersize=4.4, zorder=3)
-        axF.plot(same_, i_, marker="o", color=st.RED, linestyle="none", markersize=4.8, zorder=3)
-        axF.text(same_ + (2.5 if same_ >= pub_ else -2.5), i_ - 0.28, f"{same_:.0f}", fontsize=AN,
-                 color=st.RED_DARK, ha="left" if same_ >= pub_ else "right", va="center")
-    axF.axvline(100, color=st.GRAY, linewidth=0.7, linestyle=":", zorder=0)
-    axF.set_yticks(yF)
-    axF.set_yticklabels([l_ for l_, _ in rowsF])
-    axF.set_ylim(len(rowsF) + 0.75, -0.6)
-    axF.tick_params(axis="y", length=0)
-    axF.set_xlim(55, 112)
-    axF.set_xticks([60, 80, 100])
-    axF.set_xlabel("Best edge run, % of reference")
-    axF.legend(handles=[Line2D([], [], marker="s", color=st.INK, linestyle="none", markersize=4.2,
-                               label="vs published ref."),
-                        Line2D([], [], marker="o", color=st.RED, linestyle="none", markersize=4.6,
-                               label="vs same-protocol ref.")],
-               loc="lower left", handlelength=0.8, handletextpad=0.3, borderaxespad=0.1, labelspacing=0.15,
-               frameon=False)
+    # B: single-model case study (GPQA Diamond, one 9B model, paired items; acl.rq2.gpqa.* keys)
+    need = [f"acl.rq2.gpqa.{m}.{q}" for m in ("nothink", "forced") for q in ("qeight", "qfour", "abs", "abslo", "abshi")]
+    if all(k in K for k in need):
+        cmap, norm = st.seq_cmap(), Normalize(vmin=30, vmax=80)
+        rowsB = [("Thinking off", "nothink"), (f"Reasoning forced,\n{int(kf('acl.rq2.gpqa.budget')):,} tokens", "forced")]
+        it = "acl.rq2.gpqa.items."
+        n8, n4 = K[f"{it}nothink.q8.trunc"], K[f"{it}nothink.q4.trunc"]
+        u8, u4 = K[f"{it}forced.neither.q8"], K[f"{it}forced.neither.q4"]
+        notes = {"nothink": (f"{n8} per file hit budget (no answer)" if n8 == n4 else
+                             f"{n8} / {n4} hit budget (no answer)"),
+                 "forced": f"traces cut: {K['acl.rq2.gpqa.forced.q80.trunc']} / {K['acl.rq2.gpqa.forced.q4km.trunc']};\n"
+                           f"uncut in both: {K[it + 'forced.neither.n']} items, "
+                           + (f"{u8}% both" if u8 == u4 else f"{u8}% / {u4}%")}
+        ys = [0.0, 1.75]
+        for (lab, m), y in zip(rowsB, ys):
+            for j, q in enumerate(("qeight", "qfour")):
+                v = kf(f"acl.rq2.gpqa.{m}.{q}")
+                c = cmap(norm(v))
+                axB.add_patch(Rectangle((j + 0.03, y - 0.42), 0.94, 0.84, facecolor=c, edgecolor="none"))
+                lum = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
+                axB.text(j + 0.5, y, f"{v:.1f}", ha="center", va="center", fontsize=LB + 1, fontweight="bold",
+                         color="white" if lum < 0.5 else st.INK)
+            d_, lo_, hi_ = (kf(f"acl.rq2.gpqa.{m}.{s}") for s in ("abs", "abslo", "abshi"))
+            col = st.RED_DARK if hi_ < 0 else st.GRAY_DARK
+            axB.text(2.12, y - 0.24, ("Q4-Q8 = " if m == "nothink" else "") + f"{d_:+.1f}", ha="left", va="center",
+                     fontsize=LB, color=col, fontweight="bold" if hi_ < 0 else "normal")
+            axB.text(2.12, y + 0.3, f"[{lo_:+.1f}, {hi_:+.1f}]", ha="left", va="center", fontsize=AN, color=col)
+            axB.text(0.03, y + 0.55, notes[m], ha="left", va="top", fontsize=AN - 0.5, color=st.GRAY_DARK,
+                     linespacing=1.0)
+        for j, q in enumerate(("Q8_0", "Q4_K_M")):
+            axB.text(j + 0.5, -0.5, q, ha="center", va="bottom", fontsize=TK)
+        axB.text(-0.08, -0.5, "accuracy, %", ha="right", va="bottom", fontsize=AN, color=st.GRAY_DARK)
+        npair = K.get(f"{it}forced.paired")
+        axB.text(1.0, -1.2, f"GPQA Diamond, {K.get('acl.rq2.gpqa.model', '')}, n = {npair} paired items",
+                 ha="center", va="bottom", fontsize=AN, color=st.GRAY_DARK)
+        axB.set_yticks(ys)
+        axB.set_yticklabels([r_[0] for r_ in rowsB], linespacing=1.0)
+        axB.tick_params(axis="y", length=0)
+        axB.set_xticks([])
+        axB.set_xlim(0, 3.3)
+        axB.set_ylim(ys[-1] + 1.2, -1.75)
+        for sp in axB.spines.values():
+            sp.set_visible(False)
+        axB.set_title("Single-model case study", loc="center", fontsize=LB, pad=1)
+    else:
+        axB.axis("off")
+        axB.text(0.5, 0.5, "acl.rq2.gpqa.* keys missing", ha="center", va="center", fontsize=AN, color=st.GRAY)
+
+    # C: reference sensitivity (hosted-API references re-run under the edge protocol; acl.api.* keys)
+    sq = dict(marker="s", color=st.INK, linestyle="none", markersize=4.2, zorder=3)
+    ci = dict(marker="o", color=st.RED, linestyle="none", markersize=4.6, zorder=4)
+    arr = dict(arrowstyle="-|>", color=st.GRAY, linewidth=0.9, mutation_scale=7, shrinkA=2.5, shrinkB=3)
+    pubr = K.get("acl.api.gpqa.kimik31pro.think.pub") or K.get("acl.api.gpqa.kimik31pro.forcedapi.pub")
+    bud = lambda s: f"{int(s.replace(',', '')):,}"  # noqa: E731
+    rowsC1 = [(f"Forced, {bud(K['acl.api.forced.full.budget'])}", "acl.api.forced.full.score"),
+              (f"Forced, {bud(K['acl.rq2.gpqa.budget'])}", "acl.api.ratio.gpqa.forcedapi.refscore"),
+              ("Thinking off", "acl.api.ratio.gpqa.nothink.refscore")]
+    rowsC1 = [(l_, k_) for l_, k_ in rowsC1 if k_ in K]
+    if pubr is not None:
+        pv = float(pubr)
+        axC1.axvline(pv, color=st.INK, linewidth=0.6, linestyle=":", zorder=0)
+        axC1.text(pv, -0.75, f"published {pv:.1f}", ha="right", va="center", fontsize=AN, color=st.INK)
+        for i_, (l_, k_) in enumerate(rowsC1):
+            v_ = kf(k_)
+            axC1.plot(pv, i_, **sq)
+            axC1.plot(v_, i_, **ci)
+            if pv - v_ > 1.2:
+                axC1.annotate("", xy=(v_, i_), xytext=(pv, i_), arrowprops=arr)
+            axC1.text(v_ - 0.7, i_, f"{v_:.1f}", ha="right", va="center", fontsize=AN, color=st.RED_DARK)
+    axC1.set_yticks(range(len(rowsC1)))
+    axC1.set_yticklabels([l_ for l_, _ in rowsC1])
+    axC1.set_ylim(len(rowsC1) - 0.5, -1.15)
+    axC1.tick_params(axis="y", length=0)
+    axC1.set_xlim(74, 97)
+    axC1.set_xticks([75, 80, 85, 90, 95])
+    axC1.set_xlabel("GPQA reference score, re-run (%)", labelpad=1)
+    axC1.set_title("Reference sensitivity", loc="center", fontsize=LB)
+    rowsC2 = [("GPQA, forced", "gpqa.forcedapi"), ("GPQA, thinking off", "gpqa.nothink"),
+              ("IFEval, thinking off", "ifeval.nothink")]
+    rowsC2 = [(l_, k_) for l_, k_ in rowsC2 if f"acl.api.ratio.{k_}" in K]
+    for i_, (l_, k_) in enumerate(rowsC2):
+        same_ = kf(f"acl.api.ratio.{k_}")
+        pub_ = float(K.get(f"acl.api.ratio.{k_}.pubref", "nan"))
+        axC2.plot(pub_, i_, **sq)
+        axC2.plot(same_, i_, **ci)
+        if abs(same_ - pub_) > 6:
+            axC2.annotate("", xy=(same_, i_), xytext=(pub_, i_), arrowprops=arr)
+        axC2.text(pub_ - 2.2, i_, f"{pub_:.0f}", ha="right", va="center", fontsize=AN, color=st.INK)
+        axC2.text(same_ + 2.2, i_, f"{same_:.0f}", ha="left", va="center", fontsize=AN, color=st.RED_DARK)
+    axC2.axvline(100, color=st.GRAY, linewidth=0.7, linestyle=":", zorder=0)
+    axC2.set_yticks(range(len(rowsC2)))
+    axC2.set_yticklabels([l_ for l_, _ in rowsC2])
+    axC2.set_ylim(len(rowsC2) - 0.5, -0.6)
+    axC2.tick_params(axis="y", length=0)
+    axC2.set_xlim(50, 115)
+    axC2.set_xticks([60, 80, 100])
+    axC2.set_xlabel("Best edge run, % of reference", labelpad=1)
     # shared evidence key
     kx = keyf.add_axes([0, 0, 1, 1]); kx.axis("off")
     kh = [Line2D([], [], marker="s", color=st.INK, linestyle="-", markersize=4.4, linewidth=1.2,
@@ -2662,8 +2619,7 @@ def figure(out, shown, caps, mem, views, cov, tiers=None, meas_pts=None, extra=N
           Patch(facecolor=st.GRAY_LIGHT, label="Orig.-to-lossless bar: missing evidence, not a CI")]
     kx.legend(handles=kh, loc="center", ncol=2, frameon=False, fontsize=AN, handlelength=1.6, handletextpad=0.3,
               columnspacing=0.8, borderaxespad=0)
-    st.panel_labels([axEV, axF])
-    plt.close(_dummy)
+    st.panel_labels([axEV, axB, axC1])
     # exact print size: save with a tight crop, measure the PDF page, and resize the canvas until the page is W x H
     import io
     w, h = W, H
