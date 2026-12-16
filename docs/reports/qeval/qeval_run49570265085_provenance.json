@@ -1,0 +1,3156 @@
+[
+ {
+  "task": "bfcl",
+  "id": "exaone-3.5-2.4b",
+  "model_id": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+  "base_revision": "ccce25bd39c141fe053e0bc75818a8f5fe962802",
+  "repo": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct-GGUF",
+  "revision": "142acae803a41c206e8d0fa978c6102c748911bb",
+  "file": "EXAONE-3.5-2.4B-Instruct-Q4_K_M.gguf",
+  "file_size": 1644918272,
+  "file_sha256": "1660a3794acc33437137faab5cb3fb2b2c4191d0a4ec991d4c31a7197cb2cdbf",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "627e212836e41c62",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl exaone-3.5-2.4b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:51:11Z",
+  "wall_s": 3367.8,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "exaone-3.5-2.4b",
+  "model_id": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct",
+  "base_revision": "ccce25bd39c141fe053e0bc75818a8f5fe962802",
+  "repo": "LGAI-EXAONE/EXAONE-3.5-2.4B-Instruct-GGUF",
+  "revision": "142acae803a41c206e8d0fa978c6102c748911bb",
+  "file": "EXAONE-3.5-2.4B-Instruct-Q8_0.gguf",
+  "file_size": 2838845952,
+  "file_sha256": "464d3b40dabdc0fb0d1c05c84d51372bc7da44e038708e6924dd2bd4c9128a35",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "627e212836e41c62",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl exaone-3.5-2.4b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T19:55:03Z",
+  "wall_s": 3149.0,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "falcon3-3b",
+  "model_id": "tiiuae/Falcon3-3B-Instruct",
+  "base_revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+  "repo": "tiiuae/Falcon3-3B-Instruct-GGUF",
+  "revision": "142f28a7f0ec90e701157ec3c4e9842e9471dfcd",
+  "file": "Falcon3-3B-Instruct-q4_k_m.gguf",
+  "file_size": 2005684448,
+  "file_sha256": "ac9bc2edb58a961f77db11ae89e7f23b610d8b15c2ef603d1e7cb390c50d1aad",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "914ccd80356f5822",
+  "env": {
+   "cpu_model": "AMD EPYC 7763 64-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl falcon3-3b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-16T00:32:35Z",
+  "wall_s": 5677.1,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "falcon3-3b",
+  "model_id": "tiiuae/Falcon3-3B-Instruct",
+  "base_revision": "411bb94318f94f7a5735b77109f456b1e74b42a1",
+  "repo": "tiiuae/Falcon3-3B-Instruct-GGUF",
+  "revision": "142f28a7f0ec90e701157ec3c4e9842e9471dfcd",
+  "file": "Falcon3-3B-Instruct-q8_0.gguf",
+  "file_size": 3434533088,
+  "file_sha256": "2454a72660a89bdb46a447e6abbee72c35dcc666d96a8d7df695175123e6aea4",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "914ccd80356f5822",
+  "env": {
+   "cpu_model": "AMD EPYC 7763 64-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl falcon3-3b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T22:57:58Z",
+  "wall_s": 7010.4,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "granite-3.1-1b-a400m",
+  "model_id": "ibm-granite/granite-3.1-1b-a400m-instruct",
+  "base_revision": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+  "repo": "bartowski/granite-3.1-1b-a400m-instruct-GGUF",
+  "revision": "940d2e1f9f65330615c7c8e980e6c5ac73d3360c",
+  "file": "granite-3.1-1b-a400m-instruct-Q4_K_M.gguf",
+  "file_size": 821847360,
+  "file_sha256": "3a2ec1c2a78cb29d901e29bbf5162dcd03381e13803d2cbdcff838d4d08142eb",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "22da301945ac6b61",
+  "env": {
+   "cpu_model": "AMD EPYC 7763 64-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl granite-3.1-1b-a400m nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T21:27:54Z",
+  "wall_s": 697.1,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "granite-3.1-1b-a400m",
+  "model_id": "ibm-granite/granite-3.1-1b-a400m-instruct",
+  "base_revision": "0da7a48b0276d500ce5922fd2b33944091fc6c09",
+  "repo": "bartowski/granite-3.1-1b-a400m-instruct-GGUF",
+  "revision": "940d2e1f9f65330615c7c8e980e6c5ac73d3360c",
+  "file": "granite-3.1-1b-a400m-instruct-Q8_0.gguf",
+  "file_size": 1422239776,
+  "file_sha256": "724302357c718bbfb4574e4c99b27d8814c8338b0873b062bf410111d1417650",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "22da301945ac6b61",
+  "env": {
+   "cpu_model": "AMD EPYC 7763 64-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl granite-3.1-1b-a400m nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T21:16:17Z",
+  "wall_s": 913.4,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "llama-3.2-1b-it",
+  "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+  "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+  "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+  "revision": "067b946cf014b7c697f3654f621d577a3e3afd1c",
+  "file": "Llama-3.2-1B-Instruct-Q4_K_M.gguf",
+  "file_size": 807694464,
+  "file_sha256": "6f85a640a97cf2bf5b8e764087b1e83da0fdb51d7c9fab7d0fece9385611df83",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl llama-3.2-1b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:27:58Z",
+  "wall_s": 432.1,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "llama-3.2-1b-it",
+  "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+  "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+  "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+  "revision": "067b946cf014b7c697f3654f621d577a3e3afd1c",
+  "file": "Llama-3.2-1B-Instruct-Q8_0.gguf",
+  "file_size": 1321083008,
+  "file_sha256": "432f310a77f4650a88d0fd59ecdd7cebed8d684bafea53cbff0473542964f0c3",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl llama-3.2-1b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:20:46Z",
+  "wall_s": 566.6,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "llama-3.2-3b-it",
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "base_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+  "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+  "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "file_size": 2019377696,
+  "file_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl llama-3.2-3b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T21:00:06Z",
+  "wall_s": 1993.9,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "llama-3.2-3b-it",
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "base_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+  "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+  "file": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+  "file_size": 3421899296,
+  "file_sha256": "b5607b5090a8280063fff2d706bb3408ca6542341b06aab39c3eca0a28575921",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl llama-3.2-3b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:26:52Z",
+  "wall_s": 3308.1,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "nemotron-mini-4b",
+  "model_id": "nvidia/Nemotron-Mini-4B-Instruct",
+  "base_revision": "791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "repo": "bartowski/Nemotron-Mini-4B-Instruct-GGUF",
+  "revision": "fb49cde090c86092d89905bea2ffc41c23c2615e",
+  "file": "Nemotron-Mini-4B-Instruct-Q4_K_M.gguf",
+  "file_size": 2697387072,
+  "file_sha256": "2bf02846dbd45e9580b9338b90505fb54e00d185713d4b7f06699e2d5d298e48",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "2deef6311e03c251",
+  "env": {
+   "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl nemotron-mini-4b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:20:56Z",
+  "wall_s": 1664.7,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "nemotron-mini-4b",
+  "model_id": "nvidia/Nemotron-Mini-4B-Instruct",
+  "base_revision": "791833e92ebddb0bc2c1007f6d2b6764f886a2ae",
+  "repo": "bartowski/Nemotron-Mini-4B-Instruct-GGUF",
+  "revision": "fb49cde090c86092d89905bea2ffc41c23c2615e",
+  "file": "Nemotron-Mini-4B-Instruct-Q8_0.gguf",
+  "file_size": 4459928640,
+  "file_sha256": "8ed6d148ded733d4401495e44dc834ffa79e8cfee6f44d8fb60808dddd78b8eb",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "2deef6311e03c251",
+  "env": {
+   "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl nemotron-mini-4b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T19:53:11Z",
+  "wall_s": 2250.3,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+  "file_size": 2491874688,
+  "file_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 7763 64-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl phi-4-mini-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T22:07:13Z",
+  "wall_s": 4264.4,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q8_0.gguf",
+  "file_size": 4084611456,
+  "file_sha256": "a12f242c4ee379b9da91673e5d78b30bfacfe4fd86a0b2259d2ecad5d93cb6c7",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 7763 64-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl phi-4-mini-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:56:09Z",
+  "wall_s": 4433.2,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "qwen2.5-1.5b-it-q",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "file_size": 1117320736,
+  "file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl qwen2.5-1.5b-it-q nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:58:07Z",
+  "wall_s": 557.9,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "qwen2.5-1.5b-it-q",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "file": "qwen2.5-1.5b-instruct-q8_0.gguf",
+  "file_size": 1894532128,
+  "file_sha256": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl qwen2.5-1.5b-it-q nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T20:48:49Z",
+  "wall_s": 600.6,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "qwen2.5-3b-it-q",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "file_size": 2104932768,
+  "file_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl qwen2.5-3b-it-q nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T19:09:39Z",
+  "wall_s": 1102.5,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "qwen2.5-3b-it-q",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "file": "qwen2.5-3b-instruct-q8_0.gguf",
+  "file_size": 3616088480,
+  "file_sha256": "6dcc22694c8654b045ec40bbe350212b88893fd9010e8474bae5b19a43578ba1",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl qwen2.5-3b-it-q nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T18:51:16Z",
+  "wall_s": 1236.5,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "qwen2.5-7b-it",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+  "revision": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031",
+  "file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+  "file_size": 4683074240,
+  "file_sha256": "65b8fcd92af6b4fefa935c625d1ac27ea29dcb6ee14589c55a8f115ceaaa1423",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "55b2f4a26ac9ee71",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl qwen2.5-7b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T22:51:54Z",
+  "wall_s": 2765.8,
+  "n": 250
+ },
+ {
+  "task": "bfcl",
+  "id": "qwen2.5-7b-it",
+  "model_id": "Qwen/Qwen2.5-7B-Instruct",
+  "base_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "repo": "bartowski/Qwen2.5-7B-Instruct-GGUF",
+  "revision": "8911e8a47f92bac19d6f5c64a2e2095bd2f7d031",
+  "file": "Qwen2.5-7B-Instruct-Q8_0.gguf",
+  "file_size": 8098525888,
+  "file_sha256": "9c6a6e61664446321d9c0dd7ee28a0d03914277609e21bc0e1fce4abe780ce1b",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "55b2f4a26ac9ee71",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6973P-C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "bfcl-eval": "2026.3.23"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "bfcl qwen2.5-7b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 512,
+   "decoding": "greedy (temperature 0, top_k 1, seed 0)",
+   "interface": "llama-server /v1/chat/completions with tools= (OpenAI format), GGUF chat template via --jinja; BFCL 'dict'/'float'/'tuple'/'any' types mapped to JSON schema; '.' in function names sent as '_' and mapped back",
+   "scoring": "bfcl_eval ast_checker (simple: exactly one call; multiple: right function among several); no tool call or unparseable arguments = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "bfcl-eval (PyPI)",
+   "version": "2026.3.23",
+   "files": [
+    "BFCL_v4_multiple.json",
+    "BFCL_v4_simple_python.json"
+   ],
+   "subset": {
+    "simple_python": "150 items, random.Random(0).sample, sorted",
+    "multiple": "100 items, random.Random(0).sample, sorted"
+   }
+  },
+  "date_utc": "2026-12-15T22:05:48Z",
+  "wall_s": 3347.6,
+  "n": 250
+ },
+ {
+  "task": "gmmlu",
+  "id": "gemma-3-4b-it",
+  "model_id": "google/gemma-3-4b-it",
+  "base_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+  "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+  "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+  "file_size": 2489758112,
+  "file_sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "8d9e3a3c114fb205",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu gemma-3-4b-it nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T05:33:20Z",
+  "wall_s": 3899.6,
+  "n": 2000
+ },
+ {
+  "task": "gmmlu",
+  "id": "gemma-3-4b-it",
+  "model_id": "google/gemma-3-4b-it",
+  "base_revision": "093f9f388b31de276ce2de164bdc2081324b9767",
+  "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+  "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+  "file": "google_gemma-3-4b-it-Q8_0.gguf",
+  "file_size": 4130226592,
+  "file_sha256": "0bce184b82f70ef6f1fb12c8d4984844baaa0bad0f4aae7150e443f803c4f509",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "8d9e3a3c114fb205",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu gemma-3-4b-it nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T04:28:21Z",
+  "wall_s": 7173.6,
+  "n": 2000
+ },
+ {
+  "task": "gmmlu",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+  "file_size": 2491874688,
+  "file_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu phi-4-mini-it nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T04:44:56Z",
+  "wall_s": 2948.0,
+  "n": 2000
+ },
+ {
+  "task": "gmmlu",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q8_0.gguf",
+  "file_size": 4084611456,
+  "file_sha256": "a12f242c4ee379b9da91673e5d78b30bfacfe4fd86a0b2259d2ecad5d93cb6c7",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu phi-4-mini-it nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T03:55:48Z",
+  "wall_s": 5970.1,
+  "n": 2000
+ },
+ {
+  "task": "gmmlu",
+  "id": "qwen2.5-1.5b-it",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "9eadc66189c7641e1ddd226b8267a9119b2ce2d4",
+  "file": "Qwen2.5-1.5B-Instruct-Q4_K_M.gguf",
+  "file_size": 986048768,
+  "file_sha256": "1adf0b11065d8ad2e8123ea110d1ec956dab4ab038eab665614adba04b6c3370",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "55b2f4a26ac9ee71",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu qwen2.5-1.5b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T03:39:05Z",
+  "wall_s": 3421.6,
+  "n": 4000
+ },
+ {
+  "task": "gmmlu",
+  "id": "qwen2.5-1.5b-it",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "repo": "bartowski/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "9eadc66189c7641e1ddd226b8267a9119b2ce2d4",
+  "file": "Qwen2.5-1.5B-Instruct-Q8_0.gguf",
+  "file_size": 1646573312,
+  "file_sha256": "7185d306cf45956c8c017cd0d3b05ecc6bc18b3ea8eb5c240dce40e87563db7f",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "55b2f4a26ac9ee71",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu qwen2.5-1.5b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T02:42:03Z",
+  "wall_s": 4171.4,
+  "n": 4000
+ },
+ {
+  "task": "gmmlu",
+  "id": "qwen3-1.7b",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "repo": "unsloth/Qwen3-1.7B-GGUF",
+  "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+  "file": "Qwen3-1.7B-Q4_K_M.gguf",
+  "file_size": 1107409472,
+  "file_sha256": "b139949c5bd74937ad8ed8c8cf3d9ffb1e99c866c823204dc42c0d91fa181897",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "toggle",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "8428c815ac94d820",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu qwen3-1.7b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T04:25:55Z",
+  "wall_s": 4007.7,
+  "n": 4000
+ },
+ {
+  "task": "gmmlu",
+  "id": "qwen3-1.7b",
+  "model_id": "Qwen/Qwen3-1.7B",
+  "base_revision": "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e",
+  "repo": "unsloth/Qwen3-1.7B-GGUF",
+  "revision": "d7f544eead698dbd1f15126ef60b45a1e1933222",
+  "file": "Qwen3-1.7B-Q8_0.gguf",
+  "file_size": 1834426944,
+  "file_sha256": "0becaa825564295d82e9af4d008bca5f8b7f5f73bf1c6a0b58f7c53ef26b47fd",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "toggle",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "8428c815ac94d820",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu qwen3-1.7b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T03:19:08Z",
+  "wall_s": 5717.4,
+  "n": 4000
+ },
+ {
+  "task": "gmmlu",
+  "id": "qwen3.5-4b",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "repo": "bartowski/Qwen_Qwen3.5-4B-GGUF",
+  "revision": "4168f45a16a1290d65a4ec0fa312ae917a4c15d6",
+  "file": "Qwen_Qwen3.5-4B-Q4_K_M.gguf",
+  "file_size": 3013027808,
+  "file_sha256": "13c16f426047e2de38cd075bdade4a7bcbc8c774384876f677740cda65f8a983",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "toggle",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "a4aee8afcf2e0711",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu qwen3.5-4b nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T06:46:30Z",
+  "wall_s": 5417.5,
+  "n": 2000
+ },
+ {
+  "task": "gmmlu",
+  "id": "qwen3.5-4b",
+  "model_id": "Qwen/Qwen3.5-4B",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "repo": "bartowski/Qwen_Qwen3.5-4B-GGUF",
+  "revision": "4168f45a16a1290d65a4ec0fa312ae917a4c15d6",
+  "file": "Qwen_Qwen3.5-4B-Q8_0.gguf",
+  "file_size": 4622131168,
+  "file_sha256": "5c74c0ede371924357dff0cb6ba145bd67208b9b2389ded681adfff3f7608db7",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "toggle",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "a4aee8afcf2e0711",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "gmmlu qwen3.5-4b nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "prompt": "The following is a multiple choice question. Reply with only the letter (A, B, C or D) of the correct answer.\n\n{q}\nA. {a}\nB. {b}\nC. {c}\nD. {d} (English instruction for every language)",
+   "answer": "assistant turn prefilled with 'Answer:'; prediction = argmax next-token log-probability over A/B/C/D among the top 40 tokens; none in the top 40 = wrong",
+   "thinking": "disabled where the template allows",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "CohereLabs/Global-MMLU-Lite",
+   "split": "test",
+   "languages": {
+    "en": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "zh": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ar": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "hi": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "bn": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "sw": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "yo": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "de": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "ja": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    },
+    "id": {
+     "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b",
+     "n": 400
+    }
+   },
+   "revision": "36c2fd756f19ccf13a9a96c8e53ccecc02192b8b"
+  },
+  "date_utc": "2026-12-16T05:16:13Z",
+  "wall_s": 4913.3,
+  "n": 2000
+ },
+ {
+  "task": "humanevalplus",
+  "id": "qwen3-4b",
+  "model_id": "Qwen/Qwen3-4B",
+  "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "repo": "unsloth/Qwen3-4B-GGUF",
+  "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+  "file": "Qwen3-4B-Q4_K_M.gguf",
+  "file_size": 2497281312,
+  "file_sha256": "f6f851777709861056efcdad3af01da38b31223a3ba26e61a4f8bf3a2195813a",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "toggle",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "5da44855ab7e0641",
+  "env": {
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "evalplus": "0.3.1"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "humanevalplus qwen3-4b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 1024,
+   "prompt": "Complete the following Python function. Reply with the complete function, including its signature and any imports it needs, in a single ```python code block.\n\n```python\n{p}\n```",
+   "decoding": "greedy (temperature 0, top_k 1)",
+   "extraction": "last ```python block, evalplus.sanitize with the entry point; prompt prepended if the function is missing",
+   "scoring": "evalplus.evaluate pass@1, base and plus tests, run without secrets in the environment",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "evalplus/HumanEvalPlus",
+   "version": "evalplus 0.3.1 default",
+   "n_total": 164
+  },
+  "date_utc": "2026-12-16T06:49:34Z",
+  "wall_s": 3025.9,
+  "n": 164
+ },
+ {
+  "task": "humanevalplus",
+  "id": "qwen3-4b",
+  "model_id": "Qwen/Qwen3-4B",
+  "base_revision": "1cfa9a7208912126459214e8b04321603b3df60c",
+  "repo": "unsloth/Qwen3-4B-GGUF",
+  "revision": "22c9fc8a8c7700b76a1789366280a6a5a1ad1120",
+  "file": "Qwen3-4B-Q8_0.gguf",
+  "file_size": 4280405792,
+  "file_sha256": "eed555233267a33c7e8ee31682762cc7751b3f6d224039086e0e846f05fffa5d",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "toggle",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "5da44855ab7e0641",
+  "env": {
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0",
+    "evalplus": "0.3.1"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "humanevalplus qwen3-4b nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "max_tokens": 1024,
+   "prompt": "Complete the following Python function. Reply with the complete function, including its signature and any imports it needs, in a single ```python code block.\n\n```python\n{p}\n```",
+   "decoding": "greedy (temperature 0, top_k 1)",
+   "extraction": "last ```python block, evalplus.sanitize with the entry point; prompt prepended if the function is missing",
+   "scoring": "evalplus.evaluate pass@1, base and plus tests, run without secrets in the environment",
+   "parallel_slots": 4
+  },
+  "dataset": {
+   "repo": "evalplus/HumanEvalPlus",
+   "version": "evalplus 0.3.1 default",
+   "n_total": 164
+  },
+  "date_utc": "2026-12-16T05:59:08Z",
+  "wall_s": 3805.1,
+  "n": 164
+ },
+ {
+  "task": "longctx",
+  "id": "llama-3.2-1b-it",
+  "model_id": "meta-llama/Llama-3.2-1B-Instruct",
+  "base_revision": "9213176726f574b556790deb65791e0c5aa438b6",
+  "repo": "bartowski/Llama-3.2-1B-Instruct-GGUF",
+  "revision": "067b946cf014b7c697f3654f621d577a3e3afd1c",
+  "file": "Llama-3.2-1B-Instruct-Q8_0.gguf",
+  "file_size": 1321083008,
+  "file_sha256": "432f310a77f4650a88d0fd59ecdd7cebed8d684bafea53cbff0473542964f0c3",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "INTEL(R) XEON(R) PLATINUM 8573C",
+   "n_cpu": 4,
+   "mem_mb": 15982,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx llama-3.2-1b-it nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T01:00:45Z",
+  "wall_s": 12875.7,
+  "n": 160
+ },
+ {
+  "task": "longctx",
+  "id": "llama-3.2-3b-it",
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "base_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+  "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+  "file": "Llama-3.2-3B-Instruct-Q4_K_M.gguf",
+  "file_size": 2019377696,
+  "file_sha256": "6c1a2b41161032677be168d354123594c0e6e67d2b9227c84f296ad037c728ff",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx llama-3.2-3b-it nothink 0/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T02:22:37Z",
+  "wall_s": 6367.8,
+  "n": 88
+ },
+ {
+  "task": "longctx",
+  "id": "llama-3.2-3b-it",
+  "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+  "base_revision": "0cb88a4f764b7a12671c53f0838cd831a0843b95",
+  "repo": "bartowski/Llama-3.2-3B-Instruct-GGUF",
+  "revision": "5ab33fa94d1d04e903623ae72c95d1696f09f9e8",
+  "file": "Llama-3.2-3B-Instruct-Q8_0.gguf",
+  "file_size": 3421899296,
+  "file_sha256": "b5607b5090a8280063fff2d706bb3408ca6542341b06aab39c3eca0a28575921",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "d82792f95932f1c9",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx llama-3.2-3b-it nothink 0/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T00:36:29Z",
+  "wall_s": 9293.6,
+  "n": 88
+ },
+ {
+  "task": "longctx",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q4_K_M.gguf",
+  "file_size": 2491874688,
+  "file_sha256": "01999f17c39cc3074afae5e9c539bc82d45f2dd7faa3917c66cbef76fce8c0c2",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx phi-4-mini-it nothink 0/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T03:38:26Z",
+  "wall_s": 7776.8,
+  "n": 88
+ },
+ {
+  "task": "longctx",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q8_0.gguf",
+  "file_size": 4084611456,
+  "file_sha256": "a12f242c4ee379b9da91673e5d78b30bfacfe4fd86a0b2259d2ecad5d93cb6c7",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 9V45 96-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx phi-4-mini-it nothink 0/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T01:28:49Z",
+  "wall_s": 10140.3,
+  "n": 88
+ },
+ {
+  "task": "longctx",
+  "id": "phi-4-mini-it",
+  "model_id": "microsoft/Phi-4-mini-instruct",
+  "base_revision": "cfbefacb99257ffa30c83adab238a50856ac3083",
+  "repo": "bartowski/microsoft_Phi-4-mini-instruct-GGUF",
+  "revision": "7ff82c2aaa4dde30121698a973765f39be5288c0",
+  "file": "microsoft_Phi-4-mini-instruct-Q8_0.gguf",
+  "file_size": 4084611456,
+  "file_sha256": "a12f242c4ee379b9da91673e5d78b30bfacfe4fd86a0b2259d2ecad5d93cb6c7",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "febf589225c9728a",
+  "env": {
+   "cpu_model": "AMD EPYC 9V74 80-Core Processor",
+   "n_cpu": 4,
+   "mem_mb": 15983,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1020-azure",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx phi-4-mini-it nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T03:12:15Z",
+  "wall_s": 15661.5,
+  "n": 72
+ },
+ {
+  "task": "longctx",
+  "id": "qwen2.5-1.5b-it-q",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "file": "qwen2.5-1.5b-instruct-q4_k_m.gguf",
+  "file_size": 1117320736,
+  "file_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx qwen2.5-1.5b-it-q nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-15T23:12:49Z",
+  "wall_s": 7019.6,
+  "n": 160
+ },
+ {
+  "task": "longctx",
+  "id": "qwen2.5-1.5b-it-q",
+  "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+  "base_revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+  "repo": "Qwen/Qwen2.5-1.5B-Instruct-GGUF",
+  "revision": "91cad51170dc346986eccefdc2dd33a9da36ead9",
+  "file": "qwen2.5-1.5b-instruct-q8_0.gguf",
+  "file_size": 1894532128,
+  "file_sha256": "d7efb072e7724d25048a4fda0a3e10b04bdef5d06b1403a1c93bd9f1240a63c8",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/1",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx qwen2.5-1.5b-it-q nothink 0/1",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-15T21:15:50Z",
+  "wall_s": 7494.1,
+  "n": 160
+ },
+ {
+  "task": "longctx",
+  "id": "qwen2.5-3b-it-q",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "file_size": 2104932768,
+  "file_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx qwen2.5-3b-it-q nothink 0/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T00:53:28Z",
+  "wall_s": 6436.1,
+  "n": 88
+ },
+ {
+  "task": "longctx",
+  "id": "qwen2.5-3b-it-q",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "file": "qwen2.5-3b-instruct-q4_k_m.gguf",
+  "file_size": 2104932768,
+  "file_sha256": "626b4a6678b86442240e33df819e00132d3ba7dddfe1cdc4fbb18e0a9615c62d",
+  "quant": "Q4_K_M",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx qwen2.5-3b-it-q nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-16T01:12:53Z",
+  "wall_s": 6480.4,
+  "n": 72
+ },
+ {
+  "task": "longctx",
+  "id": "qwen2.5-3b-it-q",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "file": "qwen2.5-3b-instruct-q8_0.gguf",
+  "file_size": 3616088480,
+  "file_sha256": "6dcc22694c8654b045ec40bbe350212b88893fd9010e8474bae5b19a43578ba1",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "0/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx qwen2.5-3b-it-q nothink 0/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-15T23:06:11Z",
+  "wall_s": 6940.5,
+  "n": 88
+ },
+ {
+  "task": "longctx",
+  "id": "qwen2.5-3b-it-q",
+  "model_id": "Qwen/Qwen2.5-3B-Instruct",
+  "base_revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "repo": "Qwen/Qwen2.5-3B-Instruct-GGUF",
+  "revision": "7dabda4d13d513e3e842b20f0d435c732f172cbe",
+  "file": "qwen2.5-3b-instruct-q8_0.gguf",
+  "file_size": 3616088480,
+  "file_sha256": "6dcc22694c8654b045ec40bbe350212b88893fd9010e8474bae5b19a43578ba1",
+  "quant": "Q8_0",
+  "mode": "nothink",
+  "think": "none",
+  "shard": "1/2",
+  "limit": 0,
+  "llama_build": "b13357-4530d1c83",
+  "chat_template_sha": "4e9918361c284a93",
+  "env": {
+   "cpu_model": "Intel(R) Xeon(R) 6975P-C",
+   "n_cpu": 4,
+   "mem_mb": 15701,
+   "arch": "x86_64",
+   "kernel": "7.0.0-1018-aws",
+   "python": "3.12.16",
+   "runner_image": "ubuntu24 20261129.29.1",
+   "machine_id": "gh_ubuntu_x64_4c",
+   "llama_sha": "4530d1c836d84d77a9956e2f2d7d575cf0ccb0b2",
+   "packages": {
+    "datasets": "5.2.0",
+    "huggingface_hub": "2.7.0"
+   },
+   "run": {
+    "repository": "pikulsomesh/open-weight-model-atlas",
+    "run_id": "49570265085",
+    "run_attempt": "1",
+    "job": "longctx qwen2.5-3b-it-q nothink 1/2",
+    "commit": "0d7f176b0247cb29be045a07a82455ff1507f6b4",
+    "ref": "claude/project-thread-jwygug"
+   }
+  },
+  "settings": {
+   "lengths_tokens": [
+    8192,
+    30720
+   ],
+   "haystacks_per_length_task": 5,
+   "queries_per_haystack": {
+    "mk_niah": 12,
+    "vt": 4
+   },
+   "haystack": "RULER noise sentences",
+   "decoding": "greedy (temperature 0, top_k 1, seed 0), max 64 new tokens, thinking off",
+   "shared_prefix": "haystack + question in one user turn; cache_prompt reuses the haystack",
+   "seeds": "random.Random(f'{length}-{task}-{haystack}')",
+   "parallel_slots": 1
+  },
+  "dataset": {
+   "repo": "synthetic (qeval/run.py LongCtx)",
+   "revision": "generator in this commit"
+  },
+  "date_utc": "2026-12-15T23:24:52Z",
+  "wall_s": 6935.6,
+  "n": 72
+ }
+]

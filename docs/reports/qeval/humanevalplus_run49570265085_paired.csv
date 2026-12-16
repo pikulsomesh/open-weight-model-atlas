@@ -1,0 +1,2 @@
+id,model_id,mode,reference,quant,n_pairs,ref_mean,quant_mean,delta,delta_ci95_lo,delta_ci95_hi,n_ref_only,n_quant_only,p_exact,test
+qwen3-4b,Qwen/Qwen3-4B,nothink,Q8_0,Q4_K_M,164,0.7317,0.7073,-0.0244,-0.0793,0.0305,12,8,0.503445,exact McNemar
