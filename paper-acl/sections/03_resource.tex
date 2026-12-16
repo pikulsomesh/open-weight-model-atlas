@@ -1,7 +1,7 @@
 \section{Data and Measurements}
 \label{sec:resource}
 
-\paragraph{Catalog.} We build on the public catalog of \citet{mohapatra2026atlas}, frozen as snapshot \AV{atlas.version} (the catalog's later corrected snapshots fix record errors and are not used here). It lists \AV{models.total} open-weight models and \AV{catalog.variants} files. Each quantized copy (GGUF, AWQ, MLX) points to its original. \emph{Edge} models have at most 10B parameters (\AV{edge.models} models). Larger models enter only through published scores, where they set $q_k^\star$. We use the language tasks: chat and instruction following, reasoning, coding, long context, and embeddings and reranking. They cover \AV{acl.cov.pop.text.n} edge text models, \AV{acl.cov.pop.emb.n} embedding models and \AV{acl.cov.pop.rerank.n} rerankers (Table~\ref{tab:coverage}).
+\paragraph{Catalog.} We build on a companion catalog \citep{mohapatra2026atlas}, frozen as snapshot \AV{atlas.version} (the catalog's later corrected snapshots fix record errors and are not used here). It lists \AV{models.total} open-weight models and \AV{catalog.variants} files. Each quantized copy (GGUF, AWQ, MLX) points to its original. \emph{Edge} models have at most 10B parameters (\AV{edge.models} models). Larger models enter only through published scores, where they set $q_k^\star$. We use the language tasks: chat and instruction following, reasoning, coding, long context, and embeddings and reranking. They cover \AV{acl.cov.pop.text.n} edge text models, \AV{acl.cov.pop.emb.n} embedding models and \AV{acl.cov.pop.rerank.n} rerankers (Table~\ref{tab:coverage}).
 
 \begin{table}[t]
 \centering\small
