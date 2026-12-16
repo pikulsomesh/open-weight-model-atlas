@@ -1,0 +1,16 @@
+R1_int8_fit_without_original: 0
+R2_null_params_models: 0
+R2_references_by_null_params: 0
+R3_cpu_speed_on_gpu_tier: 0
+R4_license_lineage_suspects: 0
+R5_low_bit_picks: 0
+R6_more_permissive_than_base: 2
+    hotocooo/Qwen3.8-Flash-Next-Abliterated-Uncensored-Turbo-Brilliance-50x-Reasoning-Instruct-GSQ-RCO-DFlash (A) < base incoai/Qwen3.8-Flash-Next-DFlash2 (B)
+    squ11z1/Mythos-nano (A) < base WeiboAI/VibeThinker-3B (D)
+R7_reference_eligibility: 0
+R8_published_score_dated_at_build: 267
+    BidirLM/BidirLM-270M-Embedding mteb_mean
+    BidirLM/BidirLM-Omni-2.5B-Embedding mteb_mean
+    DAMO-NLP-SG/VideoLLaMA3-7B videomme
+    DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B mmau
+    GeoGPT-Research-Project/GeoEmbedding mteb_mean
