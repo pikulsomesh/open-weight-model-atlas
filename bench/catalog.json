@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-16T22:13:07Z",
+ "generated_at": "2026-12-17T04:45:31Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -4491,6 +4491,27 @@
      "quant_method": "none",
      "disk_gb": 0.158,
      "min_mem_gb": 1.66
+    }
+   ]
+  },
+  {
+   "model_id": "allenai/RobotDLSS",
+   "sub_area": "imagegen.editing",
+   "params_total": 1213187162.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 456,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "allenai/RobotDLSS::f32",
+     "repo": "allenai/RobotDLSS",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 4.853,
+     "min_mem_gb": 6.35
     }
    ]
   },
@@ -110086,6 +110107,27 @@
    ]
   },
   {
+   "model_id": "DedeProGames/Kiyo-1.3-Think",
+   "sub_area": "text.chat",
+   "params_total": 229694208.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 113,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "DedeProGames/Kiyo-1.3-Think::bf16",
+     "repo": "DedeProGames/Kiyo-1.3-Think",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.459,
+     "min_mem_gb": 1.09
+    }
+   ]
+  },
+  {
    "model_id": "ZeroXClem/Qwen2.5-7B-HomerCreative-Mix",
    "sub_area": "text.chat",
    "params_total": 7615616512.0,
@@ -111977,6 +112019,27 @@
      "quant_method": "none",
      "disk_gb": 0.614,
      "min_mem_gb": 2.61
+    }
+   ]
+  },
+  {
+   "model_id": "Soul-AILab/Loxi-Edit",
+   "sub_area": "video.i2v",
+   "params_total": 2838077328.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "2-4b",
+   "hf_downloads": 0,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Soul-AILab/Loxi-Edit::original",
+     "repo": "Soul-AILab/Loxi-Edit",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 5.676,
+     "min_mem_gb": 7.68
     }
    ]
   },
