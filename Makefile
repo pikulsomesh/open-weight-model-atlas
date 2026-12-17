@@ -1,6 +1,6 @@
 PY ?= python3
 
-.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures paper croissant
+.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures croissant
 
 help:
 	@echo "install   install the package and dev deps"
@@ -14,7 +14,6 @@ help:
 	@echo "site      serve site/ locally on http://localhost:8000"
 	@echo "croissant Croissant 1.0 + RAI record for the snapshot -> paper/metadata/croissant.json"
 	@echo "figures   regenerate every paper/site figure, table and number (paper/figures.py)"
-	@echo "paper     figures + review sheet + LaTeX build of paper/main.pdf"
 
 install:
 	$(PY) -m pip install -e ".[dev]"
@@ -62,10 +61,6 @@ figures:
 
 robustness:
 	$(PY) paper/robustness.py
-
-paper: figures
-	$(PY) paper/review_sheet.py
-	cd paper && latexmk -pdf -interaction=nonstopmode main.tex
 
 clean:
 	rm -rf raw cache
