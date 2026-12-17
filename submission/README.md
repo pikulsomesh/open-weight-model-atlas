@@ -10,7 +10,7 @@ never drift from the named repository and site. Rules and venue background:
 | Anonymous code mirror | anonymous.4open.science, tracking that branch with auto-update on | one-time setup by the owner (below) |
 | Anonymous org repository and site | `small-model-edge-atlas/atlas`, kept equal to that branch every hour by `anon-org-host/sync.yml`, which also publishes https://small-model-edge-atlas.github.io/atlas/ | one-time setup by the owner (below) |
 | Croissant record, datasheet | `paper/metadata/` (`make croissant`; anon-sync refreshes the record on every sync) | automatic / by hand |
-| Reproducibility checklist | [`reproducibility_checklist.md`](reproducibility_checklist.md) | written |
+| Reproducibility checklist | kept outside this repository | written |
 | Supplementary zip | `tools/build_supplementary.py` on a checkout of the frozen branch (CODE_LINK.txt, checklist, SHA-256 manifest; about 14 MB) | at freeze |
 
 ## What the anonymizer does
