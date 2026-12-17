@@ -1,8 +1,0 @@
-\section{Conclusion}
-\label{sec:discussion}
-
-A leaderboard score for a local model carries choices the file does not: a harness, a reasoning mode, a token budget and a reference. On the models we ran, 4-bit compression costs a median of under one point on instruction following and multiple choice and keeps model rankings, with a tail of single models, larger losses below 4 bits and a cost from run-time int8 activations in embedders.
-
-What compression costs depends on how the score is obtained. In a single-model case study on GPQA Diamond, the 4-bit change of one 9B model is \AV{acl.rq2.gpqa.nothink.abs} points with thinking off and \AV{acl.rq2.gpqa.forced.abs} with reasoning forced at \AV{acl.rq2.gpqa.budget} tokens. With reasoning on in both runs, our harness sits \AV{acl.proto.gpqa.gap.forced} points below the published score, while on IFEval it matches published scores across \AV{acl.rq1.measprov.ifeval.n} models; on GPQA a matched reference moves the edge ratio from \AV{acl.api.ratio.gpqa.forcedapi.pubref}\% to \AV{acl.api.ratio.gpqa.forcedapi}\% with reasoning and from \AV{acl.api.ratio.gpqa.nothink.pubref}\% to \AV{acl.api.ratio.gpqa.nothink}\% without. One model gives a hypothesis, not a rule; testing the budget account needs more models and budgets.
-
-Shortcuts that ignore fit and license break constraints before quality matters, and scores on one metric say little about another. Local scores should state the reasoning mode, token budget, file precision and evidence label.
