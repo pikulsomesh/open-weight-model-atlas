@@ -1313,8 +1313,8 @@ def write_main_table(res, nums, out):
         (r"\textit{Text, generation; Q4\_K\_M vs.\ Q8\_0, same repository}", None),
         ("~~IFEval (0.5--8B), one build", ("if.same.n", "if.same.abs", ci("if.same.abslo", "if.same.abshi"), "if.same.ret", ci("if.same.retlo", "if.same.rethi"), tau("ifevalsame"))),
         ("~~~~sensitivity: different builds", ("if.n", "if.abs", ci("if.abslo", "if.abshi"), "if.ret", ci("if.retlo", "if.rethi"), tau("ifeval"))),
-        ("~~GPQA, thinking off (1 model, 198 items)", ("one", "gpqa.nothink.abs", ci("gpqa.nothink.abslo", "gpqa.nothink.abshi"), "gpqa.nothink.ret", "", "--")),
-        ("~~GPQA, thinking on (1 model, 198 items)", ("one", "gpqa.forced.abs", ci("gpqa.forced.abslo", "gpqa.forced.abshi"), "gpqa.forced.ret", "", "--")),
+        ("~~GPQA, thinking off (1 model)", ("one", "gpqa.nothink.abs", ci("gpqa.nothink.abslo", "gpqa.nothink.abshi"), "gpqa.nothink.ret", "", "--")),
+        ("~~GPQA, reasoning forced at 4096 tokens (1 model)", ("one", "gpqa.forced.abs", ci("gpqa.forced.abslo", "gpqa.forced.abshi"), "gpqa.forced.ret", "", "--")),
         (r"\textit{Retrieval, nDCG@10}", None),
         ("~~Embeddings, GGUF Q4\\_K\\_M vs.\\ F16", ("emb.gguf.q4km.n", "emb.gguf.q4km.abs", ci("emb.gguf.q4km.abslo", "emb.gguf.q4km.abshi"), "emb.gguf.q4km.ret", "", tau("emb.gguf"))),
         ("~~Embeddings, W4 simulated vs.\\ FP32", ("emb.w4.n", "emb.w4.abs", ci("emb.w4.abslo", "emb.w4.abshi"), "emb.w4.ret", ci("emb.w4.retlo", "emb.w4.rethi"), tau("emb.w4"))),
@@ -1328,7 +1328,8 @@ def write_main_table(res, nums, out):
             L.append(r"\multicolumn{5}{@{}l}{" + lab + r"} \\")
             continue
         n, a, aci, r_, rci, t = v
-        L.append(f"{lab} & {g(n)} & {g(a)} {aci} & {g(r_)} {rci} & {t} \\\\")
+        mi = lambda x: re.sub(r"(?<![\w-])-(?=\d)", "$-$", x)  # noqa: E731  typographic minus
+        L.append(f"{lab} & {g(n)} & {mi(g(a) + ' ' + aci)} & {g(r_)} {rci} & {t} \\\\")
     L += [r"\bottomrule", r"\end{tabular}"]
     (out / "tab_acl_quant.tex").write_text("\n".join(L) + "\n")
 

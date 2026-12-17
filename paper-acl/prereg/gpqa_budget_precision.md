@@ -62,3 +62,7 @@ acl.rq2.bp.placebo.diff, acl.rq2.bp.trunc.<budget>.<prec>.
   (Qwen3 16k, 9B 32k, then the 4k grid, placebo and 9B 4k pinned pair, then Distill/Phi 16k).
   The analysis rule is unchanged: models with both budgets at the cutoff are pooled; the
   others are reported per model.
+
+## Change log, 2026-12-17 00:30Z
+
+- Added a descriptive 8,192-token point for Qwen3.5-9B (forced, pinned build, the seed-0 60-item subset; runs 49941609383 Q8_0 / 49941632513 Q4_K_M), queued after every pre-registered run. No 8k result existed when this was added. It is reported as keys acl.rq2.bp.budgeteightk.* and stays outside the pre-registered interaction test (4k vs long). Motivated by an outside reviewer's request for an intermediate budget.

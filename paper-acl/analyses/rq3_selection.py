@@ -561,7 +561,8 @@ def decomposition(rows, nums, path):
     cats = [("success", "Succeeds"), ("quality", "Feasible, lower quality"), ("memory", "Over the reserve"),
             ("license", "License fails need"), ("both", "Reserve and license")]
     L = [r"\begin{tabular}{@{}l" + "r" * (len(cats) + 1) + r"@{}}", r"\toprule",
-         r"Strategy & " + " & ".join(lab for _, lab in cats) + r" & Gap when lower (pts) \\", r"\midrule"]
+         r"Strategy & Succeeds & Feasible, & Over the & License & Reserve and & Gap when \\",
+         r" & & lower quality & reserve & fails need & license & lower (pts) \\", r"\midrule"]
     for s in STRATS:
         R = [r for r in P if r["strat"] == s and r.get("q") is not None]
         n = len(R)
@@ -1338,16 +1339,16 @@ def main(argv=None):
         return sum((r["reserve_ok"] == res_ok) and (r["lic_ok"] == lic_ok_) for r in R_), len(R_)
 
     RS = ("largest", "newest", "topscore")
-    L = [r"\begin{tabular}{@{}lllll" + "r" * len(RS) + r"@{}}", r"\toprule",
-         r"Table & Pool & Category & Denominator & & " + " & ".join(S_SHORT[x] for x in RS) + r" \\", r"\midrule"]
+    L = [r"\begin{tabular}{@{}llll" + "@{\\hspace{10pt}}r" * len(RS) + r"@{}}", r"\toprule",
+         r"Table & Pool & Category & Denominator & " + " & ".join(S_SHORT[x] for x in RS) + r" \\", r"\midrule"]
     for lab, pool_, RR in (("Constraint audit", "every fitting model", op_rows),
                            ("Outcomes / per task", "scored models", PR)):
-        L.append(f"{lab} & {pool_} & breaks reserve & all cells & & " +
+        L.append(f"{lab} & {pool_} & breaks reserve & all cells & " +
                  " & ".join(frac(cnt(RR, x, 'reserve')) for x in RS) + r" \\")
-        L.append(f"{lab} & {pool_} & breaks license & commercial cells & & " +
+        L.append(f"{lab} & {pool_} & breaks license & commercial cells & " +
                  " & ".join(frac(cnt(RR, x, 'license')) for x in RS) + r" \\")
     for cat, a_, b_ in (("reserve only", False, True), ("license only", True, False), ("both", False, False)):
-        L.append(f"Failure causes & scored models & {cat} & all cells & & " +
+        L.append(f"Failure causes & scored models & {cat} & all cells & " +
                  " & ".join(frac(excl(x, a_, b_)) for x in RS) + r" \\")
         for x in RS:
             c_ = excl(x, a_, b_)
