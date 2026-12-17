@@ -2,6 +2,28 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `a-r-r-o-w/ltx-video-diffusers`
+
+- Representative repo: https://huggingface.co/a-r-r-o-w/LTX-Video-diffusers (148 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `jadechoghari/openmusic`
+
+- Representative repo: https://huggingface.co/jadechoghari/openmusic (145 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `finetrainers/cakeify`
 
 - Representative repo: https://huggingface.co/finetrainers/cakeify-v0 (142 downloads)
@@ -462,28 +484,6 @@ in the Model, your rights under [NVIDIA Open Model License Agreement](https://ww
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `matthijs/mms-tts-eng`
-
-- Representative repo: https://huggingface.co/Matthijs/mms-tts-eng (114 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `abacusai/dracarys`
-
-- Representative repo: https://huggingface.co/abacusai/Dracarys-72B-Instruct (113 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
