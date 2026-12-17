@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `driaforall/tiny-agent-a`
+
+- Representative repo: https://huggingface.co/driaforall/Tiny-Agent-a-3B (1,157 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `abinayam/gpt-2-tamil`
 
 - Representative repo: https://huggingface.co/abinayam/gpt-2-tamil (1,155 downloads)
@@ -139,17 +150,6 @@ This is a Gemma derivative, distributed under the [Gemma Terms of Use](https://a
 - Representative repo: https://huggingface.co/openbmb/MiniCPM-Embedding-Light (1,103 downloads)
 - Other repos: none
 - HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `facebook/maskformer-swin-tiny-ade`
-
-- Representative repo: https://huggingface.co/facebook/maskformer-swin-tiny-ade (1,093 downloads)
-- Other repos: none
-- HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
