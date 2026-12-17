@@ -12,6 +12,7 @@ Keys (acl.rq2.bp.*):
   <m>.<short|long>.<q8|q4>.acc, <m>.int (+ .lo/.hi item bootstrap), <m>.n, <m>.long
   pooled.int{,.lo,.hi}, pooled.npos, pooled.nmodels, pooled.supported
   long.gap{,.lo,.hi} (90% CI), long.equiv (TOST +-3), short.gap{,.lo,.hi}
+  budgeteightk.<q8|q4>.{acc,n,trunc,noans}, budgeteightk.gap{,.lo,.hi}, .paired (Qwen3.5-9B at 8,192 tokens)
   placebo.diff (mean |Q8 - Q8'| over models), placebo.max, placebo.flips, placebo.items
   trunc.<short|long>.<q8|q4>, noans.*, loop.*, medtok.*, split.<both_fin|both_trunc|disc>.<short|long>
 """
@@ -137,6 +138,26 @@ def build(root, out, S):
         S("acl.rq2.bp.short.gap", gs, "{:+.1f}")
         S("acl.rq2.bp.short.gap.lo", s95[0], "{:+.1f}"); S("acl.rq2.bp.short.gap.hi", s95[1], "{:+.1f}")
         res.update(pooled=pooled, lo=float(lo), hi=float(hi))
+
+    # extra budget point for Qwen3.5-9B: 8,192 tokens, same 60-item subset (descriptive, outside the pre-registered
+    # interaction test; added after an outside review, before any 8k result)
+    m9 = "Qwen/Qwen3.5-9B"
+    c8, c4 = main.get((m9, "Q8_0", 8192), {}), main.get((m9, "Q4_K_M", 8192), {})
+    for q, c in (("q8", c8), ("q4", c4)):
+        if c:
+            S(f"acl.rq2.bp.budgeteightk.{q}.acc", 100 * np.mean([v[0] for v in c.values()]), "{:.1f}")
+            S(f"acl.rq2.bp.budgeteightk.{q}.n", len(c))
+            S(f"acl.rq2.bp.budgeteightk.{q}.trunc", 100 * np.mean([bool(v[1]) for v in c.values()]), "{:.0f}")
+            S(f"acl.rq2.bp.budgeteightk.{q}.noans", 100 * np.mean([bool(field(v, 3)) for v in c.values()]), "{:.0f}")
+    common = sorted(set(c8) & set(c4))
+    if len(common) >= 10:
+        d = np.array([c4[k][0] - c8[k][0] for k in common], float)
+        bi = 100 * d[np.random.default_rng(SEED).integers(0, len(d), (BOOT, len(d)))].mean(1)
+        S("acl.rq2.bp.budgeteightk.gap", 100 * d.mean(), "{:+.1f}")
+        S("acl.rq2.bp.budgeteightk.gap.lo", np.percentile(bi, 2.5), "{:+.1f}")
+        S("acl.rq2.bp.budgeteightk.gap.hi", np.percentile(bi, 97.5), "{:+.1f}")
+        S("acl.rq2.bp.budgeteightk.paired", len(common))
+        res["budget8k"] = {"gap": float(100 * d.mean()), "n": len(common)}
 
     # placebo: Q8_0 vs Q8_0 rerun at 4k on the same build
     diffs, flips, nitems = [], 0, 0
