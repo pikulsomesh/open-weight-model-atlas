@@ -4,7 +4,7 @@
 
 ## Family `systran/faster-whisper-small.en`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,482,095 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small.en (2,514,690 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `lightricks/ltx-2.3`
 
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,260,038 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.3 (1,278,370 downloads)
 - Other repos: Lightricks/LTX-2.3-fp8, Lightricks/LTX-2.3-22b-IC-LoRA-DubIt
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -24,37 +24,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `hindsight-ai/hs-rerank-1`
-
-- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,380,284 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-MIT
-```
-
-## Family `mahmoudashraf/mms`
-
-- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,348,069 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-4.0
-- Current atlas tier (pre-audit): D
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `black-forest-labs/flux.2-klein`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (793,370 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-klein-4b-fp8 (805,103 downloads)
 - Other repos: black-forest-labs/FLUX.2-klein-base-4B, black-forest-labs/FLUX.2-klein-4B, black-forest-labs/FLUX.2-klein-base-4b-fp8, black-forest-labs/FLUX.2-klein-9B, black-forest-labs/FLUX.2-klein-9b-fp8, black-forest-labs/FLUX.2-klein-base-9b-fp8, black-forest-labs/FLUX.2-klein-base-9B, black-forest-labs/FLUX.2-klein-9b-kv-fp8, black-forest-labs/FLUX.2-klein-4b-nvfp4, black-forest-labs/FLUX.2-klein-9b-kv
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -244,9 +216,37 @@ END OF TERMS AND CONDITIONS
 
 ```
 
+## Family `hindsight-ai/hs-rerank-1`
+
+- Representative repo: https://huggingface.co/hindsight-ai/hs-rerank-1 (2,355,379 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+MIT
+```
+
+## Family `mahmoudashraf/mms`
+
+- Representative repo: https://huggingface.co/MahmoudAshraf/mms-300m-1130-forced-aligner (2,335,422 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-4.0
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `zai-org/glm-ocr`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,312,543 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-OCR (2,250,598 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -265,7 +265,7 @@ The complete OCR pipeline integrates [PP-DocLayoutV3](https://huggingface.co/Pad
 
 ## Family `mistralai/mistral`
 
-- Representative repo: https://huggingface.co/mistralai/Mistral-7B-v0.3 (950,466 downloads)
+- Representative repo: https://huggingface.co/mistralai/Mistral-7B-v0.3 (972,186 downloads)
 - Other repos: mistralai/Mistral-7B-Instruct-v0.2, mistralai/Mistral-7B-v0.1, mistralai/Mistral-7B-Instruct-v0.1
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -276,7 +276,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `deepseek-ai/deepseek-r1`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,193,999 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-R1 (2,199,070 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -287,7 +287,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `deepseek-ai/deepseek-ocr`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (2,128,965 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-OCR (2,127,632 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -298,7 +298,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-tiny`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,113,994 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-tiny (2,120,791 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A

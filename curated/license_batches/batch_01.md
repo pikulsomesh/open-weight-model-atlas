@@ -4,7 +4,7 @@
 
 ## Family `sentence-transformers/all-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (146,274,392 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 (145,032,501 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `argmaxinc/whisperkit-coreml`
 
-- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (103,396,883 downloads)
+- Representative repo: https://huggingface.co/argmaxinc/whisperkit-coreml (103,205,316 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (16,670,150 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507 (16,637,822 downloads)
 - Other repos: Qwen/Qwen3-14B, Qwen/Qwen3-0.6B, Qwen/Qwen3-8B, Qwen/Qwen3-32B, Qwen/Qwen3-4B, Qwen/Qwen3-1.7B, Qwen/Qwen3-8B-Base, Qwen/Qwen3-30B-A3B, Qwen/Qwen3-4B-Base, Qwen/Qwen3-1.7B-Base, Qwen/Qwen3-30B-A3B-Instruct-2507
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cross-encoder/ms-marco-minilm-l6-v2`
 
-- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (49,039,520 downloads)
+- Representative repo: https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2 (48,638,872 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-small-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (38,600,239 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-small-en-v1.5 (38,228,396 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -65,7 +65,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `unsloth/qwen4`
 
-- Representative repo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (34,959,868 downloads)
+- Representative repo: https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF (36,286,946 downloads)
 - Other repos: unsloth/Qwen4-35B-A3B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -76,7 +76,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `baai/bge-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-m3 (33,720,640 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-m3 (32,931,338 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -87,7 +87,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openai-community/gpt2`
 
-- Representative repo: https://huggingface.co/openai-community/gpt2 (30,450,749 downloads)
+- Representative repo: https://huggingface.co/openai-community/gpt2 (29,981,623 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -98,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-multilingual-minilm-l12-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (23,499,790 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2 (23,396,841 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -109,7 +109,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge-large-en-v1.5`
 
-- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (17,783,637 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-large-en-v1.5 (17,816,104 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A

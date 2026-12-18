@@ -2,9 +2,20 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `llava-hf/llava-next-video`
+
+- Representative repo: https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf (23,865 downloads)
+- Other repos: llava-hf/LLaVA-NeXT-Video-7B-DPO-hf, llava-hf/LLaVA-NeXT-Video-34B-hf
+- HF license tags in family: llama2
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/nemotron-3.5-parse`
 
-- Representative repo: https://huggingface.co/nvidia/Nemotron-3.5-Parse (24,617 downloads)
+- Representative repo: https://huggingface.co/nvidia/Nemotron-3.5-Parse (24,348 downloads)
 - Other repos: none
 - HF license tags in family: openmdw-1.1
 - Current atlas tier (pre-audit): E
@@ -89,22 +100,22 @@ including the separately installed benchmark environment. See the
 and [package build evidence](reference/package/README.md) for exact versions and digests.
 ```
 
-## Family `llava-hf/llava-next-video`
+## Family `sg161222/realvisxl-v4.0-lightning`
 
-- Representative repo: https://huggingface.co/llava-hf/LLaVA-NeXT-Video-7B-hf (23,736 downloads)
-- Other repos: llava-hf/LLaVA-NeXT-Video-7B-DPO-hf, llava-hf/LLaVA-NeXT-Video-34B-hf
-- HF license tags in family: llama2
+- Representative repo: https://huggingface.co/SG161222/RealVisXL_V4.0_Lightning (24,271 downloads)
+- Other repos: none
+- HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `taylorai/bge-micro`
+## Family `rundiffusion/juggernaut-x-v10`
 
-- Representative repo: https://huggingface.co/TaylorAI/bge-micro (23,625 downloads)
+- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-X-v10 (23,750 downloads)
 - Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -113,7 +124,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `indexteam/indextts-2`
 
-- Representative repo: https://huggingface.co/IndexTeam/IndexTTS-2 (23,469 downloads)
+- Representative repo: https://huggingface.co/IndexTeam/IndexTTS-2 (23,670 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -243,9 +254,31 @@ d) 若模型或模型衍生品具备生成内容功能，您须确保其输出�
 
 ```
 
+## Family `taylorai/bge-micro`
+
+- Representative repo: https://huggingface.co/TaylorAI/bge-micro (23,620 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-coco-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-coco-panoptic (23,515 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `lovis93/testllm`
 
-- Representative repo: https://huggingface.co/lovis93/testllm (23,366 downloads)
+- Representative repo: https://huggingface.co/lovis93/testllm (23,008 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -347,174 +380,9 @@ By downloading, accessing, use, Distributing (as defined below), or creating a D
 This model falls under the [`FLUX.1 [dev]` Non-Commercial License](https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md).
 ```
 
-## Family `lykon/anylora`
-
-- Representative repo: https://huggingface.co/Lykon/AnyLoRA (23,178 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `microsoft/maira-2`
-
-- Representative repo: https://huggingface.co/microsoft/maira-2 (22,769 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/microsoft/maira-2/blob/main/LICENSE
-- Gated: yes
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/microsoft/maira-2/blob/main/LICENSE
-
-```text
-MICROSOFT RESEARCH LICENSE TERMS
-IF YOU LIVE IN THE UNITED STATES, PLEASE READ THE “BINDING ARBITRATION AND CLASS ACTION WAIVER” SECTION BELOW. IT AFFECTS HOW DISPUTES ARE RESOLVED.
-These license terms are an agreement between you and Microsoft Corporation (or one of its affiliates). They apply to the source code, object code, machine learning models, or data (collectively “Materials”) that accompany this license. IF YOU COMPLY WITH THESE LICENSE TERMS, YOU HAVE THE RIGHTS BELOW. BY USING THE MATERIALS, YOU ACCEPT THESE TERMS.
-1) INSTALLATION AND USE RIGHTS TO THE MATERIALS.
-Subject to the terms of this agreement, you have the below rights, if applicable, to use the Materials solely for non-commercial, non-revenue generating, research purposes:
-a) Source Code. If source code is included, you may use and modify the source code, but you may not distribute the source code. 
-b) Object Code. If object code is included, you may use the object code, but you may not distribute the object code.
-c) Models.  If machine learning model(s) are included, you may use the model(s), but you may not distribute the models.
-d) Data. If data is included, you may use and modify the data, but your use and modification must be consistent with the consent under which the data was provided and/or gathered and you may not distribute the data or your modifications to the data.
-2) SCOPE OF LICENSE. The Materials are licensed, not sold. Microsoft reserves all other rights. Unless applicable law gives you more rights despite this limitation, you will not (and have no right to):
-a) work around any technical limitations in the Materials that only allow you to use it in certain ways;
-b) reverse engineer, decompile or disassemble the Materials;
-c) remove, minimize, block, or modify any notices of Microsoft or its suppliers in the Materials;
-d) use the Materials in any way that is against the law or to create or propagate malware; or
-e) share, publish, distribute or lend the Materials, provide the Materials as a stand-alone hosted solution for others to use, or transfer the Materials or this agreement to any third party.
-3) PERSONAL DATA.  If the data (set forth in Section 1(c) above) includes or is found to include any data that enables any ability to identify an individual (“Personal Data”), you will not use such Personal Data for any purpose other than was authorized and consented to by the data subject/research participant.  You will not use Personal Data to contact any person.  You will keep Personal Data in strict confidence.  You will not share any Personal Data that is collected or in your possession with any third party for any reason and as required under the original consent agreement.  Further, you will destroy the Personal Data and any backup or copies, immediately upon the completion of your research.  
-4) LICENSE TO MICROSOFT.  Notwithstanding the limitations in Section 1, you may distribute your modifications back to Microsoft, and if you do provide Microsoft with modifications of the Materials, you hereby grant Microsoft, without any restrictions or limitations, a non-exclusive, perpetual, irrevocable, royalty-free, assignable and sub-licensable license, to reproduce, publicly perform or display, install, use, modify, post, distribute, make and have made, sell and transfer such modifications and derivatives for any purpose.
-5) PUBLICATION.  You may publish (or present papers or articles) on your results from using the Materials provided that no material or substantial portion of the Materials is included in any such publication or presentation.
-6) FEEDBACK. Any feedback about the Materials provided by you to us is voluntarily given, and Microsoft shall be free to use the feedback as it sees fit without obligation or restriction of any kind, even if the feedback is designated by you as confidential.  Such feedback shall be considered a contribution and licensed to Microsoft under the terms of Section 4 above.
-7) COMPLIANCE WITH TRADE LAWS. You acknowledge that the Materials may be subject to applicable trade laws in one or more countries.  You will comply with all relevant laws and regulations applicable to the import or export of the Materials, including but not limited to, trade laws such as the U.S. Export Administration Regulations or other end-user, end use, and destination restrictions by the U.S. and other governments, as well as sanctions regulations administered by the U.S. Office of Foreign Assets Control. Microsoft may suspend or terminate the agreement immediately to the extent that Microsoft reasonably concludes that continued performance would violate trade laws or put it at risk of becoming subject to sanctions or penalties under trade laws. For additional information, see www.microsoft.com/exporting.
-8) SUPPORT SERVICES. Microsoft is not obligated under this agreement to provide any support services for the Materials. Any support provided is “as is”, “with all faults”, and without warranty of any kind.
-9) BINDING ARBITRATION AND CLASS ACTION WAIVER. This Section applies if you live in (or, if a business, your principal place of business is in) the United States.  If you and Microsoft have a dispute, you and Microsoft agree to try for 60 days to resolve it informally. If you and Microsoft can’t, you and Microsoft agree to binding individual arbitration before the American Arbitration Association under the Federal Arbitration Act (“FAA”), and not to sue in court in front of a judge or jury. Instead, a neutral arbitrator will decide. Class action lawsuits, class-wide arbitrations, private attorney-general actions, and any other proceeding where someone acts in a representative capacity are not allowed; nor is combining individual proceedings without the consent of all parties. The complete Arbitration Agreement contains more terms and is at aka.ms/arb-agreement-1. You and Microsoft agree to these terms.
-10) ENTIRE AGREEMENT. This agreement, and any other terms Microsoft may provide for supplements, updates, or third-party applications, is the entire agreement for the Materials.
-11) APPLICABLE LAW AND PLACE TO RESOLVE DISPUTES. If you acquired the Materials in the United States or Canada, the laws of the state or province where you live (or, if a business, where your principal place of business is located) govern the interpretation of this agreement, claims for its breach, and all other claims (including consumer protection, unfair competition, and tort claims), regardless of conflict of laws principles, except that the FAA governs everything related to arbitration. If you acquired the Materials in any other country, its laws apply, except that the FAA governs everything related to arbitration. If U.S. federal jurisdiction exists, you and Microsoft consent to exclusive jurisdiction and venue in the federal court in King County, Washington for all disputes heard in court (excluding arbitration). If not, you and Microsoft consent to exclusive jurisdiction and venue in the Superior Court of King County, Washington for all disputes heard in court (excluding arbitration).
-12) CONSUMER RIGHTS; REGIONAL VARIATIONS. This agreement describes certain legal rights. You may have other rights, including consumer rights, under the laws of your state, province, or country. Separate and apart from your relationship with Microsoft, you may also have rights with respect to the party from which you acquired the Materials. This agreement does not change those other rights if the laws of your state, province, or country do not permit it to do so. For example, if you acquired the Materials in one of the below regions, or mandatory country law applies, then the following provisions apply to you:
-a) Australia. You have statutory guarantees under the Australian Consumer Law and nothing in this agreement is intended to affect those rights.
-b) Canada. If you acquired this software in Canada, you may stop receiving updates by turning off the automatic update feature, disconnecting your device from the Internet (if and when you re-connect to the Internet, however, the Materials will resume checking for and installing updates), or uninstalling the Materials. The product documentation, if any, may also specify how to turn off updates for your specific device or software.
-c) Germany and Austria.
- i. Warranty. The properly licensed software will perform substantially as described in any Microsoft materials that accompany the Materials. However, Microsoft gives no contractual guarantee in relation to the licensed software.
- ii. Limitation of Liability. In case of intentional conduct, gross negligence, claims based on the Product Liability Act, as well as, in case of death or personal or physical injury, Microsoft is liable according to the statutory law.
-Subject to the foregoing clause (ii), Microsoft will only be liable for slight negligence if Microsoft is in breach of such material contractual obligations, the fulfillment of which facilitate the due performance of this agreement, the breach of which would endanger the purpose of this agreement and the compliance with which a party may constantly trust in (so-called "cardinal obligations"). In other cases of slight negligence, Microsoft will not be liable for slight negligence.
-13) DISCLAIMER OF WARRANTY. THE MATERIALS ARE LICENSED “AS IS.” YOU BEAR THE RISK OF USING THEM. MICROSOFT GIVES NO EXPRESS WARRANTIES, GUARANTEES, OR CONDITIONS. TO THE EXTENT PERMITTED UNDER APPLICABLE LAWS, MICROSOFT EXCLUDES ALL IMPLIED WARRANTIES, INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
-
-14) LIMITATION ON AND EXCLUSION OF DAMAGES. IF YOU HAVE ANY BASIS FOR RECOVERING DAMAGES DESPITE THE PRECEDING DISCLAIMER OF WARRANTY, YOU CAN RECOVER FROM MICROSOFT AND ITS SUPPLIERS ONLY DIRECT DAMAGES UP TO U.S. $5.00. YOU CANNOT RECOVER ANY OTHER DAMAGES, INCLUDING CONSEQUENTIAL, LOST PROFITS, SPECIAL, INDIRECT OR INCIDENTAL DAMAGES.
-This limitation applies to (a) anything related to the Materials, services, content (including code) on third party Internet sites, or third party applications; and (b) claims for breach of contract, warranty, guarantee, or condition; strict liability, negligence, or other tort; or any other claim; in each case to the extent permitted by applicable law.
-It also applies even if Microsoft knew or should have known about the possibility of the damages. The above limitation or exclusion may not apply to you because your state, province, or country may not allow the exclusion or limitation of incidental, consequential, or other damages.
-```
-
-## Family `mihuai/turkish-stt`
-
-- Representative repo: https://huggingface.co/mihuai/turkish-stt-66m-v2 (22,674 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/mihuai/turkish-stt-66m-v2/blob/main/LICENSE
-
-```text
-mihu Community License
-Version 1.0
-
-These terms govern all use of the turkish-stt and turkish-stt-66m-v2 materials released by mihu
-("mihu", "Licensor"). By downloading, accessing, or otherwise using the Materials, you
-("Licensee") accept and agree to be bound by this License.
-
-1. DEFINITIONS
-   1.1 "Materials" — the turkish-stt and turkish-stt-66m-v2 model weights, model card, and any
-       accompanying code, documentation, or related artifacts released under this License.
-   1.2 "Outputs" — anything produced by running the Materials.
-   1.3 "Derivative" — any work created from, adapted from, or built upon the Materials.
-   1.4 "Annual Revenue" — the combined worldwide gross revenue of Licensee together with
-       its affiliates over the preceding twelve months.
-
-2. COMMUNITY GRANT
-   Provided Licensee's Annual Revenue stays below USD 500,000, and subject to every term
-   below, Licensor grants Licensee a worldwide, non-exclusive, non-transferable,
-   royalty-free, no-cost right to use, reproduce, and make Derivatives of the Materials.
-   This covers, without limitation:
-     (a) research and academic work;
-     (b) personal and other non-commercial use;
-     (c) commercial use within the revenue limit above, once any commercial-use
-         registration that Licensor requires has been completed.
-
-3. ABOVE THE THRESHOLD
-   Once Licensee's Annual Revenue reaches USD 500,000 or more, no use is permitted under
-   the Community Grant. Licensee must first secure a separate commercial agreement from
-   mihu. Write to support@mihu.ai to arrange terms.
-
-4. ATTRIBUTION
-   Licensee shall (a) keep this License intact, together with any copyright or attribution
-   notices, in a "NOTICE" file shipped alongside the Materials or any Derivative, and
-   (b) show "Powered by mihu" clearly in any product, service, interface, or documentation
-   that builds on the Materials or their Outputs.
-
-5. RESTRICTIONS
-   Licensee shall not:
-     (a) use the Materials or Outputs to train, build, or refine any competing speech,
-         foundational, or general-purpose AI model;
-     (b) strip, hide, or modify any attribution or proprietary notice;
-     (c) use the mihu name, logo, or marks beyond the attribution required in Section 4
-         (no trademark rights are granted here);
-     (d) use the Materials unlawfully or contrary to any Acceptable Use Policy that
-         Licensor may publish;
-     (e) sublicense, sell, or redistribute the Materials except where this License
-         expressly allows it.
-
-6. OWNERSHIP
-   Between the parties, Licensor keeps all right, title, and interest in the Materials.
-   Licensee holds the Derivatives it lawfully makes and the Outputs it generates, always
-   subject to Licensor's rights in the underlying Materials. Nothing beyond the rights
-   stated here is granted, by implication or otherwise.
-
-7. NO WARRANTY
-   THE MATERIALS ARE SUPPLIED "AS IS", WITH NO WARRANTY OF ANY KIND, WHETHER EXPRESS OR
-   IMPLIED, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
-   PURPOSE, OR NON-INFRINGEMENT.
-
-8. LIMITATION OF LIABILITY
-   TO THE FULLEST EXTENT THE LAW ALLOWS, LICENSOR IS NOT LIABLE FOR ANY INDIRECT,
-   INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES CONNECTED TO THE MATERIALS OR
-   THIS LICENSE.
-
-9. TERMINATION
-   This License ends automatically if (a) Licensee's Annual Revenue reaches or passes
-   USD 500,000 without a commercial agreement in place, (b) Licensee breaches any term, or
-   (c) Licensee brings litigation or a patent claim against Licensor over the Materials.
-   On termination, Licensee must stop all use and delete every copy of the Materials. To
-   keep using them, arrange a commercial agreement via support@mihu.ai.
-
-10. GENERAL
-   This License is the complete agreement covering the Materials. It is governed by the
-   laws of Licensor's principal place of business, disregarding conflict-of-law rules.
-
-© mihu. All rights reserved.
-
-turkish-stt, turkish-stt-66m-v2 and the mihu Community License are provided by Hunters AI, operating
-under the mihu brand. "mihu" is a trademark of Hunters AI.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-**mihu Community License** — see [`LICENSE`](LICENSE) for full terms.
-
----
-```
-
 ## Family `jimmycarter/krea2-turbo-bbox`
 
-- Representative repo: https://huggingface.co/jimmycarter/krea2-turbo-bbox (22,645 downloads)
+- Representative repo: https://huggingface.co/jimmycarter/krea2-turbo-bbox (22,675 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
@@ -633,14 +501,106 @@ For the avoidance of doubt, Krea has no obligation to indemnify, defend, or hold
 
 ```
 
-## Family `rundiffusion/juggernaut-x-v10`
+## Family `mihuai/turkish-stt`
 
-- Representative repo: https://huggingface.co/RunDiffusion/Juggernaut-X-v10 (22,601 downloads)
+- Representative repo: https://huggingface.co/mihuai/turkish-stt-66m-v2 (22,663 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/mihuai/turkish-stt-66m-v2/blob/main/LICENSE
+
+```text
+mihu Community License
+Version 1.0
+
+These terms govern all use of the turkish-stt and turkish-stt-66m-v2 materials released by mihu
+("mihu", "Licensor"). By downloading, accessing, or otherwise using the Materials, you
+("Licensee") accept and agree to be bound by this License.
+
+1. DEFINITIONS
+   1.1 "Materials" — the turkish-stt and turkish-stt-66m-v2 model weights, model card, and any
+       accompanying code, documentation, or related artifacts released under this License.
+   1.2 "Outputs" — anything produced by running the Materials.
+   1.3 "Derivative" — any work created from, adapted from, or built upon the Materials.
+   1.4 "Annual Revenue" — the combined worldwide gross revenue of Licensee together with
+       its affiliates over the preceding twelve months.
+
+2. COMMUNITY GRANT
+   Provided Licensee's Annual Revenue stays below USD 500,000, and subject to every term
+   below, Licensor grants Licensee a worldwide, non-exclusive, non-transferable,
+   royalty-free, no-cost right to use, reproduce, and make Derivatives of the Materials.
+   This covers, without limitation:
+     (a) research and academic work;
+     (b) personal and other non-commercial use;
+     (c) commercial use within the revenue limit above, once any commercial-use
+         registration that Licensor requires has been completed.
+
+3. ABOVE THE THRESHOLD
+   Once Licensee's Annual Revenue reaches USD 500,000 or more, no use is permitted under
+   the Community Grant. Licensee must first secure a separate commercial agreement from
+   mihu. Write to support@mihu.ai to arrange terms.
+
+4. ATTRIBUTION
+   Licensee shall (a) keep this License intact, together with any copyright or attribution
+   notices, in a "NOTICE" file shipped alongside the Materials or any Derivative, and
+   (b) show "Powered by mihu" clearly in any product, service, interface, or documentation
+   that builds on the Materials or their Outputs.
+
+5. RESTRICTIONS
+   Licensee shall not:
+     (a) use the Materials or Outputs to train, build, or refine any competing speech,
+         foundational, or general-purpose AI model;
+     (b) strip, hide, or modify any attribution or proprietary notice;
+     (c) use the mihu name, logo, or marks beyond the attribution required in Section 4
+         (no trademark rights are granted here);
+     (d) use the Materials unlawfully or contrary to any Acceptable Use Policy that
+         Licensor may publish;
+     (e) sublicense, sell, or redistribute the Materials except where this License
+         expressly allows it.
+
+6. OWNERSHIP
+   Between the parties, Licensor keeps all right, title, and interest in the Materials.
+   Licensee holds the Derivatives it lawfully makes and the Outputs it generates, always
+   subject to Licensor's rights in the underlying Materials. Nothing beyond the rights
+   stated here is granted, by implication or otherwise.
+
+7. NO WARRANTY
+   THE MATERIALS ARE SUPPLIED "AS IS", WITH NO WARRANTY OF ANY KIND, WHETHER EXPRESS OR
+   IMPLIED, INCLUDING ANY IMPLIED WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE, OR NON-INFRINGEMENT.
+
+8. LIMITATION OF LIABILITY
+   TO THE FULLEST EXTENT THE LAW ALLOWS, LICENSOR IS NOT LIABLE FOR ANY INDIRECT,
+   INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR EXEMPLARY DAMAGES CONNECTED TO THE MATERIALS OR
+   THIS LICENSE.
+
+9. TERMINATION
+   This License ends automatically if (a) Licensee's Annual Revenue reaches or passes
+   USD 500,000 without a commercial agreement in place, (b) Licensee breaches any term, or
+   (c) Licensee brings litigation or a patent claim against Licensor over the Materials.
+   On termination, Licensee must stop all use and delete every copy of the Materials. To
+   keep using them, arrange a commercial agreement via support@mihu.ai.
+
+10. GENERAL
+   This License is the complete agreement covering the Materials. It is governed by the
+   laws of Licensor's principal place of business, disregarding conflict-of-law rules.
+
+© mihu. All rights reserved.
+
+turkish-stt, turkish-stt-66m-v2 and the mihu Community License are provided by Hunters AI, operating
+under the mihu brand. "mihu" is a trademark of Hunters AI.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+**mihu Community License** — see [`LICENSE`](LICENSE) for full terms.
+
+---
+```
 

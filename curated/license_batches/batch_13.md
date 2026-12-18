@@ -4,29 +4,18 @@
 
 ## Family `cambridgeltl/sapbert-from-pubmedbert-fulltext`
 
-- Representative repo: https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext (1,386,459 downloads)
+- Representative repo: https://huggingface.co/cambridgeltl/SapBERT-from-PubMedBERT-fulltext (1,383,708 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `stable-diffusion-v1-5/stable-diffusion-v1-5`
-
-- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5 (1,381,488 downloads)
-- Other repos: none
-- HF license tags in family: creativeml-openrail-m
-- Current atlas tier (pre-audit): B
-- Card license_link: https://github.com/CompVis/stable-diffusion/blob/main/LICENSE
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `distilbert/distilgpt2`
 
-- Representative repo: https://huggingface.co/distilbert/distilgpt2 (1,362,860 downloads)
+- Representative repo: https://huggingface.co/distilbert/distilgpt2 (1,380,022 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -35,20 +24,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `zai-org/glm-5.2`
-
-- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (1,301,779 downloads)
-- Other repos: zai-org/GLM-5.2-FP8
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
-
 ## Family `openbmb/voxcpm2`
 
-- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,341,361 downloads)
+- Representative repo: https://huggingface.co/openbmb/VoxCPM2 (1,365,131 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -63,9 +41,53 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 Released under the [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0) license, free for commercial use. For production deployments, we recommend thorough testing and safety evaluation tailored to your use case.
 ```
 
+## Family `stable-diffusion-v1-5/stable-diffusion-v1-5`
+
+- Representative repo: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-v1-5 (1,360,503 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): B
+- Card license_link: https://github.com/CompVis/stable-diffusion/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `zai-org/glm-5.2`
+
+- Representative repo: https://huggingface.co/zai-org/GLM-5.2 (1,310,317 downloads)
+- Other repos: zai-org/GLM-5.2-FP8
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.2/blob/main/LICENSE
+
+## Family `google/embeddinggemma`
+
+- Representative repo: https://huggingface.co/google/embeddinggemma-300m (1,335,039 downloads)
+- Other repos: google/embeddinggemma-300m-qat-q8_0-unquantized
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): B
+- Card license_link: https://ai.google.dev/gemma/terms
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/ace-step-1.5`
+
+- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (1,333,293 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `intfloat/e5`
 
-- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (1,005,014 downloads)
+- Representative repo: https://huggingface.co/intfloat/e5-base-v2 (1,012,602 downloads)
 - Other repos: intfloat/e5-base
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -76,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `facebook/wav2vec2`
 
-- Representative repo: https://huggingface.co/facebook/wav2vec2-base-960h (1,322,434 downloads)
+- Representative repo: https://huggingface.co/facebook/wav2vec2-base-960h (1,309,389 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -85,20 +107,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `falconsai/nsfw-image-detection`
+## Family `ista-daslab/qwen3.8`
 
-- Representative repo: https://huggingface.co/Falconsai/nsfw_image_detection (1,319,065 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `comfy-org/ace-step-1.5`
-
-- Representative repo: https://huggingface.co/Comfy-Org/ACE-Step-1.5 (1,309,098 downloads)
+- Representative repo: https://huggingface.co/ISTA-DASLab/Qwen3.8-27B-GSQ-RCO-GGUF (1,307,848 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -107,14 +118,13 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `google/embeddinggemma`
+### Model card: License section (verbatim)
 
-- Representative repo: https://huggingface.co/google/embeddinggemma-300m (1,302,945 downloads)
-- Other repos: google/embeddinggemma-300m-qat-q8_0-unquantized
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): B
-- Card license_link: https://ai.google.dev/gemma/terms
-- Gated: yes
+```text
+These quantized weights inherit the license of the base model (**Qwen3.8-27B**). The GSQ-RCO tooling is released by the Deep Algorithms and Systems Lab under its repository license.
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+<div align="center">
+<sub>Built with <b>GSQ</b> and <b>RCO</b> at the <a href="https://github.com/IST-DASLab">Deep Algorithms and Systems Lab</a> &middot; Institute of Science and Technology Austria</sub>
+</div>
+```
 
