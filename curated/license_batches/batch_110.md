@@ -2,6 +2,23 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nvidia/audio-flamingo-next-think`
+
+- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-think-hf (1,139 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
+```
+
 ## Family `gronlp/gpt2-medium-italian-embeddings`
 
 - Representative repo: https://huggingface.co/GroNLP/gpt2-medium-italian-embeddings (1,136 downloads)
@@ -675,15 +692,4 @@ understood, and agrees to be bound by the terms and conditions of this Agreement
 ```text
 The model is licensed under [EXAONE AI Model License Agreement 1.1 - NC](./LICENSE)
 ```
-
-## Family `gronlp/gpt2-medium-dutch-embeddings`
-
-- Representative repo: https://huggingface.co/GroNLP/gpt2-medium-dutch-embeddings (1,090 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

@@ -1,6 +1,6 @@
 {
-  "artifact": "raw-50163823911",
-  "run_id": "50163823911",
-  "mode": "data-build",
+  "artifact": "refresh-raw",
+  "run_id": "50233298834",
+  "mode": "live",
   "date": "2026-12-18"
 }
