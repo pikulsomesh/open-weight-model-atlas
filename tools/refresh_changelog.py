@@ -1,4 +1,4 @@
-"""Write the changelog of a monthly refresh: what changed between two atlas builds.
+"""Write the changelog of a refresh (weekly full or daily live): what changed between two atlas builds.
 
     python tools/refresh_changelog.py --old-atlas old/atlas.json --new-atlas site/data/atlas.json \
         --old-coverage old/coverage.json --new-coverage docs/reports/coverage.json \

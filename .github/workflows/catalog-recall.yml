@@ -4,13 +4,14 @@
 # data-build) instead of re-running the ~1.5 h ingest, re-runs the name matcher from this checkout,
 # then commits docs/reports/recall_sweep.{md,tsv} and recall_add.yaml back to the pushed branch.
 #
-# Triggers: manual dispatch, the monthly schedule (after monthly-refresh), and pushes to claude/**
+# Triggers: manual dispatch, a monthly schedule (it reuses the newest raw artifact, which the
+# daily live update and the weekly full refresh both keep fresh), and pushes to claude/**
 # whose head commit message contains "[recall" (options: "[recall raw_artifact=<id>]").
 name: catalog-recall
 
 on:
   schedule:
-    - cron: "23 11 2 * *"   # 6 h after the monthly refresh starts
+    - cron: "23 11 2 * *"   # monthly, 11:23 UTC on the 2nd
   workflow_dispatch:
     inputs:
       raw_artifact: {description: 'Artifact id of a raw ingest (default: newest refresh-raw / raw-*)', default: ''}

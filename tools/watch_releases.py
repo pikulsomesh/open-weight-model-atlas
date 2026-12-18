@@ -9,7 +9,7 @@ have (repository_dispatch needs an Authorization header that Hub webhooks cannot
 So the live update is a daily scheduled poll on Actions; see docs/live_updates.md.
 
 What it lists (Hub list API, about 400 calls a day):
-  * every listing of a monthly ingest (one per v1 pipeline tag, plus the parameter-range
+  * every listing of a full (weekly) ingest (one per v1 pipeline tag, plus the parameter-range
     slices in config/sources.yaml extra_listings), twice: the newest repos (sort=createdAt)
     and the trending ones (sort=trendingScore);
   * the newest repos of every author that already has >= watch.fast_lane_min_models models
@@ -19,9 +19,9 @@ A listed repo is ADMITTED when all of these hold:
   * it is not already in the atlas and was created within watch.window_days;
   * its pipeline tag belongs to a v1 sub-area; it is not private, disabled, excluded,
     a quantized repackage, an adapter or a same-name re-upload (the ingest's own filters);
-  * it passes the same download and like bars the monthly ingest applies to that listing,
+  * it passes the same download and like bars the full ingest applies to that listing,
     or it comes from a known publisher and has >= watch.fast_lane_min_likes likes.
-So a release enters on the day it crosses the bar the monthly refresh would apply to it
+So a release enters on the day it crosses the bar the full refresh would apply to it
 (known publishers: within hours). Ids on hf_inventory.allowlist that are not in the atlas
 are admitted whatever their age or popularity (watch.max_allowlist a day), and --force-ids
 admits ids as given (manual runs). Admitted models are capped (watch.max_admit; forced, then
@@ -65,7 +65,7 @@ def pd_ids(path: Path) -> list[str]:
 
 
 def listings(cfg: dict, tags: set[str]) -> list[tuple[str, dict, dict]]:
-    """(label, base params, thresholds) for every listing of the monthly ingest, without its sort."""
+    """(label, base params, thresholds) for every listing of the full ingest, without its sort."""
     out = []
     for tag in sorted(tags):
         tc = {**cfg["defaults"], **cfg.get("per_tag", {}).get(tag, {})}

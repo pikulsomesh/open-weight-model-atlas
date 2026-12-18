@@ -5,6 +5,7 @@ One file per refresh, `YYYY-MM-DD.md`, written by `.github/workflows/monthly-ref
 models added and removed, the speed and quality rows measured in that run (new models only),
 and the sub-areas whose top-scored edge model changed.
 
-The refresh runs at 05:17 UTC on the 2nd of each month and can be started by hand from the
+The full refresh runs weekly at 05:17 UTC on Saturdays (the first one of each month is also the
+month's snapshot) and can be started by hand from the
 Actions tab (`monthly-refresh`, "Run workflow"). It never commits to `main`: it opens a PR
 from `data-refresh/<date>-<run>`, and merging that PR redeploys the site.

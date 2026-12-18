@@ -2,7 +2,7 @@
 
     python tools/live_ingest.py --ids refresh/watch/admitted.txt [--raw raw]
 
-For each id: one Hub detail call (same code as the monthly ingest, pipeline.ingest_hf.detail_row)
+For each id: one Hub detail call (same code as the full ingest, pipeline.ingest_hf.detail_row)
 replaces or adds its row in raw/models.parquet, and its quantized GGUF / MLX / AWQ / GPTQ children
 (pipeline.ingest_hf.fetch_variants) replace its rows in raw/variants.parquet. Every other row of
 the snapshot is left as it was, so a rebuild changes only the sub-areas the new models fall in.
