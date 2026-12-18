@@ -20,9 +20,58 @@
     <!-- AUTHOR-REWRITE: headline, questions and intros are a draft; rework in your own words. -->
     <h1>Findings</h1>
     <p class="lede">
-      Five questions the atlas data can answer. Open one to see the short answer; each has its tables and method underneath
+      Five questions the atlas data can answer, plus a check of the latest big release. Open one to see the short answer; each has its tables and method underneath
       for anyone who wants them. Numbers come from the same code as the paper.
     </p>
+
+    <details class="q-section" id="release-check" open>
+      <summary><h2 id="release-check-h">Release check: does Mistral 5 Nano (“NemoChonk”) run on a laptop?</h2>
+        <span class="q-sub">Released 17 December 2026. Checked against the atlas's edge devices on 18 December 2026.</span></summary>
+      <p>
+        Mistral released two open-weight models on 17 December 2026: <strong>Mistral 5 Nano</strong>
+        (<code>mistralai/NemoChonk-Nano-95B-A7B-Preview</code>, 95.2B parameters, 6.7B active per token) and
+        <strong>Mistral 5 Flash</strong> (<code>mistralai/NemoChonk-Flash-422B-A24B-Preview</code>, 422.1B, 24.1B active).
+        Both take text and images and have a 1M-token context. The short answer: <strong>no edge device in the atlas can hold either one</strong>,
+        so both are listed as larger reference models.
+      </p>
+      <section class="tiles" aria-label="Headline numbers">
+        <div class="tile"><div class="n">23.9 GB</div><div class="l">smallest Nano file (1-bit, experimental); the 4-bit file is 59.1 GB <span class="ev published">PUBLISHED</span></div></div>
+        <div class="tile"><div class="n">15.25 GB</div><div class="l">most usable memory on any atlas edge device (16 GB GPU)</div></div>
+        <div class="tile"><div class="n">78% vs 69%</div><div class="l">MMMU-Pro: Nano vs Qwen3.5 9B, which fits 16 GB at 4-bit (7.5 GB) <span class="ev published">PUBLISHED</span></div></div>
+        <div class="tile"><div class="n">Tier B</div><div class="l">license: commercial use allowed, with conditions</div></div>
+      </section>
+      <h3>Why “7B active” does not mean a 7B download</h3>
+      <p>
+        Nano is a mixture-of-experts model: each word uses only 6.7B of its 95.2B parameters, but which experts are used changes from
+        word to word, so all 95.2B must be in memory. The atlas counts a model as fitting only if its whole file fits. Even the
+        expert-offloading estimate on the <a href="index.html">model finder</a> (4-bit size at most twice the usable memory) rules it out: 59.1 GB is
+        more than twice 15.25 GB. Running the 4-bit file needs a machine with 64 GB or more of memory.
+      </p>
+      <h3>What you can run instead</h3>
+      <p>
+        Mistral reports Nano's scores on Artificial Analysis's own benchmarks, which the atlas does not use, so Nano has no atlas score yet.
+        One benchmark has scores from the same source for small models: on MMMU-Pro (questions about images, scored by Artificial Analysis),
+        Nano scores 78%, Qwen3.5 9B 69.2% and Qwen3.5 4B 65.4%. Qwen3.5 9B reaches 89% of Nano's score and its 4-bit file (Q4_K_M, 7.5 GB) fits a 16 GB laptop.
+        The small-model scores were taken at full precision in March 2026; how much the 4-bit file loses on this benchmark is not measured.
+      </p>
+      <details class="deep"><summary>Show sources and the license clause</summary>
+        <ul class="small">
+          <li>Model facts (size, active parameters, context, modalities, license name): the Hugging Face model cards of
+            <a href="https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview">Nano</a> and
+            <a href="https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview">Flash</a>, read 18 December 2026.</li>
+          <li>File sizes: the community GGUF repository
+            <a href="https://huggingface.co/AtomicChat/NemoChonk-Nano-95B-A7B-Preview-GGUF">AtomicChat/NemoChonk-Nano-95B-A7B-Preview-GGUF</a>
+            (IQ1_S 23.91 GB, Q4_K_M 59.05 GB).</li>
+          <li>MMMU-Pro: Artificial Analysis, <a href="https://artificialanalysis.ai/models/mistral-5-0-nano">Mistral 5 Nano</a> (78%)
+            and <a href="https://artificialanalysis.ai/articles/qwen3-5-small-models">Qwen3.5 small models</a> (5 March 2026: 9B 69.2%, 4B 65.4%).</li>
+          <li>Usable memory per device and the fit rule: the atlas's compute tiers (<a href="guide.html">How to pick</a>).</li>
+          <li>License: “Mistral 5 Ecosystem Open-Weight License”, a modified MIT license. Running the model as a service for others
+            (“giving a third party access to the Model or its derivative works for inference”), or use by a company whose
+            “aggregate revenue of the Licensee and its affiliates exceeds 1 billion US dollars”, needs a separate agreement with Mistral.
+            The atlas therefore puts it in tier B (commercial use with conditions), not tier A. Not legal advice.</li>
+        </ul>
+      </details>
+    </details>
 
     <details class="q-section" id="catchup" open>
       <summary><h2 id="catchup-h">How long until a small model matches the best?</h2>

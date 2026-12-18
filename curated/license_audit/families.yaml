@@ -5395,3 +5395,29 @@ families:
   edge_member: true
   min_params_b: 0.031
   fits_16gb_member: true
+- family: mistralai/nemochonk-nano
+  area: text
+  license: LicenseRef-mistral-5-ecosystem-owl
+  repos_checked:
+  - mistralai/NemoChonk-Nano-95B-A7B-Preview
+  hf_license_tags:
+    other: 1
+  selected_because: 'explicit include: Mistral 5 release (NemoChonk), modified MIT'
+  gated_access: false
+  source_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+  last_checked: '2026-12-18'
+  edge_member: false
+  fits_16gb_member: false
+- family: mistralai/nemochonk-flash
+  area: text
+  license: LicenseRef-mistral-5-ecosystem-owl
+  repos_checked:
+  - mistralai/NemoChonk-Flash-422B-A24B-Preview
+  hf_license_tags:
+    other: 1
+  selected_because: 'explicit include: Mistral 5 release (NemoChonk), modified MIT'
+  gated_access: false
+  source_url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md
+  last_checked: '2026-12-18'
+  edge_member: false
+  fits_16gb_member: false
