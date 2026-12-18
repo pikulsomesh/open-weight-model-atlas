@@ -4,7 +4,7 @@
 
 ## Family `intfloat/multilingual-e5-small`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-small (10,729,565 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-small (10,676,840 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper-small`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-small (10,071,532 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-small (10,289,468 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -26,7 +26,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `google/gemma-4`
 
-- Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,062,967 downloads)
+- Representative repo: https://huggingface.co/google/gemma-4-31B-it (5,013,511 downloads)
 - Other repos: google/gemma-4-26B-A4B-it, google/gemma-4-12B-it, google/gemma-4-26B-A4B-it-assistant, google/gemma-4-31B-it-assistant, google/gemma-4-12B-it-assistant, google/gemma-4-12B, google/gemma-4-31B, google/gemma-4-26B-A4B, google/gemma-4-12B-it-qat-q4_0-unquantized, google/gemma-4-31B-it-qat-q4_0-unquantized-assistant, google/gemma-4-12B-it-qat-q4_0-unquantized-assistant
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -37,7 +37,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `intfloat/multilingual-e5-large`
 
-- Representative repo: https://huggingface.co/intfloat/multilingual-e5-large (7,975,042 downloads)
+- Representative repo: https://huggingface.co/intfloat/multilingual-e5-large (7,936,647 downloads)
 - Other repos: intfloat/multilingual-e5-large-instruct
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -48,7 +48,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `ibm-granite/granite-embedding-small-english-r2`
 
-- Representative repo: https://huggingface.co/ibm-granite/granite-embedding-small-english-r2 (9,355,056 downloads)
+- Representative repo: https://huggingface.co/ibm-granite/granite-embedding-small-english-r2 (9,397,497 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -59,7 +59,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `sentence-transformers/paraphrase-multilingual-mpnet`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2 (8,650,447 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-multilingual-mpnet-base-v2 (8,631,330 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -70,7 +70,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `baai/bge`
 
-- Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,419,071 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-base-en-v1.5 (8,346,719 downloads)
 - Other repos: BAAI/bge-base-zh-v1.5, BAAI/bge-base-en, BAAI/bge-base-zh
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -87,7 +87,7 @@ FlagEmbedding is licensed under the [MIT License](https://github.com/FlagOpen/Fl
 
 ## Family `nomic-ai/nomic-embed-text-v1.5`
 
-- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (8,548,653 downloads)
+- Representative repo: https://huggingface.co/nomic-ai/nomic-embed-text-v1.5 (8,489,758 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -98,7 +98,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-embedding`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B (4,831,404 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Embedding-0.6B (4,796,035 downloads)
 - Other repos: Qwen/Qwen3-Embedding-8B, Qwen/Qwen3-Embedding-4B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -109,7 +109,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `snowflake/snowflake-arctic-embed-l-v2.0`
 
-- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (7,091,453 downloads)
+- Representative repo: https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0 (7,035,239 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A

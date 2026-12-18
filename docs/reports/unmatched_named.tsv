@@ -14,6 +14,7 @@ epoch_benchmarks	Llama 4 Scout
 epoch_benchmarks	Magistral Small 1.0
 epoch_benchmarks	Magistral Small 1.2
 epoch_benchmarks	Ministral 8B
+epoch_benchmarks	Mistral 5 Flash Preview
 epoch_benchmarks	Mistral Large 2 (Jul 2024)
 epoch_benchmarks	Mistral Large 2 (Nov 2024)
 epoch_benchmarks	Mistral Large 4

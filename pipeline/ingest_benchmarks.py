@@ -148,10 +148,18 @@ def adapter_mteb(http: Http, src: dict) -> list[dict]:
     feed = src["feeds"][0]
     tasks = {t: sub for t, sub in src["pinned_tasks"]}
     frames = []
-    for i in range(5):
-        url = f"{HF}/datasets/mteb/results/resolve/main/data/train-0000{i}-of-00005.parquet"
+    # The shard count changes when the dataset is re-uploaded (5 -> 4 on 2026-12-17, which silently
+    # dropped every MTEB score), so list data/ instead of hard-coding the file names.
+    listing = http.get_json(f"{HF}/api/datasets/mteb/results/tree/main/data", max_age_s=6 * 3600) or []
+    shards = sorted(e["path"] for e in listing if isinstance(e, dict)
+                    and str(e.get("path", "")).endswith(".parquet") and "/train-" in str(e.get("path", "")))
+    if not shards:
+        log("benchmarks: mteb: could not list data/ shards of mteb/results")
+    for path in shards:
+        url = f"{HF}/datasets/mteb/results/resolve/main/{path}"
         body = http.get(url, max_age_s=6 * 24 * 3600, timeout=300)
         if body is None:
+            log(f"benchmarks: mteb: failed to fetch {path}")
             continue
         df = pd.read_parquet(io.BytesIO(body), columns=[
             "model_name", "model_revision", "task_name", "split", "language", "subset", "score",

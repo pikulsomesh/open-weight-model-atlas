@@ -2,9 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `timm/efficientnetv2-rw-s.ra2-in1k`
+## Family `jonatasgrosman/wav2vec2-large-xlsr-53-russian`
 
-- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (3,419,790 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-russian (3,383,307 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -13,9 +13,26 @@
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `k2-fsa/omnivoice`
+
+- Representative repo: https://huggingface.co/k2-fsa/OmniVoice (3,372,871 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): D
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Our code is released under the Apache 2.0 License. The pre-trained model is licensed under the CC-BY-NC due to constraints from its training data (e.g., Emilia).
+```
+
 ## Family `lightricks/ltx-2.5`
 
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,390,345 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-2.5 (3,367,235 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -24,20 +41,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `jonatasgrosman/wav2vec2-large-xlsr-53-russian`
+## Family `lightricks/ltx-video`
 
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-russian (3,368,858 downloads)
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video (3,144,806 downloads)
 - Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openai/whisper-large-v3`
 
-- Representative repo: https://huggingface.co/openai/whisper-large-v3 (3,175,771 downloads)
+- Representative repo: https://huggingface.co/openai/whisper-large-v3 (3,143,725 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -48,7 +65,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen3-reranker`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Reranker-4B (2,030,252 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Reranker-4B (2,002,173 downloads)
 - Other repos: Qwen/Qwen3-Reranker-0.6B, Qwen/Qwen3-Reranker-8B
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -59,7 +76,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `huggingfacetb/smollm2`
 
-- Representative repo: https://huggingface.co/HuggingFaceTB/SmolLM2-135M (1,231,138 downloads)
+- Representative repo: https://huggingface.co/HuggingFaceTB/SmolLM2-135M (1,240,499 downloads)
 - Other repos: HuggingFaceTB/SmolLM2-135M-Instruct, HuggingFaceTB/SmolLM2-360M-Instruct, HuggingFaceTB/SmolLM2-1.7B-Instruct, HuggingFaceTB/SmolLM2-360M, HuggingFaceTB/SmolLM2-1.7B, HuggingFaceTB/SmolLM2-1.7B-Instruct-16k
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -76,7 +93,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `meta-llama/llama-3.2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,571,083 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct (1,562,699 downloads)
 - Other repos: meta-llama/Llama-3.2-3B-Instruct, meta-llama/Llama-3.2-1B, meta-llama/Llama-3.2-3B, meta-llama/Llama-3.2-11B-Vision-Instruct, meta-llama/Llama-3.2-90B-Vision-Instruct
 - HF license tags in family: llama3.2
 - Current atlas tier (pre-audit): B
@@ -205,8 +222,8 @@ Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLI
 
 ## Family `ornith-ai/ornith-1.5`
 
-- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-9B (542,177 downloads)
-- Other repos: ornith-ai/Ornith-1.5-122B-FP8, ornith-ai/Ornith-1.5-35B-A3B-FP8, ornith-ai/Ornith-1.5-397B-FP8, ornith-ai/Ornith-1.5-122B, ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B
+- Representative repo: https://huggingface.co/ornith-ai/Ornith-1.5-122B-FP8 (529,969 downloads)
+- Other repos: ornith-ai/Ornith-1.5-9B, ornith-ai/Ornith-1.5-35B-A3B-FP8, ornith-ai/Ornith-1.5-397B-FP8, ornith-ai/Ornith-1.5-122B, ornith-ai/Ornith-1.5-35B-A3B, ornith-ai/Ornith-1.5-397B
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
 - Card license_link: https://opensource.org/license/mit
@@ -214,20 +231,9 @@ Link: https://huggingface.co/meta-llama/Llama-3.2-1B-Instruct/blob/main/USE_POLI
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `lightricks/ltx-video`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-Video (3,010,053 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `systran/faster-whisper-medium`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,850,984 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-medium (2,878,602 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
