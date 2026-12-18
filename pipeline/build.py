@@ -45,6 +45,9 @@ class Sources:
         return self.index[k]
 
 
+MIN_CELL_BITS = 3.5
+
+
 def label_for(r: dict) -> str:
     if r["quant_method"] in ("none", "fp8"):
         return r.get("quant_type") or "original"
@@ -147,7 +150,7 @@ def main() -> int:
         for metric, sc in r["raw_scores"].items():
             src = sc["_source"]
             sid = S.ref(src["url"], "leaderboard" if src["source_id"] != "hf_model_index" else "model_card",
-                        src["title"], sc["as_of"], src["redistributable"])
+                        src["title"], sc["retrieved_at"], src["redistributable"])
             raw_scores[metric] = {k: v for k, v in sc.items() if not k.startswith("_")} | {"source": sid}
         qr = r.get("quality_retained_pct")
         if qr:
@@ -187,7 +190,11 @@ def main() -> int:
         for sid in [orig["sub_area"]] + list(orig.get("secondary_sub_areas") or []):
             for t in tiers:
                 tid = t["id"]
-                feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")]
+                # 2026-12.1 fix: the matrix never picks a file below MIN_CELL_BITS bits per weight
+                # (natively low-bit models excepted); such files stay in the records
+                feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")
+                        and (v.get("native_low_bit")   # 2026-12.2: only natively low-bit models are exempt
+                             or (v.get("bits_per_weight") or v.get("quant_bits") or 16) >= MIN_CELL_BITS)]
 
                 def ns(v, key="value"):
                     x = (v["norm_score"].get(sid) or {}).get(key)
@@ -215,7 +222,7 @@ def main() -> int:
                 spd = best["speed"].get(tid)
                 levels = [x for x in (bns.get("evidence_level") if bns.get("value") is not None else None,
                                       spd["evidence_level"] if spd else None) if x]
-                fit_best = "fits" if any(v["compute_fit"][tid] == "fits" for v in feas) else "tight"
+                fit_best = best["compute_fit"][tid]   # the named file's own fit (was: any feasible file's best fit)
                 cells.append({
                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),

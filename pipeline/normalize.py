@@ -132,12 +132,18 @@ def main() -> int:
         key = rid if rid in variant_ids else b["model_id"]
         sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
               "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],
-              "measured_by": mby, "settings": b["settings"], "as_of": b["as_of"] or today(),
+              # 2026-12.2 fix: an unknown evaluation date stays empty instead of taking the build date
+              "measured_by": mby, "settings": b["settings"], "as_of": (b["as_of"] if b["as_of"] and str(b["as_of"])[:10] != today()[:10] else None),  # 2026-12.2: never the build date
+              "retrieved_at": today(),
               "_source": {"source_id": b["source"], "url": b["url"],
                           "title": srcs.get(b["source"], {}).get("name", b["source"]),
                           "redistributable": srcs.get(b["source"], {}).get("redistributable")},
               "_canonical": canonical_ok(b["settings"], canon.get((b["source"], b["metric"]))),
               "_source_model": b["source_model"], "_match": b["match_method"]}
+        # 2026-12.2 fix: self-reported model-card values and IFEval runs without the chat template are kept
+        # as raw values but never enter a normalized score or a reference
+        if b["source"] == "hf_model_index" or (b["metric"] == "ifeval" and "chat template off" in (b["settings"] or "")):
+            sc["_canonical"] = False
         cur = by_model[key].get(b["metric"])
         better = (cur is None or (sc["_canonical"] and not cur["_canonical"])
                   or (sc["_canonical"] == cur["_canonical"]
@@ -204,6 +210,8 @@ def main() -> int:
                 sc = r["raw_scores"].get(m["id"])
                 if not sc or not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
                     continue
+                if r.get("disk_gb") is None:   # 2026-12.2 fix (R7): a reference needs a known weight file
+                    continue
                 cands.append((r, sc["value"]))
             for frontier in ("overall", "commercial", "edge"):
                 # overall = open SOTA of any size (reference ceilings included); edge = best model
@@ -224,7 +232,9 @@ def main() -> int:
                                                 for c in pool) else "open_sota")
                 references.append({"sub_area": sid, "metric": m["id"], "model_id": r0["model_id"],
                                    "reference_scope": scope,
-                                   "value": v0, "as_of": r0["raw_scores"][m["id"]]["as_of"],
+                                   "value": v0,
+                                   "as_of": r0["raw_scores"][m["id"]]["as_of"] or (r0.get("release_date") or "")[:10] or None,
+                                   "as_of_basis": "score" if r0["raw_scores"][m["id"]]["as_of"] else "release_date",
                                    "previous_model_id": prev_refs.get((sid, m["id"], frontier)),
                                    "frontier": frontier, "_n_candidates": len(pool)})
 

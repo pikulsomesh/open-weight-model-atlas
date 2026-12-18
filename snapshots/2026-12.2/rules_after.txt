@@ -1,0 +1,21 @@
+R1_int8_fit_without_original: 0
+R2_null_params_models: 0
+R2_references_by_null_params: 0
+R3_cpu_speed_on_gpu_tier: 0
+R4_license_lineage_suspects: 0
+R5_low_bit_picks: 0
+R6_more_permissive_than_base: 0
+R7_reference_eligibility: 0
+R8_published_score_dated_at_build: 0
+R9_bits_per_weight_implausible: 188 (report only)
+    AICP-Labs/qwen3-32b-dflash-en-zh::bf16: 79.72 bits/weight (5.138 GB, 0.516B params)
+    Alpha-VLLM/Lumina-DiMOO::bf16: 0.29 bits/weight (0.293 GB, 8.08B params)
+    AuroraAI-Research/Aurora2-400M-A20M::f32: 64.00 bits/weight (3.197 GB, 0.4B params)
+    BAAI/nova-d48w1024-osp480::f16: 90.83 bits/weight (7.329 GB, 0.646B params)
+    BestWishYsh/Helios-Base::f32: 76.99 bits/weight (137.731 GB, 14.3B params)
+R10_precision_variant_unlinked: 31 (report only)
+    1038lab/Qwen-Image-Edit-2511-FP8 -> Qwen/Qwen-Image-Edit-2511 (base_model: None)
+    DFloat11/Wan2.2-I2V-A14B-DF11 -> Wan-AI/Wan2.2-I2V-A14B (base_model: None)
+    DFloat11/Wan2.2-T2V-A14B-DF11 -> Wan-AI/Wan2.2-T2V-A14B (base_model: None)
+    KRAFTON/Raon-Speech-9B-FP8 -> KRAFTON/Raon-Speech-9B (base_model: None)
+    Lightricks/LTX-2.3-fp8 -> Lightricks/LTX-2.3 (base_model: None)

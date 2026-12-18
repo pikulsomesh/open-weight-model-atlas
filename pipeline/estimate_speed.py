@@ -257,7 +257,8 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
             backend = {"cpu": "llama_cpp_cpu", "apple": "llama_cpp_metal"}.get(t["class"], "llama_cpp_cuda")
             q = rid.rsplit("::gguf-", 1)[-1] if "::gguf-" in rid else ""
             est = estimate(rec.get("disk_gb") or 0, tid, backend, q) if rec.get("disk_gb") else None
-            if est is None and backend != "llama_cpp_cpu":
+            # 2026-12.1 fix: no CPU-calibrated predictions on discrete-GPU tiers (they show published speeds only)
+            if est is None and backend != "llama_cpp_cpu" and t["class"] not in ("gpu", "gpu_node"):
                 est = estimate(rec.get("disk_gb") or 0, tid, "llama_cpp_cpu", q) if rec.get("disk_gb") else None
                 if est:
                     est["source"] += " (CPU-calibrated efficiency borrowed; no data for this backend yet)"

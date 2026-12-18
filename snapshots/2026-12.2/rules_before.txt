@@ -1,0 +1,58 @@
+R1_int8_fit_without_original: 1714
+    5CD-AI/Vintern-1B-v3_5::torch-int8-dynamic @ sbc_4g
+    5CD-AI/Vintern-1B-v3_5::torch-int8-dynamic @ cpu_4c_8g
+    5CD-AI/Vintern-3B-beta::torch-int8-dynamic @ sbc_8g
+    5CD-AI/Vintern-3B-beta::torch-int8-dynamic @ jetson_8g
+    5CD-AI/Vintern-3B-beta::torch-int8-dynamic @ apple_8g
+R2_null_params_models: 119
+    99eren99/piper-turkish-tts
+    APEXE3HQ/ae3-tl
+    AXERA-TECH/YOLO-World-V2
+    AlayaLab/AlayaWorld
+    AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF
+R2_references_by_null_params: 1
+    retrieval.embeddings/mteb_mean/overall: JCorners/Ingot-8B-R3
+R3_cpu_speed_on_gpu_tier: 22939
+    record 01-ai/Yi-1.5-6B::gguf-iq1_m @ gpu_8g
+    record 01-ai/Yi-1.5-6B::gguf-iq1_m @ gpu_16g
+    record 01-ai/Yi-1.5-6B::gguf-iq1_s @ gpu_8g
+    record 01-ai/Yi-1.5-6B::gguf-iq1_s @ gpu_16g
+    record 01-ai/Yi-1.5-6B::gguf-iq2_m @ gpu_8g
+R4_license_lineage_suspects: 34
+    ATH-MaaS/Ovis1.5-Gemma2-9B
+    ATH-MaaS/Ovis1.5-Llama3-8B
+    ATH-MaaS/Ovis1.6-Gemma2-27B
+    ATH-MaaS/Ovis1.6-Gemma2-9B
+    ATH-MaaS/Ovis1.6-Llama3.2-3B
+R5_low_bit_picks: 13120
+    text.chat/01-ai/Yi-1.5-6B @ sbc_4g: IQ1_S
+    text.chat/01-ai/Yi-1.5-6B @ sbc_8g: Q2_K
+    text.chat/01-ai/Yi-1.5-6B @ phone_8g: Q2_K
+    text.chat/01-ai/Yi-1.5-6B @ jetson_8g: Q2_K
+    text.chat/01-ai/Yi-1.5-6B @ cpu_4c_8g: Q2_K
+R6_more_permissive_than_base: 33
+    Armaggheddon/yolo11-document-layout (A) < base Ultralytics/YOLO11 (C)
+    Enos-123/traffic-accident-detection-yolo11x (A) < base Ultralytics/YOLO11 (C)
+    LiAutoAD/Ristretto-3B (A) < base Qwen/Qwen2.5-3B-Instruct (D)
+    OpenGVLab/ScaleCUA-3B (A) < base Qwen/Qwen2.5-VL-3B-Instruct (D)
+    Subh775/Threat-Detection-YOLOv8n (A) < base Ultralytics/YOLOv8 (C)
+R7_reference_eligibility: 1
+    retrieval.embeddings/mteb_mean/overall: JCorners/Ingot-8B-R3 has no known weight file
+R8_published_score_dated_at_build: 272
+    BidirLM/BidirLM-270M-Embedding mteb_mean
+    BidirLM/BidirLM-Omni-2.5B-Embedding mteb_mean
+    DAMO-NLP-SG/VideoLLaMA3-7B videomme
+    DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B mmau
+    GeoGPT-Research-Project/GeoEmbedding mteb_mean
+R9_bits_per_weight_implausible: 188 (report only)
+    AICP-Labs/qwen3-32b-dflash-en-zh::bf16: 79.72 bits/weight (5.138 GB, 0.516B params)
+    Alpha-VLLM/Lumina-DiMOO::bf16: 0.29 bits/weight (0.293 GB, 8.08B params)
+    AuroraAI-Research/Aurora2-400M-A20M::f32: 64.00 bits/weight (3.197 GB, 0.4B params)
+    BAAI/nova-d48w1024-osp480::f16: 90.83 bits/weight (7.329 GB, 0.646B params)
+    BestWishYsh/Helios-Base::f32: 76.99 bits/weight (137.731 GB, 14.3B params)
+R10_precision_variant_unlinked: 31 (report only)
+    1038lab/Qwen-Image-Edit-2511-FP8 -> Qwen/Qwen-Image-Edit-2511 (base_model: None)
+    DFloat11/Wan2.2-I2V-A14B-DF11 -> Wan-AI/Wan2.2-I2V-A14B (base_model: None)
+    DFloat11/Wan2.2-T2V-A14B-DF11 -> Wan-AI/Wan2.2-T2V-A14B (base_model: None)
+    KRAFTON/Raon-Speech-9B-FP8 -> KRAFTON/Raon-Speech-9B (base_model: None)
+    Lightricks/LTX-2.3-fp8 -> Lightricks/LTX-2.3 (base_model: None)

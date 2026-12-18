@@ -1,0 +1,93 @@
+name: snapshot-correct
+# Builds a corrected snapshot (e.g. 2026-12.1) from the SAME raw inputs and the SAME pipeline code as the
+# original snapshot, plus only the fixes in snapshots/fix-<version>/pipeline.patch. Runs offline (network
+# disabled, clock set to the original build date), checks the data rules on the result, writes a
+# before/after changelog, and commits the outputs to snapshots/<version>/ on the branch that ran it.
+on:
+  push:
+    branches: ["claude/**"]
+    paths: ["snapshots/fix-*/pipeline.patch", "ci/workflows/snapshot-correct.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+env:
+  VERSION: "2026-12.2"
+  BUILD_RUN: "48736974820"                                   # data build of snapshot 2026-12 (raw inputs)
+  BUILD_SHA: "a7ac8df2d9b931718a4b225b9798cc00a3c57a00"      # pipeline code that built it
+  SNAP_COMMIT: "cd2fa044950738f35e557fc2b208d0b036d03e4b"    # commit holding the released 2026-12 atlas.json
+concurrency:
+  group: snapshot-correct-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  correct:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Stage tools and the original snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/fix
+          cp "snapshots/fix-$VERSION/pipeline.patch" tools/offline_rebuild.py tools/check_snapshot_rules.py \
+             tools/snapshot_changelog.py /tmp/fix/
+          git show "$SNAP_COMMIT:site/data/atlas.json" > /tmp/fix/old.json
+          sha256sum /tmp/fix/old.json
+          git checkout -q "$BUILD_SHA"
+          git apply /tmp/fix/pipeline.patch
+          git diff --stat
+      - uses: actions/download-artifact@v4
+        with:
+          name: raw-${{ env.BUILD_RUN }}
+          path: raw
+          run-id: ${{ env.BUILD_RUN }}
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get install -y -q faketime
+      - run: pip install -q -e ".[dev]"
+      - name: Offline rebuild with the fixes
+        run: |
+          set -uo pipefail
+          # exits 1 because the result differs from the original snapshot, which is the point
+          python /tmp/fix/offline_rebuild.py --raw raw --committed /tmp/fix/old.json --out /tmp/fix/raw_manifest.tsv | tail -60 || true
+          cp site/data/atlas.json /tmp/fix/build1.json
+          # start the second rebuild from the same site/data/atlas.json as the first (the pipeline reads the
+          # previous references from it), so only the raw inputs and the code decide the result
+          git show HEAD:site/data/atlas.json > site/data/atlas.json
+          # identity check: a second offline rebuild from the same inputs must give the same file
+          python /tmp/fix/offline_rebuild.py --raw raw --committed /tmp/fix/build1.json --out /tmp/fix/raw_manifest2.tsv \
+            | grep "^OFFLINE_REBUILD\|^DIFF" | head -20 > /tmp/fix/rebuild_identity.txt || true
+          cat /tmp/fix/rebuild_identity.txt
+          python - <<'PY'
+          import json, os
+          d = json.load(open("site/data/atlas.json"))
+          d["atlas_version"] = os.environ["VERSION"]
+          json.dump(d, open("/tmp/fix/new.json", "w"), separators=(",", ":"))
+          PY
+      - name: Rule check and changelog
+        run: |
+          set -uo pipefail
+          python /tmp/fix/check_snapshot_rules.py /tmp/fix/old.json --json /tmp/fix/rules_before.json > /tmp/fix/rules_before.txt || true
+          python /tmp/fix/check_snapshot_rules.py /tmp/fix/new.json --json /tmp/fix/rules_after.json > /tmp/fix/rules_after.txt || true
+          cat /tmp/fix/rules_before.txt /tmp/fix/rules_after.txt
+          python /tmp/fix/snapshot_changelog.py /tmp/fix/old.json /tmp/fix/new.json > /tmp/fix/CHANGELOG.md
+          head -40 /tmp/fix/CHANGELOG.md
+      - name: Commit outputs
+        run: |
+          set -euo pipefail
+          git checkout -q -f "${{ github.ref_name }}"
+          git pull -q --ff-only origin "${{ github.ref_name }}" || true
+          out="snapshots/$VERSION"; mkdir -p "$out"
+          cp /tmp/fix/new.json "$out/atlas-$VERSION.json"
+          cp /tmp/fix/CHANGELOG.md /tmp/fix/rules_before.json /tmp/fix/rules_after.json /tmp/fix/rules_before.txt \
+             /tmp/fix/rules_after.txt /tmp/fix/raw_manifest.tsv /tmp/fix/rebuild_identity.txt "$out/"
+          (cd "$out" && sha256sum "atlas-$VERSION.json" > "atlas-$VERSION.json.sha256")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$out"
+          git commit -q -m "snapshot $VERSION: corrected build from run ${{ github.run_id }}" || exit 0
+          git push origin HEAD:${{ github.ref_name }}
