@@ -9,7 +9,7 @@ not_legal_advice: Tiers summarise our reading of each license text and quote the
 generated_by: tools/build_license_audit.py from curated/license_audit/{licenses,families}.yaml
 tier_counts:
   A: 228
-  B: 47
+  B: 49
   C: 4
   D: 28
   E: 15
@@ -10385,6 +10385,87 @@ families:
   confidence: high
   reviewed_by: claude-draft (owner review pending)
   last_checked: '2026-12-01'
+- family: mistralai/nemochonk-nano
+  area: text
+  license_id: LicenseRef-mistral-5-ecosystem-owl
+  license_name: Mistral 5 Ecosystem Open-Weight License
+  license_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+  tier: B
+  conditions:
+  - type: maas_restriction
+    clause: If (i) the Licensee or any of its affiliates operates a Model as a Service business, or (ii) the aggregate
+      revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies)
+      in total over any consecutive 12 months, then the Licensee must enter into a separate commercial license with
+      Mistral before using the Model or its derivative works for any purpose.
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Model.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: &id017
+    internal_tool: Allowed unless the company (with affiliates) has more than US$1B revenue over 12 months or runs
+      a Model-as-a-Service business; temporary internal testing and benchmarking is exempt.
+    saas: Allowed for companies under US$1B revenue; "Model as a Service" (third parties control inputs, parameters
+      or training data via API or endpoints) needs a separate license. End-user products with the model embedded
+      in specific features are not Model as a Service.
+    api_resale: Offering inference or post-training to third parties is Model as a Service and needs a separate
+      license.
+  treatment_note: '* Modified MIT: free for most users, but Model-as-a-Service operators and companies with more
+    than US$1B annual revenue need a separate license from Mistral for any use beyond temporary internal testing;
+    the atlas classifies it as tier B.'
+  gated_access: false
+  repos_checked:
+  - mistralai/NemoChonk-Nano-95B-A7B-Preview
+  source_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+  hf_license_tags:
+    other: 1
+  selected_because: 'explicit include: Mistral 5 release (NemoChonk), modified MIT'
+  edge_member: false
+  fits_16gb_member: false
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-18'
+- family: mistralai/nemochonk-flash
+  area: text
+  license_id: LicenseRef-mistral-5-ecosystem-owl
+  license_name: Mistral 5 Ecosystem Open-Weight License
+  license_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+  tier: B
+  conditions:
+  - type: maas_restriction
+    clause: If (i) the Licensee or any of its affiliates operates a Model as a Service business, or (ii) the aggregate
+      revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies)
+      in total over any consecutive 12 months, then the Licensee must enter into a separate commercial license with
+      Mistral before using the Model or its derivative works for any purpose.
+  - type: attribution
+    clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+      portions of the Model.
+  use_cases:
+    internal_tool: conditional
+    saas: conditional
+    on_device: conditional
+    finetune_redistribute: conditional
+    api_resale: conditional
+  use_case_notes: *id017
+  treatment_note: '* Modified MIT: free for most users, but Model-as-a-Service operators and companies with more
+    than US$1B annual revenue need a separate license from Mistral for any use beyond temporary internal testing;
+    the atlas classifies it as tier B.'
+  gated_access: false
+  repos_checked:
+  - mistralai/NemoChonk-Flash-422B-A24B-Preview
+  source_url: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/blob/main/LICENSE.md
+  hf_license_tags:
+    other: 1
+  selected_because: 'explicit include: Mistral 5 release (NemoChonk), modified MIT'
+  edge_member: false
+  fits_16gb_member: false
+  confidence: high
+  reviewed_by: claude-draft (owner review pending)
+  last_checked: '2026-12-18'
 open_questions:
 - family: openai/clip-vit
   license_id: LicenseRef-unlicensed-card
