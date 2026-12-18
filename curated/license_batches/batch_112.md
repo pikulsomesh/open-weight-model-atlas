@@ -2,6 +2,29 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `scratchyone/anon`
+
+- Representative repo: https://huggingface.co/scratchyone/anon-1b (1,032 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/scratchyone/anon-1b/blob/main/NOTICE
+
+```text
+Gemma is provided under and subject to the Gemma Terms of Use found at ai.google.dev/gemma/terms
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+This is a Gemma derivative, distributed under the [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and the [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy). The training text was transcribed from publicly posted screenshots, and the original posts belong to their anonymous authors.
+```
+
 ## Family `aubmindlab/aragpt2-medium`
 
 - Representative repo: https://huggingface.co/aubmindlab/aragpt2-medium (1,030 downloads)
@@ -180,17 +203,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ## Family `helpingai/helvete`
 
 - Representative repo: https://huggingface.co/HelpingAI/HELVETE-3B (979 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `bingsu/llama`
-
-- Representative repo: https://huggingface.co/Bingsu/llama-190m-arch (975 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E

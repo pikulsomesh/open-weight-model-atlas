@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-18T00:30:25Z",
- "records": 17483,
- "cells": 60020,
- "edge_models": 4168,
- "reference_models": 1262,
+ "generated_at": "2026-12-18T09:07:58Z",
+ "records": 17493,
+ "cells": 60070,
+ "edge_models": 4173,
+ "reference_models": 1267,
  "edge_models_by_evidence": {
-  "cataloged": 4168,
+  "cataloged": 4173,
   "quality_MEASURED": 162,
   "quality_PREDICTED": 152,
   "quality_PUBLISHED": 374,
@@ -20,37 +20,37 @@
   "vision": 1036,
   "retrieval": 636,
   "audio": 175,
-  "speech": 607,
+  "speech": 611,
   "multimodal": 54,
   "video": 134,
-  "image_generation": 158
+  "image_generation": 159
  },
  "reference_models_by_area": {
-  "vision": 254,
-  "text": 365,
+  "vision": 257,
+  "text": 366,
   "image_generation": 149,
   "audio": 64,
   "video": 247,
   "retrieval": 57,
   "multimodal": 77,
-  "speech": 49
+  "speech": 50
  },
  "license_tiers": {
-  "A": 2656,
-  "E": 1014,
-  "D": 293,
+  "A": 2659,
+  "E": 1015,
+  "D": 294,
   "B": 138,
   "C": 67
  },
  "size_bands": {
   "4-10b": 749,
-  "1-2b": 477,
-  "lt1b": 2350,
-  "2-4b": 592
+  "1-2b": 479,
+  "lt1b": 2352,
+  "2-4b": 593
  },
- "params_estimated": 729,
+ "params_estimated": 733,
  "quant_methods": {
-  "none": 4157,
+  "none": 4162,
   "gguf": 9781,
   "torch_dynamic": 1672,
   "ternary": 17,
@@ -74,7 +74,7 @@
    "scored": 2
   },
   "imagegen.t2i": {
-   "models": 123,
+   "models": 124,
    "scored": 12
   },
   "multimodal.generalist": {
@@ -90,15 +90,15 @@
    "scored": 26
   },
   "speech.asr": {
-   "models": 331,
+   "models": 332,
    "scored": 58
   },
   "speech.s2s": {
-   "models": 48,
+   "models": 49,
    "scored": 2
   },
   "speech.tts": {
-   "models": 230,
+   "models": 232,
    "scored": 24
   },
   "speech.voice_cloning": {
@@ -160,7 +160,7 @@
  },
  "targets": {
   "edge_models": [
-   4168,
+   4173,
    2500
   ],
   "text_models": [
@@ -172,7 +172,7 @@
    300
   ],
   "speech_models": [
-   607,
+   611,
    300
   ],
   "vision_models": [
@@ -180,7 +180,7 @@
    500
   ],
   "image_generation_models": [
-   158,
+   159,
    100
   ],
   "video_models": [

@@ -2,6 +2,23 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `opengvlab/internvl2-llama3`
+
+- Representative repo: https://huggingface.co/OpenGVLab/InternVL2-Llama3-76B (573 downloads)
+- Other repos: none
+- HF license tags in family: llama3
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+This project is released under the MIT License. This project uses the pre-trained Hermes-2-Theta-Llama-3-70B as a component, which is licensed under the Llama 3 Community License.
+```
+
 ## Family `keremberke/yolov8m-protective-equipment-detection`
 
 - Representative repo: https://huggingface.co/keremberke/yolov8m-protective-equipment-detection (570 downloads)
@@ -351,31 +368,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `webbrain-one/webbrain-lingloop-2`
-
-- Representative repo: https://huggingface.co/webbrain-one/WebBrain-LingLoop-2-8B-A1.3B (530 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-`inclusionAI/Ling-3.0-tiny` and `inclusionAI/Ling-3.0-flash-VL` are MIT. `antdigital-ai/LingDT-Decision-Fast-1.0` publishes no license file, so this merged release is marked `license: other`. Questions and benchmark requests: [github.com/webbrain-one](https://github.com/webbrain-one) and [webbrain.one](https://webbrain.one/).
-
-ʼʼʼbibtex
-@misc{lingloop2_2026,
-      title        = {WebBrain-LingLoop-2-8B-A1.3B},
-      author       = {WebBrain Team},
-      year         = {2026},
-      publisher    = {Hugging Face},
-      howpublished = {\url{https://huggingface.co/webbrain-one/WebBrain-LingLoop-2-8B-A1.3B}}
-}
-ʼʼʼ
-```
 
