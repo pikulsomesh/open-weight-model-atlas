@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-17T04:45:31Z",
+ "generated_at": "2026-12-18T02:09:20Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -3515,6 +3515,27 @@
      "quant_method": "none",
      "disk_gb": 0.378,
      "min_mem_gb": 0.88
+    }
+   ]
+  },
+  {
+   "model_id": "Suraj527/srota-turn",
+   "sub_area": "audio.understanding",
+   "params_total": 199778562.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 509,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Suraj527/srota-turn::f32",
+     "repo": "Suraj527/srota-turn",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.799,
+     "min_mem_gb": 1.3
     }
    ]
   },
@@ -7095,6 +7116,27 @@
      "quant_method": "none",
      "disk_gb": 4.361,
      "min_mem_gb": 5.86
+    }
+   ]
+  },
+  {
+   "model_id": "data-archetype/dflow_2b",
+   "sub_area": "imagegen.t2i",
+   "params_total": 2133866592.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 1002,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "data-archetype/dflow_2b::bf16",
+     "repo": "data-archetype/dflow_2b",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 6.652,
+     "min_mem_gb": 8.15
     }
    ]
   },
@@ -109640,6 +109682,27 @@
    ]
   },
   {
+   "model_id": "Jiwawa/Jiwawa1.2-3B",
+   "sub_area": "text.chat",
+   "params_total": 2931731456.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 191,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "Jiwawa/Jiwawa1.2-3B::bf16",
+     "repo": "Jiwawa/Jiwawa1.2-3B",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 5.864,
+     "min_mem_gb": 6.9
+    }
+   ]
+  },
+  {
    "model_id": "arcee-ai/Llama-Spark",
    "sub_area": "text.chat",
    "params_total": 8030261248.0,
@@ -109859,6 +109922,97 @@
      "quant_method": "gguf",
      "disk_gb": 3.083,
      "min_mem_gb": 4.12
+    }
+   ]
+  },
+  {
+   "model_id": "Akahsizrr/voltron-1.4-mini",
+   "sub_area": "text.chat",
+   "params_total": 1990945536.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "1-2b",
+   "hf_downloads": 179,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::bf16",
+     "repo": "Akahsizrr/voltron-1.4-mini",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 3.982,
+     "min_mem_gb": 4.68
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-q8_0",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 2.125,
+     "min_mem_gb": 2.83
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-q6_k",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.643,
+     "min_mem_gb": 2.34
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-q5_k_m",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.439,
+     "min_mem_gb": 2.14
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-q4_k_m",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.247,
+     "min_mem_gb": 1.95
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-iq4_xs",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 1.15,
+     "min_mem_gb": 1.85
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-q3_k_m",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.028,
+     "min_mem_gb": 1.73
+    },
+    {
+     "record_id": "Akahsizrr/voltron-1.4-mini::gguf-q2_k",
+     "repo": "mradermacher/voltron-1.4-mini-GGUF",
+     "file": "voltron-1.4-mini.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.836,
+     "min_mem_gb": 1.54
     }
    ]
   },

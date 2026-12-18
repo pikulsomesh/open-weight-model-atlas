@@ -1,6 +1,28 @@
-# License batch 127 (2026-12-17)
+# License batch 127 (2026-12-18)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `matthijs/mms-tts-eng`
+
+- Representative repo: https://huggingface.co/Matthijs/mms-tts-eng (114 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `abacusai/dracarys`
+
+- Representative repo: https://huggingface.co/abacusai/Dracarys-72B-Instruct (113 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/Qwen/Qwen2-72B-Instruct/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `yaolily/timechat-captioner-grpo`
 
@@ -10,6 +32,17 @@
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/embeddinggemma-biomed`
+
+- Representative repo: https://huggingface.co/google/embeddinggemma-biomed (109 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
@@ -328,49 +361,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/DuoNeural/Cosmos3-Nano-Abliterated (94 downloads)
 - Other repos: none
 - HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `yifanzhang114/slime-vicuna`
-
-- Representative repo: https://huggingface.co/yifanzhang114/SliME-vicuna-7B (44 downloads)
-- Other repos: yifanzhang114/SliME-vicuna-13B
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Llama 2 is licensed under the LLAMA 2 Community License, 
-Copyright (c) Meta Platforms, Inc. All Rights Reserved.
-
-**Where to send questions or comments about the model:**
-https://github.com/yfzhang114/SliME/issues
-```
-
-## Family `argilla-warehouse/llama-3.1`
-
-- Representative repo: https://huggingface.co/argilla-warehouse/Llama-3.1-8B-MagPie-Ultra (86 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `sentientagi/dobby-mini-leashed-llama-3.1`
-
-- Representative repo: https://huggingface.co/SentientAGI/Dobby-Mini-Leashed-Llama-3.1-8B (72 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
