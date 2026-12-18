@@ -1,0 +1,1 @@
+{"Qwen/Qwen3.5-9B|Q8_0|32768|forced": {"59": [1, true, 32774, false, true, 0.004], "71": [1, true, 32774, false, true, 0.038], "93": [0, false, 14881, false, false, 0.317], "100": [1, true, 32770, false, true, 0.028], "145": [1, true, 32770, false, true, 0.08]}}
