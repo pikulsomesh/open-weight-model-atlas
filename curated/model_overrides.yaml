@@ -62,3 +62,11 @@ overrides:
     set: {params_total: 8930000000}
     reason: "Audio/vision understanding uses the Thinker (Qwen2.5-7B LM) plus its audio and vision encoders, about 8.9B parameters (ggml-org GGUF: 7.6B LM in the Q8_0 file + 1.3B in the f16 mmproj). The Hub count (10.7B) adds the Talker and token2wav speech-output modules, which MMAU and the other understanding metrics do not use. llama.cpp supports this model's audio input (docs/multimodal.md, 'Qwen2.5 Omni: audio input, vision input'). Catalog recall / audio-understanding gap, 2026-12-09."
     source: https://huggingface.co/ggml-org/Qwen2.5-Omni-7B-GGUF
+  - model_id: mistralai/NemoChonk-Nano-95B-A7B-Preview
+    set: {sub_area: vision.vqa, params_total: 95200000000}
+    reason: "Mistral 5 Nano: text and image input, text output, with no pipeline tag on the Hub, so classify dropped it (live update run 50233298834). Same sub-area as Hub-tagged image-text-to-text peers; model card gives 95.2B total, 6.7B active"
+    source: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview
+  - model_id: mistralai/NemoChonk-Flash-422B-A24B-Preview
+    set: {sub_area: vision.vqa, params_total: 422100000000}
+    reason: "Mistral 5 Flash: text and image input, text output, with no pipeline tag on the Hub, so classify dropped it (live update run 50233298834). Model card gives 422.1B total, 24.1B active"
+    source: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
