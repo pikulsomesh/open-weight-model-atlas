@@ -465,6 +465,114 @@ The code and Model Materials are provided "AS IS," without warranties or liabili
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `chatrlabs/chatrxl-uncensored`
+
+- Representative repo: https://huggingface.co/chatrlabs/ChatrXL-Uncensored (18,530 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/chatrlabs/ChatrXL-Uncensored/blob/main/LICENSE
+
+```text
+CHATR LABS MODEL LICENSE 1.0
+Copyright (c) 2026 ChatR Labs. All rights reserved.
+
+1. Grant of Rights
+
+Subject to the terms of this License, ChatR Labs grants you a perpetual,
+worldwide, non-exclusive, royalty-free license to use, reproduce, distribute,
+modify, and create derivative works of the ChatrXL Uncensored model weights and the
+accompanying documentation (together, the "Model"), including for commercial
+purposes.
+
+2. Conditions
+
+a. You must retain this License and the NOTICE file in all copies or
+   substantial portions of the Model.
+
+b. You must provide recipients of the Model with a copy of this License.
+
+c. If you modify the Model, you must cause the modified files to carry
+   prominent notices stating that you changed the files.
+
+d. You may not use the names "Chatr Labs", "ChatrXL Uncensored", or any associated
+   names or logos to endorse or promote products derived from the Model
+   without prior written permission from ChatR Labs.
+
+3. Acceptable Use
+
+You may not use the Model to:
+
+a. violate any applicable law or regulation;
+
+b. create, distribute, or promote child sexual abuse material;
+
+c. create or distribute non-consensual intimate imagery, or deepfakes of
+   real people without their consent;
+
+d. harass, threaten, defame, or intentionally harm any person or group;
+
+e. infringe the intellectual property, privacy, or publicity rights of
+   others.
+
+4. No Warranty
+
+THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. YOU BEAR ALL RISK
+ARISING FROM YOUR USE OF THE MODEL.
+
+5. Limitation of Liability
+
+IN NO EVENT SHALL CHATR LABS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE MODEL OR THE USE OR OTHER DEALINGS
+IN THE MODEL.
+
+6. Termination
+
+Your rights under this License terminate automatically if you breach any of
+its terms. Upon termination, you must cease all use and distribution of the
+Model and destroy any copies you hold.
+
+7. Contact
+
+Licensing questions: hello@chatrlabs.com
+
+```
+
+### `NOTICE` (verbatim)
+Source: https://huggingface.co/chatrlabs/ChatrXL-Uncensored/blob/main/NOTICE
+
+```text
+ChatrXL Uncensored is released by ChatR Labs.
+Copyright (c) 2026 ChatR Labs. All rights reserved.
+
+Base model: Babes by Stable Yogi (SDXL), custom build.
+Acquired and relicensed by ChatR Labs.
+
+Licensed under the Chatr Labs Model License 1.0 (see LICENSE).
+
+Model page: https://huggingface.co/chatrlabs/ChatrXL-Uncensored
+Code and examples: https://github.com/chatrlabs/ChatrXL-Uncensored
+Contact: hello@chatrlabs.com
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Released by **Chatr Labs**.
+
+Distributed under the [Chatr Labs Model License 1.0](./LICENSE). Commercial use and derivative works are permitted; attribution and the acceptable-use terms apply. See [Notice](./Notice) for attribution.
+
+Licensing questions: [hello@chatrlabs.com](mailto:hello@chatrlabs.com)
+```
+
 ## Family `akhooli/arabic-sbert`
 
 - Representative repo: https://huggingface.co/akhooli/Arabic-SBERT-100K (18,456 downloads)
@@ -541,29 +649,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `openbmb/minicpm-v-2-6`
-
-- Representative repo: https://huggingface.co/openbmb/MiniCPM-V-2_6 (18,105 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-#### Model License
-* The code in this repo is released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License. 
-* The usage of MiniCPM-V series model weights must strictly follow [MiniCPM Model License.md](https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md).
-* The models and weights of MiniCPM are completely free for academic research. After filling out a ["questionnaire"](https://modelbest.feishu.cn/share/base/form/shrcnpV5ZT9EJ6xYjh3Kx0J6v8g) for registration, MiniCPM-V 2.6 weights are also available for free commercial use.
-
-
-#### Statement
-* As an LMM, MiniCPM-V 2.6 generates contents by learning a large mount of multimodal corpora, but it cannot comprehend, express personal opinions or make value judgement. Anything generated by MiniCPM-V 2.6 does not represent the views and positions of the model developers
-* We will not be liable for any problems arising from the use of the MinCPM-V models, including but not limited to data security issues, risk of public opinion, or any risks and problems arising from the misdirection, misuse, dissemination or misuse of the model.
-```
 

@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `lightricks/ltx-video-0.9.7-distilled`
+
+- Representative repo: https://huggingface.co/Lightricks/LTX-Video-0.9.7-distilled (3,240 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `minimaxai/minimax-text-01`
 
 - Representative repo: https://huggingface.co/MiniMaxAI/MiniMax-Text-01 (3,234 downloads)
@@ -377,17 +388,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Other repos: 5CD-AI/Vintern-3B-beta, 5CD-AI/Vintern-1B-v2
 - HF license tags in family: cc-by-nc-4.0, other
 - Current atlas tier (pre-audit): D, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `inclusionai/singvl-s1`
-
-- Representative repo: https://huggingface.co/inclusionAI/SingVL_S1_4B (3,090 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 

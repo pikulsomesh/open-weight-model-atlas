@@ -2,6 +2,31 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `ideogram-ai/ideogram-4.6-dev`
+
+- Representative repo: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev (9,175 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+- **Code** (this repository, including the magic-prompt system prompts):
+  Apache-2.0, see [LICENSE.md](https://github.com/ideogram-oss/ideogram4.6/blob/main/LICENSE.md).
+- **Model weights** (all three repos in the [Model Zoo](#model-zoo)):
+  [Ideogram 4.6 Non-Commercial](https://huggingface.co/ideogram-ai/Ideogram-4.6-dev/blob/main/model_licenses/LICENSE-IDEOGRAM-4-6-NON-COMMERCIAL).
+  It allows non-commercial use, and commercial use if your total annual revenue
+  (including affiliates) is under US$1M. Offering the model to others as an API
+  or hosting service is not covered and needs a separate agreement with
+  Ideogram. For commercial use beyond these terms or API deals, contact [sales@ideogram.ai](mailto:sales@ideogram.ai). The license also covers what you may do with generated images, so
+  read it before you build on the model.
+```
+
 ## Family `jondurbin/bagel`
 
 - Representative repo: https://huggingface.co/jondurbin/bagel-8b-v1.0 (9,148 downloads)
@@ -617,17 +642,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `keremberke/yolov5m-license-plate`
-
-- Representative repo: https://huggingface.co/keremberke/yolov5m-license-plate (8,834 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

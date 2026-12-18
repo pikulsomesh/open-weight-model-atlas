@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `bodhan-ai/indic-ocr`
+
+- Representative repo: https://huggingface.co/bodhan-ai/indic-ocr (1,558 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nihui-szyl/h3-ncnn`
 
 - Representative repo: https://huggingface.co/nihui-szyl/h3-ncnn (1,530 downloads)
@@ -328,17 +339,6 @@ Report reproducible model or packaging issues through the repository's [Discussi
 - Representative repo: https://huggingface.co/bigscience/bloomz-1b1 (1,485 downloads)
 - Other repos: none
 - HF license tags in family: bigscience-bloom-rail-1.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ceia-ufg/gemma-3-gaia`
-
-- Representative repo: https://huggingface.co/CEIA-UFG/Gemma-3-Gaia-PT-BR-4b-it (1,484 downloads)
-- Other repos: none
-- HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
