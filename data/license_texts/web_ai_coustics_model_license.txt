@@ -1,6 +1,6 @@
 Source: https://ai-coustics.com/legal/model-license
 
-Model License 
+Model License | ai-coustics
 
 Model License
 
@@ -106,17 +106,25 @@ Invalid or unincorporated standard terms are replaced by statutory provisions; t
 
 Contact: ai-coustics GmbH, Rosenthaler Str. 38/4, 10178 Berlin, Germany; support@ai-coustics.com.
 
-Bring real-time audio intelligence into your voice AI stack
+Test it on your own calls.
 
-Bring real-time audio intelligence into your voice AI stack
+Test it on your own calls.
 
-Bring real-time audio intelligence into your voice AI stack
+Run your real traffic through our SDK for 30 days and compare the transcripts.
+
+Run your real traffic through our SDK for 30 days and compare the transcripts.
+
+Run your real traffic through our SDK for 30 days and compare the transcripts.
 
 Speak to an expert
 
-Try it out
+Try it free
 
 ai-coustics
+
+Get product updates and news
+
+You can unsubscribe anytime. See our Privacy Policy.
 
 Solutions
 
@@ -136,19 +144,37 @@ VAD
 
 Rook
 
+Developers
+
+Documentation
+
+Developer platform
+
+Github
+
+Resources
+
+Blog
+
+Glossary
+
+Video library
+
+Brand kit
+
+Quantitative benchmarks
+
+Qualitative benchmarks
+
 Company
 
 About
-
-Blog
 
 Contact
 
 Support
 
 Careers
-
-Glossary
 
 General
 
@@ -162,8 +188,10 @@ Privacy Policy
 
 Terms of Service
 
+Privacy Settings
+
 Â© ai-coustics GmbH
 
-Tyto 1.2 is free for new users during the trial and for existing customers until 15 December. Try it now â
+Tyto 1.2 is free for new and existing customers until 31 December. Try it now â
 
-Tyto 1.2 is free in trial, and for customers until 15 Dec â
+Tyto 1.2 is free in trial, and for customers until 31 Dec â

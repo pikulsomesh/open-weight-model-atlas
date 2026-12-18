@@ -1,18 +1,18 @@
 {
- "run_at": "2026-12-01T01:50:55+00:00",
- "models_listed": 9145,
- "families_total": 6400,
- "families_chosen": 273,
+ "run_at": "2026-12-18T06:00:29+00:00",
+ "models_listed": 9163,
+ "families_total": 6251,
+ "families_chosen": 274,
  "per_area_selected": {
   "retrieval": 15,
   "speech": 15,
-  "text": 15,
   "vision_language": 15,
+  "text": 15,
   "classic_vision": 15,
   "image_generation": 15
  },
- "unique_license_texts": 48,
- "hub_calls": 956,
+ "unique_license_texts": 54,
+ "hub_calls": 953,
  "token": true,
  "args": {
   "per_tag": 400,
