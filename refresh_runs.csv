@@ -16,4 +16,6 @@ run_id,started_at,event,conclusion,pr,outcome
 50066732388,2026-12-17T13:42:38Z,schedule,success,115,superseded
 50173245087,2026-12-17T22:29:18Z,schedule,success,118,superseded
 50233298834,2026-12-18T05:34:45Z,workflow_dispatch,success,121,merged
-50272800863,2026-12-18T10:07:19Z,workflow_dispatch,in_progress,,in_progress
+50272800863,2026-12-18T10:07:19Z,workflow_dispatch,success,123,merged
+50303074607,2026-12-18T13:16:07Z,schedule,success,125,superseded
+50401462730,2026-12-18T22:26:28Z,schedule,queued,,queued

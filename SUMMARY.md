@@ -1,6 +1,6 @@
 # Atlas growth record
 
-Generated 2026-12-18 10:40 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
+Generated 2026-12-18 22:27 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
 
 ## Catalog at milestones
 
@@ -9,11 +9,11 @@ Generated 2026-12-18 10:40 UTC by `tools/growth_stats.py` (workflow `growth-stat
 | site live | 2026-12-01 | 4,633 | 3,708 | 925 | 13,661 | 11 | 36 |
 | first monthly snapshot (2026-12) | 2026-12-11 | 5,225 | 4,077 | 1,148 | 16,965 | 1,847 | 160 |
 | public announcement | 2026-12-14 | 5,314 | 4,119 | 1,195 | 17,125 | 1,849 | 160 |
-| now | 2026-12-18 | 5,440 | 4,173 | 1,267 | 17,493 | 1,862 | 162 |
+| now | 2026-12-18 | 5,478 | 4,196 | 1,282 | 17,596 | 1,862 | 162 |
 
 ## Daily live updates
 
-18 scheduled or manual refresh runs on main; 11 merged an update, 6 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
+20 scheduled or manual refresh runs on main; 12 merged an update, 7 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
 
 | merged (UTC) | PR | records admitted | edge added | edge before → after | reference before → after | speed rows measured |
 |---|---:|---:|---:|---|---|---:|
@@ -28,8 +28,9 @@ Generated 2026-12-18 10:40 UTC by `tools/growth_stats.py` (workflow `growth-stat
 | 2026-12-16 22:27 | #113 | 25 | 14 | 4,153 → 4,167 | 1,220 → 1,225 | 8 |
 | 2026-12-17 05:19 | #114 | 25 | 10 | 4,167 → 4,177 | 1,225 → 1,233 | 1 |
 | 2026-12-18 09:22 | #121 | 25 | 5 | 4,168 → 4,173 | 1,262 → 1,267 | 3 |
+| 2026-12-18 12:54 | #123 | 25 | 2 | 4,173 → 4,175 | 1,267 → 1,275 | 0 |
 
-Live updates added 111 edge and 108 reference models in total.
+Live updates added 113 edge and 116 reference models in total.
 
 ## Engagement
 
@@ -40,4 +41,4 @@ Live updates added 111 edge and 108 reference models in total.
 
 Clones include the project's own GitHub Actions checkouts (every workflow job clones the repository), so they measure activity, not people. Views count github.com pages only; site visits are counted separately by GoatCounter from its start date.
 
-Collection status: traffic ok; site visits ok.
+Collection status: traffic ok; site visits skipped: GoatCounter answered 404.
