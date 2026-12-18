@@ -21,3 +21,5 @@ urls:
   bigscience_bloom_rail_1.0: https://huggingface.co/spaces/bigscience/license/raw/main/license.md
   qwen2.5_72b_license: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/resolve/main/LICENSE
   hai_def_terms: https://developers.google.com/health-ai-developer-foundations/terms
+  mistral_5_ecosystem_owl_nano: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/resolve/main/LICENSE.md
+  mistral_5_ecosystem_owl_flash: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview/resolve/main/LICENSE.md

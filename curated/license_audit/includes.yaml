@@ -32,3 +32,4 @@ include:
   - {model_id: Ultralytics/YOLOv8, why: "AGPL detection example"}
   - {model_id: PekingU/rtdetr_r50vd, why: "permissive detection"}
   - {model_id: microsoft/Florence-2-large, why: "small vision foundation model"}
+  - {model_id: mistralai/NemoChonk-Nano-95B-A7B-Preview, why: "Mistral 5 Nano (NemoChonk), modified MIT with revenue/MaaS carve-out"}
