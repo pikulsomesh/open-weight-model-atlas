@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T12:40:54Z",
+ "generated_at": "2026-12-18T17:52:56Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -111735,6 +111735,97 @@
    ]
   },
   {
+   "model_id": "HuggingFaceSwarms/SmolSwarm-9B",
+   "sub_area": "text.chat",
+   "params_total": 9409813744.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 198,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-q8_0",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 9.528,
+     "min_mem_gb": 10.56
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-q6_k",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 7.79,
+     "min_mem_gb": 8.83
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-q5_k_m",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 6.886,
+     "min_mem_gb": 7.92
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-q4_k_m",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.8,
+     "min_mem_gb": 6.84
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-iq4_xs",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 5.228,
+     "min_mem_gb": 6.26
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-q3_k_m",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.459,
+     "min_mem_gb": 5.5
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-iq2_m",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.529,
+     "min_mem_gb": 4.57
+    },
+    {
+     "record_id": "HuggingFaceSwarms/SmolSwarm-9B::gguf-q2_k",
+     "repo": "bartowski/HuggingFaceSwarms_SmolSwarm-9B-GGUF",
+     "file": "HuggingFaceSwarms_SmolSwarm-9B-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.637,
+     "min_mem_gb": 4.67
+    }
+   ]
+  },
+  {
    "model_id": "arcee-ai/Llama-Spark",
    "sub_area": "text.chat",
    "params_total": 8030261248.0,
@@ -112766,6 +112857,27 @@
      "quant_method": "gguf",
      "disk_gb": 2.02,
      "min_mem_gb": 3.06
+    }
+   ]
+  },
+  {
+   "model_id": "SupraLabs/MathSupra-85M-SFT",
+   "sub_area": "text.chat",
+   "params_total": 85135291.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 92,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "SupraLabs/MathSupra-85M-SFT::bf16",
+     "repo": "SupraLabs/MathSupra-85M-SFT",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.17,
+     "min_mem_gb": null
     }
    ]
   },
