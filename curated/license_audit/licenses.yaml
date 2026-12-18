@@ -885,3 +885,21 @@ licenses:
     saas: Bound by the HAI-DEF Prohibited Use Policy; clinical use may need Health Regulatory Authorization.
     finetune_redistribute: Pass on the section 3.2 use restrictions and ship the Notice file.
   confidence: high
+
+- id: LicenseRef-mistral-5-ecosystem-owl
+  name: Mistral 5 Ecosystem Open-Weight License
+  url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+  text_file: web_mistral_5_ecosystem_owl_nano.txt
+  tier: B
+  conditions:
+    - type: maas_restriction
+      clause: "If (i) the Licensee or any of its affiliates operates a Model as a Service business, or (ii) the aggregate revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies) in total over any consecutive 12 months, then the Licensee must enter into a separate commercial license with Mistral before using the Model or its derivative works for any purpose."
+    - type: attribution
+      clause: "The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Model."
+  treatment_note: "* Modified MIT: free for most users, but Model-as-a-Service operators and companies with more than US$1B annual revenue need a separate license from Mistral for any use beyond temporary internal testing; the atlas classifies it as tier B."
+  use_cases: {internal_tool: conditional, saas: conditional, on_device: conditional, finetune_redistribute: conditional, api_resale: conditional}
+  use_case_notes:
+    internal_tool: Allowed unless the company (with affiliates) has more than US$1B revenue over 12 months or runs a Model-as-a-Service business; temporary internal testing and benchmarking is exempt.
+    saas: Allowed for companies under US$1B revenue; "Model as a Service" (third parties control inputs, parameters or training data via API or endpoints) needs a separate license. End-user products with the model embedded in specific features are not Model as a Service.
+    api_resale: Offering inference or post-training to third parties is Model as a Service and needs a separate license.
+  confidence: high
