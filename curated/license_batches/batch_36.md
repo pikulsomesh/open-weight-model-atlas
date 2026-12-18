@@ -2,77 +2,11 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `cais/harmbench-llama-2`
+## Family `cyberdelia/cyberrealistic`
 
-- Representative repo: https://huggingface.co/cais/HarmBench-Llama-2-13b-cls (51,305 downloads)
+- Representative repo: https://huggingface.co/cyberdelia/CyberRealistic (50,573 downloads)
 - Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `ai-growth-lab/patentsberta`
-
-- Representative repo: https://huggingface.co/AI-Growth-Lab/PatentSBERTa (51,157 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `lightricks/ltx-2.5-diffusers`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-2.5-Diffusers (51,074 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `fluidinference/parakeet-realtime-eou`
-
-- Representative repo: https://huggingface.co/FluidInference/parakeet-realtime-eou-120m-coreml (51,030 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pritamdeka/s-pubmedbert-ms-marco`
-
-- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (50,835 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-2.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `keepitreal/vietnamese-sbert`
-
-- Representative repo: https://huggingface.co/keepitreal/vietnamese-sbert (50,681 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `internlm/internlm2`
-
-- Representative repo: https://huggingface.co/internlm/internlm2-chat-7b (46,178 downloads)
-- Other repos: internlm/internlm2-chat-1_8b
-- HF license tags in family: other
+- HF license tags in family: creativeml-openrail-m
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -81,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `tuanlai001/h3-image-pe-heretic-nvfp4-comfyui`
 
-- Representative repo: https://huggingface.co/tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI (49,642 downloads)
+- Representative repo: https://huggingface.co/tuanlai001/H3-IMAGE-PE-HERETIC-NVFP4-COMFYUI (50,419 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -200,9 +134,53 @@ Important points you must read in the full agreement:
 Nothing about this repository being downloadable, private, or gated by itself demonstrates compliance with those territorial terms.
 ```
 
+## Family `ai-growth-lab/patentsberta`
+
+- Representative repo: https://huggingface.co/AI-Growth-Lab/PatentSBERTa (50,386 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `pritamdeka/s-pubmedbert-ms-marco`
+
+- Representative repo: https://huggingface.co/pritamdeka/S-PubMedBert-MS-MARCO (49,831 downloads)
+- Other repos: none
+- HF license tags in family: cc-by-nc-2.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `internlm/internlm2`
+
+- Representative repo: https://huggingface.co/internlm/internlm2-chat-7b (45,546 downloads)
+- Other repos: internlm/internlm2-chat-1_8b
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `state-spaces/mamba`
+
+- Representative repo: https://huggingface.co/state-spaces/mamba-130m-hf (39,133 downloads)
+- Other repos: state-spaces/mamba-2.8b-hf, state-spaces/mamba-370m-hf, state-spaces/mamba-1.4b-hf, state-spaces/mamba-790m-hf
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `unsloth/gemma-2`
 
-- Representative repo: https://huggingface.co/unsloth/gemma-2-2b-it (20,204 downloads)
+- Representative repo: https://huggingface.co/unsloth/gemma-2-2b-it (20,272 downloads)
 - Other repos: unsloth/gemma-2-9b-it, unsloth/gemma-2-9b, unsloth/gemma-2-2b
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
@@ -211,11 +189,40 @@ Nothing about this repository being downloadable, private, or gated by itself de
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `cyberdelia/cyberrealistic`
+## Family `fremycompany/biolord-2023-m`
 
-- Representative repo: https://huggingface.co/cyberdelia/CyberRealistic (49,623 downloads)
+- Representative repo: https://huggingface.co/FremyCompany/BioLORD-2023-M (47,727 downloads)
 - Other repos: none
-- HF license tags in family: creativeml-openrail-m
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nlm.nih.gov/databases/umls.html
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+My own contributions for this model are covered by the MIT license.
+However, given the data used to train this model originates from UMLS and SnomedCT, you will need to ensure you have proper licensing of UMLS and SnomedCT before using this model. Both UMLS and SnomedCT are free of charge in most countries, but you might have to create an account and report on your usage of the data yearly to keep a valid license.
+```
+
+## Family `deepseek-ai/deepseek-llm`
+
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-llm-7b-base (30,021 downloads)
+- Other repos: deepseek-ai/deepseek-llm-7b-chat, deepseek-ai/deepseek-llm-67b-chat
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cointegrated/labse-en-ru`
+
+- Representative repo: https://huggingface.co/cointegrated/LaBSE-en-ru (47,220 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

@@ -4,8 +4,8 @@
 
 ## Family `qwen/qwen2.5`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct (4,706,879 downloads)
-- Other repos: Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-1.5B, Qwen/Qwen2.5-32B-Instruct, Qwen/Qwen2.5-7B, Qwen/Qwen2.5-14B-Instruct, Qwen/Qwen2.5-72B-Instruct, Qwen/Qwen2.5-3B, Qwen/Qwen2.5-14B
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct (4,638,682 downloads)
+- Other repos: Qwen/Qwen2.5-0.5B-Instruct, Qwen/Qwen2.5-1.5B-Instruct, Qwen/Qwen2.5-3B-Instruct, Qwen/Qwen2.5-0.5B, Qwen/Qwen2.5-1.5B, Qwen/Qwen2.5-7B, Qwen/Qwen2.5-32B-Instruct, Qwen/Qwen2.5-14B-Instruct, Qwen/Qwen2.5-72B-Instruct, Qwen/Qwen2.5-3B, Qwen/Qwen2.5-14B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, B, D
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -219,31 +219,9 @@ Source: https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE
    limitations under the License.
 ```
 
-## Family `sentence-transformers/all-mpnet`
-
-- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (16,807,475 downloads)
-- Other repos: sentence-transformers/all-mpnet-base-v1
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `jonatasgrosman/wav2vec2-large-xlsr-53-japanese`
-
-- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (16,486,855 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `comfy-org/wan-2.2`
 
-- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (16,156,297 downloads)
+- Representative repo: https://huggingface.co/Comfy-Org/Wan-2.2 (16,694,748 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -252,20 +230,9 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `qwen/qwen3.5`
+## Family `jonatasgrosman/wav2vec2-large-xlsr-53-japanese`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (3,865,451 downloads)
-- Other repos: Qwen/Qwen3.5-4B, Qwen/Qwen3.5-2B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-35B-A3B-Base, Qwen/Qwen3.5-122B-A10B
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE
-
-## Family `alibaba-nlp/gte-multilingual`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (14,871,060 downloads)
+- Representative repo: https://huggingface.co/jonatasgrosman/wav2vec2-large-xlsr-53-japanese (16,491,209 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -274,9 +241,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `sentence-transformers/all-mpnet`
+
+- Representative repo: https://huggingface.co/sentence-transformers/all-mpnet-base-v2 (16,488,644 downloads)
+- Other repos: sentence-transformers/all-mpnet-base-v1
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `alibaba-nlp/gte-multilingual`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-multilingual-base (15,433,168 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `qwen/qwen3.5`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen3.5-9B (3,814,413 downloads)
+- Other repos: Qwen/Qwen3.5-4B, Qwen/Qwen3.5-2B, Qwen/Qwen3.5-0.8B, Qwen/Qwen3.5-27B, Qwen/Qwen3.5-35B-A3B, Qwen/Qwen3.5-0.8B-Base, Qwen/Qwen3.5-2B-Base, Qwen/Qwen3.5-9B-Base, Qwen/Qwen3.5-4B-Base, Qwen/Qwen3.5-35B-A3B-Base, Qwen/Qwen3.5-397B-A17B
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.5-9B/blob/main/LICENSE
+
 ## Family `deepseek-ai/deepseek-v3.2`
 
-- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3.2 (14,638,568 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/DeepSeek-V3.2 (14,435,913 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -293,7 +293,7 @@ This repository and the model weights are licensed under the [MIT License](LICEN
 
 ## Family `hexgrad/kokoro`
 
-- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,890,847 downloads)
+- Representative repo: https://huggingface.co/hexgrad/Kokoro-82M (13,842,753 downloads)
 - Other repos: hexgrad/Kokoro-82M-v1.1-zh
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -302,20 +302,9 @@ This repository and the model weights are licensed under the [MIT License](LICEN
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `microsoft/florence-2`
-
-- Representative repo: https://huggingface.co/microsoft/Florence-2-base (12,949,176 downloads)
-- Other repos: microsoft/Florence-2-base-ft
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/microsoft/Florence-2-base/blob/main/LICENSE
-
 ## Family `baai/bge-reranker-v2-m3`
 
-- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (12,814,815 downloads)
+- Representative repo: https://huggingface.co/BAAI/bge-reranker-v2-m3 (12,757,731 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -323,4 +312,15 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `microsoft/florence-2`
+
+- Representative repo: https://huggingface.co/microsoft/Florence-2-base (12,323,359 downloads)
+- Other repos: microsoft/Florence-2-base-ft
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/microsoft/Florence-2-base/blob/main/LICENSE
 

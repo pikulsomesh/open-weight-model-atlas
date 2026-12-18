@@ -4,7 +4,7 @@
 
 ## Family `cagliostrolab/animagine-xl-4.0-zero`
 
-- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-4.0-zero (6,220 downloads)
+- Representative repo: https://huggingface.co/cagliostrolab/animagine-xl-4.0-zero (6,315 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -26,9 +26,20 @@ This model adopts the original [CreativeML Open RAIL++-M License](https://huggin
 Please refer to the [original SDXL license](https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md) for the complete and authoritative terms and conditions.
 ```
 
+## Family `nvidia/multitalker-parakeet-streaming`
+
+- Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (6,278 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `deepseek-ai/deepseek-vl`
 
-- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (3,697 downloads)
+- Representative repo: https://huggingface.co/deepseek-ai/deepseek-vl-1.3b-chat (3,745 downloads)
 - Other repos: deepseek-ai/deepseek-vl-7b-chat
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -37,9 +48,31 @@ Please refer to the [original SDXL license](https://huggingface.co/stabilityai/s
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `ollieturnbull/p-iggen`
+
+- Representative repo: https://huggingface.co/ollieturnbull/p-IgGen (6,239 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `pixart-alpha/pixart-sigma-sdxlvae-t5-diffusers`
+
+- Representative repo: https://huggingface.co/PixArt-alpha/pixart_sigma_sdxlvae_T5_diffusers (6,196 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `vagosolutions/llama-3.1-sauerkrautlm`
 
-- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct (5,243 downloads)
+- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3.1-SauerkrautLM-8b-Instruct (5,236 downloads)
 - Other repos: VAGOsolutions/Llama-3.1-SauerkrautLM-70b-Instruct
 - HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
@@ -48,80 +81,31 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `arcee-ai/trinity-nano`
+## Family `sweetcocoa/pop2piano`
 
-- Representative repo: https://huggingface.co/arcee-ai/Trinity-Nano-Preview (3,747 downloads)
-- Other repos: arcee-ai/Trinity-Nano-Base
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/sweetcocoa/pop2piano (6,177 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
+- Card license_link: none
 - Gated: no
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/LICENSE
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-```text
-OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+## Family `briaai/fibo-edit`
 
-By exercising rights granted to you under this agreement, you accept and agree
-to its terms.
+- Representative repo: https://huggingface.co/briaai/Fibo-Edit (6,138 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/deed.en
+- Gated: yes
 
-As used in this agreement, "Model Materials" means the materials provided to
-you under this agreement, consisting of: (1) one or more machine learning
-models (including architecture and parameters); and (2) all related artifacts
-(including associated data, documentation and software) that are provided to
-you hereunder.
-
-Subject to your compliance with this agreement, permission is hereby granted,
-free of charge, to deal in the Model Materials without restriction, including
-under all copyright, patent, database, and trade secret rights included or
-embodied therein.
-
-If you distribute any portion of the Model Materials, you shall retain in your
-distribution (1) a copy of this agreement, and (2) all copyright notices and
-other notices of origin included in the Model Materials that are applicable to
-your distribution.
-
-If you file, maintain, or voluntarily participate in a lawsuit against any
-person or entity asserting that the Model Materials directly or indirectly
-infringe any patent or copyright, then all rights and grants made to you
-hereunder are terminated, unless that lawsuit was in response to a
-corresponding lawsuit first brought against you.
-
-This agreement does not impose any restrictions or obligations with respect to
-any use, modification, or sharing of any outputs generated by using the Model
-Materials.
-
-THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
-OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
-ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
-TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
-
-YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
-APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
-ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
-MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
-REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
-DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
-ANYTHING INCORPORATED OR EMBODIED THEREIN.
-
-IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
-DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
-OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
-USE THEREOF OR OTHER DEALINGS THEREIN.
-
-```
-
-### Model card: License section (verbatim)
-
-```text
-Trinity-Nano-Preview is released under the OpenMDW-1.1 license.
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `zai-org/codegeex4-all`
 
-- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (6,117 downloads)
+- Representative repo: https://huggingface.co/zai-org/codegeex4-all-9b (5,998 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -211,58 +195,74 @@ copyright, please contact us at license@zhipuai.cn.
 The model weights are licensed under the following [License](./LICENSE).
 ```
 
-## Family `sweetcocoa/pop2piano`
+## Family `arcee-ai/trinity-nano`
 
-- Representative repo: https://huggingface.co/sweetcocoa/pop2piano (6,114 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `briaai/fibo-edit`
-
-- Representative repo: https://huggingface.co/briaai/Fibo-Edit (6,094 downloads)
-- Other repos: none
+- Representative repo: https://huggingface.co/arcee-ai/Trinity-Nano-Preview (3,666 downloads)
+- Other repos: arcee-ai/Trinity-Nano-Base
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/deed.en
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pixart-alpha/pixart-sigma-xl-2-1024-ms`
-
-- Representative repo: https://huggingface.co/PixArt-alpha/PixArt-Sigma-XL-2-1024-MS (5,929 downloads)
-- Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
+- Card license_link: LICENSE
 - Gated: no
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/arcee-ai/Trinity-Nano-Preview/blob/main/LICENSE
 
-## Family `nvidia/multitalker-parakeet-streaming`
+```text
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
 
-- Representative repo: https://huggingface.co/nvidia/multitalker-parakeet-streaming-0.6b-v1 (5,922 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+As used in this agreement, "Model Materials" means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
 
-## Family `iman1377/optimized-persian-llm`
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
 
-- Representative repo: https://huggingface.co/iman1377/Optimized-Persian-LLM (5,914 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
 
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Trinity-Nano-Preview is released under the OpenMDW-1.1 license.
+```
 

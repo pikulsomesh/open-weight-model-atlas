@@ -4,7 +4,7 @@
 
 ## Family `resembleai/chatterbox`
 
-- Representative repo: https://huggingface.co/ResembleAI/chatterbox (4,252,677 downloads)
+- Representative repo: https://huggingface.co/ResembleAI/chatterbox (4,281,186 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `qwen/qwen2.5-coder`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct (1,190,827 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct (1,176,547 downloads)
 - Other repos: Qwen/Qwen2.5-Coder-7B-Instruct, Qwen/Qwen2.5-Coder-32B-Instruct, Qwen/Qwen2.5-Coder-7B, Qwen/Qwen2.5-Coder-3B-Instruct, Qwen/Qwen2.5-Coder-1.5B, Qwen/Qwen2.5-Coder-1.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B-Instruct, Qwen/Qwen2.5-Coder-0.5B, Qwen/Qwen2.5-Coder-3B
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, D
@@ -232,7 +232,7 @@ Source: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/blob/main/LICENSE
 
 ## Family `zai-org/glm-5.3-flash`
 
-- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (3,885,452 downloads)
+- Representative repo: https://huggingface.co/zai-org/GLM-5.3-Flash (3,665,375 downloads)
 - Other repos: zai-org/GLM-5.3-Flash-BF16
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -241,9 +241,20 @@ Source: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/blob/main/LICENSE
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/zai-org/GLM-5.3-Flash/blob/main/LICENSE
 
+## Family `alibaba-nlp/gte-large-en-v1.5`
+
+- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (3,730,330 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `google/gemma-4-e4b`
 
-- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,361,153 downloads)
+- Representative repo: https://huggingface.co/google/gemma-4-E4B-it (3,322,778 downloads)
 - Other repos: google/gemma-4-E4B, google/gemma-4-E4B-it-qat-q4_0-unquantized, google/gemma-4-E4B-it-assistant, google/gemma-4-E4B-it-qat-q4_0-unquantized-assistant
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -252,32 +263,10 @@ Source: https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/blob/main/LICENSE
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `baidu/unlimited-ocr`
-
-- Representative repo: https://huggingface.co/baidu/Unlimited-OCR (3,679,529 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
-
 ## Family `qwen/qwen3-tts-12hz`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (1,327,767 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice (1,324,580 downloads)
 - Other repos: Qwen/Qwen3-TTS-12Hz-0.6B-Base, Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign, Qwen/Qwen3-TTS-12Hz-0.6B-CustomVoice
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `alibaba-nlp/gte-large-en-v1.5`
-
-- Representative repo: https://huggingface.co/Alibaba-NLP/gte-large-en-v1.5 (3,599,936 downloads)
-- Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -287,7 +276,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `systran/faster-whisper`
 
-- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,529,848 downloads)
+- Representative repo: https://huggingface.co/Systran/faster-whisper-base (3,582,491 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -296,9 +285,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `baidu/unlimited-ocr`
+
+- Representative repo: https://huggingface.co/baidu/Unlimited-OCR (3,567,908 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: https://opensource.org/license/mit
+- Gated: no
+
+### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/baidu/Unlimited-OCR/blob/main/LICENSE
+
 ## Family `qwen/qwen3.8`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3.8-27B (3,476,499 downloads)
+- Representative repo: https://huggingface.co/Qwen/Qwen3.8-27B (3,506,486 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -307,20 +307,14 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
 
-## Family `k2-fsa/omnivoice`
+## Family `timm/efficientnetv2-rw-s.ra2-in1k`
 
-- Representative repo: https://huggingface.co/k2-fsa/OmniVoice (3,473,736 downloads)
+- Representative repo: https://huggingface.co/timm/efficientnetv2_rw_s.ra2_in1k (3,419,739 downloads)
 - Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): D
-- Card license_link: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Our code is released under the Apache 2.0 License. The pre-trained model is licensed under the CC-BY-NC due to constraints from its training data (e.g., Emilia).
-```
 

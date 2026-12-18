@@ -2,20 +2,32 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `abiray/minimax-h3-singularity-v2-pruned`
+## Family `nvidia/eagle2.5`
 
-- Representative repo: https://huggingface.co/Abiray/Minimax-h3-Singularity-V2-Pruned (15,685 downloads)
+- Representative repo: https://huggingface.co/nvidia/Eagle2.5-8B (15,647 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/MiniMaxAI/MiniMax-H3/raw/main/LICENSE
-- Gated: no
+- Card license_link: none
+- Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+### Model card: License section (verbatim)
+
+```text
+- The code is released under the Apache 2.0 license as found in the [LICENSE](https://www.apache.org/licenses/LICENSE-2.0) file.
+- The pretrained model weights are released under the NSCLv1 license, where user may use for academic or non-profit research purposes only.
+- The service is a research preview intended for non-commercial use only, and is subject to the following licenses and terms:
+  - Model License of Qwen2.5-7B-Instruct: [Apache-2.0](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE)
+  - Model License of siglip2-so400m-patch16-512: [Apache-2.0](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md)
+  - Models are improved using Qwen.
+  - Furthermore, users are reminded to ensure that their use of the dataset and checkpoints is in compliance with all applicable laws and regulations.
+```
+
 ## Family `stabilityai/stable-cascade`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-cascade (15,642 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-cascade (15,547 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -71,9 +83,31 @@ principles.
 
 ```
 
+## Family `fancyfeast/big-asp-v2`
+
+- Representative repo: https://huggingface.co/fancyfeast/big-asp-v2 (15,462 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `redis/langcache-embed-v2`
+
+- Representative repo: https://huggingface.co/redis/langcache-embed-v2 (15,428 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `nvidia/llama-nemotron-rerank`
 
-- Representative repo: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2 (15,641 downloads)
+- Representative repo: https://huggingface.co/nvidia/llama-nemotron-rerank-1b-v2 (15,364 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -139,33 +173,11 @@ OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
 USE THEREOF OR OTHER DEALINGS THEREIN.
 ```
 
-## Family `prs-eth/marigold-normals-v1-1`
+## Family `sinhal/sagev2`
 
-- Representative repo: https://huggingface.co/prs-eth/marigold-normals-v1-1 (15,621 downloads)
+- Representative repo: https://huggingface.co/sinhal/SageV2-8B-LongContext-NSFW-RP (15,301 downloads)
 - Other repos: none
-- HF license tags in family: openrail++
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `llava-hf/llava-v1.6-vicuna`
-
-- Representative repo: https://huggingface.co/llava-hf/llava-v1.6-vicuna-7b-hf (15,591 downloads)
-- Other repos: none
-- HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `minthy/rouwei-0.8`
-
-- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (15,554 downloads)
-- Other repos: none
-- HF license tags in family: (none)
+- HF license tags in family: llama3.1
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
@@ -175,12 +187,16 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ### Model card: License section (verbatim)
 
 ```text
-Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
+Meta Llama 3.1 Community License. Fine-tuned from
+`mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated`.
+
+Fiction only. This model is tuned for uncensored creative roleplay and will not refuse.
+Not intended for content involving real people or minors.
 ```
 
 ## Family `veda-sparse/minimax-h3-t2va-veda-8nfe-600step`
 
-- Representative repo: https://huggingface.co/Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview (15,431 downloads)
+- Representative repo: https://huggingface.co/Veda-Sparse/Minimax-H3-T2VA-Veda-8NFE-600Step-Preview (15,295 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -284,30 +300,9 @@ MiniMax is committed to promoting the safe and fair use of its tools and feature
 This model inherits the [MiniMax H3 Community License](LICENSE) from its base model.
 ```
 
-## Family `sinhal/sagev2`
-
-- Representative repo: https://huggingface.co/sinhal/SageV2-8B-LongContext-NSFW-RP (15,386 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Meta Llama 3.1 Community License. Fine-tuned from
-`mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated`.
-
-Fiction only. This model is tuned for uncensored creative roleplay and will not refuse.
-Not intended for content involving real people or minors.
-```
-
 ## Family `inclusionai/duo-1.0-causal`
 
-- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (15,230 downloads)
+- Representative repo: https://huggingface.co/inclusionAI/Duo-1.0-causal-base (15,219 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -420,14 +415,158 @@ Copyright © 2026 MiniMax. All Rights Reserved.
 These weights were initialized from MiniMax H3 and subsequently trained by the Duo team. See [LICENSE](./LICENSE) and [NOTICE](./NOTICE) for the applicable terms.
 ```
 
-## Family `sdadas/stella-pl-retrieval`
+## Family `retro-diffusion/rd-flow-64`
 
-- Representative repo: https://huggingface.co/sdadas/stella-pl-retrieval-8k (15,094 downloads)
+- Representative repo: https://huggingface.co/Retro-Diffusion/rd-flow-64 (15,205 downloads)
 - Other repos: none
-- HF license tags in family: gemma
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/Retro-Diffusion/rd-flow-64/blob/main/LICENSE.md
+
+```text
+# RD Flow 64 Model License
+
+Version 1.0, November 25, 2026
+Copyright (c) 2026 Astropulse, LLC (Retro Diffusion)
+
+This license covers the RD Flow 64 model. In short: the model is free for non-commercial use, and the images you make
+with it are yours, to use however you like, commercially included. The model itself, access to it, and anything made
+from it may not be sold or used commercially, and the images may not be used to train other models. For commercial
+use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+By downloading, using, copying, modifying or distributing the Model, you agree to this license.
+
+## 1. Definitions
+
+- **"Model"** means the RD Flow 64 model weights, configuration and any other files Astropulse publishes with them
+  (including on Hugging Face at Retro-Diffusion/rd-flow-64), except the prompt reader described in section 8.
+- **"Derivative"** means any model or set of weights created from, based on or including any part of the Model:
+  fine-tunes, merges, adapters and LoRAs trained on or for it, quantized or converted copies, and models distilled
+  from it.
+- **"Outputs"** means the images you generate with the Model or a Derivative.
+- **"Commercial Use"** means any use intended for, or directed toward, commercial advantage or monetary compensation,
+  directly or indirectly, including the uses listed in section 3.
+- **"You"** means the person or organization exercising rights under this license.
+
+## 2. What you may do
+
+Astropulse grants you a worldwide, royalty-free, non-exclusive, non-transferable, non-sublicensable license to use,
+copy, modify, create Derivatives of, and distribute the Model and Derivatives, for non-commercial purposes only, under
+the terms of this license. Personal projects, hobby use, education and research are non-commercial uses.
+
+## 3. What you may not do with the Model, access to it, or Derivatives
+
+You may not, without a separate written license from Astropulse:
+
+1. Sell, rent, lease, license, sublicense, trade or otherwise transfer the Model or a Derivative for any payment or
+   other consideration.
+2. Provide access to the Model or a Derivative to others in exchange for payment, a subscription, advertising revenue
+   or any other consideration, for example through a website, an app, a bot or an API.
+3. Include, embed or bundle the Model or a Derivative in any commercial product or service, or have a commercial
+   product or service call the Model or a Derivative, for example a game that ships the Model or generates images with
+   it while it runs.
+4. Use the Model or a Derivative to provide services to others for payment, for example a paid image-generation or
+   commission service, or an advertising or marketing service that produces material for clients.
+5. Use the Model or a Derivative in any other Commercial Use.
+
+These limits apply to the Model and Derivatives. They do not limit what you do with your Outputs, except as stated in
+section 4.
+
+## 4. No training on Outputs
+
+You may not use Outputs, in whole or in part, to train, fine-tune, distill or otherwise create or improve any machine
+learning model, including a Derivative, and you may not allow or help anyone else to do so.
+
+## 5. Your Outputs are yours
+
+As between you and Astropulse, you own the Outputs you generate. Astropulse claims no ownership of, and no rights in,
+your Outputs. Subject only to section 4 and applicable law, you may use your Outputs for any purpose, commercial uses
+included. For example, you may:
+
+- generate images in advance and include them in a game, app or other product as assets;
+- use them on your website, in your publications and in advertising for your own products and services;
+- sell them directly, or sell products that include them.
+
+You are responsible for your Outputs and for how you use them. Whether an Output can be protected by copyright depends
+on the law where you are, and Astropulse makes no promise about it.
+
+## 6. Redistribution and attribution
+
+If you distribute the Model or a Derivative, you must:
+
+1. include a copy of this license, and distribute the Model or Derivative under this same license only;
+2. keep the copyright notice above, and state any changes you made;
+3. credit the Model as "RD Flow 64 by Retro Diffusion" with a link to https://retrodiffusion.ai.
+
+## 7. Acceptable use
+
+You may not use the Model, a Derivative or Outputs to break any law, or to create sexual content involving minors,
+content that harasses or threatens real people, or content that infringes the rights of others.
+
+## 8. The prompt reader
+
+The prompt reader in the `text_encoder/` folder is part of Qwen3-VL-4B-Instruct by the Qwen team. It is licensed by
+its authors under the Apache License 2.0 (see `text_encoder/LICENSE` and `text_encoder/NOTICE`), and this license does
+not change its terms.
+
+## 9. Termination
+
+Your rights under this license end automatically if you break any of its terms. When they end, you must stop using
+and distributing the Model and all Derivatives. Sections 4, 5, 10 and 11 continue to apply.
+
+## 10. No warranty
+
+THE MODEL IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING WITHOUT LIMITATION ANY
+WARRANTY OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, NON-INFRINGEMENT, OR THAT OUTPUTS WILL BE FREE OF THIRD
+PARTY RIGHTS.
+
+## 11. Limitation of liability
+
+TO THE EXTENT PERMITTED BY LAW, IN NO EVENT SHALL ASTROPULSE, LLC BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+WHETHER IN CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL, DERIVATIVES OR OUTPUTS,
+OR THEIR USE.
+
+## 12. Commercial licensing
+
+For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai).
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+The RD Flow 64 weights are licensed under the [RD Flow 64 Model License](LICENSE.md). In short:
+
+- **The model is non-commercial.** The model, access to it and anything made from it (fine-tunes, merges, LoRAs,
+  distillations) may not be sold, traded or used commercially: no games that ship it or call it, no paid or
+  ad-supported sites, apps or APIs offering it, no paid services built on it.
+- **Your images are yours.** You own the images you make and can use them for anything, commercially included:
+  assets in a game, images on your website or in your ads, or selling them directly.
+- **No training on outputs.** Images made with RD Flow 64 may not be used to train or improve any AI model.
+
+The prompt reader in `text_encoder/` is part of Qwen3-VL-4B-Instruct by the Qwen team and stays under the Apache 2.0
+license. For commercial use, generate with [Retro Diffusion](https://retrodiffusion.ai). The inference code on GitHub
+is MIT licensed.
+```
+
+## Family `minthy/rouwei-0.8`
+
+- Representative repo: https://huggingface.co/Minthy/RouWei-0.8 (15,076 downloads)
+- Other repos: none
+- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Same as [illustrious](https://huggingface.co/OnomaAIResearch/Illustrious-xl-early-release-v0), please check out original page for limitation. Fell free to use in your merges, finetunes, ets. just please leave a link.
+```
 
