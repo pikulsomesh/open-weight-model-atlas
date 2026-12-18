@@ -1,0 +1,238 @@
+diff --git a/config/atlas.schema.json b/config/atlas.schema.json
+index a057d29..17297cb 100644
+--- a/config/atlas.schema.json
++++ b/config/atlas.schema.json
+@@ -227,6 +227,11 @@
+           "$ref": "#/$defs/source_ref"
+         },
+         "as_of": {
++          "description": "Date the score was evaluated or published, as the source gives it; null when the source gives none.",
++          "anyOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]
++        },
++        "retrieved_at": {
++          "description": "Build date on which the score was read from its source.",
+           "$ref": "#/$defs/date"
+         }
+       },
+@@ -839,8 +844,12 @@
+           "type": "number"
+         },
+         "as_of": {
++          "description": "Date of the reference score; when the source gives none, the reference model's release date (see as_of_basis).",
+           "$ref": "#/$defs/date"
+         },
++        "as_of_basis": {
++          "enum": ["score", "release_date"]
++        },
+         "previous_model_id": {
+           "type": [
+             "string",
+diff --git a/pipeline/build.py b/pipeline/build.py
+index bf9220b..08b7c73 100644
+--- a/pipeline/build.py
++++ b/pipeline/build.py
+@@ -45,6 +45,9 @@ class Sources:
+         return self.index[k]
+ 
+ 
++MIN_CELL_BITS = 3.5
++
++
+ def label_for(r: dict) -> str:
+     if r["quant_method"] in ("none", "fp8"):
+         return r.get("quant_type") or "original"
+@@ -147,7 +150,7 @@ def main() -> int:
+         for metric, sc in r["raw_scores"].items():
+             src = sc["_source"]
+             sid = S.ref(src["url"], "leaderboard" if src["source_id"] != "hf_model_index" else "model_card",
+-                        src["title"], sc["as_of"], src["redistributable"])
++                        src["title"], sc["retrieved_at"], src["redistributable"])
+             raw_scores[metric] = {k: v for k, v in sc.items() if not k.startswith("_")} | {"source": sid}
+         qr = r.get("quality_retained_pct")
+         if qr:
+@@ -187,7 +190,11 @@ def main() -> int:
+         for sid in [orig["sub_area"]] + list(orig.get("secondary_sub_areas") or []):
+             for t in tiers:
+                 tid = t["id"]
+-                feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")]
++                # 2026-12.1 fix: the matrix never picks a file below MIN_CELL_BITS bits per weight
++                # (natively low-bit models excepted); such files stay in the records
++                feas = [v for v in variants if v["compute_fit"].get(tid) in ("fits", "tight")
++                        and (v.get("native_low_bit")   # 2026-12.2: only natively low-bit models are exempt
++                             or (v.get("bits_per_weight") or v.get("quant_bits") or 16) >= MIN_CELL_BITS)]
+ 
+                 def ns(v, key="value"):
+                     x = (v["norm_score"].get(sid) or {}).get(key)
+@@ -215,7 +222,7 @@ def main() -> int:
+                 spd = best["speed"].get(tid)
+                 levels = [x for x in (bns.get("evidence_level") if bns.get("value") is not None else None,
+                                       spd["evidence_level"] if spd else None) if x]
+-                fit_best = "fits" if any(v["compute_fit"][tid] == "fits" for v in feas) else "tight"
++                fit_best = best["compute_fit"][tid]   # the named file's own fit (was: any feasible file's best fit)
+                 cells.append({
+                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
+                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
+diff --git a/pipeline/classify.py b/pipeline/classify.py
+index 16aa876..b4a6d5c 100644
+--- a/pipeline/classify.py
++++ b/pipeline/classify.py
+@@ -61,6 +61,11 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
+ NAME_SIZE = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([BbMm])(?![A-Za-z0-9])")
+ 
+ 
++TIER_RANK = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
++RESTRICTED_PARENT = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)   # not TinyLlama / VideoLLaMA
++NEW_GEMMA = re.compile(r"gemma-?4", re.I)   # Gemma 4 is Apache-2.0
++
++
+ def name_params(model_id: str) -> float | None:
+     """Largest size token in the repo name ("Hermes-4-14B" -> 1.4e10, "SmolLM2-360M" -> 3.6e8);
+     MoE active-size tokens ("A3B") and "8x7B"-style products are ignored (None)."""
+@@ -267,6 +272,7 @@ def main() -> int:
+             out[t["id"]] = "fits" if mem_gb <= fit_frac * u else ("tight" if mem_gb <= u else "no")
+         return out
+ 
++    parent_tag = {r["model_id"]: r["license"] for _, r in mdf.iterrows() if r.get("license")}
+     for _, m in mdf.iterrows():
+         mid = m["model_id"]
+         tags = json.loads(m["tags"] or "[]")
+@@ -313,6 +319,17 @@ def main() -> int:
+             # PREDICTED: weight bytes / 2 (fp16). fp32 checkpoints come out 2x too large, which
+             # errs toward "reference" (not benchmarked), never toward a false edge claim.
+             params, params_est = float(wbytes) / 2, True
++        if not params and not ov.get("params_total"):
++            # 2026-12.1 fix: no Hub count and no weight files. Take the size stated in the repo
++            # name (PREDICTED); without one the size is unknown and the model is left out, so an
++            # unknown size can neither default to "reference" nor define a reference value.
++            nb = name_params(mid)
++            if nb:
++                params, params_est = nb, True
++                params_fix = "Parameter count PREDICTED from the size in the model name (no Hub count, no weight files)."
++            else:
++                dropped[mid] = "unknown size: no parameter count, no weight files and no size in the name"
++                continue
+         if ov.get("params_total"):
+             # curated/model_overrides.yaml: a count taken from the model card (with its source)
+             # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
+@@ -338,6 +355,28 @@ def main() -> int:
+             secondary += ["vision.reasoning", "vision.ocr_document"]
+         secondary = [s for s in secondary if s in v1 and s != sa]
+         l = lic.classify(fam, m["license"], mid)
++        if (not base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B")
++                and RESTRICTED_PARENT.search(mid.split("/")[-1]) and not NEW_GEMMA.search(mid.split("/")[-1])):
++            # 2026-12.1 fix: the name says Llama or Gemma (both carry their own licenses) but no base
++            # model is declared, so the permissive Hub tag may not be the governing license. Hold at E
++            # with an asterisk until the parent license is checked (license rules: stricter reading).
++            l = {**l, "license_tier": "E", "license_use_cases": lic.use_cases["E"], "license_decision": "rule",
++                 "license_treatment_note": "* Name indicates a Llama or Gemma derivative but no base model is "
++                                           "declared; held at E until the parent license is checked."}
++        if base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B", "C"):
++            # 2026-12.2 fix (R6): a derivative that declares its base model cannot be more permissive than
++            # that base. The base's tier comes from the curated audit or, failing that, from the base's own
++            # Hub license tag when the base is in the catalog; an unknown base (tier E) changes nothing.
++            pfam = family_of(base)
++            ptag = parent_tag.get(base)
++            if lic.lookup(pfam, base) or ptag:
++                pl = lic.classify(pfam, ptag, base)
++                if pl["license_tier"] != "E" and TIER_RANK[pl["license_tier"]] > TIER_RANK[l["license_tier"]]:
++                    l = {**l, "license_tier": pl["license_tier"], "license_use_cases": lic.use_cases[pl["license_tier"]],
++                         "license_conditions": sorted(set(l["license_conditions"]) | set(pl["license_conditions"])),
++                         "license_decision": "rule",
++                         "license_treatment_note": f"* Inherits tier {pl['license_tier']} from its declared base model "
++                                                   f"{base} ({pl['license_id']}), which is stricter than its own tag."}
+         gated = str(m["gated"]).lower() not in ("false", "none", "")
+ 
+         base_rec = {
+@@ -413,7 +452,9 @@ def main() -> int:
+             records.append({**records[-1], "id": f"{mid}::torch-int8-dynamic", "quant_method": "torch_dynamic",
+                             "quant_type": "INT8", "quant_bits": 8, "bits_per_weight": None,
+                             "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": im,
+-                            "compute_fit": fit_for(area, im, "safetensors", "torch_dynamic"),
++                            # 2026-12.1 fix: int8 is applied at load time, so the original must fit first
++                            "compute_fit": {t: (f if records[orig_idx]["compute_fit"].get(t) in ("fits", "tight") else "no")
++                                            for t, f in fit_for(area, im, "safetensors", "torch_dynamic").items()},
+                             "evidence": {**records[-1]["evidence"], "min_mem_gb": "PREDICTED"},
+                             "is_variant": True, "variant_license": None,
+                             "notes": "PyTorch dynamic INT8 quantization of the original weights at load time "
+@@ -463,6 +504,23 @@ def main() -> int:
+         if mid_band:
+             prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
+ 
++    # 2026-12.2 fix (R6, transitive): a base model can itself inherit a stricter tier from its own base, so the
++    # inheritance is repeated over the catalog's originals until nothing changes. Only rule-decided A/B/C records
++    # move, and only to a stricter tier; an unknown base (tier E) changes nothing.
++    for _ in range(10):
++        tier_of = {r["model_id"]: r["license_tier"] for r in records if not r["is_variant"]}
++        moved = 0
++        for r in records:
++            p = tier_of.get(r.get("base_model") or "")
++            if (p and p != "E" and r.get("license_decision") == "rule" and r["license_tier"] in ("A", "B", "C")
++                    and TIER_RANK[p] > TIER_RANK[r["license_tier"]]):
++                r.update({"license_tier": p, "license_use_cases": lic.use_cases[p],
++                          "license_treatment_note": f"* Inherits tier {p} from its declared base model {r['base_model']}, "
++                                                    f"which is stricter than its own tag."})
++                moved += 1
++        if not moved:
++            break
++
+     # de-duplicate ids (two repos can yield the same quant label; keep the first = most downloaded)
+     seen, uniq = set(), []
+     for r in records:
+diff --git a/pipeline/estimate_speed.py b/pipeline/estimate_speed.py
+index 48d7b2e..690a068 100644
+--- a/pipeline/estimate_speed.py
++++ b/pipeline/estimate_speed.py
+@@ -257,7 +257,8 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
+             backend = {"cpu": "llama_cpp_cpu", "apple": "llama_cpp_metal"}.get(t["class"], "llama_cpp_cuda")
+             q = rid.rsplit("::gguf-", 1)[-1] if "::gguf-" in rid else ""
+             est = estimate(rec.get("disk_gb") or 0, tid, backend, q) if rec.get("disk_gb") else None
+-            if est is None and backend != "llama_cpp_cpu":
++            # 2026-12.1 fix: no CPU-calibrated predictions on discrete-GPU tiers (they show published speeds only)
++            if est is None and backend != "llama_cpp_cpu" and t["class"] not in ("gpu", "gpu_node"):
+                 est = estimate(rec.get("disk_gb") or 0, tid, "llama_cpp_cpu", q) if rec.get("disk_gb") else None
+                 if est:
+                     est["source"] += " (CPU-calibrated efficiency borrowed; no data for this backend yet)"
+diff --git a/pipeline/normalize.py b/pipeline/normalize.py
+index c598875..b31600a 100644
+--- a/pipeline/normalize.py
++++ b/pipeline/normalize.py
+@@ -132,12 +132,18 @@ def main() -> int:
+         key = rid if rid in variant_ids else b["model_id"]
+         sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
+               "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],
+-              "measured_by": mby, "settings": b["settings"], "as_of": b["as_of"] or today(),
++              # 2026-12.2 fix: an unknown evaluation date stays empty instead of taking the build date
++              "measured_by": mby, "settings": b["settings"], "as_of": (b["as_of"] if b["as_of"] and str(b["as_of"])[:10] != today()[:10] else None),
++              "retrieved_at": today(),
+               "_source": {"source_id": b["source"], "url": b["url"],
+                           "title": srcs.get(b["source"], {}).get("name", b["source"]),
+                           "redistributable": srcs.get(b["source"], {}).get("redistributable")},
+               "_canonical": canonical_ok(b["settings"], canon.get((b["source"], b["metric"]))),
+               "_source_model": b["source_model"], "_match": b["match_method"]}
++        # 2026-12.2 fix: self-reported model-card values and IFEval runs without the chat template are kept
++        # as raw values but never enter a normalized score or a reference
++        if b["source"] == "hf_model_index" or (b["metric"] == "ifeval" and "chat template off" in (b["settings"] or "")):
++            sc["_canonical"] = False
+         cur = by_model[key].get(b["metric"])
+         better = (cur is None or (sc["_canonical"] and not cur["_canonical"])
+                   or (sc["_canonical"] == cur["_canonical"]
+@@ -204,6 +210,8 @@ def main() -> int:
+                 sc = r["raw_scores"].get(m["id"])
+                 if not sc or not sc["_canonical"] or sc["evidence_level"] not in ("PUBLISHED", "MEASURED"):
+                     continue
++                if r.get("disk_gb") is None:   # 2026-12.2 fix (R7): a reference needs a known weight file
++                    continue
+                 cands.append((r, sc["value"]))
+             for frontier in ("overall", "commercial", "edge"):
+                 # overall = open SOTA of any size (reference ceilings included); edge = best model
+@@ -224,7 +232,9 @@ def main() -> int:
+                                                 for c in pool) else "open_sota")
+                 references.append({"sub_area": sid, "metric": m["id"], "model_id": r0["model_id"],
+                                    "reference_scope": scope,
+-                                   "value": v0, "as_of": r0["raw_scores"][m["id"]]["as_of"],
++                                   "value": v0,
++                                   "as_of": r0["raw_scores"][m["id"]]["as_of"] or (r0.get("release_date") or "")[:10] or None,
++                                   "as_of_basis": "score" if r0["raw_scores"][m["id"]]["as_of"] else "release_date",
+                                    "previous_model_id": prev_refs.get((sid, m["id"], frontier)),
+                                    "frontier": frontier, "_n_candidates": len(pool)})
+ 

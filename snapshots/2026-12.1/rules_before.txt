@@ -1,0 +1,32 @@
+R1_int8_fit_without_original: 1714
+    5CD-AI/Vintern-1B-v3_5::torch-int8-dynamic @ sbc_4g
+    5CD-AI/Vintern-1B-v3_5::torch-int8-dynamic @ cpu_4c_8g
+    5CD-AI/Vintern-3B-beta::torch-int8-dynamic @ sbc_8g
+    5CD-AI/Vintern-3B-beta::torch-int8-dynamic @ jetson_8g
+    5CD-AI/Vintern-3B-beta::torch-int8-dynamic @ apple_8g
+R2_null_params_models: 119
+    99eren99/piper-turkish-tts
+    APEXE3HQ/ae3-tl
+    AXERA-TECH/YOLO-World-V2
+    AlayaLab/AlayaWorld
+    AtomicChat/Ternary-Bonsai-2.5-27B-Uncensored-GGUF
+R2_references_by_null_params: 1
+    retrieval.embeddings/mteb_mean/overall: JCorners/Ingot-8B-R3
+R3_cpu_speed_on_gpu_tier: 22939
+    record 01-ai/Yi-1.5-6B::gguf-iq1_m @ gpu_8g
+    record 01-ai/Yi-1.5-6B::gguf-iq1_m @ gpu_16g
+    record 01-ai/Yi-1.5-6B::gguf-iq1_s @ gpu_8g
+    record 01-ai/Yi-1.5-6B::gguf-iq1_s @ gpu_16g
+    record 01-ai/Yi-1.5-6B::gguf-iq2_m @ gpu_8g
+R4_license_lineage_suspects: 33
+    ATH-MaaS/Ovis1.5-Gemma2-9B
+    ATH-MaaS/Ovis1.5-Llama3-8B
+    ATH-MaaS/Ovis1.6-Gemma2-27B
+    ATH-MaaS/Ovis1.6-Gemma2-9B
+    ATH-MaaS/Ovis1.6-Llama3.2-3B
+R5_low_bit_picks: 13110
+    text.chat/01-ai/Yi-1.5-6B @ sbc_4g: IQ1_S
+    text.chat/01-ai/Yi-1.5-6B @ sbc_8g: Q2_K
+    text.chat/01-ai/Yi-1.5-6B @ phone_8g: Q2_K
+    text.chat/01-ai/Yi-1.5-6B @ jetson_8g: Q2_K
+    text.chat/01-ai/Yi-1.5-6B @ cpu_4c_8g: Q2_K

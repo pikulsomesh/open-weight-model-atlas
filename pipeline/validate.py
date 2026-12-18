@@ -192,6 +192,23 @@ def check_coverage(r: Report, path: Path, strict: bool) -> None:
             r.err(msg) if strict else r.warn(msg)
 
 
+def check_plausibility(r: Report, path: Path) -> None:
+    """Report-only snapshot rules R9 (bits per weight at most 33, at least 1 for original weights) and R10 (an
+    8/4-bit precision copy of a cataloged model links to it), from tools/check_snapshot_rules.py. Warnings only:
+    they list records for the next snapshot's fixes (snapshots/NEXT_FIXES.md) and never fail the build."""
+    sys.path.insert(0, str(ROOT / "tools"))
+    try:
+        from check_snapshot_rules import REPORT_ONLY, check
+    except ImportError as e:  # the checker is optional for validation
+        r.warn(f"plausibility checks skipped: {e}")
+        return
+    res = check(json.loads(path.read_text()))
+    for k in sorted(REPORT_ONLY):
+        v = res.get(k) or []
+        if v:
+            r.warn(f"{path.relative_to(ROOT)}: {k}: {len(v)} (e.g. {v[0]})")
+
+
 def check_taxonomy_doc(r: Report) -> None:
     """01_taxonomy.md must list the same sub-areas and scopes as taxonomy.yaml."""
     doc = ROOT / "docs" / "project-knowledge" / "01_taxonomy.md"
@@ -234,6 +251,7 @@ def main() -> int:
     if ATLAS.exists():
         check_atlas(r, ATLAS, validator, sub_areas, machines)
         check_coverage(r, ATLAS, strict_cov)
+        check_plausibility(r, ATLAS)
     else:
         r.warn("site/data/atlas.json not built yet; validated fixture only")
 
