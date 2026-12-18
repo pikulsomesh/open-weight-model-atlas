@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `fdtn-ai/foundation-sec`
+
+- Representative repo: https://huggingface.co/fdtn-ai/Foundation-Sec-8B (12,449 downloads)
+- Other repos: fdtn-ai/Foundation-Sec-8B-Instruct
+- HF license tags in family: apache-2.0, other
+- Current atlas tier (pre-audit): B, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `monadical-labs/minecraft-skin-generator-sdxl`
 
 - Representative repo: https://huggingface.co/monadical-labs/minecraft-skin-generator-sdxl (17,118 downloads)
@@ -651,27 +662,4 @@ Models are improved using Qwen.
 - Gated: yes
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/eagle2.5`
-
-- Representative repo: https://huggingface.co/nvidia/Eagle2.5-8B (15,785 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-- The code is released under the Apache 2.0 license as found in the [LICENSE](https://www.apache.org/licenses/LICENSE-2.0) file.
-- The pretrained model weights are released under the NSCLv1 license, where user may use for academic or non-profit research purposes only.
-- The service is a research preview intended for non-commercial use only, and is subject to the following licenses and terms:
-  - Model License of Qwen2.5-7B-Instruct: [Apache-2.0](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/blob/main/LICENSE)
-  - Model License of siglip2-so400m-patch16-512: [Apache-2.0](https://huggingface.co/datasets/choosealicense/licenses/blob/main/markdown/apache-2.0.md)
-  - Models are improved using Qwen.
-  - Furthermore, users are reminded to ensure that their use of the dataset and checkpoints is in compliance with all applicable laws and regulations.
-```
 

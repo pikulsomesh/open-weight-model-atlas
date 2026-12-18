@@ -2,6 +2,61 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `bananamind/bananamind-2.5-pro`
+
+- Representative repo: https://huggingface.co/BananaMind/BananaMind-2.5-Pro (428 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/BananaMind/BananaMind-2.5-Pro/blob/main/LICENSE
+
+```text
+BananaMind Community License 1.0
+
+Copyright (c) 2026 Banaxi-Tech
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the “Software”), to deal
+in the Software without restriction except as stated in Section 1 below,
+including without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to permit
+persons to whom the Software is furnished to do so, subject to the following
+conditions:
+
+Section 1 — Commercial License Requirement.
+If the Software (or any derivative work thereof) is used in a commercial
+product or service that has more than 200,000 monthly active users, or more
+than 500,000 US dollars (or the equivalent in other currencies) in monthly
+revenue, you shall contact banaxitech@gmail.com and purchase a commercial
+license from Banaxi-Tech. The permissions granted above terminate with respect
+to that product or service if a commercial license is not obtained within 30
+days of first exceeding either threshold.
+
+Section 2 — Attribution.
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+This repository is released under the [BananaMind Community License 1.0](LICENSE). Commercial products or services exceeding either threshold in Section 1 require a separate commercial license from Banaxi-Tech.
+
+The distillation teacher, [HuggingFaceTB/SmolLM2-360M](https://huggingface.co/HuggingFaceTB/SmolLM2-360M), is published under Apache 2.0. BananaMind-2.5-Pro retains the BananaMind student architecture and checkpoint license; teacher attribution and the exact teacher revision are recorded above.
+```
+
 ## Family `jctn/animatediff-lightning`
 
 - Representative repo: https://huggingface.co/JCTN/AnimateDiff-Lightning (412 downloads)
@@ -808,17 +863,6 @@ Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingf
 - Representative repo: https://huggingface.co/dphn/Dolphin3.0-Llama3.2-1B (360 downloads)
 - Other repos: none
 - HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `vantagewithai/sulphur-2`
-
-- Representative repo: https://huggingface.co/vantagewithai/Sulphur-2-Base-Split (358 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no

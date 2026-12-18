@@ -2,6 +2,22 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `seallms/seallms-audio`
+
+- Representative repo: https://huggingface.co/SeaLLMs/SeaLLMs-Audio-7B (122 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/SeaLLMs/SeaLLMs-Audio-7B/blob/main/LICENSE
+
+```text
+
+```
+
 ## Family `fastvideo/fastvideo-fasth3-trim-8-step`
 
 - Representative repo: https://huggingface.co/FastVideo/FastVideo-FastH3-Trim-8-Step (120 downloads)
@@ -156,15 +172,4 @@ Under the NVIDIA One-Way Noncommercial License (NSCLv1), NVIDIA confirms:
 * Models are not for commercial use.
 * NVIDIA does not claim ownership to any outputs generated using the Models or Derivative Models.
 ```
-
-## Family `argilla-warehouse/llama-3.1`
-
-- Representative repo: https://huggingface.co/argilla-warehouse/Llama-3.1-8B-MagPie-Ultra (97 downloads)
-- Other repos: none
-- HF license tags in family: llama3.1
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

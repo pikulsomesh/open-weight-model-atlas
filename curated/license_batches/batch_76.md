@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `nota-ai/bk-sdm-tiny`
+
+- Representative repo: https://huggingface.co/nota-ai/bk-sdm-tiny (5,186 downloads)
+- Other repos: none
+- HF license tags in family: creativeml-openrail-m
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `ibyteohdear/lightricks-ltx-2`
 
 - Representative repo: https://huggingface.co/ibyteohdear/Lightricks-LTX-2 (5,166 downloads)
@@ -231,15 +242,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 ```text
 Inherits the [`qwen-research`](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE) license from the base model — research use, see the linked license for commercial terms.
 ```
-
-## Family `digiplay/majicmix-realistic-v6`
-
-- Representative repo: https://huggingface.co/digiplay/majicMIX_realistic_v6 (5,072 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
