@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T19:25:32Z",
+ "generated_at": "2026-12-19T01:16:42Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -55958,6 +55958,27 @@
      "quant_method": "gguf",
      "disk_gb": 2.592,
      "min_mem_gb": 3.34
+    }
+   ]
+  },
+  {
+   "model_id": "jadaspecialist/Qwen4-35B-A3B-Swift-DeepSeekV4.1-FLASH-1214-Distill-Uncensored-Q8_0-BF16PLE",
+   "sub_area": "text.chat",
+   "params_total": 3796245196.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "2-4b",
+   "hf_downloads": 20895,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "jadaspecialist/Qwen4-35B-A3B-Swift-DeepSeekV4.1-FLASH-1214-Distill-Uncensored-Q8_0-BF16PLE::original",
+     "repo": "jadaspecialist/Qwen4-35B-A3B-Swift-DeepSeekV4.1-FLASH-1214-Distill-Uncensored-Q8_0-BF16PLE",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 7.592,
+     "min_mem_gb": null
     }
    ]
   },
@@ -113343,6 +113364,27 @@
      "quant_method": "gguf",
      "disk_gb": 2.02,
      "min_mem_gb": 3.06
+    }
+   ]
+  },
+  {
+   "model_id": "SupraLabs/MathSupra-85M-SFT",
+   "sub_area": "text.chat",
+   "params_total": 85135291.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 92,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "SupraLabs/MathSupra-85M-SFT::bf16",
+     "repo": "SupraLabs/MathSupra-85M-SFT",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.17,
+     "min_mem_gb": null
     }
    ]
   },
