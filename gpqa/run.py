@@ -75,6 +75,8 @@ def main() -> int:
                     help="think: default thinking, truncated = wrong; forced: at the budget, close the thinking and "
                          "force 'Answer:' (budget forcing); nothink: thinking disabled in the chat template")
     ap.add_argument("--revision", default="", help="Hugging Face commit of --repo (pinned by plan.py)")
+    ap.add_argument("--part", default="0/1", help="j/m: only every m-th item of the shard from j (splits a shard that "
+                    "times out; item ids are unchanged, so merge.py pools the parts)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -90,6 +92,8 @@ def main() -> int:
         rng.shuffle(pool)
         pool = sorted(pool[: a.subset])
     idx = pool[k::n]
+    pj, pm = map(int, a.part.split("/"))
+    idx = idx[pj::pm]
     if a.limit:
         idx = idx[: a.limit]
     path = retry(lambda: hf_hub_download(a.repo, a.file, revision=a.revision or None, token=os.environ.get("HF_TOKEN") or None))
@@ -106,6 +110,23 @@ def main() -> int:
     proc = subprocess.Popen(cmd, stdout=log, stderr=subprocess.STDOUT)
     base = f"http://127.0.0.1:{port}"
     rows = []
+    def write_out(partial: bool) -> dict:
+        out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard, "revision": a.revision,
+               "budget_tokens": a.budget, "mode": a.mode, "subset": a.subset, "forced": sum(1 for x in rows if x.get("forced")), "parallel": a.parallel, "limit": a.limit, "source": source,
+               "protocol": "simple-evals zero-shot CoT prompt, options shuffled (seed 1000+k), greedy, chat template "
+                           f"mode={a.mode} (think: default thinking, truncated = wrong; forced: at the budget the thinking is closed "
+                           "and 'Answer:' is forced; nothink: thinking disabled), budget = max generated tokens; no letter = wrong",
+               "n": len(rows), "correct": sum(x["correct"] for x in rows),
+               "truncated": sum(1 for x in rows if x["finish"] == "length"),
+               "llama_build": build, "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),
+               "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+               "wall_s": round(time.time() - t_start, 1), "rows": rows}
+        out["part"], out["partial"] = a.part, partial
+        tmp = Path(a.out).with_suffix(".tmp")
+        tmp.write_text(json.dumps(out))
+        tmp.replace(a.out)
+        return out
+
     try:
         wait_ready(base, proc)
         try:
@@ -176,6 +197,7 @@ def main() -> int:
         with cf.ThreadPoolExecutor(a.parallel) as ex:
             for j, r in enumerate(ex.map(ask, idx)):
                 rows.append(r)
+                write_out(partial=j + 1 < len(idx))   # checkpoint: a job killed at the time limit keeps its rows
                 acc = sum(x["correct"] for x in rows) / len(rows)
                 print(f"[{j + 1}/{len(idx)}] acc={acc:.3f} tokens={r['tokens']} finish={r['finish']} "
                       f"elapsed={time.time() - t0:.0f}s", flush=True)
@@ -185,17 +207,7 @@ def main() -> int:
             proc.wait(30)
         except subprocess.TimeoutExpired:
             proc.kill()
-    out = {"model_id": a.model_id, "repo": a.repo, "file": a.file, "quant": a.quant, "shard": a.shard, "revision": a.revision,
-           "budget_tokens": a.budget, "mode": a.mode, "subset": a.subset, "forced": sum(1 for x in rows if x.get("forced")), "parallel": a.parallel, "limit": a.limit, "source": source,
-           "protocol": "simple-evals zero-shot CoT prompt, options shuffled (seed 1000+k), greedy, chat template "
-                       f"mode={a.mode} (think: default thinking, truncated = wrong; forced: at the budget the thinking is closed "
-                       "and 'Answer:' is forced; nothink: thinking disabled), budget = max generated tokens; no letter = wrong",
-           "n": len(rows), "correct": sum(x["correct"] for x in rows),
-           "truncated": sum(1 for x in rows if x["finish"] == "length"),
-           "llama_build": build, "machine_id": os.environ.get("RUNNER_DESC", ""), "run_url": os.environ.get("RUN_URL", ""),
-           "date_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-           "wall_s": round(time.time() - t_start, 1), "rows": rows}
-    Path(a.out).write_text(json.dumps(out))
+    out = write_out(partial=False)
     print("GPQA_JSON_BEGIN")
     print(json.dumps({k_: v for k_, v in out.items() if k_ != "rows"}))
     print("GPQA_JSON_END")
