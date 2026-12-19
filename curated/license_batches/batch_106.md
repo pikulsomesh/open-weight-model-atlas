@@ -1,6 +1,35 @@
-# License batch 106 (2026-12-18)
+# License batch 106 (2026-12-19)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `mshojaei77/gemma-3`
+
+- Representative repo: https://huggingface.co/mshojaei77/gemma-3-4b-persian-v0 (1,373 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/muse-spark-open`
+
+- Representative repo: https://huggingface.co/nvidia/Muse-Spark-Open-816B-A42B-DFlash2 (1,370 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**GOVERNING TERMS:** Use of the model/checkpoints is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/). <br>
+**Additional Information:** Meta’s Muse Model [License](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md). **Built with Muse Spark Open**.
+```
 
 ## Family `xtuner/llava-llama-3`
 
@@ -683,28 +712,6 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Representative repo: https://huggingface.co/openthaigpt/openthaigpt-1.0.0-7b-chat (1,278 downloads)
 - Other repos: none
 - HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `soob3123/amoral-gemma3`
-
-- Representative repo: https://huggingface.co/soob3123/amoral-gemma3-4B-v1 (1,278 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `oddadmix/lahgtna-omnivoice-v2`
-
-- Representative repo: https://huggingface.co/oddadmix/lahgtna-omnivoice-v2 (1,275 downloads)
-- Other repos: none
-- HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
 - Card license_link: none
 - Gated: no
