@@ -1,6 +1,477 @@
-# License batch 122 (2026-12-18)
+# License batch 122 (2026-12-19)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `77ethers/alpa-svara`
+
+- Representative repo: https://huggingface.co/77ethers/alpa-svara (536 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `NOTICES.txt` (verbatim, truncated)
+Source: https://huggingface.co/77ethers/alpa-svara/blob/main/NOTICES.txt
+
+```text
+Svara · Alpa local voice study
+
+This copy runs without a server. It includes the synthesis models and original
+arrangements. No human reference audio or speech recognizers are included.
+The synthesis, timings, phone boundaries and performances are experimental.
+
+Rhythm, training voices and movement
+• Vāgdhenu, Prathosh A P and collaborators, CC BY 4.0
+  https://huggingface.co/datasets/prathoshap/vagdhenu-data
+• Prathosh A P, Su-śrotā: Scholar-grade Sanskrit ASR and metre-aware chant
+  practice, Indian Institute of Science, Bengaluru, 2026, CC BY 4.0.
+  Pooled vowel measurements for register adjustment.
+  https://huggingface.co/datasets/prathoshap/sushrota-sanskrit-asr-data
+• Bhagavad Gita Audio, JDhruv14, Apache 2.0, timing and phrasing
+  https://huggingface.co/datasets/JDhruv14/Bhagavad-Gita_Audio
+• VocalSet, Julia Wilkins, Prem Seetharaman, Alison Wahl and Bryan Pardo,
+  CC BY 4.0, measurements of held notes and transitions
+  https://zenodo.org/records/1442513
+CC BY 4.0 terms at https://creativecommons.org/licenses/by/4.0/
+
+This study estimates timing, pitch, acoustic filters and gestures from
+recordings. It creates new audio from the written surface and score.
+
+Optional analysis by Alpa Sense (77ethers/alpa-sense, v0.6, Apache 2.0)
+https://huggingface.co/77ethers/alpa-sense
+The local worker stops after suggesting word splits. The singer never
+substitutes the suggestions for the text.
+
+
+ONNX Runtime Web 1.20.1
+
+The three files in this folder (ort.wasm.min.js, ort-wasm-simd-threaded.mjs, ort-wasm-simd-threaded.wasm) are copied
+unchanged from the `dist/` folder of the npm package onnxruntime-web@1.20.1
+(https://www.npmjs.com/package/onnxruntime-web, source https://github.com/microsoft/onnxruntime), whose package.json
+gives the licence as MIT and whose files carry the notice "Copyright (c) Microsoft Corporation. All rights reserved.
+Licensed under the MIT License."
+
+sha256
+  e66568724f8848e5 ort.wasm.min.js (first 16 hex digits; run sha256sum for the full value)
+  745eb7c0ce6f18a6 ort-wasm-simd-threaded.mjs
+  207d02be4591c156 ort-wasm-simd-threaded.wasm
+
+MIT License
+
+Copyright (c) Microsoft Corporation
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter) Inter-Italic[opsz,wght].ttf: Copyright 2016 The Inter Project Authors (https://github.com/rsms/inter)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo) TiroDevanagariSanskrit-Italic.ttf: Copyright 2020 The Indigo Project Authors (https://github.com/TiroTypeworks/Indigo)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+# Third-party notices
+
+## tiny-voca
+
+Parts of this repository are adapted from **tiny-voca** by Muhammed Nazeem
+(https://github.com/n4ze3m/tiny-voca, commit `28e0722`), which is licensed under the
+Apache License, Version 2.0. A copy of that licence is in `LICENSES/Apache-2.0.txt`.
+
+| File here | Adapted from | Changes |
+|---|---|---|
+| `src/alpa/model.py` | `src/tiny_voca/model.py` | Model renamed; the per-token stress input is the syllable weight; docstring and one comment reworded; the corrections made while speaking (`Polish`, `Shaping` and the code that applies them) added |
+| `src/alpa/losses.py` | `src/tiny_voca/losses.py` | None |
+| `src/alpa/config.py` | `src/tiny_voca/config.py` | Voices and vocabulary size; versions start at 1; checkpoint versioning left out until the training code exists |
+| `src/alpa/align.py` | `src/tiny_voca/align.py` | Sanskrit phonemes are mapped to the recogniser's labels; pausing tokens; docstring |
+| `src/alpa/annotate.py` | `src/tiny_voca/annotate.py` | Syllable weight; Sanskrit fricatives in the timing probe; the unused refinement stage, the eSpeak record and support for earlier feature files removed |
+| `src/alpa/data.py` | `src/tiny_voca/data.py` | Syllable weight; messages |
+| `src/alpa/prepare.py` | `src/tiny_voca/prepare.py` | A module name in the docstring |
+| `src/alpa/journal.py` | `src/tiny_voca/journal.py` | None |
+| `src/alpa/train.py` | `src/tiny_voca/train.py` | Alpa's model and syllable weight; the parameter budget is an option; one message |
+| `src/alpa/infer.py` | `src/tiny_voca/infer.py` | Alpa's model and syllable weight; one front end; the voice is checked against the checkpoint; speech is polished unless asked otherwise |
+| `src/alpa/export.py` | `src/tiny_voca/export.py` | Alpa's model and syllable weight; the second input is named `weight`; the corrections made while speaking are part of the graph |
+| `tests/helpers.py` | `tests/helpers.py` | Sanskrit sample utterance; Alpa's field names |
+| `tests/test_alignment.py` | `tests/test_alignment.py` | Sanskrit tokens; refinement test left out; label-map and danda-pause tests added |
+| `tests/test_data.py` | `tests/test_data.py` | Alpa's names and voices; checks for earlier feature files left out; the training-helper test moved to `tests/test_train.py` |
+| `tests/test_train.py` | `tests/test_model.py`, `tests/test_data.py` | The training, export and command-line tests, with Alpa's names; tests for adding a voice, speaking and the parameter budget added |
+| `tests/test_model.py` | `tests/test_model.py` | Model tests kept and renamed; training, data and export tests left out; parameter count checked directly; configuration, input-validation and syllable-weight tests added; tests for the corrections made while speaking added |
+| `tests/test_export.py` | `tests/test_export.py` | Alpa's model and the `weight` input; both forms of speech (polished and plain) with their noise inputs |
+
+Each adapted file states this at its top.
+
+### Models started from tiny-voca's weights
+
+`src/alpa/transplant.py` builds a starting point for training from tiny-voca's published weights
+(https://huggingface.co/n4ze3m/tiny-voca, Apache-2.0). Any model trained from such a starting point is a
+derivative of those weights and must carry this attribution.
+
+## Vāgdhenu
+
+`src/alpa/text.py` follows the pronunciation and scansion rules of **Vāgdhenu** by
+Prathosh A P (https://github.com/prathoshap/vagdhenu), licensed under the Apache License,
+Version 2.0. It is a separate implementation and includes no code from that project.
+
+`src/alpa/recite.py` carries a table of mean pitch contours measured on the **Vāgdhenu chant corpus**
+(https://huggingface.co/datasets/prathoshap/vagdhenu-data, `style_b`) by Prathosh A P, licensed under
+CC-BY-4.0. No recording from the corpus is included.
+
+## Three.js
+
+`web/site/vendor/three-0.187.0/` contains unmodified ES module builds and addons from **Three.js**
+r187 (https://github.com/mrdoob/three.js), licensed under the MIT License (full license text included
+at `web/site/vendor/three-0.187.0/LICENSE`).
+
+## Vidyut
+
+`src/alpa_sense/oracle.py` and `src/alpa_sense/phonemes.py` (optional Brahmic/ITRANS transliteration)
+integrate with **Vidyut** by Ambuda (https://github.com/ambuda-org/vidyut), licensed under the MIT
+License. Vidyut's Dhātupāṭha and sūtra data files derive from ashtadhyayi.com under the MIT License
+as documented in `vidyut-prakriya/data/README.md`. No Vidyut source code or data files are vendored
+in this repository.
+
+## Digital Corpus of Sanskrit (DCS)
+
+`src/alpa_sense/dcs.py` and `src/alpa_sense/data_builder.py` read CoNLL-U annotations from the
+**Digital Corpus of Sanskrit** by Oliver Hellwig (https://github.com/OliverHellwig/sanskrit),
+licensed under CC-BY-4.0 (`dcs/data/readme.md`). No DCS corpus files are vendored in this
+repository.
+
+## Cologne Digital Sanskrit Lexicon (optional local input)
+
+`src/alpa_sense/lexicon.py` includes a parser for Cologne Monier-Williams (`mw.txt` from
+https://github.com/sanskrit-lexicon/csl-orig). While Sir Monier Monier-Williams's 1899 dictionary
+text is in the Public Domain, Cologne's digitized `csl-orig` XML/text repository is licensed under
+CC-BY-SA-4.0. No Cologne dictionary files are vendored in this repository; `lexicon.py` also accepts
+Public Domain / CC0 3-column TSV gloss files via `--tsv-lexicon`.
+
+## VocalSet Singing Dataset (optional external fine-tuning input)
+
+`scripts/prepare_singing_data.py` optionally ingests clean sustained vowel recordings from **VocalSet**
+(Julia Wilkins, Prem Seetharaman, Alison Wahl, and Bryan Pardo, Northwestern University Interactive
+Audio Lab; https://zenodo.org/record/1193957), licensed under CC-BY-4.0, together with **Vāgdhenu chant**
+recordings (https://huggingface.co/datasets/prathoshap/vagdhenu-data, CC-BY-4.0; carrying Prathosh A P's
+speaker attribution and non-impersonation notice). No external audio files are vendored in this repository.
+
+
+
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear.
+```
 
 ## Family `bagus/wav2vec2-xlsr-japanese-speech-emotion-recognition`
 
@@ -526,15 +997,4 @@ Link: https://huggingface.co/facebook/chameleon-7b/blob/main/USE_POLICY.md
 ```text
 Use of this repository and related resources are governed by the [Chameleon Research License](//ai.meta.com/resources/models-and-libraries/chameleon-license) and this repository's [LICENSE](./LICENSE) file.
 ```
-
-## Family `xtuner/llava-internlm2`
-
-- Representative repo: https://huggingface.co/xtuner/llava-internlm2-7b (483 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
