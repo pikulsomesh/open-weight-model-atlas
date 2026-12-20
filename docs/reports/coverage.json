@@ -1,11 +1,11 @@
 {
- "generated_at": "2026-12-18T19:25:31Z",
- "records": 17596,
- "cells": 60410,
- "edge_models": 4196,
- "reference_models": 1282,
+ "generated_at": "2026-12-20T00:47:57Z",
+ "records": 17611,
+ "cells": 60470,
+ "edge_models": 4201,
+ "reference_models": 1290,
  "edge_models_by_evidence": {
-  "cataloged": 4196,
+  "cataloged": 4201,
   "quality_MEASURED": 162,
   "quality_PREDICTED": 153,
   "quality_PUBLISHED": 467,
@@ -16,18 +16,18 @@
  },
  "edge_sub_areas": 19,
  "models_by_area": {
-  "text": 1376,
+  "text": 1378,
   "vision": 1039,
   "retrieval": 643,
   "audio": 175,
-  "speech": 614,
+  "speech": 617,
   "multimodal": 55,
   "video": 135,
   "image_generation": 159
  },
  "reference_models_by_area": {
-  "vision": 261,
-  "text": 373,
+  "vision": 265,
+  "text": 377,
   "image_generation": 151,
   "audio": 64,
   "video": 249,
@@ -36,23 +36,23 @@
   "speech": 50
  },
  "license_tiers": {
-  "A": 2676,
-  "E": 1018,
+  "A": 2678,
+  "E": 1019,
   "D": 296,
-  "B": 138,
+  "B": 140,
   "C": 68
  },
  "size_bands": {
   "4-10b": 754,
   "1-2b": 481,
-  "lt1b": 2365,
+  "lt1b": 2370,
   "2-4b": 596
  },
- "params_estimated": 738,
+ "params_estimated": 739,
  "quant_methods": {
-  "none": 4185,
+  "none": 4190,
   "gguf": 9841,
-  "torch_dynamic": 1680,
+  "torch_dynamic": 1682,
   "ternary": 16,
   "awq": 79,
   "gptq": 97,
@@ -90,7 +90,7 @@
    "scored": 26
   },
   "speech.asr": {
-   "models": 334,
+   "models": 335,
    "scored": 58
   },
   "speech.s2s": {
@@ -98,7 +98,7 @@
    "scored": 2
   },
   "speech.tts": {
-   "models": 233,
+   "models": 235,
    "scored": 24
   },
   "speech.voice_cloning": {
@@ -106,7 +106,7 @@
    "scored": 6
   },
   "text.chat": {
-   "models": 1358,
+   "models": 1360,
    "scored": 173
   },
   "text.coding": {
@@ -122,7 +122,7 @@
    "scored": 7
   },
   "text.summarization": {
-   "models": 902,
+   "models": 903,
    "scored": 168
   },
   "video.i2v": {
@@ -160,11 +160,11 @@
  },
  "targets": {
   "edge_models": [
-   4196,
+   4201,
    2500
   ],
   "text_models": [
-   1376,
+   1378,
    1200
   ],
   "retrieval_models": [
@@ -172,7 +172,7 @@
    300
   ],
   "speech_models": [
-   614,
+   617,
    300
   ],
   "vision_models": [

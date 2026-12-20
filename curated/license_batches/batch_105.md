@@ -1,4 +1,4 @@
-# License batch 105 (2026-12-18)
+# License batch 105 (2026-12-20)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
@@ -67,6 +67,48 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 
+```
+
+## Family `openuncensored/nemochonk-nano`
+
+- Representative repo: https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored (1,412 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE.md
+- Gated: no
+
+### `LICENSE.md` (verbatim)
+Source: https://huggingface.co/OpenUncensored/NemoChonk-Nano-95B-A7B-Uncensored/blob/main/LICENSE.md
+
+```text
+# Mistral 5 Ecosystem Open-Weight License
+
+This license is a modified version of the MIT license.
+
+**Attribution notice:** 2026 - Mistral
+
+Permission is hereby granted, free of charge, to any person (the “Licensee”) obtaining a copy of this model and associated documentation files - including the model weights, parameters, configuration files, and associated documentation (the “Model”), to deal in the Model without restriction, including without limitation the rights to (a) use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Model; (b) run, deploy, further train or otherwise modify the Model and create derivative works from it; and (c) permit persons to whom the Model is furnished to do so, subject to the following conditions:
+
+1. The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Model.
+
+2. If (i) the Licensee or any of its affiliates operates a Model as a Service business, or (ii) the aggregate revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies) in total over any consecutive 12 months, then the Licensee must enter into a separate commercial license with Mistral before using the Model or its derivative works for any purpose. The Licensee may contact Mistral, using this form: <https://mistral.ai/contact/>, to request a commercial license, or use the Model on Mistral’s hosted services available at <https://mistral.ai> under their own terms.
+
+   "Model as a Service" means giving a third party access to the Model or its derivative works for inference or post-training by any means (for instance via API or hosted endpoints), in a manner that allows such third party to exercise meaningful control over the inputs, parameters, or training data. This does not include (a) end-user products with model capabilities solely embedded within specific features or harnesses, or (b) mere relaying of requests to models hosted by others.
+
+3. The requirements set forth in Section 2 do not apply to: (a) internal use of the Model or its derivative works by the Licensee and its affiliates on a temporary basis and solely to test, evaluate or benchmark the Model or its derivative works, provided that such use does not make the Model or its derivative works available to third parties; or (b) any use of the Model accessed through Mistral’s official products.
+
+THE MODEL AND ANY OUTPUT THEREFROM ARE PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL MISTRAL BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL OR THE USE OR OTHER DEALINGS IN THE MODEL.
+
+For any questions regarding this license, please contact us using the form here: <https://mistral.ai/contact/>
+```
+
+### Model card: License section (verbatim)
+
+```text
+The Mistral 5 Ecosystem Open-Weight License, the same as the original model (see `LICENSE.md`).
+
+Made by [OpenUncensored](https://openuncensored.com).
 ```
 
 ## Family `nvidia/real-time-re-use`
@@ -196,6 +238,23 @@ The agreement grants rights only in its applicable territory, defined as worldwi
 The agreement also contains redistribution requirements and an Acceptable Use Policy. Among other requirements, a distribution must include the agreement, modified files must carry notices of their modification, and distributions to third parties other than through hosted services must include the `NOTICE` file supplied with the code repository. Please read the agreement in full before using or distributing VDN-H3. This note is not a substitute for the license text or for legal advice.
 ```
 
+## Family `nvidia/nemotron-labs-cascade-3`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B (1,392 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Use of this model is governed by the [OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)](https://openmdw.ai/license/1-1/).
+```
+
 ## Family `davidau/gemma-3`
 
 - Representative repo: https://huggingface.co/DavidAU/gemma-3-1b-it-heretic-extreme-uncensored-abliterated (743 downloads)
@@ -217,33 +276,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mshojaei77/gemma-3`
-
-- Representative repo: https://huggingface.co/mshojaei77/gemma-3-4b-persian-v0 (1,373 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/muse-spark-open`
-
-- Representative repo: https://huggingface.co/nvidia/Muse-Spark-Open-816B-A42B-DFlash2 (1,370 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**GOVERNING TERMS:** Use of the model/checkpoints is governed by the [NVIDIA Open Model Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-agreement/). <br>
-**Additional Information:** Meta’s Muse Model [License](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B/blob/main/LICENSE.md). **Built with Muse Spark Open**.
-```
 
