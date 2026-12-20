@@ -1,6 +1,6 @@
 # Atlas growth record
 
-Generated 2026-12-20 10:14 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
+Generated 2026-12-20 14:47 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
 
 ## Catalog at milestones
 
@@ -13,7 +13,7 @@ Generated 2026-12-20 10:14 UTC by `tools/growth_stats.py` (workflow `growth-stat
 
 ## Daily live updates
 
-22 scheduled or manual refresh runs on main; 12 merged an update, 10 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
+23 scheduled or manual refresh runs on main; 12 merged an update, 10 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
 
 | merged (UTC) | PR | records admitted | edge added | edge before → after | reference before → after | speed rows measured |
 |---|---:|---:|---:|---|---|---:|
@@ -36,9 +36,9 @@ Live updates added 113 edge and 116 reference models in total.
 
 - Repository page views, 2026-12-02 to 2026-12-19: 53 (sum of daily counts).
 - Git clones, 2026-12-02 to 2026-12-19: 13,125 (sum of daily counts).
-- Site visits (GoatCounter), 2026-12-13 to 2026-12-19: 47.
+- Site visits (GoatCounter), 2026-12-13 to 2026-12-20: 50.
 - Stars 1, forks 0, watchers 0 on 2026-12-20.
 
 Clones include the project's own GitHub Actions checkouts (every workflow job clones the repository), so they measure activity, not people. Views count github.com pages only; site visits are counted separately by GoatCounter from its start date.
 
-Collection status: traffic ok; site visits skipped: GoatCounter answered 404.
+Collection status: traffic ok; site visits ok.
