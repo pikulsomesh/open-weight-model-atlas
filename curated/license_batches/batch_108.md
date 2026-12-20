@@ -1,6 +1,75 @@
-# License batch 108 (2026-12-18)
+# License batch 108 (2026-12-20)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `valurank/minilm-l6-keyword-extraction`
+
+- Representative repo: https://huggingface.co/valurank/MiniLM-L6-Keyword-Extraction (1,229 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/valurank/MiniLM-L6-Keyword-Extraction/blob/main/LICENSE
+
+```text
+MICROSOFT REFERENCE SOURCE LICENSE (MS-RSL)
+
+This license governs use of the accompanying software. If you use the software, you accept this license. If you do not accept the license, do not use the software.
+
+1. Definitions
+The terms "reproduce," "reproduction" and "distribution" have the same meaning here as under U.S. copyright law.
+
+"You" means the licensee of the software.
+
+"Your company" means the company you worked for when you downloaded the software.
+
+"Reference use" means use of the software within your company as a reference, in read only form, for the sole purposes of debugging your products, maintaining your products, or enhancing the interoperability of your products with the software, and specifically excludes the right to distribute the software outside of your company.
+
+"Licensed patents" means any Licensor patent claims which read directly on the software as distributed by the Licensor under this license.
+
+2. Grant of Rights
+(A) Copyright Grant- Subject to the terms of this license, the Licensor grants you a non-transferable, non-exclusive, worldwide, royalty-free copyright license to reproduce the software for reference use.
+
+(B) Patent Grant- Subject to the terms of this license, the Licensor grants you a non-transferable, non-exclusive, worldwide, royalty-free patent license under licensed patents for reference use.
+
+3. Limitations
+(A) No Trademark License- This license does not grant you any rights to use the Licensor's name, logo, or trademarks.
+
+(B) If you begin patent litigation against the Licensor over patents that you think may apply to the software (including a cross-claim or counterclaim in a lawsuit), your license to the software ends automatically.
+
+(C) The software is licensed "as-is." You bear the risk of using it. The Licensor gives no express warranties, guarantees or conditions. You may have additional consumer rights under your local laws which this license cannot change. To the extent permitted under your local laws, the Licensor excludes the implied warranties of merchantability, fitness for a particular purpose and non-infringement.
+```
+
+## Family `facebook/mask2former-swin-large-cityscapes-panoptic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-cityscapes-panoptic (1,224 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `nvidia/segformer-b4-finetuned-cityscapes-1024-1024`
+
+- Representative repo: https://huggingface.co/nvidia/segformer-b4-finetuned-cityscapes-1024-1024 (1,220 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+The license for this model can be found [here](https://github.com/NVlabs/SegFormer/blob/master/LICENSE).
+```
 
 ## Family `liquidai/lfm2.5-encoder`
 
@@ -881,43 +950,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `dbddv01/gpt2-french-small`
-
-- Representative repo: https://huggingface.co/dbddv01/gpt2-french-small (1,178 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `abdallalswaiti/llm-3-2-flux-prompt`
-
-- Representative repo: https://huggingface.co/ABDALLALSWAITI/llm_3_2_flux_prompt (1,177 downloads)
-- Other repos: none
-- HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/audio-flamingo-next-think`
-
-- Representative repo: https://huggingface.co/nvidia/audio-flamingo-next-think-hf (1,177 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The model is released under the [NVIDIA OneWay Noncommercial License](static/NVIDIA-OneWay-Noncommercial-License_22Mar2022-academic.docx). Portions of the dataset generation are also subject to the [Qwen Research License](https://huggingface.co/Qwen/Qwen2.5-3B/blob/main/LICENSE) and OpenAI's [Terms of Use](https://openai.com/policies/terms-of-use).
-```
 

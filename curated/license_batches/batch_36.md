@@ -1,6 +1,17 @@
-# License batch 36 (2026-12-18)
+# License batch 36 (2026-12-20)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `fluidinference/parakeet-realtime-eou`
+
+- Representative repo: https://huggingface.co/FluidInference/parakeet-realtime-eou-120m-coreml (50,600 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `cyberdelia/cyberrealistic`
 
@@ -214,17 +225,6 @@ However, given the data used to train this model originates from UMLS and Snomed
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
 - Card license_link: LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cointegrated/labse-en-ru`
-
-- Representative repo: https://huggingface.co/cointegrated/LaBSE-en-ru (47,220 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

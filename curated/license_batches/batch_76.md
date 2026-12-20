@@ -1,6 +1,27 @@
-# License batch 76 (2026-12-18)
+# License batch 76 (2026-12-20)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `winnougan/ideogram-instant-nsfw`
+
+- Representative repo: https://huggingface.co/Winnougan/Ideogram_Instant_NSFW (5,219 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+As a derivative of Ideogram 4, this model inherits the **Ideogram 4 Non-Commercial Model
+Agreement**. The complete inherited license is included in [`LICENSE.md`](https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md)
+and governs use and redistribution of this model. By downloading or using these weights, you
+acknowledge and agree to the terms of that license, including its **non-commercial use
+restriction**.
+```
 
 ## Family `nota-ai/bk-sdm-tiny`
 
@@ -173,21 +194,4 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `saidutta69/qwen2.5-coder`
-
-- Representative repo: https://huggingface.co/saidutta69/Qwen2.5-Coder-3B-Instruct-heretic (5,049 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Inherits the [`qwen-research`](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE) license from the base model — research use, see the linked license for commercial terms.
-```
 

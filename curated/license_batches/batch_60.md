@@ -1,6 +1,17 @@
-# License batch 60 (2026-12-18)
+# License batch 60 (2026-12-20)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `jica98/qwen3.5`
+
+- Representative repo: https://huggingface.co/jica98/qwen3.5-4B-super-coder (11,394 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `nvidia/re-use`
 
@@ -267,15 +278,4 @@ Note that the license is subject to update to a more comprehensive version. For 
 copyright, please contact us at license@zhipuai.cn.
 
 ```
-
-## Family `vagosolutions/llama-3-sauerkrautlm`
-
-- Representative repo: https://huggingface.co/VAGOsolutions/Llama-3-SauerkrautLM-8b-Instruct (10,786 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: LICENSE
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

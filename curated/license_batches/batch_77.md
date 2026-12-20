@@ -1,6 +1,23 @@
-# License batch 77 (2026-12-18)
+# License batch 77 (2026-12-20)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `saidutta69/qwen2.5-coder`
+
+- Representative repo: https://huggingface.co/saidutta69/Qwen2.5-Coder-3B-Instruct-heretic (5,049 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Inherits the [`qwen-research`](https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/blob/main/LICENSE) license from the base model — research use, see the linked license for commercial terms.
+```
 
 ## Family `digiplay/majicmix-realistic-v6`
 
@@ -268,6 +285,23 @@ Read the included **MiniMax-H3-Image Community License Agreement**, which differ
 The original model, architecture and license belong to MiniMax; Comfy-Org produced these repackaged quantized files. See `LICENSE` and `NOTICE`.
 ```
 
+## Family `nvidia/nemotron-labs-cascade-3`
+
+- Representative repo: https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B (4,868 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Use of this model is governed by the [OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)](https://openmdw.ai/license/1-1/).
+```
+
 ## Family `nvidia/llama-3.1-minitron`
 
 - Representative repo: https://huggingface.co/nvidia/Llama-3.1-Minitron-4B-Width-Base (2,753 downloads)
@@ -293,34 +327,4 @@ Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta P
 ```text
 This model is released under the [NVIDIA Open Model License Agreement](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf).
 ```
-
-## Family `jaykwok/qwen3-asr`
-
-- Representative repo: https://huggingface.co/jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame (3,055 downloads)
-- Other repos: jaykwok/Qwen3-ASR-1.7B-JA-Anime-Galgame-hf
-- HF license tags in family: apache-2.0, other
-- Current atlas tier (pre-audit): A, E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-The base model [Qwen/Qwen3-ASR-1.7B](https://huggingface.co/Qwen/Qwen3-ASR-1.7B) is released under Apache-2.0.
-
-This fine-tuned checkpoint was trained on [litagin/Galgame_Speech_ASR_16kHz](https://huggingface.co/datasets/litagin/Galgame_Speech_ASR_16kHz). Users must review and comply with the dataset license and upstream terms before redistribution, commercial use, or further fine-tuning. This model card does not grant rights beyond the upstream model and dataset licenses.
-```
-
-## Family `bigscience/bigscience-small-testing`
-
-- Representative repo: https://huggingface.co/bigscience/bigscience-small-testing (4,739 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
