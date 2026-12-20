@@ -1,4 +1,4 @@
-"""Pick the models a monthly refresh should measure: the ones that are new since the last
+"""Pick the models a full (weekly) refresh should measure: the ones that are new since the last
 catalog and have not been measured yet.
 
 Inputs : the previous bench/catalog.json (from main), the freshly built one, the speed rows

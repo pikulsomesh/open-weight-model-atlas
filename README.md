@@ -16,7 +16,7 @@ For each task area the atlas shows a **compute × model matrix**: rows are hardw
 | `pipeline/` | Ingest → classify → estimate → normalize → build → validate |
 | `bench/` | Speed benchmark harness (GitHub-hosted runners + community submissions) |
 | `site/` | Static GitHub Pages site, reads `site/data/atlas.json` only |
-| `snapshots/` | Monthly tagged `atlas-YYYY-MM.json` |
+| `snapshots/` | Monthly tagged `atlas-YYYY-MM.json` (the first weekly full refresh of each month) |
 | `paper/` | Resource paper; figures generated from snapshots |
 
 ## Quick start

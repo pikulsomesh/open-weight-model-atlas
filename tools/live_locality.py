@@ -23,7 +23,7 @@ from pathlib import Path
 
 # Build-date stamps: every build writes today's date into derived sources ("accessed") and into
 # the as_of of scores it derives itself, so they differ between any two builds of the same data.
-VOLATILE = ("accessed", "as_of")
+VOLATILE = ("accessed", "as_of", "retrieved_at")
 
 
 def stable(x):

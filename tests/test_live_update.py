@@ -98,3 +98,30 @@ def test_locality_ignores_build_stamps():
                 refs=[{"sub_area": "speech.asr", "metric": "wer", "reference_scope": "open_sota", "frontier": "overall",
                        "model_id": "b", "as_of": "2026-12-09", "previous_model_id": "b"}])
     assert ll.check(old, new, {"n"})["local"]
+
+
+def test_locality_ignores_retrieved_at():
+    rec = {"id": "x::bf16", "model_id": "x", "sub_area": "a",
+           "raw_scores": {"m": {"value": 1.0, "as_of": None, "retrieved_at": "2026-12-18"}}}
+    new = {**rec, "raw_scores": {"m": {"value": 1.0, "as_of": None, "retrieved_at": "2026-12-20"}}}
+    assert ll.check({"records": [rec]}, {"records": [new]}, {"n"})["local"]
+
+
+def test_carry_ingest_date(tmp_path):
+    import json
+    raw = tmp_path / "raw"; raw.mkdir()
+    src = tmp_path / "raw_source.json"
+    src.write_text(json.dumps({"artifact": "raw-1", "run_id": "1", "mode": "live", "date": "2026-12-19"}))
+    assert live_ingest.carry_ingest_date(raw, src) is None          # live hop: date unknown
+    assert not (raw / "ingest_date.txt").exists()
+    src.write_text(json.dumps({"artifact": "raw-1", "run_id": "1", "mode": "data-build", "date": "2026-12-18"}))
+    assert live_ingest.carry_ingest_date(raw, src) == "2026-12-18"
+    src.write_text(json.dumps({"mode": "full", "date": "2026-12-25"}))
+    assert live_ingest.carry_ingest_date(raw, src) == "2026-12-18"  # an existing file wins
+
+
+def test_raw_ingest_date(tmp_path):
+    from pipeline.common import raw_ingest_date
+    assert raw_ingest_date(tmp_path) is None
+    (tmp_path / "ingest_date.txt").write_text("2026-12-18\n")
+    assert raw_ingest_date(tmp_path) == "2026-12-18"
