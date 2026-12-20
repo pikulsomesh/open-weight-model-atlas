@@ -49,7 +49,7 @@
  "@type": "sc:Dataset",
  "conformsTo": "http://mlcommons.org/croissant/1.0",
  "name": "edge-atlas",
- "description": "A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 5,478 models (4,196 edge, 1,282 larger reference models) and 17,596 model x quantization variants, 60,410 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,411; variants with a MEASURED speed: 3,015). Not legal advice; scores compare models within a sub-area only.",
+ "description": "A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, compared with the best open-weight models in their sub-area. It covers 24 sub-areas (Text, Speech, Vision understanding, Image generation, Video, Multimodal generalists, Retrieval, Audio (non-speech)). Snapshot 2026-12: 5,478 models (4,196 edge, 1,282 larger reference models) and 17,596 model x quantization variants, 60,410 compute-tier x model cells and 89 reference entries. Each variant carries a normalized score per sub-area (against the best open-weight model overall and among commercially usable licenses, tier A or B), a license tier A-E from quoted clauses, quality retained after quantization, memory fit and speed per compute tier. Every number carries an evidence level: MEASURED, PUBLISHED or PREDICTED (benchmark values in this snapshot: MEASURED 249, PUBLISHED 1,411; variants with a MEASURED speed: 3,015). Not legal advice; scores compare models within a sub-area only.",
  "license": "https://creativecommons.org/licenses/by/4.0/",
  "url": "https://anonymous.4open.science/r/edge-atlas",
  "version": "0.9.0-dev",
@@ -684,14 +684,14 @@
    ]
   }
  ],
- "rai:dataCollection": "Automated monthly collection from public sources: Hugging Face Hub model metadata (API), public leaderboards and benchmark result repositories per sub-area (each listed with URL, access date and reuse terms in config/sources.yaml), model cards and papers. Speed and part of the quality data are MEASURED by pinned harnesses on GitHub-hosted CI runners (4 vCPU / 16 GB). License tiers come from a rule table plus a hand audit of the most-downloaded families, with the governing clause quoted.",
+ "rai:dataCollection": "Automated collection from public sources (daily new releases, weekly full refresh): Hugging Face Hub model metadata (API), public leaderboards and benchmark result repositories per sub-area (each listed with URL, access date and reuse terms in config/sources.yaml), model cards and papers. Speed and part of the quality data are MEASURED by pinned harnesses on GitHub-hosted CI runners (4 vCPU / 16 GB). License tiers come from a rule table plus a hand audit of the most-downloaded families, with the governing clause quoted.",
  "rai:dataCollectionType": [
   "Web Scraping",
   "Software Collection",
   "Manual Human Curation",
   "Experiments"
  ],
- "rai:dataCollectionTimeframe": "Monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-18T19:25:31Z.",
+ "rai:dataCollectionTimeframe": "Weekly full refreshes, monthly snapshots from 2026-12; this record describes the snapshot generated 2026-12-18T19:25:31Z.",
  "rai:dataCollectionMissingData": "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without a credible benchmark use a documented proxy metric. Speed for variants without a measurement is PREDICTED from a bandwidth model fitted on measured runs only, or null.",
  "rai:dataCollectionRawData": "Raw measurement rows (all repeats, machine spec, runtime version) are in data/measured/ and bench/ results; raw ingested source files are kept per run as CI artifacts.",
  "rai:dataPreprocessingProtocol": "Matching of benchmark entries to Hub repositories (auto-accept above a confidence threshold, human review below; precision audited on a 50-item sample), unit normalization, ratio-to-best normalization per sub-area and metric against the overall and commercial references, memory and fit estimates. Evidence levels propagate as the weakest input.",
@@ -704,5 +704,5 @@
  "rai:dataSocialImpact": "Lowers the cost of running models locally (privacy, cost, energy) and reduces accidental license violations; also lowers the barrier to unmonitored local use of capable models. Each model's acceptable-use terms are linked from its license entry.",
  "rai:personalSensitiveInformation": "None. The dataset holds model metadata and benchmark results only; organisation and model names are public identifiers.",
  "rai:hasSyntheticData": false,
- "rai:dataReleaseMaintenancePlan": "Monthly automated refresh through a pull request that lists reference-model and license-tier changes for review before merge. Snapshots are immutable and checksummed; corrections go into the next snapshot and its changelog; a DOI per release follows the review period."
+ "rai:dataReleaseMaintenancePlan": "Weekly automated refresh through a pull request that lists reference-model and license-tier changes for review before merge. Snapshots are immutable and checksummed; corrections go into the next snapshot and its changelog; a DOI per release follows the review period."
 }

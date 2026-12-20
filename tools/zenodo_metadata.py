@@ -26,7 +26,7 @@ meta = {
     "title": f"Open-Weight Model Atlas, snapshot {a.snapshot}",
     "creators": [{"name": "Mohapatra, the author", "affiliation": "Independent Researcher"}],
     "description": (
-        f"Frozen {a.snapshot} snapshot of the Open-Weight Model Atlas: a monthly catalog of "
+        f"Frozen {a.snapshot} snapshot of the Open-Weight Model Atlas: a catalog (rebuilt weekly, archived monthly) of "
         "open-weight models that run on edge hardware (up to 16 GB of memory), with license tiers, "
         "memory fit per device tier, measured and published scores and measured speed, each value "
         "labelled by evidence level (MEASURED, PUBLISHED, PREDICTED). The archive holds the snapshot "

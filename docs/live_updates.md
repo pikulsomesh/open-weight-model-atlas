@@ -3,13 +3,13 @@
 The atlas is updated in two ways, both by `ci/workflows/monthly-refresh.yml` on
 GitHub-hosted runners (secret: `HF_TOKEN`; no other service is involved).
 
-| | Live update | Monthly refresh |
+| | Live update | Weekly full refresh |
 |---|---|---|
-| When | daily, 06:41 UTC (second slot 18:41 UTC, since GitHub can drop scheduled runs) | 05:17 UTC on the 2nd of each month |
+| When | daily, 06:41 UTC (second slot 18:41 UTC, since GitHub can drop scheduled runs) | 05:17 UTC every Saturday (since 2026-12; before that, the 2nd of each month) |
 | What is re-pulled | only the newly admitted models (Hub detail call, quantized variants, model-card scores) | the whole Hub catalog and every leaderboard |
 | What changes | the sub-areas of the new models (their frontier, normalized scores and cells) | everything |
 | Measured | speed and quality of the new models (same harnesses, same caps) | speed and quality of every new, unmeasured model |
-| Lands on main | merged by the workflow if the scope check passes, then the site is redeployed | reviewed PR, the month's snapshot |
+| Lands on main | merged by the workflow if the scope check passes, then the site is redeployed | reviewed PR; the first one of a month is also the month's snapshot |
 | Record | `docs/changelog/live/<date>.md` + a merged PR | `docs/changelog/<date>.md` + a PR |
 
 ## Why a daily poll and not Hub webhooks
@@ -34,13 +34,13 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
 
 ## Daily live update, step by step
 
-1. **Watch** (`tools/watch_releases.py`, about 5 minutes). For each listing of the monthly
+1. **Watch** (`tools/watch_releases.py`, about 5 minutes). For each listing of the full
    ingest (one per v1 pipeline tag, plus the parameter-range slices in
    `config/sources.yaml`), list the newest 1,000 repos and the 1,000 trending ones; also
    list the newest repos of every publisher with at least 3 models in the atlas. A repo is
    admitted if it is not in the atlas yet, was created in the last 45 days, has a v1 pipeline
    tag, is not a quantized repackage, adapter or re-upload (the ingest's own filters), and
-   passes the same download and like bar the monthly ingest would apply to it, or comes from
+   passes the same download and like bar the full ingest would apply to it, or comes from
    a known publisher and has at least 5 likes. Ids on `hf_inventory.allowlist` (for example models
    a leaderboard scored) that are not in the atlas yet are admitted whatever their age or
    popularity, up to 10 a day. At most 25 a day in all: forced ids, then allowlist, then most liked. Nothing
@@ -62,17 +62,54 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    since merges made with the workflow token trigger no workflows). A non-local update waits
    as a PR. Setting the repository variable `LIVE_AUTOMERGE=false` makes every live update
    wait for review.
+   While a live PR waits for review, scheduled live runs skip the watch (the raw snapshot on
+   main has not advanced, so they would re-admit the same models); merge or close the PR to
+   resume. A manual run with `force_ids` still runs.
+
+The scope check ignores build-date stamps: `accessed`, `as_of` and `retrieved_at`. Since the
+2026-12.2 fixes, a score with no known evaluation date keeps an empty `as_of`. Many leaderboard
+adapters stamp such a score with the ingest date, so `pipeline/normalize.py` drops an `as_of`
+equal to the build date or to the raw snapshot's ingest date (`raw/ingest_date.txt`, written by
+a full ingest and carried along by live runs). Before this, a live run on a later day than the
+ingest kept those stamps as real dates, and the scope check failed on 21 frontier references
+(Dec 18 to 20, 2026).
 
 Evidence levels are unchanged: Hub metadata and model-card scores are PUBLISHED, harness
 results are MEASURED, speed estimates are PREDICTED. Leaderboard scores (LMArena, MTEB,
-Open LLM Leaderboard and the others) are re-pulled only by the monthly refresh, so a model
-released mid-month carries its model-card scores and its own measurements until then.
+Open LLM Leaderboard and the others) are re-pulled only by the weekly full refresh, so a model
+released mid-week carries its model-card scores and its own measurements until then.
 
-## Monthly refresh
+## Weekly full refresh
 
-Unchanged from before: re-pull everything, measure every new unmeasured model (caps 400 speed,
-60 quality), rebuild, changelog, PR. It is the month's reviewed snapshot; the live updates
-between two monthly refreshes are listed in `docs/changelog/live/`.
+Re-pull everything, measure every new unmeasured model (caps 400 speed, 60 quality per run),
+rebuild, changelog, PR (`Weekly atlas refresh <date>`). It ran monthly until 2026-12 and runs
+every Saturday since; the workflow file keeps its old name (`monthly-refresh.yml`). The live
+updates between two full refreshes are listed in `docs/changelog/live/`.
+
+Why weekly: leaderboard scores (LMArena, MTEB, Open LLM Leaderboard and the others) and the
+download and like counts behind the inclusion bars change between releases, and the daily live
+update does not re-pull them. A weekly rebuild keeps them at most 7 days old; the runner cost is
+one ingest (about 2 hours) plus the measurements of the week's new models.
+
+### Snapshot naming
+
+Weekly refreshes are not new snapshots. The citable, versioned unit stays monthly:
+
+- The first full refresh of a month (Saturday on day 1 to 7; its PR title ends in
+  `(monthly snapshot YYYY-MM)`) is frozen as snapshot `YYYY-MM` under `snapshots/YYYY-MM/`, with
+  `release-snapshot.yml` for the archive. The 2027-01 snapshot is the refresh of Saturday
+  2027-01-02.
+- Corrections of a frozen snapshot are `YYYY-MM.1`, `YYYY-MM.2` (as for 2026-12.1 and 2026-12.2).
+- Every other weekly refresh is identified by its date and run (`docs/changelog/<date>.md`,
+  branch `data-refresh/<date>-<run>`) and can be rebuilt from its `refresh-raw` artifact.
+
+### Artifacts
+
+`refresh-raw` (about 9 MB for a live run) is kept 90 days, so the raw inputs of every weekly
+refresh in the last quarter can be rebuilt offline and live runs can still start from main's
+snapshot when a full refresh PR waits for review. `refresh-meta` is kept 30 days, the
+per-job catalogs 7 days. Raw inputs of a frozen monthly snapshot are copied into its release
+archive, so they outlive the 90 days.
 
 ## Manual runs
 

@@ -2,8 +2,10 @@
 # so this costs $0). Secrets: HF_TOKEN (Hub rate limits), passed on to the measurement
 # workflows with `secrets: inherit`. Two modes (docs/live_updates.md):
 #
-#   full (monthly, 05:17 UTC on the 2nd): re-pull the whole Hub catalog and every leaderboard;
-#        the result is a reviewed PR and the month's snapshot.
+#   full (weekly, 05:17 UTC every Saturday): re-pull the whole Hub catalog and every leaderboard;
+#        the result is a reviewed PR. The first weekly refresh of a month (day 1-7) is also the
+#        month's snapshot (YYYY-MM; corrections YYYY-MM.1, .2). The file keeps its old name so
+#        links, dispatch calls and tools/growth_stats.py still find it.
 #   live (daily, 06:41 and 18:41 UTC): tools/watch_releases.py polls the Hub for new releases that cross
 #        the atlas's inclusion bar; only those models are fetched (tools/live_ingest.py) into the
 #        raw snapshot main was built from (data/live/raw_source.json), so the rebuild changes only
@@ -23,7 +25,7 @@
 #                 the PR redeploys the site. Live: merged by the workflow if LOCAL, then pages.yml
 #                 is dispatched (merges made with GITHUB_TOKEN do not trigger workflows).
 #
-# Triggers: monthly schedule, manual dispatch, and pushes to claude/** branches whose head
+# Triggers: weekly (full) and daily (live) schedules, manual dispatch, and pushes to claude/** branches whose head
 # commit message contains "[refresh ...]" (test of this workflow; options as key=value, e.g.
 # "[refresh backfill=1 max_speed=3 max_quality=2]", or "[refresh mode=live force_ids=org/model]"). A push test commits its result back onto
 # the pushed branch and opens no PR. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
@@ -32,15 +34,16 @@ name: monthly-refresh
 
 on:
   schedule:
-    - cron: "17 5 2 * *"   # full: 05:17 UTC on the 2nd of each month
+    - cron: "17 5 * * 6"   # full: 05:17 UTC every Saturday (2027-01-02 is a Saturday, so the
+                           # planned Jan 2 refresh is one of these and is the 2027-01 snapshot)
     - cron: "41 6 * * *"   # live: 06:41 UTC every day
     - cron: "41 18 * * *"  # live, second slot: GitHub drops scheduled runs under load (it skipped
                            # the first 06:41 run on 2026-12-10); a run with nothing new ends in ~5 min
   workflow_dispatch:
     inputs:
-      mode: {description: 'full = whole catalog (monthly); live = new releases only (daily)', type: choice, options: [full, live], default: full}
+      mode: {description: 'full = whole catalog (weekly); live = new releases only (daily)', type: choice, options: [full, live], default: full}
       force_ids: {description: 'live: also add these model ids now (comma-separated)', default: ''}
-      max_speed: {description: 'Most new models to speed-test (by downloads; the rest wait a month)', default: '400'}
+      max_speed: {description: 'Most new models to speed-test (by downloads; the rest wait for the next full refresh)', default: '400'}
       max_quality: {description: 'Most new models to quality-test', default: '60'}
       backfill: {description: 'Also measure cataloged models that were never measured', type: boolean, default: false}
       bench_filters: {description: 'bench-cpu plan filters', default: 'tasks=catalog runners=linux-x64 extra_top=0 breadth=1 batch=8'}
@@ -117,7 +120,22 @@ jobs:
       - name: Watch the Hub for new releases (live)
         id: watch
         if: steps.opts.outputs.mode == 'live'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # A live update that failed the scope check waits as a data-live/* PR, and main's raw
+          # snapshot does not advance, so every later run would re-admit the same models (PRs
+          # 126-128 in Dec 2026). While such a PR is open, scheduled runs stop here; forced ids still run.
+          if [ "${{ github.event_name }}" = schedule ] && [ -z "${{ steps.opts.outputs.force_ids }}" ]; then
+            OPEN=$(gh api "repos/${{ github.repository }}/pulls?state=open&base=main&per_page=100" \
+                     --jq '[.[]|select(.head.ref|startswith("data-live/"))|.number]|map(tostring)|join(", ")')
+            if [ -n "$OPEN" ]; then
+              echo "has_new=false" >> "$GITHUB_OUTPUT"
+              echo "::warning::Live update skipped: data-live PR(s) #${OPEN} wait for review. Merge or close them to resume."
+              echo "### Live check skipped: data-live PR(s) #${OPEN} wait for review" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
           MA=""; [ -n "${{ steps.opts.outputs.max_admit }}" ] && MA="--max-admit ${{ steps.opts.outputs.max_admit }}"
           python tools/watch_releases.py --atlas site/data/atlas.json --out refresh/watch \
             --force-ids "${{ steps.opts.outputs.force_ids }}" $MA
@@ -327,7 +345,9 @@ jobs:
             B="data-live/${D}-${{ github.run_id }}"; N=$(grep -c . refresh/watch/admitted.txt || true)
             TITLE="Live atlas update ${D}: ${N} new model(s) in ${{ steps.scope.outputs.affected }}"
           else
-            B="data-refresh/${D}-${{ github.run_id }}"; TITLE="Monthly atlas refresh ${D}"
+            B="data-refresh/${D}-${{ github.run_id }}"; TITLE="Weekly atlas refresh ${D}"
+            # the first full refresh of a month is the month's snapshot (docs/live_updates.md)
+            [ "$(date -u -d "$D" +%-d)" -le 7 ] && TITLE="${TITLE} (monthly snapshot $(date -u -d "$D" +%Y-%m))"
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

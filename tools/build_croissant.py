@@ -196,7 +196,7 @@ def build(atlas_path: Path, version: str) -> dict:
         record_sets.append(entry)
     ev = n["score_evidence"]
     description = (
-        f"A versioned, monthly-refreshed atlas of open-weight AI models that run on a 4-core CPU with 16 GB RAM, "
+        f"A versioned atlas, rebuilt weekly, of open-weight AI models that run on a 4-core CPU with 16 GB RAM, "
         f"compared with the best open-weight models in their sub-area. It covers {len(subs)} sub-areas "
         f"({', '.join(areas)}). Snapshot {atlas['atlas_version']}: {n['models']:,} models "
         f"({n['edge_models']:,} edge, {n['reference_models']:,} larger reference models) and {n['variants']:,} "
@@ -230,13 +230,13 @@ def build(atlas_path: Path, version: str) -> dict:
         "distribution": distribution,
         "recordSet": record_sets,
         "rai:dataCollection": (
-            "Automated monthly collection from public sources: Hugging Face Hub model metadata (API), public "
+            "Automated collection from public sources (daily new releases, weekly full refresh): Hugging Face Hub model metadata (API), public "
             "leaderboards and benchmark result repositories per sub-area (each listed with URL, access date and reuse "
             "terms in config/sources.yaml), model cards and papers. Speed and part of the quality data are MEASURED "
             "by pinned harnesses on GitHub-hosted CI runners (4 vCPU / 16 GB). License tiers come from a rule table "
             "plus a hand audit of the most-downloaded families, with the governing clause quoted."),
         "rai:dataCollectionType": ["Web Scraping", "Software Collection", "Manual Human Curation", "Experiments"],
-        "rai:dataCollectionTimeframe": f"Monthly snapshots from 2026-12; this record describes the snapshot generated {atlas['generated_at']}.",
+        "rai:dataCollectionTimeframe": f"Weekly full refreshes, monthly snapshots from 2026-12; this record describes the snapshot generated {atlas['generated_at']}.",
         "rai:dataCollectionMissingData": (
             "Missing benchmark values are never imputed. Scores with coverage below 0.5 are null. Sub-areas without "
             "a credible benchmark use a documented proxy metric. Speed for variants without a measurement is "
@@ -278,7 +278,7 @@ def build(atlas_path: Path, version: str) -> dict:
             "public identifiers."),
         "rai:hasSyntheticData": False,
         "rai:dataReleaseMaintenancePlan": (
-            "Monthly automated refresh through a pull request that lists reference-model and license-tier changes "
+            "Weekly automated refresh through a pull request that lists reference-model and license-tier changes "
             "for review before merge. Snapshots are immutable and checksummed; corrections go into the next "
             "snapshot and its changelog; a DOI per release follows the review period."),
     }

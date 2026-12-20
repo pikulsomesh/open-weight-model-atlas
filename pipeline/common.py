@@ -36,6 +36,20 @@ def today() -> str:
     return dt.date.today().isoformat()
 
 
+def raw_ingest_date(raw=None) -> str | None:
+    """Date the raw snapshot's full ingest ran (raw/ingest_date.txt), or None if unknown.
+
+    Many leaderboard adapters stamp a score with the ingest date when the source gives none, so a
+    score whose as_of equals this date has no known evaluation date (rule R8). A live run rebuilds
+    days later from the same raw snapshot, so comparing with today() alone is not enough."""
+    p = (raw or RAW) / "ingest_date.txt"
+    try:
+        d = p.read_text().strip()[:10]
+    except OSError:
+        return None
+    return d or None
+
+
 def now_iso() -> str:
     return dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 

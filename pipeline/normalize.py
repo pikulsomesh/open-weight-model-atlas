@@ -25,7 +25,7 @@ from collections import defaultdict
 
 import pandas as pd
 
-from pipeline.common import CURATED, RAW, SITE_DATA, load_config, log, none_nan, sub_areas, today, write_json
+from pipeline.common import CURATED, RAW, SITE_DATA, load_config, log, none_nan, raw_ingest_date, sub_areas, today, write_json
 
 METHOD = "ratio_v1"
 EV_ORDER = {"PREDICTED": 0, "PUBLISHED": 1, "MEASURED": 2}
@@ -114,6 +114,8 @@ def main() -> int:
     bpath = RAW / "benchmarks_matched.parquet"
     bdf = none_nan(pd.read_parquet(bpath)) if bpath.exists() else pd.DataFrame()
     retention = load_retention()
+    # build and ingest dates: an as_of equal to either is a stamp, not an evaluation date (R8)
+    stamp_dates = {today()[:10]} | ({raw_ingest_date()} - {None})
 
     # ---- attach raw scores to original records (variants only if a row names them)
     # rows whose extra.record_id names a variant record (e.g. <model_id>::torch-int8-dynamic)
@@ -133,7 +135,7 @@ def main() -> int:
         sc = {"metric": b["metric"], "value": float(b["value"]), "unit": b["unit"],
               "higher_is_better": bool(b["higher_is_better"]), "evidence_level": b["evidence_level"],
               # 2026-12.2 fix: an unknown evaluation date stays empty instead of taking the build date
-              "measured_by": mby, "settings": b["settings"], "as_of": (b["as_of"] if b["as_of"] and str(b["as_of"])[:10] != today()[:10] else None),  # 2026-12.2: never the build date
+              "measured_by": mby, "settings": b["settings"], "as_of": (b["as_of"] if b["as_of"] and str(b["as_of"])[:10] not in stamp_dates else None),  # 2026-12.2: never the build or ingest date
               "retrieved_at": today(),
               "_source": {"source_id": b["source"], "url": b["url"],
                           "title": srcs.get(b["source"], {}).get("name", b["source"]),
