@@ -235,11 +235,16 @@ def goatcounter(code: str, token: str | None, out: Path, day: str, start: str) -
             return json.load(r)
 
     end = (dt.date.fromisoformat(day) + dt.timedelta(days=1)).isoformat()
+    q = f"start={start}T00:00:00Z&end={end}T00:00:00Z"
     try:
-        tot = get(f"/stats/total?start={start}&end={end}")
-        refs = get(f"/stats/toprefs?start={start}&end={end}&limit=50")
+        tot = get(f"/stats/total?{q}")
     except urllib.error.HTTPError as e:
-        return f"skipped: GoatCounter answered {e.code}"
+        return f"skipped: GoatCounter /stats/total answered {e.code}: {e.read()[:200]!r}"
+    try:
+        refs = get(f"/stats/toprefs?{q}&limit=50")
+    except urllib.error.HTTPError as e:
+        refs = {"stats": []}
+        print(f"GoatCounter /stats/toprefs answered {e.code}: {e.read()[:200]!r}", file=sys.stderr)
     days = [{"date": s.get("day", "")[:10], "visits": s.get("daily", 0)} for s in tot.get("stats", [])]
     merge(out / "site_visits.csv", days, ("date",), ["date", "visits"])
     merge(out / "site_referrers.csv",
