@@ -743,6 +743,9 @@ def main() -> int:
         ran = set(status)
         df = pd.concat([old[~old["source"].isin(ran)], df], ignore_index=True)
     df.to_parquet(p, index=False)
+    if not args.append:
+        # a fresh ingest: record its date so normalize can tell ingest-date stamps from real dates
+        (RAW / "ingest_date.txt").write_text(today() + "\n")
     log(f"benchmarks: wrote {len(rows)} rows: {dict(status)}")
     return 0
 

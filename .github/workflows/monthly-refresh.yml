@@ -120,7 +120,22 @@ jobs:
       - name: Watch the Hub for new releases (live)
         id: watch
         if: steps.opts.outputs.mode == 'live'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          # A live update that failed the scope check waits as a data-live/* PR, and main's raw
+          # snapshot does not advance, so every later run would re-admit the same models (PRs
+          # 126-128 in Dec 2026). While such a PR is open, scheduled runs stop here; forced ids still run.
+          if [ "${{ github.event_name }}" = schedule ] && [ -z "${{ steps.opts.outputs.force_ids }}" ]; then
+            OPEN=$(gh api "repos/${{ github.repository }}/pulls?state=open&base=main&per_page=100" \
+                     --jq '[.[]|select(.head.ref|startswith("data-live/"))|.number]|map(tostring)|join(", ")')
+            if [ -n "$OPEN" ]; then
+              echo "has_new=false" >> "$GITHUB_OUTPUT"
+              echo "::warning::Live update skipped: data-live PR(s) #${OPEN} wait for review. Merge or close them to resume."
+              echo "### Live check skipped: data-live PR(s) #${OPEN} wait for review" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
           MA=""; [ -n "${{ steps.opts.outputs.max_admit }}" ] && MA="--max-admit ${{ steps.opts.outputs.max_admit }}"
           python tools/watch_releases.py --atlas site/data/atlas.json --out refresh/watch \
             --force-ids "${{ steps.opts.outputs.force_ids }}" $MA

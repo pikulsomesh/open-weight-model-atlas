@@ -62,6 +62,17 @@ start the rebuild at once (the rebuild and measurements then take 2 to 3 hours e
    since merges made with the workflow token trigger no workflows). A non-local update waits
    as a PR. Setting the repository variable `LIVE_AUTOMERGE=false` makes every live update
    wait for review.
+   While a live PR waits for review, scheduled live runs skip the watch (the raw snapshot on
+   main has not advanced, so they would re-admit the same models); merge or close the PR to
+   resume. A manual run with `force_ids` still runs.
+
+The scope check ignores build-date stamps: `accessed`, `as_of` and `retrieved_at`. Since the
+2026-12.2 fixes, a score with no known evaluation date keeps an empty `as_of`. Many leaderboard
+adapters stamp such a score with the ingest date, so `pipeline/normalize.py` drops an `as_of`
+equal to the build date or to the raw snapshot's ingest date (`raw/ingest_date.txt`, written by
+a full ingest and carried along by live runs). Before this, a live run on a later day than the
+ingest kept those stamps as real dates, and the scope check failed on 21 frontier references
+(Dec 18 to 20, 2026).
 
 Evidence levels are unchanged: Hub metadata and model-card scores are PUBLISHED, harness
 results are MEASURED, speed estimates are PREDICTED. Leaderboard scores (LMArena, MTEB,
