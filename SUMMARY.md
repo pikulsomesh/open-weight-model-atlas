@@ -1,6 +1,6 @@
 # Atlas growth record
 
-Generated 2026-12-20 14:51 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
+Generated 2026-12-20 20:13 UTC by `tools/growth_stats.py` (workflow `growth-stats`). Counts come from `docs/reports/coverage.json` at each commit on main; live updates from the automated pull requests.
 
 ## Catalog at milestones
 
@@ -13,7 +13,7 @@ Generated 2026-12-20 14:51 UTC by `tools/growth_stats.py` (workflow `growth-stat
 
 ## Daily live updates
 
-23 scheduled or manual refresh runs on main; 12 merged an update, 10 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
+23 scheduled or manual refresh runs on main; 12 merged an update, 11 were superseded by the next run (it starts from the same base and redoes the same models), 0 found nothing new.
 
 | merged (UTC) | PR | records admitted | edge added | edge before → after | reference before → after | speed rows measured |
 |---|---:|---:|---:|---|---|---:|
