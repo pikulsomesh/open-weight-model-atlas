@@ -2,9 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `nvidia/segformer-b2-finetuned-ade-512-512`
+## Family `lykon/dreamshaper`
 
-- Representative repo: https://huggingface.co/nvidia/segformer-b2-finetuned-ade-512-512 (383,263 downloads)
+- Representative repo: https://huggingface.co/Lykon/DreamShaper (371,312 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -15,7 +15,7 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `meta-llama/llama-2`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-2-13b-chat-hf (152,596 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-2-13b-chat-hf (150,316 downloads)
 - Other repos: meta-llama/Llama-2-7b-hf, meta-llama/Llama-2-7b-chat-hf
 - HF license tags in family: llama2
 - Current atlas tier (pre-audit): E
@@ -158,31 +158,9 @@ jurisdiction of any dispute arising out of this Agreement.
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-2-13b-chat-hf/blob/main/USE_POLICY.md
 
-## Family `lykon/dreamshaper`
-
-- Representative repo: https://huggingface.co/Lykon/DreamShaper (368,421 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `joe32140/modernbert`
-
-- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (365,779 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `meta-llama/llama-3.3`
 
-- Representative repo: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct (364,546 downloads)
+- Representative repo: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct (362,888 downloads)
 - Other repos: none
 - HF license tags in family: llama3.3
 - Current atlas tier (pre-audit): E
@@ -248,20 +226,9 @@ c. If you institute litigation or other proceedings against Meta or any entity (
 ### `USE_POLICY.md`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/meta-llama/Llama-3.3-70B-Instruct/blob/main/USE_POLICY.md
 
-## Family `facebook/mask2former-swin-large-ade-semantic`
-
-- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (356,273 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `microsoft/trocr`
 
-- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (247,297 downloads)
+- Representative repo: https://huggingface.co/microsoft/trocr-base-printed (246,520 downloads)
 - Other repos: microsoft/trocr-base-handwritten, microsoft/trocr-base-stage1
 - HF license tags in family: (none), mit
 - Current atlas tier (pre-audit): E
@@ -270,9 +237,53 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `joe32140/modernbert`
+
+- Representative repo: https://huggingface.co/joe32140/ModernBERT-base-msmarco (359,011 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `qwen/qwen3-omni`
+
+- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (321,178 downloads)
+- Other repos: Qwen/Qwen3-Omni-30B-A3B-Thinking, Qwen/Qwen3-Omni-30B-A3B-Captioner
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `facebook/mask2former-swin-large-ade-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-large-ade-semantic (352,686 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `comfy-org/ultratex`
+
+- Representative repo: https://huggingface.co/Comfy-Org/UltraTex (347,576 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/black-forest-labs/FLUX.2-klein-9B/blob/main/LICENSE.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `bytedance/sdxl-lightning`
 
-- Representative repo: https://huggingface.co/ByteDance/SDXL-Lightning (342,728 downloads)
+- Representative repo: https://huggingface.co/ByteDance/SDXL-Lightning (340,027 downloads)
 - Other repos: none
 - HF license tags in family: openrail++
 - Current atlas tier (pre-audit): E
@@ -347,24 +358,13 @@ To generate or disseminate information for the purpose to be used for administra
 
 ```
 
-## Family `qwen/qwen3-omni`
+## Family `nousresearch/hermes-3-llama-3.1`
 
-- Representative repo: https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct (308,587 downloads)
-- Other repos: Qwen/Qwen3-Omni-30B-A3B-Thinking, Qwen/Qwen3-Omni-30B-A3B-Captioner
-- HF license tags in family: other
+- Representative repo: https://huggingface.co/NousResearch/Hermes-3-Llama-3.1-8B (337,658 downloads)
+- Other repos: none
+- HF license tags in family: llama3
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `mesolitica/llama2-embedding`
-
-- Representative repo: https://huggingface.co/mesolitica/llama2-embedding-1b-8k (340,581 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/docs/hub/repositories-licenses
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._

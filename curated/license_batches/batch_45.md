@@ -2,20 +2,9 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
-## Family `docling-project/smoldocling`
-
-- Representative repo: https://huggingface.co/docling-project/SmolDocling-256M-preview (27,423 downloads)
-- Other repos: none
-- HF license tags in family: cdla-permissive-2.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `black-forest-labs/flux.2-dev-nvfp4`
 
-- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (27,239 downloads)
+- Representative repo: https://huggingface.co/black-forest-labs/FLUX.2-dev-NVFP4 (26,174 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -24,113 +13,20 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
-## Family `apple/fastvlm`
+## Family `google/gemma-3n-e2b`
 
-- Representative repo: https://huggingface.co/apple/FastVLM-0.5B (27,007 downloads)
+- Representative repo: https://huggingface.co/google/gemma-3n-E2B-it (25,854 downloads)
 - Other repos: none
-- HF license tags in family: apple-amlr
+- HF license tags in family: gemma
 - Current atlas tier (pre-audit): E
 - Card license_link: none
-- Gated: no
+- Gated: yes
 
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/apple/FastVLM-0.5B/blob/main/LICENSE
-
-```text
-Disclaimer: IMPORTANT: This Apple Machine Learning Research Model is
-specifically developed and released by Apple Inc. ("Apple") for the sole purpose
-of scientific research of artificial intelligence and machine-learning
-technology. “Apple Machine Learning Research Model” means the model, including
-but not limited to algorithms, formulas, trained model weights, parameters,
-configurations, checkpoints, and any related materials (including
-documentation).
-
-This Apple Machine Learning Research Model is provided to You by
-Apple in consideration of your agreement to the following terms, and your use,
-modification, creation of Model Derivatives, and or redistribution of the Apple
-Machine Learning Research Model constitutes acceptance of this Agreement. If You
-do not agree with these terms, please do not use, modify, create Model
-Derivatives of, or distribute this Apple Machine Learning Research Model or
-Model Derivatives.
-
-* License Scope: In consideration of your agreement to abide by the following
-  terms, and subject to these terms, Apple hereby grants you a personal,
-  non-exclusive, worldwide, non-transferable, royalty-free, revocable, and
-  limited license, to use, copy, modify, distribute, and create Model
-  Derivatives (defined below) of the Apple Machine Learning Research Model
-  exclusively for Research Purposes. You agree that any Model Derivatives You
-  may create or that may be created for You will be limited to Research Purposes
-  as well. “Research Purposes” means non-commercial scientific research and
-  academic development activities, such as experimentation, analysis, testing
-  conducted by You with the sole intent to advance scientific knowledge and
-  research. “Research Purposes” does not include any commercial exploitation,
-  product development or use in any commercial product or service.
-
-* Distribution of Apple Machine Learning Research Model and Model Derivatives:
-  If you choose to redistribute Apple Machine Learning Research Model or its
-  Model Derivatives, you must provide a copy of this Agreement to such third
-  party, and ensure that the following attribution notice be provided: “Apple
-  Machine Learning Research Model is licensed under the Apple Machine Learning
-  Research Model License Agreement.” Additionally, all Model Derivatives must
-  clearly be identified as such, including disclosure of modifications and
-  changes made to the Apple Machine Learning Research Model. The name,
-  trademarks, service marks or logos of Apple may not be used to endorse or
-  promote Model Derivatives or the relationship between You and Apple. “Model
-  Derivatives” means any models or any other artifacts created by modifications,
-  improvements, adaptations, alterations to the architecture, algorithm or
-  training processes of the Apple Machine Learning Research Model, or by any
-  retraining, fine-tuning of the Apple Machine Learning Research Model.
-
-* No Other License: Except as expressly stated in this notice, no other rights
-  or licenses, express or implied, are granted by Apple herein, including but
-  not limited to any patent, trademark, and similar intellectual property rights
-  worldwide that may be infringed by the Apple Machine Learning Research Model,
-  the Model Derivatives or by other works in which the Apple Machine Learning
-  Research Model may be incorporated.
-
-* Compliance with Laws: Your use of Apple Machine Learning Research Model must
-  be in compliance with all applicable laws and regulations.
-
-* Term and Termination: The term of this Agreement will begin upon your
-  acceptance of this Agreement or use of the Apple Machine Learning Research
-  Model and will continue until terminated in accordance with the following
-  terms. Apple may terminate this Agreement at any time if You are in breach of
-  any term or condition of this Agreement. Upon termination of this Agreement,
-  You must cease to use all Apple Machine Learning Research Models and Model
-  Derivatives and permanently delete any copy thereof. Sections 3, 6 and 7 will
-  survive termination.
-
-* Disclaimer and Limitation of Liability: This Apple Machine Learning Research
-  Model and any outputs generated by the Apple Machine Learning Research Model
-  are provided on an “AS IS” basis. APPLE MAKES NO WARRANTIES, EXPRESS OR
-  IMPLIED, INCLUDING WITHOUT LIMITATION THE IMPLIED WARRANTIES OF
-  NON-INFRINGEMENT, MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE,
-  REGARDING THE APPLE MACHINE LEARNING RESEARCH MODEL OR OUTPUTS GENERATED BY
-  THE APPLE MACHINE LEARNING RESEARCH MODEL. You are solely responsible for
-  determining the appropriateness of using or redistributing the Apple Machine
-  Learning Research Model and any outputs of the Apple Machine Learning Research
-  Model and assume any risks associated with Your use of the Apple Machine
-  Learning Research Model and any output and results. IN NO EVENT SHALL APPLE BE
-  LIABLE FOR ANY SPECIAL, INDIRECT, INCIDENTAL OR CONSEQUENTIAL DAMAGES ARISING
-  IN ANY WAY OUT OF THE USE, REPRODUCTION, MODIFICATION AND/OR DISTRIBUTION OF
-  THE APPLE MACHINE LEARNING RESEARCH MODEL AND ANY OUTPUTS OF THE APPLE MACHINE
-  LEARNING RESEARCH MODEL, HOWEVER CAUSED AND WHETHER UNDER THEORY OF CONTRACT,
-  TORT (INCLUDING NEGLIGENCE), STRICT LIABILITY OR OTHERWISE, EVEN IF APPLE HAS
-  BEEN ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-* Governing Law: This Agreement will be governed by and construed under the laws
-  of the State of California without regard to its choice of law principles. The
-  Convention on Contracts for the International Sale of Goods shall not apply to
-  the Agreement except that the arbitration clause and any arbitration hereunder
-  shall be governed by the Federal Arbitration Act, Chapters 1 and 2. 
-
-Copyright (C) 2025 Apple Inc. All Rights Reserved.
-
-```
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `liquidai/d1`
 
-- Representative repo: https://huggingface.co/LiquidAI/d1-2B (17,069 downloads)
+- Representative repo: https://huggingface.co/LiquidAI/d1-2B (16,912 downloads)
 - Other repos: LiquidAI/d1-3B
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -214,48 +110,9 @@ You may add Your own copyright statement to Your modifications and may provide a
 END OF TERMS AND CONDITIONS
 ```
 
-## Family `nvidia/nvidia-nemotron-3.5-bolt-e4b`
-
-- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (25,934 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://openmdw.ai/license/1-1/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-**Governing Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This model has been post-trained on the Google Gemma 4 model, and use of the Google Gemma 4 model is governed by [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
-```
-
-## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
-
-- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (25,676 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `google/gemma-3n-e2b`
-
-- Representative repo: https://huggingface.co/google/gemma-3n-E2B-it (25,635 downloads)
-- Other repos: none
-- HF license tags in family: gemma
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: yes
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `alibaba-pai/qwen-image-2.1-fun-controlnet-union`
 
-- Representative repo: https://huggingface.co/alibaba-pai/Qwen-Image-2.1-Fun-Controlnet-Union (25,570 downloads)
+- Representative repo: https://huggingface.co/alibaba-pai/Qwen-Image-2.1-Fun-Controlnet-Union (25,829 downloads)
 - Other repos: none
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -330,9 +187,26 @@ Subject to Section 2 (Grant of Rights), you may distribute copies or make the Ma
 This model is a derivative of Qwen-Image 2.1 and is released under the [Qwen Research License](https://modelscope.cn/models/Qwen/Qwen-Image-2.1/file/view/master/LICENSE). Please read the license carefully before use.
 ```
 
+## Family `nvidia/nvidia-nemotron-3.5-bolt-e4b`
+
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E4B-BF16 (25,415 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**Governing Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This model has been post-trained on the Google Gemma 4 model, and use of the Google Gemma 4 model is governed by [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+```
+
 ## Family `stabilityai/stable-audio-3-small-music`
 
-- Representative repo: https://huggingface.co/stabilityai/stable-audio-3-small-music (23,873 downloads)
+- Representative repo: https://huggingface.co/stabilityai/stable-audio-3-small-music (23,547 downloads)
 - Other repos: stabilityai/stable-audio-3-small-music-base
 - HF license tags in family: other
 - Current atlas tier (pre-audit): E
@@ -409,9 +283,303 @@ Link: https://huggingface.co/stabilityai/stable-audio-3-small-music/blob/main/LI
 ### `NOTICE`: NOT FETCHED (gated or missing; set HF_TOKEN and accept the terms)
 Link: https://huggingface.co/stabilityai/stable-audio-3-small-music/blob/main/NOTICE
 
+## Family `dicplay/rusmind-sokol-4.7`
+
+- Representative repo: https://huggingface.co/DICPlay/RusMind-Sokol-4.7 (25,163 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/DICPlay/RusMind-Sokol-4.7/blob/main/LICENSE
+
+```text
+# RusMind License (DICPlay)
+
+Версия 1.0 · 11 октября 2026 г.
+
+© 2026 DICPlay (ДИС ИТ-Технологии). Все права защищены.
+
+Настоящая лицензия распространяется на модели RusMind (Моментум, Вспышка, Знание и другие), их веса во всех форматах и вариантах сжатия, а также на сопровождающие файлы (далее — «Модель»). Скачивая или используя Модель, вы принимаете условия лицензии.
+
+## 1. Что разрешено бесплатно
+
+1.1. Личное некоммерческое использование: запуск Модели на своих устройствах для себя, своей семьи, учёбы.
+
+1.2. Исследования и оценка: тестирование, сравнение, бенчмарки, научная работа, в том числе с публикацией результатов при указании названия «RusMind» и правообладателя DICPlay.
+
+1.3. Некоммерческое использование в образовательных организациях, если обучающиеся не платят за доступ к самой Модели.
+
+## 2. Что запрещено без письменного договора с DICPlay
+
+2.1. Любое коммерческое использование: платные сервисы, продукты и приложения, реклама, оказание услуг за плату, внутреннее использование в коммерческой организации.
+
+2.2. Продажа, сдача в аренду, перепродажа и иная передача Модели за плату.
+
+2.3. Распространение изменённых, дообученных, слитых или перепакованных версий Модели, а также производных моделей, созданных на её основе (в том числе через дистилляцию).
+
+2.4. Встраивание Модели в продукты и сервисы, доступные третьим лицам.
+
+2.5. Удаление или изменение указаний на правообладателя, название RusMind и эту лицензию.
+
+## 3. Распространение без изменений
+
+Неизменённые файлы Модели можно передавать другим лицам бесплатно, только вместе с этой лицензией и приложенными к Модели файлами лицензий, без взимания платы.
+
+## 4. Коммерческие лицензии
+
+Для коммерческого использования, встраивания в продукты и распространения изменённых версий нужна отдельная лицензия. Запросы — в DICPlay, на сайте [rusmind.ru](https://rusmind.ru).
+
+## 5. Отказ от гарантий
+
+Модель предоставляется «как есть», без каких-либо гарантий, явных или подразумеваемых, включая гарантии точности ответов и пригодности для конкретной цели. DICPlay не несёт ответственности за любой ущерб, возникший при использовании Модели. Ответы Модели носят справочный характер и не заменяют консультацию специалиста.
+
+## 6. Открытые компоненты
+
+Модель может включать компоненты третьих лиц, распространяемые по открытым лицензиям. Тексты этих лицензий приложены к Модели отдельными файлами. Настоящая лицензия распространяется на изменения и дополнения, внесённые DICPlay, и не ограничивает права, которые открытые лицензии предоставляют в отношении самих компонентов.
+
+## 7. Прекращение
+
+При нарушении условий право на использование Модели прекращается автоматически.
+
+---
+
+# RusMind License (DICPlay) — English
+
+Version 1.0 · 11 October 2026 · © 2026 DICPlay. All rights reserved.
+
+This license covers the RusMind models (Momentum, Vspyshka, Znanie and others), their weights in all formats and quantizations, and accompanying files (the "Model"). By downloading or using the Model you accept these terms.
+
+**Permitted free of charge:** personal non-commercial use; research and evaluation, including publishing results with attribution to "RusMind" and DICPlay; non-commercial use in education.
+
+**Not permitted without a written agreement with DICPlay:** any commercial use; selling, renting or reselling the Model; distributing modified, fine-tuned, merged, repackaged or derivative versions (including via distillation); embedding the Model into products or services available to third parties; removing attribution or this license.
+
+**Redistribution:** unmodified files may be shared free of charge only together with this license and the license files supplied with the Model.
+
+**Commercial licenses** are available on request from DICPlay at [rusmind.ru](https://rusmind.ru).
+
+**No warranty.** The Model is provided "as is", without warranties of any kind. DICPlay is not liable for any damages arising from its use.
+
+**Open components.** The Model may include third-party components distributed under open licenses; their license texts are supplied with the Model as separate files. This license applies to DICPlay's modifications and additions and does not restrict rights granted by those open licenses for the components themselves.
+
+**Termination.** Any breach of these terms automatically terminates your right to use the Model.
+
+```
+
+### `LICENSE-APACHE-2.0.txt` (verbatim)
+Source: https://huggingface.co/DICPlay/RusMind-Sokol-4.7/blob/main/LICENSE-APACHE-2.0.txt
+
+```text
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+```
+
 ## Family `zai-org/cogvideox`
 
-- Representative repo: https://huggingface.co/zai-org/CogVideoX-2b (12,364 downloads)
+- Representative repo: https://huggingface.co/zai-org/CogVideoX-2b (12,296 downloads)
 - Other repos: zai-org/CogVideoX-5b, zai-org/CogVideoX-5b-I2V
 - HF license tags in family: apache-2.0, other
 - Current atlas tier (pre-audit): A, E
@@ -625,4 +793,109 @@ Source: https://huggingface.co/zai-org/CogVideoX-2b/blob/main/LICENSE
    limitations under the License.
 
 ```
+
+## Family `nvidia/nvidia-nemotronlabs-re-use`
+
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE (24,748 downloads)
+- Other repos: none
+- HF license tags in family: openmdw-1.1
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE/blob/main/LICENSE
+
+```text
+[PRIMARY MODEL LICENSE]
+
+Use of this model is governed by the OpenMDWv1.1 License.
+A copy of the OpenMDWv1.1 License is included below for convenience.
+
+Copyright (c) 2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+OpenMDW License Agreement, version 1.1 (OpenMDW-1.1)
+
+By exercising rights granted to you under this agreement, you accept and agree
+to its terms.
+
+As used in this agreement, "Model Materials" means the materials provided to
+you under this agreement, consisting of: (1) one or more machine learning
+models (including architecture and parameters); and (2) all related artifacts
+(including associated data, documentation and software) that are provided to
+you hereunder.
+
+Subject to your compliance with this agreement, permission is hereby granted,
+free of charge, to deal in the Model Materials without restriction, including
+under all copyright, patent, database, and trade secret rights included or
+embodied therein.
+
+If you distribute any portion of the Model Materials, you shall retain in your
+distribution (1) a copy of this agreement, and (2) all copyright notices and
+other notices of origin included in the Model Materials that are applicable to
+your distribution.
+
+If you file, maintain, or voluntarily participate in a lawsuit against any
+person or entity asserting that the Model Materials directly or indirectly
+infringe any patent or copyright, then all rights and grants made to you
+hereunder are terminated, unless that lawsuit was in response to a
+corresponding lawsuit first brought against you.
+
+This agreement does not impose any restrictions or obligations with respect to
+any use, modification, or sharing of any outputs generated by using the Model
+Materials.
+
+THE MODEL MATERIALS ARE PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS
+OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, TITLE, NONINFRINGEMENT, ACCURACY, OR THE
+ABSENCE OF LATENT OR OTHER DEFECTS OR ERRORS, WHETHER OR NOT DISCOVERABLE, ALL
+TO THE GREATEST EXTENT PERMISSIBLE UNDER APPLICABLE LAW.
+
+YOU ARE SOLELY RESPONSIBLE FOR (1) CLEARING RIGHTS OF OTHER PERSONS THAT MAY
+APPLY TO THE MODEL MATERIALS OR ANY USE THEREOF, INCLUDING WITHOUT LIMITATION
+ANY PERSON'S COPYRIGHTS OR OTHER RIGHTS INCLUDED OR EMBODIED IN THE MODEL
+MATERIALS; (2) OBTAINING ANY NECESSARY CONSENTS, PERMISSIONS OR OTHER RIGHTS
+REQUIRED FOR ANY USE OF THE MODEL MATERIALS; OR (3) PERFORMING ANY DUE
+DILIGENCE OR UNDERTAKING ANY OTHER INVESTIGATIONS INTO THE MODEL MATERIALS OR
+ANYTHING INCORPORATED OR EMBODIED THEREIN.
+
+IN NO EVENT SHALL THE PROVIDERS OF THE MODEL MATERIALS BE LIABLE FOR ANY CLAIM,
+DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR
+OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE MODEL MATERIALS, THE
+USE THEREOF OR OTHER DEALINGS THEREIN.
+
+----------------------------------------------------------------------
+Third-Party Notices
+----------------------------------------------------------------------
+Python library:
+
+librosa: ISC
+torch: BSD-3-Clause
+torchaudio: BSD-3-Clause
+PyYAML: MIT
+einops : MIT
+mamba_ssm: Apache License 2.0
+
+
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+[OpenMDW License Agreement, version 1.1](https://raw.githubusercontent.com/OpenMDW/OpenMDW/refs/heads/main/1.1/LICENSE.OpenMDW-1.1) (OpenMDW-1.1)
+
+This project is currently not accepting contributions.
+```
+
+## Family `sentence-transformers/multi-qa-distilbert-cos-v1`
+
+- Representative repo: https://huggingface.co/sentence-transformers/multi-qa-distilbert-cos-v1 (24,408 downloads)
+- Other repos: none
+- HF license tags in family: (none)
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

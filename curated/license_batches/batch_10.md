@@ -4,7 +4,7 @@
 
 ## Family `nvidia/bigvgan-v2-22khz-80band-256x`
 
-- Representative repo: https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x (2,091,331 downloads)
+- Representative repo: https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x (2,103,443 downloads)
 - Other repos: none
 - HF license tags in family: mit
 - Current atlas tier (pre-audit): A
@@ -13,20 +13,9 @@
 
 ### `LICENSE`: standard mit text, not copied (spot-check that it is unmodified): https://huggingface.co/nvidia/bigvgan_v2_22khz_80band_256x/blob/main/LICENSE
 
-## Family `sentence-transformers/paraphrase-mpnet`
-
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (2,028,991 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `facebook/musicgen-medium`
 
-- Representative repo: https://huggingface.co/facebook/musicgen-medium (2,020,952 downloads)
+- Representative repo: https://huggingface.co/facebook/musicgen-medium (2,019,023 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-4.0
 - Current atlas tier (pre-audit): D
@@ -35,9 +24,42 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `sentence-transformers/paraphrase-mpnet`
+
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-mpnet-base-v2 (1,997,708 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: https://www.apache.org/licenses/LICENSE-2.0
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `cross-encoder/mmarco-mminilmv2-l12-h384-v1`
+
+- Representative repo: https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (1,995,814 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `systran/faster-whisper-large-v3`
+
+- Representative repo: https://huggingface.co/Systran/faster-whisper-large-v3 (1,960,109 downloads)
+- Other repos: none
+- HF license tags in family: mit
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `audeering/wav2vec2-large-robust-24-ft-age-gender`
 
-- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (2,000,671 downloads)
+- Representative repo: https://huggingface.co/audeering/wav2vec2-large-robust-24-ft-age-gender (1,936,575 downloads)
 - Other repos: none
 - HF license tags in family: cc-by-nc-sa-4.0
 - Current atlas tier (pre-audit): D
@@ -489,42 +511,9 @@ Creative Commons may be contacted at creativecommons.org.
 
 ```
 
-## Family `thenlper/gte-small`
-
-- Representative repo: https://huggingface.co/thenlper/gte-small (1,983,853 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: https://opensource.org/license/mit
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `cross-encoder/mmarco-mminilmv2-l12-h384-v1`
-
-- Representative repo: https://huggingface.co/cross-encoder/mmarco-mMiniLMv2-L12-H384-v1 (1,954,618 downloads)
-- Other repos: none
-- HF license tags in family: apache-2.0
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `systran/faster-whisper-large-v3`
-
-- Representative repo: https://huggingface.co/Systran/faster-whisper-large-v3 (1,928,588 downloads)
-- Other repos: none
-- HF license tags in family: mit
-- Current atlas tier (pre-audit): A
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
 ## Family `sentence-transformers/paraphrase-minilm-l3-v2`
 
-- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,893,269 downloads)
+- Representative repo: https://huggingface.co/sentence-transformers/paraphrase-MiniLM-L3-v2 (1,930,885 downloads)
 - Other repos: none
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
@@ -535,8 +524,8 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ## Family `openbmb/minicpm5`
 
-- Representative repo: https://huggingface.co/openbmb/MiniCPM5-2B (1,204,260 downloads)
-- Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-15B-A2.5B, openbmb/MiniCPM5-15B-A2.5B-DSpark, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-1B-Base, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-15B-A2.5B-Base, openbmb/MiniCPM5-15B-A2.5B-SFT
+- Representative repo: https://huggingface.co/openbmb/MiniCPM5-2B (1,230,588 downloads)
+- Other repos: openbmb/MiniCPM5-2B-DSpark, openbmb/MiniCPM5-1B, openbmb/MiniCPM5-15B-A2.5B, openbmb/MiniCPM5-15B-A2.5B-DSpark, openbmb/MiniCPM5-2B-Base, openbmb/MiniCPM5-2B-SFT, openbmb/MiniCPM5-1B-SFT, openbmb/MiniCPM5-1B-Base, openbmb/MiniCPM5-15B-A2.5B-Base, openbmb/MiniCPM5-2B-Midtrain, openbmb/MiniCPM5-15B-A2.5B-SFT
 - HF license tags in family: apache-2.0
 - Current atlas tier (pre-audit): A
 - Card license_link: https://www.apache.org/licenses/LICENSE-2.0
@@ -550,9 +539,38 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 This repository and MiniCPM model weights are released under the [Apache-2.0](https://github.com/OpenBMB/MiniCPM/blob/main/LICENSE) License.
 ```
 
+## Family `prism-ml/ternary-bonsai-2.5`
+
+- Representative repo: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF (1,844,180 downloads)
+- Other repos: none
+- HF license tags in family: apache-2.0
+- Current atlas tier (pre-audit): A
+- Card license_link: none
+- Gated: no
+
+### `LICENSE`: standard apache-2.0 text, not copied (spot-check that it is unmodified): https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/LICENSE
+
+### `NOTICE.txt` (verbatim)
+Source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF/blob/main/NOTICE.txt
+
+```text
+This software is copyright 2026-present Prism ML, Inc. It is available under the Apache 2.0 license.
+If you publicly deploy or redistribute this software, we would appreciate attribution such as: "Created using Bonsai by Prism ML."
+
+This software is built from Qwen3.8-27B, Copyright 2026 Alibaba Cloud, which is available under the Apache 2.0 License: https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/LICENSE
+The MTP draft head (blk.64) starts from the Bonsai 2 27B MTP head, which was initialised from Qwen3.8-27B's MTP head using Unsloth's UD-Q4_K_M GGUF conversion (https://huggingface.co/unsloth/Qwen3.8-27B-GGUF, Apache 2.0), and was fine-tuned by Prism ML.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Released under [Apache 2.0](LICENSE). See [NOTICE.txt](NOTICE.txt) for upstream attribution and the provenance of the draft head included in the MTP variants.
+```
+
 ## Family `google/gemma-3`
 
-- Representative repo: https://huggingface.co/google/gemma-3-4b-it (904,113 downloads)
+- Representative repo: https://huggingface.co/google/gemma-3-4b-it (898,648 downloads)
 - Other repos: google/gemma-3-12b-it, google/gemma-3-27b-it, google/gemma-3-1b-it, google/gemma-3-4b-pt, google/gemma-3-270m, google/gemma-3-270m-it, google/gemma-3-1b-pt, google/gemma-3-1b-it-qat-q4_0-unquantized
 - HF license tags in family: gemma
 - Current atlas tier (pre-audit): B
