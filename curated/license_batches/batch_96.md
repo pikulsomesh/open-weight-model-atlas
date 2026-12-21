@@ -1,6 +1,382 @@
-# License batch 96 (2026-12-18)
+# License batch 96 (2026-12-21)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `acon96/home-llama-3.2`
+
+- Representative repo: https://huggingface.co/acon96/Home-Llama-3.2-3B (2,156 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/acon96/Home-Llama-3.2-3B/raw/main/LICENSE
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/acon96/Home-Llama-3.2-3B/blob/main/LICENSE
+
+```text
+LLAMA 3.2 COMMUNITY LICENSE AGREEMENT
+Llama 3.2 Version Release Date: September 25, 2024
+
+“Agreement” means the terms and conditions for use, reproduction, distribution 
+and modification of the Llama Materials set forth herein.
+
+“Documentation” means the specifications, manuals and documentation accompanying Llama 3.2
+distributed by Meta at https://llama.meta.com/doc/overview.
+
+“Licensee” or “you” means you, or your employer or any other person or entity (if you are 
+entering into this Agreement on such person or entity’s behalf), of the age required under
+applicable laws, rules or regulations to provide legal consent and that has legal authority
+to bind your employer or such other person or entity if you are entering in this Agreement
+on their behalf.
+
+“Llama 3.2” means the foundational large language models and software and algorithms, including
+machine-learning model code, trained model weights, inference-enabling code, training-enabling code,
+fine-tuning enabling code and other elements of the foregoing distributed by Meta at 
+https://www.llama.com/llama-downloads.
+
+“Llama Materials” means, collectively, Meta’s proprietary Llama 3.2 and Documentation (and 
+any portion thereof) made available under this Agreement.
+
+“Meta” or “we” means Meta Platforms Ireland Limited (if you are located in or, 
+if you are an entity, your principal place of business is in the EEA or Switzerland) 
+and Meta Platforms, Inc. (if you are located outside of the EEA or Switzerland). 
+
+
+By clicking “I Accept” below or by using or distributing any portion or element of the Llama Materials,
+you agree to be bound by this Agreement.
+
+
+1. License Rights and Redistribution.
+
+    a. Grant of Rights. You are granted a non-exclusive, worldwide, 
+non-transferable and royalty-free limited license under Meta’s intellectual property or other rights 
+owned by Meta embodied in the Llama Materials to use, reproduce, distribute, copy, create derivative works 
+of, and make modifications to the Llama Materials.  
+
+    b. Redistribution and Use.  
+
+        i. If you distribute or make available the Llama Materials (or any derivative works thereof), 
+or a product or service (including another AI model) that contains any of them, you shall (A) provide
+a copy of this Agreement with any such Llama Materials; and (B) prominently display “Built with Llama”
+on a related website, user interface, blogpost, about page, or product documentation. If you use the
+Llama Materials or any outputs or results of the Llama Materials to create, train, fine tune, or
+otherwise improve an AI model, which is distributed or made available, you shall also include “Llama”
+at the beginning of any such AI model name.
+
+        ii. If you receive Llama Materials, or any derivative works thereof, from a Licensee as part
+of an integrated end user product, then Section 2 of this Agreement will not apply to you. 
+
+        iii. You must retain in all copies of the Llama Materials that you distribute the 
+following attribution notice within a “Notice” text file distributed as a part of such copies: 
+“Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms,
+Inc. All Rights Reserved.”
+
+        iv. Your use of the Llama Materials must comply with applicable laws and regulations
+(including trade compliance laws and regulations) and adhere to the Acceptable Use Policy for
+the Llama Materials (available at https://www.llama.com/llama3_2/use-policy), which is hereby 
+incorporated by reference into this Agreement.
+  
+2. Additional Commercial Terms. If, on the Llama 3.2 version release date, the monthly active users
+of the products or services made available by or for Licensee, or Licensee’s affiliates, 
+is greater than 700 million monthly active users in the preceding calendar month, you must request 
+a license from Meta, which Meta may grant to you in its sole discretion, and you are not authorized to
+exercise any of the rights under this Agreement unless or until Meta otherwise expressly grants you such rights.
+
+3. Disclaimer of Warranty. UNLESS REQUIRED BY APPLICABLE LAW, THE LLAMA MATERIALS AND ANY OUTPUT AND 
+RESULTS THEREFROM ARE PROVIDED ON AN “AS IS” BASIS, WITHOUT WARRANTIES OF ANY KIND, AND META DISCLAIMS
+ALL WARRANTIES OF ANY KIND, BOTH EXPRESS AND IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY WARRANTIES
+OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE
+FOR DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE LLAMA MATERIALS AND ASSUME ANY RISKS ASSOCIATED
+WITH YOUR USE OF THE LLAMA MATERIALS AND ANY OUTPUT AND RESULTS.
+
+4. Limitation of Liability. IN NO EVENT WILL META OR ITS AFFILIATES BE LIABLE UNDER ANY THEORY OF LIABILITY, 
+WHETHER IN CONTRACT, TORT, NEGLIGENCE, PRODUCTS LIABILITY, OR OTHERWISE, ARISING OUT OF THIS AGREEMENT, 
+FOR ANY LOST PROFITS OR ANY INDIRECT, SPECIAL, CONSEQUENTIAL, INCIDENTAL, EXEMPLARY OR PUNITIVE DAMAGES, EVEN 
+IF META OR ITS AFFILIATES HAVE BEEN ADVISED OF THE POSSIBILITY OF ANY OF THE FOREGOING.
+
+5. Intellectual Property.
+
+    a. No trademark licenses are granted under this Agreement, and in connection with the Llama Materials, 
+neither Meta nor Licensee may use any name or mark owned by or associated with the other or any of its affiliates, 
+except as required for reasonable and customary use in describing and redistributing the Llama Materials or as 
+set forth in this Section 5(a). Meta hereby grants you a license to use “Llama” (the “Mark”) solely as required 
+to comply with the last sentence of Section 1.b.i. You will comply with Meta’s brand guidelines (currently accessible 
+at https://about.meta.com/brand/resources/meta/company-brand/). All goodwill arising out of your use of the Mark 
+will inure to the benefit of Meta.
+
+    b. Subject to Meta’s ownership of Llama Materials and derivatives made by or for Meta, with respect to any
+    derivative works and modifications of the Llama Materials that are made by you, as between you and Meta,
+    you are and will be the owner of such derivative works and modifications.
+
+    c. If you institute litigation or other proceedings against Meta or any entity (including a cross-claim or
+    counterclaim in a lawsuit) alleging that the Llama Materials or Llama 3.2 outputs or results, or any portion
+    of any of the foregoing, constitutes infringement of intellectual property or other rights owned or licensable
+    by you, then any licenses granted to you under this Agreement shall terminate as of the date such litigation or
+    claim is filed or instituted. You will indemnify and hold harmless Meta from and against any claim by any third
+    party arising out of or related to your use or distribution of the Llama Materials.
+
+6. Term and Termination. The term of this Agreement will commence upon your acceptance of this Agreement or access
+to the Llama Materials and will continue in full force and effect until terminated in accordance with the terms
+and conditions herein. Meta may terminate this Agreement if you are in breach of any term or condition of this
+Agreement. Upon termination of this Agreement, you shall delete and cease use of the Llama Materials. Sections 3,
+4 and 7 shall survive the termination of this Agreement. 
+
+7. Governing Law and Jurisdiction. This Agreement will be governed and construed under the laws of the State of 
+California without regard to choice of law principles, and the UN Convention on Contracts for the International
+Sale of Goods does not apply to this Agreement. The courts of California shall have exclusive jurisdiction of
+any dispute arising out of this Agreement. 
+```
+
+### Model card: License section (verbatim)
+
+```text
+This model is a fine-tuning of the Llama 3.2 model series that is licensed under the LLAMA 3.2 COMMUNITY LICENSE AGREEMENT
+```
+
+## Family `nvidia/cosmos-h-surgical-simulator`
+
+- Representative repo: https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator (2,155 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+- Gated: no
+
+### `LICENSE` (verbatim)
+Source: https://huggingface.co/nvidia/Cosmos-H-Surgical-Simulator/blob/main/LICENSE
+
+```text
+NVIDIA Open Model License Agreement
+
+IMPORTANT NOTICE – PLEASE READ AND AGREE BEFORE USING THE NVIDIA MODELS.
+
+Last Modified: October 24, 2025
+
+This NVIDIA Open Model License Agreement (the "Agreement") is a legal
+agreement between the Legal Entity You represent, or if no entity is
+identified, You and NVIDIA Corporation and its Affiliates ("NVIDIA") and
+governs Your use of the Models that NVIDIA provides to You under this
+Agreement. NVIDIA and You are each a "party" and collectively the "parties."
+
+NVIDIA models released under this Agreement are intended to be used
+permissively and enable the further development of AI technologies. Subject
+to the terms of this Agreement, NVIDIA confirms that:
+
+  * Models are commercially usable.
+  * You are free to create and distribute Derivative Models.
+  * NVIDIA does not claim ownership to any outputs generated using the
+    Models or Derivative Models.
+
+By using, reproducing, modifying, distributing, performing or displaying any
+portion or element of the Model or Derivative Model, or otherwise accepting
+the terms of this Agreement, you agree to be bound by this Agreement.
+
+
+1. Definitions.
+
+   The following definitions apply to this Agreement:
+
+   1.1 "Derivative Model" means all (a) modifications to the Model,
+       (b) works based on the Model, and (c) any other derivative works of
+       the Model. An output is not a Derivative Model.
+
+   1.2 "Legal Entity" means the union of the acting entity and all other
+       entities that control, are controlled by, or are under common control
+       with that entity. For the purposes of this definition, "control"
+       means (a) the power, direct or indirect, to cause the direction or
+       management of such entity, whether by contract or otherwise, or
+       (b) ownership of fifty percent (50%) or more of the outstanding
+       shares, or (c) beneficial ownership of such entity.
+
+   1.3 "Model" means the machine learning model, software, checkpoints,
+       learnt weights, algorithms, parameters, configuration files and
+       documentation shared under this Agreement.
+
+   1.4 "NVIDIA Cosmos Model" means a multimodal Model shared under this
+       Agreement.
+
+   1.5 "Special-Purpose Model" means a Model that is only competent in a
+       narrow set of purpose-specific tasks and should not be used for
+       unintended or general-purpose applications.
+
+   1.6 "You" or "Your" means an individual or Legal Entity exercising
+       permissions granted by this Agreement.
+
+
+2. Conditions for Use, License Grant, AI Ethics and IP Ownership.
+
+   2.1 Conditions for Use. The Model and any Derivative Model are subject to
+       additional terms as described in Section 2 and Section 3 of this
+       Agreement and govern Your use. If You institute copyright or patent
+       litigation against any entity (including a cross-claim or counterclaim
+       in a lawsuit) alleging that the Model or a Derivative Model
+       constitutes direct or contributory copyright or patent infringement,
+       then any licenses granted to You under this Agreement for that Model
+       or Derivative Model will terminate as of the date such litigation is
+       filed. If You bypass, disable, reduce the efficacy of, or circumvent
+       any technical limitation, safety guardrail or associated safety
+       guardrail hyperparameter, encryption, security, digital rights
+       management, or authentication mechanism (collectively "Guardrail")
+       contained in the Model without a substantially similar Guardrail
+       appropriate for your use case, your rights under this Agreement will
+       automatically terminate. NVIDIA may indicate in relevant documentation
+       that a Model is a Special-Purpose Model. NVIDIA may update this
+       Agreement to comply with legal and regulatory requirements at any time
+       and You agree to either comply with any updated license or cease Your
+       copying, use, and distribution of the Model and any Derivative Model.
+
+   2.2 License Grant. The rights granted herein are explicitly conditioned on
+       Your full compliance with the terms of this Agreement. Subject to the
+       terms and conditions of this Agreement, NVIDIA hereby grants to You a
+       perpetual, worldwide, non-exclusive, no-charge, royalty-free,
+       revocable (as stated in Section 2.1) license to publicly perform,
+       publicly display, reproduce, use, create derivative works of, make,
+       have made, sell, offer for sale, distribute (through multiple tiers of
+       distribution) and import the Model.
+
+   2.3 AI Ethics. Use of the Models under the Agreement must be consistent
+       with NVIDIA's Trustworthy AI terms found at
+       https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/.
+
+   2.4 NVIDIA owns the Model and any Derivative Models created by NVIDIA.
+       Subject to NVIDIA's underlying ownership rights in the Model or its
+       Derivative Models, You are and will be the owner of Your Derivative
+       Models. NVIDIA claims no ownership rights in outputs. You are
+       responsible for outputs and their subsequent uses. Except as expressly
+       granted in this Agreement, (a) NVIDIA reserves all rights, interests
+       and remedies in connection with the Model and (b) no other license or
+       right is granted to you by implication, estoppel or otherwise.
+
+
+3. Redistribution.
+
+   You may reproduce and distribute copies of the Model or Derivative Models
+   thereof in any medium, with or without modifications, provided that You
+   meet the following conditions:
+
+   3.1 If you distribute the Model, You must give any other recipients of the
+       Model a copy of this Agreement and include the following attribution
+       notice within a "Notice" text file with such copies: "Licensed by
+       NVIDIA Corporation under the NVIDIA Open Model License";
+
+   3.2 If you distribute or make available a NVIDIA Cosmos Model, or a
+       product or service (including an AI model) that contains or uses a
+       NVIDIA Cosmos Model, use a NVIDIA Cosmos Model to create a Derivative
+       Model, or use a NVIDIA Cosmos Model or its outputs to create, train,
+       fine tune, or otherwise improve an AI model, you will include "Built
+       on NVIDIA Cosmos" on a related website, user interface, blogpost,
+       about page, or product documentation; and
+
+   3.3 You may add Your own copyright statement to Your modifications and may
+       provide additional or different license terms and conditions for use,
+       reproduction, or distribution of Your modifications, or for any such
+       Derivative Models as a whole, provided Your use, reproduction, and
+       distribution of the Model otherwise complies with the conditions
+       stated in this Agreement.
+
+
+4. Separate Components.
+
+   The Models may include or be distributed with components provided with
+   separate legal notices or terms that accompany the components, such as an
+   Open Source Software License or other third-party license. The components
+   are subject to the applicable other licenses, including any proprietary
+   notices, disclaimers, requirements and extended use rights; except that
+   this Agreement will prevail regarding the use of third-party Open Source
+   Software License, unless a third-party Open Source Software License
+   requires its license terms to prevail. "Open Source Software License"
+   means any software, data or documentation subject to any license
+   identified as an open source license by the Open Source Initiative
+   (https://opensource.org), Free Software Foundation (https://www.fsf.org)
+   or other similar open source organization or listed by the Software
+   Package Data Exchange (SPDX) Workgroup under the Linux Foundation
+   (https://www.spdx.org).
+
+
+5. Trademarks.
+
+   This Agreement does not grant permission to use the trade names,
+   trademarks, service marks, or product names of NVIDIA, except as required
+   for reasonable and customary use in describing the origin of the Model and
+   reproducing the content of the "Notice" text file.
+
+
+6. Disclaimer of Warranty.
+
+   UNLESS REQUIRED BY APPLICABLE LAW OR AGREED TO IN WRITING, NVIDIA
+   PROVIDES THE MODEL ON AN "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS
+   OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING, WITHOUT LIMITATION, ANY
+   WARRANTIES OR CONDITIONS OF TITLE, NON-INFRINGEMENT, MERCHANTABILITY, OR
+   FITNESS FOR A PARTICULAR PURPOSE. YOU ARE SOLELY RESPONSIBLE FOR REVIEWING
+   MODEL DOCUMENTATION, INCLUDING ANY SPECIAL-PURPOSE MODEL LIMITATIONS, AND
+   DETERMINING THE APPROPRIATENESS OF USING OR REDISTRIBUTING THE MODEL,
+   DERIVATIVE MODELS AND OUTPUTS. YOU ASSUME ANY RISKS ASSOCIATED WITH YOUR
+   EXERCISE OF PERMISSIONS UNDER THIS AGREEMENT.
+
+
+7. Limitation of Liability.
+
+   IN NO EVENT AND UNDER NO LEGAL THEORY, WHETHER IN TORT (INCLUDING
+   NEGLIGENCE), CONTRACT, OR OTHERWISE, UNLESS REQUIRED BY APPLICABLE LAW
+   (SUCH AS DELIBERATE AND GROSSLY NEGLIGENT ACTS) OR AGREED TO IN WRITING,
+   WILL NVIDIA BE LIABLE TO YOU FOR DAMAGES, INCLUDING ANY DIRECT, INDIRECT,
+   SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES OF ANY CHARACTER ARISING AS
+   A RESULT OF THIS AGREEMENT OR OUT OF THE USE OR INABILITY TO USE THE
+   MODEL, DERIVATIVE MODELS OR OUTPUTS (INCLUDING BUT NOT LIMITED TO DAMAGES
+   FOR LOSS OF GOODWILL, WORK STOPPAGE, COMPUTER FAILURE OR MALFUNCTION, OR
+   ANY AND ALL OTHER COMMERCIAL DAMAGES OR LOSSES), EVEN IF NVIDIA HAS BEEN
+   ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+
+8. Indemnity.
+
+   You will indemnify and hold harmless NVIDIA from and against any claim by
+   any third party arising out of or related to your use or distribution of
+   the Model, Derivative Models or outputs.
+
+
+9. Feedback.
+
+   NVIDIA appreciates your feedback, and You agree that NVIDIA may use it
+   without restriction or compensation to You.
+
+
+10. Governing Law.
+
+    This Agreement will be governed in all respects by the laws of the United
+    States and the laws of the State of Delaware, without regard to conflict
+    of laws principles or the United Nations Convention on Contracts for the
+    International Sale of Goods. The state and federal courts residing in
+    Santa Clara County, California will have exclusive jurisdiction over any
+    dispute or claim arising out of or related to this Agreement, and the
+    parties irrevocably consent to personal jurisdiction and venue in those
+    courts; except that, either party may apply for injunctive remedies or an
+    equivalent type of urgent legal relief in any jurisdiction.
+
+
+11. Trade and Compliance.
+
+    You agree to comply with all applicable export, import, trade and
+    economic sanctions laws and regulations, as amended, including without
+    limitation U.S. Export Administration Regulations and Office of Foreign
+    Assets Control regulations. These laws include restrictions on
+    destinations, end-users and end-use.
+
+
+Version Release Date: October 24, 2025
+
+Source: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+
+Copyright (c) NVIDIA Corporation. All rights reserved.
+
+```
+
+### Model card: License section (verbatim)
+
+```text
+Use of this model is governed by the [NVIDIA Open Model License Agreement](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/).
+```
 
 ## Family `xtools-at/medgemma-2-e4b`
 
@@ -754,26 +1130,4 @@ NVIDIA CORPORATION, its affiliates and licensors retain all intellectual propert
 ```text
 Minitron-4B-Base is released under the [NVIDIA Open Model License Agreement](https://developer.download.nvidia.com/licenses/nvidia-open-model-license-agreement-june-2024.pdf).
 ```
-
-## Family `timinar/baby-llama`
-
-- Representative repo: https://huggingface.co/timinar/baby-llama-58m (2,078 downloads)
-- Other repos: none
-- HF license tags in family: unknown
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `xiaozaa/catvton-flux-alpha`
-
-- Representative repo: https://huggingface.co/xiaozaa/catvton-flux-alpha (2,075 downloads)
-- Other repos: none
-- HF license tags in family: cc-by-nc-2.0
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

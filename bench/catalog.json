@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-18T19:25:32Z",
+ "generated_at": "2026-12-21T00:22:17Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -108073,6 +108073,27 @@
      "quant_method": "gguf",
      "disk_gb": 0.483,
      "min_mem_gb": 1.12
+    }
+   ]
+  },
+  {
+   "model_id": "LoyalAI/Pack-of-Pups",
+   "sub_area": "text.chat",
+   "params_total": 4353772240.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "4-10b",
+   "hf_downloads": 757,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "LoyalAI/Pack-of-Pups::ternary",
+     "repo": "LoyalAI/Pack-of-Pups",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": "ternary (native)",
+     "quant_method": "ternary",
+     "disk_gb": 8.708,
+     "min_mem_gb": 9.54
     }
    ]
   },
