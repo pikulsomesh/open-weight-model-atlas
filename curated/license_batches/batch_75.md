@@ -1,6 +1,23 @@
-# License batch 75 (2026-12-18)
+# License batch 75 (2026-12-21)
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
+
+## Family `nvidia/nvidia-nemotron-3.5-bolt-e2b`
+
+- Representative repo: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16 (5,350 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://openmdw.ai/license/1-1/
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+**Governing Terms:** Use of this model is governed by the [OpenMDW License Agreement, version 1.1](https://github.com/OpenMDW/OpenMDW/blob/main/1.1/LICENSE.OpenMDW-1.1). This model has been post-trained on the Google Gemma 4 model, and use of the Google Gemma 4 model is governed by [Apache License, Version 2.0](https://www.apache.org/licenses/LICENSE-2.0)
+```
 
 ## Family `nvidia/nemotron-3-content-safety`
 
@@ -284,26 +301,5 @@ c. 	If you institute litigation or other proceedings against Stability AI (inclu
 6.	Governing Law. This Agreement will be governed by and construed in accordance with the laws of the United States and the State of California without regard to choice of law 
 principles. 
 
-```
-
-## Family `winnougan/ideogram-instant-nsfw`
-
-- Representative repo: https://huggingface.co/Winnougan/Ideogram_Instant_NSFW (5,219 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-As a derivative of Ideogram 4, this model inherits the **Ideogram 4 Non-Commercial Model
-Agreement**. The complete inherited license is included in [`LICENSE.md`](https://huggingface.co/fal/ideogram-v4-fast/blob/main/LICENSE.md)
-and governs use and redistribution of this model. By downloading or using these weights, you
-acknowledge and agree to the terms of that license, including its **non-commercial use
-restriction**.
 ```
 
