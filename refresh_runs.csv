@@ -23,3 +23,4 @@ run_id,started_at,event,conclusion,pr,outcome
 50543227648,2026-12-19T21:41:11Z,schedule,success,128,superseded
 50627150999,2026-12-20T12:47:54Z,schedule,success,130,superseded
 50685143760,2026-12-20T21:55:29Z,schedule,success,131,merged
+50841536952,2026-12-21T16:04:58Z,schedule,success,132,merged
