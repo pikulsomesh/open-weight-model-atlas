@@ -2,6 +2,28 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `tiantiaf/wavlm-large-age-sex`
+
+- Representative repo: https://huggingface.co/tiantiaf/wavlm-large-age-sex (918 downloads)
+- Other repos: none
+- HF license tags in family: openrail
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `tencentarc/timelens`
+
+- Representative repo: https://huggingface.co/TencentARC/TimeLens-7B (491 downloads)
+- Other repos: TencentARC/TimeLens-8B
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://github.com/TencentARC/TimeLens/blob/main/LICENSE
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `yeyinglab/stateplay`
 
 - Representative repo: https://huggingface.co/YeyingLab/StatePlay (902 downloads)
@@ -595,32 +617,4 @@ This model is a derivative of Qwen-Image-2.1-PE-T2I outputs and is distributed u
 - Gated: no
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `pfnet/plamo-2.1`
-
-- Representative repo: https://huggingface.co/pfnet/plamo-2.1-2b-vl (839 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://plamo.preferredai.jp/info/plamo-community-license-en
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `nvidia/nemotron-content-safety`
-
-- Representative repo: https://huggingface.co/nvidia/Nemotron-Content-Safety-Reasoning-4B (828 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-Use of this model is governed by the [NVIDIA Open Model License](https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/), [Gemma Terms of Use](https://ai.google.dev/gemma/terms) and [Gemma Prohibited Use Policy](https://ai.google.dev/gemma/prohibited_use_policy).
-```
 

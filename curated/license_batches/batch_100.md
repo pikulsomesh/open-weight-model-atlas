@@ -639,6 +639,37 @@ You agree not to use the Model or Derivatives of the Model:
 
 _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
+## Family `zencastr/nemotron-3.5-asr-streaming`
+
+- Representative repo: https://huggingface.co/zencastr/nemotron-3.5-asr-streaming-0.6b-hindi (1,715 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://huggingface.co/zencastr/nemotron-3.5-asr-streaming-0.6b-hindi/blob/main/licenses/Indic-Open-Model-License-1.0.md
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+Built with Indic-Transcribe Core from Bodhan AI / AI4Bharat. This model is released under the [Indic Open Model License v1.0](https://github.com/Bodhan-AI/bodhan-model-info/blob/main/licenses/indic-open-model-license/v1/Indic_Open_Model_License.md) (IOML), since its training transcripts were selected with Indic-Transcribe Core.
+
+NVIDIA released the [Nemotron 3.5 ASR](https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b) weights under [OpenMDW 1.1](https://openmdw.ai/license/1-1/).
+
+DAIS-2 is released by David AI and can be cited as follows:
+
+ʼʼʼbibtex
+@techreport{davidai2026dais2,
+  title       = {{DAI-ASR-I18N-Scoreboard-2} ({DAIS-2}): Benchmarking Multilingual Conversational {ASR}},
+  author      = {{David AI}},
+  institution = {David AI},
+  year        = {2026},
+  url         = {https://research.withdavid.ai/blog/dais},
+}
+ʼʼʼ
+```
+
 ## Family `datalab-to/lift`
 
 - Representative repo: https://huggingface.co/datalab-to/lift (1,711 downloads)
@@ -712,15 +743,4 @@ As conditions to the Licenses set forth in this Agreement, You agree not to use,
 (c)  for any purpose if You (your employer, or the entity you are affiliated with) provides or otherwise makes available any product or service that competes with any product or service offered by or made available by Licensor or any of its affiliates.
 Commercial and broader use licenses may be available from Licensor at the following URL: https://www.datalab.to/
 ```
-
-## Family `valiantlabs/llama3.2`
-
-- Representative repo: https://huggingface.co/ValiantLabs/Llama3.2-3B-Enigma (1,710 downloads)
-- Other repos: none
-- HF license tags in family: llama3.2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 

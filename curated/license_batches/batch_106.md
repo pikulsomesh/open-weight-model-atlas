@@ -2,6 +2,17 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `davidau/gemma-3`
+
+- Representative repo: https://huggingface.co/DavidAU/gemma-3-1b-it-heretic-extreme-uncensored-abliterated (743 downloads)
+- Other repos: DavidAU/Gemma-3-1B-it-GLM-4.7-Flash-Heretic-Uncensored-Thinking
+- HF license tags in family: (none), apache-2.0
+- Current atlas tier (pre-audit): A, E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `davidau/qwen3`
 
 - Representative repo: https://huggingface.co/DavidAU/Qwen3-0.6B-heretic-abliterated-uncensored (1,380 downloads)
@@ -706,15 +717,4 @@ Model Derivatives.
 Copyright (C) 2025 Apple Inc. All Rights Reserved.
 
 ```
-
-## Family `uisikdag/yolo-v8-football-players-detection`
-
-- Representative repo: https://huggingface.co/uisikdag/yolo-v8-football-players-detection (1,289 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
