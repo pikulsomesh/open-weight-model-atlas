@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T00:22:17Z",
+ "generated_at": "2026-12-21T19:13:03Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -4707,6 +4707,27 @@
      "quant_method": "none",
      "disk_gb": 0.342,
      "min_mem_gb": 1.84
+    }
+   ]
+  },
+  {
+   "model_id": "kandinskylab/Kandinsky-ImageSR-2.0-Flash",
+   "sub_area": "imagegen.editing",
+   "params_total": 2030654528.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "2-4b",
+   "hf_downloads": 294,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "kandinskylab/Kandinsky-ImageSR-2.0-Flash::bf16",
+     "repo": "kandinskylab/Kandinsky-ImageSR-2.0-Flash",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 4.241,
+     "min_mem_gb": 5.74
     }
    ]
   },
@@ -110373,6 +110394,27 @@
    ]
   },
   {
+   "model_id": "SupraLabs/MathSupra-85M-SFT",
+   "sub_area": "text.chat",
+   "params_total": 85135291.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 479,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "SupraLabs/MathSupra-85M-SFT::bf16",
+     "repo": "SupraLabs/MathSupra-85M-SFT",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.17,
+     "min_mem_gb": null
+    }
+   ]
+  },
+  {
    "model_id": "SentientAGI/Dobby-Mini-Unhinged-Llama-3.1-8B",
    "sub_area": "text.chat",
    "params_total": 8030261248.0,
@@ -111790,6 +111832,107 @@
      "quant_method": "gguf",
      "disk_gb": 0.446,
      "min_mem_gb": null
+    }
+   ]
+  },
+  {
+   "model_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled",
+   "sub_area": "text.chat",
+   "params_total": 4169800704.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 269,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::f16",
+     "repo": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f16",
+     "quant_method": "none",
+     "disk_gb": 8.34,
+     "min_mem_gb": 9.21
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-q8_0",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.435,
+     "min_mem_gb": 5.3
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-q6_k",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.614,
+     "min_mem_gb": 4.48
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-q5_k_m",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.195,
+     "min_mem_gb": 4.06
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-q4_k_m",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.681,
+     "min_mem_gb": 3.55
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-iq4_xs",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 2.436,
+     "min_mem_gb": 3.3
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-q3_k_m",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.05,
+     "min_mem_gb": 2.92
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-iq2_m",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-IQ2_M.gguf",
+     "format": "gguf",
+     "quant_type": "IQ2_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.655,
+     "min_mem_gb": 2.52
+    },
+    {
+     "record_id": "WarCollarIndustries/Nanbeige4.3-3B-Chiseled::gguf-q2_k",
+     "repo": "bartowski/WarCollarIndustries_Nanbeige4.3-3B-Chiseled-GGUF",
+     "file": "WarCollarIndustries_Nanbeige4.3-3B-Chiseled-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.692,
+     "min_mem_gb": 2.56
     }
    ]
   },
