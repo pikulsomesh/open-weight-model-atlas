@@ -1,9 +1,9 @@
 {
- "generated_at": "2026-12-22T03:39:18Z",
- "records": 17661,
+ "generated_at": "2026-12-22T06:20:18Z",
+ "records": 17663,
  "cells": 60640,
  "edge_models": 4212,
- "reference_models": 1308,
+ "reference_models": 1310,
  "edge_models_by_evidence": {
   "cataloged": 4212,
   "quality_MEASURED": 162,
@@ -26,9 +26,9 @@
   "image_generation": 160
  },
  "reference_models_by_area": {
-  "vision": 270,
+  "vision": 271,
   "text": 387,
-  "image_generation": 151,
+  "image_generation": 152,
   "audio": 65,
   "video": 250,
   "retrieval": 57,
