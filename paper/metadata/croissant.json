@@ -133,7 +133,7 @@
    "description": "Areas, sub-areas, metrics, benchmark sources and inclusion rules.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/taxonomy.yaml",
    "encodingFormat": "application/x-yaml",
-   "sha256": "fead861755486763912595de1dcfaffefde51139bc587beff62ff308333077b6"
+   "sha256": "edc519bb7c26daccf1fa776b9ee041c1690dad7a14ded9fa8994962fee0243fc"
   },
   {
    "@type": "cr:FileObject",

@@ -23,7 +23,7 @@ description = (
 print(json.dumps({"metadata": {
     "upload_type": "dataset",
     "title": f"Open-Weight Model Atlas, snapshot {a.snapshot}",
-    "creators": [{"name": "Mohapatra, the author", "affiliation": "Independent Researcher"}],
+    "creators": [{"name": "Anonymous", "affiliation": "Independent Researcher"}],
     "description": description,
     "access_right": "open",
     "license": "cc-by-4.0",

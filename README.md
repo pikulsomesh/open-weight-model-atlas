@@ -65,20 +65,21 @@ API keys are read from environment variables only. Never commit `.env`.
 
 | Path | What |
 |---|---|
-| `docs/project-knowledge/` | Definitions: taxonomy, schema, license tiers, compute tiers, normalization |
+| [`docs/`](docs/README.md) | Definitions, test protocols and notes on how each part works |
+| [`docs/results.md`](docs/results.md) | Where every result is, and the code that made it |
 | `config/` | Machine-readable versions of those definitions |
 | `curated/` | Hand-checked data: license audit, model overrides, quantization retention |
 | `pipeline/` | Ingest, classify, estimate, normalize, build, validate |
-| `bench/`, `quality/`, `retention/` | Speed, quality and compression-loss tests |
+| `bench/`, `quality/`, `retention/`, `ifeval/`, `mmau/` | Speed, quality and compression-loss tests |
 | `speedtest/` | Speed test for anyone's computer, and the checks on shared results |
 | `kit/`, `router/` | Local kit and the router that loads one model at a time |
 | `site/` | The website (plain HTML, CSS and JavaScript) |
-| `snapshots/` | Dated copies of the data |
-| `paper/` | Analysis code and generated numbers |
+| [`snapshots/`](snapshots/README.md) | Dated copies of the data that never change |
+| `paper/` | Analysis and figure code that the site also uses |
 
 ## Cite it
 
-Use "Cite this repository" on GitHub (from [CITATION.cff](CITATION.cff)) and give the date of the data you used.
+Citation details are withheld during review. Give the date of the data you used.
 
 ## Licenses
 

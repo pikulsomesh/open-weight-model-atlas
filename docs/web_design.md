@@ -73,7 +73,8 @@ links and focus rings light blue, score scale stepped dark-to-red.
 ## Copy
 
 Follows the atlas-writing rules: AI-assistance line in every footer, `AUTHOR-REWRITE`,
-`AUTHOR-VERIFY` and `AUTHOR-STORY` markers as HTML comments on drafted copy, "not legal
+`AUTHOR-VERIFY` and `AUTHOR-STORY` markers as HTML comments on drafted copy (`tools/build_site.sh`
+removes them from the published pages), "not legal
 advice" wherever license tiers appear.
 
 ## Checks

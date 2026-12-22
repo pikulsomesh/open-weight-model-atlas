@@ -1,6 +1,6 @@
 # On-demand model router: design and pilot
 
-*Status: design + pilot prototype with measured results, 2026-12-01. Not part of the frozen Phase 1 definitions and not on the ICML critical path. Code: `router/`, benchmark: `bench/router/`, workflow: `ci/workflows/router-bench.yml`.*
+*Status: design + pilot prototype with measured results, 2026-12-01. Code: `router/`, benchmark: `bench/router/`, workflow: `ci/workflows/router-bench.yml`.*
 
 ## 1. The idea and the hypothesis
 

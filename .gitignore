@@ -44,13 +44,11 @@ paper/*.out
 paper/*.fls
 paper/*.fdb_latexmk
 paper/*.pdf
-paper/icml2027.*
 paper/algorithm*.sty
 paper/fancyhdr.sty
 kit/.venv/
 
 # local scratch
-rebuttal/
 site/data/counts.json
 
 # built by tools/build_downloads.py in the pages workflow

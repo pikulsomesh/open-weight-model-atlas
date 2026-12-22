@@ -136,8 +136,7 @@ def task_page(t: dict, kits: dict, devices: dict, snapshot: str, commercial: str
     low = t["low"]
     desc = (f"Small open AI models for {low} that run on your own computer or phone. "
             f"Top pick for {devices[d]['on']}: {p['m'].split('/', 1)[1]}. Quality, memory and license compared.")
-    body = f"""    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
-    <p class="small"><a href="./">‹ All tasks</a></p>
+    body = f"""    <p class="small"><a href="./">‹ All tasks</a></p>
     <h1>Small open models for {escape(low)}</h1>
     <p class="lede">These models are free to download and run on your own device. Each table lists up to three
       with the highest scores among those that fit and that allow commercial use, some with conditions ({commercial}).</p>
@@ -183,8 +182,7 @@ def task_pages(out: Path) -> list[str]:
             items.append(f'<li><a href="{fn}">{escape(name)}</a></li>')
         if items:
             sections.append(f"    <h2>{escape(areas.get(a['id'], a['name']))}</h2>\n    <ul>{''.join(items)}</ul>")
-    body = f"""    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
-    <h1>Small open models by task</h1>
+    body = f"""    <h1>Small open models by task</h1>
     <p class="lede">Pick what you want to do. Each page lists the best scored models that fit a laptop, a Mac, a phone or a Raspberry Pi.</p>
 {chr(10).join(sections)}
     <p>To set your exact device, license and model size, use <a href="../index.html">Find a model</a>.</p>"""

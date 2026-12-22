@@ -36,7 +36,6 @@
     </aside>
   <main class="doc-main">
     <section id="start" aria-labelledby="start-h">
-    <!-- AUTHOR-REWRITE: title and intro are a draft; rework in your own words. -->
     <h1 id="start-h">How to pick a model</h1>
     <p class="lede">
       You do not need to know what a parameter or a GGUF file is to use this atlas. Answer five questions in order.
@@ -70,7 +69,6 @@
         Not sure how much memory you have? On Windows it is under Settings, System, About; on a Mac, in the Apple menu, About This Mac;
         on a phone, in the settings under About phone or General. Leave room for the system and your other apps: on an 8 GB laptop,
         plan for about half of that.
-        <!-- AUTHOR-VERIFY: "about half" is a rule of thumb, not an atlas measurement. -->
       </p>
       <details class="g-more" id="fit-rule">
         <summary>How the atlas decides that a model fits</summary>
@@ -86,7 +84,7 @@
           <li><strong>Long conversations and documents</strong> need more. At 128,000 tokens on a 16 GB computer, 208
             text models still fit. Storing the conversation memory at 8 bits instead of 16, an option in llama.cpp, raises that to
             286. At 32,000 tokens the gain is small (658 to 681), because the model file still takes most of the memory. In the <a href="index.html">model finder</a>, "How much text at once?" re-checks the fit for long inputs, with or without the 8-bit option. It also covers models that read images (vision-language models), whose image tokens use the same conversation memory.
-            <!-- AUTHOR-VERIFY: x.lc.cpu_4c_16g.{128k,32k}.{n,q8} from paper/longctx.py (snapshot 2). --></li>
+</li>
           <li id="moe"><strong>Mixture-of-experts models</strong> (shown as "3B active" and similar) are counted only if the whole file fits in memory.
             Bigger ones can still run partly outside it, so the <a href="index.html">model finder</a> lists them in a separate box under the top picks. They are never part of the picks or the fit counts.
             <ul>
@@ -143,7 +141,6 @@
       <p>
         <strong>Rule of thumb:</strong> take the 4-bit file (<code>Q4_K_M</code> if offered). Go lower than 4 bits only if nothing else fits,
         and expect a clear loss. Given a fixed amount of memory, a bigger model at 4 bits usually beats a smaller model at full size.
-        <!-- AUTHOR-VERIFY: "bigger model at 4 bits usually beats" = paper fixed-memory analysis (6 wins, 2 ties, 2 losses; 0 losses at >=2.5 bits). -->
       </p>
       <p class="small muted" id="g-quant-note"></p>
       <h3 id="eight-bit">When to take the 8-bit file instead</h3>
@@ -155,11 +152,11 @@
         <li><strong>Long step-by-step reasoning</strong> (math, science, "thinking" models). In the one reasoning model the atlas has
           tested this way, the 4-bit file answered 11.9 points fewer science questions (GPQA Diamond) than the 8-bit file of the
           same model. That is one case, not yet a rule, but it is the largest loss the atlas has seen at 4 bits.
-          <!-- AUTHOR-VERIFY: x.res.gpqadiamond.pair.diff = 11.9 (Qwen3.5-9B, thinking on, CI 5.2-19.1). --></li>
+</li>
         <li><strong>Anything where an exact format matters</strong>, such as calling tools or writing JSON. The atlas has not measured
           tool calling yet. Following instructions moved about 1 point at 4 bits across 24 models, so plain
           chat is safe at 4 bits.
-          <!-- AUTHOR-VERIFY: qp.if.median = -1.0 over qp.if.n = 24 same-uploader Q4_K_M vs Q8_0 pairs. --></li>
+</li>
       </ul>
       <h3 id="eight-bit-speed">Does 8-bit make other models faster?</h3>
       <p>
@@ -179,9 +176,6 @@
           </tbody>
         </table>
       </div>
-      <!-- AUTHOR-VERIFY: medians over models of PyTorch dynamic int8 vs 32-bit on the same machine (bench/results, x64 runners),
-           checkpoints stored at 32 bits only: 2.07, 2.10, 1.45, 1.34, 1.01. Models stored at 16 bits: 72 on AMX hosts, median 0.70, 88% slower;
-           44 on hosts without AMX, median 1.26, 25% slower. -->
       <p class="small muted">
         This is for models published at 32 bits, tested with PyTorch. Many newer models are published at 16 bits, where 8-bit gains less, and on
         recent Intel server processors it was slower for most of them, so run those as they come. The table is about speed only:
@@ -200,7 +194,7 @@
       <p>Speed is given in the unit that fits the task:</p>
       <ul>
         <li><strong>Tokens per second</strong> for chat and writing. A token is about three quarters of an English word.
-          <!-- AUTHOR-VERIFY: ~0.75 words per token is the common rule of thumb for English with BPE tokenizers. --></li>
+</li>
         <li><strong>Times real time</strong> for speech recognition: "10× real time" turns one minute of audio into text in six seconds.</li>
         <li><strong>Seconds per image</strong> or <strong>per video clip</strong> for generation: lower is better.</li>
         <li><strong>Texts or pairs per second</strong> for search models (embeddings and rerankers).</li>
@@ -218,7 +212,6 @@
     </section>
 
     <section id="examples" aria-labelledby="examples-h">
-      <!-- AUTHOR-REWRITE: example intro. AUTHOR-VERIFY: answers are computed live from data/kits.json (same data as the device page). -->
       <h2 id="examples-h">Worked examples</h2>
       <p>
         Six real questions, answered from the current atlas data. These are the same examples the paper uses. Answers change as new

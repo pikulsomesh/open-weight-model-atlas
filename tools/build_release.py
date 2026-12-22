@@ -33,7 +33,7 @@ sys.path[:0] = [str(ROOT), str(ROOT / "tools")]  # build_croissant imports its s
 from tools import build_croissant, build_downloads  # noqa: E402
 from tools.redistribution import leaks, load_sources, redact  # noqa: E402
 
-AUTHOR = {"family": "Mohapatra", "given": "the author"}
+AUTHOR = {"family": "Anonymous", "given": "the author"}
 SITE = "https://small-model-edge-atlas.github.io/atlas/"
 DOI_PENDING = "DOI not assigned yet"
 

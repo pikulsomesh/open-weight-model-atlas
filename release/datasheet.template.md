@@ -6,7 +6,7 @@
 
 **Why was the dataset created?** To answer one question across modalities: which open-weight model should I use for this task, on this hardware, under this license? Leaderboards cover one modality at a time, at full precision, on datacenter hardware, and do not record licenses. Quantization studies are one-off text evaluations. License audits are not linked to performance. The atlas joins the three.
 
-**Who created it and who funded it?** the author Mohapatra, independent researcher. No external funding. All measurements run on free GitHub-hosted runners.
+**Who created it and who funded it?** the author, independent researcher. No external funding. All measurements run on free GitHub-hosted runners.
 
 ## Composition
 
