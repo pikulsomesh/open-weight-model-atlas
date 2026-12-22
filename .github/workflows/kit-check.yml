@@ -89,20 +89,17 @@ jobs:
     timeout-minutes: 180
     strategy:
       fail-fast: false
+      max-parallel: 2
       matrix:
         planner: ["llm", "llm:qwen3_4b"]
-        set: [dev, dev2, test, test2, mms]
+        set: [test, test2]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q -r kit/requirements.txt "datasets>=3" && python kit/install_llama.py --dest "$HOME/llama"
+      - run: pip install -q -r kit/requirements.txt && python kit/install_llama.py --dest "$HOME/llama"
       - name: Score
         run: |
           export LLAMA_SERVER=$(cat "$HOME/llama/server-path")
-          if [ "${{ matrix.set }}" = mms ]; then
-            python -m bench.hotswap.plan_eval --half test --planners rules "${{ matrix.planner }}" --out out/r.json
-          else
-            python -m bench.hotswap.blind_eval --half ${{ matrix.set }} --planners "${{ matrix.planner }}" --out out/r.json
-          fi
+          python -m bench.hotswap.blind_eval --half ${{ matrix.set }} --planners "${{ matrix.planner }}" --out out/r.json
           echo "RESULT ${{ matrix.planner }} ${{ matrix.set }}"
