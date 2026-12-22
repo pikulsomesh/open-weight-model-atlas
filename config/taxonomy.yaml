@@ -278,7 +278,7 @@ areas:
           - {name: Roboflow model leaderboard (COCO val2017), url: "https://leaderboard.roboflow.com/", status: VERIFIED}
           - {name: Model cards / papers (PUBLISHED), url: null, status: UNVERIFIED}
         benchmark_gap: false
-        notes: Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.
+        notes: Moved to v1 (owner decision 2026-11-30, every modality is covered). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.
 
       - id: vision.segmentation
         name: Segmentation

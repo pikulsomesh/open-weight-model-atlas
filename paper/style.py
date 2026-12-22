@@ -8,7 +8,7 @@ Rules (owner, 2026-11-30; mirrored in docs/figure_guide.md):
     (Liberation Sans is the Arial-metric fallback installed in CI). The font actually used is logged.
   * Print sizes: tick labels 9 pt, axis labels 11 pt, legend 9 pt, panel labels 11 pt bold.
   * Panel labels: bold uppercase A, B, C (no parentheses) at the top-left corner of each panel.
-  * Designed at final print size: COL = 3.25 in (one ICML column), FULL = 6.75 in (two).
+  * Designed at final print size: COL = 3.25 in (one column), FULL = 6.75 in (two).
   * Fixed colour per area and per license tier across every figure; evidence level is
     shown by marker fill (MEASURED filled, PUBLISHED open, ESTIMATED never in main figures).
   * Fonts embedded as TrueType (pdf.fonttype 42).
