@@ -96,6 +96,9 @@ def tables(tiers: list[dict]) -> dict[str, dict]:
             file, model,
             ("metric", "string", "Benchmark identifier"),
             ("score", "number", "Score in the benchmark's own unit. Blank when withheld"),
+            ("ci95_low", "number", "Lower end of the 95% interval of score. Only for scores this project measured itself"),
+            ("ci95_high", "number", "Upper end of the 95% interval of score"),
+            ("test_items", "integer", "Number of test items behind the interval"),
             ("unit", "string", "Unit of score"),
             ("higher_is_better", "boolean", "false for error rates, where lower is better"),
             ("evidence", "string", "PUBLISHED (reported by others) or MEASURED (run by this project)"),
@@ -190,7 +193,8 @@ def rows(atlas: dict, meta: dict) -> dict[str, list[dict]]:
             out["speeds"].append({**ids, "device_id": device, "speed": s["value"], "unit": s["metric"], "evidence": s["evidence_level"],
                                   "std": s.get("std"), "repeats": s.get("n_repeats"), "software": s.get("backend"), "hardware": s.get("hardware")})
         for m, s in r["raw_scores"].items():
-            out["benchmark_scores"].append({**ids, "metric": m, "score": s["value"], "unit": s["unit"], "higher_is_better": s["higher_is_better"],
+            out["benchmark_scores"].append({**ids, "metric": m, "score": s["value"],
+                                            "ci95_low": (s.get("ci95") or [None])[0], "ci95_high": (s.get("ci95") or [None])[-1], "test_items": s.get("n"), "unit": s["unit"], "higher_is_better": s["higher_is_better"],
                                             "evidence": s["evidence_level"], "settings": s["settings"], "score_date": s["as_of"], **raw_source(r, s)})
         for t, n in r["norm_score"].items():
             if n and (n.get("value") is not None or n.get("withheld")):
