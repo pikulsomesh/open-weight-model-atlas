@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>More tasks · Open-Weight Model Atlas</title>
+  <meta name="description" content="Open-weight models for forecasting, translation, depth from a photo, matching pictures and text, and telling speakers apart, with published scores and licenses.">
+  <script src="theme.js"></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="extra.css">
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="whats-new.html">What's new</a> <a href="about.html">Research</a></nav>
+  </header>
+  <main class="prose wide">
+    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
+    <h1>More tasks</h1>
+    <p class="lede">
+      These tasks are not part of <a href="index.html">Find a model</a> yet. The scores come from tests that other people published.
+    </p>
+    <form class="kit-controls" id="controls" hidden>
+      <label>Task <select id="task"></select></label>
+      <label>What for <select id="lic"></select></label>
+      <label class="opt"><input type="checkbox" id="fit" checked> Hide models too big for a 16 GB PC</label>
+    </form>
+    <div id="results" aria-live="polite"><p class="muted">Loading…</p></div>
+    <details class="q-section">
+      <summary><h2>How this list is made</h2></summary>
+      <ul id="how"></ul>
+    </details>
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    License types are guidance, not legal advice; read the license itself before you rely on it.
+    Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="tasks.js"></script>
+</body>
+</html>
