@@ -929,44 +929,6 @@
           "minimum": 0,
           "maximum": 100
         },
-        "full_size_score": {
-          "description": "Score of the original weights, present only when norm_score is null because the chosen file is compressed and its quality loss on this task was not measured. A status, not an evidence level: never ranked, never counted as the file's score.",
-          "anyOf": [
-            {
-              "type": "object",
-              "required": [
-                "value",
-                "evidence_level",
-                "record_id"
-              ],
-              "additionalProperties": false,
-              "properties": {
-                "value": {
-                  "type": "number",
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "value_commercial": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "evidence_level": {
-                  "$ref": "#/$defs/evidence_level"
-                },
-                "record_id": {
-                  "type": "string"
-                }
-              }
-            },
-            {
-              "type": "null"
-            }
-          ]
-        },
         "speed": {
           "anyOf": [
             {

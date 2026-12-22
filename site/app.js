@@ -146,6 +146,14 @@
   const cmpBtn = (mid) => window.ATLAS_TRAY?.button(mid) || ""; // "+ Compare" (compare_tray.js)
   const fmtDate = (d) => { const [y, m] = String(d).split("-"); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1] + " " + y; };
   const shortName = (mid) => mid.split("/").pop();
+  // The original weights have a score, the file that fits is compressed, and nobody measured what compressing it
+  // cost on this task. A status, not a score: such a model is never ranked by it.
+  function fullSizeScore(c, recs) {
+    if (!c || c.norm_score != null || !c.best_variant_id) return null;
+    const o = recs.find((r) => r.variant_repo_id === c.model_id && !r.id.endsWith("::torch-int8-dynamic"));
+    return !o || o.id === c.best_variant_id ? null : o.norm_score?.[c.sub_area]?.value ?? null;
+  }
+  const FULL_SIZE = "Scored at full size, loss not measured";
   function scoreClass(v) { return v == null ? "" : v >= 90 ? "s5" : v >= 75 ? "s4" : v >= 60 ? "s3" : v >= 40 ? "s2" : "s1"; }
 
   // ---------- context length and KV cache (text tasks) ----------
@@ -405,8 +413,8 @@
     $("sub-info").innerHTML = `<h2>${esc(sm.name)}</h2>
       <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `<span class="lic-part">, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong></span>` : ""}</p>
       <p class="task-def"><span class="def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}</span>
-        ${sm.proxy_of ? `Scores here are borrowed from a related task, ${esc(subMeta(sm.proxy_of).name.toLowerCase())}.` : ""}
-        ${sm.benchmark_gap ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
+        ${sm.proxy_of ? `<strong>These scores come from ${esc(subMeta(sm.proxy_of).name.toLowerCase())} tests</strong>, not from a test of this task, so use them as a rough guide.` : ""}
+        ${sm.benchmark_gap && !sm.proxy_of ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
     $("score-info").innerHTML = `      <details class="how-scored"><summary>How the score works for this task</summary>
       <p class="small">On each benchmark below, the best open-weight model at full precision counts as 100% and every other model is a share of it. With two benchmarks, the score is their weighted average. <a href="guide.html#scores">More on reading a score</a>.</p>
       ${sm.metrics?.length ? `<p class="small">Scored on: ${sm.metrics.map((m) => esc(m.name) + (m.weight ? ` (weight ${m.weight})` : "")).join("; ")}.</p>` : ""}
@@ -589,6 +597,7 @@
     const card = (m, k) => {
       const c = hwCell(m.id), i = st._cells.indexOf(c);
       const r = recById()[c.best_variant_id] || m.rec;
+      const full = fullSizeScore(c, st._recsByModel.get(m.id) || []);
       const ns = r.norm_score?.[st.sub], need = c.need_gb ?? r.min_mem_gb;
       const raw = c.speed ? `${fmtNum(c.speed.value)} ${esc(UNIT[c.speed.metric] || c.speed.metric)}` : "";
       const plain = c.speed ? LAB.speed(c.speed.metric, c.speed.value) : "";
@@ -597,7 +606,7 @@
           <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
           <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
-          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
+          <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : full != null ? `${FULL_SIZE} <span class="raw">(the uncompressed model: ${Math.round(full)}%)</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
           <dt>License</dt><dd>${LIC.badge(m.lic, m.rec.license_treatment_note)}</dd>
         </dl>
@@ -612,7 +621,7 @@
     // How current the first pick is. Most models get a score late or never, so an old leader often means
     // that newer ones are untested, not that they are worse. Release dates are Hugging Face publication dates.
     const lead = sort === "quality" && scored[0]?.rec.release_date ? scored[0] : null;
-    const newer = lead ? fit.filter((m) => (m.rec.release_date || "") > lead.rec.release_date && hwCell(m.id)?.norm_score == null).length : 0;
+    const newer = lead ? fit.filter((m) => (m.rec.release_date || "") > lead.rec.release_date && hwCell(m.id)?.norm_score == null && fullSizeScore(hwCell(m.id), st._recsByModel.get(m.id) || []) == null).length : 0;
     const current = newer ? `<p class="small untested"><strong>Is there something newer?</strong> ${esc(shortName(lead.id))} has been on Hugging Face since ${fmtDate(lead.rec.release_date)}, and no newer model with a score beats it here. But ${newer === 1 ? "1 newer model that fits has" : `${newer} newer models that fit have`} no score for this task yet, so a better one may be among them. <button type="button" class="link" data-newest>List them, newest first</button></p>` : "";
     box.innerHTML = `${note ? `<p class="small rank-note">${note}</p>` : ""}
       ${scored.length && SORT_TEXT[sort].note ? `<p class="small muted">${SORT_TEXT[sort].note}</p>` : ""}
@@ -745,7 +754,7 @@
     const sp = c.speed ? `${c.speed.value >= 100 ? Math.round(c.speed.value) : c.speed.value.toFixed(1)}${pm(c.speed)} ${UNIT[c.speed.metric] || ""}` : "";
     return `<td data-cell="${i}" class="fit-${c.feasibility} ${scoreClass(c.norm_score)}"><button type="button" class="cell" tabindex="-1">
       <div class="q">${esc(c.quant_label || "")}</div>
-      <div class="score">${c.norm_score != null ? Math.round(c.norm_score) + "%" : "<span class=muted>no score</span>"}</div>
+      <div class="score">${c.norm_score != null ? Math.round(c.norm_score) + "%" : fullSizeScore(c, st._recsByModel.get(c.model_id) || []) != null ? `<span class="muted" title="${FULL_SIZE}">full size only</span>` : "<span class=muted>no score</span>"}</div>
       <div class="sp">${esc(sp)} ${c.speed ? ev(c.speed.evidence_level) : ""}</div>${c.feasibility === "tight" ? '<span class="sr-only">Fits only tightly.</span>' : ""}</button></td>`;
   }
 
@@ -776,7 +785,7 @@
       const u = srcUrl(src[sid].url), t = esc(src[sid].title || src[sid].kind);
       return u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>` : t;
     };
-    const ns = r.norm_score?.[c.sub_area];
+    const ns = r.norm_score?.[c.sub_area], full = fullSizeScore(c, recs);
     const raw = Object.values(r.raw_scores || {}).map((s) => `<tr><td>${esc(s.metric)}</td><td>${esc(s.value)}${s.unit ? " " + esc(s.unit) : ""}</td><td>${ev(s.evidence_level)}</td><td>${link(s.source)}${s.settings ? ` <span class="muted">(${esc(s.settings)})</span>` : ""}</td></tr>`).join("");
     const machine = c.speed?.machine_id && st.meta.machines.find((m) => m.id === c.speed.machine_id);
     $("detail").hidden = false;
@@ -789,7 +798,7 @@
         <div><h3>Fit</h3><p>${esc(c.quant_label)} · ${esc(c.feasibility)} · disk ${esc(r.disk_gb)} GB · needs about ${esc(c.need_gb != null ? c.need_gb.toFixed(2) : r.min_mem_gb)} GB memory${c.need_gb != null ? ` at ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).label)} tokens${st.kvq8 ? ", 8-bit conversation memory" : ""}` : ""} ${ev(c.need_gb != null ? "PREDICTED" : r.evidence?.min_mem_gb)}</p>
           ${c.alternatives?.length ? `<p class="small">Other variants that fit: ${c.alternatives.map((a) => `<code>${esc(a.split("::")[1])}</code>`).join(", ")}</p>` : ""}
           ${c.run ? `<h3>How to run</h3><p class="small">${esc(c.run.backend)}</p>${c.run.command ? `<pre>${esc(c.refit ? c.run.command.replace(/-c 4096\b/, "-c " + st.ctx) + (st.kvq8 ? " -fa on -ctk q8_0 -ctv q8_0" : "") : c.run.command)}</pre>` : ""}` : ""}</div>
-        <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : "No score"} ${ev(ns?.evidence_level)}
+        <div><h3>Score</h3><p>${c.norm_score != null ? `${Math.round(c.norm_score)}% of the best ${st.refScope === "measured_edge" ? "measured edge" : "open"} model` : full != null ? `${FULL_SIZE}. The uncompressed model scores ${Math.round(full)}%, so this file may score lower.` : "No score"} ${c.norm_score != null ? ev(ns?.evidence_level) : ""}
           ${ns ? `<span class="small muted">(method ${esc(ns.method)}, ${Math.round(ns.coverage * 100)}% of metric weight covered)</span>` : ""}</p>
           ${c.norm_score_commercial != null ? `<p class="small">${Math.round(c.norm_score_commercial)}% of the best commercially usable model (license tier A or B).</p>` : ""}
           ${r.quality_retained_pct ? `<p class="small">Quality retained after quantization: ${esc(r.quality_retained_pct.value ?? r.quality_retained_pct)}%</p>` : ""}

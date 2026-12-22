@@ -84,18 +84,6 @@ def is_original(r: dict) -> bool:
     return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
 
 
-def full_size_score(orig: dict, best: dict, sid: str) -> dict | None:
-    """The original weights' score, for a cell whose chosen file is compressed and has no score of its own
-    because nobody measured the quality loss. Shown as "Scored at full size, loss not measured"; the
-    cell's norm_score stays null, so such a model is never ranked by a score its file may not reach."""
-    ons = (orig["norm_score"] or {}).get(sid) or {}
-    bns = (best["norm_score"] or {}).get(sid) or {}
-    if best["id"] == orig["id"] or bns.get("value") is not None or ons.get("value") is None:
-        return None
-    return {"value": ons["value"], "value_commercial": ons.get("value_commercial"),
-            "evidence_level": ons["evidence_level"], "record_id": orig["id"]}
-
-
 def write_catalog(recs: list[dict], cfg: dict) -> None:
     """bench/catalog.json: edge models ranked by downloads within each sub-area, capped per
     sub-area, with every runnable variant the atlas knows (record ids join speed rows)."""
@@ -242,8 +230,6 @@ def main() -> int:
                     "speed": spd, "run": run_recipe(recipes, tier_class[tid], best),
                     "alternatives": [v["id"] for v in feas[1:]],
                     "evidence_level": min(["PREDICTED" if x == "ESTIMATED" else x for x in levels], key=lambda x: EV_ORDER[x]) if levels else None})
-                if full := full_size_score(orig, best, sid):   # written only when there is one: atlas.json is large
-                    cells[-1]["full_size_score"] = full
 
     atlas = {"schema_version": SCHEMA_VERSION, "atlas_version": dt.date.today().strftime("%Y-%m"),
              "generated_at": now_iso(),

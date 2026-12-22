@@ -62,8 +62,6 @@ def main(argv: list[str] | None = None) -> int:
         for kind in ("new", "changed", "lost"):
             for mid, x, y, role, ev in d[kind][:200]:
                 print(f"- {kind}: `{mid}` ({role}) {x} -> {y} {ev or ''}")
-    fsize = {c["model_id"] for c in new["cells"] if c.get("full_size_score") and c["compute_tier"] == "cpu_4c_16g"}
-    print(f"\nModels on the 16 GB CPU tier scored at full size only (loss not measured): {len(fsize)}")
     if not a.metrics:
         return 0
     import yaml
