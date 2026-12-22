@@ -43,6 +43,12 @@ def test_weight_files_and_same_weights():
     assert not same_weights({"files": []}, {"files": []})
 
 
+def test_weights_in_a_tar_count():
+    # a speech model that ships an unchanged language model beside its own weights is not a copy of it
+    d = {"siblings": [{"rfilename": "model.pth.tar", "size": 9_000_000_000, "lfs": {"sha256": "ab" * 32, "size": 9_000_000_000}}]}
+    assert [f[0] for f in weight_files(d)] == ["model.pth.tar"]
+
+
 def test_known_weights_twin(tmp_path):
     p = tmp_path / "hub.jsonl"
     p.write_text(json.dumps(row("org/x", "a" * 24, "2026-05-01")) + "\n" + json.dumps(row("gone/y", "b" * 24)) + "\n")
