@@ -206,8 +206,8 @@ def build(atlas: dict, stored: dict, cfg: dict, pipe: dict, commercial=("A", "B"
         norm = o.get("norm_score") or {}
         subs = dict.fromkeys([o["sub_area"], *(o.get("secondary_sub_areas") or []), *norm])
         scored = {s: norm[s] for s in subs if (norm.get(s) or {}).get("value") is not None}
-        if o["role"] == "edge" and not scored:
-            continue      # small models without a score are already listed on the main page
+        if o["role"] == "edge" and on16 and not scored:
+            continue      # small models that fit 16 GB and have no score are already on the main page
         versions, index = [], {}
         for t, b in fit.items():
             key = (b["repo"], b["file"], b["label"])

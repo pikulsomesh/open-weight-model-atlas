@@ -18,8 +18,8 @@ fits_fraction: 0.9         # same as compute_tiers.yaml fit_rule
 tiers:
   - {id: pc_24g, name: "PC, 24 GB RAM", class: cpu, memory_gb: 24, examples: "Laptop or mini PC with 24 GB of memory, no graphics card needed"}
   - {id: pc_32g, name: "PC, 32 GB RAM", class: cpu, memory_gb: 32, examples: "Laptop or desktop with 32 GB of memory, no graphics card needed"}
-  - {id: apple_24g, name: "Mac, 24 GB memory", class: apple, memory_gb: 24, examples: "MacBook Air, MacBook Pro or Mac mini with 24 GB"}
-  - {id: apple_32g, name: "Mac, 32 GB memory", class: apple, memory_gb: 32, examples: "MacBook Air, MacBook Pro or Mac mini with 32 GB"}
+  - {id: apple_24g, name: "Mac, 24 GB memory", class: apple, memory_gb: 24, examples: "MacBook Air or Mac mini with 24 GB"}
+  - {id: apple_32g, name: "Mac, 32 GB memory", class: apple, memory_gb: 32, examples: "MacBook Air or Mac mini with 32 GB"}
   - {id: gpu_24g, name: "Graphics card, 24 GB", class: gpu, memory_gb: 24, examples: "NVIDIA GeForce RTX 3090 or 4090"}
   - {id: gpu_32g, name: "Graphics card, 32 GB", class: gpu, memory_gb: 32, examples: "NVIDIA GeForce RTX 5090"}
 

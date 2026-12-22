@@ -15,29 +15,11 @@ from pipeline.ingest_hf import is_adapter, is_quantized_repo, is_reupload
 
 OUT = Path("data/extra_probe")
 HF = "https://huggingface.co"
-TAGS = ["translation", "depth-estimation", "time-series-forecasting", "zero-shot-image-classification",
-        "voice-activity-detection", "token-classification", "zero-shot-classification", "image-to-3d", "text-to-3d",
-        "keypoint-detection", "video-classification", "image-feature-extraction", "question-answering",
-        "table-question-answering", "audio-to-audio", "text-classification", "fill-mask", "robotics"]
-SEARCH = {"diarization": {"search": "diar"}, "diar_tag": {"filter": "speaker-diarization"},
-          "separation": {"search": "separation"}, "enhancement": {"filter": "speech-enhancement"},
-          "guard": {"search": "guard"}, "gliner": {"filter": "gliner"}, "timesfm": {"search": "timesfm"},
-          "chronos": {"search": "chronos"}, "hunyuan_mt": {"search": "mt1.5"}, "translate": {"search": "translate"},
-          "tower": {"search": "tower"}, "depth": {"search": "depth-anything"}, "vidore": {"filter": "vidore"}}
-SPACES = ["Salesforce/GIFT-Eval"]
-PAGES = {"diar_benchmark": "https://arxiv.org/html/2509.26177v1",
-         "milmmt": "https://arxiv.org/html/2602.11961v1",
-         "translategemma": "https://arxiv.org/html/2601.09012v2",
-         "hymt": "https://arxiv.org/html/2509.05209v1",
-         "hymt15": "https://arxiv.org/html/2512.24092v1",
-         "dav2": "https://arxiv.org/html/2406.09414v2",
-         "da1": "https://arxiv.org/html/2401.10891v2",
-         "depthpro2": "https://arxiv.org/html/2611.26603",
-         "are_gen": "https://arxiv.org/html/2609.07884"}
-CARDS = ["pyannote/speaker-diarization-community-1", "pyannote/speaker-diarization-3.1",
-         "nvidia/diar_sortformer_4spk-v1", "nvidia/diar_streaming_sortformer_4spk-v2",
-         "nvidia/diar_streaming_sortformer_4spk-v2.1", "BUT-FIT/diarizen-wavlm-large-s80-md",
-         "BUT-FIT/diarizen-wavlm-large-s80-md-v2"]
+TAGS = []
+SEARCH = {"hymt": {"search": "hy-mt"}, "tgemma": {"search": "translategemma"}, "openclip": {"filter": "open_clip"}}
+SPACES = []
+PAGES = {"hymt2": "https://arxiv.org/html/2605.22064v1"}
+CARDS = ["tencent/Hy-MT3-7B", "tencent/Hy-MT3-1.8B", "tencent/Hy-MT3-30B-A3B", "tencent/Hy-MT2-7B", "nvidia/Nemotron-3-Diarization", "OpenMOSS-Team/MOSS-Transcribe-Diarize", "pyannote-community/speaker-diarization-community-1", "google/translategemma-4b-it", "pfnet/plamo-3-translate-2b", "IndexTeam/Index-Translate-9B"]
 
 
 def slim(m: dict) -> dict:
@@ -58,7 +40,7 @@ def main() -> int:
         rows = http.get_json(f"{HF}/api/models", params=q) or []
         lists[key] = [slim(m) for m in rows]
         log(f"{key}: {len(rows)} listed, {sum((m.get('downloads') or 0) >= 500 and (m.get('likes') or 0) >= 5 for m in rows)} above 500 downloads and 5 likes")
-    (OUT / "lists.json").write_text(json.dumps(lists, separators=(",", ":")))
+    (OUT / "lists2.json").write_text(json.dumps(lists, separators=(",", ":")))
     for sp in SPACES:
         info = http.get_json(f"{HF}/api/spaces/{sp}") or {}
         files = [s["rfilename"] for s in info.get("siblings") or []]

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Models for 24 GB and 32 GB machines · Open-Weight Model Atlas</title>
+  <meta name="description" content="Which open-weight models fit a PC, Mac or graphics card with 24 GB or 32 GB of memory, by task and license.">
+  <script src="theme.js"></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="extra.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
+  </header>
+  <main class="prose wide">
+    <!-- AUTHOR-REWRITE: headline and intro are a draft; rework in your own words. -->
+    <h1>Have 24 GB or 32 GB of memory?</h1>
+    <p class="lede">
+      The rest of this site is about machines with up to 16 GB. With more memory you can run bigger models.
+      Choose your machine and a task to see which ones fit. For 16 GB or less, use <a href="index.html">Find a model</a>.
+    </p>
+    <form class="kit-controls" id="controls" hidden>
+      <label>Your machine <select id="tier"></select></label>
+      <label>Task <select id="task"></select></label>
+      <label>What for <select id="lic"></select></label>
+      <label class="opt"><input type="checkbox" id="need"> Hide models that also fit 16 GB</label>
+    </form>
+    <div id="results" aria-live="polite"><p class="muted">Loading…</p></div>
+    <details class="q-section">
+      <summary><h2>How this list is made</h2></summary>
+      <ul>
+        <li><strong>Memory</strong> is calculated, not tested: the file, about 4,000 tokens (a few pages) of conversation, and working space. We leave part of the memory for the system. ○ marks a published score, ● one we measured.</li>
+        <li><strong>Compressed files</strong> use fewer bits per number, so they are smaller. Of the files we checked, the page shows the one that keeps the most bits and still fits.</li>
+        <li><strong>Score</strong> is a share of the best open model for the task, which counts as 100. "Scored at full size, loss not measured" means the score belongs to the original model and nobody we know of has measured how much this compressed file loses.</li>
+        <li><strong>Speed</strong> is not shown, because we have not timed any model on these machines. A bigger model answers more slowly than a small one on the same machine.</li>
+        <li>These models are counted apart from the atlas's small models, which are defined by a 16 GB PC.</li>
+      </ul>
+    </details>
+  </main>
+  <footer id="footer">
+    <span id="snapshot"></span>
+    License types are guidance, not legal advice; read the license itself before you rely on it.
+    Data: CC BY 4.0. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="license.js"></script>
+  <script src="labels.js"></script>
+  <script src="bigger.js"></script>
+</body>
+</html>
