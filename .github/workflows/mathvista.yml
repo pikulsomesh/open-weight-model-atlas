@@ -1,0 +1,176 @@
+# MathVista testmini on quantized vision-language models, scored with VLMEvalKit's own code (pinned), on
+# GitHub-hosted runners. Answers: mathvista/run.py; scoring: mathvista/merge.py.
+# Trigger: push to claude/** that changes mathvista/** and whose head commit message contains "[mathvista" with
+# options models=<key>[,<key>] (mathvista/models.json), limit=N (N questions, smoke test, not committed),
+# prev=<run id>[,<run id>] (re-run only shards that did not succeed there and pool their results).
+name: mathvista
+
+on:
+  workflow_dispatch:
+    inputs:
+      filters: {description: 'Options as inside "[mathvista ...]"', type: string, default: ''}
+  push:
+    branches: ['claude/**']
+    paths: ['mathvista/**', '.github/workflows/mathvista.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+  VEK_REF: 3af744d122d4fff02dbd3edd663b34ca78957e7a
+  LLAMA_REF: 8fc9d4a59cb34042b2dcd8ed89fc00b50dad55a3
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[mathvista')
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+      limit: ${{ steps.m.outputs.limit }}
+      prev: ${{ steps.m.outputs.prev }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[mathvista {0}]', inputs.filters) }}
+        run: |
+          opt() { printf '%s' "$MSG" | grep -oE "$1=[A-Za-z0-9,._-]+" | head -1 | cut -d= -f2 || true; }
+          LIMIT=$(opt limit); PREV=$(opt prev)
+          : > done.txt
+          for P in ${PREV//,/ }; do
+            gh api "repos/${{ github.repository }}/actions/runs/$P/jobs?per_page=100" \
+              --jq '.jobs[]|select(.conclusion=="success")|.name' >> done.txt
+          done
+          LIMIT=${LIMIT:-0} MODELS=$(opt models) python3 - > jobs.json <<'PY'
+          import json, os
+          models, want = json.load(open("mathvista/models.json")), [m for m in os.environ["MODELS"].split(",") if m]
+          done = {l.strip() for l in open("done.txt")}
+          jobs = []
+          for key in want or models:
+              m = models[key]
+              n = 1 if int(os.environ["LIMIT"]) else m["shards"]
+              jobs += [{"key": key, "shard": f"{k}/{n}", **{f: m[f] for f in ("model_id", "repo", "file", "mmproj")}}
+                       for k in range(n) if f"mathvista {key} {k}/{n}" not in done]
+          print(json.dumps({"include": jobs}))
+          PY
+          { echo "jobs=$(cat jobs.json)"; echo "limit=${LIMIT:-0}"; echo "prev=$PREV"; } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: llama-bin
+          key: rail-llama-server-x64-portable-${{ env.LLAMA_REF }}
+      - name: Build llama-server (portable, runtime CPU dispatch)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --filter=blob:none https://github.com/ggml-org/llama.cpp src
+          git -C src checkout -q --detach "$LLAMA_REF"
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
+            -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          cmake --build build -j "$(nproc)" --target llama-server $CPU_TARGETS
+          mkdir -p llama-bin && cp -a build/bin/. llama-bin/
+      - uses: actions/upload-artifact@v4
+        with: {name: llama-bin, path: llama-bin, retention-days: 7}
+
+  eval:
+    needs: [plan, build]
+    name: mathvista ${{ matrix.key }} ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q huggingface_hub numpy
+      - uses: actions/download-artifact@v4
+        with: {name: llama-bin, path: llama-bin}
+      - name: Run shard
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          chmod +x llama-bin/*; export LD_LIBRARY_PATH=$PWD/llama-bin
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 8G /mnt/mathvista.swap && sudo chmod 600 /mnt/mathvista.swap && sudo mkswap -q /mnt/mathvista.swap \
+            && sudo swapon /mnt/mathvista.swap || true
+          lscpu | grep 'Model name'; df -h /
+          (while sleep 120; do free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "mem used MB", u, "swap MB", s}'; done) &
+          SLUG=$(echo "${{ matrix.key }}_${{ matrix.shard }}" | tr '/' '_')
+          python3 mathvista/run.py --server llama-bin/llama-server --model-id "${{ matrix.model_id }}" \
+            --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" --mmproj "${{ matrix.mmproj }}" \
+            --shard "${{ matrix.shard }}" --limit ${{ needs.plan.outputs.limit }} --out "results/$SLUG"
+      - name: Sample answers and server log
+        if: always()
+        run: |
+          head -40 results/*/predictions*.jsonl | cut -c1-1500 | python3 -c "
+          import sys, json
+          for l in sys.stdin:
+              try: r = json.loads(l)
+              except ValueError: print(l[-300:].strip()); continue
+              print(r['index'], r.get('s'), r.get('n_in'), r.get('n_out'), r.get('error'), repr(r['prediction'][-200:]))" || true
+          tail -30 results/*/server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mathvista-res-${{ matrix.key }}-${{ strategy.job-index }}
+          path: |
+            results/*/predictions*.jsonl
+            results/*/run_config.json
+          if-no-files-found: ignore
+
+  merge:
+    needs: [plan, eval]
+    if: always() && needs.eval.result != 'skipped' && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Results of earlier runs (prev=)
+        if: needs.plan.outputs.prev != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV: ${{ needs.plan.outputs.prev }}
+        run: |
+          for P in ${PREV//,/ }; do
+            gh run download "$P" -R "${{ github.repository }}" -p 'mathvista-res-*' -D "all-results/prev-$P"
+          done
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'mathvista-res-*', path: all-results/this}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - uses: actions/download-artifact@v4
+        with: {name: llama-bin, path: llama-bin}
+      - name: Score
+        run: |
+          pip install -q huggingface_hub pandas numpy openpyxl validators sty pillow requests rich tqdm python-dotenv \
+            portalocker opencv-python-headless xlsxwriter
+          git clone -q https://github.com/open-compass/VLMEvalKit.git /tmp/VEK && git -C /tmp/VEK checkout -q "$VEK_REF"
+          chmod +x llama-bin/*; export LD_LIBRARY_PATH=$PWD/llama-bin
+          set -o pipefail
+          python3 mathvista/merge.py /tmp/VEK all-results "docs/reports/mathvista_run${{ github.run_id }}" \
+            --server llama-bin/llama-server | tee -a "$GITHUB_STEP_SUMMARY"
+          head -60 docs/reports/mathvista_run*_items.csv
+      - name: Commit results
+        if: needs.plan.outputs.limit == '0' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/mathvista_run*.csv
+          git commit -qm "MathVista results (run ${GITHUB_RUN_ID})" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done; exit 1
