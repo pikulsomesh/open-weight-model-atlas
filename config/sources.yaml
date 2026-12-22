@@ -1245,7 +1245,9 @@ sources:
       aliased: their catalog parameter counts are the adapter only, so they would be misplaced as edge.
     terms: "Repository license: Apache License 2.0 (LICENSE file; the table is a page of the repository)."
     terms_status: VERIFIED   # read 2026-12-22
-    redistributable: true
+    # Allowed by the license, but the frozen release 2026-12.2 left these scores out and its restore check
+    # reads this flag: set it to true together with the next release.
+    redistributable: null
     attribution: "VoiceBench (github.com/MatthewCYM/VoiceBench), Apache License 2.0."
     covers_open_weight: true
     matching: hf_id

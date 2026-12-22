@@ -83,7 +83,7 @@ def main() -> int:
         mine = old[old["source"] == src["id"]]
         d = compare(mine, new)
         dates = [x for x in mine["as_of"].dropna().astype(str).str[:10] if x[:2] == "20" and x != ingest]
-        terms = {"VERIFIED": "yes" if src.get("redistributable") else "no"}.get(src.get("terms_status"), "not stated")
+        terms = src.get("terms") or "none stated"
         out.append(f"| {src['id']} | {ingest if len(mine) else 'never'} | {max(dates, default='no dates')} | {when or 'unknown'} | {kind} "
                    f"| {d['rows']} ({d['models']}) | {d['new_rows']} | {len(d['new_models'])} | {d['changed']} | {d['gone']} | {terms} |")
         if d["new_models"] and len(mine):
