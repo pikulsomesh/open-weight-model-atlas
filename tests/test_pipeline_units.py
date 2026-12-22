@@ -218,3 +218,19 @@ def test_full_size_score_only_when_the_file_has_no_score():
     assert full_size_score(orig, {"id": "m::q4", "norm_score": {"text.coding": {"value": 88.0}}}, "text.coding") is None
     assert full_size_score(orig, orig, "text.coding") is None
     assert full_size_score({"id": "m::bf16", "norm_score": {}}, q4, "text.coding") is None
+
+
+def test_estimate_speed_parses_config_once(tmp_path, monkeypatch):
+    """estimate() runs per record and tier, so it must not parse the config on every call,
+    and must still see a file that changed."""
+    import os
+
+    from pipeline import estimate_speed as es
+
+    p = tmp_path / "x.json"
+    p.write_text('{"a": 1}')
+    first = es.load_cached(p)
+    assert first == {"a": 1} and es.load_cached(p) is first
+    p.write_text('{"a": 2}')
+    os.utime(p, ns=(1, 1))
+    assert es.load_cached(p) == {"a": 2}

@@ -12,8 +12,12 @@ import random
 import time
 from pathlib import Path
 
-from quality.common import Result, env_versions, int8_dynamic, load_manifest, torch_setup
+from quality.common import Result, quant_extra, env_versions, int8_dynamic, load_manifest, torch_setup
+from quality.shards import finish, item_shard
 
+QWEN_PREFIX = ("<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and "
+               "the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n")
+QWEN_SUFFIX = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
 CANON = "beir_scifact+nfcorpus;bm25s_top{top_k};ndcg@10;maxlen512"
 QWEN_INSTRUCT = "Given a web search query, retrieve relevant passages that answer the query"
 
@@ -46,8 +50,12 @@ def doc_text(d: dict) -> str:
 
 def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
     """Returns fn(query, [doc texts]) -> [scores] (higher = more relevant)."""
-    torch = torch_setup()
     opts = opts or {}
+    if handler == "gguf_qwen_reranker":
+        from quality.gguf import qwen_reranker
+
+        return qwen_reranker(opts, QWEN_PREFIX, QWEN_SUFFIX, QWEN_INSTRUCT)
+    torch = torch_setup()
     dtype = torch.bfloat16 if opts.get("dtype") == "bf16" else torch.float32
     if handler == "crossencoder":
         from sentence_transformers import CrossEncoder
@@ -69,10 +77,7 @@ def scorer(handler: str, model_id: str, int8: bool, opts: dict | None = None):
         if int8:
             m = int8_dynamic(m)
         yes, no = tok.convert_tokens_to_ids("yes"), tok.convert_tokens_to_ids("no")
-        prefix = ("<|im_start|>system\nJudge whether the Document meets the requirements based on the Query and "
-                  "the Instruct provided. Note that the answer can only be \"yes\" or \"no\".<|im_end|>\n<|im_start|>user\n")
-        suffix = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
-        pre, suf = tok.encode(prefix, add_special_tokens=False), tok.encode(suffix, add_special_tokens=False)
+        pre, suf = tok.encode(QWEN_PREFIX, add_special_tokens=False), tok.encode(QWEN_SUFFIX, add_special_tokens=False)
 
         def run(q, docs):
             out = []
@@ -158,7 +163,9 @@ def main() -> int:
     ap.add_argument("--record-ids", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--opts", default="{}")
+    ap.add_argument("--item-shard", default="", help="k/n: score only every n-th query from k-1")
     a = ap.parse_args()
+    opts, shard = json.loads(a.opts), item_shard(a.item_shard)
     d = Path(a.data) / "rerank"
     man = load_manifest(d)
     canon = CANON.format(**man["spec"])
@@ -175,30 +182,35 @@ def main() -> int:
     for v, rid in zip(variants, rids):
         try:
             t0 = time.time()
-            fn = scorer(a.handler, a.model_id, v == "int8dyn", json.loads(a.opts))
-            load_s, t1, per_ds, items = time.time() - t0, time.time(), {}, []
+            fn = scorer(a.handler, a.model_id, v == "int8dyn", opts)
+            load_s, t1, per_ds, items, idx = time.time() - t0, time.time(), {}, [], -1
             for ds, blob in data.items():
                 per_ds[ds] = []
                 for k, q in enumerate(blob["queries"][: a.limit or None]):
+                    idx += 1
+                    if idx % shard[1] != shard[0] - 1:
+                        continue
                     s = fn(q["text"], [doc_text(blob["docs"][c]) for c in q["candidates"]])
                     order = sorted(range(len(s)), key=lambda i: (-s[i], i))
                     nd = ndcg_at_10([q["candidates"][i] for i in order], q["qrels"])
                     per_ds[ds].append(nd)
-                    items.append({"ds": ds, "id": q["id"], "ndcg10": round(nd, 5)})
-                    if k % 50 == 0:
+                    items.append({"ds": ds, "id": q["id"], "idx": idx, "ndcg10": nd})
+                    if len(per_ds[ds]) % 50 == 1:
                         print(f"[{v}] {ds} {k}/{len(blob['queries'])} mean={sum(per_ds[ds]) / len(per_ds[ds]):.4f}",
                               flush=True)
-            prec = "int8dyn" if v == "int8dyn" else json.loads(a.opts).get("dtype", "fp32")
-            res.add(model_id=a.model_id, metric="rerank_ndcg10", value=suite_value(per_ds), unit="ndcg",
+            prec = "int8dyn" if v == "int8dyn" else opts.get("precision") or opts.get("dtype", "fp32")
+            row = dict(
+                    model_id=a.model_id, metric="rerank_ndcg10", unit="ndcg",
                     higher_is_better=True, settings=f"{canon};{prec}" + (f";limit={a.limit}" if a.limit else ""),
-                    n=sum(len(x) for x in per_ds.values()), ci95=suite_ci(per_ds), record_id=rid, precision=prec,
-                    extra={"handler": a.handler, "per_dataset": {k: round(sum(x) / len(x), 5) for k, x in per_ds.items()},
-                           "load_s": round(load_s, 1), "eval_wall_s": round(time.time() - t1, 1)},
-                    items=items)
+                    record_id=rid, precision=prec,
+                    extra={"handler": a.handler, **({} if shard[1] > 1 else {"per_dataset": {k: round(sum(x) / len(x), 5) for k, x in per_ds.items()}}),
+                           "load_s": round(load_s, 1), "eval_wall_s": round(time.time() - t1, 1)} | quant_extra(fn, prec))
+            finish(res, agg="suite_ndcg", per_item=items, n_total=idx + 1, shard=shard, row=row)
+            getattr(fn, "close", lambda: None)()
             del fn
         except Exception as e:  # noqa: BLE001
             res.error(f"{a.model_id}:{v}", e)
-    return 0 if res.data["rows"] else 1
+    return 0 if res.data["rows"] or res.data.get("partials") else 1
 
 
 if __name__ == "__main__":
