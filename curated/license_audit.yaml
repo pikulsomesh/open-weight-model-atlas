@@ -13,6 +13,2374 @@ tier_counts:
   C: 4
   D: 28
   E: 15
+licenses:
+  apache-2.0:
+    license_id: Apache-2.0
+    license_name: Apache License 2.0
+    license_url: https://www.apache.org/licenses/LICENSE-2.0
+    tier: A
+    conditions:
+    - type: attribution
+      clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+  mit:
+    license_id: MIT
+    license_name: MIT License
+    license_url: https://opensource.org/license/mit
+    tier: A
+    conditions:
+    - type: attribution
+      clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+        portions of the Software.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+  bsd-3-clause:
+    license_id: BSD-3-Clause
+    license_name: BSD 3-Clause License
+    license_url: https://opensource.org/license/bsd-3-clause
+    tier: A
+    conditions:
+    - type: attribution
+      clause: 1. Redistributions of source code must retain the above copyright notice, this list of conditions
+        and the following disclaimer.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+  bsd-2-clause:
+    license_id: BSD-2-Clause
+    license_name: BSD 2-Clause License
+    license_url: https://opensource.org/license/bsd-2-clause
+    tier: A
+    conditions:
+    - type: attribution
+      clause: 1. Redistributions of source code must retain the above copyright notice, this list of conditions
+        and the following disclaimer.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+  cc0-1.0:
+    license_id: CC0-1.0
+    license_name: Creative Commons Zero 1.0 Universal
+    license_url: https://creativecommons.org/publicdomain/zero/1.0/legalcode
+    tier: A
+    conditions: []
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+  cc-by-4.0:
+    license_id: CC-BY-4.0
+    license_name: Creative Commons Attribution 4.0 International
+    license_url: https://creativecommons.org/licenses/by/4.0/legalcode
+    tier: B
+    conditions:
+    - type: attribution
+      clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: allowed
+    use_case_notes: &id004
+      on_device: Shipping weights is sharing the licensed material; attribution and a license link must travel with
+        it.
+      finetune_redistribute: Adapted weights must carry attribution and indicate modifications.
+    treatment_note: '* Treated as B, not A: Creative Commons licenses were not written for model weights or software,
+      so the atlas classifies them conservatively.'
+  creativeml-openrail-m:
+    license_id: creativeml-openrail-m
+    license_name: CreativeML Open RAIL-M (2022-08-22)
+    license_url: https://github.com/CompVis/stable-diffusion/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: aup
+      clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot
+        use the Model and the Derivatives of the Model for the specified restricted uses.
+    - type: aup
+      clause: Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by
+        You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the Model or
+        Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model
+        or Derivatives of the Model are subject to paragraph 5.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id014
+      saas: Users of the service must be bound by the Attachment A use restrictions (paragraph 5).
+      finetune_redistribute: Derivatives may use other terms but must include the use-based restrictions.
+    treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
+      use is allowed, but the restrictions must be passed on to every downstream user.'
+  agpl-3.0:
+    license_id: AGPL-3.0-only
+    license_name: GNU Affero General Public License v3.0
+    license_url: https://www.gnu.org/licenses/agpl-3.0.html
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: Notwithstanding any other provision of this License, if you modify the Program, your modified version
+        must prominently offer all users interacting with it remotely through a computer network (if your version
+        supports such interaction) an opportunity to receive the Corresponding Source of your version by providing
+        access to the Corresponding Source from a network server at no charge, through some standard or customary
+        means of facilitating copying of software.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id021
+      saas: Network use of a modified version triggers the source-offer obligation (section 13). Whether an application
+        that calls the model is a "modified version" depends on how it is combined; read the license.
+      on_device: Distributing the weights/code requires offering corresponding source under AGPL-3.0.
+  gpl-3.0:
+    license_id: GPL-3.0-only
+    license_name: GNU General Public License v3.0
+    license_url: https://www.gnu.org/licenses/gpl-3.0.html
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: c) You must license the entire work, as a whole, under this License to anyone who comes into possession
+        of a copy.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: allowed
+    use_case_notes:
+      saas: GPL obligations attach on distribution, not on network use.
+  cc-by-sa-4.0:
+    license_id: CC-BY-SA-4.0
+    license_name: Creative Commons Attribution-ShareAlike 4.0 International
+    license_url: https://creativecommons.org/licenses/by-sa/4.0/legalcode
+    tier: C
+    conditions:
+    - type: attribution
+      clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+    - type: copyleft_scope
+      clause: ShareAlike.In addition to the conditions in Section 3(a), if You Share Adapted Material You produce,
+        the following conditions also apply.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: allowed
+  cc-by-nc-4.0:
+    license_id: CC-BY-NC-4.0
+    license_name: Creative Commons Attribution-NonCommercial 4.0 International
+    license_url: https://creativecommons.org/licenses/by-nc/4.0/legalcode
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+        and
+    - type: attribution
+      clause: '1. If You Share the Licensed Material (including in modified form), You must:'
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id008
+      internal_tool: Allowed only for non-commercial purposes (e.g. academic research).
+      finetune_redistribute: Allowed for non-commercial purposes with attribution.
+  cc-by-nc-sa-4.0:
+    license_id: CC-BY-NC-SA-4.0
+    license_name: Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+    license_url: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: A. reproduce and Share the Licensed Material, in whole or in part, for NonCommercial purposes only;
+        and
+    - type: copyleft_scope
+      clause: ShareAlike.In addition to the conditions in Section 3(a), if You Share Adapted Material You produce,
+        the following conditions also apply.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      finetune_redistribute: Non-commercial only, and adaptations must use the same license.
+  LicenseRef-llama2:
+    license_id: LicenseRef-llama2
+    license_name: Llama 2 Community License Agreement
+    license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama2/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If, on the Llama 2 version release date, the monthly active users of the products or services made
+        available by or for Licensee, or Licensee's affiliates, is greater than 700 million monthly active users
+        in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its
+        sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or
+        until Meta otherwise expressly grants you such rights.
+    - type: aup
+      clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade
+        compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available
+        at https://ai.meta.com/llama/use-policy), which is hereby incorporated by reference into this Agreement.
+    - type: output_use_restriction
+      clause: You will not use the Llama Materials or any output or results of the Llama Materials to improve any
+        other large language model (excluding Llama 2 or derivative works thereof).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id027
+      internal_tool: Allowed under the AUP and the 700M MAU threshold; outputs may not be used to improve other
+        LLMs.
+      finetune_redistribute: Fine-tunes of Llama 2 are allowed; ship the license and the Notice text.
+  LicenseRef-llama3:
+    license_id: LicenseRef-llama3
+    license_name: Meta Llama 3 Community License Agreement
+    license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama3/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+        or service that uses any of them, including another AI model, you shall (A) provide a copy of this Agreement
+        with any such Llama Materials; and (B) prominently display “Built with Meta Llama 3” on a related website,
+        user interface, blogpost, about page, or product documentation. If you use the Llama Materials to create,
+        train, fine tune, or otherwise improve an AI model, which is distributed or made available, you shall also
+        include “Llama 3” at the beginning of any such AI model name.
+    - type: mau_cap
+      clause: If, on the Meta Llama 3 version release date, the monthly active users of the products or services
+        made available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active
+        users in the preceding calendar month, you must request a license from Meta, which Meta may grant to you
+        in its sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless
+        or until Meta otherwise expressly grants you such rights.
+    - type: aup
+      clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade
+        compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available
+        at https://llama.meta.com/llama3/use-policy), which is hereby incorporated by reference into this Agreement.
+    - type: output_use_restriction
+      clause: You will not use the Llama Materials or any output or results of the Llama Materials to improve any
+        other large language model (excluding Meta Llama 3 or derivative works thereof).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id030
+      saas: A product that uses the model must display "Built with Meta Llama 3".
+      finetune_redistribute: The fine-tune's name must start with "Llama 3".
+  LicenseRef-llama3.1:
+    license_id: LicenseRef-llama3.1
+    license_name: Llama 3.1 Community License Agreement
+    license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama3_1/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+        or service (including another AI model) that contains any of them, you shall (A) provide a copy of this
+        Agreement with any such Llama Materials; and (B) prominently display “Built with Llama” on a related website,
+        user interface, blogpost, about page, or product documentation. If you use the Llama Materials or any outputs
+        or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+        distributed or made available, you shall also include “Llama” at the beginning of any such AI model name.
+    - type: mau_cap
+      clause: If, on the Llama 3.1 version release date, the monthly active users of the products or services made
+        available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users
+        in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its
+        sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or
+        until Meta otherwise expressly grants you such rights.
+    - type: aup
+      clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade
+        compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available
+        at https://llama.meta.com/llama3_1/use-policy), which is hereby incorporated by reference into this Agreement.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id001
+      internal_tool: Allowed under the AUP and the 700M MAU threshold.
+      saas: A product that contains the model must display "Built with Llama".
+      on_device: Ship a copy of the license and the Notice text; display "Built with Llama".
+      finetune_redistribute: The fine-tune's name must start with "Llama"; this also applies to models trained on
+        Llama outputs.
+      api_resale: No model-as-a-service ban in the text; AUP and MAU threshold apply.
+  LicenseRef-llama3.2:
+    license_id: LicenseRef-llama3.2
+    license_name: Llama 3.2 Community License Agreement
+    license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama3_2/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+        or service (including another AI model) that contains any of them, you shall (A) provide a copy of this
+        Agreement with any such Llama Materials; and (B) prominently display “Built with Llama” on a related website,
+        user interface, blogpost, about page, or product documentation. If you use the Llama Materials or any outputs
+        or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+        distributed or made available, you shall also include “Llama” at the beginning of any such AI model name.
+    - type: mau_cap
+      clause: If, on the Llama 3.2 version release date, the monthly active users of the products or services made
+        available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users
+        in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its
+        sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or
+        until Meta otherwise expressly grants you such rights.
+    - type: aup
+      clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade
+        compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available
+        at https://www.llama.com/llama3_2/use-policy), which is hereby incorporated by reference into this Agreement.
+    - type: region_exclusion
+      clause: With respect to any multimodal models included in Llama 3.2, the rights granted under Section 1(a)
+        of the Llama 3.2 Community License Agreement are not being granted to you if you are an individual domiciled
+        in, or a company with a principal place of business in, the European Union. This restriction does not apply
+        to end users of a product or service that incorporates any such multimodal models.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id011
+      internal_tool: Allowed under the AUP and the 700M MAU threshold. EU-based companies get no rights to the multimodal
+        (Vision) models.
+      saas: A product that contains the model must display "Built with Llama".
+      on_device: Ship a copy of the license and the Notice text; display "Built with Llama".
+      finetune_redistribute: The fine-tune's name must start with "Llama".
+      api_resale: No model-as-a-service ban in the text; AUP, MAU threshold and the EU exclusion (Vision models)
+        apply.
+  LicenseRef-llama3.3:
+    license_id: LicenseRef-llama3.3
+    license_name: Llama 3.3 Community License Agreement
+    license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama3_3/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+        or service (including another AI model) that contains any of them, you shall (A) provide a copy of this
+        Agreement with any such Llama Materials; and (B) prominently display “Built with Llama” on a related website,
+        user interface, blogpost, about page, or product documentation. If you use the Llama Materials or any outputs
+        or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+        distributed or made available, you shall also include “Llama” at the beginning of any such AI model name.
+    - type: mau_cap
+      clause: If, on the Llama 3.3 version release date, the monthly active users of the products or services made
+        available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users
+        in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its
+        sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or
+        until Meta otherwise expressly grants you such rights.
+    - type: aup
+      clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade
+        compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: *id001
+  LicenseRef-llama4:
+    license_id: LicenseRef-llama4
+    license_name: Llama 4 Community License Agreement
+    license_url: https://github.com/meta-llama/llama-models/blob/main/models/llama4/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: If you distribute or make available the Llama Materials (or any derivative works thereof), or a product
+        or service (including another AI model) that contains any of them, you shall (A) provide a copy of this
+        Agreement with any such Llama Materials; and (B) prominently display “Built with Llama” on a related website,
+        user interface, blogpost, about page, or product documentation. If you use the Llama Materials or any outputs
+        or results of the Llama Materials to create, train, fine tune, or otherwise improve an AI model, which is
+        distributed or made available, you shall also include “Llama” at the beginning of any such AI model name.
+    - type: mau_cap
+      clause: If, on the Llama 4 version release date, the monthly active users of the products or services made
+        available by or for Licensee, or Licensee’s affiliates, is greater than 700 million monthly active users
+        in the preceding calendar month, you must request a license from Meta, which Meta may grant to you in its
+        sole discretion, and you are not authorized to exercise any of the rights under this Agreement unless or
+        until Meta otherwise expressly grants you such rights.
+    - type: aup
+      clause: Your use of the Llama Materials must comply with applicable laws and regulations (including trade
+        compliance laws and regulations) and adhere to the Acceptable Use Policy for the Llama Materials (available
+        at https://www.llama.com/llama4/use-policy), which is hereby incorporated by reference into this Agreement.
+    - type: region_exclusion
+      clause: With respect to any multimodal models included in Llama 4, the rights granted under Section 1(a) of
+        the Llama 4 Community License Agreement are not being granted to you if you are an individual domiciled
+        in, or a company with a principal place of business in, the European Union. This restriction does not apply
+        to end users of a product or service that incorporates any such multimodal models.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Allowed under the AUP and the 700M MAU threshold. Llama 4 models are multimodal, so EU-based
+        companies get no rights under Section 1(a).
+      saas: A product that contains the model must display "Built with Llama".
+      on_device: Ship a copy of the license and the Notice text; display "Built with Llama".
+      finetune_redistribute: The fine-tune's name must start with "Llama".
+      api_resale: No model-as-a-service ban in the text; AUP, MAU threshold and the EU exclusion apply.
+  LicenseRef-tongyi-qianwen:
+    license_id: LicenseRef-tongyi-qianwen
+    license_name: Tongyi Qianwen License Agreement
+    license_url: https://github.com/QwenLM/Qwen/blob/main/Tongyi%20Qianwen%20LICENSE%20AGREEMENT
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If you are commercially using the Materials, and your product or service has more than 100 million
+        monthly active users, You shall request a license from Us. You cannot exercise your rights under this Agreement
+        without our express authorization.
+    - type: output_use_restriction
+      clause: b. You can not use the Materials or any output therefrom to improve any other large language model
+        (excluding Tongyi Qianwen or derivative works thereof).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+  LicenseRef-qwen-research:
+    license_id: LicenseRef-qwen-research
+    license_name: Qwen Research License Agreement (2024-09-19)
+    license_url: https://huggingface.co/Qwen/Qwen2.5-VL-3B-Instruct/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You are granted a non-exclusive, worldwide, non-transferable and royalty-free limited license under
+        Alibaba Cloud's intellectual property or other rights owned by us embodied in the Materials to use, reproduce,
+        distribute, copy, create derivative works of, and make modifications to the Materials FOR NON-COMMERCIAL
+        PURPOSES ONLY.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id022
+      internal_tool: Non-Commercial is defined as research or evaluation purposes only.
+  LicenseRef-qwen-research-2026:
+    license_id: LicenseRef-qwen-research-2026
+    license_name: Qwen Research License Agreement (2026-09-20)
+    license_url: https://huggingface.co/Qwen/Qwen-Image-2.1/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You shall not use the Materials for any commercial purpose without obtaining a separate commercial
+        license from us.
+    - type: naming_restriction
+      clause: If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve
+        an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved
+        using Qwen” in the related product documentation.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id003
+      internal_tool: '"Non-Commercial" shall mean for research or evaluation purposes only.'
+      finetune_redistribute: Non-commercial only; credit "Built with Qwen" or "Improved using Qwen".
+  LicenseRef-qwen-community-1.0:
+    license_id: LicenseRef-qwen-community-1.0
+    license_name: Qwen Community License 1.0
+    license_url: https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: If the Software (or any derivative works thereof) is Used for any of the licensee's commercial products
+        or services that have more than 100,000,000 monthly active users or US$ 20,000,000 (or equivalent in other
+        currencies) monthly revenue, respective model name must be prominently displayed on the user interface of
+        such product or service; and,
+    - type: maas_restriction
+      clause: If the licensee or any of its affiliates conducts a Model as a Service or AI Work Assistant business,
+        the licensee shall obtain a separate license from Qwen before Using the Software or its derivative works
+        for any commercial purpose. The foregoing requirement shall not apply to the licensee's internal Use of
+        the Software, provided that such Use does not make the Software, its outputs, or its underlying model capabilities
+        available to any third party.
+    - type: attribution
+      clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+        portions of the Software.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: prohibited
+    use_case_notes: &id002
+      internal_tool: Allowed, including for companies that run a MaaS or AI coding/office-assistant business, as
+        long as nothing is exposed to third parties.
+      saas: Allowed unless the product is a Model-as-a-Service or an "AI Work Assistant" (AI coding or office-productivity
+        product); those need a separate license. Very large products (>100M MAU or >US$20M monthly revenue) must
+        display the model name.
+      api_resale: Offering inference or fine-tuning as a service to third parties is "Model as a Service" and needs
+        a separate license.
+  LicenseRef-glm-5.3:
+    license_id: LicenseRef-glm-5.3
+    license_name: GLM-5.3 License
+    license_url: https://huggingface.co/zai-org/GLM-5.3/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: If the Licensee or any of its affiliates operates a Model as a Service business, and the aggregate
+        revenue of the Licensee and its affiliates exceeds 10 billion US dollars (or the equivalent in other currencies)
+        in total over any consecutive 12 months, the Licensee must pass Z.AI's security review before using the
+        Software or its derivative works for any commercial purpose.
+    - type: attribution
+      clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+        portions of the Software.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: conditional
+    use_case_notes:
+      api_resale: MaaS businesses above US$10B revenue must pass Z.AI's security review first.
+    treatment_note: '* The only extra condition binds Model-as-a-Service operators with more than US$10B annual
+      revenue; the atlas still classifies it as tier B because it is a hosting restriction.'
+  LicenseRef-kimi-modified-mit:
+    license_id: LicenseRef-kimi-modified-mit
+    license_name: Modified MIT License (Moonshot AI, Kimi K2)
+    license_url: https://huggingface.co/moonshotai/Kimi-K2-Instruct/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: Our only modification part is that, if the Software (or any derivative works thereof) is used for
+        any of your commercial products or services that have more than 100 million monthly active users, or more
+        than 20 million US dollars (or equivalent in other currencies) in monthly revenue, you shall prominently
+        display "Kimi K2" on the user interface of such product or service.
+    - type: attribution
+      clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+        portions of the Software.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: allowed
+      api_resale: conditional
+    use_case_notes: &id019
+      saas: Display "Kimi K2" in the UI above 100M MAU or US$20M monthly revenue.
+    treatment_note: '* The naming duty only binds very large products (>100M MAU or >US$20M monthly revenue); the
+      atlas still classifies it as tier B.'
+  LicenseRef-openmdw-1.1:
+    license_id: LicenseRef-openmdw-1.1
+    license_name: OpenMDW License Agreement 1.1
+    license_url: https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-BF16/blob/main/LICENSE
+    tier: A
+    conditions:
+    - type: attribution
+      clause: If you distribute any portion of the Model Materials, you shall retain in your distribution (1) a
+        copy of this agreement, and (2) all copyright notices and other notices of origin included in the Model
+        Materials that are applicable to your distribution.
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+    use_case_notes: &id017
+      finetune_redistribute: The license states it imposes no restrictions on outputs; only notice retention on
+        distribution.
+  LicenseRef-minimax-h3-image-community:
+    license_id: LicenseRef-minimax-h3-image-community
+    license_name: MiniMax-H3-Image Community License Agreement
+    license_url: https://huggingface.co/MiniMaxAI/MiniMax-H3-Image/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: region_exclusion
+      clause: “Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the
+        United States of America.
+    - type: mau_cap
+      clause: You shall obtain a separate, prior written authorization from MiniMax by sending a request through
+        https://platform.minimax.io/console/license, if the Annualized Revenue of you and/or your affiliates exceeds
+        1 Million USD, or, you provide Hosted Service(s) to any Third Parties.
+    - type: maas_restriction
+      clause: You shall obtain a separate, prior written authorization from MiniMax by sending a request through
+        https://platform.minimax.io/console/license, if the Annualized Revenue of you and/or your affiliates exceeds
+        1 Million USD, or, you provide Hosted Service(s) to any Third Parties.
+    - type: naming_restriction
+      clause: You shall prominently display “MiniMax-H3-Image”on the user interface of commercial product or service
+        that uses MiniMax-H3-Image or MiniMax-H3-Image Works.
+    - type: output_use_restriction
+      clause: You may not use the MiniMax-H3-Image Works or any of their Outputs or results to improve any other
+        artificial intelligence model (other than MiniMax-H3-Image or its Model Derivatives).
+    use_cases:
+      internal_tool: conditional
+      saas: prohibited
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id005
+      internal_tool: Only outside the EU, UK, South Korea and USA, and only below US$1M annualized revenue.
+      saas: A Hosted Service for third parties requires prior written authorization, so not licensed by default.
+      on_device: Outside the excluded territories; "Powered by MiniMax-H3-Image" notice required.
+    treatment_note: '* Tier B, but note the territory exclusion: the license grants no rights in the EU, UK, South
+      Korea or the USA, and any hosted service for third parties needs written authorization.'
+  LicenseRef-minimax-h3-community:
+    license_id: LicenseRef-minimax-h3-community
+    license_name: MiniMax H3 Community License Agreement
+    license_url: https://huggingface.co/PrunaAI/P-Image-OSS-Comfy/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: region_exclusion
+      clause: “Excluded Territories” means the European Union, the United Kingdom, the Republic of Korea and the
+        United States of America.
+    - type: mau_cap
+      clause: You shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io
+        with the subject line “MiniMax H3 licensing - authorization request”, if your commercial products and services
+        generate more than 20 million US dollars (or equivalent in other currencies) in yearly revenue.
+    - type: naming_restriction
+      clause: You shall prominently display “MiniMax H3”on the user interface of commercial product or service that
+        uses MiniMax H3 or MiniMax H3 Works.
+    - type: output_use_restriction
+      clause: You may not use the MiniMax H3 Works or any of their Outputs or results to improve any other artificial
+        intelligence model (other than MiniMax H3 or its Model Derivatives).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Only outside the EU, UK, South Korea and USA; written authorization above US$20M yearly revenue.
+    treatment_note: '* Tier B, but the license grants no rights in the EU, UK, South Korea or the USA.'
+  LicenseRef-openrail-pp-m:
+    license_id: LicenseRef-openrail-pp-m
+    license_name: CreativeML Open RAIL++-M License (2023-07-26)
+    license_url: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0/blob/main/LICENSE.md
+    tier: B
+    conditions:
+    - type: aup
+      clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot
+        use the Model and the Derivatives of the Model for the specified restricted uses.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id009
+      saas: Hosting for third parties is explicitly allowed if the Attachment A restrictions bind your users.
+    treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
+      use is allowed, but the restrictions must be passed on to every downstream user.'
+  LicenseRef-stability-community:
+    license_id: LicenseRef-stability-community
+    license_name: Stability AI Community License Agreement
+    license_url: https://huggingface.co/stabilityai/stable-diffusion-3.5-large/blob/main/LICENSE.md
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If at any time You or Your Affiliate(s), either individually or in aggregate, generate more than USD
+        $1,000,000 in annual revenue (or the equivalent thereof in Your local currency), regardless of whether that
+        revenue is generated directly or indirectly from the Stability AI Materials or Derivative Works, any licenses
+        granted to You under this Agreement shall terminate as of such date. You must request a license from Stability
+        AI at (https://stability.ai/enterprise) , which Stability AI may grant to You in its sole discretion.
+    - type: aup
+      clause: Your use of the Stability AI Materials and Derivative Works, including any output or results of the
+        Stability AI Materials or Derivative Works, must comply with applicable laws and regulations (including
+        Trade Control Laws and equivalent regulations) and adhere to the Documentation and Stability AI's AUP, which
+        is hereby incorporated by reference.
+    - type: output_use_restriction
+      clause: Furthermore, You will not use the Stability AI Materials or Derivative Works, or any output or results
+        of the Stability AI Materials or Derivative Works, to create or improve any foundational generative AI model
+        (excluding the Models or Derivative Works).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id020
+      internal_tool: Commercial use requires registration and annual revenue of at most US$1M (organisation-wide,
+        not only from the model).
+  LicenseRef-lfm-open-1.0:
+    license_id: LicenseRef-lfm-open-1.0
+    license_name: LFM Open License v1.0 (Liquid AI)
+    license_url: https://huggingface.co/LiquidAI/LFM2-1.2B/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: (a) The rights granted under this License for Commercial Use are conditioned upon You or Your Legal
+        Entity not exceeding the Threshold. (b) Any Commercial Use of the Work or a Derivative Work by a Legal Entity
+        that exceeds the Threshold is not licensed under this Agreement.
+    - type: attribution
+      clause: (a) You must give any other recipients of the Work or Derivative Works a copy of this License; and
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id018
+      internal_tool: Commercial use only while annual revenue is below US$10M ("Threshold" shall mean annual revenue
+        of 10 million United States dollars ($10,000,000) or more).
+  LicenseRef-meta-sam:
+    license_id: LicenseRef-meta-sam
+    license_name: SAM License (Meta, 2025-11-19)
+    license_url: https://huggingface.co/facebook/sam3/blob/main/LICENSE
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: Distribution of SAM Materials, and any derivative works thereof, are subject to the terms of this
+        Agreement. If you distribute or make the SAM Materials, or any derivative works thereof, available to a
+        third party, you may only do so under the terms of this Agreement and you shall provide a copy of this Agreement
+        with any such SAM Materials.
+    - type: aup
+      clause: You agree not to use, or permit others to use, SAM Materials for any activities subject to the International
+        Traffic in Arms Regulations (ITAR) or end uses prohibited by Trade Controls, including those related to
+        military or warfare purposes, nuclear industries or applications, espionage, or the development or use of
+        guns or illegal weapons.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id012
+      internal_tool: Commercial use allowed; trade-control and military/ITAR use restrictions apply.
+      finetune_redistribute: Fine-tuned weights must be distributed under the SAM License.
+    treatment_note: '* Derivatives may only be distributed under the SAM License itself, so the atlas treats it
+      as copyleft (scope: weights and derivative weights), the stricter reading.'
+  LicenseRef-opt-175b:
+    license_id: LicenseRef-opt-175b
+    license_name: OPT-175B License Agreement (Meta)
+    license_url: https://huggingface.co/facebook/opt-125m/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Subject to your compliance with the Documentation and Sections 2, 3, and 5, Meta grants you a non-exclusive,
+        worldwide, non-transferable, non-sublicensable, revocable, royalty free and limited license under Meta’s
+        copyright interests to reproduce, distribute, and create derivative works of the Software solely for your
+        non-commercial research purposes.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id006
+      finetune_redistribute: Non-commercial research only.
+  LicenseRef-coqui-cpml-1.0:
+    license_id: LicenseRef-coqui-cpml-1.0
+    license_name: Coqui Public Model License 1.0.0
+    license_url: https://huggingface.co/coqui/XTTS-v2/blob/main/LICENSE.txt
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: This license allows only non-commercial use of a machine learning model and its outputs.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id015
+      internal_tool: Commercial entities may use it only for testing, evaluation or non-commercial R&D.
+  LicenseRef-flux1-dev-nc:
+    license_id: LicenseRef-flux1-dev-nc
+    license_name: FLUX.1 [dev] Non-Commercial License (v1.1.x)
+    license_url: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You may only access, use, Distribute, or create Derivatives of the FLUX.1 [dev] Model or Derivatives
+        for Non-Commercial Purposes.
+    - type: output_use_restriction
+      clause: You may not use the Output to train, fine-tune or distill a model that is competitive with the FLUX.1
+        [dev] Model or the FLUX.1 Kontext [dev] Model.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id013
+      internal_tool: The model may not be run for commercial purposes, though the license says Outputs themselves
+        may be used commercially.
+  LicenseRef-flux-nc-2.1:
+    license_id: LicenseRef-flux-nc-2.1
+    license_name: FLUX Non-Commercial License v2.1
+    license_url: https://huggingface.co/black-forest-labs/FLUX.2-dev/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You may only access, use, Distribute, or create Derivatives of the FLUX Model or Derivatives for Non-Commercial
+        Purposes.
+    - type: output_use_restriction
+      clause: You may not use the Output to train, fine-tune, or distill a model that is competitive with a FLUX
+        Model.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+  LicenseRef-flux-kommunity-1.0:
+    license_id: LicenseRef-flux-kommunity-1.0
+    license_name: FLUX Kommunity License v1.0
+    license_url: https://huggingface.co/black-forest-labs/flux-3-image-klein/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You may only access, use, Distribute, or create Derivatives of the FLUX Model or Derivatives for Non-Commercial
+        Purposes, except as set forth in Section 2.a.
+    - type: mau_cap
+      clause: “Qualifying User” means you, if at any time you together with your affiliates’ gross annualized revenue
+        is less than US$5,000,000.
+    - type: output_use_restriction
+      clause: use the FLUX Model, any Derivatives, or any Output or results from the FLUX Model or Derivative to
+        improve any other artificial intelligence model that performs any function similar to a FLUX Model or Derivative;
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id026
+      internal_tool: Commercial use of Outputs only for Qualifying Users (under US$5M gross annualized revenue),
+        with content filters.
+      saas: Possibly for Qualifying Users generating Outputs in production; read Section 2.a and 2.e.
+      finetune_redistribute: Non-commercial only.
+    treatment_note: '* Treated as D, not B: the license is non-commercial except that organisations under US$5M
+      revenue may run the model in production to generate Outputs for commercial use. Distributing the model or
+      derivatives commercially is not allowed.'
+  LicenseRef-gemma:
+    license_id: LicenseRef-gemma
+    license_name: Gemma Terms of Use
+    license_url: https://ai.google.dev/gemma/terms
+    tier: B
+    conditions:
+    - type: aup
+      clause: 'You must not use any of the Gemma Services: for the restricted uses set forth in the Gemma Prohibited
+        Use Policy at gemma.ai/resources/prohibited_use_policy ("Prohibited Use Policy"), which is hereby incorporated
+        by reference into this Agreement; or'
+    - type: aup
+      clause: You must include the use restrictions referenced in Section 3.2 as an enforceable provision in any
+        agreement (e.g., license agreement, terms of use, etc.) governing the use and/or distribution of Gemma or
+        Model Derivatives and you must provide notice to subsequent users you Distribute to that Gemma or Model
+        Derivatives are subject to the use restrictions in Section 3.2.
+    - type: attribution
+      clause: 'All Distributions (other than through a Hosted Service) must be accompanied by a "Notice " text file
+        that contains the following notice: "Gemma is provided under and subject to the Gemma Terms of Use found
+        at gemma.ai/resources/terms".'
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id010
+      internal_tool: Allowed, subject to the Prohibited Use Policy. Google reserves the right to restrict usage
+        it believes violates the terms.
+      on_device: Ship the terms and the Notice file; bind end users to the use restrictions.
+      finetune_redistribute: Model Derivatives (including models trained on synthetic Gemma outputs to perform similarly)
+        carry the same use restrictions.
+  LicenseRef-nvidia-open-model:
+    license_id: LicenseRef-nvidia-open-model
+    license_name: NVIDIA Open Model License Agreement
+    license_url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-open-model-license/
+    tier: B
+    conditions:
+    - type: aup
+      clause: AI Ethics. Use of the Models under the Agreement must be consistent with NVIDIA’s Trustworthy AI terms
+        found at https://www.nvidia.com/en-us/agreements/trustworthy-ai/terms/.
+    - type: attribution
+      clause: 'If you distribute the Model, You must give any other recipients of the Model a copy of this Agreement
+        and include the following attribution notice within a “Notice” text file with such copies: “Licensed by
+        NVIDIA Corporation under the NVIDIA Open Model License”;'
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    treatment_note: '* Commercial use is explicitly allowed; the atlas classifies it as tier B because use must
+      follow NVIDIA''s Trustworthy AI terms (an acceptable-use condition).'
+  LicenseRef-nvidia-nemotron-open-model:
+    license_id: LicenseRef-nvidia-nemotron-open-model
+    license_name: NVIDIA Nemotron Open Model License
+    license_url: https://www.nvidia.com/en-us/agreements/enterprise-software/nvidia-nemotron-open-model-license/
+    tier: A
+    conditions:
+    - type: attribution
+      clause: 'If the Work includes a "NOTICE" text file as part of its distribution, then any Derivative Works
+        that You distribute must include a readable copy of the following attribution notice within a “Notice” text
+        file with such copies and the following statement: “Licensed by NVIDIA Corporation under the NVIDIA Nemotron
+        Model License.”'
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: allowed
+      finetune_redistribute: allowed
+      api_resale: allowed
+    use_case_notes: &id016
+      finetune_redistribute: Apache-style terms; keep notices and the NVIDIA Notice statement.
+  LicenseRef-krea-2-community:
+    license_id: LicenseRef-krea-2-community
+    license_name: Krea 2 Community License
+    license_url: https://cdn.jsdelivr.net/gh/krea-ai/krea-2@db3984fbc6e13b34c0064990fc2d95ac64d00058/assets/hf_samples/LICENSE.pdf
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: Commercial Use under this Agreement of the Krea Model, Derivatives, or Outputs is permitted only if
+        you (including all affiliated entities under common ownership or control) have total company-wide annual
+        revenue of less than one million United States dollars ($1,000,000 USD), calculated on a trailing twelve-month
+        basis and including all revenue from all sources. If you meet or exceed this threshold, you must obtain
+        a separate enterprise license from Krea prior to any Commercial Use.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id007
+      internal_tool: Commercial use only below US$1M company-wide annual revenue; above that an enterprise license
+        is needed.
+  LicenseRef-cohere-labs-cc-by-nc:
+    license_id: LicenseRef-cohere-labs-cc-by-nc
+    license_name: Cohere Labs CC-BY-NC 4.0 License with Acceptable Use Addendum
+    license_url: https://cohere.com/cohere-labs-cc-by-nc-license
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: produce, reproduce, and Share Adapted Material for NonCommercial purposes only.
+    - type: aup
+      clause: In addition to the terms and conditions set out above, the license granted pursuant to Section 2.a
+        is subject to your compliance with Cohere Labs acceptable use policy available at https://docs.cohere.com/docs/cohere-labs-acceptable-use-policy,
+        which is hereby incorporated by reference into this Public License.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+  cc-by-sa-3.0:
+    license_id: CC-BY-SA-3.0
+    license_name: Creative Commons Attribution-ShareAlike 3.0 Unported
+    license_url: https://github.com/microsoft/UniSpeech/blob/main/LICENSE
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: 'You may Distribute or Publicly Perform an Adaptation only under the terms of: (i) this License; (ii)
+        a later version of this License with the same License Elements as this License; (iii) a Creative Commons
+        jurisdiction license (either this or a later license version) that contains the same License Elements as
+        this License (e.g., Attribution-ShareAlike 3.0 US)); (iv) a Creative Commons Compatible License.'
+    use_cases:
+      internal_tool: allowed
+      saas: allowed
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: allowed
+  LicenseRef-ai-coustics-model:
+    license_id: LicenseRef-ai-coustics-model
+    license_name: ai-coustics Model License
+    license_url: https://ai-coustics.com/legal/model-license
+    tier: E
+    conditions: []
+    use_cases:
+      internal_tool: unclear
+      saas: unclear
+      on_device: unclear
+      finetune_redistribute: prohibited
+      api_resale: unclear
+  LicenseRef-unlicensed-card:
+    license_id: LicenseRef-unlicensed-card
+    license_name: No license stated on the model card or in the repository
+    license_url: https://huggingface.co/docs/hub/repositories-licenses
+    tier: E
+    conditions: []
+    use_cases:
+      internal_tool: unclear
+      saas: unclear
+      on_device: unclear
+      finetune_redistribute: unclear
+      api_resale: unclear
+  LicenseRef-ai-pubs-openrail-m-modified:
+    license_id: LicenseRef-ai-pubs-openrail-m-modified
+    license_name: AI Pubs Open RAIL-M License (Modified, Datalab, v0.1)
+    license_url: https://huggingface.co/datalab-to/surya-ocr-2/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: (a) for any purpose if You (your employer, or the entity you are affiliated with) generated more than
+        five million US Dollars ($5,000,000) in gross revenue in the prior year, except where Your Use is limited
+        to personal use or research purposes;
+    - type: mau_cap
+      clause: (b) for any purpose if You (your employer, or the entity you are affiliated with) has raised more
+        than five million US dollars ($5,000,000) in total equity or debt funding from any source, except where
+        Your Use is limited to personal use or research purposes; or
+    - type: aup
+      clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Accordingly, You
+        cannot use the Model or the Derivatives of the Model in violation of such restrictions.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id025
+      saas: Not allowed for any organisation offering a product that competes with Datalab's.
+    treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M
+      funding, and never for competitors of the licensor; use-based restrictions apply.'
+  LicenseRef-text-pending:
+    license_id: LicenseRef-text-pending
+    license_name: Bespoke license, text not yet fetched
+    license_url: https://huggingface.co/docs/hub/repositories-licenses
+    tier: E
+    conditions: []
+    use_cases:
+      internal_tool: unclear
+      saas: unclear
+      on_device: unclear
+      finetune_redistribute: unclear
+      api_resale: unclear
+  LicenseRef-qwen:
+    license_id: LicenseRef-qwen
+    license_name: Qwen License Agreement (2024, Qwen2.5 72B)
+    license_url: https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If you are commercially using the Materials, and your product or service has more than 100 million
+        monthly active users, you shall request a license from us. You cannot exercise your rights under this Agreement
+        without our express authorization.
+    - type: naming_restriction
+      clause: If you use the Materials or any outputs or results therefrom to create, train, fine-tune, or improve
+        an AI model that is distributed or made available, you shall prominently display “Built with Qwen” or “Improved
+        using Qwen” in the related product documentation.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+  LicenseRef-tencent-hunyuan-community:
+    license_id: LicenseRef-tencent-hunyuan-community
+    license_name: Tencent Hunyuan Community License Agreement (HunyuanDiT)
+    license_url: https://huggingface.co/Tencent-Hunyuan/HunyuanDiT/blob/main/LICENSE.txt
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If, on the Tencent Hunyuan version release date, the monthly active users of all products or services
+        made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar
+        month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and
+        You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise
+        expressly grants You such rights.
+    - type: output_use_restriction
+      clause: You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to
+        improve any other large language model (other than Tencent Hunyuan or Model Derivatives thereof).
+    - type: aup
+      clause: Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including
+        trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works,
+        which is hereby incorporated by reference into this Agreement.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id023
+      internal_tool: This HunyuanDiT version has no territory exclusion; later Tencent Hunyuan licenses may differ,
+        check per model.
+  LicenseRef-faipl-1.0-sd:
+    license_id: LicenseRef-faipl-1.0-sd
+    license_name: Fair AI Public License 1.0-SD
+    license_url: https://freedevproject.org/faipl-1.0-sd/
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: If you modify this software and allow users to interact with it through a computer network, you must
+        ensure they have a reasonable way to receive the corresponding source code from you, whether that is via
+        a download link or a prominent written offer.
+    - type: copyleft_scope
+      clause: This software, all source code, and all modifications must be provided under this license or another
+        license that allows everything this license allows.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    treatment_note: '* Copyleft with a network clause (AGPL-like): modified models served over a network must be
+      offered for download. Models derived from Stable Diffusion also keep the OpenRAIL use restrictions.'
+  LicenseRef-bigscience-bloom-rail-1.0:
+    license_id: LicenseRef-bigscience-bloom-rail-1.0
+    license_name: BigScience RAIL License v1.0 (BLOOM)
+    license_url: https://huggingface.co/bigscience/bloom-560m/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: aup
+      clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot
+        use the Model and the Derivatives of the Model for the specified restricted uses.
+    - type: aup
+      clause: Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by
+        You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the Model or
+        Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model
+        or Derivatives of the Model are subject to paragraph 5.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id024
+      saas: Users of the service must be bound by the Attachment A use restrictions (paragraph 5).
+      finetune_redistribute: Derivatives must carry the use-based restrictions.
+    treatment_note: '* RAIL use restrictions are treated as tier B (acceptable-use condition): commercial use is
+      allowed, but the restrictions must be passed on to every downstream user.'
+  LicenseRef-minimax-music3-community:
+    license_id: LicenseRef-minimax-music3-community
+    license_name: MiniMax-Music3 Community License
+    license_url: https://huggingface.co/MiniMaxAI/MiniMax-Music3/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: You shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io
+        with the subject line “MiniMax-Music3 licensing - authorization request”, if the aggregate yearly revenue
+        generated from such products and services provided by you and/or any of your affiliates exceeds 20 million
+        US dollars (or equivalent in other currencies).
+    - type: naming_restriction
+      clause: You shall prominently display “MiniMax-Music3” on the user interface of commercial product or service
+        that uses the Software.
+    - type: aup
+      clause: Your use of the Software must comply with applicable laws and regulations (including trade-compliance
+        laws and regulations) and must comply with the Acceptable Use Policy in Exhibit A.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id028
+      saas: Hosted services that generate outputs must keep safeguards against infringing or AUP-violating use (section
+        4); "MiniMax-Music3" shown in the UI.
+      api_resale: Same as SaaS; above US$20M yearly revenue needs written authorization.
+  LicenseRef-tencent-hunyuan-ocr-community:
+    license_id: LicenseRef-tencent-hunyuan-ocr-community
+    license_name: Tencent Hunyuan Community License Agreement (version without the EU, UK and South Korea)
+    license_url: https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: region_exclusion
+      clause: “Territory” shall mean the worldwide territory, excluding the territory of the European Union, United
+        Kingdom and South Korea.
+    - type: mau_cap
+      clause: If, on the Tencent Hunyuan version release date, the monthly active users of all products or services
+        made available by or for Licensee is greater than 100 million monthly active users in the preceding calendar
+        month, You must request a license from Tencent, which Tencent may grant to You in its sole discretion, and
+        You are not authorized to exercise any of the rights under this Agreement unless or until Tencent otherwise
+        expressly grants You such rights.
+    - type: output_use_restriction
+      clause: You must not use the Tencent Hunyuan Works or any Output or results of the Tencent Hunyuan Works to
+        improve any other AI model (other than Tencent Hunyuan or Model Derivatives thereof).
+    - type: aup
+      clause: Your use of the Tencent Hunyuan Works must comply with applicable laws and regulations (including
+        trade compliance laws and regulations) and adhere to the Acceptable Use Policy for the Tencent Hunyuan Works,
+        which is hereby incorporated by reference into this Agreement.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id029
+      internal_tool: Only outside the EU, UK and South Korea.
+      finetune_redistribute: Distribution only within the Territory, with the section 5(a)/(b) use restrictions
+        passed on.
+    treatment_note: '* Tier B, but note the territory exclusion: unlike the HunyuanDiT version, this license grants
+      no rights in the EU, the UK or South Korea.'
+  LicenseRef-exaone-1.1-nc:
+    license_id: LicenseRef-exaone-1.1-nc
+    license_name: EXAONE AI Model License Agreement 1.1 - NC
+    license_url: https://huggingface.co/LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for any commercial
+        purposes, including but not limited to, developing or deploying products, services, or applications that
+        generate revenue, whether directly or indirectly.
+    - type: output_use_restriction
+      clause: Furthermore, the Licensee shall not use the Model, Derivatives or Output to develop or improve other
+        models.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id033
+      internal_tool: Research use only (evaluation, testing, academic research).
+      finetune_redistribute: Derivatives for research only, distributed with a copy of the Agreement.
+  LicenseRef-nvidia-segformer:
+    license_id: LicenseRef-nvidia-segformer
+    license_name: NVIDIA Source Code License for SegFormer
+    license_url: https://github.com/NVlabs/SegFormer/blob/master/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: The Work and any derivative works thereof only may be used or intended for use non-commercially.
+    - type: attribution
+      clause: You may reproduce or distribute the Work only if (a) you do so under this License, (b) you include
+        a complete copy of this License with your distribution, and (c) you retain without modification any copyright,
+        patent, trademark, or attribution notices that are present in the Work.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes: &id032
+      internal_tool: '"Non-commercially" means research or evaluation purposes only.'
+      finetune_redistribute: Derivatives must keep the non-commercial use limitation (section 3.2).
+  LicenseRef-hai-def:
+    license_id: LicenseRef-hai-def
+    license_name: Health AI Developer Foundations Terms of Use (Google)
+    license_url: https://developers.google.com/health-ai-developer-foundations/terms
+    tier: B
+    conditions:
+    - type: aup
+      clause: You must include the use restrictions in Section 3.2 as an enforceable provision in any agreement
+        (e.g., license agreement, terms of use, etc.) governing the use and/or Distribution of HAI-DEF or Model
+        Derivatives and you must notify subsequent users you Distribute to that HAI-DEF or Model Derivatives are
+        subject to the use restrictions in Section 3.2.
+    - type: aup
+      clause: for any use that could cause a Health Regulatory Authority to deem Google to be a "manufacturer" of
+        a medical device; or
+    - type: attribution
+      clause: 'All Distributions (other than through a Hosted Service) must be accompanied by a "Notice" text file
+        that contains the following notice:'
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id031
+      saas: Bound by the HAI-DEF Prohibited Use Policy; clinical use may need Health Regulatory Authorization.
+      finetune_redistribute: Pass on the section 3.2 use restrictions and ship the Notice file.
+  LicenseRef-mistral-5-ecosystem-owl:
+    license_id: LicenseRef-mistral-5-ecosystem-owl
+    license_name: Mistral 5 Ecosystem Open-Weight License
+    license_url: https://huggingface.co/mistralai/NemoChonk-Nano-95B-A7B-Preview/blob/main/LICENSE.md
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: If (i) the Licensee or any of its affiliates operates a Model as a Service business, or (ii) the aggregate
+        revenue of the Licensee and its affiliates exceeds 1 billion US dollars (or the equivalent in other currencies)
+        in total over any consecutive 12 months, then the Licensee must enter into a separate commercial license
+        with Mistral before using the Model or its derivative works for any purpose.
+    - type: attribution
+      clause: The above copyright notice and this permission notice shall be included in all copies or substantial
+        portions of the Model.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes: &id034
+      internal_tool: Allowed unless the company (with affiliates) has more than US$1B revenue over 12 months or
+        runs a Model-as-a-Service business; temporary internal testing and benchmarking is exempt.
+      saas: Allowed for companies under US$1B revenue; "Model as a Service" (third parties control inputs, parameters
+        or training data via API or endpoints) needs a separate license. End-user products with the model embedded
+        in specific features are not Model as a Service.
+      api_resale: Offering inference or post-training to third parties is Model as a Service and needs a separate
+        license.
+    treatment_note: '* Modified MIT: free for most users, but Model-as-a-Service operators and companies with more
+      than US$1B annual revenue need a separate license from Mistral for any use beyond temporary internal testing;
+      the atlas classifies it as tier B.'
+  LicenseRef-deepseek-model-1.0:
+    license_id: LicenseRef-deepseek-model-1.0
+    license_name: DeepSeek License Agreement 1.0 (model license)
+    license_url: https://huggingface.co/deepseek-ai/deepseek-coder-6.7b-instruct/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: aup
+      clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot
+        use the Model and the Derivatives of the Model for the specified restricted uses.
+    - type: aup
+      clause: Use-based restrictions as referenced in paragraph 5 MUST be included as an enforceable provision by
+        You in any type of legal agreement (e.g. a license) governing the use and/or distribution of the Model or
+        Derivatives of the Model, and You shall give notice to subsequent users You Distribute to, that the Model
+        or Derivatives of the Model are subject to paragraph 5.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      finetune_redistribute: Pass the Attachment A use restrictions on to every user.
+  LicenseRef-falcon-tii:
+    license_id: LicenseRef-falcon-tii
+    license_name: Falcon LLM license (TII Falcon License 2.0 and earlier TII Falcon texts)
+    license_url: https://falconllm.tii.ae/falcon-terms-and-conditions.html
+    tier: B
+    conditions:
+    - type: aup
+      clause: You may not use the Work or any Derivative Work or any output from the Work or Derivative Work, whether
+        directly or indirectly, to create other works for any purpose which conflicts with the Acceptable Use Policy.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      finetune_redistribute: Pass on the Acceptable Use Policy, ship the license and state that the model is built
+        using Falcon LLM technology.
+  LicenseRef-apple-amlr:
+    license_id: LicenseRef-apple-amlr
+    license_name: Apple Machine Learning Research Model License Agreement
+    license_url: https://huggingface.co/apple/FastVLM-0.5B/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: “Research Purposes” does not include any commercial exploitation, product development or use in any
+        commercial product or service.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-cogvideox:
+    license_id: LicenseRef-cogvideox
+    license_name: The CogVideoX License
+    license_url: https://huggingface.co/zai-org/CogVideoX-5b/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: registration
+      clause: Users who wish to use the models for commercial purposes must register and obtain a basic commercial
+        license in https://open.bigmodel.cn/mla/form .
+    - type: mau_cap
+      clause: Additionally, the number of service users (visits) for your commercial activities must not exceed
+        1 million visits per month.
+    - type: aup
+      clause: You will not use, copy, modify, merge, publish, distribute, reproduce, or create derivative works
+        of the Software, in whole or in part, for any military, or illegal purposes.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; register first for any commercial use.
+      saas: Register first; the free commercial license stops at 1 million visits per month.
+    treatment_note: '* Commercial use needs a free registration with the publisher first, and stops at 1 million
+      visits per month, so the atlas classifies it as tier B.'
+  LicenseRef-glm-4:
+    license_id: LicenseRef-glm-4
+    license_name: The glm-4-9b License
+    license_url: https://huggingface.co/zai-org/glm-4-9b-chat-hf/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: registration
+      clause: Registered users are free to use this model for commercial activities, but must comply with all terms
+        and conditions of this license.
+    - type: naming_restriction
+      clause: Prominently display "Built with glm-4" on the relevant website, user interface, blog post, related
+        page or product documentation.
+    - type: aup
+      clause: You are not allowed to use, copy, modify, merge, publish, distribute, copy or create all or part of
+        the derivative works of this software for any military or illegal purposes.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; register first for any commercial use.
+    treatment_note: '* Commercial use needs a free registration with the publisher first, so the atlas classifies
+      it as tier B.'
+  LicenseRef-glm-edge:
+    license_id: LicenseRef-glm-edge
+    license_name: The GLM-Edge License
+    license_url: https://huggingface.co/zai-org/glm-edge-1.5b-chat/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: registration
+      clause: Registered users are free to use this model for commercial activities, but must comply with all terms
+        and conditions of this license.
+    - type: naming_restriction
+      clause: Prominently display "Built with GLM-Edge" on the relevant website, user interface, blog post, related
+        page or product documentation.
+    - type: aup
+      clause: You are not allowed to use, copy, modify, merge, publish, distribute, copy or create all or part of
+        the derivative works of this software for any military or illegal purposes.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; register first for any commercial use.
+    treatment_note: '* Commercial use needs a free registration with the publisher first, so the atlas classifies
+      it as tier B.'
+  LicenseRef-chatglm3:
+    license_id: LicenseRef-chatglm3
+    license_name: The ChatGLM3-6B License
+    license_url: https://huggingface.co/zai-org/chatglm3-6b/blob/main/MODEL_LICENSE
+    tier: B
+    conditions:
+    - type: registration
+      clause: Registered users may use the models for commercial activities free of charge, but must comply with
+        all terms and conditions of this license.
+    - type: aup
+      clause: You are not allowed to use, copy, modify, merge, publish, distribute, copy or create all or part of
+        the derivative works of this software for any military or illegal purposes.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; register first for any commercial use.
+    treatment_note: '* Commercial use needs a free registration with the publisher first, so the atlas classifies
+      it as tier B.'
+  LicenseRef-cogvlm:
+    license_id: LicenseRef-cogvlm
+    license_name: The CogVLM License
+    license_url: https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: registration
+      clause: Registered users may use the models for commercial activities free of charge, but must comply with
+        all terms and conditions of this license.
+    - type: aup
+      clause: You will not use, copy, modify, merge, publish, distribute, reproduce, or create derivative works
+        of the Software, in whole or in part, for any military, or illegal purposes.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; register first for any commercial use.
+    treatment_note: '* Commercial use needs a free registration with the publisher first, so the atlas classifies
+      it as tier B.'
+  LicenseRef-ltxv-open-weights-0.x:
+    license_id: LicenseRef-ltxv-open-weights-0.x
+    license_name: LTXV Open Weights License 0.X
+    license_url: https://huggingface.co/Lightricks/LTX-Video/blob/main/LTX-Video-Open-Weights-License-0.X.txt
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: entities with annual revenues of at least $10,000,000 (the "Commercial Entities") are eligible to
+        obtain a paid commercial use license, subject to the terms and provisions of a different license (the "Commercial
+        Use Agreement"), as will be provided by the Licensor.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Companies with at least US$10 million annual revenue need a paid license.
+  LicenseRef-ltxv-rail-m-0.9:
+    license_id: LicenseRef-ltxv-rail-m-0.9
+    license_name: LTX Video 0.9 RAIL-M License (research only)
+    license_url: https://huggingface.co/Lightricks/LTX-Video-0.9.1/blob/main/ltx-video-2b-v0.9.1.license.txt
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: “Permitted Purpose” means for academic or research purposes only, and explicitly excludes commercialization
+        such as downstream selling of the Model or Derivatives of the Model.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-ltxv-openrail-m-0.9.5:
+    license_id: LicenseRef-ltxv-openrail-m-0.9.5
+    license_name: LTX Video 0.9.5 Open RAIL-M License
+    license_url: https://huggingface.co/Lightricks/LTX-Video-0.9.5/blob/main/ltx-video-2b-v0.9.5.license.txt
+    tier: B
+    conditions:
+    - type: aup
+      clause: The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore, You cannot
+        use the Model and the Derivatives of the Model in violation of the specified restricted uses.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      finetune_redistribute: Pass the Attachment A use restrictions on to every user.
+  LicenseRef-ltx-2-community:
+    license_id: LicenseRef-ltx-2-community
+    license_name: LTX-2 Community License Agreement
+    license_url: https://github.com/Lightricks/LTX-2/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: Entities with annual revenues of at least $10,000,000 (the "Commercial Entities") are required to
+        obtain a paid commercial use license in order to use LTX-2 and Derivatives of LTX-2, subject to the terms
+        and provisions of a different license (the "Commercial Use Agreement"), as will be provided by the Licensor.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Companies with at least US$10 million annual revenue need a paid license.
+  LicenseRef-ltx-2.x-community:
+    license_id: LicenseRef-ltx-2.x-community
+    license_name: LTX-2.x Community License Agreement
+    license_url: https://github.com/Lightricks/LTX-2/blob/main/LICENSE-2_x
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: Entities with annual revenues of at least $10,000,000 (the "Commercial Entities") are required to
+        obtain a paid license for any use (excluding use solely for a Non-Commercial Purpose as set forth in Section
+        2.2) of LTX-2.x and Derivatives of LTX-2.x (such paid license referred to herein as a "Commercial Use Agreement"),
+        as will be provided by the Licensor.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Companies with at least US$10 million annual revenue need a paid license.
+  LicenseRef-kanana-open:
+    license_id: LicenseRef-kanana-open
+    license_name: Kanana Open License Agreement (Kakao)
+    license_url: https://huggingface.co/kakaocorp/kanana-2-1.3b-instruct/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: Offering or (re)selling to third parties access to Kanana Materials or any Derivative Works through
+        API, cloud platforms, or other remote access services;
+    - type: maas_restriction
+      clause: Offering or (re)selling to third parties Kanana Materials or any Derivative Works embedded in on-device
+        domains.
+    - type: naming_restriction
+      clause: clearly display the phrase “Powered by Kanana” on related websites, user interfaces, blog posts, introduction
+        pages, or product documentation in a manner that is easily recognizable to users.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      saas: Your own service is allowed; offering the model itself through an API needs a commercial license from
+        Kakao.
+      on_device: Selling or offering it to others inside a device needs a commercial license from Kakao.
+      api_resale: Needs a commercial license from Kakao.
+  LicenseRef-hyperclovax-seed:
+    license_id: LicenseRef-hyperclovax-seed
+    license_name: HyperCLOVA X SEED Model License Agreement (NAVER)
+    license_url: https://huggingface.co/naver-hyperclovax/HyperCLOVAX-SEED-Text-Instruct-0.5B/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If (i) as of the Model Release Date, the monthly active users of the products or services made available
+        by or for Licensee, or Licensee’s Affiliates, is greater than 10 million monthly active users in the preceding
+        calendar month, or (ii) the Licensee or its Affiliate distributes or makes available any product or service,
+        which is substantially similar to or directly competes with any product and service provided by NAVER, then
+        the Licensee must request a license from NAVER.
+    - type: naming_restriction
+      clause: prominently display “Powered by HyperCLOVA X” on a related website, user interface, blogpost, about
+        page, or product documentation.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Needs a license from NAVER above 10 million monthly active users, or if the product competes with a
+        NAVER product.
+  LicenseRef-bilge-community-1.0:
+    license_id: LicenseRef-bilge-community-1.0
+    license_name: TÜBİTAK BİLGE Community License Agreement 1.0
+    license_url: https://huggingface.co/BILGEM-AI/Bilge-9B-base/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: Any distribution of the Model or of a derived model, and any publicly available product or service
+        that uses the Model or a derived model (whether or not the weights themselves are distributed), must prominently
+        display the notice “Built with Bilge”, together with a link to https://bilge.gov.tr/license, in the model
+        card, the accompanying documentation, or the “about” or equivalent page of the product or service.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: The product must show "Built with Bilge" with a link to the license.
+  LicenseRef-kimi-k3:
+    license_id: LicenseRef-kimi-k3
+    license_name: Kimi K3 License
+    license_url: https://huggingface.co/moonshotai/Kimi-K3/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: If the Licensee or any of its affiliates operates a Model as a Service business, and the aggregate
+        revenue of the Licensee and its affiliates exceeds 20 million US dollars (or the equivalent in other currencies)
+        in total over any consecutive 12 months, the Licensee must enter into a separate agreement with Moonshot
+        AI before using the Software or its derivative works for any commercial purpose.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      api_resale: Model-as-a-Service companies with more than US$20 million revenue need a separate agreement with
+        Moonshot AI.
+  LicenseRef-kimi-k3.1-pro:
+    license_id: LicenseRef-kimi-k3.1-pro
+    license_name: Kimi K3.1-Pro License
+    license_url: https://huggingface.co/moonshotai/Kimi-K3.1-Pro/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: If the Licensee or any of its affiliates operates a Model as a Service business, and the aggregate
+        revenue of the Licensee and its affiliates exceeds 20 million US dollars (or the equivalent in other currencies)
+        in total over any consecutive 12 months, the Licensee must enter into a separate agreement with Moonshot
+        AI before using the Software or its derivative works for any commercial purpose.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      api_resale: Model-as-a-Service companies with more than US$20 million revenue need a separate agreement with
+        Moonshot AI.
+  LicenseRef-minimax-m3-community:
+    license_id: LicenseRef-minimax-m3-community
+    license_name: MiniMax Community License (MiniMax M3)
+    license_url: https://huggingface.co/MiniMaxAI/MiniMax-M3/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: you shall obtain a separate, prior written authorization from MiniMax by contacting api@minimax.io
+        with the subject line “M3 licensing - authorization request”, if such products and services generate more
+        than 20 million US dollars (or equivalent in other currencies) in yearly revenue; otherwise, you only need
+        to send a one-time notice to api@minimax.io with the subject “M3 licensing — notice”.
+    - type: naming_restriction
+      clause: you shall prominently display “Built with MiniMax M3” on a related website, user interface, blogpost,
+        about page or product documentation.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Commercial use must show "Built with MiniMax M3" and be reported to MiniMax; above US$20 million yearly
+        revenue it needs written authorization.
+    treatment_note: '* The license grants use for non-commercial purposes and then allows commercial use under conditions
+      (a notice to MiniMax, or written authorization above US$20 million yearly revenue), so the atlas classifies
+      it as tier B.'
+  LicenseRef-minimax-model:
+    license_id: LicenseRef-minimax-model
+    license_name: MiniMax Model License
+    license_url: https://huggingface.co/MiniMaxAI/MiniMax-Text-01/blob/main/LICENSE-MODEL
+    tier: B
+    conditions:
+    - type: aup
+      clause: Assist with, engage in or otherwise support any military purpose.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+  LicenseRef-minimax-m2.7-nc:
+    license_id: LicenseRef-minimax-m2.7-nc
+    license_name: MiniMax M2.7 Non-Commercial License
+    license_url: https://huggingface.co/MiniMaxAI/MiniMax-M2.7/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Any Commercial Use of the Software or any derivative work thereof is prohibited without obtaining
+        a separate, prior written authorization from MiniMax.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-fair-nc-research-1.0:
+    license_id: LicenseRef-fair-nc-research-1.0
+    license_name: FAIR Noncommercial Research License v1 (Meta)
+    license_url: https://huggingface.co/facebook/MobileLLM-R1-360M/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You will not use the Research Materials or any outputs or results of the Research Materials in connection
+        with any commercial uses or for any uses other than Noncommercial Research Uses;
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-chameleon-research:
+    license_id: LicenseRef-chameleon-research
+    license_name: Chameleon Research License (Meta)
+    license_url: https://huggingface.co/facebook/chameleon-30b/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: use the Chameleon Materials or any outputs or results of the Chameleon Materials in connection with
+        any commercial uses or for any uses other than Noncommercial Research Uses;
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-dinov3:
+    license_id: LicenseRef-dinov3
+    license_name: DINOv3 License (Meta)
+    license_url: https://ai.meta.com/resources/models-and-libraries/dinov3-license
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: If you distribute or make the DINO Materials, or any derivative works thereof, available to a third
+        party, you may only do so under the terms of this Agreement and you shall provide a copy of this Agreement
+        with any such DINO Materials.
+    - type: aup
+      clause: You agree not to use, or permit others to use, DINO Materials for any activities subject to the International
+        Traffic in Arms Regulations (ITAR) or end uses prohibited by Trade Controls, including those related to
+        military or warfare purposes, nuclear industries or applications, espionage, or the development or use of
+        guns or illegal weapons.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      finetune_redistribute: Pass the model on only under the same agreement.
+  LicenseRef-tencent-hy-1.0:
+    license_id: LicenseRef-tencent-hy-1.0
+    license_name: Tencent Hy License 1.0
+    license_url: https://huggingface.co/tencent/Hy4/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: 'Notwithstanding Sections 2 and 3, and except as provided in Section 10.3, if You operate a MaaS business,
+        You must obtain a separate written license to use the Work or any Derivative Works from Licensor (including
+        by email), in either of the following cases: (a) if Your aggregate worldwide gross revenue exceeds US$50
+        million (or the equivalent in other currencies) in any consecutive 12-month period, whether or not such
+        revenue is derived from the Work or any Derivative Works, before using (or continuing to use) the Work or
+        any Derivative Works; or (b) before using the Work or any Derivative Works in or for any product or service
+        provided by You that has more than 100 million monthly active users in any calendar month.'
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      api_resale: Model-as-a-Service companies need a separate license above US$50 million revenue, or for a product
+        with more than 100 million monthly users.
+  LicenseRef-fish-audio-community-1.0:
+    license_id: LicenseRef-fish-audio-community-1.0
+    license_name: Fish Audio Community License Agreement 1.0
+    license_url: https://huggingface.co/Aratako/Drama-3-Japanese/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: Any other use of the Fish Audio Materials for a Commercial Purpose, and any Hosted Service, requires
+        a separate written license agreement from Fish Audio.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      saas: Commercial use only while your annual revenue is below US$500,000.
+      api_resale: Any hosted service needs a separate license.
+  LicenseRef-fish-audio-research:
+    license_id: LicenseRef-fish-audio-research
+    license_name: Fish Audio Research License Agreement
+    license_url: https://huggingface.co/fishaudio/s2-pro/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Any use of the Fish Audio Materials or Derivative Works for a Commercial Purpose requires a separate
+        written license agreement from Fish Audio. No commercial rights are granted under this Agreement.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-circlestone-nc-1.2:
+    license_id: LicenseRef-circlestone-nc-1.2
+    license_name: CircleStone Labs Non-Commercial License 1.2
+    license_url: https://huggingface.co/circlestone-labs/Anima/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You may only access, use, Distribute, or create Derivatives of the CircleStone Model or Derivatives
+        for Non-Commercial Purposes, unless otherwise expressly granted by this License.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-nyra-nc:
+    license_id: LicenseRef-nyra-nc
+    license_name: nyra health Non-Commercial Research License
+    license_url: https://huggingface.co/nyralabs/CrisperWhisper2.0_large/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: any commercial use of the model weights or Outputs requires a separate commercial license from nyra
+        health GmbH (see Part B, Section 2.3).
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-ace-music-v1-flash:
+    license_id: LicenseRef-ace-music-v1-flash
+    license_name: ACE Music v1 Flash Community License Agreement
+    license_url: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: Uses already running may continue for 90 days from that date; after that you need a separate written
+        license from us.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Above US$500,000 yearly revenue you must tell the publisher and then get a separate license.
+  LicenseRef-amazon-ergo:
+    license_id: LicenseRef-amazon-ergo
+    license_name: Amazon Ergo Open-Weights License
+    license_url: https://huggingface.co/Amazon-FMR/Ergo/blob/main/LICENSE.md
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: If Licensee or any of its affiliates operates a Model as a Service business (defined below), and the
+        aggregate gross revenue of Licensee and its affiliates exceeds US$20,000,000 (or the equivalent in other
+        currencies) during any consecutive 12 month period, Licensee must enter into a separate written agreement
+        with Amazon before offering the Model or any customized versions as part of that Model as a Service business
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      api_resale: Model-as-a-Service companies with more than US$20 million revenue need a separate agreement with
+        Amazon.
+  LicenseRef-nvidia-noncommercial:
+    license_id: LicenseRef-nvidia-noncommercial
+    license_name: NVIDIA License (non-commercial)
+    license_url: https://huggingface.co/nvidia/AnyFlow-FAR-Wan2.1-1.3B-Diffusers/blob/main/LICENSE.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: The Work and any derivative works thereof only may be used or intended for use non-commercially.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-bilibili-model:
+    license_id: LicenseRef-bilibili-model
+    license_name: bilibili Model Use License Agreement
+    license_url: https://huggingface.co/IndexTeam/IndexTTS-2/blob/main/LICENSE.txt
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If You intend to Use, or have already Used, the Model or any Derivative Work, and either (i) your
+        or any of your Affiliates’ products or services had more than 100 million monthly active users in the immediately
+        preceding calendar month, or (ii) your or any of your Affiliates’ annual revenue in the immediately preceding
+        calendar year exceeded RMB 1 billion, You must request a separated license from us
+    - type: output_use_restriction
+      clause: You may not Use the bilibili indextts2 or any Derivative Work to improve any AI model, except for
+        the bilibili indextts2 itself, its Derivative Works，or non-commercial AI models.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Needs a separate license above 100 million monthly users or RMB 1 billion yearly revenue.
+  LicenseRef-stability-nc-research:
+    license_id: LicenseRef-stability-nc-research
+    license_name: Stability AI Non-Commercial Research Community License Agreement
+    license_url: https://huggingface.co/stabilityai/stablelm-2-zephyr-1_6b/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Non-Commercial Uses does not include any production use of the Software Products or any Derivative
+        Works.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-stellon-labs-community:
+    license_id: LicenseRef-stellon-labs-community
+    license_name: Stellon Labs Community License Agreement
+    license_url: https://huggingface.co/KittenML/kitten-tts-2/blob/main/LICENSE.md
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: In order to ensure that certain limited commercial uses of the Models continue to be allowed, this
+        Agreement preserves free access to the Models for people or organizations generating annual revenue of less
+        than US $1,000,000 (or local currency equivalent) and having received less than US $1,000,000 in total funding
+        (or local currency equivalent).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Free only below US$1 million yearly revenue and US$1 million total funding.
+  LicenseRef-boson-higgs-audio-2:
+    license_id: LicenseRef-boson-higgs-audio-2
+    license_name: Boson Higgs Audio 2 Community License Agreement
+    license_url: https://huggingface.co/bosonai/higgs-tts-2-3b-base/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: If the annual active users of the products or services made available by or for Licensee, or Licensee’s
+        affiliates, is greater than 100,000 annual active users in the preceding calendar year, you must request
+        an expanded license from Boson AI, which Boson AI may grant to you in its sole discretion, and you are not
+        authorized to exercise any of the rights under this Agreement unless or until Boson AI otherwise expressly
+        grants you such rights.
+    - type: output_use_restriction
+      clause: You will not use the Higgs Materials or any output or results of the Higgs Materials to improve any
+        other large language model (excluding Boson Higgs Audio 2 or derivative works thereof).
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Needs a license above 100,000 yearly active users.
+  LicenseRef-boson-higgs-tts-3-nc:
+    license_id: LicenseRef-boson-higgs-tts-3-nc
+    license_name: Boson Higgs TTS 3 Research and Non-Commercial License Agreement
+    license_url: https://huggingface.co/bosonai/higgs-tts-3-4b/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Any Commercial use of the Higgs Materials requires a separate written license from Boson.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-gigachat-nc-1.0:
+    license_id: LicenseRef-gigachat-nc-1.0
+    license_name: Noncommercial License 1.0 (Giga)
+    license_url: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-base/blob/main/LICENSE.txt
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Using the model or Derivatives to generate outputs for commercial purposes is prohibited.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-idea-1.0:
+    license_id: LicenseRef-idea-1.0
+    license_name: IDEA License 1.0
+    license_url: https://huggingface.co/IDEA-Research/Rex-Omni/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: If you intend to use the Software Products for any commercial purposes, you must request a license
+        from IDEA, which IDEA may grant to you in its sole discretion.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-mel-nc:
+    license_id: LicenseRef-mel-nc
+    license_name: MEL Non-Commercial License Agreement
+    license_url: https://huggingface.co/IIC/MEL/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Non-commercial use does not include any production and/or commercial use of the Model or any Derivative
+        Work.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-aragpt2:
+    license_id: LicenseRef-aragpt2
+    license_name: AraGPT2 Software License Agreement
+    license_url: https://huggingface.co/aubmindlab/aragpt2-base/blob/main/LICENSE
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: If you remix, transform, or build upon the material, you must distribute your contributions under
+        the same license as this one.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      finetune_redistribute: Share changed versions under the same license.
+  LicenseRef-kohaku-1.0:
+    license_id: LicenseRef-kohaku-1.0
+    license_name: Kohaku License 1.0
+    license_url: https://huggingface.co/KBlueLeaf/TIPO-500M/blob/main/LICENSE.md
+    tier: B
+    conditions:
+    - type: mau_cap
+      clause: Entities are allowed to engage in Commercial Usage without a custom license for a trial period of
+        up to 3 months, regardless of total revenue.
+    - type: mau_cap
+      clause: Entities with Total Revenue below or equal to $25,000 USD are permitted to continue Commercial Usage
+        without a custom license
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      saas: Above US$25,000 total revenue, a service may use it for 3 months; after that it needs a custom license.
+  cc-by-nc-3.0:
+    license_id: CC-BY-NC-3.0
+    license_name: Creative Commons Attribution-NonCommercial 3.0 Unported
+    license_url: https://creativecommons.org/licenses/by-nc/3.0/
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You may not exercise any of the rights granted to You in Section 3 above in any manner that is primarily
+        intended for or directed toward commercial advantage or private monetary compensation.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  cc-by-nc-2.0:
+    license_id: CC-BY-NC-2.0
+    license_name: Creative Commons Attribution-NonCommercial 2.0 Generic
+    license_url: https://creativecommons.org/licenses/by-nc/2.0/
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: You may not exercise any of the rights granted to You in Section 3 above in any manner that is primarily
+        intended for or directed toward commercial advantage or private monetary compensation.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  gpl-2.0:
+    license_id: GPL-2.0-only
+    license_name: GNU General Public License v2.0
+    license_url: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+    tier: C
+    conditions:
+    - type: copyleft_scope
+      clause: You must cause any work that you distribute or publish, that in whole or in part contains or is derived
+        from the Program or any part thereof, to be licensed as a whole at no charge to all third parties under
+        the terms of this License.
+    use_cases:
+      internal_tool: allowed
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      finetune_redistribute: Share changed versions under the same license.
+  LicenseRef-tongyi-qianwen-research:
+    license_id: LicenseRef-tongyi-qianwen-research
+    license_name: Tongyi Qianwen Research License Agreement (Alibaba)
+    license_url: https://huggingface.co/Qwen/Qwen1.5-0.5B/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: If you are commercially using the Materials, You shall request a license from Us.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-exaone-1.2-nc:
+    license_id: LicenseRef-exaone-1.2-nc
+    license_name: EXAONE AI Model License Agreement 1.2 - NC
+    license_url: https://huggingface.co/LGAI-EXAONE/EXAONE-4.0-1.2B/blob/main/LICENSE
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: The Licensee is expressly prohibited from using the Model, Derivatives, or Output for any commercial
+        purposes, including but not limited to, developing or deploying products, services, or applications that
+        generate revenue, whether directly or indirectly.
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Research and other non-commercial use only.
+      finetune_redistribute: Derivatives keep the non-commercial limit.
+  LicenseRef-kimi-k2.5:
+    license_id: LicenseRef-kimi-k2.5
+    license_name: Modified MIT License (Kimi K2.5)
+    license_url: https://huggingface.co/moonshotai/Kimi-K2.5/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: Our only modification part is that, if the Software (or any derivative works thereof) is used for
+        any of your commercial products or services that have more than 100 million monthly active users, or more
+        than 20 million US dollars (or equivalent in other currencies) in monthly revenue, you shall prominently
+        display "Kimi K2.5" on the user interface of such product or service.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+  LicenseRef-kimi-k2.6:
+    license_id: LicenseRef-kimi-k2.6
+    license_name: Modified MIT License (Kimi K2.6)
+    license_url: https://huggingface.co/moonshotai/Kimi-K2.6/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: Our only modification part is that, if the Software (or any derivative works thereof) is used for
+        any of your commercial products or services that have more than 100 million monthly active users, or more
+        than 20 million US dollars (or equivalent in other currencies) in monthly revenue, you shall prominently
+        display "Kimi K2.6" on the user interface of such product or service.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+  LicenseRef-kimi-k2.7-code:
+    license_id: LicenseRef-kimi-k2.7-code
+    license_name: Modified MIT License (Kimi K2.7 Code)
+    license_url: https://huggingface.co/moonshotai/Kimi-K2.7-Code/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: naming_restriction
+      clause: Our only modification part is that, if the Software (or any derivative works thereof) is used for
+        any of your commercial products or services that have more than 100 million monthly active users, or more
+        than 20 million US dollars (or equivalent in other currencies) in monthly revenue, you shall prominently
+        display "Kimi K2.7 Code" on the user interface of such product or service.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+  LicenseRef-card-noncommercial:
+    license_id: LicenseRef-card-noncommercial
+    license_name: Non-commercial limit stated on the model card
+    license_url: https://huggingface.co/berkeley-nest/Starling-LM-7B-alpha
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: intended for non-commercial use only
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    treatment_note: '* The Hub license tag is permissive, but the model card limits the model to non-commercial
+      use, so the atlas applies the stricter reading.'
+  LicenseRef-internlm-weights:
+    license_id: LicenseRef-internlm-weights
+    license_name: InternLM model weights terms (stated on the model card)
+    license_url: https://huggingface.co/internlm/internlm2_5-7b-chat#open-source-license
+    tier: B
+    conditions:
+    - type: registration
+      clause: To apply for a commercial license, please fill in the application form
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; apply for the free commercial license first for any commercial
+        use.
+    treatment_note: '* The card says the weights are free for research and for commercial use, and asks commercial
+      users to apply for a license, so the atlas classifies it as tier B.'
+  LicenseRef-minicpm-model:
+    license_id: LicenseRef-minicpm-model
+    license_name: MiniCPM Model License (terms stated on the model card)
+    license_url: https://github.com/OpenBMB/MiniCPM/blob/main/MiniCPM%20Model%20License.md
+    tier: B
+    conditions:
+    - type: registration
+      clause: for registration, are also available for free commercial use.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    use_case_notes:
+      internal_tool: Free for academic research; fill out the registration form first for any commercial use.
+    treatment_note: '* The card says the weights are free for academic research, and free for commercial use after
+      filling out a registration form, so the atlas classifies it as tier B.'
+  LicenseRef-mistral-research:
+    license_id: LicenseRef-mistral-research
+    license_name: Mistral Research License (MRL)
+    license_url: https://mistral.ai/licenses/MRL-0.1.md
+    tier: D
+    conditions:
+    - type: non_commercial
+      clause: Released under the Mistral Research License, reach out to us for a commercial license
+    use_cases:
+      internal_tool: prohibited
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+  LicenseRef-motherlode-busl:
+    license_id: LicenseRef-motherlode-busl
+    license_name: Business Source License 1.1 (Motherlode Code, with an Additional Use Grant)
+    license_url: https://huggingface.co/RiverRider/motherlode-code-small-en-v0.1/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: maas_restriction
+      clause: supplying the Licensed Work or a derivative work of it to third parties as part of a product or service,
+        whether sold, licensed or given away.
+    use_cases:
+      internal_tool: allowed
+      saas: prohibited
+      on_device: prohibited
+      finetune_redistribute: conditional
+      api_resale: prohibited
+    use_case_notes:
+      internal_tool: Any internal purpose, including commercial work on your own code.
+      saas: Not as part of a product or service for others until it becomes Apache-2.0 on September 15, 2030.
+  LicenseRef-inf-opencoder:
+    license_id: LicenseRef-inf-opencoder
+    license_name: INF OpenCoder model license
+    license_url: https://huggingface.co/infly/OpenCoder-8B-Instruct/blob/main/LICENSE
+    tier: B
+    conditions:
+    - type: attribution
+      clause: Provide each recipient with a copy of this Agreement.
+    use_cases:
+      internal_tool: conditional
+      saas: conditional
+      on_device: conditional
+      finetune_redistribute: conditional
+      api_resale: conditional
+    treatment_note: '* Commercial use is allowed, but the license says the rights are subject to revocation, so
+      the atlas classifies it as tier B.'
 families:
 - family: nreimers/minilm-l6-h384-uncased
   area: retrieval
@@ -339,14 +2707,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: prohibited
-  use_case_notes:
-    internal_tool: Allowed, including for companies that run a MaaS or AI coding/office-assistant business, as long
-      as nothing is exposed to third parties.
-    saas: Allowed unless the product is a Model-as-a-Service or an "AI Work Assistant" (AI coding or office-productivity
-      product); those need a separate license. Very large products (>100M MAU or >US$20M monthly revenue) must display
-      the model name.
-    api_resale: Offering inference or fine-tuning as a service to third parties is "Model as a Service" and needs
-      a separate license.
+  use_case_notes: *id002
   gated_access: true
   repos_checked:
   - Qwen/Qwen3.8-Flash-Next
@@ -1022,9 +3383,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: &id002
-    internal_tool: '"Non-Commercial" shall mean for research or evaluation purposes only.'
-    finetune_redistribute: Non-commercial only; credit "Built with Qwen" or "Improved using Qwen".
+  use_case_notes: *id003
   gated_access: false
   repos_checked:
   - Comfy-Org/Qwen-Image-2.1
@@ -1296,10 +3655,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: allowed
-  use_case_notes: &id001
-    on_device: Shipping weights is sharing the licensed material; attribution and a license link must travel with
-      it.
-    finetune_redistribute: Adapted weights must carry attribution and indicate modifications.
+  use_case_notes: *id004
   treatment_note: '* Treated as B, not A: Creative Commons licenses were not written for model weights or software,
     so the atlas classifies them conservatively.'
   gated_access: false
@@ -1379,13 +3735,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: Allowed under the AUP and the 700M MAU threshold.
-    saas: A product that contains the model must display "Built with Llama".
-    on_device: Ship a copy of the license and the Notice text; display "Built with Llama".
-    finetune_redistribute: The fine-tune's name must start with "Llama"; this also applies to models trained on
-      Llama outputs.
-    api_resale: No model-as-a-service ban in the text; AUP and MAU threshold apply.
+  use_case_notes: *id001
   gated_access: true
   repos_checked:
   - meta-llama/Llama-3.1-8B-Instruct
@@ -1493,10 +3843,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: &id003
-    internal_tool: Only outside the EU, UK, South Korea and USA, and only below US$1M annualized revenue.
-    saas: A Hosted Service for third parties requires prior written authorization, so not licensed by default.
-    on_device: Outside the excluded territories; "Powered by MiniMax-H3-Image" notice required.
+  use_case_notes: *id005
   treatment_note: '* Tier B, but note the territory exclusion: the license grants no rights in the EU, UK, South
     Korea or the USA, and any hosted service for third parties needs written authorization.'
   gated_access: false
@@ -1529,8 +3876,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes:
-    finetune_redistribute: Non-commercial research only.
+  use_case_notes: *id006
   gated_access: false
   repos_checked:
   - facebook/opt-125m
@@ -1691,9 +4037,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: Commercial use only below US$1M company-wide annual revenue; above that an enterprise license
-      is needed.
+  use_case_notes: *id007
   gated_access: false
   repos_checked:
   - Comfy-Org/Krea-2
@@ -1724,9 +4068,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: &id005
-    internal_tool: Allowed only for non-commercial purposes (e.g. academic research).
-    finetune_redistribute: Allowed for non-commercial purposes with attribution.
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - k2-fsa/OmniVoice
@@ -1760,8 +4102,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id004
-    saas: Hosting for third parties is explicitly allowed if the Attachment A restrictions bind your users.
+  use_case_notes: *id009
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -1793,7 +4134,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: allowed
-  use_case_notes: *id001
+  use_case_notes: *id004
   treatment_note: '* Treated as B, not A: Creative Commons licenses were not written for model weights or software,
     so the atlas classifies them conservatively.'
   gated_access: true
@@ -1896,12 +4237,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id006
-    internal_tool: Allowed, subject to the Prohibited Use Policy. Google reserves the right to restrict usage it
-      believes violates the terms.
-    on_device: Ship the terms and the Notice file; bind end users to the use restrictions.
-    finetune_redistribute: Model Derivatives (including models trained on synthetic Gemma outputs to perform similarly)
-      carry the same use restrictions.
+  use_case_notes: *id010
   gated_access: true
   repos_checked:
   - google/gemma-3-4b-it
@@ -1954,13 +4290,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: Allowed under the AUP and the 700M MAU threshold. EU-based companies get no rights to the multimodal
-      (Vision) models.
-    saas: A product that contains the model must display "Built with Llama".
-    on_device: Ship a copy of the license and the Notice text; display "Built with Llama".
-    finetune_redistribute: The fine-tune's name must start with "Llama".
-    api_resale: No model-as-a-service ban in the text; AUP, MAU threshold and the EU exclusion (Vision models) apply.
+  use_case_notes: *id011
   gated_access: true
   repos_checked:
   - meta-llama/Llama-3.2-1B-Instruct
@@ -2025,7 +4355,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id002
+  use_case_notes: *id003
   gated_access: false
   repos_checked:
   - Qwen/Qwen-Image-2.1
@@ -2060,7 +4390,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id002
+  use_case_notes: *id003
   gated_access: false
   repos_checked:
   - Qwen/Qwen-Image-2.1-Turbo
@@ -2138,7 +4468,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id003
+  use_case_notes: *id005
   treatment_note: '* Tier B, but note the territory exclusion: the license grants no rights in the EU, UK, South
     Korea or the USA, and any hosted service for third parties needs written authorization.'
   gated_access: false
@@ -2514,9 +4844,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: Commercial use allowed; trade-control and military/ITAR use restrictions apply.
-    finetune_redistribute: Fine-tuned weights must be distributed under the SAM License.
+  use_case_notes: *id012
   treatment_note: '* Derivatives may only be distributed under the SAM License itself, so the atlas treats it as
     copyleft (scope: weights and derivative weights), the stricter reading.'
   gated_access: true
@@ -2615,9 +4943,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: &id008
-    internal_tool: The model may not be run for commercial purposes, though the license says Outputs themselves
-      may be used commercially.
+  use_case_notes: *id013
   gated_access: false
   repos_checked:
   - Comfy-Org/Flux-1-Dev
@@ -2678,9 +5004,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id011
-    saas: Users of the service must be bound by the Attachment A use restrictions (paragraph 5).
-    finetune_redistribute: Derivatives may use other terms but must include the use-based restrictions.
+  use_case_notes: *id014
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -2713,7 +5037,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id004
+  use_case_notes: *id009
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -2838,8 +5162,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes:
-    internal_tool: Commercial entities may use it only for testing, evaluation or non-commercial R&D.
+  use_case_notes: *id015
   gated_access: false
   repos_checked:
   - coqui/XTTS-v2
@@ -2955,7 +5278,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: allowed
-  use_case_notes: *id001
+  use_case_notes: *id004
   treatment_note: '* Treated as B, not A: Creative Commons licenses were not written for model weights or software,
     so the atlas classifies them conservatively.'
   gated_access: false
@@ -3204,7 +5527,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - MahmoudAshraf/mms-300m-1130-forced-aligner
@@ -3456,7 +5779,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - facebook/musicgen-medium
@@ -3646,7 +5969,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id006
+  use_case_notes: *id010
   gated_access: true
   repos_checked:
   - google/embeddinggemma-300m
@@ -3738,8 +6061,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: allowed
-  use_case_notes: &id007
-    finetune_redistribute: Apache-style terms; keep notices and the NVIDIA Notice statement.
+  use_case_notes: *id016
   gated_access: false
   repos_checked:
   - nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16
@@ -4312,7 +6634,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: allowed
-  use_case_notes: *id007
+  use_case_notes: *id016
   gated_access: false
   repos_checked:
   - nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-BF16
@@ -4351,7 +6673,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id006
+  use_case_notes: *id010
   gated_access: true
   repos_checked:
   - google/gemma-2-9b-it
@@ -4444,8 +6766,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: allowed
-  use_case_notes: &id010
-    finetune_redistribute: The license states it imposes no restrictions on outputs; only notice retention on distribution.
+  use_case_notes: *id017
   gated_access: false
   repos_checked:
   - nvidia/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-NVFP4
@@ -4504,7 +6825,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - jinaai/jina-embeddings-v3
@@ -4691,9 +7012,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id014
-    internal_tool: Commercial use only while annual revenue is below US$10M ("Threshold" shall mean annual revenue
-      of 10 million United States dollars ($10,000,000) or more).
+  use_case_notes: *id018
   gated_access: false
   repos_checked:
   - LiquidAI/LFM2-1.2B
@@ -4734,7 +7053,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id006
+  use_case_notes: *id010
   gated_access: true
   repos_checked:
   - google/gemma-3n-E4B-it
@@ -4800,8 +7119,7 @@ families:
     on_device: conditional
     finetune_redistribute: allowed
     api_resale: conditional
-  use_case_notes:
-    saas: Display "Kimi K2" in the UI above 100M MAU or US$20M monthly revenue.
+  use_case_notes: *id019
   treatment_note: '* The naming duty only binds very large products (>100M MAU or >US$20M monthly revenue); the
     atlas still classifies it as tier B.'
   gated_access: false
@@ -4931,7 +7249,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id008
+  use_case_notes: *id013
   gated_access: true
   repos_checked:
   - black-forest-labs/FLUX.1-dev
@@ -5004,9 +7322,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id012
-    internal_tool: Commercial use requires registration and annual revenue of at most US$1M (organisation-wide,
-      not only from the model).
+  use_case_notes: *id020
   gated_access: true
   repos_checked:
   - stabilityai/stable-diffusion-3.5-large
@@ -5099,7 +7415,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - jinaai/jina-reranker-v2-base-multilingual
@@ -5224,10 +7540,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    saas: Network use of a modified version triggers the source-offer obligation (section 13). Whether an application
-      that calls the model is a "modified version" depends on how it is combined; read the license.
-    on_device: Distributing the weights/code requires offering corresponding source under AGPL-3.0.
+  use_case_notes: *id021
   gated_access: false
   repos_checked:
   - Ultralytics/YOLOv8
@@ -5351,8 +7664,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: &id009
-    internal_tool: Non-Commercial is defined as research or evaluation purposes only.
+  use_case_notes: *id022
   gated_access: false
   repos_checked:
   - Qwen/Qwen2.5-3B-Instruct
@@ -5442,7 +7754,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id009
+  use_case_notes: *id022
   gated_access: false
   repos_checked:
   - Qwen/Qwen2.5-Coder-3B-Instruct (tag "other" in the Hub listing)
@@ -5496,7 +7808,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id009
+  use_case_notes: *id022
   gated_access: false
   repos_checked:
   - Qwen/Qwen2.5-VL-3B-Instruct
@@ -5704,7 +8016,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: allowed
-  use_case_notes: *id010
+  use_case_notes: *id017
   gated_access: false
   repos_checked:
   - nvidia/NVIDIA-Nemotron-Parse-2.0
@@ -5741,7 +8053,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id011
+  use_case_notes: *id014
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -5774,7 +8086,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id004
+  use_case_notes: *id009
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -5856,7 +8168,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id012
+  use_case_notes: *id020
   gated_access: false
   repos_checked:
   - stabilityai/sdxl-turbo
@@ -5895,7 +8207,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id011
+  use_case_notes: *id014
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -5940,7 +8252,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id012
+  use_case_notes: *id020
   gated_access: false
   repos_checked:
   - stabilityai/sd-turbo
@@ -6032,7 +8344,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id004
+  use_case_notes: *id009
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -6075,9 +8387,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: This HunyuanDiT version has no territory exclusion; later Tencent Hunyuan licenses may differ,
-      check per model.
+  use_case_notes: *id023
   gated_access: false
   repos_checked:
   - Tencent-Hunyuan/HunyuanDiT-v1.1-Diffusers-Distilled
@@ -6114,7 +8424,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id011
+  use_case_notes: *id014
   treatment_note: '* OpenRAIL-style use restrictions are treated as tier B (acceptable-use condition): commercial
     use is allowed, but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -6330,7 +8640,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: allowed
-  use_case_notes: *id010
+  use_case_notes: *id017
   gated_access: false
   repos_checked:
   - nvidia/nemotron-3.5-asr-streaming-0.6b
@@ -6421,7 +8731,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: allowed
-  use_case_notes: *id001
+  use_case_notes: *id004
   treatment_note: '* Treated as B, not A: Creative Commons licenses were not written for model weights or software,
     so the atlas classifies them conservatively.'
   gated_access: false
@@ -6673,9 +8983,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id015
-    saas: Users of the service must be bound by the Attachment A use restrictions (paragraph 5).
-    finetune_redistribute: Derivatives must carry the use-based restrictions.
+  use_case_notes: *id024
   treatment_note: '* RAIL use restrictions are treated as tier B (acceptable-use condition): commercial use is allowed,
     but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -6748,8 +9056,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id013
-    saas: Not allowed for any organisation offering a product that competes with Datalab's.
+  use_case_notes: *id025
   treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding,
     and never for competitors of the licensor; use-based restrictions apply.'
   gated_access: false
@@ -6938,7 +9245,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - jinaai/jina-reranker-v3
@@ -7191,11 +9498,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes:
-    internal_tool: Commercial use of Outputs only for Qualifying Users (under US$5M gross annualized revenue), with
-      content filters.
-    saas: Possibly for Qualifying Users generating Outputs in production; read Section 2.a and 2.e.
-    finetune_redistribute: Non-commercial only.
+  use_case_notes: *id026
   treatment_note: '* Treated as D, not B: the license is non-commercial except that organisations under US$5M revenue
     may run the model in production to generate Outputs for commercial use. Distributing the model or derivatives
     commercially is not allowed.'
@@ -7240,7 +9543,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id013
+  use_case_notes: *id025
   treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding,
     and never for competitors of the licensor; use-based restrictions apply.'
   gated_access: false
@@ -7372,7 +9675,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id006
+  use_case_notes: *id010
   gated_access: false
   repos_checked:
   - Infomaniak-AI/vllm-translategemma-4b-it
@@ -7574,9 +9877,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: Allowed under the AUP and the 700M MAU threshold; outputs may not be used to improve other LLMs.
-    finetune_redistribute: Fine-tunes of Llama 2 are allowed; ship the license and the Notice text.
+  use_case_notes: *id027
   gated_access: false
   repos_checked:
   - llava-hf/llava-1.5-7b-hf
@@ -7761,7 +10062,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: true
   repos_checked:
   - gradium/phonon-31m-en
@@ -7833,10 +10134,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    saas: Hosted services that generate outputs must keep safeguards against infringing or AUP-violating use (section
-      4); "MiniMax-Music3" shown in the UI.
-    api_resale: Same as SaaS; above US$20M yearly revenue needs written authorization.
+  use_case_notes: *id028
   gated_access: false
   repos_checked:
   - MiniMaxAI/MiniMax-Music3
@@ -7871,7 +10169,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id014
+  use_case_notes: *id018
   gated_access: false
   repos_checked:
   - LiquidAI/LFM3-Omni-2B
@@ -8194,7 +10492,7 @@ families:
 - family: tencent/hunyuanocr
   area: vision
   license_id: LicenseRef-tencent-hunyuan-ocr-community
-  license_name: Tencent Hunyuan Community License Agreement (HunyuanOCR, 2025-11-25)
+  license_name: Tencent Hunyuan Community License Agreement (version without the EU, UK and South Korea)
   license_url: https://huggingface.co/tencent/HunyuanOCR/blob/main/LICENSE
   tier: B
   conditions:
@@ -8220,10 +10518,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    internal_tool: Only outside the EU, UK and South Korea.
-    finetune_redistribute: Distribution only within the Territory, with the section 5(a)/(b) use restrictions passed
-      on.
+  use_case_notes: *id029
   treatment_note: '* Tier B, but note the territory exclusion: unlike the HunyuanDiT version, this license grants
     no rights in the EU, the UK or South Korea.'
   gated_access: false
@@ -8531,7 +10826,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - jinaai/jina-embeddings-v5-omni-small
@@ -8670,9 +10965,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id016
-    saas: A product that uses the model must display "Built with Meta Llama 3".
-    finetune_redistribute: The fine-tune's name must start with "Llama 3".
+  use_case_notes: *id030
   gated_access: true
   repos_checked:
   - meta-llama/Meta-Llama-3-8B-Instruct
@@ -8856,7 +11149,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id014
+  use_case_notes: *id018
   gated_access: false
   repos_checked:
   - LiquidAI/LFM2.5-Audio-1.5B
@@ -8956,9 +11249,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes:
-    saas: Bound by the HAI-DEF Prohibited Use Policy; clinical use may need Health Regulatory Authorization.
-    finetune_redistribute: Pass on the section 3.2 use restrictions and ship the Notice file.
+  use_case_notes: *id031
   gated_access: true
   repos_checked:
   - google/medgemma-4b-it
@@ -9358,7 +11649,7 @@ families:
     on_device: allowed
     finetune_redistribute: allowed
     api_resale: allowed
-  use_case_notes: *id007
+  use_case_notes: *id016
   gated_access: false
   repos_checked:
   - nvidia/Nemotron-Labs-Diffusion-3B
@@ -9423,7 +11714,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - facebook/seamless-m4t-v2-large
@@ -9460,7 +11751,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id015
+  use_case_notes: *id024
   treatment_note: '* RAIL use restrictions are treated as tier B (acceptable-use condition): commercial use is allowed,
     but the restrictions must be passed on to every downstream user.'
   gated_access: false
@@ -9570,7 +11861,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id016
+  use_case_notes: *id030
   gated_access: false
   repos_checked:
   - IlyaGusev/saiga_llama3_8b
@@ -9727,7 +12018,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id014
+  use_case_notes: *id018
   gated_access: false
   repos_checked:
   - LiquidAI/LFM3-Audio-2B
@@ -9799,14 +12090,15 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes:
-    internal_tool: '"Non-commercially" means research or evaluation purposes only.'
-    finetune_redistribute: Derivatives must keep the non-commercial use limitation (section 3.2).
+  use_case_notes: *id032
   gated_access: false
   repos_checked:
   - nvidia/segformer-b0-finetuned-ade-512-512
+  repo_id_patterns:
+  - nvidia/segformer-b*
   source_url: https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512
-  notes: HF tag "other"; the card License section links to the NVlabs SegFormer LICENSE (non-commercial).
+  notes: HF tag "other"; the card License section links to the NVlabs SegFormer LICENSE (non-commercial). Some sizes
+    (b1, b2) have a card without a License section; the same publisher and code apply.
   hf_license_tags:
     other: 1
   downloads_30d: 401750
@@ -9841,7 +12133,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id013
+  use_case_notes: *id025
   treatment_note: '* Tier B: commercial use is free only for organisations under US$5M revenue and under US$5M funding,
     and never for competitors of the licensor; use-based restrictions apply.'
   gated_access: false
@@ -9877,7 +12169,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: false
   repos_checked:
   - facebook/mms-tts-hat
@@ -10002,7 +12294,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id005
+  use_case_notes: *id008
   gated_access: true
   repos_checked:
   - briaai/RMBG-2.0
@@ -10310,9 +12602,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes:
-    internal_tool: Research use only (evaluation, testing, academic research).
-    finetune_redistribute: Derivatives for research only, distributed with a copy of the Agreement.
+  use_case_notes: *id033
   gated_access: false
   repos_checked:
   - LGAI-EXAONE/EXAONE-3.5-7.8B-Instruct
@@ -10345,7 +12635,7 @@ families:
     on_device: prohibited
     finetune_redistribute: conditional
     api_resale: prohibited
-  use_case_notes: *id009
+  use_case_notes: *id022
   gated_access: false
   repos_checked:
   - Qwen/Qwen2.5-Omni-3B
@@ -10406,14 +12696,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: &id017
-    internal_tool: Allowed unless the company (with affiliates) has more than US$1B revenue over 12 months or runs
-      a Model-as-a-Service business; temporary internal testing and benchmarking is exempt.
-    saas: Allowed for companies under US$1B revenue; "Model as a Service" (third parties control inputs, parameters
-      or training data via API or endpoints) needs a separate license. End-user products with the model embedded
-      in specific features are not Model as a Service.
-    api_resale: Offering inference or post-training to third parties is Model as a Service and needs a separate
-      license.
+  use_case_notes: *id034
   treatment_note: '* Modified MIT: free for most users, but Model-as-a-Service operators and companies with more
     than US$1B annual revenue need a separate license from Mistral for any use beyond temporary internal testing;
     the atlas classifies it as tier B.'
@@ -10450,7 +12733,7 @@ families:
     on_device: conditional
     finetune_redistribute: conditional
     api_resale: conditional
-  use_case_notes: *id017
+  use_case_notes: *id034
   treatment_note: '* Modified MIT: free for most users, but Model-as-a-Service operators and companies with more
     than US$1B annual revenue need a separate license from Mistral for any use beyond temporary internal testing;
     the atlas classifies it as tier B.'

@@ -1,0 +1,4 @@
+Source: https://huggingface.co/mistralai/Ministral-8B-Instruct-2410 (README.md, license statement, read 2026-12-22)
+
+The Ministral-8B-Instruct-2410 Language Model is an instruct fine-tuned model significantly outperforming existing models of similar size, released under the Mistral Research License.
+- Released under the **Mistral Research License**, reach out to us for a commercial license

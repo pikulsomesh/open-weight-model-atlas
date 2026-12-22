@@ -111,7 +111,8 @@
         "region_exclusion",
         "output_use_restriction",
         "copyleft_scope",
-        "non_commercial"
+        "non_commercial",
+        "registration"
       ]
     },
     "use_case_verdict": {
@@ -658,6 +659,10 @@
               "$ref": "#/$defs/use_case_verdict"
             }
           }
+        },
+        "license_from": {
+          "type": ["string", "null"],
+          "description": "The source model whose stricter license is applied to this model, when its own tag is looser (pipeline/license_lineage.py). Null when the model's own license decides."
         },
         "license_decision": {
           "enum": [
