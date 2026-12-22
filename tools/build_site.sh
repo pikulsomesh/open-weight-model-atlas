@@ -14,6 +14,8 @@ if [ -f site/data/atlas.json ]; then
   # Findings page data (same code as the paper; needs numpy).
   if [ -f paper/analyses.py ]; then python3 tools/build_findings.py site/data/atlas.json "$OUT/data/catchup.json"; fi
   python3 tools/annotate_demo_models.py site/data/atlas.json "$OUT/data/demo_models.json"
+  # Data page: CSV and JSON tables, data dictionary and checksums (docs/data_downloads.md).
+  python3 tools/build_downloads.py site/data/atlas.json "$OUT/data/v1"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
 fi
