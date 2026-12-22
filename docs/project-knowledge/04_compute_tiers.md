@@ -17,7 +17,7 @@ Cells are chosen **per tier**, because the best option changes with the hardware
 For model *M*, sub-area *S* and tier *T*:
 
 1. Candidates are *M*'s variants with `compute_fit[T]` = `fits` or `tight`.
-2. Pick the file. Where GGUF files exist: `Q4_K_M`, else the smallest file named 4-bit or higher (`Q8_0` first for `text.reasoning` when it fits); a file named 1- to 3-bit only when nothing larger runs; *fits* before *tight*. Without GGUF files: the highest `norm_score[S]`, ties by stronger evidence level, then higher speed on *T*, then more bits. The cell shows the best MEASURED or PUBLISHED score of any file that runs on *T*, else the picked file's PREDICTED one, and `score_variant_id` names that file. (Until 2026-12-22 the highest score picked the file for every model.)
+2. Pick the file. Where GGUF files exist: `Q4_K_M`, else the smallest file named 4-bit or higher (`Q8_0` first for `text.reasoning` when it fits); a file named 1- to 3-bit only when nothing larger runs; *fits* before *tight*. Without GGUF files: the highest `norm_score[S]`, ties by stronger evidence level, then higher speed on *T*, then more bits. The cell shows the best MEASURED or PUBLISHED score of any file that runs on *T*, else the picked file's PREDICTED one, and `score_variant_id` names that file when it is not the picked one. (Until 2026-12-22 the highest score picked the file for every model.)
 3. If no variant fits, the cell is `no` (shown hatched). If fit can't be determined, it is `unknown`.
 4. Every other feasible variant is listed in `alternatives`, so a reader can pick a faster or smaller option.
 5. `run` comes from `run_recipes` (tier class × format) in the YAML.

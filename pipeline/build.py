@@ -252,7 +252,8 @@ def main() -> int:
                     "sub_area": sid, "model_id": mid, "compute_tier": tid,
                     "feasibility": fit_best, "best_variant_id": best["id"], "quant_label": label_for(best),
                     "norm_score": bns.get("value"), "norm_score_commercial": bns.get("value_commercial"),
-                    "score_variant_id": scored["id"] if scored else None,
+                    # only where it differs from best_variant_id: atlas.json is near GitHub's file size limit
+                    **({"score_variant_id": scored["id"]} if scored and scored is not best else {}),
                     "speed": spd, "run": run_recipe(recipes, tier_class[tid], best),
                     "alternatives": [v["id"] for v in feas[1:]],
                     "evidence_level": min(["PREDICTED" if x == "ESTIMATED" else x for x in levels], key=lambda x: EV_ORDER[x]) if levels else None})
