@@ -214,6 +214,7 @@
     };
     $("shortlist").onclick = (e) => {
       const b = e.target.closest("[data-cell]"); if (b) { showDetail(+b.dataset.cell); return; }
+      const hm = e.target.closest("[data-hw-main]"); if (hm) { st.hw = hm.dataset.hwMain; st.limit = 40; syncControls(); render(); return; }
       if (e.target.closest("[data-hw-all]")) { st.hw = "all"; syncControls(); render(); }
     };
     $("more").onclick = () => { st.limit += 40; draw(); };
@@ -364,7 +365,7 @@
     else models.sort((a, b) => best(b.id) - best(a.id) || (a.params || 0) - (b.params || 0));
     st._cells = cells;
 
-    drawShortlist(models, hwCell, best);
+    drawShortlist(models, hwCell, best, cells);
     drawLicenseGap(allInfo, hwCell);
     drawMoeOffload(allInfo);
     $("matrix-title").textContent = st.hw === "all" ? "Compare all models across devices" : `See all ${models.filter((m) => !m.large).length} models that fit`;
@@ -399,7 +400,7 @@
   const fileUrl = (r, m) => { const repo = r.variant_repo_id || m.id; return repo ? `https://huggingface.co/${repo}${r.variant_file ? "/blob/main/" + r.variant_file : ""}` : ""; };
   // Tasks where the guide advises the 8-bit file when it fits (one measured GPQA pair, guide.html#eight-bit).
   const EIGHT_BIT_TASKS = new Set(["text.reasoning"]);
-  function drawShortlist(models, hwCell, best) {
+  function drawShortlist(models, hwCell, best, cells) {
     const box = $("shortlist");
     const sm = subMeta(st.sub);
     if (st.hw === "all") {
@@ -408,7 +409,17 @@
     }
     const tier = st.meta.tiers.find((t) => t.id === st.hw) || { name: st.hw };
     const top = models.filter((m) => !m.large).slice(0, 3);
-    if (!top.length) { box.innerHTML = `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`; return; }
+    if (!top.length) {
+      // Nothing fits this device whatever the filters: say so, and offer the atlas's main device in one tap.
+      const anyFit = cells.some((c) => c.compute_tier === st.hw && c.feasibility !== "no" && c.best_variant_id);
+      const main = st.meta.tiers.find((t) => t.id === st.meta.edge?.fit_tiers?.[0] && t.id !== st.hw);
+      const why = tier.class === "mobile" ? " On phones the atlas only counts models with a ready-made phone file (GGUF or ONNX format)." : "";
+      box.innerHTML = anyFit
+        ? `<h2>Top picks</h2><p class="muted">No model fits ${esc(tier.name)} with these filters. Try another device or license choice.</p>`
+        : `<h2>Top picks</h2><p>The atlas has no model for ${esc(sm.name.toLowerCase())} that fits ${esc(tier.name)} yet.${why}</p>
+          ${main ? `<button type="button" class="primary" data-hw-main="${esc(main.id)}">See picks for ${esc(main.name)}</button>` : ""}`;
+      return;
+    }
     // Three cards, three facts each (quality, speed, license). Everything else is one click away.
     const card = (m, k) => {
       const c = hwCell(m.id), i = st._cells.indexOf(c);
