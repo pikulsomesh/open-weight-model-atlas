@@ -4,9 +4,6 @@ name: hotswap-tests
 on:
   pull_request:
     paths: ["router/hotswap/**", "kit/**", "tests/test_hotswap.py", "tests/test_local_kit.py", "tests/test_kit_profile.py", ".github/workflows/hotswap-tests.yml"]
-  push:
-    branches: ["claude/**"]
-    paths: ["router/hotswap/**", "kit/**", "tests/test_hotswap.py", "tests/test_local_kit.py", "tests/test_kit_profile.py", ".github/workflows/hotswap-tests.yml"]
 
 permissions:
   contents: read
