@@ -45,6 +45,7 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> Non
         seen.add(r["model_id"])
         models.append([r["model_id"], r["area"], r.get("params_total"), r.get("role")])
     (outdir / "measured.json").write_text(json.dumps(measured_extract(atlas), separators=(",", ":")))
+    (outdir / "search.json").write_text(json.dumps(search_extract(atlas), separators=(",", ":")))
     index = {k: atlas[k] for k in ("schema_version", "atlas_version", "generated_at", "references")}
     index.update(sub_areas=index_subs, models=models)
     (outdir / "index.json").write_text(json.dumps(index, separators=(",", ":")))
@@ -55,6 +56,34 @@ def main(src: str = "site/data/atlas.json", out: str = "site/data/atlas") -> Non
 def _variant(r: dict) -> str:
     """Short variant label: the quant type (Q4_K_M, int8-dynamic, bf16...) or the id suffix."""
     return r.get("quant_type") or r["id"].split("::")[-1]
+
+
+def search_extract(atlas: dict) -> dict:
+    """One compact row per model for the name search, which covers every task at once.
+
+    `tasks` = the tasks the site lists the model under (its cells; a reference model has none, so its
+    own task), `fits` = the device tiers it fits on for any of them. Both are positions in the
+    `tasks` and `tiers` lists.
+    """
+    first, tasks, fits, scored = {}, defaultdict(dict), defaultdict(set), set()
+    for r in atlas["records"]:
+        first.setdefault(r["model_id"], r)
+        if any(s.get("value") is not None for s in (r.get("norm_score") or {}).values()):
+            scored.add(r["model_id"])
+    tier_ids = list(dict.fromkeys(c["compute_tier"] for c in atlas["cells"]))
+    for c in atlas["cells"]:
+        tasks[c["model_id"]][c["sub_area"]] = None
+        if c["feasibility"] != "no" and c.get("best_variant_id"):
+            fits[c["model_id"]].add(tier_ids.index(c["compute_tier"]))
+    task_ids = sorted({r["sub_area"] for r in first.values()} | {c["sub_area"] for c in atlas["cells"]})
+    rows = []
+    for mid, r in first.items():
+        # The model's own task first, so a search result opens there.
+        listed = sorted(tasks[mid] or {r["sub_area"]: None}, key=lambda t: (t != r["sub_area"], t))
+        rows.append([mid, [task_ids.index(t) for t in listed], r.get("params_total"), r.get("license_tier"), r.get("release_date"),
+                     r.get("role"), sorted(fits[mid]), r.get("family"), r.get("base_model"), int(mid in scored)])
+    return {"tasks": task_ids, "tiers": tier_ids,
+            "columns": ["model_id", "tasks", "params_total", "license_tier", "release_date", "role", "fits", "family", "base_model", "scored"], "rows": rows}
 
 
 def measured_extract(atlas: dict) -> dict:

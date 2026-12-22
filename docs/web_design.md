@@ -116,3 +116,16 @@ advice" wherever license tiers appear.
   `bench/hotswap/results/run*/` (summary.json, plans_mnms.json) plus `sim_measured.json` and
   `router/hotswap/measured_profile.json`; nothing recomputed. Caveats (XSB = rule planner's dev set,
   m&m's = held-out, short author-written sessions, mixed runner CPUs, small n) stay on the page.
+
+## Finding a model (`site/search.js`, filters in `site/app.js`)
+
+- Name search covers every task, from `data/atlas/search.json` (one row per model, written by
+  `tools/split_atlas.py`, loaded on the first search). It ignores the other filters and says so; the
+  top picks and the table use the search and the filters together.
+- Every choice lives in the link: `task`, `hw`, `find`, `lic`, `fam`, `size`, `since`, `sort`, `ev`,
+  `ctx`, `kv`, `fits`, `large`. A setting the link leaves out is at its default. `#q=tier,task,lic` is
+  the older guide-link form and still works.
+- "Released" counts back from the date of the data. Dates are Hugging Face creation dates, which start
+  in March 2022.
+- Fastest and Smallest list models with a quality score first, because the extremes are mostly toy models.
+- An empty result names each single change that brings models back, with how many.

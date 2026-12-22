@@ -23,7 +23,10 @@ try {
   await page.goto(`http://localhost:${port}/`);
   await page.waitForSelector("#shortlist h2, #shortlist p");
   const hwVal = () => page.$eval('#hw input:checked', (i) => i.value);
-  const pickHw = (v) => page.check(`#hw input[value="${v}"]`);
+  const pickHw = async (v) => {
+    if (await page.getAttribute("#hw [data-hw-more]", "aria-expanded") === "false") await page.click("#hw [data-hw-more]");
+    await page.check(`#hw input[value="${v}"]`);
+  };
   const defHw = await hwVal();
   const fitTier = await page.evaluate(async () => (await (await fetch("data/meta.json")).json()).edge?.fit_tiers?.[0]);
   if (fitTier && defHw !== fitTier) fail(`default hardware should be ${fitTier}, got ${defHw}`);
@@ -88,6 +91,47 @@ try {
   if (!famRows.length || famRows.some((t) => !t.includes(fams[0]))) fail("family filter kept other families: " + famRows.join(" | "));
   if (!page.url().includes("fam=")) fail("family should be kept in the URL");
   await page.check('#fam input[value=""]');
+  // Name search: covers every task, is kept in the link, and forgives spacing and typos.
+  const typed = async (q) => { await page.fill("#search", q); await page.waitForFunction((x) => decodeURIComponent(location.hash.replace(/\+/g, " ")).includes("find=" + x) || (!x && !location.hash.includes("find=")), q); await page.waitForTimeout(100); };
+  const results = () => page.$$eval("#search-results .sr-list li a", (a) => a.map((x) => x.getAttribute("href")));
+  const sample = await page.evaluate(async () => (await (await fetch("data/sample_atlas.json")).json()).records.map((r) => [r.model_id, r.sub_area]));
+  const here = await page.$eval('#areas input[name="task"]:checked', (i) => i.value);
+  const [other, otherTask] = sample.find(([, t]) => t !== here);
+  await typed(other.toLowerCase());
+  if (!(await results()).some((h) => h.endsWith(other))) fail("search should find a model listed under another task: " + other);
+  await page.click(`#search-results [data-show="${other}"]`);
+  await page.waitForFunction((t) => location.hash.includes("task=" + t), otherTask);
+  await typed("zzzzqq");
+  if (!/No model in the atlas/.test(await page.textContent("#search-results"))) fail("a name nobody has should say so");
+  if (!(await page.$('#shortlist .empty [data-drop="q"]'))) fail("empty state should offer to clear the search");
+  await page.click('#shortlist .empty [data-drop="q"]');
+  if (page.url().includes("find=") || (await page.inputValue("#search"))) fail("clearing the search should empty the box and the link");
+  await typed("speech to text");
+  if (!(await page.$('#search-results [data-go-task="speech.asr"]'))) fail("everyday task words should lead to the task");
+  await typed("");
+  // The matcher and dates on their own.
+  const bad = await page.evaluate(() => {
+    const S = window.ATLAS_SEARCH, hit = (q, id, fam) => S.matcher(q)(id, fam || "") > 0, out = [];
+    const want = [["qwen 3", "Qwen/Qwen3-4B", 1], ["qwen 3 4b", "Qwen/Qwen3-4B", 1], ["qwen 3", "Qwen/Qwen2.5-32B", 0], ["4b", "x/foo-14b", 0], ["gpt2", "a/GPT-2-small", 1],
+      ["meta", "facebook/opt-125m", 1], ["llama 3.2 1b", "meta-llama/Llama-3.2-1B", 1], ["c++ (", "a/b", 0], ["smol lm", "h/SmolLM2-135M", 1]];
+    for (const [q, id, w] of want) if (hit(q, id) !== !!w) out.push(`${q} / ${id}`);
+    if (S.sinceDate("3m", "2026-05-31T00:00:00Z") !== "2026-02-28") out.push("sinceDate " + S.sinceDate("3m", "2026-05-31"));
+    if (S.didYouMean("mistrel", [{ id: "mistralai/Mistral-7B", fam: "Mistral" }, { id: "x/mistral-b", fam: "Mistral" }]) !== "mistral") out.push("didYouMean");
+    return out;
+  });
+  if (bad.length) fail("name matching: " + bad.join("; "));
+  // Size, date and sort: a shared link restores each one, chips take them off, and a link without them resets them.
+  await page.goto(`http://localhost:${port}/#task=${here}&hw=all&size=tiny&since=12m&sort=new`);
+  await page.waitForFunction(() => document.getElementById("size").value === "tiny");
+  if ((await page.inputValue("#since")) !== "12m" || (await page.inputValue("#sort")) !== "new") fail("link should restore size, date and sort");
+  await page.click('#chips [data-drop="size"]');
+  if (page.url().includes("size=") || (await page.inputValue("#size"))) fail("chip should remove its filter");
+  await page.goto(`http://localhost:${port}/#task=${here}&hw=all`);
+  await page.waitForFunction(() => document.getElementById("since").value === "");
+  if (await page.isVisible("#chips")) fail("a link without filters should show no chips");
+  await page.selectOption("#sort", "size");
+  if (!page.url().includes("sort=size")) fail("sort should be kept in the URL");
+  await page.selectOption("#sort", "quality");
   // Area switch.
   await page.click('#areas button[data-area="speech"]');
   const sub = await page.$eval('#areas input[name="task"]:checked', (i) => i.value);
