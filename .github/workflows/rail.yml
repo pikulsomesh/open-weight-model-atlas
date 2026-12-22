@@ -1,0 +1,174 @@
+# RAIL audio-understanding benchmark (arXiv 2606.11260) on quantized audio-language models, with the
+# benchmark's own code (pinned), on GitHub-hosted runners. Adapter: rail/run.py; merge: rail/merge.py.
+# Trigger: push to claude/** that changes rail/** and whose head commit message contains "[rail" with
+# options models=<key>[,<key>] (rail/models.json), limit=N (N items per task, smoke test, not committed),
+# per_task=N (a fixed random sample of N items per task, committed; the full 5,306 take 100-160 runner-hours a model),
+# prev=<run id>[,<run id>] (re-run only shards that did not succeed there and pool their results).
+name: rail
+
+on:
+  workflow_dispatch:
+    inputs:
+      filters: {description: 'Options as inside "[rail ...]"', type: string, default: ''}
+  push:
+    branches: ['claude/**']
+    paths: ['rail/**', '.github/workflows/rail.yml']
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  HF_TOKEN: ${{ secrets.HF_TOKEN }}
+  HF_HUB_DISABLE_PROGRESS_BARS: '1'
+  PYTHONUNBUFFERED: '1'
+  RAIL_REF: b7d401785480f9463967a99c3ec6364ec009e890
+  LLAMA_REF: 8fc9d4a59cb34042b2dcd8ed89fc00b50dad55a3
+
+jobs:
+  plan:
+    if: github.event_name != 'push' || contains(github.event.head_commit.message, '[rail')
+    runs-on: ubuntu-24.04
+    outputs:
+      jobs: ${{ steps.m.outputs.jobs }}
+      limit: ${{ steps.m.outputs.limit }}
+      per_task: ${{ steps.m.outputs.per_task }}
+      prev: ${{ steps.m.outputs.prev }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: m
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MSG: ${{ github.event_name == 'push' && github.event.head_commit.message || format('[rail {0}]', inputs.filters) }}
+        run: |
+          opt() { printf '%s' "$MSG" | grep -oE "$1=[A-Za-z0-9,._-]+" | head -1 | cut -d= -f2 || true; }
+          LIMIT=$(opt limit); PREV=$(opt prev); PER_TASK=$(opt per_task)
+          : > done.txt
+          for P in ${PREV//,/ }; do
+            gh api "repos/${{ github.repository }}/actions/runs/$P/jobs?per_page=100" \
+              --jq '.jobs[]|select(.conclusion=="success")|.name' >> done.txt
+          done
+          LIMIT=${LIMIT:-0} PER_TASK=${PER_TASK:-0} MODELS=$(opt models) python3 - > jobs.json <<'PY'
+          import json, os
+          models, want = json.load(open("rail/models.json")), [m for m in os.environ["MODELS"].split(",") if m]
+          done = {l.strip() for l in open("done.txt")}
+          jobs = []
+          for key in want or models:
+              m = models[key]
+              n = 1 if int(os.environ["LIMIT"]) else m["shards"]
+              if int(os.environ["PER_TASK"]):  # shards are sized for all items, 166 per task on average
+                  n = max(1, -(-n * int(os.environ["PER_TASK"]) // 100))
+              jobs += [{"key": key, "shard": f"{k}/{n}", **{f: m[f] for f in ("model_id", "repo", "file", "mmproj")}}
+                       for k in range(n) if f"rail {key} {k}/{n}" not in done]
+          print(json.dumps({"include": jobs}))
+          PY
+          { echo "jobs=$(cat jobs.json)"; echo "limit=${LIMIT:-0}"; echo "per_task=${PER_TASK:-${LIMIT:-0}}"; echo "prev=$PREV"; } >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: plan
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: llama-bin
+          key: rail-llama-server-x64-portable-${{ env.LLAMA_REF }}
+      - name: Build llama-server (portable, runtime CPU dispatch)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --filter=blob:none https://github.com/ggml-org/llama.cpp src
+          git -C src checkout -q --detach "$LLAMA_REF"
+          cmake -S src -B build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=OFF -DGGML_BACKEND_DL=ON \
+            -DGGML_CPU_ALL_VARIANTS=ON -DBUILD_SHARED_LIBS=ON -DLLAMA_CURL=OFF \
+            -DLLAMA_BUILD_SERVER=ON -DLLAMA_BUILD_TESTS=OFF -DLLAMA_BUILD_EXAMPLES=OFF
+          CPU_TARGETS=$(cmake --build build --target help | grep -oE 'ggml-cpu-[a-z0-9_]+' | grep -v -- '-feats' | sort -u | tr '\n' ' ')
+          cmake --build build -j "$(nproc)" --target llama-server $CPU_TARGETS
+          mkdir -p llama-bin && cp -a build/bin/. llama-bin/
+      - uses: actions/upload-artifact@v4
+        with: {name: llama-bin, path: llama-bin, retention-days: 7}
+
+  eval:
+    needs: [plan, build]
+    name: rail ${{ matrix.key }} ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix: ${{ fromJSON(needs.plan.outputs.jobs) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -q huggingface_hub librosa numpy
+      - uses: actions/download-artifact@v4
+        with: {name: llama-bin, path: llama-bin}
+      - name: RAIL code and manifests (audio comes from the Hub)
+        env: {GIT_LFS_SKIP_SMUDGE: '1'}
+        run: git clone -q https://github.com/AIMS-RAIL/RAIL.git /tmp/RAIL && git -C /tmp/RAIL checkout -q "$RAIL_REF"
+      - name: Run shard
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          chmod +x llama-bin/*; export LD_LIBRARY_PATH=$PWD/llama-bin
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo fallocate -l 8G /mnt/rail.swap && sudo chmod 600 /mnt/rail.swap && sudo mkswap -q /mnt/rail.swap \
+            && sudo swapon /mnt/rail.swap || true
+          lscpu | grep 'Model name'; df -h /
+          (while sleep 120; do free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "mem used MB", u, "swap MB", s}'; done) &
+          SLUG=$(echo "${{ matrix.key }}_${{ matrix.shard }}" | tr '/' '_')
+          python3 rail/run.py --rail /tmp/RAIL --server llama-bin/llama-server --model-id "${{ matrix.model_id }}" \
+            --repo "${{ matrix.repo }}" --file "${{ matrix.file }}" --mmproj "${{ matrix.mmproj }}" \
+            --shard "${{ matrix.shard }}" --limit-per-task ${{ needs.plan.outputs.per_task }} --out "results/$SLUG"
+      - name: Sample answers and server log
+        if: always()
+        run: |
+          head -40 results/*/predictions*.jsonl | cut -c1-1500 | python3 -c "
+          import sys, json
+          for l in sys.stdin:
+              try: r = json.loads(l)
+              except ValueError: print(l[-300:].strip()); continue
+              print(r['id'], r.get('gen_seconds'), r.get('n_input_tokens'), r.get('n_output_tokens'), r.get('error'), repr(r['response'][:200]))" || true
+          tail -30 results/*/server.log || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: rail-res-${{ matrix.key }}-${{ strategy.job-index }}
+          path: |
+            results/*/predictions*.jsonl
+            results/*/run_config.json
+          if-no-files-found: ignore
+
+  merge:
+    needs: [plan, eval]
+    if: always() && needs.eval.result != 'skipped' && needs.plan.result == 'success'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Results of earlier runs (prev=)
+        if: needs.plan.outputs.prev != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREV: ${{ needs.plan.outputs.prev }}
+        run: |
+          for P in ${PREV//,/ }; do
+            gh run download "$P" -R "${{ github.repository }}" -p 'rail-res-*' -D "all-results/prev-$P"
+          done
+      - uses: actions/download-artifact@v4
+        with: {pattern: 'rail-res-*', path: all-results/this}
+      - name: Merge
+        env: {GIT_LFS_SKIP_SMUDGE: '1'}
+        run: |
+          git clone -q https://github.com/AIMS-RAIL/RAIL.git /tmp/RAIL && git -C /tmp/RAIL checkout -q "$RAIL_REF"
+          python3 rail/merge.py /tmp/RAIL all-results "docs/reports/rail_run${{ github.run_id }}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Commit results
+        if: needs.plan.outputs.limit == '0' && startsWith(github.ref_name, 'claude/')
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/reports/rail_run*.csv
+          git commit -qm "RAIL audio understanding results (run ${GITHUB_RUN_ID})" || exit 0
+          for i in 1 2 3; do git pull --rebase --autostash -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 10; done; exit 1

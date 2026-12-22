@@ -156,15 +156,47 @@ def wav_b64(audio, sr: int = 16000) -> str:
     return base64.b64encode(buf.getvalue()).decode()
 
 
+def peft_to_gguf(repo: str) -> dict:
+    """The PEFT adapter that a model repo ships next to its weights, converted with llama.cpp's own script.
+    Granite Speech 3.x needs its adapter for audio, and GGUF conversions of the weights leave it out."""
+    import sys
+    import tempfile
+
+    cfg, f = fetch(repo, r"^adapter_config\.json$"), fetch(repo, r"^adapter_model\.safetensors$")
+    out = Path(tempfile.mkdtemp()) / "adapter-f16.gguf"
+    cmd = [sys.executable, os.environ["LLAMA_SRC"] + "/convert_lora_to_gguf.py", str(Path(cfg["path"]).parent),
+           "--base-model-id", repo, "--outtype", "f16", "--outfile", str(out)]
+    r = subprocess.run(cmd, capture_output=True, text=True, errors="replace")
+    if r.returncode != 0 or not out.exists():
+        raise RuntimeError(f"adapter conversion exit {r.returncode}: {(r.stdout + r.stderr)[-1200:]}")
+    return f | {"path": str(out)}
+
+
 def audio_transcriber(opts: dict):
-    """fn(audio) -> text with an audio LLM (GGUF + audio projector), greedy, one fixed instruction."""
+    """fn(audio) -> text with an audio LLM (GGUF + audio projector), greedy, one fixed instruction (`prompt`),
+    or the model's own transcription format (`raw_prompt`, {audio} marks the clip)."""
     files = {"model": fetch(opts["repo"], opts["file"], exclude="mmproj"),
              "mmproj": fetch(opts.get("mmproj_repo", opts["repo"]), opts["mmproj"])}
+    if opts.get("peft_adapter"):
+        files["adapter"] = peft_to_gguf(opts["peft_adapter"])
     srv = LlamaServer(["-m", files["model"]["path"], "--mmproj", files["mmproj"]["path"], "--jinja",
-                       "-c", str(opts.get("ctx", 4096)), "-np", "1"])
+                       *(["--lora", files["adapter"]["path"]] if "adapter" in files else []),
+                       "-c", str(opts.get("ctx", 4096)), "-np", "1", *opts.get("server_args", [])])
     stats = {"hit_token_limit": 0}
+    with urllib.request.urlopen(srv.base + "/props", timeout=60) as r:
+        marker = json.loads(r.read()).get("media_marker") or "<__media__>"
+
+    def raw(a) -> str:
+        """The model's own transcription prompt, which its chat template cannot express."""
+        r = srv.post("/completion", {
+            "prompt": {"prompt_string": opts["raw_prompt"].replace("{audio}", marker), "multimodal_data": [wav_b64(a)]},
+            "temperature": 0, "top_k": 1, "seed": 0, "n_predict": 400})
+        stats["hit_token_limit"] += r.get("stop_type") == "limit"
+        return r["content"]
 
     def run(a) -> str:
+        if "raw_prompt" in opts:
+            return raw(a)
         r = srv.post("/v1/chat/completions", {
             "messages": [{"role": "user", "content": [
                 {"type": "input_audio", "input_audio": {"data": wav_b64(a), "format": "wav"}},

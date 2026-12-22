@@ -24,7 +24,7 @@ case "$HANDLER" in
     git clone -q --filter=blob:none https://github.com/ggml-org/llama.cpp /tmp/llama.cpp && git -C /tmp/llama.cpp checkout -q "$LLAMA_REF"
     cmake -S /tmp/llama.cpp -B /tmp/llama-build -DCMAKE_BUILD_TYPE=Release -DGGML_NATIVE=ON -DLLAMA_CURL=OFF -DLLAMA_BUILD_TESTS=OFF >/dev/null
     cmake --build /tmp/llama-build --target llama-server -j "$(nproc)" >/tmp/llama-build.log 2>&1 || tail -40 /tmp/llama-build.log
-    export LLAMA_SERVER=/tmp/llama-build/bin/llama-server; echo "llama.cpp $LLAMA_REF" ;;
+    export LLAMA_SERVER=/tmp/llama-build/bin/llama-server LLAMA_SRC=/tmp/llama.cpp; echo "llama.cpp $LLAMA_REF" ;;
   sdcpp)
     SD_OUT=$(bash bench/tools/build_sd.sh "$SD_REF" /tmp/sd-build) && export SD_CLI=$(echo "$SD_OUT" | tail -1); echo "$SD_OUT" ;;
 esac
