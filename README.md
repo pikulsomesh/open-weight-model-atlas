@@ -17,6 +17,7 @@ Pick a task and a device. The atlas shows the best free-to-download ("open-weigh
 | Learn what quantization, tokens and licenses mean | [How to pick a model](https://pikulsomesh.github.io/open-weight-model-atlas/guide.html) |
 | Try small models in the browser | [Try it live](https://pikulsomesh.github.io/open-weight-model-atlas/demo/) |
 | Follow new models and new best picks | [What's new](https://pikulsomesh.github.io/open-weight-model-atlas/whats-new.html) |
+| Download the data as tables | [Get the data](https://pikulsomesh.github.io/open-weight-model-atlas/downloads.html) |
 | Run a set of models on my own computer | [Local kit](kit/README.md) |
 
 ## What it covers
@@ -75,7 +76,7 @@ Use "Cite this repository" on GitHub (from [CITATION.cff](CITATION.cff)) and giv
 
 ## Licenses
 
-Code: MIT ([LICENSE](LICENSE)). Data: CC BY 4.0 ([DATA_LICENSE](DATA_LICENSE)).
+Code: MIT ([LICENSE](LICENSE)). Data: CC BY 4.0 ([DATA_LICENSE](DATA_LICENSE)), except benchmark scores from others, which keep their sources' terms.
 
 ## How this was made
 

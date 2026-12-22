@@ -18,6 +18,8 @@ if [ -f site/data/atlas.json ]; then
   python3 tools/atlas_counts.py site/data/atlas.json "$OUT/data/counts.json"
   # Family links for the model pages (base, derived and sibling models).
   python3 tools/build_model_links.py site/data/atlas.json "$OUT/data/links"
+  # Data page: CSV and JSON tables, data dictionary and checksums (docs/data_downloads.md).
+  python3 tools/build_downloads.py site/data/atlas.json "$OUT/data/v1"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
   # The home page's own small files (list and cards), made from the per-task files.
