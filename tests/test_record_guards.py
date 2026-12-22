@@ -1,7 +1,7 @@
 """Causes of wrong records found in the 2026-12-22 audit, each kept from returning (no network)."""
 import pytest
 
-from pipeline.build import default_pick
+from pipeline.build import pick_file
 from pipeline.classify import name_params, release_date, settle_params
 from pipeline.ingest_hf import parse_gguf_files, weight_bytes, weight_bytes_by_component
 from pipeline.variant_match import helper_file, plausible_size, same_model
@@ -80,12 +80,23 @@ def test_hub_placeholder_date_is_not_a_release_date():
     assert release_date("2022-03-02") is None and release_date("2022-03-03") == "2022-03-03"
 
 
-def test_unscored_pick_prefers_q4_k_m():
-    def v(q, b, m="gguf"):
-        return {"quant_method": m, "quant_type": q, "quant_bits": b}
-    files = [v("Q3_K_M", 3.91), v("Q5_K_M", 5.69), v("Q8_0", 8.5), v("Q4_K_M", 4.89), v("Q3_K_L", 4.27)]
-    best = lambda fs, sid="text.chat": max(fs, key=lambda x: default_pick(x, sid))["quant_type"]
-    assert best(files) == "Q4_K_M"
-    assert best([x for x in files if x["quant_type"] != "Q4_K_M"]) == "Q5_K_M"
-    assert best([v("Q3_K_M", 3.91), v("Q2_K", 3.16)]) == "Q3_K_M"
+def test_file_pick_follows_the_guide():
+    def v(q, b, m="gguf", fit="fits", score=None, ev=None, speed=None):
+        return {"quant_method": m, "quant_type": q, "quant_bits": b, "compute_fit": {"pc": fit},
+                "norm_score": {"text.chat": {"value": score, "evidence_level": ev}},
+                "speed": {"pc": {"value": speed}} if speed else {}}
+
+    def best(files, sid="text.chat"):
+        return pick_file(files, sid, "pc")[0]["quant_type"]
+    files = [v("Q3_K_M", 3.91, speed=30), v("Q5_K_M", 5.69), v("Q8_0", 8.5), v("Q4_K_M", 4.89), v("Q3_K_L", 4.27)]
+    assert best(files) == "Q4_K_M"                                       # not the fastest file
     assert best(files, "text.reasoning") == "Q8_0"
+    assert best([f for f in files if f["quant_type"] != "Q4_K_M"]) == "Q5_K_M"
+    assert best([v("Q3_K_M", 3.91), v("Q2_K", 3.16)]) == "Q3_K_M"
+    assert best([v("Q4_K_M", 4.89, fit="tight"), v("IQ4_XS", 4.25), v("Q3_K_M", 3.91)]) == "IQ4_XS"
+    # a PREDICTED score does not decide, a real one does
+    assert best([v("IQ4_XS", 4.25, score=51, ev="PREDICTED"), v("Q4_K_M", 4.89, score=50, ev="PREDICTED")]) == "Q4_K_M"
+    assert best([v("Q8_0", 8.5, score=60, ev="MEASURED"), v("Q4_K_M", 4.89, score=50, ev="MEASURED")]) == "Q8_0"
+    assert best([v("bf16", 16, "none", score=60, ev="PUBLISHED"), v("Q4_K_M", 4.89)]) == "bf16"
+    # no GGUF files: score, then speed
+    assert best([v("f32", 32, "none", speed=1), v("INT8", 8, "torch_dynamic", speed=2)]) == "INT8"

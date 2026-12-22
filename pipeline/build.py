@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from collections import Counter, defaultdict
 
 from pipeline.common import RAW, ROOT, SITE_DATA, edge_cfg, load_config, log, now_iso, today, write_json
@@ -56,21 +57,39 @@ def label_for(r: dict) -> str:
     return r.get("quant_type") or f"{r['quant_method']} {r['quant_bits']:g}-bit"
 
 
-def default_pick(v: dict, sid: str) -> tuple:
-    """Order of GGUF files that have no score of their own (site/guide.html): Q4_K_M, else the file
-    closest to it, and a 2- or 3-bit file only when nothing larger fits. Long reasoning loses the most at 4 bits,
-    so there an 8-bit file that fits comfortably comes first. Before 2026-12-22 the fastest file won,
-    which put 3-bit files on most 16 GB cells."""
-    if v["quant_method"] != "gguf":
-        return (0, 0)
-    label, bits = v.get("quant_type"), v.get("quant_bits") or 0
-    if sid == "text.reasoning" and label == "Q8_0":
-        return (4, 0)
-    if label == "Q4_K_M":
-        return (3, 0)
-    if bits < 4 or label.startswith(("Q2", "Q3", "IQ2", "IQ3")):
-        return (1, bits)
-    return (2, -abs(bits - 4.89))   # closest to Q4_K_M
+def pick_file(feas: list[dict], sid: str, tid: str) -> list[dict]:
+    """The files that run on a tier, the one to use first (the guide's rule, site/guide.html).
+
+    A file with its own MEASURED or PUBLISHED score on the sub-area comes first (highest score), so a cell
+    never trades real evidence for a prediction. Otherwise, when GGUF files exist: Q4_K_M, else the smallest file named 4-bit or higher, Q8_0 first for long reasoning, a file
+    named 1- to 3-bit only when nothing larger runs, and one that fits over a tight one. PREDICTED file
+    scores come from a table by file type, not from the model, so they do not decide between files.
+    Without GGUF files (images, speech, retrieval): score, evidence, speed.
+    Until 2026-12-22 PREDICTED scores, then speed, decided for every model."""
+    def ns(v):
+        n = v["norm_score"].get(sid) or {}
+        return (-1.0 if n.get("value") is None else n["value"]), EV_ORDER.get(n.get("evidence_level"), -1)
+
+    def speed(v):
+        s = v["speed"].get(tid)
+        return s["value"] if s else -1.0
+
+    by_score = sorted(feas, key=lambda v: (*ns(v), speed(v), v["quant_bits"]), reverse=True)
+    real = [v for v in by_score if ns(v)[0] >= 0 and ns(v)[1] >= EV_ORDER["PUBLISHED"]]
+    if not any(v["quant_method"] == "gguf" for v in feas):
+        return by_score
+
+    def guide(v):
+        label, bits = v.get("quant_type") or "", v.get("quant_bits") or 0
+        fits = v["compute_fit"].get(tid) == "fits"
+        named = re.match(r"I?Q(\d)", label)
+        if v["quant_method"] != "gguf" or not named:      # original weights, other runtimes, F16
+            return (1, fits, 0, -bits)
+        if int(named.group(1)) < 4:
+            return (0, fits, 0, bits)
+        first = 2 if sid == "text.reasoning" and label == "Q8_0" and fits else 1 if label == "Q4_K_M" else 0
+        return (2, fits, first, -bits)
+    return real + sorted((v for v in by_score if v not in real), key=guide, reverse=True)
 
 
 def run_recipe(recipes: list[dict], tier_class: str, r: dict) -> dict | None:
@@ -213,18 +232,6 @@ def main() -> int:
                         and (v.get("native_low_bit")   # 2026-12.2: only natively low-bit models are exempt
                              or (v.get("bits_per_weight") or v.get("quant_bits") or 16) >= MIN_CELL_BITS)]
 
-                def ns(v, key="value"):
-                    x = (v["norm_score"].get(sid) or {}).get(key)
-                    return -1.0 if x is None else x
-
-                def ev_rank(v):
-                    e = (v["norm_score"].get(sid) or {}).get("evidence_level")
-                    return EV_ORDER.get(e, -1)
-
-                def sp(v):
-                    s = v["speed"].get(tid)
-                    return s["value"] if s else -1.0
-
                 if not feas:
                     fits = [v["compute_fit"].get(tid) for v in variants]
                     status = "unknown" if "unknown" in fits else "no"
@@ -233,7 +240,7 @@ def main() -> int:
                                   "norm_score": None, "norm_score_commercial": None, "speed": None,
                                   "run": None, "alternatives": [], "evidence_level": None})
                     continue
-                feas.sort(key=lambda v: (ns(v), ev_rank(v), default_pick(v, sid), sp(v), v["quant_bits"]), reverse=True)
+                feas = pick_file(feas, sid, tid)
                 best = feas[0]
                 bns = best["norm_score"].get(sid) or {}
                 spd = best["speed"].get(tid)
