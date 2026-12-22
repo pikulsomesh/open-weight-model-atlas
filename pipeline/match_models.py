@@ -79,6 +79,34 @@ def strip_chat(name: str) -> str:
     return n
 
 
+def linked_repo(hint: str | None) -> str | None:
+    if not hint:
+        return None
+    mm = HF_LINK.search(hint)
+    return mm.group(1) if mm else (hint if "/" in hint and " " not in hint else None)
+
+
+def wrong_links(rows: pd.DataFrame) -> set[str]:
+    """Source names whose Hub link belongs to another row of the same leaderboard. OpenVLM links
+    "MiniCPM-V-2.6" to the Mantis repository and "360VL-70B" to MiniCPM-Llama3-V-2_5, and keeping the best
+    value per metric then gave one model the other's score (2026-12-22). When several rows link to one
+    repository, only the row whose name is closest to the repository's keeps the link."""
+    by_repo: dict[str, set[str]] = defaultdict(set)
+    for name, hint in rows[["source_model", "match_hint"]].dropna().drop_duplicates().itertuples(index=False):
+        repo = linked_repo(str(hint))
+        if repo:
+            by_repo[repo.lower()].add(name)
+
+    def plain(n: str) -> str:
+        return re.sub(r"[^a-z0-9]+", "", n.lower().split("/")[-1])
+
+    out = set()
+    for repo, names in by_repo.items():
+        best = max(sorted(names), key=lambda n: difflib.SequenceMatcher(None, plain(n), plain(repo)).ratio())
+        out |= names - {best}
+    return out
+
+
 def load_decisions() -> dict[tuple[str, str], dict]:
     if not REVIEW.exists():
         return {}
@@ -112,6 +140,8 @@ def main() -> int:
     decisions = load_decisions()
     resolved: dict[tuple[str, str], tuple[str | None, float, str, str]] = {}
 
+    unlinked = {s: wrong_links(bdf[bdf["source"] == s]) for s, c in sources.items() if c.get("one_row_per_link")}
+
     for (src_id, name), grp in bdf.groupby(["source", "source_model"], sort=False):
         hint = grp["match_hint"].dropna().astype(str)
         hint = hint.iloc[0] if len(hint) else None
@@ -122,10 +152,7 @@ def main() -> int:
         wants_chat = metric in CHAT_METRICS
         cand, conf, method, reason = None, 0.0, "none", ""
 
-        link = None
-        if hint:
-            mm = HF_LINK.search(hint)
-            link = mm.group(1) if mm else (hint if "/" in hint and " " not in hint else None)
+        link = None if name in unlinked.get(src_id, ()) else linked_repo(hint)
         if link and link.lower() in ids:
             cand, conf, method = ids[link.lower()], 1.0, "hf_id" if matching == "hf_id" else "link"
         elif matching == "hf_id":

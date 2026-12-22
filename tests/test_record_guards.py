@@ -162,3 +162,23 @@ def test_invalid_measurements_are_left_out():
     names = {r["source_model"] for r in adapter_atlas_measured(None, src)}
     assert "openai/whisper-tiny" in names
     assert "Xpitfire/segformer-finetuned-segments-cmp-facade" not in names
+
+
+def test_one_repository_takes_one_leaderboard_row():
+    import pandas as pd
+
+    from pipeline.match_models import wrong_links
+
+    hub = "https://huggingface.co/"
+    rows = pd.DataFrame([
+        ("Mantis-8B-siglip-llama3", hub + "TIGER-Lab/Mantis-8B-siglip-llama3"),
+        ("MiniCPM-V-2.6", hub + "TIGER-Lab/Mantis-8B-siglip-llama3"),
+        ("360VL-70B", hub + "openbmb/MiniCPM-Llama3-V-2_5"),
+        ("MiniCPM-Llama3-V2.5", hub + "openbmb/MiniCPM-Llama3-V-2_5"),
+        ("Valley-Eagle", hub + "bytedance-research/Valley-Eagle-7B"),
+        ("valley2", hub + "bytedance-research/Valley-Eagle-7B"),
+        ("LLaVA-v1.5-7B", hub + "liuhaotian/llava-v1.5-7b"),
+        ("LLaVA-v1.5-7B (QLoRA)", hub + "liuhaotian/llava-v1.5-7b"),
+        ("LLaVA-InternLM2-7B (QLoRA)", hub + "xtuner/llava-internlm2-7b"),
+    ], columns=["source_model", "match_hint"])
+    assert wrong_links(rows) == {"MiniCPM-V-2.6", "360VL-70B", "valley2", "LLaVA-v1.5-7B (QLoRA)"}

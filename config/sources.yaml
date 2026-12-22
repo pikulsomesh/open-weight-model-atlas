@@ -475,6 +475,7 @@ sources:
     data_url: http://opencompass.openxlab.space/assets/OpenVLM.json
     access: static_json
     adapter: openvlm
+    one_row_per_link: true       # several rows can link to one repository, some of them wrongly
     refresh: irregular (file timestamp 2025-09-17 when checked)
     feeds:
       - {benchmark: MMMU_VAL, field: Overall, metric: mmmu_val, sub_areas: [vision.vqa]}

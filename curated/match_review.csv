@@ -58,3 +58,4 @@ vbench,LTX-Video (5s 768×512),,,human,,FIX,Lightricks/LTX-Video,video v1 review
 vbench,AnimateDiff-V1,,,human,,FIX,guoyww/animatediff-motion-adapter-v1-5,video v1 review 2026-12-07: Diffusers conversion of mm_sd_v15 (AnimateDiff v1 motion module)
 vbench,ModelScope,,,human,,FIX,ali-vilab/text-to-video-ms-1.7b,video v1 review 2026-12-07: row links damo-vilab/modelscope-damo-text-to-video-synthesis (not in inventory); ali-vilab/text-to-video-ms-1.7b is the Diffusers release of the same weights
 vbench,I2VGen-XL,,,human,,FIX,ali-vilab/i2vgen-xl,video v1 review 2026-12-07: official HF release; the trim-last-two-frames row is a variant protocol and stays unmatched
+openvlm,MiniCPM-V-2.6,openbmb/MiniCPM-V-2_6,0.6,name,,FIX,openbmb/MiniCPM-V-2_6,OpenVLM links this row to TIGER-Lab/Mantis-8B-siglip-llama3 (checked by Claude 2026-12-22)
