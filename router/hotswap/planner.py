@@ -21,12 +21,15 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 
+from .rules import find_steps, set_aside
+
 # What each route reads and writes. Text routes read text and write text.
 INPUT_KIND = {
     "vision.vqa": "image", "vision.ocr_document": "image", "vision.caption": "image",
     "speech.asr": "audio", "video.i2v": "image", "speech.tts": "text",
 }
 OUTPUT_KIND = {"imagegen.t2i": "image", "video.i2v": "video", "video.t2v": "video", "speech.tts": "audio"}
+READS_FILE = {"speech.asr", "vision.ocr_document", "vision.vqa", "vision.caption"}
 GENERATIVE = {"imagegen.t2i", "video.i2v", "video.t2v", "speech.tts"}
 
 ROUTE_TEXT = {
@@ -131,10 +134,14 @@ def extract_facts(text: str) -> list[str]:
 def _resolve_input(route: str, idx: int, steps: list[Step], attachments: list[str], clause: str) -> tuple[str, list[str]]:
     kind = INPUT_KIND.get(route)
     if kind is None:
+        # A text or picture step after one that read the user's file works on what was read.
+        src = next((s for s in reversed(steps) if OUTPUT_KIND.get(s.route, "text") == "text"), None)
+        if src and src.route in READS_FILE:
+            return f"step:{src.id}", [src.id]
         # text routes: chain on the previous step if the clause points back ("summarize it")
         if PRONOUN.search(clause):
-            if steps and OUTPUT_KIND.get(steps[-1].route, "text") == "text":
-                return f"step:{steps[-1].id}", [steps[-1].id]
+            if src:
+                return f"step:{src.id}", [src.id]
             if not steps:
                 return "last:text", []
         return "none", []
@@ -166,6 +173,14 @@ def _finish(routes_clauses: list[tuple[str, str]], attachments: list[str]) -> li
     return steps
 
 
+def last_route(session) -> str | None:
+    """Route of the newest assistant turn, so "make it darker" goes back to the image model."""
+    for t in reversed(getattr(session, "turns", None) or []):
+        if t.role == "assistant":
+            return t.route
+    return None
+
+
 def _attachment_default(attachments: list[str]) -> str | None:
     if "audio" in attachments:
         return "speech.asr"
@@ -181,14 +196,11 @@ class RulePlanner:
     def plan(self, text: str, attachments: list[str] | None = None, session=None) -> Plan:
         t0 = time.perf_counter()
         att = list(attachments or [])
-        rc = []
-        for i, c in enumerate(split_clauses(text)):
-            r = cue_route(c) or (_attachment_default(att) if i == 0 else None)
-            if r is None and rc:              # no cue: a modifier of the previous request ("Answer yes or no")
-                rc[-1] = (rc[-1][0], rc[-1][1] + ". " + c)
-                continue
-            rc.append((r or "text.chat", c))
-        return Plan(_finish(rc, att), extract_facts(text), self.name, (time.perf_counter() - t0) * 1e3)
+        rc = find_steps(text, att, last_route(session))
+        steps = _finish(rc, att)
+        if steps[0].input == "last:text" and set_aside(text)[1]:
+            steps[0].input = "none"           # work on the pasted words, not the last answer
+        return Plan(steps, extract_facts(text), self.name, (time.perf_counter() - t0) * 1e3)
 
 
 class EmbedPlanner:

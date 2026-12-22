@@ -32,11 +32,11 @@ SYSTEM = {
     "text.summarization": "Summarize faithfully and briefly. Do not add facts.",
     "vision.vqa": "Look at the image and answer briefly and concretely.",
     "vision.caption": "Describe the image in one or two sentences.",
-    "vision.ocr_document": "Read the document image. Answer with the exact text or number only.",
+    "vision.ocr_document": "Read the document image. If asked a question, answer with the exact text or number only. Otherwise copy the text exactly.",
     "speech.asr": "Transcribe the audio exactly.",
 }
 MAX_TOKENS = {"text.chat": 320, "text.reasoning": 512, "text.coding": 384, "text.summarization": 160,
-              "vision.vqa": 200, "vision.caption": 120, "vision.ocr_document": 48, "speech.asr": 400}
+              "vision.vqa": 200, "vision.caption": 120, "vision.ocr_document": 400, "speech.asr": 400}
 CLIP_WORDS = 55          # text-to-image prompts: CLIP reads 77 tokens; constraints go first
 
 
