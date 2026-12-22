@@ -1,0 +1,18 @@
+# How strongly each public benchmark rewards model size (tools/size_effect.py). Prints derived statistics to the job
+# log only; stores no source table. Manual, or a push to claude/** that changes the script.
+name: size-effect
+on:
+  workflow_dispatch:
+  push:
+    branches: ['claude/**']
+    paths: ['tools/size_effect.py', '.github/workflows/size-effect.yml']
+permissions:
+  contents: read
+jobs:
+  run:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q numpy pandas pyarrow requests pyyaml
+      - run: python tools/size_effect.py --atlas snapshots/2026-12.2/atlas-2026-12.2.json
