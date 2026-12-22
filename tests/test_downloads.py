@@ -87,3 +87,20 @@ def test_versions_and_lists(out):
     assert [r["version"] for r in table(out, "files")] == ["original", "original", "quantized_file"]
     m = {r["model_id"]: r for r in table(out, "models")}
     assert m["a/closed"]["quantized_files"] == "1" and m["a/open"]["license_conditions"] == "a;b" and m["a/open"]["parameters"] == "1000000000"
+
+
+def test_a_cell_score_is_withheld_with_the_file_it_belongs_to():
+    """score_variant_id names the scored file when the cell recommends another one (pipeline/build.py, pick_file)."""
+    from tools import redistribution as rd
+    q4 = rec("a/closed", "closed_m", SECRET, "Closed board", "Q4_K_M")
+    q4["norm_score"] = {}                                # the recommended file has no score of its own
+    cell = {"model_id": "a/closed", "sub_area": "text.chat", "compute_tier": "cpu_4c_16g", "best_variant_id": q4["id"],
+            "score_variant_id": "a/closed::bf16", "norm_score": 76.54, "norm_score_commercial": 76.54, "alternatives": []}
+    atlas = {"records": [rec("a/closed", "closed_m", SECRET, "Closed board"), q4], "cells": [cell], "references": []}
+    public = rd.redact(atlas, CONFIG)
+    assert public["cells"][0]["norm_score"] is None and public["cells"][0]["withheld"] is True
+    assert rd.leaks(public, CONFIG) == []
+    opened = {"records": [rec("a/open", "open_m", 0.5, "Open board"), {**q4, "id": "a/open::Q4_K_M", "model_id": "a/open"}], "references": [],
+              "cells": [{**cell, "model_id": "a/open", "best_variant_id": "a/open::Q4_K_M", "score_variant_id": "a/open::bf16"}]}
+    public = rd.redact(opened, CONFIG)
+    assert public["cells"][0]["norm_score"] == 76.54 and rd.leaks(public, CONFIG) == []
