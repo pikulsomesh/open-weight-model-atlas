@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TIERS = ROOT / "config" / "compute_tiers.yaml"
 CALIB_DIR = ROOT / "bench" / "calibration"
 CALIB_JSON = CALIB_DIR / "backend_efficiency.json"
-DEFAULT_GLOBS = ["bench/results/*.csv", "bench/results/community/*.csv"]
+DEFAULT_GLOBS = ["bench/results/*.csv"]
 
 
 def half_precision_rows() -> set[tuple[str, str]]:
