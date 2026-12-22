@@ -1,0 +1,27 @@
+# Checks that the atlas updates themselves ran (tools/update_watch.py watchdog). GitHub can drop or
+# delay scheduled runs, and a run that never started cannot report itself. Starts a missed weekly or
+# daily run and opens an issue if no update has reached main for more than 3 days.
+name: atlas-watchdog
+
+on:
+  schedule:
+    - cron: "33 2,10,14,20 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: write
+
+concurrency:
+  group: atlas-watchdog
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tools/update_watch.py watchdog --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
