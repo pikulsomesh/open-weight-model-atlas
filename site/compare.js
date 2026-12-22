@@ -179,7 +179,7 @@
       row("Speed", `${metric ? esc(`${SPEED[metric]?.[0] || metric}${SPEED[metric]?.[1] ? "; " + SPEED[metric][1] : ""}`) : ""}${sp.note ? ` <em>${esc(sp.note)}</em>` : ""}`, p.map((x, i) => {
         if (!runs[i]) return none(x.fit === "no" ? "does not fit" : "not known");
         if (!x.speed) return none("not measured yet");
-        return `<strong>${num(x.speed.value)}</strong>${x.speed.std != null ? ` ± ${num(x.speed.std)}` : ""} ${x.speed.metric !== metric ? esc(SPEED[x.speed.metric]?.[0] || x.speed.metric) : ""} ${TAG[sp.marks[i]]("fastest")}<span class="cmp-sub">${esc(LAB.speed(x.speed.metric, x.speed.value))}</span><span class="cmp-sub">${ev(x.speed.evidence_level)}</span>`;
+        return `<strong>${x.speed.low != null ? x.speed.value : num(x.speed.value)}</strong>${x.speed.std != null ? ` ± ${num(x.speed.std)}` : x.speed.low != null ? ` (${x.speed.low} to ${x.speed.high})` : ""} ${x.speed.metric !== metric ? esc(SPEED[x.speed.metric]?.[0] || x.speed.metric) : ""} ${TAG[sp.marks[i]]("fastest")}<span class="cmp-sub">${esc(LAB.speed(x.speed.metric, x.speed.value))}</span><span class="cmp-sub">${ev(x.speed.evidence_level)}</span>`;
       })),
     ];
     if (p.some((x) => x.rec?.quality_retained_pct?.value != null)) {

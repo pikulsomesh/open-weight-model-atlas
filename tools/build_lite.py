@@ -29,6 +29,9 @@ FILE_COLS = ["quant_method", "quant_type", "bits_per_weight", "quant_bits", "dis
 FEAS = ["no", "fits", "tight"]
 
 
+NO_REASON = ["memory", "format", "low_bit_only"]  # site/lite.js reads the position
+
+
 class Strings:
     """Every distinct string once; rows hold its position."""
 
@@ -62,7 +65,10 @@ def representative(recs: list[dict]) -> dict:
 
 
 def speed_row(st: Strings, s: dict | None) -> list | None:
-    return [s["value"], st.add(s["metric"]), st.add(s["evidence_level"]), s.get("std")] if s else None
+    if not s:
+        return None
+    row = [s["value"], st.add(s["metric"]), st.add(s["evidence_level"]), s.get("std")]
+    return row + [s["low"], s["high"]] if s.get("low") is not None else row  # likely range of a PREDICTED speed
 
 
 def file_row(st: Strings, rec: dict, sub: str) -> list:
@@ -97,9 +103,9 @@ def lite(task: dict) -> tuple[dict, dict | None]:
         rows = []
         for c in cells:
             fits = c.get("best_variant_id") and c["feasibility"] in FEAS[1:]
-            if not fits:  # no file for this device; -1 - tier marks "memory need unknown"
+            if not fits:  # no file for this device; -1 - tier marks "memory need unknown", + 100 per NO_REASON step
                 t = tiers.index(c["compute_tier"])
-                rows.append(-1 - t if c["feasibility"] == "unknown" else t)
+                rows.append(-1 - t if c["feasibility"] == "unknown" else t + 100 * NO_REASON.index(c.get("no_reason") or "memory"))
                 continue
             rows.append(trim([tiers.index(c["compute_tier"]), FEAS.index(c["feasibility"]), pos[c["best_variant_id"]],
                               st.add(c.get("quant_label")), c.get("norm_score"), speed_row(st, c.get("speed")),
