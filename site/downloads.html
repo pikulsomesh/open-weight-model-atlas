@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get the data · Open-Weight Model Atlas</title>
+  <meta name="description" content="Download the Open-Weight Model Atlas as CSV or JSON: models, files, memory, speeds, licenses and scores, with every column explained.">
+  <script src="theme.js"></script>
+  <script src="counter.js" defer></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="downloads.css">
+</head>
+<body>
+  <header class="top">
+    <a href="index.html" class="brand">Open-Weight Model Atlas</a>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
+  </header>
+  <main class="prose">
+    <!-- AUTHOR-REWRITE: page copy is a draft; rework in your own words. -->
+    <h1>Get the data</h1>
+    <p class="lede">The models, files, memory needs, speeds, licenses and scores behind this site, as tables you can open in a spreadsheet or read from code. Free to use with credit.</p>
+    <p id="dl-status" role="status">Loading the file list…</p>
+
+    <div id="dl" hidden>
+      <p><a id="dl-zip" class="btn-primary" download>Download all tables</a> <span id="dl-date" class="muted"></span></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Table</th><th scope="col">Rows</th><th scope="col">Download</th></tr></thead>
+          <tbody id="dl-tables"></tbody>
+        </table>
+      </div>
+      <p class="small muted">Use CSV for a spreadsheet and JSON for code. The files are rebuilt whenever the atlas data changes, so keep a copy of the ones you used.</p>
+
+      <h2 id="columns">What each column means</h2>
+      <div id="dl-columns"></div>
+
+      <h2 id="code">Read it from code</h2>
+      <p>These addresses stay the same and always return the current data. No key or sign-up is needed.</p>
+      <pre id="dl-code" tabindex="0"></pre>
+      <p>Columns may be added to these files. If one is ever renamed or removed, the new files get a new address with <code>v2</code> in it. <a id="dl-package">datapackage.json</a> lists every column, row count and checksum in a <a href="https://datapackage.org/">standard format</a>, and <a id="dl-sums">SHA256SUMS</a> lets you check a download.</p>
+
+      <h2 id="terms">What you may do with it</h2>
+      <p>The atlas's own work is under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>: use it for anything, including commercially, as long as you give credit. That covers the selection of models, the license tiers, the memory and speed figures, and the tests we ran.</p>
+      <p>Benchmark scores made by other projects keep those projects' terms. We include a score only when its source clearly allows it. Credit these sources as well when you use their scores:</p>
+      <ul id="dl-open"></ul>
+      <p>For the sources below we found no clear permission to pass their scores on. Their scores are left blank and marked <code>withheld</code>, with a link to look them up. Atlas scores calculated from them are blank too.</p>
+      <ul id="dl-closed"></ul>
+      <p class="small muted">License tiers are guidance, not legal advice. Read a model's own license before you rely on it.</p>
+
+      <h2 id="cite">How to cite</h2>
+      <p id="dl-cite"></p>
+      <pre id="dl-bib" tabindex="0"></pre>
+      <button type="button" id="dl-copy">Copy BibTeX</button> <span id="dl-copied" role="status" class="small muted"></span>
+    </div>
+  </main>
+  <footer id="footer">
+    Atlas data: CC BY 4.0, except benchmark scores from others. Code: MIT.
+    <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
+  </footer>
+  <script src="config.js"></script>
+  <script src="downloads.js"></script>
+</body>
+</html>
