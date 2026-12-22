@@ -208,50 +208,10 @@ def eee(http: Http, idx: dict) -> None:
         say(f"\n`{b['first']}`\n```\n{(body or b'')[:1500].decode('utf-8', 'replace')}\n```")
 
 
-def opencompass(http: Http, idx: dict) -> None:
-    """Is there a newer OpenVLM table? The board's page code, the server's file date and OpenCompass's own site."""
-    say("\n## OpenCompass multimodal boards\n")
-    import re
-
-    import requests
-    r = requests.head("http://opencompass.openxlab.space/assets/OpenVLM.json", timeout=30, allow_redirects=True)
-    say(f"- OpenVLM.json: {r.status_code}, Last-Modified {r.headers.get('Last-Modified')}")
-    for sp in ("open_vlm_leaderboard", "openvlm_video_leaderboard"):
-        j = http.get_json(f"{HF}/api/spaces/opencompass/{sp}") or {}
-        say(f"- Space {sp}: modified {j.get('lastModified')}; license {(j.get('cardData') or {}).get('license')}; "
-            f"files {[s['rfilename'] for s in j.get('siblings', [])]}")
-        for f in ("meta_data.py", "app.py"):
-            t = http.get(f"{HF}/spaces/opencompass/{sp}/raw/main/{f}")
-            say(f"    - {f} addresses: {sorted(set(re.findall(r'https?://[^ )>]+json', (t or b'').decode('utf-8', 'replace'))))}")
-    base = "https://rank.opencompass.org.cn"
-    done: set[str] = set()
-    for page_url in (f"{base}/leaderboard/image-vlm", f"{base}/leaderboard-multimodal-official"):
-        page = requests.get(page_url, timeout=30).text
-        todo = [u for u in re.findall(r'(?:src|href)="([^"]+\.js)"', page) if "cdnjs" not in u and "react" not in u]
-        say(f"\n### {page_url}\n\nscripts {todo}")
-        for u in todo:
-            u = u if u.startswith("http") else base + "/" + u.lstrip("/")
-            if u in done or len(done) > 60:
-                continue
-            done.add(u)
-            t = requests.get(u, timeout=60).text
-            todo += [f"{u.rsplit('/', 1)[0]}/{c.split('/')[-1]}" for c in
-                     re.findall(r'["\'`](?:\./|assets/|/assets/)?([\w./-]*(?:rank|leaderboard|vlm|official)[\w.-]*\.js)["\'`]', t)]
-            for w in (r"baseURL", r"listModelRankings", r"listMonthlyNewRankings", r"image-vlm", r"/api/v\d/rank", r"gw/", r"\.json[\"'`]"):
-                for m in list(re.finditer(w, t))[:4]:
-                    say(f"- `{u.rsplit('/', 1)[1]}` {w}: `{t[max(0, m.start() - 160):m.end() + 220]!r}`")
-    for path in ("rank/listModelRankings", "rank/listMonthlyNewRankings", "rank/listNewModels", "rank/listNewModelsV2", "rank/listNewInfo"):
-        for root in ("/gw/opencompass-be/api/v1/", "/api/v1/", "/gw/api/v1/"):
-            for how in ("get", "post"):
-                r = requests.request(how, base + root + path, timeout=30, **({"json": {}} if how == "post" else {}))
-                if "json" in r.headers.get("content-type", ""):
-                    say(f"- {how.upper()} {root}{path}: {r.status_code} `{r.text[:1200]}`")
-
-
 def main() -> int:
     http, idx = Http(token=get_key("HF_TOKEN")), atlas_index()
     say(f"# Score source probe\n\nAtlas originals: {len(idx)}")
-    every = {f.__name__: f for f in (hub_benchmarks, mteb, gradio, misc, eee, opencompass)}
+    every = {f.__name__: f for f in (hub_benchmarks, mteb, gradio, misc, eee)}
     for f in [every[n] for n in sys.argv[1:]] or every.values():
         try:
             f(http, idx)

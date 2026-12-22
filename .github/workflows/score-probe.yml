@@ -1,6 +1,6 @@
 # Checks which public score sources answer, their terms and how many atlas models they cover
 # (tools/score_probe.py). Reports only; the atlas is not changed. Manual dispatch, or a push to
-# claude/** whose head commit message contains "[score-probe]", or "[score-probe eee,opencompass]" to run only the named parts.
+# claude/** whose head commit message contains "[score-probe]", or "[score-probe eee,gradio]" to run only the named parts.
 # Also compares every source with our stored copy (tools/source_dates.py).
 name: score-probe
 
