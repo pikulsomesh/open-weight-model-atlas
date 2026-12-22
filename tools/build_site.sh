@@ -22,6 +22,8 @@ if [ -f site/data/atlas.json ]; then
   python3 tools/build_model_links.py site/data/atlas.json "$OUT/data/links"
   # Per-task data files so a visitor downloads one task, not the whole snapshot.
   python3 tools/split_atlas.py site/data/atlas.json "$OUT/data/atlas" && rm "$OUT/data/atlas.json"
+  # The home page's own small files (list and cards), made from the per-task files.
+  python3 tools/build_lite.py "$OUT/data/atlas"
 fi
 rm -rf "$OUT/data/changes" "$OUT/feed.xml"   # left over from a local render
 # What's new page: weekly change summaries and the RSS feed (from data/changes, see docs/live_updates.md).
