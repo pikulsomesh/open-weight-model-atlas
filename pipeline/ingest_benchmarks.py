@@ -181,26 +181,43 @@ def adapter_mteb(http: Http, src: dict) -> list[dict]:
         return bool(langs) and all(str(x).startswith("eng") for x in langs)
 
     df = df[df.apply(keep, axis=1)]
+    df["model_revision"] = df["model_revision"].fillna("no_revision_available").astype(str)
     per_task = df.groupby(["model_name", "model_revision", "task_name"])["score"].mean().reset_index()
     out = []
     canon = src["canonical_settings"][feed["metric"]]
     n_tasks = len(tasks)
-    for (model, rev), g in per_task.groupby(["model_name", "model_revision"]):
+    n_joined = 0
+    for model, g in per_task.groupby("model_name"):
         if g["task_name"].nunique() < n_tasks:
             continue
-        val = float(g["score"].mean())
+        j = join_mteb_revisions(g)
+        by_rev = j.groupby("model_revision").size().sort_values(ascending=False)
+        n_joined += len(by_rev) > 1
+        revs = f"revision {by_rev.index[0]}" if len(by_rev) == 1 else \
+            "revisions joined per task: " + ", ".join(f"{r} ({n})" for r, n in by_rev.items())
+        val = float(j["score"].mean())
         out.append(row(
             source=src["id"], source_model=model, match_hint=model, metric=feed["metric"],
             value=val, unit="fraction" if val <= 1 else "percent", higher_is_better=True,
-            settings=f"{canon}; revision {rev}", as_of=today(),
+            settings=f"{canon}; {revs}", as_of=today(),
             url=f"https://huggingface.co/spaces/mteb/leaderboard?benchmark_name=MTEB%28eng%2C+v2%29",
-            extra={"revision": rev}))
-    # one row per model: prefer the latest-listed revision with full coverage
-    dedup: dict[str, dict] = {}
-    for o in out:
-        dedup[o["source_model"]] = o
-    log(f"benchmarks: mteb: {len(dedup)} models with all {n_tasks} MTEB(eng, v2) tasks")
-    return list(dedup.values())
+            extra={"revision": by_rev.index[0], "tasks_by_revision": {str(r): int(n) for r, n in by_rev.items()}}))
+    log(f"benchmarks: mteb: {len(out)} models with all {n_tasks} MTEB(eng, v2) tasks; "
+        f"{n_joined} of them only after joining revisions")
+    return out
+
+
+def join_mteb_revisions(g: pd.DataFrame) -> pd.DataFrame:
+    """One row per task for one model, taking each task from a single revision, as the MTEB leaderboard
+    does (mteb BenchmarkResults.join_revisions). The leaderboard prefers the model's registered main revision,
+    which the results dataset does not name, so the revision holding the most tasks stands in for it; then an
+    explicit revision wins over "no_revision_available" / "external"; then the last revision id, for a stable order.
+    When one revision has every task, all tasks come from it."""
+    size = g.groupby("model_revision")["task_name"].nunique()
+    k = g.assign(_n=-g["model_revision"].map(size),
+                 _x=g["model_revision"].isin(["no_revision_available", "external"]))
+    return k.sort_values(["task_name", "_n", "_x", "model_revision"], ascending=[True, True, True, False]).drop_duplicates("task_name")[
+        ["model_revision", "task_name", "score"]]
 
 
 # ------------------------------------------------------------------ OpenVLM
@@ -689,6 +706,85 @@ HF_LINK_RX = re.compile(r"huggingface\.co/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)")
 
 MODEL_INDEX_MAP += [(r"imagenet", "imagenet_top1"), (r"coco", "coco_box_map"), (r"ade20k", "ade20k_miou")]
 
+# ------------------------------------------------------------------ OmniDocBench (document parsing)
+def _squash(s: str) -> str:
+    """Name key for joining the README's result table to its model-weights table."""
+    return re.sub(r"[^a-z0-9]", "", s.lower())
+
+
+def adapter_omnidocbench(http: Http, src: dict) -> list[dict]:
+    """OmniDocBench README (HTML tables). The end-to-end result table is the one whose header has
+    "Model Name", "Methods" and "Overall"; a second table names the weights each model was run with,
+    and its Hugging Face links give the repo ids (aliases in sources.yaml win over them)."""
+    body = http.get(src["data_url"])
+    if body is None:
+        return []
+    links: dict[str, str] = {}
+    board: list[list[str]] = []
+    for tb in re.findall(r"<table.*?</table>", body.decode("utf-8", "replace"), re.S | re.I):
+        rows = html_rows(tb)
+        head = [_cell(c) for c in rows[0]] if rows else []
+        if head[:2] == ["Model Name", "Methods"] and any(h.startswith("Overall") for h in head):
+            board = board or rows
+        elif head[:1] == ["Model Name"] and any("Weights" in h for h in head):
+            for c in rows[1:]:
+                hf = HF_LINK_RX.search(c[2]) if len(c) > 2 else None
+                if hf and not re.match(r"(docs|spaces|datasets)/", hf.group(1)):
+                    links.setdefault(_squash(_cell(c[0])), hf.group(1))
+    if not board:
+        log("benchmarks: omnidocbench: result table not found (README layout changed?)")
+        return []
+    head = [_cell(c) for c in board[0]]
+    ov = next(i for i, h in enumerate(head) if h.startswith("Overall"))
+    out = []
+    for cells in board[1:]:
+        txt = [_cell(c) for c in cells]
+        v = _num(txt[ov]) if len(txt) == len(head) else None
+        if v is None or not 0 < v <= 100:
+            continue
+        out.append(row(
+            source=src["id"], source_model=txt[0], match_hint=_hint(src, txt[0], links.get(_squash(txt[0]))),
+            metric="omnidocbench", value=v / 100.0, unit="fraction", higher_is_better=True,
+            settings=src["canonical_settings"]["omnidocbench"], as_of=None, url=src["url"],
+            extra={"methods": txt[1], "size": txt[2], **dict(zip(head[ov + 1:], txt[ov + 1:]))}))
+    log(f"benchmarks: omnidocbench: {len(out)} rows, {sum(1 for r in out if r['match_hint'])} with a repo id")
+    return out
+
+
+# ------------------------------------------------------------------ Roboflow COCO leaderboard (detection)
+def adapter_roboflow_coco(http: Http, src: dict) -> list[dict]:
+    """Roboflow model leaderboard: one harness (supervision) for every detector on COCO val2017.
+    The file is `const results = [...]`. It names no HF repos, so only rows in `aliases` can match;
+    `alias_params` repeats the board's parameter count, and a row whose count changed is left out,
+    because a re-released checkpoint under the same name is a different model."""
+    body = http.get(src["data_url"])
+    if body is None:
+        return []
+    t = body.decode("utf-8", "replace")
+    res = json.loads(t[t.index("["):t.rindex("]") + 1])
+    want = src.get("alias_params") or {}
+    out = []
+    for r in res:
+        m, v = r.get("metadata") or {}, r.get("map50_95")
+        if not isinstance(v, (int, float)):
+            continue
+        name, n = str(m.get("model")), m.get("param_count")
+        hint = _hint(src, name)
+        if hint and name in want and want[name] != n:
+            log(f"benchmarks: roboflow_coco: {name} has {n} parameters, expected {want[name]}; not matched")
+            hint = None
+        p = m.get("run_parameters") or {}
+        run = "; ".join(f"{k} {p[k]}" for k in ("imgsz", "conf") if k in p)
+        out.append(row(
+            source=src["id"], source_model=name, match_hint=hint, metric="coco_box_map", value=float(v),
+            unit="fraction", higher_is_better=True,
+            settings=src["canonical_settings"]["coco_box_map"] + (f"; {run}" if run else ""),
+            as_of=str(m.get("run_date") or "")[:10] or None, url=src["url"], license_hint=m.get("license"),
+            extra={"param_count": n, "map50": r.get("map50"), "code": m.get("github_url")}))
+    log(f"benchmarks: roboflow_coco: {len(out)} rows")
+    return out
+
+
 ADAPTERS = {
     "atlas_measured": adapter_atlas_measured,
     "timm_imagenet": adapter_timm_imagenet,
@@ -707,6 +803,8 @@ ADAPTERS = {
     "omnibench": adapter_omnibench,
     "voicebench": adapter_voicebench,
     "bigcodebench": adapter_bigcodebench,
+    "omnidocbench": adapter_omnidocbench,
+    "roboflow_coco": adapter_roboflow_coco,
 }
 
 

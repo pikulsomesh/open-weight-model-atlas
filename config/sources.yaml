@@ -418,6 +418,8 @@ sources:
       - {benchmark: "MTEB(eng, v2)", metric: mteb_mean, sub_areas: [retrieval.embeddings]}
     canonical_settings:
       mteb_mean: "MTEB(eng, v2), mean of 41 task main scores, test split, English subsets; all 41 tasks required"
+    # Results of one model can sit under several revisions; the adapter joins them task by task, as the
+    # MTEB leaderboard does, and lists the revisions in settings (2026-12-21).
     # Task list pinned from mteb/benchmarks/benchmarks/benchmarks.py (MTEB_EN), read 2026-11-30.
     # [task, subset filter]; subset null = all English-only subsets of the task.
     pinned_tasks:
@@ -819,6 +821,94 @@ sources:
     matching: name
     verified_on: 2026-12-06
 
+  # ---- 2026-12-21: published scores for thin tasks (OCR, object detection)
+  - id: omnidocbench
+    name: OmniDocBench end-to-end document parsing results
+    url: https://github.com/opendatalab/OmniDocBench
+    data_url: https://raw.githubusercontent.com/opendatalab/OmniDocBench/main/README.md
+    access: github_raw
+    adapter: omnidocbench
+    refresh: irregular (README table; last update 2026-12-17 when checked)
+    feeds:
+      - {metric: omnidocbench, sub_areas: [vision.ocr_document]}
+    canonical_settings:
+      omnidocbench: "OmniDocBench README end-to-end table (v1.6 data and code or later), Overall = mean of (1 - text edit distance), table TEDS and formula CDM"
+    # The README's own weights table supplies most repo ids. Aliases: rows it does not link, and repos
+    # renamed since (the old Hub address now opens the listed one; checked 2026-12-21).
+    aliases:
+      "PaddleOCR-VL-1.6": PaddlePaddle/PaddleOCR-VL-1.6
+      "MiniCPM-OCR 1.0": openbmb/MiniCPM-OCR-1.0
+      "MinerU-2.5": opendatalab/MinerU2.5-2509-1.2B
+      "DeepSeek-OCR 2": deepseek-ai/DeepSeek-OCR-2
+      "Qwen3-VL-235B": Qwen/Qwen3-VL-235B-A22B-Instruct
+      "dots.ocr": dots-studio/dots.ocr
+      "TeleOCR": XingChen-AGI/TeleOCR
+      "Youtu-Parsing-Omni": tencent/Youtu-Parsing-Omni
+    notes: >
+      Page-level document parsing (text, tables, formulas), so it scores the dedicated OCR models that
+      OCRBench does not cover. Rows are run by the benchmark authors or added by them for submitters; the
+      README does not mark which. Not matched on purpose: olmOCR (the README names no checkpoint) and
+      MonkeyOCR V2 (no size given; several sizes exist).
+    terms: "Repository license: Apache License 2.0 (LICENSE). The page images are for research use only; the atlas stores no images."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "Ouyang et al., OmniDocBench, CVPR 2025; opendatalab/OmniDocBench, Apache-2.0."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-21
+
+  - id: roboflow_coco
+    name: Roboflow computer vision model leaderboard (COCO)
+    url: https://leaderboard.roboflow.com/
+    data_url: https://raw.githubusercontent.com/roboflow/model-leaderboard/main/static/aggregate_results.js
+    access: github_raw
+    adapter: roboflow_coco
+    refresh: irregular (runs dated 2025-06 to 2025-07 when checked)
+    feeds:
+      - {metric: coco_box_map, sub_areas: [vision.classification_detection]}
+    canonical_settings:
+      coco_box_map: "Roboflow model leaderboard, COCO val2017 box mAP@[.50:.95], one harness (supervision)"
+    aliases:
+      "RT-DETRv1 r18vd": PekingU/rtdetr_r18vd
+      "RT-DETRv1 r34vd": PekingU/rtdetr_r34vd
+      "RT-DETRv1 r50vd": PekingU/rtdetr_r50vd
+      "RT-DETRv1 r101vd": PekingU/rtdetr_r101vd
+      "RT-DETRv2-S": PekingU/rtdetr_v2_r18vd
+      "RT-DETRv2-M*": PekingU/rtdetr_v2_r34vd
+      "RT-DETRv2-L": PekingU/rtdetr_v2_r50vd
+      "RT-DETRv2-X": PekingU/rtdetr_v2_r101vd
+      "RF-DETR-B": Roboflow/rf-detr-base
+      "D-FINE-N": ustc-community/dfine-nano-coco
+      "D-FINE-S": ustc-community/dfine-small-coco
+      "D-FINE-M": ustc-community/dfine-medium-coco
+      "D-FINE-L": ustc-community/dfine-large-coco
+      "D-FINE-X": ustc-community/dfine-xlarge-coco
+      "D-FINE-S-Objects365+COCO": ustc-community/dfine-small-obj2coco
+      "D-FINE-M-Objects365+COCO": ustc-community/dfine-medium-obj2coco
+      "D-FINE-L-Objects365+COCO": ustc-community/dfine-large-obj2coco-e25
+      "D-FINE-X-Objects365+COCO": ustc-community/dfine-xlarge-obj2coco
+      "yolov10n": jameslahm/yolov10n
+      "yolov10s": jameslahm/yolov10s
+      "yolov10m": jameslahm/yolov10m
+      "yolov10b": jameslahm/yolov10b
+      "yolov10l": jameslahm/yolov10l
+      "yolov10x": jameslahm/yolov10x
+    alias_params:
+      "RF-DETR-B": 32174530
+    notes: >
+      Third-party runs, unlike the self-reported COCO numbers on model cards, which stay unscored. Repos that
+      hold several sizes in one place (Ultralytics/YOLOv8, YOLO11) are not matched: no single row is "the"
+      model. RF-DETR-L is not matched: the board ran a 135.6M-parameter checkpoint, the Hub repo now holds a
+      33.9M one. The board's DEIM-D-FINE-N row repeats DEIM-D-FINE-S and is not matched. The best open score
+      here is the best on this board, which has no result after 2025-07.
+    terms: "Repository license: MIT License, Copyright (c) 2024 Roboflow."
+    terms_status: VERIFIED
+    redistributable: true
+    attribution: "Roboflow model leaderboard (github.com/roboflow/model-leaderboard), MIT."
+    covers_open_weight: true
+    matching: hf_id
+    verified_on: 2026-12-21
+
   - id: hf_model_index
     name: Model-card evaluation results (model-index)
     url: https://huggingface.co/docs/hub/model-cards#evaluation-results
@@ -845,7 +935,7 @@ linked_only:
     name: COCO detection / ADE20K segmentation (papers, model cards)
     url: https://cocodataset.org/
     sub_areas: [vision.classification_detection, vision.segmentation]
-    reason: "No maintained cross-model leaderboard with uniform settings; only self-reported model-card numbers (raw, not normalized)."
+    reason: "Self-reported COCO and ADE20K numbers on model cards stay raw. COCO detection is scored from roboflow_coco (one harness) since 2026-12-21; ADE20K is measured by the atlas."
   - id: open_asr_leaderboard
     name: Open ASR Leaderboard
     url: https://huggingface.co/spaces/hf-audio/open_asr_leaderboard

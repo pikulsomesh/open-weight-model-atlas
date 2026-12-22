@@ -71,7 +71,8 @@ For a quantized record of the same model:
 2. Otherwise `s_quant = s_original × quality_retained_pct / 100`, where `quality_retained_pct` comes from, in order: a MEASURED or PUBLISHED same-model comparison; else `curated/quant_retention.csv` by (quant method, bits, size bucket, area), which is PREDICTED.
 3. The variant's `norm_score.evidence_level` is the weakest of its inputs, so most quantized scores will be PREDICTED until measured.
 4. Ternary and binary variants follow the same rule. Natively trained low-bit models (`native_low_bit: true`) are their own model, not a quant of another, so they get direct scores, not a retention factor.
-5. In the compute × model matrix each cell shows the score of the variant chosen for that tier (`04_compute_tiers.md`, cell rule).
+5. When the file chosen for a tier has no score because its loss was never measured, the cell's `norm_score` stays null and `full_size_score` carries the original weights' score with its own evidence level. The site labels it "Scored at full size, loss not measured". It is never ranked, and it is not a fourth evidence level.
+6. In the compute × model matrix each cell shows the score of the variant chosen for that tier (`04_compute_tiers.md`, cell rule).
 
 ## 6. Sensitivity analysis (reported in the paper and on the methodology page)
 
@@ -105,3 +106,4 @@ For each sub-area, recompute scores under each alternative and report: Kendall �
 - 2026-11-30 · v0.1.0 · First draft.
 - 2026-11-30 · v0.2.0 · Owner sign-off: commercial (A+B) frontier is its own column (`value_commercial`, `frontier` on references); coverage threshold 0.5 confirmed; low-bit and matrix-cell notes added.
 - 2026-11-30 · v0.3.0 · Edge scope: `edge` frontier added to `references[]` (best `role: edge` model); scores still normalized against the overall reference, which keeps larger models as ceilings.
+- 2026-12-21 · v0.3.1 · `full_size_score` on matrix cells (§5.5): the full-size score is shown, unranked, when the fitting file's quality loss is unknown. No score changes.

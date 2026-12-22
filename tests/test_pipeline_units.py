@@ -207,3 +207,14 @@ def test_pinned_variant_keeps_its_license_tag():
 
     k = ih.pinned_info(H(), "someone/tuned-gguf")
     assert ih.lic_tag(k) == "cc-by-nc-4.0" and k["id"] == "someone/tuned-gguf"
+
+
+def test_full_size_score_only_when_the_file_has_no_score():
+    from pipeline.build import full_size_score
+    s = {"value": 90.0, "value_commercial": 95.0, "evidence_level": "PUBLISHED"}
+    orig = {"id": "m::bf16", "norm_score": {"text.coding": s}}
+    q4 = {"id": "m::q4", "norm_score": {}}
+    assert full_size_score(orig, q4, "text.coding") == {**s, "record_id": "m::bf16"}
+    assert full_size_score(orig, {"id": "m::q4", "norm_score": {"text.coding": {"value": 88.0}}}, "text.coding") is None
+    assert full_size_score(orig, orig, "text.coding") is None
+    assert full_size_score({"id": "m::bf16", "norm_score": {}}, q4, "text.coding") is None

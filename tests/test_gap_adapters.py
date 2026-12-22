@@ -50,3 +50,30 @@ def test_mmau_skips_baselines_and_uses_test_avg():
         {"info": {"name": "Gemma 3n", "size": "4B", "type": "open_access"}, "Avg": {"Test-mini": "58.00", "Test": "55.20"}}]}
     rows = ib.adapter_mmau(Stub(json.dumps(board)), src("mmau", "mmau", aliases={"Gemma 3n (4B)": "google/gemma-3n-E4B-it"}))
     assert [(r["match_hint"], round(r["value"], 3)) for r in rows] == [("google/gemma-3n-E4B-it", 0.552)]
+
+
+def test_omnidocbench_joins_weights_table_and_aliases():
+    page = ("<table><tr><td>Model Name</td><td>Methods</td><td>Size</td><td>Overall&#x2191;</td><td>TextEdit</td></tr>"
+            "<tr><td>GLM-OCR</td><td>Specialized VLMs</td><td>0.9B</td><td>95.22</td><td>0.044</td></tr>"
+            "<tr><td>dots.ocr</td><td>Specialized VLMs</td><td>3B</td><td>90.77</td><td>0.048</td></tr>"
+            "<tr><td>Marker</td><td>Pipeline Tools</td><td>-</td><td>78.44</td><td>0.157</td></tr></table>"
+            "<table><tr><th>Model Name</th><th>Official Website</th><th>Evaluation Version/Model Weights</th></tr>"
+            '<tr><td>GLM-OCR</td><td>x</td><td><a href="https://huggingface.co/zai-org/GLM-OCR">w</a></td></tr>'
+            '<tr><td>dots.ocr</td><td>x</td><td><a href="https://huggingface.co/rednote-hilab/dots.ocr">w</a></td></tr>'
+            '<tr><td>Marker</td><td>x</td><td>1.8.2</td></tr></table>')
+    rows = ib.adapter_omnidocbench(Stub(page), src("omnidocbench", "omnidocbench", aliases={"dots.ocr": "dots-studio/dots.ocr"}))
+    assert [(r["source_model"], r["match_hint"], round(r["value"], 4)) for r in rows] == [
+        ("GLM-OCR", "zai-org/GLM-OCR", 0.9522), ("dots.ocr", "dots-studio/dots.ocr", 0.9077), ("Marker", None, 0.7844)]
+    assert rows[0]["settings"] == "CANON" and rows[0]["evidence_level"] == "PUBLISHED"
+    assert ib.adapter_omnidocbench(Stub("<p>moved</p>"), src("omnidocbench", "omnidocbench")) == []
+
+
+def test_roboflow_coco_alias_and_changed_checkpoint():
+    def r(name, n, v):
+        return {"metadata": {"model": name, "param_count": n, "run_date": "2025-07-01T00:00:00+00:00",
+                             "run_parameters": {"imgsz": 640, "conf": 0.001}}, "map50_95": v}
+    page = "const results = " + json.dumps([r("D-FINE-S", 10, 0.485), r("RF-DETR-B", 99, 0.53), r("yolo11n", 2, 0.385)]) + ";"
+    rows = ib.adapter_roboflow_coco(Stub(page), src(
+        "roboflow_coco", "coco_box_map", aliases={"D-FINE-S": "a/s", "RF-DETR-B": "a/b"}, alias_params={"RF-DETR-B": 32}))
+    assert [r["match_hint"] for r in rows] == ["a/s", None, None]
+    assert rows[0]["settings"] == "CANON; imgsz 640; conf 0.001" and rows[0]["as_of"] == "2025-07-01"
