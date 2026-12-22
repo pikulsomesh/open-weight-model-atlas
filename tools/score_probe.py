@@ -224,14 +224,28 @@ def opencompass(http: Http, idx: dict) -> None:
             t = http.get(f"{HF}/spaces/opencompass/{sp}/raw/main/{f}")
             say(f"    - {f} addresses: {sorted(set(re.findall(r'https?://[^ )>]+json', (t or b'').decode('utf-8', 'replace'))))}")
     base = "https://rank.opencompass.org.cn"
-    page = requests.get(f"{base}/leaderboard-multimodal", timeout=30).text
-    js = re.findall(r'(?:src|href)="([^"]+\.js)"', page)
-    say(f"- {base}: scripts {js}")
-    for u in js:
-        u = u if u.startswith("http") else ("https:" + u if u.startswith("//") else base + "/" + u.lstrip("/"))
-        t = requests.get(u, timeout=60).text
-        hits = sorted(set(re.findall(r"[\"'`]([^\"'`\s]{0,80}(?:/api/|opencompass-be|leaderboard|rank)[^\"'`\s]{0,80})[\"'`]", t)))
-        say(f"    - {u} ({len(t)} characters): {hits[:120]}")
+    done: set[str] = set()
+    for page_url in (f"{base}/leaderboard/image-vlm", f"{base}/leaderboard-multimodal-official"):
+        page = requests.get(page_url, timeout=30).text
+        todo = [u for u in re.findall(r'(?:src|href)="([^"]+\.js)"', page) if "cdnjs" not in u and "react" not in u]
+        say(f"\n### {page_url}\n\nscripts {todo}")
+        for u in todo:
+            u = u if u.startswith("http") else base + "/" + u.lstrip("/")
+            if u in done or len(done) > 60:
+                continue
+            done.add(u)
+            t = requests.get(u, timeout=60).text
+            todo += [f"{u.rsplit('/', 1)[0]}/{c.split('/')[-1]}" for c in
+                     re.findall(r'["\'`](?:\./|assets/|/assets/)?([\w./-]*(?:rank|leaderboard|vlm|official)[\w.-]*\.js)["\'`]', t)]
+            for w in (r"baseURL", r"listModelRankings", r"listMonthlyNewRankings", r"image-vlm", r"/api/v\d/rank", r"gw/", r"\.json[\"'`]"):
+                for m in list(re.finditer(w, t))[:4]:
+                    say(f"- `{u.rsplit('/', 1)[1]}` {w}: `{t[max(0, m.start() - 160):m.end() + 220]!r}`")
+    for path in ("rank/listModelRankings", "rank/listMonthlyNewRankings", "rank/listNewModels", "rank/listNewModelsV2", "rank/listNewInfo"):
+        for root in ("/gw/opencompass-be/api/v1/", "/api/v1/", "/gw/api/v1/"):
+            for how in ("get", "post"):
+                r = requests.request(how, base + root + path, timeout=30, **({"json": {}} if how == "post" else {}))
+                if "json" in r.headers.get("content-type", ""):
+                    say(f"- {how.upper()} {root}{path}: {r.status_code} `{r.text[:1200]}`")
 
 
 def main() -> int:

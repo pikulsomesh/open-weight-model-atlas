@@ -125,3 +125,21 @@ def test_source_dates_counts_what_a_fresh_read_adds():
     old = pd.DataFrame([["a", "m", "s", 1.0], ["b", "m", "s", 2.0], ["c", "m", None, 3.0]], columns=cols)
     new = pd.DataFrame([["a", "m", "s", 1.0], ["b", "m", "s", 2.5], ["d", "m", "s", 4.0]], columns=cols)
     assert compare(old, new) == {"rows": 3, "models": 3, "new_rows": 1, "new_models": ["d"], "changed": 1, "gone": 1}
+
+
+def test_roboflow_reads_the_newer_file_without_repeating_runs():
+    import json
+
+    def body(*rows):
+        return ("const results = " + json.dumps([{"map50_95": v, "metadata": {"model": m, "param_count": n, "run_parameters": p}}
+                                                 for m, n, v, p in rows]) + ";").encode()
+    files = {"old": body(("RT-DETRv1 r18vd", 21, 0.464, {"conf": 0}), ("RF-DETR-L", 135, 0.59, {}), ("RT-DETRv2-M*", 33, 0.499, {})),
+             "new": body(("RT-DETR-R18", 21, 0.464, {"conf": 0}), ("RF-DETR-L", 34, 0.563, {"conf": None}), ("RT-DETRv2-M*", 38, 0.519, {}))}
+    src = {"id": "roboflow_coco", "url": "u", "data_url": "old", "more_data_urls": ["new", "missing"],
+           "aliases": {"RF-DETR-L": "r/large", "RT-DETRv2-M*": "p/r34"}, "alias_params": {"RF-DETR-L": 34, "RT-DETRv2-M*": 33},
+           "canonical_settings": {"coco_box_map": "c"}}
+    http = type("H", (), {"get": lambda self, u: files.get(u)})()
+    out = ib.adapter_roboflow_coco(http, src)
+    assert [(r["source_model"], r["match_hint"], r["value"]) for r in out if r["match_hint"]] == [
+        ("RT-DETRv2-M*", "p/r34", 0.499), ("RF-DETR-L", "r/large", 0.563)]
+    assert len(out) == 5 and out[3]["settings"] == "c"
