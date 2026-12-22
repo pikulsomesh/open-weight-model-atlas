@@ -1,6 +1,6 @@
 Atlas data license: Creative Commons Attribution 4.0 International (CC BY 4.0)
 
-The atlas data (site/data/atlas.json, snapshots/, curated/) is licensed under
+The atlas data (site/data/atlas.json.gz, snapshots/, curated/) is licensed under
 CC BY 4.0. Full legal code: https://creativecommons.org/licenses/by/4.0/legalcode
 
 This license covers what this project made: the selection of models, the license

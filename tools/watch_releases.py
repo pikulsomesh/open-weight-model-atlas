@@ -45,6 +45,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pipeline.atlas_file import present  # noqa: E402
 
 WATCH_DEFAULTS = {"window_days": 45, "newest_limit": 1000, "trending_limit": 1000,
                   "author_limit": 100, "fast_lane_min_models": 3, "fast_lane_min_likes": 5,
@@ -154,7 +155,7 @@ def main(argv: list[str] | None = None) -> int:
     w = {**WATCH_DEFAULTS, **(src.get("watch") or {})}
     if a.max_admit is not None:
         w["max_admit"] = a.max_admit
-    atlas = json.loads(Path(a.atlas).read_text()) if Path(a.atlas).exists() else {"records": []}
+    atlas = json.loads(Path(a.atlas).read_text()) if present(Path(a.atlas)) else {"records": []}
     known = {r["model_id"] for r in atlas.get("records", [])}
     fast = known_publishers(atlas, w["fast_lane_min_models"])
     v1_tags = {t for sa in sub_areas(scope={"v1"}).values() for t in sa.get("hf_pipeline_tags", [])}

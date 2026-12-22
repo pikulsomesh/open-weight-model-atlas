@@ -1,12 +1,13 @@
 PY ?= python3
 
-.PHONY: help install ingest lit build coverage license-batches data validate site test clean figures croissant
+.PHONY: unpack help install ingest lit build coverage license-batches data validate site test clean figures croissant
 
 help:
 	@echo "install   install the package and dev deps"
 	@echo "ingest    pull raw data (HF Hub, benchmarks, OpenAlex) into raw/"
 	@echo "lit       literature sweep (OpenAlex/arXiv/S2) -> data/lit, then triage"
-	@echo "build     classify, estimate, normalize, merge -> site/data/atlas.json"
+	@echo "unpack    site/data/atlas.json.gz -> atlas.json (after a checkout or pull)"
+	@echo "build     classify, estimate, normalize, merge -> site/data/atlas.json and the committed atlas.json.gz"
 	@echo "coverage  audit every v1 sub-area by evidence level; write gap queues (tools/coverage_audit.py)"
 	@echo "license-batches  export license texts for the Phase 4 audit"
 	@echo "data      ingest + build + license-batches + validate (what CI runs)"
@@ -14,6 +15,9 @@ help:
 	@echo "site      serve site/ locally on http://localhost:8000"
 	@echo "croissant Croissant 1.0 + RAI record for the snapshot -> paper/metadata/croissant.json"
 	@echo "figures   regenerate every paper/site figure, table and number (paper/figures.py)"
+
+unpack:
+	$(PY) -m pipeline.atlas_file unpack
 
 install:
 	$(PY) -m pip install -e ".[dev]"
@@ -46,10 +50,11 @@ validate:
 	$(PY) -m pipeline.validate
 	$(PY) tools/check_anonymity.py site
 
-site:
+site: unpack
 	cd site && $(PY) -m http.server 8000
 
 test:
+	$(PY) -m pipeline.atlas_file unpack
 	$(PY) -m pytest -q tests
 	$(PY) -m pipeline.validate
 

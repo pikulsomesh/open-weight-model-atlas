@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11", cache: pip}
       - run: pip install -e ".[dev]"
+      - name: Unpack the atlas
+        run: python3 -m pipeline.atlas_file unpack
       - run: python -m pytest -q tests/test_language_claims.py
       - name: Read the cards
         env:

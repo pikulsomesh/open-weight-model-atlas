@@ -6,7 +6,7 @@ Every result in the atlas, the file that holds it and the code that made it. Num
 
 | What | File | On the site |
 |---|---|---|
-| All models, files, scores, speeds and memory needs | `site/data/atlas.json` | [Find a model](https://pikulsomesh.github.io/open-weight-model-atlas/) |
+| All models, files, scores, speeds and memory needs | `site/data/atlas.json.gz` (`python -m pipeline.atlas_file unpack` writes the plain file) | [Find a model](https://pikulsomesh.github.io/open-weight-model-atlas/) |
 | The same as tables | made by `tools/build_downloads.py` ([details](data_downloads.md)) | [Get the data](https://pikulsomesh.github.io/open-weight-model-atlas/downloads.html) |
 | Current totals and what each one counts | made by `tools/atlas_counts.py` | [Research](https://pikulsomesh.github.io/open-weight-model-atlas/about.html#coverage-sec) |
 | Scored and measured models per task | [reports/coverage.md](reports/coverage.md) | |

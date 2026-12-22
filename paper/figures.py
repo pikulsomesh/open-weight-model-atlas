@@ -49,6 +49,9 @@ from pathlib import Path
 
 import yaml
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from pipeline.atlas_file import present  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "paper" / "generated"
 
@@ -91,7 +94,7 @@ def find_atlas(arg, fixture):
     if snaps:
         return snaps[-1]
     live = ROOT / "site/data/atlas.json"
-    if live.exists():
+    if present(live):
         return live
     print("No snapshot or site/data/atlas.json found; using the schema fixture.", file=sys.stderr)
     return ROOT / "tests/fixtures/example_atlas.json"

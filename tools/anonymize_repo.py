@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import fnmatch
+import gzip
 import json
 import os
 import re
@@ -96,6 +97,8 @@ def find_forbidden(out: Path, rules: dict) -> list[str]:
         if not p.is_file() or ".git" in p.relative_to(out).parts:
             continue
         data = p.read_bytes()
+        if p.suffix == ".gz":
+            data = gzip.decompress(data)
         text = as_text(data)
         hay = text if text is not None else data.decode("latin-1")
         for pat in rules["compiled_forbid"]:
@@ -125,14 +128,15 @@ def anonymize(src: Path, out: Path, rules: dict) -> dict:
             stats["copied"] += 1
             continue
         data = s.read_bytes()
-        text = as_text(data)
+        gz = rel.endswith(".json.gz")   # site/data/atlas.json.gz: rewrite what is inside
+        text = as_text(gzip.decompress(data) if gz else data)
         if text is not None:
             new = scrub(text, rules)
             if rel == "README.md" and rules.get("readme_note"):
                 new = "> " + rules["readme_note"].strip() + "\n\n" + new
             if new != text:
                 stats["rewritten"] += 1
-            d.write_text(new, encoding="utf-8")
+            d.write_bytes(gzip.compress(new.encode(), 9, mtime=0) if gz else new.encode())
             os.chmod(d, s.stat().st_mode)
         else:
             shutil.copy2(s, d)
