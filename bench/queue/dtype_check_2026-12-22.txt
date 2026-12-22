@@ -1,0 +1,7 @@
+distil-whisper/distil-large-v3
+openai/whisper-large-v3-turbo
+TaylorAI/bge-micro
+TaylorAI/gte-tiny
+ibm-granite/granite-embedding-97m-multilingual-r2
+nlpai-lab/KURE-v3
+sdadas/mmlw-retrieval-roberta-large
