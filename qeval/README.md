@@ -30,3 +30,6 @@ Run log (Dec 2026, ACL RQ2 support): smoke tests per task first (limit=, not com
 `code`, `mling`, `ladder`, `speed`. GPQA pairs are run by the RQ2 thread with `gpqa/` and are not duplicated here.
 
 Paused 2026-12-16 06:58Z at the ACL lead's request (GPQA grid needs the runners); run 49570265085 cancelled, finished jobs harvested.
+
+Resumed 2026-12-22 for the atlas (shared runners): batch A = Hermes-3-8B BFCL (2 shards; two earlier attempts failed
+after 1-2 h with logs expired), batch B = `speed` set on x64 only (Q8_0 vs Q4_K_M, 22 jobs).
