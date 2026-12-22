@@ -270,6 +270,11 @@ def build(snap: str, raw: Path | None, out: Path, release_date: str) -> dict:
             body, nxt, rest = tail.partition("\n## ")
             text = head + sep + re.sub(r" \(-?\d+(?:\.\d+)?(?:e-?\d+)?\)", "", body) + nxt + rest
         (out / f).write_text(text)
+    shutil.copy(ROOT / spec["raw_manifest"], out / "raw_manifest.tsv")
+    extra_rows = ""
+    for name, about in (spec.get("extras") or {}).items():   # tables added to the package, next to the snapshot
+        shutil.copy(ROOT / Path(spec["file"]).parent / name, out / name)
+        extra_rows += f"| `{name}` | {about} |\n"
     counts = score_counts(public)
     write_sources(out / "SOURCES.csv", sources, counts)
     stamp = int(dt.datetime.fromisoformat(f"{spec['build_date']}T12:00:00+00:00").timestamp())
@@ -283,7 +288,7 @@ def build(snap: str, raw: Path | None, out: Path, release_date: str) -> dict:
                             + (f" ({r['left_out']})" if r["left_out"] else "") + "." for r in report)
     write_json(out / f"croissant-{snap}.json", croissant(out, snap, public), indent=1)
     n = build_croissant.summarize(public)
-    stats = {"release_date": release_date, "build_date": str(spec["build_date"]), "raw_note": raw_note,
+    stats = {"release_date": release_date, "build_date": str(spec["build_date"]), "raw_note": raw_note, "extra_rows": extra_rows,
              "full_sha256": spec["sha256"], **{k: v for k, v in n.items() if isinstance(v, int)},
              "scores_shared": sum(c["shared"] for c in counts.values()),
              "scores_withheld": sum(c["withheld"] for c in counts.values()),

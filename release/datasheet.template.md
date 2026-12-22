@@ -55,7 +55,7 @@ Name and lineage matching; unit conversion; normalization against the best open-
 
 **Not intended:** ranking models across tasks; legal decisions (tiers are not legal advice); claims about real-world task quality without separate validation; marketing claims about vendors.
 
-**Risks:** a reader may treat a normalized score as absolute quality, or a license tier as legal clearance. The site and paper say otherwise wherever these appear. Easier local deployment also lowers the barrier to unmonitored use of capable models. Each model's acceptable-use terms are linked.
+**Risks:** a reader may treat a normalized score as absolute quality, or a license tier as legal clearance. The site says otherwise wherever these appear. Easier local deployment also lowers the barrier to unmonitored use of capable models. Each model's acceptable-use terms are linked.
 
 ## Distribution
 

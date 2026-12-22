@@ -129,7 +129,7 @@ def test_cited_snapshot_is_unchanged(snap, spec):
 
 
 def test_set_doi_reaches_every_citation_and_the_checksums(tmp_path):
-    stats = {"release_date": "2027-01-05", "build_date": "2026-12-11", "raw_note": "", "full_sha256": "x",
+    stats = {"release_date": "2027-01-05", "build_date": "2026-12-11", "raw_note": "", "extra_rows": "", "full_sha256": "x",
              **dict.fromkeys(["variants", "models", "edge_models", "reference_models", "cells", "references",
                               "scores_shared", "scores_withheld", "norm_shared", "norm_withheld", "refs_withheld"], 1234)}
     (tmp_path / "croissant-s.json").write_text("{}")

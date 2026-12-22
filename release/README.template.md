@@ -21,8 +21,9 @@ The same information for reference managers is in `CITATION.cff`.
 | `taxonomy.yaml`, `compute_tiers.yaml` | Definitions of the tasks, metrics and device tiers |
 | `SOURCES.csv` | Every score source: link, reuse terms, scores shared and withheld |
 | `raw-inputs-{{snapshot}}.tar.gz` | The collected inputs behind the snapshot, as far as they may be shared |
+| `raw_manifest.tsv` | Size and SHA-256 of every original input file, including the ones that could not be shared in full |
 | `pipeline-{{snapshot}}.tar.gz` | The code, configuration and own measurements that built the snapshot |
-| `croissant-{{snapshot}}.json` | Machine-readable dataset description (Croissant 1.0) |
+{{extra_rows}}| `croissant-{{snapshot}}.json` | Machine-readable dataset description (Croissant 1.0) |
 | `datasheet.md` | How the data was collected, its limits and intended uses |
 | `CHANGELOG.md`, `rules_after.txt`, `rules_after.json`, `rebuild_identity.txt` | Corrections since the first December build, and the checks run on this one |
 | `release_stats.json`, `SHA256SUMS` | Counts of this package and checksums of its files |
