@@ -31,7 +31,7 @@ esac
 case "$HANDLER" in gguf_*|sdcpp)
   # models near the 16 GB limit: swap turns a memory spike into paging instead of a lost runner
   sudo fallocate -l 12G /mnt/atlas.swap && sudo chmod 600 /mnt/atlas.swap && sudo mkswap -q /mnt/atlas.swap && sudo swapon /mnt/atlas.swap || true
-  (while sleep 60; do free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "mem used MB", u, "swap MB", s}'; done) &
+  (while sleep 60; do free -m | awk 'NR==2{u=$3} NR==3{s=$3} END{print "mem used MB", u, "swap MB", s}'; df -m / | awk 'NR==2{print "disk free MB", $4}'; done) &
   MEMLOG=$!; trap 'kill $MEMLOG 2>/dev/null' EXIT ;;
 esac
 prefetch_one() {

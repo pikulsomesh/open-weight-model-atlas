@@ -32,6 +32,7 @@ jobs:
         env:
           SHOT: atlas_offline.png
       - run: node tests/browser/kit_offline.test.mjs
+      - run: node tests/browser/extra_offline.test.mjs
       - run: node tests/browser/findings_offline.test.mjs
       - run: node tests/browser/guide_offline.test.mjs
       - run: node tests/browser/counts_offline.test.mjs
