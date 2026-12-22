@@ -80,6 +80,7 @@
     st.fam = p.get("fam") || "";
     st.ctx = CTX_OPTS.some((o) => o.label === p.get("ctx")) ? CTX_OPTS.find((o) => o.label === p.get("ctx")).tokens : 4096;
     st.kvq8 = p.get("kv") === "q8";
+    st.ram = [16, 32, 64].includes(+p.get("ram")) ? +p.get("ram") : 32;
     st.limit = 40;
   }
   function writeHash() {
@@ -96,6 +97,7 @@
     if (st.fam) p.set("fam", st.fam);
     if (st.ctx !== 4096) p.set("ctx", CTX_OPTS.find((o) => o.tokens === st.ctx).label);
     if (st.kvq8) p.set("kv", "q8");
+    if (st.ram !== 32) p.set("ram", st.ram);
     history.replaceState(null, "", "#" + p.toString());
   }
 
@@ -623,38 +625,19 @@
     box.insertAdjacentHTML("beforeend", `<p class="small lic-gap">${msg} <a href="guide.html#license">About licenses</a>.</p>`);
   }
 
-  // Mixture-of-experts models too big to load whole: llama.cpp-style runtimes can keep the experts a
-  // token does not use on the SSD and read them in as needed. The atlas does not credit that in its fit
-  // rule, so these are listed apart, never ranked with the models that fit. Assumption (not measured):
-  // a 4-bit file (Q4_K_M, about 4.85 bits per weight) at most twice the usable memory, so that at least
-  // half of it stays in memory, plus the conversation memory at the chosen context. Scores are those of the
-  // full-precision model, an upper bound for a 4-bit file.
-  const Q4_BPW = 4.85;
+  // Mixture-of-experts models too big to load whole, in their own box (site/moe.js), never ranked with the
+  // models that fit. Conversation memory follows the chosen context, as in the fit rule.
   function drawMoeOffload(all) {
-    const box = $("notes");
+    window.ATLAS_MOE.cancel();
     if (st.hw === "all" || !ctxTask()) return;
-    const tier = st.meta.tiers.find((t) => t.id === st.hw); const u = tier?.usable_mem_gb;
-    if (u == null) return;
-    const list = all.filter((m) => m.large && m.active && m.params && m.active < 0.5 * m.params && st.lic.has(m.lic || "E"))
-      .map((m) => {
-        const r = m.rec, q4 = m.params * Q4_BPW / 8 / 1e9, act = m.active * Q4_BPW / 8 / 1e9;
-        const oh = st.meta.memory_model.overhead_gb?.[r.area] ?? 0.5;
-        const kv = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb - oh) * (st.ctx / 4096) * (st.kvq8 ? 0.5 : 1) : null;
-        const sc = r.norm_score?.[st.sub];
-        return { m, q4, act, kv, oh, score: sc && sc.value != null && sc.evidence_level !== "PREDICTED" ? sc.value : null, ev: sc?.evidence_level };
-      })
-      .filter((x) => x.kv != null && x.q4 > u && x.q4 <= 2 * u && x.act + x.kv + x.oh <= u && (r => (r.context_length || 0) >= NATIVE_MIN[st.ctx])(x.m.rec))
-      .sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
-    if (!list.length) return;
-    const gb = (v) => (v >= 10 ? Math.round(v) : v.toFixed(1));
-    box.insertAdjacentHTML("beforeend", `<details class="moe-off small"><summary>${list.length} bigger mixture-of-experts model${list.length === 1 ? "" : "s"} might also run here, slowly ${ev("PREDICTED")}</summary>
-      <p>These models are too big to load whole, but only a few of their "experts" work on each word. Some runtimes (llama.cpp, for example) can keep the rest on the SSD and read them in as needed.
-      The atlas does not count that as a fit and has not measured it. The list assumes the 4-bit file is at most twice the memory this device can spare, so at least half of it stays in memory.
-      Expect them to run more slowly than a model that fits, by an amount that depends on the SSD and on how the experts are cached. Scores are for the full-size model, so a 4-bit file will be somewhat lower.</p>
-      <ul>${list.slice(0, 8).map((x) => `<li><a href="${esc(modelPage(x.m.id))}">${esc(shortName(x.m.id))}</a>
-        · ${fmtParams(x.m.params)} (${fmtParams(x.m.active)} active) · 4-bit file about ${gb(x.q4)} GB
-        · ${x.score != null ? `up to ${Math.round(x.score)}% ${ev(x.ev)}` : '<span class="muted">no score yet</span>'} · ${LIC.badge(x.m.lic, x.m.rec.license_treatment_note)}</li>`).join("")}</ul>
-      ${list.length > 8 ? `<p class="muted">and ${list.length - 8} more.</p>` : ""}</details>`);
+    const tier = st.meta.tiers.find((t) => t.id === st.hw);
+    const list = all.filter((m) => m.large && st.lic.has(m.lic || "E") && (m.rec.context_length || 0) >= NATIVE_MIN[st.ctx]).map((m) => {
+      const r = m.rec, oh = st.meta.memory_model.overhead_gb?.[r.area] ?? 0.5, sc = r.norm_score?.[st.sub];
+      const kv = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb - oh) * (st.ctx / 4096) * (st.kvq8 ? 0.5 : 1) : null;
+      const ok = sc && sc.value != null && sc.evidence_level !== "PREDICTED";
+      return { id: m.id, name: shortName(m.id), href: modelPage(m.id), need: kv == null ? null : kv + oh, score: ok ? sc.value : null, scoreLevel: sc?.evidence_level, badge: LIC.badge(m.lic, r.license_treatment_note) };
+    }).filter((m) => m.need != null);
+    window.ATLAS_MOE.draw($("notes"), list, { tier, ram: st.ram, ev, onRam: (v) => { st.ram = v; draw(); } });
   }
 
   // Family dropdown: named families by model count, then other publishers (account names).

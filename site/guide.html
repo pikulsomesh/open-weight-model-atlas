@@ -87,9 +87,16 @@
             text models still fit. Storing the conversation memory at 8 bits instead of 16, an option in llama.cpp, raises that to
             286. At 32,000 tokens the gain is small (658 to 681), because the model file still takes most of the memory. In the <a href="index.html">model finder</a>, "How much text at once?" re-checks the fit for long inputs, with or without the 8-bit option. It also covers models that read images (vision-language models), whose image tokens use the same conversation memory.
             <!-- AUTHOR-VERIFY: x.lc.cpu_4c_16g.{128k,32k}.{n,q8} from paper/longctx.py (snapshot 2). --></li>
-          <li><strong>Mixture-of-experts models</strong> (shown as "3B active" and similar) are counted only if the whole file fits in memory.
-            Some programs can keep the unused experts on the SSD and load them as needed, which lets such a model run on less memory than the
-            atlas assumes, usually more slowly. The atlas does not count that as a fit. The model finder lists such models separately, under the top picks, as ones that might run with expert offloading.</li>
+          <li id="moe"><strong>Mixture-of-experts models</strong> (shown as "3B active" and similar) are counted only if the whole file fits in memory.
+            Bigger ones can still run partly outside it, so the <a href="index.html">model finder</a> lists them in a separate box under the top picks. They are never part of the picks or the fit counts.
+            <ul>
+              <li><strong>With a graphics card:</strong> the experts go to the PC's main memory and the rest stays on the card. The atlas lists a model when
+                the part every word needs fits on the card and the remaining experts fit in main memory, with 4 GB left for the system. In llama.cpp, add <code>--cpu-moe</code>, or
+                <code>--n-cpu-moe 20</code> to move only the first 20 layers' experts.</li>
+              <li><strong>Without one:</strong> the experts that do not fit stay on the SSD and are read when a word needs them. The atlas lists a model when the
+                part every word needs and at least half of the experts fit in memory. In llama.cpp, add <code>--no-repack</code>, so the file is not copied into memory whole.</li>
+            </ul>
+            Both are estimates from the exact sizes inside each 4-bit file, not tests of every model. <a href="https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md" target="_blank" rel="noopener">What the llama.cpp settings do</a>.</li>
         </ul>
       </details>
     </section>

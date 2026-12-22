@@ -40,3 +40,13 @@ def test_pick_file_prefers_q4_k_m_and_whole_shard_sets():
     two = ["q/a-Q4_K_M-00001-of-00002.gguf", "q/a-Q4_K_M-00002-of-00002.gguf"]
     assert layout.pick_file(two[::-1]) == ("Q4_K_M", two)
     assert layout.pick_file(["a-F16.gguf"]) is None
+
+
+def test_site_file_keeps_only_readable_models():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
+    from tools.build_moe_fit import build
+    ok = {"model_id": "a/b", "status": "ok", "file_bytes": 20_000_000_000, "expert_bytes": 18_000_000_000, "expert_used": 8, "expert_count": 128,
+          "quant": "Q4_K_M", "repo": "a/b-GGUF", "files": ["b-Q4_K_M.gguf"]}
+    d = build({"generated_at": "2026-12-22T00:00:00Z", "models": [ok, {"model_id": "c/d", "status": "no 4-bit GGUF found"}]}, {"min_cached_share": 0.5})
+    assert list(d["models"]) == ["a/b"]
+    assert d["models"]["a/b"] | {} == {"file_gb": 20.0, "expert_gb": 18.0, "active_share": 0.0625, "quant": "Q4_K_M", "repo": "a/b-GGUF", "file": "b-Q4_K_M.gguf"}
