@@ -54,6 +54,8 @@ links and focus rings light blue, score scale stepped dark-to-red.
 
 ## Plain names and top picks
 
+- Badge "small, close to the best" and its note: `tools/close_calls.py` (at build time) and `site/closecalls.js`. A model qualifies when the
+  atlas's own test cannot separate it from the best one; always state the difference and that this does not prove they are equal.
 - Task, area and device names shown to visitors come from `site/labels.js`; add a plain name there when
   the taxonomy or the compute tiers gain an entry (the browser test fails otherwise).
 - Top picks rank only models with a quality score. If none has one, cards are shown without a rank.

@@ -54,7 +54,7 @@
          <p class="small muted">Scores are a share of this model's score, so every score in the task moved with it.</p>${
         table(["Task", "Now", "Before"], w.references.map((r) => [task(r.task), model(r.after), model(r.before)]))}</details>` : "";
     const top = w.picks.length
-      ? `<p class="small muted">The top model for a task on a device. The score is a share of the best open model's score for that task.</p>${picksTable(w.picks)}`
+      ? `<p class="small muted">The top model for a task on a device. The score is a share of the best open model's score for that task. This table counts models of every license, also those the atlas has not checked yet. Find a model leaves the unchecked ones out at first, so its best pick can differ.</p>${picksTable(w.picks)}`
       : `<p>No best pick changed. Models released days ago usually have no benchmark score yet, and a model needs one to become a best pick.</p>`;
     return `<h3>New best picks</h3>${top}${rest}${refs}`;
   }

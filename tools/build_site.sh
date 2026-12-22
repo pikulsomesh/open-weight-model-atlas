@@ -16,6 +16,8 @@ if [ -f site/data/atlas.json ]; then
   python3 tools/annotate_demo_models.py site/data/atlas.json "$OUT/data/demo_models.json"
   # Every published count, from the snapshot being published (definitions in the script).
   python3 tools/atlas_counts.py site/data/atlas.json "$OUT/data/counts.json"
+  # Small models the quality test cannot tell apart from the best one (needs numpy).
+  python3 tools/close_calls.py site/data/atlas.json "$OUT/data/close_calls.json"
   # Family links for the model pages (base, derived and sibling models).
   python3 tools/build_model_links.py site/data/atlas.json "$OUT/data/links"
   # Data page: CSV and JSON tables, data dictionary and checksums (docs/data_downloads.md).

@@ -54,7 +54,9 @@
   // an id inside a folded section opens it.
   document.addEventListener("toggle", (e) => { if (e.target.open) window.dispatchEvent(new Event("resize")); }, true);
   const openHash = () => {
-    const el = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { /* a malformed link: use it as it is */ }
+    const el = id && document.getElementById(id);
     for (let d = el; d; d = d.parentElement) if (d.tagName === "DETAILS") d.open = true;
   };
   window.addEventListener("hashchange", openHash);

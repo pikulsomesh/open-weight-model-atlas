@@ -38,6 +38,7 @@ try {
   if (await page.isVisible("#device-check")) fail("confirming should hide the device question");
   // A bare visit does not recommend models whose license nobody has checked, and says how to run a pick.
   if (await page.$eval("#lic-use input:checked", (i) => i.value) !== "research") fail("a bare visit should start on personal use or research");
+  if (!(await page.$$eval("#matrix th a[title]", (a) => a.every((x) => x.href.includes("&lic=ABCD"))))) fail("model links should carry the license choice");
   // Scored and unscored models are never ranked together.
   const quality = await page.$$eval("#shortlist .pick", (els) => els.map((e) => /%/.test(e.querySelector("dd").textContent)));
   if (new Set(quality).size > 1) fail("top picks mix scored and unscored models");
@@ -249,6 +250,40 @@ try {
     if (msw > 375) fail("measured page scrolls horizontally at phone width: " + msw);
     if (merrs.length) fail("measured page errors: " + merrs.join(" | "));
     await mp.close();
+  }
+  // Under the picks: how many newer models are untested, on the real snapshot when there is one.
+  if (existsSync(path.join(root, "site/data/atlas.json"))) {
+    const np = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await np.goto(`http://localhost:${port}/#task=text.chat&hw=cpu_4c_16g`);
+    await np.waitForSelector("#shortlist .pick");
+    const t = await np.$(".untested") && await np.textContent(".untested");
+    if (t) {
+      if (!/on Hugging Face since [A-Z][a-z]{2} \d{4}/.test(t) || !/no score for this task yet/.test(t)) fail("the note should give the date and say the newer models are untested: " + t);
+      await np.click("[data-newest]");
+      if (!np.url().includes("sort=new") || !(await np.$eval("#all-models", (e) => e.open))) fail("the button should list the newest models first");
+      if (await np.$(".untested")) fail("the note belongs to the best-score order only");
+    } else fail("chat on a 16 GB PC should mention newer untested models");
+    await np.close();
+  }
+  // Small models the test could not tell apart from the best one: badge, and a note that states the difference.
+  {
+    const cp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await cp.goto(`http://localhost:${port}/`);
+    const got = await cp.evaluate(async () => {
+      const real = window.fetch;
+      const fx = { "speech.asr": { metric: "librispeech_clean_wer", items: 500, best: "o/big", close: [{ id: "o/small", times_smaller: 4, worse_by: 0.21, ci: [-0.1, 0.5] }] } };
+      window.fetch = async () => new Response(JSON.stringify(fx));
+      const s = document.createElement("script"); s.src = "closecalls.js";
+      await new Promise((r) => { s.onload = r; document.head.append(s); });
+      await window.ATLAS_CLOSE.ready; window.fetch = real;
+      const C = window.ATLAS_CLOSE, link = (id) => "model.html?id=" + id;
+      return { small: C.badge("speech.asr", "o/small"), big: C.badge("speech.asr", "o/big"), other: C.badge("text.chat", "o/small"),
+        note: C.note("speech.asr", ["o/big", "o/small"], link), hidden: C.note("speech.asr", ["o/big"], link) };
+    });
+    if (!/close-call/.test(got.small) || got.big || got.other) fail("only the small model that ties gets the badge");
+    if (!/4 times smaller than big/.test(got.note) || !/0\.2 more wrong words/.test(got.note) || !/does not prove/.test(got.note)) fail("the note should give the size, the difference and the limit");
+    if (got.hidden) fail("no note when the small model is filtered out");
+    await cp.close();
   }
   console.log(process.exitCode ? "atlas offline test FAILED" : "atlas offline test passed");
 } finally { await browser.close(); srv.kill(); }

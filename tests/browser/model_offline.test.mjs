@@ -67,6 +67,11 @@ try {
   if (!/Q8_0/.test(box)) fail("device box should offer the larger file that fits");
   if (!/41\.2 ± 0\.5\d* tokens per second MEASURED/.test(box.replace(/\s+/g, " "))) fail("measured speed with its spread should show: " + box);
   if (!/llama-cli -m Tiny-1B-Q4_K_M\.gguf -t 4/.test(box)) fail("command should name the real file");
+  // The way back keeps task, device and license choice; an odd license value is dropped.
+  await open("?id=acme/Tiny-1B&hw=cpu_4c_16g&lic=ABCD");
+  if (!/hw=cpu_4c_16g&lic=ABCD$/.test(await page.getAttribute("#back", "href"))) fail("back link should keep the license choice");
+  await open("?id=acme/Tiny-1B&hw=cpu_4c_16g&lic=%22x");
+  if (/lic=/.test(await page.getAttribute("#back", "href"))) fail("back link should drop an unknown license value");
   // Reasoning asks for the 8-bit file when it fits.
   await open("?id=acme/Tiny-1B&hw=cpu_4c_16g&task=text.reasoning");
   if ((await text(".m-facts dd a")) !== "Q8_0") fail("reasoning should suggest Q8_0");

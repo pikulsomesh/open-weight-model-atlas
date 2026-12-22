@@ -32,6 +32,7 @@
     // Independent requests start together; only the small per-task file waits for the task name.
     const demo = getJson("data/demo_models.json").catch(() => null); // optional
     st.meta = LAB.apply(await window.ATLAS_MODELS.meta());
+    await window.ATLAS_CLOSE.ready;
     if (st.meta.edge?.max_params) EDGE_MAX = st.meta.edge.max_params;
     document.querySelectorAll(".edge-max").forEach((e) => (e.textContent = edgeSizeText(st.meta.edge)));
     st.index = await window.ATLAS_LITE.head();
@@ -141,7 +142,7 @@
   const HOST_SPREAD = { gh_ubuntu_x64_4c: "Between runners of this label (five CPU types), generation speed varied with a coefficient of variation of 17–27%, much more than the in-job ± shown here." };
   const fmtParams = (n) => (!n ? "?" : n >= 1e9 ? (n / 1e9).toFixed(n >= 1e10 ? 0 : 1) + "B" : Math.round(n / 1e6) + "M");
   // The model's own page (model.html), opened on the chosen task and device.
-  const modelPage = (mid) => `model.html?id=${encodeURIComponent(mid).replace(/%2F/g, "/")}${st.hw !== "all" ? "&hw=" + st.hw : ""}&task=${st.sub}`;
+  const modelPage = (mid) => `model.html?id=${encodeURIComponent(mid).replace(/%2F/g, "/")}${st.hw !== "all" ? "&hw=" + st.hw : ""}&task=${st.sub}${st.lic.size < 5 ? "&lic=" + ([...st.lic].sort().join("") || "none") : ""}`;
   const cmpBtn = (mid) => window.ATLAS_TRAY?.button(mid) || ""; // "+ Compare" (compare_tray.js)
   const fmtDate = (d) => { const [y, m] = String(d).split("-"); return ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][m - 1] + " " + y; };
   const shortName = (mid) => mid.split("/").pop();
@@ -263,7 +264,12 @@
       const open = $("filters").classList.toggle("open");
       $("filters-toggle").setAttribute("aria-expanded", String(open));
     };
-    $("shortlist").onclick = (e) => {
+    $("shortlist").onclick = async (e) => {
+      if (e.target.closest("[data-newest]")) {
+        st.sort = "new"; st.limit = 40; await render();
+        const box = $("all-models"); box.open = true; box.querySelector("summary").focus({ preventScroll: true }); box.scrollIntoView();
+        return;
+      }
       if (e.target.closest("[data-retry]")) { render(); return; }
       const run = e.target.closest("[data-run]"); if (run) { toggleRun(run); return; }
       drop(e);
@@ -397,8 +403,8 @@
     const hwTier = st.meta.tiers.find((t) => t.id === st.hw);
     const use = LIC.USE_PRESETS.find((u) => u.tiers === [...st.lic].sort().join(""));
     $("sub-info").innerHTML = `<h2>${esc(sm.name)}</h2>
-      <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong>` : ""}</p>
-      <p class="task-def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}
+      <p class="for-line">${hwTier ? `${SORT_TEXT[sortNow()].pick} for <strong>${esc(hwTier.on || hwTier.name)}</strong>` : "Every device side by side"}${use && use.id !== "any" ? `<span class="lic-part">, license fit for <strong>${esc(use.label.charAt(0).toLowerCase() + use.label.slice(1))}</strong></span>` : ""}</p>
+      <p class="task-def"><span class="def">${esc(sm.definition || "")}${sm.tech && sm.tech !== sm.name ? ` Also called: ${esc(sm.tech)}.` : ""}</span>
         ${sm.proxy_of ? `Scores here are borrowed from a related task, ${esc(subMeta(sm.proxy_of).name.toLowerCase())}.` : ""}
         ${sm.benchmark_gap ? "Few public tests cover this task well, so treat its scores with care." : ""}</p>`;
     $("score-info").innerHTML = `      <details class="how-scored"><summary>How the score works for this task</summary>
@@ -481,7 +487,7 @@
     const shown = models.slice(0, st.limit);
     const head = `<thead><tr><th scope="col" class="corner">${models.length} model${models.length === 1 ? "" : "s"}</th>${tiers.map((t) => `<th scope="col" title="${esc(t.representative || "")}">${esc(t.name)}</th>`).join("")}</tr></thead>`;
     const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
-        <a href="${esc(modelPage(m.id))}" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
+        <a href="${esc(modelPage(m.id))}" title="${esc(m.id)}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
         <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}
         · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
@@ -588,8 +594,8 @@
       const plain = c.speed ? LAB.speed(c.speed.metric, c.speed.value) : "";
       return `<li class="pick">
         <div class="pick-head">${scored.length ? `<span class="pick-rank">${k + 1}</span>` : ""}
-          <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>
-          <div class="small muted">by ${esc(m.id.split("/")[0])}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
+          <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
+          <div class="small muted">by ${esc(m.id.split("/")[0])}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
           <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
           <dt>Speed</dt><dd>${c.speed ? `${esc(plain || raw)} <span class="raw">${plain ? raw + ", " : ""}${evWord(c.speed.evidence_level)}</span>` : '<span class="muted">not measured yet</span>'}</dd>
@@ -603,13 +609,20 @@
       : scored.length < 3 && fit.length > scored.length
         ? `Only ${scored.length} of the ${plural(fit.length, "model")} that fit ${scored.length === 1 ? "has" : "have"} a quality score for this task, so only ${scored.length === 1 ? "that one is" : "those are"} ranked.`
         : "";
+    // How current the first pick is. Most models get a score late or never, so an old leader often means
+    // that newer ones are untested, not that they are worse. Release dates are Hugging Face publication dates.
+    const lead = sort === "quality" && scored[0]?.rec.release_date ? scored[0] : null;
+    const newer = lead ? fit.filter((m) => (m.rec.release_date || "") > lead.rec.release_date && hwCell(m.id)?.norm_score == null).length : 0;
+    const current = newer ? `<p class="small untested"><strong>Is there something newer?</strong> ${esc(shortName(lead.id))} has been on Hugging Face since ${fmtDate(lead.rec.release_date)}, and no newer model with a score beats it here. But ${newer === 1 ? "1 newer model that fits has" : `${newer} newer models that fit have`} no score for this task yet, so a better one may be among them. <button type="button" class="link" data-newest>List them, newest first</button></p>` : "";
     box.innerHTML = `${note ? `<p class="small rank-note">${note}</p>` : ""}
       ${scored.length && SORT_TEXT[sort].note ? `<p class="small muted">${SORT_TEXT[sort].note}</p>` : ""}
       ${ctxOn() ? `<p class="small hint">Fit re-checked for ${esc(CTX_OPTS.find((o) => o.tokens === st.ctx).hint.replace(/;.*/, ""))}${st.kvq8 ? " with the conversation stored at 8 bits" : ""} ${ev("PREDICTED")}. Speeds are still measured at about 4,000 tokens, so expect slower replies.</p>` : ""}
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>
       <section id="run-panel" class="run-panel" aria-labelledby="run-h" hidden></section>
-      <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a></p>`;
+      ${current}
+      ${window.ATLAS_CLOSE.note(st.sub, scored.map((m) => m.id), modelPage)}
+      <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a> · <a href="guide.html#own-test">How to test your favorites</a></p>`;
   }
   // Open the steps for one card; the same button closes them.
   async function toggleRun(b) {
