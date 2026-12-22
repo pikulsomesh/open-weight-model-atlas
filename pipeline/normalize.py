@@ -103,6 +103,18 @@ def find_retention(rows: list[dict], rec: dict) -> dict | None:
     return best
 
 
+def score_interval(value: float, ex: dict) -> dict:
+    """{"ci95": [low, high], "n": items} of a score measured by the quality harness (08_quality_protocol.md), from the
+    row's extra; {} when the row carries no usable interval, so a score never shows a made-up margin."""
+    ci = ex.get("ci95")
+    if not (isinstance(ci, (list, tuple)) and len(ci) == 2 and all(isinstance(x, (int, float)) for x in ci)):
+        return {}
+    lo, hi = float(ci[0]), float(ci[1])
+    if not lo <= value <= hi:
+        return {}
+    return {"ci95": [lo, hi]} | ({"n": int(ex["n"])} if isinstance(ex.get("n"), int) else {})
+
+
 def main() -> int:
     tax = sub_areas()
     srcs = {s["id"]: s for s in load_config("sources.yaml")["sources"]}
@@ -142,6 +154,8 @@ def main() -> int:
                           "redistributable": srcs.get(b["source"], {}).get("redistributable")},
               "_canonical": canonical_ok(b["settings"], canon.get((b["source"], b["metric"]))),
               "_source_model": b["source_model"], "_match": b["match_method"]}
+        if b["evidence_level"] == "MEASURED":
+            sc |= score_interval(sc["value"], ex)
         # 2026-12.2 fix: self-reported model-card values and IFEval runs without the chat template are kept
         # as raw values but never enter a normalized score or a reference
         if b["source"] == "hf_model_index" or (b["metric"] == "ifeval" and "chat template off" in (b["settings"] or "")):

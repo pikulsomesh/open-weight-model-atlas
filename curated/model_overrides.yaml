@@ -153,14 +153,6 @@ overrides:
     set: {params_total: 8041708544}
     reason: "The repository holds only adapters; the model runs on internlm2-chat-7b (7.74B) and the CLIP ViT-L/14-336 image encoder (0.30B). Size check, 2026-12-22"
     source: https://huggingface.co/xtuner/llava-internlm2-7b
-  - model_id: guoyww/animatediff-motion-adapter-v1-5
-    set: {params_total: 1277080964, base_weight_bytes: 1719041928}
-    reason: "Motion module only; it runs inside the Stable Diffusion v1.5 UNet (0.86B), so the size counts both. Size check, 2026-12-22"
-    source: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5
-  - model_id: guoyww/animatediff-motion-adapter-v1-5-2
-    set: {params_total: 1313334404, base_weight_bytes: 1719041928}
-    reason: "Motion module only; it runs inside the Stable Diffusion v1.5 UNet (0.86B), so the size counts both. Size check, 2026-12-22"
-    source: https://huggingface.co/guoyww/animatediff-motion-adapter-v1-5-2
   - model_id: AtomicChat/Qwen4-35B-A3B-Uncensored-GSQ-RCO-GGUF
     set: {params_total: 56823261843}
     reason: "The Hub count covers a small or packed part of the files; the network is that of Qwen/Qwen4-35B-A3B. Size check, 2026-12-22"
@@ -213,3 +205,204 @@ overrides:
     set: {params_total: 8030261248}
     reason: "The Hub count covers a small or packed part of the files; the network is that of mlabonne/Meta-Llama-3.1-8B-Instruct-abliterated. Size check, 2026-12-22"
     source: https://huggingface.co/sinhal/SageV2-8B-LongContext-NSFW-RP
+  - model_id: mistralai/Mistral-Small-3.2-24B-Instruct-2506
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Mistral-Small-3.2-24B-Instruct-2506
+  - model_id: mistralai/Magistral-Small-2509
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Magistral-Small-2509
+  - model_id: mistralai/Mistral-Small-3.1-24B-Instruct-2503
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503
+  - model_id: mistralai/Mistral-Small-4-119B-2603
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Mistral-Small-4-119B-2603
+  - model_id: mistralai/Mistral-Medium-3.5-128B
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Mistral-Medium-3.5-128B
+  - model_id: mistralai/Ministral-3-3B-Instruct-2512
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512
+  - model_id: mistralai/Ministral-3-8B-Instruct-2512
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512
+  - model_id: mistralai/Ministral-3-3B-Reasoning-2512
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Ministral-3-3B-Reasoning-2512
+  - model_id: mistralai/Ministral-3-8B-Reasoning-2512
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Ministral-3-8B-Reasoning-2512
+  - model_id: mistralai/Ministral-3-14B-Reasoning-2512
+    set: {sub_area: vision.vqa}
+    reason: "Mistral3ForConditionalGeneration (text and image input, text output) with no pipeline tag on the Hub, so classify would drop it; same sub-area as Hub-tagged image-text-to-text peers (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Ministral-3-14B-Reasoning-2512
+  - model_id: mistralai/Mistral-Large-3-675B-Instruct-2512
+    set: {sub_area: vision.vqa, params_total: 675000000000}
+    reason: "Text and image input, text output; no pipeline tag, config.json or parameter count on the Hub. Size is the total stated in the model name (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Mistral-Large-3-675B-Instruct-2512
+  - model_id: mistralai/Pixtral-12B-2409
+    set: {sub_area: vision.vqa}
+    reason: "Vision-language model in Mistral's own format, with no pipeline tag or config.json on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Pixtral-12B-2409
+  - model_id: mistralai/Voxtral-Mini-3B-2507
+    set: {sub_area: audio.understanding}
+    reason: "Audio and text input, text output; no pipeline tag on the Hub. Same sub-area as mistralai/Voxtral-Small-24B-2507 (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/mistralai/Voxtral-Mini-3B-2507
+  - model_id: stepfun-ai/Step-5-Preview
+    set: {sub_area: vision.vqa}
+    reason: "Text and image input, text output (600B total, 27B active) with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://github.com/stepfun-ai/Step-5-Preview
+  - model_id: microsoft/FrogNano-4B-2609
+    set: {sub_area: text.coding}
+    reason: "Repository-level coding agent derived from Qwen3.5-4B, with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/microsoft/FrogNano-4B-2609
+  - model_id: apple/DiffuCoder-7B-cpGRPO
+    set: {sub_area: text.coding}
+    reason: "Diffusion language model for code generation (DreamModel), with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/apple/DiffuCoder-7B-cpGRPO
+  - model_id: moka-ai/m3e-base
+    set: {sub_area: retrieval.embeddings}
+    reason: "Chinese/English text-embedding model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/moka-ai/m3e-base
+  - model_id: nvidia/NV-Embed-v1
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text-embedding model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/nvidia/NV-Embed-v1
+  - model_id: jinaai/jina-embeddings-v4
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text and image embedding model tagged visual-document-retrieval (no v1 tag) (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/jinaai/jina-embeddings-v4
+  - model_id: reasonir/ReasonIR-8B
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text retriever (bi-encoder); set explicitly because the text-embedding hint check may not match its tags (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/reasonir/ReasonIR-8B
+  - model_id: ATH-MaaS/Ovis-Omni-Embedding-3B
+    set: {sub_area: retrieval.embeddings}
+    reason: "Embedding model for text, images, documents, video and audio; set explicitly because the hint check looks for text-embedding tags (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/ATH-MaaS/Ovis-Omni-Embedding-3B
+  - model_id: openbmb/VisRAG-Ret
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text-to-document-image retriever; set explicitly because the text-embedding hint check may not match its tags (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/openbmb/VisRAG-Ret
+  - model_id: ibm-granite/granite-speech-4.1-2b-nar
+    set: {sub_area: speech.asr}
+    reason: "Speech recognition model tagged feature-extraction on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/ibm-granite/granite-speech-4.1-2b-nar
+  - model_id: nvidia/omnivinci
+    set: {sub_area: multimodal.generalist}
+    reason: "Omni-modal model (image, video, audio and text input) tagged feature-extraction on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/nvidia/omnivinci
+  - model_id: moonshotai/Kimi-Audio-7B
+    set: {sub_area: audio.understanding}
+    reason: "Base checkpoint of an audio-text model tagged text-to-speech on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/moonshotai/Kimi-Audio-7B
+  - model_id: kyutai/pocket-tts
+    set: {sub_area: speech.tts, params_total: 100000000}
+    reason: "Text-to-speech model with no pipeline tag on the Hub; the card gives 100M parameters, while the repo holds many copies of the weights (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/kyutai/pocket-tts
+  - model_id: Qwen/Qwen3-TTS-12Hz-1.7B-Base
+    set: {sub_area: speech.tts}
+    reason: "Text-to-speech model with no pipeline tag on the Hub; same sub-area as its 0.6B sibling (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-Base
+  - model_id: kyutai/moshiko-pytorch-bf16
+    set: {sub_area: speech.s2s}
+    reason: "Full-duplex spoken dialogue model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/kyutai/moshiko-pytorch-bf16
+  - model_id: kyutai/moshika-pytorch-bf16
+    set: {sub_area: speech.s2s}
+    reason: "Full-duplex spoken dialogue model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/kyutai/moshika-pytorch-bf16
+  - model_id: nvidia/NVIDIA-NemotronLabs-VoiceChat-11B
+    set: {sub_area: speech.s2s}
+    reason: "Full-duplex speech-to-speech model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/nvidia/NVIDIA-NemotronLabs-VoiceChat-11B
+  - model_id: zai-org/glm-4-voice-9b
+    set: {sub_area: speech.s2s}
+    reason: "Speech dialogue model with no pipeline tag on the Hub; its ChatGLM architecture would be read as text chat (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/zai-org/glm-4-voice-9b
+  - model_id: black-forest-labs/FLUX.1-Fill-dev
+    set: {sub_area: imagegen.editing}
+    reason: "Inpainting and outpainting model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/black-forest-labs/FLUX.1-Fill-dev
+  - model_id: Qwen/Qwen-Image-Layered
+    set: {sub_area: imagegen.editing}
+    reason: "Takes an image and splits it into editable RGBA layers; tagged image-text-to-image (no v1 tag) (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/Qwen/Qwen-Image-Layered
+  - model_id: circlestone-labs/Anima
+    set: {sub_area: imagegen.t2i, params_total: 2000000000}
+    reason: "Text-to-image model with no pipeline tag on the Hub; the card gives 2B parameters, while the repo holds several checkpoints (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/circlestone-labs/Anima
+  - model_id: MiniMaxAI/MiniMax-H3
+    set: {sub_area: video.t2v}
+    reason: "Text-to-video and image-to-video model tagged image-text-to-video (no v1 tag); 33B parameters. Same sub-area as most of its listed derivatives (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/MiniMaxAI/MiniMax-H3
+  - model_id: sand-ai/MAGI-2-preview
+    set: {sub_area: video.t2v, params_total: 114000000000}
+    reason: "Text-to-video and image-to-video model tagged image-text-to-video (no v1 tag); the card gives 114B total, about 6B active (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/sand-ai/MAGI-2-preview
+  - model_id: nvidia/Cosmos3-Nano
+    set: {sub_area: multimodal.generalist}
+    reason: "Text, image, video and audio input; text, image, video and audio output; no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/nvidia/Cosmos3-Nano
+  - model_id: nvidia/Cosmos3-Super
+    set: {sub_area: multimodal.generalist}
+    reason: "Text, image, video and audio input; text, image, video and audio output; no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/nvidia/Cosmos3-Nano
+  - model_id: nvidia/Cosmos3-Edge
+    set: {sub_area: multimodal.generalist}
+    reason: "Text, image, video and audio input; text, image, video and audio output; no pipeline tag on the Hub (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/nvidia/Cosmos3-Nano
+  - model_id: opendatalab/MinerU2.0-2505-0.9B
+    set: {sub_area: vision.vqa}
+    reason: "Document-parsing vision-language model with no pipeline tag; its Mineru2QwenForCausalLM class would be read as text chat. Same sub-area as MinerU2.5 (Hub sweep 2026-12-22)"
+    source: https://huggingface.co/opendatalab/MinerU2.0-2505-0.9B
+  # Wrong Hub task tags (2026-12-22 sweep)
+  - model_id: google/magenta-realtime-3
+    set: {sub_area: audio.music_gen}
+    reason: "Music generator (text or audio style prompts in, music audio out); the Hub tag audio-to-audio maps to speech-to-speech"
+    source: https://huggingface.co/google/magenta-realtime-3
+  - model_id: KandirResearch/CiSiMi-v0.1
+    set: {sub_area: speech.tts}
+    reason: "Text-to-speech model tagged text-to-audio on the Hub"
+    source: https://huggingface.co/KandirResearch/CiSiMi-v0.1
+  - model_id: IEITYuan/Yuan-embedding-2.0-en
+    set: {sub_area: retrieval.embeddings}
+    reason: "Text embedding model tagged text-generation on the Hub"
+    source: https://huggingface.co/IEITYuan/Yuan-embedding-2.0-en
+  - model_id: opendatalab/MinerU-HTML
+    set: {sub_area: vision.ocr_document}
+    reason: "Document model of the MinerU parser (page HTML to main content); tagged text-generation on the Hub"
+    source: https://huggingface.co/opendatalab/MinerU-HTML
+  - model_id: DataCanvas/MMAlaya
+    set: {sub_area: vision.vqa}
+    reason: "General vision-language model that answers questions about images; the Hub tag image-to-text maps to document reading"
+    source: https://huggingface.co/DataCanvas/MMAlaya
+  - model_id: DataCanvas/MMAlaya2
+    set: {sub_area: vision.vqa}
+    reason: "General vision-language model that answers questions about images; the Hub tag image-to-text maps to document reading"
+    source: https://huggingface.co/DataCanvas/MMAlaya2
+  - model_id: ibm-granite/granite-vision-3.3-2b
+    set: {sub_area: vision.vqa}
+    reason: "General vision-language model that answers questions about images; the Hub tag image-to-text maps to document reading"
+    source: https://huggingface.co/ibm-granite/granite-vision-3.3-2b
+  - model_id: sbintuitions/sarashina2.2-vision-3b
+    set: {sub_area: vision.vqa}
+    reason: "General vision-language model that answers questions about images; the Hub tag image-to-text maps to document reading"
+    source: https://huggingface.co/sbintuitions/sarashina2.2-vision-3b
+  - model_id: microsoft/kosmos-2-patch14-224
+    set: {sub_area: vision.vqa}
+    reason: "General vision-language model that answers questions about images; the Hub tag image-to-text maps to document reading"
+    source: https://huggingface.co/microsoft/kosmos-2-patch14-224
+  - model_id: unum-cloud/uform-gen2-dpo
+    set: {sub_area: vision.vqa}
+    reason: "General vision-language model that answers questions about images; the Hub tag image-to-text maps to document reading"
+    source: https://huggingface.co/unum-cloud/uform-gen2-dpo
