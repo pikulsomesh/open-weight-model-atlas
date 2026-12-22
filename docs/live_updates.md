@@ -103,6 +103,9 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
 - `.github/workflows/atlas-watchdog.yml` runs four times a day. It starts the weekly rebuild if none
   has started 5 hours after its slot, starts a live run if none ran for 30 hours, and opens an issue
   if no update has reached main for more than 3 days.
+- `.github/workflows/atlas-extras.yml` runs after an update has reached main. It reads the extra data
+  of the new models (files for bigger machines, extra tasks, languages) and commits only those files,
+  so a source that fails or is slow never holds up the update.
 
 ## The What's new page
 
