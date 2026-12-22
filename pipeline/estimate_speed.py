@@ -46,6 +46,13 @@ def half_precision_rows() -> set[tuple[str, str]]:
     return {(r["run_id"], r["model_id"]) for r in csv.DictReader(open(f))} if f.exists() else set()
 
 
+def half_precision_rows() -> set[tuple[str, str]]:
+    """(run_id, model_id) of PyTorch rows labelled FP32 that ran in the checkpoint's FP16/BF16 (06_speed_protocol.md,
+    2026-12-22 change). They are not FP32 speeds, so load_rows drops them. The list is added with the re-runs."""
+    f = ROOT / "bench" / "half_precision_runs.csv"
+    return {(r["run_id"], r["model_id"]) for r in csv.DictReader(open(f))} if f.exists() else set()
+
+
 def load_rows(globs: list[str]) -> list[dict]:
     rows, half = [], half_precision_rows()
     for g in globs:
