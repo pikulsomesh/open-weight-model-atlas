@@ -1,0 +1,146 @@
+{
+  "evidence_level": "PREDICTED (fitted on MEASURED and PUBLISHED speeds)",
+  "range": "middle 80% of held-out errors on CPU tiers; lowest to highest published point elsewhere; never tighter than +-20% (phones: half to 1.5 times, an assumption)",
+  "basis_text": {
+    "cpu": "Based on speeds measured on GitHub's x64 servers.",
+    "apple": "Based on 12 published speeds on 6 devices of this kind.",
+    "gpu": "Based on 10 published speeds on 10 devices of this kind.",
+    "jetson": "Based on 7 published speeds on 1 device of this kind.",
+    "mobile": "Based on 4 published speeds on 1 device of this kind.",
+    "sbc": "Based on 11 published speeds on 1 device of this kind.",
+    "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); re-check planned."
+  },
+  "cpu": {
+    "basis": "MEASURED: llama.cpp on GitHub x64 runners; efficiency relative to measured bandwidth",
+    "bandwidth_gbps": 35.2,
+    "by_quant_class": {
+      "16bit": {
+        "efficiency": 0.899,
+        "low": 0.719,
+        "high": 1.078,
+        "n_points": 8
+      },
+      "2_3bit": {
+        "efficiency": 0.556,
+        "low": 0.445,
+        "high": 0.812,
+        "n_points": 16
+      },
+      "4bit": {
+        "efficiency": 0.68,
+        "low": 0.544,
+        "high": 1.088,
+        "n_points": 627
+      },
+      "5_6bit": {
+        "efficiency": 0.552,
+        "low": 0.317,
+        "high": 1.001,
+        "n_points": 17
+      },
+      "8bit": {
+        "efficiency": 0.905,
+        "low": 0.724,
+        "high": 1.184,
+        "n_points": 229
+      },
+      "low_bit": {
+        "efficiency": 0.26,
+        "low": 0.153,
+        "high": 0.505,
+        "n_points": 21
+      }
+    },
+    "held_out": {
+      "by": "model lineage",
+      "n": 918,
+      "median_abs_pct_err": 17.2,
+      "p90_abs_pct_err": 42.6,
+      "range_coverage_pct": 80.8
+    }
+  },
+  "devices": {
+    "apple": {
+      "efficiency": 0.83,
+      "low": 0.664,
+      "high": 0.996,
+      "n_points": 12,
+      "n_devices": 6,
+      "n_models": 1,
+      "held_out": {
+        "by": "device",
+        "median_abs_pct_err": 3.6,
+        "max_abs_pct_err": 8.0
+      },
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp/discussions/4167"
+      ]
+    },
+    "gpu": {
+      "efficiency": 0.759,
+      "low": 0.607,
+      "high": 0.91,
+      "n_points": 10,
+      "n_devices": 10,
+      "n_models": 1,
+      "held_out": {
+        "by": "device",
+        "median_abs_pct_err": 3.7,
+        "max_abs_pct_err": 11.0
+      },
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp/discussions/15013"
+      ]
+    },
+    "jetson": {
+      "efficiency": 0.737,
+      "low": 0.465,
+      "high": 0.931,
+      "n_points": 7,
+      "n_devices": 1,
+      "n_models": 7,
+      "held_out": {
+        "by": "model",
+        "median_abs_pct_err": 29.3,
+        "max_abs_pct_err": 63.3
+      },
+      "sources": [
+        "https://developer.nvidia.com/blog/nvidia-jetson-orin-nano-developer-kit-gets-a-super-boost/"
+      ]
+    },
+    "mobile": {
+      "efficiency": 0.502,
+      "low": 0.251,
+      "high": 0.753,
+      "n_points": 4,
+      "n_devices": 1,
+      "n_models": 4,
+      "held_out": {
+        "by": "model",
+        "median_abs_pct_err": 1.7,
+        "max_abs_pct_err": 16.5
+      },
+      "sources": [
+        "https://arxiv.org/html/2607.05475v1"
+      ]
+    },
+    "sbc": {
+      "efficiency": 0.575,
+      "low": 0.46,
+      "high": 0.733,
+      "n_points": 11,
+      "n_devices": 1,
+      "n_models": 9,
+      "held_out": {
+        "by": "model",
+        "median_abs_pct_err": 10.4,
+        "max_abs_pct_err": 24.5
+      },
+      "sources": [
+        "https://developer.arm.com/ai/models/hugging-face/Arm/qwen3-0-6b-base-q4-k-m-llamacpp-raspberrypi5/qwen3-0.6b-base-q4_k_m-gguf",
+        "https://learn.arm.com/learning-paths/cross-platform/llm-decode-roofline/diagnose/",
+        "https://stratospherelinuxips.readthedocs.io/en/develop/immune/research_rpi_llm_performance.html"
+      ]
+    }
+  }
+}

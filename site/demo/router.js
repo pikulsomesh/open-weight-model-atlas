@@ -37,9 +37,9 @@ export const SCENARIOS = [
   { label: "Code", prompt: "Write a Python function that checks whether a string is a palindrome." },
   { label: "Maths", prompt: "A bat and a ball cost $1.10 together. The bat costs $1 more than the ball. How much is the ball?" },
   { label: "Compare sentences", prompt: "Compare these sentences:\nThe cat sat on the mat.\nA cat was sitting on a rug.\nStock prices fell sharply today." },
-  { label: "Chain: idea → image prompt → picture", prompt: "Help me design a logo for a bakery called Biscuit and write a short image prompt for it, then draw it.", chain: true },
-  { label: "Chain: photo → description → speech", prompt: "Describe this photo, then read the description aloud.", chain: true, needs: "image" },
-  { label: "Chain: answer → summary → speech", prompt: "Explain how a heat pump works, then summarize that in two sentences, then read it aloud.", chain: true },
+  { label: "Design a logo, then draw it", prompt: "Help me design a logo for a bakery called Biscuit and write a short image prompt for it, then draw it.", chain: true },
+  { label: "Describe a photo, then read it aloud", prompt: "Describe this photo, then read the description aloud.", chain: true, needs: "image" },
+  { label: "Explain, shorten, then read aloud", prompt: "Explain how a heat pump works, then summarize that in two sentences, then read it aloud.", chain: true },
 ];
 
 // Which input each route consumes. text = the step's own text or the previous output.

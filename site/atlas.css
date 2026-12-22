@@ -237,9 +237,6 @@ a.btn-primary { display: inline-block; padding: 6px 14px; border-radius: 6px; te
 .lic-guide-row { align-items: start; }
 .shortlist .hint { border-left: 3px solid var(--blue); padding: 4px 10px; margin: 6px 0 10px; }
 .shortlist .lic-gap { margin: 8px 0 0; }
-.shortlist .moe-off { margin: 10px 0 0; padding: 6px 10px; border: 1px solid var(--line); border-radius: 8px; }
-.shortlist .moe-off > summary { cursor: pointer; }
-.shortlist .moe-off ul { margin: 6px 0 4px 18px; }
 /* Counts (Research page) */
 .count-steps { list-style: none; padding: 0; margin: 8px 0; max-width: 720px; }
 .count-steps li { display: grid; grid-template-columns: 4.2em 1fr; gap: 10px; align-items: start; padding: 5px 0; }

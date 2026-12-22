@@ -39,6 +39,8 @@ fi
 [ -f "$OUT/feed.xml" ] || sed -i '/type="application\/rss+xml"/d' "$OUT/whats-new.html"
 # Hot-swap router results for the Findings page (newest complete bench/hotswap run; copies numbers only).
 if [ -d bench/hotswap/results ]; then python3 tools/build_router_findings.py "" "$OUT/data/router.json"; fi
+# Speeds people sent from their own computers (label USER-REPORTED, never part of atlas.json).
+python3 tools/build_user_speeds.py "$OUT/data"
 if [ "$ANON" = "--anonymous" ]; then
   cp site/config.anonymous.js "$OUT/config.js"
   rm -f "$OUT/config.anonymous.js"

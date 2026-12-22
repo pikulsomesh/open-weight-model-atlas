@@ -26,8 +26,9 @@ try {
   if ((await page.$$eval(".count-steps li", (l) => l.length)) !== c.funnel.length) fail("one line per step");
   await page.evaluate(() => document.querySelectorAll("#counts details").forEach((d) => (d.open = true)));
   const rows = await page.$$eval("#counts tbody tr", (r) => r.length);
-  const want = c.tasks.length + c.devices.length + c.licenses.length + c.sizes.length + c.years.length + Object.keys(c.file_bits).length + Object.values(t).filter((v) => v != null).length;
+  const want = c.tasks.length + c.devices.length + (c.larger_machines?.machines.length || 0) + (c.extra_tasks?.tasks.length || 0) + c.kinds.length + c.licenses.length + c.sizes.length + c.years.length + Object.keys(c.file_bits).length + Object.values(t).filter((v) => v != null).length;
   if (rows !== want) fail(`${rows} table rows, expected ${want}`);
+  if (!(await page.$eval("#counts", (e) => e.textContent)).includes("Laptop or PC, 16 GB")) fail("devices should have their plain names");
   await page.waitForSelector("#coverage svg .hist", { state: "attached" });
   if (process.env.SHOT) await page.screenshot({ path: process.env.SHOT, fullPage: true });
   await page.setViewportSize({ width: 375, height: 800 });

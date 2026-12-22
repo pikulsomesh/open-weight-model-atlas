@@ -36,11 +36,13 @@ jobs:
       - run: node tests/browser/findings_offline.test.mjs
       - run: node tests/browser/guide_offline.test.mjs
       - run: node tests/browser/language_filter.test.mjs
+      - run: node tests/browser/speeds_offline.test.mjs
       - run: node tests/browser/counts_offline.test.mjs
       - run: python3 tools/atlas_changes.py render --out site/data/changes --feed site/feed.xml --config site/config.js && node tests/browser/whats_new_offline.test.mjs
       - run: node tests/browser/mobile_offline.test.mjs
       - run: node tests/browser/model_offline.test.mjs
       - run: node tests/browser/compare_offline.test.mjs
+      - run: node tests/browser/moe_offline.test.mjs
       - run: node tests/browser/a11y.test.mjs
       - run: pip install --quiet psutil pyyaml requests && node tests/browser/demo_kit.test.mjs
       - run: node tests/browser/downloads_offline.test.mjs

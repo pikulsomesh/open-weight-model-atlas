@@ -46,6 +46,11 @@ format_support:
   apple: [safetensors, gguf, mlx, pytorch_bin]
   gpu: [safetensors, gguf, pytorch_bin, onnx]
   gpu_node: [safetensors, pytorch_bin]
+# Hub tags that mean "this repository also holds a file phones can run". Phone runtimes load converted files, not
+# safetensors: sherpa-onnx (speech, https://pub.dev/documentation/sherpa_onnx/latest/), Core ML (image generation,
+# https://github.com/apple/ml-stable-diffusion), LiteRT (https://developers.google.com/edge/litert-lm/embedding_models),
+# ExecuTorch (https://docs.pytorch.org/executorch/stable/success-stories.html). Accessed 2026-12-22.
+phone_file_tags: [onnx, coreml, tflite, litert, litert-lm, executorch]
 # quant methods that need a CUDA GPU kernel
 gpu_only_quant: [awq, gptq, exl2, fp8, bnb]
 cuda_classes: [gpu, gpu_node, jetson]
