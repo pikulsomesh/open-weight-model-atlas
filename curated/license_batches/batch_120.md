@@ -2,6 +2,28 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `facebook/mask2former-swin-small-cityscapes-semantic`
+
+- Representative repo: https://huggingface.co/facebook/mask2former-swin-small-cityscapes-semantic (661 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/vaultgemma`
+
+- Representative repo: https://huggingface.co/google/vaultgemma-1b (645 downloads)
+- Other repos: none
+- HF license tags in family: gemma
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `cahya/gpt2-large-indonesian`
 
 - Representative repo: https://huggingface.co/cahya/gpt2-large-indonesian-522M (643 downloads)
@@ -446,55 +468,5 @@ _No LICENSE / USE_POLICY / NOTICE file in the repo root._
 
 ```text
 For licensing information, please refer to the [LTXV Open Weights License](LTX-Video-Open-Weights-License-0.X.txt).
-```
-
-## Family `lightricks/ltx-video-iclora-canny`
-
-- Representative repo: https://huggingface.co/Lightricks/LTX-Video-ICLoRA-canny-13b-0.9.7 (580 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-For licensing information, please refer to the [LTXV Open Weights License](LTX-Video-Open-Weights-License-0.X.txt).
-```
-
-## Family `tencentarc/arc-hunyuan-video`
-
-- Representative repo: https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B (580 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-### `LICENSE` (verbatim)
-Source: https://huggingface.co/TencentARC/ARC-Hunyuan-Video-7B/blob/main/LICENSE
-
-```text
-Tencent is pleased to support the open source community by making ARC-Hunyuan-Video-7B available.
-
-Copyright (C) 2025 Tencent. All rights reserved. 
-
-ARC-Hunyuan-Video-7B is licensed under the License Terms of ARC-Hunyuan-Video-7B. 
-
-For avoidance of doubts, ARC-Hunyuan-Video-7B refers to the parameters and the weights made publicly available by Tencent in accordance with ARC-Hunyuan-Video-7B in this repository.
-
-License Terms of ARC-Hunyuan-Video-7B:
---------------------------------------------------------------------
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
-
-- You agree to use the ARC-Hunyuan-Video-7B only for academic purposes, and refrain from using it for any commercial or production purposes under any circumstances.
-
-- The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
-
 ```
 

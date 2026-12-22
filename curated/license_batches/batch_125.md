@@ -2,6 +2,28 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `chancharikm/qwen2.5-vl`
+
+- Representative repo: https://huggingface.co/chancharikm/qwen2.5-vl-7b-cam-motion (407 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+## Family `google/embeddinggemma-biomed`
+
+- Representative repo: https://huggingface.co/google/embeddinggemma-biomed (407 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: https://developers.google.com/health-ai-developer-foundations/terms
+- Gated: yes
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `manina-ai/manina`
 
 - Representative repo: https://huggingface.co/manina-ai/Manina-4B-HD-1.0 (387 downloads)
@@ -705,37 +727,5 @@ This model combines components under the following licences:
 - **Bridge weights and model code** are distributed together with, and subject to, the Llama 3.1 Community License as part of this Llama derivative.
 - **Training data component: Llama 3.2 Community License.** The training data include the FGQA split of [PLM-Video-Human](https://huggingface.co/datasets/facebook/PLM-Video-Human), an output of Llama 3.2 that is subject to the [Llama 3.2 Community License](https://www.llama.com/llama3_2/license/) (`LICENSE_LLAMA3_2`) and the [Llama 3.2 Acceptable Use Policy](https://www.llama.com/llama3_2/use-policy/) (`USE_POLICY_LLAMA3_2.md`); as that license requires for models trained on it, the model name begins with "Llama". Llama 3.2 is licensed under the Llama 3.2 Community License, Copyright © Meta Platforms, Inc. All Rights Reserved. (`NOTICE_LLAMA3_2`)
 - **Training datasets** remain under their own terms (see [Training data](#training-data)).
-```
-
-## Family `tarka-air/tarka-embedding`
-
-- Representative repo: https://huggingface.co/Tarka-AIR/Tarka-Embedding-150M-V1 (295 downloads)
-- Other repos: Tarka-AIR/Tarka-Embedding-350M-V1
-- HF license tags in family: gemma, other
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `desert-ant-labs/clips`
-
-- Representative repo: https://huggingface.co/desert-ant-labs/clips (354 downloads)
-- Other repos: none
-- HF license tags in family: other
-- Current atlas tier (pre-audit): E
-- Card license_link: https://license.desertant.com/
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-### Model card: License section (verbatim)
-
-```text
-[Desert Ant Labs Source-Available License](https://license.desertant.com/). Free for most
-apps, and a commercial license is required at scale. Full terms are at the link.
-Licensing: <licensing@desertant.com>.
-
-Third-party notices for the weights: [`THIRD_PARTY_NOTICES.md`](https://huggingface.co/desert-ant-labs/clips/blob/main/THIRD_PARTY_NOTICES.md).
 ```
 

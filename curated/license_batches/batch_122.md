@@ -2,6 +2,44 @@
 
 > For each model family below, classify into tiers A-E per 03_license_tiers.md (strict policy: debatable cases take the more conservative tier with a treatment_note). For each, output YAML: family, license_name, tier, conditions (list: mau_cap, attribution, naming_restriction, aup, maas_restriction, region_exclusion, output_use_restriction, copyleft_scope, non_commercial), the verbatim clause (<= 2 sentences) driving each condition, effective use-case verdicts (internal_tool, saas, on_device, finetune_redistribute, api_resale: allowed / conditional / prohibited / unclear), treatment_note, and confidence. Mark anything ambiguous E.
 
+## Family `webbrain-one/webbrain-lingloop-2`
+
+- Representative repo: https://huggingface.co/webbrain-one/WebBrain-LingLoop-2-8B-A1.3B (555 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
+### Model card: License section (verbatim)
+
+```text
+`inclusionAI/Ling-3.0-tiny` and `inclusionAI/Ling-3.0-flash-VL` are MIT. `antdigital-ai/LingDT-Decision-Fast-1.0` publishes no license file, so this merged release is marked `license: other`. Questions and benchmark requests: [github.com/webbrain-one](https://github.com/webbrain-one) and [webbrain.one](https://webbrain.one/).
+
+ʼʼʼbibtex
+@misc{lingloop2_2026,
+      title        = {WebBrain-LingLoop-2-8B-A1.3B},
+      author       = {WebBrain Team},
+      year         = {2026},
+      publisher    = {Hugging Face},
+      howpublished = {\url{https://huggingface.co/webbrain-one/WebBrain-LingLoop-2-8B-A1.3B}}
+}
+ʼʼʼ
+```
+
+## Family `oyildirim/cyberstrike-offsec`
+
+- Representative repo: https://huggingface.co/oyildirim/CyberStrike-OffSec-35B (551 downloads)
+- Other repos: none
+- HF license tags in family: other
+- Current atlas tier (pre-audit): E
+- Card license_link: none
+- Gated: no
+
+_No LICENSE / USE_POLICY / NOTICE file in the repo root._
+
 ## Family `spotlab/yolov8detection`
 
 - Representative repo: https://huggingface.co/SpotLab/YOLOv8Detection (548 downloads)
@@ -603,28 +641,6 @@ All rights reserved.
 ## Family `human-centered-summarization/financial-summarization-pegasus`
 
 - Representative repo: https://huggingface.co/human-centered-summarization/financial-summarization-pegasus (510 downloads)
-- Other repos: none
-- HF license tags in family: (none)
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `tencentarc/llama-pro`
-
-- Representative repo: https://huggingface.co/TencentARC/LLaMA-Pro-8B (502 downloads)
-- Other repos: none
-- HF license tags in family: llama2
-- Current atlas tier (pre-audit): E
-- Card license_link: none
-- Gated: no
-
-_No LICENSE / USE_POLICY / NOTICE file in the repo root._
-
-## Family `flax-community/papugapt2-large`
-
-- Representative repo: https://huggingface.co/flax-community/papuGaPT2-large (500 downloads)
 - Other repos: none
 - HF license tags in family: (none)
 - Current atlas tier (pre-audit): E
