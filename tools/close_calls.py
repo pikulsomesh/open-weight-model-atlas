@@ -45,8 +45,8 @@ def load(prefix, metric, fields, folder=ITEMS):
     return out
 
 
-def compare(rows, sign, scale, seed=0, draws=DRAWS):
-    """Best record and, per record, the deficit to it with a 95% interval (paired bootstrap over items)."""
+def resample(rows, sign, scale, seed=0, draws=DRAWS):
+    """Record ids, item count, each record's score, and its score on every redraw of the shared items (records x draws)."""
     ids = sorted(rows)
     # Items every model has; a model that ran on other items cannot be paired.
     size = collections.Counter(len(rows[i]) for i in ids).most_common(1)[0][0]
@@ -65,10 +65,15 @@ def compare(rows, sign, scale, seed=0, draws=DRAWS):
     counts = np.zeros((draws, len(items)))
     for g in groups:
         counts[:, g] = rng.multinomial(len(g), np.full(len(g), 1 / len(g)), size=draws)
+    return ids, len(items), point, score(counts)
+
+
+def compare(rows, sign, scale, seed=0, draws=DRAWS):
+    """Best record and, per record, the deficit to it with a 95% interval (paired bootstrap over items)."""
+    ids, n, point, boot = resample(rows, sign, scale, seed, draws)
     b = int(point.argmax())
-    boot = score(counts)
     lo, hi = np.percentile(boot[b] - boot, [2.5, 97.5], axis=1)
-    return ids[b], len(items), {i: (point[b] - point[k], lo[k], hi[k]) for k, i in enumerate(ids) if k != b}
+    return ids[b], n, {i: (point[b] - point[k], lo[k], hi[k]) for k, i in enumerate(ids) if k != b}
 
 
 def build(atlas, folder=ITEMS):

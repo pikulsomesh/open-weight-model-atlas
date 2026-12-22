@@ -1,7 +1,13 @@
 """Check that a live update changed only the sub-areas its new models belong to.
 
-    python tools/live_locality.py --old old/atlas.json --new site/data/atlas.json \
-        --ids refresh/watch/admitted.txt --out refresh/locality.json
+    python tools/live_locality.py --old baseline/atlas.json --new site/data/atlas.json \
+        --ids refresh/watch/admitted.txt --out refresh/locality.json --main main_atlas.json
+
+--old is a baseline: the raw snapshot main was built from, rebuilt with the code, curated files and
+measurements of this run but without the new models. Comparing with it isolates what the new models
+did. A pipeline fix already merged on main, or new speed runs shifting the fitted predictions, changes
+records everywhere and is not the new models' doing (before 2026-12-22 it blocked the update). --main is
+the published atlas: a model that is in it and not in the new build makes the update wait for review.
 
 Affected sub-areas = the sub-areas (primary and secondary) of every record whose model_id is a
 new model. A new model can move the frontier of its sub-area, which renormalizes every score in
@@ -58,6 +64,16 @@ def subs_of(r: dict) -> set[str]:
     return {r.get("sub_area")} | set(r.get("secondary_sub_areas") or [])
 
 
+def lost_models(main: dict, new: dict) -> list[str]:
+    """Models published now that the new build no longer has."""
+    return sorted({r["model_id"] for r in main.get("records", [])} - {r["model_id"] for r in new.get("records", [])})
+
+
+def changed_records(main: dict, base: dict) -> int:
+    a, b = _key_records(main), _key_records(base)
+    return sum(a.get(k) != b.get(k) for k in set(a) | set(b))
+
+
 def check(old: dict, new: dict, ids: set[str]) -> dict:
     affected = set()
     for r in new.get("records", []):
@@ -101,6 +117,11 @@ def render(res: dict) -> str:
          f"- Changed inside them: {res['changed_inside'] or 'nothing'}",
          f"- Changed anywhere else: {res['changed_outside'] or 'nothing'}",
          f"- Verdict: {'LOCAL (safe to merge unattended)' if res['local'] else 'NOT LOCAL (needs review)'}"]
+    if "changed_by_main" in res:
+        L.insert(-1, f"- Records changed by code, curated files or measurements already on main: {res['changed_by_main']}")
+    if res.get("lost"):
+        L += ["", f"{len(res['lost'])} published models are missing from this build (first 50):", ""]
+        L += [f"- `{m}`" for m in res["lost"][:50]]
     if res["outside_examples"]:
         L += ["", "Changes outside the affected sub-areas (first 20):", ""]
         L += [f"- {e}" for e in res["outside_examples"]]
@@ -113,10 +134,17 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--new", required=True)
     ap.add_argument("--ids", required=True, help="file with one model id per line")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--main", help="published atlas.json: no model in it may disappear")
     ap.add_argument("--md", help="also write the markdown summary here")
     a = ap.parse_args(argv)
     ids = {x.strip() for x in Path(a.ids).read_text().splitlines() if x.strip()}
-    res = check(json.loads(Path(a.old).read_text()), json.loads(Path(a.new).read_text()), ids)
+    old, new = json.loads(Path(a.old).read_text()), json.loads(Path(a.new).read_text())
+    res = check(old, new, ids)
+    if a.main:
+        main_atlas = json.loads(Path(a.main).read_text())
+        res["changed_by_main"] = changed_records(main_atlas, old)
+        res["lost"] = lost_models(main_atlas, new)
+        res["local"] = res["local"] and not res["lost"]
     Path(a.out).write_text(json.dumps(res, indent=1))
     md = render(res)
     if a.md:

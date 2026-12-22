@@ -8,7 +8,7 @@ tool list and still call tools badly.
 
 | Feature | Stated when | Not stated |
 |---|---|---|
-| Tool calling | the chat template's code uses the caller's `tools` list, or the repo has a tag such as `function-calling` | no chat template: `null`; a template that takes no tools: `false` |
+| Tool calling | the chat template's code uses a `tools` list, from the caller or inside a message, or the repo has a tag such as `function-calling` | no chat template, or one that only handles tool calls and results: `null`; a template with nothing about tools: `false` |
 | Thinking mode | the template has a setting such as `enable_thinking` ("switch"), or handles `<think>` blocks ("yes") | `null` |
 | Structured output | the template uses `response_format` or `json_schema`, or the repo has a tag for it | `null`, which is common: most runtimes can enforce a format for any model |
 

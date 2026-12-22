@@ -47,6 +47,8 @@ def main() -> None:
                 for m in ct.get("reference_machines", [])]
     out = {"taxonomy_version": tax.get("version"), "compute_tiers_version": ct.get("version"),
            "areas": areas, "tiers": tiers, "machines": machines, "memory_model": memory_model,
+           # Sentences behind the short basis codes on speed entries.
+           "speed_basis": json.loads((ROOT / "bench/calibration/speed_model.json").read_text())["basis_text"],
            # Edge bound: the site reads its cutoff from here so it follows taxonomy.yaml.
            "edge": {k: v for k, v in {
                "max_params": float(tax["edge"]["max_params"]),

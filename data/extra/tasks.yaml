@@ -1,0 +1,165 @@
+# Extra tasks: kept beside the atlas's 24 tasks (tools/extra_tasks.py -> site/data/extra_tasks.json).
+# They never enter atlas.json, taxonomy.yaml, the headline counts or the dated snapshots.
+#
+# A task is added only when BOTH hold (checked by the build, so a task drops out if they stop holding):
+#   min_open_models   open models for the task on the Hub above the download and like bar
+#   min_scored        of those, models with a score in a citable table that compares them side by side
+# Scores come from other people's tables (PUBLISHED). Scores of different tables are never merged.
+bar: {min_open_models: 10, min_scored: 5, min_downloads: 500, min_likes: 5}
+hub: {list_limit: 300, max_age_days: 7, time_limit_s: 780}
+
+tasks:
+  - id: timeseries.forecast
+    name: Forecasting numbers over time
+    plain: Predict the next values of a series such as sales, energy use or visitors.
+    hub: [{pipeline_tag: time-series-forecasting}]
+    tables:
+      - id: gift_eval
+        loader: gift_eval
+        title: GIFT-Eval
+        unit: error vs a simple guess
+        higher_is_better: false
+        digits: 2
+        explain: >-
+          Average error on 97 forecasting tests, divided by the error of simply repeating the last season.
+          0.70 means 30% less error than that simple guess. Lower is better.
+        run_by: Mostly the model makers, who submit results to the public leaderboard run by Salesforce. We left out entries marked as having seen the test data, entries tuned on the benchmark, and systems that combine several models.
+        url: https://huggingface.co/spaces/Salesforce/GIFT-Eval
+        # leaderboard name -> repository, where the leaderboard's own link is wrong or an older revision (null = leave out)
+        links: {Moirai_small: Salesforce/moirai-1.1-R-small, FlowState-9.1M: null}
+
+  - id: text.translate
+    name: Translation
+    plain: Turn text in one language into another.
+    hub: [{pipeline_tag: translation}, {search: translate}, {search: hy-mt}]
+    compressible: true
+    tables:
+      - id: hymt3
+        title: English to and from 32 other languages
+        unit: points out of 100
+        higher_is_better: true
+        digits: 1
+        explain: >-
+          An AI judge scores each translation of the FLORES-200 test sentences against a checklist. All models
+          answered directly, without a "thinking" step first. Higher is better.
+        run_by: Tencent, the maker of the Hy-MT models. It also built the scoring method.
+        url: https://arxiv.org/abs/2611.27673
+        where: "arXiv 2611.27673, Table 2, FLORES-200 English column, TransRubric score"
+        as_of: 2026-11
+        scores:
+          tencent/Hy-MT3-30B-A3B: 94.82
+          tencent/Hy-MT3-7B: 93.64
+          google/gemma-4-31B-it: 93.23
+          google/gemma-4-26B-A4B-it: 92.55
+          IndexTeam/Index-Translate-9B: 92.49
+          tencent/Hy-MT2-30B-A3B: 92.06
+          tencent/Hy-MT2-7B: 89.95
+          Qwen/Qwen3.6-35B-A3B: 89.35
+          Qwen/Qwen3.8-Flash-Next: 88.51
+          google/gemma-4-E4B-it: 88.29
+          tencent/Hy-MT3-1.8B: 88.18
+          Qwen/Qwen3.8-27B: 85.44
+          google/gemma-4-E2B-it: 84.88
+          tencent/Hy-MT2-1.8B: 82.81
+          IndexTeam/Index-Translate-2B: 78.68
+
+  - id: vision.depth
+    name: Depth from a photo
+    plain: Estimate how far away each part of a picture is.
+    hub: [{pipeline_tag: depth-estimation}]
+    tables:
+      - id: metric_depth
+        title: Distance in meters
+        unit: "% of points right"
+        higher_is_better: true
+        digits: 1
+        explain: >-
+          Share of points whose estimated distance is within a factor of 1.25 of the true distance, when the
+          model gets only the picture and no camera details. We averaged the paper's 11 test sets. Higher is better.
+        run_by: Apple, the maker of the Depth Pro models.
+        url: https://arxiv.org/abs/2611.26603
+        where: "arXiv 2611.26603, Tables 2 and 14, columns without camera data"
+        as_of: 2026-11
+        scores:
+          apple/DepthPro2-H: 71.8
+          lpiccinelli/unik3d-vitl: 66.8
+          apple/DepthPro2-L: 66.4
+          lpiccinelli/unidepth-v2-vitl14: 61.5
+          apple/DepthPro2-B: 59.1
+          apple/DepthPro2-S: 53.7
+          depth-anything/DA3NESTED-GIANT-LARGE: 52.4
+          apple/DepthPro: 51.9
+          Ruicheng/moge-2-vitl: 51.6
+          facebook/map-anything: 45.2
+      - id: da2k
+        title: Which of two points is nearer
+        unit: "% right"
+        higher_is_better: true
+        digits: 1
+        explain: Share of point pairs where the model picks the nearer one, on the DA-2K test photos. Higher is better.
+        run_by: The makers of Depth Anything V2.
+        url: https://arxiv.org/abs/2406.09414
+        where: "arXiv 2406.09414, Table 3"
+        as_of: 2024-06
+        scores:
+          depth-anything/Depth-Anything-V2-Large-hf: 97.1
+          depth-anything/Depth-Anything-V2-Base-hf: 97.0
+          depth-anything/Depth-Anything-V2-Small-hf: 95.3
+          prs-eth/marigold-depth-v1-0: 86.8
+
+  - id: vision.image_text
+    name: Matching pictures and text
+    plain: Sort or search pictures by describing them in words, with no training of your own.
+    hub: [{pipeline_tag: zero-shot-image-classification}, {filter: open_clip}]
+    tables:
+      - id: openclip38
+        loader: openclip
+        title: OpenCLIP results
+        unit: "% right, on average"
+        higher_is_better: true
+        digits: 1
+        explain: Average score over 38 public picture tests, all run the same way. Higher is better.
+        run_by: The OpenCLIP project, which also trained some of these models.
+        url: https://github.com/mlfoundations/open_clip/blob/main/docs/openclip_results.csv
+        # OpenAI's own repositories for the weights that open_clip loads from copies
+        links:
+          "ViT-B-32|openai": openai/clip-vit-base-patch32
+          "ViT-B-32-quickgelu|openai": openai/clip-vit-base-patch32
+          "ViT-B-16|openai": openai/clip-vit-base-patch16
+          "ViT-L-14|openai": openai/clip-vit-large-patch14
+          "ViT-L-14-336|openai": openai/clip-vit-large-patch14-336
+
+  - id: speech.diarize
+    name: Who spoke when
+    plain: Split a recording by speaker, so a transcript can say who said what.
+    hub: [{filter: speaker-diarization}, {search: diar}]
+    tables:
+      - id: openbench
+        title: OpenBench
+        unit: "% of time wrong"
+        higher_is_better: false
+        digits: 0
+        explain: Share of the recording given to the wrong speaker, missed, or marked as speech by mistake. Average of 11 sets of recordings. Lower is better.
+        run_by: Argmax, a company that sells versions of these models. It ran its own conversions of them on a Mac.
+        url: https://github.com/argmaxinc/OpenBench/blob/main/BENCHMARKS.md
+        where: "BENCHMARKS.md, diarization error rate table, average row, run 2026-09-22"
+        as_of: 2026-09
+        scores:
+          nvidia/Nemotron-3-Diarization: 19
+          pyannote/speaker-diarization-community-1: 28
+          nvidia/diar_streaming_sortformer_4spk-v2.1: 31
+      - id: diar2509
+        title: Older comparison, English recordings
+        unit: "% of time wrong"
+        higher_is_better: false
+        digits: 1
+        explain: The same kind of error on English recordings only, with other test files and settings. Do not compare these numbers with the table above. Lower is better.
+        run_by: The authors of a 2025 comparison paper.
+        url: https://arxiv.org/abs/2509.26177
+        where: "arXiv 2509.26177, Table 2, English column"
+        as_of: 2025-09
+        scores:
+          BUT-FIT/diarizen-wavlm-large-s80-md: 7.0
+          pyannote/speaker-diarization-3.1: 11.5
+          nvidia/diar_streaming_sortformer_4spk-v2: 14.1
+          nvidia/diar_sortformer_4spk-v1: 15.5

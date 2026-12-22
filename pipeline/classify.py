@@ -151,6 +151,41 @@ class Licenser:
                 "license_treatment_note": None, "license_url": None}
 
 
+# ---- tasks the Hub's pipeline tag gets wrong or can not express (2026-12-22). Names only, and only
+# patterns that name the task or a family documented to do it; one-offs go to model_overrides.yaml.
+TTS_NAME = re.compile(r"tts|voxcpm|fastspeech", re.I)
+ASR_NAME = re.compile(r"-asr\b|transcribe", re.I)
+RERANK_NAME = re.compile(r"rerank", re.I)
+CODER_NAME = re.compile(r"(?<!en)(?<!de)coder(?!-?decoder)|opencoder|codestral|codellama|codegen|codegemma|codegeex|codeninja|stable-?code"
+                        r"|opencodereasoning|(?:^|[-_.])code(?:$|[-_.])", re.I)
+CLONE_NAME = re.compile(r"xtts|\bf5\b|f5-?tts|indicf5|cosyvoice[23]|voxcpm|zonos|chatterbox|index-?tts|fish-speech"
+                        r"|spark-tts|higgs-(?:audio|tts)|\bdia\d?-|llasa|neutts|vibevoice-(?:1\.5b|7b|large)"
+                        r"|qwen3-tts-12hz-[\d.]+b-base", re.I)
+
+
+def task_from_name(mid: str, sa: str) -> str:
+    """Primary task when the repo's own name contradicts the one its Hub tag maps to."""
+    name = mid.split("/")[-1]
+    if sa == "audio.music_gen" and TTS_NAME.search(name):
+        return "speech.tts"               # speech synthesizers tagged text-to-audio
+    if sa == "audio.understanding" and ASR_NAME.search(name):
+        return "speech.asr"
+    if sa in ("vision.vqa", "retrieval.embeddings") and RERANK_NAME.search(name):
+        return "retrieval.reranking"
+    return sa
+
+
+def extra_tasks(mid: str, sa: str) -> list[str]:
+    """Second tasks the Hub has no tag for: coding, voice cloning."""
+    name = mid.split("/")[-1]
+    out = []
+    if sa in ("text.chat", "vision.vqa") and CODER_NAME.search(name):
+        out.append("text.coding")
+    if sa == "speech.tts" and CLONE_NAME.search(name):
+        out.append("speech.voice_cloning")
+    return out
+
+
 def usable_mem(tier: dict, fb: dict) -> float | None:
     v = (tier.get("usable_mem_gb") or {}).get("value")
     if v is not None:
@@ -257,11 +292,11 @@ def main() -> int:
     vdf = none_nan(pd.read_parquet(vpath)) if vpath.exists() else pd.DataFrame()
     records, dropped = [], {}
 
-    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str) -> dict:
+    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str, phone_ready: bool = False) -> dict:
         out = {}
         for t in tiers:
             cls = t["class"]
-            if fmt not in fmt_ok.get(cls, []) or (qm in gpu_only and cls not in cuda_classes) \
+            if (fmt not in fmt_ok.get(cls, []) and not (cls == "mobile" and phone_ready)) or (qm in gpu_only and cls not in cuda_classes) \
                     or (fmt == "mlx" and cls != "apple"):
                 out[t["id"]] = "no"
                 continue
@@ -279,7 +314,7 @@ def main() -> int:
         tag = m["pipeline_tag"]
         sa = PRIMARY_BY_TAG.get(tag)
         ov = overrides.get(mid, {}).get("set", {})
-        sa = ov.get("sub_area", sa)
+        sa = ov.get("sub_area", task_from_name(mid, sa) if sa else sa)
         if not sa or sa not in v1:
             dropped[mid] = f"pipeline_tag {tag} not in a v1 sub-area"
             continue
@@ -353,6 +388,7 @@ def main() -> int:
                 secondary.append("text.summarization")
         if sa == "vision.vqa":
             secondary += ["vision.reasoning", "vision.ocr_document"]
+        secondary += extra_tasks(mid, sa)
         secondary = [s for s in secondary if s in v1 and s != sa]
         l = lic.classify(fam, m["license"], mid)
         if (not base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B")
@@ -419,13 +455,15 @@ def main() -> int:
             fmt = "pytorch_bin" if wgb else "safetensors"
         orig_slug = slug(qtype.replace(" (native)", "") if qtype else "original").replace("(", "").replace(")", "")
         mgb = staged["min_mem_gb"] if staged else memory(wgb)
+        # the Hub tags a repository that also holds converted files (ONNX, Core ML, LiteRT/TFLite, ExecuTorch)
+        phone_files = sorted(set(pipe["phone_file_tags"]) & {t.lower() for t in tags})
         records.append({**base_rec,
                         "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
                         "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
                         "quant_bits": bits,
                         "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes and not params_est else None,
                         "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
-                        "compute_fit": fit_for(area, mgb, fmt, qm),
+                        "compute_fit": fit_for(area, mgb, fmt, qm, bool(phone_files)),
                         "evidence": {k: v for k, v in {
                             "params_total": ("PREDICTED" if params_est else "PUBLISHED") if params else None,
                             "params_active": ("PREDICTED" if mm or params_est else "PUBLISHED") if act else None,
@@ -440,6 +478,8 @@ def main() -> int:
                             params_fix or ("Parameter count PREDICTED from weight-file bytes at 2 bytes/parameter."
                                            if params_est else None),
                             staged["note"] if staged else None,
+                            f"The repository also holds phone-ready files ({', '.join(phone_files)}); phone fit assumes "
+                            "they need no more memory than the original weights." if phone_files and mgb else None,
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
         orig_idx = len(records) - 1

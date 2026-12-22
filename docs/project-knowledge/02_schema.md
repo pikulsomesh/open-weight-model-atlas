@@ -60,7 +60,7 @@ Rules: every score and speed entry carries its own `evidence_level`. Scalar fiel
 | `license_decision` | enum | ✓ | `curated` (human audit, always wins) · `rule` (license_rules.yaml) · `default_e` | — |
 | `license_treatment_note` | string\|null | | set when the strict policy decided an edge case; shown as an asterisk on the tier | — |
 | `gated_access` | bool\|null | | download requires accepting terms or sharing contact details | — |
-| `raw_scores` | object | ✓ | metric id → `{metric, value, unit, higher_is_better, evidence_level, measured_by, settings, source, as_of}` | per entry |
+| `raw_scores` | object | ✓ | metric id → `{metric, value, unit, higher_is_better, evidence_level, measured_by, settings, source, as_of}`; scores from the atlas's own quality harness also carry `ci95` ([low, high], 95% bootstrap interval in the unit of `value`) and `n` (test items) | per entry |
 | `norm_score` | object | ✓ | sub-area id → `{value 0–100\|null, value_commercial 0–100\|null, evidence_level, coverage 0–1, method, components{}, proxy_of}` | per entry |
 | `quality_retained_pct` | object\|null | ✓ | `{value, evidence_level, vs, metric, source}`; null for originals | per entry |
 | `speed` | object | ✓ | compute tier id → `{value, metric, evidence_level, measured_by, machine_id, backend, context_tokens, hardware, source}`; `machine_id` names a reference machine in `compute_tiers.yaml` | per entry |
@@ -98,6 +98,8 @@ The atlas's main view, per sub-area, is a matrix: **rows = compute tiers** (with
 | `alternatives` | string[] | other feasible variants, best first |
 | `evidence_level` | level\|null | weakest of the cell's score and speed |
 
+Since 2026-12-22 the build leaves out an empty optional field, which saves about 4 MB: **a missing cell field means null** (for `alternatives`, an empty list). The three key fields, `feasibility`, `best_variant_id` and `evidence_level` are always present. Read the others with a default (`cell.get("speed")` in Python, `cell.speed ?? null` in JavaScript). Snapshots frozen before that date write the nulls out.
+
 ## Validation rules beyond JSON Schema (in `pipeline/validate.py`)
 
 Build fails on: missing license tier; any norm score > 100; any speed entry without evidence level (schema-enforced); duplicate `id`; a `source` reference that does not resolve to `sources[]`; a `speed` entry for a tier whose `compute_fit` is `no`; `norm_score` missing the record's own `sub_area`; `sub_area` not in `taxonomy.yaml`; a `machine_id` not in `compute_tiers.yaml`; a cell whose chosen variant belongs to another model or does not fit the tier; a cell marked `no`/`unknown` that still names a variant; duplicate cells.
@@ -119,3 +121,4 @@ Build fails on: missing license tier; any norm score > 100; any speed entry with
 - 2026-12-01 · v0.4.0 · Edge defined by hardware (taxonomy v0.4.0): `size_band` gains `4-10b`; `role: edge` now means "runs on the 4-core / 16 GB CPU tier" (≤ 4B with every variant, 4–10B with only the variants that fit; the original record of a 4–10B model stays as the model's root record even when it does not fit itself). `schema_version` 0.4.0. `extra.record_id` `<model_id>::original` on measured rows names the original-weights record. Records may now carry the promoted v1 sub-areas `video.understanding`, `multimodal.generalist`, `audio.music_gen`, `audio.understanding`.
 - 2026-12-01 · v0.4.0 (cont.) · `speed` entries may carry `std` and `n_repeats` (error bars for MEASURED rows from the speed harness).
 - 2026-12-04 · v0.4.0 (cont.) · Speed units `images_s` (classic vision), `texts_s` (embeddings) and `pairs_s` (rerankers), as emitted by the speed harness, added to `speed_unit` and `speed[].metric`.
+- 2026-12-22 · v0.4.0 (cont.) · `speed` entries may carry `low`, `high` (likely range of a PREDICTED value) and `basis` (a short code; sentences in `speed_basis` of meta.json); cells marked `no` may carry `no_reason` (`memory`, `format`, `low_bit_only`).
