@@ -1,0 +1,4 @@
+# Making short clips: ./kit/atlas-local add video
+-r requirements-images.txt
+sentencepiece
+protobuf

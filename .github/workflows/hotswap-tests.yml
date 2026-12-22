@@ -3,10 +3,7 @@ name: hotswap-tests
 
 on:
   pull_request:
-    paths: ["router/hotswap/**", "tests/test_hotswap.py", ".github/workflows/hotswap-tests.yml"]
-  push:
-    branches: ["claude/**"]
-    paths: ["router/hotswap/**", "tests/test_hotswap.py", ".github/workflows/hotswap-tests.yml"]
+    paths: ["router/hotswap/**", "kit/**", "tests/test_hotswap.py", "tests/test_local_kit.py", "tests/test_kit_profile.py", ".github/workflows/hotswap-tests.yml"]
 
 permissions:
   contents: read
@@ -20,4 +17,4 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.11"}
       - run: pip install -q pyyaml psutil requests pytest pillow
-      - run: python -m pytest -q tests/test_hotswap.py
+      - run: python -m pytest -q tests/test_hotswap.py tests/test_local_kit.py tests/test_kit_profile.py
