@@ -1,6 +1,6 @@
 // License tiers in plain language. Single source for every page (atlas, measured results,
 // about). Tier meanings follow docs/project-knowledge/03_license_tiers.md (v0.2.0);
-// quoted clauses come from data/licenses.json (tools/build_site_meta.py, from the license audit).
+// quoted clauses and license names come from data/licenses.json (tools/build_site_meta.py, from the license audit).
 // Guidance, not legal advice.
 (function () {
   "use strict";
@@ -40,6 +40,7 @@
     attribution: "Keep the license notice", mau_cap: "User or revenue cap", naming_restriction: "Naming or credit rule",
     aup: "Banned-uses list", maas_restriction: "Limits on hosting as a service", region_exclusion: "Excluded regions",
     output_use_restriction: "Limits on using outputs", copyleft_scope: "Share-alike", non_commercial: "Non-commercial only",
+    registration: "Register before commercial use",
   };
   // Use filter presets: what a visitor wants to do, mapped to tiers.
   const USE_PRESETS = [
@@ -61,27 +62,62 @@
   let cache = null;
   const load = () => (cache ||= fetch(new URL("data/licenses.json", document.baseURI)).then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
-  // Full license card for a record (detail panel). `L` = licenses.json or null.
+  // What a condition asks of the person using the model.
+  const DUTY = {
+    attribution: "Pass on the license text and copyright notice whenever you share the model.",
+    mau_cap: "Check your size first: above a set number of users or amount of revenue you need the publisher's written permission.",
+    naming_restriction: "Show the credit or model name the license asks for.",
+    aup: "Do not use it for anything on the license's banned-uses list, and hold your own users to that list.",
+    maas_restriction: "Do not offer the model itself as a hosted service without checking the terms.",
+    region_exclusion: "Check your country: the license gives no rights in some places.",
+    output_use_restriction: "Do not use what it writes or draws to train or improve other models, except as the license allows.",
+    copyleft_scope: "If you publish a changed version, publish it under this same license.",
+    registration: "Register with the publisher before any commercial use. The basic commercial license is free.",
+    non_commercial: "Keep it to non-commercial use, as the license defines it. Some licenses mean research only.",
+  };
+  const USE_ORDER = ["internal_tool", "saas", "on_device", "finetune_redistribute", "api_resale"];
+
+  // The answer in one sentence.
+  function verdict(r) {
+    const u = r.license_use_cases || {}, work = u.internal_tool, sell = u.saas;
+    const strings = (r.license_conditions || []).some((c) => c !== "attribution");
+    if (r.license_tier === "E" || !work || work === "unclear") return "We can't tell you yet. Do not build a product on this model until you have read its license.";
+    if (work === "prohibited" && sell === "prohibited") return "Not for business. You can study and test it, but not use it in a company or a product.";
+    if (r.license_tier === "D") return "Mostly not for business. The license allows a few narrow commercial uses; read them below.";
+    if (sell === "prohibited") return "You can use it inside your company, under conditions, but not in a service you offer to others.";
+    if (r.license_tier === "A") return "You can use it at work, change it, and put it in products you sell.";
+    return strings ? "You can use it at work and in products you sell, if you follow the rules below." : "You can use it at work and in products you sell. Keep the credit to its makers.";
+  }
+
+  // Why a model has no answer yet (tier E).
+  function openReason(r) {
+    const id = String(r.license_id || "").toLowerCase();
+    if (/unknown|unlicensed/.test(id) || !id) return "The publisher states no license. Without one, you have no permission to rely on, even though the files can be downloaded. Ask the publisher on the model's Hugging Face page.";
+    if (id === "other") return "The publisher uses a license of its own that the atlas has not read yet. Read it on the model's Hugging Face page.";
+    return "";
+  }
+
+  // Full license card for a record (details panel, model page). `L` = licenses.json or null while it loads.
   function card(r, L) {
     const t = TIERS[r.license_tier] ? r.license_tier : "E";
-    const fam = L?.families?.[r.family];
-    const famMatches = fam && String(fam.license_id).toLowerCase() === String(r.license_id).toLowerCase();
-    const shared = !famMatches && L?.by_license?.[String(r.license_id || "").toLowerCase()];
-    const src = famMatches ? fam : shared || null;
-    const uses = r.license_use_cases || {};
-    const notes = (famMatches && fam.use_case_notes) || {};
-    const useRows = Object.keys(USES).filter((k) => uses[k]).map((k) => `<tr><td>${esc(USES[k])}</td><td class="use-${esc(uses[k])}">${esc(VERDICT[uses[k]] || uses[k])}${notes[k] ? `<div class="small muted">${esc(notes[k])}</div>` : ""}</td></tr>`).join("");
-    const clauses = (src?.clauses || []).map((c) => `<blockquote class="clause"><span class="small muted">${esc(COND[c.type] || c.type)}</span><br>“${esc(c.clause)}”</blockquote>`).join("");
-    const name = src?.license_name || r.license_id || "No license given";
-    const url = src?.license_url;
+    const text = L?.licenses?.[String(r.license_id || "").toLowerCase()];
+    const uses = r.license_use_cases || {}, notes = text?.notes || {}, clauses = text?.clauses || [];
+    const useRows = t === "E" ? "" : USE_ORDER.filter((k) => uses[k]).map((k) => `<tr><td>${esc(USES[k])}</td><td class="use-${esc(uses[k])}">${esc(VERDICT[uses[k]] || uses[k])}${notes[k] ? `<div class="small muted">${esc(notes[k])}</div>` : ""}</td></tr>`).join("");
+    const duties = t === "E" ? [] : (r.license_conditions || []).filter((c) => DUTY[c]);
+    const name = text?.name || (/^licenseref-(unknown|unlicensed)/i.test(r.license_id || "") || !r.license_id ? "No license stated" : r.license_id === "other" ? "Custom license" : r.license_id);
+    const hub = `https://huggingface.co/${String(r.model_id || "").split("/").map(encodeURIComponent).join("/")}`;
+    const note = (r.license_treatment_note || "").replace(/^\*\s*/, "");
+    const reason = t === "E" ? openReason(r) : "";
     return `<p>${badge(t, r.license_treatment_note, true)}</p>
-      <p class="small"><strong>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}</strong>. ${esc(TIERS[t].can)} ${esc(TIERS[t].watch)}</p>
-      ${r.license_conditions?.length ? `<p class="small">Conditions: ${r.license_conditions.map((x) => esc(COND[x] || x.replace(/_/g, " "))).join(" · ")}</p>` : ""}
-      ${r.license_treatment_note ? `<p class="small">* How the atlas treats this: ${esc(r.license_treatment_note.replace(/^\*\s*/, ""))}</p>` : ""}
-      ${useRows ? `<table class="small can-i"><thead><tr><th>Can I use it for…</th><th></th></tr></thead><tbody>${useRows}</tbody></table>` : ""}
-      ${clauses ? `<details class="small"><summary>The clause${src.clauses.length > 1 ? "s" : ""} that set${src.clauses.length > 1 ? "" : "s"} this tier</summary>${clauses}${shared ? `<p class="small muted">Quoted from the ${esc(name)} text as audited for ${esc(shared.from_family)}.</p>` : ""}</details>` : ""}
-      ${r.gated_access ? '<p class="small">Gated download: you must accept the terms on Hugging Face first.</p>' : ""}
-      <p class="small muted">Guidance, not legal advice: read the license itself before you rely on it. <a href="about.html#licenses">What the tiers mean</a>.</p>`;
+      <p class="lic-verdict"><strong>${esc(verdict(r))}</strong></p>
+      ${reason ? `<p class="small">${esc(reason)}</p>` : ""}
+      ${note ? `<p class="small lic-why">${r.license_from ? "<strong>Why this differs from its label:</strong>" : "*"} ${esc(note)}</p>` : ""}
+      ${useRows ? `<table class="small can-i"><thead><tr><th scope="col">Can I use it for…</th><th scope="col">Answer</th></tr></thead><tbody>${useRows}</tbody></table>` : ""}
+      ${duties.length ? `<div class="small"><strong>What you have to do</strong><ul class="lic-duties">${duties.map((c) => `<li>${esc(DUTY[c])}</li>`).join("")}</ul></div>` : ""}
+      ${clauses.length ? `<details class="small"><summary>What the license says, word for word</summary>${clauses.map((c) => `<blockquote class="clause"><span class="small muted">${esc(COND[c.type] || c.type)}</span><br>“${esc(c.clause)}”</blockquote>`).join("")}</details>` : ""}
+      ${r.gated_access ? '<p class="small">Before you can download it, you must accept its terms on Hugging Face.</p>' : ""}
+      <p class="small">License: ${text?.url ? `<a href="${esc(text.url)}" target="_blank" rel="noopener">${esc(name)}</a>` : esc(name)}. <a href="${esc(hub)}" target="_blank" rel="noopener">Model page on Hugging Face</a>.</p>
+      <p class="small muted">Guidance, not legal advice: read the license itself before you rely on it. <a href="about.html#licenses">What the types mean</a>.</p>`;
   }
 
   // Guide for the About page: one block per tier.
@@ -91,5 +127,5 @@
         <div><p><strong>You can:</strong> ${esc(v.can)}</p><p><strong>Watch for:</strong> ${esc(v.watch)}</p><p class="small muted">Examples: ${esc(v.examples)}</p></div></div>`).join("")}</div>`;
   }
 
-  window.ATLAS_LIC = { TIERS, USES, VERDICT, COND, USE_PRESETS, badge, tip, card, guide, load };
+  window.ATLAS_LIC = { TIERS, USES, VERDICT, COND, USE_PRESETS, badge, tip, verdict, card, guide, load };
 })();

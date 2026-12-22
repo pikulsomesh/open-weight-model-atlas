@@ -25,7 +25,7 @@ RECORD_KEYS = ["id", "model_id", "role", "size_band", "variant_repo_id", "varian
                "quant_method", "native_low_bit", "quant_type", "quant_bits", "bits_per_weight",
                "format", "disk_gb", "min_mem_gb", "context_length", "license_id", "license_tier",
                "license_conditions", "license_use_cases", "license_decision",
-               "license_treatment_note", "gated_access", "raw_scores", "norm_score",
+               "license_treatment_note", "license_from", "gated_access", "raw_scores", "norm_score",
                "quality_retained_pct", "speed", "speed_unit", "compute_fit", "evidence", "sources",
                "last_checked", "notes"]
 
