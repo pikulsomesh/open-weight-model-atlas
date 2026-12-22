@@ -21,7 +21,7 @@
 
 **What data does each instance contain?** Identity and lineage; parameters; quantization method and bits; format, disk size, estimated minimum memory; license id, tier A–E, conditions, per-use-case verdicts, decision source and treatment note; raw benchmark scores with source, setting and date; normalized scores (overall and commercial); quality retained; per-tier memory fit and speed. Full field list: `docs/project-knowledge/02_schema.md`.
 
-**Labels?** License tiers are the only human annotation. A random sample was coded a second time; agreement was Cohen's kappa 0.96. Everything else is collected or computed.
+**Labels?** License tiers are the only human annotation. A random sample was coded a second time; agreement was Cohen's kappa 0.96 (`curated/audit/license_second_coding.csv`). Everything else is collected or computed.
 
 **Missing information?** Missing benchmark values are left out and lower a `coverage` field; scores with coverage under 0.5 are null. Sub-areas with no credible benchmark are marked unscored or proxy. Speed on uncalibrated tiers is null.
 
@@ -29,7 +29,7 @@
 
 **Splits?** None. It is not a training set.
 
-**Errors, noise, redundancy?** Benchmark self-reports can be biased; arena ratings carry sampling bias; CI runners vary in CPU model (logged per row); matching of benchmark names to repositories can err (auto-accepted only above a confidence threshold; the rest is human-reviewed). Every value carries an evidence level (MEASURED, PUBLISHED, PREDICTED). Match precision was audited on a random sample of 50 matched entries (49 correct).
+**Errors, noise, redundancy?** Benchmark self-reports can be biased; arena ratings carry sampling bias; CI runners vary in CPU model (logged per row); matching of benchmark names to repositories can err (auto-accepted only above a confidence threshold; the rest is human-reviewed). Every value carries an evidence level (MEASURED, PUBLISHED, PREDICTED). Match precision was audited on a random sample of 50 matched entries (49 correct, `curated/audit/match_precision.csv`).
 
 **Self-contained?** It links to external sources (leaderboards, model cards, license files) with access dates. Scores are stored, so the snapshot stays usable if a source disappears. Reuse terms are recorded per source (`redistributable` in `config/sources.yaml`). Scores from sources that do not clearly allow republishing are kept in the repository with a link to the source, and left empty in the downloads and releases.
 

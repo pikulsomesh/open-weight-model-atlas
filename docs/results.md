@@ -23,6 +23,7 @@ All of these ran on GitHub's hosted computers. Each row in the result files name
 | Quality kept after compression | `curated/quant_retention_measured.csv` | `retention/` | [07](project-knowledge/07_quant_retention_protocol.md) |
 | Instruction following: published scores measured again | `docs/reports/ifeval_recheck_run*.csv` | `ifeval/` | in the code |
 | Audio understanding | `docs/reports/mmau_check_run*.csv` | `mmau/` | in the code |
+| Peak memory against our estimate | `docs/reports/memcheck_run48671868182.csv` | in the notes | [04](project-knowledge/04_compute_tiers.md) |
 | Mixture-of-experts models partly outside memory | `bench/moe/results/` | `bench/moe/` | [notes](moe_partial_memory.md) |
 
 Runs we left out, and why: `curated/measurement_exclusions.csv`. Runs whose precision was wrong or not logged: `bench/half_precision_runs.csv` and `bench/unlogged_precision_models.csv`.
@@ -53,6 +54,8 @@ Runs we left out, and why: `curated/measurement_exclusions.csv`. Runs whose prec
 
 | What | File |
 |---|---|
+| Are scores matched to the right model? Hand check of 50 | `curated/audit/match_precision.csv` |
+| Do two readings of a license agree? Hand check of 50 | `curated/audit/license_second_coding.csv` |
 | Models missing from the atlas | [reports/recall_sweep.md](reports/recall_sweep.md), [reports/hub_probe.md](reports/hub_probe.md) |
 | Tasks and models that still need results | [reports/coverage_audit.md](reports/coverage_audit.md), `docs/reports/quality_gaps.csv` |
 | Leaderboard names that match no model | `docs/reports/unmatched_scored.tsv`, `docs/reports/unmatched_named.tsv` |
