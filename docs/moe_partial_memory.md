@@ -75,6 +75,8 @@ re-read from disk. The first reply (cold cache) is left out of the mean. Results
 | Qwen3 30B-A3B (18.6 GB) | 16.2 GB | 81% | 6.0 ± 1.5 | 6.1 | 14 MB |
 | | 12.9 GB | 63% | 4.0 ± 1.0 | 2.2 | 66 MB |
 | | 10.7 GB | 50% | 2.4 ± 0.8 | 1.3 | 119 MB |
+| Qwen3.6 35B-A3B (22.7 GB) | 16.2 GB | 63% | 3.5 ± 0.6 | 3.2 | 32 MB |
+| | 12.9 GB | 47% | 2.1 ± 0.4 | 2.4 | 86 MB |
 | LFM2.5 8B-A1B (5.2 GB) | 5.3 GB | nearly all | 19.9 ± 0.4 | 44.9 | 0 MB |
 | | 4.8 GB | 80% | 14.9 ± 0.9 | 20.9 | 6 MB |
 | | 3.8 GB | 57% | 7.3 ± 0.9 | 6.6 | 49 MB |
@@ -84,16 +86,19 @@ re-read from disk. The first reply (cold cache) is left out of the mean. Results
 | | 2.7 GB | - | 0.06 ± 0.00 | 1.4 | 3,249 MB |
 
 ± is the standard deviation over four replies (two for the limited control). The models ran on different machines, with disks of about 500 MB/s
-(gpt-oss), 255 MB/s (Qwen3 30B) and 417 MB/s (the other two), slower than a laptop's NVMe SSD. "Experts in memory" is worked out from the memory used.
+(gpt-oss), 255 MB/s (Qwen3 30B), 290 to 410 MB/s (Qwen3.6 35B) and 417 MB/s (the other two), slower than a laptop's NVMe SSD. "Experts in memory" is worked out from the memory used.
 
 What this supports:
 
-- With about half or more of the experts in memory, reads per token were 0.05 to 0.22 of what evenly used experts
+- With about half or more of the experts in memory, reads per token were 0.05 to 0.26 of what evenly used experts
   would need (0.37 with a third in memory). The rule uses 0.1 to 0.35, wider on the
   slow side because five short prompts in a row keep the same experts warm.
 - With the same 3.8 GB of memory and files of about 5 GB, the mixture-of-experts model kept 37% of its speed and the
   ordinary model 2.5%. That is why the box lists mixture-of-experts models only.
-- With about half the experts in memory (46% to 57%), writing kept 37% to 53% of the best-case speed, so the rule stops there.
+- With about half the experts in memory (46% to 57%), writing kept 37% to 53% of the best-case speed (Qwen3.6 35B has no best
+  case here: it never fits whole), so the rule stops there.
+- The predicted range starts at a 500 MB/s disk. Qwen3.6 35B at 12.9 GB wrote 2.1 tokens/s on a slower one, just under
+  the 2.2 the slow end gives, so a slow disk can fall below the range.
 - Reading the prompt slows down much more than writing.
 
 Not tested: NVMe drives, Macs, long prompts, and any graphics card.
