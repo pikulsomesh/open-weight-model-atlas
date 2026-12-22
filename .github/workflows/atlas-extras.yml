@@ -1,0 +1,106 @@
+# Reads the extra data of models that an atlas update has just added: file sizes for bigger machines,
+# scores of the extra tasks, and the languages each model supports. Runs after an update has reached
+# main and commits only its own files, so a slow or failing source never holds up the update itself.
+# Each script reads what is missing or old and keeps the stored copy when a source can't be read.
+#
+# Starts when a monthly-refresh run on main ends (daily updates are merged by that run, and such a merge
+# starts no workflow) or when a push changes data/live/raw_source.json (someone merged a rebuild PR).
+# A push to a claude/** branch whose head commit message contains "[extras]" is a test: the result goes
+# back onto that branch.
+name: atlas-extras
+
+on:
+  workflow_run:
+    workflows: [monthly-refresh]
+    types: [completed]
+    branches: [main]
+  push:
+    branches: [main, "claude/**"]
+    paths: [data/live/raw_source.json, .github/workflows/atlas-extras.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write   # dispatch pages.yml after the commit
+
+concurrency:
+  group: atlas-extras-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  extras:
+    if: >-
+      github.event_name == 'workflow_dispatch'
+      || (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success')
+      || (github.event_name == 'push' && (github.ref == 'refs/heads/main' || contains(github.event.head_commit.message, '[extras]')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      PYTHONPATH: .
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: '${{ github.ref_name }}', fetch-depth: 50}
+      - name: Did that run change the data on main?
+        id: landed
+        env:
+          SINCE: ${{ github.event.workflow_run.created_at }}
+        run: |
+          go=true
+          if [ -n "$SINCE" ]; then
+            last=$(git log -1 --format=%ct -- data/live/raw_source.json)
+            [ "${last:-0}" -ge "$(date -d "$SINCE" +%s)" ] || go=false
+          fi
+          echo "go=$go" >> "$GITHUB_OUTPUT"; echo "read extra data: $go"
+      - if: steps.landed.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - if: steps.landed.outputs.go == 'true'
+        run: pip install --quiet -e ".[dev]"
+      - name: Bigger machines
+        id: larger
+        if: steps.landed.outputs.go == 'true'
+        continue-on-error: true
+        run: python tools/larger_machines.py --fetch
+      - name: Extra tasks
+        id: tasks
+        if: steps.landed.outputs.go == 'true'
+        continue-on-error: true
+        run: python tools/extra_tasks.py --fetch
+      - name: Languages
+        id: languages
+        if: steps.landed.outputs.go == 'true' && hashFiles('tools/language_claims.py') != ''
+        continue-on-error: true
+        run: python tools/language_claims.py --max-age-days 30
+      - name: Commit
+        if: steps.landed.outputs.go == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in data/larger/files.json site/data/larger.json data/extra/scores.json data/extra/hub.json \
+                   site/data/extra_tasks.json data/languages site/data/languages.json docs/reports/languages.md; do
+            [ -e "$f" ] && git add "$f"
+          done
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git diff --cached --stat
+          git commit -q -m "data: extra data of new models (run ${{ github.run_id }})"
+          git checkout -q -- .   # anything else the scripts touched stays out
+          for i in 1 2 3; do
+            if git pull --rebase -q origin "$BRANCH" && git push -q origin "HEAD:$BRANCH"; then
+              if [ "$BRANCH" = main ]; then
+                gh api -X POST "repos/${{ github.repository }}/actions/workflows/pages.yml/dispatches" -f ref=main
+              fi
+              exit 0
+            fi
+            sleep $((i * 10))
+          done
+          exit 1
+      - name: Report a script that failed
+        if: steps.larger.outcome == 'failure' || steps.tasks.outcome == 'failure' || steps.languages.outcome == 'failure'
+        run: |
+          echo "::error::Bigger machines: ${{ steps.larger.outcome }}, extra tasks: ${{ steps.tasks.outcome }}, languages: ${{ steps.languages.outcome }}. The data already on main stays in use."
+          exit 1
