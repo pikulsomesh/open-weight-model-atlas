@@ -18,6 +18,7 @@ const site = path.join(tmp, "site");
 cpSync(path.join(root, "site"), site, { recursive: true, filter: (p) => !p.startsWith(path.join(root, "site/data/atlas")) && !p.startsWith(path.join(root, "site/data/models")) });
 execFileSync("python3", [path.join(root, "tools/split_atlas.py"), path.join(site, "data/sample_atlas.json"), path.join(site, "data/atlas")]);
 execFileSync("python3", [path.join(root, "tools/build_lite.py"), path.join(site, "data/atlas")]);
+execFileSync("python3", [path.join(root, "tools/build_downloads.py"), path.join(site, "data/sample_atlas.json"), path.join(site, "data/v1")]);
 const port = 9065 + Math.floor(Math.random() * 100);
 const srv = spawn("python3", ["-m", "http.server", String(port), "-d", site], { stdio: "ignore" });
 await new Promise((r) => setTimeout(r, 700));
@@ -37,7 +38,7 @@ async function audit(page, name) {
 try {
   const ids = [...new Set(JSON.parse(readFileSync(path.join(site, "data/sample_atlas.json"), "utf8")).records.map((r) => r.model_id))];
   const pages = ["index.html", "index.html#hw=all", "about.html", "measured.html", "findings.html", "guide.html", "kit.html", "demo/index.html",
-    "whats-new.html", `model.html?id=${ids[0]}`, `compare.html#m=${ids[0]},${ids[1]}`];
+    "whats-new.html", "downloads.html", `model.html?id=${ids[0]}`, `compare.html#m=${ids[0]},${ids[1]}`];
   await Promise.all(["light", "dark"].map(async (theme) => {
     const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 } });
     await ctx.addInitScript((t) => localStorage.setItem("atlas-theme", t), theme);
