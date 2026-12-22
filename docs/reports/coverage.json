@@ -1,14 +1,14 @@
 {
- "generated_at": "2026-12-21T19:13:02Z",
+ "generated_at": "2026-12-22T02:08:08Z",
  "records": 17635,
- "cells": 60520,
+ "cells": 60550,
  "edge_models": 4204,
  "reference_models": 1303,
  "edge_models_by_evidence": {
   "cataloged": 4204,
-  "quality_MEASURED": 162,
+  "quality_MEASURED": 159,
   "quality_PREDICTED": 153,
-  "quality_PUBLISHED": 467,
+  "quality_PUBLISHED": 570,
   "retention_MEASURED": 10,
   "retention_PREDICTED": 621,
   "speed_MEASURED": 1863,
@@ -83,15 +83,15 @@
   },
   "retrieval.embeddings": {
    "models": 527,
-   "scored": 92
+   "scored": 128
   },
   "retrieval.reranking": {
    "models": 118,
-   "scored": 26
+   "scored": 27
   },
   "speech.asr": {
-   "models": 335,
-   "scored": 58
+   "models": 338,
+   "scored": 80
   },
   "speech.s2s": {
    "models": 49,
@@ -139,11 +139,11 @@
   },
   "vision.classification_detection": {
    "models": 399,
-   "scored": 105
+   "scored": 122
   },
   "vision.ocr_document": {
    "models": 505,
-   "scored": 63
+   "scored": 83
   },
   "vision.reasoning": {
    "models": 443,

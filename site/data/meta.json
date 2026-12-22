@@ -1,5 +1,5 @@
 {
- "taxonomy_version": "0.5.0",
+ "taxonomy_version": "0.5.2",
  "compute_tiers_version": "0.3.1",
  "areas": [
   {
@@ -277,7 +277,7 @@
      "name": "OCR and document understanding",
      "scope": "v1",
      "definition": "Reading text in images and answering questions about documents, charts and forms.",
-     "notes": "Pure OCR engines (no QA) are not covered by DocVQA; decide whether they need a separate metric.",
+     "notes": "v0.5.1 (2026-12-21) - OmniDocBench replaces DocVQA ANLS as the second metric: DocVQA had only self-reported card values, so it never scored a model, and OCRBench does not cover dedicated OCR models. DocVQA card values stay as PUBLISHED context (not normalized).\n",
      "benchmark_gap": false,
      "proxy_of": null,
      "metrics": [
@@ -288,8 +288,8 @@
        "weight": 0.5
       },
       {
-       "id": "docvqa_anls",
-       "name": "DocVQA (test) ANLS",
+       "id": "omnidocbench",
+       "name": "OmniDocBench overall (text, tables, formulas)",
        "higher_is_better": true,
        "weight": 0.5
       }
@@ -300,7 +300,7 @@
      "name": "Image classification and object detection",
      "scope": "v1",
      "definition": "Assigning labels to images or localizing objects with boxes.",
-     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP stays raw (self-reported). Classification and detection may need to be split.",
+     "notes": "Moved to v1 (owner decision 2026-11-30, ICML snapshot covers all modalities). ImageNet top-1 is normalized from timm's uniform evaluation (results-imagenet.csv); COCO mAP from the Roboflow leaderboard's single harness (v0.5.1); self-reported COCO values stay raw. Classification and detection may need to be split.",
      "benchmark_gap": false,
      "proxy_of": null,
      "metrics": [
@@ -511,9 +511,15 @@
      "metrics": [
       {
        "id": "rerank_ndcg10",
-       "name": "nDCG@10 on a fixed reranking suite",
+       "name": "nDCG@10 on a fixed reranking suite (MEASURED by the atlas)",
        "higher_is_better": true,
-       "weight": 1.0
+       "weight": 0.5
+      },
+      {
+       "id": "beir8_ndcg10",
+       "name": "Mean nDCG@10 over 8 BEIR sets (one published comparison)",
+       "higher_is_better": true,
+       "weight": 0.5
       }
      ]
     }
