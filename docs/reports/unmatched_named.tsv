@@ -52,6 +52,69 @@ livecodebench	O4-Mini (High)
 livecodebench	O4-Mini (Low)
 livecodebench	O4-Mini (Medium)
 livecodebench	XBai-o4-medium
+lmarena	Alpaca 13B
+lmarena	Athene 70B (0725)
+lmarena	BAGEL
+lmarena	Code Llama 34B Instruct
+lmarena	Code Llama 70B Instruct
+lmarena	Command A (03-2025)
+lmarena	Command R
+lmarena	Command R (08-2024)
+lmarena	Command R+
+lmarena	Command R+ (08-2024)
+lmarena	DBRX Instruct Preview
+lmarena	DeepSeek-V4-Pro Preview (High)
+lmarena	Dolly 2.0 12B
+lmarena	Falcon 180B Chat
+lmarena	FastChat-T5 3B
+lmarena	GPT4All 13B Snoozy
+lmarena	Guanaco 33B
+lmarena	HiDream-O1-Image
+lmarena	INTELLECT-3
+lmarena	Ideogram 4.0 (Quality)
+lmarena	Jamba 1.5 Large
+lmarena	Jamba 1.5 Mini
+lmarena	Kimi K2 Preview (0711)
+lmarena	Kimi K2 Preview (0905)
+lmarena	Koala 13B
+lmarena	LLaMA 13B
+lmarena	Llama 2 70B Chat
+lmarena	Llama 2 70B SteerLM Chat
+lmarena	MPT 30B Chat
+lmarena	MPT 7B Chat
+lmarena	MiniMax-M1
+lmarena	MiniMax-M2.1 Preview
+lmarena	Ministral 8B (2410)
+lmarena	Mistral 5 Flash (max)
+lmarena	Mistral 5 Nano (max)
+lmarena	Mistral 7B Instruct
+lmarena	Mistral Large 2 (2407)
+lmarena	Mistral Large 3
+lmarena	Mistral Large 4
+lmarena	Mistral Medium 3.5
+lmarena	Mistral Small 3.1 24B Instruct (2503)
+lmarena	Mistral Small 3.2 (2506)
+lmarena	Muse Glimmer
+lmarena	NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)
+lmarena	NVIDIA-Nemotron-3-Super-120B-A12B
+lmarena	NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)
+lmarena	NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)
+lmarena	NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)
+lmarena	Nemotron-4 340B Instruct
+lmarena	OpenAssistant Pythia 12B
+lmarena	Qwen-Max (0919)
+lmarena	Qwen1.5-110B-Chat
+lmarena	Qwen1.5-14B-Chat
+lmarena	Qwen1.5-32B-Chat
+lmarena	RWKV-4 Raven 14B
+lmarena	Step1X-Edit
+lmarena	Tulu 2 DPO 70B
+lmarena	Vicuna 13B
+lmarena	Vicuna 33B
+lmarena	Vicuna 7B
+lmarena	WizardLM 13B
+lmarena	WizardLM 70B
+lmarena	Zephyr ORPO 141B A35B v0.1
 openvlm	360VL-70B
 openvlm	Emu2_chat
 openvlm	HawkVL-2B
@@ -85,8 +148,10 @@ openvlm	QTuneVL1-2B
 openvlm	Qwen-VL
 openvlm	Qwen-VL-Chat
 openvlm	RBDash-v1.5
+openvlm	RBDashMM3-DPO-38B
 openvlm	ShareGPT4V-13B
 openvlm	TransCore-M
+openvlm	Valley3
 openvlm	VisualGLM
 openvlm	WeMM
 openvlm	XVERSE-V-13B

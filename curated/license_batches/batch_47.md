@@ -28,8 +28,9 @@ Source: https://huggingface.co/bwittmann/vesselFM/blob/main/LICENSE
 ```text
 Copyright (c) 2025 Biomedical Image Analysis and Machine Learning Lab, Department of Quantitative Biomedicine, UZH
 
-vesselFM Open RAIL++-M
-dated August 22, 2022
+vesselFM Research and Noncommercial Model License 
+(Based on the OpenRAIL++-M License Template dated August 22, 2022, with modifications)
+ <!-- adjusted from https://github.com/JJGO/UniverSeg/blob/main/LICENSE-model -->
 
 Section I: PREAMBLE
 
@@ -39,7 +40,7 @@ NOW THEREFORE, You and Licensor agree as follows:
 
 - "License" means the terms and conditions for use, reproduction, and Distribution as defined in this document.
 - "Data" means a collection of information and/or content extracted from the dataset used with the Model, including to train, pretrain, or otherwise evaluate the Model. The Data is not licensed under this License.
-- "Output" means the results of operating a Model as embodied in informational content resulting therefrom.
+- "Output" means the results of operating a Model or Derivatives of the Model as embodied in informational content resulting therefrom.
 - "Model" means any accompanying machine-learning based assemblies (including checkpoints), consisting of learnt weights, parameters (including optimizer states), corresponding to the model architecture as embodied in the Complementary Material, that have been trained or tuned, in whole or in part on the Data, using the Complementary Material.
 - "Derivatives of the Model" means all modifications to the Model, works based on the Model, or any other model which is created or initialized by transfer of patterns of the weights, parameters, activations or output of the Model, to the other model, in order to cause the other model to perform similarly to the Model, including - but not limited to - distillation methods entailing the use of intermediate data representations or methods based on the generation of synthetic data by the Model for training the other model.
 - "Complementary Material" means the accompanying source code and scripts used to define, run, load, benchmark or evaluate the Model, and used to prepare data for training or evaluation, if any. This includes any accompanying documentation, tutorials, examples, etc, if any.
@@ -52,10 +53,10 @@ NOW THEREFORE, You and Licensor agree as follows:
 
 Section II: INTELLECTUAL PROPERTY RIGHTS
 
-Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III and Attachment A & B.
+Both copyright and patent grants apply to the Model, Derivatives of the Model and Complementary Material. The Model and Derivatives of the Model are subject to additional terms as described in Section III and Attachments A and B.
 
-2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the Complementary Material, the Model, and Derivatives of the Model.
-3. Grant of Patent License. Subject to the terms and conditions of this License and where and as applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, offer to sell, sell, import, and otherwise transfer the Model and the Complementary Material, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Model to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material or a Contribution incorporated within the Model and/or Complementary Material constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for the Model and/or Work shall terminate as of the date such litigation is asserted or filed.
+2. Grant of Copyright License. Subject to the terms and conditions of this License, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable copyright license to reproduce, prepare, publicly display, publicly perform, sublicense, and distribute the Complementary Material, the Model, and Derivatives of the Model. Complementary Material expressly provided under a separate license is governed by that license and is excluded from the grants under this License.
+3. Grant of Patent License. Subject to the terms and conditions of this License and where and as applicable, each Contributor hereby grants to You a perpetual, worldwide, non-exclusive, no-charge, royalty-free, irrevocable (except as stated in this paragraph) patent license to make, have made, use, import, and otherwise transfer the Model and the Complementary Material, where such license applies only to those patent claims licensable by such Contributor that are necessarily infringed by their Contribution(s) alone or by combination of their Contribution(s) with the Model to which such Contribution(s) was submitted. If You institute patent litigation against any entity (including a cross-claim or counterclaim in a lawsuit) alleging that the Model and/or Complementary Material or a Contribution incorporated within the Model and/or Complementary Material constitutes direct or contributory patent infringement, then any patent licenses granted to You under this License for the Model and/or Work shall terminate as of the date such litigation is asserted or filed.
 
 Section III: CONDITIONS OF USAGE, DISTRIBUTION AND REDISTRIBUTION
 
@@ -65,8 +66,8 @@ You must give any Third Party recipients of the Model or Derivatives of the Mode
 You must cause any modified files to carry prominent notices stating that You changed the files;
 You must retain all copyright, patent, trademark, and attribution notices excluding those notices that do not pertain to any part of the Model, Derivatives of the Model.
 You may add Your own copyright statement to Your modifications and may provide additional or different license terms and conditions - respecting paragraph 4.a. - for use, reproduction, or Distribution of Your modifications, or for any such Derivatives of the Model as a whole, provided Your use, reproduction, and Distribution of the Model otherwise complies with the conditions stated in this License.
-5. Use-based restrictions. The restrictions set forth in Attachment A are considered Use-based restrictions. Therefore You cannot use the Model and the Derivatives of the Model for the specified restricted uses. You may use the Model subject to this License, including only for lawful purposes and in accordance with the License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or reparametrizing the Model. You shall require all of Your users who use the Model or a Derivative of the Model to comply with the terms of this paragraph (paragraph 5).
-6. The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You generate using the Model. You are accountable for the Output you generate and its subsequent uses. No use of the output can contravene any provision as stated in the License.
+5. Use-based restrictions. The restrictions and obligations set forth in Attachments A and B are considered Use-based restrictions. Therefore You cannot use the Model, the Derivatives of the Model, or Output for the specified restricted uses. You may use the Model subject to this License, including only for lawful purposes and in accordance with the License. Use may include creating any content with, finetuning, updating, running, training, evaluating and/or reparametrizing the Model. You shall require all of Your users who use the Model, the Derivative of the Model, or Output to comply with the terms of this paragraph (paragraph 5).
+6. The Output You Generate. Except as set forth herein, Licensor claims no rights in the Output You generate using the Model. You are accountable for the Output you generate and its subsequent uses. No use of the Output can contravene any provision as stated in the License. The provisions of Attachments A and B also apply to the Output.
 
 Section IV: OTHER PROVISIONS
 
@@ -74,7 +75,7 @@ Section IV: OTHER PROVISIONS
 8. Trademarks and related. Nothing in this License permits You to make use of Licensors’ trademarks, trade names, logos or to otherwise suggest endorsement or misrepresent the relationship between the parties; and any rights not expressly granted herein are reserved by the Licensors.
 9. Disclaimer of Warranty. Unless required by applicable law or agreed to in writing, Licensor provides the Model and the Complementary Material (and each Contributor provides its Contributions) on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied, including, without limitation, any warranties or conditions of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A PARTICULAR PURPOSE. You are solely responsible for determining the appropriateness of using or redistributing the Model, Derivatives of the Model, and the Complementary Material and assume any risks associated with Your exercise of permissions under this License.
 10. Limitation of Liability. In no event and under no legal theory, whether in tort (including negligence), contract, or otherwise, unless required by applicable law (such as deliberate and grossly negligent acts) or agreed to in writing, shall any Contributor be liable to You for damages, including any direct, indirect, special, incidental, or consequential damages of any character arising as a result of this License or out of the use or inability to use the Model and the Complementary Material (including but not limited to damages for loss of goodwill, work stoppage, computer failure or malfunction, or any and all other commercial damages or losses), even if such Contributor has been advised of the possibility of such damages.
-11. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the Model and the Complementary Material thereof, You may choose to offer, and charge a fee for, acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
+11. Accepting Warranty or Additional Liability. While redistributing the Model, Derivatives of the Model and the Complementary Material thereof, You may choose to offer acceptance of support, warranty, indemnity, or other liability obligations and/or rights consistent with this License. However, in accepting such obligations, You may act only on Your own behalf and on Your sole responsibility, not on behalf of any other Contributor, and only if You agree to indemnify, defend, and hold each Contributor harmless for any liability incurred by, or claims asserted against, such Contributor by reason of your accepting any such warranty or additional liability.
 12. If any provision of this License is held to be invalid, illegal or unenforceable, the remaining provisions shall be unaffected thereby and remain valid as if such provision had not been set forth herein.
 
 END OF TERMS AND CONDITIONS
@@ -83,22 +84,23 @@ END OF TERMS AND CONDITIONS
 Attachment A
 
 Use Restrictions
-You agree to use the Model, Derivatives of the Model, and Model Output:
-- Solely for research purposes 
-- Solely for non-commercial use
+You agree not to use, reproduce, distribute, or host the Model, Derivatives of the Model, or Output:
+- For purposes other than research
+- For commercial purposes
 
 Attachment B
 
 Disclaimer
 You acknowledge that the Model may have been trained on datasets with third-party license restrictions.
 The Licensor makes no representations or warranties regarding the licensing status, completeness, or legal suitability of any datasets used to train the Model.
-Use of the Model, Derivatives of the Model, and Model Outputs is strictly at your own risk. You are solely responsible for:
-- Ensuring compliance with all potential applicable licenses, restrictions, obligations, and regulations associated with datasets used during model training (see https://arxiv.org/pdf/2411.17386)
-- Model, Derivatives of the Model, and Model Output use in accordance with all applicable copyright, patent, trademark, and data-protection laws
+Use of the Model, Derivatives of the Model, and Output is strictly at your own risk. You are solely responsible for:
+- Ensuring compliance with all potentially applicable licenses, restrictions, obligations, and regulations associated with datasets used during model training (see https://arxiv.org/pdf/2411.17386)
+- Model, Derivatives of the Model, and Output use in accordance with all applicable copyright, patent, trademark, and data-protection laws
 - Not attempting to extract, reconstruct, or otherwise reproduce any portion of the training data used to develop the Model
-- Any liability, damages, or claims arising from the use of the Model, Derivatives of the Model, and Model Outputs, including misuse or violation of any applicable law or license
-- Proper attribution of datasets used during model training, the Model, Derivatives of the Model, and Model Outputs
-- No rights or licenses to any datasets, source materials, annotations, or underlying training data are granted under this License, whether expressly or by implication
+- Any liability, damages, or claims arising from the use of the Model, Derivatives of the Model, and Output, including misuse or violation of any applicable law or license
+- Proper attribution of datasets used during model training, the Model, Derivatives of the Model, and Output
+
+No rights or licenses to any datasets, source materials, annotations, or underlying training data are granted under this License, whether expressly or by implication.
 ```
 
 ## Family `tencent/youtu-llm`

@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-22T07:08:23Z",
+ "generated_at": "2026-12-22T13:23:43Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -117,9 +117,9 @@
   {
    "model_id": "stabilityai/stable-audio-3-optimized",
    "sub_area": "audio.music_gen",
-   "params_total": 4674920594.0,
+   "params_total": 2600000000.0,
    "params_evidence": "PREDICTED",
-   "size_band": "4-10b",
+   "size_band": "2-4b",
    "hf_downloads": 70786,
    "license_tier": "B",
    "variants": [
@@ -180,9 +180,9 @@
   {
    "model_id": "google/magenta-realtime-3",
    "sub_area": "audio.music_gen",
-   "params_total": 4905857475.0,
+   "params_total": 2450000000.0,
    "params_evidence": "PREDICTED",
-   "size_band": "4-10b",
+   "size_band": "2-4b",
    "hf_downloads": 26336,
    "license_tier": "B",
    "variants": [
@@ -1413,6 +1413,27 @@
      "quant_method": "none",
      "disk_gb": 0.083,
      "min_mem_gb": 0.58
+    }
+   ]
+  },
+  {
+   "model_id": "nvidia/audio-flamingo-3-hf",
+   "sub_area": "audio.understanding",
+   "params_total": 8267215360.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 32672,
+   "license_tier": "E",
+   "variants": [
+    {
+     "record_id": "nvidia/audio-flamingo-3-hf::gguf-q8_0",
+     "repo": "audio-cpp/Audio-Flamingo-GGUF",
+     "file": "audio-flamingo-3-q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 9.317,
+     "min_mem_gb": 10.05
     }
    ]
   },
@@ -3843,48 +3864,6 @@
    ]
   },
   {
-   "model_id": "fotographerai/zenctrl_tools",
-   "sub_area": "imagegen.editing",
-   "params_total": 1683540208.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "1-2b",
-   "hf_downloads": 1511,
-   "license_tier": "D",
-   "variants": [
-    {
-     "record_id": "fotographerai/zenctrl_tools::original",
-     "repo": "fotographerai/zenctrl_tools",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 3.367,
-     "min_mem_gb": 4.87
-    }
-   ]
-  },
-  {
-   "model_id": "ControlLight/ControlLight",
-   "sub_area": "imagegen.editing",
-   "params_total": 165689792.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 1134,
-   "license_tier": "D",
-   "variants": [
-    {
-     "record_id": "ControlLight/ControlLight::original",
-     "repo": "ControlLight/ControlLight",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.331,
-     "min_mem_gb": 1.83
-    }
-   ]
-  },
-  {
    "model_id": "kandinskylab/Kandinsky-ImageSR-2.0-Flash",
    "sub_area": "imagegen.editing",
    "params_total": 2120168316.0,
@@ -3929,9 +3908,9 @@
   {
    "model_id": "circlestone-labs/Anima",
    "sub_area": "imagegen.t2i",
-   "params_total": 2000000000.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "1-2b",
+   "params_total": 2820000000.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "2-4b",
    "hf_downloads": 2732003,
    "license_tier": "D",
    "variants": [
@@ -3944,27 +3923,6 @@
      "quant_method": "none",
      "disk_gb": 5.628,
      "min_mem_gb": 7.13
-    }
-   ]
-  },
-  {
-   "model_id": "Comfy-Org/Flux-2-Klein-4B",
-   "sub_area": "imagegen.t2i",
-   "params_total": 4000000000.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "2-4b",
-   "hf_downloads": 1990955,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "Comfy-Org/Flux-2-Klein-4B::original",
-     "repo": "Comfy-Org/Flux-2-Klein-4B",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 19.981,
-     "min_mem_gb": 21.48
     }
    ]
   },
@@ -4391,7 +4349,7 @@
   {
    "model_id": "Manjushri/pornworks-real-porn-photo-realistic-nsfw-sdxl-and-pony-chekpoint",
    "sub_area": "imagegen.t2i",
-   "params_total": 3469021632.0,
+   "params_total": 3470000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 100605,
@@ -4748,7 +4706,7 @@
   {
    "model_id": "xiaolxl/GuoFeng4_XL",
    "sub_area": "imagegen.t2i",
-   "params_total": 3469020510.0,
+   "params_total": 3470000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 33803,
@@ -4958,7 +4916,7 @@
   {
    "model_id": "chatrlabs/ChatrXL-Uncensored",
    "sub_area": "imagegen.t2i",
-   "params_total": 3469282428.0,
+   "params_total": 3470000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 21574,
@@ -5105,7 +5063,7 @@
   {
    "model_id": "Minthy/RouWei-0.8",
    "sub_area": "imagegen.t2i",
-   "params_total": 3469020404.0,
+   "params_total": 3470000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 15161,
@@ -5126,7 +5084,7 @@
   {
    "model_id": "cyberdelia/CyberIllustrious",
    "sub_area": "imagegen.t2i",
-   "params_total": 3552674118.0,
+   "params_total": 3470000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 13771,
@@ -5630,7 +5588,7 @@
   {
    "model_id": "SeeSee21/AniSee",
    "sub_area": "imagegen.t2i",
-   "params_total": 2814085999.0,
+   "params_total": 2820000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 6478,
@@ -5756,8 +5714,8 @@
   {
    "model_id": "pixelparty/pixel-party-xl",
    "sub_area": "imagegen.t2i",
-   "params_total": 2567463684.0,
-   "params_evidence": "PUBLISHED",
+   "params_total": 3470000000.0,
+   "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 5378,
    "license_tier": "B",
@@ -5769,8 +5727,8 @@
      "format": "safetensors",
      "quant_type": "f16",
      "quant_method": "none",
-     "disk_gb": 5.135,
-     "min_mem_gb": 6.64
+     "disk_gb": 6.945,
+     "min_mem_gb": 8.45
     }
    ]
   },
@@ -5819,7 +5777,7 @@
   {
    "model_id": "Meina/MeinaHentai",
    "sub_area": "imagegen.t2i",
-   "params_total": 1066325933.0,
+   "params_total": 1070000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "1-2b",
    "hf_downloads": 5227,
@@ -6176,7 +6134,7 @@
   {
    "model_id": "benjamin-paine/sd-xl-alternative-bases",
    "sub_area": "imagegen.t2i",
-   "params_total": 3552673964.0,
+   "params_total": 3470000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 3797,
@@ -6239,8 +6197,8 @@
   {
    "model_id": "latent-consistency/lcm-sdxl",
    "sub_area": "imagegen.t2i",
-   "params_total": 2567545604.0,
-   "params_evidence": "PUBLISHED",
+   "params_total": 3470000000.0,
+   "params_evidence": "PREDICTED",
    "size_band": "2-4b",
    "hf_downloads": 3446,
    "license_tier": "B",
@@ -6252,8 +6210,8 @@
      "format": "safetensors",
      "quant_type": "f32",
      "quant_method": "none",
-     "disk_gb": 5.135,
-     "min_mem_gb": 6.64
+     "disk_gb": 6.945,
+     "min_mem_gb": 8.45
     }
    ]
   },
@@ -6302,7 +6260,7 @@
   {
    "model_id": "Lasorco/lametta",
    "sub_area": "imagegen.t2i",
-   "params_total": 1066313033.0,
+   "params_total": 1070000000.0,
    "params_evidence": "PREDICTED",
    "size_band": "1-2b",
    "hf_downloads": 2982,
@@ -6552,11 +6510,32 @@
    ]
   },
   {
+   "model_id": "Kotajiro/yayoi_mix",
+   "sub_area": "imagegen.t2i",
+   "params_total": 1070000000.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "1-2b",
+   "hf_downloads": 2164,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "Kotajiro/yayoi_mix::original",
+     "repo": "Kotajiro/yayoi_mix",
+     "file": null,
+     "format": "pytorch_bin",
+     "quant_type": null,
+     "quant_method": "none",
+     "disk_gb": 11.49,
+     "min_mem_gb": 12.99
+    }
+   ]
+  },
+  {
    "model_id": "yehiaserag/anime-pencil-diffusion",
    "sub_area": "imagegen.t2i",
-   "params_total": 607990916.5,
+   "params_total": 1070000000.0,
    "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
+   "size_band": "1-2b",
    "hf_downloads": 2143,
    "license_tier": "B",
    "variants": [
@@ -16772,27 +16751,6 @@
    ]
   },
   {
-   "model_id": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
-   "sub_area": "retrieval.embeddings",
-   "params_total": 41971752.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 14623,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse::original",
-     "repo": "McGill-NLP/LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.084,
-     "min_mem_gb": 0.38
-    }
-   ]
-  },
-  {
    "model_id": "MongoDB/mdbr-leaf-ir",
    "sub_area": "retrieval.embeddings",
    "params_total": 22565376.0,
@@ -21820,6 +21778,37 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 1.489,
      "min_mem_gb": 1.04
+    }
+   ]
+  },
+  {
+   "model_id": "nlpai-lab/KURE-Sparse-nano",
+   "sub_area": "retrieval.embeddings",
+   "params_total": 149373778.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 1587,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "nlpai-lab/KURE-Sparse-nano::bf16",
+     "repo": "nlpai-lab/KURE-Sparse-nano",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "bf16",
+     "quant_method": "none",
+     "disk_gb": 0.299,
+     "min_mem_gb": 0.6
+    },
+    {
+     "record_id": "nlpai-lab/KURE-Sparse-nano::torch-int8-dynamic",
+     "repo": "nlpai-lab/KURE-Sparse-nano",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.299,
+     "min_mem_gb": 0.45
     }
    ]
   },
@@ -70945,6 +70934,16 @@
      "quant_method": "none",
      "disk_gb": 0.506,
      "min_mem_gb": null
+    },
+    {
+     "record_id": "NoMusic/LSLM-1::gguf-q8_0",
+     "repo": "NoMusic/LSLM-1",
+     "file": "lslm1-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.27,
+     "min_mem_gb": null
     }
    ]
   },
@@ -70966,6 +70965,46 @@
      "quant_method": "none",
      "disk_gb": 0.988,
      "min_mem_gb": 1.54
+    },
+    {
+     "record_id": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther::gguf-q6_k",
+     "repo": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther",
+     "file": "Qwen2.5-Coder-0.5B-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.506,
+     "min_mem_gb": 1.06
+    },
+    {
+     "record_id": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther::gguf-q5_k_m",
+     "repo": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther",
+     "file": "Qwen2.5-Coder-0.5B-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.42,
+     "min_mem_gb": 0.97
+    },
+    {
+     "record_id": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther::gguf-q4_k_m",
+     "repo": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther",
+     "file": "Qwen2.5-Coder-0.5B-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.398,
+     "min_mem_gb": 0.95
+    },
+    {
+     "record_id": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther::gguf-q3_k_m",
+     "repo": "0xgr3y/Qwen2.5-Coder-0.5B-Instruct-Gensyn-Swarm-tall_tame_panther",
+     "file": "Qwen2.5-Coder-0.5B-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.355,
+     "min_mem_gb": 0.91
     }
    ]
   },
@@ -71410,6 +71449,37 @@
      "quant_method": "gguf",
      "disk_gb": 1.441,
      "min_mem_gb": 2.48
+    }
+   ]
+  },
+  {
+   "model_id": "stephenlzc/dolphin-llama3-zh-cn-uncensored",
+   "sub_area": "text.chat",
+   "params_total": 8030277632.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 5473,
+   "license_tier": "B",
+   "variants": [
+    {
+     "record_id": "stephenlzc/dolphin-llama3-zh-cn-uncensored::gguf-q8_0",
+     "repo": "stephenlzc/dolphin-llama3-zh-cn-uncensored",
+     "file": "dolphin-llama3-zh-cn-uncensored-unsloth.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.541,
+     "min_mem_gb": 9.58
+    },
+    {
+     "record_id": "stephenlzc/dolphin-llama3-zh-cn-uncensored::gguf-q4_k_m",
+     "repo": "stephenlzc/dolphin-llama3-zh-cn-uncensored",
+     "file": "dolphin-llama3-zh-cn-uncensored-unsloth.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.921,
+     "min_mem_gb": 5.96
     }
    ]
   },
@@ -75616,6 +75686,16 @@
      "quant_method": "none",
      "disk_gb": 3.458,
      "min_mem_gb": 4.16
+    },
+    {
+     "record_id": "llama-swap/LFM3-1.7B-HelpAgent::gguf-q4_k_m",
+     "repo": "llama-swap/LFM3-1.7B-HelpAgent",
+     "file": "LFM3-1.7B-HelpAgent-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.1,
+     "min_mem_gb": 1.8
     }
    ]
   },
@@ -82937,6 +83017,16 @@
      "quant_method": "none",
      "disk_gb": 3.944,
      "min_mem_gb": 4.68
+    },
+    {
+     "record_id": "vaultpls/LFM3-1.7B-Looped-Distilled::gguf-q8_0",
+     "repo": "vaultpls/LFM3-1.7B-Looped-Distilled",
+     "file": "gguf/LFM3-1.7B-Looped-Distilled-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 2.105,
+     "min_mem_gb": 2.84
     }
    ]
   },
@@ -82958,6 +83048,16 @@
      "quant_method": "none",
      "disk_gb": 6.172,
      "min_mem_gb": 6.82
+    },
+    {
+     "record_id": "ryzdfm/qwen2.5-coder-3b-claude_opus_4.6-distilled::gguf-q4_k_m",
+     "repo": "ryzdfm/qwen2.5-coder-3b-claude_opus_4.6-distilled",
+     "file": "qwen2.5-coder-3b-instruct.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.93,
+     "min_mem_gb": 2.58
     }
    ]
   },
@@ -84046,6 +84146,27 @@
    ]
   },
   {
+   "model_id": "emperorofrome/Gmcoder",
+   "sub_area": "text.chat",
+   "params_total": 9409813744.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 2693,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "emperorofrome/Gmcoder::gguf-q4_k_m",
+     "repo": "emperorofrome/Gmcoder",
+     "file": "gmcoder.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.629,
+     "min_mem_gb": 6.67
+    }
+   ]
+  },
+  {
    "model_id": "nvidia/AceReason-Nemotron-1.1-7B",
    "sub_area": "text.chat",
    "params_total": 7615616512.0,
@@ -84802,6 +84923,16 @@
      "quant_method": "none",
      "disk_gb": 3.441,
      "min_mem_gb": 4.41
+    },
+    {
+     "record_id": "eulogik/Bharat-Tiny-LLM-v3::gguf-q4_k_m",
+     "repo": "eulogik/Bharat-Tiny-LLM-v3",
+     "file": "bharat-tiny-llm-v3-q4_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.107,
+     "min_mem_gb": 2.08
     }
    ]
   },
@@ -89313,6 +89444,67 @@
    ]
   },
   {
+   "model_id": "skilledu/qwen3-4b-heretic",
+   "sub_area": "text.chat",
+   "params_total": 4022468096.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 2207,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "skilledu/qwen3-4b-heretic::gguf-q8_0",
+     "repo": "skilledu/qwen3-4b-heretic",
+     "file": "gguf/qwen3-4b-heretic-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.28,
+     "min_mem_gb": 5.38
+    },
+    {
+     "record_id": "skilledu/qwen3-4b-heretic::gguf-q6_k",
+     "repo": "skilledu/qwen3-4b-heretic",
+     "file": "gguf/qwen3-4b-heretic-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.306,
+     "min_mem_gb": 4.41
+    },
+    {
+     "record_id": "skilledu/qwen3-4b-heretic::gguf-q5_k_m",
+     "repo": "skilledu/qwen3-4b-heretic",
+     "file": "gguf/qwen3-4b-heretic-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.89,
+     "min_mem_gb": 3.99
+    },
+    {
+     "record_id": "skilledu/qwen3-4b-heretic::gguf-q4_k_m",
+     "repo": "skilledu/qwen3-4b-heretic",
+     "file": "gguf/qwen3-4b-heretic-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.497,
+     "min_mem_gb": 3.6
+    },
+    {
+     "record_id": "skilledu/qwen3-4b-heretic::gguf-q3_k_m",
+     "repo": "skilledu/qwen3-4b-heretic",
+     "file": "gguf/qwen3-4b-heretic-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.076,
+     "min_mem_gb": 3.18
+    }
+   ]
+  },
+  {
    "model_id": "Folx/qwen3-0.6b-pl-text-normalization",
    "sub_area": "text.chat",
    "params_total": 596049920.0,
@@ -91312,6 +91504,16 @@
      "quant_method": "none",
      "disk_gb": 0.04,
      "min_mem_gb": 0.56
+    },
+    {
+     "record_id": "nkthebass/tinybrainbot-10m-v2-base::gguf-q8_0",
+     "repo": "nkthebass/tinybrainbot-10m-v2-base",
+     "file": "tinybrainbot-10m-v2-base-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.011,
+     "min_mem_gb": 0.54
     }
    ]
   },
@@ -91333,6 +91535,16 @@
      "quant_method": "none",
      "disk_gb": 3.982,
      "min_mem_gb": 4.68
+    },
+    {
+     "record_id": "ortexvortex/LFM3-1.7B-Agentic-Coding::gguf-q8_0",
+     "repo": "ortexvortex/LFM3-1.7B-Agentic-Coding",
+     "file": "gguf/LFM3-1.7B-Agentic-Coding-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 2.125,
+     "min_mem_gb": 2.83
     }
    ]
   },
@@ -95605,6 +95817,56 @@
      "quant_method": "none",
      "disk_gb": 6.408,
      "min_mem_gb": 7.34
+    },
+    {
+     "record_id": "Mykes/medicus::gguf-q8_0",
+     "repo": "Mykes/medicus",
+     "file": "medicus-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 2.784,
+     "min_mem_gb": 3.72
+    },
+    {
+     "record_id": "Mykes/medicus::gguf-q6_k",
+     "repo": "Mykes/medicus",
+     "file": "medicus-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.151,
+     "min_mem_gb": 3.09
+    },
+    {
+     "record_id": "Mykes/medicus::gguf-q5_k_m",
+     "repo": "Mykes/medicus",
+     "file": "medicus-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.923,
+     "min_mem_gb": 2.86
+    },
+    {
+     "record_id": "Mykes/medicus::gguf-q4_k_m",
+     "repo": "Mykes/medicus",
+     "file": "medicus-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.709,
+     "min_mem_gb": 2.64
+    },
+    {
+     "record_id": "Mykes/medicus::gguf-q2_k",
+     "repo": "Mykes/medicus",
+     "file": "medicus-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.23,
+     "min_mem_gb": 2.17
     }
    ]
   },
@@ -96426,6 +96688,66 @@
      "quant_method": "none",
      "disk_gb": 7.698,
      "min_mem_gb": 8.63
+    },
+    {
+     "record_id": "squ11z1/LeChatonFat::gguf-q8_0",
+     "repo": "squ11z1/LeChatonFat",
+     "file": "lcf-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 3.652,
+     "min_mem_gb": 4.59
+    },
+    {
+     "record_id": "squ11z1/LeChatonFat::gguf-q6_k",
+     "repo": "squ11z1/LeChatonFat",
+     "file": "lcf-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.821,
+     "min_mem_gb": 3.76
+    },
+    {
+     "record_id": "squ11z1/LeChatonFat::gguf-q5_k_m",
+     "repo": "squ11z1/LeChatonFat",
+     "file": "lcf-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.474,
+     "min_mem_gb": 3.41
+    },
+    {
+     "record_id": "squ11z1/LeChatonFat::gguf-q4_k_m",
+     "repo": "squ11z1/LeChatonFat",
+     "file": "lcf-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.146,
+     "min_mem_gb": 3.08
+    },
+    {
+     "record_id": "squ11z1/LeChatonFat::gguf-q3_k_m",
+     "repo": "squ11z1/LeChatonFat",
+     "file": "lcf-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.796,
+     "min_mem_gb": 2.73
+    },
+    {
+     "record_id": "squ11z1/LeChatonFat::gguf-q2_k",
+     "repo": "squ11z1/LeChatonFat",
+     "file": "lcf-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 1.459,
+     "min_mem_gb": 2.4
     }
    ]
   },
@@ -96830,6 +97152,36 @@
      "quant_type": null,
      "quant_method": "none",
      "disk_gb": null,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "RightNowAI/RightNow-Arabic-0.5B-Turbo::gguf-q8_0",
+     "repo": "RightNowAI/RightNow-Arabic-0.5B-Turbo",
+     "file": "gguf/RightNow-Arabic-0.5B-Turbo-q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.557,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "RightNowAI/RightNow-Arabic-0.5B-Turbo::gguf-q5_k_m",
+     "repo": "RightNowAI/RightNow-Arabic-0.5B-Turbo",
+     "file": "gguf/RightNow-Arabic-0.5B-Turbo-q5_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.446,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "RightNowAI/RightNow-Arabic-0.5B-Turbo::gguf-q4_k_m",
+     "repo": "RightNowAI/RightNow-Arabic-0.5B-Turbo",
+     "file": "gguf/RightNow-Arabic-0.5B-Turbo-q4_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.424,
      "min_mem_gb": null
     }
    ]
@@ -97277,6 +97629,36 @@
      "quant_method": "none",
      "disk_gb": 4.548,
      "min_mem_gb": 5.25
+    },
+    {
+     "record_id": "Tuguberk/Qwen3.5-2B-Turkish-SFT::gguf-q8_0",
+     "repo": "Tuguberk/Qwen3.5-2B-Turkish-SFT",
+     "file": "Qwen3.5-2B.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 2.012,
+     "min_mem_gb": 2.71
+    },
+    {
+     "record_id": "Tuguberk/Qwen3.5-2B-Turkish-SFT::gguf-q4_k_m",
+     "repo": "Tuguberk/Qwen3.5-2B-Turkish-SFT",
+     "file": "Qwen3.5-2B.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 1.274,
+     "min_mem_gb": 1.98
+    },
+    {
+     "record_id": "Tuguberk/Qwen3.5-2B-Turkish-SFT::gguf-q2_k",
+     "repo": "Tuguberk/Qwen3.5-2B-Turkish-SFT",
+     "file": "Qwen3.5-2B.Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.969,
+     "min_mem_gb": 1.67
     }
    ]
   },
@@ -98073,9 +98455,9 @@
   {
    "model_id": "tiiuae/Falcon-E-3B-Instruct",
    "sub_area": "text.chat",
-   "params_total": 864159744.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
+   "params_total": 3000000000.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "2-4b",
    "hf_downloads": 1347,
    "license_tier": "B",
    "variants": [
@@ -98434,6 +98816,16 @@
      "quant_method": "none",
      "disk_gb": 0.724,
      "min_mem_gb": 1.39
+    },
+    {
+     "record_id": "Thox-ai/ThoxNano-360M::gguf-q4_k_m",
+     "repo": "Thox-ai/ThoxNano-360M",
+     "file": "ThoxNano-360M.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.271,
+     "min_mem_gb": 0.94
     }
    ]
   },
@@ -101491,6 +101883,36 @@
      "quant_method": "none",
      "disk_gb": 0.988,
      "min_mem_gb": 1.54
+    },
+    {
+     "record_id": "sahellx/kitty-bash-llm::gguf-q8_0",
+     "repo": "sahellx/kitty-bash-llm",
+     "file": "kitty-bash-llm-q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.531,
+     "min_mem_gb": 1.08
+    },
+    {
+     "record_id": "sahellx/kitty-bash-llm::gguf-q5_k_m",
+     "repo": "sahellx/kitty-bash-llm",
+     "file": "kitty-bash-llm-q5_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.42,
+     "min_mem_gb": 0.97
+    },
+    {
+     "record_id": "sahellx/kitty-bash-llm::gguf-q4_k_m",
+     "repo": "sahellx/kitty-bash-llm",
+     "file": "kitty-bash-llm-q4_k_m.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.398,
+     "min_mem_gb": 0.95
     }
    ]
   },
@@ -102787,6 +103209,66 @@
      "quant_method": "none",
      "disk_gb": 1.192,
      "min_mem_gb": 2.16
+    },
+    {
+     "record_id": "electron271/graig-code-turbo-fast-slow-4.5-mini::gguf-q8_0",
+     "repo": "electron271/graig-code-turbo-fast-slow-4.5-mini",
+     "file": "model-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.639,
+     "min_mem_gb": 1.61
+    },
+    {
+     "record_id": "electron271/graig-code-turbo-fast-slow-4.5-mini::gguf-q6_k",
+     "repo": "electron271/graig-code-turbo-fast-slow-4.5-mini",
+     "file": "model-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.495,
+     "min_mem_gb": 1.46
+    },
+    {
+     "record_id": "electron271/graig-code-turbo-fast-slow-4.5-mini::gguf-q5_k_m",
+     "repo": "electron271/graig-code-turbo-fast-slow-4.5-mini",
+     "file": "model-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.444,
+     "min_mem_gb": 1.41
+    },
+    {
+     "record_id": "electron271/graig-code-turbo-fast-slow-4.5-mini::gguf-q4_k_m",
+     "repo": "electron271/graig-code-turbo-fast-slow-4.5-mini",
+     "file": "model-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.397,
+     "min_mem_gb": 1.37
+    },
+    {
+     "record_id": "electron271/graig-code-turbo-fast-slow-4.5-mini::gguf-q3_k_m",
+     "repo": "electron271/graig-code-turbo-fast-slow-4.5-mini",
+     "file": "model-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.347,
+     "min_mem_gb": 1.32
+    },
+    {
+     "record_id": "electron271/graig-code-turbo-fast-slow-4.5-mini::gguf-q2_k",
+     "repo": "electron271/graig-code-turbo-fast-slow-4.5-mini",
+     "file": "model-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.296,
+     "min_mem_gb": 1.27
     }
    ]
   },
@@ -103585,9 +104067,9 @@
   {
    "model_id": "tiiuae/Falcon-E-1B-Instruct",
    "sub_area": "text.chat",
-   "params_total": 530679808.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
+   "params_total": 1800000000.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "1-2b",
    "hf_downloads": 1007,
    "license_tier": "B",
    "variants": [
@@ -105875,6 +106357,16 @@
      "quant_method": "none",
      "disk_gb": 1.505,
      "min_mem_gb": 2.21
+    },
+    {
+     "record_id": "ML-Intern-lab/Qwen-Image-2.1-PE-T2I-Pocket-0.8B::gguf-q8_0",
+     "repo": "ML-Intern-lab/Qwen-Image-2.1-PE-T2I-Pocket-0.8B",
+     "file": "image21-pocket-rewriter-0.8B-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.812,
+     "min_mem_gb": 1.51
     }
    ]
   },
@@ -106858,6 +107350,36 @@
      "quant_method": "none",
      "disk_gb": 1.192,
      "min_mem_gb": 2.16
+    },
+    {
+     "record_id": "zenlm/zen-nano::gguf-q8_0",
+     "repo": "zenlm/zen-nano",
+     "file": "gguf/zen-nano-0.6b-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.639,
+     "min_mem_gb": 1.61
+    },
+    {
+     "record_id": "zenlm/zen-nano::gguf-q5_k_m",
+     "repo": "zenlm/zen-nano",
+     "file": "gguf/zen-nano-0.6b-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.444,
+     "min_mem_gb": 1.41
+    },
+    {
+     "record_id": "zenlm/zen-nano::gguf-q4_k_m",
+     "repo": "zenlm/zen-nano",
+     "file": "gguf/zen-nano-0.6b-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.397,
+     "min_mem_gb": 1.37
     }
    ]
   },
@@ -111191,6 +111713,26 @@
      "quant_method": "none",
      "disk_gb": 6.172,
      "min_mem_gb": 6.82
+    },
+    {
+     "record_id": "RefinedNeuro/RefinedToolCallV5-3b::gguf-q8_0",
+     "repo": "RefinedNeuro/RefinedToolCallV5-3b",
+     "file": "RefinedToolCallV5-3b-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 3.285,
+     "min_mem_gb": 3.94
+    },
+    {
+     "record_id": "RefinedNeuro/RefinedToolCallV5-3b::gguf-q6_k",
+     "repo": "RefinedNeuro/RefinedToolCallV5-3b",
+     "file": "RefinedToolCallV5-3b-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 2.538,
+     "min_mem_gb": 3.19
     }
    ]
   },
@@ -111697,6 +112239,36 @@
      "quant_type": null,
      "quant_method": "none",
      "disk_gb": 1.831,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "Ninnix96/Qwengram-0.8B::gguf-q8_0",
+     "repo": "Ninnix96/Qwengram-0.8B",
+     "file": "QwenGram-0.8B-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.876,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "Ninnix96/Qwengram-0.8B::gguf-q6_k",
+     "repo": "Ninnix96/Qwengram-0.8B",
+     "file": "QwenGram-0.8B-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 0.688,
+     "min_mem_gb": null
+    },
+    {
+     "record_id": "Ninnix96/Qwengram-0.8B::gguf-q4_k_m",
+     "repo": "Ninnix96/Qwengram-0.8B",
+     "file": "QwenGram-0.8B-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 0.584,
      "min_mem_gb": null
     }
    ]
@@ -116575,48 +117147,6 @@
    ]
   },
   {
-   "model_id": "WAS/Pika-H3-Flex-PTD",
-   "sub_area": "video.i2v",
-   "params_total": 2409444956.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "2-4b",
-   "hf_downloads": 788,
-   "license_tier": "B",
-   "variants": [
-    {
-     "record_id": "WAS/Pika-H3-Flex-PTD::original",
-     "repo": "WAS/Pika-H3-Flex-PTD",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 4.819,
-     "min_mem_gb": 6.82
-    }
-   ]
-  },
-  {
-   "model_id": "sandpies/ComfyUI-Hand-Tie-Clips",
-   "sub_area": "video.i2v",
-   "params_total": 548988.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "lt1b",
-   "hf_downloads": 524,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "sandpies/ComfyUI-Hand-Tie-Clips::original",
-     "repo": "sandpies/ComfyUI-Hand-Tie-Clips",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 0.001,
-     "min_mem_gb": 2.0
-    }
-   ]
-  },
-  {
    "model_id": "alibaba-pai/CogVideoX-Fun-2b-InP",
    "sub_area": "video.i2v",
    "params_total": 6671566411.0,
@@ -116655,27 +117185,6 @@
      "quant_method": "none",
      "disk_gb": 4.509,
      "min_mem_gb": 5.24
-    }
-   ]
-  },
-  {
-   "model_id": "FrancisRing/StableAvatar",
-   "sub_area": "video.i2v",
-   "params_total": 1753282946.5,
-   "params_evidence": "PREDICTED",
-   "size_band": "1-2b",
-   "hf_downloads": 176,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "FrancisRing/StableAvatar::original",
-     "repo": "FrancisRing/StableAvatar",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 3.507,
-     "min_mem_gb": 5.51
     }
    ]
   },
@@ -118837,27 +119346,6 @@
      "quant_method": "none",
      "disk_gb": 7.764,
      "min_mem_gb": 9.91
-    }
-   ]
-  },
-  {
-   "model_id": "yeliudev/VideoMind-7B",
-   "sub_area": "video.understanding",
-   "params_total": 2306558659.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "2-4b",
-   "hf_downloads": 142,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "yeliudev/VideoMind-7B::original",
-     "repo": "yeliudev/VideoMind-7B",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 4.613,
-     "min_mem_gb": 6.85
     }
    ]
   },
@@ -148588,6 +149076,16 @@
      "min_mem_gb": 10.66
     },
     {
+     "record_id": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked::gguf-q8_0",
+     "repo": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked",
+     "file": "GGUF/Qwen3.5-4B-3D-Coder-MTP.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 4.611,
+     "min_mem_gb": 5.95
+    },
+    {
      "record_id": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked::torch-int8-dynamic",
      "repo": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked",
      "file": null,
@@ -148596,6 +149094,46 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 9.32,
      "min_mem_gb": 6.0
+    },
+    {
+     "record_id": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked::gguf-q6_k",
+     "repo": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked",
+     "file": "GGUF/Qwen3.5-4B-3D-Coder-MTP.Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.563,
+     "min_mem_gb": 4.9
+    },
+    {
+     "record_id": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked::gguf-q5_k_m",
+     "repo": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked",
+     "file": "GGUF/Qwen3.5-4B-3D-Coder-MTP.Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 3.161,
+     "min_mem_gb": 4.5
+    },
+    {
+     "record_id": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked::gguf-q4_k_m",
+     "repo": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked",
+     "file": "GGUF/Qwen3.5-4B-3D-Coder-MTP.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.783,
+     "min_mem_gb": 4.12
+    },
+    {
+     "record_id": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked::gguf-q3_k_m",
+     "repo": "prithivMLmods/Qwen3.5-4B-3D-Coder-MTP-Repacked",
+     "file": "GGUF/Qwen3.5-4B-3D-Coder-MTP.Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 2.319,
+     "min_mem_gb": 3.66
     }
    ]
   },
@@ -157547,6 +158085,16 @@
      "min_mem_gb": 3.28
     },
     {
+     "record_id": "b-straub/LightOnOCR-3-1B-Historic-German-Handwriting::gguf-q8_0",
+     "repo": "b-straub/LightOnOCR-3-1B-Historic-German-Handwriting",
+     "file": "text-q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 0.639,
+     "min_mem_gb": 1.91
+    },
+    {
      "record_id": "b-straub/LightOnOCR-3-1B-Historic-German-Handwriting::torch-int8-dynamic",
      "repo": "b-straub/LightOnOCR-3-1B-Historic-German-Handwriting",
      "file": null,
@@ -160349,6 +160897,37 @@
    ]
   },
   {
+   "model_id": "arsovskidev/Gemma-4-E4B-Claude-4.6-Opus-Reasoning-Distilled",
+   "sub_area": "vision.vqa",
+   "params_total": 7996156490.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 2121,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "arsovskidev/Gemma-4-E4B-Claude-4.6-Opus-Reasoning-Distilled::gguf-q8_0",
+     "repo": "arsovskidev/Gemma-4-E4B-Claude-4.6-Opus-Reasoning-Distilled",
+     "file": "gemma-4-E4B-it.Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.031,
+     "min_mem_gb": 9.18
+    },
+    {
+     "record_id": "arsovskidev/Gemma-4-E4B-Claude-4.6-Opus-Reasoning-Distilled::gguf-q4_k_m",
+     "repo": "arsovskidev/Gemma-4-E4B-Claude-4.6-Opus-Reasoning-Distilled",
+     "file": "gemma-4-E4B-it.Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.335,
+     "min_mem_gb": 6.49
+    }
+   ]
+  },
+  {
    "model_id": "stepfun-ai/GELab-Zero-4B-preview",
    "sub_area": "vision.vqa",
    "params_total": 4437815808.0,
@@ -161477,6 +162056,47 @@
      "quant_method": "gguf",
      "disk_gb": 1.904,
      "min_mem_gb": 2.94
+    }
+   ]
+  },
+  {
+   "model_id": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated",
+   "sub_area": "vision.vqa",
+   "params_total": 8695895280.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "4-10b",
+   "hf_downloads": 1987,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated::gguf-q8_0",
+     "repo": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated",
+     "file": "GGUF/ggml-model-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.708,
+     "min_mem_gb": 10.11
+    },
+    {
+     "record_id": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated::gguf-q6_k",
+     "repo": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated",
+     "file": "GGUF/ggml-model-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.725,
+     "min_mem_gb": 8.13
+    },
+    {
+     "record_id": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated::gguf-q4_k_m",
+     "repo": "huihui-ai/Huihui-MiniCPM-V-4_5-abliterated",
+     "file": "GGUF/ggml-model-Q4_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q4_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.027,
+     "min_mem_gb": 6.43
     }
    ]
   },
@@ -164883,6 +165503,97 @@
    ]
   },
   {
+   "model_id": "haffner/Maestro1-9B-Heretic",
+   "sub_area": "vision.vqa",
+   "params_total": 8767169724.0,
+   "params_evidence": "PREDICTED",
+   "size_band": "4-10b",
+   "hf_downloads": 1542,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::gguf-q8_0",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-Q8_0.gguf",
+     "format": "gguf",
+     "quant_type": "Q8_0",
+     "quant_method": "gguf",
+     "disk_gb": 8.71,
+     "min_mem_gb": 10.11
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::gguf-q6_k",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-Q6_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q6_K",
+     "quant_method": "gguf",
+     "disk_gb": 6.726,
+     "min_mem_gb": 8.13
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::gguf-q5_k_m",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-Q5_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q5_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 5.851,
+     "min_mem_gb": 7.26
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::gguf-iq4_xs",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic_IQ4_XS.gguf",
+     "format": "gguf",
+     "quant_type": "IQ4_XS",
+     "quant_method": "gguf",
+     "disk_gb": 4.593,
+     "min_mem_gb": 6.0
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::gguf-q3_k_m",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-Q3_K_M.gguf",
+     "format": "gguf",
+     "quant_type": "Q3_K_M",
+     "quant_method": "gguf",
+     "disk_gb": 4.124,
+     "min_mem_gb": 5.53
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::gguf-q2_k",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-Q2_K.gguf",
+     "format": "gguf",
+     "quant_type": "Q2_K",
+     "quant_method": "gguf",
+     "disk_gb": 3.282,
+     "min_mem_gb": 4.69
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::ternary-tq2_0",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-TQ2_0.gguf",
+     "format": "gguf",
+     "quant_type": "TQ2_0",
+     "quant_method": "ternary",
+     "disk_gb": 2.658,
+     "min_mem_gb": 4.06
+    },
+    {
+     "record_id": "haffner/Maestro1-9B-Heretic::ternary-tq1_0",
+     "repo": "haffner/Maestro1-9B-Heretic",
+     "file": "Maestro1-9B-heretic-TQ1_0.gguf",
+     "format": "gguf",
+     "quant_type": "TQ1_0",
+     "quant_method": "ternary",
+     "disk_gb": 2.333,
+     "min_mem_gb": 3.74
+    }
+   ]
+  },
+  {
    "model_id": "XiaomiMiMo/MiMo-VL-7B-RL",
    "sub_area": "vision.vqa",
    "params_total": 8306217216.0,
@@ -166296,149 +167007,6 @@
      "quant_method": "gguf",
      "disk_gb": 2.716,
      "min_mem_gb": 4.12
-    }
-   ]
-  },
-  {
-   "model_id": "jinaai/jina-ocr-v1",
-   "sub_area": "vision.vqa",
-   "params_total": 3372238080.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "2-4b",
-   "hf_downloads": 1199,
-   "license_tier": "D",
-   "variants": [
-    {
-     "record_id": "jinaai/jina-ocr-v1::bf16",
-     "repo": "jinaai/jina-ocr-v1",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "bf16",
-     "quant_method": "none",
-     "disk_gb": 6.745,
-     "min_mem_gb": 7.8
-    },
-    {
-     "record_id": "jinaai/jina-ocr-v1::gguf-q8_0",
-     "repo": "cstr/jina-ocr-v1-GGUF",
-     "file": "jina-ocr-v1-q8_0.gguf",
-     "format": "gguf",
-     "quant_type": "Q8_0",
-     "quant_method": "gguf",
-     "disk_gb": 3.554,
-     "min_mem_gb": 4.61
-    },
-    {
-     "record_id": "jinaai/jina-ocr-v1::torch-int8-dynamic",
-     "repo": "jinaai/jina-ocr-v1",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 6.745,
-     "min_mem_gb": 4.42
-    }
-   ]
-  },
-  {
-   "model_id": "gokaygokay/Florence-2-Flux",
-   "sub_area": "vision.vqa",
-   "params_total": 270957657.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "lt1b",
-   "hf_downloads": 1165,
-   "license_tier": "A",
-   "variants": [
-    {
-     "record_id": "gokaygokay/Florence-2-Flux::f32",
-     "repo": "gokaygokay/Florence-2-Flux",
-     "file": null,
-     "format": "safetensors",
-     "quant_type": "f32",
-     "quant_method": "none",
-     "disk_gb": 1.084,
-     "min_mem_gb": null
-    },
-    {
-     "record_id": "gokaygokay/Florence-2-Flux::torch-int8-dynamic",
-     "repo": "gokaygokay/Florence-2-Flux",
-     "file": null,
-     "format": "torch_dynamic",
-     "quant_type": "INT8",
-     "quant_method": "torch_dynamic",
-     "disk_gb": 1.084,
-     "min_mem_gb": null
-    }
-   ]
-  },
-  {
-   "model_id": "RekaAI/reka-edge-2603",
-   "sub_area": "vision.vqa",
-   "params_total": 7128509568.0,
-   "params_evidence": "PUBLISHED",
-   "size_band": "4-10b",
-   "hf_downloads": 1150,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "RekaAI/reka-edge-2603::gguf-q8_0",
-     "repo": "Vastined/reka-edge-2603-GGUF",
-     "file": "reka-edge-2603-Q8_0.gguf",
-     "format": "gguf",
-     "quant_type": "Q8_0",
-     "quant_method": "gguf",
-     "disk_gb": 6.85,
-     "min_mem_gb": 8.19
-    },
-    {
-     "record_id": "RekaAI/reka-edge-2603::gguf-q6_k",
-     "repo": "Vastined/reka-edge-2603-GGUF",
-     "file": "reka-edge-2603-Q6_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q6_K",
-     "quant_method": "gguf",
-     "disk_gb": 5.889,
-     "min_mem_gb": 7.23
-    },
-    {
-     "record_id": "RekaAI/reka-edge-2603::gguf-q5_k_m",
-     "repo": "Vastined/reka-edge-2603-GGUF",
-     "file": "reka-edge-2603-Q5_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q5_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 5.227,
-     "min_mem_gb": 6.56
-    },
-    {
-     "record_id": "RekaAI/reka-edge-2603::gguf-q4_k_m",
-     "repo": "Vastined/reka-edge-2603-GGUF",
-     "file": "reka-edge-2603-Q4_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q4_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 4.749,
-     "min_mem_gb": 6.09
-    },
-    {
-     "record_id": "RekaAI/reka-edge-2603::gguf-q3_k_m",
-     "repo": "Vastined/reka-edge-2603-GGUF",
-     "file": "reka-edge-2603-Q3_K_M.gguf",
-     "format": "gguf",
-     "quant_type": "Q3_K_M",
-     "quant_method": "gguf",
-     "disk_gb": 4.172,
-     "min_mem_gb": 5.51
-    },
-    {
-     "record_id": "RekaAI/reka-edge-2603::gguf-q2_k",
-     "repo": "Vastined/reka-edge-2603-GGUF",
-     "file": "reka-edge-2603-Q2_K.gguf",
-     "format": "gguf",
-     "quant_type": "Q2_K",
-     "quant_method": "gguf",
-     "disk_gb": 3.668,
-     "min_mem_gb": 5.0
     }
    ]
   }

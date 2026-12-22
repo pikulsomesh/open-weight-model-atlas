@@ -1,59 +1,59 @@
 {
- "generated_at": "2026-12-22T07:08:22Z",
- "records": 18574,
- "cells": 63300,
- "edge_models": 4303,
+ "generated_at": "2026-12-22T13:23:42Z",
+ "records": 18673,
+ "cells": 63460,
+ "edge_models": 4401,
  "reference_models": 1707,
  "edge_models_by_evidence": {
-  "cataloged": 4303,
+  "cataloged": 4401,
   "quality_MEASURED": 160,
-  "quality_PREDICTED": 186,
-  "quality_PUBLISHED": 619,
+  "quality_PREDICTED": 192,
+  "quality_PUBLISHED": 631,
   "retention_MEASURED": 11,
-  "retention_PREDICTED": 651,
-  "speed_MEASURED": 1853,
-  "speed_PREDICTED": 1407
+  "retention_PREDICTED": 664,
+  "speed_MEASURED": 1854,
+  "speed_PREDICTED": 1445
  },
  "edge_sub_areas": 20,
  "models_by_area": {
-  "text": 1369,
-  "image_generation": 201,
-  "vision": 1082,
-  "retrieval": 676,
+  "text": 1452,
+  "image_generation": 198,
+  "vision": 1104,
+  "retrieval": 674,
   "speech": 666,
-  "audio": 162,
+  "audio": 163,
   "multimodal": 48,
-  "video": 99
+  "video": 96
  },
  "reference_models_by_area": {
-  "text": 615,
-  "vision": 370,
-  "image_generation": 177,
-  "audio": 72,
+  "text": 612,
+  "vision": 367,
+  "image_generation": 180,
+  "audio": 71,
   "speech": 51,
-  "video": 278,
-  "retrieval": 62,
+  "video": 280,
+  "retrieval": 64,
   "multimodal": 82
  },
  "license_tiers": {
-  "A": 2634,
-  "B": 680,
-  "E": 440,
-  "D": 429,
-  "C": 120
+  "A": 2706,
+  "B": 687,
+  "E": 447,
+  "D": 433,
+  "C": 128
  },
  "size_bands": {
-  "4-10b": 864,
-  "1-2b": 520,
-  "lt1b": 2301,
-  "2-4b": 618
+  "4-10b": 902,
+  "1-2b": 528,
+  "lt1b": 2328,
+  "2-4b": 643
  },
- "params_estimated": 972,
+ "params_estimated": 991,
  "quant_methods": {
   "none": 4286,
-  "gguf": 10242,
+  "gguf": 10339,
   "torch_dynamic": 1772,
-  "ternary": 20,
+  "ternary": 22,
   "awq": 74,
   "gptq": 78,
   "mlx": 390,
@@ -66,15 +66,15 @@
    "scored": 3
   },
   "audio.understanding": {
-   "models": 107,
+   "models": 108,
    "scored": 2
   },
   "imagegen.editing": {
-   "models": 29,
+   "models": 27,
    "scored": 2
   },
   "imagegen.t2i": {
-   "models": 172,
+   "models": 171,
    "scored": 14
   },
   "multimodal.generalist": {
@@ -82,8 +82,8 @@
    "scored": 1
   },
   "retrieval.embeddings": {
-   "models": 556,
-   "scored": 150
+   "models": 554,
+   "scored": 148
   },
   "retrieval.reranking": {
    "models": 121,
@@ -106,11 +106,11 @@
    "scored": 7
   },
   "text.chat": {
-   "models": 1347,
-   "scored": 177
+   "models": 1354,
+   "scored": 187
   },
   "text.coding": {
-   "models": 103,
+   "models": 104,
    "scored": 40
   },
   "text.long_context": {
@@ -122,11 +122,11 @@
    "scored": 13
   },
   "text.summarization": {
-   "models": 918,
-   "scored": 175
+   "models": 921,
+   "scored": 182
   },
   "video.i2v": {
-   "models": 27,
+   "models": 25,
    "scored": 1
   },
   "video.t2v": {
@@ -134,41 +134,41 @@
    "scored": 8
   },
   "video.understanding": {
-   "models": 32,
+   "models": 31,
    "scored": 1
   },
   "vision.classification_detection": {
    "models": 415,
-   "scored": 130
+   "scored": 132
   },
   "vision.ocr_document": {
-   "models": 528,
-   "scored": 91
+   "models": 532,
+   "scored": 96
   },
   "vision.reasoning": {
-   "models": 465,
-   "scored": 65
+   "models": 469,
+   "scored": 70
   },
   "vision.segmentation": {
    "models": 143,
    "scored": 35
   },
   "vision.vqa": {
-   "models": 465,
-   "scored": 65
+   "models": 469,
+   "scored": 70
   }
  },
  "targets": {
   "edge_models": [
-   4303,
+   4401,
    2500
   ],
   "text_models": [
-   1369,
+   1452,
    1200
   ],
   "retrieval_models": [
-   676,
+   674,
    300
   ],
   "speech_models": [
@@ -176,19 +176,19 @@
    300
   ],
   "vision_models": [
-   1082,
+   1104,
    500
   ],
   "image_generation_models": [
-   201,
+   198,
    100
   ],
   "video_models": [
-   99,
+   96,
    40
   ],
   "audio_models": [
-   162,
+   163,
    100
   ],
   "multimodal_models": [
