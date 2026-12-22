@@ -254,10 +254,12 @@ def build(cfg: dict, scores: dict, hub: dict, atlas: dict, pipe: dict, licenser)
                                    "license": lic["license_tier"], "license_id": lic["license_id"],
                                    "license_note": lic.get("license_treatment_note"), "in_atlas": a is not None,
                                    **memory(m["params_total"], m["weights_bytes_files"], bool(t.get("compressible")), usable)}
-                rows.append({"model_id": mid, "score": round(value, tb["digits"])})
+                rows.append({"model_id": mid, "score": value})
                 scored.add(mid)
             rows.sort(key=lambda r: ((-1 if tb["higher_is_better"] else 1) * r["score"], models[r["model_id"]]["params"] or 0,
                                      r["model_id"]))
+            for r in rows:      # ranked before rounding
+                r["score"] = round(r["score"], tb["digits"])
             if rows:
                 tables.append({k: tb.get(k) for k in ("id", "title", "unit", "higher_is_better", "digits", "explain", "run_by",
                                                       "url", "where")}

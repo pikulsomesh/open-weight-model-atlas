@@ -36,11 +36,11 @@
       <p class="small muted">Tests run by: ${esc(tb.run_by)} <a href="${esc(tb.url)}" target="_blank" rel="noopener">Source</a>${tb.where ? ` (${esc(tb.where)})` : ""}, ${esc(tb.as_of)}.</p>`;
     if (!rows.length) return `<section class="x-task">${head}<p>No model in this table matches your choices.</p></section>`;
     return `<section class="x-task">${head}
-      ${i === 0 ? `<h3>Top picks</h3><ol class="picks">${rows.slice(0, 3).map((x, k) => card(tb, x, k)).join("")}</ol><h3>All ${rows.length} scored model${rows.length === 1 ? "" : "s"}</h3>` : ""}
-      <div class="table-wrap"><table class="x-list"><thead><tr><th>Model</th><th class="num">${esc(tb.unit.startsWith("%") ? tb.unit : "Error")}</th><th class="num">File</th><th class="x-wide">16 GB PC</th><th>License</th></tr></thead><tbody>
+      ${i === 0 ? `<h3>Top picks</h3><ol class="picks">${rows.slice(0, 3).map((x, k) => card(tb, x, k)).join("")}</ol>${rows.length > 3 ? `<h3>All ${rows.length} scored models</h3>` : ""}` : ""}
+      ${i === 0 && rows.length <= 3 ? "" : `<div class="table-wrap"><table class="x-list"><thead><tr><th>Model</th><th class="num">${esc(tb.unit.startsWith("%") ? tb.unit : tb.higher_is_better ? "Points" : "Error")}</th><th class="num">File</th><th class="x-wide">16 GB PC</th><th>License</th></tr></thead><tbody>
       ${shown.map((x) => `<tr><td>${link(x.id)}<div class="small muted">${esc(x.id.split("/")[0])} · ${size(x.m.params)}</div></td><td class="num">${score(tb, x)}</td>
         <td class="num">${file(x.m.gb)}</td><td class="x-wide">${FIT[x.m.fits_16gb] || "Not known"}</td><td>${badge(x.m)}</td></tr>`).join("")}
-      </tbody></table></div>
+      </tbody></table></div>`}
       ${rows.length > n ? `<button type="button" class="x-more" data-more="${esc(tb.id)}">Show more (${rows.length - n} left)</button>` : ""}</section>`;
   }
   function draw() {
