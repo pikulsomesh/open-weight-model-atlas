@@ -44,6 +44,8 @@ try {
   if (!d || d.mode !== "disk" || !near(d.moved_gb, 8.4)) fail("disk mode: 12.6 - 3 = 9.6 GB of experts cached: " + JSON.stringify(d));
   if (await f([m, { class: "cpu", usable_mem_gb: 12 }, 32, 1, rule])) fail("under half of the experts in memory must not be listed");
   if (await f([m, { class: "mobile", usable_mem_gb: 14 }, 32, 1, rule])) fail("phones are not covered");
+  const t = await f([{ ...m, file_gb: 35, lookup_gb: 15 }, gpu, 32, 1, rule]);
+  if (!t || !near(t.moved_gb, 12)) fail("a lookup table read from the SSD must not count as memory: " + JSON.stringify(t));
   const sp = await f([m, cpu, 32, 1, { ...rule, disk_speed: { ram_gb_s: [10, 20], ssd_gb_s: [1, 2], miss_factor: [1, 0.5] } }]);
   if (!near(sp.speed[0], 1 / (3.125 / 10 + 0.525)) || !near(sp.speed[1], 1 / (3.125 / 20 + 0.525 * 0.5 / 2))) fail("disk speed range: " + JSON.stringify(sp.speed));
 

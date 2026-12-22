@@ -46,7 +46,7 @@ def test_site_file_keeps_only_readable_models():
     sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
     from tools.build_moe_fit import build
     ok = {"model_id": "a/b", "status": "ok", "file_bytes": 20_000_000_000, "expert_bytes": 18_000_000_000, "expert_used": 8, "expert_count": 128,
-          "quant": "Q4_K_M", "repo": "a/b-GGUF", "files": ["b-Q4_K_M.gguf"]}
+          "quant": "Q4_K_M", "repo": "a/b-GGUF", "files": ["b-Q4_K_M.gguf"], "largest_other": [["per_layer_token_embd.weight", 1_500_000_000], ["output.weight", 200_000_000]]}
     d = build({"generated_at": "2026-12-22T00:00:00Z", "models": [ok, {"model_id": "c/d", "status": "no 4-bit GGUF found"}]}, {"min_cached_share": 0.5})
     assert list(d["models"]) == ["a/b"]
-    assert d["models"]["a/b"] | {} == {"file_gb": 20.0, "expert_gb": 18.0, "active_share": 0.0625, "quant": "Q4_K_M", "repo": "a/b-GGUF", "file": "b-Q4_K_M.gguf"}
+    assert d["models"]["a/b"] | {} == {"file_gb": 20.0, "expert_gb": 18.0, "lookup_gb": 1.5, "active_share": 0.0625, "quant": "Q4_K_M", "repo": "a/b-GGUF", "file": "b-Q4_K_M.gguf"}

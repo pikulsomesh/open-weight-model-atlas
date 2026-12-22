@@ -12,15 +12,17 @@
   let data;
   const load = () => (data ||= fetch("data/moe.json").then((r) => (r.ok ? r.json() : null)).catch(() => null));
 
-  // f = {file_gb, expert_gb, active_share}, need = conversation memory + working overhead (GB).
+  // f = {file_gb, expert_gb, lookup_gb, active_share}, need = conversation memory + working overhead (GB).
+  // lookup_gb is a table read a few rows at a time from the SSD, so it takes no memory (tools/build_moe_fit.py).
   // Returns null when the model fits whole or not at all; else { mode, moved_gb, speed: [low, high] | null }.
   function fit(f, tier, ram, need, rule) {
     const mode = MODE[tier.class], u = tier.usable_mem_gb;
-    if (!mode || u == null || f.file_gb + need <= u) return null;
-    const room = rule.fits_fraction * u - (f.file_gb - f.expert_gb) - need; // left for experts next to the always-used part
+    const other = f.file_gb - f.expert_gb - (f.lookup_gb || 0); // used by every word
+    if (!mode || u == null || other + f.expert_gb + need <= u) return null;
+    const room = rule.fits_fraction * u - other - need; // left for experts next to the always-used part
     if (room < 0) return null;
     const moved = Math.max(0, f.expert_gb - room); // experts that do not fit beside it
-    const other = f.file_gb - f.expert_gb, active = f.expert_gb * f.active_share, away = active * (moved / f.expert_gb);
+    const active = f.expert_gb * f.active_share, away = active * (moved / f.expert_gb);
     if (mode === "gpu") {
       if (moved > rule.fits_fraction * (ram - rule.ram_reserved_gb)) return null;
       const s = rule.gpu_speed;
