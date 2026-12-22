@@ -51,6 +51,7 @@
 .cmp-tray { position: fixed; z-index: 30; left: 50%; bottom: 12px; transform: translateX(-50%); width: min(920px, calc(100vw - 24px)); display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 10px; padding: 10px 14px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.2); }
 .cmp-tray-names, .cmp-tray-act { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; min-width: 0; }
 .cmp-tray .chip { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 2px 4px 2px 8px; font-size: 0.88em; overflow-wrap: anywhere; }
+.cmp-tray .chip::after { content: none; } /* search.css adds a × to filter chips; these have a button */
 .cmp-tray .chip button { border: 0; background: none; padding: 2px 6px; }
 body.has-tray { padding-bottom: 120px; }
 @media (max-width: 640px) { .cmp-tray { max-height: 45vh; overflow-y: auto; } body.has-tray { padding-bottom: 200px; } }

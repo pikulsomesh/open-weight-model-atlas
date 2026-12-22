@@ -37,16 +37,8 @@
     const series = present.map((a, i) => ({ id: a, name: areaName[a], slot: i + 1, on: true,
       counts: EDGES.slice(0, -1).map((lo, b) => [...models.values()].filter((r) => r.area === a && r.params_total >= lo && (r.params_total < EDGES[b + 1] || (b === EDGES.length - 2 && r.params_total >= EDGES[b + 1]))).length) }));
     const total = models.size;
-    const edgeCount = [...models.values()].filter((r) => (r.role ? r.role === "edge" : r.params_total <= EDGE)).length;
-    // Evidence breakdown of the edge set, from docs/reports/coverage.json (copied in the pages build).
-    let evLine = "";
-    try {
-      const ev = (await getJson("data/coverage.json")).edge_models_by_evidence || {};
-      const n = (k) => (ev[k] ?? 0).toLocaleString("en-US");
-      if (ev.cataloged) evLine = `<p class="small">Edge set by evidence: ${n("cataloged")} cataloged, ${n("quality_PUBLISHED")} with a PUBLISHED quality score${ev.quality_MEASURED ? `, ${n("quality_MEASURED")} with a MEASURED quality score` : ""}, ${n("speed_MEASURED")} with MEASURED speed and ${n("speed_PREDICTED")} with PREDICTED speed.</p>`;
-    } catch { /* optional */ }
-    root.innerHTML = evLine + `
-      <p class="small">${total} models${sample ? " (fictitious sample data until the first snapshot)" : ""}, ${edgeCount} of them in the edge set${byFit ? " (runs on a 4-core CPU with 16 GB of RAM)" : ` (at or under ${fmt(EDGE)} parameters)`}.
+    root.innerHTML = `
+      <p class="small">${total.toLocaleString("en-US")} models${sample ? " (fictitious sample data until the first snapshot)" : ""}, small and large.
         Each outline is one modality; overlaps show where modalities share a size range. Click a legend entry to hide or show it.</p>
       <div class="viz-legend" role="group" aria-label="Modalities">${series.map((s) => `<button type="button" aria-pressed="true" data-s="${s.id}"><svg width="22" height="10" aria-hidden="true"><line x1="1" y1="5" x2="21" y2="5" style="stroke:var(--series-${s.slot})" stroke-width="2.5" stroke-dasharray="${DASH[s.slot - 1]}"/></svg>${esc(s.name)}</button>`).join("")}</div>
       <div class="viz-wrap"><svg role="img" aria-label="Histogram of model counts by parameter size, per modality"></svg><div class="viz-tip" hidden></div></div>
@@ -61,6 +53,8 @@
     const draw = () => render(series);
     draw();
     window.addEventListener("resize", draw);
+    // The chart sits in a folded section, which has no width until it is opened.
+    root.closest("details.q-section")?.addEventListener("toggle", draw);
   }
 
   function render(series) {

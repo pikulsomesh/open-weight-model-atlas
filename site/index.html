@@ -13,11 +13,12 @@
   <link rel="stylesheet" href="compare.css">
   <link rel="stylesheet" href="flow.css">
   <link rel="stylesheet" href="search.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body class="wide">
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html" aria-current="page">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html">Research</a></nav>
+    <nav><a href="index.html" aria-current="page">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="whats-new.html">What's new</a> <a href="about.html">Research</a></nav>
   </header>
   <div class="layout">
   <button type="button" id="filters-toggle" class="filters-toggle" aria-expanded="false" aria-controls="filters">Filters</button>
@@ -110,6 +111,7 @@
   </div>
   <footer id="footer">
     <span id="snapshot"></span>
+    <span data-counts-ready hidden><span data-count="models"></span> models and <span data-count="quantized_files"></span> quantized (compressed) files. <a href="about.html#coverage-sec">What we count</a>.</span>
     Scores are relative to the best open-weight model for each task, not absolute quality.
     License tiers are guidance, not legal advice; read the license itself before you rely on it.
     Data: CC BY 4.0. Code: MIT.
@@ -123,6 +125,8 @@
   <script src="runhelp.js"></script>
   <script src="search.js"></script>
   <script src="compare_tray.js"></script>
+  <script src="mobile.js"></script>
   <script src="app.js"></script>
+  <script src="counts.js"></script>
 </body>
 </html>

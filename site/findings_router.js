@@ -17,17 +17,20 @@
 
   // Horizontal bars with optional 95% CI whiskers; value printed at the bar end.
   function hbars(rows, { max, fmt, aria, cls = "bar-edge" }) {
-    const W = 640, rh = 30, P = { l: 190, r: 70, t: 6, b: 6 }, H = P.t + P.b + rows.length * rh;
+    // Phones: a narrower drawing with each label above its bar, so the text stays readable.
+    const N = window.matchMedia("(max-width: 640px)").matches, lift = N ? 16 : 0;
+    const W = N ? 380 : 640, rh = N ? 44 : 30, P = { l: N ? 2 : 190, r: 70, t: 6, b: 6 }, H = P.t + P.b + rows.length * rh;
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria, class: "fchart" });
     const sx = (v) => P.l + (v / max) * (W - P.l - P.r);
     rows.forEach((r, i) => {
-      const y = P.t + i * rh;
-      el("text", { x: P.l - 8, y: y + rh / 2 + 4, "text-anchor": "end", class: "tick rowlab" }, svg, r.label);
-      const b = el("rect", { x: P.l, y: y + 6, width: Math.max(1, sx(r.v) - P.l), height: rh - 12, class: r.cls || cls }, svg);
+      const y = P.t + i * rh + lift, bh = rh - lift;
+      if (N) el("text", { x: P.l, y: y + 2, class: "tick rowlab" }, svg, r.label);
+      else el("text", { x: P.l - 8, y: y + bh / 2 + 4, "text-anchor": "end", class: "tick rowlab" }, svg, r.label);
+      const b = el("rect", { x: P.l, y: y + 6, width: Math.max(1, sx(r.v) - P.l), height: bh - 12, class: r.cls || cls }, svg);
       el("title", {}, b, r.title || `${r.label}: ${fmt(r.v)}`);
       let end = sx(r.v);
-      if (r.ci) { el("path", { d: `M${sx(r.ci[0])},${y + rh / 2}H${sx(r.ci[1])}M${sx(r.ci[0])},${y + 9}V${y + rh - 9}M${sx(r.ci[1])},${y + 9}V${y + rh - 9}`, class: "whisker" }, svg); end = Math.max(end, sx(r.ci[1])); }
-      el("text", { x: end + 6, y: y + rh / 2 + 4, class: "tick vlab" }, svg, fmt(r.v));
+      if (r.ci) { el("path", { d: `M${sx(r.ci[0])},${y + bh / 2}H${sx(r.ci[1])}M${sx(r.ci[0])},${y + 9}V${y + bh - 9}M${sx(r.ci[1])},${y + 9}V${y + bh - 9}`, class: "whisker" }, svg); end = Math.max(end, sx(r.ci[1])); }
+      el("text", { x: end + 6, y: y + bh / 2 + 4, class: "tick vlab" }, svg, fmt(r.v));
     });
     return svg;
   }
