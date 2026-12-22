@@ -21,7 +21,7 @@ import re
 import time
 from dataclasses import asdict, dataclass, field
 
-from .rules import find_steps, set_aside
+from .rules import find_steps, give_pasted, set_aside
 
 # What each route reads and writes. Text routes read text and write text.
 INPUT_KIND = {
@@ -304,7 +304,7 @@ class LLMPlanner:
         msgs.append({"role": "user", "content": msg})
         raw = None
         try:
-            out = self.server.chat(msgs, max_tokens=256, stream=False,
+            out = self.server.chat(msgs, max_tokens=256, stream=False, cache_prompt=True,      # the rules and examples stay the same
                                    response_format={"type": "json_object", "schema": self.schema},
                                    chat_template_kwargs={"enable_thinking": False})
             raw = out["text"]
@@ -316,9 +316,18 @@ class LLMPlanner:
             first_need = _attachment_default(att)
             if first_need and not any(INPUT_KIND.get(r) in att for r, _ in rc):
                 rc.insert(0, (first_need, text))
+            # The model shortens the request, so words the user pasted must be put back.
+            pasted = set_aside(text)[1]
+            if len(rc) == 1:
+                rc = [(rc[0][0], text)]
+            if pasted:
+                rc = give_pasted(rc, pasted, text)
             facts = [f for f in d.get("facts", []) if isinstance(f, str)]
             facts = list(dict.fromkeys(facts + extract_facts(text)))
-            return Plan(_finish(rc, att), facts, self.name, (time.perf_counter() - t0) * 1e3, raw)
+            steps = _finish(rc, att)
+            if pasted and steps[0].input == "last:text":
+                steps[0].input = "none"
+            return Plan(steps, facts, self.name, (time.perf_counter() - t0) * 1e3, raw)
         except Exception as e:  # noqa: BLE001
             p = self.fallback.plan(text, att, session)
             p.planner = f"{self.name}->fallback:{p.planner}"

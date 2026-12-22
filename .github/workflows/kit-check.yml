@@ -82,24 +82,21 @@ jobs:
           kit/.venv/bin/python kit/smoke_test.py --audio /tmp/memo.wav --tasks photo,document,transcribe,recording,speak,image,chain || { tail -120 kit.log; exit 1; }
           tail -20 kit.log
 
-  # Planner comparison: rules against a small and a mid-size resident model. The test halves print totals only.
+  # The optional planner model (ATLAS_LOCAL_PLANNER=model). Comparison with the rules: docs/hotswap_design.md section 8.
   planner:
     if: github.event_name == 'workflow_dispatch' && contains(inputs.jobs, 'planner') || contains(github.event.head_commit.message, 'kit:planner')
     runs-on: ubuntu-latest
-    timeout-minutes: 180
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        planner: ["llm", "llm:qwen3_4b"]
-        set: [test, test2]
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: pip install -q -r kit/requirements.txt && python kit/install_llama.py --dest "$HOME/llama"
-      - name: Score
+      - run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL /usr/local/share/boost; df -h / | tail -1
+      - run: ./kit/atlas-local setup
+      - name: Time per request on a tuning half (the kept-aside halves are scored by hand, rarely)
         run: |
-          export LLAMA_SERVER=$(cat "$HOME/llama/server-path")
-          python -m bench.hotswap.blind_eval --half ${{ matrix.set }} --planners "${{ matrix.planner }}" --out out/r.json
-          echo "RESULT ${{ matrix.planner }} ${{ matrix.set }}"
+          export LLAMA_SERVER=$(cat "$HOME/.cache/atlas-local/bin/server-path")
+          kit/.venv/bin/python -m bench.hotswap.blind_eval --half dev --planners "llm:qwen3_4b"
+      - name: Requests with the planner model
+        run: |
+          ATLAS_LOCAL_PLANNER=model ./kit/atlas-local up > kit.log 2>&1 &
+          kit/.venv/bin/python kit/smoke_test.py --tasks chat,summary,code || { tail -80 kit.log; exit 1; }
+          tail -20 kit.log

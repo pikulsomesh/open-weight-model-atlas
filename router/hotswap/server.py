@@ -302,7 +302,10 @@ def main(argv=None):
     kit = None
     if a.profile:
         from .kit import load_profile
-        kit = load_profile(a.profile, budget_gb=a.budget_gb, planner=a.planner)
+        try:
+            kit = load_profile(a.profile, budget_gb=a.budget_gb, planner=a.planner)
+        except ValueError as e:
+            raise SystemExit(str(e)) from None
         skipped = getattr(kit, "skipped", [])
         print(f"profile {Path(a.profile).name}: {len(kit.routes)} tasks, {len(kit.models)} models"
               + (f" ({len(skipped)} left out: the kit cannot run them yet)" if skipped else ""), flush=True)

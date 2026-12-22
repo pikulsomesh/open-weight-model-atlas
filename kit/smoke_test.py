@@ -72,7 +72,7 @@ def main() -> int:
     ap.add_argument("--tmp", type=Path, default=Path("."))
     a = ap.parse_args()
     kit = Kit(a.base)
-    print("kit:", json.dumps(kit.wait(120)))
+    print("kit:", json.dumps(kit.wait(900)))
     receipt = "CORNER SHOP\nMilk     1.20\nBread    2.35\nTOTAL    3.55"
     # name: (request, image text or "" for a red circle, uses audio, expected route list, pattern in the text answer, artifact kind)
     T = {
