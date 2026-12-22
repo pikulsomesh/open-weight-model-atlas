@@ -151,41 +151,6 @@ class Licenser:
                 "license_treatment_note": None, "license_url": None}
 
 
-# ---- tasks the Hub's pipeline tag gets wrong or can not express (2026-12-22). Names only, and only
-# patterns that name the task or a family documented to do it; one-offs go to model_overrides.yaml.
-TTS_NAME = re.compile(r"tts|voxcpm|fastspeech", re.I)
-ASR_NAME = re.compile(r"-asr\b|transcribe", re.I)
-RERANK_NAME = re.compile(r"rerank", re.I)
-CODER_NAME = re.compile(r"(?<!en)(?<!de)coder(?!-?decoder)|codestral|codellama|codegen|codegemma|codegeex|codeninja|stable-?code"
-                        r"|opencodereasoning|(?:^|[-_.])code(?:$|[-_.])", re.I)
-CLONE_NAME = re.compile(r"xtts|\bf5\b|f5-?tts|indicf5|cosyvoice[23]|voxcpm|zonos|chatterbox|index-?tts|fish-speech"
-                        r"|spark-tts|higgs-(?:audio|tts)|\bdia\d?-|llasa|neutts|vibevoice-(?:1\.5b|7b|large)"
-                        r"|qwen3-tts-12hz-[\d.]+b-base", re.I)
-
-
-def task_from_name(mid: str, sa: str) -> str:
-    """Primary task when the repo's own name contradicts the one its Hub tag maps to."""
-    name = mid.split("/")[-1]
-    if sa == "audio.music_gen" and TTS_NAME.search(name):
-        return "speech.tts"               # speech synthesizers tagged text-to-audio
-    if sa == "audio.understanding" and ASR_NAME.search(name):
-        return "speech.asr"
-    if sa in ("vision.vqa", "retrieval.embeddings") and RERANK_NAME.search(name):
-        return "retrieval.reranking"
-    return sa
-
-
-def extra_tasks(mid: str, sa: str) -> list[str]:
-    """Second tasks the Hub has no tag for: coding, voice cloning."""
-    name = mid.split("/")[-1]
-    out = []
-    if sa in ("text.chat", "vision.vqa") and CODER_NAME.search(name):
-        out.append("text.coding")
-    if sa == "speech.tts" and CLONE_NAME.search(name):
-        out.append("speech.voice_cloning")
-    return out
-
-
 def usable_mem(tier: dict, fb: dict) -> float | None:
     v = (tier.get("usable_mem_gb") or {}).get("value")
     if v is not None:
@@ -314,7 +279,7 @@ def main() -> int:
         tag = m["pipeline_tag"]
         sa = PRIMARY_BY_TAG.get(tag)
         ov = overrides.get(mid, {}).get("set", {})
-        sa = ov.get("sub_area", task_from_name(mid, sa) if sa else sa)
+        sa = ov.get("sub_area", sa)
         if not sa or sa not in v1:
             dropped[mid] = f"pipeline_tag {tag} not in a v1 sub-area"
             continue
@@ -388,7 +353,6 @@ def main() -> int:
                 secondary.append("text.summarization")
         if sa == "vision.vqa":
             secondary += ["vision.reasoning", "vision.ocr_document"]
-        secondary += extra_tasks(mid, sa)
         secondary = [s for s in secondary if s in v1 and s != sa]
         l = lic.classify(fam, m["license"], mid)
         if (not base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B")
