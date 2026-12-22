@@ -2,10 +2,10 @@
  "generated_at": "2026-12-22T13:23:42Z",
  "records": 18673,
  "cells": 63460,
- "edge_models": 4401,
+ "edge_models": 4303,
  "reference_models": 1707,
  "edge_models_by_evidence": {
-  "cataloged": 4401,
+  "cataloged": 4303,
   "quality_MEASURED": 160,
   "quality_PREDICTED": 192,
   "quality_PUBLISHED": 631,
@@ -16,9 +16,9 @@
  },
  "edge_sub_areas": 20,
  "models_by_area": {
-  "text": 1452,
+  "text": 1373,
   "image_generation": 198,
-  "vision": 1104,
+  "vision": 1085,
   "retrieval": 674,
   "speech": 666,
   "audio": 163,
@@ -36,19 +36,19 @@
   "multimodal": 82
  },
  "license_tiers": {
-  "A": 2706,
-  "B": 687,
-  "E": 447,
-  "D": 433,
-  "C": 128
+  "A": 2635,
+  "B": 681,
+  "E": 440,
+  "D": 427,
+  "C": 120
  },
  "size_bands": {
-  "4-10b": 902,
-  "1-2b": 528,
-  "lt1b": 2328,
-  "2-4b": 643
+  "4-10b": 871,
+  "1-2b": 522,
+  "lt1b": 2290,
+  "2-4b": 620
  },
- "params_estimated": 991,
+ "params_estimated": 973,
  "quant_methods": {
   "none": 4286,
   "gguf": 10339,
@@ -160,11 +160,11 @@
  },
  "targets": {
   "edge_models": [
-   4401,
+   4303,
    2500
   ],
   "text_models": [
-   1452,
+   1373,
    1200
   ],
   "retrieval_models": [
@@ -176,7 +176,7 @@
    300
   ],
   "vision_models": [
-   1104,
+   1085,
    500
   ],
   "image_generation_models": [

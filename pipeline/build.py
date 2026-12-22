@@ -148,8 +148,8 @@ def compact_cell(c: dict) -> dict:
 
 
 def is_original(r: dict) -> bool:
-    """The original-weights record of a model (torch_dynamic variants share its repo id)."""
-    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic"
+    """The original-weights record of a model (torch_dynamic variants and the author's own GGUF files share its repo id)."""
+    return r["variant_repo_id"] == r["model_id"] and r["quant_method"] != "torch_dynamic" and not r.get("variant_file")
 
 
 def write_catalog(recs: list[dict], cfg: dict) -> None:

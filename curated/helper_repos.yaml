@@ -7,6 +7,10 @@ version: 0.1.0
 drop_listed: true
 helpers:
   draft:
+    - LiquidAI/LFM3-1.7B-DFlash2
+    - LiquidAI/LFM3-1.7B-DSpark
+    - LiquidAI/LFM3-VL-2B-DFlash2
+    - LiquidAI/LFM3-VL-2B-DSpark
     - AICP-Labs/qwen3-32b-dflash-en-zh
     - alamios/Mistral-Small-3.1-DRAFT-0.5B
     - amd/PARD-Qwen3-0.6B

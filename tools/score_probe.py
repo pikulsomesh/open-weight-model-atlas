@@ -36,7 +36,7 @@ def atlas_index() -> dict[str, dict]:
     a = json.loads((ROOT / "site/data/atlas.json").read_text())
     out: dict[str, dict] = {}
     for r in a["records"]:
-        if r["variant_repo_id"] != r["model_id"]:
+        if r["variant_repo_id"] != r["model_id"] or r.get("variant_file"):
             continue
         ns = (r.get("norm_score") or {}).get(r["sub_area"]) or {}
         out[r["model_id"].lower()] = {"id": r["model_id"], "role": r["role"], "sub_area": r["sub_area"],

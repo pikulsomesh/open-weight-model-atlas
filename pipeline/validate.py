@@ -194,7 +194,7 @@ def check_coverage(r: Report, path: Path, strict: bool) -> None:
     total = 0
     for rec in data["records"]:
         if rec["variant_repo_id"] == rec["model_id"] and rec.get("role") == "edge" \
-                and rec["quant_method"] != "torch_dynamic":
+                and rec["quant_method"] != "torch_dynamic" and not rec.get("variant_file"):
             counts[rec["area"]] = counts.get(rec["area"], 0) + 1
             total += 1
     checks = [("edge models", total, tgt.get("edge_models", 0))]

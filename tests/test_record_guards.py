@@ -195,3 +195,11 @@ def test_family_named_model_with_its_own_family_license_is_not_a_lineage_suspect
     assert suspects()
     assert not suspects(license_id="LicenseRef-llama3.1")
     assert not suspects(license_treatment_note="* Also built from Llama 3.1 (llama3.1).")
+
+
+def test_an_authors_own_gguf_file_is_not_the_original():
+    """GGUF files that sit beside the original weights share the model's repository id."""
+    from pipeline.build import is_original
+    rec = {"model_id": "me/Tuna-8B", "variant_repo_id": "me/Tuna-8B", "quant_method": "none", "variant_file": None}
+    assert is_original(rec)
+    assert not is_original({**rec, "quant_method": "gguf", "variant_file": "GGUF/tuna-Q4_K_M.gguf"})
