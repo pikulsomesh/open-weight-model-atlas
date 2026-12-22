@@ -86,6 +86,27 @@ Scores that the atlas predicts come after published and measured ones.
 `./kit/atlas-local profile --license open` keeps tier A only; `--license any` adds non-commercial
 models for personal use. License information is guidance, not legal advice.
 
+## How long answers take
+
+One request each on GitHub's free Linux machine (4 processor cores, 16 GB, no graphics card),
+2026-12-22, once the model was downloaded and loaded (loading took 1 to 6 seconds):
+
+| Request | Model | Seconds |
+|---|---|---|
+| One-sentence answer | Qwen2.5-7B-Instruct | 10 |
+| Short Python function | Yi-Coder-9B-Chat | 12 |
+| Maths question, with thinking | Qwen3.5-9B | 281 |
+| Question about a picture | InternVL3-8B | 90 |
+| Total on a receipt | MiniCPM-o-2_6 | 64 |
+| Transcribe one sentence | Qwen3-ASR-1.7B | 3 |
+| Read one sentence aloud | kitten-tts-nano-0.8 | 0.5 |
+| Draw a picture (512 x 512) | sd-turbo | 29 |
+
+Maths models think before they answer, which is slow without a graphics card. The kit stops the
+thinking after 5 minutes, answers from the working so far, and says so, because such answers are wrong
+more often. Change the limit with `HOTSWAP_THINK_S` (seconds). A Mac with an M-series chip or a
+computer with a graphics card should be faster; that has not been measured yet.
+
 ## How well it understands requests
 
 The kit decides which models a request needs with written rules, in under a millisecond. On 270
