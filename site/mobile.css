@@ -32,8 +32,8 @@
   .chip { min-height: 40px; padding: 4px 14px; margin: 4px 4px 4px 0; }
   label.file { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 12px; }
   .pick-name { display: inline-block; padding: 6px 0; margin: -6px 0; }
-  .cmp-tray .chip { min-height: 0; margin: 0; }
-  .cmp-tray .chip button { min-width: 40px; }
+  .cmp-tray .cmp-chip { min-height: 0; margin: 0; }
+  .cmp-tray .cmp-chip button { min-width: 40px; }
   .pin .x { min-width: 40px; min-height: 36px; }
 
   /* Smallest text. */
