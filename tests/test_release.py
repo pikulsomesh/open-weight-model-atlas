@@ -14,7 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tools import build_release  # noqa: E402
-from tools.redistribution import leaks, redact  # noqa: E402
+from tools.redistribution import blank_report, leaks, load_sources, redact  # noqa: E402
 
 SOURCES = {"sources": [
     {"id": "open", "name": "Open board", "url": "https://o", "redistributable": True},
@@ -170,3 +170,12 @@ def test_package_carries_the_fetch_script_only_when_the_snapshot_has_a_record(sn
         assert {"tools/restore_scores.py", spec["restore"]} <= set(build_release.reader_tools(spec))
         note = build_release.restore_note(snap, spec)
         assert f"atlas-{snap}.json" in note and "SNAP" not in note
+
+
+def test_committed_reports_hold_no_score_of_an_uncleared_source():
+    rows = pd.DataFrame({"source": ["open", "unsure", "closed"], "scores": ["m=1", "m=2", "m=3"]})
+    assert blank_report(rows, SOURCES, ("scores", "absent"))["scores"].tolist() == ["m=1", "", ""]
+    clear = {s["id"] for s in load_sources()["sources"] if s.get("redistributable") is True}
+    for name, columns in (("unmatched_scored", ["value", "extra"]), ("recall_sweep", ["scores"])):
+        d = pd.read_csv(ROOT / "docs" / "reports" / f"{name}.tsv", sep="\t", dtype=str, keep_default_na=False)
+        assert (d.loc[~d["source"].isin(clear), columns] == "").all().all(), name

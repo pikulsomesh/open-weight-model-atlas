@@ -213,13 +213,19 @@ def main() -> int:
     rep.mkdir(parents=True, exist_ok=True)
     (rep / "unmatched_named.tsv").write_text("source\tsource_model\n" + "\n".join(named) + "\n")
     # the same names with their scores, so the paper can check recall and whether an unmatched open model
-    # sits above a metric's frontier (reviewers, 2026-12-08)
+    # sits above a metric's frontier (reviewers, 2026-12-08). The committed copy leaves out the scores of
+    # sources without clear reuse terms; raw/unmatched_scored.tsv, which is not committed, has them all.
     keep = {tuple(x.split("\t")) for x in named}
     sc = bdf[[tuple(k) in keep for k in bdf[["source", "source_model"]].itertuples(index=False)]]
     cols = [c for c in ("source", "source_model", "metric", "value", "unit", "as_of", "license_hint", "extra")
             if c in sc.columns]
-    sc[cols].astype(str).replace({"None": "", "nan": ""}).to_csv(rep / "unmatched_scored.tsv", sep="\t",
-                                                                   index=False)
+    sc = sc[cols].astype(str).replace({"None": "", "nan": ""})
+    sc.to_csv(RAW / "unmatched_scored.tsv", sep="\t", index=False)
+    clear = {k for k, s in sources.items() if s.get("redistributable") is True}
+    for c in ("value", "extra"):
+        if c in sc:
+            sc[c] = sc[c].where(sc["source"].isin(clear), "")
+    sc.to_csv(rep / "unmatched_scored.tsv", sep="\t", index=False)
     return 0
 
 

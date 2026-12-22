@@ -523,7 +523,7 @@ Phases overlap on purpose: start the license audit as soon as the inventory exis
 - [ ] License tiers for the top 150 families are human-reviewed, each with a quoted clause.
 - [ ] Normalization sensitivity analysis reported (e.g., swap reference model, use median-of-top-3).
 - [ ] Estimated vs measured speed error reported for the 4-core CPU tier (GitHub-hosted runners).
-- [ ] Data source terms checked; anything non-redistributable is linked, not mirrored.
+- [ ] Data source terms checked; scores without clear reuse terms are linked to their source and left out of downloads and releases.
 - [ ] "Not legal advice" note on the site and in the paper.
 
 ---
