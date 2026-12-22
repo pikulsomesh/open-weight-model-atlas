@@ -833,6 +833,10 @@ hf_inventory:
     - sand-ai/MAGI-2-preview
     - stepfun-ai/Step-5-Preview
     - zai-org/glm-4-voice-9b
+    # small open models on OpenCompass's image-model table (2026-09-03) that the atlas did not have
+    - BytedanceDouyinContent/SAIL-VL2-2B
+    - BytedanceDouyinContent/SAIL-VL2-8B
+    - bytedance-research/Valley3
   denylist:
     - sandpies/ComfyUI-Hand-Tie-Clips   # a ComfyUI node pack; the repository holds no model weights
   # Models evaluated by id-keyed leaderboards are added even below the download
@@ -1064,7 +1068,12 @@ sources:
     access: static_json
     adapter: openvlm
     one_row_per_link: true       # several rows can link to one repository, some of them wrongly
-    refresh: irregular (file timestamp 2025-09-17 when checked)
+    refresh: irregular (file timestamp 2025-09-17 when checked; newer_table 2026-09-03)
+    newer_table:      # OpenCompass's own site: the same runs, updated after OpenVLM.json stopped
+      url: https://rank.opencompass.org.cn/leaderboard/image-vlm
+      index_url: https://rank.opencompass.org.cn/gw/opencompass-be/api/v1/rank/listRankTableAvailableMonths
+      index_body: {rankingType: 1}
+      files_url: https://cdn.opencompass.org.cn/
     feeds:
       - {benchmark: MMMU_VAL, field: Overall, metric: mmmu_val, sub_areas: [vision.vqa]}
       - {benchmark: MathVista, field: Overall, metric: mathvista, sub_areas: [vision.reasoning]}
@@ -1074,7 +1083,10 @@ sources:
       mathvista: "OpenCompass VLMEvalKit run, MathVista testmini"
       ocrbench: "OpenCompass VLMEvalKit run, OCRBench final score (0-1000 scale)"
       openvlm_avg: null   # the leaderboard's average spans a changing benchmark set; not used in v1
-    notes: The file is stale (last updated 2025-09); newer VLMs will lack these scores.
+    notes: >
+      OpenVLM.json stopped in 2025-09. OpenCompass's own site has a newer table (105 models released from 2025 on). Checked
+      2026-12-22: all 261 shared values (87 models, three tests) are identical, so it is read as the same source for
+      the models OpenVLM.json does not have. The site asks users to name it as the source and states no reuse license.
     terms: null
     terms_status: UNVERIFIED
     redistributable: null

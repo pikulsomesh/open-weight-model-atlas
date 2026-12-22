@@ -20,6 +20,7 @@ import zipfile
 from collections import defaultdict
 
 import pandas as pd
+import requests
 
 from pipeline._env import get_key
 from pipeline.common import RAW, Http, load_config, log, raw_ingest_date, today
@@ -252,6 +253,41 @@ def adapter_openvlm(http: Http, src: dict) -> list[dict]:
                 as_of=as_of, url=src["url"],
                 extra={"parameters": meta.get("Parameters"), "org": meta.get("Org")}))
     log(f"benchmarks: openvlm: {len(out)} rows")
+    try:
+        out += compassrank_rows(src, {_norm_name(r["source_model"]) for r in out})
+    except (requests.RequestException, KeyError, ValueError, StopIteration) as e:
+        print(f"::warning::openvlm: the newer table on OpenCompass's own site could not be read ({e.__class__.__name__}: {e})", flush=True)
+    return out
+
+
+def _norm_name(x: str) -> str:
+    return re.sub(r"[^a-z0-9.]", "", str(x).lower())
+
+
+def compassrank_rows(src: dict, have: set[str]) -> list[dict]:
+    """Models that OpenCompass added after it stopped updating OpenVLM.json. Its own site has a dated table of
+    the same VLMEvalKit runs. On 2026-12-22 the 87 models in both tables had the same value on all three tests,
+    so its rows count as the same source; only models that OpenVLM.json does not list are taken."""
+    new = src["newer_table"]
+    r = requests.post(new["index_url"], json=new["index_body"], timeout=60)
+    r.raise_for_status()
+    latest = max(r.json()["data"], key=lambda m: m["updateTime"])
+    r = requests.get(new["files_url"] + latest["fileName"], timeout=60)
+    r.raise_for_status()
+    out = []
+    for m in r.json()["Main"]:
+        name, link = (m["Method"] + [None])[:2]
+        if str(m.get("OpenSource", "")).lower() != "yes" or _norm_name(name) in have:
+            continue
+        for feed in src["feeds"]:
+            v = m.get(feed["benchmark"])
+            if isinstance(v, (int, float)):
+                out.append(row(
+                    source=src["id"], source_model=name, match_hint=link, metric=feed["metric"], value=float(v),
+                    unit="points_0_1000" if feed["metric"] == "ocrbench" else "percent", higher_is_better=True,
+                    settings=src["canonical_settings"][feed["metric"]], as_of=latest["updateTime"], url=new["url"],
+                    extra={"parameters": m.get("Parameters"), "org": m.get("Org")}))
+    log(f"benchmarks: openvlm: {len(out)} rows from OpenCompass's table of {latest['updateTime']}")
     return out
 
 
