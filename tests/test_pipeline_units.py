@@ -221,3 +221,17 @@ def test_pinned_variant_keeps_its_license_tag():
 
     k = ih.pinned_info(H(), "someone/tuned-gguf")
     assert ih.lic_tag(k) == "cc-by-nc-4.0" and k["id"] == "someone/tuned-gguf"
+
+
+def test_task_from_name_fixes_hub_tags():
+    from pipeline.classify import extra_tasks, task_from_name
+
+    assert task_from_name("2Noise/ChatTTS", "audio.music_gen") == "speech.tts"
+    assert task_from_name("facebook/musicgen-small", "audio.music_gen") == "audio.music_gen"
+    assert task_from_name("microsoft/VibeVoice-ASR-HF", "audio.understanding") == "speech.asr"
+    assert task_from_name("BAAI/bge-reranker-large", "retrieval.embeddings") == "retrieval.reranking"
+    assert task_from_name("Qwen/Qwen3-Reranker-4B", "retrieval.reranking") == "retrieval.reranking"
+    assert extra_tasks("Qwen/Qwen2.5-Coder-3B", "text.chat") == ["text.coding"]
+    assert extra_tasks("LiquidAI/LFM2.5-Encoder-350M-Diffusion", "text.chat") == []
+    assert extra_tasks("SWivid/F5-TTS", "speech.tts") == ["speech.voice_cloning"]
+    assert extra_tasks("hexgrad/Kokoro-82M", "speech.tts") == []
