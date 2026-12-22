@@ -1,47 +1,81 @@
 # Open-Weight Model Atlas
 
-A living, cross-modality matrix of open-weight AI models: which model to use for a given **task**, **hardware** and **license** need. Every model gets a normalized score against the best open-weight model in its sub-area, quality retained at each quantization level, and measured or estimated speed per compute tier.
+**[Open the atlas](https://pikulsomesh.github.io/open-weight-model-atlas/)**: find a small AI model that runs on your own device.
 
-**Counts:** every published count (models, quantized files, scored, timed, per task, device and license) is defined and computed in `tools/atlas_counts.py`. The data also has load-time 8-bit settings, so the number of records is neither a number of models nor of files.
+Pick a task and a device. The atlas shows the best free-to-download ("open-weight") models that fit, how good they are, how fast they run, how much memory they need and whether the license lets you use them at work. It is free and needs no sign-up.
 
-For each task area the atlas shows a **compute × model matrix**: rows are hardware tiers (with cores, RAM/VRAM and the machine numbers were measured on), columns are models, and each cell shows whether the model runs there, the best quantization for that hardware (down to binary/ternary), its score, its speed and how to run it.
+[![The atlas home page: the best speech-to-text models for a PC with 16 GB of memory](docs/images/finder.png)](https://pikulsomesh.github.io/open-weight-model-atlas/)
 
-## Layout
+## What you can do
 
-| Path | What |
+| I want to | Go to |
 |---|---|
-| `docs/project-knowledge/` | Source-of-truth definitions: plan, taxonomy, schema, license tiers, compute tiers, normalization |
-| `config/` | Machine-readable twins of those definitions (`taxonomy.yaml`, `atlas.schema.json`, `license_rules.yaml`, `compute_tiers.yaml`, `sources.yaml`) |
-| `curated/` | Hand-checked data: license audit, model overrides, quantization retention |
-| `pipeline/` | Ingest → classify → estimate → normalize → build → validate |
-| `bench/` | Speed benchmark harness (GitHub-hosted runners + community submissions) |
-| `site/` | Static GitHub Pages site, reads `site/data/atlas.json` only |
-| `snapshots/` | Monthly tagged `atlas-YYYY-MM.json` (the first weekly full refresh of each month) |
-| `paper/` | Resource paper; figures generated from snapshots |
+| Find a model for my task and device | [Find a model](https://pikulsomesh.github.io/open-weight-model-atlas/) |
+| See the top models for one task | [Best models by task](https://pikulsomesh.github.io/open-weight-model-atlas/tasks/) |
+| See everything my device can run | [What your device can run](https://pikulsomesh.github.io/open-weight-model-atlas/kit.html) |
+| Put models side by side | [Compare models](https://pikulsomesh.github.io/open-weight-model-atlas/compare.html) |
+| Learn what quantization, tokens and licenses mean | [How to pick a model](https://pikulsomesh.github.io/open-weight-model-atlas/guide.html) |
+| Try small models in the browser | [Try it live](https://pikulsomesh.github.io/open-weight-model-atlas/demo/) |
+| Follow new models and new best picks | [What's new](https://pikulsomesh.github.io/open-weight-model-atlas/whats-new.html) |
+| Run a set of models on my own computer | [Local kit](kit/README.md) |
 
-## Quick start
+## What it covers
+
+- **Tasks:** chat, coding, reasoning, long documents, speech to text, text to speech, image understanding, image and video generation, search (embeddings and rerankers), music and more.
+- **Devices:** ordinary laptops and PCs, Macs, phones, Raspberry Pi and Jetson boards, and consumer graphics cards. Larger models are listed only as a yardstick.
+- **Updates:** new models are looked up every day, and all scores are rebuilt every week.
+
+Current totals, and what each one counts, are on the [Research page](https://pikulsomesh.github.io/open-weight-model-atlas/about.html#coverage-sec). They are computed in `tools/atlas_counts.py`; entries in the data also include load-time 8-bit settings, so the number of entries is neither a number of models nor of files.
+
+## How to read the numbers
+
+**Quality** is a percentage of the best open-weight model for the same task. Where only our own tests exist, it is a percentage of the best small model we tested.
+
+Every number says where it comes from, and the three kinds are never mixed silently:
+
+- **MEASURED:** we, or a community member, ran it.
+- **PUBLISHED:** it comes from a paper, model card or leaderboard.
+- **PREDICTED:** we calculated it.
+
+Many listed models have no quality score yet. The atlas shows them as unscored and leaves them out of the top picks.
+
+**License tiers** run from A (commercial use OK) to E (not reviewed yet). They are guidance, **not legal advice**. Where a license is debatable, the atlas takes the stricter reading and marks it with an asterisk.
+
+## Help improve it
+
+- **Speed results from your machine** are the most useful contribution, especially from GPUs and Macs. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
+- **A wrong number, license or missing model?** [Open an issue](https://github.com/pikulsomesh/open-weight-model-atlas/issues/new) with a link to the source.
+
+## For developers
 
 ```bash
 python3 -m pip install -e ".[dev]"   # Python 3.11+
 cp .env.example .env                 # optional keys; scripts fall back to no-key tiers
 make validate                        # check configs + schema fixture
+tools/build_site.sh _site            # build the site; then: python3 -m http.server -d _site
 ```
 
-Make targets: `ingest`, `build`, `validate`, `site`.
+API keys are read from environment variables only. Never commit `.env`.
 
-API keys are read from environment variables only (see `.env.example`). Never commit `.env`.
+| Path | What |
+|---|---|
+| `docs/project-knowledge/` | Definitions: taxonomy, schema, license tiers, compute tiers, normalization |
+| `config/` | Machine-readable versions of those definitions |
+| `curated/` | Hand-checked data: license audit, model overrides, quantization retention |
+| `pipeline/` | Ingest, classify, estimate, normalize, build, validate |
+| `bench/`, `quality/`, `retention/` | Speed, quality and compression-loss tests |
+| `kit/`, `router/` | Local kit and the router that loads one model at a time |
+| `site/` | The website (plain HTML, CSS and JavaScript) |
+| `snapshots/` | Dated copies of the data |
+| `paper/` | Analysis code and generated numbers |
 
-## Evidence levels
+## Cite it
 
-Every number is tagged **MEASURED** (we or a community member ran it), **PUBLISHED** (paper, model card, leaderboard) or **PREDICTED** (computed by us). They are never mixed silently.
-
-## How this is built
-
-The atlas is built in collaboration with an AI assistant (code, data pipeline, literature triage, analysis and drafting). The maintainer reviews, verifies and approves everything that is merged and takes responsibility for it.
+Use "Cite this repository" on GitHub (from [CITATION.cff](CITATION.cff)) and give the date of the data you used.
 
 ## Licenses
 
-Code: MIT (`LICENSE`). Data: CC BY 4.0 (`DATA_LICENSE`). License tiers shown in the atlas are guidance, **not legal advice**. Where a license case is debatable the atlas takes the stricter reading and marks it with an asterisk.
+Code: MIT ([LICENSE](LICENSE)). Data: CC BY 4.0 ([DATA_LICENSE](DATA_LICENSE)).
 
 ## How this was made
 

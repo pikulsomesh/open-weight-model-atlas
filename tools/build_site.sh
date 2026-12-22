@@ -35,3 +35,5 @@ if [ "$ANON" = "--anonymous" ]; then
   cp site/config.anonymous.js "$OUT/config.js"
   rm -f "$OUT/config.anonymous.js"
 fi
+# One plain page per task, for search engines and shared links.
+python3 tools/build_share.py "$OUT"
