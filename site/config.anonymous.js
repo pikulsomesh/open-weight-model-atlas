@@ -8,4 +8,6 @@ window.ATLAS_CONFIG = {
   siteUrl: "",   // empty = no RSS feed
   // The paper (arXiv page) behind the atlas. Empty string = "coming soon" on the About page.
   paperUrl: "",
+  // Citation shown on the Data page.
+  citation: { author: "Anonymous", bibAuthor: "Anonymous", url: "" },
 };

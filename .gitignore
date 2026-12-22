@@ -48,3 +48,6 @@ kit/.venv/
 # local scratch
 rebuttal/
 site/data/counts.json
+
+# built by tools/build_downloads.py in the pages workflow
+site/data/v1/

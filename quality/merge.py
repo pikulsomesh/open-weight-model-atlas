@@ -30,6 +30,16 @@ def join_shards(task: str, rid: str, n: int, shards: dict) -> tuple[list[dict], 
     missing = sorted(set(range(1, n + 1)) - set(shards))
     if missing:
         return [], [], f"incomplete: shard(s) {missing} of {n} have no result yet"
+    if next(iter(shards.values())).get("kind") == "stat":
+        from quality.shards import join
+
+        parts = [shards[k] for k in range(1, n + 1)]
+        kw, per_item, err = join(parts)
+        if err:
+            return [], [], err
+        p0 = parts[0]
+        row = make_row(**kw, machine=p0["machine_id"], url=p0["run_url"], measured_by=p0.get("measured_by"))
+        return [row | {"_updated": max(p["_updated"] for p in parts)}], per_item, ""
     if task not in ("tts", "clone"):
         return [], [], f"item shards are not supported for task {task}"
     from quality.run_tts import clone_row_args, tts_row_args
@@ -79,7 +89,7 @@ def main() -> int:
         for e in d.get("errors", []):
             errors.append({"task": d["task"], "model_id": d["model_id"], **e})
         for pt in d.get("partials", []):
-            key = (d["task"], pt["record_id"], pt["n_shards"], pt["settings_wer"])
+            key = (d["task"], pt["record_id"], pt["n_shards"], pt.get("settings_wer") or pt["settings"])
             cur = partials[key].get(pt["shard"])
             if cur is None or d.get("updated", 0) >= cur["_updated"]:
                 partials[key][pt["shard"]] = pt | {"_updated": d.get("updated", 0)}
@@ -90,7 +100,8 @@ def main() -> int:
                            "where": f"{rid}:item-shards", "error": err})
             continue
         by_task[task] += rows
-        items[task].append({"record_id": rid, "model_id": rows[0]["source_model"], "tts_intel_wer": its})
+        items[task].append({"record_id": rid, "model_id": rows[0]["source_model"],
+                            rows[0]["metric"]: its})
     out = Path(a.out_dir)
     date = today()
     lines = [f"**{sum(len(v) for v in by_task.values())} quality rows** from {len(jobs)} jobs"

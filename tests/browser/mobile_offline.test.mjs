@@ -26,7 +26,7 @@ async function open(url, width, height = 800) {
   await page.goto(base + url);
   return page;
 }
-const READY = { "index.html#hw=all": "#matrix thead th", "guide.html": "#g-devices td", "kit.html#tier=cpu_4c_16g&lic=any": "table.kit td", "findings.html": ".cu-chart svg", "about.html": "#coverage svg", "measured.html": "h1", "compare.html#m=example-org/chat-1b,example-org/chat-3b,example-org/chat-8b": "#cmp-table td", "model.html": "h1", "demo/": "#examples .chip", "whats-new.html": "details.week" };
+const READY = { "index.html#hw=all": "#matrix thead th", "guide.html": "#g-devices td", "kit.html#tier=cpu_4c_16g&lic=any": "table.kit td", "findings.html": ".cu-chart svg", "about.html": "#coverage svg", "measured.html": "h1", "compare.html#m=example-org/chat-1b,example-org/chat-3b,example-org/chat-8b": "#cmp-table td", "model.html": "h1", "demo/": "#examples .chip", "whats-new.html": "details.week", "downloads.html": "h1" };
 
 try {
   await Promise.all(Object.entries(READY).map(async ([url, sel]) => {

@@ -1,6 +1,8 @@
 """Generic CPU benchmarks for models published only as PyTorch/safetensors checkpoints.
 
-One model per call. Variants: FP32, and INT8-DYNAMIC (torch dynamic quantization of
+One model per call. Variants: FP32 (weights converted to FP32 whatever the checkpoint stores),
+AS-STORED (the checkpoint's own dtype, which transformers >= 5 loads by default; a diagnosis variant
+that never feeds an atlas speed), and INT8-DYNAMIC (torch dynamic quantization of
 nn.Linear layers, which is what a CPU user gets with one line of code). Every speed
 number follows the warm-up + 3 timed repeats rule of 06_speed_protocol.md.
 
@@ -43,6 +45,23 @@ def timed(fn, repeats: int, warmup: int = 1) -> list[float]:
     return out
 
 
+LOADED: dict[str, str] = {}   # dtypes of the model that was timed; main() writes them into the notes column
+
+
+def precision(model, variant: str):
+    """transformers >= 5 loads a checkpoint in its stored dtype, so a half-precision checkpoint timed as
+    "FP32" really ran in FP16/BF16 (up to 40x slower on CPUs without AMX). FP32 now converts explicitly."""
+    if variant == "FP32":
+        model.float()
+    by: dict[str, int] = {}
+    for p in model.parameters():
+        k = str(p.dtype).split(".")[-1]
+        by[k] = by.get(k, 0) + p.numel()
+    n = sum(by.values()) or 1
+    LOADED["dtype"] = ", ".join(f"{k} {100 * v / n:.0f}%" for k, v in sorted(by.items(), key=lambda z: -z[1]))
+    return model
+
+
 def int8(model):
     import torch
 
@@ -83,6 +102,7 @@ def run_embed(model_id: str, variant: str, repeats: int, quality: bool, threads:
             raise
         m = SentenceTransformer(model_id, device="cpu", trust_remote_code=True,
                                 config_kwargs={"use_memory_efficient_attention": False, "unpad_inputs": False})
+    precision(m, variant)
     if variant == "INT8-DYNAMIC":
         m = int8(m)
     rows = []
@@ -129,6 +149,7 @@ def run_rerank(model_id: str, variant: str, repeats: int, threads: int) -> list[
     from sentence_transformers import CrossEncoder
 
     m = CrossEncoder(model_id, device="cpu", trust_remote_code=True, max_length=512)
+    precision(m.model, variant)
     if variant == "INT8-DYNAMIC":
         int8(m.model)
     q = "how do small language models run on edge devices"
@@ -150,6 +171,7 @@ def run_vision(model_id: str, variant: str, repeats: int, threads: int) -> list[
     if arch.endswith("VideoModel"):  # SAM2 / EdgeTAM video wrappers need a tracking session: time the image model
         cls = getattr(transformers, arch[: -len("VideoModel")] + "Model", None) or cls
     model = cls.from_pretrained(model_id, trust_remote_code=True).eval()
+    precision(model, variant)
     if variant == "INT8-DYNAMIC":
         model = int8(model)
     try:  # read the input size straight from the processor config (no torchvision needed)
@@ -234,6 +256,7 @@ def run_asr(model_id: str, variant: str, repeats: int, threads: int, audio: str,
 
     p = pipeline("automatic-speech-recognition", model=model_id, device="cpu", trust_remote_code=True,
                  chunk_length_s=30)
+    precision(p.model, variant)
     if variant == "INT8-DYNAMIC":
         p.model = int8(p.model)
     if variant == "W4-RTN":
@@ -272,6 +295,7 @@ def run_tts(model_id: str, variant: str, repeats: int, threads: int) -> list[dic
 
     text = (BENCH_DIR / "assets" / "tts_paragraph.txt").read_text().strip()
     p = pipeline("text-to-speech", model=model_id, device="cpu", trust_remote_code=True)
+    precision(p.model, variant)
     if variant == "INT8-DYNAMIC":
         p.model = int8(p.model)
     res = {}
@@ -290,6 +314,7 @@ def run_music(model_id: str, variant: str, repeats: int, threads: int) -> list[d
     from transformers import pipeline
 
     p = pipeline("text-to-audio", model=model_id, device="cpu", trust_remote_code=True)
+    precision(p.model, variant)
     if variant == "INT8-DYNAMIC":
         int8(p.model)
     res = {}
@@ -521,15 +546,16 @@ def main() -> int:
             sink.write(row | {"test": "all", "status": "skipped",
                               "notes": f"{a.params_b} B params = {a.params_b * 4:.0f} GB in FP32, over the 11 GB budget of a 16 GB runner"})
             continue
+        LOADED.clear()
         try:
             if a.task == "embed":
-                rows = run_embed(a.model_id, v, a.repeats, a.quality, threads)
+                rows = run_embed(a.model_id, v, a.repeats, a.quality and v != "AS-STORED", threads)
             elif a.task == "rerank":
                 rows = run_rerank(a.model_id, v, a.repeats, threads)
             elif a.task == "vision":
                 rows = run_vision(a.model_id, v, a.repeats, threads)
             elif a.task == "asr":
-                rows = run_asr(a.model_id, v, a.repeats, threads, a.audio, a.quality_refs if a.quality else "")
+                rows = run_asr(a.model_id, v, a.repeats, threads, a.audio, a.quality_refs if a.quality and v != "AS-STORED" else "")
             elif a.task == "tts":
                 rows = run_tts(a.model_id, v, a.repeats, threads)
             elif a.task == "music":
@@ -547,7 +573,7 @@ def main() -> int:
                 sink.write(row | ({"quant": r["quant"]} if r.get("quant") else {}) | {"test": r["test"], "metric": r["metric"], "value_mean": round(mean, 4),
                                   "value_std": round(std, 4), "n_repeats": len(r["vals"]),
                                   "values_raw": ";".join(f"{x:.4f}" for x in r["vals"]), "status": "ok",
-                                  "notes": r.get("note", "")})
+                                  "notes": "; ".join(x for x in (r.get("note", ""), f"loaded dtype {LOADED['dtype']}" if LOADED else "") if x)})
         except Exception as e:  # noqa: BLE001
             cause = e.__cause__ or e.__context__  # transformers' lazy-import errors hide the real one here
             why = f"{type(e).__name__}: {str(e)[:200]}" + (f" | cause {type(cause).__name__}: {str(cause)[:200]}" if cause else "")

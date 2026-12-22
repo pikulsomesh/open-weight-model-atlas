@@ -35,6 +35,9 @@
 
   const st = { id: null, m: null, orig: null, meta: null, index: null, hw: null, task: null };
 
+  // Back to the list with the same task, device and license choice.
+  const homeUrl = () => `index.html#task=${st.task}&hw=${st.hw}${st.lic ? "&lic=" + st.lic : ""}`;
+
   // ---------- which file to take ----------
   // The rule in guide.html#quant: Q4_K_M (else the smallest file of at least 4 bits); the 8-bit file for
   // step-by-step reasoning when it fits; under 4 bits only when nothing else fits. Models without GGUF
@@ -110,7 +113,7 @@
     const opts = st.meta.tiers.map((x) => `<option value="${esc(x.id)}"${x.id === st.hw ? " selected" : ""}>${esc(x.name)}</option>`).join("");
     let body;
     if (!p) body = `<p class="m-verdict"><strong>${{ unknown: "Not known", low: "Not recommended", format: "No" }[whyNot(st.hw).key] || "No"}.</strong> ${esc(whyNot(st.hw).text)}</p>
-      <p class="small"><a href="index.html#task=${esc(st.task)}&amp;hw=${esc(st.hw)}">See models for this task that do fit</a></p>`;
+      <p class="small"><a href="${esc(homeUrl())}">See models for this task that do fit</a></p>`;
     else {
       const r = p.rec, tight = r.compute_fit[st.hw] === "tight", s = r.speed?.[st.hw], cmd = command(p);
       const lowBits = !isOriginal(r) && !r.native_low_bit && r.quant_method === "gguf" && nominal(r) < 4;
@@ -122,7 +125,7 @@
         </dl>
         ${p.larger ? `<p class="small">Have room to spare? The ${ext(fileUrl(p.larger), esc(fileLabel(p.larger)))} file (${gb(p.larger.disk_gb)}) also fits${p.larger.compute_fit[st.hw] === "tight" ? ", just," : ""} and stays closer to the original${p.larger.speed?.[st.hw] ? `, at ${speedText(p.larger.speed[st.hw])}` : ""}.</p>` : ""}
         ${p.faster ? `<p class="small">This is the 8-bit file, because step-by-step reasoning loses the most in smaller ones (<a href="guide.html#eight-bit">why</a>). Too slow? The ${ext(fileUrl(p.faster), esc(fileLabel(p.faster)))} file (${gb(p.faster.disk_gb)}) also fits${p.faster.speed?.[st.hw] ? `, at ${speedText(p.faster.speed[st.hw])}` : ""}.</p>` : ""}
-        <details class="small m-run"><summary>How to run it</summary>${window.ATLAS_RUN.html(r, st.hw, st.task, st.hasDemo, false)}
+        <details class="small m-run"><summary>How to run it</summary>${window.ATLAS_RUN.html(r, st.hw, st.task, st.hasDemo, false, 2)}
         ${cmd ? `<p>Or, with ${esc(p.cell.run.backend)}:</p><pre>${esc(cmd)}</pre>` : ""}</details>`;
     }
     return `<section class="m-device" id="device" aria-label="On your device"><label>Will it run on <select id="hw">${opts}</select></label>
@@ -141,6 +144,56 @@
     return `<section id="devices"><h2>Which devices it fits</h2>
       <div class="table-wrap"><table class="stack"><thead><tr><th>Device</th><th>Fits?</th><th>File to get</th><th>Memory needed</th><th>Speed</th></tr></thead><tbody>${rows}</tbody></table></div>
       <p class="small muted">Memory and fit are ${ev("PREDICTED")}${st.orig.area === "text" ? ", for a few pages of text at once (4,096 tokens). Longer inputs need more" : ""}. <a href="guide.html#fit-rule">How the atlas decides that a model fits</a>. File choice follows the <a href="guide.html#quant">guide's rule</a>.</p></section>`;
+  }
+
+  // The smallest device of each kind that runs the model, or about how much memory it takes when none does.
+  const KIND = { cpu: "Laptop or PC without a graphics card", apple: "Mac", gpu: "PC with a graphics card", mobile: "Phone", sbc: "Raspberry Pi or similar", jetson: "Jetson AI board" };
+  const Q4_BITS = 4.85; // average bits per number of Q4_K_M files, as in app.js
+  function machine() {
+    const r = st.orig, best = new Map();
+    for (const t of [...st.meta.tiers].sort((a, b) => a.usable_mem_gb - b.usable_mem_gb)) {
+      const p = st.m.cells.length ? pick(t.id) : null;
+      const rec = p?.rec || (!st.m.cells.length && fits(r.compute_fit?.[t.id]) ? r : null);
+      if (!rec) continue;
+      const tight = rec.compute_fit[t.id] === "tight", had = best.get(t.class);
+      if (!had || (had.tight && !tight)) best.set(t.class, { t, rec, tight }); // a comfortable fit beats a just-fits one
+    }
+    let body;
+    if (best.size) body = `<ul class="m-need">${Object.keys(KIND).filter((k) => best.has(k)).map((k) => {
+      const { t, rec, tight } = best.get(k);
+      return `<li><strong>${esc(KIND[k])}:</strong> ${t.vram_gb || t.ram_gb} GB${tight ? ", and only just" : ""}, with the ${ext(fileUrl(rec), esc(fileLabel(rec)))} file (needs about ${gb(rec.min_mem_gb)})</li>`;
+    }).join("")}</ul><p class="small muted">Smallest size the atlas checks for each kind of device. Kinds not listed cannot run it, or the atlas does not know.</p>`;
+    else {
+      // The conversation memory and program overhead are what the original needs beyond its own file size.
+      const extra = r.min_mem_gb != null && r.disk_gb != null ? Math.max(0, r.min_mem_gb - r.disk_gb) : null;
+      const q4 = r.area === "text" && extra != null && r.params_total ? r.params_total * Q4_BITS / 8 / 1e9 + extra : null;
+      // A computer can spare about three quarters of its memory (config/compute_tiers.yaml: 12 of 16 GB).
+      const need = q4 && q4 < r.min_mem_gb ? q4 : r.min_mem_gb, ram = [16, 32, 64, 128].find((x) => need <= 0.75 * x);
+      body = r.min_mem_gb == null ? "<p>The atlas could not work out how much memory this model needs.</p>"
+        : `<p>None of the ${st.meta.tiers.length} device types the atlas checks is known to run it. The original needs about <strong>${gb(r.min_mem_gb)}</strong> of memory${q4 && q4 < r.min_mem_gb ? `; a 4-bit file, if someone shares one, would need about <strong>${gb(q4)}</strong>` : ""} ${ev("PREDICTED")}. ${ram ? `Look for a computer with at least ${ram} GB of memory.` : "That takes a server, your own or a rented one."}</p>`;
+    }
+    return `<section id="machine"><h2>What machine do I need?</h2>${body}</section>`;
+  }
+
+  // What the model's own files say it can do. Stated, not tested: every row names where it was read.
+  function features() {
+    const f = st.links?.features, lang = st.links?.languages;
+    const from = (k) => ({ template: `says its ${ext(hf(st.id) + "/tree/main", "chat template")}`, tags: `says its ${ext(hf(st.id), "model page")}` }[f.from?.[k]] || "");
+    const row = (name, what, val, src) => `<tr><th scope="row">${name}<div class="small muted">${what}</div></th><td data-l="Stated">${val}</td><td data-l="Where" class="small">${src}</td></tr>`;
+    const unk = '<span class="muted">Not stated</span>', rows = [];
+    if (f) {
+      rows.push(row("Tool calling", "can ask your program to run a function, such as a search", f.tools ? "✓ Yes" : f.tools === false ? "✗ Not in its chat template" : unk, from("tools")));
+      rows.push(row("Thinking mode", "works through a problem step by step before it answers", { switch: "✓ Yes, can be turned on or off", yes: "✓ Yes" }[f.thinking] || unk, from("thinking")));
+      rows.push(row("Structured output", "answers in a format you define, such as JSON", f.json ? "✓ Yes" : unk, f.json ? from("json") : "Many programs that run models can enforce a format themselves"));
+    }
+    if (lang) {
+      const l = lang.names, page = ext(hf(st.id), "model page");
+      rows.push(row("Languages", "", esc(l.slice(0, 12).join(", ")) + (l.length > 12 ? ` and ${l.length - 12} more` : ""),
+        { listed: `listed on its ${page}`, text: `named in the text of its ${page}`, base: "stated by the model it is built on, not by this one" }[lang.from]));
+    }
+    if (!rows.length) return "";
+    return `<section id="features"><h2>What it says it can do</h2><div class="table-wrap"><table class="stack"><thead><tr><th>Feature</th><th>Stated?</th><th>Where</th></tr></thead><tbody>${rows.join("")}</tbody></table></div>
+      <p class="small muted">${ev("PUBLISHED")} These are the maker's own statements${f ? `, read ${esc(f.read)}` : ""}. The atlas has not tested how well they work.</p></section>`;
   }
 
   // Best score of a task among this model's files: the original first, else the highest file score.
@@ -263,9 +316,9 @@
 
   // ---------- page ----------
   function render() {
-    $("model").innerHTML = header() + deviceBox() + tasks() + basics() + devices() + scores() + files()
+    $("model").innerHTML = header() + deviceBox() + tasks() + features() + basics() + machine() + devices() + scores() + files()
       + `<section id="license"><h2>License</h2><div class="lic-card">${LIC.card(st.orig, st.licenses)}</div></section>` + family(st.links) + sources();
-    $("back").href = `index.html#task=${st.task}&hw=${st.hw}`;
+    $("back").href = homeUrl();
     const hw = $("hw");
     if (hw) hw.onchange = () => {
       st.hw = hw.value; DEV?.save(st.hw);
@@ -303,7 +356,7 @@
     const known = (t) => t && meta.tiers.some((x) => x.id === t);
     const own = [orig.sub_area, ...(orig.secondary_sub_areas || [])];
     LAB.apply(meta); // plain task and device names, as on the home page
-    Object.assign(st, { id, m, orig, meta, index, task: own.includes(q.get("task")) ? q.get("task") : orig.sub_area,
+    Object.assign(st, { id, m, orig, meta, index, lic: /^([A-E]{1,5}|none)$/.exec(q.get("lic"))?.[0], task: own.includes(q.get("task")) ? q.get("task") : orig.sub_area,
       hw: [q.get("hw"), DEV?.saved(), DEV?.guess()?.tier, meta.edge?.fit_tiers?.[0]].find(known) || meta.tiers[0].id });
     document.title = `${shortName(id)}: fit, scores, speed and license · Open-Weight Model Atlas`;
     document.querySelector('meta[name="description"]').content = `${id}: which devices it fits, its scores with sources, speed, license, files and family.`;

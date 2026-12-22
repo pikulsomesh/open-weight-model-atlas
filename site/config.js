@@ -13,4 +13,6 @@ window.ATLAS_CONFIG = {
   siteUrl: "https://pikulsomesh.github.io/open-weight-model-atlas/",
   // The paper (arXiv page) behind the atlas. Empty string = "coming soon" on the About page.
   paperUrl: "",
+  // Citation shown on the Data page.
+  citation: { author: "Mohapatra, Somesh", bibAuthor: "Somesh Mohapatra", url: "https://pikulsomesh.github.io/open-weight-model-atlas/" },
 };

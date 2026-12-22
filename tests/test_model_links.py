@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
-from build_model_links import TOP, build_links  # noqa: E402
+from build_model_links import TOP, build_links, claimed_languages  # noqa: E402
 
 
 def rec(mid, base=None, family="f", params=1e9, score=None, role="edge", released="2026-01-01", method="none"):
@@ -34,6 +34,19 @@ def test_self_base_loops_and_outside_base():
     assert "a/self" not in links
     assert ids(links["b/one"]["base"]) == ["b/two"]
     assert links["c/x"]["base"] == [["gone/model"]]
+
+
+def test_features_are_passed_on():
+    links = build_links([rec("a/x", family=None)], {"a/x": {"tools": True}, "gone/y": {"tools": True}})
+    assert links == {"a/x": {"features": {"tools": True}}}
+
+
+def test_languages_say_where_they_were_claimed():
+    got = claimed_languages({"names": {"en": "English", "de": "German"}, "models": {
+        "a/listed": {"l": ["en"], "s": ["de"]}, "a/text": {"s": ["de"]}, "a/base": {"b": ["en"]}, "a/vague": {"m": 1}}})
+    assert got == {"a/listed": {"names": ["English", "German"], "from": "listed"},
+                   "a/text": {"names": ["German"], "from": "text"}, "a/base": {"names": ["English"], "from": "base"}}
+    assert build_links([rec("a/text", family=None)], languages=got) == {"a/text": {"languages": got["a/text"]}}
 
 
 def test_long_lists_are_cut_but_counted():

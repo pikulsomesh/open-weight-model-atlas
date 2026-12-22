@@ -42,7 +42,9 @@ const unscored = { records: [rec({ id: "acme/Big-90B::bf16", model_id: "acme/Big
 const index = { atlas_version: "2026-12", generated_at: "2026-12-21T00:00:00Z", sub_areas: {},
   references: [{ sub_area: "text.chat", frontier: "overall", model_id: "acme/Big-90B", reference_scope: "open_sota" }],
   models: [["acme/Tiny-1B", "text", 1e9, "edge", "text.chat", 1], ["acme/Big-90B", "text", 9e10, "reference", "text.chat", 0]] };
-const links = { "acme/Tiny-1B": { base: [["gone/Base"]], derived: { n: 14, top: [["x/Tune", 1e9, "D", "text.chat", null, null, "edge"]] } } };
+const links = { "acme/Tiny-1B": { base: [["gone/Base"]], derived: { n: 14, top: [["x/Tune", 1e9, "D", "text.chat", null, null, "edge"]] },
+  features: { tools: true, thinking: null, json: null, from: { tools: "template" }, read: "2026-12-22" },
+  languages: { names: ["English", "German"], from: "base" } } };
 
 const browser = await chromium.launch();
 try {
@@ -65,6 +67,11 @@ try {
   if (!/Q8_0/.test(box)) fail("device box should offer the larger file that fits");
   if (!/41\.2 ± 0\.5\d* tokens per second MEASURED/.test(box.replace(/\s+/g, " "))) fail("measured speed with its spread should show: " + box);
   if (!/llama-cli -m Tiny-1B-Q4_K_M\.gguf -t 4/.test(box)) fail("command should name the real file");
+  // The way back keeps task, device and license choice; an odd license value is dropped.
+  await open("?id=acme/Tiny-1B&hw=cpu_4c_16g&lic=ABCD");
+  if (!/hw=cpu_4c_16g&lic=ABCD$/.test(await page.getAttribute("#back", "href"))) fail("back link should keep the license choice");
+  await open("?id=acme/Tiny-1B&hw=cpu_4c_16g&lic=%22x");
+  if (/lic=/.test(await page.getAttribute("#back", "href"))) fail("back link should drop an unknown license value");
   // Reasoning asks for the 8-bit file when it fits.
   await open("?id=acme/Tiny-1B&hw=cpu_4c_16g&task=text.reasoning");
   if ((await text(".m-facts dd a")) !== "Q8_0") fail("reasoning should suggest Q8_0");
@@ -83,6 +90,11 @@ try {
   if (!/Can I use it for/.test(await text("#license")) || !/not legal advice/i.test(await text("#license"))) fail("license card missing");
   const fam = await text("#family");
   if (!/not in the atlas/.test(fam) || !/and 13 more/.test(fam)) fail("family should mark a base outside the atlas and count hidden models");
+  // Smallest machine per kind; stated features keep "not stated" apart from "no".
+  const need = await text("#machine");
+  if (!/Raspberry Pi or similar: 4 GB, with the Q3_K_M/.test(need) || !/graphics card: 16 GB, with the Q8_0/.test(need) || /Phone/.test(need)) fail("smallest machines: " + need);
+  const feat = await text("#features");
+  if (!/✓ Yes/.test(feat) || !/Not stated/.test(feat) || !/English, German/.test(feat) || !/stated by the model it is built on/.test(feat) || !/not tested/.test(feat)) fail("features: " + feat);
   await page.setViewportSize({ width: 375, height: 800 });
   await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
   const sw = await page.evaluate(() => document.documentElement.scrollWidth);
@@ -91,6 +103,7 @@ try {
   await open("?id=acme/Big-90B");
   if (await page.$("#device, #devices")) fail("comparison models have no per-device rows");
   if (!/too big/.test(await text(".m-sum")) || !/not checked its license/.test(await text(".m-sum"))) fail("comparison model summary: " + await text(".m-sum"));
+  if (!/None of the \d+ device types/.test(await text("#machine")) || !/181 GB/.test(await text("#machine")) || !/56 GB/.test(await text("#machine"))) fail("memory estimate when nothing fits: " + await text("#machine"));
   // Letter case is forgiven; an unknown model gets close matches.
   await open("?id=ACME/tiny-1b");
   if ((await text("#model h1")) !== "Tiny-1B") fail("letter case in the address should not matter");

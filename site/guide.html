@@ -161,8 +161,34 @@
           chat is safe at 4 bits.
           <!-- AUTHOR-VERIFY: qp.if.median = -1.0 over qp.if.n = 24 same-uploader Q4_K_M vs Q8_0 pairs. --></li>
       </ul>
+      <h3 id="eight-bit-speed">Does 8-bit make other models faster?</h3>
       <p>
-        Either way, the atlas is a shortlist. Before you commit, run a few dozen of your own hardest examples through the file you plan to use.
+        For models that are not chat models, 8-bit is often a setting you switch on when you load the model, not a separate file.
+        How much time it saves depends on the kind of model. These are the atlas's own speed tests of the same model
+        with and without it, on ordinary processors without a graphics card:
+      </p>
+      <div class="table-wrap">
+        <table class="eight-bit-speed">
+          <thead><tr><th scope="col">Kind of model</th><th scope="col">Typical speed at 8 bits</th><th scope="col">Models that got slower</th><th scope="col">Worth it?</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Search (embeddings)</th><td>2.1 times as fast</td><td>0 of 211</td><td>Yes</td></tr>
+            <tr><th scope="row">Search (rerankers)</th><td>2.1 times as fast</td><td>0 of 56</td><td>Yes</td></tr>
+            <tr><th scope="row">Speech to text</th><td>1.5 times as fast</td><td>3 of 70</td><td>Usually</td></tr>
+            <tr><th scope="row">Images (vision)</th><td>1.3 times as fast</td><td>41 of 265</td><td>Time it first</td></tr>
+            <tr><th scope="row">Text to speech</th><td>No change</td><td>6 of 18</td><td>No</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <!-- AUTHOR-VERIFY: medians over models of PyTorch dynamic int8 vs 32-bit on the same machine (bench/results, x64 runners),
+           checkpoints stored at 32 bits only: 2.07, 2.10, 1.45, 1.34, 1.01. Models stored at 16 bits: 72 on AMX hosts, median 0.70, 88% slower;
+           44 on hosts without AMX, median 1.26, 25% slower. -->
+      <p class="small muted">
+        This is for models published at 32 bits, tested with PyTorch. Many newer models are published at 16 bits, where 8-bit gains less, and on
+        recent Intel server processors it was slower for most of them, so run those as they come. The table is about speed only:
+        8-bit can also change the results a little, so check a few of your own examples.
+      </p>
+      <p>
+        Either way, the atlas is a shortlist. <a href="#own-test">Test your favorites on your own examples</a> before you commit.
       </p>
       <p class="small">
         Results differ by model family. <a href="findings.html#family">Does the model family change what 4-bit costs?</a> shows each one.
@@ -220,6 +246,12 @@
         <li>A score for the full-size model is an upper bound for its smaller files. Step 4 shows how much a 4-bit file usually keeps.</li>
         <li>No score does not mean a bad model. It means no public benchmark or atlas run covers that model for that task yet.</li>
       </ul>
+      <h3 id="own-test">Test your favorites on your own examples</h3>
+      <p>
+        Public tests are not your work. Collect a few dozen real examples of what you need done, the hard ones included, and write down
+        what a good answer looks like. Run the same examples through two or three of the top picks, in the exact files you plan to use,
+        and keep the one that does best on your list.
+      </p>
       <p>
         Ready? <a class="btn-primary" href="index.html">Open the model finder</a>
         <a class="btn-secondary" href="about.html#research">Read the research behind it</a>
@@ -229,7 +261,7 @@
   </div>
   <footer id="footer">
     <span id="snapshot"></span>
-    Every number shows its evidence level. License tiers are guidance, not legal advice. Data: CC BY 4.0. Code: MIT.
+    Every number shows its evidence level. License tiers are guidance, not legal advice. <a href="downloads.html">Get the data</a>: CC BY 4.0, except benchmark scores from others. Code: MIT.
     <span class="ai-note">Built with AI assistance (code, data analysis and drafting); every part was reviewed and approved by the author.</span>
   </footer>
   <script src="config.js"></script>
