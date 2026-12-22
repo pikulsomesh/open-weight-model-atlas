@@ -1,33 +1,33 @@
 {
- "generated_at": "2026-12-21T19:13:02Z",
- "records": 17635,
- "cells": 60520,
- "edge_models": 4204,
- "reference_models": 1303,
+ "generated_at": "2026-12-22T03:39:18Z",
+ "records": 17661,
+ "cells": 60640,
+ "edge_models": 4212,
+ "reference_models": 1308,
  "edge_models_by_evidence": {
-  "cataloged": 4204,
+  "cataloged": 4212,
   "quality_MEASURED": 162,
   "quality_PREDICTED": 153,
   "quality_PUBLISHED": 467,
   "retention_MEASURED": 10,
   "retention_PREDICTED": 621,
   "speed_MEASURED": 1863,
-  "speed_PREDICTED": 1425
+  "speed_PREDICTED": 1429
  },
  "edge_sub_areas": 19,
  "models_by_area": {
-  "text": 1380,
-  "vision": 1039,
+  "text": 1383,
+  "vision": 1041,
   "retrieval": 643,
   "audio": 175,
-  "speech": 617,
+  "speech": 620,
   "multimodal": 55,
   "video": 135,
   "image_generation": 160
  },
  "reference_models_by_area": {
-  "vision": 269,
-  "text": 383,
+  "vision": 270,
+  "text": 387,
   "image_generation": 151,
   "audio": 65,
   "video": 250,
@@ -36,23 +36,23 @@
   "speech": 51
  },
  "license_tiers": {
-  "A": 2681,
-  "E": 1019,
+  "A": 2683,
+  "E": 1023,
   "D": 296,
-  "B": 140,
+  "B": 142,
   "C": 68
  },
  "size_bands": {
   "4-10b": 756,
   "1-2b": 481,
-  "lt1b": 2370,
+  "lt1b": 2378,
   "2-4b": 597
  },
- "params_estimated": 740,
+ "params_estimated": 741,
  "quant_methods": {
-  "none": 4192,
-  "gguf": 9849,
-  "torch_dynamic": 1682,
+  "none": 4200,
+  "gguf": 9857,
+  "torch_dynamic": 1687,
   "ternary": 17,
   "awq": 79,
   "gptq": 97,
@@ -98,7 +98,7 @@
    "scored": 2
   },
   "speech.tts": {
-   "models": 235,
+   "models": 238,
    "scored": 24
   },
   "speech.voice_cloning": {
@@ -106,7 +106,7 @@
    "scored": 6
   },
   "text.chat": {
-   "models": 1362,
+   "models": 1365,
    "scored": 173
   },
   "text.coding": {
@@ -142,11 +142,11 @@
    "scored": 105
   },
   "vision.ocr_document": {
-   "models": 505,
+   "models": 507,
    "scored": 63
   },
   "vision.reasoning": {
-   "models": 443,
+   "models": 445,
    "scored": 63
   },
   "vision.segmentation": {
@@ -154,17 +154,17 @@
    "scored": 37
   },
   "vision.vqa": {
-   "models": 443,
+   "models": 445,
    "scored": 63
   }
  },
  "targets": {
   "edge_models": [
-   4204,
+   4212,
    2500
   ],
   "text_models": [
-   1380,
+   1383,
    1200
   ],
   "retrieval_models": [
@@ -172,11 +172,11 @@
    300
   ],
   "speech_models": [
-   617,
+   620,
    300
   ],
   "vision_models": [
-   1039,
+   1041,
    500
   ],
   "image_generation_models": [

@@ -1,17 +1,12 @@
 name: demo-browser
 
-# Tests the in-browser demo (site/demo) in headless Chromium.
-# offline: UI and router with a mocked runtime, no network.
-# live: downloads every demo model from Hugging Face and runs it on the
-#       WebAssembly backend; uploads the page's own measurements.
+# Tests the site and the in-browser demo (site/demo) in headless Chromium:
+# UI and router with a mocked runtime, no network. The test with real models
+# is in demo-live.yml, which runs only when the demo's own code changes.
 on:
   pull_request:
     paths: ["site/**", "tests/browser/**", "tools/split_atlas.py", "tools/build_lite.py", "kit/**", "router/hotswap/**", ".github/workflows/demo-browser.yml"]
   workflow_dispatch:
-    inputs:
-      models:
-        description: "Comma-separated model ids (empty = all)"
-        required: false
 
 permissions:
   contents: read
@@ -56,23 +51,3 @@ jobs:
           path: |
             demo_offline.png
             atlas_offline.png
-
-  live:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 60
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "22"
-      - run: npm install --no-save playwright@1.49.1 && npx playwright install --with-deps chromium
-      - run: node tests/browser/demo_live.mjs demo_live_results.json
-        env:
-          DEMO_MODELS: ${{ github.event.inputs.models }}
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: demo-live
-          path: |
-            demo_live_results.json
-            demo_live_results.png
