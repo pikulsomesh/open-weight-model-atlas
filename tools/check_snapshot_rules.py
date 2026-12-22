@@ -1,7 +1,7 @@
-"""Check that a released atlas snapshot obeys the atlas data rules (R1-R15).
+"""Check that a released atlas snapshot obeys the atlas data rules (R1-R17).
 
 Usage: python3 tools/check_snapshot_rules.py ATLAS_JSON [--json OUT]
-Exit code 1 if a rule has violations; R9, R10 and R13 are report-only (listed, never fail). Rules:
+Exit code 1 if a rule has violations; R9, R10, R13, R16 and R17 are report-only (listed, never fail). Rules:
   R1 load-time int8: no torch_dynamic record fits/tight on a tier where its original does not
   R2 unknown size: no record with params_total null; no reference defined by such a model
   R3 GPU speeds: no CPU-model (llama_cpp_cpu) speed on a GPU tier, in records or cells
@@ -24,6 +24,10 @@ Exit code 1 if a rule has violations; R9, R10 and R13 are report-only (listed, n
   R13 file size against label (report only): a quantized file's bits per weight fits its quantization label
   R14 placeholder dates: no release date is 2022-03-02, the date the Hub gave every repository older than that
   R15 score scale: a score reported as a fraction, cosine, WER or IoU lies in 0-1, and in percent in 0-100
+  R16 helper repositories (report only): draft heads, adapters and single parts listed as models
+      (pipeline/helper_repos.py)
+  R17 stale references (report only): the best-open-model reference of a task rests on a leaderboard whose newest
+      score in the atlas is over a year older than the build
 """
 import argparse
 import collections
@@ -35,6 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from pipeline.common import load_config  # noqa: E402
+from pipeline.helper_repos import helper_kind  # noqa: E402
 from pipeline.variant_match import helper_file, plausible_size, same_model  # noqa: E402
 
 MIN_BITS = 3.5
@@ -42,7 +47,7 @@ MAX_BPW = 33.0
 MIN_BPW_ORIG = 1.0
 VARIANT_SUFFIX = re.compile(r"[-_](fp8|nvfp4|fp4|int8|int4|df11)$", re.I)
 REPORT_ONLY = {"R9_bits_per_weight_implausible", "R10_precision_variant_unlinked",
-               "R13_file_size_label_mismatch"}
+               "R13_file_size_label_mismatch", "R16_helper_repository_as_model", "R17_stale_reference"}
 BUILD_ERRORS = ("R11_file_of_another_model", "R12_helper_file_as_model", "R14_placeholder_release_date")
 UNIT_MAX = {"fraction": 1.0, "cosine": 1.0, "iou": 1.0, "ndcg": 1.0, "percent": 100.0, "points_0_1000": 1000.0}
 RESTRICTED_FAMILY = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)
@@ -192,6 +197,15 @@ def check(d):
     out["R13_file_size_label_mismatch"] = size
     out["R14_placeholder_release_date"] = sorted({r["model_id"] for r in recs if r.get("release_date") == "2022-03-02"})
     out["R15_score_out_of_scale"] = scale
+    out["R16_helper_repository_as_model"] = sorted(m for m in {r["model_id"] for r in recs} if helper_kind(m))
+    newest = collections.defaultdict(str)
+    for r in recs:
+        for metric, sc in (r.get("raw_scores") or {}).items():
+            newest[metric] = max(newest[metric], sc.get("as_of") or "")
+    built = str(d.get("generated_at") or max(newest.values(), default=""))[:10]
+    limit = f"{int(built[:4]) - 1}{built[4:]}" if built else ""
+    out["R17_stale_reference"] = sorted({f"{x['sub_area']} {x['metric']}: newest score {newest[x['metric']] or 'undated'}"
+                                         for x in d.get("references") or [] if newest[x["metric"]] < limit})
     return out
 
 

@@ -37,3 +37,29 @@ To do in the pipeline before the next snapshot (not done yet: each changes recor
 
 After each fix: rebuild offline from the archived raw inputs, run `tools/check_snapshot_rules.py` (R1-R10), and list
 the changes in the snapshot's `CHANGELOG.md`.
+
+## Record audit, 2026-12-22
+
+Every cataloged repository was checked against the Hub (7,520 repositories, `tools/record_audit.py`). In place in the
+pipeline, so the next rebuild applies them:
+
+- Items 1 and 2 above: one copy per checkpoint, and parameter counts taken from the tensors, the name or the file size
+  when the Hub count is broken (`settle_params`, `one_copy`).
+- A quantized file must belong to the model it is listed under (`pipeline/variant_match.py`,
+  `curated/variant_aliases.yaml`). 136 files belonged to another model and 11 were draft heads or projectors.
+- The Hub's placeholder creation date (2022-03-02) is no longer shown as a release date (325 models).
+- Scores from model cards are put on the scale of their metric.
+- Image models tagged text-generation (LLaVA, VILA, Idefics and similar) are listed under image questions.
+- Three measured scores that did not test the named model are left out (`curated/measurement_exclusions.csv`).
+- Helper repositories (draft heads, adapters, single parts) are no longer admitted (`pipeline/helper_repos.py`).
+
+Checks added: R11, R12 and R14 stop a build; R13, R15, R16 and R17 are reported.
+
+Still open:
+
+1. **Old leaderboards (R17).** Newest dated score: BigCodeBench 2025-04, OmniBench 2025-03. The atlas holds no score date for
+   MMAU, MTEB, VoiceBench, LongBench v2, RULER, Video-MME and ImageNet. IFEval's best open model still comes from the 2024
+   leaderboard, although newer model cards report scores. Each needs a newer source or a stated date.
+2. **`Laxhar/noobai-XL-1.1` CLIPScore 19.8** is well below every other image model (next lowest 25.8). It was run for 15
+   steps on 32 prompts. Run it again before using it.
+3. **Nine leaderboard names** in `curated/match_review.csv` do not say whether the base or the chat model was tested.
