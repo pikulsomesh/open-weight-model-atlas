@@ -14,11 +14,13 @@ import argparse
 import collections
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import yaml
 
-from atlas_counts import is_original
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from atlas_counts import is_original  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/pikulsomesh/open-weight-model-atlas"
@@ -148,6 +150,12 @@ def summarize(atlas: dict) -> dict:
     }
 
 
+def readable_fields(rows: list[dict], fields: list[tuple]) -> list[tuple]:
+    """The declared fields that every row carries. mlcroissant reads one column per jsonPath and fails when their
+    lengths differ, so a field the build leaves out of some rows (empty cell fields, since 2026-12-22) can't be declared."""
+    return [f for f in fields if all(f[0] in r for r in rows)]
+
+
 def field(rs: str, root: str, name: str, dtype: str, desc: str) -> dict:
     return {
         "@type": "cr:Field", "@id": f"{rs}/{name}", "name": name, "description": desc, "dataType": dtype,
@@ -191,6 +199,7 @@ def build(atlas_path: Path, version: str, tax_path: Path | None = None) -> dict:
         })
     record_sets = []
     for rs, root, key, fields in RECORD_SETS:
+        fields = readable_fields(atlas.get(root, []), fields)
         entry = {"@type": "cr:RecordSet", "@id": rs, "name": rs,
                  "description": {"records": "One entry per model x quantization variant.",
                                  "cells": "Compute-tier x model matrix per sub-area: the best feasible variant of each model on each tier.",
