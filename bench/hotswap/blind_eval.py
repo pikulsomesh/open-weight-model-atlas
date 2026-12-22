@@ -4,7 +4,7 @@
     python -m bench.hotswap.blind_eval --half test --planners rules llm --out out/blind_test.json
 
 A plan is correct when its routes match the gold list, or one of gold_alt, in the same order.
-With --half test, only totals are printed and saved, so the test half stays unseen.
+With a test half, only totals are printed and saved, so the test half stays unseen.
 """
 from __future__ import annotations
 
@@ -58,9 +58,9 @@ def evaluate(planner, items: list[dict]) -> tuple[dict, list[dict]]:
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--half", choices=["dev", "test"], required=True)
+    ap.add_argument("--half", choices=["dev", "dev2", "test", "test2"], required=True)
     ap.add_argument("--planners", nargs="+", default=["rules"])
-    ap.add_argument("--show", action="store_true", help="print wrong plans (dev only)")
+    ap.add_argument("--show", action="store_true", help="print wrong plans (dev halves only)")
     ap.add_argument("--out", type=Path)
     a = ap.parse_args()
     raw = (HERE / f"{a.half}.jsonl").read_bytes()
@@ -72,7 +72,7 @@ def main():
         close()
         res["planners"][name] = summary
         print(name, json.dumps(summary), flush=True)
-        if a.show and a.half == "dev":
+        if a.show and a.half.startswith("dev"):
             text = {i["id"]: i for i in items}
             for r in rows:
                 if not r["ok"]:
