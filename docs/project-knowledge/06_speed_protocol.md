@@ -141,7 +141,7 @@ One CSV row per (machine, backend, model variant, test). Columns, in order:
 
 - `evidence_level` is always `MEASURED`; `measured_by` is `project` or `community`.
 - `status`: `ok`, `failed` (error text in `notes`) or `skipped` (reason in `notes`).
-- Workflow runs write `bench/results/<date>_run<run_id>.csv` through a reviewed PR; community files go in `bench/results/community/`.
+- Workflow runs write `bench/results/<date>_run<run_id>.csv` through a reviewed PR; speeds from other people's computers are kept apart in `data/user_speeds/` ([speed test](../../speedtest/README.md)).
 
 ## 7. Variance and reporting
 

@@ -31,7 +31,7 @@
 
 **Errors, noise, redundancy?** Benchmark self-reports can be biased; arena ratings carry sampling bias; CI runners vary in CPU model (logged per row); matching of benchmark names to repositories can err (auto-accepted only above a confidence threshold; the rest is human-reviewed). Every value carries an evidence level (MEASURED, PUBLISHED, PREDICTED). Match precision was audited on a random sample of 50 matched entries (49 correct).
 
-**Self-contained?** It links to external sources (leaderboards, model cards, license files) with access dates. Scores are stored, so the snapshot stays usable if a source disappears. Source reuse terms are recorded per source with a `redistributable` flag; values from sources that do not allow redistribution, or whose terms could not be confirmed, store only the per-model value with a link to the source (`redistributable` in `config/sources.yaml`).
+**Self-contained?** It links to external sources (leaderboards, model cards, license files) with access dates. Scores are stored, so the snapshot stays usable if a source disappears. Reuse terms are recorded per source (`redistributable` in `config/sources.yaml`). Scores from sources that do not clearly allow republishing are kept in the repository with a link to the source, and left empty in the downloads and releases.
 
 **Confidential, offensive, or personal data?** No. Only public model metadata and benchmark results.
 

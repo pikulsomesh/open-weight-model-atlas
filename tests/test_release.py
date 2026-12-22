@@ -14,7 +14,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from tools import build_release  # noqa: E402
-from tools.redistribution import leaks, redact  # noqa: E402
+from tools.redistribution import blank_report, leaks, load_sources, redact  # noqa: E402
 
 SOURCES = {"sources": [
     {"id": "open", "name": "Open board", "url": "https://o", "redistributable": True},
@@ -132,7 +132,7 @@ def test_cited_snapshot_is_unchanged(snap, spec):
 
 
 def test_set_doi_reaches_every_citation_and_the_checksums(tmp_path):
-    stats = {"release_date": "2027-01-05", "build_date": "2026-12-11", "raw_note": "", "extra_rows": "", "full_sha256": "x",
+    stats = {"release_date": "2027-01-05", "build_date": "2026-12-11", "raw_note": "", "restore_note": "", "extra_rows": "", "full_sha256": "x",
              **dict.fromkeys(["variants", "models", "edge_models", "reference_models", "cells", "references",
                               "scores_shared", "scores_withheld", "norm_shared", "norm_withheld", "refs_withheld"], 1234)}
     (tmp_path / "croissant-s.json").write_text("{}")
@@ -159,3 +159,24 @@ def test_load_snapshot_writes_back_left_out_cell_fields(tmp_path, gz):
     a, b = build_release.load_snapshot(path)["cells"]
     assert a.keys() == b.keys() >= {"quant_label", "norm_score", "norm_score_commercial"}
     assert b["alternatives"] == [] and b["speed"] is None and a["speed"] == 1
+
+
+@pytest.mark.parametrize("snap,spec", yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text()).items())
+def test_package_carries_the_fetch_script_only_when_the_snapshot_has_a_record(snap, spec):
+    without = {k: v for k, v in spec.items() if k != "restore"}
+    assert list(build_release.current_files(without)) == ["DATA_LICENSE", "tools/check_release_rebuild.py"]
+    assert build_release.current_files(spec)["DATA_LICENSE"] == (ROOT / "DATA_LICENSE").read_bytes()
+    assert "no script" in build_release.restore_note(snap, without)
+    if spec.get("restore"):
+        assert {"tools/restore_scores.py", spec["restore"]} <= set(build_release.current_files(spec))
+        note = build_release.restore_note(snap, spec)
+        assert f"atlas-{snap}.json" in note and "SNAP" not in note
+
+
+def test_committed_reports_hold_no_score_of_an_uncleared_source():
+    rows = pd.DataFrame({"source": ["open", "unsure", "closed"], "scores": ["m=1", "m=2", "m=3"]})
+    assert blank_report(rows, SOURCES, ("scores", "absent"))["scores"].tolist() == ["m=1", "", ""]
+    clear = {s["id"] for s in load_sources()["sources"] if s.get("redistributable") is True}
+    for name, columns in (("unmatched_scored", ["value", "extra"]), ("recall_sweep", ["scores"])):
+        d = pd.read_csv(ROOT / "docs" / "reports" / f"{name}.tsv", sep="\t", dtype=str, keep_default_na=False)
+        assert (d.loc[~d["source"].isin(clear), columns] == "").all().all(), name

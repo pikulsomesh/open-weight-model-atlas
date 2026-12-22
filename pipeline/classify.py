@@ -13,6 +13,7 @@ else the ASSUMPTION fallback in config/pipeline.yaml.
 from __future__ import annotations
 
 import fnmatch
+import gzip
 import json
 import re
 
@@ -20,6 +21,7 @@ import pandas as pd
 
 from pipeline.common import (CURATED, RAW, edge_cfg, load_config, load_yaml, log, none_nan, size_band, slug,
                              sub_areas, write_json)
+from pipeline.license_lineage import Lineage
 
 PRIMARY_BY_TAG = {
     "text-generation": "text.chat", "text2text-generation": "text.chat",
@@ -61,7 +63,6 @@ VARIANT_WORDS = {"instruct", "chat", "it", "base", "hf", "sft", "dpo", "preview"
 NAME_SIZE = re.compile(r"(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)([BbMm])(?![A-Za-z0-9])")
 
 
-TIER_RANK = {"A": 0, "B": 1, "C": 2, "D": 3, "E": 4}
 RESTRICTED_PARENT = re.compile(r"(^|[^a-z])(llama|gemma)|functiongemma", re.I)   # not TinyLlama / VideoLLaMA
 NEW_GEMMA = re.compile(r"gemma-?4", re.I)   # Gemma 4 is Apache-2.0
 
@@ -107,6 +108,9 @@ class Licenser:
         self.edge = lr.get("edge_cases", {})
         audit = load_yaml(CURATED / "license_audit.yaml") or {}
         self.curated = {f["family"]: f for f in audit.get("families") or []}
+        self.texts = audit.get("licenses") or {}
+        # Custom licenses the Hub tags "other": the card's license_name says which one (exact spelling).
+        self.names = {str(n).lower(): lid for lid, ns in (lr.get("license_names") or {}).items() for n in ns}
         # Optional per-entry repo patterns (fnmatch, case-insensitive), e.g. "meta-llama/llama-3.1-*",
         # so third-party fine-tunes/re-uploads can be tied to an audited family explicitly.
         self.patterns = [(p.lower(), f) for f in audit.get("families") or []
@@ -122,18 +126,31 @@ class Licenser:
                 return max(hits, key=lambda h: (h[0], h[1]))[2]
         return self.curated.get(family)
 
-    def classify(self, family: str, tag: str | None, model_id: str | None = None) -> dict:
+    def audited(self, lid: str, decision: str, note: str | None = None) -> dict:
+        """License fields from an audited license text (curated/license_audit/licenses.yaml)."""
+        t = self.texts[lid]
+        return {"license_id": t["license_id"], "license_name": t["license_name"], "license_tier": t["tier"],
+                "license_conditions": sorted({c["type"] for c in t.get("conditions") or []}),
+                "license_use_cases": t["use_cases"], "license_decision": decision,
+                "license_treatment_note": note or t.get("treatment_note"), "license_url": t["license_url"]}
+
+    def classify(self, family: str, tag: str | None, model_id: str | None = None, name: str | None = None) -> dict:
         c = self.lookup(family, model_id)
         if c:
             conds = [x["type"] if isinstance(x, dict) else x for x in c.get("conditions", [])]
             return {"license_id": c.get("license_id") or tag or f"LicenseRef-{slug(c['license_name'])}",
-                    "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
+                    "license_name": c.get("license_name"), "license_tier": c["tier"], "license_conditions": sorted(set(conds)),
                     "license_use_cases": c.get("use_cases") or self.use_cases[c["tier"]],
                     "license_decision": "curated",
                     "license_treatment_note": c.get("treatment_note") or (
                         f"* Open question: {c['open_question']}" if c.get("open_question") else None),
                     "license_url": c.get("license_url")}
+        lid = self.names.get((name or "").strip().lower()) if (tag or "other").lower() == "other" else None
+        if lid:
+            return self.audited(lid, "rule")
         rule = self.rules.get((tag or "").lower()) if tag else None
+        if rule and rule.get("audited_license"):
+            return self.audited(rule["audited_license"], "rule")
         if rule:
             tier = rule["tier"]
             note = rule.get("treatment_note")
@@ -149,6 +166,32 @@ class Licenser:
                 "license_conditions": d.get("conditions", []),
                 "license_use_cases": self.use_cases[d["tier"]], "license_decision": "default_e",
                 "license_treatment_note": None, "license_url": None}
+
+
+PARENT_RELATIONS = ("finetune", "merge", "adapter", "quantized")
+
+
+def known_licenses(mdf: pd.DataFrame, overrides: dict) -> dict[str, dict]:
+    """License tag, license name and declared base models of every ingested model, and of the parents outside
+    the catalog that tools/license_scan.py read."""
+    out = {}
+    for path in [CURATED.parent / "data" / "license_scan" / "scan.jsonl.gz"]:
+        if path.exists():
+            with gzip.open(path, "rt") as f:
+                for r in map(json.loads, f):
+                    tag = r.get("license")
+                    out[r["model_id"]] = {"family": family_of(r["model_id"]), "name": r.get("license_name"),
+                                          "tag": (tag[0] if isinstance(tag, list) and tag else tag) or None,
+                                          "bases": [b for b in r.get("base_model") or [] if "/" in b]}
+    for _, m in mdf.iterrows():
+        mid = m["model_id"]
+        ov = overrides.get(mid, {}).get("set", {})
+        bm = json.loads(m["base_models"] or "{}")
+        bases = [ov["base_model"]] if ov.get("base_model") else []
+        bases += [b for rel in PARENT_RELATIONS for b in bm.get(rel, []) if b not in bases and "/" in b]
+        out[mid] = {"family": ov.get("family") or family_of(mid), "tag": m["license"], "name": m.get("license_name"),
+                    "bases": bases}
+    return out
 
 
 # ---- tasks the Hub's pipeline tag gets wrong or can not express (2026-12-22). Names only, and only
@@ -307,7 +350,9 @@ def main() -> int:
             out[t["id"]] = "fits" if mem_gb <= fit_frac * u else ("tight" if mem_gb <= u else "no")
         return out
 
-    parent_tag = {r["model_id"]: r["license"] for _, r in mdf.iterrows() if r.get("license")}
+    lineage = Lineage(lic, family_of, known_licenses(mdf, overrides),
+                      (load_yaml(CURATED / "license_lineage.yaml") or {}).get("models"),
+                      (load_yaml(CURATED / "license_files.yaml") or {}).get("models"))
     for _, m in mdf.iterrows():
         mid = m["model_id"]
         tags = json.loads(m["tags"] or "[]")
@@ -390,8 +435,10 @@ def main() -> int:
             secondary += ["vision.reasoning", "vision.ocr_document"]
         secondary += extra_tasks(mid, sa)
         secondary = [s for s in secondary if s in v1 and s != sa]
-        l = lic.classify(fam, m["license"], mid)
-        if (not base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B")
+        l = dict(lineage.resolve(mid))
+        license_from = l.pop("license_from", None)
+        l.pop("license_name", None)
+        if (not base and mid not in lineage.reviewed and l["license_decision"] == "rule" and l["license_tier"] == "A"
                 and RESTRICTED_PARENT.search(mid.split("/")[-1]) and not NEW_GEMMA.search(mid.split("/")[-1])):
             # 2026-12.1 fix: the name says Llama or Gemma (both carry their own licenses) but no base
             # model is declared, so the permissive Hub tag may not be the governing license. Hold at E
@@ -399,20 +446,6 @@ def main() -> int:
             l = {**l, "license_tier": "E", "license_use_cases": lic.use_cases["E"], "license_decision": "rule",
                  "license_treatment_note": "* Name indicates a Llama or Gemma derivative but no base model is "
                                            "declared; held at E until the parent license is checked."}
-        if base and l["license_decision"] == "rule" and l["license_tier"] in ("A", "B", "C"):
-            # 2026-12.2 fix (R6): a derivative that declares its base model cannot be more permissive than
-            # that base. The base's tier comes from the curated audit or, failing that, from the base's own
-            # Hub license tag when the base is in the catalog; an unknown base (tier E) changes nothing.
-            pfam = family_of(base)
-            ptag = parent_tag.get(base)
-            if lic.lookup(pfam, base) or ptag:
-                pl = lic.classify(pfam, ptag, base)
-                if pl["license_tier"] != "E" and TIER_RANK[pl["license_tier"]] > TIER_RANK[l["license_tier"]]:
-                    l = {**l, "license_tier": pl["license_tier"], "license_use_cases": lic.use_cases[pl["license_tier"]],
-                         "license_conditions": sorted(set(l["license_conditions"]) | set(pl["license_conditions"])),
-                         "license_decision": "rule",
-                         "license_treatment_note": f"* Inherits tier {pl['license_tier']} from its declared base model "
-                                                   f"{base} ({pl['license_id']}), which is stricter than its own tag."}
         gated = str(m["gated"]).lower() not in ("false", "none", "")
 
         base_rec = {
@@ -420,7 +453,7 @@ def main() -> int:
             "secondary_sub_areas": secondary, "release_date": m["created_at"],
             "params_total": params, "params_active": act, "role": role, "size_band": band,
             "context_length": int(kv["context_length"]) if kv.get("context_length") else None,
-            **{k: v for k, v in l.items() if k != "license_url"},
+            **{k: v for k, v in l.items() if k != "license_url"}, "license_from": license_from,
             "license_url": l["license_url"] or m["license_link"],
             "gated_access": gated,
             "speed_unit": SPEED_UNIT_BY_SA[sa] if sa in SPEED_UNIT_BY_SA else SPEED_UNIT.get(area),
@@ -543,23 +576,6 @@ def main() -> int:
                             "notes": None})
         if mid_band:
             prune_mid_band(records, orig_idx, fit_tiers, edge_max_note=MID_NOTE)
-
-    # 2026-12.2 fix (R6, transitive): a base model can itself inherit a stricter tier from its own base, so the
-    # inheritance is repeated over the catalog's originals until nothing changes. Only rule-decided A/B/C records
-    # move, and only to a stricter tier; an unknown base (tier E) changes nothing.
-    for _ in range(10):
-        tier_of = {r["model_id"]: r["license_tier"] for r in records if not r["is_variant"]}
-        moved = 0
-        for r in records:
-            p = tier_of.get(r.get("base_model") or "")
-            if (p and p != "E" and r.get("license_decision") == "rule" and r["license_tier"] in ("A", "B", "C")
-                    and TIER_RANK[p] > TIER_RANK[r["license_tier"]]):
-                r.update({"license_tier": p, "license_use_cases": lic.use_cases[p],
-                          "license_treatment_note": f"* Inherits tier {p} from its declared base model {r['base_model']}, "
-                                                    f"which is stricter than its own tag."})
-                moved += 1
-        if not moved:
-            break
 
     # de-duplicate ids (two repos can yield the same quant label; keep the first = most downloaded)
     seen, uniq = set(), []

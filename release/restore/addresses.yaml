@@ -1,0 +1,17 @@
+# Where the scores that the release leaves out can be read again. `tools/restore_scores.py pin` turns each entry into
+# a fixed version for one snapshot (release/restore/<snapshot>.json). Keys are source ids of config/sources.yaml.
+#   github + path        the last commit of the file up to the snapshot date
+#   hf_dataset + path    the last dataset revision up to the snapshot date; path may hold a *
+#   url                  a file that its owner overwrites in place: read as it is today, or from a web.archive.org copy
+#   model_cards          each model card at the revision the snapshot read
+open_llm_leaderboard_v2: {hf_dataset: open-llm-leaderboard/contents, path: "data/train-*.parquet"}
+bigcodebench: {hf_dataset: bigcode/bigcodebench-results, path: "data/train-*.parquet"}
+openvlm: {url: "http://opencompass.openxlab.space/assets/OpenVLM.json"}
+vbench: {url: "https://vchitect-vbench-leaderboard.hf.space/config"}
+livecodebench: {github: LiveCodeBench/livecodebench.github.io, path: build/performances_generation.json}
+longbench_v2: {github: longbench2/longbench2.github.io, path: index.html}
+videomme: {github: video-mme/video-mme.github.io, path: home_page.html}
+mmau: {github: Sakshi113/mmau_homepage, path: leaderboard_data_v15_parsed.json}
+omnibench: {github: multimodal-art-projection/OmniBench, branch: gh-pages, path: leaderboard_data.json}
+voicebench: {github: MatthewCYM/VoiceBench, path: docs/index.html}
+hf_model_index: {model_cards: true}

@@ -41,35 +41,118 @@ rules:
 
   # --- Tier C: copyleft ---
   - {id: gpl-3.0, spdx: GPL-3.0-only, tier: C, conditions: [copyleft_scope]}
+  - {id: gpl-2.0, tier: C, conditions: [], audited_license: gpl-2.0}
   - {id: agpl-3.0, spdx: AGPL-3.0-only, tier: C, conditions: [copyleft_scope], note: "Network-use clause; saas verdict needs audit."}
   - {id: cc-by-sa-4.0, spdx: CC-BY-SA-4.0, tier: C, conditions: [attribution, copyleft_scope]}
 
   # --- Tier D: non-commercial ---
   - {id: cc-by-nc-4.0, spdx: CC-BY-NC-4.0, tier: D, conditions: [attribution, non_commercial]}
+  - {id: cc-by-nc-3.0, tier: D, conditions: [], audited_license: cc-by-nc-3.0}
+  - {id: cc-by-nc-2.0, tier: D, conditions: [], audited_license: cc-by-nc-2.0}
   - {id: cc-by-nc-sa-4.0, spdx: CC-BY-NC-SA-4.0, tier: D, conditions: [attribution, non_commercial, copyleft_scope]}
   - {id: cc-by-nc-nd-4.0, spdx: CC-BY-NC-ND-4.0, tier: D, conditions: [attribution, non_commercial]}
 
-  # --- Use-based restriction licenses: expected B, need audit ---
-# * When audited: OpenRAIL-style use restrictions are classified B (aup), the
-#   strict reading, with a treatment_note.
-  - {id: openrail, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
-  - {id: openrail++, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
-  - {id: creativeml-openrail-m, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
-  - {id: bigscience-openrail-m, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
-  - {id: bigscience-bloom-rail-1.0, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  # audited_license: the text behind this tag has been read and its clauses quoted
+  # (curated/license_audit/licenses.yaml, the entry with this id); tier, conditions, verdicts and note come
+  # from there. The tier here must match it (tests/test_license_lineage.py).
 
-  # --- Bespoke family licenses: expected B, need audit (conditions UNVERIFIED) ---
-  - {id: llama2, tier: E, expected_tier: B, conditions: [], requires_audit: true}
-  - {id: llama3, tier: E, expected_tier: B, conditions: [], requires_audit: true}
-  - {id: llama3.1, tier: E, expected_tier: B, conditions: [], requires_audit: true}
-  - {id: llama3.2, tier: E, expected_tier: B, conditions: [], requires_audit: true}
-  - {id: llama3.3, tier: E, expected_tier: B, conditions: [], requires_audit: true}
-  - {id: llama4, tier: E, expected_tier: B, conditions: [], requires_audit: true}
-  - {id: gemma, tier: E, expected_tier: B, conditions: [], requires_audit: true}
+  # --- Use-based restriction licenses ---
+  - {id: openrail, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  - {id: openrail++, tier: B, conditions: [], audited_license: LicenseRef-openrail-pp-m}
+  - {id: creativeml-openrail-m, tier: B, conditions: [], audited_license: creativeml-openrail-m}
+  - {id: bigscience-openrail-m, tier: E, expected_tier: B, conditions: [aup], requires_audit: true}
+  - {id: bigscience-bloom-rail-1.0, tier: B, conditions: [], audited_license: LicenseRef-bigscience-bloom-rail-1.0}
+
+  # --- Bespoke family licenses ---
+  - {id: openmdw-1.1, tier: A, conditions: [], audited_license: LicenseRef-openmdw-1.1}
+  - {id: apple-amlr, tier: D, conditions: [], audited_license: LicenseRef-apple-amlr}
+  - {id: fair-noncommercial-research-license, tier: D, conditions: [], audited_license: LicenseRef-fair-nc-research-1.0}
+  - {id: llama2, tier: B, conditions: [], audited_license: LicenseRef-llama2}
+  - {id: llama3, tier: B, conditions: [], audited_license: LicenseRef-llama3}
+  - {id: llama3.1, tier: B, conditions: [], audited_license: LicenseRef-llama3.1}
+  - {id: llama3.2, tier: B, conditions: [], audited_license: LicenseRef-llama3.2}
+  - {id: llama3.3, tier: B, conditions: [], audited_license: LicenseRef-llama3.3}
+  - {id: llama4, tier: B, conditions: [], audited_license: LicenseRef-llama4}
+  - {id: gemma, tier: B, conditions: [], audited_license: LicenseRef-gemma}
 
   # --- Catch-alls ---
   - {id: other, tier: E, conditions: [], requires_audit: true}
   - {id: unknown, tier: E, conditions: [], requires_audit: true}
+
+# Custom licenses the Hub tags "other": the card's license_name says which one. Exact spellings seen on the Hub,
+# taken at the publisher's word like a Hub tag; the ids are entries of curated/license_audit/licenses.yaml.
+license_names:
+  LicenseRef-nvidia-open-model: [nvidia-open-model-license, nvidia-open-model-license-agreement]
+  LicenseRef-nvidia-nemotron-open-model: [nvidia-nemotron-open-model-license]
+  LicenseRef-lfm-open-1.0: [lfm1.0]
+  LicenseRef-openmdw-1.1: [openmdw-1.1, openmdw1.1-license]
+  LicenseRef-minimax-h3-community: [minimax-h3-community-license-agreement, minimax-h3-community-license, minimax-h3-community]
+  LicenseRef-minimax-h3-image-community: [minimax-h3-image-community-license-agreement]
+  LicenseRef-qwen-research: [qwen-research]
+  LicenseRef-flux1-dev-nc: [flux-1-dev-non-commercial-license]
+  LicenseRef-flux-nc-2.1: [flux-non-commercial-v2.1]
+  LicenseRef-flux-kommunity-1.0: [flux-kommunity-license]
+  LicenseRef-tongyi-qianwen: [tongyi-qianwen, tongyi-qianwen-license-agreement]
+  LicenseRef-qwen-community-1.0: [qwen-community-license-1.0]
+  LicenseRef-hai-def: [health-ai-developer-foundations]
+  LicenseRef-krea-2-community: [krea-2-community-license]
+  LicenseRef-faipl-1.0-sd: [fair-ai-public-license-1.0-sd, faipl-1.0-sd]
+  LicenseRef-mistral-5-ecosystem-owl: [mistral-5-ecosystem-open-weight-license]
+  LicenseRef-gemma: [gemma-terms-of-use]
+  LicenseRef-llama3: [llama3, llama-3]
+  LicenseRef-llama4: [llama4]
+  LicenseRef-glm-5.3: [glm-5.3]
+  LicenseRef-nvidia-segformer: [nvidia-segformer]
+  LicenseRef-meta-sam: [sam-license]
+  LicenseRef-coqui-cpml-1.0: [coqui-public-model-license]
+  apache-2.0: [apache-2.0]
+  bsd-3-clause: [bsd-3-clause]
+  cc-by-nc-4.0: [cc-by-nc-4.0]
+  LicenseRef-falcon-tii: [falcon-llm-license, falcon-mamba-7b-license]
+  LicenseRef-deepseek-model-1.0: [deepseek-license]
+  LicenseRef-ltx-2-community: [ltx-2-community-license-agreement, ltx-2-community-license]
+  LicenseRef-ltx-2.x-community: [ltx-2.x-community-license-agreement]
+  LicenseRef-stability-community: [stable-audio-community, stable-video-diffusion-community]
+  LicenseRef-stability-nc-research: [stable-video-diffusion-1-1-nc-community]
+  LicenseRef-circlestone-nc-1.2: [circlestone-labs-non-commercial-license, circlestone-labs-non-commercial]
+  LicenseRef-fair-nc-research-1.0: [fair-noncommercial-research, fair-noncommercial-research-license]
+  LicenseRef-dinov3: [dinov3-license]
+  LicenseRef-kimi-k3: [kimi-k3]
+  LicenseRef-kimi-k3.1-pro: [kimi-k3.1-pro]
+  LicenseRef-ace-music-v1-flash: [ace-music-v1-flash-community-license]
+  LicenseRef-amazon-ergo: [amazon-ergo-open-weight-license]
+  LicenseRef-nyra-nc: [nyra-health-non-commercial-research]
+  LicenseRef-hyperclovax-seed: [hyperclovax-seed]
+  LicenseRef-kohaku-1.0: [kohaku-license-1.0]
+  LicenseRef-stellon-labs-community: [stellon-labs-community-license]
+  LicenseRef-bilge-community-1.0: [bilge-community-1.0]
+  LicenseRef-tongyi-qianwen-research: [tongyi-qianwen-research]
+  LicenseRef-chameleon-research: [chameleon-research-license]
+  LicenseRef-kanana-open: [kanana-open-license]
+  LicenseRef-mel-nc: [mel-nc]
+  LicenseRef-mistral-research: [mrl, mistral-research-license, mistral-ai-research-license]
+  LicenseRef-inf-opencoder: [inf]
+  LicenseRef-cogvlm: [cogvlm2]
+  LicenseRef-bilibili-model: [bilibili-model-license]
+
+# The same for a card with no license name we know: where its license link, or a link in the card's license
+# section, points. Text to find in the address -> audited license. Read by tools/build_license_files.py.
+license_links:
+  github.com/NVlabs/SegFormer: LicenseRef-nvidia-segformer
+  Qwen/Qwen2.5-72B-Instruct/blob/main/LICENSE: LicenseRef-qwen
+  THUDM/CogVideoX-5b/blob/main/LICENSE: LicenseRef-cogvideox
+  THUDM/CogVideoX-5b-I2V/blob/main/LICENSE: LicenseRef-cogvideox
+  THUDM/glm-4v-9b/blob/main/LICENSE: LicenseRef-glm-4
+  deepseek-ai/DeepSeek-LLM/blob/HEAD/LICENSE-MODEL: LicenseRef-deepseek-model-1.0
+  deepseek-ai/deepseek-LLM/blob/main/LICENSE-MODEL: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-MoE/blob/main/LICENSE-MODEL: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-V2/blob/main/LICENSE-MODEL: LicenseRef-deepseek-model-1.0
+  deepseek-ai/DeepSeek-Math/blob/main/LICENSE-MODEL: LicenseRef-deepseek-model-1.0
+  Lightricks/LTX-2/blob/main/LICENSE-2_x: LicenseRef-ltx-2.x-community
+  Lightricks/LTX-2.3/blob/main/LICENSE: LicenseRef-ltx-2.x-community
+  Lightricks/LTX-2/blob/main/LICENSE: LicenseRef-ltx-2-community
+  black-forest-labs/FLUX.2-klein-9B/blob/main/LICENSE.md: LicenseRef-flux-nc-2.1
+  black-forest-labs/FLUX.2-dev/blob/main/LICENSE.txt: LicenseRef-flux-nc-2.1
 
 # --- Edge cases applied by classify.py (strict policy, all carry a treatment_note) ---
 edge_cases:

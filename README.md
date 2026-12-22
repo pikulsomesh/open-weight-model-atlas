@@ -19,6 +19,7 @@ Pick a task and a device. The atlas shows the best free-to-download ("open-weigh
 | Follow new models and new best picks | [What's new](https://pikulsomesh.github.io/open-weight-model-atlas/whats-new.html) |
 | Download the data as tables | [Get the data](https://pikulsomesh.github.io/open-weight-model-atlas/downloads.html) |
 | Run a set of models on my own computer | [Local kit](kit/README.md) |
+| Time models on my own computer | [Speed test](https://pikulsomesh.github.io/open-weight-model-atlas/speeds.html) |
 
 ## What it covers
 
@@ -34,9 +35,11 @@ Current totals, and what each one counts, are on the [Research page](https://pik
 
 Every number says where it comes from, and the three kinds are never mixed silently:
 
-- **MEASURED:** we, or a community member, ran it.
+- **MEASURED:** we ran it.
 - **PUBLISHED:** it comes from a paper, model card or leaderboard.
 - **PREDICTED:** we calculated it.
+
+Speeds that people send from their own computers are **USER-REPORTED**. They have their own page and change no score or pick.
 
 Many listed models have no quality score yet. The atlas shows them as unscored and leaves them out of the top picks.
 
@@ -44,7 +47,7 @@ Many listed models have no quality score yet. The atlas shows them as unscored a
 
 ## Help improve it
 
-- **Speed results from your machine** are the most useful contribution, especially from GPUs and Macs. [CONTRIBUTING.md](CONTRIBUTING.md) has the steps.
+- **Speed results from your machine** are the most useful contribution, especially from GPUs and Macs. One command runs the [speed test](speedtest/README.md), and you see the result before you decide to share it.
 - **A wrong number, license or missing model?** [Open an issue](https://github.com/pikulsomesh/open-weight-model-atlas/issues/new) with a link to the source.
 
 ## For developers
@@ -65,6 +68,7 @@ API keys are read from environment variables only. Never commit `.env`.
 | `curated/` | Hand-checked data: license audit, model overrides, quantization retention |
 | `pipeline/` | Ingest, classify, estimate, normalize, build, validate |
 | `bench/`, `quality/`, `retention/` | Speed, quality and compression-loss tests |
+| `speedtest/` | Speed test for anyone's computer, and the checks on shared results |
 | `kit/`, `router/` | Local kit and the router that loads one model at a time |
 | `site/` | The website (plain HTML, CSS and JavaScript) |
 | `snapshots/` | Dated copies of the data |

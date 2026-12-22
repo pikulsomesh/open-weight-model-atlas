@@ -63,7 +63,7 @@ Since v0.3.0 the atlas covers models ≤ 4B parameters, so tiers above 16 GB add
 | `gh_macos_arm64` | GitHub-hosted arm64 macOS runner, `macos-15` | Apple M1, 3 vCPU (VM) | 7 GB | Apple GPU (availability in the VM recorded per run) | VERIFIED 2026-11-30 ([docs](https://docs.github.com/en/actions/reference/runners/github-hosted-runners)) |
 | `maintainer_mac_mini_m2_16g` | Maintainer's Mac mini | Apple M2, 8-core (4P + 4E) | 16 GB unified | M2 10-core GPU | UNVERIFIED (confirm with `system_profiler`) |
 
-Every MEASURED speed entry names its `machine_id` and logs the actual CPU model, core count, OS and backend version. Community submissions add their own machines.
+Every MEASURED speed entry names its `machine_id` and logs the actual CPU model, core count, OS and backend version. Speeds people send from their own computers are USER-REPORTED and kept apart (`speedtest/README.md`).
 
 **Why the CPU-tier bandwidth is not filled in:** cloud VMs don't publish memory channel count or DIMM speed. The bench job measures it with a STREAM-style triad instead. A laptop-style figure (dual-channel DDR4-3200 = 51.2 GB/s, DERIVED) is kept for comparison only.
 

@@ -60,6 +60,16 @@ CODE_PATHS = ["pipeline", "config", "curated", "bench/calibration", "bench/lib",
               "pyproject.toml", "LICENSE", "DATA_LICENSE"]
 CODE_EXCLUDE = re.compile(r"^(curated/license_batches/|curated/lit_triage|data/measured/quality/(items|anchors)/)")
 
+RESTORE_NOTE = """You can fetch them yourself. This reads each left-out value from its own source, at the version the snapshot used where the source keeps versions, recomputes the values that depend on it, and writes the complete file only if its checksum (SHA-256) is `SHA`:
+
+```
+mkdir -p rebuild && cd rebuild
+tar -xzf ../pipeline-SNAP.tar.gz && pip install -e .
+python tools/restore_scores.py restore --public ../atlas-SNAP.json --out ../atlas-SNAP-full.json
+```
+
+If a source is gone or has changed, the script names it and writes nothing. The fetched scores are for your own checks: each source's terms apply to them, not the license of this package."""
+
 
 def sha256(path: Path) -> str:
     return build_croissant.sha256(path)
@@ -121,6 +131,22 @@ def public_raw(raw: Path, sources: dict, manifest: Path) -> tuple[dict[str, byte
     return files, report
 
 
+def current_files(spec: dict) -> dict[str, bytes]:
+    """Files of the pipeline archive taken from today's repository, not from the build commit: the license text, the
+    rebuild check and, if recorded, the script and addresses that fetch the left-out scores."""
+    names = ["DATA_LICENSE", "tools/check_release_rebuild.py"]
+    if spec.get("restore"):
+        names += ["tools/restore_scores.py", spec["restore"]]
+    return {n: (ROOT / n).read_bytes() for n in names}
+
+
+def restore_note(snap: str, spec: dict) -> str:
+    if not spec.get("restore"):
+        return "Look the values up at the links; this version has no script that fetches them."
+    pins = json.loads((ROOT / spec["restore"]).read_text())
+    return RESTORE_NOTE.replace("SNAP", snap).replace("`SHA`", f"`{pins['restored_sha256']}`")
+
+
 def snapshot_code(spec: dict, sources: dict, atlas: dict) -> dict[str, bytes]:
     """The pipeline as it was when it built the snapshot (build commit + the snapshot's patch)."""
     with tempfile.TemporaryDirectory() as tmp:
@@ -136,7 +162,7 @@ def snapshot_code(spec: dict, sources: dict, atlas: dict) -> dict[str, bytes]:
                            env={"PATH": "/usr/bin:/bin", "GIT_CEILING_DIRECTORIES": str(t.parent)})
         files = {f.relative_to(t).as_posix(): f.read_bytes() for f in t.rglob("*") if f.is_file()}
     files = {k: v for k, v in files.items() if not CODE_EXCLUDE.search(k)}
-    files["tools/check_release_rebuild.py"] = (ROOT / "tools" / "check_release_rebuild.py").read_bytes()
+    files.update(current_files(spec))
     # normalize reads the previous reference models from here; it needs their ids, not their scores
     prev = [{**r, "model_id": r["previous_model_id"], "value": None} for r in atlas["references"]
             if r.get("previous_model_id")]
@@ -299,7 +325,7 @@ def build(snap: str, raw: Path | None, out: Path, release_date: str) -> dict:
                             + (f" ({r['left_out']})" if r["left_out"] else "") + "." for r in report)
     write_json(out / f"croissant-{snap}.json", croissant(out, snap, public), indent=1)
     n = build_croissant.summarize(public)
-    stats = {"release_date": release_date, "build_date": str(spec["build_date"]), "raw_note": raw_note, "extra_rows": extra_rows,
+    stats = {"release_date": release_date, "build_date": str(spec["build_date"]), "raw_note": raw_note, "restore_note": restore_note(snap, spec), "extra_rows": extra_rows,
              "full_sha256": spec["sha256"], **{k: v for k, v in n.items() if isinstance(v, int)},
              "scores_shared": sum(c["shared"] for c in counts.values()),
              "scores_withheld": sum(c["withheld"] for c in counts.values()),

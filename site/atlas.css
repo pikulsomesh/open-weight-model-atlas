@@ -112,6 +112,9 @@ blockquote.clause { margin: 6px 0; padding: 4px 10px; border-left: 3px solid var
 @media (max-width: 640px) { .lic-guide-row { grid-template-columns: 1fr; } .lic { white-space: normal; } }
 .detail .lic-block { grid-column: 1 / -1; }
 .lic-card { max-width: 900px; }
+.lic-verdict { font-size: 1.05em; margin: 6px 0 10px; }
+.lic-why { border-left: 3px solid var(--line); padding-left: 10px; }
+.lic-duties { margin: 4px 0 10px; padding-left: 20px; }
 .lic-card table.can-i { max-width: 720px; }
 .controls select { max-width: 100%; }
 .controls .row > label { max-width: 100%; }

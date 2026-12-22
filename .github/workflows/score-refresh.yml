@@ -1,0 +1,76 @@
+# Adds or re-reads named score sources without the ~2 h full ingest: takes the raw snapshot main was
+# built from (data/live/raw_source.json), re-runs only the named leaderboard adapters on it, rebuilds,
+# checks that no score moved outside the sub-areas those sources feed (tools/score_changes.py), and
+# commits the result to the pushed branch for a PR.
+#
+# Trigger: a push to claude/** whose head commit message contains "[scores sources=<id>,<id> metrics=<m>,<m>]"
+# (source ids from config/sources.yaml). Such a push skips data-build (see its gate job).
+name: score-refresh
+
+on:
+  push:
+    branches: ["claude/**"]
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: score-refresh-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  rebuild:
+    if: contains(github.event.head_commit.message, '[scores ')
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      HF_TOKEN: ${{ secrets.HF_TOKEN }}
+      GH_TOKEN: ${{ github.token }}
+      MSG: ${{ github.event.head_commit.message }}
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11", cache: pip}
+      - run: pip install -e ".[dev]"
+      - name: Options
+        id: opts
+        run: |
+          opt() { printf '%s' "$MSG" | grep -oE '\[scores [^]]*\]' | head -1 | grep -oE "$1=[A-Za-z0-9_,]+" | cut -d= -f2 | tr ',' ' '; }
+          echo "sources=$(opt sources)" >> "$GITHUB_OUTPUT"; echo "metrics=$(opt metrics || true)" >> "$GITHUB_OUTPUT"
+          echo "artifact=$(jq -r .artifact data/live/raw_source.json)" >> "$GITHUB_OUTPUT"
+          echo "run=$(jq -r .run_id data/live/raw_source.json)" >> "$GITHUB_OUTPUT"
+          cat "$GITHUB_OUTPUT"; cp site/data/atlas.json /tmp/old.json
+      - uses: actions/download-artifact@v4
+        with: {name: '${{ steps.opts.outputs.artifact }}', path: raw/, run-id: '${{ steps.opts.outputs.run }}', github-token: '${{ github.token }}'}
+      - run: python -m pytest -q tests
+      - name: Re-read the named sources, rebuild
+        run: |
+          python -m pipeline.ingest_benchmarks --only ${{ steps.opts.outputs.sources }} --append
+          python -m pipeline.ingest_benchmarks --only atlas_measured --append
+          make build
+          make license-batches
+          make validate
+          python tools/build_site_meta.py
+          python tools/annotate_demo_models.py
+          python tools/build_kits.py
+          python tools/coverage_audit.py
+      - name: What changed
+        run: |
+          mkdir -p docs/reports
+          python tools/score_changes.py /tmp/old.json site/data/atlas.json --metrics ${{ steps.opts.outputs.metrics }} \
+            > docs/reports/score_changes.md || echo "::warning::scores moved outside the named sources' sub-areas; read docs/reports/score_changes.md"
+          head -c 60000 docs/reports/score_changes.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: {name: 'raw-${{ github.run_id }}', path: raw/, retention-days: 90}
+      - name: Commit
+        run: |
+          jq -n --arg a "raw-${GITHUB_RUN_ID}" --arg r "${GITHUB_RUN_ID}" --arg d "$(date -u +%F)" \
+            '{artifact:$a, run_id:$r, mode:"scores", date:$d}' > data/live/raw_source.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add site/data bench/catalog.json bench/queue data/live curated/license_batches curated/match_review.csv docs/reports
+          git commit -qm "data: score sources ${{ steps.opts.outputs.sources }} (run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do git pull --rebase --autostash -X theirs -q origin "${GITHUB_REF_NAME}" && git push -q origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep $((i * 10)); done
+          exit 1
