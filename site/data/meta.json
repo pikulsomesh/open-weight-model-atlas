@@ -764,6 +764,15 @@
   },
   "fits_fraction": 0.9
  },
+ "speed_basis": {
+  "cpu": "Based on speeds measured on GitHub's x64 servers.",
+  "apple": "Based on 12 published speeds on 6 devices of this kind.",
+  "gpu": "Based on 10 published speeds on 10 devices of this kind.",
+  "jetson": "Based on 7 published speeds on 1 device of this kind.",
+  "mobile": "Based on 4 published speeds on 1 device of this kind.",
+  "sbc": "Based on 11 published speeds on 1 device of this kind.",
+  "precision_not_logged": "The weight precision of this run was not recorded (32-bit or 16-bit); re-check planned."
+ },
  "edge": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,

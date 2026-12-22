@@ -1,17 +1,10 @@
-"""Bandwidth-based LLM decode-speed estimates per compute tier, calibrated on MEASURED runs.
+"""Measured and predicted speeds per compute tier.
 
-Model (docs/project-knowledge/04_compute_tiers.md, 06_speed_protocol.md):
+calibrate() summarizes how well "bandwidth x efficiency / file size" describes our llama.cpp runs (paper figure input).
+Predictions for the site come from pipeline/speed_model.py: they carry a low-high range, count only the weights a
+mixture-of-experts model reads per token, and use published speeds for devices we have not measured.
 
-    gen_tok_s ~= bandwidth_gbps * 1e9 * efficiency[backend] / bytes_read_per_token
-
-bytes_read_per_token is approximated by the GGUF file size (all weights are streamed
-once per generated token at batch 1). efficiency[backend] is fitted from bench CSVs:
-for every MEASURED tg128 row at context depth 0 that has an in-job STREAM triad
-bandwidth, efficiency = tok_s * file_bytes / (triad_gbps * 1e9). The fitted value is
-the median across rows; its error is reported by leave-one-out MAPE.
-
-Every output of `estimate()` is PREDICTED evidence. With no calibration for a backend,
-no estimate is produced (no guessed fudge factor).
+Every output of `estimate()` is PREDICTED evidence; where the data cannot support a prediction there is none.
 
 `python -m pipeline.estimate_speed` (no subcommand, as `make build` runs it) calibrates
 and, if raw/records_base.json exists, writes raw/speed.json = {record_id: {tier_id: entry}}:
@@ -21,7 +14,7 @@ the remaining tiers where compute_fit is not "no".
 CLI:
     python -m pipeline.estimate_speed calibrate [results_glob ...]
     python -m pipeline.estimate_speed speed-json
-    python -m pipeline.estimate_speed estimate --size-gb 4.7 --tier cpu_4c_16g [--backend llama_cpp_cpu]
+    python -m pipeline.estimate_speed estimate --size-gb 4.7 --tier cpu_4c_16g [--quant Q4_K_M] [--active-share 1]
 """
 from __future__ import annotations
 
@@ -37,11 +30,20 @@ from pathlib import Path
 
 import yaml
 
+from . import speed_model
+
 ROOT = Path(__file__).resolve().parent.parent
 TIERS = ROOT / "config" / "compute_tiers.yaml"
 CALIB_DIR = ROOT / "bench" / "calibration"
 CALIB_JSON = CALIB_DIR / "backend_efficiency.json"
-DEFAULT_GLOBS = ["bench/results/*.csv", "bench/results/community/*.csv"]
+DEFAULT_GLOBS = ["bench/results/*.csv"]
+
+
+def half_precision_rows() -> set[tuple[str, str]]:
+    """(run_id, model_id) of PyTorch rows labelled FP32 that ran in the checkpoint's FP16/BF16 (06_speed_protocol.md,
+    2026-12-22 change). They are not FP32 speeds, so load_rows drops them. The list is added with the re-runs."""
+    f = ROOT / "bench" / "half_precision_runs.csv"
+    return {(r["run_id"], r["model_id"]) for r in csv.DictReader(open(f))} if f.exists() else set()
 
 
 def half_precision_rows() -> set[tuple[str, str]]:
@@ -171,30 +173,37 @@ def load_cached(path: Path) -> dict:
     return _parsed(path, path.stat().st_mtime_ns)
 
 
-def efficiency_for(backend: str, quant: str = "") -> float | None:
-    if CALIB_JSON.exists():
-        be = load_cached(CALIB_JSON)["backends"].get(backend)
-        if be:
-            fam = (be.get("by_quant_family") or {}).get(quant_family(quant)) if quant else None
-            return fam["efficiency"] if fam else be["efficiency"]
-    cfg = load_cached(TIERS)
-    return (cfg.get("backend_efficiency", {}).get(backend) or {}).get("value")
+def moe_models() -> set[str]:
+    """Models that read only part of their weights per token (mixture of experts), or whose active share is unknown.
+    Whole-file efficiencies do not describe them, so the fit leaves them out."""
+    f = RECORDS if RECORDS.exists() else ROOT / "site" / "data" / "atlas.json"
+    if not f.exists():
+        return set()
+    recs = json.loads(f.read_text())
+    return {r["model_id"] for r in (recs if isinstance(recs, list) else recs["records"]) if record_share(r) != 1.0}
 
 
-def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu", quant: str = "") -> dict | None:
-    """PREDICTED gen tok/s for a model whose weights are `size_gb` GB, on `tier_id`. None if
-    the tier has no bandwidth or the backend has no calibration."""
-    cfg = load_cached(TIERS)
-    tier = next((t for t in cfg["tiers"] if t["id"] == tier_id), None)
+def record_share(rec: dict) -> float | None:
+    return speed_model.active_share(rec.get("params_total"), rec.get("params_active"),
+                                    (rec.get("kv") or {}).get("n_experts"), rec["model_id"])
+
+
+def estimate(size_gb: float, tier_id: str, quant: str = "", share: float | None = 1.0) -> dict | None:
+    """PREDICTED gen tok/s, with a low-high range, for a file of `size_gb` GB on `tier_id`; `share` is the part of the
+    weights read per token (below 1 for mixture-of-experts models, None = unknown). None if the data cannot support a
+    prediction. Method and held-out errors: pipeline/speed_model.py, docs/project-knowledge/04_compute_tiers.md."""
+    tier = next((t for t in load_cached(TIERS)["tiers"] if t["id"] == tier_id), None)
     if tier is None:
         raise KeyError(tier_id)
-    bw = (tier.get("bandwidth_gbps") or {}).get("value")
-    eff = efficiency_for(backend, quant)
-    if not bw or eff is None or size_gb <= 0:
+    if not speed_model.MODEL_JSON.exists():
         return None
-    return {"value": round(bw * eff / size_gb, 2), "metric": "gen_tok_s", "evidence_level": "PREDICTED",
-            "backend": backend, "context_tokens": 0,
-            "source": f"bandwidth {bw} GB/s x efficiency {eff} / {size_gb:.2f} GB"}
+    p = speed_model.predict(load_cached(speed_model.MODEL_JSON), tier, size_gb, quant, share)
+    if p is None:
+        return None
+    return {**p, "metric": "gen_tok_s", "evidence_level": "PREDICTED",
+            "backend": {"cpu": "llama.cpp (CPU)", "sbc": "llama.cpp (CPU)", "mobile": "llama.cpp (CPU)",
+                        "apple": "llama.cpp (Metal)", "gpu": "llama.cpp (CUDA)"}.get(tier["class"], "GPU runtime"),
+            "context_tokens": 0}
 
 
 # Preferred machine per tier when several measured it (headline value).
@@ -222,6 +231,8 @@ def quant_slug(row: dict) -> str:
 def measured_entries(rows: list[dict]) -> dict:
     """{record_id: {tier_id: entry}} from MEASURED rows on machines that map to a tier."""
     out: dict = defaultdict(dict)
+    f = ROOT / "bench" / "unlogged_precision_models.csv"
+    unlogged = {(r["model_id"], r["task"]) for r in csv.DictReader(open(f))} if f.exists() else set()
     for r in rows:
         if r.get("status") != "ok" or not r.get("tier_id"):
             continue
@@ -237,7 +248,12 @@ def measured_entries(rows: list[dict]) -> dict:
         pref = PREFERRED_MACHINE.get(tier)
         if prev and (prev["machine_id"] == pref or (r["machine_id"] != pref and prev["backend"] != "llama_cpp_cpu")):
             continue
+        basis = {}
+        if r["backend"].startswith("pytorch_cpu") and r["quant"] == "FP32" and "loaded dtype" not in (r.get("notes") or "") \
+                and (r["model_id"], r["task"]) in unlogged:
+            basis = {"basis": "precision_not_logged"}
         out[rid][tier] = {
+            **basis,
             "value": float(r["value_mean"]), "metric": metric, "evidence_level": "MEASURED",
             "measured_by": r["measured_by"], "machine_id": r["machine_id"], "backend": r["backend"],
             "context_tokens": int(r["context_depth"] or 0),
@@ -279,18 +295,15 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
                 continue
             if tid in entries or (rec.get("compute_fit") or {}).get(tid) == "no" or not is_text_gen:
                 continue
-            backend = {"cpu": "llama_cpp_cpu", "apple": "llama_cpp_metal"}.get(t["class"], "llama_cpp_cuda")
-            q = rid.rsplit("::gguf-", 1)[-1] if "::gguf-" in rid else ""
-            est = estimate(rec.get("disk_gb") or 0, tid, backend, q) if rec.get("disk_gb") else None
-            # 2026-12.1 fix: no CPU-calibrated predictions on discrete-GPU tiers (they show published speeds only)
-            if est is None and backend != "llama_cpp_cpu" and t["class"] not in ("gpu", "gpu_node"):
-                est = estimate(rec.get("disk_gb") or 0, tid, "llama_cpp_cpu", q) if rec.get("disk_gb") else None
-                if est:
-                    est["source"] += " (CPU-calibrated efficiency borrowed; no data for this backend yet)"
+            q = rid.rsplit("::gguf-", 1)[-1] if "::gguf-" in rid else (rec.get("quant_type") or "")
+            est = estimate(rec.get("disk_gb") or 0, tid, q, record_share(rec))
             if est:
                 est["machine_id"] = None
                 est["measured_by"] = None
                 est["hardware"] = t.get("representative")
+                est["_source"] = {"kind": "derived", "title": "Speed prediction method and held-out errors",
+                                  "url": "https://anonymous.4open.science/r/edge-atlas/"
+                                         "docs/project-knowledge/04_compute_tiers.md#speed-estimation-predicted-rows"}
                 entries[tid] = est
                 n_est += 1
         if entries:
@@ -309,13 +322,14 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("estimate")
     e.add_argument("--size-gb", type=float, required=True)
     e.add_argument("--tier", required=True)
-    e.add_argument("--backend", default="llama_cpp_cpu")
+    e.add_argument("--quant", default="Q4_K_M")
+    e.add_argument("--active-share", type=float, default=1.0)
     sub.add_parser("speed-json")
     a = p.parse_args(argv)
     if a.cmd == "speed-json":
         return write_speed_json()
     if a.cmd == "estimate":
-        print(json.dumps(estimate(a.size_gb, a.tier, a.backend)))
+        print(json.dumps(estimate(a.size_gb, a.tier, a.quant, a.active_share)))
         return 0
     globs = getattr(a, "globs", DEFAULT_GLOBS)
     out = calibrate(globs)
@@ -323,6 +337,7 @@ def main(argv: list[str] | None = None) -> int:
         print("estimate_speed: no MEASURED tg128 rows with bandwidth yet; nothing calibrated.", file=sys.stderr)
     else:
         print(json.dumps(out, indent=2))
+        speed_model.main()
     if a.cmd is None:
         write_speed_json()
     return 0

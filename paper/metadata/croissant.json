@@ -124,7 +124,7 @@
    "description": "JSON Schema for atlas.json; every field's meaning and allowed values.",
    "contentUrl": "https://anonymous.4open.science/r/edge-atlas/config/atlas.schema.json",
    "encodingFormat": "application/schema+json",
-   "sha256": "b4b337e0faded629d4f9fd7cead94076b7cd0d22b5ec3f9da06411feac4b5d89"
+   "sha256": "2d9884ce11dcc8fe911754cc6f66ae729742e9ee4496601c3a52c09b219320e3"
   },
   {
    "@type": "cr:FileObject",

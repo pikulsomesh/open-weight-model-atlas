@@ -292,11 +292,11 @@ def main() -> int:
     vdf = none_nan(pd.read_parquet(vpath)) if vpath.exists() else pd.DataFrame()
     records, dropped = [], {}
 
-    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str) -> dict:
+    def fit_for(rec_area: str, mem_gb: float | None, fmt: str, qm: str, phone_ready: bool = False) -> dict:
         out = {}
         for t in tiers:
             cls = t["class"]
-            if fmt not in fmt_ok.get(cls, []) or (qm in gpu_only and cls not in cuda_classes) \
+            if (fmt not in fmt_ok.get(cls, []) and not (cls == "mobile" and phone_ready)) or (qm in gpu_only and cls not in cuda_classes) \
                     or (fmt == "mlx" and cls != "apple"):
                 out[t["id"]] = "no"
                 continue
@@ -455,13 +455,15 @@ def main() -> int:
             fmt = "pytorch_bin" if wgb else "safetensors"
         orig_slug = slug(qtype.replace(" (native)", "") if qtype else "original").replace("(", "").replace(")", "")
         mgb = staged["min_mem_gb"] if staged else memory(wgb)
+        # the Hub tags a repository that also holds converted files (ONNX, Core ML, LiteRT/TFLite, ExecuTorch)
+        phone_files = sorted(set(pipe["phone_file_tags"]) & {t.lower() for t in tags})
         records.append({**base_rec,
                         "id": f"{mid}::{orig_slug}", "variant_repo_id": mid, "variant_file": None,
                         "quant_method": qm, "native_low_bit": bool(low_bit), "quant_type": qtype,
                         "quant_bits": bits,
                         "bits_per_weight": round(wbytes * 8 / params, 2) if params and wbytes and not params_est else None,
                         "format": fmt, "disk_gb": round(wgb, 3) if wgb else None, "min_mem_gb": mgb,
-                        "compute_fit": fit_for(area, mgb, fmt, qm),
+                        "compute_fit": fit_for(area, mgb, fmt, qm, bool(phone_files)),
                         "evidence": {k: v for k, v in {
                             "params_total": ("PREDICTED" if params_est else "PUBLISHED") if params else None,
                             "params_active": ("PREDICTED" if mm or params_est else "PUBLISHED") if act else None,
@@ -476,6 +478,8 @@ def main() -> int:
                             params_fix or ("Parameter count PREDICTED from weight-file bytes at 2 bytes/parameter."
                                            if params_est else None),
                             staged["note"] if staged else None,
+                            f"The repository also holds phone-ready files ({', '.join(phone_files)}); phone fit assumes "
+                            "they need no more memory than the original weights." if phone_files and mgb else None,
                             "Reference ceiling (above the edge bound): published scores only, no variants, speed or cells."
                             if role == "reference" else None) if x) or None})
         orig_idx = len(records) - 1
