@@ -148,8 +148,8 @@ NOT_CLAIM = re.compile(r"\b(benchmark\w*|evaluat\w+|scores?|accuracy|BLEU|leader
                        r"does ?n[o']t|do not|cannot|only supports? .{0,40}(?:currently)|except|coming soon|planned|"
                        r"future|roadmap|unlike|compared|programming|license|licen[cs]ed|tokenizer|citation|arxiv|"
                        r"limitations?|may (?:not|produce)|other than|besides|outperform\w*|WER|CER|exclud\w+|not (?:explicitly |specifically |yet )?trained|"
-                       r"instructions? (?:only )?in|TODO|teacher|originally published|MMLU|CMMLU|government|librar(?:y|ies)|universit\w+|"
-                       r"cent(?:er|re) for|researchers|(?:non-)?native \w+ speakers|loss|soon)\b|\w=[\["']|即将", re.I)
+                       r"instructions? (?:only )?in|TODO|teacher|never|outside|accent|base model additionally|embedding models supporting|originally published|MMLU|CMMLU|government|librar(?:y|ies)|universit\w+|"
+                       r"cent(?:er|re) for|researchers|(?:non-)?native \w+ speakers|loss|soon)\b|\w=[\[\"']|即将", re.I)
 PERCENT = re.compile(r"\d ?%")
 SHARE = re.compile(r"\btrain|\bdata\b|\blanguages\b", re.I)   # "87% code, 13% English": a share of the training data
 HEAD = re.compile(r"^\s{0,3}(?:#{1,6}\s+(.*)|\*\*([^*]{3,60})\*\*:?\s*)$")
