@@ -17,54 +17,110 @@ cd open-weight-model-atlas
 ./kit/atlas-local up
 ```
 
-The first run creates `kit/.venv`, installs a few Python packages, and fetches a prebuilt
-`llama-server` from the official llama.cpp releases if none is on your `PATH`. On macOS,
-`brew install llama.cpp` works too. Then it opens `http://127.0.0.1:8765/demo/#backend=kit`:
-the Try it live page, driven by your machine instead of the browser.
+The first run creates `kit/.venv`, installs a few Python packages and downloads `llama-server`
+from the official llama.cpp releases if you do not have it. When the kit answers, it opens
+`http://127.0.0.1:8765/demo/#backend=kit`: the Try it live page, run by your computer. Each model
+downloads the first time a request needs it, so the first answer for each task takes a while.
 
-Other commands:
+Chat, maths, code, summaries, photos, documents and transcription work after `up`. Three tasks need
+extra packages, so they are separate:
+
+```bash
+./kit/atlas-local add speech    # read text aloud (about 100 MB)
+./kit/atlas-local add images    # make pictures (installs PyTorch, 1 to 3 GB)
+./kit/atlas-local add video     # make short clips (needs a model whose license is not cleared for commercial use)
+```
 
 | Command | What it does |
 |---|---|
-| `./kit/atlas-local doctor` | Checks Python, llama.cpp, memory, disk and the engine |
-| `./kit/atlas-local mock` | Starts with mock workers: no downloads, for trying the interface |
-| `./kit/atlas-local profile` | Rebuilds the model list from the atlas for this machine (`kit/profiles/auto.yaml`) |
+| `./kit/atlas-local doctor` | Checks this computer and says what to fix |
+| `./kit/atlas-local pull` | Lists the models; `pull first` downloads the first choice for each task |
 | `./kit/atlas-local pull Qwen/Qwen3-4B` | Downloads one model ahead of time |
+| `./kit/atlas-local profile` | Rebuilds the model list from the atlas for this computer; the next start uses it |
 | `./kit/atlas-local status` | Shows what is in memory now |
+| `./kit/atlas-local mock` | Starts with pretend models: no downloads, for trying the page |
 
-Environment variables: `ATLAS_LOCAL_PORT` (default 8765), `ATLAS_LOCAL_HOME` (default
-`~/.cache/atlas-local`), `ATLAS_LOCAL_PROFILE` (a profile file), `PYTHON` (interpreter).
+Settings (environment variables): `ATLAS_LOCAL_PORT` (default 8765), `ATLAS_LOCAL_HOME` (where models
+are kept, default `~/.cache/atlas-local`), `ATLAS_LOCAL_PROFILE` (a model list to use), `PYTHON`
+(which Python), `HF_TOKEN` (for models that ask you to accept a license first).
 
 ## What it needs
 
-- Python 3.10 or newer, macOS or Linux (Windows through WSL).
-- Memory: the model budget is total RAM minus 3 GB, capped at 16 GB. A 16 GB machine gets
-  13 GB for models; the router and planner take under 1 GB of it.
-- Disk: about 2 GB to start. Each model adds its file size (a 7B model at 4-bit is about 4.7 GB).
+- Python 3.10 or newer, on macOS or Linux (Windows through WSL).
+- Memory: models may use the total minus 3 GB, and at most 16 GB. A 16 GB computer gives them 13 GB.
+- Disk: about 1 GB for the kit, then the size of each model (a 7B model at 4 bits is about 4.7 GB).
+
+## If something goes wrong
+
+Run `./kit/atlas-local doctor` first. The usual cases:
+
+| Message | What to do |
+|---|---|
+| Python is too old or missing | Install Python 3.10 or newer, or point to one: `PYTHON=python3.12 ./kit/atlas-local up` |
+| Could not install llama.cpp | `brew install llama.cpp` on a Mac, or download a build from its releases page and put `llama-server` on your `PATH` |
+| Port 8765 is in use | `ATLAS_LOCAL_PORT=8770 ./kit/atlas-local up` |
+| Not enough disk space | Free some space, or set `ATLAS_LOCAL_HOME` to a folder on another disk |
+| A model asks you to accept its license | Accept it on the model's Hugging Face page, set `HF_TOKEN`, start again |
+| No model for a task fits this computer | Close other programs, or run `profile` to list smaller models |
 
 ## Which models it uses
 
-The kit does not hard-code models. `kit/profile_from_atlas.py` reads the atlas snapshot and,
-for each task, keeps the top three models that the atlas says fit your machine's compute tier,
-with licenses that allow commercial use (tier A or B), at 4 bits or more. It prefers a GGUF
-build (run by llama.cpp) when the atlas lists one. The order is the fallback chain: if the
-first model does not fit in free memory, the next one is used.
+`kit/profile_from_atlas.py` reads the atlas and keeps up to three models for each task. A model is
+listed only if all of these hold:
 
-| Profile | Compute tier | Tasks | Candidates |
+- the kit can start it: a GGUF file for llama.cpp, or a recipe in `kit/runners.yaml`;
+- the atlas says it fits this kind of computer, at 4 bits or more;
+- its license is commercially usable (license tier A or B);
+- it comes from the original maker, not a third-party re-tune or merge.
+
+Models are ordered by atlas score. If the first does not fit in free memory, the next one is used.
+Often only the original model has a score, not the compressed file the kit runs. The list then uses
+the original's score and says so (`score_of: original`). Compressing usually lowers quality a little.
+Scores that the atlas predicts come after published and measured ones.
+
+| Profile | For | Tasks | Entries |
 |---|---|---|---|
-| `profiles/edge-16gb.yaml` | `cpu_4c_16g` (4-core CPU, 16 GB) | 15 | 40 |
-| `profiles/laptop-8gb.yaml` | `cpu_4c_8g` (8 GB laptop) | 9 | 25 |
+| `profiles/edge-16gb.yaml` | 16 GB computers | 9 | 29 |
+| `profiles/laptop-8gb.yaml` | 8 GB laptops | 8 | 19 |
 
-Each entry carries the atlas score (percent of the best open model in that sub-area) and its
-evidence level (MEASURED, PUBLISHED or PREDICTED), copied from the atlas, not recomputed.
-License information is guidance, not legal advice. Use `--license open` for tier A only,
-or `--license any` to include non-commercial models for personal use.
+`./kit/atlas-local profile --license open` keeps tier A only; `--license any` adds non-commercial
+models for personal use. License information is guidance, not legal advice.
+
+## How long answers take
+
+One request each on GitHub's free Linux machine (4 processor cores, 16 GB, no graphics card),
+2026-12-22, once the model was downloaded and loaded (loading took 1 to 6 seconds):
+
+| Request | Model | Seconds |
+|---|---|---|
+| One-sentence answer | Qwen2.5-7B-Instruct | 10 |
+| Short Python function | Yi-Coder-9B-Chat | 12 |
+| Maths question, with thinking | Qwen3.5-9B | 281 |
+| Question about a picture | InternVL3-8B | 90 |
+| Total on a receipt | MiniCPM-o-2_6 | 64 |
+| Transcribe one sentence | Qwen3-ASR-1.7B | 3 |
+| Read one sentence aloud | kitten-tts-nano-0.8 | 0.5 |
+| Draw a picture (512 x 512) | sd-turbo | 29 |
+
+Maths models think before they answer, which is slow without a graphics card. The kit stops the
+thinking after 5 minutes, answers from the working so far, and says so. Check such answers: a 1.7B
+model got this question wrong both times it was stopped after 2 minutes, and right after 5. Change the limit with `HOTSWAP_THINK_S` (seconds). A Mac with an M-series chip or a
+computer with a graphics card should be faster; that has not been measured yet.
+
+## How well it understands requests
+
+The kit decides which models a request needs with written rules, in under a millisecond. On 270
+requests that were kept aside and never looked at while the rules were written, it got the whole plan
+right for 174 (64%). The rules it replaces got 62 (23%). It does best on one-step requests and worst
+on requests with three steps. Naming each step ("describe this photo, then read it aloud") helps, and
+the Model menu on the page lets you choose yourself. Method and limits:
+[`docs/hotswap_design.md`](../docs/hotswap_design.md) §8.
 
 ## How it works
 
 ```
 browser page (Try it live)  ──HTTP──►  127.0.0.1:8765  router.hotswap.server
-                                          │  router (MiniLM, 22M) + planner (~0.5B), always loaded
+                                          │  planner (rules), always ready
                                           │  plan: one prompt → steps → a model per step
                                           │  session memory: summary, pinned facts, text versions of images/audio
                                           ▼

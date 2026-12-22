@@ -5088,9 +5088,11 @@ families:
   downloads_30d: 401750
   selected_because: top overall
   gated_access: false
+  repo_id_patterns: ["nvidia/segformer-b*"]
   source_url: https://huggingface.co/nvidia/segformer-b0-finetuned-ade-512-512
   last_checked: '2026-12-01'
   notes: HF tag "other"; the card License section links to the NVlabs SegFormer LICENSE (non-commercial).
+    Some sizes (b1, b2) have a card without a License section; the same publisher and code apply.
   confidence: medium
   min_params_b: 0.004
   edge_member: true

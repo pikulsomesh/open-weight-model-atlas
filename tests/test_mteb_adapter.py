@@ -40,3 +40,19 @@ def test_four_shards_all_read():
     assert sorted(http.fetched) == sorted(shards)
     assert len(rows) == 4
     assert {r["source_model"] for r in rows} == {f"org/model-{i}" for i in range(4)}
+
+
+def test_results_split_over_revisions_are_joined():
+    src = next(s for s in load_config("sources.yaml")["sources"] if s["id"] == "mteb_results")
+    df = pd.read_parquet(io.BytesIO(_shard(src, "org/split", 0.5)))
+    df.loc[:30, "model_revision"] = "abc"                       # 31 tasks under a named revision
+    df.loc[31:, ["model_revision", "score"]] = ["no_revision_available", 0.9]   # the other 10 without one
+    extra = df.iloc[:1].assign(model_revision="external", score=0.1)            # a duplicate of a task abc has
+    partial = df.iloc[:40].assign(model_name="org/partial")                     # one task missing: still left out
+    buf = io.BytesIO()
+    pd.concat([df, extra, partial]).to_parquet(buf)
+    rows = adapter_mteb(FakeHttp({"data/train-00000-of-00001.parquet": buf.getvalue()}), src)
+    assert [r["source_model"] for r in rows] == ["org/split"]
+    assert abs(rows[0]["value"] - (31 * 0.5 + 10 * 0.9) / 41) < 1e-9
+    assert rows[0]["settings"].endswith("revisions joined per task: abc (31), no_revision_available (10)")
+    assert rows[0]["settings"].startswith(src["canonical_settings"]["mteb_mean"] + ";")

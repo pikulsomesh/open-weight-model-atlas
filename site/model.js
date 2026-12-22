@@ -8,7 +8,7 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const LIC = window.ATLAS_LIC, FAM = window.ATLAS_FAMILY, DEV = window.ATLAS_DEVICE, DATA = window.ATLAS_MODELS, LAB = window.ATLAS_LABELS;
   const EV_HELP = {
-    MEASURED: "Run by this project (or a community submitter) with the bench harness",
+    MEASURED: "Run by this project with the bench harness",
     PUBLISHED: "From a paper, model card, leaderboard or the model host",
     PREDICTED: "Computed by this project from other quantities",
   };
@@ -30,7 +30,7 @@
   // the average bits per number can be well above the name's; the guide's rule goes by the name.
   const nominal = (r) => { const x = /Q(\d)/i.exec(r.quant_type || ""); return x ? +x[1] : bits(r); };
   const isOriginal = (r) => r.quant_method === "none";
-  const speedText = (s) => (s ? `${num(s.value)}${s.evidence_level === "MEASURED" && s.std != null ? ` ± ${num(s.std)}` : ""} ${esc(UNIT[s.metric] || s.metric)} ${ev(s.evidence_level)}` : "");
+  const speedText = (s) => (s ? `${s.low != null ? s.value : num(s.value)}${s.evidence_level === "MEASURED" && s.std != null ? ` ± ${num(s.std)}` : s.low != null ? ` (${s.low} to ${s.high})` : ""} ${esc(UNIT[s.metric] || s.metric)} ${ev(s.evidence_level)}` : "");
   const fits = (f) => f === "fits" || f === "tight";
 
   const st = { id: null, m: null, orig: null, meta: null, index: null, hw: null, task: null };
@@ -213,7 +213,7 @@
       const isRef = ref?.model_id === st.id;
       const score = s ? `<p><span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.max(0, Math.round(s.ns.value)))}%"></span></span><strong>${Math.round(s.ns.value)}%</strong> ${ev(s.ns.evidence_level)}</p>
         <p class="small muted">${isRef ? "This is the model the atlas compares others with for this task." : ref ? `of ${ref.reference_scope === "measured_edge" ? "the best small model measured here" : "the best open model"}, <a href="${esc(pageUrl(ref.model_id, st.hw))}">${esc(shortName(ref.model_id))}</a>.` : ""}
-        ${s.rec !== st.orig ? ` Score of the ${esc(fileLabel(s.rec))} file.` : ""}${t.proxy_of ? ` Taken from ${esc(taskMeta(t.proxy_of).name.toLowerCase())}: this task has no benchmark of its own.` : ""}${s.ns.coverage < 1 && !t.proxy_of ? " Based on some of this task's benchmarks, not all." : ""}</p>`
+        ${s.rec !== st.orig ? ` Score of the ${esc(fileLabel(s.rec))} file.` : ""}${t.proxy_of ? ` This score comes from ${esc(taskMeta(t.proxy_of).name.toLowerCase())} tests, not from a test of this task.` : ""}${s.ns.coverage < 1 && !t.proxy_of ? " Based on some of this task's benchmarks, not all." : ""}</p>`
         : `<p class="muted">${base ? "Not scored: this is a base model, meant to be trained further rather than used as it is." : "No score yet"}</p>`;
       return `<div class="m-task"><h3>${esc(t.name)}${i === 0 && ids.length > 1 ? ' <span class="small muted">main task</span>' : ""}</h3><p class="small">${esc(t.definition || "")}</p>${score}</div>`;
     };

@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # LLM speed harness (llama.cpp llama-bench). Protocol: docs/project-knowledge/06_speed_protocol.md
 #
-# Community example (Mac mini M2 16 GB, CPU and Metal):
+# Example (the maintainer's own Mac mini M2 16 GB, CPU and Metal):
 #   bench/run_llm.sh --model qwen3-4b --machine-id maintainer_mac_mini_m2_16g --measured-by project \
-#       --out bench/results/community/$(date +%F)_mac-mini-m2-16gb.csv
+#       --out bench/results/$(date +%F)_mac-mini-m2-16gb.csv
 # Extra arguments go straight to bench/llm_bench.py (see --help).
 #
 # Env: LLAMA_REF (llama.cpp git ref, default master), ATLAS_BENCH_CACHE (build dir).

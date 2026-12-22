@@ -7,7 +7,7 @@
 #        month's snapshot (YYYY-MM; corrections YYYY-MM.1, .2). The file keeps its old name so
 #        links, dispatch calls and tools/growth_stats.py still find it.
 #   live (daily, 06:41 and 18:41 UTC): tools/watch_releases.py polls the Hub for new releases that cross
-#        the atlas's inclusion bar; only those models are fetched (tools/live_ingest.py) into the
+#        the atlas's inclusion bar; up to 150 a run, only those are fetched (tools/live_ingest.py) into the
 #        raw snapshot main was built from (data/live/raw_source.json), so the rebuild changes only
 #        their sub-areas. tools/live_locality.py checks that; a LOCAL update is merged and
 #        deployed without review (repo variable LIVE_AUTOMERGE=false turns that off), anything
@@ -29,7 +29,7 @@
 # commit message contains "[refresh ...]" (test of this workflow; options as key=value, e.g.
 # "[refresh backfill=1 max_speed=3 max_quality=2]", or "[refresh mode=live force_ids=org/model]"). A push test commits its result back onto
 # the pushed branch and opens no PR. reuse_run=<run id> (dispatch input or push option) skips the ~2 h
-# ingest and rebuilds from that run's refresh-raw artifact (kept 14 days).
+# ingest and rebuilds from that run's refresh-raw artifact (kept 90 days).
 name: monthly-refresh
 # tools/update_watch.py finds full and live runs by this title
 run-name: monthly-refresh ${{ (github.event.schedule == '17 5 * * 6' || inputs.mode == 'full') && '(full)' || '(live)' }}
@@ -366,6 +366,14 @@ jobs:
           python tools/build_site_meta.py
           python tools/annotate_demo_models.py
           python tools/build_kits.py
+      - name: Expert sizes of new mixture-of-experts models
+        # docs/moe_partial_memory.md; feeds only the finder's separate box, so it never blocks the update
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python bench/moe/layout.py site/data/atlas.json refresh/moe_layout.json --reuse bench/moe/layout.json \
+            && cp refresh/moe_layout.json bench/moe/layout.json && python tools/build_moe_fit.py \
+            || echo "::warning::Mixture-of-experts sizes not refreshed; the previous ones stay."
       - name: Scope check (live)
         id: scope
         if: needs.catalog.outputs.mode == 'live'
@@ -438,7 +446,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$B"
-          git add site/data bench/catalog.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
+          git add site/data bench/catalog.json bench/moe/layout.json bench/results data/measured/quality curated/license_batches curated/match_review.csv \
                   docs/project-knowledge/20_model_inventory.csv docs/reports docs/changelog data/live data/changes
           if git diff --cached --quiet; then echo "no changes"; echo "landed=nochange" >> "$GITHUB_OUTPUT"; exit 0; fi
           git commit -q -m "data: ${TITLE} (run ${{ github.run_id }})"
