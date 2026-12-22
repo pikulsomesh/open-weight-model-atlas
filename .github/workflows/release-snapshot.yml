@@ -15,6 +15,7 @@ on:
       - "tools/build_downloads.py"
       - "tools/check_release_rebuild.py"
       - "tools/redistribution.py"
+      - "tools/restore_scores.py"
       - "tests/test_release.py"
   workflow_dispatch:
     inputs:
@@ -93,6 +94,18 @@ jobs:
           /tmp/venv/bin/python tools/check_release_rebuild.py --atlas "$pkg/atlas-$SNAP.json" \
             --date "${{ steps.spec.outputs.build_date }}" 2>&1 | tee /tmp/rebuild.txt
           grep '^REBUILD' /tmp/rebuild.txt >> "$GITHUB_STEP_SUMMARY"
+      - name: Fetch the left-out scores from the package alone
+        # Other sites can be down, so this never blocks the package. It prints counts and the checksum result only,
+        # and the restored file stays in a temporary folder.
+        continue-on-error: true
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          pkg="$PWD/dist/atlas-$SNAP"; cd /tmp/rebuild
+          [ -f tools/restore_scores.py ] || { echo "This snapshot has no record of its sources"; exit 0; }
+          /tmp/venv/bin/python tools/restore_scores.py restore --public "$pkg/atlas-$SNAP.json" --check \
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
   drafts:
     needs: package

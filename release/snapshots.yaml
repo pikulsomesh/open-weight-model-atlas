@@ -1,5 +1,6 @@
 # Where each released snapshot comes from. tools/build_release.py and release-snapshot.yml read this.
-# Optional keys: patch (applied to the build commit), raw_artifact (default raw-<build_run>), extras (more tables).
+# Optional keys: patch (applied to the build commit), raw_artifact (default raw-<build_run>), extras (more tables),
+# restore (addresses and checksums that let a reader fetch the left-out scores; made by the restore-scores workflow).
 2026-12.2:
   file: snapshots/2026-12.2/atlas-2026-12.2.json
   # must equal the file's checksum: a snapshot never changes after it is cited
@@ -11,3 +12,4 @@
   build_commit: a7ac8df2d9b931718a4b225b9798cc00a3c57a00
   build_date: 2026-12-11
   patch: snapshots/fix-2026-12.2/pipeline.patch
+  restore: release/restore/2026-12.2.json

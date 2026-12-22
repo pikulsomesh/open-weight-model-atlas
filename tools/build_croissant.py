@@ -14,11 +14,13 @@ import argparse
 import collections
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 import yaml
 
-from atlas_counts import is_original
+sys.path.insert(0, str(Path(__file__).resolve().parent))   # also when imported as tools.build_croissant
+from atlas_counts import is_original  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "https://github.com/pikulsomesh/open-weight-model-atlas"

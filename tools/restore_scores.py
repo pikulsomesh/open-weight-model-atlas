@@ -128,7 +128,13 @@ class Web:
     def __init__(self, pin: dict, from_dir: Path | None = None, save_dir: Path | None = None):
         self.pin, self.from_dir, self.save_dir, self.note, self.seen = pin, from_dir, save_dir, "", None
 
+    down: set[str] = set()       # hosts that did not answer three times in a row; not asked again in this run
+
     def download(self, url: str) -> bytes | None:
+        host = urllib.parse.urlparse(url).netloc
+        if host in self.down:
+            self.note = f"{host} does not answer"
+            return None
         head = {"User-Agent": "atlas-restore-scores/1.0"}
         if os.environ.get("HF_TOKEN") and url.startswith(HF + "/"):
             head["Authorization"] = "Bearer " + os.environ["HF_TOKEN"]
@@ -145,6 +151,8 @@ class Web:
                     return None
             except OSError as e:
                 self.note = f"{type(e).__name__} from {url}"
+                if wait == 10:
+                    self.down.add(host)
         return None
 
     def file(self, name: str, url: str) -> bytes | None:
