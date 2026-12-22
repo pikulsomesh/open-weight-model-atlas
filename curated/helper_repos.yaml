@@ -3,8 +3,8 @@
 # text encoder). Read by pipeline/helper_repos.py. New ones are kept out of the catalog by the name
 # rule there. The ones listed below entered the catalog before the rule existed.
 version: 0.1.0
-# false: the listed repositories stay in the catalog. true: ingest leaves them out.
-drop_listed: false
+# true: ingest leaves the listed repositories out (approved by the owner, 2026-12-22). false: they stay.
+drop_listed: true
 helpers:
   draft:
     - AICP-Labs/qwen3-32b-dflash-en-zh
