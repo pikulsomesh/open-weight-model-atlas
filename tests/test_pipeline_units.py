@@ -263,3 +263,18 @@ def test_atlas_size_check():
         v.check_size(r, int(mb * 1e6))
         got.append((len(r.errors), len(r.warnings)))
     assert got == [(0, 0), (0, 1), (1, 0)]
+
+
+def test_task_from_name_fixes_hub_tags():
+    from pipeline.classify import extra_tasks, task_from_name
+
+    assert task_from_name("2Noise/ChatTTS", "audio.music_gen") == "speech.tts"
+    assert task_from_name("facebook/musicgen-small", "audio.music_gen") == "audio.music_gen"
+    assert task_from_name("microsoft/VibeVoice-ASR-HF", "audio.understanding") == "speech.asr"
+    assert task_from_name("BAAI/bge-reranker-large", "retrieval.embeddings") == "retrieval.reranking"
+    assert task_from_name("Qwen/Qwen3-Reranker-4B", "retrieval.reranking") == "retrieval.reranking"
+    assert extra_tasks("Qwen/Qwen2.5-Coder-3B", "text.chat") == ["text.coding"]
+    assert extra_tasks("infly/OpenCoder-8B-Base", "text.chat") == ["text.coding"]
+    assert extra_tasks("LiquidAI/LFM2.5-Encoder-350M-Diffusion", "text.chat") == []
+    assert extra_tasks("SWivid/F5-TTS", "speech.tts") == ["speech.voice_cloning"]
+    assert extra_tasks("hexgrad/Kokoro-82M", "speech.tts") == []
