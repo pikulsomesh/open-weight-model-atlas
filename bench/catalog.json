@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-21T19:13:03Z",
+ "generated_at": "2026-12-22T03:39:19Z",
  "selection": {
   "max_params": 10000000000.0,
   "full_ladder_max_params": 4000000000.0,
@@ -37073,6 +37073,37 @@
    ]
   },
   {
+   "model_id": "simulacra-inc/chibi-tts",
+   "sub_area": "speech.tts",
+   "params_total": 4533067.0,
+   "params_evidence": "PUBLISHED",
+   "size_band": "lt1b",
+   "hf_downloads": 16527,
+   "license_tier": "A",
+   "variants": [
+    {
+     "record_id": "simulacra-inc/chibi-tts::f32",
+     "repo": "simulacra-inc/chibi-tts",
+     "file": null,
+     "format": "safetensors",
+     "quant_type": "f32",
+     "quant_method": "none",
+     "disk_gb": 0.036,
+     "min_mem_gb": 0.34
+    },
+    {
+     "record_id": "simulacra-inc/chibi-tts::torch-int8-dynamic",
+     "repo": "simulacra-inc/chibi-tts",
+     "file": null,
+     "format": "torch_dynamic",
+     "quant_type": "INT8",
+     "quant_method": "torch_dynamic",
+     "disk_gb": 0.036,
+     "min_mem_gb": 0.3
+    }
+   ]
+  },
+  {
    "model_id": "suno/bark-small",
    "sub_area": "speech.tts",
    "params_total": 240000000.0,
@@ -40773,27 +40804,6 @@
      "quant_method": "torch_dynamic",
      "disk_gb": 2.45,
      "min_mem_gb": 0.91
-    }
-   ]
-  },
-  {
-   "model_id": "kkcc-x/Alice-Live",
-   "sub_area": "speech.tts",
-   "params_total": 1084841041.0,
-   "params_evidence": "PREDICTED",
-   "size_band": "1-2b",
-   "hf_downloads": 1253,
-   "license_tier": "E",
-   "variants": [
-    {
-     "record_id": "kkcc-x/Alice-Live::original",
-     "repo": "kkcc-x/Alice-Live",
-     "file": null,
-     "format": "pytorch_bin",
-     "quant_type": null,
-     "quant_method": "none",
-     "disk_gb": 2.17,
-     "min_mem_gb": 2.47
     }
    ]
   },

@@ -237,3 +237,14 @@ def test_estimate_speed_parses_config_once(tmp_path, monkeypatch):
     p.write_text('{"a": 2}')
     os.utime(p, ns=(1, 1))
     assert es.load_cached(p) == {"a": 2}
+
+
+def test_atlas_size_check():
+    from pipeline import validate as v
+
+    got = []
+    for mb in (85, 97, 103):
+        r = v.Report()
+        v.check_size(r, int(mb * 1e6))
+        got.append((len(r.errors), len(r.warnings)))
+    assert got == [(0, 0), (0, 1), (1, 0)]
