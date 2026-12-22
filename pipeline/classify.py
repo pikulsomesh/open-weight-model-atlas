@@ -382,6 +382,8 @@ def main() -> int:
             # replaces Hub metadata or a file-size estimate (e.g. repos holding fp32 + fp16 copies)
             params, params_est = float(ov["params_total"]), False
             params_fix = f"params_total from curated/model_overrides.yaml: {overrides[mid].get('reason', '')}"
+        if ov.get("base_weight_bytes"):
+            wbytes = (float(wbytes) if pd.notna(wbytes) and wbytes else 0.0) + float(ov["base_weight_bytes"])
         role = "edge" if params and params <= edge_max else "reference"
         # above the full-ladder bound a model is edge only through a variant that fits a
         # fit_tiers tier (decided after its variants are built, below)
