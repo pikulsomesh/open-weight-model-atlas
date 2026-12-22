@@ -1,0 +1,7 @@
+/* Data page (downloads.html). Colours come from styles.css. */
+#dl pre { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 0.85em; }
+#dl-tables a { display: inline-block; padding: 6px 12px 6px 0; white-space: nowrap; }
+#dl-tables td:nth-child(2) { text-align: right; white-space: nowrap; }
+#dl-columns details { border-bottom: 1px solid var(--line); }
+#dl-columns summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
+#dl-columns td:first-child { overflow-wrap: anywhere; min-width: 120px; }

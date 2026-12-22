@@ -8,11 +8,10 @@ on:
 permissions:
   contents: read
 
-# A new push to a pull request cancels the check of its older commit. Pushes to
-# main are never cancelled: each has its own group.
+# A new push to a pull request cancels its older run; runs on main always finish.
 concurrency:
-  group: validate-${{ github.event_name == 'pull_request' && github.ref || github.sha }}
-  cancel-in-progress: true
+  group: validate-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   validate:

@@ -28,8 +28,18 @@
     const out = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) out.push(+v.toFixed(6));
     return out;
   }
+  // Phones: draw charts narrower instead of shrinking a 640-wide drawing, so labels stay readable.
+  const NARROW = window.matchMedia("(max-width: 640px)").matches;
+  const NARROW_W = 380;
+  // Split a long axis title into two lines of about equal length.
+  function twoLines(s) {
+    const mid = s.length / 2, cuts = [...s.matchAll(/ /g)].map((m) => m.index).sort((a, b) => Math.abs(a - mid) - Math.abs(b - mid));
+    return cuts.length ? [s.slice(0, cuts[0]), s.slice(cuts[0] + 1)] : [s];
+  }
   // Generic chart frame: linear or log axes, optional reversal, gridlines, axis titles.
   function frame({ W = 640, H = 300, P = { l: 52, r: 14, t: 10, b: 40 }, x, y, xlab, ylab, aria }) {
+    const xl = NARROW && xlab.length > 48 ? twoLines(xlab) : [xlab];
+    if (NARROW) { W = Math.min(W, NARROW_W); H += (xl.length - 1) * 14; P = { ...P, b: P.b + (xl.length - 1) * 14 }; }
     const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": aria, class: "fchart" });
     const sx = (v) => { const [a, b] = x.log ? [Math.log10(x.lo), Math.log10(x.hi)] : [x.lo, x.hi]; let t = ((x.log ? Math.log10(v) : v) - a) / (b - a); if (x.rev) t = 1 - t; return P.l + t * (W - P.l - P.r); };
     const sy = (v) => { let t = (v - y.lo) / (y.hi - y.lo); if (y.rev) t = 1 - t; return H - P.b - t * (H - P.t - P.b); };
@@ -37,7 +47,7 @@
     const xt = x.ticks || (x.log ? logTicks(x.lo, x.hi) : niceTicks(x.lo, x.hi, 5));
     for (const v of xt) { el("line", { x1: sx(v), x2: sx(v), y1: P.t, y2: H - P.b }, g); el("text", { x: sx(v), y: H - P.b + 13, "text-anchor": "middle", class: "tick" }, g, x.fmt ? x.fmt(v) : v); }
     for (const v of (y.ticks || niceTicks(y.lo, y.hi))) { el("line", { x1: P.l, x2: W - P.r, y1: sy(v), y2: sy(v) }, g); el("text", { x: P.l - 5, y: sy(v) + 3, "text-anchor": "end", class: "tick" }, g, y.fmt ? y.fmt(v) : v); }
-    el("text", { x: (P.l + W - P.r) / 2, y: H - 6, "text-anchor": "middle", class: "axis" }, svg, xlab);
+    xl.forEach((s, i) => el("text", { x: (P.l + W - P.r) / 2, y: H - 6 - (xl.length - 1 - i) * 14, "text-anchor": "middle", class: "axis" }, svg, s));
     const cy = (P.t + H - P.b) / 2;
     el("text", { x: 12, y: cy, transform: `rotate(-90 12 ${cy})`, "text-anchor": "middle", class: "axis" }, svg, ylab);
     return { svg, sx, sy };
@@ -182,12 +192,14 @@
   }
 
   function strip({ rows, lo, hi, ref, xlab, aria }) {
-    const W = 640, rh = 24, P = { l: 190, r: 14, t: 8, b: 38 }, H = P.t + P.b + rows.length * rh;
+    // Phones: row labels go above their row, not beside it.
+    const W = 640, rh = NARROW ? 40 : 24, P = { l: NARROW ? 14 : 190, r: 14, t: 8, b: 38 }, H = P.t + P.b + rows.length * rh;
     const { svg, sx } = frame({ W, H, P, x: { lo, hi }, y: { lo: 0, hi: 1, ticks: [] }, xlab, ylab: "", aria });
     el("line", { x1: sx(ref), x2: sx(ref), y1: P.t, y2: H - P.b, class: "refline" }, svg);
     rows.forEach((r, i) => {
-      const y = P.t + rh * i + rh / 2;
-      el("text", { x: P.l - 6, y: y + 3, "text-anchor": "end", class: "tick rowlab" }, svg, r.lab);
+      const y = P.t + rh * i + (NARROW ? 27 : rh / 2);
+      if (NARROW) el("text", { x: P.l, y: y - 15, class: "tick rowlab" }, svg, r.lab);
+      else el("text", { x: P.l - 6, y: y + 3, "text-anchor": "end", class: "tick rowlab" }, svg, r.lab);
       r.vals.forEach((o, j) => {
         const v = Math.max(lo, Math.min(hi, o.v));
         const mk = marker(svg, r.shape, sx(v), y + ((j % 5) - 2) * 2.2, 2.6, `strip-pt ${r.cls}`);
@@ -213,7 +225,7 @@
       [`${in26} of ${R.rows.length}`, "sub-areas where a new best model that fits 16 GB was released in 2026"],
       [`${sc26} of ${rel26}`, "edge models released in 2026 that already carry a published or measured score in the atlas"],
     ]);
-    const head = `<thead><tr><th scope="col">Sub-area (benchmark)</th>${mon.map((d, k) => `<th scope="col" class="mcol" title="${esc(d)}">${(["01", "07"].includes(d.slice(5, 7)) && k > 1 && k < last - 1) || k === 0 || k === last ? esc(mlab(d, k)) : ""}</th>`).join("")}</tr></thead>`;
+    const head = `<thead><tr><th scope="col">Sub-area (benchmark)</th>${mon.map((d, k) => `<th scope="col" class="mcol" title="${esc(d)}">${(["01", "07"].includes(d.slice(5, 7)) && k > 1 && k < last - 1) || k === 0 || k === last ? esc(mlab(d, k)) : `<span class="sr-only">${esc(d.slice(0, 7))}</span>`}</th>`).join("")}</tr></thead>`;
     const cell = (v, t) => `<td class="hm ${scoreClass(v)}" title="${esc(t)}">${v == null ? '<span class="sr-only">no model</span>' : Math.round(v)}</td>`;
     const name = (r) => `${esc(r.sub.split(".")[1].replace(/_/g, " "))} <span class="muted">(${esc(r.label)})</span>${r.under_review ? "*" : ""}`;
     $("retro-heat").innerHTML = head + `<tbody>${R.rows.filter((r) => r.has_larger).map((r) => `<tr><th scope="row">${name(r)}</th>${r.ratio.map((v, k) => cell(v,
