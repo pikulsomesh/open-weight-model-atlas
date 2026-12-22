@@ -20,6 +20,8 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-15, windows-latest]
+        copy: [1, 2]
+        exclude: [{os: ubuntu-latest, copy: 2}, {os: macos-15, copy: 2}]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     steps:
@@ -32,28 +34,36 @@ jobs:
         if: runner.os == 'macOS'
         run: python3 speedtest/atlas_speedtest.py --mode quick --cpu-only --yes --no-share --out cpu.json
       - name: Diagnose (temporary)
-        if: always() && runner.os == 'Windows'
+        if: always()
         shell: bash
         run: |
-          H="$LOCALAPPDATA/atlas-speedtest"
           cat > d.py <<'PY'
           import sys; sys.path.insert(0, "speedtest")
+          import json, os, platform, re, subprocess
           from pathlib import Path
-          import atlas_speedtest as s, os
-          c = Path(os.environ["LOCALAPPDATA"]) / "atlas-speedtest"
+          import atlas_speedtest as s
+          win = platform.system() == "Windows"
+          c = (Path(os.environ["LOCALAPPDATA"]) if win else Path.home() / ".cache") / "atlas-speedtest"
           m = s.MODELS["qwen3-0.6b:Q4_K_M"]
           s.fetch(f"https://huggingface.co/{m['repo']}/resolve/{m['revision']}/{m['file']}", c / "m.gguf", m["sha256"], "model")
-          v, p = s.get_llama_bench(c, True), s.get_llama_bench(c, False)
-          Path("exes.txt").write_text(f"{v}\n{p}\n")
+          exe = s.get_llama_bench(c, platform.system() == "Darwin")
+          print(s.machine_info()["cpu"])
+          def go(note):
+              p = subprocess.run([str(exe), "-m", str(c / "m.gguf"), "-ngl", "0", "-p", "512", "-n", "32", "-r", "1", "-o", "json", "-v"],
+                                 stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+              e = p.stderr.decode("utf-8", "replace")
+              print("===", note, "exit", p.returncode)
+              if p.returncode: print(e[-1500:])
+              print("\n".join(l for l in e.splitlines() if re.search("buffer size|loaded CPU|mmap", l)))
+              return p
+          p = go("as shipped")
+          try: print(json.dumps(json.loads(p.stdout)[0]))
+          except ValueError: print("stdout:", p.stdout[-300:])
+          amx = exe.parent / "ggml-cpu-sapphirerapids.dll"
+          if p.returncode and amx.exists():
+              amx.rename(amx.with_suffix(".off")); go("without the AMX library")
           PY
           python3 d.py
-          while read -r exe; do exe="${exe%$'\r'}"
-            for extra in "" "-dev none" "-v"; do
-              echo "=== $exe [$extra]"
-              rc=0; "$exe" -m "$H/m.gguf" -ngl 0 -p 64 -n 8 -r 1 -o json $extra > o.txt 2> e.txt || rc=$?
-              echo "exit $rc, output bytes $(wc -c < o.txt)"; tail -4 e.txt
-            done
-          done < exes.txt
       - name: The report passes the checks
         shell: bash
         run: |
