@@ -115,3 +115,13 @@ def test_partial_reread_keeps_the_snapshot_ingest_date(tmp_path, monkeypatch):
     assert ib.main() == 0
     df = pd.read_parquet(tmp_path / "benchmarks.parquet").set_index("source_model")["as_of"]
     assert df.to_dict() == {"c": "2025-01-01", "a": "2026-01-02", "b": "2025-05-05"}
+
+
+def test_source_dates_counts_what_a_fresh_read_adds():
+    import pandas as pd
+
+    from tools.source_dates import compare
+    cols = ["source_model", "metric", "settings", "value"]
+    old = pd.DataFrame([["a", "m", "s", 1.0], ["b", "m", "s", 2.0], ["c", "m", None, 3.0]], columns=cols)
+    new = pd.DataFrame([["a", "m", "s", 1.0], ["b", "m", "s", 2.5], ["d", "m", "s", 4.0]], columns=cols)
+    assert compare(old, new) == {"rows": 3, "models": 3, "new_rows": 1, "new_models": ["d"], "changed": 1, "gone": 1}

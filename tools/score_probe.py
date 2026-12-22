@@ -180,10 +180,65 @@ def misc(http: Http, idx: dict) -> None:
         say(f"\nOpenVLM time {j.get('time')}; {len(res)} models; benchmarks {c.most_common(60)}")
 
 
+def eee(http: Http, idx: dict) -> None:
+    """EvalEval's collection of published results (MIT): which boards, how new, how many atlas models."""
+    say("\n## evaleval/EEE_datastore\n")
+    files = (http.get_json(f"{HF}/datasets/evaleval/EEE_datastore/resolve/main/manifest.json") or {}).get("files", {})
+    say(f"{len(files)} files\n\n| board | results | models | in atlas | small | small, unscored | newest file |\n|---|---:|---:|---:|---:|---:|---|")
+    by: dict[str, dict] = defaultdict(lambda: {"n": 0, "models": set(), "new": "", "first": None})
+    for path, meta in files.items():
+        q = path.split("/")
+        if len(q) < 5 or q[0] != "data" or not path.endswith(".json"):
+            continue
+        b = by[q[1]]
+        b["n"] += 1
+        b["models"].add("/".join(q[2:4]).lower())
+        if meta.get("added_at", "") > b["new"]:
+            b["new"], b["first"] = meta["added_at"], path
+    rows = []
+    for name, b in by.items():
+        hit = [idx[m] for m in b["models"] if m in idx]
+        edge = [m for m in hit if m["role"] == "edge"]
+        rows.append((sum(not m["scored"] for m in edge), name, b, len(hit), len(edge)))
+    rows.sort(key=lambda r: (-r[0], -r[4], r[1]))
+    for un, name, b, hit, edge in rows[:90]:
+        say(f"| {name} | {b['n']} | {len(b['models'])} | {hit} | {edge} | {un} | {b['new'][:10]} |")
+    for un, name, b, hit, edge in rows[:14]:
+        body = http.get(f"{HF}/datasets/evaleval/EEE_datastore/resolve/main/{b['first']}")
+        say(f"\n`{b['first']}`\n```\n{(body or b'')[:1500].decode('utf-8', 'replace')}\n```")
+
+
+def opencompass(http: Http, idx: dict) -> None:
+    """Is there a newer OpenVLM table? The board's page code, the server's file date and OpenCompass's own site."""
+    say("\n## OpenCompass multimodal boards\n")
+    import re
+
+    import requests
+    r = requests.head("http://opencompass.openxlab.space/assets/OpenVLM.json", timeout=30, allow_redirects=True)
+    say(f"- OpenVLM.json: {r.status_code}, Last-Modified {r.headers.get('Last-Modified')}")
+    for sp in ("open_vlm_leaderboard", "openvlm_video_leaderboard"):
+        j = http.get_json(f"{HF}/api/spaces/opencompass/{sp}") or {}
+        say(f"- Space {sp}: modified {j.get('lastModified')}; license {(j.get('cardData') or {}).get('license')}; "
+            f"files {[s['rfilename'] for s in j.get('siblings', [])]}")
+        for f in ("meta_data.py", "app.py"):
+            t = http.get(f"{HF}/spaces/opencompass/{sp}/raw/main/{f}")
+            say(f"    - {f} addresses: {sorted(set(re.findall(r'https?://[^ )>]+json', (t or b'').decode('utf-8', 'replace'))))}")
+    base = "https://rank.opencompass.org.cn"
+    page = requests.get(f"{base}/leaderboard-multimodal", timeout=30).text
+    js = re.findall(r'(?:src|href)="([^"]+\.js)"', page)
+    say(f"- {base}: scripts {js}")
+    for u in js:
+        u = u if u.startswith("http") else ("https:" + u if u.startswith("//") else base + "/" + u.lstrip("/"))
+        t = requests.get(u, timeout=60).text
+        hits = sorted(set(re.findall(r"[\"'`]([^\"'`\s]{0,80}(?:/api/|opencompass-be|leaderboard|rank)[^\"'`\s]{0,80})[\"'`]", t)))
+        say(f"    - {u} ({len(t)} characters): {hits[:120]}")
+
+
 def main() -> int:
     http, idx = Http(token=get_key("HF_TOKEN")), atlas_index()
     say(f"# Score source probe\n\nAtlas originals: {len(idx)}")
-    for f in (hub_benchmarks, mteb, gradio, misc):
+    every = {f.__name__: f for f in (hub_benchmarks, mteb, gradio, misc, eee, opencompass)}
+    for f in [every[n] for n in sys.argv[1:]] or every.values():
         try:
             f(http, idx)
         except Exception:   # one dead source must not hide the others
