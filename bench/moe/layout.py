@@ -153,6 +153,7 @@ def gguf_repos(mid: str) -> list[str]:
 
 
 def layout(mid: str) -> dict:
+    status = "no 4-bit GGUF found"
     for repo in gguf_repos(mid):
         try:
             info = get_json(f"{HF}/api/models/{repo}")
@@ -177,12 +178,14 @@ def layout(mid: str) -> dict:
         n, used = meta.get(f"{arch}.expert_count"), meta.get(f"{arch}.expert_used_count")
         exp = sum(b for name, b in tensors if EXPERT.search(name))
         if not exp or not n or not used:
-            return {"model_id": mid, "status": "no expert tensors in the GGUF", "repo": repo, "arch": arch}
+            print(f"  {repo}: {shards[0]} has no expert tensors (arch {arch}, {n} experts)", flush=True)
+            status = "no expert tensors in the GGUF"
+            continue   # a draft model or a helper file; try the next repository
         rest = sorted(((b, name) for name, b in tensors if not EXPERT.search(name)), reverse=True)
         return {"model_id": mid, "status": "ok", "repo": repo, "revision": info["sha"], "files": shards, "quant": label, "arch": arch,
                 "file_bytes": size, "expert_bytes": exp, "other_bytes": size - exp, "expert_count": n, "expert_used": used,
-                "layers": meta.get(f"{arch}.block_count"), "largest_other": [[name, b] for b, name in rest[:3]]}
-    return {"model_id": mid, "status": "no 4-bit GGUF found"}
+                "layers": meta.get(f"{arch}.block_count"), "largest_other": [[name, b] for b, name in rest[:4]]}
+    return {"model_id": mid, "status": status}
 
 
 def candidates(atlas: dict) -> list[str]:
@@ -216,8 +219,14 @@ def main():
         rows = list(ex.map(one, ids))
     for r in rows:
         print(r["model_id"], r["status"], r.get("quant"), *(round(r[k] / 1e9, 2) for k in ("file_bytes", "expert_bytes", "other_bytes") if k in r), flush=True)
-    json.dump({"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "evidence_level": "PUBLISHED",
-               "source": "GGUF file headers on the Hugging Face Hub", "models": rows}, open(a.out, "w"), indent=1)
+    doc = {"generated_at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "evidence_level": "PUBLISHED",
+               "source": "GGUF file headers on the Hugging Face Hub", "models": rows}
+    json.dump(doc, open(a.out, "w"), indent=1)
+    # Printed too, because the job log is readable where artifacts are not.
+    print("LAYOUT_BEGIN")
+    for r in rows:
+        print("LAYOUT " + json.dumps(r, separators=(",", ":")))
+    print("LAYOUT_END " + doc["generated_at"], flush=True)
 
 
 if __name__ == "__main__":
