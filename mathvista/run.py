@@ -1,7 +1,7 @@
 """One shard of MathVista testmini (1,000 questions) for a GGUF vision-language model served by llama-server.
 
 Questions, images and prompts are the MathVista_MINI file of VLMEvalKit (the harness behind the OpenVLM
-Leaderboard), sent as its default image-then-question prompt. Answers are greedy with thinking off and are
+Leaderboard) or, when its host is down, the same questions from the authors' release, sent as its default image-then-question prompt. Answers are greedy with thinking off and are
 scored later by mathvista/merge.py with VLMEvalKit's own code.
 
   python mathvista/run.py --server llama-bin/llama-server --model-id Qwen/Qwen3.5-9B \
@@ -26,13 +26,45 @@ from rail.run import Server, retry  # noqa: E402
 
 TSV_URL = "https://opencompass.openxlab.space/utils/VLMEval/MathVista_MINI.tsv"
 TSV_MD5 = "f199b98e178e5a2a20e7048f5dcb0464"  # VLMEvalKit, vlmeval/dataset/image_vqa.py, class MathVista
+OFFICIAL = "AI4Math/MathVista"
 MAX_TOKENS = 2048
 
 
+def official_rows() -> list[dict]:
+    """The same 1,000 questions from the authors' release (AI4Math/MathVista, split testmini), in the columns
+    VLMEvalKit's file has. Its question text is the release's `query` field."""
+    import pandas as pd
+    from huggingface_hub import hf_hub_download, list_repo_files
+
+    files = [f for f in retry(lambda: list_repo_files(OFFICIAL, repo_type="dataset"))
+             if "testmini" in f and f.endswith(".parquet")]
+    df = pd.concat([pd.read_parquet(retry(lambda f=f: hf_hub_download(OFFICIAL, f, repo_type="dataset")))
+                    for f in files])
+    rows = []
+    for r in df.sort_values("pid", key=lambda s: s.astype(int)).to_dict("records"):
+        multi = r["question_type"] == "multi_choice"
+        choices = [str(c) for c in r["choices"]] if multi else []
+        rows.append({"index": str(r["pid"]), "question": r["query"], "answer": r["answer"],
+                     "question_type": r["question_type"], "answer_type": r["answer_type"],
+                     "answer_option": chr(65 + choices.index(r["answer"])) if multi else "",
+                     "choices": str(choices) if multi else "", "task": r["metadata"]["task"],
+                     "skills": str(list(r["metadata"]["skills"])),
+                     "image": base64.b64encode(r["decoded_image"]["bytes"]).decode()})
+    return rows
+
+
 def load_rows(path: Path) -> list[dict]:
+    """VLMEvalKit's own file (checked by its MD5) if it can be fetched, else the authors' release."""
     if not path.exists():
         path.parent.mkdir(parents=True, exist_ok=True)
-        retry(lambda: urllib.request.urlretrieve(TSV_URL, path))
+        try:
+            urllib.request.urlretrieve(TSV_URL, path)
+        except OSError as e:
+            print(f"VLMEvalKit file not available ({e}); using {OFFICIAL}", flush=True)
+            rows = official_rows()
+            if len(rows) != 1000:
+                raise SystemExit(f"{len(rows)} questions in {OFFICIAL}, expected 1000") from e
+            return rows
     md5 = hashlib.md5(path.read_bytes()).hexdigest()
     if md5 != TSV_MD5:
         raise SystemExit(f"MathVista_MINI.tsv has md5 {md5}, expected {TSV_MD5}")
