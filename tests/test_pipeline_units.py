@@ -367,7 +367,7 @@ def test_lmarena_reads_the_second_address_when_the_first_fails():
     buf = io.BytesIO()
     pd.DataFrame([{"model_name": "tuna-8b", "category": "overall", "license": "MIT", "rating": 1200.0, "rating_lower": 1190.0,
                    "rating_upper": 1210.0, "vote_count": 9, "leaderboard_publish_date": "2026-12-15"}]).to_parquet(buf)
-    src = {"id": "lmarena", "feeds": [{"config": "text", "metric": "lmarena_text"}], "canonical_settings": {"lmarena_text": "x"}}
+    src = {"id": "lmarena", "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "feeds": [{"config": "text", "metric": "lmarena_text"}], "canonical_settings": {"lmarena_text": "x"}}
     for works in ("/resolve/main/text/latest-", "/api/datasets/"):
         class H:
             def get(self, url, **kw):

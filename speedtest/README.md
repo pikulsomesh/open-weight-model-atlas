@@ -69,6 +69,7 @@ checks catch mistakes and junk. They cannot prove that a plausible number is hon
   variable, waits for the label.
 - Limits: 5 automatic replies per issue and 40 reports a day. Beyond that the workflow stays silent.
 - To remove one, delete its line from `data/user_speeds/reports.jsonl`.
+- On Windows the test leaves out llama.cpp's Intel AMX library, because llama.cpp crashes when it frees AMX memory there. Xeon chips with AMX are therefore timed without it.
 - `speedtest-check.yml` runs the quick test on Linux, macOS and Windows when this folder changes.
 - To move to a newer llama.cpp, change `LLAMA_BUILD` and every digest in `LLAMA_FILES`. Raise
   `TEST_VERSION`, because speeds from different builds are not quite comparable.

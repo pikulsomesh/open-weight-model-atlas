@@ -45,17 +45,14 @@ def read_parquet(http: Http, url: str, columns: list[str] | None = None) -> pd.D
 
 
 # ------------------------------------------------------------------ LMArena
-LMARENA = "lmarena-ai/leaderboard-dataset"
-
-
 def adapter_lmarena(http: Http, src: dict) -> list[dict]:
     out = []
     for feed in src["feeds"]:
-        # the dataset's own file first; the Hub's converted copy answered 400 on 2026-12-22 and took every
-        # arena score out of that build
-        df = read_parquet(http, f"{HF}/datasets/{LMARENA}/resolve/main/{feed['config']}/latest-00000-of-00001.parquet")
+        # The dataset's own file first: the Hub's converted copy answers 400 while it is being rebuilt
+        # after an update (seen 2026-12-22), which would drop every arena score.
+        df = read_parquet(http, f"{src['url']}/resolve/main/{feed['config']}/latest-00000-of-00001.parquet")
         if df is None:
-            df = read_parquet(http, f"{HF}/api/datasets/{LMARENA}/parquet/{feed['config']}/latest/0.parquet")
+            df = read_parquet(http, f"{HF}/api/datasets/lmarena-ai/leaderboard-dataset/parquet/{feed['config']}/latest/0.parquet")
         if df is None:
             continue
         df = df[df["category"] == "overall"]
@@ -782,11 +779,20 @@ def adapter_roboflow_coco(http: Http, src: dict) -> list[dict]:
     The file is `const results = [...]`. It names no HF repos, so only rows in `aliases` can match;
     `alias_params` repeats the board's parameter count, and a row whose count changed is left out,
     because a re-released checkpoint under the same name is a different model."""
-    body = http.get(src["data_url"])
-    if body is None:
-        return []
-    t = body.decode("utf-8", "replace")
-    res = json.loads(t[t.index("["):t.rindex("]") + 1])
+    # `more_data_urls`: newer files of the same board. The first file wins where both have a model.
+    res, seen = [], set()
+    for url in [src["data_url"], *(src.get("more_data_urls") or [])]:
+        body = http.get(url)
+        if body is None:
+            log(f"benchmarks: roboflow_coco: could not fetch {url}")
+            continue
+        t = body.decode("utf-8", "replace")
+        rows = json.loads(t[t.index("["):t.rindex("]") + 1])
+        # same score and size = the same run under a new spelling ("RT-DETRv1 r18vd", "RT-DETR-R18")
+        keys = [(round(r.get("map50_95") or 0, 6), (r.get("metadata") or {}).get("param_count")) for r in rows]
+        names = [(str((r.get("metadata") or {}).get("model")).lower(), k[1]) for r, k in zip(rows, keys)]
+        res += [r for r, k, n in zip(rows, keys, names) if k not in seen and n not in seen]
+        seen |= {*keys, *names}
     want = src.get("alias_params") or {}
     out = []
     for r in res:
@@ -799,7 +805,7 @@ def adapter_roboflow_coco(http: Http, src: dict) -> list[dict]:
             log(f"benchmarks: roboflow_coco: {name} has {n} parameters, expected {want[name]}; not matched")
             hint = None
         p = m.get("run_parameters") or {}
-        run = "; ".join(f"{k} {p[k]}" for k in ("imgsz", "conf") if k in p)
+        run = "; ".join(f"{k} {p[k]}" for k in ("imgsz", "conf") if p.get(k) is not None)
         out.append(row(
             source=src["id"], source_model=name, match_hint=hint, metric="coco_box_map", value=float(v),
             unit="fraction", higher_is_better=True,
@@ -904,8 +910,8 @@ def main() -> int:
             log(f"benchmarks: adapter {a} failed: {e.__class__.__name__}: {e}")
             got = []
         status[src["id"]] = len(got)
-        if not got:   # the build goes on without its scores, so say it where a person reading the run sees it
-            print(f"::warning::score source {src['id']} returned no rows; its scores will be missing from this build")
+        if not got and src["id"] != "atlas_measured":
+            print(f"::warning::score source {src['id']} returned no rows; its scores will be missing from this build", flush=True)
         rows.extend(got)
     RAW.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows, columns=COLS)

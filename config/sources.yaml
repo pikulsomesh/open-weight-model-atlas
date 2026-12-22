@@ -1094,9 +1094,10 @@ sources:
     canonical_settings:
       livecodebench: "LiveCodeBench generation, mean pass@1 over problems dated 2025-01-01 or later; models must cover all of them"
     window_start: "2025-01-01"
-    terms: null
-    terms_status: UNVERIFIED
-    redistributable: null
+    terms: "Website README: CC BY-SA 4.0. Reuse is allowed only under the same license, which the atlas data files do not use."
+    terms_status: VERIFIED   # read 2026-12-22
+    redistributable: false
+    attribution: "LiveCodeBench (livecodebench.github.io), CC BY-SA 4.0."
     covers_open_weight: true
     matching: link   # the file links many models to their HF repo
     verified_on: null
@@ -1244,9 +1245,12 @@ sources:
     notes: >
       Cascaded (ASR + LLM) and closed rows are read but match no repo. Ultravox 8B/70B rows are not
       aliased: their catalog parameter counts are the adapter only, so they would be misplaced as edge.
-    terms: null
-    terms_status: UNVERIFIED
+    terms: "Repository license: Apache License 2.0 (LICENSE file; the table is a page of the repository)."
+    terms_status: VERIFIED   # read 2026-12-22
+    # Allowed by the license, but the frozen release 2026-12.2 left these scores out and its restore check
+    # reads this flag: set it to true together with the next release.
     redistributable: null
+    attribution: "VoiceBench (github.com/MatthewCYM/VoiceBench), Apache License 2.0."
     covers_open_weight: true
     matching: hf_id
     verified_on: 2026-12-06
@@ -1453,9 +1457,11 @@ sources:
     name: Roboflow computer vision model leaderboard (COCO)
     url: https://leaderboard.roboflow.com/
     data_url: https://raw.githubusercontent.com/roboflow/model-leaderboard/main/static/aggregate_results.js
+    more_data_urls:   # the repository's default branch: a rebuilt board with runs up to 2026-01
+      - https://raw.githubusercontent.com/roboflow/model-leaderboard/develop/static/aggregate_results.js
     access: github_raw
     adapter: roboflow_coco
-    refresh: irregular (runs dated 2025-06 to 2025-07 when checked)
+    refresh: irregular (runs dated 2025-06 to 2026-01 when checked)
     feeds:
       - {metric: coco_box_map, sub_areas: [vision.classification_detection]}
     canonical_settings:
@@ -1470,6 +1476,8 @@ sources:
       "RT-DETRv2-L": PekingU/rtdetr_v2_r50vd
       "RT-DETRv2-X": PekingU/rtdetr_v2_r101vd
       "RF-DETR-B": Roboflow/rf-detr-base
+      "RF-DETR-M": Roboflow/rf-detr-medium
+      "RF-DETR-L": Roboflow/rf-detr-large
       "D-FINE-N": ustc-community/dfine-nano-coco
       "D-FINE-S": ustc-community/dfine-small-coco
       "D-FINE-M": ustc-community/dfine-medium-coco
@@ -1487,12 +1495,14 @@ sources:
       "yolov10x": jameslahm/yolov10x
     alias_params:
       "RF-DETR-B": 32174530
+      "RF-DETR-M": 33687458
+      "RF-DETR-L": 33933218   # the older file's 135.6M-parameter RF-DETR-L is a different checkpoint
+      "RT-DETRv2-M*": 33212676   # the two files use "M" and "M*" the other way round; the size tells them apart
     notes: >
       Third-party runs, unlike the self-reported COCO numbers on model cards, which stay unscored. Repos that
       hold several sizes in one place (Ultralytics/YOLOv8, YOLO11) are not matched: no single row is "the"
-      model. RF-DETR-L is not matched: the board ran a 135.6M-parameter checkpoint, the Hub repo now holds a
-      33.9M one. The board's DEIM-D-FINE-N row repeats DEIM-D-FINE-S and is not matched. The best open score
-      here is the best on this board, which has no result after 2025-07.
+      model. The board's DEIM-D-FINE-N row repeats DEIM-D-FINE-S and is not matched. The best open score
+      here is the best on this board, which has no result after 2026-01.
     terms: "Repository license: MIT License, Copyright (c) 2024 Roboflow."
     terms_status: VERIFIED
     redistributable: true

@@ -115,3 +115,31 @@ def test_partial_reread_keeps_the_snapshot_ingest_date(tmp_path, monkeypatch):
     assert ib.main() == 0
     df = pd.read_parquet(tmp_path / "benchmarks.parquet").set_index("source_model")["as_of"]
     assert df.to_dict() == {"c": "2025-01-01", "a": "2026-01-02", "b": "2025-05-05"}
+
+
+def test_source_dates_counts_what_a_fresh_read_adds():
+    import pandas as pd
+
+    from tools.source_dates import compare
+    cols = ["source_model", "metric", "settings", "value"]
+    old = pd.DataFrame([["a", "m", "s; 95% CI [1, 2]; votes 3", 1.0], ["b", "m", "s", 2.0], ["c", "m", None, 3.0]], columns=cols)
+    new = pd.DataFrame([["a", "m", "s; 95% CI [1, 3]; votes 4", 1.0], ["b", "m", "s", 2.5], ["d", "m", "s", 4.0]], columns=cols)
+    assert compare(old, new) == {"rows": 3, "models": 3, "new_rows": 1, "new_models": ["d"], "changed": 1, "gone": 1}
+
+
+def test_roboflow_reads_the_newer_file_without_repeating_runs():
+    import json
+
+    def body(*rows):
+        return ("const results = " + json.dumps([{"map50_95": v, "metadata": {"model": m, "param_count": n, "run_parameters": p}}
+                                                 for m, n, v, p in rows]) + ";").encode()
+    files = {"old": body(("RT-DETRv1 r18vd", 21, 0.464, {"conf": 0}), ("RF-DETR-L", 135, 0.59, {}), ("RT-DETRv2-M*", 33, 0.499, {})),
+             "new": body(("RT-DETR-R18", 21, 0.464, {"conf": 0}), ("RF-DETR-L", 34, 0.563, {"conf": None}), ("RT-DETRv2-M*", 38, 0.519, {}))}
+    src = {"id": "roboflow_coco", "url": "u", "data_url": "old", "more_data_urls": ["new", "missing"],
+           "aliases": {"RF-DETR-L": "r/large", "RT-DETRv2-M*": "p/r34"}, "alias_params": {"RF-DETR-L": 34, "RT-DETRv2-M*": 33},
+           "canonical_settings": {"coco_box_map": "c"}}
+    http = type("H", (), {"get": lambda self, u: files.get(u)})()
+    out = ib.adapter_roboflow_coco(http, src)
+    assert [(r["source_model"], r["match_hint"], r["value"]) for r in out if r["match_hint"]] == [
+        ("RT-DETRv2-M*", "p/r34", 0.499), ("RF-DETR-L", "r/large", 0.563)]
+    assert len(out) == 5 and out[3]["settings"] == "c"

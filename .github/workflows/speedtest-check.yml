@@ -2,8 +2,8 @@ name: speedtest-check
 
 # Runs the real speed test on Linux, macOS and Windows whenever it changes, then puts its report
 # through the same checks a sent report gets. The runner speeds are not stored anywhere.
-# Known: on 2026-12-22 llama.cpp b13588 crashed (0xC0000374) on a Windows runner with an Intel Xeon 6973P,
-# where it loads its AMX library. Windows runs on three other hosts, without that library, were fine.
+# On 2026-12-22 llama.cpp b13588 crashed (0xC0000374) on a Windows runner with an Intel Xeon 6973P, where it
+# loaded its AMX library. drop_amx in atlas_speedtest.py explains the bug and removes that library.
 on:
   pull_request:
     paths: ["speedtest/**", ".github/workflows/speedtest-check.yml"]
