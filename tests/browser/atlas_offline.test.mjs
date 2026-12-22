@@ -250,5 +250,25 @@ try {
     if (merrs.length) fail("measured page errors: " + merrs.join(" | "));
     await mp.close();
   }
+  // Small models the test could not tell apart from the best one: badge, and a note that states the difference.
+  {
+    const cp = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await cp.goto(`http://localhost:${port}/`);
+    const got = await cp.evaluate(async () => {
+      const real = window.fetch;
+      const fx = { "speech.asr": { metric: "librispeech_clean_wer", items: 500, best: "o/big", close: [{ id: "o/small", times_smaller: 4, worse_by: 0.21, ci: [-0.1, 0.5] }] } };
+      window.fetch = async () => new Response(JSON.stringify(fx));
+      const s = document.createElement("script"); s.src = "closecalls.js";
+      await new Promise((r) => { s.onload = r; document.head.append(s); });
+      await window.ATLAS_CLOSE.ready; window.fetch = real;
+      const C = window.ATLAS_CLOSE, link = (id) => "model.html?id=" + id;
+      return { small: C.badge("speech.asr", "o/small"), big: C.badge("speech.asr", "o/big"), other: C.badge("text.chat", "o/small"),
+        note: C.note("speech.asr", ["o/big", "o/small"], link), hidden: C.note("speech.asr", ["o/big"], link) };
+    });
+    if (!/close-call/.test(got.small) || got.big || got.other) fail("only the small model that ties gets the badge");
+    if (!/4 times smaller than big/.test(got.note) || !/0\.2 more wrong words/.test(got.note) || !/does not prove/.test(got.note)) fail("the note should give the size, the difference and the limit");
+    if (got.hidden) fail("no note when the small model is filtered out");
+    await cp.close();
+  }
   console.log(process.exitCode ? "atlas offline test FAILED" : "atlas offline test passed");
 } finally { await browser.close(); srv.kill(); }

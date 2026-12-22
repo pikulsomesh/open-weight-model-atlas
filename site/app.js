@@ -29,6 +29,7 @@
 
   async function init() {
     st.meta = LAB.apply(await getJson("data/meta.json"));
+    await window.ATLAS_CLOSE.ready;
     if (st.meta.edge?.max_params) EDGE_MAX = st.meta.edge.max_params;
     document.querySelectorAll(".edge-max").forEach((e) => (e.textContent = edgeSizeText(st.meta.edge)));
     try { st.index = await getJson("data/atlas/index.json"); st.atlas = { ...st.index, records: [], cells: [] }; }
@@ -465,7 +466,7 @@
     const shown = models.slice(0, st.limit);
     const head = `<thead><tr><th class="corner">${models.length} model${models.length === 1 ? "" : "s"}</th>${tiers.map((t) => `<th scope="col" title="${esc(t.representative || "")}">${esc(t.name)}</th>`).join("")}</tr></thead>`;
     const body = shown.map((m) => `<tr class="${m.large ? "large" : ""}"><th scope="row">
-        <a href="${esc(modelPage(m.id))}" title="${esc(m.id)}">${esc(shortName(m.id))}</a>
+        <a href="${esc(modelPage(m.id))}" title="${esc(m.id)}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
         <div class="small muted">${orgLine(m)} · ${fmtParams(m.params)}${m.active && m.active < m.params ? ` (${fmtParams(m.active)} active)` : ""}${m.rec.release_date ? ` · ${fmtDate(m.rec.release_date)}` : ""}
         · ${LIC.badge(m.lic, m.rec.license_treatment_note)}${m.gated ? ' · <span title="Requires accepting terms on Hugging Face">gated</span>' : ""}</div>
         ${m.large ? `<div class="small"><span class="ref-tag">reference</span>${best(m.id) >= 0 ? ` ${Math.round(best(m.id))}% score` : ""}</div>` : ""}
@@ -564,7 +565,7 @@
       const plain = c.speed ? LAB.speed(c.speed.metric, c.speed.value) : "";
       return `<li class="pick">
         <div class="pick-head">${scored.length ? `<span class="pick-rank">${k + 1}</span>` : ""}
-          <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>
+          <div><a class="pick-name" href="${esc(modelPage(m.id))}">${esc(shortName(m.id))}</a>${window.ATLAS_CLOSE.badge(st.sub, m.id)}
           <div class="small muted">by ${esc(m.id.split("/")[0])}${need != null ? ` · uses ${esc(gbText(need))} GB of memory` : ""}</div></div></div>
         <dl class="pick-facts">
           <dt>Quality</dt><dd>${c.norm_score != null ? `<span class="scorebar" aria-hidden="true"><span style="width:${Math.min(100, Math.round(c.norm_score))}%"></span></span><strong>${Math.round(c.norm_score)}%</strong> <span class="raw">of the best ${st.refScope === "measured_edge" ? "small model we measured" : "open model"}, ${evWord(ns?.evidence_level || c.evidence_level)}</span>` : '<span class="muted">no score yet</span>'}</dd>
@@ -585,6 +586,7 @@
       ${EIGHT_BIT_TASKS.has(st.sub) ? `<p class="small hint">For long step-by-step reasoning, take the 8-bit file (<code>Q8_0</code>) if it fits: it is where 4-bit files lost the most in the atlas's tests. <a href="guide.html#eight-bit">Why</a>.</p>` : ""}
       <ol class="picks">${top.map(card).join("")}</ol>
       <section id="run-panel" class="run-panel" aria-labelledby="run-h" hidden></section>
+      ${window.ATLAS_CLOSE.note(st.sub, scored.map((m) => m.id), modelPage)}
       <p class="next-links"><a href="kit.html#tier=${esc(st.hw)}&lic=${[...st.lic].some((t) => !"AB".includes(t)) ? "any" : "commercial"}">See the best model for every task on this device</a> · <a href="guide.html#own-test">How to test your favorites</a></p>`;
   }
   // Open the steps for one card; the same button closes them.
