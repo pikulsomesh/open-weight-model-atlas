@@ -249,8 +249,8 @@ deliberately misleading. A plan counts only if every step is right and in order.
   the kept-aside numbers are quoted.
 - The second round of tuning gained 11 of 270, so more rules of this kind will bring little.
 - By number of steps (v3, both test halves): one step 103/147, two steps 52/78, three steps 19/45.
-- A resident 1.5B model as planner (Qwen2.5-1.5B-Instruct, runs 50935808605 and 50954583040) gets
-  46/120 on `test` and 43/150 on `test2`: 89/270 (33.0%), at about 7 s per request on a 4-core runner.
+- A resident 1.5B model as planner (Qwen2.5-1.5B-Instruct, run 50954583040) gets
+  44/120 on `test` and 43/150 on `test2`: 87/270 (32.2%), at about 7 s per request on a 4-core runner.
   It beats v1 but not v3, so the rules stay the default.
 
 Limits. Each batch has one author (a language model) and no second annotator, and all requests are
