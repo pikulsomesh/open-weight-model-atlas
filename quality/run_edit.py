@@ -16,13 +16,23 @@ import json
 import time
 from pathlib import Path
 
-from quality.common import Result, env_versions, load_manifest, mean_ci, torch_setup
+from quality.common import Result, env_versions, load_manifest, mean_ci, quant_extra, torch_setup
+from quality.shards import finish, item_shard
 
 DINO = "facebook/dino-vits16"
 CANON = "magicbrush_dev_turn1;n={n};seed={seed};512px;dino_vits16_to_target"
 
 
 def editor(handler: str, model_id: str, opts: dict, prompts: list[str] | None = None):
+    if handler == "sdcpp":
+        from quality.gguf import sd_generator
+
+        sd = sd_generator(opts)
+
+        def run(src, instr, seed):
+            return sd(instr, seed, 512, ref=src)
+        run.files = sd.files
+        return run
     torch = torch_setup()
     dtype = torch.bfloat16 if opts.get("dtype") == "bf16" else torch.float32
     if handler == "ip2p":
@@ -80,11 +90,14 @@ def main() -> int:
     ap.add_argument("--record-ids", default="")
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--keep-images", default="")
+    ap.add_argument("--item-shard", default="", help="k/n: edit only every n-th item from k-1")
     a = ap.parse_args()
+    shard = item_shard(a.item_shard)
     opts = json.loads(a.opts)
     d = Path(a.data) / "edit"
     man = load_manifest(d)
-    items = man["items"][: a.limit or None]
+    every = list(enumerate(man["items"][: a.limit or None]))
+    items = every[shard[0] - 1::shard[1]]   # (list position, item): the position sets the seed
     res = Result(a.out, "edit", a.model_id)
     res.data["env"] = env_versions(["torch", "diffusers", "transformers"])
     rid = a.record_ids or f"{a.model_id}::original"
@@ -96,14 +109,15 @@ def main() -> int:
     outs, t0 = {}, time.time()
     copy_baseline = a.handler == "copy_source"
     try:
-        fn = None if copy_baseline else editor(a.handler, a.model_id, opts, [it["instruction"] for it in items])
-        for k, it in enumerate(items):
+        fn = None if copy_baseline else editor(a.handler, a.model_id, opts, [it["instruction"] for _, it in items])
+        files = quant_extra(fn, opts.get("precision", ""))
+        for done, (k, it) in enumerate(items, 1):
             src = load(it["source"])
             try:
                 outs[it["id"]] = src if copy_baseline else fn(src, it["instruction"], 1000 + k).convert("RGB")
             except Exception as e:  # noqa: BLE001 - one failed edit scores 0
                 res.error(f"edit:{it['id']}", e)
-            print(f"edit {k + 1}/{len(items)} {time.time() - t0:.0f}s", flush=True)
+            print(f"edit {done}/{len(items)} {time.time() - t0:.0f}s", flush=True)
             if a.keep_images and it["id"] in outs:
                 Path(a.keep_images).mkdir(parents=True, exist_ok=True)
                 im = outs[it["id"]].copy()
@@ -127,29 +141,30 @@ def main() -> int:
         return torch.nn.functional.normalize(h, dim=-1)[0]
 
     scores, per = [], []
-    for it in items:
+    for k, it in items:
         if it["id"] not in outs:
             scores.append(0.0)
-            per.append({"id": it["id"], "dino": 0.0, "missing": True})
+            per.append({"id": it["id"], "idx": k, "dino": 0.0, "missing": True})
             continue
         s = float(cls(outs[it["id"]]) @ cls(load(it["target"])))
         scores.append(s)
-        per.append({"id": it["id"], "dino": round(s, 4)})
-    m, ci = mean_ci(scores)
+        per.append({"id": it["id"], "idx": k, "dino": s})
     lim = f";limit={a.limit}" if a.limit else ""
     base = CANON.format(**man["spec"])
     if copy_baseline:
+        m, ci = mean_ci(scores)
         settings = base + lim
         res.anchor(name="copy_source", metric="magicbrush_dino", value=m, ci95=ci, n=len(scores), settings=settings)
         res.data["items"]["_copy_source"] = {"per_item": per}
         res.flush()
         return 0
     gen_tag = ";".join(f"{k}={v}" for k, v in sorted(opts.items()) if k in ("steps", "guidance", "image_guidance"))
-    res.add(model_id=a.model_id, metric="magicbrush_dino", value=m, unit="cosine", higher_is_better=True,
-            settings=base + (f";{gen_tag}" if gen_tag else "") + f";{opts.get('dtype', 'fp32')}" + lim,
-            n=len(scores), ci95=ci, record_id=rid, precision=opts.get("dtype", "fp32"),
-            extra={"handler": a.handler, "opts": opts, "missing": len(items) - len(outs), "gen_wall_s": round(gen_s, 1)},
-            items=per)
+    prec = opts.get("precision") or opts.get("dtype", "fp32")
+    row = dict(
+            model_id=a.model_id, metric="magicbrush_dino", unit="cosine", higher_is_better=True,
+            settings=base + (f";{gen_tag}" if gen_tag else "") + f";{prec}" + lim, record_id=rid, precision=prec,
+            extra={"handler": a.handler, "opts": opts, "missing": len(items) - len(outs), "gen_wall_s": round(gen_s, 1)} | files)
+    finish(res, agg="mean:dino", per_item=per, n_total=len(every), shard=shard, row=row)
     return 0
 
 

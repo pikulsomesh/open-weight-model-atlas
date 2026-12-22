@@ -141,3 +141,68 @@ def test_clone_rows_and_plan():
     assert set(got) == {"clone_wer", "speaker_sim"}
     assert math.isclose(got["clone_wer"]["value"], 0.05) and not got["clone_wer"]["higher_is_better"]
     assert math.isclose(got["speaker_sim"]["value"], 0.545) and got["speaker_sim"]["settings"] == "s"
+
+
+def test_stat_shards_match_one_job(tmp_path, monkeypatch):
+    """Rerank, ASR and image shards join into the value, CI and items of one unsharded job."""
+    import csv
+    import random
+
+    from quality.shards import finish
+
+    rng = random.Random(2)
+    cases = {
+        "rerank": ("suite_ndcg", "rerank_ndcg10", [{"id": str(i), "idx": i, "ds": "a" if i < 9 else "b", "ndcg10": rng.random()} for i in range(20)]),
+        "asr": ("corpus_wer", "librispeech_clean_wer", [{"id": str(i), "idx": i, "errors": rng.randrange(3), "words": 9} for i in range(20)]),
+        "t2i": ("mean:clipscore", "clipscore_parti", [{"id": str(i), "idx": i, "clipscore": 20 + rng.random()} for i in range(20)]),
+    }
+    monkeypatch.chdir(tmp_path)
+    for task, (agg, metric, items) in cases.items():
+        row = dict(model_id="o/big", metric=metric, unit="u", higher_is_better=True, settings="s;gguf-q8_0",
+                   record_id="o/big::gguf-q8_0", precision="gguf-q8_0", extra={"weights_quant": "gguf-q8_0", "gen_wall_s": 2.0})
+        whole = Result(tmp_path / "whole.json", task, "o/big")
+        finish(whole, agg=agg, per_item=items, n_total=20, shard=(1, 1), row=row)
+        for k in (1, 2, 3):
+            r = Result(tmp_path / task / f"s{k}.json", task, "o/big")
+            finish(r, agg=agg, per_item=items[k - 1::3], n_total=20, shard=(k, 3), row=row)
+            assert not r.data["rows"]
+            monkeypatch.setattr("sys.argv", ["merge", task, "--out-dir", f"{task}-{k}", "--run-id", "1"])
+            merge_main()
+            assert bool(list((tmp_path / f"{task}-{k}").glob("*.csv"))) == (k == 3)
+        got = list(csv.DictReader(open(next((tmp_path / f"{task}-3").glob("*.csv")))))
+        want, ex = whole.data["rows"][0], json.loads(got[0]["extra"])
+        assert len(got) == 1 and math.isclose(float(got[0]["value"]), want["value"])
+        assert ex["ci95"] == json.loads(want["extra"])["ci95"] and ex["n"] == 20 and ex["gen_wall_s"] == 6.0
+
+
+def test_larger_models_plan_and_sd_command():
+    import yaml
+
+    from quality.gguf import sd_command
+    from quality.plan import HERE
+
+    cfg = yaml.safe_load((HERE / "models.yaml").read_text())
+    jobs = build(cfg, ["asr", "rerank", "t2i", "edit"], "qwen3-reranker-8b-q8,qwen-image-edit-2511-q3,flux1-schnell-q5", 0)["eval"]
+    names = [j["id"] for j in jobs]
+    assert names.count("_copy_source") == 1 and sum(n.startswith("qwen3-reranker-8b-q8-s") for n in names) == 10
+    for t in ("asr", "rerank", "t2i", "edit"):  # every quantized-file row names its precision and never the original record
+        for m in cfg[t]:
+            if m["handler"].startswith("gguf_") or m["handler"] == "sdcpp":
+                assert "::gguf-" in m["record_id"] and m["opts"]["precision"].startswith("gguf-")
+    files = {"diffusion-model": {"path": "/m/d.gguf"}, "lora": {"path": "/m/l4.safetensors"}}
+    cmd = sd_command("sd", files, {"steps": 4, "guidance": 1.0, "args": ["--mmap"]}, prompt="a cat", seed=3, size=512,
+                     out="o.png", ref="r.png")
+    assert cmd[:3] == ["sd", "--diffusion-model", "/m/d.gguf"] and "a cat<lora:l4:1>" in cmd and cmd[-1] == "--mmap"
+
+
+def test_speed_rows_that_never_feed_the_atlas(tmp_path, monkeypatch):
+    from pipeline import estimate_speed as es
+
+    (tmp_path / "bench").mkdir()
+    (tmp_path / "bench" / "half_precision_runs.csv").write_text("run_id,model_id\n1,o/half\n")
+    (tmp_path / "r.csv").write_text("run_id,model_id,backend,quant\n1,o/half,pytorch_cpu (x),FP32\n"
+                                    "1,o/half,pytorch_cpu (x),INT8-DYNAMIC\n2,o/half,pytorch_cpu (x),FP32\n"
+                                    "2,o/half,pytorch_cpu (x),AS-STORED\n1,o/half,llama_cpp_cpu,Q4_K_M\n")
+    monkeypatch.setattr(es, "ROOT", tmp_path)
+    assert [(r["run_id"], r["quant"]) for r in es.load_rows(["r.csv"])] == [
+        ("1", "INT8-DYNAMIC"), ("2", "FP32"), ("1", "Q4_K_M")]
