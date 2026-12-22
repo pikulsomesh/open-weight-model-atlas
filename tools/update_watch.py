@@ -1,0 +1,221 @@
+"""Keeps the daily live update and the weekly full rebuild from racing, and says so when one needs help.
+
+    python tools/update_watch.py gate --mode live|full        # may this run start now?
+    python tools/update_watch.py alert --mode live|full ...   # open, update or close the alert issue
+    python tools/update_watch.py watchdog                     # restart missed runs, report stale data
+
+gate      live: stops while a full rebuild is running (its snapshot replaces the one a live run
+          starts from) and, for scheduled runs, while a data PR waits for review.
+          full: waits until live runs that already started have finished, so the rebuild starts
+          from a main that holds every model they added.
+alert     one open issue per kind of update, assigned to the repository owner (GitHub emails the
+          assignee). It is commented on when the reason changes and closed by the next good run.
+watchdog  GitHub can drop or delay scheduled runs. Starts the weekly rebuild if Saturday's run is
+          missing, starts a live run if none ran for LIVE_GAP_H hours, and raises an alert if no
+          update reached main for STALE_DAYS days.
+
+Uses GH_TOKEN and GITHUB_REPOSITORY (set by Actions) through the gh CLI. Tests: tests/test_update_watch.py.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import subprocess
+import sys
+import time
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+WORKFLOW = "monthly-refresh.yml"
+FULL_NAME, LIVE_NAME = "monthly-refresh (full)", "monthly-refresh (live)"   # run-name in the workflow
+PR_PREFIXES = ("data-live/", "data-refresh/")
+TITLES = {"live": "Daily atlas update needs attention", "full": "Weekly atlas rebuild needs attention",
+          "stale": "Atlas data is not being updated"}
+FULL_WEEKDAY, FULL_HOUR, FULL_MINUTE = 5, 5, 17   # Saturday 05:17 UTC, as in the workflow
+FULL_GRACE_H = 5       # GitHub started some scheduled runs up to 9 h late; a second full run is harmless
+LIVE_GAP_H = 30
+STALE_DAYS = 3
+
+
+# ---------------------------------------------------------------- decisions (pure)
+def ts(s: str) -> datetime:
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def active(runs: list[dict], name: str, me: str) -> list[dict]:
+    return [r for r in runs if r["status"] != "completed" and r["display_title"] == name and str(r["id"]) != me]
+
+
+def gate_live(runs: list[dict], prs: list[dict], me: str, forced: bool) -> str | None:
+    """Reason a live run must not start now, or None."""
+    full = active(runs, FULL_NAME, me)
+    if full:
+        return f"a full rebuild is running (run {full[0]['id']})"
+    waiting = [p["number"] for p in prs if p["head"]["ref"].startswith(PR_PREFIXES)]
+    if waiting and not forced:
+        return "data PR(s) " + ", ".join(f"#{n}" for n in waiting) + " wait for review; merge or close them to resume"
+    return None
+
+
+def last_full_slot(now: datetime) -> datetime:
+    slot = now.replace(hour=FULL_HOUR, minute=FULL_MINUTE, second=0, microsecond=0)
+    slot -= timedelta(days=(now.weekday() - FULL_WEEKDAY) % 7)
+    return slot if slot <= now else slot - timedelta(days=7)
+
+
+def full_already_ran(runs: list[dict], me: str, now: datetime) -> dict | None:
+    """This week's full rebuild, if another run is doing or did it (the watchdog starts one when
+    GitHub is late, and the late scheduled run may still arrive)."""
+    return next((r for r in runs if r["display_title"] == FULL_NAME and str(r["id"]) != me
+                 and ts(r["created_at"]) >= last_full_slot(now)
+                 and r.get("conclusion") in (None, "success")), None)
+
+
+def watchdog(runs: list[dict], source_date: str | None, now: datetime) -> dict:
+    """{'dispatch': 'full' | 'live' | None, 'stale': reason or None}"""
+    out: dict = {"dispatch": None, "stale": None}
+    slot = last_full_slot(now)
+    # cancelled runs do not count; failed ones do (the run's own alert reports them)
+    good = [r for r in runs if r.get("conclusion") != "cancelled"]
+    fulls = [r for r in good if r["display_title"] == FULL_NAME and ts(r["created_at"]) >= slot]
+    lives = [r for r in good if r["display_title"] == LIVE_NAME]
+    late = now - slot
+    if not fulls and timedelta(hours=FULL_GRACE_H) <= late <= timedelta(days=2):
+        out["dispatch"] = "full"
+    elif not active(runs, FULL_NAME, "") and not any(
+            ts(r["created_at"]) >= now - timedelta(hours=LIVE_GAP_H) for r in lives):
+        out["dispatch"] = "live"
+    if source_date:
+        age = (now.date() - datetime.fromisoformat(source_date).date()).days
+        if age > STALE_DAYS:
+            out["stale"] = f"No update has reached main for {age} days (last one: {source_date})."
+    return out
+
+
+def problem(mode: str, results: dict, landed: str) -> str | None:
+    """Why this run needs a person, or None. results = job name -> GitHub result."""
+    for job in ("gate", "catalog", "publish"):
+        if results.get(job) in ("failure", "cancelled"):
+            return f"The {job} job ended with: {results[job]}."
+    if landed == "review":
+        return ("The new data waits as a pull request for review. The daily update is paused until it is "
+                "merged or closed.")
+    if landed == "unmerged":
+        return "The new data passed its checks but its pull request could not be merged."
+    if results.get("publish") == "success" and not landed:
+        return "The run finished without saying whether its data reached main."
+    return None
+
+
+# ---------------------------------------------------------------- GitHub
+def gh(path: str, method: str = "GET", body: dict | None = None):
+    cmd = ["gh", "api", "-X", method, f"repos/{os.environ['GITHUB_REPOSITORY']}/{path}"]
+    p = subprocess.run(cmd + (["--input", "-"] if body is not None else []),
+                       input=json.dumps(body) if body is not None else None, capture_output=True, text=True)
+    if p.returncode:
+        raise RuntimeError(f"gh api {method} {path}: {p.stderr.strip()[:300]}")
+    return json.loads(p.stdout) if p.stdout.strip() else None
+
+
+def main_runs() -> list[dict]:
+    return gh(f"actions/workflows/{WORKFLOW}/runs?branch=main&per_page=60")["workflow_runs"]
+
+
+def output(**kv) -> None:
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+            fh.writelines(f"{k}={v}\n" for k, v in kv.items())
+
+
+def report(kind: str, reason: str | None, run_url: str) -> None:
+    """Open or update the alert issue of this kind, or close it when reason is None."""
+    issues = [i for i in gh("issues?state=open&creator=github-actions%5Bbot%5D&per_page=100")
+              if i["title"] == TITLES[kind] and "pull_request" not in i]
+    if reason is None:
+        for i in issues:
+            gh(f"issues/{i['number']}/comments", "POST", {"body": f"Resolved by [this run]({run_url})."})
+            gh(f"issues/{i['number']}", "PATCH", {"state": "closed"})
+        return
+    text = f"{reason}\n\n[Workflow run]({run_url}). How updates work: docs/live_updates.md.\n"
+    if not issues:
+        owner = os.environ["GITHUB_REPOSITORY"].split("/")[0]
+        i = gh("issues", "POST", {"title": TITLES[kind], "body": text, "assignees": [owner]})
+        print(f"opened issue #{i['number']}")
+        return
+    n = issues[0]["number"]
+    seen = [issues[0].get("body") or ""] + [c["body"] for c in gh(f"issues/{n}/comments?per_page=100")]
+    if not seen[-1].startswith(reason):    # same problem again: one notification is enough
+        gh(f"issues/{n}/comments", "POST", {"body": text})
+
+
+def cmd_gate(a) -> int:
+    me = os.environ.get("GITHUB_RUN_ID", "")
+    if a.mode == "live":
+        why = gate_live(main_runs(), gh("pulls?state=open&base=main&per_page=100"), me, a.forced)
+        output(go="false" if why else "true")
+        if why:
+            print(f"::{'error' if a.forced else 'warning'}::Live update not started: {why}")
+        return 1 if why and a.forced else 0
+    if a.scheduled:
+        other = full_already_ran(main_runs(), me, datetime.now(timezone.utc))
+        if other:
+            output(go="false")
+            print(f"::notice::This week's full rebuild is run {other['id']}; nothing to do")
+            return 0
+    deadline = time.monotonic() + 60 * a.wait_min
+    while True:
+        busy = active(main_runs(), LIVE_NAME, me)
+        if not busy:
+            output(go="true")
+            return 0
+        if time.monotonic() > deadline:
+            print(f"::error::Live run {busy[0]['id']} still active after {a.wait_min} min; rebuild not started")
+            return 1
+        print(f"waiting for live run(s) {', '.join(str(r['id']) for r in busy)}", flush=True)
+        time.sleep(60)
+
+
+def cmd_alert(a) -> int:
+    results = {k: v for k, _, v in (x.partition("=") for x in a.results.split(","))}
+    why = problem(a.mode, results, a.landed)
+    print(why or "nothing to report")
+    # a live run that was held back or found nothing says nothing about an earlier problem
+    if why or a.landed in ("merged", "nochange"):
+        report(a.mode, why, a.run_url)
+    return 0
+
+
+def cmd_watchdog(a) -> int:
+    src = Path("data/live/raw_source.json")
+    date = json.loads(src.read_text()).get("date") if src.exists() else None
+    res = watchdog(main_runs(), date, datetime.now(timezone.utc))
+    print(res)
+    if res["dispatch"]:
+        gh(f"actions/workflows/{WORKFLOW}/dispatches", "POST", {"ref": "main", "inputs": {"mode": res["dispatch"]}})
+        print(f"::warning::Started the missed {res['dispatch']} run")
+    report("stale", res["stale"], a.run_url)
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    g = sub.add_parser("gate")
+    g.add_argument("--mode", choices=["live", "full"], required=True)
+    g.add_argument("--forced", action="store_true", help="a person asked for this live run (force_ids)")
+    g.add_argument("--scheduled", action="store_true", help="started by the schedule, not by a person")
+    g.add_argument("--wait-min", type=int, default=240)
+    al = sub.add_parser("alert")
+    al.add_argument("--mode", choices=["live", "full"], required=True)
+    al.add_argument("--results", required=True, help="gate=success,catalog=failure,...")
+    al.add_argument("--landed", default="", help="merged | review | unmerged | nochange | superseded")
+    al.add_argument("--run-url", required=True)
+    w = sub.add_parser("watchdog")
+    w.add_argument("--run-url", required=True)
+    a = ap.parse_args(argv)
+    return {"gate": cmd_gate, "alert": cmd_alert, "watchdog": cmd_watchdog}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

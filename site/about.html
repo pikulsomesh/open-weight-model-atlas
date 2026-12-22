@@ -8,28 +8,28 @@
   <script src="counter.js" defer></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="mobile.css">
 </head>
 <body>
   <header class="top">
     <a href="index.html" class="brand">Open-Weight Model Atlas</a>
-    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="about.html" aria-current="page">Research</a></nav>
+    <nav><a href="index.html">Find a model</a> <a href="guide.html">How to pick</a> <a href="demo/">Try it live</a> <a href="whats-new.html">What's new</a> <a href="about.html" aria-current="page">Research</a></nav>
   </header>
   <main class="prose wide">
     <!-- AUTHOR-REWRITE: this page's opening two paragraphs are a draft; rework in your own words. -->
-    <!-- AUTHOR-REWRITE: this page's headings and intros are a draft; rework in your own words. -->
     <h1>Research</h1>
-    <p class="lede">For the full details, read the paper. The pages below are short summaries.</p>
+    <p class="lede">What the data shows, how the atlas works, and why it exists.</p>
+    <div class="research-links">
+      <a class="research-card" href="findings.html"><strong>Findings</strong><span>Five questions the data answers, such as how fast small models catch up with the best.</span></a>
+      <a class="research-card" href="measured.html"><strong>Measured results</strong><span>Speed and quality we measured ourselves on an ordinary 16 GB computer.</span></a>
+      <a class="research-card" href="downloads.html"><strong>Get the data</strong><span>Every model, file, speed and score as tables, for a spreadsheet or your own code.</span></a>
+    </div>
     <!-- AUTHOR-REWRITE: research box copy is a draft. -->
     <section id="research" class="research-box" aria-labelledby="research-h">
       <h2 id="research-h">The paper</h2>
       <p>All the details are in the paper: how every model is scored, measured and license-checked, and what the data shows.</p>
       <p><a id="paper-link" class="btn-primary" href="#research" hidden>Read the paper</a><span id="paper-soon" class="muted">The paper will be linked here once it is public.</span></p>
     </section>
-    <div class="research-links">
-      <a class="research-card" href="findings.html"><strong>Findings</strong><span>Five questions the data answers, such as how fast small models catch up with the best.</span></a>
-      <a class="research-card" href="measured.html"><strong>Measured results</strong><span>Speed and quality we measured ourselves on an ordinary 16 GB computer.</span></a>
-      <a class="research-card" href="downloads.html"><strong>Get the data</strong><span>Every model, file, speed and score as tables, for a spreadsheet or your own code.</span></a>
-    </div>
 
     <details class="q-section" id="why">
       <summary><h2>Why this atlas exists</h2><span class="q-sub">What it adds, and how it differs from existing leaderboards and tools.</span></summary>
@@ -41,8 +41,8 @@
     </p>
     <p>
       The atlas answers all four parts together for small models, across text, speech, vision, image generation,
-      embeddings and rerankers. The focus is models that run on a 4-core CPU with 16 GB of RAM, up to <span class="edge-max">4B parameters</span>,
-      and they get measured speed. Larger models appear
+      embeddings and rerankers. The focus is small models for a 4-core CPU with 16 GB of RAM, up to <span class="edge-max">4B parameters</span>.
+      <span data-counts-ready hidden>We have measured the speed of <span data-count="speed_measured"></span> of the <span data-count="small_models"></span> small models so far; other speeds are predicted or missing.</span> Larger models appear
       as reference ceilings, so you can see how close a small model gets to the best open model for the same task.
     </p>
     <h2>What it adds</h2>
@@ -94,7 +94,7 @@
       <li>Normalized scores depend on which model is the reference and which metrics a task uses; both are published with each snapshot.</li>
       <li>License tiers are our reading of the license text, classified strictly where it is ambiguous. They are not legal advice.</li>
       <li>Published benchmark scores can be contaminated or use differing settings; the settings are recorded where known.</li>
-      <li>Measured speed comes from GitHub-hosted runners and a reference Mac; other hardware is predicted and labelled so.</li>
+      <li>Measured speed comes from one kind of machine, a GitHub-hosted runner with 4 CPU cores and 16 GB of RAM; speed on other hardware is predicted and labelled so.</li>
     </ul>
     </details>
 
@@ -115,7 +115,10 @@
     </details>
 
     <details class="q-section" id="coverage-sec">
-      <summary><h2>What the atlas covers</h2><span class="q-sub">Models by size and type.</span></summary>
+      <summary><h2>How many models are here, and what we count</h2><span class="q-sub">Models, compressed files, and how many fit your device, have a score or were timed.</span></summary>
+    <!-- AUTHOR-REWRITE: the wording in counts.js and tools/atlas_counts.py (DEFINITIONS) is a draft. -->
+    <section id="counts" hidden></section>
+    <h3>Models by size and type</h3>
     <section id="coverage" class="viz-root"></section>
 
     </details>
@@ -127,6 +130,7 @@
   </footer>
   <script src="config.js"></script>
   <script>(function () { const u = window.ATLAS_CONFIG && window.ATLAS_CONFIG.paperUrl; if (!u) return; const a = document.getElementById("paper-link"); a.href = u; a.hidden = false; document.getElementById("paper-soon").hidden = true; })();</script>
+  <script src="counts.js"></script>
   <script src="coverage.js"></script>
   <script src="license.js"></script>
   <script>document.getElementById("lic-guide").innerHTML = window.ATLAS_LIC.guide();</script>

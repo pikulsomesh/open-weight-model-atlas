@@ -1,7 +1,7 @@
 // Live browser test of site/demo with real models (needs internet).
 // Loads every demo model in headless Chromium (WebAssembly backend, no GPU),
 // runs one request per model and records the page's own measurements.
-// Run: node tests/browser/demo_live.mjs [out.json]   (CI: .github/workflows/demo-browser.yml)
+// Run: node tests/browser/demo_live.mjs [out.json]   (CI: .github/workflows/demo-live.yml)
 import { createRequire } from "node:module";
 import { spawn } from "node:child_process";
 import { writeFileSync } from "node:fs";
