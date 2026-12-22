@@ -88,7 +88,8 @@ def lite(task: dict) -> tuple[dict, dict | None]:
     models, ctx_models = [], []
     for mid, recs in by_model.items():
         rep, cells = representative(recs), cells_of.get(mid, [])
-        picked = {c["best_variant_id"] for c in cells if c.get("best_variant_id")}
+        # score_variant_id: set only when the score belongs to another file than the one picked.
+        picked = {c.get(k) for c in cells for k in ("best_variant_id", "score_variant_id")} - {None}
         files = [rep] + [r for r in recs if r["id"] in picked and r is not rep]
         pos = {r["id"]: i for i, r in enumerate(files)}
         scores = [((r.get("norm_score") or {}).get(sub) or {}).get("value") for r in recs]
@@ -103,7 +104,7 @@ def lite(task: dict) -> tuple[dict, dict | None]:
                 continue
             rows.append(trim([tiers.index(c["compute_tier"]), FEAS.index(c["feasibility"]), pos[c["best_variant_id"]],
                               st.add(c.get("quant_label")), c.get("norm_score"), speed_row(st, c.get("speed")),
-                              st.add(c.get("evidence_level"))]))
+                              st.add(c.get("evidence_level")), pos.get(c.get("score_variant_id"))]))
         models.append([[mid, *(st.add(rep.get(k)) for k in MODEL_COLS[1:])], best, flags, [file_row(st, r, sub) for r in files], rows])
     out = {"sub_area": sub, "tiers": tiers, "s": st.values, "models": models}
     if not CTX_TASKS.match(sub):

@@ -21,6 +21,21 @@ def test_columns_match_the_site():
     assert js_list("FEAS") == [*build_lite.FEAS, "unknown"]
 
 
+def test_score_from_another_file_is_kept():
+    def rec(v, bits, score):
+        return {"id": f"org/m::{v}", "model_id": "org/m", "quant_method": "gguf" if bits < 16 else "none", "bits_per_weight": bits,
+                "norm_score": {"text.chat": {"value": score, "evidence_level": "PUBLISHED" if score else "PREDICTED"}}}
+    cell = {"sub_area": "text.chat", "model_id": "org/m", "compute_tier": "t1", "feasibility": "fits", "best_variant_id": "org/m::q8", "norm_score": 70.0}
+    recs = [rec("original", 16, None), rec("q8", 8, None), rec("q4", 4, 70.0)]
+    task = lambda *cells: {"sub_area": "text.chat", "records": recs, "cells": list(cells)}
+    d, _ = build_lite.lite(task({**cell, "score_variant_id": "org/m::q4"}))
+    _, _, _, files, (row,) = d["models"][0]
+    assert files[row[2]][0] == "q8" and files[row[7]][0] == "q4"
+    d, _ = build_lite.lite(task(cell))
+    _, _, _, files, (row,) = d["models"][0]
+    assert len(row) < 8 and [f[0] for f in files] == ["original", "q8"]
+
+
 def test_context_tasks_match_the_site():
     js = (ROOT / "site/app.js").read_text()
     assert re.search(r"CTX_TASKS = /(.*)/;", js).group(1) == build_lite.CTX_TASKS.pattern
