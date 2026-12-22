@@ -131,9 +131,10 @@ def public_raw(raw: Path, sources: dict, manifest: Path) -> tuple[dict[str, byte
     return files, report
 
 
-def reader_tools(spec: dict) -> dict[str, bytes]:
-    """Scripts added to the pipeline archive: the rebuild check and, if recorded, the fetching of left-out scores."""
-    names = ["tools/check_release_rebuild.py"]
+def current_files(spec: dict) -> dict[str, bytes]:
+    """Files of the pipeline archive taken from today's repository, not from the build commit: the license text, the
+    rebuild check and, if recorded, the script and addresses that fetch the left-out scores."""
+    names = ["DATA_LICENSE", "tools/check_release_rebuild.py"]
     if spec.get("restore"):
         names += ["tools/restore_scores.py", spec["restore"]]
     return {n: (ROOT / n).read_bytes() for n in names}
@@ -161,7 +162,7 @@ def snapshot_code(spec: dict, sources: dict, atlas: dict) -> dict[str, bytes]:
                            env={"PATH": "/usr/bin:/bin", "GIT_CEILING_DIRECTORIES": str(t.parent)})
         files = {f.relative_to(t).as_posix(): f.read_bytes() for f in t.rglob("*") if f.is_file()}
     files = {k: v for k, v in files.items() if not CODE_EXCLUDE.search(k)}
-    files.update(reader_tools(spec))
+    files.update(current_files(spec))
     # normalize reads the previous reference models from here; it needs their ids, not their scores
     prev = [{**r, "model_id": r["previous_model_id"], "value": None} for r in atlas["references"]
             if r.get("previous_model_id")]

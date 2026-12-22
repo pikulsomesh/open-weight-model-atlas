@@ -98,6 +98,7 @@ jobs:
         # Other sites can be down, so this never blocks the package. It prints counts and the checksum result only,
         # and the restored file stays in a temporary folder.
         continue-on-error: true
+        timeout-minutes: 10   # slow sites must not use up the job's time
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |

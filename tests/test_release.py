@@ -164,10 +164,11 @@ def test_load_snapshot_writes_back_left_out_cell_fields(tmp_path, gz):
 @pytest.mark.parametrize("snap,spec", yaml.safe_load((ROOT / "release" / "snapshots.yaml").read_text()).items())
 def test_package_carries_the_fetch_script_only_when_the_snapshot_has_a_record(snap, spec):
     without = {k: v for k, v in spec.items() if k != "restore"}
-    assert list(build_release.reader_tools(without)) == ["tools/check_release_rebuild.py"]
+    assert list(build_release.current_files(without)) == ["DATA_LICENSE", "tools/check_release_rebuild.py"]
+    assert build_release.current_files(spec)["DATA_LICENSE"] == (ROOT / "DATA_LICENSE").read_bytes()
     assert "no script" in build_release.restore_note(snap, without)
     if spec.get("restore"):
-        assert {"tools/restore_scores.py", spec["restore"]} <= set(build_release.reader_tools(spec))
+        assert {"tools/restore_scores.py", spec["restore"]} <= set(build_release.current_files(spec))
         note = build_release.restore_note(snap, spec)
         assert f"atlas-{snap}.json" in note and "SNAP" not in note
 
