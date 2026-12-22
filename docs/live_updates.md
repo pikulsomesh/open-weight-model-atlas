@@ -95,6 +95,8 @@ in `curated/license_batches/` are also fetched only by the weekly refresh (about
 - A full rebuild waits for live runs that already started, so it starts from every model they added.
   Live runs do not start while a full rebuild is running, or (scheduled ones) while a `data-live/` or
   `data-refresh/` PR is open. The models wait for the next run.
+- Scheduled live runs also pause from 16 hours before the weekly rebuild until it has started, because a
+  live run can wait hours for runners. The rebuild picks up the same models.
 - If main gets other data while a live run is building, that run is dropped and the next one picks
   its models again.
 - The weekly PR lists every published model that is missing from the rebuild, with the reason. It also
