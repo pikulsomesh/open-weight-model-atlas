@@ -75,15 +75,25 @@ re-read from disk. The first reply (cold cache) is left out of the mean. Results
 | Qwen3 30B-A3B (18.6 GB) | 16.2 GB | 81% | 6.0 ± 1.5 | 6.1 | 14 MB |
 | | 12.9 GB | 63% | 4.0 ± 1.0 | 2.2 | 66 MB |
 | | 10.7 GB | 50% | 2.4 ± 0.8 | 1.3 | 119 MB |
+| LFM2.5 8B-A1B (5.2 GB) | 5.3 GB | nearly all | 19.9 ± 0.4 | 44.9 | 0 MB |
+| | 4.8 GB | 80% | 14.9 ± 0.9 | 20.9 | 6 MB |
+| | 3.8 GB | 57% | 7.3 ± 0.9 | 6.6 | 49 MB |
+| | 2.7 GB | 34% | 2.8 ± 0.3 | 3.1 | 142 MB |
+| Control without experts: Qwen3 8B (5.0 GB) | 5.8 GB | - | 4.6 ± 0.0 | 18.6 | 0 MB |
+| | 3.8 GB | - | 0.11 ± 0.01 | 2.5 | 2,644 MB |
+| | 2.7 GB | - | 0.06 ± 0.00 | 1.4 | 3,249 MB |
 
-± is the standard deviation over four replies. The two models ran on different machines, with disks of about 500 MB/s
-(gpt-oss) and 255 MB/s (Qwen3), slower than a laptop's NVMe SSD. "Experts in memory" is worked out from the memory used.
+± is the standard deviation over four replies (two for the limited control). The models ran on different machines, with disks of about 500 MB/s
+(gpt-oss), 255 MB/s (Qwen3 30B) and 417 MB/s (the other two), slower than a laptop's NVMe SSD. "Experts in memory" is worked out from the memory used.
 
 What this supports:
 
-- Reads per token were 0.07 to 0.22 of what evenly used experts would need. The rule uses 0.1 to 0.35, wider on the
+- With about half or more of the experts in memory, reads per token were 0.05 to 0.22 of what evenly used experts
+  would need (0.37 with a third in memory). The rule uses 0.1 to 0.35, wider on the
   slow side because five short prompts in a row keep the same experts warm.
-- At half the experts in memory, writing kept 40% to 55% of the best-case speed, so the rule stops there.
+- With the same 3.8 GB of memory and files of about 5 GB, the mixture-of-experts model kept 37% of its speed and the
+  ordinary model 2.5%. That is why the box lists mixture-of-experts models only.
+- With about half the experts in memory (46% to 57%), writing kept 37% to 53% of the best-case speed, so the rule stops there.
 - Reading the prompt slows down much more than writing.
 
 Not tested: NVMe drives, Macs, long prompts, and any graphics card.
