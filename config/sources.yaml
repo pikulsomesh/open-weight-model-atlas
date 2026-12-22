@@ -530,6 +530,7 @@ sources:
     canonical_settings:
       ruler_128k: "RULER README table, 13-task average accuracy at 128K"
     aliases:
+      "FILM-7B (7B)": In2Training/FILM-7B
       meta-llama/Meta-Llama-3.1-8B-Instruct: meta-llama/Llama-3.1-8B-Instruct
       meta-llama/Meta-Llama-3.1-70B-Instruct: meta-llama/Llama-3.1-70B-Instruct
     notes: >
@@ -577,6 +578,8 @@ sources:
     canonical_settings:
       videomme: "Video-MME leaderboard, overall accuracy without subtitles"
     aliases:
+      "Kangaroo (8B)": KangarooGroup/kangaroo
+      "SliME (8B)": yifanzhang114/SliME-Llama3-8B
       "MiniCPM-o 2.6 (8B)": openbmb/MiniCPM-o-2_6
       "MiniCPM-V 2.6 (8B)": openbmb/MiniCPM-V-2_6
       "VideoLLaMA 3 (7B)": DAMO-NLP-SG/VideoLLaMA3-7B
@@ -609,6 +612,7 @@ sources:
     canonical_settings:
       mmau: "MMAU v1.5 leaderboard, test split, average accuracy (sound, music, speech)"
     aliases:
+      "Audio Reasoner (8.2B)": zhifeixie/Audio-Reasoner
       "Audio Flamingo 3 (8.2B)": nvidia/audio-flamingo-3
       "Step-Audio-2-mini (8.3B)": stepfun-ai/Step-Audio-2-mini
       "DeSTA2.5-Audio (8B)": DeSTA-ntu/DeSTA2.5-Audio-Llama-3.1-8B
@@ -641,6 +645,7 @@ sources:
     canonical_settings:
       voicebench: "VoiceBench leaderboard, overall score (mean of subsets, GPT-scored subsets scaled to 0-100)"
     aliases:
+      "Ola": THUdyh/Ola-7b
       MiniCPM-o: openbmb/MiniCPM-o-2_6
       Phi-4-multimodal: microsoft/Phi-4-multimodal-instruct
       Kimi-Audio: moonshotai/Kimi-Audio-7B-Instruct

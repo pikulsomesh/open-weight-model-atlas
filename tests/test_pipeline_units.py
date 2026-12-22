@@ -234,3 +234,19 @@ def test_estimate_speed_parses_config_once(tmp_path, monkeypatch):
     p.write_text('{"a": 2}')
     os.utime(p, ns=(1, 1))
     assert es.load_cached(p) == {"a": 2}
+
+
+def test_shared_names_settle_only_with_evidence():
+    from pipeline.match_models import narrow
+    it, base = "google/gemma-2-9b-it", "google/gemma-2-9b"
+    assert narrow([it, "unsloth/gemma-2-9b-it"], "Gemma 2 9B IT", None) == [it]
+    assert narrow([base, it], "Gemma 2 9B", "gemma-2-9b-it") == [it]
+    assert narrow([base, it], "Gemma 2 9B", None) == [base, it]            # still goes to review
+    assert narrow(["Qwen/Qwen1.5-4B-Chat", "Qwen/Qwen1.5-4B"], "Qwen1.5-4B-Chat", None) == ["Qwen/Qwen1.5-4B-Chat"]
+    assert narrow(["unsloth/a", "NousResearch/a"], "a", None) == ["unsloth/a", "NousResearch/a"]
+
+
+def test_renamed_repos_change_the_name_not_the_model():
+    import yaml
+    ren = yaml.safe_load(open("curated/renamed_repos.yaml"))
+    assert not {k.lower() for k in ren} & {v.lower() for v in ren.values()}
