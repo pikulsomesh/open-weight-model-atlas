@@ -86,6 +86,7 @@
     if (r.license_tier === "D") return "Mostly not for business. The license allows a few narrow commercial uses; read them below.";
     if (sell === "prohibited") return "You can use it inside your company, under conditions, but not in a service you offer to others.";
     if (r.license_tier === "A") return "You can use it at work, change it, and put it in products you sell.";
+    if (r.license_tier === "B" && /^\* The model card says/.test(r.license_treatment_note || "")) return "Ask the publisher first. The license allows business use, but the publisher says the model is for research.";
     return strings ? "You can use it at work and in products you sell, if you follow the rules below." : "You can use it at work and in products you sell. Keep the credit to its makers.";
   }
 
