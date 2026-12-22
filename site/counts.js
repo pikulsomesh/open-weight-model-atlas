@@ -37,8 +37,8 @@
         N("License tier A or B", "commercial_ab"), N("With a score", "scored"), N("Speed measured", "speed_measured")],
         "A model can be listed under several tasks, so the rows add up to more than the total. * has no test of its own; its scores are borrowed from chat."))}
       ${fold("Counts by device", table(c.devices, [
-        { h: "Device", k: "name" }, N("Small models that fit", "fit"), N("Fit, license tier A or B", "fit_commercial_ab"), N("Fit, with a score", "fit_scored")],
-        "Fit is calculated from file size and working memory. Versions compressed below 3.5 bits are not counted, because they usually lose too much quality."))}
+        { h: "Device", k: "name" }, N("Small models that fit", "fit"), N("Fit, license tier A or B", "fit_commercial_ab"), N("Fit, with a score", "fit_scored"), N("Scored at full size only", "fit_full_size_only")],
+        "Scored at full size only: the original has a score, but nobody has measured how much quality is lost by the compressed version that fits. Fit is calculated from file size and working memory. Versions compressed below 3.5 bits are not counted, because they usually lose too much quality."))}
       ${fold("Counts by license", table(c.licenses, [
         { h: "License type", f: (r) => `${esc(r.name)} (${esc(r.tier)})` }, N("Small models", "small_models"), N("With a score", "scored"), N("All models", "all_models")],
         "Our reading of each license, not legal advice."))}

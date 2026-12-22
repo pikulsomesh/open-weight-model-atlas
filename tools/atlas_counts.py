@@ -46,6 +46,11 @@ DEFINITIONS = [
      "small models with a cell on cpu_4c_16g that is fits or tight; versions under 3.5 bits per weight do not count (natively low-bit models excepted)"),
     ("memory_unknown", "Memory need unknown", "Small models whose memory need we could not work out yet. They are not counted as fitting.",
      "small models whose cpu_4c_16g cells are all unknown"),
+    ("fit_pc16_scored", "Fit a 16 GB PC, with a score", "Small models where the version that fits the PC has a score (its own, or one worked out from a measured compression loss).",
+     "small models with a cpu_4c_16g cell that fits and has a norm_score"),
+    ("fit_pc16_full_size_only", "Scored at full size, loss not measured", "Small models that fit the PC only as a compressed version, and only the original has a score. "
+     "Nobody has measured how much quality that version loses.",
+     "scored models that fit cpu_4c_16g but have no norm_score in any cpu_4c_16g cell"),
     ("scored", "With a quality score", "Small models with a benchmark result the atlas can compare with the best open model for a task.",
      "small models with a norm_score value; every one rests on a PUBLISHED or MEASURED result"),
     ("scored_published", "Score published by others", "The result comes from a paper, model card or leaderboard.",
@@ -142,11 +147,14 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
     unknown: dict[str, set] = defaultdict(set)
     listed: dict[str, set] = defaultdict(set)
     fit_task: dict[tuple, set] = defaultdict(set)
+    fit_scored: dict[str, set] = defaultdict(set)   # the version that fits this device has a score
     for c in atlas["cells"]:
         listed[c["sub_area"]].add(c["model_id"])
         if c["feasibility"] in FITS:
             fit[c["compute_tier"]].add(c["model_id"])
             fit_task[c["sub_area"], c["compute_tier"]].add(c["model_id"])
+            if c.get("norm_score") is not None:
+                fit_scored[c["compute_tier"]].add(c["model_id"])
         elif c["feasibility"] == "unknown":
             unknown[c["compute_tier"]].add(c["model_id"])
     home = meta["edge"]["fit_tiers"][0]
@@ -160,6 +168,7 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
         "quantized_files": len(files), "models_with_quantized_files": len({r["model_id"] for r in files}),
         "int8_settings": len(int8), "entries": len(atlas["records"]),
         "fit_pc16": len(fit[home]), "memory_unknown": len(unknown[home] - fit[home]),
+        "fit_pc16_scored": len(fit_scored[home]), "fit_pc16_full_size_only": len((fit[home] & scored) - fit_scored[home]),
         "scored": len(scored), "scored_published": len(published), "scored_measured": len(measured),
         "speed_measured": len(timed), "speed_measured_entries": timed_entries,
         "speed_predicted_only": len(speed_ev["PREDICTED"] - timed), "retention_measured": len(retention),
@@ -172,7 +181,7 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
     steps, left = [], set(small)
     for label, keep in (("Small models", small), ("fit a PC with 16 GB of memory", fit[home]),
                         ("have a commercially usable license (license tier A or B)", ab),
-                        ("have a quality score", scored), ("have a speed we measured", timed)):
+                        ("have a quality score for the version that fits", fit_scored[home]), ("have a speed we measured", timed)):
         left = left & keep
         steps.append({"step": label, "models": len(left)})
 
@@ -190,7 +199,7 @@ def compute(atlas: dict, meta: dict, lineage: dict | None = None) -> dict:
                           # a proxy task borrows another task's score instead of having its own benchmark
                           "score_borrowed_from": s.get("proxy_of"), "speed_measured": len(listed[t] & timed)})
     devices = [{"id": t["id"], "name": t["name"], "fit": len(fit[t["id"]]), "fit_commercial_ab": len(fit[t["id"]] & ab),
-                "fit_scored": len(fit[t["id"]] & scored), "memory_unknown": len(unknown[t["id"]] - fit[t["id"]])}
+                "fit_scored": len(fit_scored[t["id"]]), "fit_full_size_only": len((fit[t["id"]] & scored) - fit_scored[t["id"]]), "memory_unknown": len(unknown[t["id"]] - fit[t["id"]])}
                for t in meta["tiers"] if any(t["id"] in x for x in (fit, unknown))]
     licenses = [{"tier": t, "name": n, "small_models": len(lic[t]), "scored": len(lic[t] & scored),
                  "all_models": sum(o["license_tier"] == t for o in orig.values())} for t, n in LICENSE_NAMES.items()]
@@ -253,7 +262,7 @@ def markdown(c: dict) -> str:
                                  ("scored_measured", "Measured by us"), ("score_borrowed_from", "Score borrowed from"), ("speed_measured", "Speed measured")]),
              "## By device (small models)", "",
              *table(c["devices"], [("name", "Device"), ("id", "Id"), ("fit", "Fit"), ("fit_commercial_ab", "Fit, license tier A or B"),
-                                   ("fit_scored", "Fit and scored"), ("memory_unknown", "Memory unknown")]),
+                                   ("fit_scored", "Fit and scored"), ("fit_full_size_only", "Scored at full size, loss not measured"), ("memory_unknown", "Memory unknown")]),
              "## By license", "",
              *table(c["licenses"], [("tier", "Tier"), ("name", "Name"), ("small_models", "Small models"), ("scored", "Small and scored"), ("all_models", "All models")]),
              "## By size", "",

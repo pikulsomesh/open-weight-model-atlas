@@ -19,8 +19,8 @@ def rec(mid, method="none", repo=None, role="edge", **kw):
             "params_total": 5e8, "release_date": "2026-01-02", "quant_bits": 4.89 if repo else 16, "norm_score": {}, "speed": {}, **kw}
 
 
-def cell(mid, fit, tier="cpu_4c_16g"):
-    return {"model_id": mid, "sub_area": "text.chat", "compute_tier": tier, "feasibility": fit}
+def cell(mid, fit, tier="cpu_4c_16g", score=None):
+    return {"model_id": mid, "sub_area": "text.chat", "compute_tier": tier, "feasibility": fit, "norm_score": score}
 
 
 def atlas():
@@ -31,7 +31,7 @@ def atlas():
         rec("a/one", norm_score=pub, speed=cpu), rec("a/one", "gguf", "q/one-GGUF", norm_score=pred, speed=cpu),
         rec("a/one", "gguf", "q/one-GGUF", norm_score=pred), rec("a/one", "torch_dynamic"),
         rec("b/two", license_tier="E"), rec("b/big", role="reference", params_total=7e10, norm_score=pub)],
-        "cells": [cell("a/one", "fits"), cell("a/one", "no", "phone_8g"), cell("b/two", "unknown")]}
+        "cells": [cell("a/one", "fits", score=45), cell("a/one", "no", "phone_8g"), cell("b/two", "unknown")]}
 
 
 def test_models_files_and_settings_are_separate():
@@ -47,6 +47,14 @@ def test_a_model_counts_once_and_unknown_memory_is_not_a_fit():
     assert (t["fit_pc16"], t["memory_unknown"]) == (1, 1)
     assert [s["models"] for s in c["funnel"]] == [2, 1, 1, 1, 1]
     assert {d["id"]: d["fit"] for d in c["devices"]} == {"cpu_4c_16g": 1}
+
+
+def test_score_of_the_original_does_not_carry_to_the_version_that_fits():
+    a = atlas()
+    a["cells"][0]["norm_score"] = None
+    c = ac.compute(a, META)
+    assert (c["totals"]["scored"], c["totals"]["fit_pc16_scored"], c["totals"]["fit_pc16_full_size_only"]) == (1, 0, 1)
+    assert c["funnel"][3]["models"] == 0
 
 
 def test_two_originals_is_an_error():
