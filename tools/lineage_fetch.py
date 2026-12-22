@@ -41,11 +41,9 @@ sys.path.insert(0, str(ROOT))
 
 from pipeline._env import get_key  # noqa: E402
 from pipeline.common import USER_AGENT, log  # noqa: E402
+from pipeline.duplicates import main_files, weight_files  # noqa: E402
 
 HF = "https://huggingface.co"
-WEIGHT_EXT = (".safetensors", ".bin", ".pt", ".pth", ".ckpt", ".onnx", ".gguf", ".nemo", ".h5", ".msgpack",
-              ".tflite", ".task", ".litertlm")
-MIN_FILE = 100_000                    # smaller LFS files (tokenizers, optimizer stubs) say nothing about weights
 K1, K2, N = 10, 60, 2048              # tensors in the first and second sample, values per tensor
 NP = {"F64": "<f8", "F32": "<f4", "F16": "<f2", "BF16": "<u2"}
 WIDTH = {"F64": 8, "F32": 4, "F16": 2, "BF16": 2}
@@ -108,9 +106,6 @@ def detail(hub: Hub, mid: str) -> dict:
         if len(p) == 3 and p[0] == "base_model":
             rel[p[1]].append(p[2])
     cb = card.get("base_model")
-    files = [[s["rfilename"], (s.get("lfs") or {}).get("size") or s.get("size") or 0,
-              ((s.get("lfs") or {}).get("sha256") or "")[:24]]
-             for s in d.get("siblings") or [] if s["rfilename"].lower().endswith(WEIGHT_EXT)]
     st = d.get("safetensors") or {}
     return {"model_id": mid, "found": True, "id": d.get("id") or mid, "sha": d.get("sha"),
             "created_at": (d.get("createdAt") or "")[:10] or None,
@@ -119,7 +114,7 @@ def detail(hub: Hub, mid: str) -> dict:
             "relations": dict(rel), "relation_declared": card.get("base_model_relation"),
             "card_base": [cb] if isinstance(cb, str) else [str(x) for x in cb or []],
             "params_total": st.get("total"), "dtypes": st.get("parameters") or {},
-            "files": [f for f in files if f[2] and f[1] >= MIN_FILE]}
+            "files": weight_files(d)}
 
 
 def fetch_all(hub: Hub, ids: list[str], known: dict[str, dict], workers: int) -> dict[str, dict]:
@@ -148,32 +143,12 @@ def norm_name(mid: str) -> str:
     return re.sub(r"-(hf|diffusers|transformers|safetensors|fp16|bf16)$", "", n)
 
 
-def main_files(row: dict) -> list[str]:
-    """The safetensors files that hold the main network: root model files, else the Diffusers denoiser,
-    else the largest file."""
-    st = [f for f in row.get("files") or [] if f[0].endswith(".safetensors") and "lora" not in f[0].lower()]
-    root = [f for f in st if re.fullmatch(r"(model|pytorch_model)(-\d+-of-\d+)?\.safetensors", f[0])]
-    if root:
-        sharded = [f for f in root if "-of-" in f[0]]
-        return [f[0] for f in (sharded or root)]
-    for d in ("transformer", "unet"):
-        den = [f for f in st if re.fullmatch(d + r"/diffusion_pytorch_model(-\d+-of-\d+)?\.safetensors", f[0])]
-        if den:
-            sharded = [f for f in den if "-of-" in f[0]]
-            return [f[0] for f in (sharded or den)]
-    return [max(st, key=lambda f: f[1])[0]] if st else []
-
-
 def size_key(row: dict) -> tuple | None:
     if (row.get("params_total") or 0) >= 1_000_000:
         return ("params", row["params_total"])
     mf = set(main_files(row))
     b = sum(f[1] for f in row.get("files") or [] if f[0] in mf)
     return ("bytes", b) if b >= 2_000_000 else None
-
-
-def file_set(row: dict) -> set[str]:
-    return {f[2] for f in row.get("files") or []}
 
 
 def candidate_pairs(hub_rows: dict[str, dict], catalog: set[str]) -> dict[tuple[str, str], str]:

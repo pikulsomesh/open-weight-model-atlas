@@ -13,7 +13,7 @@ on:
       full: {description: 'Fetch every repo again', type: boolean, default: false}
   push:
     branches: ["claude/**"]
-    paths: ["tools/lineage_fetch.py", ".github/workflows/lineage.yml"]
+    paths: ["tools/lineage_fetch.py", "tools/build_lineage.py", ".github/workflows/lineage.yml"]
 
 permissions:
   contents: write
@@ -46,15 +46,17 @@ jobs:
           if [ -n "$L" ]; then ARGS="$ARGS --limit $L"; fi
           python tools/lineage_fetch.py $ARGS
       - name: Build
-        run: if [ -f tools/build_lineage.py ]; then python tools/build_lineage.py; fi
+        run: python tools/build_lineage.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: lineage, path: data/lineage, retention-days: 30}
       - name: Commit
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/lineage docs/reports site/data/lineage.json 2>/dev/null || git add data/lineage
+          git add data/lineage docs/reports
+          if [ -f site/data/lineage.json ]; then git add site/data/lineage.json; fi
           git diff --cached --quiet && exit 0
           git commit -qm "data: lineage evidence (run ${GITHUB_RUN_ID})"
           for i in 1 2 3; do
