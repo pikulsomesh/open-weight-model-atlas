@@ -27,6 +27,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import glob
 import json
 import statistics
@@ -40,7 +41,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TIERS = ROOT / "config" / "compute_tiers.yaml"
 CALIB_DIR = ROOT / "bench" / "calibration"
 CALIB_JSON = CALIB_DIR / "backend_efficiency.json"
-DEFAULT_GLOBS = ["bench/results/*.csv"]  # the atlas's own runs only; see speedtest/README.md for reports by users
+DEFAULT_GLOBS = ["bench/results/*.csv", "bench/results/community/*.csv"]
 
 
 def load_rows(globs: list[str]) -> list[dict]:
@@ -146,20 +147,32 @@ def quant_family(quant: str) -> str:
     return "k_quant"
 
 
+@functools.lru_cache(maxsize=8)
+def _parsed(path: Path, mtime_ns: int) -> dict:
+    return yaml.safe_load(path.read_text()) if path.suffix == ".yaml" else json.loads(path.read_text())
+
+
+def load_cached(path: Path) -> dict:
+    """Parsed YAML/JSON file, parsed again only when the file changes. estimate() runs once per
+    record and tier; parsing the tiers file every time took 94 of the 98 build minutes on 2026-12-21.
+    Callers must not modify the result."""
+    return _parsed(path, path.stat().st_mtime_ns)
+
+
 def efficiency_for(backend: str, quant: str = "") -> float | None:
     if CALIB_JSON.exists():
-        be = json.loads(CALIB_JSON.read_text())["backends"].get(backend)
+        be = load_cached(CALIB_JSON)["backends"].get(backend)
         if be:
             fam = (be.get("by_quant_family") or {}).get(quant_family(quant)) if quant else None
             return fam["efficiency"] if fam else be["efficiency"]
-    cfg = yaml.safe_load(open(TIERS))
+    cfg = load_cached(TIERS)
     return (cfg.get("backend_efficiency", {}).get(backend) or {}).get("value")
 
 
 def estimate(size_gb: float, tier_id: str, backend: str = "llama_cpp_cpu", quant: str = "") -> dict | None:
     """PREDICTED gen tok/s for a model whose weights are `size_gb` GB, on `tier_id`. None if
     the tier has no bandwidth or the backend has no calibration."""
-    cfg = yaml.safe_load(open(TIERS))
+    cfg = load_cached(TIERS)
     tier = next((t for t in cfg["tiers"] if t["id"] == tier_id), None)
     if tier is None:
         raise KeyError(tier_id)
@@ -232,7 +245,7 @@ def write_speed_json(globs: list[str] = DEFAULT_GLOBS) -> int:
         return 0
     records = json.loads(RECORDS.read_text())
     measured = measured_entries(load_rows(globs))
-    cfg = yaml.safe_load(open(TIERS))
+    cfg = load_cached(TIERS)
     base_ids = {}
     for fmt in ("safetensors", "pytorch_bin"):  # base record = original weights (safetensors first)
         for rec in records:

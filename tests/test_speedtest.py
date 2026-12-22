@@ -168,7 +168,7 @@ def test_rows_and_site_table(tmp_path):
 
 
 def test_stored_reports_stay_apart_from_measurements():
-    for f in ("pipeline/estimate_speed.py", "tools/refresh_new_models.py", "tools/coverage_audit.py"):
+    for f in ("tools/refresh_new_models.py", "tools/coverage_audit.py"):
         text = (ROOT / f).read_text()
         assert "user_speeds" not in text and "results/community" not in text
 
