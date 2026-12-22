@@ -334,8 +334,9 @@ watch:
   author_limit: 100          # newest repos per known publisher
   fast_lane_min_models: 3
   fast_lane_min_likes: 5
-  max_admit: 25              # per day, most liked first; the rest wait a day
-  max_allowlist: 10          # allowlist ids not yet in the atlas, admitted whatever their age or likes
+  max_admit: 150             # per run, most liked first; the rest wait for the next run (25 until 2026-12-22)
+  max_allowlist: 100         # allowlist ids not yet in the atlas, admitted whatever their age or likes
+  retry_days: 14             # a model the build left out (data/live/not_added.json) is not picked again before this
 
 # ---------------------------------------------------------------- score sources
 sources:

@@ -35,6 +35,19 @@ class Report:
         self.warnings.append(msg)
 
 
+# GitHub refuses a push with a file over 100 MiB (104.86 MB), so stop before the update reaches that point.
+SIZE_ERROR_MB, SIZE_WARN_MB = 102, 95
+
+
+def check_size(r: Report, size_bytes: int) -> None:
+    mb = size_bytes / 1e6
+    msg = f"site/data/atlas.json is {mb:.1f} MB; GitHub refuses files over 104.86 MB. Shrink or split it"
+    if mb > SIZE_ERROR_MB:
+        r.err(msg)
+    elif mb > SIZE_WARN_MB:
+        r.warn(msg)
+
+
 def load_yaml(name: str) -> dict:
     return yaml.safe_load((CONFIG / name).read_text())
 
@@ -254,6 +267,7 @@ def main() -> int:
     machines = check_compute_tiers(r, schema)
     check_atlas(r, FIXTURE, validator, sub_areas, machines)
     if ATLAS.exists():
+        check_size(r, ATLAS.stat().st_size)
         check_atlas(r, ATLAS, validator, sub_areas, machines)
         check_coverage(r, ATLAS, strict_cov)
         check_plausibility(r, ATLAS)

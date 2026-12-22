@@ -25,7 +25,8 @@ So a release enters on the day it crosses the bar the full refresh would apply t
 (known publishers: within hours). Ids on hf_inventory.allowlist that are not in the atlas
 are admitted whatever their age or popularity (watch.max_allowlist a day), and --force-ids
 admits ids as given (manual runs). Admitted models are capped (watch.max_admit; forced, then
-allowlist, then by likes).
+allowlist, then by likes). A model that qualified but that the build left out (no size, no usable
+task) is skipped for watch.retry_days, so it does not keep a place from a new release.
 
 Outputs: <out>/watch.json (admitted, near-misses, listing counts) and <out>/admitted.txt.
 Evidence: Hub metadata only (PUBLISHED); nothing is scored here. Tests: tests/test_live_update.py.
@@ -45,7 +46,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 WATCH_DEFAULTS = {"window_days": 45, "newest_limit": 1000, "trending_limit": 1000,
                   "author_limit": 100, "fast_lane_min_models": 3, "fast_lane_min_likes": 5,
-                  "max_admit": 25, "max_allowlist": 10}
+                  "max_admit": 150, "max_allowlist": 100, "retry_days": 14}
 
 
 def parse_time(s: str | None) -> datetime | None:
@@ -112,6 +113,14 @@ def filter_reason(m: dict, *, known: set[str], v1_tags: set[str], excluded, now:
     return None
 
 
+def recently_rejected(ledger: dict, now: datetime, retry_days: int, overrides: set[str] = frozenset()) -> set[str]:
+    """Ids the build left out less than retry_days ago (data/live/not_added.json), except those that
+    got an entry in curated/model_overrides.yaml since."""
+    cut = (now - timedelta(days=retry_days)).date().isoformat()
+    return {m for m, e in ledger.items()
+            if e.get("last_tried", "") > cut and not (m in overrides and not e.get("had_override"))}
+
+
 def admit_reason(m: dict, tc: dict, fast: set[str], fast_min_likes: int) -> str | None:
     d, lk = m.get("downloads") or 0, m.get("likes") or 0
     if d >= tc["min_downloads"] and lk >= tc["min_likes"]:
@@ -123,13 +132,15 @@ def admit_reason(m: dict, tc: dict, fast: set[str], fast_min_likes: int) -> str 
 
 def main(argv: list[str] | None = None) -> int:
     from pipeline._env import get_key
-    from pipeline.common import Http, load_config, sub_areas
+    from pipeline.common import CURATED, Http, load_config, load_yaml, sub_areas
 
     ap = argparse.ArgumentParser()
     ap.add_argument("--atlas", default="site/data/atlas.json")
     ap.add_argument("--out", required=True)
     ap.add_argument("--inventory", default="docs/project-knowledge/20_model_inventory.csv",
                     help="ids the last ingest fetched (allowlist ids found here are not re-added)")
+    ap.add_argument("--ledger", default="data/live/not_added.json",
+                    help="models the build left out before (tools/live_not_added.py), skipped for watch.retry_days")
     ap.add_argument("--force-ids", default="", help="comma-separated model ids to admit as is")
     ap.add_argument("--max-admit", type=int, default=None)
     a = ap.parse_args(argv)
@@ -152,6 +163,10 @@ def main(argv: list[str] | None = None) -> int:
                 or any(p.search(mid.split("/")[-1]) for p in ex_pats))
 
     now = datetime.now(timezone.utc)
+    led = Path(a.ledger)
+    overrides = {o["model_id"] for o in (load_yaml(CURATED / "model_overrides.yaml") or {}).get("overrides") or []}
+    rejected = recently_rejected(json.loads(led.read_text()) if led.exists() else {}, now,
+                                 w["retry_days"], overrides)
     http = Http(token=get_key("HF_TOKEN"), min_interval_s=cfg.get("min_interval_s", 0.35), max_age_s=0)
     seen: dict[str, dict] = {}       # id -> listing row
     thresholds: dict[str, dict] = {}  # id -> most lenient thresholds of the listings it appeared in
@@ -194,7 +209,9 @@ def main(argv: list[str] | None = None) -> int:
         row = {"model_id": mid, "pipeline_tag": m.get("pipeline_tag"), "created_at": (m.get("createdAt") or "")[:10],
                "downloads": m.get("downloads"), "likes": m.get("likes"),
                "bar": [tc["min_downloads"], tc["min_likes"]]}
-        if why:
+        if why and mid in rejected:
+            reasons["left_out_by_build"] += 1
+        elif why:
             admitted.append({**row, "reason": why})
         else:
             reasons["below_bar"] += 1
@@ -207,11 +224,12 @@ def main(argv: list[str] | None = None) -> int:
     # hf_inventory.allowlist ids (e.g. models a leaderboard scored) enter whatever their age,
     # likes or downloads; at most watch.max_allowlist a day so a failing id can not starve the rest
     # (ids the inventory already holds were ingested and left out by the build, e.g. renamed repos:
-    # re-adding them every day would only repeat that)
+    # re-adding them every day would only repeat that, unless an override fixed the reason)
     inv = Path(a.inventory)
     ingested = set(pd_ids(inv)) if inv.exists() else set()
     allow_new = [m for m in sorted(set(cfg.get("allowlist", [])))
-                 if m not in known and m not in have and m not in ingested]
+                 if m not in known and m not in have and m not in rejected
+                 and (m not in ingested or m in overrides)]
     n_allow = 0
     for mid in allow_new:
         if n_allow >= w["max_allowlist"]:
@@ -245,6 +263,8 @@ def main(argv: list[str] | None = None) -> int:
           f"skipped {dict(reasons)}")
     for t, ids in sorted(by_tag.items()):
         print(f"  {t}: {', '.join(ids)}")
+    if deferred:
+        print(f"::warning::{len(deferred)} qualifying models did not fit this run's cap of {w['max_admit']} and wait for the next one")
     if os.environ.get("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
             fh.write(f"has_new={'true' if admitted else 'false'}\nn_new={len(admitted)}\n")
