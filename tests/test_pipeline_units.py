@@ -329,3 +329,47 @@ def test_tasks_scored_on_different_tests_are_flagged():
     shared = [rec(i, "chat", "x", "y") for i in range(5)] + [rec(i, "chat", "x") for i in range(5, 7)] + [rec(8, "chat", "y"), rec(9, "chat", "y")]
     one = [rec(i, "ocr", "x") for i in range(3)] + [rec(4, "ocr", "y")]
     assert mixed_tests(apart + shared + one) == ["asr"]
+
+
+def test_gguf_files_beside_the_original_weights_are_listed():
+    """A model whose author ships GGUF files in the model's own repository has small files too."""
+    import json
+
+    import pandas as pd
+
+    from pipeline import ingest_hf as ih
+
+    class H:
+        def get_json(self, url, params=None):
+            if url.endswith("/api/models/me/Tuna-8B/tree/main"):
+                return [{"type": "file", "path": "GGUF/tuna-Q4_K_M.gguf", "size": 5_000_000_000}]
+            return []
+
+    files = [["model.safetensors", 16_000_000_000, "aa"], ["GGUF/tuna-Q4_K_M.gguf", 5_000_000_000, "bb"]]
+    row = {"model_id": "me/Tuna-8B", "pipeline_tag": "text-generation", "params_total": 8e9, "params_by_dtype": '{"BF16": 8000000000}',
+           "weights_bytes_files": 16e9, "weights_bytes_dtype": 16e9, "weights_bytes_components": None, "downloads": 5,
+           "tags": '["license:mit"]', "weight_files": json.dumps(files)}
+    vcfg = {"pipeline_tags": ["text-generation"], "max_models": 5, "gguf_types": ["Q4_K_M"], "max_repos_per_method": 1,
+            "repo_bit_labels": []}
+    got = ih.fetch_variants(H(), pd.DataFrame([row]), vcfg)
+    assert [(v["variant_repo_id"], v["quant_type"], v["variant_license"]) for v in got] == [("me/Tuna-8B", "Q4_K_M", "mit")]
+    row["weight_files"] = json.dumps(files[:1])
+    assert ih.fetch_variants(H(), pd.DataFrame([row]), vcfg) == []
+
+
+def test_lmarena_reads_the_second_address_when_the_first_fails():
+    import io
+
+    import pandas as pd
+
+    from pipeline import ingest_benchmarks as ib
+
+    buf = io.BytesIO()
+    pd.DataFrame([{"model_name": "tuna-8b", "category": "overall", "license": "MIT", "rating": 1200.0, "rating_lower": 1190.0,
+                   "rating_upper": 1210.0, "vote_count": 9, "leaderboard_publish_date": "2026-12-15"}]).to_parquet(buf)
+    src = {"id": "lmarena", "feeds": [{"config": "text", "metric": "lmarena_text"}], "canonical_settings": {"lmarena_text": "x"}}
+    for works in ("/resolve/main/text/latest-", "/api/datasets/"):
+        class H:
+            def get(self, url, **kw):
+                return buf.getvalue() if works in url else None
+        assert [r["value"] for r in ib.adapter_lmarena(H(), src)] == [1200.0]

@@ -338,8 +338,8 @@ overrides:
     reason: "Takes an image and splits it into editable RGBA layers; tagged image-text-to-image (no v1 tag) (Hub sweep 2026-12-22)"
     source: https://huggingface.co/Qwen/Qwen-Image-Layered
   - model_id: circlestone-labs/Anima
-    set: {sub_area: imagegen.t2i, params_total: 2000000000}
-    reason: "Text-to-image model with no pipeline tag on the Hub; the card gives 2B parameters, while the repo holds several checkpoints (Hub sweep 2026-12-22)"
+    set: {sub_area: imagegen.t2i}
+    reason: "Text-to-image model with no pipeline tag on the Hub (Hub sweep 2026-12-22)"
     source: https://huggingface.co/circlestone-labs/Anima
   - model_id: MiniMaxAI/MiniMax-H3
     set: {sub_area: video.t2v}

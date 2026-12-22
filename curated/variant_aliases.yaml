@@ -42,3 +42,6 @@ aliases:
   - model_id: ZERO-POINT-AI/MARTHA-LXVII.8B_QWEN-3.5-3.6_prune_9b-3.6_base
     repos: [mradermacher/MARTHA-LXVII.8b-i1-GGUF]
     reason: "The uploader shortened or extended the name; the repository declares this model as its base and the parameter counts are identical"
+  - model_id: nvidia/audio-flamingo-3-hf
+    repos: [audio-cpp/Audio-Flamingo-GGUF]
+    reason: "The repository holds Audio Flamingo 3 and Audio Flamingo Next; the file names say which, and ingest takes the one named after the model"

@@ -23,7 +23,7 @@ from pathlib import Path
 CTX_TASKS = re.compile(r"^(text\.|vision\.vqa$|vision\.reasoning$|multimodal\.generalist$)")
 MODEL_COLS = ["model_id", "role", "area", "sub_area", "family", "base_model", "release_date", "params_total",
               "params_active", "license_tier", "license_id", "license_treatment_note", "gated_access",
-              "context_length"]
+              "context_length", "same_as"]
 FILE_COLS = ["quant_method", "quant_type", "bits_per_weight", "quant_bits", "disk_gb", "min_mem_gb", "format",
              "variant_repo_id", "variant_file"]
 FEAS = ["no", "fits", "tight"]
@@ -94,6 +94,8 @@ def lite(task: dict) -> tuple[dict, dict | None]:
     models, ctx_models = [], []
     for mid, recs in by_model.items():
         rep, cells = representative(recs), cells_of.get(mid, [])
+        # same_as (tools/build_lineage.py): the listed model this one is a copy of
+        head = {**rep, "same_as": (task.get("lineage") or {}).get(mid, {}).get("same_as")}
         # score_variant_id: set only when the score belongs to another file than the one picked.
         picked = {c.get(k) for c in cells for k in ("best_variant_id", "score_variant_id")} - {None}
         files = [rep] + [r for r in recs if r["id"] in picked and r is not rep]
@@ -111,7 +113,7 @@ def lite(task: dict) -> tuple[dict, dict | None]:
             rows.append(trim([tiers.index(c["compute_tier"]), FEAS.index(c["feasibility"]), pos[c["best_variant_id"]],
                               st.add(c.get("quant_label")), c.get("norm_score"), speed_row(st, c.get("speed")),
                               st.add(c.get("evidence_level")), pos.get(c.get("score_variant_id"))]))
-        models.append([[mid, *(st.add(rep.get(k)) for k in MODEL_COLS[1:])], best, flags, [file_row(st, r, sub) for r in files], rows])
+        models.append([[mid, *(st.add(head.get(k)) for k in MODEL_COLS[1:])], best, flags, [file_row(st, r, sub) for r in files], rows])
     out = {"sub_area": sub, "tiers": tiers, "s": st.values, "models": models}
     if not CTX_TASKS.match(sub):
         return out, None

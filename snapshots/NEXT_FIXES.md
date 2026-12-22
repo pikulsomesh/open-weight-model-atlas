@@ -23,11 +23,12 @@ To do in the pipeline before the next snapshot (not done yet: each changes recor
    (after fix 1), and take the count from the name or the base model instead. Example:
    `DFloat11/Wan2.2-I2V-A14B-DF11` (0.233B, 668 bits per weight) puts a 27B model in the edge set. Also
    `OpenGVLab/InternVL3_5-GPT-OSS-20B-A4B-Preview` (0.392B) and `SupraLabs/Supra2-100M-Base` (16 GB file).
-3. **Unlinked first-party precision variants (R10).** Link a repository named `<original>-fp8` (and the other
-   suffixes) to its original when the original is cataloged and the organization is the same: set `base_model`
-   and catalog it as a quantized file of the original rather than a separate model (it then leaves the edge count).
-   Example: `black-forest-labs/FLUX.2-klein-4b-fp8` and `-nvfp4` (original `FLUX.2-klein-4B`). For other
-   organizations (DFloat11, drbaph, 1038lab) only set `base_model`, so license inheritance (R6) applies.
+3. **Unlinked first-party precision variants (R10): labelled, not removed.** `tools/build_lineage.py` compares weight
+   files and writes `site/data/lineage.json`, where a precision copy has kind `copy` and `same_as` names its original,
+   whatever organization published it. The catalog records keep an empty `base_model`, so R10 still lists them. Two
+   steps are left: read `base_model` from this file in `pipeline/classify.py` so that license inheritance (R6)
+   applies, and decide whether these entries stay separate models (moving them changes the edge count, so list them
+   for the owner first).
 4. **Hand-set tier more permissive than the base.** `nvidia/NVIDIA-Nemotron-3-Nano-4B-BF16` is tier A (curated)
    while its declared base `nvidia/NVIDIA-Nemotron-Nano-9B-v2` is tier B. Re-read both license texts and either
    fix the curated tier or record why the 4B model is not bound by the base's terms. Consider a report-only

@@ -833,7 +833,8 @@ hf_inventory:
     - sand-ai/MAGI-2-preview
     - stepfun-ai/Step-5-Preview
     - zai-org/glm-4-voice-9b
-  denylist: []
+  denylist:
+    - sandpies/ComfyUI-Hand-Tie-Clips   # a ComfyUI node pack; the repository holds no model weights
   # Models evaluated by id-keyed leaderboards are added even below the download
   # thresholds (cap per source), so the reference/frontier model is in the inventory.
   benchmark_extras:

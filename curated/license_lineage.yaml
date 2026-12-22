@@ -999,3 +999,72 @@ models:
     ([arXiv:2611.11272](https://arxiv.org/pdf/2611.11272)).'
   source_url: https://huggingface.co/ZhengPeng7/BiRefNet-V2_lite-DIS5K/blob/main/README.md
   checked: '2026-12-22'
+- model_id: nvidia/Llama-3.1-Minitron-4B-Depth-Base
+  parents:
+  - id: meta-llama/Llama-3.1-8B
+    role: base
+    license: LicenseRef-llama3.1
+  quote: Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights
+    Reserved.
+  source_url: https://huggingface.co/nvidia/Llama-3.1-Minitron-4B-Depth-Base/blob/main/NOTICE
+  checked: '2026-12-22'
+- model_id: nvidia/Llama-3.1-Minitron-4B-Width-Base
+  parents:
+  - id: meta-llama/Llama-3.1-8B
+    role: base
+    license: LicenseRef-llama3.1
+  quote: Llama 3.1 is licensed under the Llama 3.1 Community License, Copyright © Meta Platforms, Inc. All Rights
+    Reserved.
+  source_url: https://huggingface.co/nvidia/Llama-3.1-Minitron-4B-Width-Base/blob/main/NOTICE
+  checked: '2026-12-22'
+- model_id: nvidia/Llama-3.1-Nemotron-Nano-8B-v1
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: base
+    license: LicenseRef-llama3.1
+  quote: 'Additional Information: [Llama 3.1 Community License Agreement](https://www.llama.com/llama3_1/license/).
+    Built with Llama.'
+  source_url: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-8B-v1/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1
+  parents:
+  - id: meta-llama/Llama-3.1-8B-Instruct
+    role: language model
+    license: LicenseRef-llama3.1
+  quote: 'Additional Information: Llama 3.1 Community Model License; Built with Llama.'
+  source_url: https://huggingface.co/nvidia/Llama-3.1-Nemotron-Nano-VL-8B-V1/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: nvidia/llama-nemotron-embed-1b-v2
+  parents:
+  - id: meta-llama/Llama-3.2-1B
+    role: base
+    license: LicenseRef-llama3.2
+  quote: 'Additional Information: [Llama 3.2 Community Model License Agreement](https://www.llama.com/llama3_2/license/).'
+  source_url: https://huggingface.co/nvidia/llama-nemotron-embed-1b-v2/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: nvidia/llama-nemotron-embed-vl-1b-v2
+  parents:
+  - id: meta-llama/Llama-3.2-1B
+    role: language model
+    license: LicenseRef-llama3.2
+  quote: 'Additional Information: [Llama 3.2 Community Model License Agreement](https://www.llama.com/llama3_2/license/).
+    Built with Llama.'
+  source_url: https://huggingface.co/nvidia/llama-nemotron-embed-vl-1b-v2/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: nvidia/llama-nemotron-rerank-vl-1b-v2
+  parents:
+  - id: meta-llama/Llama-3.2-1B
+    role: language model
+    license: LicenseRef-llama3.2
+  quote: 'Additional Information: [Llama 3.2 Community Model License Agreement](https://www.llama.com/llama3_2/license/).
+    Built with Llama.'
+  source_url: https://huggingface.co/nvidia/llama-nemotron-rerank-vl-1b-v2/blob/main/README.md
+  checked: '2026-12-22'
+- model_id: zai-org/cogvlm2-llama3-chat-19B
+  parents:
+  - id: meta-llama/Meta-Llama-3-8B-Instruct
+    role: language model
+    license: LicenseRef-llama3
+  quote: For models built with Meta Llama 3, please also adhere to the [LLAMA3_LICENSE](LLAMA3_LICENSE).
+  source_url: https://huggingface.co/zai-org/cogvlm2-llama3-chat-19B/blob/main/README.md
+  checked: '2026-12-22'

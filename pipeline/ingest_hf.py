@@ -27,6 +27,7 @@ import pandas as pd
 
 from pipeline._env import get_key
 from pipeline.classify import hub_params, settle_params
+from pipeline.duplicates import KnownWeights, weight_files
 from pipeline.helper_repos import helper_kind, refused
 from pipeline.variant_match import helper_file, same_model
 from pipeline.common import CURATED, KNOWLEDGE, RAW, ROOT, Http, edge_cfg, load_config, load_yaml, log, sub_areas, today
@@ -442,8 +443,18 @@ def detail_row(http: Http, mid: str, tags_from: list[str]) -> dict | None:
         "license_files": json.dumps([s["rfilename"] for s in siblings
                                      if re.match(r"^(LICEN[CS]E|USE_POLICY|NOTICE)", s["rfilename"], re.I)]),
         "sha": d.get("sha"),
+        "weight_files": json.dumps(weight_files(d)),   # name, size, SHA-256 prefix: finds exact re-uploads
         "accessed": today(),
     }
+
+
+def moved_reason(mid: str, row: dict | None) -> str | None:
+    """Why the Hub's answer for `mid` puts no row under that id (None: it does)."""
+    if row is None:
+        return "deleted or made private on the Hub, or it needs terms we have not accepted"
+    if row["model_id"] != mid:
+        return f"renamed on the Hub to {row['model_id']}"
+    return None
 
 
 def pinned_info(http: Http, repo_id: str) -> dict:
@@ -518,7 +529,12 @@ def fetch_variants(http: Http, mdf: pd.DataFrame, vcfg: dict, max_models: int | 
             # file silently inherits the original's tier (2026-12-11 build: 16 files from 5 repos)
             gg = ([k for k in gg if k["id"] == pinned] or [pinned_info(http, pinned)]) \
                 + [k for k in gg if k["id"] != pinned]
-        for k in gg[:4]:   # the first repo that has a usable file; a pinned one can hold helper files only
+        # last resort: GGUF files the author put next to the original weights
+        held = row.get("weight_files")
+        if mid not in (vcfg.get("gguf_exclude") or {}) and isinstance(held, str) and ".gguf" in held.lower():
+            gg = [k for k in gg if k["id"] != mid][:4] + [{"id": mid, "downloads": row.downloads,
+                                                           "tags": json.loads(row.tags or "[]")}]
+        for k in gg[:5]:   # the first repo that has a usable file; a pinned one can hold helper files only
             before = len(variants)
             tree = http.get_json(f"{HF}/api/models/{k['id']}/tree/main", params={"recursive": "true"}) or []
             for label, info in parse_gguf_files(tree, mid).items():
@@ -656,21 +672,40 @@ def main() -> int:
 
     # ---- 2. details
     models = []
+    moved: dict[str, str] = {}   # id we asked for -> why it is not in this ingest under that id
     for i, (mid, p) in enumerate(sorted(picked.items())):
         row = detail_row(http, mid, p["tags_from"])
         if row:
             models.append(row)
+        why = moved_reason(mid, row)
+        if why:
+            moved[mid] = why
         if i % 50 == 0:
             log(f"ingest_hf: details {i}/{len(picked)} (calls {http.calls}, cache {http.cache_hits})")
 
+    # exact copies: a repo that is new to the atlas and whose weight files are, byte for byte, those of an
+    # older cataloged model is left out. Models the atlas already lists are never removed here.
+    weights = KnownWeights(ROOT / "data" / "lineage" / "hub.jsonl", prev["models"])
+    unique = []
+    for row in models:
+        mid = row["model_id"]
+        twin = None if mid in prev["models"] or mid in allow \
+            or re.search("measured_by_atlas|evaluated_by_leaderboard", row["listed_under"]) else weights.twin(mid, row["created_at"], json.loads(row["weight_files"]))
+        if twin:
+            log(f"ingest_hf: {mid} left out: same weight files as {twin}")
+            filtered_log.append({"listing": "details", "model_id": mid, "downloads": row["downloads"],
+                                 "likes": row["likes"], "reason": f"same weights as {twin}"})
+        else:
+            unique.append(row)
     # the Hub answers a renamed repository under its new id, which the catalog may already hold
-    mdf = pd.DataFrame(models).drop_duplicates("model_id", ignore_index=True)
+    mdf = pd.DataFrame(unique).drop_duplicates("model_id", ignore_index=True)
 
     # ---- 3. quantized variants for top text / VLM originals
     vdf = pd.DataFrame(fetch_variants(http, mdf, cfg["variants"], args.max_variants_models,
                                        allow=allow, prev_gguf=prev["gguf_repo"]))
 
     RAW.mkdir(parents=True, exist_ok=True)
+    write_json(RAW / "moved_models.json", moved)   # tools/weekly_losses.py names the reason
     mdf.to_parquet(RAW / "models.parquet", index=False)
     vdf.to_parquet(RAW / "variants.parquet", index=False)
 

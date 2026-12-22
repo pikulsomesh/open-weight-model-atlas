@@ -138,7 +138,7 @@ class Engine:
                 log(f"older turns are not searched ({type(e).__name__}: sentence-transformers); everything else works")
         if planner == "llm" and kit.planner_key:
             slots.pin(kit.planner_key)
-            p = LLMPlanner(slots.slots[kit.planner_key].worker, fallback=EmbedPlanner(embed) if embed else RulePlanner())
+            p = LLMPlanner(slots.slots[kit.planner_key].worker, fallback=RulePlanner())
         elif planner == "embed" and embed is not None:
             p = EmbedPlanner(embed)
         else:

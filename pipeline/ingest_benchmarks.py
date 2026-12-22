@@ -45,11 +45,17 @@ def read_parquet(http: Http, url: str, columns: list[str] | None = None) -> pd.D
 
 
 # ------------------------------------------------------------------ LMArena
+LMARENA = "lmarena-ai/leaderboard-dataset"
+
+
 def adapter_lmarena(http: Http, src: dict) -> list[dict]:
     out = []
     for feed in src["feeds"]:
-        url = f"{HF}/api/datasets/lmarena-ai/leaderboard-dataset/parquet/{feed['config']}/latest/0.parquet"
-        df = read_parquet(http, url)
+        # the dataset's own file first; the Hub's converted copy answered 400 on 2026-12-22 and took every
+        # arena score out of that build
+        df = read_parquet(http, f"{HF}/datasets/{LMARENA}/resolve/main/{feed['config']}/latest-00000-of-00001.parquet")
+        if df is None:
+            df = read_parquet(http, f"{HF}/api/datasets/{LMARENA}/parquet/{feed['config']}/latest/0.parquet")
         if df is None:
             continue
         df = df[df["category"] == "overall"]
@@ -898,6 +904,8 @@ def main() -> int:
             log(f"benchmarks: adapter {a} failed: {e.__class__.__name__}: {e}")
             got = []
         status[src["id"]] = len(got)
+        if not got:   # the build goes on without its scores, so say it where a person reading the run sees it
+            print(f"::warning::score source {src['id']} returned no rows; its scores will be missing from this build")
         rows.extend(got)
     RAW.mkdir(parents=True, exist_ok=True)
     df = pd.DataFrame(rows, columns=COLS)
