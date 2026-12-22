@@ -24,7 +24,7 @@ CTX_TASKS = re.compile(r"^(text\.|vision\.vqa$|vision\.reasoning$|multimodal\.ge
 MODEL_COLS = ["model_id", "role", "area", "sub_area", "family", "base_model", "release_date", "params_total",
               "params_active", "license_tier", "license_id", "license_treatment_note", "gated_access",
               "context_length"]
-FILE_COLS = ["quant_method", "quant_type", "bits_per_weight", "quant_bits", "disk_gb", "min_mem_gb",
+FILE_COLS = ["quant_method", "quant_type", "bits_per_weight", "quant_bits", "disk_gb", "min_mem_gb", "format",
              "variant_repo_id", "variant_file"]
 FEAS = ["no", "fits", "tight"]
 
